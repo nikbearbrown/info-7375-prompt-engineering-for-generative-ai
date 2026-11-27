@@ -17,19 +17,22 @@ W5, as written in GATE.md v0.3 §6:
 Setup: a temporary project folder (LoopCase from test_loop.py: _send replaced
 by a script keyed by URL, any socket fails the test, no seeding). Both files
 come from tests/fixtures/js2/, JS2's files copied there byte for byte, and are
-only read: run 1's state file, state/state_2026-11-07T000611Z.json, is copied
-into the temporary project unchanged, and Duolingo's one scripted answer is a
-200 whose body is the bytes of
-evidence/constructed/duolingo_EMPTY_constructed_2026-11-07.json.
+only read: run 1's state file, state/state_2026-11-07T000611Z.json, gives the
+59 duolingo ids, and Duolingo's one scripted answer is a 200 whose body is the
+bytes of evidence/constructed/duolingo_EMPTY_constructed_2026-11-07.json.
 The run's clock starts after run 1's state file, so the run's own state file
 is a later one. The four assertions are W5's four, and nothing more.
+
+JS4 port (CONTRACT v0.13 item 4): the fixture stays byte for byte; the test
+builds state version 1 in the v0.13 format from its 59 duolingo ids, and the
+run writes version 2. Only the state format changed.
 """
 
 import json
-import shutil
 from datetime import datetime, timedelta, timezone
 
 from support import JS1 as PROJECT  # support's name for this project folder (carried over from JS1)
+from support import constructed_state
 from test_loop import GH, LoopCase, ok
 
 # These two files are JS2's (run 1's state file and the constructed empty body), copied
@@ -51,9 +54,10 @@ class W5EmptyBoardWithSavedIds(LoopCase):
 
     def test_W5_board_with_saved_ids_returning_zero_jobs_is_failed_not_empty(self):
         (self.root / "state").mkdir()
-        shutil.copy(SOURCE / RUN1_STATE, self.root / RUN1_STATE)
-        saved_before = json.loads((SOURCE / RUN1_STATE).read_text(encoding="utf-8"))[BOARD]
+        run1 = json.loads((SOURCE / RUN1_STATE).read_text(encoding="utf-8"))
+        saved_before = run1[BOARD]
         self.assertEqual(len(saved_before), 59)  # the premise: run 1 saved 59 duolingo ids
+        (self.root / "state" / "state_v1.json").write_text(json.dumps(constructed_state(run1)), encoding="utf-8")
         body = (SOURCE / EMPTY_BODY).read_bytes()
         self.on(GH, "duolingo", ok(body))
 
@@ -65,9 +69,11 @@ class W5EmptyBoardWithSavedIds(LoopCase):
         with self.subTest("2. the 59 saved ids are unchanged in the new state file"):
             written = report["state"]["written"]
             self.assertIsNotNone(written)
-            self.assertNotEqual(written, RUN1_STATE)
-            after = json.loads((self.root / written).read_text(encoding="utf-8"))
+            self.assertEqual(written, "state/state_v2.json")
+            after = json.loads((self.root / written).read_text(encoding="utf-8"))["boards"]
             self.assertCountEqual(after[BOARD], saved_before)
+            before = json.loads((self.root / "state" / "state_v1.json").read_text(encoding="utf-8"))["boards"]
+            self.assertEqual(after[BOARD], before[BOARD])  # flags, sources and times held as they were
 
         with self.subTest("3. the response is saved as evidence, attempt 1, sidecar status 200"):
             bodies = [p for p in (self.root / "evidence").glob("greenhouse_duolingo_*_a1.json")]

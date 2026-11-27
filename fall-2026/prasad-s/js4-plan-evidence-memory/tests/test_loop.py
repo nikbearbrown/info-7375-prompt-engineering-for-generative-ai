@@ -17,7 +17,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
-from support import JS1, persona
+from support import JS1, constructed_state, persona, write_sealed
 
 from agent import run as run_module
 from agent import tool_layer
@@ -27,7 +27,7 @@ from agent.fetch import utc_stamp
 from agent.policy import Policy, PolicyRefusal
 from agent.rule import clean_content, judge, posting_field
 from agent.run import JUDGE_LINE, Loop, run
-from agent.state import STATE_NAME
+from agent.memory import STATE_FILE
 from agent.tool_layer import ToolLayer
 
 GH, AS = "greenhouse", "ashby"
@@ -112,6 +112,7 @@ class LoopCase(unittest.TestCase):
         self.root = Path(tmp.name).resolve()
         shutil.copy(JS1 / "resume_persona.json", self.root / "resume_persona.json")
         (self.root / "evidence" / "snapshots").mkdir(parents=True)
+        write_sealed(self.root)  # JS4: the run reads the sealed list; this one is constructed
         self.write_config(self.boards)
         self.script, self.sent, self.clock, self.calls = {}, [], Clock(), 0
         for patcher in (mock.patch.object(tool_layer, "_send", self.fake_send),
@@ -168,17 +169,26 @@ class LoopCase(unittest.TestCase):
     def go(self, seeds=None, approvals=()):
         return run(self.root / "config.json", seeds=seeds, approvals=approvals, clock=self.clock, now=self.now)
 
-    def write_state(self, name, sections):
+    def write_state(self, version, sections):
+        """A constructed v0.13 state file (CONTRACT v0.13 item 4): sections maps board key -> ids, all live."""
         (self.root / "state").mkdir(exist_ok=True)
-        (self.root / "state" / name).write_text(json.dumps(sections), encoding="utf-8")
+        (self.root / "state" / f"state_v{version}.json").write_text(json.dumps(constructed_state(sections, version)),
+                                                                    encoding="utf-8")
 
     def state_files(self):
         folder = self.root / "state"
         return sorted(p.name for p in folder.iterdir()) if folder.is_dir() else []
 
+    def newest_state_data(self):
+        versions = [int(m.group(1)) for n in self.state_files() if (m := STATE_FILE.fullmatch(n))]
+        if not versions:
+            return None
+        return json.loads((self.root / "state" / f"state_v{max(versions)}.json").read_text(encoding="utf-8"))
+
     def newest_state(self):
-        names = [n for n in self.state_files() if STATE_NAME.fullmatch(n)]
-        return json.loads((self.root / "state" / names[-1]).read_text(encoding="utf-8")) if names else None
+        """The newest version's sections as board key -> sorted ids (every id ever seen), or None."""
+        data = self.newest_state_data()
+        return None if data is None else {key: sorted(section) for key, section in data["boards"].items()}
 
     def line(self, report, key):
         return next(line for line in report["boards"] if line["board"] == key)
@@ -191,7 +201,7 @@ class LoopCase(unittest.TestCase):
 
 class WrongVersions(LoopCase):
     def test_W3_failed_board_is_not_laundered_into_an_empty_board(self):
-        self.write_state("state_2026-11-01T000000Z.json", {"ashby:js2nosuchboard": ["kept"]})
+        self.write_state(1, {"ashby:js2nosuchboard": ["kept"]})
         self.all_ok()
         report = self.go()
         line = self.line(report, "ashby:js2nosuchboard")
@@ -204,7 +214,7 @@ class WrongVersions(LoopCase):
         self.assertEqual(report["exit"]["line"], "finished — with failures: ashby:js2nosuchboard")
 
     def test_W4_same_id_on_two_boards_is_new_on_each(self):
-        self.write_state("state_2026-11-01T000000Z.json", {"greenhouse:duolingo": [], "greenhouse:robinhood": []})
+        self.write_state(1, {"greenhouse:duolingo": [], "greenhouse:robinhood": []})
         self.all_ok(duolingo=(777,), robinhood=(777,))
         report = self.go()
         for key in ("greenhouse:duolingo", "greenhouse:robinhood"):
@@ -327,13 +337,13 @@ class Exits(LoopCase):
         self.assertEqual(sorted(self.newest_state()), ["greenhouse:stripe"])
 
     def test_error_on_a_corrupt_newest_state_file(self):
-        self.write_state("state_2026-11-01T000000Z.json", {"greenhouse:stripe": ["1"]})
-        (self.root / "state" / "state_2026-11-02T000000Z.json").write_text("{not json", encoding="utf-8")
+        self.write_state(1, {"greenhouse:stripe": ["1"]})
+        (self.root / "state" / "state_v2.json").write_text("{not json", encoding="utf-8")
         report = self.go()
         self.assertEqual(report["exit"]["kind"], "error")
-        self.assertIn("state_2026-11-02T000000Z.json", report["exit"]["line"])
+        self.assertIn("state_v2.json", report["exit"]["line"])
         self.assertEqual(self.sent, [])
-        self.assertEqual(self.state_files(), ["state_2026-11-01T000000Z.json", "state_2026-11-02T000000Z.json"])
+        self.assertEqual(self.state_files(), ["state_v1.json", "state_v2.json"])
         self.assertTrue((self.root / report["report_file"]).is_file())
 
     def test_error_on_a_budget_in_the_config(self):
@@ -391,7 +401,7 @@ class Budgets(LoopCase):
         self.assertEqual(len(self.sent), 3)
 
     def test_time_budget_stops_the_retry(self):
-        self.write_state("state_2026-11-01T000000Z.json", {"greenhouse:stripe": [], "ashby:notion": ["old"]})
+        self.write_state(1, {"greenhouse:stripe": [], "ashby:notion": ["old"]})
         self.on(GH, "stripe", ok(gh_body(gh_job(1)), advance=5))
         self.on(AS, "notion", timeout(advance=60))
         report = self.go()
@@ -485,7 +495,7 @@ class ZeroJobs(LoopCase):
     boards = [(GH, "stripe")]
 
     def test_zero_jobs_with_saved_ids_is_failed_and_keeps_saved_ids(self):
-        self.write_state("state_2026-11-01T000000Z.json", {"greenhouse:stripe": ["1", "2"]})
+        self.write_state(1, {"greenhouse:stripe": ["1", "2"]})
         self.on(GH, "stripe", ok(gh_body()))
         report = self.go()
         line = self.line(report, "greenhouse:stripe")
@@ -551,39 +561,71 @@ class State(LoopCase):
         self.on(GH, "stripe", ok(gh_body(gh_job(1), gh_job(2), gh_job(3))))
         second = self.line(self.go(), "greenhouse:stripe")
         self.assertEqual((second["baseline"], second["new_ids"], second["already_seen"]), (False, ["3"], 2))
-        self.assertEqual(len([n for n in self.state_files() if STATE_NAME.fullmatch(n)]), 2)
+        self.assertEqual([n for n in self.state_files() if STATE_FILE.fullmatch(n)], ["state_v1.json", "state_v2.json"])
 
     def test_newest_state_is_read_and_temporary_files_are_ignored(self):
-        self.write_state("state_2026-11-01T000000Z.json", {"greenhouse:stripe": ["1"]})
-        self.write_state("state_2026-11-03T000000Z.json", {"greenhouse:stripe": ["1", "2"]})
-        (self.root / "state" / "state_2026-11-09T000000Z.json.tmp").write_text("{half", encoding="utf-8")
+        self.write_state(1, {"greenhouse:stripe": ["1"]})
+        self.write_state(2, {"greenhouse:stripe": ["1", "2"]})
+        for name in ("state_v9.json.tmp", "state_v03.json", "state_2026-11-09T000000Z.json"):
+            (self.root / "state" / name).write_text("{half", encoding="utf-8")
         (self.root / "state" / "notes.txt").write_text("not state", encoding="utf-8")
         self.on(GH, "stripe", ok(gh_body(gh_job(1), gh_job(2), gh_job(3))))
         report = self.go()
-        self.assertEqual(report["state"]["read"], "state/state_2026-11-03T000000Z.json")
+        self.assertEqual((report["state"]["read"], report["state"]["read_version"]), ("state/state_v2.json", 2))
         self.assertEqual(self.line(report, "greenhouse:stripe")["new_ids"], ["3"])
 
-    def test_state_is_moved_into_place_after_the_report(self):
+    def test_state_is_written_before_the_report_with_no_temporary_file(self):
+        """Port of JS2's "moved into place after the report" (v0.6 item 2): JS4 writes S7 before S8
+        (PLAN.md v2.1), claims the name atomically, and leaves no temporary file. The state's run
+        name is the report's file name (Prasad, 2026-11-27)."""
         self.on(GH, "stripe", ok(gh_body(gh_job(1))))
         report = self.go()
-        self.assertEqual(report["state"]["written"], f"state/state_{utc_stamp(BASE)}.json")
-        self.assertFalse([n for n in self.state_files() if n.endswith(".tmp")])
+        self.assertEqual((report["state"]["written"], report["state"]["written_version"]), ("state/state_v1.json", 1))
+        self.assertEqual(self.state_files(), ["state_v1.json"])
+        data = self.newest_state_data()
+        self.assertEqual(data["run"], f"run_report_{utc_stamp(BASE)}")
+        self.assertEqual(report["report_file"], f"output/{data['run']}.json")
 
-    def test_no_report_means_the_state_stays_temporary(self):
+    def test_no_report_means_the_state_has_landed_and_the_report_error_is_recorded(self):
+        """Port of JS2's "no report means the state stays temporary": the state is written first
+        now, so it has landed; its run name finds the missing report, and the command line prints
+        the error and exits non-zero (Prasad, 2026-11-27)."""
         (self.root / "output").mkdir()
         (self.root / "output" / f"run_report_{utc_stamp(BASE)}.json").write_text("taken", encoding="utf-8")
         self.on(GH, "stripe", ok(gh_body(gh_job(1))))
         report = self.go()
         self.assertIsNone(report["report_file"])
-        self.assertEqual(self.state_files(), [f"state_{utc_stamp(BASE)}.json.tmp"])
-        self.assertIsNone(self.newest_state())
+        self.assertIn("already exists", report["report_error"])
+        self.assertEqual(self.state_files(), ["state_v1.json"])
+        self.assertEqual(self.newest_state(), {"greenhouse:stripe": ["1"]})
+        self.assertEqual(self.newest_state_data()["report_file"], f"output/run_report_{utc_stamp(BASE)}.json")
+        self.assertEqual((self.root / "output" / f"run_report_{utc_stamp(BASE)}.json").read_text(), "taken")
+
+    def test_the_command_line_exits_non_zero_when_the_report_is_not_written(self):
+        from agent import __main__ as cli
+        (self.root / "output").mkdir()
+        self.on(GH, "stripe", ok(gh_body(gh_job(1))))
+        taken = [None]
+
+        def go_with_clock(config_path, **kwargs):
+            (self.root / "output" / f"run_report_{utc_stamp(BASE)}.json").write_text("taken", encoding="utf-8")
+            taken[0] = run(config_path, clock=self.clock, now=self.now, **kwargs)
+            return taken[0]
+
+        err = io.StringIO()
+        with mock.patch.object(cli, "run", go_with_clock), mock.patch("sys.stderr", err), \
+                mock.patch("sys.stdout", io.StringIO()):
+            code = cli.main(["--config", str(self.root / "config.json")])
+        self.assertEqual(code, cli.REPORT_NOT_WRITTEN)
+        self.assertNotEqual(code, 0)
+        self.assertIn("report_error:", err.getvalue())
 
 
 # ---- Report: the judge line (v0.5 item 7), the trace, budgets and approvals (GATE.md §1, §5).
 
 class Report(LoopCase):
     def test_every_new_posting_carries_the_exact_judge_line(self):
-        self.write_state("state_2026-11-01T000000Z.json", {"greenhouse:stripe": [], "ashby:notion": []})
+        self.write_state(1, {"greenhouse:stripe": [], "ashby:notion": []})
         self.all_ok(stripe=(1, 2), notion=("n-1",))
         report = self.go()
         records = [r for line in report["boards"] for r in line.get("new_postings", [])]

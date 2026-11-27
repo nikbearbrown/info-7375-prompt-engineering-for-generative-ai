@@ -58,7 +58,8 @@ def ashby_location(job):
 
 
 def ashby(body):
-    """v0.5 item 3. ids are UUID strings already. isRemote and workplaceType are not read."""
+    """v0.5 item 3. ids are UUID strings already. isRemote and workplaceType are not read;
+    isListed is carried for S2 (v0.13 item 3)."""
     postings = []
     for index, job in enumerate(_jobs(body)):
         if not isinstance(job, dict) or not isinstance(job.get("id"), str) or not job["id"]:
@@ -73,6 +74,10 @@ def ashby(body):
             posting["content"] = job["descriptionPlain"]  # agent.rule applies §4 step 4 only
         if "jobUrl" in job:
             posting["absolute_url"] = job["jobUrl"]
+        if isinstance(job.get("isListed"), bool):
+            # CONTRACT v0.13 item 3: S2 treats isListed false as absent from the list. The rule
+            # and the filter never read it.
+            posting["isListed"] = job["isListed"]
         postings.append(posting)
     return postings
 

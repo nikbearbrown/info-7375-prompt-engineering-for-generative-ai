@@ -1,9 +1,10 @@
-"""The JS2 loop and its run report (GATE.md v0.3 §1-§4; CONTRACT.md v0.8).
+"""The loop and its run report (GATE.md v0.5 §1-§5; CONTRACT.md v0.8, with JS4's memory from v0.13).
 
 run() reads the config, checks the run's own instructions against §5 before
-anything is fetched or written, visits each configured board in order, then
-writes the new state to a temporary file, the report, and moves the state
-into place. Every fetch, read and write goes through agent/tool_layer.py.
+anything is fetched or written, reads the newest state version (S2's read),
+visits each configured board in order and diffs it against the cumulative seen
+state (S2), then writes the next state version (S7) and, after it, the report.
+Every fetch, read and write goes through agent/tool_layer.py.
 """
 
 import json
@@ -17,12 +18,13 @@ from . import CONTRACT_VERSION
 from .adapters import ADAPTERS, UnexpectedShape
 from .config import parse_config
 from .errors import Refusal, RunError
-from .fetch import load_seed, save_evidence, utc_stamp
+from .fetch import SIDECAR_SUFFIX, load_seed, save_evidence, utc_stamp
+from .lookup import parse_sealed
+from .memory import State, StaleWrite, diff_board, load_state, next_state, write_state
 from .persona import check_persona
 from .policy import Policy, PolicyRefusal
 from .replies import CLAUDE_LABEL
 from .rule import judge
-from .state import board_ids, commit_state, compute_watch, load_state, write_state_tmp
 from .tool_layer import FetchError, ToolLayer
 
 GATE_VERSION = "v0.3"
@@ -38,6 +40,12 @@ NOT_STATED = "not stated"
 JUDGE_LINE = "rejected — no saved reply (judge not run in JS2)"
 REPEAT_LINE = "repeat — not re-run"  # GATE.md §3
 DEFAULT_OUTPUT_DIR = "output"
+# PLAN.md v2.1 §0: the final's held-out set is read at runtime, excluded before any list is made,
+# and never printed. Not a config key: config.json's six keys are fixed (CONTRACT v0.7 E1).
+SEALED_PATH = "vault/final_heldout_ids.tsv"
+# CONTRACT v0.13 item 5 and PREMORTEM.md §3: the one test hook. A second state write placed
+# immediately before S7, for seeded runs only.
+TEST_HOOKS = ("second-write-before-s7",)
 
 
 def build_record(posting, persona):
@@ -97,17 +105,19 @@ class Outcome:
     body: bytes = None
     budget: str = None
     repeat: bool = False
+    evidence: dict = None  # {"file", "sha256", "at"}: the saved response an ok outcome came from
 
 
 class Loop:
     """One run's boards, budgets, trace and repeat ledger."""
 
-    def __init__(self, tools, config, persona, sections, seeded, clock, now, started):
+    def __init__(self, tools, config, persona, state, seeded, clock, now, started, sealed=frozenset()):
         self.tools = tools
         self.config = config
         self.persona = persona
-        self.sections_before = sections
-        self.sections_after = dict(sections or {})
+        self.state = state if state is not None else State(0, None, {})  # S2's read
+        self.sealed = frozenset(sealed)
+        self.diffs = []  # S2's diff per board accounted for with a 200 of the right shape, for S7
         self.seeded = seeded  # board key -> (raw, source)
         self.clock = clock
         self.now = now
@@ -173,7 +183,9 @@ class Loop:
             if category == "retry" and attempt < MAX_ATTEMPTS:
                 continue
             if category == "ok":
-                outcome = Outcome("ok", attempts=attempt, body=result.body)
+                outcome = Outcome("ok", attempts=attempt, body=result.body,
+                                  evidence={"file": note["file"], "sha256": note["sha256"],
+                                            "at": fetched_at.isoformat(timespec="seconds")})
             elif category == "failed":
                 outcome = Outcome("failed", reason=last_reason, attempts=attempt)
             else:
@@ -187,7 +199,8 @@ class Loop:
         if board.key in self.seeded:
             raw, source = self.seeded[board.key]
             line["source"] = source
-            outcome = Outcome("ok", attempts=0, body=raw)
+            outcome = Outcome("ok", attempts=0, body=raw,
+                              evidence={"file": source["file"], "sha256": source["sha256"], "at": source["at"]})
         else:
             outcome = self.fetch_board(board)
         if outcome.repeat:
@@ -205,47 +218,46 @@ class Loop:
         except UnexpectedShape as exc:
             line["detail"] = str(exc)
             return self._failed(line, "unexpected shape")
-        return self._ok(line, board, postings)
+        return self._ok(line, board, postings, outcome.evidence)
 
     def _failed(self, line, reason):
         """§4: the word failed, the reason and the attempts; never 0 jobs, never an empty list. Ids unchanged."""
         line.update(status="failed", reason=reason, line=f"failed — {reason}; attempts: {line['attempts']}")
         return line
 
-    def _ok(self, line, board, postings):
-        before = board_ids(self.sections_before, board.key)
-        if not postings:
-            if before:
-                # GATE.md v0.3 §4: zero jobs on a board whose saved state holds ids is a failure,
-                # not an empty board. No retry; saved ids unchanged; a live response is already
-                # saved as evidence by fetch_board. W5 pins this exact line (no attempts suffix;
-                # the attempts are in the line's "attempts" field).
-                reason = f"empty board: 0 jobs, {len(before)} ids saved before"
-                line.update(status="failed", reason=reason, line=f"failed — {reason}")
-                return line
-            # GATE.md v0.3 §4: no saved ids, so zero is a real answer; the board's saved ids are unchanged.
-            line.update(status="ok", jobs_fetched=0, new_ids=[], already_seen=0, baseline=False,
+    def _ok(self, line, board, postings, source):
+        """S2 for a board with a 200 of the expected shape (agent/memory.py)."""
+        section = self.state.section(board.key)
+        if not postings and not section:
+            # GATE.md v0.3 §4: no saved ids, so zero is a real answer. A board at its baseline
+            # saves no section, and an empty section stays as it is.
+            line.update(status="ok", jobs_fetched=0, new_ids=[], already_seen=0, baseline=False, gone_ids=[],
                         new_postings=[], line="ok — 0 jobs, 0 new")
+            return line
+        diff = diff_board(self.state, board.key, postings, self.sealed, source)
+        self.diffs.append(diff)
+        if diff.status == "failed":
+            # GATE.md v0.3 §4's empty board (W5 pins this exact line, with no attempts suffix), or
+            # PLAN.md v2.1 §4's suspected partial drop: the section is held exactly as it was.
+            line.update(status="failed", reason=diff.reason, line=f"failed — {diff.reason}")
             return line
         by_id = {}
         for posting in postings:
             by_id.setdefault(posting["posting_id"], posting)  # JS1 v0.4 decision 11
-        watch = compute_watch(before, [posting["posting_id"] for posting in postings])
-        self.sections_after[board.key] = watch.state_after
-        seen = set(before or [])
         line.update(
             status="ok",
-            jobs_fetched=len(postings),
-            new_ids=list(watch.new_ids),
-            already_seen=sum(1 for posting_id in by_id if posting_id in seen),
-            baseline=watch.baseline,
-            new_postings=[build_record(by_id[posting_id], self.persona) for posting_id in watch.new_ids],
-            line=f"ok — {len(postings)} jobs, {len(watch.new_ids)} new" + (" (baseline)" if watch.baseline else ""),
+            jobs_fetched=diff.fetched,  # distinct unsealed listed ids (CONTRACT v0.14 item 16)
+            new_ids=list(diff.new),
+            already_seen=len(diff.still_live),
+            baseline=diff.baseline,
+            gone_ids=list(diff.gone),
+            new_postings=[build_record(by_id[posting_id], self.persona) for posting_id in diff.new],
+            line=f"ok — {diff.fetched} jobs, {len(diff.new)} new" + (" (baseline)" if diff.baseline else ""),
         )
         return line
 
 
-def _preflight(tools, config, seeds):
+def _preflight(tools, config, seeds, started_at):
     """§5 and §1 item 6 before any fetch or write. Raises Refusal or RunError; returns the seeds read."""
     for board in config.boards:
         tools.policy.check("fetch", board.url)
@@ -257,8 +269,45 @@ def _preflight(tools, config, seeds):
     for key, path in seeds.items():
         if key not in keys:
             raise RunError(f"--seed names board {key}, which is not in the config")
-        seeded[key] = load_seed(tools, path, config.evidence_dir)
+        raw, source = load_seed(tools, path, config.evidence_dir)
+        source["at"], source["at_from"] = _seed_time(tools, path, source, started_at)
+        seeded[key] = (raw, source)
     return seeded
+
+
+def _seed_time(tools, seed_path, source, started_at):
+    """A seeded body's observation time: its sidecar's fetched_at when a sidecar beside it holds
+    the body's own SHA-256, else the run's start, labeled so (decision 2026-11-27)."""
+    try:
+        note = json.loads(tools.read(f"{seed_path}{SIDECAR_SUFFIX}"))
+    except (OSError, ValueError, PolicyRefusal):
+        note = None
+    if isinstance(note, dict) and note.get("sha256") == source["sha256"] and isinstance(note.get("fetched_at"), str):
+        return note["fetched_at"], "sidecar"
+    return started_at.isoformat(timespec="seconds"), "run start (the seed has no matching sidecar)"
+
+
+def _load_sealed(tools):
+    """The final's sealed ids, as (board key, id) pairs. Never printed or counted."""
+    try:
+        return parse_sealed(tools.read(SEALED_PATH))
+    except (OSError, ValueError) as exc:
+        raise RunError(f"cannot read the sealed list {SEALED_PATH}: {type(exc).__name__}") from exc
+
+
+def _hook_state(state, written_at):
+    """The test hook's write: the state S2 read, unchanged but for its version, base and run name."""
+    return {"format": state.meta.get("format", "CONTRACT.md v0.13 item 4"), "version": state.version + 1,
+            "built_from": state.version, "run": "test hook: second-write-before-s7 (seeded run)",
+            "report_file": None, "written_at": written_at, "boards": state.boards}
+
+
+def _rejected_lists(diffs, read_version, rejection):
+    """PLAN.md v2.1 §4: a stale write's lists are saved as evidence, so the write can be redone."""
+    return {"rejected": rejection.line, "read_version": read_version, "file_version": rejection.file_version,
+            "boards": {d.board: {"status": d.status, "baseline": d.baseline, "held": d.held, "reason": d.reason,
+                                 "fetched": d.fetched, "new": d.new, "still_live": d.still_live, "gone": d.gone,
+                                 "listed": d.listed, "source": d.source} for d in diffs}}
 
 
 def _load_persona(tools, path):
@@ -275,10 +324,12 @@ def _exit(kind, line, **extra):
     return {"kind": kind, "line": line, **extra}
 
 
-def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None):
+def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, test_hook=None):
     """One run of the loop. Returns the report; writes it to output/ unless the run is refused.
 
-    seeds maps a board key to a saved board response under evidence/.
+    seeds maps a board key to a saved board response under evidence/. test_hook names the one
+    test hook (TEST_HOOKS); it is refused before any fetch or write unless every configured
+    board is seeded, so a run that fetches anything can never use it.
     """
     now = now or (lambda: datetime.now(timezone.utc))
     started, started_at = clock(), now()
@@ -296,7 +347,8 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None):
         "budgets": None,
         "approvals": [],
         "repeats": [],
-        "state": {"read": None, "written": None},
+        "state": {"read": None, "read_version": None, "written": None, "written_version": None, "rejected": None},
+        "test_hook": None,
         "report_file": None,
     }
 
@@ -319,16 +371,24 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None):
 
     tools = ToolLayer(Policy(root, config.board_pairs, approvals=approvals))
     try:
-        seeded = _preflight(tools, config, seeds)
+        if test_hook is not None:
+            if test_hook not in TEST_HOOKS:
+                raise Refusal(f"--test-hook {test_hook!r} is not one of {', '.join(TEST_HOOKS)}")
+            live = [board.key for board in config.boards if board.key not in seeds]
+            if live:
+                raise Refusal(f"--test-hook {test_hook} is for seeded runs only, and these boards would be "
+                              f"fetched live: {', '.join(live)}")
+        seeded = _preflight(tools, config, seeds, started_at)
         persona = _load_persona(tools, config.resume_path)
-        state_read, sections = load_state(tools, config.state_dir)
+        sealed = _load_sealed(tools)
+        state = load_state(tools, config.state_dir)  # S2's read: the newest version
     except Refusal as exc:
         return finish_early(tools, config.output_dir, "refused", str(exc))
     except (RunError, OSError) as exc:
         return finish_early(tools, config.output_dir, "error", str(exc))
-    report["state"]["read"] = state_read
+    report["state"].update(read=state.path, read_version=state.version)
 
-    loop = Loop(tools, config, persona, sections, seeded, clock, now, started)
+    loop = Loop(tools, config, persona, state, seeded, clock, now, started, sealed=sealed)
     stopped = exhausted = None
     current = None
     try:
@@ -353,7 +413,7 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None):
     except (RunError, OSError) as exc:
         stopped = ("error", str(exc))
     if stopped and current is not None:
-        # The board in progress adds no ids: sections_after is only set once a board is accounted for.
+        # The board in progress adds no ids: a diff is only kept once a board is accounted for.
         loop.lines.append({"board": current.key, "mode": "seeded" if current.key in seeded else "live",
                            "status": "not completed", "reason": stopped[1], "line": f"not completed — {stopped[1]}"})
     visited = {line["board"] for line in loop.lines}
@@ -362,10 +422,37 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None):
             loop.lines.append({"board": board.key, "mode": "seeded" if board.key in seeded else "live",
                                "status": "not attempted", "line": "not attempted"})
 
-    # State: temporary file first (v0.6 item 2); moved into place only after the report is written.
-    tmp = final = None
+    report_path = f"{config.output_dir}/run_report_{stamp}.json"
+
+    # S6 (notes.md) goes here, in the next build: PLAN.md v2.1's order is S5, S6, S7, so S6 sits
+    # before the test hook below. Nothing here reads notes.md or compares it with the state.
+
+    if test_hook is not None:
+        # The seeded-run test hook: a second state write immediately before S7, based on the
+        # version S2 read, so S7's own write finds that version already taken (PREMORTEM.md §3).
+        try:
+            hook_path = write_state(tools, config.state_dir, state.version,
+                                    _hook_state(state, now().isoformat(timespec="seconds")))
+            report["test_hook"] = {"name": test_hook, "used": True, "wrote": hook_path}
+        except (StaleWrite, PolicyRefusal, OSError) as exc:
+            report["test_hook"] = {"name": test_hook, "used": True, "wrote": None, "error": str(exc)}
+
+    # S7: the next version, written before the report (CONTRACT v0.13 item 5; PLAN.md v2.1 S7 -> S8).
+    data = next_state(state, loop.diffs, f"run_report_{stamp}", now().isoformat(timespec="seconds"),
+                      report_file=report_path)
     try:
-        tmp, final = write_state_tmp(tools, config.state_dir, stamp, loop.sections_after)
+        written = write_state(tools, config.state_dir, state.version, data)
+        report["state"].update(written=written, written_version=data["version"])
+    except StaleWrite as exc:
+        # PLAN.md v2.1 §4: rejected, nothing merged or overwritten; GATE.md §1: a required write refused.
+        report["state"]["rejected"] = exc.line
+        stopped = stopped or ("incomplete", f"a required write was refused: {exc.line}")
+        try:
+            evidence = f"{config.evidence_dir}/state_rejected_{stamp}.json"
+            tools.write(evidence, json.dumps(_rejected_lists(loop.diffs, state.version, exc), indent=2) + "\n")
+            report["state"]["rejected_lists"] = evidence
+        except (PolicyRefusal, OSError) as err:
+            report["state"]["rejected_lists_error"] = str(err)
     except PolicyRefusal as exc:
         stopped = stopped or ("incomplete", f"a required write was refused: {exc}")
     except OSError as exc:
@@ -398,17 +485,12 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None):
         "requests": {"used": loop.requests, "max": MAX_REQUESTS},
         "seconds": {"used": round(loop.elapsed(), 3), "max": MAX_SECONDS},
     }
-    report["state"]["written"] = final if tmp else None
     report["approvals"] = tools.policy.approval_record()
     report["repeats"] = tools.repeats
-    if not _write_report(tools, report, f"{config.output_dir}/run_report_{stamp}.json"):
-        return report  # no report, so the state stays a temporary file and the next run re-reports
-    if tmp:
-        try:
-            commit_state(tools, tmp, final)
-        except (PolicyRefusal, OSError) as exc:
-            report["state"]["written"] = None
-            report["state_error"] = f"state left at {tmp}, not moved into place: {exc}"
+    # S8 after S7. If the report cannot be written, the state has already landed; its run name
+    # is this report's file name, so the version without a report can be found, and the
+    # command line prints report_error and exits non-zero (Prasad, 2026-11-27).
+    _write_report(tools, report, report_path)
     return report
 
 

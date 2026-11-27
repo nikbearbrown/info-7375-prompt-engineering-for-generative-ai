@@ -69,6 +69,15 @@ def response_ids(raw):
     return ids
 
 
+def listed_response_ids(board_key, raw):
+    """response_ids without any Ashby job whose isListed is false: such a posting is absent from
+    the list (CONTRACT v0.13 item 3). Greenhouse has no isListed, so nothing is dropped there."""
+    ids = response_ids(raw)
+    if ats_of(board_key) != "ashby":
+        return ids
+    return [posting_id for posting_id, job in zip(ids, _jobs(raw)) if job.get("isListed") is not False]
+
+
 def find_job(raw, posting_id):
     """The first job in the saved response whose id is posting_id, or None."""
     return next((job for job in _jobs(raw) if _id_of(job) == str(posting_id)), None)
@@ -177,6 +186,7 @@ def recount(responses, prior_seen, sealed):
     responses: board key -> the saved raw body of that board's latest valid response.
     prior_seen: board key -> the ids in the prior seen set. sealed: (board key, id) pairs,
     excluded before any id list is made.
+    Every count leaves out an Ashby posting whose isListed is false, as S2 does (v0.13 item 3).
     - fetched: the unsealed ids in the saved response, each once, counted the same way as new
       and still live, so the final's held-out set is never counted (PLAN.md v2.1 §0) and no
       difference of the summary's numbers can give the number of sealed postings on a board.
@@ -191,7 +201,7 @@ def recount(responses, prior_seen, sealed):
         baseline = board_key not in prior_seen
         seen = {str(i) for i in prior_seen.get(board_key, ())}
         # Sealed ids are dropped here and never counted, not even as a number of their own.
-        ordered = [i for i in dict.fromkeys(response_ids(raw)) if (board_key, i) not in sealed]
+        ordered = [i for i in dict.fromkeys(listed_response_ids(board_key, raw)) if (board_key, i) not in sealed]
         new = [] if baseline else [i for i in ordered if i not in seen]
         recounts[board_key] = Recount(board_key, len(ordered), new, [i for i in ordered if i in seen],
                                       ordered, baseline)

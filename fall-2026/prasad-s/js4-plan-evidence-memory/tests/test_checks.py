@@ -151,6 +151,23 @@ class RecountTests(unittest.TestCase):
         self.assertEqual(claim(3).label, SUPPORTED)
         self.assertEqual(claim(4).label, CONTRADICTED)
 
+    def test_isListed_false_is_left_out_and_the_recount_agrees_with_s2(self):
+        """CONTRACT v0.13 item 3: an Ashby posting whose isListed is false is absent from the list.
+        The recount (separate code) and S2 (agent/memory.py) must give the same fetched and new."""
+        from agent import memory
+        from agent.adapters import ashby
+        jobs = [{"id": i, "title": "Constructed", "descriptionPlain": "constructed", "isListed": listed}
+                for i, listed in (("a1", True), ("a2", False), ("a3", True))]
+        raw = json.dumps({"jobs": jobs}).encode()
+        found = C.recount({AS: raw}, {AS: ["a1"]}, set())[AS]
+        state = memory.State(1, "constructed", support.constructed_state({AS: ["a1"]})["boards"])
+        diff = memory.diff_board(state, AS, ashby(raw), set(), {"file": "c", "sha256": "0" * 64, "at": "t"})
+        self.assertEqual((found.fetched, found.new, found.still_live), (2, ["a3"], ["a1"]))
+        self.assertEqual((found.fetched, found.new, found.still_live), (diff.fetched, diff.new, diff.still_live))
+        self.assertEqual(C.check_count({"board": AS, "count": "fetched", "value": diff.fetched}, {AS: found}).label,
+                         SUPPORTED)
+        self.assertEqual(C.check_count({"board": AS, "count": "fetched", "value": 3}, {AS: found}).label, CONTRADICTED)
+
     def test_gone_is_unchecked_and_says_why(self):
         recounts = C.recount({GH: body(gh_job(1))}, {GH: ["1", "2"]}, set())
         result = C.check_count({"board": GH, "count": "gone", "value": 1}, recounts)

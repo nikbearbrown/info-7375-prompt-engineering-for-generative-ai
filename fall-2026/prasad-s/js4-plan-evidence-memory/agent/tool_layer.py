@@ -117,6 +117,26 @@ class ToolLayer:
         self._temporaries.add(permit.path)
         return permit
 
+    def create(self, path, data):
+        """Claim a new file's name and write it, or fail (CONTRACT v0.13 item 5).
+
+        The name is claimed with O_CREAT | O_EXCL ("xb"), which the operating system makes
+        atomic across processes: of two claims of one name, only the first succeeds, and the
+        second raises FileExistsError. Unlike write(), no approval turns this into an
+        overwrite (PLAN.md v2.1 S7: no approval flag covers overwriting state), and a file
+        that already exists is refused by the policy check before anything is opened.
+        """
+        if isinstance(data, str):
+            data = data.encode("utf-8")
+        permit = self.policy.check("write", path)
+        if permit.overwrite:
+            raise PolicyRefusal("write", path, [(R_WRITE_APPROVAL, f"{path} already exists; a create never overwrites")])
+        permit.path.parent.mkdir(parents=True, exist_ok=True)
+        with open(permit.path, "xb") as fh:
+            fh.write(data)
+        self._written[permit.path] = (hashlib.sha256(data).hexdigest(), permit)
+        return permit
+
     def move(self, source, target):
         """Move a file this run wrote to a new path (v0.6 item 2). target passes the
         write check; a target that exists is refused, approval or not."""

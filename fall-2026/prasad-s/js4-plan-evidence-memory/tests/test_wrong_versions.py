@@ -23,7 +23,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from support import JS1, load_table, persona
+from support import JS1, constructed_state, load_table, persona, write_sealed
 
 from agent.rule import judge, posting_field
 from agent.run import JUDGE_LINE, run
@@ -95,9 +95,12 @@ def write_workspace(tmp, order):
             "prompt_version": "test",
         }
     (outputs / "metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
-    # An existing [] is not a baseline (v0.3), so both postings are new.
+    # An existing [] is not a baseline (v0.3), so both postings are new. JS4: a v0.13 state file
+    # (CONTRACT v0.13 item 4) with an empty section, and the run's constructed sealed list.
     (tmp / "state").mkdir()
-    (tmp / "state" / "state_2026-11-01T000000Z.json").write_text('{"greenhouse:stripe": []}', encoding="utf-8")
+    (tmp / "state" / "state_v1.json").write_text(json.dumps(constructed_state({"greenhouse:stripe": []})),
+                                                 encoding="utf-8")
+    write_sealed(tmp)
     shutil.copy(JS1 / "resume_persona.json", tmp / "resume_persona.json")
     config = {
         "boards": [{"ats": "greenhouse", "name": "stripe"}],
