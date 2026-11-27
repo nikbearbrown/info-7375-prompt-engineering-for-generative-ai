@@ -2,7 +2,7 @@
 
 **Author:** Prasad Shinde
 **Written:** 2026-11-05, before Claude Code changed any code in this folder
-**Amended:** v0.5, 2026-11-27, how the seconds budget applies to lookups; v0.4, 2026-11-27, for JS4's lookups and notes.md; v0.3, 2026-11-07, after run 1 and the CP7 demo (see the Changelog).
+**Amended:** v0.6, 2026-11-27, the exit for a stale write; v0.5, 2026-11-27, how the seconds budget applies to lookups; v0.4, 2026-11-27, for JS4's lookups and notes.md; v0.3, 2026-11-07, after run 1 and the CP7 demo (see the Changelog).
 **Started from:** JS1's js1-contract-and-watch/ at commit bff5356 (JS1-CP18, 2026-10-31), as signed off on 2026-10-31
 **Written against:** evidence/gate_probes/ (probes of 2026-11-02) and evidence/snapshots/ (board snapshots of 2026-11-05)
 
@@ -29,6 +29,8 @@ A run that includes the deliberate failure ends as: finished — with failures, 
 "Finished" never means: every board succeeded, or any posting was relevant, or there were new postings. It means the loop visited every board and accounted for each one.
 
 The judge in JS2: JS1's judge code is carried over unchanged, and no new Claude replies are collected. Every new posting therefore carries the line "rejected — no saved reply (judge not run in JS2)", which is JS1's contract verdict for a missing reply — not a format rejection, and not a judgment. JS2 claims no Claude verdicts.
+
+**A stale write (v0.6).** When S7's state write is rejected as stale (CONTRACT.md v0.13 item 5), the exit is incomplete, because a required write was refused. Unlike the other incomplete cases, every board was accounted for, and no ids landed for any board: the state stays at the version another writer claimed, and this run's lists are saved as evidence. The exit line names it: "incomplete — a required write was refused: stale write rejected: read version N, file at version M".
 
 ## 2. Budgets
 - Max boards per run: 5 — the five boards in §0. Adding a board takes a dated amendment to this file and a recheck of the request budget below.
@@ -98,3 +100,4 @@ A board that had saved ids and now returns zero jobs is reported as "failed — 
 - v0.3 — 2026-11-07: §4's zero-jobs row is split in two. Zero jobs stays ok on a board with no saved ids; on a board whose saved state already holds at least one id it is now a failure — "failed — empty board: 0 jobs, N ids saved before" — with no retry, the saved ids unchanged, the response saved as evidence (live responses; a seeded board saves none), and the run ending finished — with failures. W5 added in §6, tested through the live path. Why: the CP7 demo (evidence/demo_finished_wrong_answer/) showed the old row giving the wrong answer — a board with saved ids returned zero jobs and the run reported an ordinary empty board and finished clean. This is the amendment v0.2 item 8 said would follow if the demo showed §4 wrong. Not covered, named in advance as the cases this change still misses: a partial drop, such as 59 jobs falling to 3, which is still just a smaller board; and an empty first run, where a board with no saved ids reports zero jobs and is ok under this rule (CONTRACT v0.7 item 6). Reviewed by Claude (Claude.ai) on 2026-11-07, which suggested the live-path test, the concrete 59 ids, the reworded reason in the first row and the header line; the decisions and the wording are mine.
 - v0.4 — 2026-11-27: two additions for JS4, as PLAN.md v2.1 §0 requires before Run 1. §2 gains the lookup budget, 12 per run, separate from the request budget and never retried. §5 gains one append-only file, notes.md, for S6: PLAN.md v2.1's S6 row assumed it, but v0.3's §5 did not allow it, which I found while writing this amendment. The probe behind the lookups is in probes/2026-11-27/ (JS4-CP6b); the URL form is CONTRACT.md v0.13 item 1. Drafted by Claude (Claude.ai) in the review chat at my request; the decisions are mine.
 - v0.5 — 2026-11-27: §2 now says how the 60-second budget applies to lookups, which v0.4 left open; Claude Code asked during build 1 (JS4-CP8). The number is unchanged. Drafted by Claude (Claude.ai) in the review chat at my request; the decision is mine.
+- v0.6 — 2026-11-27: §1 says what incomplete means for a stale write: a required write refused, with every board accounted for and no ids landed, which v0.5's incomplete text did not cover. Claude Code found the mismatch during build 2 (JS4-CP9). Drafted by Claude (Claude.ai) in the review chat at my request; the decision is mine.
