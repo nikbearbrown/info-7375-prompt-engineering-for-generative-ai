@@ -1,0 +1,5 @@
+No Ashby per-posting URL was probed. Ashby's public Job Postings API documents one endpoint,
+GET https://api.ashbyhq.com/posting-api/job-board/{JOB_BOARD_NAME}, which returns all of a board's
+published postings (https://developers.ashbyhq.com/docs/public-job-posting-api, read 2026-11-27).
+Per-posting data (jobPosting.info) belongs to Ashby's authenticated API, and GATE.md §5 never lets the
+agent use a credential. So Notion's liveness stays list-only (PLAN.md v2.1 §0, R11).
