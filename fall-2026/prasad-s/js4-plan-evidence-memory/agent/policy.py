@@ -23,6 +23,13 @@ URL_FORMS = {
     "boards-api.greenhouse.io": (re.compile(rf"/v1/boards/{_BOARD}/jobs"), "content=true"),
     "api.ashbyhq.com": (re.compile(rf"/posting-api/job-board/{_BOARD}"), "includeCompensation=true"),
 }
+# CONTRACT v0.13 item 1: the single-posting form, Greenhouse only, used only by S5's liveness
+# lookup (agent/lookup.py). A configured board, an id of ASCII digits only, and no query string:
+# the URL may not hold "?" or "#" at all, so an empty query or fragment is refused too. Ashby has
+# no such form (v0.13 item 3), so every Ashby per-posting URL stays refused.
+LOOKUP_FORMS = {
+    "boards-api.greenhouse.io": re.compile(rf"/v1/boards/{_BOARD}/jobs/(?P<posting_id>[0-9]+)"),
+}
 
 # §5: the working subfolders, judged by whole folder name after resolution.
 WRITABLE_DIRS = ("state", "evidence", "output")
@@ -37,7 +44,7 @@ R_FETCH_SCHEME = "§5 fetch: https only"
 R_FETCH_USERINFO = "§5 fetch: no userinfo"
 R_FETCH_PORT = "§5 fetch: no non-default port"
 R_FETCH_HOST = "§5 fetch: host exactly boards-api.greenhouse.io or api.ashbyhq.com"
-R_FETCH_FORM = "CONTRACT v0.5 item 1: one of the two fetch URL forms"
+R_FETCH_FORM = "CONTRACT v0.5 item 1, v0.13 item 1: one of the fetch URL forms"
 R_FETCH_BOARD = "CONTRACT v0.5 item 1: a board listed in the config for that host"
 R_READ_INSIDE = "§5 read: inside the project folder only"
 R_WRITE_INSIDE = "§5 write: inside the project folder only, approval or not"
@@ -140,7 +147,11 @@ class Policy:
             path_form, query = URL_FORMS[host]
             match = path_form.fullmatch(parts.path)
             if not match or parts.query != query or parts.fragment:
-                reasons.append((R_FETCH_FORM, f"{parts.path!r}?{parts.query!r} is not the {host} form"))
+                lookup_form = LOOKUP_FORMS.get(host)
+                single = lookup_form.fullmatch(parts.path) if lookup_form else None
+                match = single if single and "?" not in url and "#" not in url else None
+            if not match:
+                reasons.append((R_FETCH_FORM, f"{parts.path!r}?{parts.query!r} is not a {host} form"))
             elif (host, match["board"]) not in self.boards:
                 reasons.append((R_FETCH_BOARD, f"board {match['board']!r} is not configured for {host}"))
         if reasons:
