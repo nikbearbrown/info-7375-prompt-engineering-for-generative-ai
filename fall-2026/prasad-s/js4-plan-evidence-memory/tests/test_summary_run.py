@@ -84,8 +84,8 @@ class LiveRun(SummaryCase):
             self.look(posting_id, step)
         report = self.go()
         self.assertEqual(report["documents"], DOCUMENTS)
-        self.assertEqual((report["contract_version"], report["gate_version"]), ("v0.16", "v0.6"))
-        self.assertEqual(DOCUMENTS, {"GATE.md": "v0.6", "CONTRACT.md": "v0.16", "PLAN.md": "v2.1",
+        self.assertEqual((report["contract_version"], report["gate_version"]), ("v0.17", "v0.6"))
+        self.assertEqual(DOCUMENTS, {"GATE.md": "v0.6", "CONTRACT.md": "v0.17", "PLAN.md": "v2.1",
                                      "EVIDENCE_MATRIX.md": "v1.3"})
         for name in ("trace", "draft_summary", "checks"):
             data = self.read(report, name)
