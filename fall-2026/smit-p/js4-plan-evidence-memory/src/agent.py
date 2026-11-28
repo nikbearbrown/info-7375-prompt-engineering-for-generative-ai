@@ -341,15 +341,16 @@ class Worker:
         """S4, rules L1 and B1: missing first, then still-listed, both sorted, up to the per-worker budget."""
         out = {}
         url_board = b["url"]
+        if single_lookup_url(b, "x") is None:
+            # Rule L1, before any budget test: a board with no lookup needs no budget. The first live
+            # run checked the budget first, so Linear's missing postings became "not checked" once
+            # Spotify had used the worker's 20 lookups.
+            return {pid: {"result": "cannot verify", "why": "no public single-posting lookup (Ashby)",
+                          "checked_at": now()} for pid in missing}
         for pid in sorted(missing) + sorted(still):
             if self.lookups >= self.budgets["liveness_lookups_per_worker"] or self.out_of_time():
                 break
             url = single_lookup_url(b, pid)
-            if url is None:
-                if pid in missing:
-                    out[pid] = {"result": "cannot verify", "why": "no public single-posting lookup (Ashby)",
-                                "checked_at": now()}
-                continue
             if self.replay:
                 continue  # replays make no network calls
             status, body, _ = http_get(url)
