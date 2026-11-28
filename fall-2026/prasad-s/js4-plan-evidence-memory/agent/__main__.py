@@ -76,8 +76,8 @@ def print_summary(report):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python3.13 -m agent",
-                                     description="JS4 agent (GATE.md v0.6, CONTRACT.md v0.15, PLAN.md v2.1, "
-                                                 "EVIDENCE_MATRIX.md v1.2)")
+                                     description="JS4 agent (GATE.md v0.6, CONTRACT.md v0.16, PLAN.md v2.1, "
+                                                 "EVIDENCE_MATRIX.md v1.3)")
     parser.add_argument("--config", default="config.json", help="config file (default: config.json)")
     parser.add_argument("--seed", type=seed_arg, action="append", default=[], metavar="BOARD_KEY=PATH",
                         help="read this board from a saved response under evidence/ instead of fetching it (repeatable)")

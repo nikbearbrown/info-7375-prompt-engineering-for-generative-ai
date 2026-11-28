@@ -1,4 +1,4 @@
-"""The loop and its run report (GATE.md v0.6; CONTRACT.md v0.15; PLAN.md v2.1; EVIDENCE_MATRIX.md v1.2).
+"""The loop and its run report (GATE.md v0.6; CONTRACT.md v0.16; PLAN.md v2.1; EVIDENCE_MATRIX.md v1.3).
 
 run() reads the config, checks the run's own instructions against §5 before
 anything is fetched or written, reads the newest state version (S2's read),
@@ -48,7 +48,7 @@ SEALED_PATH = "vault/final_heldout_ids.tsv"
 # CONTRACT v0.13 item 5 and PREMORTEM.md §3: the one test hook. A second state write placed
 # immediately before S7, for seeded runs only.
 TEST_HOOKS = ("second-write-before-s7",)
-# EVIDENCE_MATRIX.md v1.2 §4: seeded run (a)'s planted step, one board's new count in the draft.
+# EVIDENCE_MATRIX.md v1.3 §4: seeded run (a)'s planted step, one board's new count in the draft.
 PLANT_STEP = "plant-new-count"
 # The note S8's report carries about its own record (Prasad, 2026-11-27).
 RECORD_NOTE = ("report['boards'] and its JS2 records are the run's record of what S1 and S2 observed, not checked "

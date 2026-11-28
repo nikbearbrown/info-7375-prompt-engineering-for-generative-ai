@@ -1,4 +1,4 @@
-"""Seeded run (a)'s constructed prior state (EVIDENCE_MATRIX.md v1.2 §4; PLAN.md v2.1 §0).
+"""Seeded run (a)'s constructed prior state (EVIDENCE_MATRIX.md v1.3 §4; PLAN.md v2.1 §0).
 
 In the folder you name, which must be a throwaway copy of this project (never the real one),
 it builds state version 1 exactly as Run 0 does (agent/run0.py: the seed folder checked against

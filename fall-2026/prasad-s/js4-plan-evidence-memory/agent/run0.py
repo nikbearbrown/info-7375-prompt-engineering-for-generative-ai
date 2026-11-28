@@ -34,7 +34,7 @@ SEED_DIR = "evidence/seed_2026-11-17"
 SUMS = "SHA256SUMS_2026-11-17T195339Z.txt"
 SEALED = "vault/final_heldout_ids.tsv"
 RUN_LABEL = "run0 (seeded, 2026-11-17 bodies)"
-RUN_A_LABEL = "seeded run (a)'s constructed prior state (EVIDENCE_MATRIX.md v1.2 §4)"
+RUN_A_LABEL = "seeded run (a)'s constructed prior state (EVIDENCE_MATRIX.md v1.3 §4)"
 
 
 def _leave_out(diffs, board_key, count):
@@ -47,7 +47,7 @@ def _leave_out(diffs, board_key, count):
         raise Run0Error(f"{board_key} holds {len(diff.listed)} unsealed ids, fewer than the {count} to leave out")
     left_out = diff.listed[:count]
     diff.listed = diff.listed[count:]
-    return {"label": "constructed", "for": "seeded run (a), the planted error (EVIDENCE_MATRIX.md v1.2 §4)",
+    return {"label": "constructed", "for": "seeded run (a), the planted error (EVIDENCE_MATRIX.md v1.3 §4)",
             "board": board_key, "left_out_count": count, "left_out": left_out,
             "rule": f"the first {count} ids in the body's order that are not in vault/final_heldout_ids.tsv"}
 
@@ -99,7 +99,7 @@ def check_seed(tools, seed_dir, sums_name):
 def build(root, seed_dir=SEED_DIR, sums_name=SUMS, config_name="config.json", now=None, leave_out=None):
     """Run 0. Returns its report; writes state/state_v1.json and the report, or raises Run0Error/StaleWrite.
 
-    leave_out, for seeded run (a) only (EVIDENCE_MATRIX.md v1.2 §4): (board key, n). That board's
+    leave_out, for seeded run (a) only (EVIDENCE_MATRIX.md v1.3 §4): (board key, n). That board's
     first n ids in the body's order that are not sealed are left out of the state, which is then
     marked constructed. Run 0 itself never passes it.
     """

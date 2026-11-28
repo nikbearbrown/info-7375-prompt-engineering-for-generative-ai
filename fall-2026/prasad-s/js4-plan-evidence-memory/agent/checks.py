@@ -537,7 +537,7 @@ def check_url(board_key, raw, posting_id, printed):
 
 
 def check_title(board_key, raw, posting_id, printed):
-    """The title row (EVIDENCE_MATRIX.md, added after v1.2 at Prasad's decision, 2026-11-27): the
+    """The title row (EVIDENCE_MATRIX.md v1.3, "The posting's title"; CONTRACT.md v0.16): the
     title in the summary must be the saved response's title field, character for character, as
     the URL row's field lookup reads its field. Both ATSs name the field "title"."""
     claim, check = f"Title: {printed}", "field lookup: title"

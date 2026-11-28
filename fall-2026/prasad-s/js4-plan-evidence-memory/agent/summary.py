@@ -1,5 +1,5 @@
 """S3, the draft summary, S5 and S8's view of them (PLAN.md v2.1 §1 S3, S5, S8, §3, §4;
-EVIDENCE_MATRIX.md v1.2 §2-§4; CONTRACT.md v0.13-v0.15; GATE.md v0.6 §2).
+EVIDENCE_MATRIX.md v1.3 §2-§4; CONTRACT.md v0.13-v0.16; GATE.md v0.6 §2).
 
 The order inside a run, after S1 and S2:
 1. S3: FILTER.md v2.1 (agent/filter.py with V2_OPTIONS) on this run's new postings. No model call.
@@ -7,7 +7,7 @@ The order inside a run, after S1 and S2:
 3. The draft summary, written from S1-S3's outputs before S5 runs, as output/draft_summary_<UTC>.json:
    per board, fetched, new, still live and gone (CONTRACT v0.14 item 16); per new posting, its
    title, URL, location (or "not stated") and a liveness claim; per new shortlisted posting, the
-   shortlist's lines as EVIDENCE_MATRIX v1.2 words them and the quote producer's quotes.
+   shortlist's lines as EVIDENCE_MATRIX v1.3 words them and the quote producer's quotes.
 4. A seeded run's planted step, when one is used, writes a planted copy of the draft (never
    overwriting the draft) and S5 reads that copy.
 5. S5 reads the draft back from its file, the saved responses from evidence/, the prior state
@@ -81,7 +81,7 @@ def _location(posting):
 
 
 def _shortlist_claims(record, posting, max_years):
-    """The shortlist's lines as EVIDENCE_MATRIX v1.2 words them, and the quotes (E1)."""
+    """The shortlist's lines as EVIDENCE_MATRIX v1.3 words them, and the quotes (E1)."""
     claims = [{"row": "The title names a target role", "term": t, "claim": f"The title names a target role: {t}."}
               for t in record["title_match"]]
     claims.append({"row": "The title has no seniority word", "claim": "The title has no seniority word."})
@@ -159,7 +159,7 @@ def plant(draft, board, number):
         raise PlantRefused(f"{board} has no new count in this run's draft to plant into ({status})")
     entry["counts"]["new"] = number
     planted["planted"] = {"constructed": True, "board": board, "count": "new", "planted": number,
-                          "note": "constructed: seeded run (a)'s planted error (EVIDENCE_MATRIX.md v1.2 §4)"}
+                          "note": "constructed: seeded run (a)'s planted error (EVIDENCE_MATRIX.md v1.3 §4)"}
     planted["run"] = draft["run"] + "_planted"
     return planted
 
@@ -394,5 +394,5 @@ def s8_summary(draft, results, draft_file, checks_file, planted=None):
         postings.append(entry)
     return {"documents": dict(DOCUMENTS), "draft_file": draft_file, "checks_file": checks_file,
             "rule": "Only claims S5 supported are stated as facts; every other claim carries its label "
-                    "(EVIDENCE_MATRIX.md v1.2 §3), and a contradicted claim is withdrawn with both values.",
+                    "(EVIDENCE_MATRIX.md v1.3 §3), and a contradicted claim is withdrawn with both values.",
             "planted": planted, "boards": boards, "postings": postings, "withdrawn": withdrawn}

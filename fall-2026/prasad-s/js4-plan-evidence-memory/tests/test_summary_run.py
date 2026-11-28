@@ -1,5 +1,5 @@
 """Build 3: S3, the draft summary, S5 and S8 in the run (agent/summary.py, agent/run.py;
-EVIDENCE_MATRIX.md v1.2; PLAN.md v2.1 §1 S3, S5, S8, §3, §4; CONTRACT.md v0.13-v0.15; GATE.md v0.6).
+EVIDENCE_MATRIX.md v1.3; PLAN.md v2.1 §1 S3, S5, S8, §3, §4; CONTRACT.md v0.13-v0.16; GATE.md v0.6).
 
 Offline, through LoopCase from test_loop.py: the tool layer's opener answers only what each test
 scripts, lookups included, and any socket fails the test. Every body, id, seed, state and sealed
@@ -84,9 +84,9 @@ class LiveRun(SummaryCase):
             self.look(posting_id, step)
         report = self.go()
         self.assertEqual(report["documents"], DOCUMENTS)
-        self.assertEqual((report["contract_version"], report["gate_version"]), ("v0.15", "v0.6"))
-        self.assertEqual(DOCUMENTS, {"GATE.md": "v0.6", "CONTRACT.md": "v0.15", "PLAN.md": "v2.1",
-                                     "EVIDENCE_MATRIX.md": "v1.2"})
+        self.assertEqual((report["contract_version"], report["gate_version"]), ("v0.16", "v0.6"))
+        self.assertEqual(DOCUMENTS, {"GATE.md": "v0.6", "CONTRACT.md": "v0.16", "PLAN.md": "v2.1",
+                                     "EVIDENCE_MATRIX.md": "v1.3"})
         for name in ("trace", "draft_summary", "checks"):
             data = self.read(report, name)
             self.assertTrue(report["files"][name].startswith("output/"))
@@ -318,7 +318,7 @@ if __name__ == "__main__":
 
 
 class PlantedError(SummaryCase):
-    """Seeded run (a) end to end (EVIDENCE_MATRIX.md v1.2 §4): the constructed prior state from
+    """Seeded run (a) end to end (EVIDENCE_MATRIX.md v1.3 §4): the constructed prior state from
     tools/build_run_a_prior.py's builder, every board seeded, 99 planted against 42 in the trace."""
 
     boards = [(GH, "duolingo"), (AS, "notion")]
