@@ -65,6 +65,7 @@ def worker(name, boards, run, offline, notes_path, naive, barrier, events_q):
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--run", required=True); ap.add_argument("--offline", action="store_true")
     ap.add_argument("--unsafe-naive-write", action="store_true"); ap.add_argument("--notes", default="state/notes.json")
+    ap.add_argument("--tag", default="", help="suffix for the events log, so replays never overwrite a live run's log")
     a = ap.parse_args(argv)
     boards = json.loads((ROOT / "boards.json").read_text())["boards"]
     budget = json.loads((ROOT / "budgets.json").read_text())["board_list_requests_per_run"]
@@ -76,7 +77,7 @@ def main(argv=None):
     events = []
     while not q.empty(): events.append(q.get())
     events.sort(key=lambda e: (e["at"], e.get("worker", "")))
-    out = Policy(ROOT).check_write(ROOT / "logs" / f"workers_{a.run}{'_naive' if a.unsafe_naive_write else ''}_events.json")
+    out = Policy(ROOT).check_write(ROOT / "logs" / f"workers_{a.run}{'_naive' if a.unsafe_naive_write else ''}{'_' + a.tag if a.tag else ''}_events.json")
     out.write_text(json.dumps(events, indent=1))
     for e in events: print(json.dumps(e))
     try:

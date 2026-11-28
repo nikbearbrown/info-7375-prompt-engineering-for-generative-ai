@@ -2,7 +2,7 @@
 
 - **Reviewer:** Claude, as first reviewer (`claude -p --model opus`, 2026-11-27 21:13 ET, $0.24). The raw reply is in `claude-review-2026-11-27.md` / `.json`, and the exact prompt is in `prompt.txt`.
 - No classmate or TA reviewed this plan.
-- Each criticism was checked before it changed the plan. "Checked by" says how.
+- Each criticism was checked before it changed the plan. "Checked by" says how. **Who checked:** Claude Code (Opus 5.5) in my own session, at my request: it ran the policy check and re-read the plan against each point. I read the results and accepted them; I did not redo the checks by hand.
 
 | # | Criticism (short) | Checked by | Verdict | What changed (PLAN.md §10) |
 |---|---|---|---|---|
