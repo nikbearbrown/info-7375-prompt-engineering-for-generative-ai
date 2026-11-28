@@ -1,10 +1,10 @@
 Traceback (most recent call last):
   File "<frozen runpy>", line 203, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/Users/anishagaikar/info-7375/fall-2026/anisha-g/js4-plan-evidence-memory/js4/workers.py", line 88, in <module>
+  File "~/info-7375/fall-2026/anisha-g/js4-plan-evidence-memory/js4/workers.py", line 88, in <module>
     if __name__ == "__main__": sys.exit(main())
                                         ~~~~^^
-  File "/Users/anishagaikar/info-7375/fall-2026/anisha-g/js4-plan-evidence-memory/js4/workers.py", line 82, in main
+  File "~/info-7375/fall-2026/anisha-g/js4-plan-evidence-memory/js4/workers.py", line 82, in main
     notes = json.loads((ROOT / a.notes).read_text())
   File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
     return _default_decoder.decode(s)
