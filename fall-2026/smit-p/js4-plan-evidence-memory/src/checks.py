@@ -124,7 +124,10 @@ def run_all(run_id):
                          {"entries": []})["entries"] if n["run_id"] == run_id]
     texts = {}
     for fn in os.listdir(os.path.join(d, "raw")) if os.path.isdir(os.path.join(d, "raw")) else []:
-        body = _load(os.path.join(d, "raw", fn))
+        try:                     # a failed board's saved body is not JSON (found by failed_board_demo.py)
+            body = _load(os.path.join(d, "raw", fn))
+        except ValueError:
+            continue
         jobs = body if isinstance(body, list) else body.get("jobs", [])
         for j in jobs:
             raw = " ".join(str(j.get(k) or "") for k in ("content", "descriptionPlain", "additionalPlain"))
