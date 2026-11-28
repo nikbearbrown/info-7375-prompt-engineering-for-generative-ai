@@ -227,3 +227,47 @@ Version 3 → 4. Only Databricks and Stripe changed. Their postings that are not
 ### Raw live responses
 
 The 8 raw responses are kept only locally, under `evidence/live-raw/c7-live-2026-11-28/`, which `.gitignore` excludes from git. Their HTTP status, byte length, posting count and sha256 are recorded in `evidence/runs/c7-live-2026-11-28/report.json`, so that a local copy can be checked against the report.
+
+## Two workers: shared memory and shared notes (2026-11-28)
+
+`PREMORTEM.md` was committed first (commit `92e94a96`). Then the two-worker test was written (`tests/test_two_workers.py`) and the demonstration was run once against the real state and notes:
+
+```bash
+python3 -m agent.run two-worker-demo --run-id c8-two-worker-demo
+```
+
+Report: `evidence/runs/c8-two-worker-demo/`. Order: worker A reads memory, worker B reads the same version, A commits, and then B commits with the old version.
+
+- **What each worker wrote:** neither worker changes any posting. Each commit carries only a demonstration record, which `memory.py` stores as a `board_runs` entry: run ID `c8-two-worker-demo`, the worker name, and `{"demonstration": "demonstration; no posting data", "timestamp": ...}`.
+- **Requests:** 0.
+
+### Predictions from PREMORTEM.md section 6
+
+| Prediction | Actual result | Held? |
+|---|---|---|
+| Worker A's update succeeds and moves memory from version 4 to version 5 | A's commit succeeded: version 4 → 5 | Held |
+| Worker B's update is rejected because it still expects version 4 | B was rejected: expected version 4, actual version 5 | Held |
+| The state file's SHA-256 stays the same before and after B's rejected attempt | After A: `b1129106bd0055dadc959eca7106f7c4c1f689b1643ca778183038fe409ef3e9`; after B's attempt: the same value | Held |
+| One new rejection line is recorded | Exactly one line was added to `state/rejections.jsonl`: `{"actual_version": 5, "expected_version": 4, "run_id": "c8-two-worker-demo", "timestamp": "2026-11-28T23:20:58.327602+00:00", "worker": "worker-B"}` | Held |
+| After B's rejection, A's changes are still in memory | A's demonstration record is present and B's is absent; no posting changed | Held |
+
+The state sha256 before A's commit was `d7e827f676e6c7deec973876b88f089952c9f1ee5e8f7579630c989cc9dbd232` (version 4). The unit test `test_second_writer_with_old_version_is_rejected_and_first_change_kept` repeats the same order in a temporary folder, with posting changes, and passes.
+
+### Contrast: a simulation of the JS3 approach
+
+`test_simulated_js3_last_writer_wins_loses_the_first_update` simulates the JS3 approach: each worker rewrites the whole state file with no version check, and it does not use `agent/memory.py`. In the same order (A reads, B reads, A writes, B writes), B's write replaces the file and **A's update is lost**. This is the lost update that `PREMORTEM.md` describes. The test passes, which means the loss occurs as expected in the simulation.
+
+### Shared notes: an additional check, not predicted in PREMORTEM.md
+
+`PREMORTEM.md` makes no prediction about the notes file. These results are an additional check.
+
+- **Demonstration (real `notes/notes.jsonl`):**
+  - Worker A and then worker B each appended one note through `agent/notes.py`, labelled "demonstration; no posting data", with no posting text.
+  - Lines went from 64 to 66.
+  - The sha256 of the 64 earlier lines was `0aac20492352915bd526fb9a6d49d672bfbaf97c0cb041210bd42357a1cd5cae` both before and after, so the earlier lines are byte-identical.
+- **Unit test, deterministic order:** A and then B append to a file that already has lines. Both new lines are present, valid JSON and carry their own worker names, and the earlier lines are unchanged. Passed.
+- **Unit test, two real processes:** two separate processes each append 50 notes to the same file at the same time, through the same API and its exclusive lock. They start together on a shared signal. Result: exactly 100 new lines, each valid JSON with only the allowed fields, 50 per worker in each worker's own order, and no broken or merged line. Passed. The test does not measure how much the two processes' writes overlapped in time.
+
+### Limit
+
+As `PREMORTEM.md` states, the memory test controls the order of the two workers' steps; it does not run two processes truly in parallel. The concurrent notes test does run two real processes at the same time, but it covers the notes file, not memory.

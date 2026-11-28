@@ -825,6 +825,108 @@ def live_markdown(report):
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------- two workers (step C8, after PREMORTEM.md)
+
+DEMO_LABEL = "demonstration; no posting data"
+
+
+def _demo_proposal(view, run_id, timestamp):
+    """No posting change: commit() records only a board_runs entry {run_id, worker, board_statuses}."""
+    return {"expected_version": view["version"], "run_id": run_id, "changes": [], "not_observed": [],
+            "board_statuses": {"demonstration": DEMO_LABEL, "timestamp": timestamp}}
+
+
+def _demo_entries(state, run_id, worker):
+    return [e for e in state["board_runs"] if e.get("run_id") == run_id and e.get("worker") == worker]
+
+
+def run_two_worker_demo(args, guard):
+    """PREMORTEM.md section 5 order against the real state and notes: A reads, B reads, A commits, B commits."""
+    pol = policy.Policy("replay", JS4_ROOT, REPLAY_BUDGET, {})
+    writer = Writer(pol)
+    store = memory.VersionedStore(writer.path("state/state.json").parent)
+    notes_path = writer.path("notes/notes.jsonl")
+
+    a_view = store.read()
+    b_view = store.read()
+    postings_before = json.dumps(a_view["state"]["postings"], sort_keys=True)
+    sha_before_a = hashlib.sha256(store.state_path.read_bytes()).hexdigest()
+    rejections_before = (store.rejections_path.read_text(encoding="utf-8").splitlines()
+                         if store.rejections_path.exists() else [])
+    a_result = store.commit(_demo_proposal(a_view, args.run_id, utc_now()), "worker-A", args.run_id)
+    sha_after_a = hashlib.sha256(store.state_path.read_bytes()).hexdigest()
+    try:
+        store.commit(_demo_proposal(b_view, args.run_id, utc_now()), "worker-B", args.run_id)
+        b_outcome, b_record = "accepted (protection failed)", None
+    except memory.StaleWriteError as exc:
+        b_outcome, b_record = "rejected", exc.record
+    sha_after_b = hashlib.sha256(store.state_path.read_bytes()).hexdigest()
+    rejections_after = store.rejections_path.read_text(encoding="utf-8").splitlines()
+    final = store.read()
+    a_present = bool(_demo_entries(final["state"], args.run_id, "worker-A"))
+    b_absent = not _demo_entries(final["state"], args.run_id, "worker-B")
+    postings_unchanged = json.dumps(final["state"]["postings"], sort_keys=True) == postings_before
+
+    notes_before = notes_path.read_bytes() if notes_path.exists() else b""
+    for worker in ("worker-A", "worker-B"):
+        notes.append_note(notes_path, {"worker": worker, "run": args.run_id, "board": "none (demonstration)",
+                                       "posting_id": "none (demonstration)", "source": DEMO_LABEL,
+                                       "status": DEMO_LABEL, "timestamp": utc_now()})
+    notes_after = notes_path.read_bytes()
+    earlier_after = notes_after[:len(notes_before)]
+    new_lines = notes_after[len(notes_before):].decode("utf-8").splitlines()
+
+    memory_ok = (b_outcome == "rejected" and a_result["version"] == a_view["version"] + 1
+                 and sha_after_b == sha_after_a and len(rejections_after) == len(rejections_before) + 1
+                 and a_present and b_absent and postings_unchanged)
+    notes_ok = earlier_after == notes_before and len(new_lines) == 2
+    report = {
+        "run_id": args.run_id, "mode": "two-worker-demo", "label": DEMO_LABEL, "executed_at": utc_now(),
+        "requests": {"requests_made": pol.requests_made(), "blocked_network_attempts": guard.attempts},
+        "memory": {"version_before": a_view["version"], "a_read_version": a_view["version"],
+                   "b_read_version": b_view["version"], "version_after_a": a_result["version"],
+                   "b_expected_version": b_record["expected_version"] if b_record else b_view["version"],
+                   "b_actual_version": b_record["actual_version"] if b_record else None,
+                   "b_outcome": b_outcome, "state_sha256_before_a": sha_before_a,
+                   "state_sha256_after_a": sha_after_a, "state_sha256_after_b_attempt": sha_after_b,
+                   "rejection_lines_added": rejections_after[len(rejections_before):],
+                   "a_record_present": a_present, "b_record_absent": b_absent,
+                   "postings_unchanged": postings_unchanged,
+                   "a_record": _demo_entries(final["state"], args.run_id, "worker-A")},
+        "notes": {"lines_before": len(notes_before.decode("utf-8").splitlines()),
+                  "lines_after": len(notes_after.decode("utf-8").splitlines()),
+                  "earlier_lines_sha256_before": hashlib.sha256(notes_before).hexdigest(),
+                  "earlier_lines_sha256_after": hashlib.sha256(earlier_after).hexdigest(),
+                  "new_lines": new_lines},
+        "status": "complete" if memory_ok and notes_ok else "failed",
+    }
+    return report, writer
+
+
+def two_worker_markdown(report):
+    m, n = report["memory"], report["notes"]
+    return "\n".join([
+        f"# JS4 run {report['run_id']} (two-worker-demo)", "",
+        f"- **Label:** {report['label']}", f"- **Executed at:** {report['executed_at']}",
+        f"- **Status:** {report['status']}",
+        f"- **Requests:** {report['requests']['requests_made']['total']} made; "
+        f"{report['requests']['blocked_network_attempts']} blocked network attempts", "",
+        "## Memory (order: A reads, B reads, A commits, B commits with the old version)", "",
+        f"- A and B both read version {m['a_read_version']}; A's commit made version {m['version_after_a']}",
+        f"- B expected version {m['b_expected_version']}, actual version {m['b_actual_version']}: {m['b_outcome']}",
+        f"- state.json sha256 before A: {m['state_sha256_before_a']}",
+        f"- state.json sha256 after A: {m['state_sha256_after_a']}",
+        f"- state.json sha256 after B's attempt: {m['state_sha256_after_b_attempt']}",
+        *[f"- Rejection line: `{line}`" for line in m["rejection_lines_added"]],
+        f"- A's demonstration record present: {m['a_record_present']}; B's absent: {m['b_record_absent']}; "
+        f"postings unchanged: {m['postings_unchanged']}", "",
+        "## Notes (A then B, one shared file)", "",
+        f"- Lines before: {n['lines_before']}; after: {n['lines_after']}",
+        f"- sha256 of the earlier lines before: {n['earlier_lines_sha256_before']}",
+        f"- sha256 of the earlier lines after: {n['earlier_lines_sha256_after']}",
+        *[f"- New line: `{line}`" for line in n["new_lines"]], ""])
+
+
 def _json_default(value):
     if isinstance(value, set):
         return sorted(value)
@@ -845,6 +947,8 @@ def main(argv=None):
     pl.add_argument("--fixture", required=True)
     sw = sub.add_parser("stale-write-demo")
     sw.add_argument("--run-id", required=True)
+    tw = sub.add_parser("two-worker-demo")
+    tw.add_argument("--run-id", required=True)
     lv = sub.add_parser("live")
     lv.add_argument("--run-id", required=True)
     lv.add_argument("--boards", default=",".join(LIVE_BOARDS))
@@ -856,7 +960,7 @@ def main(argv=None):
         print("run id may contain only letters, digits, '-' and '_'", file=sys.stderr)
         return 2
     runner = {"replay": run_replay, "planted": run_planted, "stale-write-demo": run_stale_write_demo,
-              "live": run_live}[args.mode]
+              "live": run_live, "two-worker-demo": run_two_worker_demo}[args.mode]
     live_requests = args.mode == "live" and not args.dry_run
     with (_NoGuard() if live_requests else NetworkGuard()) as guard:
         try:
@@ -869,7 +973,8 @@ def main(argv=None):
         report["requests"]["blocked_network_attempts"] = guard.attempts
         out = f"evidence/runs/{args.run_id}"
         writer.text(f"{out}/report.json", json.dumps(report, indent=2, ensure_ascii=False, default=_json_default) + "\n")
-        writer.text(f"{out}/report.md", (live_markdown(report) if args.mode == "live" else markdown(report)) + "\n")
+        render = {"live": live_markdown, "two-worker-demo": two_worker_markdown}.get(args.mode, markdown)
+        writer.text(f"{out}/report.md", render(report) + "\n")
     status = report["status"]["status"] if isinstance(report["status"], dict) else report["status"]
     print(f"{args.run_id}: {status}; report in {out}/report.md")
     return 0 if status in ("complete", "partial") else 4

@@ -1,0 +1,53 @@
+{
+  "run_id": "c8-two-worker-demo",
+  "mode": "two-worker-demo",
+  "label": "demonstration; no posting data",
+  "executed_at": "2026-11-28T23:20:58.333422+00:00",
+  "requests": {
+    "requests_made": {
+      "boards-api.greenhouse.io": 0,
+      "api.ashbyhq.com": 0,
+      "total": 0
+    },
+    "blocked_network_attempts": 0
+  },
+  "memory": {
+    "version_before": 4,
+    "a_read_version": 4,
+    "b_read_version": 4,
+    "version_after_a": 5,
+    "b_expected_version": 4,
+    "b_actual_version": 5,
+    "b_outcome": "rejected",
+    "state_sha256_before_a": "d7e827f676e6c7deec973876b88f089952c9f1ee5e8f7579630c989cc9dbd232",
+    "state_sha256_after_a": "b1129106bd0055dadc959eca7106f7c4c1f689b1643ca778183038fe409ef3e9",
+    "state_sha256_after_b_attempt": "b1129106bd0055dadc959eca7106f7c4c1f689b1643ca778183038fe409ef3e9",
+    "rejection_lines_added": [
+      "{\"actual_version\": 5, \"expected_version\": 4, \"run_id\": \"c8-two-worker-demo\", \"timestamp\": \"2026-11-28T23:20:58.327602+00:00\", \"worker\": \"worker-B\"}"
+    ],
+    "a_record_present": true,
+    "b_record_absent": true,
+    "postings_unchanged": true,
+    "a_record": [
+      {
+        "board_statuses": {
+          "demonstration": "demonstration; no posting data",
+          "timestamp": "2026-11-28T23:20:58.305158+00:00"
+        },
+        "run_id": "c8-two-worker-demo",
+        "worker": "worker-A"
+      }
+    ]
+  },
+  "notes": {
+    "lines_before": 64,
+    "lines_after": 66,
+    "earlier_lines_sha256_before": "0aac20492352915bd526fb9a6d49d672bfbaf97c0cb041210bd42357a1cd5cae",
+    "earlier_lines_sha256_after": "0aac20492352915bd526fb9a6d49d672bfbaf97c0cb041210bd42357a1cd5cae",
+    "new_lines": [
+      "{\"worker\": \"worker-A\", \"run\": \"c8-two-worker-demo\", \"board\": \"none (demonstration)\", \"posting_id\": \"none (demonstration)\", \"source\": \"demonstration; no posting data\", \"status\": \"demonstration; no posting data\", \"timestamp\": \"2026-11-28T23:20:58.333274+00:00\"}",
+      "{\"worker\": \"worker-B\", \"run\": \"c8-two-worker-demo\", \"board\": \"none (demonstration)\", \"posting_id\": \"none (demonstration)\", \"source\": \"demonstration; no posting data\", \"status\": \"demonstration; no posting data\", \"timestamp\": \"2026-11-28T23:20:58.333342+00:00\"}"
+    ]
+  },
+  "status": "complete"
+}
