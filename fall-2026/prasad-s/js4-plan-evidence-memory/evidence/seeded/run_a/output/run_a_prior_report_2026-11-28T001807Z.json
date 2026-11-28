@@ -1,0 +1,114 @@
+{
+  "run": "seeded run (a)'s constructed prior state (EVIDENCE_MATRIX.md v1.3 \u00a74)",
+  "constructed": {
+    "label": "constructed",
+    "for": "seeded run (a), the planted error (EVIDENCE_MATRIX.md v1.3 \u00a74)",
+    "board": "greenhouse:duolingo",
+    "left_out_count": 42,
+    "left_out": [
+      "8851677002",
+      "8705196002",
+      "8881612002",
+      "8928712002",
+      "8943317002",
+      "8576434002",
+      "8888848002",
+      "8761234002",
+      "8883563002",
+      "8548793002",
+      "8625579002",
+      "8942115002",
+      "8637185002",
+      "8891322002",
+      "8917787002",
+      "8858333002",
+      "8858331002",
+      "8933791002",
+      "8888045002",
+      "8927565002",
+      "8933285002",
+      "8442934002",
+      "8442932002",
+      "8810661002",
+      "8750636002",
+      "8584465002",
+      "8895215002",
+      "8900546002",
+      "8725638002",
+      "8393272002",
+      "8722385002",
+      "8759720002",
+      "8489189002",
+      "8675713002",
+      "8675670002",
+      "8747171002",
+      "8827944002",
+      "8933266002",
+      "8784381002",
+      "8628658002",
+      "8702391002",
+      "8584012002"
+    ],
+    "rule": "the first 42 ids in the body's order that are not in vault/final_heldout_ids.tsv"
+  },
+  "run_at": "2026-11-28T00:18:07+00:00",
+  "requests": 0,
+  "checked": [
+    "ashby_js2nosuchboard_2026-11-17T195340Z_a1.json",
+    "ashby_js2nosuchboard_2026-11-17T195340Z_a1.json.sidecar.json",
+    "ashby_notion_2026-11-17T195340Z_a1.json",
+    "ashby_notion_2026-11-17T195340Z_a1.json.sidecar.json",
+    "greenhouse_duolingo_2026-11-17T195340Z_a1.json",
+    "greenhouse_duolingo_2026-11-17T195340Z_a1.json.sidecar.json",
+    "greenhouse_robinhood_2026-11-17T195340Z_a1.json",
+    "greenhouse_robinhood_2026-11-17T195340Z_a1.json.sidecar.json",
+    "greenhouse_stripe_2026-11-17T195339Z_a1.json",
+    "greenhouse_stripe_2026-11-17T195339Z_a1.json.sidecar.json"
+  ],
+  "boards": [
+    {
+      "board": "ashby:js2nosuchboard",
+      "file": "seed_2026-11-17/ashby_js2nosuchboard_2026-11-17T195340Z_a1.json",
+      "status": 404,
+      "result": "failed",
+      "reason": "HTTP 404 in the 2026-11-17 run: no section"
+    },
+    {
+      "board": "ashby:notion",
+      "file": "seed_2026-11-17/ashby_notion_2026-11-17T195340Z_a1.json",
+      "status": 200,
+      "result": "ok",
+      "fetched": 164,
+      "baseline": true
+    },
+    {
+      "board": "greenhouse:duolingo",
+      "file": "seed_2026-11-17/greenhouse_duolingo_2026-11-17T195340Z_a1.json",
+      "status": 200,
+      "result": "ok",
+      "fetched": 59,
+      "baseline": true
+    },
+    {
+      "board": "greenhouse:robinhood",
+      "file": "seed_2026-11-17/greenhouse_robinhood_2026-11-17T195340Z_a1.json",
+      "status": 200,
+      "result": "ok",
+      "fetched": 163,
+      "baseline": true
+    },
+    {
+      "board": "greenhouse:stripe",
+      "file": "seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json",
+      "status": 200,
+      "result": "ok",
+      "fetched": 779,
+      "baseline": true
+    }
+  ],
+  "state": {
+    "read_version": 0,
+    "written": "state/state_v1.json"
+  },
+  "report_file": "output/run_a_prior_report_2026-11-28T001807Z.json"
+}
