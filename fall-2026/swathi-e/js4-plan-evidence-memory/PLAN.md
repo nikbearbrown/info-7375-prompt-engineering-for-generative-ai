@@ -1,10 +1,10 @@
 # JS4 — The Plan, the Evidence, and the Memory
 
-**Version:** 2.2  
-**Date:** 2026-11-27 (Version 1: `9d81c4b3`; Version 2: `acf59c14`; Version 2.1: `b48cc1a9`)  
+**Version:** 2.3  
+**Date:** 2026-11-27 (Version 1: `9d81c4b3`; Version 2: `acf59c14`; Version 2.1: `b48cc1a9`; Version 2.2: `204fbbb4`)  
 **Author:** Swathi Baba Eswarappa  
-**Status:** Version 2.2, records later findings from writing the tests (see section 15). Written before any JS4 implementation, any functioning evidence check and any agent run.  
-**Authorship:** Version 1: section outline and questions from Claude Chat (2026-11-27); initial text drafted with ChatGPT assistance based on my approved design decisions; I reviewed and approved it. Version 2: first review by Claude Chat (2026-11-27, recorded in `REVIEW.md`); I decided every finding myself; the revised wording was drafted by Claude Chat from my decisions, and I reviewed and approved it before committing. Version 2.1: research on terms of use by Claude Chat; the decisions recorded in `TERMS-GATE.md` are mine; the revised wording was drafted by Claude Chat from those decisions and approved by me. Version 2.2: ambiguities found by Claude Code while writing tests and listed for my decision; I decided all eighteen; the revised wording was drafted by Claude Chat from those decisions and approved by me.
+**Status:** Version 2.3, records two rounds of later findings from writing the tests (see section 15). Written before any JS4 implementation, any functioning evidence check and any agent run.  
+**Authorship:** Version 1: section outline and questions from Claude Chat (2026-11-27); initial text drafted with ChatGPT assistance based on my approved design decisions; I reviewed and approved it. Version 2: first review by Claude Chat (2026-11-27, recorded in `REVIEW.md`); I decided every finding myself; the revised wording was drafted by Claude Chat from my decisions, and I reviewed and approved it before committing. Version 2.1: research on terms of use by Claude Chat; the decisions recorded in `TERMS-GATE.md` are mine; the revised wording was drafted by Claude Chat from those decisions and approved by me. Version 2.2: ambiguities found by Claude Code while writing tests and listed for my decision; I decided all eighteen; the revised wording was drafted by Claude Chat from those decisions and approved by me. Version 2.3: ten further ambiguities found by Claude Code while updating the tests; I decided all ten; the revised wording was drafted by Claude Chat from those decisions and approved by me.
 
 ## 1. Goal and Boundaries
 
@@ -140,7 +140,7 @@ I plan four checks:
 **Normalization, in this order:**
 
 1. Unescape HTML entities repeatedly until the text no longer changes, at most 3 passes. (Greenhouse escapes its HTML once more, so an ampersand in a posting can arrive as `&amp;amp;`.)
-2. Replace every HTML tag with one space.
+2. Replace every HTML tag with one space. A tag is `<` followed by a letter or `/`, up to the next `>`; text such as `a < b > c` is not a tag.
 3. Unescape HTML entities again until the text no longer changes, at most 3 passes.
 4. Apply Unicode NFKC.
 5. Collapse every run of whitespace, including newlines and non-breaking spaces, to one space.
@@ -148,7 +148,11 @@ I plan four checks:
 
 Case is kept. This rule is written separately from JS3 and does not reuse its code.
 
-**US rule for location recomputation (K3).** A posting is US when a whole-word country token from {United States, United States of America, USA, US} appears in any Greenhouse office location, or in the Ashby primary or any secondary `addressCountry`. A posting with both US and non-US locations counts as US, and both are listed as evidence. A posting whose fields are missing, or name only a state or city, is **insufficient**; the country is never guessed.
+**US rule for location recomputation (K3).** A posting is US when a whole-word country token from {United States, United States of America, USA, US} appears in any Greenhouse office location, or in the Ashby primary or any secondary `addressCountry`. Tokens are case-sensitive: lowercase "us" or "usa" does not count. A posting with both US and non-US locations counts as US, and both are listed as evidence.
+
+A posting is **not US** only with explicit country evidence: an Ashby `addressCountry` that is present and is not a US token, or a Greenhouse office location with three or more comma-separated parts (city, region, country) whose last part is not a US token.
+
+Otherwise the posting is **insufficient**: fields missing, a state or city only, or a Greenhouse office location with one or two comma-separated parts and no US token (for example "Austin, Texas" or "London, United Kingdom", which cannot be told apart without a country list). The country is never guessed.
 
 **Independence rule for checks.** Modules under `agent/checks/` may import only the Python standard library and other `agent.checks` modules. A static test enforces this.
 
@@ -189,7 +193,7 @@ Successful versions are kept in an append-only history. The first version, creat
 - If a Greenhouse lookup was made: **"Direct posting lookup returned HTTP 404 on [date]; this board's positive control returned 200 on the same day."**
 - If a Greenhouse lookup returned 200 for a posting missing from the listing: **"Not present in the latest complete board response; direct posting lookup returned HTTP 200 on [date]. It may be unlisted but reachable by direct link."**
 
-Dates in these phrases use the form YYYY-MM-DD; timestamps use ISO 8601 with a UTC offset.
+Dates in these phrases use the form YYYY-MM-DD; timestamps use ISO 8601 with a UTC offset. When reading timestamps, both `Z` and `+00:00` are accepted; the agent writes `+00:00`.
 
 None of these proves that the employer filled or permanently closed a position.
 
@@ -224,7 +228,7 @@ Failures are handled in two different ways.
 - An input file is missing or its hash differs from the recorded value. For a replayed board, a hash mismatch means that board's data is not used, the board is recorded as "incomplete (integrity: hash mismatch)", and the run continues for the other boards.
 - A required state version is stale.
 - The state schema is invalid.
-- An operation would write outside approved directories.
+- An operation would write outside approved directories. This write is refused at any point in a run; if it happens after boards were processed, the run status is "failed", with the reason recorded.
 - Live mode is requested without a passed terms-of-use gate, or for Ashby (no-go in `TERMS-GATE.md`).
 - The per-ID endpoint is used before that board's positive control has passed.
 
@@ -237,7 +241,9 @@ Failures are handled in two different ways.
 
 A failed claim check marks that claim as failed or insufficient, keeps it out of verified memory, and is reported. This allows a planted error to be detected without invalidating the rest of the demonstration.
 
-**Network retries and check failures are different.** A transient network error (timeout, HTTP 5xx, connection reset) may be retried once, and the retry counts against the budget. If no budget is left, the retry is refused and recorded as "not retried (budget)", and the original failure stands. A 4xx response is never retried. A failed evidence check is never retried.
+**Network retries and check failures are different.** A transient network error (timeout, HTTP 5xx, connection reset) may be retried once, and the retry counts against the budget. If no budget is left, the retry is refused and recorded as "not retried (budget)", and the original failure stands. A timeout on the last budgeted request is returned as a failure result, in the same way as an HTTP 5xx, not raised. A 4xx response is never retried.
+
+**Budget and time refusals during a run are not run errors.** A refused request is recorded ("not run (budget)" or "not run (time limit)"); a refused listing makes its board incomplete. A request is allowed only while elapsed run time is at most 120.0 seconds, and each request's timeout is the smaller of 15 seconds and the time remaining. A failed evidence check is never retried.
 
 A stale memory write requires rereading the latest state and recomputing the proposed update. Repeating the old write is prohibited.
 
@@ -246,7 +252,7 @@ A stale memory write requires rereading the latest state and recomputing the pro
 - **Complete:** every board is complete. Claim-check failures may exist; they are listed.
 - **Partial:** at least one board is incomplete or suspect, including a replayed board with a hash mismatch.
 - **Refused:** an integrity failure stopped the run before any board was processed (S0 setup, terms-of-use gate, invalid state schema, or a write outside approved directories).
-- **Failed:** the run stopped because of an unexpected error; the error is recorded.
+- **Failed:** the run stopped because of an unexpected error, or a write outside approved directories was attempted after boards were processed; the reason is recorded.
 
 ## 9. Budgets and Authority
 
@@ -266,7 +272,9 @@ Day-2 live run limits:
 
 Requests with a `questions` or `pay_transparency` parameter are refused whenever the parameter is present, whatever its value. Replay requires the full 40-character JS3 commit hash.
 
-If the Greenhouse budget runs short, priority is: listings, then positive controls, then lookups. Lookups are optional; a retry uses a lookup's slot, and skipped lookups are reported as "not run (budget)".
+If the Greenhouse budget runs short, priority is: listings, then positive controls, then lookups. Lookups are optional. A retry takes the lowest-priority unused slot (a lookup first, then a control). Skipped lookups are reported as "not run (budget)"; a skipped control is reported as "not run (budget)" and that board's lookups as "not run (control not run)".
+
+Greenhouse posting IDs are ordered as integers and stored as strings in memory and notes; functions accept an integer or a numeric string and return integers. Ashby posting IDs are strings and are never ordered.
 
 The endpoint verification and the positive control are the same request: the first per-ID request for a posting that is present in that board's Day-2 listing.
 
@@ -286,7 +294,7 @@ Each board keeps its own actual collection dates. The comparison is per board.
 
 **Labels.** Every replayed observation is labelled:
 
-"Replayed from saved responses originally collected [original date]; replay executed on [actual date]."
+"Replayed from saved responses originally collected [original date]; replay executed on [actual date]." Both dates must be in the form YYYY-MM-DD; any other form is refused.
 
 The live Greenhouse observation is labelled with its actual request timestamps. Plaid's November 19 observation is historical and is never described as a November 28 or live result.
 
@@ -467,6 +475,23 @@ Decisions (all eighteen made by me):
 17. Unit tests are added for request priority and the 120-second limit; watcher failure and report contents get integration tests later.
 18. The two-worker lost-update test still waits until `PREMORTEM.md` is committed (section 12).
 
+**2026-11-27 — Further ambiguities found while updating the tests (C3c part 1b).**
+
+Chronology: after Version 2.2 was committed, Claude Code updated the uncommitted tests and fixtures to match it and ran the suite a second time against the unimplemented stubs: 129 tests ran, the 4 static tests passed and 125 raised `NotImplementedError`. An `ast` check confirmed that all 42 stub functions contain only a docstring and `raise NotImplementedError`. Claude Code then reported ten further ambiguities. No functioning evidence check and no JS4 agent run had taken place, and the tests were still uncommitted. `PREDICTIONS.md`, including P6, is unchanged; decision 1 below may make P6 harder to meet, and the result will be reported as it is.
+
+Decisions (all ten made by me):
+
+1. Not US requires explicit country evidence: an Ashby `addressCountry` that is not a US token, or a Greenhouse office location with three or more comma-separated parts whose last part is not a US token. One or two parts without a US token is insufficient (section 5).
+2. US tokens are case-sensitive (section 5).
+3. A tag is `<` followed by a letter or `/`, up to the next `>` (section 5).
+4. Timestamps ending in `Z` or `+00:00` are accepted when read; the agent writes `+00:00` (section 6).
+5. Budget refusals during a run are recorded, not run errors; a write outside approved directories after boards were processed makes the run "failed" (section 8).
+6. Requests are allowed while elapsed time is at most 120.0 seconds; each request's timeout is the smaller of 15 seconds and the time remaining; time-limit refusals are recorded like budget refusals (section 8).
+7. A timeout on the last budgeted request is returned as a failure result, not raised (section 8).
+8. A retry takes the lowest-priority unused slot; a skipped control is "not run (budget)" and its board's lookups are "not run (control not run)" (section 9).
+9. Greenhouse IDs are ordered as integers and stored as strings; Ashby IDs are never ordered (section 9).
+10. Replay labels refuse dates that are not in the form YYYY-MM-DD (section 10).
+
 Later changes will be logged here with their actual dates and reasons, rather than rewriting earlier versions.
 
 ## 16. Open Questions and Assumptions
@@ -486,6 +511,6 @@ Any finding that changes one of these assumptions will be recorded with the affe
 
 ---
 
-**End of PLAN.md — Version 2.2**
+**End of PLAN.md — Version 2.3**
 
 This document describes intended behaviour and planned tests. It does not claim that JS4 has been implemented, that an endpoint has been verified, or that the planned evidence checks and failure experiments have already run.
