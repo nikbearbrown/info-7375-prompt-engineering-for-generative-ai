@@ -79,9 +79,12 @@ def main(argv=None):
     out = Policy(ROOT).check_write(ROOT / "logs" / f"workers_{a.run}{'_naive' if a.unsafe_naive_write else ''}_events.json")
     out.write_text(json.dumps(events, indent=1))
     for e in events: print(json.dumps(e))
-    notes = json.loads((ROOT / a.notes).read_text())
-    kept = (notes.get("data") or notes).get("notes", [])
-    print(f"notes file {a.notes}: version {notes.get('version', 'none (naive file has no version)')}, notes kept: {[n['worker'] for n in kept]}")
+    try:
+        notes = json.loads((ROOT / a.notes).read_text())
+        kept = (notes.get("data") or notes).get("notes", [])
+        print(f"notes file {a.notes}: version {notes.get('version', 'none (naive file has no version)')}, notes kept: {[n['worker'] for n in kept]}")
+    except ValueError as e:                                          # added after the premortem run: the naive file was corrupted
+        print(f"notes file {a.notes} is NOT valid JSON: {e}")
     return 0 if all(p.exitcode == 0 for p in ps) else 1
 
 
