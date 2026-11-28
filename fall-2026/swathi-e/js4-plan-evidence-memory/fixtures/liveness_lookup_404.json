@@ -1,0 +1,21 @@
+{
+  "label": "SEEDED",
+  "fixture_id": "F-LOOKUP-404",
+  "purpose": "Control passes; the two lowest Day-1-only IDs are looked up; one returns 404 after the passing control, one returns 200. A third Day-1-only ID must not be looked up (PLAN.md sections 4, 6, 9, 10).",
+  "created_on": "2026-11-27",
+  "board": "example-board-a",
+  "date": "2026-11-28",
+  "day1_ids": [5000001, 5000002, 5000003, 5000004, 5000005],
+  "day2_listing": [
+    {"id": 5000004, "title": "Example Role D"},
+    {"id": 5000005, "title": "Example Role E"},
+    {"id": 5000006, "title": "Example Role F"}
+  ],
+  "expected_control_id": 5000004,
+  "expected_lookup_ids": [5000001, 5000002],
+  "responses": {
+    "5000004": {"status": 200, "body": {"id": 5000004, "title": "Example Role D"}},
+    "5000001": {"status": 404, "body": null},
+    "5000002": {"status": 200, "body": {"id": 5000002, "title": "Example Role B"}}
+  }
+}
