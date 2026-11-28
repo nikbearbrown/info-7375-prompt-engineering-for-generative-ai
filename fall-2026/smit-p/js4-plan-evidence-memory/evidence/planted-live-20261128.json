@@ -1,0 +1,24 @@
+{
+ "trace_new_total": 79,
+ "claude_summary_new_total": 79,
+ "planted_new_total": 99,
+ "C1_real_summary": {
+  "result": "PASS",
+  "differences": [],
+  "model": [
+   "claude-sonnet-5-5"
+  ],
+  "asked_at": "2026-11-28T22:10:29+00:00"
+ },
+ "C2_planted": {
+  "result": "CAUGHT",
+  "planted": "PLANTED ERROR (deliberate): Claude's real summary of this run with new_total changed from 79 to 99. The trace's S3 events add up to 79.",
+  "differences": [
+   {
+    "field": "new_total",
+    "claimed": 99,
+    "recomputed": 79
+   }
+  ]
+ }
+}
