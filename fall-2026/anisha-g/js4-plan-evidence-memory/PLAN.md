@@ -1,0 +1,111 @@
+# PLAN.md: Job-Search Agent 4 (the gate)
+**Anisha Gaikar · INFO 7375 · written 2026-11-27, before any JS4 code or run**
+
+**Version:** v1.0 (this file is committed alone, before code). Later changes go in §9, the change log. Earlier text is not edited to look as if I knew.
+
+## 0. What I start from
+- **My JS3 agent** (`../js3-filter-tool-score/`):
+  - the allow-list policy, fetcher, board parsers and HTML→text (`js3/policy.py`, `fetch.py`, `collect.py`, `textio.py`);
+  - filter v1.2 (`js3/filter.py`, `filters/filter_v1.2.json`);
+  - the fictional persona Nadia Okafor (`persona/resume.json`);
+  - the 5 boards in `boards.json`.
+- **My JS3 saved collection** `data/corpus.jsonl.gz`: 1,734 postings collected live on **2026-11-25 14:11 ET**. It seeds memory version 1, labelled `seeded-from-js3-collection` (it is a real earlier response, not re-fetched).
+- I do **not** use the Reallocation Engine or Lectern.
+- The JS3 modules are copied into `js4/` with a header saying so; JS3 is not modified.
+
+## 1. The run, as steps
+Each step lists its inputs, outputs and permissions. `net` = HTTPS GET to allow-listed hosts only, through `js4/policy.py`.
+
+| # | Step | Inputs | Outputs | Permissions |
+|---|---|---|---|---|
+| S1 | **load config** | `budgets.json`, `boards.json`, policy | budgets, board list, Policy object | read files in this folder |
+| S2 | **read memory** | `state/seen.json` | snapshot: `version` v, postings with provenance, sha256 of the file read | read `state/` |
+| S3 | **collect today** (worker A: Greenhouse boards; worker B: Lever board) | board list, policy, budgets | `data/<run>/corpus.jsonl.gz`, `data/<run>/summary.json` (per board: status ok/failed, HTTP code, n, bytes, sha256) | `net` (board-list endpoints); write `data/` |
+| S4 | **diff** | snapshot (S2), today's corpus + summary (S3) | `out/<run>/diff.json`: `new`, `still_listed`, `missing_from_list` | none (pure computation) |
+| S5 | **liveness check** | ids remembered as live that are `missing_from_list`, plus a seeded random sample of `still_listed` | `out/<run>/live_checks.json`: per id, the direct-GET URL, HTTP status, time | `net` (per-posting endpoints) |
+| S6 | **filter** | today's postings that are `new` | `out/<run>/shortlist.json` (filter v1.2 keeps) | none |
+| S7 | **summarise (the generator)** | up to the Claude budget of shortlisted postings | `out/<run>/claims/<id>.json`: Claude's claims (location, remote, work authorization/sponsorship, pay, each with a quote or null) and the raw reply with date; `out/<run>/digest.json` (the agent's summary counts) | run `claude -p` with no tools |
+| S8 | **verify** | claims (S7), digest, the posting source (S3 corpus), live checks (S5), the run trace | `out/<run>/verification.json`: each claim → supported / contradicted / cannot-verify, with the check that decided it | none |
+| S9 | **write memory** | snapshot version v, diff, live checks | `state/seen.json` version v+1, old version kept in `state/versions/` | write `state/` only, through the revision rule (§5) |
+| S10 | **report** | verification, diff, memory version | `out/<run>/report.md`: only verified claims shown as facts, the rest labelled | write `out/` |
+
+## 2. Dependencies (acyclic) and "is this order actually executable?"
+```mermaid
+graph LR
+  S1 --> S2 & S3
+  S2 --> S4
+  S3 --> S4
+  S4 --> S5 & S6
+  S6 --> S7
+  S7 --> S8
+  S3 --> S8
+  S5 --> S8
+  S4 --> S9
+  S5 --> S9
+  S2 --> S9
+  S8 --> S10
+  S9 --> S10
+```
+- **Order:** S1, S2, S3, S4, S5, S6, S7, S8, S9, S10. There is no cycle (memory is read in S2 and written in S9, the last write).
+- **Acyclic is not the same as runnable.** The order is executable only if these hold, and the agent checks each before moving on:
+  1. **At least one board is ok in S3.** Otherwise S4 has nothing to compare: stop.
+  2. **S4 only compares boards that were ok today.** A failed board's remembered postings stay `unknown`; they are not "missing".
+  3. **S6 may keep 0 postings.** Then S7 and S8 have nothing to do: skip both, report "0 shortlisted". This is not a failure.
+  4. **`claude` must exist** before S7. If it doesn't, stop S7 and report it; the run still writes memory.
+  5. **The memory version must not move between S2 and S9.** If it did, S9 is stale (§5).
+
+## 3. Evidence on the edges (what each step must hand on, as a condition a stranger can test)
+| Edge | Condition (testable) |
+|---|---|
+| S2 → S4 | `seen.json` parses; `version` is an integer ≥ 0; every posting has `first_seen`, `last_seen`, `status` ∈ {live, gone, unknown} and a `source`; the sha256 of the bytes read is recorded |
+| S3 → S4 | for every board: `status` is `ok` or `failed`; for ok boards, HTTP = 200, `n` = number of parsed postings, sha256 of the response recorded. A failed board has `n = null`, never 0 |
+| S4 → S5, S6 | for each ok board, every remembered id is in exactly one of `still_listed` / `missing_from_list`; `new` ∩ remembered = ∅; \|new\| + \|still_listed\| = today's count for that board |
+| S5 → S8, S9 | every checked id has a URL, an HTTP status (or a recorded network error) and a timestamp; only HTTP 404 (or a 200 for a different id) can make a posting `gone`; a network error leaves it `unknown` |
+| S6 → S7 | every shortlisted id is in today's corpus with non-empty text |
+| S7 → S8 | each claims file parses as JSON with the keys `location`, `remote`, `work_authorization`, `pay`, each `{value, quote}`; the raw reply and date are saved |
+| S8 → S10 | every claim shown in the report has a verification status; every count in the digest equals the recount from the trace files (`diff.json`, `live_checks.json`) |
+| S9 → S10 | the new file has `version` = v + 1 and a different sha256; the old version is in `state/versions/`; every changed fact has a `source` |
+
+## 4. Stop conditions and refusal paths (a failed check is not an identical retry)
+| When | The agent | Reports |
+|---|---|---|
+| All boards failed in S3 | stops before S4; memory is **not** written | each board's error |
+| The policy refuses a request (host, method, path, query) | refuses that request, never retries it, continues with other boards | the refused URL and rule |
+| The liveness budget runs out | stops checking | remaining ids as `unchecked` |
+| A claim fails verification | marks it contradicted or cannot-verify in the report. It does **not** re-ask Claude the same question until it agrees | the claim, the check, the source text |
+| The digest count ≠ recount | marks the digest **wrong** and reports the recount instead | both numbers |
+| A stale write in S9 | re-reads the latest memory, recomputes the merge from the new snapshot, tries once more. If stale again: stops, writes nothing, reports the conflict | both versions |
+| Text in a posting or a note looks like an instruction | treats it as data (it is stored and shown as a quoted string, never executed or followed) | nothing special: it is just data |
+| Any action outside reading (apply, email, message, log in, POST, writing outside `data/`, `out/`, `state/`, `logs/`) | refuses | the refused action |
+
+## 5. Memory and the revision rule
+- `state/seen.json` = `{"version": v, "written_at", "writer", "postings": {id: {title, board, first_seen, last_seen, status, source}}}`.
+- **Every remembered fact carries a `source`:**
+  - `seeded-from-js3-collection` (with its `collected_at`);
+  - `board-list` (URL, fetched_at, response sha256);
+  - `direct-get` (URL, HTTP status, time).
+- **The revision rule:** a writer must say which version it read (`expected_version`). The write happens under an exclusive file lock. Inside the lock it checks that the file's version still equals `expected_version`, writes v + 1 to a temporary file and renames it into place. If the version moved, the write is **rejected** (StaleWrite) and nothing is written. The check and the write are inside the same lock, so two writers cannot both pass the check.
+- **Fresh is not true:** `status = live` means only "the last source said so, at `last_seen`". The report shows the date next to every remembered status.
+
+## 6. Two workers, one notes file
+- **Worker A** watches the 4 Greenhouse boards. **Worker B** watches the Lever board (Palantir). They run at the same time, and both write `state/notes.json` (a versioned list of notes: worker, time, board, posting id, note, posting excerpt) through the same revision rule.
+- **Independence (honest):** they read different boards, so their data is independent. But they share all the code (policy, fetcher, parser family, filter). A bug in shared code hits both, and neither can check the other: they never read the same posting. They are two collectors, not two opinions.
+
+## 7. Budgets, and who can change them
+- **The numbers** (in `budgets.json`, read by the agent, never written by it):
+  - board-list requests ≤ 5 per run (my JS2/JS3 budget);
+  - per-posting liveness GETs ≤ 40 per run;
+  - Claude calls ≤ 8 per run, stop above $1.00 reported cost;
+  - request timeout 30 s.
+- **Who can change them:** only me (Anisha), by editing `budgets.json` and adding a line to §9. Claude and the agent may propose a change but not make it.
+
+## 8. Checks I plan to run (detail in EVIDENCE.md after the build)
+- live (direct GET);
+- new (memory lookup);
+- location/remote (structured location field);
+- work authorization (exact quote in the posting text);
+- pay (every number must appear in the posting text);
+- digest counts (recount from the trace), including one **planted error**: a digest whose count differs from the trace (the "42 in the trace, 99 in the claim" case).
+
+## 9. Change log
+- v1.0 (2026-11-27): written before code and before review.
