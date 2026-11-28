@@ -173,13 +173,36 @@ class Recount:
     still_live: list     # unsealed ids in the response that are in the prior seen set, once each
     ids: list            # every unsealed id in the response, once each
     baseline: bool       # no section for this board in the prior state (CONTRACT §2, v0.7 E8)
+    gone: list = None    # prior live ids the response no longer lists; None when no live flags were given
 
 
-GONE_NOT_YET = ("'gone' needs the prior state's live flags, which come with the memory build; "
-                "until then it is not recounted")
+GONE_NOT_YET = ("'gone' needs the prior state's live flags (the memory build's state file), and none were "
+                "given to the recount")
 
 
-def recount(responses, prior_seen, sealed):
+def prior_sets(raw_state):
+    """(seen, live) from a saved v0.13 state file's bytes, read here by separate code: board key ->
+    every id ever seen, and board key -> the ids whose flag is live. None (no state file yet) gives
+    two empty mappings, so every board is at its baseline."""
+    if raw_state is None:
+        return {}, {}
+    try:
+        data = json.loads(raw_state)
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise CheckInputError(f"the prior state file is not JSON: {exc}") from exc
+    boards = data.get("boards") if isinstance(data, dict) else None
+    if not isinstance(boards, dict):
+        raise CheckInputError("the prior state file has no 'boards' object")
+    seen, live = {}, {}
+    for board_key, section in boards.items():
+        if not isinstance(section, dict):
+            raise CheckInputError(f"the prior state's section {board_key} is not an object")
+        seen[board_key] = list(section)
+        live[board_key] = [i for i, entry in section.items() if isinstance(entry, dict) and entry.get("flag") == "live"]
+    return seen, live
+
+
+def recount(responses, prior_seen, sealed, prior_live=None):
     """Recount each board's numbers from its saved response, by separate code (matrix rows
     "New" and "The summary's numbers").
 
@@ -194,6 +217,9 @@ def recount(responses, prior_seen, sealed):
       with no section in the prior state is at its baseline and has 0 new (CONTRACT §2's
       baseline rule, v0.7 E8); a section that exists, even empty, is not a baseline.
     - still live: unsealed response ids that are in the prior seen set, each once.
+    - gone, when prior_live (board key -> ids whose flag was live) is given: the prior live ids
+      that this response no longer lists. Only boards whose response is full belong here; a
+      failed board or a suspected partial drop makes no gone claim to recount.
     """
     recounts = {}
     for board_key, raw in responses.items():
@@ -203,8 +229,10 @@ def recount(responses, prior_seen, sealed):
         # Sealed ids are dropped here and never counted, not even as a number of their own.
         ordered = [i for i in dict.fromkeys(listed_response_ids(board_key, raw)) if (board_key, i) not in sealed]
         new = [] if baseline else [i for i in ordered if i not in seen]
+        listed = set(ordered)
+        gone = None if prior_live is None else [i for i in prior_live.get(board_key, ()) if i not in listed]
         recounts[board_key] = Recount(board_key, len(ordered), new, [i for i in ordered if i in seen],
-                                      ordered, baseline)
+                                      ordered, baseline, gone)
     return recounts
 
 
@@ -225,23 +253,25 @@ COUNTS = ("fetched", "new", "still live", "gone")
 def check_count(claim, recounts, trace=None):
     """A draft-summary number against the recount (matrix row "The summary's numbers").
 
-    claim: {"board", "count", "value"}, count one of COUNTS. "gone" is unchecked until the
-    memory build (GONE_NOT_YET). trace, when given, is S2's saved list for that count (new or
-    still live): it is shown beside the recount and flagged when the two disagree, but the
+    claim: {"board", "count", "value"}, count one of COUNTS. "gone" is recounted from the prior
+    state's live flags, and is unchecked when the recount was given none (GONE_NOT_YET). trace,
+    when given, is S2's saved list for that count (new, still live or gone): it is shown beside
+    the recount and flagged when the two disagree, but the
     claim is judged against the recount, never against the trace.
     """
     board, count = claim["board"], claim["count"]
     text = f"{board}: {count} = {claim['value']}"
     if count not in COUNTS:
         raise CheckInputError(f"count must be one of {', '.join(COUNTS)}, not {count!r}")
-    if count == "gone":
-        return Result(text, "recount", UNCHECKED, GONE_NOT_YET)
     claimed = _whole_number(claim["value"])
     found = recounts.get(board)
     if found is None:
         return Result(text, "recount", INSUFFICIENT, f"no saved valid response for {board} to recount from")
-    recounted = {"fetched": found.fetched, "new": len(found.new), "still live": len(found.still_live)}[count]
-    extra = {"claimed": claimed, "recounted": recounted, "baseline": found.baseline}
+    if count == "gone" and found.gone is None:
+        return Result(text, "recount", UNCHECKED, GONE_NOT_YET)
+    recounted = {"fetched": found.fetched, "new": len(found.new), "still live": len(found.still_live),
+                 "gone": len(found.gone or ())}[count]
+    extra = {"claimed": claimed, "recounted": recounted, "found": recounted, "baseline": found.baseline}
     detail = f"{claimed} claimed, {recounted} recounted from the saved files"
     if found.baseline and count == "new":
         detail += f" ({board} has no section in the prior state, so this run is its baseline: 0 new)"
@@ -299,7 +329,8 @@ def _seniority_result(claim, check, title, target_titles, ok_detail, ok_spans):
     level, wider = seniority_spans(title, target_titles)
     if level:
         return Result(claim, check, CONTRADICTED,
-                      "the title holds a seniority word: " + ", ".join(repr(s["text"]) for s in level), level + wider)
+                      "the title holds a seniority word: " + ", ".join(repr(s["text"]) for s in level), level + wider,
+                      extra={"claimed": claim, "found": title})
     if wider:
         return Result(claim, check, DISPUTED,
                       "a word only the wider seniority list knows: " + ", ".join(repr(s["text"]) for s in wider)
@@ -318,11 +349,12 @@ def check_title_role(board_key, raw, posting_id, role, target_titles):
     if title is None:
         return Result(claim, "span lookup: whole title", INSUFFICIENT, "the saved response has no title")
     if role.lower() not in (t.lower() for t in target_titles):
-        return Result(claim, "span lookup: whole title", CONTRADICTED, f"{role!r} is not one of the persona's target titles")
+        return Result(claim, "span lookup: whole title", CONTRADICTED, f"{role!r} is not one of the persona's target titles",
+                      extra={"claimed": role, "found": title})
     start = title.lower().find(role.lower())
     if start < 0:
         return Result(claim, "span lookup: whole title", CONTRADICTED, f"the title does not contain {role!r}",
-                      [_span("title", title, 0, len(title))])
+                      [_span("title", title, 0, len(title))], extra={"claimed": role, "found": title})
     return _seniority_result(claim, "span lookup: whole title", title, target_titles,
                              f"the title contains {role!r} and no seniority word",
                              [_span("title", title, start, start + len(role))])
@@ -404,7 +436,8 @@ def check_years(board_key, raw, posting_id, max_years=3):
         return Result(claim, check, INSUFFICIENT,
                       "cannot tell: requirement spans disagree, some within the limit and some above it", within + above)
     if above:
-        return Result(claim, check, CONTRADICTED, f"the text states a requirement above {max_years} years", above)
+        return Result(claim, check, CONTRADICTED, f"the text states a requirement above {max_years} years", above,
+                      extra={"claimed": f"no more than {max_years} years", "found": ", ".join(s["text"] for s in above)})
     if within:
         return Result(claim, check, SUPPORTED, f"the text states a requirement of at most {max_years} years", within)
     restated_claim = "The text states no number of years."
@@ -439,7 +472,8 @@ def check_skill(board_key, raw, posting_id, skill):
         restated = Result(restated_claim, check, INSUFFICIENT, "the saved response has no text")
     else:
         start = text.lower().find(skill.lower())
-        restated = (Result(restated_claim, check, CONTRADICTED, f"the text does not contain {skill!r}")
+        restated = (Result(restated_claim, check, CONTRADICTED, f"the text does not contain {skill!r}",
+                           extra={"claimed": skill, "found": "not in the text"})
                     if start < 0 else
                     Result(restated_claim, check, SUPPORTED, f"the text contains {skill!r}",
                            [_span("text", text, start, start + len(skill))]))
@@ -467,18 +501,20 @@ def check_location(board_key, raw, posting_id, printed, term=None):
         if location is None:
             return Result(claim, check, SUPPORTED, "the response holds no location field")
         return Result(claim, check, CONTRADICTED, "the response holds a location field",
-                      [_span("location", location, 0, len(location))])
+                      [_span("location", location, 0, len(location))], extra={"claimed": NOT_STATED, "found": location})
     if location is None:
         return Result(claim, check, INSUFFICIENT, "the response holds no location field, so no span states this one")
     whole = [_span("location", location, 0, len(location))]
     if printed != location:
         if _squash(printed) != _squash(location):
             return Result(claim, check, CONTRADICTED,
-                          f"the summary shows {printed!r}; the raw field is {location!r}", whole)
+                          f"the summary shows {printed!r}; the raw field is {location!r}", whole,
+                          extra={"claimed": printed, "found": location})
     if term is not None:
         start = location.lower().find(term.lower())
         if start < 0:
-            return Result(claim, check, CONTRADICTED, f"the raw location field does not contain {term!r}", whole)
+            return Result(claim, check, CONTRADICTED, f"the raw location field does not contain {term!r}", whole,
+                          extra={"claimed": term, "found": location})
         whole = [_span("location", location, start, start + len(term))]
     detail = "the summary's location is the raw field" + ("" if printed == location else ", apart from whitespace")
     return Result(claim, check, SUPPORTED, detail, whole)
@@ -495,8 +531,26 @@ def check_url(board_key, raw, posting_id, printed):
     if not isinstance(value, str) or not value:
         return Result(claim, check, INSUFFICIENT, f"the saved response has no {name}")
     if printed != value:
-        return Result(claim, check, CONTRADICTED, f"the summary shows {printed!r}; {name} is {value!r}")
+        return Result(claim, check, CONTRADICTED, f"the summary shows {printed!r}; {name} is {value!r}",
+                      extra={"claimed": printed, "found": value})
     return Result(claim, check, SUPPORTED, f"{name} matches character for character")
+
+
+def check_title(board_key, raw, posting_id, printed):
+    """The title row (EVIDENCE_MATRIX.md, added after v1.2 at Prasad's decision, 2026-11-27): the
+    title in the summary must be the saved response's title field, character for character, as
+    the URL row's field lookup reads its field. Both ATSs name the field "title"."""
+    claim, check = f"Title: {printed}", "field lookup: title"
+    job, missing = _posting(board_key, raw, posting_id, claim, check)
+    if missing:
+        return missing
+    value = job.get("title")
+    if not isinstance(value, str) or not value:
+        return Result(claim, check, INSUFFICIENT, "the saved response has no title")
+    if printed != value:
+        return Result(claim, check, CONTRADICTED, f"the summary shows {printed!r}; title is {value!r}",
+                      extra={"claimed": printed, "found": value})
+    return Result(claim, check, SUPPORTED, "title matches character for character")
 
 
 # ---------------------------------------------------------------- pay and work-authorization quotes
@@ -545,7 +599,8 @@ def check_quotes(board_key, raw, posting_id, kind, quotes, printed=""):
     if quotes == NOT_STATED:
         if shown:
             return Result(claim, check, CONTRADICTED,
-                          "the summary prints " + ", ".join(shown) + " but quotes nothing it could come from")
+                          "the summary prints " + ", ".join(shown) + " but quotes nothing it could come from",
+                          extra={"claimed": ", ".join(shown), "found": NOT_STATED})
         hits = _search(fields, _WIDER_SEARCH[kind])
         if hits:
             return Result(claim, "wider search: " + kind, INSUFFICIENT,
@@ -566,14 +621,16 @@ def check_quotes(board_key, raw, posting_id, kind, quotes, printed=""):
                 return Result(claim, check, CONTRADICTED,
                               f"a quote is not at its recorded offsets {begin}-{finish} in the {name}"
                               + (" (the words are elsewhere in the text)" if elsewhere else
-                                 ", and is not in the posting's own text word for word"), extra={"quote": sentence})
+                                 ", and is not in the posting's own text word for word"),
+                              extra={"quote": sentence, "claimed": sentence, "found": f"not at {name} {begin}-{finish}"})
             spans.append(_span(name, value, begin, finish))
         elif isinstance(quote, str) and quote:
             sentence = quote
             where = next(((n, v.find(quote)) for n, v in fields.items() if v and quote in v), None)
             if where is None:
                 return Result(claim, check, CONTRADICTED,
-                              "a quoted sentence is not in the posting's own text word for word", extra={"quote": quote})
+                              "a quoted sentence is not in the posting's own text word for word",
+                              extra={"quote": quote, "claimed": quote, "found": "not in the posting's own text"})
             spans.append(_span(where[0], fields[where[0]], where[1], where[1] + len(quote)))
         else:
             raise CheckInputError("a quote must be a sentence or a dict with sentence, field, start and end")
@@ -581,7 +638,8 @@ def check_quotes(board_key, raw, posting_id, kind, quotes, printed=""):
     unquoted = [figure for figure in shown if not any(figure in sentence for sentence in sentences)]
     if unquoted:
         return Result(claim, check, CONTRADICTED,
-                      "printed figure(s) not in any quoted sentence: " + ", ".join(unquoted), spans)
+                      "printed figure(s) not in any quoted sentence: " + ", ".join(unquoted), spans,
+                      extra={"claimed": ", ".join(unquoted), "found": " ".join(sentences)})
     return Result(claim, check, SUPPORTED,
                   "every quote is in the posting's own text" + (", and every printed figure is in a quote" if shown else ""),
                   spans)

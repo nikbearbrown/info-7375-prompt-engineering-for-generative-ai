@@ -8,6 +8,7 @@ request leaves the process. A fake clock drives the time budget.
 
 import io
 import json
+import re
 import shutil
 import socket
 import tempfile
@@ -33,6 +34,8 @@ from agent.tool_layer import ToolLayer
 GH, AS = "greenhouse", "ashby"
 FIVE = [(GH, "stripe"), (AS, "notion"), (GH, "duolingo"), (GH, "robinhood"), (AS, "js2nosuchboard")]
 BASE = datetime(2026, 11, 6, 12, 0, 0, tzinfo=timezone.utc)
+# CONTRACT v0.13 item 1's single-posting form, as the default lookup answer above matches it.
+LOOKUP_FORM = re.compile(r"https://boards-api\.greenhouse\.io/v1/boards/[A-Za-z0-9][A-Za-z0-9_-]*/jobs/([0-9]+)")
 
 
 def url(ats, name):
@@ -115,6 +118,7 @@ class LoopCase(unittest.TestCase):
         write_sealed(self.root)  # JS4: the run reads the sealed list; this one is constructed
         self.write_config(self.boards)
         self.script, self.sent, self.clock, self.calls = {}, [], Clock(), 0
+        self.default_lookups = []  # JS4 build 3: (url, status) of every lookup the default below answered
         for patcher in (mock.patch.object(tool_layer, "_send", self.fake_send),
                         mock.patch.object(socket, "create_connection",
                                           mock.Mock(side_effect=AssertionError("a socket would have been opened")))):
@@ -142,7 +146,10 @@ class LoopCase(unittest.TestCase):
         self.sent.append(request.full_url)
         steps = self.script.get(request.full_url)
         if not steps:
-            raise AssertionError(f"unscripted request {request.full_url}")
+            default = self.default_lookup(request.full_url)
+            if default is None:
+                raise AssertionError(f"unscripted request {request.full_url}")
+            steps = [default]
         step = steps.pop(0)
         self.clock.t += step.get("advance", 0.1)
         if step["kind"] == "timeout":
@@ -155,6 +162,22 @@ class LoopCase(unittest.TestCase):
         if 200 <= step["status"] < 300:
             return _Response(step["status"], step["body"], headers)
         raise urllib.error.HTTPError(request.full_url, step["status"], "constructed", headers, io.BytesIO(step["body"]))
+
+    def default_lookup(self, url_text):
+        """JS4 build 3 (Prasad, 2026-11-27): a live run with a new Greenhouse posting now makes S5's
+        lookups. A Greenhouse single-posting lookup a test did not script gets 404 for the fake id
+        999999999 and 200 with its own id for any other; it is recorded in self.default_lookups.
+        Any other unscripted request still fails the test."""
+        match = LOOKUP_FORM.fullmatch(url_text)
+        if match is None:
+            return None
+        posting_id = match.group(1)
+        if posting_id == "999999999":
+            step = {"kind": "status", "status": 404, "body": b'{"status": 404, "error": "Job not found"}'}
+        else:
+            step = {"kind": "status", "status": 200, "body": json.dumps({"id": int(posting_id)}).encode()}
+        self.default_lookups.append((url_text, step["status"]))
+        return step
 
     def on(self, ats, name, *steps):
         self.script.setdefault(url(ats, name), []).extend(steps)

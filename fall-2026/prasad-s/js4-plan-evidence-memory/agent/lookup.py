@@ -32,9 +32,11 @@ from .fetch import SIDECAR_SUFFIX, utc_stamp
 from .policy import PolicyRefusal
 from .tool_layer import FetchError
 
-MAX_LOOKUPS = 12  # GATE.md v0.4 §2. Budgets live there and here; never in the config (§5).
-RUN_SECONDS = 60  # GATE.md §2: the seconds budget is per run, so it covers lookups too (Prasad, 2026-11-27)
-LOOKUP_MIN_REMAINING = 10  # a lookup starts only with this much of the run left: one timeout, so none can carry the run past 60
+# GATE.md v0.6 §2, taken from agent/limits.py, the one place the loop takes them from too
+# (CONTRACT v0.14 item 18): 12 lookups, and the run's 60 seconds, of which at least 10 must
+# remain for a lookup to start.
+from .limits import LOOKUP_MIN_REMAINING, MAX_LOOKUPS
+from .limits import MAX_SECONDS as RUN_SECONDS
 FAKE_ID = "999999999"  # v0.13 item 2: the fake-id control
 LOOKUP_URL = "https://boards-api.greenhouse.io/v1/boards/{token}/jobs/{posting_id}"
 

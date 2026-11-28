@@ -34,6 +34,22 @@ SEED_DIR = "evidence/seed_2026-11-17"
 SUMS = "SHA256SUMS_2026-11-17T195339Z.txt"
 SEALED = "vault/final_heldout_ids.tsv"
 RUN_LABEL = "run0 (seeded, 2026-11-17 bodies)"
+RUN_A_LABEL = "seeded run (a)'s constructed prior state (EVIDENCE_MATRIX.md v1.2 §4)"
+
+
+def _leave_out(diffs, board_key, count):
+    """Drop a board's first `count` listed ids (body order, sealed ids already dropped by S2) from
+    what the state will hold. Returns the constructed label; raises Run0Error when it cannot."""
+    diff = next((d for d in diffs if d.board == board_key), None)
+    if diff is None or diff.status != "ok" or diff.held:
+        raise Run0Error(f"{board_key} has no valid body in the seed folder to leave ids out of")
+    if len(diff.listed) < count:
+        raise Run0Error(f"{board_key} holds {len(diff.listed)} unsealed ids, fewer than the {count} to leave out")
+    left_out = diff.listed[:count]
+    diff.listed = diff.listed[count:]
+    return {"label": "constructed", "for": "seeded run (a), the planted error (EVIDENCE_MATRIX.md v1.2 §4)",
+            "board": board_key, "left_out_count": count, "left_out": left_out,
+            "rule": f"the first {count} ids in the body's order that are not in vault/final_heldout_ids.tsv"}
 
 
 class Run0Error(RunError):
@@ -80,8 +96,13 @@ def check_seed(tools, seed_dir, sums_name):
     return files
 
 
-def build(root, seed_dir=SEED_DIR, sums_name=SUMS, config_name="config.json", now=None):
-    """Run 0. Returns its report; writes state/state_v1.json and the report, or raises Run0Error/StaleWrite."""
+def build(root, seed_dir=SEED_DIR, sums_name=SUMS, config_name="config.json", now=None, leave_out=None):
+    """Run 0. Returns its report; writes state/state_v1.json and the report, or raises Run0Error/StaleWrite.
+
+    leave_out, for seeded run (a) only (EVIDENCE_MATRIX.md v1.2 §4): (board key, n). That board's
+    first n ids in the body's order that are not sealed are left out of the state, which is then
+    marked constructed. Run 0 itself never passes it.
+    """
     now = now or (lambda: datetime.now(timezone.utc))
     root = Path(root).resolve()
     started_at = now()
@@ -130,11 +151,17 @@ def build(root, seed_dir=SEED_DIR, sums_name=SUMS, config_name="config.json", no
         line.update(result=diff.status, fetched=diff.fetched, baseline=diff.baseline)
         lines.append(line)
     # The state's run name is its report's file name (Prasad, 2026-11-27), written before the report.
-    run_name = f"run0_report_{utc_stamp(started_at)}"
+    constructed = None
+    if leave_out is not None:
+        constructed = _leave_out(diffs, *leave_out)
+    prefix_name = "run_a_prior_report" if constructed else "run0_report"
+    run_name = f"{prefix_name}_{utc_stamp(started_at)}"
     report_path = f"{config.output_dir}/{run_name}.json"
     data = next_state(state, diffs, run_name, started_at.isoformat(timespec="seconds"), report_file=report_path)
+    if constructed:
+        data["constructed"] = constructed
     path = write_state(tools, config.state_dir, state.version, data)
-    report = {"run": RUN_LABEL, "run_at": started_at.isoformat(timespec="seconds"), "requests": 0,
+    report = {"run": RUN_A_LABEL if constructed else RUN_LABEL, "constructed": constructed, "run_at": started_at.isoformat(timespec="seconds"), "requests": 0,
               "checked": sorted(files), "boards": lines, "state": {"read_version": 0, "written": path},
               "report_file": report_path}
     try:

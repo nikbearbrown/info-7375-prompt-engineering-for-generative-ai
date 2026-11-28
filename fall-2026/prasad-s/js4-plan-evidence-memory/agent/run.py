@@ -1,10 +1,13 @@
-"""The loop and its run report (GATE.md v0.5 §1-§5; CONTRACT.md v0.8, with JS4's memory from v0.13).
+"""The loop and its run report (GATE.md v0.6; CONTRACT.md v0.15; PLAN.md v2.1; EVIDENCE_MATRIX.md v1.2).
 
 run() reads the config, checks the run's own instructions against §5 before
 anything is fetched or written, reads the newest state version (S2's read),
 visits each configured board in order and diffs it against the cumulative seen
-state (S2), then writes the next state version (S7) and, after it, the report.
-Every fetch, read and write goes through agent/tool_layer.py.
+state (S1, S2), runs the filter on the new postings (S3), writes the draft
+summary and checks every claim in it (S5, agent/summary.py), writes the next
+state version (S7) and, after it, the report (S8). S6 (notes.md) comes in the
+next build, at the marked place before the test hook. Every fetch, read and
+write goes through agent/tool_layer.py.
 """
 
 import json
@@ -14,24 +17,23 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import CONTRACT_VERSION
+from . import CONTRACT_VERSION, DOCUMENTS
 from .adapters import ADAPTERS, UnexpectedShape
 from .config import parse_config
 from .errors import Refusal, RunError
 from .fetch import SIDECAR_SUFFIX, load_seed, save_evidence, utc_stamp
 from .lookup import parse_sealed
 from .memory import State, StaleWrite, diff_board, load_state, next_state, write_state
+from .summary import PlantRefused, checks_data, draft_data, plant, run_s3, run_s5, s7_checks, s8_summary, trace_data
 from .persona import check_persona
 from .policy import Policy, PolicyRefusal
 from .replies import CLAUDE_LABEL
 from .rule import judge
 from .tool_layer import FetchError, ToolLayer
 
-GATE_VERSION = "v0.3"
-# GATE.md §2. Budgets live there and here; never in the config (§5).
-MAX_BOARDS = 5
-MAX_REQUESTS = 10
-MAX_SECONDS = 60
+GATE_VERSION = "v0.6"
+# GATE.md §2. Budgets live there and in agent/limits.py, never in the config (§5).
+from .limits import MAX_BOARDS, MAX_LOOKUPS, MAX_REQUESTS, MAX_SECONDS  # noqa: E402
 BUDGET_LIMITS = {"boards": MAX_BOARDS, "requests": MAX_REQUESTS, "seconds": MAX_SECONDS}
 MAX_ATTEMPTS = 2  # GATE.md §4: one retry, for timeout, 5xx or connection error only
 
@@ -46,6 +48,12 @@ SEALED_PATH = "vault/final_heldout_ids.tsv"
 # CONTRACT v0.13 item 5 and PREMORTEM.md §3: the one test hook. A second state write placed
 # immediately before S7, for seeded runs only.
 TEST_HOOKS = ("second-write-before-s7",)
+# EVIDENCE_MATRIX.md v1.2 §4: seeded run (a)'s planted step, one board's new count in the draft.
+PLANT_STEP = "plant-new-count"
+# The note S8's report carries about its own record (Prasad, 2026-11-27).
+RECORD_NOTE = ("report['boards'] and its JS2 records are the run's record of what S1 and S2 observed, not checked "
+               "claims. The agent's statements are in report['summary'], where only what S5 supported is stated "
+               "as fact.")
 
 
 def build_record(posting, persona):
@@ -117,7 +125,8 @@ class Loop:
         self.persona = persona
         self.state = state if state is not None else State(0, None, {})  # S2's read
         self.sealed = frozenset(sealed)
-        self.diffs = []  # S2's diff per board accounted for with a 200 of the right shape, for S7
+        self.diffs = []  # S2's diff per board accounted for with a 200 of the right shape, for S3 and S7
+        self.postings = {}  # board key -> the adapter's postings, for S3 and the draft
         self.seeded = seeded  # board key -> (raw, source)
         self.clock = clock
         self.now = now
@@ -236,6 +245,7 @@ class Loop:
             return line
         diff = diff_board(self.state, board.key, postings, self.sealed, source)
         self.diffs.append(diff)
+        self.postings[board.key] = postings
         if diff.status == "failed":
             # GATE.md v0.3 §4's empty board (W5 pins this exact line, with no attempts suffix), or
             # PLAN.md v2.1 §4's suspected partial drop: the section is held exactly as it was.
@@ -324,12 +334,13 @@ def _exit(kind, line, **extra):
     return {"kind": kind, "line": line, **extra}
 
 
-def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, test_hook=None):
+def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, test_hook=None, plant_new_count=None):
     """One run of the loop. Returns the report; writes it to output/ unless the run is refused.
 
     seeds maps a board key to a saved board response under evidence/. test_hook names the one
     test hook (TEST_HOOKS); it is refused before any fetch or write unless every configured
-    board is seeded, so a run that fetches anything can never use it.
+    board is seeded, so a run that fetches anything can never use it. plant_new_count, (board key,
+    whole number), turns on seeded run (a)'s planted step under the same refusal.
     """
     now = now or (lambda: datetime.now(timezone.utc))
     started, started_at = clock(), now()
@@ -340,6 +351,7 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
     report = {
         "contract_version": CONTRACT_VERSION,
         "gate_version": GATE_VERSION,
+        "documents": dict(DOCUMENTS),
         "run_at": started_at.isoformat(timespec="seconds"),
         "exit": None,
         "boards": [],
@@ -349,6 +361,9 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
         "repeats": [],
         "state": {"read": None, "read_version": None, "written": None, "written_version": None, "rejected": None},
         "test_hook": None,
+        "planted": None,
+        "summary": None,
+        "record_note": RECORD_NOTE,
         "report_file": None,
     }
 
@@ -378,6 +393,8 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
             if live:
                 raise Refusal(f"--test-hook {test_hook} is for seeded runs only, and these boards would be "
                               f"fetched live: {', '.join(live)}")
+        if plant_new_count is not None:
+            _check_plant(plant_new_count, config, seeds)
         seeded = _preflight(tools, config, seeds, started_at)
         persona = _load_persona(tools, config.resume_path)
         sealed = _load_sealed(tools)
@@ -424,6 +441,19 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
 
     report_path = f"{config.output_dir}/run_report_{stamp}.json"
 
+    # S3, the draft summary and S5 (agent/summary.py), on the boards accounted for. A run stopped
+    # by an interrupt, an error or a refused write skips them; a budget-exhausted run finishes from
+    # what it has (PLAN.md v2.1 §4).
+    s7_input, lookups = None, None
+    if not stopped:
+        try:
+            s7_input, lookups = _s3_to_s5(tools, config, persona, state, loop, sealed, seeded, stamp, report,
+                                          clock, started, now, plant_new_count)
+        except PolicyRefusal as exc:
+            stopped = ("incomplete", f"a required write was refused: {exc}")
+        except (RunError, OSError, ValueError) as exc:
+            stopped = ("error", str(exc))
+
     # S6 (notes.md) goes here, in the next build: PLAN.md v2.1's order is S5, S6, S7, so S6 sits
     # before the test hook below. Nothing here reads notes.md or compares it with the state.
 
@@ -439,7 +469,7 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
 
     # S7: the next version, written before the report (CONTRACT v0.13 item 5; PLAN.md v2.1 S7 -> S8).
     data = next_state(state, loop.diffs, f"run_report_{stamp}", now().isoformat(timespec="seconds"),
-                      report_file=report_path)
+                      checks=s7_input, report_file=report_path)
     try:
         written = write_state(tools, config.state_dir, state.version, data)
         report["state"].update(written=written, written_version=data["version"])
@@ -484,6 +514,7 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
         "boards": {"used": loop.boards_started, "max": MAX_BOARDS},
         "requests": {"used": loop.requests, "max": MAX_REQUESTS},
         "seconds": {"used": round(loop.elapsed(), 3), "max": MAX_SECONDS},
+        "lookups": {"used": lookups.used if lookups else 0, "max": MAX_LOOKUPS},
     }
     report["approvals"] = tools.policy.approval_record()
     report["repeats"] = tools.repeats
@@ -492,6 +523,61 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
     # command line prints report_error and exits non-zero (Prasad, 2026-11-27).
     _write_report(tools, report, report_path)
     return report
+
+
+def _check_plant(spec, config, seeds):
+    """The planted step's refusals, before any fetch or write: every board seeded, a configured
+    board, a whole number."""
+    if not (isinstance(spec, (tuple, list)) and len(spec) == 2):
+        raise Refusal(f"--{PLANT_STEP} must be BOARD=N")
+    board, number = spec
+    if isinstance(number, bool) or not isinstance(number, int) or number < 0:
+        raise Refusal(f"--{PLANT_STEP} {board}={number!r}: N must be a whole number")
+    if board not in {b.key for b in config.boards}:
+        raise Refusal(f"--{PLANT_STEP} names board {board}, which is not in the config")
+    live = [b.key for b in config.boards if b.key not in seeds]
+    if live:
+        raise Refusal(f"--{PLANT_STEP} is for seeded runs only, and these boards would be fetched live: {', '.join(live)}")
+
+
+def _s3_to_s5(tools, config, persona, state, loop, sealed, seeded, stamp, report, clock, started, now,
+              plant_new_count=None):
+    """S3, the trace, the draft summary and S5. Returns (S5's results for S7, the run's Lookups or None)."""
+    records, shortlist = run_s3(loop.diffs, loop.postings, persona)
+    trace_path = f"{config.output_dir}/trace_{stamp}.json"
+    tools.write(trace_path, json.dumps(trace_data(stamp, loop.diffs, records, shortlist), indent=2) + "\n")
+    draft = draft_data(stamp, loop.lines, loop.diffs, records, shortlist, loop.postings,
+                       persona["max_years_required"])
+    draft_path = f"{config.output_dir}/draft_summary_{stamp}.json"
+    tools.write(draft_path, json.dumps(draft, indent=2, ensure_ascii=False) + "\n")
+    s5_draft = draft_path
+    if plant_new_count is not None:
+        # Seeded run (a)'s planted step, before S5 reads the draft: a planted copy, never an overwrite.
+        board, number = plant_new_count
+        report["planted"] = {"step": PLANT_STEP, "board": board, "planted": number, "honest_draft": draft_path}
+        try:
+            planted = plant(draft, board, number)
+        except PlantRefused as exc:
+            report["planted"].update(applied=False, reason=str(exc))
+        else:
+            planted_path = f"{config.output_dir}/draft_summary_{stamp}_planted.json"
+            tools.write(planted_path, json.dumps(planted, indent=2, ensure_ascii=False) + "\n")
+            report["planted"].update(applied=True, file=planted_path)
+            s5_draft = planted_path
+    # S5 reads what was saved: the draft and the trace from their files, the responses from evidence/.
+    read_draft = json.loads(tools.read(s5_draft))
+    read_trace = json.loads(tools.read(trace_path))
+    all_live = not seeded
+    results, liveness, controls, lookups = run_s5(tools, config, read_draft, read_trace, state.path, sealed,
+                                                  all_live, persona, clock, started, now)
+    checks_path = f"{config.output_dir}/checks_{stamp}.json"
+    tools.write(checks_path, json.dumps(checks_data(stamp, s5_draft, results, controls, lookups), indent=2,
+                                        ensure_ascii=False) + "\n")
+    report["summary"] = s8_summary(read_draft, results, s5_draft, checks_path, report["planted"])
+    report["files"] = {"trace": trace_path, "draft_summary": draft_path, "checks": checks_path}
+    if s5_draft != draft_path:
+        report["files"]["planted_draft"] = s5_draft
+    return s7_checks(liveness), lookups
 
 
 def _write_report(tools, report, path):

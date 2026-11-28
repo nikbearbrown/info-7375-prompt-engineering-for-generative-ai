@@ -356,6 +356,16 @@ class LocationAndUrlTests(unittest.TestCase):
         self.assertEqual(result.label, SUPPORTED)
         self.assertIn("apart from whitespace", result.detail)
 
+    def test_title_character_for_character(self):
+        raw = body(gh_job(1, title="Product Manager, Constructed  Growth"))
+        self.assertEqual(C.check_title(GH, raw, "1", "Product Manager, Constructed  Growth").label, SUPPORTED)
+        squashed = C.check_title(GH, raw, "1", "Product Manager, Constructed Growth")
+        self.assertEqual(squashed.label, CONTRADICTED)  # even a whitespace change is another title
+        self.assertEqual(squashed.extra["found"], "Product Manager, Constructed  Growth")
+        self.assertEqual(C.check_title(AS, body(ashby_job("a1", title="Constructed PM")), "a1", "Constructed PM").label,
+                         SUPPORTED)
+        self.assertEqual(C.check_title(GH, body({"id": 2, "content": "x"}), "2", "Anything").label, INSUFFICIENT)
+
     def test_url_character_for_character(self):
         raw = body(gh_job(1, url="https://example.invalid/constructed/jobs/1?gh_jid=1"))
         self.assertEqual(C.check_url(GH, raw, "1", "https://example.invalid/constructed/jobs/1?gh_jid=1").label, SUPPORTED)
