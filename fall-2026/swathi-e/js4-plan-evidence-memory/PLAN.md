@@ -1,10 +1,10 @@
 # JS4 — The Plan, the Evidence, and the Memory
 
-**Version:** 2.1  
-**Date:** 2026-11-27 (Version 1: `9d81c4b3`; Version 2: `acf59c14`)  
+**Version:** 2.2  
+**Date:** 2026-11-27 (Version 1: `9d81c4b3`; Version 2: `acf59c14`; Version 2.1: `b48cc1a9`)  
 **Author:** Swathi Baba Eswarappa  
-**Status:** Version 2.1, records later findings from the terms-of-use review (see `TERMS-GATE.md` and section 15). Written before any JS4 implementation or agent execution.  
-**Authorship:** Version 1: section outline and questions from Claude Chat (2026-11-27); initial text drafted with ChatGPT assistance based on my approved design decisions; I reviewed and approved it. Version 2: first review by Claude Chat (2026-11-27, recorded in `REVIEW.md`); I decided every finding myself; the revised wording was drafted by Claude Chat from my decisions, and I reviewed and approved it before committing. Version 2.1: research on terms of use by Claude Chat; the decisions recorded in `TERMS-GATE.md` are mine; the revised wording was drafted by Claude Chat from those decisions and approved by me.
+**Status:** Version 2.2, records later findings from writing the tests (see section 15). Written before any JS4 implementation, any functioning evidence check and any agent run.  
+**Authorship:** Version 1: section outline and questions from Claude Chat (2026-11-27); initial text drafted with ChatGPT assistance based on my approved design decisions; I reviewed and approved it. Version 2: first review by Claude Chat (2026-11-27, recorded in `REVIEW.md`); I decided every finding myself; the revised wording was drafted by Claude Chat from my decisions, and I reviewed and approved it before committing. Version 2.1: research on terms of use by Claude Chat; the decisions recorded in `TERMS-GATE.md` are mine; the revised wording was drafted by Claude Chat from those decisions and approved by me. Version 2.2: ambiguities found by Claude Code while writing tests and listed for my decision; I decided all eighteen; the revised wording was drafted by Claude Chat from those decisions and approved by me.
 
 ## 1. Goal and Boundaries
 
@@ -38,7 +38,7 @@ I will not make pay claims. Pay is out of scope for this agent: the JS3 implemen
 | S3. Verify claims | Raw source evidence, claims, raw response files | Check outcomes for quote, location and reconciliation checks | Local reads only |
 | S3L. Greenhouse liveness | Day-2 complete Greenhouse listings, Day-1 memory | Positive-control results and per-ID lookup results | GET to `boards-api.greenhouse.io` only, within budget |
 | S4. Prepare memory changes | Checked records, board statuses, current state | Proposed changes with expected version | Read current state |
-| S5. Commit memory changes | Proposed changes and expected version | New version, or stale-write rejection | Locked writes to `state/` |
+| S5. Commit memory changes | Proposed changes and expected version | New version, or stale-write rejection recorded in `state/rejections.jsonl` | Locked writes to `state/` |
 | S6. Record worker notes | Worker results and check outcomes | Shared notes with provenance | Locked writes to `notes/` |
 | S7. Reconcile and report | Raw response files, checks, state history, notes | Final report, diff, counts and run status | Writes to `evidence/` |
 
@@ -134,8 +134,23 @@ I plan four checks:
 **Quote match rule.** Each quote gets one outcome:
 
 - **Exact:** the quote appears unchanged in the raw source field.
-- **Normalized match:** it appears after this normalization, applied to both quote and source: unescape HTML entities, strip tags, apply Unicode NFKC, collapse runs of whitespace to single spaces. Case is kept.
+- **Normalized match:** it appears after normalization, applied in the same way to both quote and source.
 - **Absent:** it does not appear even after normalization.
+
+**Normalization, in this order:**
+
+1. Unescape HTML entities repeatedly until the text no longer changes, at most 3 passes. (Greenhouse escapes its HTML once more, so an ampersand in a posting can arrive as `&amp;amp;`.)
+2. Replace every HTML tag with one space.
+3. Unescape HTML entities again until the text no longer changes, at most 3 passes.
+4. Apply Unicode NFKC.
+5. Collapse every run of whitespace, including newlines and non-breaking spaces, to one space.
+6. Trim leading and trailing whitespace.
+
+Case is kept. This rule is written separately from JS3 and does not reuse its code.
+
+**US rule for location recomputation (K3).** A posting is US when a whole-word country token from {United States, United States of America, USA, US} appears in any Greenhouse office location, or in the Ashby primary or any secondary `addressCountry`. A posting with both US and non-US locations counts as US, and both are listed as evidence. A posting whose fields are missing, or name only a state or city, is **insufficient**; the country is never guessed.
+
+**Independence rule for checks.** Modules under `agent/checks/` may import only the Python standard library and other `agent.checks` modules. A static test enforces this.
 
 If the raw data does not support a claim, the output says **insufficient evidence**, not verified.
 
@@ -164,7 +179,7 @@ Every proposed update declares the version it expects. A writer must acquire exc
 
 The rejection records expected version, actual version, worker and run identifier. The writer may reread the state and recompute a new proposal, but it must not retry the same stale update.
 
-Successful versions are kept in an append-only history.
+Successful versions are kept in an append-only history. The first version, created when the store is initialized, is version 1. Every stale-write rejection raises an error in the writer and also appends its record (expected version, actual version, worker, run identifier, timestamp) to `state/rejections.jsonl`, so the rejection is preserved as evidence.
 
 **Availability is only changed for complete boards.** The agent uses exactly these status phrases:
 
@@ -172,6 +187,9 @@ Successful versions are kept in an append-only history.
 - **"Not observed this run (board incomplete or suspect)."** Memory for that board is left unchanged.
 - **"Previously listed; not present in the latest complete board response. Current availability not verified."**
 - If a Greenhouse lookup was made: **"Direct posting lookup returned HTTP 404 on [date]; this board's positive control returned 200 on the same day."**
+- If a Greenhouse lookup returned 200 for a posting missing from the listing: **"Not present in the latest complete board response; direct posting lookup returned HTTP 200 on [date]. It may be unlisted but reachable by direct link."**
+
+Dates in these phrases use the form YYYY-MM-DD; timestamps use ISO 8601 with a UTC offset.
 
 None of these proves that the employer filled or permanently closed a position.
 
@@ -203,7 +221,7 @@ Failures are handled in two different ways.
 
 - The requested host is not allow-listed.
 - A request would exceed the configured budget.
-- An input file is missing or its hash differs from the recorded value.
+- An input file is missing or its hash differs from the recorded value. For a replayed board, a hash mismatch means that board's data is not used, the board is recorded as "incomplete (integrity: hash mismatch)", and the run continues for the other boards.
 - A required state version is stale.
 - The state schema is invalid.
 - An operation would write outside approved directories.
@@ -219,11 +237,16 @@ Failures are handled in two different ways.
 
 A failed claim check marks that claim as failed or insufficient, keeps it out of verified memory, and is reported. This allows a planted error to be detected without invalidating the rest of the demonstration.
 
-**Network retries and check failures are different.** A transient network error (timeout, HTTP 5xx, connection reset) may be retried once, and the retry counts against the budget. A 4xx response is never retried. A failed evidence check is never retried.
+**Network retries and check failures are different.** A transient network error (timeout, HTTP 5xx, connection reset) may be retried once, and the retry counts against the budget. If no budget is left, the retry is refused and recorded as "not retried (budget)", and the original failure stands. A 4xx response is never retried. A failed evidence check is never retried.
 
 A stale memory write requires rereading the latest state and recomputing the proposed update. Repeating the old write is prohibited.
 
-The report distinguishes complete, partial, refused and failed runs.
+**Run statuses:**
+
+- **Complete:** every board is complete. Claim-check failures may exist; they are listed.
+- **Partial:** at least one board is incomplete or suspect, including a replayed board with a hash mismatch.
+- **Refused:** an integrity failure stopped the run before any board was processed (S0 setup, terms-of-use gate, invalid state schema, or a write outside approved directories).
+- **Failed:** the run stopped because of an unexpected error; the error is recorded.
 
 ## 9. Budgets and Authority
 
@@ -240,6 +263,8 @@ Day-2 live run limits:
 | Overall live run | 120 seconds maximum |
 | Evidence-check retries | None |
 | Applications, emails, logins | 0 |
+
+Requests with a `questions` or `pay_transparency` parameter are refused whenever the parameter is present, whatever its value. Replay requires the full 40-character JS3 commit hash.
 
 If the Greenhouse budget runs short, priority is: listings, then positive controls, then lookups. Lookups are optional; a retry uses a lookup's slot, and skipped lookups are reported as "not run (budget)".
 
@@ -278,8 +303,8 @@ Boards that are incomplete or suspect on either date are listed as "not compared
 
 **Liveness lookups (Greenhouse live run only).** For each Greenhouse board:
 
-1. **Positive control:** look up the lowest posting ID present in that board's November 28 listing. It must return 200 with the same ID and title.
-2. **Lookups:** only if the control passed, look up the 2 lowest posting IDs that were present on November 17 and absent from the complete November 28 listing.
+1. **Positive control:** look up the lowest posting ID (numeric order) present in that board's November 28 listing. It must return 200 with the same ID and title.
+2. **Lookups:** only if the control passed, look up the 2 lowest posting IDs (numeric order) that were present on November 17 and absent from the complete November 28 listing.
 
 These selection rules are fixed in advance to prevent choosing favourable examples. Plaid has no liveness check: its absences are reported only as "previously listed; not present in the latest complete board response" with the November 19 date.
 
@@ -415,6 +440,33 @@ The resulting architectural change is the per-board completeness gate G1, the co
 - **Per-board dates.** Greenhouse compares November 17 with November 28 (live), with November 19 as fallback; Plaid compares November 17 with November 19 (section 10).
 - **Total live budget reduced** from 10 to 8 requests (section 9).
 
+**2026-11-27 — Ambiguities found while writing tests (C3c).**
+
+Chronology: Claude Code wrote the tests, interface stubs and seeded fixtures, and ran the 98 tests once against the unimplemented stubs: 2 static tests passed and 96 raised `NotImplementedError`. It then reported eighteen ambiguities in this plan and checked the real data format read-only. At that point no functioning K2 evidence check, no other implemented check and no JS4 agent run had taken place. The test files and fixtures were not yet committed.
+
+Main finding: Greenhouse escapes its HTML once more, so an ampersand in a posting arrives as `&amp;amp;`. In the saved November 17 Stripe response, 160 of 789 descriptions contain `&amp;amp;`. Version 2.1's normalization did not say how many times to unescape; a single pass would mark correct quotes as absent. This decision was made after inspecting the data format but before any check ran. `PREDICTIONS.md`, including P5 and P6, is unchanged.
+
+Decisions (all eighteen made by me):
+
+1. Normalization defined step by step: repeated unescaping (at most 3 passes) before and after tag replacement, NFKC, whitespace collapse, trimming (section 5).
+2. Each stripped tag becomes one space (section 5).
+3. Leading and trailing whitespace is trimmed (section 5).
+4. "Lowest posting ID" means numeric order (section 10).
+5. Dates are YYYY-MM-DD; timestamps are ISO 8601 with offset (section 6).
+6. A replayed board's hash mismatch is an integrity failure for that board only: its data is not used, it is incomplete, and the run is partial (section 8).
+7. Replay requires the full 40-character commit hash (section 9).
+8. Run statuses complete, partial, refused and failed are defined; claim-check failures alone leave a run complete (section 8).
+9. New phrase for a lookup that returns 200 for a posting missing from the listing (section 6).
+10. A retry at the budget limit is refused and recorded as "not retried (budget)" (section 8).
+11. `questions` and `pay_transparency` are refused whenever present (section 9).
+12. US rule for K3 defined; state-only or missing locations are insufficient. P6 stays as written, so insufficient counts as not agreeing (section 5).
+13. Test-run logs record when fixtures were used; no extra fixture field.
+14. Check modules may import only the standard library and other `agent.checks` modules (section 5).
+15. Interface names chosen by Claude Code are accepted and will be documented in the README.
+16. Memory starts at version 1; each stale-write rejection is also appended to `state/rejections.jsonl` (sections 2, 6).
+17. Unit tests are added for request priority and the 120-second limit; watcher failure and report contents get integration tests later.
+18. The two-worker lost-update test still waits until `PREMORTEM.md` is committed (section 12).
+
 Later changes will be logged here with their actual dates and reasons, rather than rewriting earlier versions.
 
 ## 16. Open Questions and Assumptions
@@ -423,7 +475,7 @@ Later changes will be logged here with their actual dates and reasons, rather th
 2. **Ashby liveness:** No per-posting endpoint is documented, and live Ashby access is no-go in JS4. This claim remains unchecked.
 3. **Historical replay:** The JS4 code must read the exact saved JS3 Git objects and verify their hashes without duplicating full raw responses.
 4. **Memory coordination:** Locking and versioning must be tested to show that concurrent workers cannot silently overwrite each other's updates.
-5. **Independent checking:** The checks must use different source paths or algorithms. Wrapping the JS3 parser in another function is not enough.
+5. **Independent checking:** The checks must use different source paths or algorithms. Wrapping the JS3 parser in another function is not enough. The import rule in section 5 is enforced by a static test.
 6. **Terms of use:** Recorded in `TERMS-GATE.md`. Live collection proceeds only for Greenhouse, within its conditions.
 7. **Source disappearance:** November 17 and November 19 ID differences provide candidates. Absence is only computed for complete boards, and even then does not establish that a job is closed.
 8. **Fallback evidence:** A historical two-date comparison or a seeded demonstration must be labelled accurately and not presented as a fresh live observation.
@@ -434,6 +486,6 @@ Any finding that changes one of these assumptions will be recorded with the affe
 
 ---
 
-**End of PLAN.md — Version 2.1**
+**End of PLAN.md — Version 2.2**
 
 This document describes intended behaviour and planned tests. It does not claim that JS4 has been implemented, that an endpoint has been verified, or that the planned evidence checks and failure experiments have already run.
