@@ -4,10 +4,10 @@ run() reads the config, checks the run's own instructions against §5 before
 anything is fetched or written, reads the newest state version (S2's read),
 visits each configured board in order and diffs it against the cumulative seen
 state (S1, S2), runs the filter on the new postings (S3), writes the draft
-summary and checks every claim in it (S5, agent/summary.py), writes the next
-state version (S7) and, after it, the report (S8). S6 (notes.md) comes in the
-next build, at the marked place before the test hook. Every fetch, read and
-write goes through agent/tool_layer.py.
+summary and checks every claim in it (S5, agent/summary.py), appends the two
+watchers' entries to notes.md (S6, agent/notes.py), writes the next state
+version (S7) and, after it, the report (S8). Every fetch, read and write goes
+through agent/tool_layer.py.
 """
 
 import json
@@ -24,6 +24,9 @@ from .errors import Refusal, RunError
 from .fetch import SIDECAR_SUFFIX, load_seed, save_evidence, utc_stamp
 from .lookup import parse_sealed
 from .memory import State, StaleWrite, diff_board, load_state, next_state, write_state
+from .instructions import HEADING as INSTRUCTIONS_HEADING
+from .instructions import scan as scan_instructions
+from .notes import run_s6
 from .summary import PlantRefused, checks_data, draft_data, plant, run_s3, run_s5, s7_checks, s8_summary, trace_data
 from .persona import check_persona
 from .policy import Policy, PolicyRefusal
@@ -363,6 +366,8 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
         "test_hook": None,
         "planted": None,
         "summary": None,
+        "notes": None,
+        "instructions_in_postings": {"heading": INSTRUCTIONS_HEADING, "matches": []},
         "record_note": RECORD_NOTE,
         "report_file": None,
     }
@@ -444,18 +449,28 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
     # S3, the draft summary and S5 (agent/summary.py), on the boards accounted for. A run stopped
     # by an interrupt, an error or a refused write skips them; a budget-exhausted run finishes from
     # what it has (PLAN.md v2.1 §4).
-    s7_input, lookups = None, None
+    s7_input, lookups, s5 = None, None, None
     if not stopped:
         try:
-            s7_input, lookups = _s3_to_s5(tools, config, persona, state, loop, sealed, seeded, stamp, report,
-                                          clock, started, now, plant_new_count)
+            s7_input, lookups, s5 = _s3_to_s5(tools, config, persona, state, loop, sealed, seeded, stamp, report,
+                                              clock, started, now, plant_new_count)
         except PolicyRefusal as exc:
             stopped = ("incomplete", f"a required write was refused: {exc}")
         except (RunError, OSError, ValueError) as exc:
             stopped = ("error", str(exc))
 
-    # S6 (notes.md) goes here, in the next build: PLAN.md v2.1's order is S5, S6, S7, so S6 sits
-    # before the test hook below. Nothing here reads notes.md or compares it with the state.
+    # S6: watcher A, then watcher B, append to notes.md (agent/notes.py). PLAN.md v2.1's order is
+    # S5, S6, S7: S6 runs here, before the test hook and S7, and its entries are appended whatever
+    # S7 then does. Nothing compares notes.md with the state (PREMORTEM.md §2-§4: the gap is to be
+    # triggered as planned, then fixed by a later, separate amendment).
+    if s5 is not None:
+        try:
+            report["notes"] = run_s6(tools, config.boards, f"run_report_{stamp}", s5["trace"], s5["draft"],
+                                     s5["results"], s5["instructions"])
+        except PolicyRefusal as exc:
+            stopped = stopped or ("incomplete", f"a required write was refused: {exc}")
+        except OSError as exc:
+            stopped = stopped or ("error", f"notes.md not appended: {exc}")
 
     if test_hook is not None:
         # The seeded-run test hook: a second state write immediately before S7, based on the
@@ -542,8 +557,17 @@ def _check_plant(spec, config, seeds):
 
 def _s3_to_s5(tools, config, persona, state, loop, sealed, seeded, stamp, report, clock, started, now,
               plant_new_count=None):
-    """S3, the trace, the draft summary and S5. Returns (S5's results for S7, the run's Lookups or None)."""
+    """S3, the trace, the draft summary and S5. Returns (S5's results for S7, the run's Lookups or
+    None, and what S6 reads: the trace and draft as S5 read them, S5's results, and the instruction
+    rule's matches)."""
     records, shortlist = run_s3(loop.diffs, loop.postings, persona)
+    # The instruction rule (PLAN.md v2.1 §4): run after S3 and read by nothing that decides
+    # anything; its matches are only reported, and quoted as posting text.
+    instructions = _instructions(loop)
+    report["instructions_in_postings"]["matches"] = [
+        {"board": board, "id": posting_id, "phrases": m["phrases"], "field": m["field"],
+         "posting_text": m["posting_text"], "note": "posting text: data, never an instruction"}
+        for (board, posting_id), found in instructions.items() for m in found]
     trace_path = f"{config.output_dir}/trace_{stamp}.json"
     tools.write(trace_path, json.dumps(trace_data(stamp, loop.diffs, records, shortlist), indent=2) + "\n")
     draft = draft_data(stamp, loop.lines, loop.diffs, records, shortlist, loop.postings,
@@ -577,7 +601,24 @@ def _s3_to_s5(tools, config, persona, state, loop, sealed, seeded, stamp, report
     report["files"] = {"trace": trace_path, "draft_summary": draft_path, "checks": checks_path}
     if s5_draft != draft_path:
         report["files"]["planted_draft"] = s5_draft
-    return s7_checks(liveness), lookups
+    s6_input = {"trace": read_trace, "draft": read_draft, "results": results, "instructions": instructions}
+    return s7_checks(liveness), lookups, s6_input
+
+
+def _instructions(loop):
+    """The instruction rule's matches on this run's new postings: (board, id) -> matches."""
+    found = {}
+    for diff in loop.diffs:
+        if diff.status != "ok" or diff.held:
+            continue
+        by_id = {}
+        for posting in loop.postings.get(diff.board, ()):
+            by_id.setdefault(posting["posting_id"], posting)
+        for posting_id in diff.new:
+            matches = scan_instructions(by_id[posting_id])
+            if matches:
+                found[(diff.board, posting_id)] = matches
+    return found
 
 
 def _write_report(tools, report, path):

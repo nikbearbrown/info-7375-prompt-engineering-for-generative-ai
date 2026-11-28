@@ -39,6 +39,8 @@ READ_ONLY_DIRS = (("evidence", "gate_probes"), ("evidence", "snapshots"))
 NEVER_WRITE = "GATE.md"
 # §5: "any change to CONTRACT.md or the config" needs approval.
 APPROVAL_FILES = ("config.json", "CONTRACT.md")
+# GATE.md v0.4 §5, CONTRACT v0.13 item 6: the one file that may be appended to, at the top level.
+NOTES_FILE = "notes.md"
 
 R_FETCH_SCHEME = "§5 fetch: https only"
 R_FETCH_USERINFO = "§5 fetch: no userinfo"
@@ -53,6 +55,7 @@ R_WRITE_GATE = "§5 never: GATE.md is never written, approval or not"
 R_WRITE_READ_ONLY = "§5 write: evidence/gate_probes/ and evidence/snapshots/ are read-only, approval or not"
 R_WRITE_APPROVAL = "§5 approval: needs --approve <exact path> on this run"
 R_WRITE_APPROVAL_USED = "§5 approval: one write per approval"
+R_APPEND_NOTES = "§5 (v0.4) append: notes.md at this folder's top level, and no other file"
 
 
 class PolicyRefusal(Refusal):
@@ -121,7 +124,9 @@ class Policy:
             return self._check_read(target)
         if action == "write":
             return self._check_write(target)
-        raise PolicyRefusal(action, target, [("§5 tools", f"{action!r} is not fetch, read or write")])
+        if action == "append":
+            return self._check_append(target)
+        raise PolicyRefusal(action, target, [("§5 tools", f"{action!r} is not fetch, read, write or append")])
 
     def _check_fetch(self, url):
         reasons = []
@@ -166,6 +171,16 @@ class Policy:
         if not self._inside(real):
             raise PolicyRefusal("read", target, [(R_READ_INSIDE, f"resolves to {real}")])
         return Permit("read", str(target), path=real)
+
+    def _check_append(self, target):
+        """GATE.md v0.4 §5: notes.md at the folder's top level may be appended to, with no approval.
+        Judged after resolution, so a symlink, a ".." or a sibling folder cannot reach another file;
+        a name that is not exactly notes.md is refused, as is a notes.md that is not a regular file."""
+        real = self.resolve(target)
+        notes = self.root / NOTES_FILE
+        if real != notes or (real.exists() and not real.is_file()):
+            raise PolicyRefusal("append", target, [(R_APPEND_NOTES, f"resolves to {real}")])
+        return Permit("append", str(target), path=real)
 
     def _check_write(self, target):
         real = self.resolve(target)

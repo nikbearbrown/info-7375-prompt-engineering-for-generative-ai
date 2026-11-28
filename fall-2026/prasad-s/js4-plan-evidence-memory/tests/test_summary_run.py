@@ -405,7 +405,7 @@ class PlantedError(SummaryCase):
         self.assertEqual(code, 0)
         text = out.getvalue()
         self.assertIn("planted step used: plant-new-count, greenhouse:duolingo new = 99 (constructed)", text)
-        self.assertIn("WITHDRAWN greenhouse:duolingo: greenhouse:duolingo: new = 99 (claimed 99, found 42)", text)
+        self.assertIn("WITHDRAWN greenhouse:duolingo: new = 99 (claimed 99, found 42)", text)
 
     def test_the_step_is_refused_before_any_fetch_or_write(self):
         for spec, why in ((("greenhouse:duolingo", 99), "seeded runs only"),

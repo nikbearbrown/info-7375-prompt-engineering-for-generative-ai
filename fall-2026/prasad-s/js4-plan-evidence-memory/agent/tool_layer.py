@@ -5,6 +5,7 @@ This module is the only JS2 code meant to open the network or write a file;
 the loop is wired to it in CP5b. There is no delete tool (§5 Never).
 """
 
+import fcntl
 import hashlib
 import os
 import socket
@@ -52,6 +53,10 @@ class FetchError(Exception):
         self.kind = kind
         self.url = url
         super().__init__(f"{kind} fetching {url}: {detail}")
+
+
+class NotesChanged(Exception):
+    """notes.md changed between a watcher's fresh read and its append; nothing was appended."""
 
 
 class ToolLayer:
@@ -135,6 +140,31 @@ class ToolLayer:
         with open(permit.path, "xb") as fh:
             fh.write(data)
         self._written[permit.path] = (hashlib.sha256(data).hexdigest(), permit)
+        return permit
+
+    def append(self, path, data, expect=None):
+        """Append bytes to notes.md, the one appendable file (GATE.md v0.4 §5; CONTRACT v0.13 item 6).
+
+        Opened with O_APPEND and never with truncation, so what was there is never changed; there
+        is no rewrite and no delete. expect, when given, is (size, sha256) from the caller's fresh
+        read: under an exclusive lock the file is read again, and if it changed since that read
+        nothing is appended and NotesChanged is raised (PLAN.md v2.1 S6, R9).
+        """
+        if isinstance(data, str):
+            data = data.encode("utf-8")
+        permit = self.policy.check("append", path)
+        fd = os.open(permit.path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            if expect is not None:
+                with open(permit.path, "rb") as fh:
+                    current = fh.read()
+                if (len(current), hashlib.sha256(current).hexdigest()) != tuple(expect):
+                    raise NotesChanged(f"{path} changed after it was read: nothing appended")
+            os.write(fd, data)
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+            os.close(fd)
         return permit
 
     def move(self, source, target):

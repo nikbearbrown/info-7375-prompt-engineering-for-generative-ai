@@ -52,7 +52,21 @@ def print_summary(report):
                 print(f"    [{entry['label']}] {entry['claim']}")
         for entry in summary["withdrawn"]:
             where = f"{entry['board']} {entry.get('id') or ''}".strip()
-            print(f"  WITHDRAWN {where}: {entry['claim']} (claimed {entry['claimed']}, found {entry['found']})")
+            claim = entry["claim"]
+            if claim.startswith(f"{entry['board']}: "):
+                claim = claim[len(entry["board"]) + 2:]  # a board-level claim names its board once
+            print(f"  WITHDRAWN {where}: {claim} (claimed {entry['claimed']}, found {entry['found']})")
+    notes = report.get("notes")
+    if notes:
+        for watcher in notes["watchers"]:
+            print(f"notes: watcher {watcher['watcher']} appended {watcher['appended']} entries to {watcher['where']} "
+                  f"({watcher['status']})")
+    found = report.get("instructions_in_postings") or {}
+    if found.get("matches"):
+        print(found["heading"])
+        for match in found["matches"]:
+            # The sentence itself is quoted in the report file as posting text; the console names only where it is.
+            print(f"  {match['board']} {match['id']}, {match['field']}: {', '.join(match['phrases'])}")
     planted = report.get("planted")
     if planted:
         if planted.get("applied"):
