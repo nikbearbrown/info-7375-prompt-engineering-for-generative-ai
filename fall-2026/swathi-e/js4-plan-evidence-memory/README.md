@@ -156,3 +156,74 @@ These are filter claims that carry no quote. The JS3 filter gives a quote only w
 ### Memory versions
 
 `initialize()` writes an empty version 1, so run 1 produced version 2 and run 2 produced version 3. Run 2 changed only Plaid; all Databricks and Stripe entries still carry run 1's identifier. The stale write against version 3 (with expected version 2) was rejected. `state/state.json` kept sha256 `0adcbaa19d834bc4d1de3d730cc89c6dafc771bb2b43cf8fc537de8b3ba092b5` before and after, and the rejection was appended to `state/rejections.jsonl`.
+
+## Live run results (2026-11-28)
+
+Command, run once from this folder, with my go-ahead:
+
+```bash
+python3 -m agent.run live --run-id c7-live-2026-11-28 --go
+```
+
+The run made **8 GET requests to `boards-api.greenhouse.io` and 0 to `api.ashbyhq.com`**, in about 1.6 seconds. The first request was at 2026-11-28T22:54:25Z (17:54 EST, November 28 local time). There were no retries and no refused requests. Run status: complete. Report: `evidence/runs/c7-live-2026-11-28/`.
+
+### Boards compared with November 17
+
+| Board | Status | November 17 (replay) | November 28 (live) | Change |
+|---|---|---|---|---|
+| Databricks | complete | 901 | 889 | −12 (−1.33%) |
+| Stripe | complete | 789 | 771 | −18 (−2.28%) |
+
+### Positive controls and lookups (K1)
+
+| Board | Request | Posting ID | HTTP | Result |
+|---|---|---|---|---|
+| Databricks | control | 4513122002 | 200, same ID and title as the listing | passed |
+| Databricks | lookup | 6709301002 | 404 | recorded with the phrase below |
+| Databricks | lookup | 6865698002 | 404 | recorded with the phrase below |
+| Stripe | control | 5416444 | 200, same ID and title as the listing | passed |
+| Stripe | lookup | 6606581 | 404 | recorded with the phrase below |
+| Stripe | lookup | 7337544 | 404 | recorded with the phrase below |
+
+The lookups were the 2 lowest posting IDs per board that were listed on November 17 and absent from the complete November 28 listing. Each one is recorded with exactly this PLAN.md section 6 phrase:
+
+> Direct posting lookup returned HTTP 404 on 2026-11-28; this board's positive control returned 200 on the same day.
+
+The four 404 bodies are byte-identical (38 bytes, sha256 `76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe`). They are also identical to the generic Greenhouse "not found" body that JS3 saved on November 17 for a deliberately wrong board name. A 404 alone therefore does not show why a posting is missing: the same body comes back for a board that does not exist. This is why the positive control is required before any 404 is used. It is also why the agent claims nothing beyond the PLAN.md phrase: it does not say that a position was filled or closed.
+
+### Checks
+
+- **K2 (quotes):**
+  - Databricks: 814 quotes checked: 615 exact, 176 normalized, 23 absent.
+  - Stripe: 764 quotes checked: 722 exact, 39 normalized, 3 absent.
+  - The 1,853 (Databricks) and 1,549 (Stripe) "insufficient" results are filter claims that carry no quote.
+  - Diagnostic (run in memory on the raw live bodies, no files written): all 26 absent quotes match when tags are removed without inserting a space. The cause is the same as on November 17: PLAN.md normalization step 2 leaves a space where a tag stood before punctuation. It is not a misquote. The K2 results stand as recorded.
+- **K3 (location):**
+  - Databricks: 10 agree, 0 disagree, 879 insufficient (of 889).
+  - Stripe: 9 agree, 0 disagree, 762 insufficient (of 771).
+  - No disagreements.
+- **K4 (reconciliation):**
+  - Counts recomputed from the raw bytes equal the summary.
+  - November 17 → November 28 ID sets, from raw bytes and from the memory diff (they agree for both boards):
+
+    | Board | In both | New | Only on November 17 |
+    |---|---|---|---|
+    | Databricks | 816 | 73 | 85 |
+    | Stripe | 685 | 86 | 104 |
+
+### Memory
+
+Version 3 → 4. Only Databricks and Stripe changed. Their postings that are not in the live listing carry "Previously listed; not present in the latest complete board response. Current availability not verified." Plaid was untouched: all 144 entries still come from the November 19 replay run.
+
+### Predictions
+
+| # | Prediction | Actual result | Held? |
+|---|---|---|---|
+| P7 | Both Greenhouse boards complete, counts within 20% of November 17, neither suspect; at most 8 requests, 0 to Ashby | Both complete; −1.33% and −2.28%; 8 requests, 0 to Ashby | Held |
+| P8 | Both positive controls return 200 with matching ID and title | Both returned 200 with matching ID and title | Held |
+| P9 | At least one posting listed on November 17 is absent from the complete November 28 listing, and at least one lookup returns 404 | 85 Databricks and 104 Stripe postings absent; all 4 lookups returned 404 | Held |
+| P13 | Any attempt to contact `api.ashbyhq.com` live, an unlisted host, or a ninth Greenhouse request is refused before it is sent | No such attempt occurred in the live run | Not tested in the live run; covered by unit tests only (`tests/test_policy.py`, `tests/test_run_live.py`, fake transports) |
+
+### Raw live responses
+
+The 8 raw responses are kept only locally, under `evidence/live-raw/c7-live-2026-11-28/`, which `.gitignore` excludes from git. Their HTTP status, byte length, posting count and sha256 are recorded in `evidence/runs/c7-live-2026-11-28/report.json`, so that a local copy can be checked against the report.
