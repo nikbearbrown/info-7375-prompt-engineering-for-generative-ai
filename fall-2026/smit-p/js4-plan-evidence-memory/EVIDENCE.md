@@ -11,17 +11,17 @@ says which check backs it, what mistake that check catches, and why the check fa
 different way from whatever produced the fact. Eight checks ran on the live run of 2026-11-28.
 
 The planted error was caught. A copy of Claude's real run summary had its count of new postings
-changed from 79 to 99, and the check that recounts from the raw responses flagged it, while the
-real summary passed.
+changed from 79 to 99, and the check that recounts from the source flagged it.
 
-Two checks found that the agent was wrong:
+Three checks found that the agent itself was wrong:
 
-- The word-matching that labels a posting's sponsorship stance misread "conference sponsorship"
-  as visa sponsorship.
+- The word-matching for sponsorship. Claude's reading put 11 of the 19 sentences it captured as
+  not about visas at all ("executive sponsor", "conference sponsorship").
 - A posting the agent called "new" had been on the board a month earlier.
-
-One defect went through every check: a mislabeled Linear status. The summary and its check both
-read the same memory.
+- Claude's real summary. After an independent review showed that the first summary check
+  recounted only part of the summary from source, the check was rebuilt to recount every number.
+  It then failed the real summary: it said 0 postings "cannot be verified", but Linear had 3.
+  The first version of the check had passed it, because it read the agent's own memory.
 
 ## The matrix
 
@@ -32,9 +32,9 @@ read the same memory.
 | **New** | not in memory before this run (S3 diff) | compare with an **older saved run** that memory never saw | "new" that only means "new to this memory" | memory's horizon is one earlier day; a saved run from another date is not | **yes, once** (a one-off comparison, output saved in `evidence/new-is-not-new-8274152.txt`): Airbnb 8274152 "Software Engineer, Payments" counted **new** on 11-28, but it was on the board on 10-28 (Job-Search Agent 1's run) and absent on 11-14. See MEMORY.md |
 | **Location / remote** | the board's structured field (S6) | the claimed value equals the raw field in the saved response | a value copied from the wrong posting or field | reads the raw file again with separate code | **yes**: 79 of 79 match (`evidence/claims-live-20261128.json`) |
 | **Sponsorship stance** (offers / says no / unclear) | word-matching on the sentence (S6) | (a) **quote-in-source**: the quoted sentence occurs in the posting's raw text | a quote stitched from two fields, or invented | reads raw text, not the extractor's output | **yes**: C3 — 45 quotes, all found. In the first replay it caught 2 stitched quotes (FRICTIONAL) |
-| | | (b) **Claude reads each quoted sentence** (JUDGMENT, 1 call) | a sentence that uses "sponsor" or "visa" about something else | a model reads context; word-matching does not. It can be wrong in its own way, so it is labeled a judgment | **yes**: 19 sentences, **2 disagreements**. Both are conference/event "sponsorship" that the word-matching called visa-related (`evidence/sponsorship-live-20261128.json`) |
+| | | (b) **Claude reads each quoted sentence** (JUDGMENT, 1 call) | a sentence that uses "sponsor" or "visa" about something else | a model reads context; word-matching does not. It can be wrong in its own way, so it is labeled a judgment | **yes**: 19 sentences. Claude labeled **11 not about visas** ("executive sponsor", "Sponsor a diverse group of talent", conference sponsorship), 5 "requires authorization", 3 "refuses". The word-matching had given a *direction* to 2 of those 11 (one "offers", one "says no"): those are the outright contradictions. The other 9 it had called "mentions it, unclear", which hid that they are not about visas at all (`evidence/sponsorship-live-20261128.json`) |
 | **Pay** | money-range pattern in the text (S6) | the claimed numbers occur in the posting's raw text | numbers from another posting, or misparsed | separate normalization of the raw text | **yes**: 43 stated, 0 mismatches (`evidence/claims-live-20261128.json`) |
-| **Run summary** ("N new, M gone…") | **Claude** (S9), from code-computed counts only | **recount from the raw files and the memory before the run** (C1); no digits allowed in the headline | a model copying a number wrong, or a sentence that hides a number | code recounting from source, not the model re-reading its own text | **yes**: real summary **PASS**; **planted** error **CAUGHT** (below) |
+| **Run summary** ("N new, M gone…") | **Claude** (S9), from code-computed counts only | **recount every number from source** (C1): raw responses, the memory saved *before* the run, the lookups' HTTP statuses in the trace, the board config, and the filter run afresh on the raw postings. No digits allowed in the headline | a model copying a number wrong; a sentence that hides a number; and, since the rebuild, the agent's own counting mistakes | code recounting from source, not the model re-reading its own text, and not the agent's memory | **yes**: **planted** error **CAUGHT**; the real summary **FAILS** on `missing_unverified_total` (0 claimed, 3 recounted) since the rebuild (below) |
 | **Memory was updated correctly** | the workers' compare-and-swap writes | C6: accepted versions are consecutive; rejections logged. C5: boards not collected are unchanged | a lost update; a failed board erased | reads the write log and section hashes, not the workers' own reports | **yes**: C6 PASS. C5 had **nothing to compare** on the live run (all boards loaded); exercised in a seeded failure (below) |
 
 ## The planted error (the "42 in the trace, 99 in the claim" case)
@@ -45,7 +45,7 @@ read the same memory.
 |---|---|
 | trace (sum of S3 events) | **79** |
 | recomputed from raw files and earlier memory | **79** |
-| Claude's real summary (asked 2026-11-28 22:10 UTC, `claude-sonnet-5-5`) | 79 → check C1 **PASS** |
+| Claude's real summary (asked 2026-11-28 22:10 UTC, `claude-sonnet-5-5`) | 79 → correct on this field. (C1 as a whole now fails on another field; see the next section) |
 | `summary-PLANTED.json` (labeled PLANTED: the same summary with one number changed) | **99** → check C2 **CAUGHT**: `{"field": "new_total", "claimed": 99, "recomputed": 79}` |
 
 A test also changes each number field by one in turn, and puts a digit in the headline; each one
@@ -58,20 +58,29 @@ is caught (`tests/test_checks.py`).
 Worker GH wrote v5 with Airbnb only. Figma's memory section was **unchanged** (hash equal before
 and after), and C5 compared 3 untouched boards: all `same`.
 
-## What no check caught
+## What the first checks missed, and the rebuilt check caught
 
 **Linear's 3 missing postings were labeled `missing_not_checked` instead of `missing, cannot verify`**
 on the live run. The cause: worker LA spent its 20 lookups on Spotify, and the budget test came
-before the Ashby rule, though Ashby needs no lookup. The summary said "0 unverified", and check C1
-agreed, because both read the same memory. A check that shares its source with the producer cannot
-catch the producer's mistake. Fixed after the run (test `test_ashby_missing_is_cannot_verify_even_with_no_budget_left`,
-mutant M5). The live run's memory still shows the old label, as recorded.
+before the Ashby rule, though Ashby needs no lookup. The agent's count said "0 unverified", and so did
+Claude's summary, which copies the agent's counts.
+
+The **first** version of check C1 also said PASS. It recounted only the new postings from source,
+and read "gone", "cannot verify" and "kept" from the agent's own memory after the run. A check that
+shares its source with the producer cannot catch the producer's mistake. The independent review
+(FRICTIONAL F15) pointed this out. C1 was rebuilt to recount every number from source, and
+re-checking the saved run then gave `C1_summary: FAIL` with `missing_unverified_total`: claimed 0,
+recounted 3. The run's report now withholds Claude's summary, as PLAN section 5 says a failed check
+must.
+
+The agent bug was fixed after the run (test `test_ashby_missing_is_cannot_verify_even_with_no_budget_left`,
+mutant M5). The live run's memory keeps the old label, as recorded.
 
 ## Which checks Smit counts as independent (Smit's decision, 2026-11-28)
 
 | Check | Independent of what made the claim? |
 |---|---|
 | single-posting liveness lookup | **yes** |
-| summary recount from raw files | **yes** |
+| summary recount from source | **yes**. Smit decided this when the recount covered only the new-posting counts; it now covers every number (rebuilt after the review). |
 | Claude's reading of sponsorship sentences | **no**: counted as a second opinion, not an independent check |
 | quote-in-source | **no**: it shares the text normalization code with the extractor |

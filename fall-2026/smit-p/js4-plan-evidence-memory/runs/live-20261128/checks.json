@@ -15,7 +15,7 @@
   },
   "new_total": 79,
   "gone_total": 36,
-  "missing_unverified_total": 0,
+  "missing_unverified_total": 3,
   "kept_total": 2,
   "ids": {
    "new": {
@@ -119,8 +119,14 @@
    ]
   },
   "C1_summary": {
-   "result": "PASS",
-   "differences": [],
+   "result": "FAIL",
+   "differences": [
+    {
+     "field": "missing_unverified_total",
+     "claimed": 0,
+     "recomputed": 3
+    }
+   ],
    "model": [
     "claude-sonnet-5-5"
    ],
@@ -134,6 +140,11 @@
      "field": "new_total",
      "claimed": 99,
      "recomputed": 79
+    },
+    {
+     "field": "missing_unverified_total",
+     "claimed": 0,
+     "recomputed": 3
     }
    ]
   },

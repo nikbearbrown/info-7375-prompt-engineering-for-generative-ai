@@ -42,8 +42,12 @@ Its provenance fields carry the 2026-11-14 fetch times.
 
 ## The stale write, rejected
 
-In the live run the two workers happened not to collide: GH wrote v3 at 22:10:13, LA read v3 and
-wrote v4 at 22:10:22. So the rejection was forced (PREMORTEM.md, WORKERS.md), on a copy of v4:
+In the live run both workers **did** read the same version: at step S1 (22:10:00 UTC) both read v2.
+No write was rejected, because S7 does not write from that early read. `memory.update()` re-reads the
+file under the lock just before writing, so GH re-read v2 and wrote v3 at 22:10:13, and LA re-read v3
+and wrote v4 at 22:10:22. The compare-and-swap only guards the milliseconds between that re-read and
+the write. That is a design choice: it makes the race the premortem predicted rare, not impossible,
+and it is the reason the rejection had to be forced to be seen (PREMORTEM.md, WORKERS.md), on a copy of v4:
 
 ```text
 GH ACCEPTED  read 4 -> 5

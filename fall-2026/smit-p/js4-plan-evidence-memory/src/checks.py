@@ -53,34 +53,50 @@ def _norm(t):
 
 
 def recompute(run_id):
+    """Every summary number from SOURCE records, never from the agent's own memory-after or notes:
+    raw responses, the memory saved before the run, the lookups recorded in the trace (HTTP facts,
+    not conclusions), the board config, and the filter run afresh on the raw postings.
+    (The first version read gone / missing / kept from memory-after, so it agreed with the agent's
+    own mistake on Linear; found by the independent review.)"""
+    import postings as js3_parser                                # Job-Search Agent 3's parser, not the agent's
     d = os.path.join(ROOT, "runs", run_id)
     before = (_load(os.path.join(d, "memory-before.json"), {}) or {}).get("data") or {"boards": {}}
-    after = (_load(_after(run_id, "memory-after.json", "state.json"), {}) or {}).get("data") or {"boards": {}}
-    notes = (_load(_after(run_id, "notes-after.json", "notes.json"), {}) or {}).get("data") or {"entries": []}
+    with open(os.path.join(ROOT, "config", "boards.json"), encoding="utf-8") as f:
+        ats = {b["board"]: b["ats"] for b in json.load(f)["boards"]}
+    with open(os.path.join(ROOT, "persona", "aarav-patel.resume.json"), encoding="utf-8") as f:
+        skills = flt.resume_skills(json.load(f))
+    lookups = {}
+    for fn in sorted(os.listdir(d)):
+        if fn.startswith("trace-"):
+            with open(os.path.join(d, fn), encoding="utf-8") as f:
+                for x in f:
+                    t = json.loads(x)
+                    if t["step"] == "S4":
+                        lookups[(t["board"], t["posting_id"])] = t["http"]
     out = {"run_id": run_id, "boards_collected": [], "new_by_board": {}, "new_total": 0, "gone_total": 0,
-           "missing_unverified_total": 0, "kept_total": 0}
+           "missing_unverified_total": 0, "kept_total": 0, "ids": {"new": {}}}
     for fn in sorted(os.listdir(os.path.join(d, "raw"))) if os.path.isdir(os.path.join(d, "raw")) else []:
         board = fn[:-5]
-        sec = after["boards"].get(board) or {}
-        if (sec.get("last_collected") or {}).get("run_id") != run_id:
-            continue                                             # fetched but not collected (or stopped)
-        with open(os.path.join(d, "raw", fn), encoding="utf-8") as f:
-            ids = _raw_ids(board, json.load(f))
-        prev = set((before["boards"].get(board) or {}).get("postings", {}))
-        new = sorted(ids - prev)
+        try:
+            body = _load(os.path.join(d, "raw", fn))
+            ids = _raw_ids(board, body)
+        except (ValueError, AttributeError, TypeError, KeyError):
+            continue                                             # not a board response: not collected
+        prev = (before["boards"].get(board) or {}).get("postings", {})
+        prev_listed = {i for i, p in prev.items() if p["status"] != "gone"}
+        if prev_listed and len(ids) < 0.5 * len(prev_listed):   # rule D1: the board stopped, not collected
+            continue
+        new = sorted(ids - set(prev))
+        missing = prev_listed - ids
         out["boards_collected"].append(board)
         out["new_by_board"][board] = len(new)
         out["new_total"] += len(new)
-        for pid, p in sec.get("postings", {}).items():
-            ev = p.get("status_evidence") or {}
-            if ev.get("run_id") == run_id and p["status"] == "gone":
-                out["gone_total"] += 1
-            if ev.get("run_id") == run_id and p["status"] == "missing_unverified":
-                out["missing_unverified_total"] += 1
-    out["kept_total"] = sum(1 for n in notes["entries"] if n["run_id"] == run_id and n["filter"]["verdict"] == "keep")
-    out["ids"] = {"new": {b: sorted(set(_raw_ids(b, _load(os.path.join(d, "raw", b + ".json"))))
-                              - set((before["boards"].get(b) or {}).get("postings", {})))
-                          for b in out["boards_collected"]}}
+        out["ids"]["new"][board] = new
+        out["gone_total"] += sum(1 for i in missing if lookups.get((board, i)) == 404)
+        if ats[board] == "ashby":
+            out["missing_unverified_total"] += len(missing)
+        parsed = {p["id"]: p for p in js3_parser.PARSERS[ats[board]](board, body)}
+        out["kept_total"] += sum(1 for i in new if i in parsed and flt.judge(parsed[i], skills)["verdict"] == "keep")
     return out
 
 
@@ -103,7 +119,7 @@ def check_summary(reply_text, truth):
     return {"result": "FAIL" if diffs else "PASS", "differences": diffs}
 
 
-def run_all(run_id):
+def run_all(run_id, write=True):
     d = os.path.join(ROOT, "runs", run_id)
     truth = recompute(run_id)
     res = {}
@@ -162,7 +178,7 @@ def run_all(run_id):
     res["C4_gone"] = {"result": "FAIL" if gone_bad else "PASS", "gone_checked": gone_n, "without_evidence": gone_bad}
     collected = set(truth["boards_collected"])
     untouched = {}
-    for b in set(before["boards"]) - collected:
+    for b in sorted(set(before["boards"]) - collected):
         h0 = hashlib.sha256(json.dumps(before["boards"][b], sort_keys=True).encode()).hexdigest()
         h1 = hashlib.sha256(json.dumps(after["boards"].get(b), sort_keys=True).encode()).hexdigest()
         untouched[b] = "same" if h0 == h1 else "CHANGED"
@@ -192,8 +208,9 @@ def run_all(run_id):
             leaks.append(f"unexpected field in note {n['posting_id']}")
     res["C7_data_only"] = {"result": "FAIL" if leaks else "PASS", "problems": leaks,
                            "flagged_notes": [f"{n['board']}:{n['posting_id']}" for n in notes if n["flags"]]}
-    with open(os.path.join(d, "checks.json"), "w", encoding="utf-8") as f:
-        json.dump({"recomputed": truth, "checks": res}, f, indent=1, ensure_ascii=False)
+    if write:
+        with open(os.path.join(d, "checks.json"), "w", encoding="utf-8") as f:
+            json.dump({"recomputed": truth, "checks": res}, f, indent=1, ensure_ascii=False)
     return res
 
 

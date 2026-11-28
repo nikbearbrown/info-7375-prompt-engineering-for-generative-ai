@@ -23,8 +23,12 @@ never shown to Claude.
 | code | `src/agent.py` `Worker` | the same |
 | shared | `memory/state.json`, `memory/notes.json`, through `src/memory.py` | the same |
 
-Live run 2026-11-28: both started 22:10:00 UTC, fetched in parallel, and wrote one after the other
-(GH v3 at 22:10:13, LA v4 at 22:10:22). Each wrote only its own boards and copied the others.
+Live run 2026-11-28: both started 22:10:00 UTC and both **read memory v2 at the same moment** (S1),
+the exact starting point of the predicted failure. No write was rejected, because the memory write
+re-reads the file under a lock just before writing: GH re-read v2 and wrote v3 at 22:10:13, LA re-read
+v3 and wrote v4 at 22:10:22. The version check guards only the moment between that re-read and the
+write, so a real collision needs two writes within milliseconds. That is why it had to be forced.
+Each worker wrote only its own boards and copied the others.
 
 ## Are they independent? (Smit's judgment, 2026-11-28)
 
@@ -42,8 +46,10 @@ the shared code is the equivalent risk.
 update**. Both workers read version V, and the second write wipes out the first worker's boards.
 Smit's prediction of the design: **it catches it**.
 
-**Triggered** (`python3 src/trigger_lost_update.py --name trigger-20261128`, script committed in
-`2dccbd7a` before it ran): on a copy of memory v4, a barrier made both workers read v4 before either wrote.
+**Triggered** (`python3 src/trigger_lost_update.py --name trigger-20261128`; script committed in
+`2dccbd7a`, stamped the same second as the trigger's first write, so the order is likely but cannot be
+proven from timestamps alone. PREMORTEM.md's commit `253f48a5` is 7 minutes earlier, which is what
+matters). On a copy of memory v4, a barrier made both workers read v4 before either wrote.
 
 | Race | Write log | Final memory | Both workers' changes kept? |
 |---|---|---|---|

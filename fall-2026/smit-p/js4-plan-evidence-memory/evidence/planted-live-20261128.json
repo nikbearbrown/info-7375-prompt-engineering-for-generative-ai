@@ -3,8 +3,14 @@
  "claude_summary_new_total": 79,
  "planted_new_total": 99,
  "C1_real_summary": {
-  "result": "PASS",
-  "differences": [],
+  "result": "FAIL",
+  "differences": [
+   {
+    "field": "missing_unverified_total",
+    "claimed": 0,
+    "recomputed": 3
+   }
+  ],
   "model": [
    "claude-sonnet-5-5"
   ],
@@ -18,6 +24,11 @@
     "field": "new_total",
     "claimed": 99,
     "recomputed": 79
+   },
+   {
+    "field": "missing_unverified_total",
+    "claimed": 0,
+    "recomputed": 3
    }
   ]
  }

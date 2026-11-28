@@ -14,8 +14,11 @@ across days without fooling itself.
   saved responses of a real collection on 2026-11-14. The second day ran live on 2026-11-28 and found
   79 new postings and 36 proven gone.
 - **The checks.** Every claim the agent makes about a posting was checked against the source. The
-  checks caught a planted wrong number in Claude's summary (99 claimed, 79 real) and two misread
-  "sponsorship" sentences. They also showed that one "new" posting had been on the board a month earlier.
+  checks caught a planted wrong number in a copy of Claude's summary (99 claimed, 79 real). They also
+  found sponsorship false friends (11 of 19 captured sentences are not about visas) and a "new" posting
+  that had been on the board a month earlier. After an independent review, the summary check was
+  rebuilt to recount everything from source, and it then failed Claude's real summary on a real agent
+  bug (0 vs 3 unverifiable Linear postings).
 - **The memory** turned away a stale write, and the failure Smit predicted in advance (a lost update)
   was triggered on purpose and caught.
 
@@ -29,7 +32,7 @@ Python 3 (tested 3.12.7, macOS), **standard library only** (uses `fcntl`, so mac
 `claude` command line (tested 2.1.323, signed in) is needed only for the summary and the sponsorship check.
 Run everything from this folder.
 
-Run the 17 offline tests:
+Run the 19 offline tests:
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -101,7 +104,7 @@ All on 2026-11-28 (US Eastern); timestamps inside files are UTC.
 | Endpoint checks for the review | **live**, 5 GETs | Ashby single posting → 401; a wrong board → the same 404 as a removed job | `review/endpoint-checks-2026-11-28.txt` |
 | Day 1 | **replay** of the saved 2026-11-14 live responses (no requests) | memory v1 (LA), v2 (GH); 473 postings | `runs/replay-20261114/` |
 | Day 2 | **live**, 4 board GETs + 40 lookups (20 per worker), 1 Claude call | 79 new, 36 gone (404 + board 200), 45 missing not checked (budget) + 3 Linear mislabeled (F6), 2 kept; memory v3 (GH), v4 (LA) | `runs/live-20261128/` |
-| Evidence checks | **live** (2 lookups, 1 Claude call) and offline | planted 99 vs 79 caught; 2 of 19 sponsorship readings disagree; 79/79 locations and 43/43 pay ranges match | `evidence/`, `EVIDENCE.md` |
+| Evidence checks | **live** (2 lookups, 1 Claude call) and offline | planted 99 vs 79 caught; real summary fails on Linear 0 vs 3 (rebuilt check); 11 of 19 sponsorship sentences not about visas; 79/79 locations and 43/43 pay ranges match | `evidence/`, `EVIDENCE.md` |
 | Premortem trigger | offline, on copies of memory v4 | rule: second write rejected, both kept; control: one update lost | `runs/trigger-20261128/`, `WORKERS.md` |
 | Injection | **SEEDED** posting, temporary folder | stored as data only, flagged, never in Claude's input | `evidence/injection-SEEDED.json` |
 | Failed board | **SEEDED** Figma 503, copy of memory v4 | Figma's memory unchanged; check C5 compared 3 boards | `evidence/failed-board-SEEDED.json` |
@@ -131,7 +134,7 @@ Claude calls made by the agent: 2 (summary, $0.010; sponsorship reading, $0.012)
 | Property | Test or check |
 |---|---|
 | A stale write is rejected; versions count up and are kept; a retry re-applies to the new version; two real processes racing → one accepted, one rejected | `tests/test_memory.py` (5 tests) |
-| Every number field in the summary, and digits in its headline, are caught when wrong | `tests/test_checks.py`; planted 99 vs 79 caught (C2) |
+| Every number field in the summary, and digits in its headline, are caught when wrong; the counts are recounted from source | `tests/test_checks.py` (re-runs all checks on the saved run); planted 99 vs 79 caught (C2); real summary caught on 0 vs 3 (C1) |
 | "Gone" only with a 404 on the posting and a 200 on its board list in the same run | check C4 on the live run (36/36) |
 | A failed board's memory is not erased | SEEDED Figma failure, check C5 |
 | Posting text is stored as data, flagged, never in Claude's input | C7; SEEDED injection demo; `test_instruction_like_text_is_flagged` |
