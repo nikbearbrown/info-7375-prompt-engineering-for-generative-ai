@@ -1,6 +1,7 @@
 """Hosts, budgets, terms gate and write locations (PLAN.md sections 8, 9, 13)."""
 
 import hashlib
+import http.client
 import json
 import pathlib
 import time
@@ -153,7 +154,7 @@ class Policy:
         timeout = min(TIMEOUT_SECONDS, RUN_LIMIT_SECONDS - self.elapsed())
         try:
             return transport(url, timeout=timeout)
-        except OSError as exc:  # TimeoutError, ConnectionResetError, URLError and other network failures
+        except (OSError, http.client.HTTPException) as exc:  # timeouts, resets, URLError, IncompleteRead ...
             if timeout <= 0 and not isinstance(exc, TimeoutError):
                 return TimeoutError(f"timeout of {timeout} s")
             return exc

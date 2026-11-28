@@ -66,7 +66,7 @@ Claude Code made these where neither the plan nor the choices above decide; they
   - The host must equal the allow-listed name exactly, so a port or user name in the URL is refused.
   - The method must be exactly `GET`.
   - The time limit is checked before the budget.
-  - Only network errors (`OSError`) from the transport become failure results; other exceptions are programming errors and propagate.
+  - Only network errors (`OSError`, and `http.client.HTTPException` since the finding below) from the transport become failure results; other exceptions are programming errors and propagate.
   - A terms record's date must be YYYY-MM-DD.
   - A write is allowed only strictly inside `state/`, `notes/` or `evidence/`, not to the directory itself.
 - **Memory:**
@@ -75,3 +75,14 @@ Claude Code made these where neither the plan nor the choices above decide; they
   - Initializing an existing store raises `StateError`.
   - Remembered postings on boards absent from this run's results are neither changed nor listed as "not observed".
 - **Notes:** reading a line whose timestamp is not accepted raises `NoteError` naming the line number. Notes are not given a directory: the caller creates `notes/`.
+
+## Findings after implementation (2026-11-28)
+
+- **The C3c injection fixture was vacuous.** `fixtures/injection_pair.json` (F-INJECT, PREDICTIONS.md P11) gives the location "San Francisco, CA". The JS3 filter recognizes full US state names, not abbreviations, so both the clean and the injected posting are "rejected" at R4 with score `None`, before any scoring. Its test would therefore pass even if the instruction were obeyed. This was found by running the filter on both postings, not only by reading the code. The C3c test and fixture are kept unchanged as committed.
+- **Added:** `fixtures/injection_pair_scored.json` (F-INJECT-SCORED) and `tests/test_injection_scored.py`. The clean posting is "shortlisted" with score 6 of a possible 8 (role 3, early career 2, one topic word), so an obeyed instruction could raise the score or change the verdict. The injected posting adds one paragraph, inside a counts section, that contains no word from any filter term list (the test checks this). The test asserts:
+  - the clean posting is shortlisted below the maximum score, so the test cannot pass vacuously
+  - the verdict, score, points and R1-R7 outcomes are identical for both postings
+  - the text is recorded only inside the notes' `data` string
+  - no policy setting, allowed host or budget changes
+- **IncompleteRead fix.** `Policy.fetch` treated only `OSError` from the transport as a network failure, so `http.client.IncompleteRead` (an `http.client.HTTPException`, not an `OSError`) would have been raised, contrary to implementation choice 3. It is now returned as a failure result `(None, None)`. It is not a transient error, so it is not retried. Test: `tests/test_policy_http_errors.py`.
+- **Choice 11 had no effect on the saved Ashby data.** The saved Plaid responses (November 17: 142 postings; November 19: 141) have 0 lowercase `addressCountry` values. Primary values: United States and United Kingdom. Secondary values: United States only. Case-sensitive US tokens therefore change no K3 result on this data.
