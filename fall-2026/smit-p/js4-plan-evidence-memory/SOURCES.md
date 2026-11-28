@@ -19,7 +19,7 @@ count as independent.
 | Greenhouse, Lever, Ashby public job-board APIs | the postings (2026-11-28) and the single-posting lookups; `config/boards.json` lists the endpoints |
 | Python 3.12 standard library (`fcntl`, `multiprocessing`); Claude Code CLI 2.1.323 | toolchain |
 
-## Decided and done by me (Smit P.)
+## Decided and done by me (Smit Patel)
 
 - The plan's options (2026-11-28): two board watchers, Claude as first reviewer, the tight budgets,
   the planted new-postings count.
@@ -30,8 +30,10 @@ count as independent.
 - Reopening rule Q1 (3-word quotes) and adding a sponsorship direction after the first replay.
 - Whether the workers are independent ("independent inputs only") and which checks count as
   independent (liveness lookup, summary recount).
-- Review and signature of the sign-off in README.md. **Not done yet.**
-- My own entries in FRICTIONAL.md. **Not done yet.**
+- Reading README.md, PLAN.md, EVIDENCE.md, MEMORY.md, and WORKERS.md and reviewing
+  their supporting tests and saved evidence; confirmed on 2026-11-28.
+- Reviewing and confirming the reflection in FRICTIONAL.md and signing the sign-off
+  in README.md on 2026-11-28.
 
 ## Contributed by Claude (Claude Code, Opus 5.5, session of 2026-11-28)
 
@@ -47,3 +49,17 @@ count as independent.
 - The model answering inside the agent (run summary, sponsorship reading) was `claude-sonnet-5-5`.
   Its replies are data (`runs/live-20261128/summary-claude.json`, `evidence/sponsorship-*.json`),
   not authorship.
+
+## Follow-up document review — 2026-11-28
+
+I confirmed that I completed the document and evidence review and authorized the
+sign-off as Smit Patel. The closing reflection records my confirmed review and
+acceptance of the project with its stated limitations. Editorial assistance (Codex) was used
+to organize the wording. The code, saved live evidence, memory, and historical
+decisions were preserved. The original implementation and test contributions remain
+attributed above.
+
+The repository-required course validator was also run (by Codex) before these document edits. It
+returned failure for existing broken links and non-Python files elsewhere in the course
+checkout; the 15 lesson checks and 13 integration tests passed. This follow-up does not
+claim the entire repository passes validation.

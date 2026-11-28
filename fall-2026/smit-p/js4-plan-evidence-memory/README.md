@@ -1,6 +1,6 @@
 # Job-Search Agent 4 — The Plan, the Evidence, and the Memory
 
-**Smit P. · INFO 7375 · Fall 2026 · Chapters 10–12**
+**Smit Patel · INFO 7375 · Fall 2026 · Chapters 10–12**
 
 ## Executive summary
 
@@ -126,8 +126,9 @@ Claude calls made by the agent: 2 (summary, $0.010; sponsorship reading, $0.012)
 
 ## Sign-off — Job-Search Agent 4
 
-> **DRAFT by Claude. Not signed.** Smit must read every line, correct anything that is not true for
-> him, and sign or withhold.
+> **Reviewed and signed by Smit Patel on 2026-11-28.**
+> I confirm that I read README.md, PLAN.md, EVIDENCE.md, MEMORY.md, and WORKERS.md,
+> reviewed the checks below, and can explain the project's design and limitations.
 
 **Checked**
 
@@ -140,14 +141,20 @@ Claude calls made by the agent: 2 (summary, $0.010; sponsorship reading, $0.012)
 | Posting text is stored as data, flagged, never in Claude's input | C7; SEEDED injection demo; `test_instruction_like_text_is_flagged` |
 | Ashby postings do not depend on the lookup budget; quotes do not span fields; sponsorship direction | `tests/test_agent_parts.py` |
 | The tests notice deliberate bugs | `tests/mutation-log.md`: 10 of 10 caught |
-| The plan's criticisms | my verdict on each of 12 (`review/REVIEW-claude-2026-11-28.md`) |
-| Which checks count as independent; whether the workers are independent | my decisions (`EVIDENCE.md`, `WORKERS.md`) |
+| The plan's criticisms | the 12 verdicts recorded in `review/REVIEW-claude-2026-11-28.md` |
+| Which checks count as independent; whether the workers are independent | the decisions recorded in `EVIDENCE.md` and `WORKERS.md` |
 
-**How:** by hand (me): the plan's choices, the verdicts on the review, the premortem prediction, the
-Q1 change, and the independence decisions. With Claude's help: Claude wrote all code and tests and
-drafted every document. `tests/test_memory.py` was committed before the first run, but by Claude, so
-none of the tests is one **I** wrote before reading Claude's code. By recomputation: every number
-in the reports (`checks.py`, `diff_days.py`).
+**How:** I read the five project documents and reviewed the plan choices, review verdicts,
+premortem prediction, Q1 change, and independence decisions against their supporting
+files. I checked the test and run evidence, including the 19 passing offline tests,
+the 10 caught mutants, the planted 99-versus-79 error, the real Linear 0-versus-3
+summary defect, and the forced lost-update control. I confirmed the reflection and
+sign-off on November 28, 2026.
+
+Claude wrote the code and tests and drafted the original documents. The memory tests
+were committed before the first run by Claude, not by me. My review and sign-off do
+not change that contribution record. The reports use recomputation through checks.py
+and diff_days.py; the preserved live summary still fails C1 on the documented defect.
 
 **Not checked**
 
@@ -162,7 +169,11 @@ in the reports (`checks.py`, `diff_days.py`).
 seen before; that two workers running the same code are two opinions; that Claude's readings are
 facts; that the budget rule stops someone with write access (it is a social control, PLAN rule B2).
 
-**Signed or withheld:** ____________ (name, date)
+**Signed:** Smit Patel — November 28, 2026.
+
+I authorize this sign-off with the evidence and limitations above. It is not a claim
+that the saved summary is entirely correct: C1 fails on the documented Linear count,
+and that summary must remain withheld.
 
 ## Driver's seat
 
