@@ -30,7 +30,9 @@ class SummaryCheck(unittest.TestCase):
         self.assertEqual(checks.check_summary(json.dumps(self.real), self.truth)["result"], "PASS")
 
     def test_each_wrong_number_is_caught(self):
-        for field in checks.NUMBER_FIELDS:
+        # The list comes from PLAN.md rule S1, not from checks.NUMBER_FIELDS: a test that loops over the
+        # code's own list shrinks with it (mutant M3 survived the first version of this test).
+        for field in ["new_total", "gone_total", "missing_unverified_total", "kept_total"]:
             with self.subTest(field=field):
                 bad = dict(self.real, **{field: self.real[field] + 1})
                 self.assertEqual(checks.check_summary(json.dumps(bad), self.truth)["result"], "FAIL")
