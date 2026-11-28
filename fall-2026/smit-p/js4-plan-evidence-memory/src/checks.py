@@ -107,6 +107,10 @@ def run_all(run_id):
     d = os.path.join(ROOT, "runs", run_id)
     truth = recompute(run_id)
     res = {}
+    # A run that collected nothing must not look like a clean run (found when the first replay
+    # crashed and every other check still said PASS).
+    res["C0_collected"] = {"result": "PASS" if truth["boards_collected"] else "FAIL",
+                           "boards_collected": truth["boards_collected"]}
     summ = _load(os.path.join(d, "summary-claude.json"))
     res["C1_summary"] = (check_summary(summ.get("reply"), truth) | {"model": summ.get("models_used"),
                                                                     "asked_at": summ.get("asked_at")}
@@ -132,7 +136,7 @@ def run_all(run_id):
             q = n["claims"][k].get("quote")
             if q:
                 checked += 1
-                if len(q.split()) < 4 or _norm(q) not in texts.get((n["board"], n["posting_id"]), ""):
+                if len(q.split()) < 3 or _norm(q) not in texts.get((n["board"], n["posting_id"]), ""):
                     bad.append({"posting": f"{n['board']}:{n['posting_id']}", "claim": k, "quote": q[:120]})
     res["C3_quotes"] = {"result": "FAIL" if bad else "PASS", "quotes_checked": checked, "not_found": bad}
     traces = []

@@ -153,3 +153,4 @@ rule M3 below fixes it, and the edge test makes the promise checkable.
 |---|---|---|---|---|
 | 1.0 | 2026-11-28 | first version, before any run | — | Smit P. (choices), written up by Claude |
 | 1.1 | 2026-11-28 | rules W1, M1, L1, M3, S1, S2, B1, B2, Q1, D1, E1 (section 8) | first review: 11 of 12 criticisms accepted by Smit, #5 rejected | Smit P. (verdicts), written up by Claude |
+| 1.2 | 2026-11-28 | **Q1 reopened:** text quotes need at least **3** words (was 4). Sponsorship claims now state a direction (offers / says no / unclear). | **A later finding.** In the first day-1 replay, check C3 rejected Airbnb 8299386's real sentence "No Visa/Relocation Support." (3 words), and it showed that "stated" hid whether the posting says yes or no. Section 8 above still reads "at least 4 words", as decided before the run. | Smit P. |

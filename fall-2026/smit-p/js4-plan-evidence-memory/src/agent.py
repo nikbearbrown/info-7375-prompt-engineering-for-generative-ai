@@ -152,21 +152,40 @@ def single_lookup_url(b, pid):
 # ---------- S6 ----------
 
 def sentences(text):
-    return [s.strip() for s in re.split(r"(?<=[.!?;])\s+|\n+|\s*•\s*", text or "") if s.strip()]
+    """Split on the RAW text's line breaks and bullets first, then normalize each piece. Normalizing
+    first erased the boundary between two fields and produced "quotes" that span them (found by
+    check C3 in the first day-1 replay)."""
+    out = []
+    for piece in re.split(r"\n+|\s*•\s*", flt.plain_text(text or "")):
+        out += [norm(s) for s in re.split(r"(?<=[.!?;])\s+", piece) if norm(s)]
+    return out
+
+
+NO_SPONSOR = re.compile(r"\b(no|not|unable|cannot|can't|will not|won't|does not|doesn't|without)\b", re.I)
+YES_SPONSOR = re.compile(r"\b(will sponsor|sponsorship (is )?available|we sponsor|offer(s)? (visa )?sponsorship)\b", re.I)
+
+
+def sponsor_direction(sentence):
+    """Smit's choice (2026-11-28): say which way the quoted sentence leans; words only, no model."""
+    if YES_SPONSOR.search(sentence) and not NO_SPONSOR.search(sentence):
+        return "offers sponsorship"
+    if NO_SPONSOR.search(sentence):
+        return "says no sponsorship"
+    return "mentions it, unclear"
 
 
 def extract_claims(p, prov, listed_at):
     """Each claim is a quote from the normalized posting, or the literal 'not stated'."""
-    text = norm(p["text"])
-    sp = [s for s in sentences(text) if SPONSOR.search(s)]
-    pay = [s for s in sentences(text) if PAY.search(s)]
+    sp = [s for s in sentences(p["text"]) if SPONSOR.search(s)]
+    pay = [s for s in sentences(p["text"]) if PAY.search(s)]
     loc = p["location"] or ""
     return {
         "live": {"value": "listed on the board", "evidence": f"board list fetched {listed_at}", "source": prov},
         "new": {"value": "not in memory before this run", "source": prov},
         "location": {"value": loc or "not stated", "quote": loc or None,
                      "country": p.get("country"), "workplace": p.get("remote"), "source": prov},
-        "sponsorship": {"value": "stated" if sp else "not stated", "quote": sp[0] if sp else None, "source": prov},
+        "sponsorship": {"value": sponsor_direction(sp[0]) if sp else "not stated", "quote": sp[0] if sp else None,
+                        "source": prov},
         "pay": {"value": PAY.search(pay[0]).group(0) if pay else "not stated", "quote": pay[0] if pay else None,
                 "source": prov},
     }
@@ -228,9 +247,9 @@ class Worker:
             except (ValueError, AttributeError, TypeError):
                 postings = None
             if postings is None:
-                self.trace("S2", board=b["board"], status="not collected", **entry)
+                self.trace("S2", status="not collected", **entry)
                 continue
-            self.trace("S2", board=b["board"], status="collected", count=len(postings), **entry)
+            self.trace("S2", status="collected", count=len(postings), **entry)
             results[b["board"]] = {"b": b, "entry": entry, "postings": postings}
 
         snap3 = memory.read(STATE)                                       # S1 -> S3 edge (rule W1)
