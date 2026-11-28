@@ -114,10 +114,42 @@ The agent reads budgets from `config/budgets.json` and has no flag to override t
 
 ## 7. Review and the counterexample that changed the plan
 
-*(Filled in after review: reviewer, criticisms, Smit's verdict on each, and the change made.)*
+*(Filled in 2026-11-28 after review; everything above this section is v1.0 as committed in `7d9277a0`.)*
+
+**Reviewer:** Claude, as first reviewer (a separate Claude Code agent given only this plan, read-only).
+Smit verified each criticism and accepted 11 of 12, rejecting #5. The full report and the
+verdicts are in `review/REVIEW-claude-2026-11-28.md`. Two of the reviewer's factual claims were
+checked against the real endpoints first (`review/endpoint-checks-2026-11-28.txt`).
+
+**The counterexample that changed the plan (Smit's choice): a failed board's memory erased.**
+Section 5 promised that a board that fails to fetch keeps its memory untouched. But S7 writes the
+whole memory file as version V+1. If Figma's fetch fails, a worker that builds V+1 from today's
+results writes a file with **no Figma section**, and every remembered Figma posting disappears.
+That looks exactly like Figma having closed every job, and nothing in v1.0 would notice. v1.1
+rule M3 below fixes it, and the edge test makes the promise checkable.
+
+## 8. Version 1.1 — what the review changed (added 2026-11-28, before any run)
+
+| Rule | Replaces / adds | From review # |
+|---|---|---|
+| **W1. One chain per worker.** S3–S8 run separately for worker GH (Airbnb, Figma) and worker LA (Spotify, Linear). The S1 → S3 edge compares the SHA-256 of *this worker's own boards' sections* at S1 and at S3, not the whole file. Races between workers are left to compare-and-swap at S7. | the single S3–S8 chain and the whole-file S1 → S3 edge | 1 |
+| **M1. Notes are versioned too.** `memory/notes.json` uses the same compare-and-swap as `state.json` (a version number, a lock, re-read and re-apply once, then stop). Every note records the memory version it belongs to. S7 → S8 edge: *the S7 write call returned version V′, and the write log holds V′ with the SHA-256 of the written file*, instead of "the file on disk is at V+1". | `notes.jsonl` and the S7 → S8 edge | 2 |
+| **L1. What "gone" means, per board.** Greenhouse and Lever: **gone** only if the single-posting lookup (`boards-api.greenhouse.io/v1/boards/<slug>/jobs/<id>`, `api.lever.co/v0/postings/<slug>/<id>`) returns **404** *and* that board's list returned **200 in this run** (a wrong board name also gives 404). Ashby (Linear) has no public single-posting lookup (it returns 401), so a Linear posting missing from the list becomes **`missing since <run>, cannot verify individually`**, never `gone`. | "documented not found" in the S4 → S7 edge | 3 |
+| **M3. Untouched boards are copied.** S7 copies the memory section of every board this worker did not successfully collect, byte for byte. Edge test: for each such board, the SHA-256 of its section is equal in V and V+1. | — (new) | **4 (headline)** |
+| **S1. The summary check.** The summary has fixed fields: `run_id`, `boards_collected`, `new_total`, `new_by_board`, `gone_total`, `missing_unverified_total`, `kept_total`, and `headline` (text). `headline` must contain **no digits** (checked with a regular expression). Every number field is recomputed **from the raw files and memory**, not from the trace, and compared. **Planted error:** a copy of a real summary in which `new_total` is changed (for example 42 in the computation, 99 in the claim), saved as `summary-PLANTED.json`. The check must fail it. | the vague "numbers are compared" | 6 |
+| **S2. Claude sees no posting text.** S9's input is only the code-computed counts and posting ids, never titles or descriptions. | "the run trace" as S9's input | 7 |
+| **B1. Budgets split and enforced.** 20 liveness lookups per worker. Order: missing ids first (sorted by id), then still-listed ids (sorted by id) until the budget runs out; unchecked ones are recorded as `not checked`. Wall-clock is checked between steps, never during a memory write. Claude calls: 1 per run for S9; the rest is room for the injection test, and no step loops on Claude. | the shared 40-lookup budget | 8 |
+| **B2. Budget changes are checked, and admitted to be social.** S0 refuses to run if `config/budgets.json` differs from the table in section 6 plus rule B1, and logs the file's SHA-256 in the run record. A budget change needs a change-log row naming Smit and the date. This is a social control: anyone with write access could edit both, and the check only makes a mismatch visible. | "only Smit may change" | 9 |
+| **Q1. Quotes are checked on normalized text** (HTML entities unescaped, tags removed, whitespace collapsed). A quote used as evidence for a text claim has at least 4 words; structured fields (location, country) are quoted whole. | — | 10 |
+| **D1. A large drop stops the board.** A board whose count falls by more than 50% against memory stops at S3 and **needs a human**, instead of only a drop to 0. | "returns 0" in section 5 | 11 |
+| **E1. Honest S2 → S3 evidence.** The manifest records the HTTP status, `Content-Type`, `Date` header and byte count of the response. The "file hash equals manifest hash" condition is dropped, because the same worker wrote both. | the S2 → S3 hash condition | 12 |
+| *(#5 rejected by Smit)* S10 stays where it is. | — | 5 |
+
+**Budget table after v1.1:** board fetches 4 · liveness lookups 20 per worker (40 total) · Claude calls 10 · wall-clock 10 minutes.
 
 ## Change log
 
 | Version | Date | Change | Why | Who decided |
 |---|---|---|---|---|
 | 1.0 | 2026-11-28 | first version, before any run | — | Smit P. (choices), written up by Claude |
+| 1.1 | 2026-11-28 | rules W1, M1, L1, M3, S1, S2, B1, B2, Q1, D1, E1 (section 8) | first review: 11 of 12 criticisms accepted by Smit, #5 rejected | Smit P. (verdicts), written up by Claude |
