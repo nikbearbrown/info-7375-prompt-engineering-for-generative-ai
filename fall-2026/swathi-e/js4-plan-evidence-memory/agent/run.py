@@ -22,8 +22,10 @@ import re
 import socket
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 
-from agent import filter_adapter, gate, memory, notes, policy, replay
+from agent import filter_adapter, gate, liveness, memory, notes, policy, replay
 from agent.checks import location, quote, reconcile
 from agent.formats import check_date, utc_now
 
@@ -102,6 +104,18 @@ def trace_records(collected):
     return records
 
 
+class _NoGuard:
+    """Used only for a live run with --go: sockets are open, and every request goes through Policy.fetch."""
+
+    attempts = 0
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
 class Writer:
     """Every write goes through Policy.check_write (state/, notes/, evidence/ only)."""
 
@@ -109,7 +123,7 @@ class Writer:
         self.policy = pol
 
     def path(self, relative):
-        target = self.policy.check_write(JS4_ROOT / relative)
+        target = self.policy.check_write(self.policy.js4_root / relative)
         target.parent.mkdir(parents=True, exist_ok=True)
         return target
 
@@ -491,6 +505,326 @@ def markdown(report):
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------- live mode (Greenhouse only; step C7)
+
+LIVE_BOARDS = ("databricks", "stripe")
+LIVE_BUDGET = {policy.GREENHOUSE_HOST: 8, policy.ASHBY_HOST: 0, "total": 8}
+LIVE_DAY1 = "2026-11-17"
+TERMS_GATE_SHA256 = "aa5236b75818e7d5274e9e1e46c0bd113a126a19d64783c4b47315fff649b6dc"  # committed in b48cc1a9
+_GH_DECISION = "**CONDITIONAL GO** for live read-only requests in JS4"
+_GH_BUDGET = re.compile(r"At most (\d+) HTTPS GET requests to `boards-api\.greenhouse\.io`")
+_ASHBY_DECISION = "**NO-GO** for live requests to `api.ashbyhq.com` in JS4."
+_REVIEW_DATE = re.compile(r"\*\*Review finalized:\*\* (\d{4}-\d{2}-\d{2})")
+
+
+def listing_url(board):
+    return f"https://{policy.GREENHOUSE_HOST}/v1/boards/{board}/jobs?content=true"
+
+
+def _line_with(text, needle):
+    return next((line.strip() for line in text.splitlines() if needle in line), None)
+
+
+def check_terms_gate(root):
+    """S0: TERMS-GATE.md must be the committed version and show a Greenhouse conditional go with budget 8."""
+    path = pathlib.Path(root) / "TERMS-GATE.md"
+    if not path.exists():
+        raise RunRefused("TERMS-GATE.md is missing")
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != TERMS_GATE_SHA256:
+        raise RunRefused(f"TERMS-GATE.md differs from the committed version (sha256 {digest})")
+    text = data.decode("utf-8")
+    greenhouse, _, ashby = text.partition("## 2. Ashby")
+    decision = _line_with(greenhouse, _GH_DECISION)
+    budget_match = _GH_BUDGET.search(greenhouse)
+    ashby_decision = _line_with(ashby, _ASHBY_DECISION)
+    review = _REVIEW_DATE.search(text)
+    if not decision or not budget_match or not ashby_decision or not review:
+        raise RunRefused("TERMS-GATE.md does not show a Greenhouse conditional go, its budget and the Ashby no-go")
+    budget = int(budget_match.group(1))
+    if budget != 8 or budget != LIVE_BUDGET[policy.GREENHOUSE_HOST]:
+        raise RunRefused(f"TERMS-GATE.md Greenhouse budget is {budget}, not 8")
+    return {"sha256": digest, "greenhouse_decision_line": decision,
+            "greenhouse_budget_line": _line_with(greenhouse, budget_match.group(0)), "greenhouse_budget": budget,
+            "ashby_decision_line": ashby_decision, "review_date": review.group(1)}
+
+
+def _terms_records(gate_record):
+    source = f"TERMS-GATE.md (sha256 {gate_record['sha256']})"
+    return {"greenhouse": {"decision": "conditional go", "source": source, "date": gate_record["review_date"],
+                           "note": gate_record["greenhouse_budget_line"]},
+            "ashby": {"decision": "no-go", "source": source, "date": gate_record["review_date"],
+                      "note": gate_record["ashby_decision_line"]}}
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """A redirect could lead to a host the policy never authorized, so none is followed."""
+
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def urllib_transport(url, timeout):
+    """GET `url` with no login and no redirects; returns (status, body bytes)."""
+    opener = urllib.request.build_opener(_NoRedirect)
+    request = urllib.request.Request(url, method="GET", headers={"Accept": "application/json",
+                                                                 "User-Agent": "js4-course-agent"})
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            return response.status, response.read()
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read()
+
+
+def _day1_raw_from_replay(board):
+    record = trace_records(LIVE_DAY1)[board]
+    return replay.load_blob(replay.SOURCE_COMMIT, f"{JS3_DIR}/{record['raw_file']}", record["sha256"])
+
+
+def _json_or_none(body):
+    try:
+        return json.loads(body) if body is not None else None
+    except ValueError:
+        return None
+
+
+def live_setup(args, root):
+    """S0 for live mode: boards, terms gate, budget and memory; no network."""
+    boards = [b.strip() for b in args.boards.split(",") if b.strip()]
+    if any(BOARDS.get(b) == "ashby" for b in boards):
+        raise RunRefused("live Ashby requests are refused in JS4 (TERMS-GATE.md: no-go)")
+    unknown = [b for b in boards if b not in LIVE_BOARDS]
+    if unknown or not boards:
+        raise RunRefused(f"live mode covers only {', '.join(LIVE_BOARDS)}; got {boards}")
+    gate_record = check_terms_gate(root)
+    store = memory.VersionedStore(pathlib.Path(root) / "state")
+    current = store.read()
+    day1 = {b: sorted(pid for pid, rec in current["state"]["postings"].get(b, {}).items()
+                      if rec["availability"] == memory.LISTED and rec.get("last_observed") == LIVE_DAY1)
+            for b in boards}
+    return boards, gate_record, store, current, day1
+
+
+def dry_run_plan(boards, gate_record, current, day1, guard):
+    n = len(boards)
+    lines = [
+        "JS4 live mode: DRY RUN (no transport; sockets blocked; no file written)",
+        f"S0 terms gate: TERMS-GATE.md sha256 {gate_record['sha256']} (equals the committed version)",
+        f"  Greenhouse decision: {gate_record['greenhouse_decision_line']}",
+        f"  Greenhouse budget: {gate_record['greenhouse_budget_line']}",
+        f"  Ashby decision: {gate_record['ashby_decision_line']}",
+        f"S0 memory: state version {current['version']}; postings listed on {LIVE_DAY1}: "
+        + ", ".join(f"{b} {len(day1[b])}" for b in boards) + "; plaid is not touched",
+        f"Requests: HTTPS GET to {policy.GREENHOUSE_HOST} only; no login; no redirects followed; no questions or "
+        f"pay_transparency parameter; timeout min({policy.TIMEOUT_SECONDS}, time remaining); requests allowed while "
+        f"elapsed <= {policy.RUN_LIMIT_SECONDS:.1f} s",
+        "Planned listing requests, in this order:",
+        *[f"  {i}. listing {b}: {listing_url(b)}" for i, b in enumerate(boards, 1)],
+        "After the listings arrive, only for a board whose listing is complete:",
+        f"  controls (max {n}, 1 per board, all before any lookup): the lowest posting ID (numeric order) in that "
+        f"board's live listing; GET https://{policy.GREENHOUSE_HOST}/v1/boards/{{board}}/jobs/{{id}}; passes only for "
+        "HTTP 200 with the same ID and title as the listing",
+        f"  lookups (max {2 * n}, 2 per board, only after that board's control passed): the 2 lowest posting IDs "
+        f"(numeric order) listed on {LIVE_DAY1} and absent from the complete live listing; same per-job URL",
+        f"Budget: {n} listings + {n} controls + {2 * n} lookups = {4 * n} <= {LIVE_BUDGET['total']} "
+        f"({policy.GREENHOUSE_HOST} {LIVE_BUDGET[policy.GREENHOUSE_HOST]}, {policy.ASHBY_HOST} "
+        f"{LIVE_BUDGET[policy.ASHBY_HOST]}, total {LIVE_BUDGET['total']})",
+        "  Retries: at most 1 per request, transient errors only (timeout, connection reset, HTTP 5xx), counted in the "
+        "budget; a retry takes the lowest-priority unused slot (the last lookup first, then a control), and a retry "
+        "with no slot left is recorded as \"not retried (budget)\", so the total stays <= 8",
+        f"Network during this dry run: 0 requests made; {guard.attempts} blocked attempts",
+    ]
+    return "\n".join(lines)
+
+
+def run_live(args, guard, root=JS4_ROOT, transport=None, clock=None, day1_loader=None, out=None):
+    """S0-S7 for a Greenhouse live run, or the request plan only with --dry-run."""
+    out = out or sys.stdout
+    boards, gate_record, store, current, day1 = live_setup(args, root)
+    if args.dry_run:
+        print(dry_run_plan(boards, gate_record, current, day1, guard), file=out)
+        return None, None
+    if not args.go:
+        raise RunRefused("a live run needs --go (my explicit go-ahead at that time, TERMS-GATE.md)")
+    transport = transport or urllib_transport
+    day1_loader = day1_loader or _day1_raw_from_replay
+    pol = policy.Policy("live", root, LIVE_BUDGET, _terms_records(gate_record), clock=clock)
+    writer = Writer(pol)
+    raw_dir = f"evidence/live-raw/{args.run_id}"
+    run_started = utc_now()
+    responses = []
+
+    def fetch(kind, board, url):
+        """Authorized GET; the raw body is kept only under evidence/live-raw/."""
+        requested_at = utc_now()
+        status, body = pol.fetch(url, transport)
+        entry = {"seq": len(responses) + 1, "kind": kind, "board": board, "url": url,
+                 "requested_at": requested_at, "label": f"live ({requested_at})", "http_status": status,
+                 "bytes": None if body is None else len(body),
+                 "sha256": None if body is None else hashlib.sha256(body).hexdigest(), "raw_file": None}
+        if body is not None:
+            name = f"{raw_dir}/{entry['seq']:03d}-{kind}-{board}" + (f"-{url.rsplit('/', 1)[-1]}" if kind != "listing" else "") + ".json"
+            writer.path(name).write_bytes(body)
+            entry["raw_file"] = name
+        responses.append(entry)
+        return status, body
+
+    # S1 + G1: listings first (PLAN.md section 9 priority)
+    fetched = {}
+    for board in boards:
+        prev = previous_complete_count(store, board)
+        try:
+            status, body = fetch("listing", board, listing_url(board))
+        except (policy.BudgetExceeded, policy.RunTimeExceeded) as exc:
+            refusal = (liveness.NOT_RUN_TIME_LIMIT if isinstance(exc, policy.RunTimeExceeded)
+                       else liveness.NOT_RUN_BUDGET)
+            g = gate.board_status("live", {"not_run": refusal}, None, "greenhouse", prev)
+            fetched[board] = {"raw": None, "gate": g, "label": f"live ({run_started}; listing not sent)"}
+            continue
+        g = gate.board_status("live", {"http_status": status}, body, "greenhouse", prev)
+        responses[-1]["posting_count"] = g["count"]
+        fetched[board] = {"raw": body, "gate": g, "label": responses[-1]["label"]}
+    complete = [b for b in boards if fetched[b]["gate"]["status"] == gate.COMPLETE]
+
+    # S3L: controls for every complete board, then lookups
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    liveness_results = {}
+    for board in complete:
+        jobs = json.loads(fetched[board]["raw"])["jobs"]
+        listing = [{"id": j["id"], "title": j["title"]} for j in jobs]
+        control_id = liveness.choose_control([e["id"] for e in listing])
+        entry = next(e for e in listing if liveness.greenhouse_id(e["id"]) == control_id)
+        lookup_ids = liveness.choose_lookups(day1[board], [e["id"] for e in listing])
+        try:
+            status, body = fetch("control", board, liveness.job_url(board, control_id))
+            control = {**liveness.interpret_control(entry, status, _json_or_none(body)), "date": today}
+        except (policy.BudgetExceeded, policy.RunTimeExceeded) as exc:
+            control = {"posting_id": control_id, "http_status": None, "date": today,
+                       "result": liveness.NOT_RUN_TIME_LIMIT if isinstance(exc, policy.RunTimeExceeded)
+                       else liveness.NOT_RUN_BUDGET, "reason": "control request refused"}
+        liveness_results[board] = {"board": board, "control": control, "lookup_ids": lookup_ids, "lookups": []}
+    for board in complete:
+        result = liveness_results[board]
+        control = result["control"]
+        if control["result"] == "passed":
+            result["lookups"] = [liveness.lookup(board, i, control,
+                                                 lambda url, b=board: fetch("lookup", b, url), today)
+                                 for i in result["lookup_ids"]]
+        else:
+            reason = (liveness.NOT_RUN_CONTROL_FAILED if control["result"] == "failed"
+                      else liveness.NOT_RUN_CONTROL_NOT_RUN)
+            result["lookups"] = [{"posting_id": i, "http_status": None, "date": today,
+                                  "control_result": control["result"], "result": reason, "phrase": None}
+                                 for i in result["lookup_ids"]]
+
+    # S2 + S3 on complete boards
+    k2_rows, k3_rows, summary_counts, raw_by_board, ids_by_board, verdicts, k4_diff = [], [], {}, {}, {}, {}, {}
+    for board in complete:
+        jobs = json.loads(fetched[board]["raw"])["jobs"]
+        jobs_by_id = {str(j["id"]): j for j in jobs}
+        evaluations = {str(j["id"]): filter_adapter.evaluate(j, "greenhouse") for j in jobs}
+        summary_counts[board] = len(evaluations)
+        ids_by_board[board] = list(evaluations)
+        verdicts[board] = dict(collections.Counter(e["verdict"] for e in evaluations.values()))
+        raw_by_board[board] = fetched[board]["raw"]
+        k2_rows += k2_checks(board, "greenhouse", jobs_by_id, evaluations)
+        k3_rows += k3_checks(board, "greenhouse", jobs_by_id, evaluations)
+    k4_summary = reconcile.reconcile_counts(raw_by_board, {b: "greenhouse" for b in raw_by_board}, summary_counts)
+
+    # S4 + S5: Databricks and Stripe compare with their November 17 observation; Plaid untouched
+    check_results = per_posting_verification(k2_rows, k3_rows)
+    for result in liveness_results.values():
+        check_results += [{"board": result["board"], "posting_id": str(r["posting_id"]), "check": "K1",
+                           "result": r["result"]} for r in result["lookups"]]
+    board_results = {b: {"status": fetched[b]["gate"]["status"], "ids": ids_by_board.get(b, []),
+                         "source_ref": f"{listing_url(b)} ({fetched[b]['label']})", "observed_on": today}
+                     for b in boards}
+    proposal = memory.prepare_proposal(current, board_results, check_results, args.run_id)
+    committed = store.commit(proposal, "run.py (S5, live)", args.run_id)
+    for board in boards:
+        day2 = fetched[board]
+        complete_now = day2["gate"]["status"] == gate.COMPLETE
+        raw = reconcile.set_diff(day1_loader(board) if complete_now else None, day2["raw"], "greenhouse",
+                                 "complete", day2["gate"]["status"])
+        changes = [c for c in proposal["changes"] if c["board"] == board]
+        memory_diff = {"new": {c["posting_id"] for c in changes if c["new"]},
+                       "first_only": {c["posting_id"] for c in changes if c["availability"] == memory.PREVIOUSLY_LISTED},
+                       "both": {c["posting_id"] for c in changes if c["availability"] == memory.LISTED and not c["new"]}}
+        comparison = reconcile.compare_diff(memory_diff, raw)
+        k4_diff[board] = {"first_date": LIVE_DAY1, "second_date": today, "comparison": comparison,
+                          "raw": {"compared": raw["compared"], **({k: sorted(raw[k]) for k in ("both", "new", "first_only")}
+                                                                if raw["compared"] else {"reason": raw["reason"]})},
+                          "memory": {k: sorted(v) for k, v in memory_diff.items()}}
+
+    # S6 notes: failed checks and completed lookups (no posting text)
+    note_count = 0
+    notes_path = writer.path("notes/notes.jsonl")
+    note_rows = [r for r in k2_rows + k3_rows if r["result"] == "failed"]
+    note_rows += [{"board": res["board"], "posting_id": str(r["posting_id"]), "check": "K1", "claim": r.get("phrase") or r["result"]}
+                  for res in liveness_results.values() for r in res["lookups"] if r.get("http_status") is not None]
+    for r in note_rows:
+        notes.append_note(notes_path, {"worker": "greenhouse-watcher", "run": args.run_id, "board": r["board"],
+                                       "posting_id": r["posting_id"], "source": fetched[r["board"]]["label"],
+                                       "status": f"{r['check']}: {r['claim']}", "timestamp": utc_now()})
+        note_count += 1
+
+    # S7
+    all_checks = k2_rows + k3_rows + [k4_summary] + [d["comparison"] for d in k4_diff.values()]
+    all_checks += [{"board": res["board"], "posting_id": str(r["posting_id"]), "check": "K1", "claim": "listed",
+                    "result": r["result"] if r["result"] in ("passed", "failed", "insufficient") else "insufficient"}
+                   for res in liveness_results.values() for r in res["lookups"]]
+    status = gate.run_status({b: fetched[b]["gate"]["status"] for b in boards}, all_checks)
+    report = {
+        "run_id": args.run_id, "mode": "live", "label": f"live ({run_started})", "executed_at": run_started,
+        "terms_gate": gate_record, "budget": LIVE_BUDGET,
+        "boards": [{"board": b, "provider": "greenhouse", "label": fetched[b]["label"], "source": listing_url(b),
+                    "status": fetched[b]["gate"]["status"], "reason": fetched[b]["gate"]["reason"],
+                    "count_from_raw": fetched[b]["gate"]["count"], "raw_sha256": fetched[b]["gate"]["raw_sha256"],
+                    "sha256_match": "not applicable (live response)"} for b in boards],
+        "responses": responses, "retry_notes": pol.retry_notes(),
+        "requests": {"requests_made": pol.requests_made(), "blocked_network_attempts": guard.attempts},
+        "liveness": list(liveness_results.values()), "summary_counts": summary_counts, "filter_verdicts": verdicts,
+        "k2": {b: k2_summary([r for r in k2_rows if r["board"] == b]) for b in summary_counts},
+        "k3": {b: k3_summary([r for r in k3_rows if r["board"] == b]) for b in summary_counts},
+        "k4_counts_vs_summary": k4_summary, "k4_diff": k4_diff,
+        "memory": {"version_before": current["version"], "version_after": committed["version"],
+                   "sha256_after": committed["sha256"], "history_lines": len(store.history()),
+                   "boards_changed": sorted({c["board"] for c in proposal["changes"]}),
+                   "changes": len(proposal["changes"]), "not_observed": len(proposal["not_observed"])},
+        "notes_written": note_count, "status": status,
+        "unresolved_claims": [{k: r.get(k) for k in ("board", "posting_id", "check", "claim", "result")}
+                              for r in gate.unresolved_claims(all_checks)],
+    }
+    return report, writer
+
+
+def live_markdown(report):
+    head = {k: v for k, v in report.items() if k not in ("memory", "k4_counts_vs_summary", "k4_diff")}
+    lines = [markdown(head).rstrip(), "",
+             "## Responses (raw bodies kept only under evidence/live-raw/, never committed)", "",
+             "| # | Kind | Board | Requested at | HTTP | Bytes | Postings | sha256 |", "|---|---|---|---|---|---|---|---|"]
+    for r in report["responses"]:
+        lines.append(f"| {r['seq']} | {r['kind']} | {r['board']} | {r['requested_at']} | {r['http_status']} "
+                     f"| {r['bytes']} | {r.get('posting_count', '')} | {r['sha256']} |")
+    lines += ["", f"Retry notes: {report['retry_notes'] or 'none'}", "", "## Liveness (K1)", ""]
+    for res in report["liveness"]:
+        c = res["control"]
+        lines.append(f"- {res['board']} control {c['posting_id']}: {c['result']} (HTTP {c['http_status']})")
+        for r in res["lookups"]:
+            lines.append(f"  - lookup {r['posting_id']}: {r['result']} (HTTP {r['http_status']})"
+                         + (f": \"{r['phrase']}\"" if r.get("phrase") else ""))
+    lines += ["", "## K4 and memory", "", f"- counts vs summary: {report['k4_counts_vs_summary']['result']}; "
+              f"mismatches: {report['k4_counts_vs_summary']['mismatches']}"]
+    for board, d in report["k4_diff"].items():
+        lines.append(f"- {board} diff {d['first_date']} -> {d['second_date']}: comparison {d['comparison']['result']}; "
+                     f"raw new {len(d['raw'].get('new', []))}, raw first-only {len(d['raw'].get('first_only', []))}")
+    m = report["memory"]
+    lines += [f"- Memory version {m['version_before']} -> {m['version_after']}; boards changed: "
+              f"{', '.join(m['boards_changed']) or 'none'}", ""]
+    return "\n".join(lines)
+
+
 def _json_default(value):
     if isinstance(value, set):
         return sorted(value)
@@ -511,26 +845,31 @@ def main(argv=None):
     pl.add_argument("--fixture", required=True)
     sw = sub.add_parser("stale-write-demo")
     sw.add_argument("--run-id", required=True)
-    sub.add_parser("live")
+    lv = sub.add_parser("live")
+    lv.add_argument("--run-id", required=True)
+    lv.add_argument("--boards", default=",".join(LIVE_BOARDS))
+    lv.add_argument("--dry-run", action="store_true")
+    lv.add_argument("--go", action="store_true")
     args = parser.parse_args(argv)
 
-    if args.mode == "live":
-        print("live mode not enabled in C5", file=sys.stderr)
-        return 2
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.run_id):
         print("run id may contain only letters, digits, '-' and '_'", file=sys.stderr)
         return 2
-    runner = {"replay": run_replay, "planted": run_planted, "stale-write-demo": run_stale_write_demo}[args.mode]
-    with NetworkGuard() as guard:
+    runner = {"replay": run_replay, "planted": run_planted, "stale-write-demo": run_stale_write_demo,
+              "live": run_live}[args.mode]
+    live_requests = args.mode == "live" and not args.dry_run
+    with (_NoGuard() if live_requests else NetworkGuard()) as guard:
         try:
             report, writer = runner(args, guard)
         except (RunRefused, memory.StateError, policy.PolicyError) as exc:
             print(f"run refused: {type(exc).__name__}: {exc}", file=sys.stderr)
             return 4
+        if report is None:  # live dry run: plan printed, nothing written
+            return 0
         report["requests"]["blocked_network_attempts"] = guard.attempts
         out = f"evidence/runs/{args.run_id}"
         writer.text(f"{out}/report.json", json.dumps(report, indent=2, ensure_ascii=False, default=_json_default) + "\n")
-        writer.text(f"{out}/report.md", markdown(report) + "\n")
+        writer.text(f"{out}/report.md", (live_markdown(report) if args.mode == "live" else markdown(report)) + "\n")
     status = report["status"]["status"] if isinstance(report["status"], dict) else report["status"]
     print(f"{args.run_id}: {status}; report in {out}/report.md")
     return 0 if status in ("complete", "partial") else 4
