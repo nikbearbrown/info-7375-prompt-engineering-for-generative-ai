@@ -45,7 +45,9 @@ class SummaryCheck(unittest.TestCase):
                 self.assertEqual(checks.check_summary(json.dumps(bad), self.truth)["result"], "FAIL")
 
     def test_digits_in_headline_are_caught(self):
-        bad = dict(self.real, headline="We found 99 new jobs.")
+        # start from a summary that is otherwise correct, or this test passes for the wrong reason
+        # (mutant M4 survived when it started from the real summary, which fails on another field)
+        bad = dict(self.real, missing_unverified_total=3, headline="We found 99 new jobs.")
         self.assertEqual(checks.check_summary(json.dumps(bad), self.truth)["result"], "FAIL")
 
     def test_not_json_fails(self):

@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import filter as flt  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CODE_ROOT = ROOT          # config and persona: fixed, even when a seeded demo points ROOT at a temp folder
 NUMBER_FIELDS = ["new_total", "gone_total", "missing_unverified_total", "kept_total"]
 
 
@@ -61,9 +62,9 @@ def recompute(run_id):
     import postings as js3_parser                                # Job-Search Agent 3's parser, not the agent's
     d = os.path.join(ROOT, "runs", run_id)
     before = (_load(os.path.join(d, "memory-before.json"), {}) or {}).get("data") or {"boards": {}}
-    with open(os.path.join(ROOT, "config", "boards.json"), encoding="utf-8") as f:
+    with open(os.path.join(CODE_ROOT, "config", "boards.json"), encoding="utf-8") as f:
         ats = {b["board"]: b["ats"] for b in json.load(f)["boards"]}
-    with open(os.path.join(ROOT, "persona", "aarav-patel.resume.json"), encoding="utf-8") as f:
+    with open(os.path.join(CODE_ROOT, "persona", "aarav-patel.resume.json"), encoding="utf-8") as f:
         skills = flt.resume_skills(json.load(f))
     lookups = {}
     for fn in sorted(os.listdir(d)):
