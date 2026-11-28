@@ -27,6 +27,8 @@ def parse(result_text):
     try: c = json.loads(m.group(0))
     except ValueError: return None
     need = ("location", "remote", "work_authorization", "pay")
+    for k in need:                                                  # day-2 regression: Claude wrote "pay": null
+        if k in c and c[k] is None: c[k] = {"value": None, "quote": None}
     return c if all(k in c and isinstance(c[k], dict) and "value" in c[k] for k in need) else None
 
 

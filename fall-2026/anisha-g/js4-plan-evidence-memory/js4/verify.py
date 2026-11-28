@@ -50,13 +50,17 @@ def check_work_auth(claim, text, sentence_check=False):
     return R("supported", ck, "quote found and agrees with the value")
 
 
-_NUM = re.compile(r"(?<![\w.])\$?\s?(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s?([kK])?(?![\w(])")
+_NUM = re.compile(r"(?<![\w.])\$?\s?(\d{1,3}(?:,\d{3})+|\d{1,3}(?:\.\d{3})+(?![\d])|\d+(?:\.\d+)?)\s?([kK])?(?![\w(])")
+_DOT_THOUSANDS = re.compile(r"^\d{1,3}(?:\.\d{3})+$")      # day-2 regression: "57.500" is 57,500 (European), "57.5" stays 57.5
+NON_USD = re.compile(r"€|\beur\b|£|\bgbp\b|\bcad\b|c\$|\baud\b|a\$|\binr\b|₹|\bsgd\b|\bchf\b|¥|\bjpy\b")
 
 
 def numbers(s):
     out = set()
     for m in _NUM.finditer(norm(s).replace("$ ", "$")):
-        n = float(m.group(1).replace(",", "")) * (1000 if m.group(2) else 1)
+        g = m.group(1)
+        g = g.replace(".", "") if _DOT_THOUSANDS.match(g) else g
+        n = float(g.replace(",", "")) * (1000 if m.group(2) else 1)
         out.add(int(n) if n == int(n) else n)
     return out
 
@@ -68,6 +72,8 @@ def check_pay(claim, text, sentence_check=False):
     if not q: return R("cannot-verify", ck, "pay claimed with no quote")
     if not quote_in_source(q, text): return R("unsupported", ck, "the quote is not in the posting text")
     if _marker(claim, text, sentence_check): return R("cannot-verify", ck, "the quoted sentence is addressed to an AI / instruction-like")
+    if NON_USD.search(norm(q)):                                   # day-2 regression: the prompt asks for USD per year
+        return R("contradicted", ck, "currency: the quote is not in USD, but the claim is a USD-per-year number")
     got = numbers(q)
     want = {val.get(k) for k in ("min", "max") if val.get(k) is not None}
     missing = sorted(w for w in want if w not in got)
