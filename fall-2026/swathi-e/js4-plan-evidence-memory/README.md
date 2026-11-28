@@ -86,3 +86,73 @@ Claude Code made these where neither the plan nor the choices above decide; they
   - no policy setting, allowed host or budget changes
 - **IncompleteRead fix.** `Policy.fetch` treated only `OSError` from the transport as a network failure, so `http.client.IncompleteRead` (an `http.client.HTTPException`, not an `OSError`) would have been raised, contrary to implementation choice 3. It is now returned as a failure result `(None, None)`. It is not a transient error, so it is not retried. Test: `tests/test_policy_http_errors.py`.
 - **Choice 11 had no effect on the saved Ashby data.** The saved Plaid responses (November 17: 142 postings; November 19: 141) have 0 lowercase `addressCountry` values. Primary values: United States and United Kingdom. Secondary values: United States only. Case-sensitive US tokens therefore change no K3 result on this data.
+
+## Offline run results (2026-11-28)
+
+Four offline runs were made in step C5 with `agent/run.py`. All of them made 0 network requests, and sockets were blocked for the whole run. The reports are in `evidence/runs/`.
+
+| Run | Command (from this folder) |
+|---|---|
+| 1. Day-1 replay, all three boards (November 17) | `python3 -m agent.run replay --run-id c5-run-1-replay-2026-11-17 --collected 2026-11-17 --boards databricks,stripe,plaid --initialize` |
+| 2. Plaid second observation (November 19) | `python3 -m agent.run replay --run-id c5-run-2-replay-plaid-2026-11-19 --collected 2026-11-19 --boards plaid --compare-with 2026-11-17` |
+| 3. Planted 42-versus-99 | `python3 -m agent.run planted --run-id c5-run-3-planted-42-vs-99 --fixture fixtures/planted_summary_42_vs_99.json` |
+| 4. Stale-write demonstration | `python3 -m agent.run stale-write-demo --run-id c5-stale-write-demo` |
+
+### Predictions
+
+| # | Prediction (PREDICTIONS.md) | Actual result | Held? |
+|---|---|---|---|
+| P2 | All three boards complete; counts from raw bytes Databricks 901, Stripe 789, Plaid 142; each sha256 matches the November 17 trace | All three complete; 901 / 789 / 142; all three sha256 values match | Held |
+| P3 | Plaid complete on both dates; 3 IDs only on November 17, 2 only on November 19; memory diff and raw recomputation agree | Complete on both dates; 3 first-date-only, 2 new; memory and raw agree (K4 C2 passed) | Held |
+| P4 | The 3 first-date-only Plaid postings are reported as "previously listed; not present in the latest complete board response" with the November 19 date; none reported closed or verified gone | All 3 carry exactly "Previously listed; not present in the latest complete board response. Current availability not verified.", with the observation date 2026-11-19 recorded in a separate field; none is reported closed or gone | Held |
+| P5 | 0 quotes absent; most matches normalized rather than exact | 34 quotes absent (32 in run 1, 2 in run 2); in run 1, 1,499 exact and 226 normalized | Not held (both parts) |
+| P6 | Location recomputation agrees with the filter's US claim for at least 95% of postings | 161 of 1,832 postings agree in run 1 (8.79%); 0 disagreements; 1,671 insufficient | Not held |
+| P10 | Planted summary (99) disagrees with the raw fixture (42); recorded as a claim-check failure; the run finishes | K4 recorded the mismatch 99 versus 42 as failed; run status complete | Held |
+| P12 | A stale memory write is rejected and the state file's sha256 is identical before and after | Rejected (expected version 2, actual version 3); sha256 identical before and after; history unchanged | Held |
+
+### P5: absent quotes
+
+K2 recorded 34 quotes as absent: 32 in run 1 (Databricks 27, Stripe 3, Plaid 2) and 2 in run 2 (the same two Plaid postings). All 34 are "asks 0-1 years" or "no sponsorship restriction" quotes in the description field.
+
+Diagnostic (2026-11-28, run in memory, no files written): all 34 match when tags are removed **without** inserting a space. The cause is PLAN.md section 5 normalization step 2, "replace every HTML tag with one space". When an inline tag stands directly before punctuation, as in `experience</strong>, with` or `U.</span><span>S.`, the inserted space gives "experience , with", while the quote reads "experience, with". It is not a misquote by the filter. The rule was not changed after seeing the data, and the K2 result stands as recorded.
+
+The only @ in agent/run.py is the pattern that removes email addresses from quotes before they reach evidence files.
+
+### P6: location recomputation
+
+| Board (run 1) | Agree | Disagree | Insufficient | Total |
+|---|---|---|---|---|
+| Databricks | 10 | 0 | 891 | 901 |
+| Stripe | 9 | 0 | 780 | 789 |
+| Plaid | 142 | 0 | 0 | 142 |
+| **Total** | **161** | **0** | **1,671** | **1,832** |
+
+In run 2, Plaid agreed for 141 of 141 postings.
+
+Causes of "insufficient" (diagnostic, 2026-11-28):
+
+| Board | Insufficient | `offices[].location` missing or empty | 1-2 comma-separated parts, no US token | Other |
+|---|---|---|---|---|
+| Databricks | 891 | 2 | 889 | 0 |
+| Stripe | 780 | 757 | 0 | 23: the filter's own US claim was insufficient while recomputation gave a value (21 not US, 2 US) |
+
+Under PLAN.md v2.2 decision 12, insufficient counts as not agreeing, so P6 is not held.
+
+Implementation choice 8 (K3 reads `offices[].location` only) was recommended by Claude Chat. As a diagnostic only, 385 of the 789 Stripe postings would have a US token if `offices[].name` were read (mostly the office name "US"). Choice 8 was not changed.
+
+No posting had a location disagreement. The last parts of 3+ part Greenhouse office locations classified "not US" were all on Stripe: Canada 8, United Kingdom 5, Ireland 4, India 3, Mexico 2, Australia 2.
+
+### K2 "insufficient"
+
+These are filter claims that carry no quote. The JS3 filter gives a quote only when it has evidence; for example, "no sponsorship restriction" gets a quote only when a restriction is found.
+
+| Run / board | Total | role match | asks 0-1 years | no sponsorship restriction |
+|---|---|---|---|---|
+| Run 1 Databricks | 1,878 | 819 | 183 | 876 |
+| Run 1 Stripe | 1,586 | 698 | 99 | 789 |
+| Run 1 Plaid | 275 | 121 | 12 | 142 |
+| Run 2 Plaid | 273 | 121 | 11 | 141 |
+
+### Memory versions
+
+`initialize()` writes an empty version 1, so run 1 produced version 2 and run 2 produced version 3. Run 2 changed only Plaid; all Databricks and Stripe entries still carry run 1's identifier. The stale write against version 3 (with expected version 2) was rejected. `state/state.json` kept sha256 `0adcbaa19d834bc4d1de3d730cc89c6dafc771bb2b43cf8fc537de8b3ba092b5` before and after, and the rejection was appended to `state/rejections.jsonl`.

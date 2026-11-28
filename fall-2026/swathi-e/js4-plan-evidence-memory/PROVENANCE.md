@@ -13,6 +13,7 @@ Only the files that `agent/filter_adapter.py` needs were copied: `job_filter.py`
 | `fall-2026/swathi-e/js3-filter-tool-score/rule.py` | `0135ad68fa9bade48afb51d80408c89c749c1c29a21675193d37b20ee4ab4ef8` | `agent/js3/rule.py` | `0135ad68fa9bade48afb51d80408c89c749c1c29a21675193d37b20ee4ab4ef8` | copied unchanged |
 | `fall-2026/swathi-e/js3-filter-tool-score/parsers.py` | `bc922b06ac39d0a8182c7a2ccb1562fc9dfe408cff3ac9a47a981223e85471d3` | `agent/js3/parsers.py` | `bc922b06ac39d0a8182c7a2ccb1562fc9dfe408cff3ac9a47a981223e85471d3` | copied unchanged |
 | — | — | `agent/js3/__init__.py` | — | newly written (package docstring only) |
+| — | — | `agent/run.py` | — | newly written in step C5 (2026-11-28): run script for S0-S7; copies no JS3 code and imports the copied files only through `agent/filter_adapter.py` |
 
 ## Modification to `job_filter.py`
 

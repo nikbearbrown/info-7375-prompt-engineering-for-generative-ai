@@ -1,0 +1,2354 @@
+{
+  "run_id": "c5-run-2-replay-plaid-2026-11-19",
+  "mode": "replay",
+  "label": "Replayed from saved responses originally collected 2026-11-19; replay executed on 2026-11-28.",
+  "executed_at": "2026-11-28T22:21:52.168761+00:00",
+  "source_commit": "c2e624eed28e441adfd9d7fce69168f7247529b0",
+  "boards": [
+    {
+      "board": "plaid",
+      "provider": "ashby",
+      "label": "Replayed from saved responses originally collected 2026-11-19; replay executed on 2026-11-28.",
+      "source": "c2e624eed28e441adfd9d7fce69168f7247529b0:fall-2026/swathi-e/js3-filter-tool-score/runs/2026-11-19T17-31-47-142253-0500/005-plaid-request.json",
+      "expected_sha256": "04beae99dd804c905207468110c5d809ea49d2e4bc038d5d8d7597a43a2719ec",
+      "raw_sha256": "04beae99dd804c905207468110c5d809ea49d2e4bc038d5d8d7597a43a2719ec",
+      "sha256_match": true,
+      "status": "complete",
+      "reason": null,
+      "count_from_raw": 141,
+      "js3_trace_count": 141
+    }
+  ],
+  "requests": {
+    "requests_made": {
+      "boards-api.greenhouse.io": 0,
+      "api.ashbyhq.com": 0,
+      "total": 0
+    },
+    "blocked_network_attempts": 0
+  },
+  "summary_counts": {
+    "plaid": 141
+  },
+  "filter_verdicts": {
+    "plaid": {
+      "rejected": 136,
+      "I cannot tell": 5
+    }
+  },
+  "k2": {
+    "plaid": {
+      "claims": 423,
+      "quotes_checked": 150,
+      "exact": 139,
+      "normalized": 9,
+      "absent": 2,
+      "insufficient": 273,
+      "claim_errors": 0,
+      "absent_quotes": [
+        {
+          "posting_id": "058c0896-18fb-47a5-8b34-2f1a78623312",
+          "claim": "asks 0-1 years",
+          "source_field": "descriptionHtml",
+          "quote": "8+ years of experience, including 5+ in product management or equivalent founder/operator roles.",
+          "reason": null
+        },
+        {
+          "posting_id": "fad10f05-0d0e-45d5-9c02-2e4d628f3a16",
+          "claim": "asks 0-1 years",
+          "source_field": "descriptionHtml",
+          "quote": "Minimum of 3+ years of successful experience in advertising sales, media sales, or sponsorship sales.",
+          "reason": null
+        }
+      ]
+    }
+  },
+  "k3": {
+    "plaid": {
+      "agree": 141,
+      "disagree": 0,
+      "insufficient": 0,
+      "total": 141,
+      "not_us_last_parts": {},
+      "disagreements": []
+    }
+  },
+  "k4_counts_vs_summary": {
+    "check": "K4",
+    "claim": "C7",
+    "result": "passed",
+    "mismatches": []
+  },
+  "k4_counts_vs_js3_trace": {
+    "check": "K4",
+    "claim": "C7",
+    "result": "passed",
+    "mismatches": []
+  },
+  "k4_diff": {
+    "plaid": {
+      "first_date": "2026-11-17",
+      "second_date": "2026-11-19",
+      "first_sha256_match": true,
+      "raw": {
+        "compared": true,
+        "both": [
+          "058c0896-18fb-47a5-8b34-2f1a78623312",
+          "07cde72b-a127-48a8-b01a-570de5768340",
+          "0dc976f0-a12d-4843-b78c-7d0e14409537",
+          "0f2f9ed3-7f45-4ce7-9b1f-d2823502aed1",
+          "10c3bc9a-0c32-46c6-982e-89e66e0d0a89",
+          "127d31ff-3a16-488b-ba01-6e87dbb96957",
+          "130486d3-15c8-4a9f-8dc6-41850b77c24c",
+          "133efd08-50bc-45fd-968f-e1f3a3e4e463",
+          "15bb46d9-ed78-47c2-80b4-df72f7e4cf5c",
+          "229eb28e-a8ab-41a9-97ca-b59c77793d65",
+          "2482391e-a6c0-433f-9f6d-5221ee296d22",
+          "24f357ee-b2fc-4f86-bab9-d10ecfb99003",
+          "270dab8c-03a5-4a7f-b130-e0ba65a00aa5",
+          "2cbe8c44-76a0-4f29-9c45-2c09df556318",
+          "361c4725-ab72-4895-a3aa-9b642f4927a9",
+          "39168403-8a4d-47eb-b601-67f7f84a7439",
+          "39360c45-ad24-4458-b4fe-def71a41c02d",
+          "3a0611c3-7b8e-4962-bb48-dcd7ba04f352",
+          "3a15bd9d-e44c-4f88-bdbe-3f75d9053002",
+          "3b205208-b07b-4acd-8abc-09f0fd0f88f1",
+          "3c20e5d7-70e7-4f16-9c10-478c095d974a",
+          "3f324f37-afde-40ba-88e0-2bf91cba1968",
+          "41448609-24d6-44ea-a5ba-c87cf3dc3f0d",
+          "453966dc-6854-421d-8cac-0eee80cf2048",
+          "45c22f86-daeb-4259-8fad-b5d6ffcea2a7",
+          "4672fab5-6c52-4fbe-9954-0058abf79f60",
+          "4a4fd836-ac5c-4570-8cb2-b50c2e55ede4",
+          "4a865873-eafa-423d-b9ae-3afd31ae4678",
+          "4c4af954-2c70-4a3c-acc2-97c58211f920",
+          "4c51247f-8da5-4fa3-b331-7da94b76bdac",
+          "4cc6c985-40cc-472f-94cd-90807c698b50",
+          "4d2f0d16-863d-46c5-bc86-2780a34eff44",
+          "4dc5e1a3-00da-4ff2-a3a1-44d86d2ce9b5",
+          "51d7f702-e76c-4305-b3d4-50d270ec7d1c",
+          "542d46b1-1032-49c8-b96f-806ace7b3a8b",
+          "55eacfa6-71e0-42ac-8788-04dc1e5fd694",
+          "58033600-5c9e-40bc-877e-64479e957a1e",
+          "59a9c229-3600-441e-9a21-9e8204de68de",
+          "5b5ff8c1-f0c2-41b6-958a-dad63a71d784",
+          "5c5d4414-347c-4caa-be88-384dec2d074b",
+          "5ce95dc1-c7a4-47ed-8f33-5b3ad50bbc90",
+          "5d8abedc-018a-4b42-ae1f-0e70b34f2007",
+          "5e56c0a6-3caa-4255-8c63-95c29cbc2a32",
+          "60597a34-79d5-45ac-a0c8-b3340fa88b95",
+          "62992ddb-a198-4cf2-bd55-b17573822905",
+          "62ae216d-86c8-42ea-8590-0c0b7e68c464",
+          "6466dc3d-8717-4be3-ad86-121ad0e43c04",
+          "664df3be-6be0-432f-8a35-ec7af986fd0d",
+          "6887f482-81b4-4ec8-8f52-bb29c796f2e8",
+          "6a872dae-0b58-40b0-bdf8-22e18c5d346f",
+          "6dbf0f7f-ef35-4037-9418-6b2460f41345",
+          "7072d96d-5e81-434b-8dcb-28d78e714a11",
+          "7186a6bb-ea4b-4a5e-bf6e-621a62adce3e",
+          "732e7ecc-e653-4e7c-aa8d-767de14fde65",
+          "77571da7-404a-49dc-9f98-b9b24df1dba2",
+          "784a394d-9b34-46ec-afcc-07ba36c02f9c",
+          "7b3df21a-1475-4d00-abe1-acf5d5b8844c",
+          "7c712529-b9dd-4208-8030-46d7cac383a6",
+          "7c89a775-c8b0-4a31-9e98-1e856a29ac3e",
+          "7e10c0b5-a09a-4e07-aaa8-899a7f82a0c9",
+          "80a4b684-c9ca-4a4b-95b7-95ffa04cf149",
+          "822cc76e-10b8-49bc-86e4-aff2870ded25",
+          "825c434c-59fd-4e0a-b17d-878df5ee4be4",
+          "8315280a-2498-4b41-9b98-621a61c1f4dc",
+          "85cb9977-7c85-4ce7-b3ba-383ecf37d09a",
+          "85cd5d07-9920-45fa-931a-daf8c3558e5b",
+          "865f7c94-9da4-49ac-b490-2f770bd94b1c",
+          "87db265b-1a34-415b-8cc0-b08393eba9cc",
+          "89f608d3-a383-4ca5-90b0-4d4b49ea2275",
+          "8b5aa324-bbb5-472b-8536-76b705c80829",
+          "8d8378cf-edf2-4c86-afcc-49df91ece2e4",
+          "8de90516-8070-42c5-8b04-267bf6785bea",
+          "8f977054-b828-44be-820e-68807e076d6d",
+          "94752cfc-4a62-48c9-bcc0-e5f7f1905be6",
+          "94ecbba3-660c-4604-a4f5-071f5c2c74d8",
+          "95225497-fc9b-4c5d-8df0-df98df219ae5",
+          "98c030bd-a72d-4045-87aa-b8ff7d0d43fb",
+          "99398882-3594-46ce-9fa6-98fed631b3c6",
+          "9c326166-b051-4a11-ba29-61788b8d72e1",
+          "9ca3fb8f-70cc-4a0b-90d3-2918049a2beb",
+          "9d8a139c-8f99-4049-b7bd-8de693820d7b",
+          "9de91efe-7adc-4288-87fb-7bd04af36b3b",
+          "a063f469-1ec5-44d1-8cc5-1da47a7b8783",
+          "a1db9566-d51d-495e-9e87-4d57ac307d3c",
+          "a342fecf-4607-42bb-9dce-2952cfa6ad33",
+          "a4a868a6-555a-4119-bbd7-6300f16d9045",
+          "a53bfb4f-ae6a-4d3f-8267-32978ccfc5c6",
+          "a6324085-a7f8-4acd-9e36-a330a6249c4d",
+          "a9dc0810-546b-4773-9545-2862409e24b4",
+          "ab1d1a90-c615-4b5b-94de-0b7a6d5a364a",
+          "ab20fc18-c64f-4c04-9471-c5ed74828e8d",
+          "b08416e4-9e82-46ee-b51c-59da9c776255",
+          "b2856bcf-37a5-45bd-8c8b-d9f863be7e3e",
+          "b3d84539-5d2d-4a86-9ba6-0592c2a528b2",
+          "b5060d3e-7714-4f71-8141-b3956ef3af57",
+          "b9a8a319-ee80-4e91-95d8-4e5d3ca1336a",
+          "bc64da24-0699-4611-8e62-49ffafe2a3e9",
+          "bd39ffbf-8722-440f-a4aa-4aefc8049b97",
+          "c13f8cf4-4ac7-404b-a8d9-7787dc82a89a",
+          "c38d85e9-4608-4615-a65b-baac1b80f871",
+          "c4730304-356f-46c8-8da6-ae4a57be6fd6",
+          "c5b20de5-48c4-47c6-bd53-4798178e078f",
+          "c6d60c71-94f6-4083-a7ab-48a6b8e77f05",
+          "c7395637-aa6b-43c0-8204-f0381f9b04be",
+          "c85370cf-7391-4307-9757-42f2ee25b98a",
+          "c9e63b56-5382-4438-ad2d-1b1ccd29c57a",
+          "cbcbf629-9386-4a05-898f-2b26bca33c1d",
+          "ceaee97f-480e-439d-8a95-b4f13aacc31a",
+          "cf3f2740-a2ef-4512-8607-2895930680a3",
+          "d085d50f-c375-4977-84c7-a387023ae42c",
+          "d2a86680-506f-4388-8c48-c817e8872730",
+          "d2c9d8b1-0428-4fdf-8b00-fd3ea28271b3",
+          "d2f89c8e-551d-402b-9e81-c42577292d63",
+          "d7cfe5b0-211a-41aa-a3c8-ea2844799a68",
+          "dab31ae8-1e25-4b63-8008-d6930ff72369",
+          "dbdb48d0-37b4-4ab8-900d-43a8fdb2a23f",
+          "dcac16fa-23c3-430b-9317-d2095cc4d4cd",
+          "deb08e02-522a-4b2f-8ed1-5dc5d61ef7bd",
+          "dfe0f4e7-1c44-447a-82a7-aa2733b134ad",
+          "e0228548-0605-4718-8290-fe31374b4b78",
+          "e30345d6-da95-4996-ac52-42f5a8c73961",
+          "e3af6247-a442-4928-be7a-d48afae68d49",
+          "e446e2ba-87bd-4eda-8b49-3fed3cd29245",
+          "e66e197d-b845-40d8-bc85-4239619a2ce6",
+          "e707566a-dad1-4afa-a3bd-bda5bc2bdcbe",
+          "e872aa15-c768-40be-8986-2f1fa2a686f3",
+          "e9a9aeab-be90-43f3-b898-63a846cb5777",
+          "ecc50d24-e303-480d-85d7-3041c1508cfe",
+          "ee0f35b6-22ee-4fd9-b734-fc8e99426563",
+          "eeb094c3-da73-411e-8dda-b3f4ee397f97",
+          "eec5ea17-d0dc-47cd-ba45-a89f78ff2bd6",
+          "eef5286a-654f-41f4-8d6a-9e46201162a4",
+          "f1e8a2ca-d4cc-4b00-9548-c73bce9cf069",
+          "f214bf6c-2008-4eab-8943-03f5d03088c2",
+          "f2a756cd-28c8-4e94-b99b-3b5c16751552",
+          "f3d63f67-d689-469b-b6fc-e88301496ee3",
+          "f762a8df-ff50-4d3e-9221-7feb92d73fa7",
+          "fad10f05-0d0e-45d5-9c02-2e4d628f3a16",
+          "fe9fab1a-5d42-455d-88d3-908214291927"
+        ],
+        "new": [
+          "2602117d-bfcc-407a-ae28-ea3a7c7aa216",
+          "265a7e77-e6c0-4d04-ac35-23b86d21f810"
+        ],
+        "first_only": [
+          "195a6c75-b7a1-4c3e-bdcd-e2781205dc54",
+          "1bcfe93d-97bd-4618-b81e-dc308ef69d30",
+          "587e83dd-1d1b-4f31-812a-74fc67d67fbe"
+        ]
+      },
+      "memory": {
+        "new": [
+          "2602117d-bfcc-407a-ae28-ea3a7c7aa216",
+          "265a7e77-e6c0-4d04-ac35-23b86d21f810"
+        ],
+        "first_only": [
+          "195a6c75-b7a1-4c3e-bdcd-e2781205dc54",
+          "1bcfe93d-97bd-4618-b81e-dc308ef69d30",
+          "587e83dd-1d1b-4f31-812a-74fc67d67fbe"
+        ],
+        "both": [
+          "058c0896-18fb-47a5-8b34-2f1a78623312",
+          "07cde72b-a127-48a8-b01a-570de5768340",
+          "0dc976f0-a12d-4843-b78c-7d0e14409537",
+          "0f2f9ed3-7f45-4ce7-9b1f-d2823502aed1",
+          "10c3bc9a-0c32-46c6-982e-89e66e0d0a89",
+          "127d31ff-3a16-488b-ba01-6e87dbb96957",
+          "130486d3-15c8-4a9f-8dc6-41850b77c24c",
+          "133efd08-50bc-45fd-968f-e1f3a3e4e463",
+          "15bb46d9-ed78-47c2-80b4-df72f7e4cf5c",
+          "229eb28e-a8ab-41a9-97ca-b59c77793d65",
+          "2482391e-a6c0-433f-9f6d-5221ee296d22",
+          "24f357ee-b2fc-4f86-bab9-d10ecfb99003",
+          "270dab8c-03a5-4a7f-b130-e0ba65a00aa5",
+          "2cbe8c44-76a0-4f29-9c45-2c09df556318",
+          "361c4725-ab72-4895-a3aa-9b642f4927a9",
+          "39168403-8a4d-47eb-b601-67f7f84a7439",
+          "39360c45-ad24-4458-b4fe-def71a41c02d",
+          "3a0611c3-7b8e-4962-bb48-dcd7ba04f352",
+          "3a15bd9d-e44c-4f88-bdbe-3f75d9053002",
+          "3b205208-b07b-4acd-8abc-09f0fd0f88f1",
+          "3c20e5d7-70e7-4f16-9c10-478c095d974a",
+          "3f324f37-afde-40ba-88e0-2bf91cba1968",
+          "41448609-24d6-44ea-a5ba-c87cf3dc3f0d",
+          "453966dc-6854-421d-8cac-0eee80cf2048",
+          "45c22f86-daeb-4259-8fad-b5d6ffcea2a7",
+          "4672fab5-6c52-4fbe-9954-0058abf79f60",
+          "4a4fd836-ac5c-4570-8cb2-b50c2e55ede4",
+          "4a865873-eafa-423d-b9ae-3afd31ae4678",
+          "4c4af954-2c70-4a3c-acc2-97c58211f920",
+          "4c51247f-8da5-4fa3-b331-7da94b76bdac",
+          "4cc6c985-40cc-472f-94cd-90807c698b50",
+          "4d2f0d16-863d-46c5-bc86-2780a34eff44",
+          "4dc5e1a3-00da-4ff2-a3a1-44d86d2ce9b5",
+          "51d7f702-e76c-4305-b3d4-50d270ec7d1c",
+          "542d46b1-1032-49c8-b96f-806ace7b3a8b",
+          "55eacfa6-71e0-42ac-8788-04dc1e5fd694",
+          "58033600-5c9e-40bc-877e-64479e957a1e",
+          "59a9c229-3600-441e-9a21-9e8204de68de",
+          "5b5ff8c1-f0c2-41b6-958a-dad63a71d784",
+          "5c5d4414-347c-4caa-be88-384dec2d074b",
+          "5ce95dc1-c7a4-47ed-8f33-5b3ad50bbc90",
+          "5d8abedc-018a-4b42-ae1f-0e70b34f2007",
+          "5e56c0a6-3caa-4255-8c63-95c29cbc2a32",
+          "60597a34-79d5-45ac-a0c8-b3340fa88b95",
+          "62992ddb-a198-4cf2-bd55-b17573822905",
+          "62ae216d-86c8-42ea-8590-0c0b7e68c464",
+          "6466dc3d-8717-4be3-ad86-121ad0e43c04",
+          "664df3be-6be0-432f-8a35-ec7af986fd0d",
+          "6887f482-81b4-4ec8-8f52-bb29c796f2e8",
+          "6a872dae-0b58-40b0-bdf8-22e18c5d346f",
+          "6dbf0f7f-ef35-4037-9418-6b2460f41345",
+          "7072d96d-5e81-434b-8dcb-28d78e714a11",
+          "7186a6bb-ea4b-4a5e-bf6e-621a62adce3e",
+          "732e7ecc-e653-4e7c-aa8d-767de14fde65",
+          "77571da7-404a-49dc-9f98-b9b24df1dba2",
+          "784a394d-9b34-46ec-afcc-07ba36c02f9c",
+          "7b3df21a-1475-4d00-abe1-acf5d5b8844c",
+          "7c712529-b9dd-4208-8030-46d7cac383a6",
+          "7c89a775-c8b0-4a31-9e98-1e856a29ac3e",
+          "7e10c0b5-a09a-4e07-aaa8-899a7f82a0c9",
+          "80a4b684-c9ca-4a4b-95b7-95ffa04cf149",
+          "822cc76e-10b8-49bc-86e4-aff2870ded25",
+          "825c434c-59fd-4e0a-b17d-878df5ee4be4",
+          "8315280a-2498-4b41-9b98-621a61c1f4dc",
+          "85cb9977-7c85-4ce7-b3ba-383ecf37d09a",
+          "85cd5d07-9920-45fa-931a-daf8c3558e5b",
+          "865f7c94-9da4-49ac-b490-2f770bd94b1c",
+          "87db265b-1a34-415b-8cc0-b08393eba9cc",
+          "89f608d3-a383-4ca5-90b0-4d4b49ea2275",
+          "8b5aa324-bbb5-472b-8536-76b705c80829",
+          "8d8378cf-edf2-4c86-afcc-49df91ece2e4",
+          "8de90516-8070-42c5-8b04-267bf6785bea",
+          "8f977054-b828-44be-820e-68807e076d6d",
+          "94752cfc-4a62-48c9-bcc0-e5f7f1905be6",
+          "94ecbba3-660c-4604-a4f5-071f5c2c74d8",
+          "95225497-fc9b-4c5d-8df0-df98df219ae5",
+          "98c030bd-a72d-4045-87aa-b8ff7d0d43fb",
+          "99398882-3594-46ce-9fa6-98fed631b3c6",
+          "9c326166-b051-4a11-ba29-61788b8d72e1",
+          "9ca3fb8f-70cc-4a0b-90d3-2918049a2beb",
+          "9d8a139c-8f99-4049-b7bd-8de693820d7b",
+          "9de91efe-7adc-4288-87fb-7bd04af36b3b",
+          "a063f469-1ec5-44d1-8cc5-1da47a7b8783",
+          "a1db9566-d51d-495e-9e87-4d57ac307d3c",
+          "a342fecf-4607-42bb-9dce-2952cfa6ad33",
+          "a4a868a6-555a-4119-bbd7-6300f16d9045",
+          "a53bfb4f-ae6a-4d3f-8267-32978ccfc5c6",
+          "a6324085-a7f8-4acd-9e36-a330a6249c4d",
+          "a9dc0810-546b-4773-9545-2862409e24b4",
+          "ab1d1a90-c615-4b5b-94de-0b7a6d5a364a",
+          "ab20fc18-c64f-4c04-9471-c5ed74828e8d",
+          "b08416e4-9e82-46ee-b51c-59da9c776255",
+          "b2856bcf-37a5-45bd-8c8b-d9f863be7e3e",
+          "b3d84539-5d2d-4a86-9ba6-0592c2a528b2",
+          "b5060d3e-7714-4f71-8141-b3956ef3af57",
+          "b9a8a319-ee80-4e91-95d8-4e5d3ca1336a",
+          "bc64da24-0699-4611-8e62-49ffafe2a3e9",
+          "bd39ffbf-8722-440f-a4aa-4aefc8049b97",
+          "c13f8cf4-4ac7-404b-a8d9-7787dc82a89a",
+          "c38d85e9-4608-4615-a65b-baac1b80f871",
+          "c4730304-356f-46c8-8da6-ae4a57be6fd6",
+          "c5b20de5-48c4-47c6-bd53-4798178e078f",
+          "c6d60c71-94f6-4083-a7ab-48a6b8e77f05",
+          "c7395637-aa6b-43c0-8204-f0381f9b04be",
+          "c85370cf-7391-4307-9757-42f2ee25b98a",
+          "c9e63b56-5382-4438-ad2d-1b1ccd29c57a",
+          "cbcbf629-9386-4a05-898f-2b26bca33c1d",
+          "ceaee97f-480e-439d-8a95-b4f13aacc31a",
+          "cf3f2740-a2ef-4512-8607-2895930680a3",
+          "d085d50f-c375-4977-84c7-a387023ae42c",
+          "d2a86680-506f-4388-8c48-c817e8872730",
+          "d2c9d8b1-0428-4fdf-8b00-fd3ea28271b3",
+          "d2f89c8e-551d-402b-9e81-c42577292d63",
+          "d7cfe5b0-211a-41aa-a3c8-ea2844799a68",
+          "dab31ae8-1e25-4b63-8008-d6930ff72369",
+          "dbdb48d0-37b4-4ab8-900d-43a8fdb2a23f",
+          "dcac16fa-23c3-430b-9317-d2095cc4d4cd",
+          "deb08e02-522a-4b2f-8ed1-5dc5d61ef7bd",
+          "dfe0f4e7-1c44-447a-82a7-aa2733b134ad",
+          "e0228548-0605-4718-8290-fe31374b4b78",
+          "e30345d6-da95-4996-ac52-42f5a8c73961",
+          "e3af6247-a442-4928-be7a-d48afae68d49",
+          "e446e2ba-87bd-4eda-8b49-3fed3cd29245",
+          "e66e197d-b845-40d8-bc85-4239619a2ce6",
+          "e707566a-dad1-4afa-a3bd-bda5bc2bdcbe",
+          "e872aa15-c768-40be-8986-2f1fa2a686f3",
+          "e9a9aeab-be90-43f3-b898-63a846cb5777",
+          "ecc50d24-e303-480d-85d7-3041c1508cfe",
+          "ee0f35b6-22ee-4fd9-b734-fc8e99426563",
+          "eeb094c3-da73-411e-8dda-b3f4ee397f97",
+          "eec5ea17-d0dc-47cd-ba45-a89f78ff2bd6",
+          "eef5286a-654f-41f4-8d6a-9e46201162a4",
+          "f1e8a2ca-d4cc-4b00-9548-c73bce9cf069",
+          "f214bf6c-2008-4eab-8943-03f5d03088c2",
+          "f2a756cd-28c8-4e94-b99b-3b5c16751552",
+          "f3d63f67-d689-469b-b6fc-e88301496ee3",
+          "f762a8df-ff50-4d3e-9221-7feb92d73fa7",
+          "fad10f05-0d0e-45d5-9c02-2e4d628f3a16",
+          "fe9fab1a-5d42-455d-88d3-908214291927"
+        ]
+      },
+      "comparison": {
+        "check": "K4",
+        "claim": "C2",
+        "result": "passed",
+        "differences": {}
+      },
+      "absent_wording": [
+        "Previously listed; not present in the latest complete board response. Current availability not verified."
+      ],
+      "absent_observed_on": "2026-11-19"
+    }
+  },
+  "memory": {
+    "version_before": 2,
+    "version_after": 3,
+    "sha256_after": "0adcbaa19d834bc4d1de3d730cc89c6dafc771bb2b43cf8fc537de8b3ba092b5",
+    "history_lines": 3,
+    "boards_changed": [
+      "plaid"
+    ],
+    "changes": 144,
+    "not_observed": 0
+  },
+  "notes_written": 2,
+  "status": {
+    "status": "complete",
+    "integrity_failure": null,
+    "error": null
+  },
+  "unresolved_claims": [
+    {
+      "board": "plaid",
+      "posting_id": "5d8abedc-018a-4b42-ae1f-0e70b34f2007",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "5d8abedc-018a-4b42-ae1f-0e70b34f2007",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4cc6c985-40cc-472f-94cd-90807c698b50",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4cc6c985-40cc-472f-94cd-90807c698b50",
+      "check": "K2",
+      "claim": "asks 0-1 years",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4cc6c985-40cc-472f-94cd-90807c698b50",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4c51247f-8da5-4fa3-b331-7da94b76bdac",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4c51247f-8da5-4fa3-b331-7da94b76bdac",
+      "check": "K2",
+      "claim": "asks 0-1 years",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4c51247f-8da5-4fa3-b331-7da94b76bdac",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "453966dc-6854-421d-8cac-0eee80cf2048",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "453966dc-6854-421d-8cac-0eee80cf2048",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "b9a8a319-ee80-4e91-95d8-4e5d3ca1336a",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "b9a8a319-ee80-4e91-95d8-4e5d3ca1336a",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "80a4b684-c9ca-4a4b-95b7-95ffa04cf149",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "80a4b684-c9ca-4a4b-95b7-95ffa04cf149",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "265a7e77-e6c0-4d04-ac35-23b86d21f810",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "265a7e77-e6c0-4d04-ac35-23b86d21f810",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "94ecbba3-660c-4604-a4f5-071f5c2c74d8",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "94ecbba3-660c-4604-a4f5-071f5c2c74d8",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "89f608d3-a383-4ca5-90b0-4d4b49ea2275",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "89f608d3-a383-4ca5-90b0-4d4b49ea2275",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "7b3df21a-1475-4d00-abe1-acf5d5b8844c",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "7b3df21a-1475-4d00-abe1-acf5d5b8844c",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "deb08e02-522a-4b2f-8ed1-5dc5d61ef7bd",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "deb08e02-522a-4b2f-8ed1-5dc5d61ef7bd",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "6dbf0f7f-ef35-4037-9418-6b2460f41345",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "6dbf0f7f-ef35-4037-9418-6b2460f41345",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4a865873-eafa-423d-b9ae-3afd31ae4678",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4a865873-eafa-423d-b9ae-3afd31ae4678",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "98c030bd-a72d-4045-87aa-b8ff7d0d43fb",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "5c5d4414-347c-4caa-be88-384dec2d074b",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "5c5d4414-347c-4caa-be88-384dec2d074b",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "58033600-5c9e-40bc-877e-64479e957a1e",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "58033600-5c9e-40bc-877e-64479e957a1e",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "ecc50d24-e303-480d-85d7-3041c1508cfe",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "ecc50d24-e303-480d-85d7-3041c1508cfe",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "664df3be-6be0-432f-8a35-ec7af986fd0d",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "664df3be-6be0-432f-8a35-ec7af986fd0d",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "7e10c0b5-a09a-4e07-aaa8-899a7f82a0c9",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "7e10c0b5-a09a-4e07-aaa8-899a7f82a0c9",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "51d7f702-e76c-4305-b3d4-50d270ec7d1c",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "51d7f702-e76c-4305-b3d4-50d270ec7d1c",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c5b20de5-48c4-47c6-bd53-4798178e078f",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c5b20de5-48c4-47c6-bd53-4798178e078f",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a4a868a6-555a-4119-bbd7-6300f16d9045",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a4a868a6-555a-4119-bbd7-6300f16d9045",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "24f357ee-b2fc-4f86-bab9-d10ecfb99003",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "24f357ee-b2fc-4f86-bab9-d10ecfb99003",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "d7cfe5b0-211a-41aa-a3c8-ea2844799a68",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "d7cfe5b0-211a-41aa-a3c8-ea2844799a68",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a9dc0810-546b-4773-9545-2862409e24b4",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a9dc0810-546b-4773-9545-2862409e24b4",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "8de90516-8070-42c5-8b04-267bf6785bea",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "8de90516-8070-42c5-8b04-267bf6785bea",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "dab31ae8-1e25-4b63-8008-d6930ff72369",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "6887f482-81b4-4ec8-8f52-bb29c796f2e8",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "6887f482-81b4-4ec8-8f52-bb29c796f2e8",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "f214bf6c-2008-4eab-8943-03f5d03088c2",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "f214bf6c-2008-4eab-8943-03f5d03088c2",
+      "check": "K2",
+      "claim": "asks 0-1 years",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "f214bf6c-2008-4eab-8943-03f5d03088c2",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "822cc76e-10b8-49bc-86e4-aff2870ded25",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "822cc76e-10b8-49bc-86e4-aff2870ded25",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "3b205208-b07b-4acd-8abc-09f0fd0f88f1",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "07cde72b-a127-48a8-b01a-570de5768340",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "07cde72b-a127-48a8-b01a-570de5768340",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "b2856bcf-37a5-45bd-8c8b-d9f863be7e3e",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "b2856bcf-37a5-45bd-8c8b-d9f863be7e3e",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "99398882-3594-46ce-9fa6-98fed631b3c6",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "99398882-3594-46ce-9fa6-98fed631b3c6",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "127d31ff-3a16-488b-ba01-6e87dbb96957",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "127d31ff-3a16-488b-ba01-6e87dbb96957",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "95225497-fc9b-4c5d-8df0-df98df219ae5",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "95225497-fc9b-4c5d-8df0-df98df219ae5",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "0dc976f0-a12d-4843-b78c-7d0e14409537",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "0dc976f0-a12d-4843-b78c-7d0e14409537",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "dfe0f4e7-1c44-447a-82a7-aa2733b134ad",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "dfe0f4e7-1c44-447a-82a7-aa2733b134ad",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "3a0611c3-7b8e-4962-bb48-dcd7ba04f352",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "3a0611c3-7b8e-4962-bb48-dcd7ba04f352",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "15bb46d9-ed78-47c2-80b4-df72f7e4cf5c",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "15bb46d9-ed78-47c2-80b4-df72f7e4cf5c",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "270dab8c-03a5-4a7f-b130-e0ba65a00aa5",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "270dab8c-03a5-4a7f-b130-e0ba65a00aa5",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "8b5aa324-bbb5-472b-8536-76b705c80829",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "8b5aa324-bbb5-472b-8536-76b705c80829",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "542d46b1-1032-49c8-b96f-806ace7b3a8b",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "542d46b1-1032-49c8-b96f-806ace7b3a8b",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "825c434c-59fd-4e0a-b17d-878df5ee4be4",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "825c434c-59fd-4e0a-b17d-878df5ee4be4",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "eef5286a-654f-41f4-8d6a-9e46201162a4",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "eef5286a-654f-41f4-8d6a-9e46201162a4",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "b08416e4-9e82-46ee-b51c-59da9c776255",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "b08416e4-9e82-46ee-b51c-59da9c776255",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "2cbe8c44-76a0-4f29-9c45-2c09df556318",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "2cbe8c44-76a0-4f29-9c45-2c09df556318",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "41448609-24d6-44ea-a5ba-c87cf3dc3f0d",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "94752cfc-4a62-48c9-bcc0-e5f7f1905be6",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "7c89a775-c8b0-4a31-9e98-1e856a29ac3e",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "7c89a775-c8b0-4a31-9e98-1e856a29ac3e",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "732e7ecc-e653-4e7c-aa8d-767de14fde65",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "732e7ecc-e653-4e7c-aa8d-767de14fde65",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a53bfb4f-ae6a-4d3f-8267-32978ccfc5c6",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a53bfb4f-ae6a-4d3f-8267-32978ccfc5c6",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "eec5ea17-d0dc-47cd-ba45-a89f78ff2bd6",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "eec5ea17-d0dc-47cd-ba45-a89f78ff2bd6",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "87db265b-1a34-415b-8cc0-b08393eba9cc",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "87db265b-1a34-415b-8cc0-b08393eba9cc",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "ee0f35b6-22ee-4fd9-b734-fc8e99426563",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "ee0f35b6-22ee-4fd9-b734-fc8e99426563",
+      "check": "K2",
+      "claim": "asks 0-1 years",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "ee0f35b6-22ee-4fd9-b734-fc8e99426563",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a063f469-1ec5-44d1-8cc5-1da47a7b8783",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a063f469-1ec5-44d1-8cc5-1da47a7b8783",
+      "check": "K2",
+      "claim": "asks 0-1 years",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a063f469-1ec5-44d1-8cc5-1da47a7b8783",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c9e63b56-5382-4438-ad2d-1b1ccd29c57a",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c9e63b56-5382-4438-ad2d-1b1ccd29c57a",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "f3d63f67-d689-469b-b6fc-e88301496ee3",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "f3d63f67-d689-469b-b6fc-e88301496ee3",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "eeb094c3-da73-411e-8dda-b3f4ee397f97",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "ceaee97f-480e-439d-8a95-b4f13aacc31a",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "ceaee97f-480e-439d-8a95-b4f13aacc31a",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c85370cf-7391-4307-9757-42f2ee25b98a",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "3f324f37-afde-40ba-88e0-2bf91cba1968",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "3f324f37-afde-40ba-88e0-2bf91cba1968",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "d2c9d8b1-0428-4fdf-8b00-fd3ea28271b3",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "d2c9d8b1-0428-4fdf-8b00-fd3ea28271b3",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a1db9566-d51d-495e-9e87-4d57ac307d3c",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "361c4725-ab72-4895-a3aa-9b642f4927a9",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "55eacfa6-71e0-42ac-8788-04dc1e5fd694",
+      "check": "K2",
+      "claim": "asks 0-1 years",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "55eacfa6-71e0-42ac-8788-04dc1e5fd694",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "d2f89c8e-551d-402b-9e81-c42577292d63",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "d2f89c8e-551d-402b-9e81-c42577292d63",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e9a9aeab-be90-43f3-b898-63a846cb5777",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "5e56c0a6-3caa-4255-8c63-95c29cbc2a32",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "85cd5d07-9920-45fa-931a-daf8c3558e5b",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "62992ddb-a198-4cf2-bd55-b17573822905",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "62992ddb-a198-4cf2-bd55-b17573822905",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "2482391e-a6c0-433f-9f6d-5221ee296d22",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "2482391e-a6c0-433f-9f6d-5221ee296d22",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "39360c45-ad24-4458-b4fe-def71a41c02d",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "39360c45-ad24-4458-b4fe-def71a41c02d",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "bc64da24-0699-4611-8e62-49ffafe2a3e9",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "7186a6bb-ea4b-4a5e-bf6e-621a62adce3e",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "7186a6bb-ea4b-4a5e-bf6e-621a62adce3e",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e3af6247-a442-4928-be7a-d48afae68d49",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e3af6247-a442-4928-be7a-d48afae68d49",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "7072d96d-5e81-434b-8dcb-28d78e714a11",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "7072d96d-5e81-434b-8dcb-28d78e714a11",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4d2f0d16-863d-46c5-bc86-2780a34eff44",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4d2f0d16-863d-46c5-bc86-2780a34eff44",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e872aa15-c768-40be-8986-2f1fa2a686f3",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e872aa15-c768-40be-8986-2f1fa2a686f3",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "9ca3fb8f-70cc-4a0b-90d3-2918049a2beb",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "9ca3fb8f-70cc-4a0b-90d3-2918049a2beb",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4c4af954-2c70-4a3c-acc2-97c58211f920",
+      "check": "K2",
+      "claim": "asks 0-1 years",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4c4af954-2c70-4a3c-acc2-97c58211f920",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "d085d50f-c375-4977-84c7-a387023ae42c",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "d085d50f-c375-4977-84c7-a387023ae42c",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "cf3f2740-a2ef-4512-8607-2895930680a3",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "cf3f2740-a2ef-4512-8607-2895930680a3",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "60597a34-79d5-45ac-a0c8-b3340fa88b95",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "60597a34-79d5-45ac-a0c8-b3340fa88b95",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "f1e8a2ca-d4cc-4b00-9548-c73bce9cf069",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e707566a-dad1-4afa-a3bd-bda5bc2bdcbe",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e707566a-dad1-4afa-a3bd-bda5bc2bdcbe",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "058c0896-18fb-47a5-8b34-2f1a78623312",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "058c0896-18fb-47a5-8b34-2f1a78623312",
+      "check": "K2",
+      "claim": "asks 0-1 years",
+      "result": "failed"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "058c0896-18fb-47a5-8b34-2f1a78623312",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "9de91efe-7adc-4288-87fb-7bd04af36b3b",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "9de91efe-7adc-4288-87fb-7bd04af36b3b",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c7395637-aa6b-43c0-8204-f0381f9b04be",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c7395637-aa6b-43c0-8204-f0381f9b04be",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "ab1d1a90-c615-4b5b-94de-0b7a6d5a364a",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "ab1d1a90-c615-4b5b-94de-0b7a6d5a364a",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "f2a756cd-28c8-4e94-b99b-3b5c16751552",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "f2a756cd-28c8-4e94-b99b-3b5c16751552",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "3c20e5d7-70e7-4f16-9c10-478c095d974a",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "3c20e5d7-70e7-4f16-9c10-478c095d974a",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a342fecf-4607-42bb-9dce-2952cfa6ad33",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a342fecf-4607-42bb-9dce-2952cfa6ad33",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "10c3bc9a-0c32-46c6-982e-89e66e0d0a89",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "10c3bc9a-0c32-46c6-982e-89e66e0d0a89",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "dbdb48d0-37b4-4ab8-900d-43a8fdb2a23f",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "dbdb48d0-37b4-4ab8-900d-43a8fdb2a23f",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "45c22f86-daeb-4259-8fad-b5d6ffcea2a7",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "45c22f86-daeb-4259-8fad-b5d6ffcea2a7",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "b3d84539-5d2d-4a86-9ba6-0592c2a528b2",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "b3d84539-5d2d-4a86-9ba6-0592c2a528b2",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "6a872dae-0b58-40b0-bdf8-22e18c5d346f",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "6a872dae-0b58-40b0-bdf8-22e18c5d346f",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "dcac16fa-23c3-430b-9317-d2095cc4d4cd",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "dcac16fa-23c3-430b-9317-d2095cc4d4cd",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "fad10f05-0d0e-45d5-9c02-2e4d628f3a16",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "fad10f05-0d0e-45d5-9c02-2e4d628f3a16",
+      "check": "K2",
+      "claim": "asks 0-1 years",
+      "result": "failed"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "fad10f05-0d0e-45d5-9c02-2e4d628f3a16",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4672fab5-6c52-4fbe-9954-0058abf79f60",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4672fab5-6c52-4fbe-9954-0058abf79f60",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e0228548-0605-4718-8290-fe31374b4b78",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e0228548-0605-4718-8290-fe31374b4b78",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "85cb9977-7c85-4ce7-b3ba-383ecf37d09a",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "85cb9977-7c85-4ce7-b3ba-383ecf37d09a",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c13f8cf4-4ac7-404b-a8d9-7787dc82a89a",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c13f8cf4-4ac7-404b-a8d9-7787dc82a89a",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "865f7c94-9da4-49ac-b490-2f770bd94b1c",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "865f7c94-9da4-49ac-b490-2f770bd94b1c",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "133efd08-50bc-45fd-968f-e1f3a3e4e463",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "133efd08-50bc-45fd-968f-e1f3a3e4e463",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "9c326166-b051-4a11-ba29-61788b8d72e1",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "9c326166-b051-4a11-ba29-61788b8d72e1",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e446e2ba-87bd-4eda-8b49-3fed3cd29245",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e446e2ba-87bd-4eda-8b49-3fed3cd29245",
+      "check": "K2",
+      "claim": "asks 0-1 years",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e446e2ba-87bd-4eda-8b49-3fed3cd29245",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c4730304-356f-46c8-8da6-ae4a57be6fd6",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c4730304-356f-46c8-8da6-ae4a57be6fd6",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "8f977054-b828-44be-820e-68807e076d6d",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "8f977054-b828-44be-820e-68807e076d6d",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "6466dc3d-8717-4be3-ad86-121ad0e43c04",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "6466dc3d-8717-4be3-ad86-121ad0e43c04",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "784a394d-9b34-46ec-afcc-07ba36c02f9c",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "784a394d-9b34-46ec-afcc-07ba36c02f9c",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "229eb28e-a8ab-41a9-97ca-b59c77793d65",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "229eb28e-a8ab-41a9-97ca-b59c77793d65",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "5b5ff8c1-f0c2-41b6-958a-dad63a71d784",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "5b5ff8c1-f0c2-41b6-958a-dad63a71d784",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "3a15bd9d-e44c-4f88-bdbe-3f75d9053002",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "3a15bd9d-e44c-4f88-bdbe-3f75d9053002",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e66e197d-b845-40d8-bc85-4239619a2ce6",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e66e197d-b845-40d8-bc85-4239619a2ce6",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "0f2f9ed3-7f45-4ce7-9b1f-d2823502aed1",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "0f2f9ed3-7f45-4ce7-9b1f-d2823502aed1",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a6324085-a7f8-4acd-9e36-a330a6249c4d",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a6324085-a7f8-4acd-9e36-a330a6249c4d",
+      "check": "K2",
+      "claim": "asks 0-1 years",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "a6324085-a7f8-4acd-9e36-a330a6249c4d",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "59a9c229-3600-441e-9a21-9e8204de68de",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "59a9c229-3600-441e-9a21-9e8204de68de",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4a4fd836-ac5c-4570-8cb2-b50c2e55ede4",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4a4fd836-ac5c-4570-8cb2-b50c2e55ede4",
+      "check": "K2",
+      "claim": "asks 0-1 years",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4a4fd836-ac5c-4570-8cb2-b50c2e55ede4",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "9d8a139c-8f99-4049-b7bd-8de693820d7b",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "8d8378cf-edf2-4c86-afcc-49df91ece2e4",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c38d85e9-4608-4615-a65b-baac1b80f871",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c38d85e9-4608-4615-a65b-baac1b80f871",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "ab20fc18-c64f-4c04-9471-c5ed74828e8d",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "ab20fc18-c64f-4c04-9471-c5ed74828e8d",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "fe9fab1a-5d42-455d-88d3-908214291927",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "fe9fab1a-5d42-455d-88d3-908214291927",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4dc5e1a3-00da-4ff2-a3a1-44d86d2ce9b5",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "4dc5e1a3-00da-4ff2-a3a1-44d86d2ce9b5",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "f762a8df-ff50-4d3e-9221-7feb92d73fa7",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "f762a8df-ff50-4d3e-9221-7feb92d73fa7",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "7c712529-b9dd-4208-8030-46d7cac383a6",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "7c712529-b9dd-4208-8030-46d7cac383a6",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "d2a86680-506f-4388-8c48-c817e8872730",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "d2a86680-506f-4388-8c48-c817e8872730",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c6d60c71-94f6-4083-a7ab-48a6b8e77f05",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "c6d60c71-94f6-4083-a7ab-48a6b8e77f05",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "39168403-8a4d-47eb-b601-67f7f84a7439",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "39168403-8a4d-47eb-b601-67f7f84a7439",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "b5060d3e-7714-4f71-8141-b3956ef3af57",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "b5060d3e-7714-4f71-8141-b3956ef3af57",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "62ae216d-86c8-42ea-8590-0c0b7e68c464",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "62ae216d-86c8-42ea-8590-0c0b7e68c464",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "77571da7-404a-49dc-9f98-b9b24df1dba2",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "130486d3-15c8-4a9f-8dc6-41850b77c24c",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "130486d3-15c8-4a9f-8dc6-41850b77c24c",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "bd39ffbf-8722-440f-a4aa-4aefc8049b97",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "bd39ffbf-8722-440f-a4aa-4aefc8049b97",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e30345d6-da95-4996-ac52-42f5a8c73961",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "e30345d6-da95-4996-ac52-42f5a8c73961",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "cbcbf629-9386-4a05-898f-2b26bca33c1d",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "cbcbf629-9386-4a05-898f-2b26bca33c1d",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "8315280a-2498-4b41-9b98-621a61c1f4dc",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "8315280a-2498-4b41-9b98-621a61c1f4dc",
+      "check": "K2",
+      "claim": "asks 0-1 years",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "8315280a-2498-4b41-9b98-621a61c1f4dc",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "2602117d-bfcc-407a-ae28-ea3a7c7aa216",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "5ce95dc1-c7a4-47ed-8f33-5b3ad50bbc90",
+      "check": "K2",
+      "claim": "role match",
+      "result": "insufficient"
+    },
+    {
+      "board": "plaid",
+      "posting_id": "5ce95dc1-c7a4-47ed-8f33-5b3ad50bbc90",
+      "check": "K2",
+      "claim": "no sponsorship restriction",
+      "result": "insufficient"
+    }
+  ]
+}

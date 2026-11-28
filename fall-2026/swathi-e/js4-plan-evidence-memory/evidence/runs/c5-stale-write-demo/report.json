@@ -1,0 +1,32 @@
+{
+  "run_id": "c5-stale-write-demo",
+  "mode": "stale-write-demo",
+  "executed_at": "2026-11-28T22:22:01.887603+00:00",
+  "label": "demonstration against the real state; no posting data",
+  "requests": {
+    "requests_made": {
+      "boards-api.greenhouse.io": 0,
+      "api.ashbyhq.com": 0,
+      "total": 0
+    },
+    "blocked_network_attempts": 0
+  },
+  "current_version": 3,
+  "expected_version_used": 2,
+  "outcome": "rejected",
+  "error_record": {
+    "expected_version": 2,
+    "actual_version": 3,
+    "worker": "stale-write-demo",
+    "run_id": "c5-stale-write-demo",
+    "timestamp": "2026-11-28T22:22:01.886708+00:00"
+  },
+  "state_sha256_before": "0adcbaa19d834bc4d1de3d730cc89c6dafc771bb2b43cf8fc537de8b3ba092b5",
+  "state_sha256_after": "0adcbaa19d834bc4d1de3d730cc89c6dafc771bb2b43cf8fc537de8b3ba092b5",
+  "state_unchanged": true,
+  "history_unchanged": true,
+  "rejection_lines_added": [
+    "{\"actual_version\": 3, \"expected_version\": 2, \"run_id\": \"c5-stale-write-demo\", \"timestamp\": \"2026-11-28T22:22:01.886708+00:00\", \"worker\": \"stale-write-demo\"}"
+  ],
+  "status": "complete"
+}

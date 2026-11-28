@@ -1,0 +1,66 @@
+{
+  "run_id": "c5-run-3-planted-42-vs-99",
+  "mode": "planted",
+  "label": "planted error (P-42-99)",
+  "executed_at": "2026-11-28T22:21:58.189459+00:00",
+  "fixture": "fixtures/planted_summary_42_vs_99.json",
+  "fixture_sha256": "5ce48a5d9356a0fc0829594d1fee6ba250c8935263c1cbf3eb5d753e3d1c4825",
+  "boards": [
+    {
+      "board": "planted-board",
+      "provider": "greenhouse",
+      "label": "planted error (P-42-99)",
+      "status": "complete",
+      "reason": null,
+      "count_from_raw": 42,
+      "raw_sha256": "e50f251271493ca4887dadc3ae413b24be4f7c30d8c4c84fe5637944aa50344e",
+      "sha256_match": "not applicable (fixture read from the JS4 folder; no recorded hash)"
+    }
+  ],
+  "requests": {
+    "requests_made": {
+      "boards-api.greenhouse.io": 0,
+      "api.ashbyhq.com": 0,
+      "total": 0
+    },
+    "blocked_network_attempts": 0
+  },
+  "summary_counts": {
+    "planted-board": 99
+  },
+  "k4_counts_vs_summary": {
+    "check": "K4",
+    "claim": "C7",
+    "result": "failed",
+    "mismatches": [
+      {
+        "board": "planted-board",
+        "summary": 99,
+        "recomputed": 42
+      }
+    ]
+  },
+  "k2": "not run (planted fixture has IDs and titles only, no posting content)",
+  "k3": "not run (planted fixture has no location fields)",
+  "memory": "not written (planted mode never writes state/)",
+  "notes_written": 0,
+  "status": {
+    "status": "complete",
+    "integrity_failure": null,
+    "error": null
+  },
+  "unresolved_claims": [
+    {
+      "check": "K4",
+      "claim": "C7",
+      "result": "failed",
+      "mismatches": [
+        {
+          "board": "planted-board",
+          "summary": 99,
+          "recomputed": 42
+        }
+      ]
+    }
+  ]
+}
