@@ -110,6 +110,7 @@ graph LR
 ## 9. Change log
 - v1.0 (2026-11-27 21:13, commit `509b48e`): written before code and before review.
 - v1.1 (2026-11-27): changes from Claude's review, each verified first (`review/VERIFICATION.md`). They are in §10 below and **override** §1–8 where they differ; §1–8 are left as written.
+- v1.2 (2026-11-27 21:23, after the day-2 run): a later finding reopened S6 → S7. See §11.
 
 ## 10. v1.1: changes from the review (before any code or run)
 The reviewer, and how each point was checked: `review/VERIFICATION.md`.
@@ -178,3 +179,12 @@ The reviewer, and how each point was checked: `review/VERIFICATION.md`.
 
 ### Revised order (still acyclic)
 S1 → S1b → S2 → S3 (workers A ∥ B) → S4 → S5 → S6 → S7 → S8 → S9 → S11 → S10
+
+## 11. v1.2: a later finding reopened S6 → S7 (logged after the day-2 run, before acting on it)
+- **The finding:** the day-2 run (commit `62b76da`, `logs/run_day2.txt`) found 22 new postings. Filter v1.2 kept **0** of them, so S7 and S8 were skipped exactly as §2.3 said. The run was correct. But it means the location, remote, work-authorization and pay checks never ran on a real posting: the plan let the claim checks go untested whenever the filter keeps nothing, which in JS3 was most of the time (v1.2 kept 5 of 1,734).
+- **What I decided wrong in v1.0:** I tied "which postings get claims checked" to "which postings Nadia should see". They are different questions. The checks need real text to run on, whatever the filter says.
+- **The change:**
+  - S7 also runs on the **top 8 new postings by filter score** (ties by id), even when they are rejected. They are labelled `not shortlisted` in the output.
+  - It runs as a separate step (`python3 -m js4.claims_run --run day2`) on the saved day-2 corpus: no re-fetch, and memory is not written.
+  - The same budget applies: 8 calls, $1.00.
+- **What does not change:** the shortlist itself is still 0, and the report says so.
