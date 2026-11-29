@@ -1,0 +1,328 @@
+{
+  "claims": [
+    {
+      "evidence": {
+        "kind": "trace_ref",
+        "ref": "diff.json#new/greenhouse:faire:8957560002"
+      },
+      "key": "greenhouse:faire:8957560002",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "run_id": "2026-11-29-r1-live",
+      "type": "new",
+      "value": true
+    },
+    {
+      "evidence": {
+        "field": "location.name",
+        "kind": "quote",
+        "quote": "San Francisco, CA"
+      },
+      "key": "greenhouse:faire:8957560002",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "run_id": "2026-11-29-r1-live",
+      "type": "location",
+      "value": "San Francisco, CA"
+    },
+    {
+      "evidence": {
+        "field": "content",
+        "kind": "quote",
+        "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+      },
+      "key": "greenhouse:faire:8957560002",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "run_id": "2026-11-29-r1-live",
+      "type": "sponsorship",
+      "value": "offered"
+    },
+    {
+      "evidence": {
+        "field": "content",
+        "kind": "quote",
+        "quote": "$211,000 to $290,500"
+      },
+      "key": "greenhouse:faire:8957560002",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "run_id": "2026-11-29-r1-live",
+      "type": "pay",
+      "value": {
+        "currency": "USD",
+        "max": 290500.0,
+        "min": 211000.0
+      }
+    }
+  ],
+  "dropped": [],
+  "verdicts": [
+    {
+      "key": "greenhouse:faire:8895283002",
+      "reason": "F1 [title]: no role word in 'Director of Product, Discovery Algorithms'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8940599002",
+      "reason": "F1 [title]: no role word in 'Staff Product Designer, Financial Products'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8942108002",
+      "reason": "F4 [content]: none of the 10 shipped skills or résumé practices named",
+      "rule": "F4",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8943246002",
+      "reason": "F1 [title]: no role word in 'Senior Engineering Manager - Brand'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8943505002",
+      "reason": "F1 [title]: no role word in 'Legal Technology & Operations Manager'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8943515002",
+      "reason": "F1 [title]: no role word in 'Verifications Associate'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8945997002",
+      "reason": "F1 [title]: no role word in 'Strategy & Operations Senior Lead, Fulfillment'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8947932002",
+      "reason": "F1 [title]: no role word in 'Sales Development Representative (SDR) Brand/Retailer'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8950660002",
+      "reason": "F1 [title]: no role word in 'Head of Tax'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8950671002",
+      "reason": "F1 [title]: no role word in 'Head of Internal Audit'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8951970002",
+      "reason": "F1 [title]: no role word in 'Senior Manager, Revenue Operations'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8951978002",
+      "reason": "F1 [title]: no role word in 'Senior Accountant'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8957560002",
+      "reason": "accept: role word 'Scientist', no excluded word, US part 'San Francisco, CA', skills/practices Python, SQL, experimentation",
+      "rule": null,
+      "verdict": "accept"
+    },
+    {
+      "key": "greenhouse:faire:8959089002",
+      "reason": "F1 [title]: no role word in 'Senior Software Engineer - Product Security'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8959279002",
+      "reason": "F1 [title]: no role word in 'Senior Product Engineer - Brand'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8963694002",
+      "reason": "F1 [title]: no role word in 'Product Engineer - Ads Bidding'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8029661",
+      "reason": "F1 [title]: no role word in 'Sales Development Representative II, Local Independent Grocery - New York'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8029663",
+      "reason": "F1 [title]: no role word in 'Sales Development Representative II, Local Independent Grocery - Toronto'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8069980",
+      "reason": "F1 [title]: no role word in 'Sales Development Representative II, Local Independent Grocery - Chicago'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8069983",
+      "reason": "F1 [title]: no role word in 'Sales Development Representative II, Local Independent Grocery - Boston'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8257641",
+      "reason": "F1 [title]: no role word in 'Bilingual CX Specialist (French)'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8374889",
+      "reason": "F1 [title]: no role word in 'Senior Customer Success Associate'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8379682",
+      "reason": "F1 [title]: no role word in 'Senior Software Engineer, Catalog Store'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8383331",
+      "reason": "F1 [title]: no role word in 'Security Incident Manager'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8383333",
+      "reason": "F1 [title]: no role word in 'Security Incident Manager'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8383513",
+      "reason": "F1 [title]: no role word in 'Sr Software Engineer II - Ads Manager (Front End)'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8384511",
+      "reason": "F1 [title]: no role word in 'Measurement Science Manager II'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8386574",
+      "reason": "F1 [title]: no role word in 'Senior iOS Engineer'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8394152",
+      "reason": "F1 [title]: no role word in 'Senior Product Designer II - Commerce & Retailer Platform'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8394157",
+      "reason": "F1 [title]: no role word in 'Senior Product Designer II - Commerce & Retailer Platform'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8394386",
+      "reason": "F1 [title]: no role word in 'Sales Engineer'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8400955",
+      "reason": "F1 [title]: no role word in 'Insights Manager'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8400957",
+      "reason": "F1 [title]: no role word in 'Insights Manager'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8403432",
+      "reason": "F3 [location.name]: no US part in 'Canada - Remote (ON, AB, BC, or NS Only)'",
+      "rule": "F3",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8407307",
+      "reason": "F1 [title]: no role word in 'Account Manager'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8407367",
+      "reason": "F1 [title]: no role word in 'Business Intelligence Manager II'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8407369",
+      "reason": "F1 [title]: no role word in 'Business Intelligence Manager II'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8412255",
+      "reason": "F1 [title]: no role word in 'Senior Software Engineer II, Pricing & Incentives (Fulfillment)'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8412533",
+      "reason": "F1 [title]: no role word in 'Director, Technical Program Management'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8412535",
+      "reason": "F1 [title]: no role word in 'Director, Technical Program Management'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8412568",
+      "reason": "F1 [title]: no role word in 'Product Counsel'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8415370",
+      "reason": "F1 [title]: no role word in 'Senior Salesforce Developer'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8415557",
+      "reason": "F1 [title]: no role word in 'Staff Software Engineer, Developer Experience'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8415777",
+      "reason": "F1 [title]: no role word in 'Senior Staff Software Engineer, AI Productivity'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8417827",
+      "reason": "F1 [title]: no role word in 'Ads Ops, Off Platform, Manager'",
+      "rule": "F1",
+      "verdict": "reject"
+    }
+  ]
+}
