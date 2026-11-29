@@ -111,7 +111,9 @@ class NotesCase(LoopCase):
 
 
 class S6InTheRun(NotesCase):
-    def test_s6_runs_after_s5_and_before_the_hook_and_s7(self):
+    def test_with_the_hook_s6_comes_after_s7_and_does_not_run_on_a_rejected_write(self):
+        """Ported in build 5 (PLAN.md v2.2 §8 A1): this test pinned v2.1's order, S6 before the hook
+        and S7. The same hooked run now goes S5, the hook's write, S7's write, and S6 does not run."""
         self.write_state(1, {"greenhouse:duolingo": ["1"], "ashby:notion": []})
         order = []
 
@@ -126,22 +128,26 @@ class S6InTheRun(NotesCase):
                 mock.patch.object(run_module, "write_state", spy("state write", run_module.write_state)):
             report = self.go(seeds=self.seeds(gh_body(gh_job(1), gh_job(2)), ashby_body(ashby_job("n1"))),
                              test_hook=HOOK)
-        self.assertEqual(order, ["S5", "S6", "state write", "state write"])  # the hook's write, then S7's
+        self.assertEqual(order, ["S5", "state write", "state write"])  # the hook's write, then S7's; no S6
         self.assertEqual(report["test_hook"]["wrote"], "state/state_v2.json")
+        self.assertEqual(report["state"]["rejected"], "stale write rejected: read version 1, file at version 2")
 
-    def test_entries_stay_when_the_state_write_is_rejected_and_carry_nothing_about_it(self):
+    def test_a_stale_write_appends_no_entry(self):
+        """Ported in build 5 (PLAN.md v2.2 §8 A1): this test pinned the failure PREMORTEM.md §2
+        predicted, the run's entries staying in notes.md while its state write was rejected. The
+        same run now appends nothing, and the report says why."""
         self.write_state(1, {"greenhouse:duolingo": ["1"], "ashby:notion": []})
         report = self.go(seeds=self.seeds(gh_body(gh_job(1), gh_job(2)), ashby_body(ashby_job("n1"))),
                          test_hook=HOOK)
-        self.assertEqual(report["state"]["rejected"], "stale write rejected: read version 1, file at version 2")
-        self.assertEqual([w["appended"] for w in report["notes"]["watchers"]], [1, 1])
-        text = self.notes()
-        self.assertIn('- posting: "2"', text)
-        self.assertIn('- posting: "n1"', text)
-        for word in ("stale", "rejected", "state_v"):  # nothing labels or holds back an entry for S7's outcome
-            self.assertNotIn(word, text)
+        stale = "stale write rejected: read version 1, file at version 2"
+        self.assertEqual(report["state"]["rejected"], stale)
+        self.assertEqual((report["notes"]["appended"], report["notes"]["watchers"]), (0, []))
+        self.assertEqual(report["notes"]["line"], "no notes appended: the state write was not accepted")
+        self.assertEqual(report["notes"]["reason"], stale)
+        self.assertEqual(self.notes(), "")
+        self.assertFalse((self.root / "notes.md").exists())
         hook_state = self.newest_state_data()
-        self.assertNotIn("2", hook_state["boards"]["greenhouse:duolingo"])  # memory did not land; the notes did
+        self.assertNotIn("2", hook_state["boards"]["greenhouse:duolingo"])  # memory did not land, and neither did the notes
 
     def test_append_only_a_second_run_adds_and_never_changes_what_was_there(self):
         self.write_state(1, {"greenhouse:duolingo": ["1"], "ashby:notion": []})
@@ -185,11 +191,15 @@ class S6InTheRun(NotesCase):
         self.assertEqual(report["notes"]["watchers"][1]["appended"], 0)
 
     def test_no_s6_when_s3_to_s5_did_not_run(self):
+        """Ported in build 5 (PLAN.md v2.2 §8 A1): the run errors before S7 is attempted, so the
+        report now says no notes were appended, and why, where it used to hold nothing."""
         self.write_state(1, {"greenhouse:duolingo": ["1"]})
         (self.root / "state" / "state_v2.json").write_text("{not json")
         report = self.go()
         self.assertEqual(report["exit"]["kind"], "error")
-        self.assertIsNone(report["notes"])
+        self.assertEqual(report["notes"]["line"], "no notes appended: the state write was not accepted")
+        self.assertTrue(report["notes"]["reason"].startswith("S7 was not attempted: the run ended before it (error — "))
+        self.assertEqual(report["notes"]["appended"], 0)
         self.assertEqual(self.notes(), "")
 
 
@@ -208,8 +218,14 @@ class Entries(unittest.TestCase):
                   {"id": "c3", "row": "Years", "claim": "The text states no number of years."}]
         draft = {"postings": [{"board": "greenhouse:duolingo", "id": "7", "claims": claims}]}
         results = {"c1": {"label": "supported"}, "c2": {"label": "contradicted"}, "c3": {"label": "insufficient"}}
-        [(entry_id, body)] = N._entries_for("A", "greenhouse", "run_x", [Board], trace, draft, results, {})
+        # Build 5 (PLAN.md v2.2 §8 A1): an entry names the state version it rests on, so _entries_for
+        # takes the version S7 wrote. A constructed one, holding the entry's (board, id).
+        state = {"file": "state/state_v2.json", "version": 2,
+                 "boards": {"greenhouse:duolingo": {"7": {"flag": "live"}}}}
+        [(entry_id, body)] = N._entries_for("A", "greenhouse", "run_x", [Board], trace, draft, results, {}, state)
         self.assertEqual(entry_id, "run_x/A/1")
+        for field in ("- state version: 2", "- state file: state/state_v2.json", "- state flag: live"):
+            self.assertIn(field, body)
         self.assertIn("[supported] New on greenhouse:duolingo.", body)
         self.assertIn("[I cannot tell] The text states no number of years.", body)
         self.assertNotIn("example.invalid", body)

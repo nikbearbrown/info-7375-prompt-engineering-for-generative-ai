@@ -57,10 +57,12 @@ def print_summary(report):
                 claim = claim[len(entry["board"]) + 2:]  # a board-level claim names its board once
             print(f"  WITHDRAWN {where}: {claim} (claimed {entry['claimed']}, found {entry['found']})")
     notes = report.get("notes")
-    if notes:
+    if notes and notes.get("line"):
+        print(f"{notes['line']} ({notes['reason']})")
+    elif notes:
         for watcher in notes["watchers"]:
             print(f"notes: watcher {watcher['watcher']} appended {watcher['appended']} entries to {watcher['where']} "
-                  f"({watcher['status']})")
+                  f"({watcher['status']}), resting on {notes['state_file']}")
     found = report.get("instructions_in_postings") or {}
     if found.get("matches"):
         print(found["heading"])

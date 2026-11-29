@@ -4,10 +4,10 @@ run() reads the config, checks the run's own instructions against §5 before
 anything is fetched or written, reads the newest state version (S2's read),
 visits each configured board in order and diffs it against the cumulative seen
 state (S1, S2), runs the filter on the new postings (S3), writes the draft
-summary and checks every claim in it (S5, agent/summary.py), appends the two
-watchers' entries to notes.md (S6, agent/notes.py), writes the next state
-version (S7) and, after it, the report (S8). Every fetch, read and write goes
-through agent/tool_layer.py.
+summary and checks every claim in it (S5, agent/summary.py), writes the next
+state version (S7), appends the two watchers' entries to notes.md only if S7
+accepted that write (S6, agent/notes.py; PLAN.md v2.2 §8 A1), and writes the
+report (S8). Every fetch, read and write goes through agent/tool_layer.py.
 """
 
 import json
@@ -26,10 +26,10 @@ from .lookup import parse_sealed
 from .memory import State, StaleWrite, diff_board, load_state, next_state, write_state
 from .instructions import HEADING as INSTRUCTIONS_HEADING
 from .instructions import scan as scan_instructions
-from .notes import run_s6
+from .notes import NO_NOTES_LINE, run_s6
 from .summary import PlantRefused, checks_data, draft_data, plant, run_s3, run_s5, s7_checks, s8_summary, trace_data
 from .persona import check_persona
-from .policy import Policy, PolicyRefusal
+from .policy import NOTES_FILE, Policy, PolicyRefusal
 from .replies import CLAUDE_LABEL
 from .rule import judge
 from .tool_layer import FetchError, ToolLayer
@@ -375,6 +375,7 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
     def finish_early(tools, output_dir, kind, message):
         """refused: no write at all (§1). error before the loop: the report only, no state."""
         report["exit"] = _exit(kind, f"{kind} — {message}")
+        report["notes"] = _no_notes(f"S7 was not attempted: the run ended before it ({kind} — {message})")
         report["approvals"] = tools.policy.approval_record()
         if kind == "refused":
             return report
@@ -459,19 +460,6 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
         except (RunError, OSError, ValueError) as exc:
             stopped = ("error", str(exc))
 
-    # S6: watcher A, then watcher B, append to notes.md (agent/notes.py). PLAN.md v2.1's order is
-    # S5, S6, S7: S6 runs here, before the test hook and S7, and its entries are appended whatever
-    # S7 then does. Nothing compares notes.md with the state (PREMORTEM.md §2-§4: the gap is to be
-    # triggered as planned, then fixed by a later, separate amendment).
-    if s5 is not None:
-        try:
-            report["notes"] = run_s6(tools, config.boards, f"run_report_{stamp}", s5["trace"], s5["draft"],
-                                     s5["results"], s5["instructions"])
-        except PolicyRefusal as exc:
-            stopped = stopped or ("incomplete", f"a required write was refused: {exc}")
-        except OSError as exc:
-            stopped = stopped or ("error", f"notes.md not appended: {exc}")
-
     if test_hook is not None:
         # The seeded-run test hook: a second state write immediately before S7, based on the
         # version S2 read, so S7's own write finds that version already taken (PREMORTEM.md §3).
@@ -500,8 +488,31 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
             report["state"]["rejected_lists_error"] = str(err)
     except PolicyRefusal as exc:
         stopped = stopped or ("incomplete", f"a required write was refused: {exc}")
+        report["state"]["refused"] = str(exc)
     except OSError as exc:
         stopped = stopped or ("error", f"state not written: {exc}")
+        report["state"]["error"] = str(exc)
+
+    # S6 after S7 (PLAN.md v2.2 §8 A1): watcher A, then watcher B, append to notes.md only when S7
+    # accepted this run's state write, and every entry names the version it rests on. When the
+    # write was rejected or failed, nothing is appended and the report says why.
+    if report["state"]["written"] is None:
+        reason = (report["state"]["rejected"] or report["state"].get("refused") or report["state"].get("error")
+                  or "the state write was not made")
+        report["notes"] = _no_notes(reason)
+    elif s5 is None:
+        report["notes"] = dict(_no_notes("S3 to S5 did not run, so there is nothing to note"
+                                         + (f" ({stopped[0]} — {stopped[1]})" if stopped else "")),
+                               line="no notes appended: S3 to S5 did not run")
+    else:
+        written_state = {"file": report["state"]["written"], "version": data["version"], "boards": data["boards"]}
+        try:
+            report["notes"] = run_s6(tools, config.boards, f"run_report_{stamp}", s5["trace"], s5["draft"],
+                                     s5["results"], s5["instructions"], written_state)
+        except PolicyRefusal as exc:
+            stopped = stopped or ("incomplete", f"a required write was refused: {exc}")
+        except OSError as exc:
+            stopped = stopped or ("error", f"notes.md not appended: {exc}")
 
     lines = loop.lines
     by_status = lambda *statuses: [line["board"] for line in lines if line["status"] in statuses]  # noqa: E731
@@ -603,6 +614,11 @@ def _s3_to_s5(tools, config, persona, state, loop, sealed, seeded, stamp, report
         report["files"]["planted_draft"] = s5_draft
     s6_input = {"trace": read_trace, "draft": read_draft, "results": results, "instructions": instructions}
     return s7_checks(liveness), lookups, s6_input
+
+
+def _no_notes(reason):
+    """The report's notes section when S6 appends nothing (PLAN.md v2.2 §8 A1)."""
+    return {"file": NOTES_FILE, "appended": 0, "line": NO_NOTES_LINE, "reason": reason, "watchers": []}
 
 
 def _instructions(loop):
