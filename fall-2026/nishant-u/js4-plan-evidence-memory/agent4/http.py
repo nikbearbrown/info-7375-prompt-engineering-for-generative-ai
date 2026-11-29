@@ -52,8 +52,19 @@ class ReplayClient:
         entry = self.manifest.get(url)
         if entry is None:
             raise NotInReplay(url)
-        body = (self.path.parent / entry["body"]).read_bytes() if entry.get("body") else b"{}"
+        if not entry.get("body"):
+            return entry["status"], b"{}"
+        path = self.body_path(url)
+        try:
+            body = path.read_bytes()
+        except OSError as exc:
+            # A missing saved body is a replay problem, never a transient network error.
+            raise NotInReplay(f"{url}: saved body unreadable at {path}: {exc}") from None
         return entry["status"], body
+
+    def body_path(self, url):
+        """Resolved, so a '../' path stays short (Windows MAX_PATH; found by the fresh-clone check)."""
+        return (self.path.parent / self.manifest[url]["body"]).resolve()
 
     def has(self, url):
         return url in self.manifest

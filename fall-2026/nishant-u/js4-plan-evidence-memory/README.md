@@ -27,7 +27,7 @@ My JS3 agent, branch `nishant-u-js3`, final commit **`9174c11`**. Its committed 
 Run from this folder (`fall-2026/nishant-u/js4-plan-evidence-memory/`). The agent may only write inside `memory/`, `notes/` and `runs/<run_id>/`. The commands below use `scratch-*` run ids and point `--memory` and `--notes` into the scratch run's own folder, so they never touch the committed runs or the real memory. `runs/scratch-*/` is git-ignored. Delete it when you are done.
 
 ```bash
-# All tests (JS1–JS4): 321 tests, 1 skipped on Windows (the JS2 real-symlink case)
+# All tests (JS1–JS4): 323 tests, 1 skipped on Windows (the JS2 real-symlink case)
 python -m unittest discover -s tests -t .
 
 # A fresh memory (init-memory refuses to overwrite an existing file)
@@ -90,7 +90,9 @@ Every JS4 commit, in the order it was made. All are on branch `nishant-u-js4`.
 | 22 | `2ac4a4f` | R5's derived check, which missed commit 21 (see FRICTIONAL) |
 | 23 | `7366de5` | MEMORY-VERSIONS after amendment 2 |
 | 24 | `4a389ee` | R6: LIVE run after amendment 2 (memory v4 → v6) |
-| 25 | this commit | README, sign-off, driver's seat, FRICTIONAL |
+| 25 | `3765b91` | README, sign-off, driver's seat, FRICTIONAL |
+| 26 | `f300a85` | Failing tests for the replay-path bug found by the fresh-clone check |
+| 27 | this commit | Replay-path fix (all tests pass); README and FRICTIONAL updated |
 
 | Run | Kind | Exit | Memory |
 |---|---|---|---|

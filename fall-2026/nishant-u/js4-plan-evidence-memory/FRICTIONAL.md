@@ -60,3 +60,10 @@ The P5 producer is a bare phrase match on "sponsor". On every accepted Faire pos
 
 R6 (live, under amendment 2) checked six of the 31 unconfirmed postings, round-robin (three faire, three instacart). All six returned 404, and 25 stay unconfirmed. At six checks per run, clearing that backlog takes at least five more runs, so until then every run will exit `incomplete`, "deferred checks: N unchecked". That is honest, but it means "incomplete" alone no longer tells me something went wrong. I'd have to read the reason.
 - **Also:** 12 of 12 per-job checks so far returned 404. I treat 404 as closed, and I haven't checked whether a 404 ever means something else.
+
+## 2026-11-29 — The fresh-clone check found a replay bug
+
+In a fresh clone in a folder with a longer name, the offline replay of R0's manifest exited `incomplete` instead of `complete`. The manifest points at the saved bodies through `../../../out/...`. Left unresolved, that path came to about 261 characters, past Windows' 260-character limit, so reading the body raised `FileNotFoundError`. That is an `OSError`, and the run's network error handling treated it as a transient failure: the boards failed and the run went on.
+- **The fix:** tests first (`f300a85`), then the fix. The replay client resolves the body path before reading it, and an unreadable saved body is "not in replay", never a network error. The same replay in a long-path clone now exits `complete`.
+- **Not fixed, noticed:** in that failed replay, both workers still committed a proposal with no changes, which bumps the version for nothing. PLAN doesn't forbid it; I haven't decided whether it should.
+- **Why the committed runs weren't affected:** R0–R6 ran from the repo's own, shorter path.
