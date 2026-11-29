@@ -34,5 +34,7 @@ The predictions below are dated before the run and stay unedited afterwards. Res
 | **Residual risk** | Stated plainly: any word-list error (for example a new benefits sense of "sponsor", or a pay format neither regex knows) appears on both workers at once. Both runs being clean is not evidence that the filter is right. |
 | **My prediction** | Nothing inside the run will show it. If a false friend exists, both workers' results will show it in the same way. |
 
+Predictions read and adopted by Nishant U, 2026-11-29, before the run.
+
 ## Results (written after the run)
 (none yet)
