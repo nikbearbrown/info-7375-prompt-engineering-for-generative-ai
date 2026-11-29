@@ -25,3 +25,14 @@ Every version of memory/memory.json, plus the two sandbox copies used by R2 and 
 R4 (PLANTED) wrote no memory.
 
 The real memory ends at **version 4** (its last change was in commit `7b0b5a0`, R1). R2 and R3 did not touch it.
+
+## After the amendment (PLAN.md amendment 2026-11-29, after R0–R4; commit `f98a28b`)
+
+| copy | started from | run | writer | expected_version | what changed |
+|---|---|---|---|---|---|
+| `runs/2026-11-29-r5-replay-amended/memory/memory.json` | v2 (`git show 27ce6d0:memory/memory.json`) | R5 `2026-11-29-r5-replay-amended` (replay of R1's saved bodies; per-job checks from R1's saved results only) | W-GH | 2 | sandbox v3: 205 records: +45 new; 3 → gone (R1's saved 404s); 34 → unconfirmed; 123 last_seen; 4 facts |
+| same | sandbox v3 | R5 | W-ASHBY | 3 | sandbox v4: 28 records: +6 new; 7 → absent_from_list; 15 last_seen; 5 facts |
+
+Compared with R1 on the same bodies: R1 (v2 rules) sent all 6 checks to faire and set 6 gone and 31 unconfirmed. R5 (amended rules) picked 3 faire and 3 instacart candidates. The 3 faire picks replayed R1's saved 404s, so they are gone. The 3 instacart picks have no saved response and are `unchecked (replay has no live check)`. With the 31 beyond the 6-check limit, that leaves 34 unconfirmed, and the exit is `incomplete`, "deferred checks: 34 unchecked". All 34 unconfirmed postings are candidates again against the same bodies (`checks/unconfirmed-stay-candidates.json`).
+
+The real memory/memory.json is still **version 4**, written by R1 under the v2 rules. Its 31 `unconfirmed` records become P4 candidates again at the next live run.
