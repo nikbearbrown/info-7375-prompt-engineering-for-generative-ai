@@ -1,79 +1,62 @@
-# FRICTIONAL — Job-Search Agent 3 (nishant-u)
+# FRICTIONAL — Job-Search Agent 4 (nishant-u)
 
-An honest log of what went wrong, what I checked, and what I accepted, changed or rejected. JS2's log is `fall-2026/nishant-u/js2-loop-tools-diff/FRICTIONAL.md` at `f956e22`; JS1's is linked from there.
+**Draft for Nishant to edit.** Claude Code drafted these entries in my voice from the commits and run files; I still have to read, correct and own them.
 
-## 2026-11-24 — The abstention threshold never fired
+An honest log of what went wrong, what I checked, and what I accepted, changed or rejected. JS3's log is `fall-2026/nishant-u/js3-filter-tool-score/FRICTIONAL.md` at `9174c11`; JS2's and JS1's are linked from there.
 
-FILTER.md v1 abstains when a posting's text is under 300 characters after removing HTML.
-- **What the data showed:** on all 182 postings it fired **0 times**. The shortest posting is 2,679 characters.
-- **The limit:** I could only show the rule's limits with a constructed posting. In SHORTLIST.md, 880 characters of company boilerplate plus a one-line role were accepted by both v1 and v2 instead of abstaining.
-- **What I learned:** counting characters doesn't measure how much the text says about the job.
-- **Unresolved:** I haven't changed the rule.
+## 2026-11-29 — The first review found 23 problems; I rejected one
 
-## 2026-11-24 — F3 rejected Poshmark's US offices
+A fresh Claude session (no tools, no repo, session `1b08dea5…`) reviewed PLAN.md v1 against Chapter 10's checklist and listed 23 problems, each with a counterexample (`review/REVIEW.md`).
+- **What I did:** I checked each one against v1. I accepted 20, partly accepted 1 (#10: there's no slug-typo risk because P4 only runs for boards that parsed this run, but 3xx/403/429 needed defined outcomes), partly rejected 1 (#8: budgets in a config file, yes; a token cap, no, because P5/P6 are rule code) and rejected 1.
+- **The one I rejected (#9):** the reviewer said a 200 with an empty list counts as "parsed" and could make every remembered posting a gone candidate. v1's P2→P3 edge already says a failed or empty board contributes no IDs. Completion in v2 now also requires every board to parse with at least one posting, which makes that reading explicit.
+- **What changed the plan:** counterexample #1. P7 could take the live memory version, so the stale-write check would pass on old data.
 
-Before writing any tests I read the real location strings. Poshmark writes US offices as `US California (Redwood City) - Office`, which ends in neither a state code nor "Remote", so F3 v1 rejects it.
-- **What I did:** I kept v1 literal, and a test pinned the behavior, so the audit would have to find it rather than me patching it quietly.
-- **The fix:** v2 change 7 accepts `US <State> (<City>) - Office`.
-- **The effect:** it changed no verdicts. Every such posting fails F1 first. So the fix is right, but this data doesn't test it.
+## 2026-11-29 — My own wording for #21 would have brought counterexample #1 back
 
-## 2026-11-25 — False friends
+My verdict on #21 said each worker should "read the version right before proposing". While drafting v2, Claude Code pointed out that reading the version late lets a worker propose against a newer version than the one its diff was computed from, which is exactly #1. v2 says instead: each worker reads its own snapshot before its own P3 diff and proposes with that snapshot's version. The same-day revision line in PLAN.md records it.
+- **What I learned:** a fix written in a hurry can re-create the bug it was meant to fix.
 
-Four disagreements in the reject audit came from a title word matching or blocking for the wrong reason:
-- **"Lead" (row 4):** *Strategy & Analytics Senior Lead* is "a high-impact individual contributor".
-- **"Lead" (row 28):** the same pattern.
-- **"Manager" (row 10):** *Insights Manager II* is "the analytical backbone".
-- **"Software Engineer" (row 30):** the title hides "ML infrastructure" work.
+## 2026-11-29 — The check for "new" wasn't independent
 
-Near misses, where the verdict was right but the word could mislead:
-- **"AML":** anti-money laundering. Whole-word matching saved it.
-- **"Ads Manager":** a product name.
-- **"hybrid":** "preload vs. tool-calling vs. hybrid", about AI architecture, was quoted as evidence against "Remote".
-- **"Employer-sponsored retirement plan":** C3 correctly ignored it.
+Writing the evidence matrix showed that PLAN v2's rule for "new" compared against `diff.json`, P3's own output, so it was checking the producer against itself. Amendment 1 (`9fb70b3`) has P6 recount "new" with its own JSON parse of the saved raw bodies against `snapshot.json`, and a test fails if `agent4/verify.py` imports the diff code. In R1 the recount agreed: 45/45 and 6/6.
+- **Unresolved:** both still read the same saved bytes, so a wrong board response fools both (a shared assumption, listed in the matrix).
 
-## 2026-11-25 — The v2 decisions: what they fixed and broke
+## 2026-11-29 — Five choices the tests made for me
 
-I accepted changes 1 (cut "lead"), 2 (count Priya's résumé practices in F4), 7 (US office form) and 8 ("hybrid" needs office/day/schedule words). I rejected 4, 5 and 6.
-- **Fixed:** on my 45 audit verdicts, v2 fixes rows 4, 8, 27, 35 and 44.
-- **Broke:** row 15. A Staff scientist who will "mentor or manage" is now accepted; I accepted that as a known miss.
-- **Still missed:** rows 10, 28 and 30.
-- **Unaudited:** one posting I never judged changed verdict (*Strategy & Analytics Lead*).
-- **The catch:** agreement went from 37 to 41 of 45, but on the same sample that suggested the changes, so it overstates the improvement. v2 hasn't been tested on a fresh sample.
+Before implementing, the tests fixed five things my documents hadn't spelled out. I accepted all five:
+1. every memory fact carries source, run_id, observed_at and kind (verbatim or derived);
+2. P8 returns committed / stale / rejected rather than raising;
+3. each notes line carries a version, and an append must name the current one;
+4. the policy refuses `pay_transparency=true` and `includeCompensation=true`;
+5. never-checked postings come first, ties broken by key.
 
-## 2026-11-25 — The C2 "MySQL" quote bug
+Choice 5 caused the next problem.
 
-While writing SHORTLIST.md, I found that `faire:8806617002`'s "Uses SQL: supported" quoted a sentence containing only "MySQL".
-- **Cause:** the label was right, but the code located its quote with a substring search instead of the whole-word match.
-- **Fix:** in `409b995`, with a regression test. Labels and verdicts didn't change.
-- **Left as is:** the committed v1 output still shows the old quote, so re-running v1 now matches `results.json` byte for byte but differs from `shortlist.md` by that one quote.
+## 2026-11-29 — All 6 checks went to faire
 
-## 2026-11-25 — My held-out labels were exposed to the audit
+In R1 all 37 Greenhouse candidates had never been checked, so the key tie-break sent all six per-job checks to faire (all 404). Instacart got none, and 31 postings were left unconfirmed. R1 still exited `complete`, because I had counted the 6-check cap as "within budget".
 
-For SCORE.md I measured v1 vs v2 on my JS1 held-out labels.
-- **The problem:** 4 of the 10 held-out postings were in the reject audit I used to choose v2. Two of them (rows 44 and 27) are among the postings change 2 was designed to fix.
-- **A second problem:** the JS1 labels are my old keyword rule applied by hand. v1 matches them 10/10 almost by construction. v2 scores 8/10 because it disagrees exactly where I decided to change the rule.
-- **What I did:** logged the exposure in SPLIT.md (`bcf17ad`).
-- **Unresolved:** a fair test of v2 still needs fresh labels under my audit rule.
+## 2026-11-29 — Gaps the runs found (amendment 2)
 
-## 2026-11-25 — The reference-server run failed on a client path bug
+After R0–R4:
+1. unconfirmed postings were never checked again (gone_from_list only looked at `live`);
+2. R1 exited complete with 31 candidates unchecked;
+3. the tie-break starved instacart;
+4. the constructed posting in R3 was marked only in notes, not in memory or report.json.
 
-My first scripted-client run against the course server sent nothing. The client computed the repository root one level too shallow (`parents[2]` instead of `parents[3]`), so it started a file that doesn't exist, and the process exited. No transcript was written. The client was fixed and the run repeated; that run is the reference transcript.
+Amendment 2 (`f98a28b`) changes all four. The tests came first (`83b0e48`: 8 of 10 failed), then the code (`d353702`). R5 replayed R1's bodies under the new rules: 3 faire + 3 instacart picked, exit incomplete, "deferred checks: 34 unchecked". R0–R4 are kept as they ran under v2.
 
-## 2026-11-25 — Redacting private paths from the transcripts
+## 2026-11-29 — The R5 commit went in without one file
 
-Claude Code's event stream from the MCP run contained my Windows user name, local plugin, memory and socket paths, and my installed skills. Two client-side logs had absolute paths in the server command.
-- **What's committed:** redacted copies.
-- **What's kept locally:** the originals, in a git-ignored folder. Their sha256 hashes are in `mcp_server/CLAUDE-CODE-RUN.md`.
-- **Prevention:** the client now logs repo-relative paths.
+My derived check for R5 ran with `python -I`, which blocks importing `agent4` from the current folder, so it crashed. The shell line that ran it went on to make the commit anyway. `e6c92ee` has R5's run but not `checks/unconfirmed-stay-candidates.json`; I reran the check and committed the file separately (`2ac4a4f`).
+- **What I learned:** a chained command that commits after a script needs to stop when the script fails.
 
-## 2026-11-25 — My server's descriptions overstated what it does
+## 2026-11-29 — The sponsorship false friend was caught, as designed
 
-My server's `initialize` instructions said "Read-only", but the server appends every message to its transcript log. Its tool description made "score" sound like a fresh judgment, when it returns a saved FILTER.md v2 verdict for postings collected on 2026-11-10. I said so in my trust decision, and fixed both descriptions in `32f95f1`, with a test pinning the wording. The transcripts keep the old wording, as recorded.
+The P5 producer is a bare phrase match on "sponsor". On every accepted Faire posting it found "Employer-sponsored retirement plan" and claimed visa sponsorship was "offered". The checker contradicted every one (`SP-benefit-sense`): 16 claims in R0, 1 in R1. None entered memory as a verified fact.
+- **The limit:** I had told the checker about this false friend in advance. Both lists are word-based, so this shows the known case is handled, not that the two fail independently. No saved posting states a visa-sponsorship policy at all.
 
-## 2026-11-25 — Excel broke the encoding in audit.csv
+## 2026-11-29 — R6: the backlog is real, and "incomplete" is now the normal exit
 
-After I saved `audit/audit.csv` from Excel, 11 notes showed double-encoded characters (`rÃ©sumÃ©`, `â€”`).
-- **The first fix:** that version had already been committed. Before anything was pushed, I repaired it and replaced that commit, and the replaced commit was pruned from the repository.
-- **A second change:** a later save changed "résumé" to "resume" and em dashes to hyphens. That version is the audit commit, `b8b0a20`.
-- **Effect on results:** none of this changed a verdict.
-- **What I'd do differently:** edit the CSV in a text editor, or check its encoding before committing.
+R6 (live, under amendment 2) checked six of the 31 unconfirmed postings, round-robin (three faire, three instacart). All six returned 404, and 25 stay unconfirmed. At six checks per run, clearing that backlog takes at least five more runs, so until then every run will exit `incomplete`, "deferred checks: N unchecked". That is honest, but it means "incomplete" alone no longer tells me something went wrong. I'd have to read the reason.
+- **Also:** 12 of 12 per-job checks so far returned 404. I treat 404 as closed, and I haven't checked whether a 404 ever means something else.
