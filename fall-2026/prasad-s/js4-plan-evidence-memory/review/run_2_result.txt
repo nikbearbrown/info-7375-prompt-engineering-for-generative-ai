@@ -1,0 +1,27 @@
+Run 2: the second live run. Result, point by point against review/run_2_prediction.txt (committed in JS4-CP16a, 757750c3, before the run).
+Run at 2026-11-29T17:22:12Z in this folder against state/state_v2.json, with "python3.13 -B -m agent"; exit code 0. Report: output/run_report_2026-11-29T172212Z.json. Console: output/run_2_console.txt.
+
+What happened: nothing changed. Every board returned exactly the postings it returned in Run 1, 22 hours earlier, over the Thanksgiving weekend. Checked independently of the agent, from the saved bodies: on all four boards, the Run 2 body has the same SHA-256 as Run 1's (the same bytes) and the same unsealed ids (greenhouse:stripe 759, ashby:notion 174, greenhouse:duolingo 54, greenhouse:robinhood 158), with 0 added and 0 removed. Two vendors returning identical bytes makes "no change" the likely reading. The run cannot tell a vendor-side cache from no change, and claims neither.
+
+1. Held. Boards 5 of 5, requests 5 of 10 (no retry), seconds 1.3 of 60, lookups 0 of 12. The report names GATE.md v0.6, CONTRACT.md v0.17, PLAN.md v2.1 and EVIDENCE_MATRIX.md v1.3.
+2. Held. "finished — with failures: ashby:js2nosuchboard".
+3. Held. On every board, fetched equals new plus still live with 0 new (759, 174, 54 and 158), and 0 gone; no partial drop.
+4. Held, with nothing to test. The controls run only when there is a Greenhouse claim to look up. With nothing new and nothing gone there was none, so no lookup was made.
+5. Held, with nothing to test: no lookup, so no order to follow.
+6. Held. 16 recount results (the board counts), all supported; nothing contradicted.
+7. Held in part. State version 3 was read from version 2. Every id in version 2 is in version 3 (0 removed and 0 added on every board), and the flags are unchanged. No gone id came back, so this run did not exercise "never new twice"; the three-day test in tests/ pins it.
+8. Held, with nothing to test: with nothing new or gone, the run made no liveness claim.
+9. Held. The five board bodies are saved and kept out of git (git check-ignore lists all five), and their sidecars carry SHA-256.
+10. Missed. The prediction said S6 creates notes.md. S6 ran, after S5 and before S7, and the report shows both watchers, A then B, each with "nothing to append" and 0 entries. The file's header is written by the first append, so with no entry, no notes.md was created. The watchers' writing is shown by the premortem trigger instead.
+11. Held. No instruction match: there were no new postings to scan.
+12. Held. No sealed id in state version 3, in this run's trace, draft, checks file, report or console, or in the two-day diff (7 files checked). There is no notes.md, and there were no lookups.
+13. Held: no new posting, so no shortlist.
+14. Held, and thin. tools/state_diff.py on versions 2 and 3 (output/two_day_diff_v2_v3.txt) prints "no changes" and exits 0, with no id removed. That is the two-day diff from real days, 2026-11-28 to 2026-11-29, and it shows nothing because nothing changed.
+
+The same tool on versions 1 and 2 (output/diff_v1_v2.txt, 279 lines) diffs two real observations eleven days apart: 2026-11-17 (Run 0's bodies) and 2026-11-28 (Run 1). It lists every new id and every id gone, per board, each with its source file, SHA-256 and time, and no id removed. That diff is not two consecutive days, and is reported as what it is.
+
+Found, and not in the prediction:
+- A run with nothing new and nothing gone makes no lookup and writes no notes. The prediction did not anticipate that case.
+- The first sealed-id check, written by Claude, assumed notes.md would exist and stopped on its absence; it was rerun without it.
+
+Drafted by Claude (Claude.ai) in the review chat at my request, from the run's files; I checked each point against them.
