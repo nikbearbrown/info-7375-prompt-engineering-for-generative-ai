@@ -55,6 +55,9 @@ class ReplayClient:
         body = (self.path.parent / entry["body"]).read_bytes() if entry.get("body") else b"{}"
         return entry["status"], body
 
+    def has(self, url):
+        return url in self.manifest
+
     def fetched_at(self, url):
         entry = self.manifest.get(url) or {}
         return entry.get("fetched_at")

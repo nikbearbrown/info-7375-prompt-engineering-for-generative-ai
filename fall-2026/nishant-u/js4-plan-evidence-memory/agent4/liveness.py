@@ -18,11 +18,23 @@ def outcome(http_status):
 
 
 def candidates(gone_from_list, snapshot, limit=6):
+    """Round-robin across Greenhouse boards (board name order); within a board, never checked
+    first, then least recently checked, then key (amendment 2026-11-29)."""
     postings = snapshot["postings"]
-    gh = [k for k in gone_from_list if k.startswith("greenhouse:")]
-    gh.sort(key=lambda k: (postings.get(k, {}).get("last_checked") is not None,
-                           postings.get(k, {}).get("last_checked") or "", k))
-    return gh[:limit]
+    by_board = {}
+    for k in gone_from_list:
+        if k.startswith("greenhouse:"):
+            by_board.setdefault(k.split(":")[1], []).append(k)
+    queues = []
+    for board in sorted(by_board):
+        queues.append(sorted(by_board[board], key=lambda k: (postings.get(k, {}).get("last_checked") is not None,
+                                                             postings.get(k, {}).get("last_checked") or "", k)))
+    out = []
+    while len(out) < limit and any(queues):
+        for q in queues:
+            if q and len(out) < limit:
+                out.append(q.pop(0))
+    return out
 
 
 def url_for(job_key):
@@ -40,6 +52,11 @@ def check_all(candidates, client, budget, run_id, worker="W-GH", policy=None, sl
                "outcome": None, "attempts": 0, "reason": None, "checked_at": None}
         if policy is not None:
             policy.authorize_fetch(url)
+        has = getattr(client, "has", None)
+        if has is not None and not has(url):  # a replay uses saved responses only
+            rec["outcome"], rec["reason"] = "unchecked", "unchecked (replay has no live check)"
+            checks.append(rec)
+            continue
         kind = "check"
         while True:
             try:

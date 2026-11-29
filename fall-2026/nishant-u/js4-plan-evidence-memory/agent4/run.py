@@ -26,13 +26,30 @@ def board_url(system, board):
     return GH_LIST.format(board=board) if system == "greenhouse" else ASHBY_LIST.format(board=board)
 
 
-def exit_status(boards, p4_within_budget=True, p10_passed=True, deferred=False, halted_edge=None):
+def exit_reason(boards, p4_within_budget=True, p10_passed=True, deferred=False, halted_edge=None, unchecked=0):
+    """None when complete; otherwise the first reason the run is not complete."""
+    if halted_edge:
+        return f"halted at edge {halted_edge}"
+    bad = [f"{b.get('system')}:{b.get('board')}" for b in boards
+           if b.get("outcome") != "parsed" or (b.get("count") or 0) < 1]
+    if not boards or bad:
+        return f"board(s) not parsed with at least one posting: {bad}"
+    if deferred:
+        return f"deferred: {deferred}" if isinstance(deferred, str) else "deferred"
+    if unchecked:  # amendment 2026-11-29
+        return f"deferred checks: {unchecked} unchecked"
+    if not p4_within_budget:
+        return "P4 stopped by the budget"
+    if not p10_passed:
+        return "report withheld by P10"
+    return None
+
+
+def exit_status(boards, p4_within_budget=True, p10_passed=True, deferred=False, halted_edge=None, unchecked=0):
     if halted_edge:
         return "halted"
-    every_board = bool(boards) and all(b.get("outcome") == "parsed" and (b.get("count") or 0) >= 1 for b in boards)
-    if every_board and p4_within_budget and p10_passed and not deferred:
-        return "complete"
-    return "incomplete"
+    reason = exit_reason(boards, p4_within_budget, p10_passed, deferred, halted_edge, unchecked)
+    return "complete" if reason is None else "incomplete"
 
 
 def _utc_now():
@@ -77,6 +94,7 @@ class Run:
         self.p4_within_budget = True
         self._skills = None
         self.memory_before = None
+        self._listed_keys = []
 
     @property
     def skills(self):
@@ -192,6 +210,7 @@ class Run:
             parsed.append(result)
             raw_files.append({"system": system, "board": board, "http_status": status, "path": body_path})
         state["boards"], state["raw_files"] = parsed, raw_files
+        self._listed_keys += [set(b["ids"]) for b in parsed]
         # P3
         d = diff_mod.diff(parsed, snap)
         listed = {f"{b['system']}:{b['board']}": b["ids"] for b in parsed if b["outcome"] == "parsed"}
@@ -274,6 +293,8 @@ class Run:
             else:
                 v = claims_mod.verify(c, system, job)
             r = {**c, **v, "worker": worker, "source": url}
+            if c["key"] in self.constructed:
+                r["constructed"] = True
             results.append(r)
             self.t({"event": "claim", "worker": worker, "key": c["key"], "type": c["type"], "verdict": v["verdict"]})
         self._write_json({"new_check": new_check, "claims": results}, worker, "verify.json")
@@ -294,6 +315,8 @@ class Run:
                     changes[k] = {"source": b["url"], "first_seen": b["fetched_at"], "last_seen": b["fetched_at"],
                                   "last_checked": None, "status": "live", "title": b["jobs"][k].get("title"),
                                   "filter_verdict": v["verdict"], "filter_version": FILTER_VERSION, "facts": []}
+                    if k in self.constructed:  # amendment 2026-11-29
+                        changes[k]["constructed"] = True
                 else:
                     changes[k] = {"last_seen": b["fetched_at"]}
                 if k in state["verdicts"]:
@@ -312,6 +335,10 @@ class Run:
         state["proposal"] = proposal
         state["change_summary"] = _summarise(change_list)
         return state
+
+    def _constructed_seen(self):
+        """Constructed keys that were listed by a board parsed in this run."""
+        return {k for k in self.constructed if any(k in ids for ids in self._listed_keys)}
 
     def _note(self, write):
         write(notes.version(self.notes_path))  # read the version right before appending
@@ -365,10 +392,14 @@ class Run:
         except (OSError, ValueError, KeyError, TypeError):
             pass
         planned = self.boards
-        status = exit_status(planned, self.p4_within_budget, True, bool(self.deferred),
-                             self.halt.edge if self.halt else None)
+        unchecked = sum(1 for c in self.p4 if c.get("outcome") == "unchecked")
+        edge = self.halt.edge if self.halt else None
+        status = exit_status(planned, self.p4_within_budget, True, self.deferred or False, edge, unchecked)
+        reason = (self.halt.reason if self.halt else
+                  exit_reason(planned, self.p4_within_budget, True, self.deferred or False, edge, unchecked))
         report = {
-            "run_id": self.run_id, "label": self.label, "mode": self.mode, "exit": status,
+            "run_id": self.run_id, "label": self.label, "mode": self.mode, "exit": status, "exit_reason": reason,
+            "p4_unchecked": unchecked, "constructed_postings": sorted(self._constructed_seen()),
             "failed_edge": self.halt.edge if self.halt else None,
             "step_reached": self.halt.step if self.halt else "P10",
             "halt_reason": self.halt.reason if self.halt else None,
@@ -393,6 +424,7 @@ class Run:
             report["withheld"] = True
             if report["exit"] != "halted":
                 report["exit"] = "incomplete"
+                report["exit_reason"] = "report withheld by P10"
         report["p10"] = p10
         self._write_json(report, "report.json")
         self._path("report.md").write_text(render_md(report), encoding="utf-8", newline="\n")
@@ -414,6 +446,8 @@ def _summarise(change_list):
 def render_md(r):
     lines = [f"# Run {r['run_id']}", "", f"- Label: {r['label']}", f"- Mode: {r['mode']}",
              f"- Exit: **{r['exit']}**" + (f" (failed edge {r['failed_edge']} at {r['step_reached']}: {r['halt_reason']})" if r["failed_edge"] else ""),
+             f"- Exit reason: {r.get('exit_reason')}",
+             f"- Constructed postings: {r.get('constructed_postings') or 'none'}",
              f"- Report withheld by P10: {r['withheld']}",
              f"- Memory version: {r['memory']['before']} -> {r['memory']['after']}", "", "## Boards", "",
              "| worker | board | HTTP | outcome | count |", "|---|---|---|---|---|"]
