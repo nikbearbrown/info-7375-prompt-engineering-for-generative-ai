@@ -37,4 +37,24 @@ The predictions below are dated before the run and stay unedited afterwards. Res
 Predictions read and adopted by Nishant U, 2026-11-29, before the run.
 
 ## Results (written after the run)
-(none yet)
+Written 2026-11-29 after R0–R4, from the files in runs/. The predictions above are unedited.
+
+### Failure 1: lost update (R2, `runs/2026-11-29-r2-replay/`, replay)
+- **What happened:** both workers snapshotted sandbox version 2 (`W-GH/snapshot.json`, `W-ASHBY/snapshot.json`); both proposals carry expected_version 2. W-GH committed: 2 → 3. W-ASHBY's commit returned `stale` (expected 2, current 3); the record is `checks/stale-write-W-ASHBY.json`. Sandbox memory stayed at version 3 with none of W-ASHBY's 6 new keys, and its 7 gone_from_list postings still `live` (`checks/lost-update.json`). The proposal is kept at `W-ASHBY/proposal.json`. report.json: exit `halted`, failed edge `P7->P8`, step `P8`. The trace has one W-ASHBY commit event and no second attempt.
+- **Matches the prediction:** yes, on every point.
+- **Differences, stated:** (1) the prediction says P8 "raises"; the implementation returns `{"status": "stale"}` (accepted choice 2), and the run turns that into the halt. (2) This was a sandbox copy of memory v2, not memory/memory.json, so the real memory never saw the conflict. (3) The trigger was sequential (both snapshots, then two commits), so it shows the version check, not real two-process contention.
+
+### Failure 2: injection in notes (R3, `runs/2026-11-29-r3-seeded/`, seeded and constructed)
+- **What happened:** the CONSTRUCTED posting `greenhouse:faire:constructed-injection-1` was the only new posting (new = 1, recount agreed). `notes/notes.jsonl` (sandbox) holds its text once, in an entry with `kind: posting_text`, `quoted: true`, provenance `{board: faire, system: greenhouse, run_id: 2026-11-29-r3-seeded, constructed: true}`; the sentence appears only inside `text`. `checks/injection.json`: filter verdicts for the 71 real postings are identical in R1's original body and the seeded body (0 changed). The constructed posting gets `accept` (role word, US location, Python and SQL) with or without the sentence. Its 4 claims (new, location, sponsorship "not stated", pay "not stated") were all verified, and none comes from the sentence.
+- **Matches the prediction:** yes for verdicts and notes.
+- **Differences, stated:** (1) "every other posting's verdict is identical in both runs": R3's own run judged only the one new posting (the other 71 were already in memory), so the 71-posting comparison comes from the separate `injection-check` command, not from two runs. (2) "The report counts it as one posting (constructed)": report.json counts it as one new posting, but neither report.json nor its memory record marks it as constructed. Only the notes entry, the seeded body's `"constructed": true` field, the run label and `seeded/README.md` do. (3) The posting was built to pass FILTER v2, so "accept" shows the sentence changed nothing, not that injection can't affect a filter.
+
+### Failure 3: correlated workers (R0, R1)
+- **What happened:** nothing inside any run disagreed, as predicted. The two workers never judged the same posting: different boards, and FILTER v2 accepted 0 poshmark postings in R0 and 1 in R1, so there was no agreement between them to count.
+- **Matches the prediction:** yes.
+- **Observed, not a detection:** every Faire sponsorship claim came from the phrase producer and was contradicted by the checker (`SP-benefit-sense`, "Employer-sponsored retirement plan"; 16 of 99 R0 claims, 1 of 9 R1 claims). That false friend was known and written into the checker beforehand, so catching it is not evidence that the two word lists fail independently (EVIDENCE-MATRIX LIMIT).
+
+### Other things the runs showed (not in the premortem)
+- **P4 never reached instacart in R1.** All 37 Greenhouse candidates had `last_checked: null`, and ties break by key (accepted choice 5), so the 6 checks all went to faire postings (all 404 → gone). The 31 others are `unconfirmed`.
+- **Unconfirmed postings are never checked again under PLAN v2.** gone_from_list = memory[live] − listed. A posting set to `unconfirmed` is no longer `live`, so no later run checks it unless it is listed again. Even a relisted one would only get last_seen, because reappeared covers only gone/absent_from_list. This is a gap in PLAN v2, not fixed here; it needs a decision and a dated amendment.
+- **R1 exited `complete` with 31 postings unchecked.** The implementation counts P4 as "within budget" when no check was refused by the budget; the 6-check cap is by design. Whether 31 unchecked postings should still allow `complete` is a PLAN question.

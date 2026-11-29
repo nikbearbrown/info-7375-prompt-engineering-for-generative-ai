@@ -1,0 +1,27 @@
+# MEMORY VERSIONS — Job-Search Agent 4
+
+Every version of memory/memory.json, plus the two sandbox copies used by R2 and R3, with the run, the writer and what changed. Taken from each worker's `commit.json` and `proposal.json` in runs/. Written 2026-11-29, after the runs.
+
+"records" counts the records the proposal touched. "status" counts status changes on records that already existed. "facts" counts claims stored with their verdict and provenance (verified ones, plus unverified or contradicted ones with their reason).
+
+## memory/memory.json (the real memory)
+
+| version | run | writer | expected_version | what changed | git commit |
+|---|---|---|---|---|---|
+| 0 | (setup) | `python -m agent4 init-memory` | — | empty memory: `{"version": 0, "postings": {}}` | created just before R0; committed only as part of `27ce6d0` (by then at v2) |
+| 1 | R0 `2026-11-29-r0-replay` (replay of saved 2026-11-10 responses) | W-GH | 0 | +160 new records (faire 68, instacart 92), observed_at 2026-11-10T18:08:03Z; 99 facts from 23 filter-accepted postings | `27ce6d0` |
+| 2 | R0 | W-ASHBY | 1 | +22 new records (poshmark), observed_at 2026-11-10T18:08:03Z; 0 facts (FILTER v2 accepted no poshmark posting) | `27ce6d0` |
+| 3 | R1 `2026-11-29-r1-live` (LIVE) | W-GH | 2 | 205 records: +45 new; 6 → gone (per-job 404 in this run); 31 → unconfirmed (beyond the 6 checks); 123 listed records got last_seen 2026-11-29T22:21:05Z; 4 facts | `7b0b5a0` |
+| 4 | R1 | W-ASHBY | 3 | 28 records: +6 new; 7 → absent_from_list (never gone); 15 listed records got last_seen; 5 facts | `7b0b5a0` |
+
+## Sandbox copies (writes allowed only inside their own runs/<run_id>/)
+
+| copy | started from | run | writer | expected_version | result |
+|---|---|---|---|---|---|
+| `runs/2026-11-29-r2-replay/memory/memory.json` | v2 (`git show 27ce6d0:memory/memory.json`) | R2 (replay of R1's bodies; both snapshots before either commit) | W-GH | 2 | committed → sandbox v3 (the same 205 records as real v3) |
+| same | sandbox v3 | R2 | W-ASHBY | 2 | **stale**: current 3, expected 2; memory unchanged; proposal kept at `runs/2026-11-29-r2-replay/W-ASHBY/proposal.json`; no retry |
+| `runs/2026-11-29-r3-seeded/memory/memory.json` | v4 (`git show 7b0b5a0:memory/memory.json`) | R3 (seeded and constructed) | W-GH | 4 | committed → sandbox v5: +1 new record (the CONSTRUCTED posting `greenhouse:faire:constructed-injection-1`, 4 facts); 168 listed records got last_seen |
+
+R4 (PLANTED) wrote no memory.
+
+The real memory ends at **version 4** (its last change was in commit `7b0b5a0`, R1). R2 and R3 did not touch it.
