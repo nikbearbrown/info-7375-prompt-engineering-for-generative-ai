@@ -12,3 +12,5 @@ out/**/raw/** -text
 out/**/claude/** -text
 # JS3: MCP transcripts are evidence; keep their bytes exactly.
 mcp_server/transcripts/** -text
+# JS4: run folders (raw bodies, traces, snapshots, proposals) are evidence; keep their bytes exactly.
+runs/2026-11-29-*/** -text
