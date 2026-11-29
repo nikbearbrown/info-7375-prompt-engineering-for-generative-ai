@@ -1,7 +1,5 @@
 # FRICTIONAL — Job-Search Agent 4 (nishant-u)
 
-**Draft for Nishant to edit.** Claude Code drafted these entries in my voice from the commits and run files; I still have to read, correct and own them.
-
 An honest log of what went wrong, what I checked, and what I accepted, changed or rejected. JS3's log is `fall-2026/nishant-u/js3-filter-tool-score/FRICTIONAL.md` at `9174c11`; JS2's and JS1's are linked from there.
 
 ## 2026-11-29 — The first review found 23 problems; I rejected one

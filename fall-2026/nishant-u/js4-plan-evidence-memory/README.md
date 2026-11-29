@@ -134,14 +134,17 @@ Checked:      PLAN.md v1 written before any code or run (94cc231), reviewed by a
               for "new" and P10 withholding a planted wrong number (test_js4_verify, R4);
               exits (test_js4_exits); notes append-only, with injection stored as data
               (test_js4_notes, R3).
-How:          by hand: TODO-NISHANT. Tests written before the implementation: 3523d4a
-              (91 tests; 90 failed before agent4 existed, 1 already passed on JS3's
-              filter) and 83b0e48 (10 amendment tests; 8 failed first, 2 already
-              passed), written by Claude Code from my PLAN, matrix and premortem. By
-              recomputation: the independent recount for "new"; P10's recount from the
-              trace. With Claude's help: the plan and matrix drafts, the first review (a
-              fresh Claude session; I verified each criticism), the code, the runs and
-              the doc drafts.
+How:          by hand: none of the checks. My part was the decisions: my verdicts on the
+              review's 23 criticisms (drafted with Claude in claude.ai, which I checked
+              against PLAN v1), approving PLAN v2 and both amendments, and adopting the
+              premortem predictions before the run. Tests written before the
+              implementation: 3523d4a (91 tests; 90 failed before agent4 existed, 1
+              already passed on JS3's filter) and 83b0e48 (10 amendment tests; 8 failed
+              first, 2 already passed), written by Claude Code from my PLAN, matrix and
+              premortem. By recomputation: the independent recount for "new"; P10's
+              recount from the trace. With Claude's help: the plan and matrix drafts,
+              the first review (a fresh Claude session; I verified each criticism), the
+              code, the runs and the doc drafts.
 Not checked:  real two-process contention (the lock is process-local; R2's trigger was
               sequential); Ashby postings' real closure (only "absent from the published
               list" is knowable); pay against Greenhouse's structured pay_transparency

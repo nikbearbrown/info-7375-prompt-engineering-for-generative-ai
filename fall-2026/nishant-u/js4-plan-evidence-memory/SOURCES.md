@@ -1,18 +1,20 @@
-# SOURCES — Job-Search Agent 3 (nishant-u)
+# SOURCES — Job-Search Agent 4 (nishant-u)
 
 ## Sources used
-- My JS2 (branch nishant-u-js2, f956e22), which contains my JS1; the 182 postings come from its saved Greenhouse and Ashby responses (2026-11-10).
-- Course chapters 7–9 and the JS3 brief in this repository.
-- The course reference MCP server: lessons/08-mcp-from-scratch/code/main.py.
+- My JS3 (branch nishant-u-js3, 9174c11), which contains JS1–JS2 and the saved 2026-11-10 board responses.
+- Course chapters 10–12 and the JS4 brief in this repository.
+- Greenhouse Job Board API docs (per-job endpoint) and Ashby public posting API docs, read 2026-11-29.
+- Live public board responses fetched 2026-11-29 (R1, R6), saved verbatim under runs/.
 - The fictional persona Priya Nair (data/resume.example.json), from the Reallocation Engine.
 
 ## What I did
-- Approved FILTER.md v1 before any code, and the audit rule before sampling.
-- Judged the 45 reject-audit postings (audit/audit.csv).
-- Decided which rule changes to accept or reject (FILTER.md v2), and approved both MCP trust decisions.
+- Approved PLAN.md v1, its v2 after review, and both dated amendments.
+- Checked each of the 23 review criticisms against PLAN v1 and decided accept/reject.
+- Adopted the premortem predictions before the run; authorized the live runs R1 and R6.
+- Decided the post-run amendment (re-check unconfirmed, deferred checks, round-robin, constructed flag).
 - Reviewed the reports and signed the sign-off.
 
 ## What Claude contributed
-- Claude (claude.ai): drafted FILTER.md, the audit rule, the prompts I gave Claude Code, suggested decisions on the rule changes, and drafts of the trust decisions and sign-off, which I edited and approved.
-- Claude Code: wrote agent3/, audit/make_kit.py, mcp_server/ and all JS3 tests; ran the filter, the comparisons, the MCP transcripts and the Claude Code MCP run; drafted AUDIT-REPORT.md, SHORTLIST.md, SCORE.md, MCP-EVALUATION.md (ledgers), README.md and FRICTIONAL.md; found the C2 "MySQL" quote bug, the held-out exposure and the overstated server descriptions.
-- Claude Code also drafted audit verdicts at one point; that draft was discarded.
+- Claude (claude.ai): drafted PLAN.md v1, the evidence matrix and premortem outlines, suggested verdicts on the 23 review criticisms, the amendment decisions, the prompts I gave Claude Code, and the sign-off draft; I checked and approved them.
+- A fresh Claude session (claude -p, no tools, session 1b08dea5…): the first review of PLAN v1 (review/).
+- Claude Code: wrote agent4/ and all JS4 tests; ran R0–R6 and the checks; drafted PLAN v2, EVIDENCE-MATRIX.md, PREMORTEM.md (predictions and results), MEMORY-VERSIONS.md, README.md and FRICTIONAL.md; found that my #21 wording would re-create counterexample #1, that the "new" check wasn't independent, the gaps after the runs, and the replay-path bug in the fresh-clone check.
