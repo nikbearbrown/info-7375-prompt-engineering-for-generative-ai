@@ -2,3 +2,18 @@
 
 ## Entry 1 — November 28, 2026: Starting point
 Started from my own JS3 (../js3-filter-tool-score, submitted at 94eb1526), copied unchanged: agent/, tests/, config/, data/, prompts/, check_run.py, FILTER.md (reference for the v1.1 filter), and out/state/ as of the Nov 25 run. 69 tests pass. Following the brief, PLAN.md will be written and reviewed before any JS4 run. JS2 and JS3 not yet graded.
+
+## Entry 2 — November 28, 2026: PLAN.md and PREMORTEM.md before any JS4 run
+Reviewer: Claude (claude.ai chat), as first reviewer. I checked each criticism against my own files before accepting it:
+- R1 (report checked before it exists): accepted; confirmed from my step order; added S9.
+- R2 (empty-board guard only covered OpenAI): accepted; checked board sizes (Glean ~129, Palantir ~306); replaced with zero-or-50%-drop rule.
+- R3 (bad board blocks all memory writes): accepted; every run summary shows the 404 board failed; memory now updates per board.
+- R4 (liveness from the same fetch): accepted; up to 3 per-posting lookups for Greenhouse/Lever; Ashby stays same-source and labeled so.
+- R5 (worst-case budget 11 > 10): accepted; checked the JS2 retry policy; liveness batch runs only if it fits. Used as the Section 6 counterexample.
+- R6 (flat seen_ids can't express live/gone/source): accepted; confirmed the state keys; new versioned format with provenance and a migration rule.
+- R7 (two workers missing): accepted; added W1/W2 and the notes file.
+- R8 (vague edge evidence): accepted; made conditions recomputable.
+- R9 (time budget): my first draft said 120 s; JS2 GATE says 60 s; corrected.
+- R10, R11 (exit codes, check-then-write race): accepted.
+Second pass: removed the filter's dependency on the notes file (an injection path); reworded the watchers as "not independent judgments"; fixed liveness targets and no retries; made exit-code priority unambiguous; the worst-case line now names the true maximum (10).
+PREMORTEM.md written before any build: predicted a lost update in out/notes.md when W1 and W2 both write from version 5; it will be forced first against a CONSTRUCTED naive writer, then against the real one. Injection will be tested separately with a CONSTRUCTED posting.
