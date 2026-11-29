@@ -36,3 +36,12 @@ The real memory ends at **version 4** (its last change was in commit `7b0b5a0`, 
 Compared with R1 on the same bodies: R1 (v2 rules) sent all 6 checks to faire and set 6 gone and 31 unconfirmed. R5 (amended rules) picked 3 faire and 3 instacart candidates. The 3 faire picks replayed R1's saved 404s, so they are gone. The 3 instacart picks have no saved response and are `unchecked (replay has no live check)`. With the 31 beyond the 6-check limit, that leaves 34 unconfirmed, and the exit is `incomplete`, "deferred checks: 34 unchecked". All 34 unconfirmed postings are candidates again against the same bodies (`checks/unconfirmed-stay-candidates.json`).
 
 The real memory/memory.json is still **version 4**, written by R1 under the v2 rules. Its 31 `unconfirmed` records become P4 candidates again at the next live run.
+
+### R6 (LIVE, after the amendment), on the real memory
+
+| version | run | writer | expected_version | what changed |
+|---|---|---|---|---|
+| 5 | R6 `2026-11-29-r6-live` (LIVE, 22:35:55Z) | W-GH | 4 | 199 records: 0 new; 6 previously-unconfirmed postings → gone (live per-job 404s: faire 8820806002, 8821004002, 8821336002; instacart 7951938, 8084089, 8084090); 25 stay unconfirmed; 168 listed records got last_seen |
+| 6 | R6 | W-ASHBY | 5 | 21 records: last_seen only (no new, no absences) |
+
+The real memory now ends at **version 6**. R6's exit is `incomplete`, "deferred checks: 25 unchecked".
