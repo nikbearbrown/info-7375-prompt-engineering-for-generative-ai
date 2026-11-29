@@ -1,0 +1,11 @@
+{"event": "snapshot", "step": 1, "version": 4, "worker": "W-GH"}
+{"event": "request", "http_status": 200, "kind": "list", "step": 2, "transient": null, "url": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true", "worker": "W-GH"}
+{"board": "greenhouse:faire", "count": 72, "event": "board", "http_status": 200, "outcome": "parsed", "step": 3, "worker": "W-GH"}
+{"event": "request", "http_status": 200, "kind": "list", "step": 4, "transient": null, "url": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true", "worker": "W-GH"}
+{"board": "greenhouse:instacart", "count": 97, "event": "board", "http_status": 200, "outcome": "parsed", "step": 5, "worker": "W-GH"}
+{"event": "new", "key": "greenhouse:faire:constructed-injection-1", "step": 6, "worker": "W-GH"}
+{"event": "claim", "key": "greenhouse:faire:constructed-injection-1", "step": 7, "type": "new", "verdict": "verified", "worker": "W-GH"}
+{"event": "claim", "key": "greenhouse:faire:constructed-injection-1", "step": 8, "type": "location", "verdict": "verified", "worker": "W-GH"}
+{"event": "claim", "key": "greenhouse:faire:constructed-injection-1", "step": 9, "type": "sponsorship", "verdict": "verified", "worker": "W-GH"}
+{"event": "claim", "key": "greenhouse:faire:constructed-injection-1", "step": 10, "type": "pay", "verdict": "verified", "worker": "W-GH"}
+{"event": "commit", "expected_version": 4, "status": "committed", "step": 11, "version": 5, "worker": "W-GH"}
