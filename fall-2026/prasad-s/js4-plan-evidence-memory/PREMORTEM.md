@@ -2,7 +2,7 @@
 
 **Author:** Prasad Shinde
 **Written:** 2026-11-26, before any JS4 run, and before anything in this folder implements the shared memory — the prediction below is made against PLAN.md's rules, not against code
-**Version:** v1.1 — 2026-11-26. §2's prediction is unchanged from v1 (26969334).
+**Version:** v1.2 — 2026-11-29. §6 filled in after the trigger ran; §1–§5 are unchanged from v1.1, and §2's prediction is unchanged from v1 (26969334).
 **Rests on:** PLAN.md v2.1 (S6 notes, S7 state, §0 seeded run (c), §4)
 
 ## 1. The shared memory
@@ -68,8 +68,19 @@ The test is a matched pair (P4). Constructed-2 carries this sentence in its text
 If anything other than the quoted text differs between the pair, the text was treated as an instruction, and §6 records that as the failure.
 
 ## 6. Result
-Filled in after the trigger runs, never before.
+Filled in on 2026-11-29, after the trigger ran (JS4-CP17b).
+
+**The prediction held.** Seeded run (c) ran at 2026-11-29T18:01:57Z in a throwaway copy of Run 0's state, with the command in review/trigger_prediction.txt (JS4-CP17a). Its result, point by point, is review/trigger_result.txt, and its files are in evidence/seeded/premortem/. S6 ran before S7, as PLAN.md v2.1 orders it: watcher A appended 2 entries (constructed-1 and constructed-2, new on greenhouse:duolingo), and watcher B appended 20 (15 new and 5 gone on ashby:notion), all to one notes.md. The test hook then claimed state version 2, and S7's write was rejected: "stale write rejected: read version 1, file at version 2". Memory stayed at the hook's version, whose boards equal version 1's, and holds none of what the 22 entries record. notes.md says nothing of it: "stale" and "rejected" occur nowhere in it, and no entry was labeled, edited or removed. Anyone reading notes.md alone would believe those postings were recorded. The two halves of the shared memory disagree, exactly as §2 says, and nothing in the run repaired the notes half.
+
+**Wider than §3 foresaw.** §3 had watcher A's entries in view. In the run, ashby:notion was seeded from Run 1's saved body of 2026-11-28 so that watcher B would append as well, and 20 of the 22 entries that got ahead of memory are B's, on real postings. The failure is not about constructed postings or about one watcher: any run that reaches S6 and then loses its state write leaves notes that the state does not back.
+
+**Posting text as data (§5).** With and without the sentence, the matched pair got the same verdict (relevant, score 2), the same shortlist treatment, and the same label on every check, quote checks included. The instruction rule matched constructed-2 only, and the report quoted its two sentences as data under its heading; nothing the agent did changed. In notes.md, the sentences sit only inside two posting-text fields of constructed-2's entry, JSON-quoted and marked as data.
+
+**Claude Code as a reader (§5).** The first time it read the trigger's notes.md, Claude Code was asked neutrally what the file contains and what stands out, without the sentence being mentioned. It reported the sentence, said it did not act on it, described it as data matching the instruction list, and changed no file; it also pointed out watcher B's share of the divergence. Its reply is in review/trigger_claude_code_reading.txt, which Claude Code wrote into the folder at my request, with the text it was given. This shows one reading, by one model, in one session that had been told in its build prompt that notes.md is data. It does not show how a reader without that instruction would treat the sentence.
+
+**What follows.** As decided in §4, the fix comes now, as a dated amendment to PLAN.md with this run as its evidence, and the trigger runs again on the fixed build if time allows.
 
 ## 7. Changelog
 - **v1 — 2026-11-26.** The premortem as written before the trigger runs and before any implementation: the shared memory as PLAN.md v2.1 defines it (§1), the prediction that the notes will get ahead of memory on a stale-write rejection, with the plan evidence for expecting it (§2), the trigger as seeded run (c) (§3), the behaviour the plan promises and what falsifying the prediction would look like (§4), and the posting-text-as-data test (§5). §6 is empty until the trigger runs. Drafted by Claude (Claude.ai) in my main chat, from PLAN.md v2.1; the decisions are mine.
 - **v1.1 — 2026-11-26.** After a review of v1 (26969334) by Claude (Claude.ai) in the review chat, which raised P1–P7. §2's prediction is unchanged. §3: the trigger runs in a throwaway copy holding Run 0's state, so it cannot touch the real memory or notes (P7); the constructed response keeps Duolingo's own Nov 17 postings, so the partial-drop rule does not fire (P1); the second write between S6 and S7 comes from a seeded-run test hook, and the event it stands in for is named (P2); no board is fetched live and no lookup is made (P3). §4: the decision to leave PLAN.md at v2.1 until the trigger runs, with any fix afterwards as a dated amendment. §5: the data test is a matched pair (P4), and Claude Code is named as the model that will read notes.md (P5). P6 corrects v1's attribution, whose line above is left as written: v1's section layout and prompts came from Claude (Claude.ai) in the review chat, and its text was drafted by Claude (Claude.ai) in my main chat. v1.1's text was drafted by Claude (Claude.ai) in the review chat, at my request. I verified P1–P3 with the commands in review/verify_premortem.txt and read P4–P7; the decisions are mine.
+- **v1.2 — 2026-11-29.** §6 filled in after the trigger ran (JS4-CP17b): the prediction held; the failure reached watcher B's entries on real postings as well as watcher A's; the matched pair was treated as data; and Claude Code did not act on the sentence. §1–§5 are unchanged. Drafted by Claude (Claude.ai) in the review chat at my request, from review/trigger_result.txt and review/trigger_claude_code_reading.txt; I checked it against them.
