@@ -22,11 +22,18 @@ Commit hashes are from the eng_job_4 development history. That history is not in
   - the evidence matrix left out the claims the agent does not make
   - the sign-off did not name tests
   All four were fixed in the next posting. The README now points to Canvas for the commit hash, so it never names a commit that does not exist on GitHub.
+- **My planned manual check became an AI-assisted one.** I planned to check six postings myself against their ATS addresses. Instead, ChatGPT made the check on 2026-11-30 (`output/external_checks/JS4_AI_Assisted_External_Check.md`, kept unchanged).
+  - Corroborated: 2 live postings, by public career or application pages (databricks 8656900002, stripe 8243617).
+  - Inconclusive: 2 gone postings, because cached pages from before the run still exist (databricks 7647369002, stripe 7983456).
+  - Not verified: 2 Spotify postings; the retrieval service got HTTP 403 from Lever, which is not a posting 404.
+  - Its result: no conflict with the agent's results was established, and the six ATS statuses were not independently confirmed. Claude Code checked that the report's six ids and statuses match liveness_results.json.
+  - Limits: this is another AI reading cached web pages, not a fresh request at the run time, and it is not my own check.
 - **What I accepted from Claude:** all code and tests, the design choices listed in SOURCES.md, and the drafts of README, SOURCES, FRICTIONAL and SIGN_OFF.
 - **What I modified:** SIGN_OFF.md's "How" line and signature (b1e6182), and PREMORTEM.md's Outcome section (b1e6182).
 - **What I wrote or decided myself:** PLAN.md v0.1, the step order, budgets and stop conditions, the premortem text, the evidence matrix structure, the seniority word list, and the decisions to run live and to seed run 2.
 - **What I rejected from Claude:** nothing outright. Claude flagged problems in my instructions (the v0.1 review story, the premortem's lock claim, the plan's naming), and each was resolved as recorded above.
 - **What is unresolved:**
+  - a manual check by me of individual postings against their ATS addresses, which was planned but not done; the AI-assisted check above stands in for it and is labelled as such
   - whether any gone posting was reposted under a new id
   - whether Greenhouse's and Lever's terms allow this polling
   - whether the scorer weights mean anything when they split exactly by board

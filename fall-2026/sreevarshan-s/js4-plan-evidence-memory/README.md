@@ -22,6 +22,7 @@ Demonstrations:
 - **Stale write** (`js4/stale_write_demo.py`): a write expecting version 1 when version 2 is on disk is rejected, and memory.json is byte-for-byte unchanged. → `output/stale_write_demo.txt`
 - **Premortem** (`output/PREMORTEM.md`, `js4/trigger_premortem.py`): with the notes lock removed, one worker's notes were overwritten; with the lock, both survived. → `output/premortem_result.txt`
 - **Tool evidence matrix:** `output/TOOL_EVIDENCE_MATRIX.md`
+- **AI-assisted external cross-check (ChatGPT, 2026-11-30):** six postings checked against public career pages. 2 corroborated, 2 inconclusive, 2 blocked; no conflict established. Not performed by me. → `output/external_checks/JS4_AI_Assisted_External_Check.md`
 
 ## Exact commands
 

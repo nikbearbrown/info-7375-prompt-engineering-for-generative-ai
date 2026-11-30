@@ -17,6 +17,8 @@ All tests named below are in tests/ and were written by Claude Code. None was wr
 
 How: I ran pytest myself and got 165 passed; I ran the grep and arithmetic checks on PLAN.md myself; I approved each live network run before it happened; I read liveness_results.json (47 postings, 35 live, 12 gone), stale_write_demo.txt (stale write rejected, hashes match), and verification_report.md (planted error caught) in Terminal myself. Claude Code ran the remaining checks; I read the results.
 
+AI-assisted external cross-check (not performed by me): ChatGPT reviewed six exact-ID postings against accessible public career pages on 2026-11-30. It corroborated two public listings but could not independently establish the current ATS states for the other four because of cached pages and access restrictions. No conflict with the agent's results was established. I examined the resulting AI-assisted report (output/external_checks/JS4_AI_Assisted_External_Check.md); I did not personally perform these six web checks.
+
 ## Not checked
 - Whether a gone posting was reposted under a different id or title
 - Whether Greenhouse's or Lever's terms of service allow this polling
@@ -24,6 +26,7 @@ How: I ran pytest myself and got 165 passed; I ran the grep and arithmetic check
 - Any real change over two days: run 2 reuses run_1's data
 - Redirect blocking in js4/liveness.py: written, but not tested against a real server
 - Prompt injection against an AI model: no model reads posting text in this agent
+- My own manual check of individual postings against their ATS addresses: not done; the AI-assisted cross-check above is not a substitute for it
 
 ## Not claiming
 - This agent does not apply to any job, send any email, or log in anywhere

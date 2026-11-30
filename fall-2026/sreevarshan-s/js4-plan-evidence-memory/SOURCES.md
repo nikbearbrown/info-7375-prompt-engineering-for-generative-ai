@@ -16,6 +16,7 @@ Where the data in this repo comes from, and how AI assistance was used.
 | Greenhouse job board API | `https://boards-api.greenhouse.io/v1/boards/{databricks,stripe}/jobs/{id}` | Step 2 liveness, 2026-11-30 |
 | Lever postings API | `https://api.lever.co/v0/postings/spotify/{id}` | Step 2 liveness, 2026-11-30 |
 | Board job lists (one-off, approved) | the same hosts' list endpoints | Confirming the 12 gone results (PLAN.md 6c) |
+| AI-assisted external cross-check by ChatGPT, 2026-11-30 | `output/external_checks/JS4_AI_Assisted_External_Check.md` | A second look at six postings against public career pages. Kept exactly as received |
 
 The JS2 and JS3 files are read-only inputs and were not modified. A test checks the JS3 and JS2 files' hashes before and after loading.
 
@@ -34,7 +35,13 @@ All code, tests and generated output files were written by Claude (Claude Code),
 - `output/liveness_results.json`: from the live run on 2026-11-30. `output/confirmation/`: Claude's one-off check, run with my approval.
 - `output/PREMORTEM.md`: text supplied by me, written as given. Claude changed run_workers to append under a lock first, so the "What the design does" section matches the code.
 - `output/TOOL_EVIDENCE_MATRIX.md`: structure and claims supplied by me. Claude re-ran each check and filled in the Result column.
-- `README.md`, `SOURCES.md`, `FRICTIONAL.md`, `SIGN_OFF.md`: drafted by Claude for my review. SIGN_OFF.md is not signed until I sign it.
+- `README.md`, `SOURCES.md`, `FRICTIONAL.md`, `SIGN_OFF.md`: drafted by Claude for my review. I signed SIGN_OFF.md on 2026-11-30 after reviewing it.
+
+### Other AI tools
+
+- **ChatGPT** made the external cross-check in `output/external_checks/JS4_AI_Assisted_External_Check.md` on 2026-11-30. It chose six postings, one live and one gone from each company, and looked them up with a web retrieval service. I did not perform these six web checks myself; I reviewed the report and its conclusion. The file is copied unchanged (sha256 f4fa8bef…c5b0af).
+- Claude Code then compared the report's six ids with `output/liveness_results.json`. All six ids and statuses match, and all six agree with the board-list check in `output/confirmation/`. The only difference is a trailing space in one saved title (databricks 8656900002).
+- This check is separate from the Terminal checks I ran myself, which are listed in SIGN_OFF.md's "How" line.
 
 ### What I decided
 
