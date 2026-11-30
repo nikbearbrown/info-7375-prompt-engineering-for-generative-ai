@@ -9,7 +9,8 @@ import json
 import pathlib
 
 from jsagent import check as js2check
-from js4 import lookup, store
+from js3 import corpus, filtering
+from js4 import lookup, sourcetext, store
 
 
 
@@ -77,15 +78,33 @@ def E4(run_dir, wid, project):
 
 
 def E5(run_dir, wid, project):
-    obs = _load(_w(run_dir, wid) / "observations.json")
+    """Every kept posting's quotes, re-checked against the saved bytes: JS3's verify_quotes on a fresh parse
+    of the raw job, and each content quote looked up in js4/sourcetext's own decoding. The filter's own
+    quote_problems field is not trusted (review of ee1ce0b, finding 7). Reads P2's summary, not P3's output,
+    because P4 runs before P3 in the plan's order."""
+    run_dir = pathlib.Path(run_dir)
+    summary = _load(_w(run_dir, wid) / "collect" / f"{run_dir.name}-{wid}" / "summary.json")
+    raws = {b["token"]: (b["ats"], (pathlib.Path(project) / b["raw_files"][-1]).read_bytes())
+            for b in summary["boards"] if b["status"] == "ok"}
     out = []
     for line in (_w(run_dir, wid) / "filter.jsonl").read_text().splitlines():
         r = json.loads(line)
-        if r["verdict"] == "Relevant":
-            if r["quote_problems"]:
-                out.append(f"{r['key']}: {r['quote_problems'][:2]}")
-            if r["id"] not in obs[r["board"]].get("listed", []):
-                out.append(f"{r['key']}: kept but not listed today")
+        if r["verdict"] != "Relevant":
+            continue
+        if r["board"] not in raws:
+            out.append(f"{r['key']}: kept, but its board has no successful response in this run")
+            continue
+        ats, raw = raws[r["board"]]
+        job = sourcetext.find(ats, raw, r["id"])
+        if job is None:
+            out.append(f"{r['key']}: kept but not in today's saved list")
+            continue
+        out += [f"{r['key']}: {p}" for p in filtering.verify_quotes(r, corpus.parse_job(ats, r["board"], job))]
+        text = sourcetext.text(ats, job)
+        for rule in r["rules"]:
+            for e in rule["evidence"]:
+                if e["field"] == "content" and not sourcetext.contains(text, e["quote"]):
+                    out.append(f"{r['key']}: rule {rule['n']} quote {e['quote'][:60]!r} is not in the decoded posting")
     return out
 
 
@@ -114,12 +133,16 @@ def E7(run_dir, wid, project):
             lookup.check("GET", l["url"])
         except Exception as e:  # noqa: BLE001 - any refusal is a finding
             out.append(f"lookup {l['n']}: {e}")
-        if l.get("body_file"):
+        if l.get("status") is None:
+            # A request that got no answer has no status or body; it must say why (PLAN.md v2.2, E7).
+            if not l.get("error"):
+                out.append(f"lookup {l['n']}: no status, no body and no error")
+        elif not (l.get("body_file") and l.get("sha256")):
+            out.append(f"lookup {l['n']}: a status without a saved body and its sha256")
+        else:
             b = (pathlib.Path(project) / l["body_file"]).read_bytes()
             if hashlib.sha256(b).hexdigest() != l["sha256"]:
                 out.append(f"lookup {l['n']}: the saved body does not match its sha256")
-        elif l.get("status") is not None:
-            out.append(f"lookup {l['n']}: a status without a saved body")
         if not l.get("asked_at"):
             out.append(f"lookup {l['n']}: no time")
     cap = _plan_watcher(project, wid)["budget"]["max_lookups"]
@@ -158,11 +181,23 @@ def E9(run_dir, wid, project):
     k = out_rec["version"]
     v = _load(_notes_file(project, k, run_dir, wid))
     out = []
-    parent = out_rec.get("compare", {}).get("newest", _load(w / "notes-read.json")["version"])
-    if v["parent_version"] != parent:
-        out.append(f"v{k:04d}: parent_version {v['parent_version']}, expected {parent}")
-    if hashlib.sha256(_notes_file(project, parent, run_dir, wid).read_bytes()).hexdigest() != v["parent_sha256"]:
+    read = _load(w / "notes-read.json")["version"]
+    parent = v["parent_version"]
+    # The parent must be the version the watcher read, or (after P8b) a newer one that its own rejected
+    # attempt names. write.json alone is not trusted (review of ee1ce0b, finding 2).
+    stale = [json.loads(p.read_text()) for p in (_memory(run_dir, wid, project) / "attempts").glob("*-rejected-stale.json")]
+    reread_ok = any(a.get("writer") == wid and a.get("run") == pathlib.Path(run_dir).name and a.get("base") == read
+                    and parent >= a.get("existing", -1) for a in stale)
+    if parent != read and not reread_ok:
+        out.append(f"v{k:04d}: parent_version {parent}, but the watcher read v{read:04d} and no stale-write record explains it")
+    parent_file = _notes_file(project, parent, run_dir, wid)
+    if hashlib.sha256(parent_file.read_bytes()).hexdigest() != v["parent_sha256"]:
         out.append(f"v{k:04d}: parent_sha256 does not match v{parent:04d}")
+    silent, lost = store.undeclared(json.loads(parent_file.read_text()), v)
+    if silent:
+        out.append(f"v{k:04d}: {len(silent)} facts differ from its parent without being in its changed list, e.g. {silent[:3]}")
+    if lost:
+        out.append(f"v{k:04d}: drops {len(lost)} of its parent's source labels")
     owned = {b for b in _plan_watcher(project, wid)["boards"]}
     boards = json.loads((pathlib.Path(project) / "boards.json").read_text())["boards"]
     owned_tokens = {b["token"] for b in boards if b["name"] in owned}

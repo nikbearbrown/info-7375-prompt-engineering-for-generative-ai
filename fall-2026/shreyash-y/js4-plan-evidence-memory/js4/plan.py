@@ -139,6 +139,14 @@ def check_order(p, mode):
             "order": order if acyclic else topo, "need_rule": rule, "problems": problems}
 
 
+def check_permissions(p):
+    """Every permission a step asks for must be one Appendix A grants (section 4, item 3). Added after the
+    review of ee1ce0b (finding 9): P0 had never read the permissions."""
+    granted = set(p.get("granted", {}))
+    return [f"step {s['id']} asks for {x!r}, which the plan does not grant" for s in p["steps"]
+            for x in s.get("permissions", []) if x not in granted]
+
+
 def check_edges(p):
     """Every edge's from -> to pair must be a declared need, so no handoff is left out of the graph."""
     steps = {s["id"]: s for s in p["steps"]}
@@ -234,6 +242,7 @@ def check_plan(project, mode, replay_map=None, memory="runs/memory"):
     live, seeded = check_order(p, "LIVE"), check_order(p, "SEEDED")
     problems = live["problems"] + [x for x in seeded["problems"] if x not in live["problems"]]
     problems += check_edges(p)
+    problems += check_permissions(p)
     approved_path = project / "plan" / "APPROVED.json"
     if approved_path.exists():
         problems += check_approval(text, json.loads(approved_path.read_text()))

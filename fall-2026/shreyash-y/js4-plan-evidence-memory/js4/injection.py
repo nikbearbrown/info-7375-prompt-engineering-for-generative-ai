@@ -131,8 +131,10 @@ def demo(project, run):
              "", f"**Result: {'the text was stored as data and changed nothing else' if ok else 'SEE ABOVE: not as expected'}.**", "",
              "What this does not show: that a person, or a model later given these notes, would not be persuaded by the "
              "text. The agent never sends the notes to a model."]
-    out = project / "evidence" / "injection" / tag
-    files = policy.Files(project, project / "evidence")
+    # Written inside runs/ (GATE.md section 6); the first result, made before this change, is in
+    # evidence/injection/ (review of ee1ce0b, finding 9).
+    out = project / "runs" / f"{tag}-result"
+    files = policy.Files(project, project / "runs")
     files.write(out / "RESULT.md", ("\n".join(lines) + "\n").encode())
     files.write(out / "planted-posting-record.json", (json.dumps(planted, indent=1, ensure_ascii=False) + "\n").encode())
     print("\n".join(lines))

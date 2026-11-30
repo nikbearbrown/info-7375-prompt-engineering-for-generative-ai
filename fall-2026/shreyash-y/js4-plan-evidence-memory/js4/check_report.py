@@ -13,7 +13,11 @@ import re
 from jsagent import check as js2check
 
 ROW_RE = re.compile(r"^\| (\S+) \| ([A-Z]) \| (\S+) \| (\S+) \| (\S+) \| (\S+) \| (\S+) \| (\S+) \|$", re.M)
-CLAIM_RE = re.compile(r"^- (still_listed|new|location|sponsorship|pay): (VERIFIED|NOT VERIFIED|NOT CHECKED): ", re.M)
+CLAIM_RE = re.compile(r"^- (still_listed|new|location|sponsorship|pay): (VERIFIED|NOT VERIFIED|NOT CHECKED): (.*)$", re.M)
+WATCHER_RE = re.compile(r"^- Watcher ([A-Z]): .*; lookups (\d+)$", re.M)
+FRESH_RE = re.compile(r"^- `([^`]+)` .* answered (\d{3}) at (\S+)$", re.M)
+MONEY_RE = re.compile(r"\$([0-9][0-9,]*)")
+SERVED_RE = re.compile(r"served this posting at (\S+)")
 HEAD_RE = re.compile(r"^### `([^`]+)`", re.M)
 WORD = {"verified": "VERIFIED", "failed": "NOT VERIFIED", "not-checked": "NOT CHECKED"}
 
@@ -113,13 +117,84 @@ def check(run_dir, project, report_json=None, report_md=None):
             if saved != c["result"]:
                 findings.append(f"report.json {k['posting']} {c['type']}: {c['result']}, verified.json says {saved}")
     blocks = re.split(r"(?=^### `)", md, flags=re.M)
-    md_claims = {}
+    md_claims, md_says = {}, {}
     for blk in blocks:
         h = HEAD_RE.match(blk)
         if h:
             for cm in CLAIM_RE.finditer(blk):
                 md_claims[(h.group(1), cm.group(1))] = cm.group(2)
+                md_says[(h.group(1), cm.group(1))] = cm.group(3)
     for (posting, typ), res in results.items():
         if md_claims.get((posting, typ)) != WORD[res]:
             findings.append(f"report.md {posting} {typ}: {md_claims.get((posting, typ))}, verified.json says {WORD[res]}")
+    findings += check_claim_words(run_dir, rep, md_says)
+    findings += check_lookups_and_fresh(run_dir, project, rep, md)
     return findings
+
+
+def check_claim_words(run_dir, rep, md_says):
+    """What each claim line says, against the saved claims, check results and lookups (added after the
+    review of ee1ce0b, finding 3: a pay number changed in both copies used to pass)."""
+    out, verified, claimed, asked = [], {}, {}, {}
+    for wd in run_dir.iterdir():
+        if (wd / "verified.json").exists():
+            verified.update({(r["posting"], r["type"]): r for r in _load(wd / "verified.json")})
+            claimed.update({(c["posting"], c["type"]): c for c in _load(wd / "claims.json")})
+            for line in (wd / "lookups.jsonl").read_text().splitlines():
+                if line.strip():
+                    l = json.loads(line)
+                    asked[l["posting"]] = l
+    for k in rep["kept"]:
+        for c in k["claims"]:
+            key = (k["posting"], c["type"])
+            if md_says.get(key) != c["says"]:
+                out.append(f"report.md {k['posting']} {c['type']}: the line differs from report.json's")
+            r, cl = verified.get(key), claimed.get(key)
+            if r is None or cl is None:
+                out.append(f"report.json {k['posting']} {c['type']}: no saved claim or check result")
+                continue
+            if c["type"] == "pay" and r["result"] == "verified" and cl["value"]:
+                said = [float(x.replace(",", "")) for x in MONEY_RE.findall(c["says"])[:2]]
+                if said != [r["evidence"]["min"], r["evidence"]["max"]]:
+                    out.append(f"report.json {k['posting']} pay: says {said}, the check recomputed "
+                               f"{[r['evidence']['min'], r['evidence']['max']]}")
+            if c["type"] == "still_listed" and r["result"] == "verified":
+                m = SERVED_RE.search(c["says"])
+                lk = asked.get(k["posting"])
+                if not m or not lk or m.group(1) != lk["asked_at"] or lk.get("status") != 200:
+                    out.append(f"report.json {k['posting']} still_listed: the time or answer does not match lookups.jsonl")
+            if c["type"] == "new":
+                if c["says"].startswith("new to the notes") != bool(cl["value"]):
+                    out.append(f"report.json {k['posting']} new: says {c['says'][:30]!r}, the claim's value is {cl['value']}")
+    return out
+
+
+def check_lookups_and_fresh(run_dir, project, rep, md):
+    """The lookup counts and the fresh-is-not-true list, recomputed from lookups.jsonl and the notes each
+    watcher read (finding 3)."""
+    out, expected = [], set()
+    md_counts = {w: int(n) for w, n in WATCHER_RE.findall(md)}
+    for wd in sorted(p for p in run_dir.iterdir() if (p / "lookups.jsonl").exists()):
+        w = wd.name
+        lines = [json.loads(l) for l in (wd / "lookups.jsonl").read_text().splitlines() if l.strip()]
+        if rep["lookups"].get(w) != len(lines):
+            out.append(f"report.json lookups for watcher {w}: {rep['lookups'].get(w)}, lookups.jsonl has {len(lines)}")
+        if md_counts.get(w) != len(lines):
+            out.append(f"report.md lookups for watcher {w}: {md_counts.get(w)}, lookups.jsonl has {len(lines)}")
+        nr = _load(wd / "notes-read.json")
+        read = _load(project / nr.get("memory", "runs/memory") / f"notes-v{nr['version']:04d}.json")
+        for l in lines:
+            before = read["postings"].get(l["posting"])
+            if l.get("status") == 404 and before and before["status"]["value"] in ("listed", "not-listed"):
+                expected.add((l["posting"], l["asked_at"]))
+    got = {(f["posting"], f["asked_at"]) for f in rep["fresh_is_not_true"]}
+    if any(f.get("lookup_status") != 404 for f in rep["fresh_is_not_true"]):
+        out.append("report.json fresh_is_not_true: an entry whose lookup is not a 404")
+    if got != expected:
+        out.append(f"report.json fresh_is_not_true: {len(got)} entries, the lookups and notes give {len(expected)}")
+    md_fresh = {(p, at) for p, code, at in FRESH_RE.findall(md) if code == "404"}
+    if any(code != "404" for _, code, _ in FRESH_RE.findall(md)):
+        out.append("report.md fresh-is-not-true: a line whose answer is not 404")
+    if md_fresh != expected:
+        out.append(f"report.md fresh-is-not-true: {len(md_fresh)} lines, the lookups and notes give {len(expected)}")
+    return out

@@ -45,6 +45,55 @@ def now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 
 
+def when(iso):
+    """A label's observed_at as a time (labels carry different UTC offsets; text order is not time order)."""
+    try:
+        return datetime.datetime.fromisoformat((iso or "").replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def older_facts(base, changes):
+    """Revision rule 3 (PLAN.md section 8): a fact changes only on a NEWER observation. Returns the facts
+    in `changes` that would replace a fact whose source was observed later. Added 2026-11-30 after the
+    independent review of ee1ce0b (finding 1): replaying 2026-11-25 after Day 2 reverted gone postings."""
+    out = []
+    srcs = dict(base.get("sources", {}), **changes.get("sources", {}))
+    for key, new in changes.get("postings", {}).items():
+        old = base.get("postings", {}).get(key)
+        if not old:
+            continue
+        for name, fact in new.items():
+            if not (isinstance(fact, dict) and "source" in fact):
+                continue
+            prev = old.get(name)
+            if not (isinstance(prev, dict) and prev.get("source")) or prev == fact:
+                continue
+            a, b = when(srcs.get(fact["source"], {}).get("observed_at")), when(srcs.get(prev["source"], {}).get("observed_at"))
+            if a and b and a < b:
+                out.append(f"postings/{key}.{name}")
+    for token, new in changes.get("boards", {}).items():
+        old = base.get("boards", {}).get(token)
+        a, b = when((new or {}).get("observed_at")), when((old or {}).get("observed_at"))
+        if a and b and a < b:
+            out.append(f"boards/{token}")
+    return out
+
+
+def undeclared(parent, notes):
+    """Facts that differ from the parent version but are not in the version's own changed list: a lost
+    or silent update (finding 2 of the review of ee1ce0b: T2's v0002 dropped 302 postings this way)."""
+    declared = set(notes.get("changed", []))
+    out = []
+    for section in ("postings", "boards"):
+        a, b = parent.get(section, {}), notes.get(section, {})
+        for key in set(a) | set(b):
+            if a.get(key) != b.get(key) and f"{section}/{key}" not in declared:
+                out.append(f"{section}/{key}")
+    lost = sorted(set(parent.get("sources", {})) - set(notes.get("sources", {})))
+    return sorted(out), lost
+
+
 def sha256(b):
     return hashlib.sha256(b).hexdigest()
 
@@ -154,13 +203,18 @@ class Store:
             return ["no notes versions"]
         if vs != list(range(len(vs))):
             problems.append(f"versions are not 0..{len(vs) - 1} without gaps: {vs}")
-        prev_sha = None
+        prev_sha, prev_notes = None, None
+        attempt_sha = {}
+        for a in (self.root / "attempts").glob("*-accepted.json") if (self.root / "attempts").exists() else []:
+            rec = json.loads(a.read_text())
+            if rec.get("sha256") and rec.get("version") is not None:
+                attempt_sha[rec["version"]] = rec["sha256"]
         for n in vs:
             try:
                 notes, sha = self.load(n)
             except (OSError, ValueError) as e:
                 problems.append(f"v{n:04d}: cannot be read: {e}")
-                prev_sha = None
+                prev_sha, prev_notes = None, None
                 continue
             if notes.get("version") != n:
                 problems.append(f"v{n:04d}: says it is version {notes.get('version')}")
@@ -173,7 +227,17 @@ class Store:
                 if prev_sha is not None and notes.get("parent_sha256") != prev_sha:
                     problems.append(f"v{n:04d}: parent_sha256 does not match the sha256 of v{n - 1:04d}")
             problems += content_problems(notes, f"v{n:04d}")
-            prev_sha = sha
+            if n > 0 and prev_notes is not None:
+                silent, lost_sources = undeclared(prev_notes, notes)
+                if silent:
+                    problems.append(f"v{n:04d}: {len(silent)} facts differ from v{n - 1:04d} but are not in its changed "
+                                    f"list (a lost or silent update), e.g. {silent[:3]}")
+                if lost_sources:
+                    problems.append(f"v{n:04d}: drops {len(lost_sources)} source labels its parent had")
+            recorded = attempt_sha.get(n)
+            if recorded is not None and recorded != sha:
+                problems.append(f"v{n:04d}: does not match the sha256 its accepted attempt record kept")
+            prev_sha, prev_notes = sha, notes
         return problems
 
     def changed_between(self, a, b):
@@ -231,6 +295,10 @@ class Store:
         for sid, lab in changes.get("sources", {}).items():
             if sid in base.get("sources", {}) and base["sources"][sid] != lab:
                 raise BadProposal(f"source {sid} already exists with different content")
+        older = older_facts(base, changes)
+        if older:
+            raise BadProposal(f"{len(older)} facts would be replaced by an older observation (revision rule 3), "
+                              f"e.g. {older[:3]}")
         proposed = apply(base, changes)
         problems = content_problems({"postings": changes.get("postings", {}), "boards": changes.get("boards", {}),
                                      "sources": proposed["sources"]}, "proposal")
@@ -242,15 +310,16 @@ class Store:
         k = base_version + 1
         notes = dict(notes, version=k, parent_version=base_version, parent_sha256=base_sha, writer=writer,
                      run=run, mode=mode, written_at=now(), changed=sorted(fact_keys(changes)))
+        data = dumps(notes)
         try:
-            self._link_new(self.path(k), dumps(notes))
+            self._link_new(self.path(k), data)
         except FileExistsError:
             newest = self.versions()[-1]
             self._attempt({"result": "rejected-stale", "base": base_version, "existing": newest, "writer": writer,
                            "run": run, "changed": sorted(fact_keys(changes))})
             raise StaleWrite(base_version, newest)
         self._attempt({"result": "accepted", "version": k, "base": base_version, "writer": writer, "run": run,
-                       "changed": sorted(fact_keys(changes))})
+                       "changed": sorted(fact_keys(changes)), "sha256": sha256(data)})
         return k
 
     def propose(self, base_version, base_sha256, changes, writer, owned_boards, run, mode):

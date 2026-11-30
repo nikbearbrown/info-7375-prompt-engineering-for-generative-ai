@@ -19,6 +19,7 @@ RESTRICT_RE = re.compile(r"(?i)\b(?:resid(?:e|es|ing|ency|ent)|must (?:live|be l
                          r"commut\w*|hybrid|on-?site|in[- ]office|in[- ]person|based in|located in|relocat\w*)\b")
 OK_PLACES_RE = re.compile(r"(?i)\b(?:boston|massachusetts|, ?MA\b|cambridge, ma|united states|u\.s\.|\bus\b|usa|"
                           r"north america|anywhere|remote)")
+BOSTON_RE = re.compile(r"(?i)\bboston\b|massachusetts|, ?MA\b")
 EEO_RE = re.compile(r"(?i)discriminat|equal (?:employment )?opportunity|protected (?:class|characteristic|veteran)|"
                     r"without regard to")
 PAY_QUOTE_RE = re.compile(r"\$\s?\d|(?i:\b(?:compensation|salary|base pay|pay range)\b)")
@@ -135,7 +136,9 @@ def check_location(claim, ctx):
     for s in sentences(sourcetext.everything(ats, job)):
         if not RESTRICT_RE.search(s):
             continue
-        if OTHER_PLACES_RE.search(s) and not OK_PLACES_RE.search(s):
+        if OTHER_PLACES_RE.search(s) and not BOSTON_RE.search(s):
+            # A place other than Boston fails the claim whatever else the sentence says: "remote" or "US" in
+            # the same sentence no longer excuses it (review of ee1ce0b, finding 4).
             elsewhere.append(s[:240])
         elif not OK_PLACES_RE.search(s) and not home:
             unclear.append(s[:240])

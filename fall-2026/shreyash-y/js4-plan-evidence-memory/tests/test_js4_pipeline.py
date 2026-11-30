@@ -79,6 +79,12 @@ class SeededDay(unittest.TestCase):
         self.assertEqual(boards, {"oscar", "klaviyo", "palantir", "linear"})
         writes = sorted(load(self.rdir / w / "write.json")["result"] for w in "AB")
         self.assertEqual(writes, ["accepted", "accepted-after-reread"])
+        # P8b is its own step with its own record (added after the review of ee1ce0b, finding 9)
+        stale = next(w for w in "AB" if load(self.rdir / w / "write.json")["result"] == "accepted-after-reread")
+        self.assertEqual(load(self.rdir / stale / "write-1.json")["result"], "rejected-stale")
+        self.assertEqual(load(self.rdir / stale / "write-2.json")["result"], "accepted-after-reread")
+        steps = [json.loads(l)["step"] for l in (self.rdir / stale / "steps.jsonl").read_text().splitlines()]
+        self.assertIn("P8b rewrite-notes", steps)
 
     def test_every_edge_holds_and_check_report_passes(self):
         self.assertEqual(load(self.rdir / "check-report.json")["findings"], [])
@@ -89,7 +95,7 @@ class SeededDay(unittest.TestCase):
 
     def test_predictions_4_and_7_WV3_a_planted_number_is_caught_in_json_and_in_markdown(self):
         self.assertEqual(js4(self.d, "plant", "runs/day1-SEEDED").returncode, 0)
-        p = "evidence/planted/day1-SEEDED"
+        p = "runs/planted/day1-SEEDED"
         j = js4(self.d, "check-report", "runs/day1-SEEDED", "--report-json", f"{p}/report-json-planted.json",
                 "--report-md", f"{p}/report-json-planted.md")
         m = js4(self.d, "check-report", "runs/day1-SEEDED", "--report-json", f"{p}/report-md-planted.json",

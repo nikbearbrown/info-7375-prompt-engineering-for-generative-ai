@@ -145,7 +145,14 @@ class Watcher:
             prev = self.notes["boards"].get(token)
             entry = {"ats": ats, "name": b["name"], "status": b["status"], "error": b.get("error"),
                      "fetched": b.get("fetched"), "raw_file": (b.get("raw_files") or [None])[-1]}
-            if b["status"] == "ok":
+            incoming = store.when(self.labels.get(b["name"], (None, {}))[1].get("observed_at"))
+            held = store.when(((prev or {}).get("last_ok") or {}).get("observed_at") or (prev or {}).get("observed_at"))
+            if b["status"] == "ok" and incoming and held and incoming < held:
+                # Revision rule 3 (review of ee1ce0b, finding 1): the notes already hold a newer observation of
+                # this board, so this one changes none of its facts.
+                entry.update(status="older", reason=f"observed {incoming.isoformat()}, but the notes already hold "
+                             f"{held.isoformat()} for this board")
+            elif b["status"] == "ok":
                 raw = (self.project / entry["raw_file"]).read_bytes()
                 ids = [p["id"] for p in providers.parse(ats, token, 200, raw)[0]]
                 last_ok = (prev or {}).get("last_ok") or {}
@@ -171,14 +178,17 @@ class Watcher:
 
     # ---- P4
     def filter(self):
+        """P4 reads only P2's output, as Appendix A says (needs: collect). Until the runner followed the
+        plan's order, this read P3's observations: a dependency the plan did not declare (found 2026-11-30)."""
         self.postings, out = {}, []
-        for token, o in self.obs.items():
-            if o["status"] != "ok":
+        for b in self.rep["boards"]:
+            if b["status"] != "ok":
                 continue
-            raw = (self.project / o["raw_file"]).read_bytes()
-            for job in corpus.raw_jobs(o["ats"], raw):
-                p = corpus.parse_job(o["ats"], token, job)
-                p["key"] = f"{o['ats']}:{token}:{p['id']}"
+            token, ats = b["token"], b["ats"]
+            raw = (self.project / b["raw_files"][-1]).read_bytes()
+            for job in corpus.raw_jobs(ats, raw):
+                p = corpus.parse_job(ats, token, job)
+                p["key"] = f"{ats}:{token}:{p['id']}"
                 rec = filtering.evaluate(p, self.view, self.cfg)
                 rec["quote_problems"] = filtering.verify_quotes(rec, p)
                 rec["instruction_like"] = claims.instruction_like(p)
@@ -191,8 +201,8 @@ class Watcher:
     def build_claims(self):
         self.claims = []
         for key, (p, rec) in self.postings.items():
-            if rec["verdict"] != "Relevant":
-                continue
+            if rec["verdict"] != "Relevant" or self.obs[p["board"]]["status"] != "ok":
+                continue  # an older or suspect board's postings get no claims (R2, revision rule 3)
             new = p["id"] in self.obs[p["board"]]["new"]
             self.claims += claims.build(p, rec, self.view, self.cfg, listed_today=True, new_to_notes=new)
         self.save("claims.json", self.claims)
@@ -279,6 +289,8 @@ class Watcher:
                 sources[sid] = lab
                 lk_labels[l["posting"]] = (sid, l)
         for token, o in self.obs.items():
+            if o["status"] == "older":
+                continue
             prev = self.notes["boards"].get(token) or {}
             sid = self.labels.get(o["name"], (None, None))[0]
             observed = self.labels.get(o["name"], (None, {}))[1].get("observed_at")
@@ -335,10 +347,48 @@ class Watcher:
         return {"sources": sources, "boards": boards, "postings": postings}
 
     def write(self):
-        ch = self.changes()
-        out = self.store.commit(self.n, self.sha, ch, self.wid, self.owned, self.run_id, self.mode)
+        """P8. A stale write is handed to P8b, logged as its own step (review of ee1ce0b, finding 9)."""
+        self.ch = self.changes()
+        if not (self.ch["postings"] or self.ch["boards"]):
+            out = {"result": "nothing-newer", "version": None,
+                   "reason": "every observation in this run is older than what the notes hold (revision rule 3)"}
+            self.save("write-1.json", out)
+            self.save("write.json", out)
+            return out
+        try:
+            k = self.store.propose(self.n, self.sha, self.ch, self.wid, self.owned, self.run_id, self.mode)
+            out = {"result": "accepted", "version": k, "attempts": 1}
+            self.save("write-1.json", out)
+        except store.StaleWrite as e:
+            self.save("write-1.json", {"result": "rejected-stale", "base": self.n, "reason": str(e)})
+            self.first = str(e)
+            out = self.step("P8b rewrite-notes", self.rewrite)
+        except (store.BadProposal, store.OwnershipRefused) as e:
+            raise Stop("halt", f"the store refused the proposal: {e}")
         self.save("write.json", out)
-        self.outcome = out
+        return out
+
+    def rewrite(self):
+        """P8b: re-read the newest version, record what changed since the base, and propose again on it only
+        if none of those changes touches a fact this watcher proposes to change; otherwise withdraw (R3)."""
+        newest, _, newest_sha = self.store.newest()
+        changed = self.store.changed_between(self.n, newest)
+        overlap = sorted(changed & store.fact_keys(self.ch))
+        compare = {"base": self.n, "newest": newest, "changed_since_base": sorted(changed), "overlap": overlap}
+        if overlap:
+            self.store._attempt({"result": "withdrawn", "base": self.n, "newest": newest, "writer": self.wid,
+                                 "run": self.run_id, "overlap": overlap})
+            out = {"result": "withdrawn", "version": None, "attempts": 1, "compare": compare, "first": self.first}
+        else:
+            try:
+                k = self.store.propose(newest, newest_sha, self.ch, self.wid, self.owned, self.run_id, self.mode)
+                out = {"result": "accepted-after-reread", "version": k, "attempts": 2, "compare": compare, "first": self.first}
+            except store.StaleWrite as e:
+                out = {"result": "rejected-twice", "version": None, "attempts": 2, "compare": compare,
+                       "first": self.first, "second": str(e)}
+            except (store.BadProposal, store.OwnershipRefused) as e:
+                raise Stop("halt", f"the store refused the second proposal: {e}")
+        self.save("write-2.json", out)
         return out
 
     # ---- the whole watcher
@@ -347,17 +397,26 @@ class Watcher:
         self.save("run-info.json", {"mode": self.mode, "replay": self.replay, "memory": self.memory,
                                     "wrong_version": self.wrong_version, "barrier": str(self.barrier) if self.barrier else None,
                                     "boards": self.w["boards"], "budget": self.budget})
+        steps = {"collect": ("P2 collect", self.collect, "E3"), "read-notes": ("P1 read-notes", self.read_notes, "E2"),
+                 "diff": ("P3 diff", self.diff, "E4"), "filter": ("P4 filter", self.filter, "E5"),
+                 "claims": ("P5 claims", self.build_claims, "E6"), "lookup": ("P6 lookup", self.lookups, "E7"),
+                 "verify": ("P7 verify", self.verify, "E8"), "write-notes": ("P8 write-notes", self.write, None)}
+        # The order is the plan's own topological order for this watcher (Appendix A), not a fixed list here.
+        order = [n.split(".", 1)[1] for n in plan.check_order(self.plan, self.mode)["order"] if n.startswith(f"{self.wid}.")]
         try:
-            self.step("P2 collect", self.collect, edge="E3")
-            self.step("P1 read-notes", self.read_notes, edge="E2")
-            self.step("P3 diff", self.diff, edge="E4")
-            self.step("P4 filter", self.filter, edge="E5")
-            self.step("P5 claims", self.build_claims, edge="E6")
-            self.step("P6 lookup", self.lookups, edge="E7")
-            self.step("P7 verify", self.verify, edge="E8")
-            self.wait_at_barrier()
-            out = self.step("P8 write-notes", self.write)
-            if out["result"] in ("accepted", "accepted-after-reread"):
+            out = None
+            for sid in order:
+                if sid == "rewrite-notes":
+                    continue  # runs inside P8 only after a stale write, and is logged as its own step there
+                if sid not in steps:
+                    raise Stop("halt", f"the plan names a step this watcher cannot run: {sid}")
+                name, fn, edge = steps[sid]
+                if sid == "write-notes":
+                    self.wait_at_barrier()
+                out = self.step(name, fn, edge=edge)
+            if out["result"] == "nothing-newer":
+                ended.update(state="nothing-newer", version=None, result=out["result"])
+            elif out["result"] in ("accepted", "accepted-after-reread"):
                 problems = edges.E9(self.project / "runs" / self.run_id, self.wid, self.project)
                 self.log(step="P8 write-notes", event="edge", edge="E9", problems=problems)
                 if problems:

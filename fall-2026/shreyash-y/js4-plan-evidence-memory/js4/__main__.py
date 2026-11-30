@@ -200,8 +200,10 @@ def cmd_plant(a):
     md = (run_dir / "report.md").read_text()
     b = next(x for x in rep["boards"] if isinstance(x.get("fetched"), int) and x["fetched"] > 0)
     true, planted = b["fetched"], 99 if b["fetched"] != 99 else 98
-    out = HERE / "evidence" / "planted" / run_dir.name
-    files = policy.Files(HERE, HERE / "evidence")
+    # Written inside runs/ (GATE.md section 6). The first planted copies, made before this change, are in
+    # evidence/planted/ (review of ee1ce0b, finding 9).
+    out = HERE / "runs" / "planted" / run_dir.name
+    files = policy.Files(HERE, HERE / "runs")
     j = json.loads(json.dumps(rep))
     next(x for x in j["boards"] if x["board"] == b["board"])["fetched"] = planted
     files.write(out / "report-json-planted.json", jdump(j))
@@ -211,11 +213,26 @@ def cmd_plant(a):
     assert md.count(row_old) == 1
     files.write(out / "report-md-planted.json", jdump(rep))
     files.write(out / "report-md-planted.md", md.replace(row_old, row_new).encode())
-    files.write(out / "PLANTED.md", (f"# PLANTED errors (not a real report)\n\nCopies of `{a.run_dir}/report.*` with one number changed: "
-                                     f"{b['board']} fetched {true} (what the trace and the raw bytes say) -> {planted}.\n\n"
-                                     f"- `report-json-planted.json` + the real `report.md`: the change is in the JSON only.\n"
-                                     f"- the real `report.json` + `report-md-planted.md`: the change is in the Markdown only.\n").encode())
-    print(f"planted {b['board']} fetched {true} -> {planted} in {out.relative_to(HERE)}")
+    note = (f"# PLANTED errors (not a real report)\n\nCopies of `{a.run_dir}/report.*` with one number changed: "
+            f"{b['board']} fetched {true} (what the trace and the raw bytes say) -> {planted}.\n\n"
+            f"- `report-json-planted.json` + the real `report.md`: the change is in the JSON only.\n"
+            f"- the real `report.json` + `report-md-planted.md`: the change is in the Markdown only.\n")
+    # A number inside a claim, in both copies (added after the review of ee1ce0b, finding 3).
+    pay = next(((k, c) for k in rep["kept"] for c in k["claims"] if c["type"] == "pay" and c["result"] == "verified"
+                and c["says"].startswith("$")), None)
+    if pay:
+        k, c = pay
+        first = c["says"].split("-")[0]
+        j = json.loads(json.dumps(rep))
+        jc = next(x for kk in j["kept"] if kk["posting"] == k["posting"] for x in kk["claims"] if x["type"] == "pay")
+        jc["says"] = c["says"].replace(first, "$99,000", 1)
+        files.write(out / "report-pay-planted.json", jdump(j))
+        files.write(out / "report-pay-planted.md", md.replace(c["says"], jc["says"], 1).encode())
+        note += (f"- `report-pay-planted.json` + `report-pay-planted.md`: {k['posting']}'s pay claim says {first} in the real "
+                 f"report (what the check recomputed from the posting); both copies say $99,000.\n")
+    files.write(out / "PLANTED.md", note.encode())
+    print(f"planted {b['board']} fetched {true} -> {planted}" + (f", and {pay[0]['posting']} pay -> $99,000" if pay else "")
+          + f" in {out.relative_to(HERE)}")
     return 0
 
 
@@ -264,6 +281,46 @@ def cmd_premortem(a):
     return 2
 
 
+def cmd_recheck(a):
+    """Re-run, read-only, today's checks over a past run's saved files: the edges, notes verify,
+    check-report, and P7's checks on every saved claim. Prints what differs from what the run recorded."""
+    from js4 import checks, sourcetext
+    run_dir = HERE / a.run_dir
+    lines = [f"# recheck of {a.run_dir} with the code at this commit"]
+    for wd in sorted(p for p in run_dir.iterdir() if (p / "claims.json").exists()):
+        w = wd.name
+        for e in sorted(edges.ALL):
+            pr = edges.ALL[e](run_dir, w, HERE)
+            lines.append(f"{w} {e}: " + ("holds" if not pr else f"FAILS {pr[:2]}"))
+        nr = json.loads((wd / "notes-read.json").read_text())
+        notes = json.loads((HERE / nr.get("memory", "runs/memory") / f"notes-v{nr['version']:04d}.json").read_text())
+        obs = json.loads((wd / "observations.json").read_text())
+        lk = {}
+        for l in (wd / "lookups.jsonl").read_text().splitlines():
+            if l.strip():
+                x = json.loads(l)
+                lk[x["posting"]] = x
+        saved = {r["claim"]: r for r in json.loads((wd / "verified.json").read_text())}
+        mode = json.loads((wd / "ended.json").read_text())["mode"]
+        for c in json.loads((wd / "claims.json").read_text()):
+            ats, token, pid = c["posting"].split(":")
+            raw = (HERE / obs[token]["raw_file"]).read_bytes()
+            l = lk.get(c["posting"])
+            ctx = {"mode": mode, "ats": ats, "token": token, "id": pid, "raw": raw, "job": sourcetext.find(ats, raw, pid),
+                   "notes_read": notes, "notes_version": nr["version"],
+                   "board_prev_observed_at": ((notes["boards"].get(token) or {}).get("last_ok") or {}).get("observed_at"),
+                   "lookup": l, "lookup_body": (HERE / l["body_file"]).read_bytes() if l and l.get("body_file") else None,
+                   "no_lookup_reason": saved[c["id"]]["reason"] if saved[c["id"]]["result"] == "not-checked" else None}
+            now = checks.verify(c, ctx)
+            same = now["result"] == saved[c["id"]]["result"]
+            lines.append(f"{w} {c['id']}: recorded {saved[c['id']]['result']}, now {now['result']}"
+                         + ("" if same else f"  <-- CHANGED: {now['reason'] or now['establishes']}"))
+    lines.append("check-report: " + ("passed" if not check_report.check(run_dir, HERE) else
+                                     f"FINDINGS {check_report.check(run_dir, HERE)}"))
+    print("\n".join(lines))
+    return 0
+
+
 def cmd_demo_injection(a):
     from js4 import injection
     return injection.demo(HERE, run)
@@ -298,10 +355,12 @@ def main(argv=None):
     pm.add_argument("trigger", choices=["T1", "T2", "T3"])
     pm.add_argument("--upto", type=int, help="copy versions 0..UPTO of runs/memory into the scratch notes")
     sub.add_parser("demo-injection")
+    rc = sub.add_parser("recheck")
+    rc.add_argument("run_dir")
     a = ap.parse_args(argv)
     return {"init": cmd_init, "check-plan": cmd_check_plan, "run": cmd_run, "notes": cmd_notes, "edge": cmd_edge,
             "check-report": cmd_check_report, "plant": cmd_plant, "premortem": cmd_premortem,
-            "demo-injection": cmd_demo_injection}[a.cmd](a)
+            "demo-injection": cmd_demo_injection, "recheck": cmd_recheck}[a.cmd](a)
 
 
 if __name__ == "__main__":
