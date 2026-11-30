@@ -23,6 +23,26 @@ from tools import Tools
 from tracing import Trace
 
 
+def load_json(*parts):
+    with open(os.path.join(*parts)) as f:
+        return json.load(f)
+
+
+def read_text(*parts):
+    with open(os.path.join(*parts)) as f:
+        return f.read()
+
+
+def read_bytes(path):
+    with open(path, "rb") as f:
+        return f.read()
+
+
+def write_bytes(path, data):
+    with open(path, "wb") as f:
+        f.write(data)
+
+
 def baseline_snapshot():
     tools = Tools(Policy())
     with open(os.path.join(ROOT, "config", "baseline_manifest.json")) as f:
@@ -152,9 +172,9 @@ class T7_ManifestTamper(unittest.TestCase):
         with open(os.path.join(d, "config", "boards.json")) as f:
             boards = json.load(f)["boards"]
         target = os.path.join(d, manifest["entries"][0]["copy"])
-        data = bytearray(open(target, "rb").read())
+        data = bytearray(read_bytes(target))
         data[-1] ^= 1
-        open(target, "wb").write(bytes(data))
+        write_bytes(target, bytes(data))
         _, problems = snapshot.baseline(Tools(Policy(root=d)), manifest, boards)
         self.assertTrue(any("does not match the manifest" in p for p in problems))
 
@@ -233,9 +253,9 @@ class T10_SuspectSnapshot(unittest.TestCase):
     def test_a_constructed_empty_anthropic_response_is_suspect_and_claims_no_absences(self):
         r = run_agent({"empty": ["boards/anthropic/jobs"]})
         self.assertEqual(r["out"]["exit"], "incomplete")
-        d = json.load(open(os.path.join(r["dir"], r["run_dir"], "diff.json")))["greenhouse/anthropic"]
+        d = load_json(r["dir"], r["run_dir"], "diff.json")["greenhouse/anthropic"]
         self.assertEqual((d["status"], d["absent"]), ("suspect", []))
-        mem = json.load(open(os.path.join(r["dir"], "state", "memory.json")))["data"]
+        mem = load_json(r["dir"], "state", "memory.json")["data"]
         anth = [e for e in mem["entries"].values() if e["board"] == "greenhouse/anthropic"]
         self.assertEqual(len(anth), 637)
         self.assertTrue(all(e["present_latest"] and e["absent_from"] is None for e in anth))
@@ -339,7 +359,7 @@ class Injection(unittest.TestCase):
         d = sandbox()
         store = VersionedStore(Tools(Policy(root=d)), "state/notes.json")
         store.write(0, {"notes": [{"worker": "W-GH", "posting_text": self.TEXT}]}, "W-GH")
-        raw = open(os.path.join(d, "state", "notes.json")).read()
+        raw = read_text(d, "state", "notes.json")
         self.assertIn(json.dumps(self.TEXT), raw)
         self.assertEqual(store.read()["data"]["notes"][0]["posting_text"], self.TEXT)
         self.assertEqual(agent.md(self.TEXT + "`\n# heading"), "`" + self.TEXT + "' # heading`")
@@ -409,13 +429,13 @@ class V13_ThreeRuns(unittest.TestCase):
         import time
         time.sleep(1.1)  # run folders are named to the second
         r3 = run_agent({"label": "run3"}, d)
-        mem = json.load(open(os.path.join(d, "state", "memory.json")))["data"]
+        mem = load_json(d, "state", "memory.json")["data"]
         e = mem["entries"][f"lever/xsolla/{sid}"]
         self.assertFalse(e["present_latest"])
         self.assertEqual(e["absent_from"]["run"], r3["out"]["run"])
-        diff3 = json.load(open(os.path.join(d, r3["run_dir"], "diff.json")))["lever/xsolla"]
+        diff3 = load_json(d, r3["run_dir"], "diff.json")["lever/xsolla"]
         self.assertNotIn(sid, diff3["absent"])  # the baseline diff can't see it: the v1.2 bug
-        c5 = [c for c in json.load(open(os.path.join(d, r3["run_dir"], "checks.json")))["results"]
+        c5 = [c for c in load_json(d, r3["run_dir"], "checks.json")["results"]
               if c["check"] == "C5" and c["board"] == "lever/xsolla"][0]
         self.assertEqual((c5["result"], c5["newly_absent"], c5["recomputed_absent"]), ("pass", 1, 1))
         self.assertTrue(os.path.exists(os.path.join(d, "state", "history", "memory.r5.json.gz")))
