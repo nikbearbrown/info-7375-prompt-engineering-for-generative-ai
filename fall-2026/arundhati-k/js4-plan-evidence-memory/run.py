@@ -6,6 +6,7 @@
   python3 run.py diff 2026-11-10 2026-11-25              # two-day diff
   python3 run.py live-check --date <today> --sample 20   # C-LIVE against memory: "fresh is not true"
   python3 run.py plant --date 2026-11-25                 # planted 42-vs-99 summary error, caught by C-SUMMARY
+  python3 run.py recheck-silent --date 2026-11-30       # C-SILENT on recorded claims + planted relabels (reads only)
   python3 run.py premortem --cas off|on                  # S6 vs C-LIVE race on state.json, on purpose (scratch)
 
 Outputs go to out/<name>/ ; memory lives in state/ (versions in state/versions/).
@@ -88,8 +89,8 @@ def cmd_day(a):
         if c["kind"] in ("work_auth", "pay", "remote"):
             checked.append(c)
             j = jobs.setdefault(c["posting"], collect.raw_job(raw, c["posting"]))
-            if c["kind"] == "work_auth":
-                res.append(checks.check_quote(c, j))
+            if c["kind"] == "work_auth":  # C-SILENT for 'silent' claims (added 2026-11-30 after the audit)
+                res.append(checks.check_silent(c, j) if c["value"] == "silent" else checks.check_quote(c, j))
             elif c["kind"] == "pay":
                 res.append(checks.check_pay(c, j))
                 if c.get("quote"):
@@ -208,6 +209,28 @@ def cmd_plant(a):
     return 0 if caught else 1
 
 
+def cmd_recheck_silent(a):
+    """C-SILENT on a recorded day, from saved raw + the recorded claims.json. Reads only; never writes memory.
+    Part 1: every 'silent' work_auth claim. Part 2 (planted): the postings the generator said MENTION work
+    authorization, re-labelled 'silent' on purpose; C-SILENT must fail every one."""
+    src, raw = OUT / f"day-{a.date}", HERE / "data" / "raw" / a.date
+    cl = [c for c in json.loads((src / "claims.json").read_text()) if c["kind"] == "work_auth"]
+    real = [checks.check_silent(c, collect.raw_job(raw, c["posting"])) for c in cl if c["value"] == "silent"]
+    planted = [checks.check_silent(dict(c, value="silent", planted="was 'mentions'"), collect.raw_job(raw, c["posting"]))
+               for c in cl if c["value"] == "mentions"]
+    out = OUT / f"silent-check-{a.date}"
+    dump(out / "checks.json", real)
+    dump(out / "planted.json", planted)
+    from collections import Counter
+    rv, pv = Counter(r["verdict"] for r in real), Counter(r["verdict"] for r in planted)
+    eeo = sum(1 for r in real if "non-discrimination" in r["detail"])
+    unk = sum(1 for c in cl if c["value"] == "unknown")
+    print(f"C-SILENT on {a.date} (saved raw, recorded claims; memory not touched): {len(real)} 'silent' claims -> "
+          f"{dict(rv)} ({eeo} pass only with citizenship in a non-discrimination list). Planted ('mentions' relabelled "
+          f"silent): {len(planted)} -> {dict(pv)}. work_auth 'unknown' (no text): {unk}")
+    return 0 if pv.get("pass", 0) == 0 else 1
+
+
 def cmd_premortem(a):
     """The shared-memory failure on purpose, in a scratch state folder (never state/).
     Two writers share state.json: S6 (a day run) and C-LIVE (a liveness run). Both READ the same version, then both
@@ -261,6 +284,7 @@ def main(argv=None):
     p.add_argument("--sample", type=int, default=20); p.add_argument("--seed", type=int, default=7)
     p = sub.add_parser("plant"); p.add_argument("--date", required=True); p.add_argument("--key")
     p.add_argument("--wrong", type=int)
+    p = sub.add_parser("recheck-silent"); p.add_argument("--date", required=True)
     p = sub.add_parser("premortem"); p.add_argument("--cas", choices=["on", "off"], required=True)
     p.add_argument("--order", choices=["s6-first", "live-first"], default="s6-first")
     p.add_argument("--sample", type=int, default=40)
@@ -273,7 +297,7 @@ def main(argv=None):
     print(f"G-PLAN open (PLAN.md at {commit or 'uncommitted: --no-commit-check'})")
     try:
         return {"day": cmd_day, "diff": cmd_diff, "live-check": cmd_live_check, "plant": cmd_plant,
-                "premortem": cmd_premortem}[a.cmd](a)
+                "premortem": cmd_premortem, "recheck-silent": cmd_recheck_silent}[a.cmd](a)
     except gate.GateClosed as e:
         print(f"GATE CLOSED (G-PREMORTEM): {e}. Nothing ran.")
         return 3

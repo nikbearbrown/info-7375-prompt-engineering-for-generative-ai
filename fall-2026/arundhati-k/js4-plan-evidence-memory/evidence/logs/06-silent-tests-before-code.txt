@@ -1,0 +1,11 @@
+# 2026-11-30 02:39 EST — C-SILENT tests written BEFORE the code (audit gap: 'silent' work_auth claims never checked). Run by Claude Code.
+$ python3 -m unittest discover -s tests -t .
+ERROR: test_eeo_citizenship_only_passes_with_note (tests.test_js4.SilentCheck.test_eeo_citizenship_only_passes_with_note)
+ERROR: test_fails_on_h1b_the_generator_regex_misses (tests.test_js4.SilentCheck.test_fails_on_h1b_the_generator_regex_misses)
+ERROR: test_fails_on_structured_metadata_field (tests.test_js4.SilentCheck.test_fails_on_structured_metadata_field)
+ERROR: test_fails_on_us_citizen_requirement (tests.test_js4.SilentCheck.test_fails_on_us_citizen_requirement)
+ERROR: test_only_checks_silent_claims (tests.test_js4.SilentCheck.test_only_checks_silent_claims)
+ERROR: test_pass_when_no_work_auth_language (tests.test_js4.SilentCheck.test_pass_when_no_work_auth_language)
+ERROR: test_unknown_without_raw_record (tests.test_js4.SilentCheck.test_unknown_without_raw_record)
+Ran 70 tests in 0.026s
+FAILED (errors=7)

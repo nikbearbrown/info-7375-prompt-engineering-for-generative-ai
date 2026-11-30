@@ -447,3 +447,50 @@ class GapRule(unittest.TestCase):
         d = report.diff_days(self.d, "d1", "d2")
         self.assertEqual(d["boards"]["notion"]["status"], "incomplete")
         self.assertEqual(d["added"], [])
+
+
+class SilentCheck(unittest.TestCase):
+    """C-SILENT (added 2026-11-30 after the audit): a work_auth claim of 'silent' was never checked (C-QUOTE has no
+    quote to test -> unknown). C-SILENT reads the whole raw record with its own parser and a broader vocabulary than
+    the generator's regex. Fixtures are hand-made, not board data."""
+    def _claim(self, value="silent"):
+        return {"posting": "stripe:1", "kind": "work_auth", "value": value, "quote": None}
+
+    def _job(self, text, **extra):
+        j = {"id": 1, "content": f"&lt;p&gt;{text}&lt;/p&gt;", "metadata": []}
+        j.update(extra)
+        return j
+
+    def test_pass_when_no_work_auth_language(self):
+        r = checks.check_silent(self._claim(), self._job("Build payments APIs. Great team."))
+        self.assertEqual(r["check"], "C-SILENT")
+        self.assertEqual(r["verdict"], "pass")
+
+    def test_fails_on_h1b_the_generator_regex_misses(self):
+        text = "We are unable to support H-1B transfers for this role."
+        self.assertEqual(claims.work_auth_claim(text)["value"], "silent")  # the generator really misses it
+        r = checks.check_silent(self._claim(), self._job(text))
+        self.assertEqual(r["verdict"], "fail")
+        self.assertIn("H-1B", r["detail"])
+
+    def test_fails_on_us_citizen_requirement(self):
+        r = checks.check_silent(self._claim(), self._job("Candidates must be a U.S. citizen due to export control rules."))
+        self.assertEqual(r["verdict"], "fail")
+
+    def test_eeo_citizenship_only_passes_with_note(self):
+        text = "We hire without regard to race, religion, national origin, citizenship, or disability."
+        r = checks.check_silent(self._claim(), self._job(text))
+        self.assertEqual(r["verdict"], "pass")
+        self.assertIn("non-discrimination", r["detail"])
+
+    def test_fails_on_structured_metadata_field(self):
+        job = self._job("Great team.", metadata=[{"name": "Visa Sponsorship", "value": "Not available"}])
+        self.assertEqual(checks.check_silent(self._claim(), job)["verdict"], "fail")
+
+    def test_unknown_without_raw_record(self):
+        self.assertEqual(checks.check_silent(self._claim(), None)["verdict"], "unknown")
+
+    def test_only_checks_silent_claims(self):
+        r = checks.check_silent(self._claim("mentions"), self._job("We sponsor visas."))
+        self.assertEqual(r["verdict"], "unknown")
+        self.assertIn("not a 'silent' claim", r["detail"])

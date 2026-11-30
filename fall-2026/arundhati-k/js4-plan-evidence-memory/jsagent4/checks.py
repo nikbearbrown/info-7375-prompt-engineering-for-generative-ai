@@ -90,6 +90,50 @@ def check_remote(claim, job):
     return result(claim, "C-REMOTE", "pass" if src == claim["value"] else "fail", f"offices={offices[:80]!r}")
 
 
+# C-SILENT vocabulary: deliberately broader than the generator's WORK_AUTH regex (claims.py), and read through
+# checks.raw_text (own parser) plus every non-description JSON field. Acronyms are case-sensitive.
+SILENT_TERMS = [
+    ("H-1B", re.compile(r"\bH-?1B\b")), ("OPT", re.compile(r"\b(?:STEM )?OPT\b")), ("CPT", re.compile(r"\bCPT\b")),
+    ("ITAR/EAR", re.compile(r"\bITAR\b|\bEAR\b")),
+    ("sponsor", re.compile(r"(?i)sponsor")), ("visa", re.compile(r"(?i)\bvisas?\b")),
+    ("work authorization", re.compile(r"(?i)work authori[sz]ation|authori[sz]ed to work|right to work|work permit")),
+    ("eligible to work", re.compile(r"(?i)(?:eligible|legally authori[sz]ed|lawfully permitted) to work|e-?verify")),
+    ("green card", re.compile(r"(?i)green card|permanent residen")),
+    ("U.S. citizen / person", re.compile(r"(?i)\bU\.?S\.? (?:citizen|person)s?\b")),
+    ("export control", re.compile(r"(?i)export control")), ("security clearance", re.compile(r"(?i)security clearance")),
+    ("immigration", re.compile(r"(?i)immigration")), ("citizenship", re.compile(r"(?i)citizenship")),
+]
+EEO_CUES = ("regard to", "race", "religion", "national origin", "discriminat", "equal opportunity", "protected")
+EEO_ONLY = {"citizenship", "immigration"}  # these two words alone are a non-discrimination list, not a sponsorship stance
+TEXT_FIELDS = {"content", "descriptionPlain", "descriptionHtml"}
+
+
+def check_silent(claim, job):
+    """C-SILENT: a work_auth claim of 'silent' must have NO work-authorization or sponsorship language anywhere in the
+    raw record. Catches the generator's narrow regex missing e.g. 'H-1B' or 'U.S. citizen', or a structured field.
+    'citizenship'/'immigration' inside a non-discrimination list do not count (noted in the detail)."""
+    if claim.get("value") != "silent":
+        return result(claim, "C-SILENT", "unknown", "not a 'silent' claim; C-QUOTE checks claims that carry a quote")
+    if job is None:
+        return result(claim, "C-SILENT", "unknown", "raw record missing")
+    text = raw_text(job)
+    other = json.dumps({k: v for k, v in job.items() if k not in TEXT_FIELDS}, ensure_ascii=False)
+    found, eeo = [], 0
+    for where, s in (("text", text), ("other JSON fields", other)):
+        for name, rx in SILENT_TERMS:
+            for m in rx.finditer(s):
+                ctx = s[max(0, m.start() - 200):m.end() + 50].lower()
+                if name in EEO_ONLY and any(c in ctx for c in EEO_CUES):
+                    eeo += 1
+                    continue
+                found.append(f"{name!r} in {where}: ...{s[max(0, m.start() - 60):m.end() + 40].strip()}...")
+                break
+    if found:
+        return result(claim, "C-SILENT", "fail", "claim says silent, raw record has: " + " | ".join(found[:3]))
+    note = f"; {eeo} citizenship/immigration mention(s) only inside a non-discrimination list" if eeo else ""
+    return result(claim, "C-SILENT", "pass", "no work-authorization language in raw text or other fields" + note)
+
+
 def check_live(claim, fetcher=None, budget=None):
     """C-LIVE: a NEW request at check time, not the snapshot the claim came from.
     Greenhouse: single-posting endpoint (200 live / 404 gone). Ashby: refetch the board, look for id + isListed.

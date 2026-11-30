@@ -150,9 +150,10 @@ after the fix is in `evidence/review/02-my-checks.md`. The change is logged in �
 
 | date | finding | which earlier decision it reopened | what changed | commit |
 |---|---|---|---|---|
-| 2026-11-30 | Review R2: Notion failed on run A → on run B all 155 Notion postings were claimed `new` (scratch copy). R1: diff showed the failed board as 174 removed. | §4 rule 2 covered only the day a board fails, not the next run or the diff | Added the §4 rule above; code to compare against each board's last successful snapshot, `new` → "returning after an unverified gap", diff marks a failed board incomplete | (code commit to follow) |
-| 2026-11-30 | Review R4: §5 said budget changes are documented but not where | §5 change authority | Rule added under §5 (my wording): changes go in PLAN.md with date, previous and new limits, and reason, before the next run | this commit |
-| 2026-11-30 (after the runs) | I disclosed ChatGPT help in SOURCES.md | provenance labels only, no plan decision | Authorship note added at the top; status line updated. No rule, edge, budget or step changed | (next commit) |
+| 2026-11-30 | Review R2: Notion failed on run A → on run B all 155 Notion postings were claimed `new` (scratch copy). R1: diff showed the failed board as 174 removed. | §4 rule 2 covered only the day a board fails, not the next run or the diff | Added the §4 rule above; code to compare against each board's last successful snapshot, `new` → "returning after an unverified gap", diff marks a failed board incomplete | tests `04` failing → code + tests `05` in `e2f746b3` |
+| 2026-11-30 | Review R4: §5 said budget changes are documented but not where | §5 change authority | Rule added under §5 (my wording): changes go in PLAN.md with date, previous and new limits, and reason, before the next run | `e399cdc9` |
+| 2026-11-30 (after the runs) | I disclosed ChatGPT help in SOURCES.md | provenance labels only, no plan decision | Authorship note added at the top; status line updated. No rule, edge, budget or step changed | `e98e73b9` |
+| 2026-11-30 (after the runs) | Audit: 1,031 of 1,081 work_auth claims were 'silent' and no check tested them (C-QUOTE has no quote → unknown) | S4's list of checks (§1) | Added check C-SILENT to S4, tests first (log 06 → 07); runs on 'silent' claims in `day` and via `recheck-silent` | C-SILENT commit |
 
 ---
 _Claude note 2026-11-26 (not part of the plan): code for S1–S7 exists in `jsagent4/`, tests only, no run. The
