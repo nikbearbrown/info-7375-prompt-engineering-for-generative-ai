@@ -51,3 +51,4 @@ OK with fixing the JS1 rule defects. I'll focus on counting experience only from
 | Date | Boards | Requests | Seconds | Decided by |
 |---|---|---|---|---|
 | 2026-11-09 | 6 | 12 | 120 | Shreyash (section 3 above) |
+| 2026-11-30 | 6 | 12 | 120 | Shreyash, JS4 review decision 3 (by 15:41 EST): from JS4 on, budgets change only by a dated row in JS4 PLAN.md section 7, which adds 25 single-posting lookups, 2 notes writes per watcher and 300 seconds per watcher |
