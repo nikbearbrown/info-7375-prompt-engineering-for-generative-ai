@@ -75,6 +75,10 @@ If a liveness check cannot confirm whether a posting is still available, it shou
 
 For a stale memory write, it should reject the write, reread the latest version and report the conflict rather than automatically overwriting newer data. Missing source evidence should result in an unknown claim, not an invented answer.
 
+### Rule added 2026-11-30 after the review (R1, R2; see §7 and §8) — my words, typed in chat
+
+After a board failure, the next successful run must use the last successful snapshot for comparison. Previously known postings should not be marked as new, and the failed run should not generate removal claims.
+
 ## 5. Budgets and who can change them
 
 *My words, pasted into chat 2026-11-30, copied here unedited (before any run).*
@@ -89,19 +93,63 @@ The agent will operate within the following fixed budgets for each run:
 
 I control all budget values and can change them before starting a run. The agent must enforce these limits and cannot increase or modify its own budgets while running. Any budget changes must be documented before the next run.
 
+### Rule added 2026-11-30 after review R4 (see §6, §8) — my words, typed in chat
+
+Any change to the run budgets must be documented in PLAN.md before the next run. I will record the date, the previous and new limits, and the reason for the change. The agent cannot change its own budgets.
+
+| date | budget | previous | new | reason |
+|---|---|---|---|---|
+
 ## 6. Review
 
-**[ARUNDHATI]** Who reviewed it (classmate / TA / Claude as first reviewer), on what date, what they criticised,
-and which criticisms I checked myself and how.
+*My words, typed in chat 2026-11-30 (before any run in this folder).*
+
+Claude reviewed the plan and implementation on November 30, 2026. The review identified four concerns.
+
+The review was not fully independent because Claude also helped write the code. This means it may have shared some of the same assumptions as the implementation. However, it identified specific failure cases, and I ran the two reproduction commands myself to check the behavior.
+
+**R1 — Failed board incorrectly counted as removed**
+
+I accept this criticism. In the earlier version, a failed Notion board could be treated as if its postings had been removed. I ran the supplied R1 command on November 30. My output showed `kept 914, added 0, removed 0, changed 0`, with Notion listed as `INCOMPLETE` and excluded from the count. This confirms that the current version does not count the failed board's postings as removed in this test.
+
+**R2 — Previously known postings incorrectly labelled as new**
+
+I accept this criticism as well. After a board failure, postings that were already known could incorrectly be labelled as new on the next successful run. I ran the R2 command myself. The output showed a `GAP` message and classified 155 postings as `returning after an unverified gap`, with no `True` new claims. This confirms the corrected behavior in my test.
+
+**R3 — Limited liveness-check coverage**
+
+I accept this limitation. A maximum of 50 liveness checks does not cover the full remembered posting set. The review estimated that this represents about 4% of the memory. This means the agent cannot assume that all remembered postings have been checked for continued availability. The results should be understood as a limited sample rather than complete verification.
+
+My R2 run also showed 98 failed checks on November 10, compared with zero on November 9 when Notion had failed and only the other boards ran. This is something I need to investigate during the real runs rather than assume the failures are harmless.
+
+**R4 — Budget changes are not documented clearly**
+
+I accept this criticism. The plan should state where budget changes are recorded. I will add a rule to §5 that any change to request, liveness-check, retry, or model-call budgets must first be documented in PLAN.md, with the reason and date, before another run is started.
+
+Overall, I accept the four concerns raised by the review. R1 and R2 are addressed in the current implementation and were checked by me using the supplied commands. R3 is a remaining limitation to monitor, and R4 requires an explicit documentation rule in the plan.
+
+My command outputs: `evidence/review/02-my-checks.md`. The review itself: `evidence/review/01-claude-first-review.md`.
 
 ## 7. Counterexample from review that changed the plan
 
-**[ARUNDHATI]** One concrete case the review found, and the line in this plan it changed.
+*My words, typed in chat 2026-11-30 (before any run; replaces my first draft of this section).*
+
+The review identified a problem that could happen when a board fails for one run and becomes available again on the next run.
+
+For example, if Notion fails on one day, the agent should not treat its previously remembered postings as removed. When Notion becomes available again, those postings should not be labelled as new. They should be identified as returning after an unverified gap.
+
+This changed my plan because I needed a more specific rule for comparing snapshots after a board failure. I added that the next successful run must compare against the last successful snapshot for that board. Postings already known before the failure must not be marked as new, and the failed run must not generate removal claims.
+
+*Pointers (added by Claude):* the rule is at the end of §4 ("Rule added 2026-11-30 after the review"). The review
+case is `evidence/review/01-claude-first-review.md` R1 (diff: 174 removed) and R2 (155 claimed new). My own check
+after the fix is in `evidence/review/02-my-checks.md`. The change is logged in §8.
 
 ## 8. Reopened decisions (log — never edit earlier sections to look as if I knew)
 
 | date | finding | which earlier decision it reopened | what changed | commit |
 |---|---|---|---|---|
+| 2026-11-30 | Review R2: Notion failed on run A → on run B all 155 Notion postings were claimed `new` (scratch copy). R1: diff showed the failed board as 174 removed. | §4 rule 2 covered only the day a board fails, not the next run or the diff | Added the §4 rule above; code to compare against each board's last successful snapshot, `new` → "returning after an unverified gap", diff marks a failed board incomplete | (code commit to follow) |
+| 2026-11-30 | Review R4: §5 said budget changes are documented but not where | §5 change authority | Rule added under §5 (my wording): changes go in PLAN.md with date, previous and new limits, and reason, before the next run | this commit |
 
 ---
 _Claude note 2026-11-26 (not part of the plan): code for S1–S7 exists in `jsagent4/`, tests only, no run. The
