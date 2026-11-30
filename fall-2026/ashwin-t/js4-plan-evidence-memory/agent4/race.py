@@ -112,3 +112,42 @@ def race(root: Path, raws: dict, safe: bool, run_id: str, observed_utc: str) -> 
 
 if __name__ == "__main__":
     sys.exit(worker_main(sys.argv[1:]))
+
+
+JS1_OCT31 = "../js1-contract-and-watch/runs/2026-10-31T16-09-43Z/raw-response.json"
+JS2_NOV9 = "../js2-loop-tools-diff/runs/2026-11-09T20-21-52Z-live/raw/greenhouse__{board}__attempt-1.json"
+
+
+def premortem_trigger(project: Path, out: Path) -> int:
+    """SEEDED trigger for PREMORTEM.md. Saved real responses only; no network.
+
+    Revision 1: klaviyo notes from JS1's saved 2026-10-31 response. Then two watcher processes race to add the
+    saved 2026-11-09 klaviyo and hubspotjobs responses from JS2, once with the wrong version and once with the design.
+    """
+    import shutil
+    project, out = Path(project), Path(out)
+    if out.exists():
+        print(f"{out} exists; refusing to overwrite an earlier trigger")
+        return 2
+    src = out / "sources"
+    src.mkdir(parents=True)
+    shutil.copy(project / JS1_OCT31, src / "klaviyo-2026-10-31.json")
+    for b in ("klaviyo", "hubspotjobs"):
+        shutil.copy(project / JS2_NOV9.format(board=b), src / f"{b}-2026-11-09.json")
+    results = {}
+    for label, safe in (("wrong-version", False), ("design", True)):
+        root = out / label
+        root.mkdir()
+        note, pnotes = _notes_for(src / "klaviyo-2026-10-31.json", "klaviyo", "js1-2026-10-31-seeded",
+                                  "2026-10-31T16:09:43Z")
+        r1 = submit(notes_store(root), "seeded", "klaviyo", note, pnotes, rebases=0)
+        assert r1["revision"] == 1, r1
+        results[label] = race(root, {b: src / f"{b}-2026-11-09.json" for b in ("klaviyo", "hubspotjobs")},
+                              safe=safe, run_id="js2-2026-11-09-seeded", observed_utc="2026-11-09T20:21:52Z")
+        results[label]["kept_board_notes"] = {bk: n["run_id"] for bk, n in notes_store(root).read()[0]["boards"].items()}
+    write_json(out / "trigger-result.json", {"label": "SEEDED premortem trigger (saved responses, no network)",
+                                             "utc": utc_now(), "results": results})
+    for label, r in results.items():
+        print(f"{label}: revision {r['revision_before']} -> {r['revision_after']}; both updates kept: "
+              f"{r['both_updates_kept']}; board notes now from {r['kept_board_notes']}")
+    return 0

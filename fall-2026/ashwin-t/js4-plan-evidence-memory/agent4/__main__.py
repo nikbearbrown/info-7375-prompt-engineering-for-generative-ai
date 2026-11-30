@@ -4,6 +4,7 @@
   python3 -m agent4 approve RUN_ID --student "NAME" --statement "TEXT"
   python3 -m agent4 commit RUN_ID             S7
   python3 -m agent4 import-js1                write the labeled historical JS1 klaviyo memory (offline)
+  python3 -m agent4 premortem-trigger         SEEDED: trigger the PREMORTEM.md failure (offline, saved responses)
 """
 from __future__ import annotations
 
@@ -25,6 +26,7 @@ def main(argv=None) -> int:
     c = sub.add_parser("commit")
     c.add_argument("run_id")
     sub.add_parser("import-js1")
+    sub.add_parser("premortem-trigger")
     args = ap.parse_args(argv)
     root = PROJECT_ROOT
     if args.cmd == "run":
@@ -40,6 +42,9 @@ def main(argv=None) -> int:
     if args.cmd == "import-js1":
         from .historical import import_js1
         return import_js1(root)
+    if args.cmd == "premortem-trigger":
+        from .race import premortem_trigger
+        return premortem_trigger(root, root / "premortem/trigger-2026-11-30")
     return 2
 
 
