@@ -246,7 +246,7 @@ Each hand-off is a named check in the code, run before the next step starts. A f
      - **Why it happened:** the v1.2 extractor took any dollar amount and any "sponsor" word. The pay rule I set (#14, "only a pay amount actually stated") was implemented too loosely.
      - **Change:** pay needs a pay word on the amount's line or the line before it. A sponsorship mention needs "sponsor" with visa, immigration, H-1B, green card, work permit, or work/employment authorization in the same sentence.
   2. **Memory's absence rule.** v1.2 marked a posting absent only if it was in the frozen baseline. On a second live run, a posting first seen on day 2 and gone on day 3 would stay "present" forever. That is the "fresh is not true" failure itself. It couldn't show on day 2, because then the baseline and memory's latest snapshot were the same. Found by Claude while preparing the second run, before it ran. **Change:** absence is decided against memory, and C5 checks it from raw files.
-  3. **Memory history.** The brief's deliverables name "the state file's versions". v1.2 kept only the latest content plus a log. I hadn't been told the brief could be read as asking for each version's content. **Change:** every committed revision's content is kept from now on.
+  3. **Memory history.** The brief's deliverables name "the state file's versions". v1.2 kept only the latest content plus a log. Claude didn't flag, when writing the plan, that this could be read as asking for each version's content. **Change:** every committed revision's content is kept from now on.
 
 ## Version history
 - **v1.0 (draft, 2026-11-30):** from my interview answers. My #24 named SQLite, which JS3 never used, so per my instruction the plan uses standard-library JSON files.

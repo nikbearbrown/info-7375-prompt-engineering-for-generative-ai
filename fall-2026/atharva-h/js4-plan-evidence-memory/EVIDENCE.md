@@ -1,6 +1,9 @@
 # EVIDENCE — the tool evidence matrix and the checks that ran
 
-**Status: Claude's draft, from the live run `runs/2026-11-30T144719Z_day2/` and `runs/2026-11-30T144913Z_demos/`. Waiting for my review.**
+**Status: Claude's draft. Waiting for my review.** It is drawn from:
+- the two live runs, `runs/2026-11-30T144719Z_day2/` (under v1.2) and `runs/2026-11-30T154818Z_day3/` (under v1.3)
+- the re-check `runs/2026-11-30T154809Z_recheck_v1.3/`
+- the demonstrations `runs/2026-11-30T144913Z_demos/`
 
 ## The matrix
 Every claim the agent publishes about a posting, the check behind it, and why that check fails differently from whatever produced the claim. "Present in today's API response" means exactly that. It does not mean a person can still apply.
@@ -15,9 +18,10 @@ Every claim the agent publishes about a posting, the check behind it, and why th
 | Sponsorship wording | R4's refusal phrases, else a "sponsor/visa" sentence | **C3**, with what it means reviewed by me | an invented or misattributed line | a lookup against the source. It proves the line is there, **not what it means** (see the false friend below). | **yes** |
 | Pay | the pay extractor in `checks.py` (stated amounts only, never converted) | **C3** | a pay figure the posting doesn't state | a lookup against the source. It proves the text is there, **not that it is pay** (see below). | **yes** |
 | Claude's six claims (role, seniority, years, location, sponsorship, skills) | `claude -p` (one live call), or a reused JS3 claim on an exact prompt match | **C3** (quote found) plus the schema check | an invented quote; a reply with extra fields or instructions | a lookup. A model re-reading its own output would not be a check. | **yes** |
+| Changed since the previous run (v1.3) | `memory.changes()`, from memory's presence flags | **C5:** recomputed from the previous run's raw file (named in memory) and today's, with `json.loads` | memory keeping a posting "present" after a later run lost it (the v1.2 bug) | it reads two raw files, not memory's flags | **yes** (day 3) |
 | Report totals | `agent.totals()` from the run's objects | **C4:** every count recomputed from `trace.jsonl` events | a summary number that differs from the trace | it counts trace events and never reads the summary | **yes**, plus the planted error |
 
-## What the checks showed (live run, 2026-11-30)
+## What the checks showed (day 2, 2026-11-30, under v1.2)
 
 | Check | Result | What it covered |
 |---|---|---|
@@ -28,9 +32,19 @@ Every claim the agent publishes about a posting, the check behind it, and why th
 | C4 totals | **pass** | 10 totals recomputed from the trace |
 | Write audit (S10) | **pass** | 54 writes, each by a step whose permission tokens allow it, all inside `runs/` or `state/` |
 
+## Day 3 (2026-11-30, about an hour later, under v1.3)
+
+| Check | Result | What it covered |
+|---|---|---|
+| C1 | 14/14 pass | 4,220 ids present today |
+| C2 | 14/14 pass | 247 new and 267 absent, against the frozen baseline |
+| C3 | 89/89 pass | the 9 kept postings' quotes under the v1.3 pay and sponsorship rules |
+| **C5** | **14/14 pass** | since day 2: 5 newly absent, 6 newly present, each recomputed from the day-2 and day-3 raw files |
+| C4, write audit | pass | |
+
 **The planted error** (`runs/2026-11-30T144913Z_demos/demos.md`, section 1, and test `C4PlantedError`). A **constructed** trace with 42 new postings, and a summary claiming 99. C4 fails it with `{"new": {"summary": 99, "trace": 42}}`. The 42 is constructed test data, not a live count.
 
-## What passed but is wrong: presence is not meaning
+## What passed but was wrong on day 2: presence is not meaning
 Every quote below **passed C3**, because the text really is in the posting. Each is still a wrong or doubtful claim. A lookup against the source catches invented text. It cannot catch a misreading of text that exists.
 
 | Posting | Claim | What C3 confirmed | Why the claim is wrong or doubtful |
@@ -41,7 +55,19 @@ Every quote below **passed C3**, because the text really is in the posting. Each
 | Stripe "Operations Insights, Business Partner Analyst" (the one live Claude call) | Location supported: "The job can be done from the US" | "100% Telecommuting permitted." is in the text | Relevant, but it doesn't say *from the US*. The posting's location field ("South San Francisco, CA; US-PERM") is better evidence. |
 | FanDuel "Product Analyst" (×2) | Title signal "analyst" | checked as a whole word, case-insensitive, in the title | Filter v1.2 records a bare "analyst" as the label "analyst", not the title's own text. The first offline smoke run's C3 failed on this before the check was aligned with FILTER.md's match rule. |
 
-**What would fix the pay and sponsorship false friends:** require the amount to sit in a sentence with a pay word (salary, compensation, base pay, range, OTE), and require "sponsor" to sit near "visa", "immigration", or "work authorization". **Not done in this run.** Both are generator changes, and C3 would still only prove presence. The meaning stays my review.
+**Fixed in v1.3, with the change measured on the same data.** PLAN.md "Reopened decisions" has the details.
+- **The new rules:** an amount counts as pay only with a pay word on its line or the line before. "Sponsor" counts only with a visa or work-authorization word in the same sentence.
+- **The re-check of day 2's saved raw files** (`runs/2026-11-30T154809Z_recheck_v1.3/recheck.md`):
+  - **Removed:** all four "$0" amounts, the "$100" stipend, and "company-sponsored social events".
+  - **Kept:** every real salary range (Datadog, Stripe, Axios, and FanDuel ×4).
+  - **C3** passes on every remaining quote.
+- **Day 3, run under v1.3,** shows the same clean result.
+- **Still unchanged:** C3 only proves presence. Whether a quoted line means what the claim says stays my review.
+- **Not fixed: the location claim** from the live Claude call ("100% Telecommuting permitted.").
+
+**A gap found while testing v1.3, recorded and not fixed:** the frozen filter v1.2's R4 matches "does not sponsor" but not "do not sponsor", "sponsorship is not available", "not eligible for sponsorship", or "unable to provide sponsorship for employment visa".
+- **How big it is:** in day 2's corpus, 12 of the 59 postings with a refusal-like sentence get past R4. They include Veeva entry-level consulting roles.
+- **Why it isn't fixed:** the filter is frozen for JS4 (PLAN.md), so this is a known gap, not a change.
 
 ## How independent are these checks?
 - **C1 and C2 read the same raw files the claims came from,** with different code (`json.loads` rather than the adapters). They catch errors in parsing, diffing, and memory. They **cannot** catch a board API that itself returned stale or wrong data, because no second source was consulted.

@@ -9,12 +9,18 @@ The agent plans before it acts, checks what it claims, and remembers across days
   - **v1.0:** from my interview answers.
   - **v1.1:** a fresh Claude reviewer's 10 findings and my decisions. The counterexample that changed the plan is #10: an empty-but-successful response would have marked every remembered posting absent.
   - **v1.2:** the preflight itself refused v1.1 before any run, because S1 lacked `write:runs`.
+  - **v1.3:** after the first live run, three decisions were reopened: pay and sponsorship false friends, a memory bug that only a second run could trigger, and keeping every memory revision.
 - **One live run, 2026-11-30** (`runs/2026-11-30T144719Z_day2/`), exit **`finished`**.
   - **Collection:** 14 boards, 23 requests, 15 s.
   - **Against the frozen baseline:** 244 new postings, and 265 absent from today's response.
   - **Claims:** 1 live `claude -p` call; 8 claims reused on an exact prompt match.
   - **Checks:** C1–C4 all pass, and so does the write audit.
   - **The two workers:** both stale writes were rejected, then merged.
+- **A labeled re-check of day 2's saved data under v1.3** (`runs/2026-11-30T154809Z_recheck_v1.3/`): the "$0", "$100", and "social events" claims are gone, and every real salary is kept.
+- **A second live run, day 3** (`runs/2026-11-30T154818Z_day3/`, under v1.3), exit **`finished`**.
+  - **Since day 2:** C5 found 5 newly absent and 6 newly present, 14/14 boards.
+  - **The memory bug fixed:** one of the absent postings was first seen on day 2, a case v1.2 would have kept "present" forever.
+  - **History:** memory revisions 4–5 are kept in `state/history/`.
 - **One labeled demonstrations run** (`runs/2026-11-30T144913Z_demos/`):
   - the planted 42-vs-99 error, rejected by C4
   - a constructed empty response, marked suspect
@@ -34,7 +40,7 @@ The agent plans before it acts, checks what it claims, and remembers across days
 | [`FRICTIONAL.md`](FRICTIONAL.md) | The dated log |
 | `config/` | The 14 boards; the frozen 23-file baseline manifest |
 | `baseline/` | JS3's saved raw responses (2026-11-20, 2026-11-25) and claims, byte-identical to commit `6c2dde8` |
-| `state/` | `memory.json` (revision 3), `notes.json` (revision 2), `store_log.jsonl` |
+| `state/` | `memory.json` (revision 5), `notes.json` (revision 4), `store_log.jsonl`, `history/` (every revision since v1.3) |
 | `runs/` | The live run and the demonstrations |
 
 | Code | What it does |
@@ -46,6 +52,7 @@ The agent plans before it acts, checks what it claims, and remembers across days
 | `checks.py` | C1–C4, E5, and the pay, location, and sponsorship claims |
 | `store.py`, `memory.py`, `tracing.py` | The versioned store (lock, version check, atomic replace); provenance; the two workers; the trace |
 | `demos.py` | The constructed demonstrations, saved as labeled output |
+| `recheck.py` | Re-checks a saved run's kept postings under the current pay and sponsorship rules |
 | `adapters.py`, `text.py`, `tools.py`, `policy.py`, `loop.py`, `filter.py` | Copied from JS3 commit `6c2dde8`; only the User-Agent string changed |
 
 ## Language and toolchain
@@ -55,7 +62,7 @@ The agent plans before it acts, checks what it claims, and remembers across days
 ## Exact commands
 All commands run from this folder.
 
-Run the tests (28; each end-to-end test runs in a temporary copy of the folder):
+Run the tests (34; each end-to-end test runs in a temporary copy of the folder):
 
 ```bash
 python3 -m unittest discover -s tests
@@ -79,6 +86,12 @@ Run the agent without any Claude calls (a planned skip):
 python3 agent.py run --label nolive --no-live-claims
 ```
 
+Re-check a saved run's pay and sponsorship claims under the current rules (no network):
+
+```bash
+python3 recheck.py runs/2026-11-30T144719Z_day2
+```
+
 Write the constructed demonstrations:
 
 ```bash
@@ -87,7 +100,7 @@ python3 demos.py
 
 **Exit codes:** `finished` 0, `incomplete` 1, `budget-exhausted` 2, `error` 3.
 
-**A second live run is not the same experiment.** It diffs against the same frozen baseline, but it updates `state/memory.json` from revision 3 onward.
+**Another live run is a new data point, not a re-run of these.** It diffs against the same frozen baseline and against memory's latest snapshot (C5), and it adds memory revisions from 6 on.
 
 ## What the agent never does
 - It never applies, emails, messages, or logs in.

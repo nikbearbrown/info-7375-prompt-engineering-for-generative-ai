@@ -108,3 +108,27 @@ Each entry says what I tried, what happened, what I accepted, changed, or reject
   - the synthetic injection, which leaves the verdict unchanged
   - **the real-corpus injection search:** 30 hits for the wide pattern, all ordinary job text ("As an AI Solutions Architect…"), and **0** instruction-like hits
 - **Drafts, by Claude:** `EVIDENCE.md`, `MEMORY.md`, `review/tests.md`, `README.md`, `SOURCES.md`, and `SIGNOFF.md` (signature blank). **Waiting for my review.**
+
+## 2026-11-30 — Why weren't these there from the start? PLAN v1.3, the re-check, day 3
+- **What I asked:** after Claude said the work met the brief but listed two optional quality improvements (the pay and sponsorship false friends, and keeping every memory version), I asked why we hadn't done them from the beginning.
+- **Claude's answer:** both were its gaps.
+  - **Pay:** it had implemented my pay rule (#14) as "any dollar amount", which is too loose.
+  - **Memory versions:** it had not flagged that "the state file's versions" could mean keeping each version's content.
+  - **The review re-checks:** it should have asked me to run them myself at the time.
+- **What I decided:** "yes do both now".
+- **A third problem, found while preparing the second run:** memory marked a posting absent only if it was in the frozen baseline. A posting first seen on day 2 and gone on day 3 would stay "present" forever, which is the "fresh is not true" failure itself. It couldn't show on day 2.
+- **`PLAN.md` v1.3** (commit `b608bfc`, before the code): the three reopened decisions are dated and explained, and the day-2 results stand as recorded.
+- **What changed in code** (commit `c76f83e`):
+  - pay needs a pay word on its line or the line before
+  - "sponsor" needs a visa or work-authorization word
+  - absence is decided against memory
+  - each revision's content is kept in `state/history/`
+  - new check **C5** recomputes "since the last run" from the two raw files
+- **Tests: 34, all passing** (6 new).
+- **A gap the tests found, recorded and not fixed:** the frozen R4 doesn't read "do not sponsor" as a refusal. In day 2's corpus, 12 of 59 refusal-like postings get past R4. The filter is frozen for JS4.
+- **The re-check of day 2's saved data** (`runs/2026-11-30T154809Z_recheck_v1.3`): all four "$0" amounts, the "$100" stipend, and "social events" are gone, and every real salary is kept.
+- **Day 3, live** (`runs/2026-11-30T154818Z_day3`, about an hour after day 2), `finished`:
+  - **Since day 2:** C5 14/14, with 5 newly absent and 6 newly present.
+  - **The memory bug fix, on a real posting:** one of the absent postings, Stripe 8404129 "Customer Success Advisor", was first seen on day 2. v1.2 would have kept it present.
+  - **History:** memory revisions 4–5 and notes 3–4 are kept in `state/history/`.
+- **Not yet done by me:** running the tests and the preflight myself, reviewing the drafts, and signing.
