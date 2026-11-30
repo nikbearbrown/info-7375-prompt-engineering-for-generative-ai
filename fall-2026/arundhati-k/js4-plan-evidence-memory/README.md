@@ -11,6 +11,35 @@ into `data/raw/` (see [data/raw/PROVENANCE.md](data/raw/PROVENANCE.md)); runs fr
 > PLAN.md has no `[ARUNDHATI]` markers and is committed (gate G-PLAN, `jsagent4/gate.py`); the premortem trigger
 > also needs PREMORTEM.md's prediction committed (G-PREMORTEM).
 
+## Where each deliverable is
+
+| brief item | file |
+|---|---|
+| PLAN with review, counterexample, reopened decisions | [PLAN.md](PLAN.md) §1–8; review: [evidence/review/01-claude-first-review.md](evidence/review/01-claude-first-review.md); my checks: [evidence/review/02-my-checks.md](evidence/review/02-my-checks.md) |
+| Plan written before the run | gate commit `e399cdc9` comes before code `e2f746b3` and runs `dc6429bd`; `run.py` refuses to run unless PLAN.md is committed and complete (`jsagent4/gate.py`) |
+| Tool evidence matrix + check outputs | [evidence/EVIDENCE-MATRIX.md](evidence/EVIDENCE-MATRIX.md); `out/day-*/checks.json`; planted error: [evidence/runs/04-plant-2026-11-25.txt](evidence/runs/04-plant-2026-11-25.txt) |
+| State versions, stale-write rejection, two-day diff | `state/versions/v0–v4.json`; `out/premortem-cas-on/rejections.jsonl`; [evidence/runs/03-diff-2026-11-10-to-2026-11-25.txt](evidence/runs/03-diff-2026-11-10-to-2026-11-25.txt) (seeded), [06](evidence/runs/06-diff-2026-11-25-to-2026-11-30.txt) (live) |
+| Fresh is not true | [evidence/runs/07-live-check-2026-11-30.txt](evidence/runs/07-live-check-2026-11-30.txt), `out/live-check-2026-11-30/fresh-not-true.json` |
+| Two watchers, one notes file | `jsagent4/watchers.py`, `state/notes.jsonl` (each line: watcher + memory version; posting text under `data`) |
+| Premortem, prediction then trigger | [PREMORTEM.md](PREMORTEM.md) (prediction in `e399cdc9`); runs [08](evidence/runs/08-premortem-cas-off-s6-first.txt), [09](evidence/runs/09-premortem-cas-off-live-first.txt), [10](evidence/runs/10-premortem-cas-on.txt) |
+| Sign-off and driver's seat | [SIGNOFF.md](SIGNOFF.md) |
+| Sources, AI use, honest log | [SOURCES.md](SOURCES.md), [FRICTIONAL.md](FRICTIONAL.md) |
+| What the runs showed | [evidence/runs/FINDINGS.md](evidence/runs/FINDINGS.md) |
+
+## Dependency graph (drawn by Claude from my PLAN §2)
+
+```mermaid
+flowchart LR
+  S0[S0 init memory v0] --> S1[S1 collect]
+  S1 --> S2[S2 normalise] --> S3[S3 claim] --> S4[S4 check]
+  S1 --> S4
+  M[(memory: read version)] --> S4
+  S4 --> S5[S5 summarise]
+  S4 --> S6[S6 memory write, CAS]
+  S6 --> S7[S7 two watchers -> notes]
+  CL[C-LIVE live-check] -. second writer .-> S6
+```
+
 ## Language and toolchain
 Python 3, standard library only (developed on Python 3.15.0, macOS). Network only in `day` without `--seeded`
 and in `live-check`: GET to `boards-api.greenhouse.io` and `api.ashbyhq.com`, allow-listed in `jsagent4/collect.py`.
@@ -27,7 +56,7 @@ No Claude calls in the agent itself (`max_claude_calls_per_run: 0`). Claude Code
 | S7 two watchers, one notes file | `jsagent4/watchers.py` |
 | PLAN §3 edge conditions, checked between steps (a failing edge stops the run) | `jsagent4/edges.py` |
 | gate (plan + premortem, in code) | `jsagent4/gate.py` |
-| budgets | `config/budgets.json` (Claude defaults, pending PLAN §5) |
+| budgets | `config/budgets.json` (values = my PLAN §5) |
 | evidence matrix | `evidence/EVIDENCE-MATRIX.md` |
 
 ## Exact commands (from this folder)
