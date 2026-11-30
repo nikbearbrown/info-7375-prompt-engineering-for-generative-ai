@@ -1,4 +1,8 @@
-"""Permission policy, enforced in code (GATE.md > Permission Policy).
+"""Permission policy, enforced in code (JS2 GATE.md > Permission Policy; JS4 PLAN.md section 2).
+
+JS4 change: writes are allowed in out/, state/ and notes/ (state/ and notes/ are
+written only through agent.memory.Store, which adds the version check), and
+PLAN.md / plan.json join the protected files.
 
 Every network request and every file read or write the agent makes goes
 through a Policy check first. A failed check raises PolicyViolation; the loop
@@ -15,7 +19,8 @@ ALLOWED_METHODS = frozenset({"GET"})
 ALLOWED_SCHEMES = frozenset({"https"})
 
 # Files outside out/ that may be written only with --approve.
-PROTECTED_FILES = ("boards.json", "budget.json", "GATE.md")
+PROTECTED_FILES = ("boards.json", "budget.json", "PLAN.md", "plan.json")
+WRITABLE_DIRS = ("out", "state", "notes")
 
 
 class PolicyViolation(Exception):
@@ -38,6 +43,7 @@ class Policy:
     def __init__(self, root: Path, approve: bool = False):
         self.root = Path(root).resolve()
         self.out_dir = self.root / "out"
+        self.writable = [self.root / d for d in WRITABLE_DIRS]
         self.approve = approve
         self.protected = {self.root / name for name in PROTECTED_FILES}
 
@@ -75,16 +81,17 @@ class Policy:
 
     def check_write(self, path: Path | str) -> Path:
         real = self._resolve(path)
-        out_real = self.out_dir.resolve()
         # is_relative_to compares whole path components, so out-evil/ is not
         # inside out/ (a string startswith check would let it through).
-        if real == out_real or real.is_relative_to(out_real):
-            return real
+        for d in self.writable:
+            d_real = d.resolve()
+            if real == d_real or real.is_relative_to(d_real):
+                return real
         if real in self.protected:
             if self.approve:
                 return real
             raise PolicyViolation("write", str(path), "protected file; needs --approve")
-        raise PolicyViolation("write", str(path), "outside out/")
+        raise PolicyViolation("write", str(path), "outside out/, state/, notes/")
 
 
 def guarded_write(policy: Policy, path: Path | str, text: str) -> Path:

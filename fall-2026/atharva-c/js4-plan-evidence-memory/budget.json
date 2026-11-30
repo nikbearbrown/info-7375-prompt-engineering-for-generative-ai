@@ -1,8 +1,12 @@
 {
-  "_note": "Protected file (JS2 GATE.md > Budgets; inherited unchanged). Changed only by a dated, committed edit to GATE.md first; the agent may write it only with --approve.",
+  "_note": "Protected file. Controlled by JS4 PLAN.md section 'Budgets (v1.1)': changed only by a dated, committed edit to PLAN.md first. Only Atharva passes --approve. The four liveness/Claude keys were proposed by Claude in PLAN v1.1 (2026-11-29).",
   "max_boards": 5,
   "max_requests": 15,
   "max_seconds": 60,
   "retry_wait_seconds": 2,
-  "request_timeout_seconds": 10
+  "request_timeout_seconds": 10,
+  "max_liveness_requests": 20,
+  "max_liveness_seconds": 30,
+  "liveness_pause_seconds": 0.5,
+  "max_claude_calls": 1
 }
