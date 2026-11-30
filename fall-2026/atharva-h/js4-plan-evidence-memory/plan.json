@@ -1,5 +1,5 @@
 {
- "plan_version": "1.2",
+ "plan_version": "1.3",
  "optional": [
   "S6"
  ],
@@ -157,7 +157,8 @@
     "fresh_snapshot",
     "diff",
     "verdicts",
-    "claims"
+    "claims",
+    "state/memory.json"
    ],
    "outputs": [
     "checks"
@@ -177,7 +178,8 @@
    ],
    "outputs": [
     "state/memory.json",
-    "state/notes.json"
+    "state/notes.json",
+    "state/history/"
    ]
   },
   {

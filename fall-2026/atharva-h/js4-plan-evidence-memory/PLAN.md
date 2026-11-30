@@ -1,9 +1,10 @@
 # PLAN — Job-Search Agent 4
 
-**Version 1.2, 2026-11-30.** Written before any JS4 run.
+**Version 1.3, 2026-11-30.** v1.0–v1.2 were written before any JS4 run. v1.3 was written after the first live run, because of what that run's report showed (see "Reopened decisions").
 - **v1.0** was drafted from my interview answers.
 - **v1.1** adds the review: a fresh Claude reviewer's 10 findings and 3 minor points, my decisions on each, and the counterexample I chose.
 - **v1.2** gives S1 `write:runs`, after the preflight refused v1.1 (see "Reopened decisions").
+- **v1.3** follows the first live run. It tightens the pay and sponsorship rules, fixes how memory decides a posting is absent, keeps every memory revision, and adds C5 (see "Reopened decisions").
 - **Where the wording came from:** Claude wrote it from my answers and decisions.
 - **Changes:** a step, check, budget, or permission changes only by a new dated version in "Version history". A later finding that reopens a decision goes in "Reopened decisions". The plan is never edited to look as if I knew.
 
@@ -149,7 +150,8 @@ Each hand-off is a named check in the code, run before the next step starts. A f
 | Title, seniority, required years, skills | E5 records the rule and the words; **C3** finds the words in the parsed text of the hashed raw file | a verdict citing words the posting doesn't contain | a lookup against the source, not a re-run of the filter |
 | Location / remote | **C3** | a paraphrased or invented location | a lookup against the source |
 | Sponsorship wording | **C3**, with what it means reviewed separately | an invented or misattributed sponsorship line | a lookup against the source. The meaning is my review: a found quote proves presence, not interpretation. |
-| Pay | **C3:** the exact amount or range, currency, period, and any location qualifier is found in the parsed text. No inference, no hourly-to-annual conversion, no picking among ranges without saying why. Otherwise "not stated" or "unverified". | a pay figure the posting doesn't state | a lookup against the source |
+| Pay | **C3:** the exact amount or range, currency, period, and any location qualifier is found in the parsed text. No inference, no hourly-to-annual conversion, no picking among ranges without saying why. Otherwise "not stated" or "unverified". **v1.3:** an amount counts as pay only when its own line, or the line just before it, has a pay word (salary, compensation, base pay, pay range, wage, hourly rate, OTE). | a pay figure the posting doesn't state | a lookup against the source |
+| Changed since the previous run (v1.3) | **C5:** recompute "newly absent" and "newly present" per board from the **previous** run's saved raw file (named in memory) and today's, with `json.loads` | memory keeping a posting "present" after a later run lost it | it reads two raw files and doesn't read memory's presence flags |
 | Report totals | **C4:** recompute every count from `trace.jsonl` | **The planted error:** a clearly labeled constructed case where the trace holds 42 and the summary claims 99. It must be rejected, and the constructed 42 is never presented as a live count. | it counts trace events and doesn't trust the summary |
 
 **C3 searches the parsed text** produced from the hashed raw file, the same text JS3's `claims.found` uses, not the raw JSON (finding #3). Greenhouse escapes HTML entities in its JSON, so 49 of 2,581 real years quotes aren't literal substrings of the raw JSON.
@@ -170,6 +172,8 @@ Each hand-off is a named check in the code, run before the next step starts. A f
 - **Every entry:** board, posting id, source run id, raw file path, SHA-256, fetch time, and last-seen time.
 - **Two separate facts:** "seen at some point" is kept separate from "present in the latest successful, non-suspect snapshot".
 - **Seeded:** from the frozen baseline. JS3 state is never read or written.
+- **Absence is decided against memory, not the baseline (v1.3).** A posting is absent when memory has it as present for its board and a successful, non-suspect response today lacks it. That is true whether it came from the baseline or from a later run.
+- **History (v1.3):** each committed revision's full content is also kept, compressed, as `state/history/<file>.r<N>.json.gz`, written once and never overwritten. History starts at the first revision written under v1.3. Revisions 1–3 of memory and 1–2 of notes were committed before v1.3, so only their log lines exist.
 - **Writing:** a write states the revision it read. Under the lock, a mismatch is rejected and logged. Otherwise the new content goes to a temporary file, is moved into place, and the revision goes up by one.
 - **The stale-write demonstration:** A and B both read revision N. A commits N+1. B's write based on N is rejected and logged. B then re-reads, merges, and writes N+2.
 - **Fresh is not true:** a baseline posting absent from a successful, non-suspect fresh response for its board.
@@ -236,6 +240,14 @@ Each hand-off is a named check in the code, run before the next step starts. A f
 
 - **2026-11-30, S1's permissions (found by the preflight, before any run).** The first time `preflight.py` ran, it refused v1.1: "3 permissions: S1 needs ['write:runs'] but is not given it". S1 produces the baseline snapshot, and a snapshot a stranger can inspect belongs in the run folder. v1.1's table gave S1 only `read` and `write:state`. Claude proposed the fix and I adopted it as v1.2. Nothing had run, so no result depended on the old table.
 
+- **2026-11-30, after the first live run (`runs/2026-11-30T144719Z_day2`): three decisions reopened.** Nothing here changes the day-2 results already recorded. Each change is re-run on that run's saved data, or shown on a new run.
+  1. **Pay and sponsorship meaning.**
+     - **What the report showed:** "$0" ("health plans … as low as $0 per paycheck") and "$100" (a stipend) reported as pay, and "company-sponsored social events" flagged as a sponsorship mention. C3 passed all three, because the text exists.
+     - **Why it happened:** the v1.2 extractor took any dollar amount and any "sponsor" word. The pay rule I set (#14, "only a pay amount actually stated") was implemented too loosely.
+     - **Change:** pay needs a pay word on the amount's line or the line before it. A sponsorship mention needs "sponsor" with visa, immigration, H-1B, green card, work permit, or work/employment authorization in the same sentence.
+  2. **Memory's absence rule.** v1.2 marked a posting absent only if it was in the frozen baseline. On a second live run, a posting first seen on day 2 and gone on day 3 would stay "present" forever. That is the "fresh is not true" failure itself. It couldn't show on day 2, because then the baseline and memory's latest snapshot were the same. Found by Claude while preparing the second run, before it ran. **Change:** absence is decided against memory, and C5 checks it from raw files.
+  3. **Memory history.** The brief's deliverables name "the state file's versions". v1.2 kept only the latest content plus a log. I hadn't been told the brief could be read as asking for each version's content. **Change:** every committed revision's content is kept from now on.
+
 ## Version history
 - **v1.0 (draft, 2026-11-30):** from my interview answers. My #24 named SQLite, which JS3 never used, so per my instruction the plan uses standard-library JSON files.
 - **v1.1 (2026-11-30):** the review.
@@ -248,3 +260,8 @@ Each hand-off is a named check in the code, run before the next step starts. A f
   - S10, the runtime write audit, added;
   - E1–E8 revised as stated.
 - **v1.2 (2026-11-30):** S1 gets `write:runs`, so it can write the baseline snapshot to the run folder. The preflight found the gap; I adopted the fix before any run.
+- **v1.3 (2026-11-30, after the first live run):**
+  - the pay and sponsorship context rules
+  - absence decided against memory, with check C5
+  - every memory and notes revision kept in `state/history/`
+  - the day-2 results stand as recorded, re-checked under v1.3 in a labeled re-check run
