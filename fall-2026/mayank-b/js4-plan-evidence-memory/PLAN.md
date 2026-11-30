@@ -1,6 +1,6 @@
 # PLAN.md: the JS4 search run, written before the run
 
-**Version 0.2, 2026-11-30, approved by me (§9).**
+**Version 0.3, 2026-11-30.** v0.2 was approved by me (§9). v0.3 is one change after the day-1 and day-2 runs, approved by me (§10).
 - **History.** v0.1 (commit `4c430e24`, 04:25 ET) was reviewed by Claude Opus 5.5 at 04:25–04:29 ET (§8). Claude Code then drafted v0.2 from that review.
 - **Open choices.** Choices still open for me are marked ★.
 - **Status at approval.** The JS4 agent had not been run once. The code was written against this plan, and its 49 tests used fixtures only.
@@ -252,4 +252,36 @@ The matrix is in `EVIDENCE-MATRIX.md`, which will be written with the code. The 
 
 ## 10. Changes after approval
 
-_None yet._
+A later finding reopened an earlier decision. The approved text above is left as it was. What changed, and why:
+
+### Change 1: v0.3, 2026-11-30 (decision E1, approved by me in chat at 05:40 ET: "E1-E3 all ★")
+
+**What reopened it.** §3 says S7 checks pay "by every money amount found by regex" and sponsorship "by phrase rules". On day 1 (REPLAY) the checker, not Claude, was wrong in every pay contradiction and in the one sponsorship contradiction (EVIDENCE-MATRIX, "What the checks got wrong"):
+- **Pay.** The regex could not read the currency after the number ("4,615 USD", Anthropic Fellows `5183051008`), or a European thousands separator ("€110.896", HubSpot DACH `5986425` and two more). It read 110.896 and called Claude's correct 110896 "contradicted".
+- **Sponsorship.** `claim-rules.json` v0.1 had no pattern for "We are **not currently able to** sponsor visas for fellows". So it read the Fellows posting as case-by-case and called Claude's "does-not-sponsor" wrong.
+
+**The decision it reopens.** The §3 rule "the check is the independent reading" assumed the readings cover the formats the boards actually use. Day 1 showed they don't.
+
+**The change (one change, in two places):**
+1. `config/claim-rules.json` 0.1 → 0.2 adds two does-not-sponsor patterns for "not (currently) able to sponsor visas". They are guarded so that Anthropic's "aren't able to successfully sponsor visas for every role" stays case-by-case.
+2. `src/js4/readings.py` money regex: a currency after the number, and a dot as thousands separator when the currency is EUR.
+
+On the whole day-1 corpus the new rules change exactly 3 readings: the three Anthropic Fellows postings, case-by-case → **mixed**. Those postings say both the general "We do sponsor visas!" and "not currently able to sponsor visas for fellows", so S7 now sends them to me (`unverifiable`) instead of calling either side wrong. Every other reading is unchanged: Anthropic 632 case-by-case, HubSpot 141 none, Notion 7 does-not-sponsor and 167 none.
+
+**How it was tested.** `tests/test_checker_v03.py` (6 tests) was written **before** the fix. It failed 4 of 6 on the old code (`review/v03-tests-before-fix.txt`) and passes 6 of 6 after (`review/v03-tests-after-fix.txt`). The full suite has 56 tests.
+
+**How it is measured.** The saved claims of both days were re-checked offline with v0.3, with no new Claude calls and no memory writes (`scripts/recheck_v03.py` → `runs/recheck-v0.3/report.md`, 2026-11-30). The day-1 and day-2 runs themselves stay as they ran under v0.2.
+
+**Result.** 8 of 240 verdicts changed (30 claims × 4 fields × 2 days):
+- **Pay, 7 rows:** contradicted → supported (day 1: Fellows + 3 HubSpot DACH; day 2: 3 HubSpot).
+- **Sponsorship, 1 row:** the Fellows posting, contradicted → unverifiable.
+- **Location and remote:** unchanged, and the script refuses to run if they change.
+
+Still contradicted: HubSpot `7774493`, which prints "€132,82 — €172,67" (H6). v0.3 doesn't guess what the employer meant.
+
+**What was deliberately not changed:**
+- E2, the remote check where Anthropic's metadata says On-Site and its text says hybrid: report only.
+- The pay *period*: Claude said "not stated" for a stipend "per week" (H2), and the checker doesn't check periods.
+- Budgets.
+
+**From here.** Day 3 (E3, run by me on 2026-12-01) uses v0.3.

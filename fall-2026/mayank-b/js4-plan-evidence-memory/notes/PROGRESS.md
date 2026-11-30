@@ -37,9 +37,18 @@ Due **Tue 2026-12-01 23:59 ET**. Folder: `fall-2026/mayank-b/js4-plan-evidence-m
 - CP9 `83c0212c`: README, SOURCES, `review/run-review-commands.sh`, and SIGNOFF + FRICTIONAL drafted as A/B options.
 - The course validator (py3.13, full archive) reports nothing for js4. The only findings are the old JS1 `.js` files.
 
+## Done since (05:40 ET: Mayank said "E1-E3 all ★, hand-check answers coming next")
+- E1 is checker v0.3, logged in PLAN §10 change 1:
+  - the tests were written first (`tests/test_checker_v03.py`): 4 failed before the fix, 6 passed after;
+  - claim-rules.json 0.2 and the readings.py money regex were updated;
+  - 56 tests OK.
+- Re-approved: `config/plan-approval.json`, with the v0.2 record kept in `plan-approval-v0.2.json`. The verbatim chat is in `notes/approval-chat-2026-11-30-E1.txt`. The times come from the session log (Claude 10:33:23Z, Mayank 10:40:24Z).
+- Recheck (`scripts/recheck_v03.py` → `runs/recheck-v0.3/`): 8 verdicts changed, 7 pay rows to supported and the Fellows sponsorship row to unverifiable. Still contradicted: H6 "€132,82".
+- E2: report only. E3: Mayank runs day 3 on Dec 1 (command in README; S0 now hashes v0.3).
+
 ## WAITING ON MAYANK (asked in chat about 05:33 ET)
 1. Hand-check H1–H10 (C/K/B/N/?). Record his answers verbatim in `notes/hand-check-chat-*.txt`, then fill the sheet's last column.
-2. E1 (★ checker v0.3 via PLAN §10 + re-approval + offline recheck of the saved claims), E2 (★ report only), E3 (★ he runs day 3 live on Dec 1 himself).
+2. ~~E1–E3~~ decided, all ★. E1 is done (see above). E3: he runs `python3 -I js4.py day --label day3-live --mode live` on Dec 1.
 3. SIGNOFF A/B choices plus signature; FRICTIONAL A/B choices plus the Modified/Rejected lines; which checks count as independent (EVIDENCE-MATRIX last column).
 4. He runs `bash review/run-review-commands.sh 2>&1 | tee review/run-by-mayank.txt`.
 5. "push", then rebase onto origin/main, push, update the hashes, and build the zip `~/Desktop/AgenticAI/Bhadrasen_Mayank_INFO7375_JS4.zip` (git archive, prefix js4-plan-evidence-memory/).

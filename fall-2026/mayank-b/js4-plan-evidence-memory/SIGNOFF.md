@@ -24,7 +24,7 @@ _Claude Code drafted options for these lines at my request. I chose one for each
 - What a sentence in the narration *means*. The summary check compares numbers only: "W-GH … wrote 2 memory versions" passed, though 2 is a version number.
 - Notion liveness, independently. Ashby has no per-posting endpoint on my allow-list, so "gone" there is a second fetch of the same list.
 - Claims outside the 30-posting sample per day, including about 47 kept Anthropic postings on each day.
-- Formats the checker has no rule for. It was wrong on "4,615 USD", "€110.896" and "not currently able to sponsor" (decision E1).
+- Formats the checker has no rule for. The runs' v0.2 checker was wrong on "4,615 USD", "€110.896" and "not currently able to sponsor". The v0.3 fix (PLAN §10) corrects these on the recheck of the saved claims (`runs/recheck-v0.3/`), but not on a run: day 3 will be the first. Pay period isn't checked. A malformed amount ("€132,82") is still read as 132.
 - Remote status where the employer's metadata and text disagree (13 cases).
 - More than two writers, or a lock file on a network filesystem.
 

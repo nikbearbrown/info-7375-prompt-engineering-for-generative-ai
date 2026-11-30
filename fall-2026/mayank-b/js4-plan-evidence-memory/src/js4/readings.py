@@ -33,20 +33,37 @@ def sponsorship(text: str | None, rules: dict) -> dict:
     return {"value": value, "matches": matches}
 
 
-MONEY = re.compile(r"(?<![\w$])(?P<cur>\$|usd ?|£|€|cad ?\$?|c\$)\s?(?P<num>\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s?(?P<k>k\b)?", re.I)
+MONEY = re.compile(r"(?<![\w$])(?P<cur>\$|usd ?|£|€|cad ?\$?|c\$)\s?(?P<num>\d{1,3}(?:,\d{3})+|\d{1,3}(?:\.\d{3})+(?![\d,])|\d+(?:\.\d+)?)\s?(?P<k>k\b)?", re.I)
+# v0.3 (PLAN §10 change 1): the currency AFTER the number ("4,615 USD", day-1 Anthropic Fellows)
+MONEY_SUFFIX = re.compile(r"(?<![\w$£€.,])(?P<num>\d{1,3}(?:,\d{3})+|\d{1,3}(?:\.\d{3})+(?![\d,])|\d+)\s?(?P<cur>usd|eur|gbp|cad)\b", re.I)
+
+
+def _number(num: str, cur: str) -> float:
+    """'190,000' -> 190000. v0.3: '110.896' after a euro sign (or before EUR) is European thousands, not 110.9."""
+    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+", num) and cur.upper() in ("€", "EUR"):
+        return float(num.replace(".", ""))
+    return float(num.replace(",", ""))
 
 
 def money_amounts(text: str | None) -> list[dict]:
-    """Every money amount in the text: {amount, currency, at}. '$190,000', '$190k', '£85,000'."""
-    out = []
+    """Every money amount in the text: {amount, currency, at}. '$190,000', '$190k', '£85,000', '€110.896', '4,615 USD'."""
+    out, seen = [], set()
     t = norm(text)
     for m in MONEY.finditer(t):
-        n = float(m.group("num").replace(",", ""))
+        cur = m.group("cur").strip().rstrip("$").strip() or "$"
+        cur = {"$": "USD", "usd": "USD"}.get(cur, cur.upper())
+        tail = t[m.end():m.end() + 5].strip().upper()
+        n = _number(m.group("num"), "EUR" if tail.startswith("EUR") else cur)
         if m.group("k"):
             n *= 1000
-        cur = m.group("cur").strip().rstrip("$").strip() or "$"
-        out.append({"amount": int(n) if n == int(n) else n, "currency": {"$": "USD", "usd": "USD"}.get(cur, cur.upper()), "at": m.start()})
-    return out
+        out.append({"amount": int(n) if n == int(n) else n, "currency": cur, "at": m.start()})
+        seen.add(m.start("num"))
+    for m in MONEY_SUFFIX.finditer(t):
+        if m.start("num") in seen:
+            continue
+        n = _number(m.group("num"), m.group("cur"))
+        out.append({"amount": int(n) if n == int(n) else n, "currency": m.group("cur").upper(), "at": m.start()})
+    return sorted(out, key=lambda a: a["at"])
 
 
 def greenhouse_location_type(raw_job: dict) -> str | None:

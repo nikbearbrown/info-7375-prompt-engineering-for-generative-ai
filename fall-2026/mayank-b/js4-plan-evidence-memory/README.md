@@ -58,6 +58,7 @@ python3 -I js4.py day --label day2-live-p1 --mode live --hold W-AS   # what ran 
 python3 -I js4.py verify-run --run <run-id>              # every PLAN §3 edge, checked on the run's files
 python3 -I js4.py summary-check --run 2026-11-30T10-28-55Z-day2-live-p1 --summary runs/planted/summary-PLANTED-632-to-699.md  # exit 1
 python3 -I js4.py memory-diff 2 4                        # the two-day diff
+python3 -I scripts/recheck_v03.py                      # PLAN §10 v0.3: re-check the saved claims of both days offline
 python3 -I scripts/p1_sandbox.py --sandbox <empty dir>   # P1 with and without the version check (replay data, no Claude)
 python3 -I scripts/p2_injection.py --sandbox <empty dir> # P2 on PLANTED postings (2 real Claude calls)
 ```

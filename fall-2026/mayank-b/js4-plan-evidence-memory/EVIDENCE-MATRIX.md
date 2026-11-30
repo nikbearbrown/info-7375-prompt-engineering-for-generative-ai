@@ -39,4 +39,17 @@ A matching response id at step 1 or 2 says nothing about step 4.
 - **Remote:** the source disagrees with itself. Structured fields are not ground truth.
 - **Summary check:** it checks numbers, not what the sentence says about them.
 
-These are decision E1/E2 for me. PLAN §10 records whatever I decide. The hand-check (`labels/hand-check-sheet.md`) is my own reading of ten of these cases.
+**What I decided (E1/E2, 2026-11-30 05:40 ET; PLAN §10 change 1):**
+- I fixed the pay regex and the sponsorship phrase as checker v0.3. The tests were written first: 4 of 6 failed before the fix, and 6 of 6 pass after.
+- Remote stays report-only.
+
+**The recheck.** The saved claims of both days were re-checked offline with v0.3, with no new Claude calls (`runs/recheck-v0.3/report.md`). 8 verdicts changed:
+- 7 pay rows went from contradicted to supported. The 4 day-1 rows are the Fellows posting and 3 HubSpot DACH postings; the 3 day-2 rows are HubSpot euro postings.
+- The Fellows sponsorship row went from contradicted to **unverifiable**. The posting says both things, so it goes to me (H1).
+
+**What is still open:**
+- 1 pay contradiction (H6, "€132,82", malformed as printed);
+- the pay period, which isn't checked (H2);
+- the 13 remote contradictions.
+
+The runs themselves stay as they ran under v0.2. The hand-check (`labels/hand-check-sheet.md`) is my own reading of ten of these cases.
