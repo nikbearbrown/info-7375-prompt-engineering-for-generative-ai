@@ -12,9 +12,13 @@ the review finding that caused the change.
 v2 was written 15:42–15:44 EST, after Claude's review and Shreyash's decisions on it, and still before
 any JS4 code or run.
 
-**Approval:** pending. The plan is approved only when Shreyash says so in the session. Claude Code
-then records his words, the time, and the sha256 of the parts the code executes in
-`plan/APPROVED.json` (v2, F11).
+**Approval:**
+- **v2 is approved.** Shreyash chose "Approve v2" in a dialog, answered between 15:45 and 17:05 EST.
+  Claude Code wrote `plan/APPROVED.json` from that answer: his words, the time, and the sha256 of
+  Appendix A and of the budget table, the two parts P0 checks before every run (v2, F11).
+- **v2.1 and v2.2 change only the text** (section 13). They await his approval.
+- **What ran before he approved v2.1:** the three check changes logged in v2.1 were made after smoke
+  run 1 and were already in the code when Day 1 and Day 2 ran.
 
 **What a run does** (drafted). The run has two watchers: A reads two Greenhouse boards, and B reads
 two Lever boards and one Ashby board.
@@ -68,7 +72,7 @@ last-writer-wins in disguise. So the second attempt here is conditional:
 - If none of the changes touches a fact it wants to change, it proposes again.
 - Otherwise it withdraws, and the decision goes to Shreyash (refusal R3).
 
-He accepted this as part of "Accept all 12". It still needs his approval of v2 (see the heading).
+He accepted this as part of "Accept all 12" and approved v2 (see the heading).
 
 ## 1. Objective: three framings, one chosen (drafted)
 
@@ -221,6 +225,10 @@ is no edge back to P1. P0 rejects a plan whose needs contain a cycle.
    - E9 checks the file afterwards;
    - P1 runs E9's checks on every version it reads, so a bad version can never quietly become the
      next run's base (v2, F12).
+   - (v2.2) Until the review of `ee1ce0b`, that sentence was not true. P1 and E9 checked labels, hashes
+     and each version's own `changed` list, but never compared a version with its parent. T2's lost
+     update therefore passed `notes verify` afterwards. Both now flag every fact that differs from the
+     parent without being declared.
 9. **The plan that runs is the plan that was approved** (v2, F11).
    - `plan/APPROVED.json` holds the sha256 of Appendix A's JSON and of section 7's budget table, as
      approved.
@@ -247,9 +255,9 @@ writes nothing to the notes, and reports the edge, the condition and the evidenc
 | **E4** P3 → P5, P6, P8 | `observations.json` | Recount from the raw bytes with JS2's check parser, not P3's. `listed` = the ids in the raw file. `new` = `listed` minus vN's ids for that board. `not-listed` = vN's listed ids minus `listed`, for `ok` boards only. A `failed`, `empty` or `suspect` board has no `not-listed` and no `new` entries. | T1 | `python3 -m js4 edge <run> E4` |
 | **E5** P4 → P5 | `filter.jsonl` | 0 quotes not found in the kept postings (JS3's `verify_quotes`, defined at `js3/filtering.py` line 353), and every kept posting is `listed` today | T1 | `python3 -m js4 edge <run> E5` |
 | **E6** P5 → P6, P7 | `claims.json` | Every claim names its posting key, claim type, value and producing route. It has either at least one quote with its field, or, for "not stated", the list of terms searched. | T1 | `python3 -m js4 edge <run> E6` |
-| **E7** P6 → P7, P8 | `lookups.jsonl` | Every line has a URL allowed by `js4/lookup.py`, an HTTP status, the sha256 of the saved body (which matches it), and the time it was asked. The count is within the watcher's lookup budget. | T1 | `python3 -m js4 edge <run> E7` |
+| **E7** P6 → P7, P8 | `lookups.jsonl` | Every line has a URL allowed by `js4/lookup.py`, an HTTP status, the sha256 of the saved body (which matches it), and the time it was asked. (v2.2) A request that got no answer has no status or body and carries its error instead. The count is within the watcher's lookup budget. | T1 | `python3 -m js4 edge <run> E7` |
 | **E8** P7 → P8 | `verified.json` | Every claim has exactly one result, with the check's name and its evidence file. No claim is `verified` by its own producing route. | T1 | `python3 -m js4 edge <run> E8` |
-| **E9** P8 → P9 | the new notes version K | K's `parent_version` is the version the watcher read or re-read, and its `parent_sha256` matches. The change from parent to K touches only the watcher's boards. Every fact in K has a source label (url, raw file, sha256, observed_at, watcher, run, mode). In a SEEDED run, `observed_at` equals the original trace's time for the same sha256 (v2, F2). | T1 | `python3 -m js4 notes verify` and `python3 -m js4 edge <run> E9` |
+| **E9** P8 → P9 | the new notes version K | K's `parent_version` is the version the watcher read or re-read, and its `parent_sha256` matches. The change from parent to K touches only the watcher's boards. Every fact in K has a source label (url, raw file, sha256, observed_at, watcher, run, mode). In a SEEDED run, `observed_at` equals the original trace's time for the same sha256 (v2, F2). (v2.2) Every fact that differs from the parent is in K's `changed` list. | T1 | `python3 -m js4 notes verify` and `python3 -m js4 edge <run> E9` |
 | **E10** P9 → P10 → Alex | `report.json` **and `report.md`** (v2, F5) | Every count and fact in `report.json` equals its recomputation from the traces, raw files, lookups and notes. `report.md` is byte-identical to the rendering of `report.json`. Every claim stated as a fact is `verified`, and every claim not stated says why. | T1 | `python3 -m js4 check-report runs/<run>` |
 | **E11** P10 → Shreyash | `report.md`, `check-report.json` | Shreyash reads at most the postings the report states as checked, and decides | T2 | — |
 
@@ -353,6 +361,11 @@ source, time and SHA-256 hash". With the default he accepted, it has these parts
    board is refused before any file is created.
 3. **Observation.** A fact changes only on a newer observation from a successful fetch. A failed,
    empty or suspect board changes nothing (R2).
+   - (v2.2) This rule was not enforced until 2026-11-30 18:10 (review of `ee1ce0b`, finding 1).
+   - Now the store refuses a fact observed earlier than the one it would replace, and P3 ignores a
+     board observation older than the notes hold.
+   - Day 1 and Day 2 ran in date order, so no fact in the real notes was ever replaced by an older
+     one.
 4. **Gone.** "Gone" needs either a 404 from the posting's own endpoint, or two successful list
    fetches in a row that do not include it (the Lectern's rule). After one such fetch the posting is
    `not-listed`, not gone. A posting that comes back returns to `listed`.
@@ -405,6 +418,15 @@ v1 said "found in the raw bytes". Tested on 2026-11-25's raw files, that would h
 - **Sponsorship:** the wide search skips non-discrimination text ("We do not discriminate on the
   basis of ... citizenship ...").
 - **E6:** the list-based claims (still listed, new) quote the posting's `id` field.
+
+**(v2.2) After the review of `ee1ce0b`:**
+- **Location:** a restriction sentence that names a place other than Boston fails the claim, even
+  when the same sentence says "remote" or "US".
+- **Counts row:** P10 also recomputes:
+  - each pay claim's numbers;
+  - each "still listed" time;
+  - the new/already wording;
+  - the lookup counts and the fresh-is-not-true list, in both copies.
 
 **Wrong versions the tests must catch** (Chapter 11's "a wrong version that passes"):
 - **WV1:** a store that catches a stale write and writes again at the fresh version without comparing
@@ -536,6 +558,7 @@ numbers.
 | v1 | 2026-11-30, 15:21 EST (`ef600c73`) | drafted by Claude Code from Shreyash's decisions; committed before any JS4 code or run | — |
 | v2 | 2026-11-30, 15:44 EST | the 12 findings applied (each change marked "(v2, F<n>)"); Shreyash's review decisions in section 0; the review record in section 12; Appendix B; predictions 5–7 added, 1–4 unchanged | Claude's review (section 12) and Shreyash's decisions on it |
 | v2.1 | 2026-11-30, 17:39 EST | text only. This row and the notes marked (v2.1) in section 5 (E10) and section 9. T1 ran on the real notes; T2 and T3 ran on scratch copies of the notes inside `runs/` (`runs/premortem-*`), so the real history holds only real runs. Appendix A and the budget table are unchanged, so `plan/APPROVED.json` still matches. | found while building (E10's contradiction) and in smoke run 1 (three checks). Not a later finding about a result. Needs Shreyash's approval. |
+| v2.2 | 2026-11-30, 18:10 EST | text only; the notes marked (v2.2) in sections 0, 4, 5, 8 and 9. Rule 3 is now enforced, and a version is now compared with its parent (P1, E9). E5 re-checks quotes against the bytes. E7 states the no-answer case. P0 checks permissions. P8b is logged as its own step. The runner follows Appendix A's order. check-report's coverage is wider, the location check is fixed, and `plant` and `demo-injection` write inside `runs/`. Making the runner follow Appendix A exposed a dependency the plan does not declare: P4's code read P3's output, while the plan runs P4 first. The code was changed to match the plan, so Appendix A and the budget table are unchanged and `plan/APPROVED.json` still matches. | **A later finding reopened an earlier decision.** The independent review of `ee1ce0b` (`evidence/ta-review-2026-11-30.md`) showed that F12's fix in v2 was incomplete, and that two v2 sentences (section 4 item 8, rule 3) were not true of the code. Needs Shreyash's approval. |
 
 ## Appendix A. The plan as the code reads it (drafted)
 

@@ -13,8 +13,12 @@ The seen-postings state is the shared memory both watchers write: `runs/memory/n
   and "write it" are one atomic step in the file system, between processes — the check-then-act race
   has no gap to fall into. Nothing in `runs/memory/` is overwritten or deleted (GATE.md section 6);
   version files are created read-only.
-- **A hash chain.** Each version records `parent_version` and `parent_sha256`; `notes verify` checks
+- **A hash chain.** Each version records `parent_version` and `parent_sha256`. `notes verify` checks
   every link and every fact's source label, and every watcher runs it before reading (E2, review F12).
+  Since the fix of 18:10 it also compares every version with its parent: a fact that differs without
+  being in the version's `changed` list is a lost or silent update. Each new accepted attempt records
+  the sha256 of the version it created, so an edit to the newest version shows too. v0001–v0004 predate
+  that record; their protection is the chain and git.
 - **Every attempt is kept** in `runs/memory/attempts/` — accepted, rejected as stale, refused for
   ownership, or withdrawn.
 
@@ -55,7 +59,7 @@ in WATCHERS.md section 3.
 | A write names its base version; an old base is rejected and recorded | `store.propose`, `_create` | section 3; `test_a_stale_write_is_rejected...` |
 | After a rejection: re-read, compare, propose again only with no overlap; otherwise withdraw | `store.commit` | T1 (accepted after re-read), T3 (withdrawn) |
 | A watcher changes only its own boards | `store._check` (before any file exists); E9 | `test_the_owner_rule...`; E9 on every write |
-| A fact changes only on a newer observation from a successful fetch; a failed, empty or suspect board changes none of its postings | `watcher.diff`, `watcher.changes` | `test_WV2_...`; the failed test board on both days |
+| A fact changes only on a newer observation from a successful fetch; a failed, empty or suspect board changes none of its postings | `store._check` (`older_facts`), `watcher.diff`, `watcher.changes` | `test_WV2_...`; the failed test board on both days. **Not enforced until 18:10** (review of `ee1ce0b`, finding 1). Replaying 2026-11-25 after Day 2 would have turned 13 gone postings back into listed. Day 1 and Day 2 ran in date order, so it never happened in the real notes. `test_replaying_2026_11_25_after_day_2_reverts_nothing` now covers it |
 | "Gone" needs a 404 from the posting's own endpoint, or two successful fetches without it | `watcher.changes` | Day 2: 13 gone by 404; the Palantir posting whose lookup timed out stays `not-listed` (misses 1) |
 | Every fact carries a source label | `store.content_problems` (E9, E2) | section 5 |
 
@@ -116,7 +120,7 @@ The notes said **listed** for these postings: v0002 recorded each with `last_lis
 On Day 2, each was missing from its board's list, and its own endpoint answered **404**. Thirteen
 postings, all in `runs/20261130-day2-LIVE/report.md`, section "Fresh is not true":
 
-| Posting | Title | Notes v0002 said | Own endpoint, 2026-11-30 (UTC) |
+| Posting | Title | The notes said (A read v0002, B read v0003) | Own endpoint, 2026-11-30 (UTC) |
 |---|---|---|---|
 | greenhouse:klaviyo:7985568003 | Head of Sales, ANZ | listed (2026-11-25T22:06:56Z) | 404 at 22:30:27 |
 | greenhouse:klaviyo:8044445003 | Sr. Payroll Specialist | listed | 404 at 22:30:27 |
@@ -144,8 +148,9 @@ not of the design.
 - **Whether a job is open.** The board serving a posting, or 404-ing it, is the board's state, not
   the employer's.
 - **Ashby postings' liveness**, beyond today's list: no single-posting endpoint exists.
-- **A wrong but well-formed version.** The chain check sees edits and missing labels. It does not
-  see a version that is internally consistent but wrong — premortem T2 left exactly such a version in
-  its scratch notes, and only E9, at write time, caught it (WATCHERS.md section 3).
+- **A version whose declared changes are themselves wrong.** Until 18:10 the chain check could not see
+  even an undeclared lost update. Premortem T2's version passed `notes verify` then, and fails it now
+  (304 undeclared changes). What remains invisible is a change that is declared and well-formed but
+  wrong, such as a fact from a wrong parse.
 - **Writers on other machines.** `os.link` is atomic on this Mac's local file system. A network file
   system or a second machine was not tested.

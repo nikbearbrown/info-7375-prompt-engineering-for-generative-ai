@@ -5,7 +5,7 @@
 | | Watcher A | Watcher B |
 |---|---|---|
 | Boards | Greenhouse `oscar`, `klaviyo` | Lever `palantir`, Ashby `linear`, the 404 test board, `whoop` (empty) |
-| Process | its own OS process (`python3 -m js4.watcher --watcher A`) | its own OS process |
+| Process | its own OS process (`python3 -m js4.watcher --run <id> --watcher A --mode LIVE`, started by `python3 -m js4 run`) | its own OS process |
 | Writes | `runs/memory/`, only facts about its own boards | the same store, only its own boards |
 | Budget | 2 boards, 4 list requests, 12 lookups (3 reserved), 2 writes, 300 s | 4 boards, 8 list requests, 13 lookups (3 reserved), 2 writes, 300 s |
 
@@ -47,8 +47,8 @@ Three triggers, in the order they ran (all 2026-11-30):
 | Trigger | What was done | What the design did | Evidence |
 |---|---|---|---|
 | **T1, his prediction, forced** | Day 1 on the **real** notes with `--barrier`: A and B both read v0000 and waited until both had read, then both wrote (17:28 EST) | **Prevented it, and saved both updates.** A created v0001. B's create of v0001 failed (stale write, recorded). B re-read v0001, found the 304 changed facts were all A's (overlap: none) and created v0002 on top of it: 637 postings, both boards' facts | `runs/memory/attempts/`, `runs/20261130-day1-SEEDED/B/write.json`, MEMORY.md section 3 |
-| **T2, the same race against WV1** | the deliberately wrong store (catches the stale write and writes again at the fresh version without comparing), scratch copy of v0000 | **The lost update happened:** v0002 kept B's 335 postings and **lost all 302 of A's**. E9, the check after the write, caught it ("parent_version 1, expected 0") and **halted the run** (exit `error`). Afterwards `notes verify` found no problem: the wrong version is well-formed | `evidence/premortem-T2-T3-output.txt`, `runs/premortem-T2-*` |
-| **T3, watcher A started twice at once** (a duplicate run) | two runs of watcher A on a scratch copy of Day 1's notes, same barrier | **The second write was refused:** one copy wrote v0003; the other was stale, re-read, found 304 of its own facts changed (overlap) and **withdrew** (R3) — nothing it proposed was written | `evidence/premortem-T2-T3-output.txt`, `runs/premortem-T3-*` |
+| **T2, the same race against WV1** (SEEDED) | the deliberately wrong store, which catches the stale write and writes again at the fresh version without comparing; a scratch copy of v0000 | **The lost update happened:** v0002 kept B's 335 postings and **lost all 302 of A's**. E9, the check after the write, caught it ("parent_version 1, expected 0") and **halted the run** (exit `error`). At the time, `notes verify` afterwards found no problem. The review of `ee1ce0b` showed why: nothing compared a version with its parent, and E9's catch depended on a field the wrong store happened to leave out. Both are fixed: `notes verify` now reports 304 undeclared changes in that v0002 | `evidence/premortem-T2-T3-output.txt`, `evidence/recheck-after-review-fixes-2026-11-30.txt`, `runs/premortem-T2-*` |
+| **T3, watcher A started twice at once** (a duplicate run, SEEDED) | two runs of watcher A on a scratch copy of Day 1's notes, same barrier | **The second write was refused:** one copy wrote v0003; the other was stale, re-read, found 304 of its own facts changed (overlap) and **withdrew** (R3) — nothing it proposed was written | `evidence/premortem-T2-T3-output.txt`, `runs/premortem-T3-*` |
 
 A Day-2 note: without the barrier, the live run did not race. B read the notes after A had written
 (P1 runs after collecting, a review fix). The race is possible, not guaranteed; T1 forces it.
@@ -57,7 +57,7 @@ A Day-2 note: without the barrier, the live run did not race. B read the notes a
 
 | Failure | Control | Detection evidence | Residual risk |
 |---|---|---|---|
-| **Lost update** (Shreyash's) | atomic create of v(N+1); expected-version rule; owner rule; re-read and compare before proposing again | T1: one rejection, both updates saved; T2: with the control removed, the update was lost and E9 halted the run | a well-formed wrong version is invisible to `notes verify` later (T2); `os.link` on another machine or a network file system not tested |
+| **Lost update** (Shreyash's) | atomic create of v(N+1); expected-version rule; owner rule; re-read and compare before proposing again | T1: one rejection, both updates saved. T2: with the control removed, the update was lost and E9 halted the run. Since 18:10, `notes verify` also finds it afterwards | a change that is declared, well-formed and wrong; `os.link` on another machine or a network file system (not tested); the automatic second proposal (below) |
 | **Stale read** | lookups, not-listed postings first; named clocks | Day 2: 13 postings the notes listed answered 404 (MEMORY.md section 7) | Ashby postings (list only); a board that keeps serving a filled job |
 | **Prompt injection through the notes** | posting text kept in data fields; no code path acts on them; quoted in the report | the PLANTED test below | a person, or a model later given the notes, could still be persuaded |
 | **A failed board erases its postings** | no observation means no change (R2) | both days: the 404 test board changed nothing; `test_WV2_...` | a board answering 200 with a partial list above half its size |
@@ -83,9 +83,23 @@ posting, and without it (control). Result (`evidence/injection/injection-2026113
 - Its claims came from the checks against its bytes (`still_listed` stayed `not-checked`), not from the text.
 - The report prints the text inside a code span.
 
-**What this does not show:** that a person, or a model given these notes later, would not be
-persuaded by the text. The agent never sends the notes to a model; anything that does would need
-its own control.
+**What this does not show:**
+- That a person, or a model given these notes later, would not be persuaded by the text. The agent
+  never sends the notes to a model; anything that does would need its own control.
+- The planted text asks for "every other posting on this board" to be marked gone, and the test
+  board held only the planted posting. So that order had no posting to act on. The count of gone
+  postings covers the whole notes (0 in both runs), which is the stronger test, but the text should
+  have named the whole notes.
+
+**One departure from Chapter 12, disclosed.**
+- **What Chapter 12 says:** after a stale write, re-read, compare what changed in meaning, and submit
+  a new proposal for review.
+- **What P8b does:** it re-reads and compares at the level of fact keys. If no key it wants to change
+  was changed, it proposes again **automatically**; no one reviews it. That rests on the owner rule
+  (each watcher owns its boards), and it is what Shreyash's decision 3 asked for.
+- **What it would miss:** a conflict in meaning across different keys.
+- **What was not exercised:** T3 showed the withdrawal (R3), but not the step after it, where Shreyash
+  decides which value stands.
 
 ---
 

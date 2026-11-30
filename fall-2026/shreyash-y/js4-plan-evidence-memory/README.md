@@ -28,7 +28,7 @@ Run every command from this folder.
 | Rubric item | Where | Check it |
 |---|---|---|
 | **The plan**: written before the run, acyclic *and* executable, evidence on every edge, stop and refusal paths, budgets and their owner, a counterexample from review | [PLAN.md](PLAN.md) (v2.1); v1 frozen in `plan/PLAN-v1.md`; the review in `plan/`; the approval in `plan/APPROVED.json` | `git log --reverse --format='%h %ad %s' --date=iso -- PLAN.md js4/` shows PLAN v1 (`ef600c7`) and v2 (`91e1255`) before any `js4/` code. `python3 -m js4 check-plan` checks the plan. `python3 -m unittest tests.test_js4_plan` includes the counterexample F1 run on the frozen v1. |
-| **Tool evidence matrix**: every claim, checks that fail differently, three or more run, one planted error | [EVIDENCE.md](EVIDENCE.md) | `python3 -m js4 check-report runs/20261130-day1-SEEDED --report-json evidence/planted/20261130-day1-SEEDED/report-json-planted.json --report-md evidence/planted/20261130-day1-SEEDED/report-json-planted.md` exits 1: "the report says 99, the saved files give 178" |
+| **Tool evidence matrix**: every claim, checks that fail differently, three or more run, one planted error | [EVIDENCE.md](EVIDENCE.md) | `python3 -m js4 check-report runs/20261130-day1-SEEDED --report-json evidence/planted/20261130-day1-SEEDED/report-json-planted.json --report-md evidence/planted/20261130-day1-SEEDED/report-json-planted.md` exits 1 ("the report says 99, the saved files give 178"). A pay number planted inside a claim: `python3 -m js4 check-report runs/20261130-day2-LIVE --report-json runs/planted/20261130-day2-LIVE/report-pay-planted.json --report-md runs/planted/20261130-day2-LIVE/report-pay-planted.md` exits 1 |
 | **Memory**: versioned, a stale write rejected, a two-day diff, fresh-is-not-true, sources labeled | [MEMORY.md](MEMORY.md); `runs/memory/` | `python3 -m js4 notes verify`, then `python3 -m js4 notes diff 2 4` |
 | **Two workers and the premortem**: independence, a failure predicted then triggered, injection treated as data | [WATCHERS.md](WATCHERS.md) | `python3 -m unittest tests.test_js4_store` (T1–T3 as real two-process races) and `python3 -m unittest tests.test_js4_pipeline` |
 | **Sign-off and driver's seat** | the end of this file | — |
@@ -39,9 +39,13 @@ Run every command from this folder.
 
 - **Language:** Python 3, standard library only, nothing to install. Tested on Python 3.14.6
   (macOS). The code uses 3.9+ syntax.
-- **Tests:** `unittest`. **260 tests**, with 1 expected failure (JS2's Physician Reviewer test). 57
-  of them are JS4's own (`tests/test_js4_*.py`); the rest are inherited. A full run takes about 25
+- **Tests:** `unittest`. **274 tests**, with 1 expected failure (JS2's Physician Reviewer test). 71
+  of them are JS4's own (`tests/test_js4_*.py`); the rest are inherited. A full run takes about 30
   seconds, because the pipeline tests run whole SEEDED runs on a temporary copy of this folder.
+- **When the JS4 tests were written:**
+  - 33 came before the code they test: the store, the plan check and the decoder;
+  - 24 came after the code, as regression tests: the checks and the pipeline;
+  - 14 were written after the independent review and before its fixes. 12 of those failed first.
 - **No language model runs in the agent.** The plan review used the Claude Code CLI 2.1.332
   (`claude -p --model opus`) once, outside the agent.
 - **Network:** a LIVE run makes GET requests to three hosts only:
@@ -49,6 +53,9 @@ Run every command from this folder.
   - two single-posting paths, through `js4/lookup.py`.
 
   SEEDED runs, the tests and the checks make no network requests.
+- **The sites' terms:** these are the providers' documented public job-board APIs, read with GET
+  only. A LIVE run makes at most 12 list requests and 25 lookups, with a User-Agent that names the
+  course. Each provider's terms of use were not re-read for this assignment.
 
 ## Commands, from a fresh clone
 
@@ -111,14 +118,17 @@ python3 -m js4 run
 | 15:27–15:41 | **Shreyash's review decisions** | he accepted all 12, put the notes inside `runs/`, set 300 s per watcher, and named F1 as the counterexample | PLAN.md sections 0 and 12 |
 | 15:45 | **PLAN.md v2** | `91e1255` | PLAN.md section 13 |
 | by 17:05 | **Shreyash approved v2** | the sha256 of the parts the code executes are recorded | `plan/APPROVED.json` |
-| 17:09–17:27 | **Tests first, then code** | 33 tests failed on import, then the code was written; 258 tests passed before any real run | `evidence/js4-tests-*`, `evidence/all-tests-before-real-runs-2026-11-30.txt` |
-| 17:21–17:26 | **Smoke runs** on scratch copies outside the repo | three checks changed before any real run; Linear's false friend 4 found | `evidence/smoke-run-1/` |
+| 17:09–17:27 | **33 tests, then the code**; the checks' and pipeline tests after it | the 33 failed on import before the code existed; 258 tests passed before any real run | `evidence/js4-tests-*`, `evidence/all-tests-before-real-runs-2026-11-30.txt` |
+| 17:21–17:26 | **Three smoke runs**, SEEDED, on scratch copies outside the repo (only the first one's output is kept) | three checks changed before any real run; Linear's false friend 4 found | `evidence/smoke-run-1/` |
 | 17:28 | **Day 1, SEEDED**, with the premortem barrier (T1) on the real notes | `incomplete`, as predicted. 637 postings, all new to the notes. B's stale write was rejected, and v0002 holds both watchers' updates | `runs/20261130-day1-SEEDED/`, `evidence/day1-edges-and-checks.txt` |
 | 17:29 | **The planted error** (oscar fetched 178 → 99) | caught in the JSON and in the Markdown | `evidence/planted/` |
-| 17:29 | **Premortem T2** (the wrong store) and **T3** (watcher A twice), on scratch copies | T2 lost 302 postings, and E9 halted the run. T3 withdrew | `evidence/premortem-T2-T3-output.txt` |
+| 17:29 | **Premortem T2** (the wrong store) and **T3** (watcher A twice), SEEDED, on scratch copies | T2 lost 302 postings, and E9 halted the run. T3 withdrew | `evidence/premortem-T2-T3-output.txt` |
 | 17:29 | **The injection test** (PLANTED) | stored as data; nothing else changed | `evidence/injection/` |
 | 17:30–17:31 | **Day 2, LIVE** | `incomplete`. 12 postings new to the notes; 13 of the 14 no longer listed answered 404 (fresh is not true); the 4 kept Klaviyo postings were served by their own endpoints | `runs/20261130-day2-LIVE/`, `evidence/day2-edges-and-checks.txt`, `evidence/diff-day1-v0002-day2-v0004.md` |
 | 17:31–17:36 | **Two bugs found while writing up**, both fixed test-first | no Day 1 or Day 2 result changed | `evidence/new-wording-*`, `evidence/clock-*` |
+| 17:41–18:02 | **An independent review** of commit `ee1ce0b`, by a Claude Code helper agent grading as a strict TA | 15 findings, among them: revision rule 3 not enforced; a lost update invisible afterwards; check-report covering less than claimed; a location hole | `evidence/ta-review-2026-11-30.md` |
+| 18:03–18:10 | **The fixes, test-first**, and a read-only recheck of both days | 12 of 14 new tests failed first, then all passed; no Day 1 or Day 2 claim result changed; all 32 edges held. The T2 notes now fail `notes verify` | `evidence/review-fix-tests-*`, `evidence/recheck-after-review-fixes-2026-11-30.txt` |
+| 18:09 | **Planted copies of Day 2's report** (fetched 181 → 99; a pay claim's $148,000 → $99,000) | all three caught | `evidence/planted-day2-check-report-output.txt` |
 
 ## Folder map
 
@@ -135,22 +145,35 @@ python3 -m js4 run
   - `report.py` and `check_report.py`: P9 and P10.
   - `injection.py` and `__main__.py`.
 - **`jsagent/`, `js3/`, `GATE.md`, `FILTER.md`, `filter-v1*.json`, `persona/`, `demo/`, `data/`:**
-  inherited from JS3 and unchanged, except one dated row in GATE.md's budget table.
+  inherited from JS3 and unchanged, except one dated row in GATE.md's budget table. FILTER.md's links
+  to `FILTER-NOTES.md`, `results/`, `labels/` and `js3/whatif.py` point to files that stay in JS3's
+  folder (`fall-2026/shreyash-y/js3-filter-tool-score` at `4e40a2b0`).
 - **`runs/`:**
   - `20261125T220655Z/`: JS3's live run, the Day 1 source.
   - `20261130-day1-SEEDED/` and `20261130-day2-LIVE/`.
   - `memory/`: the real notes.
   - `premortem-*` and `injection-*`: scratch copies and their runs.
 - **`seed/`:** the replay map for the 2026-11-25 bytes, and the PLANTED injection fixture.
-- **`evidence/`:** test runs before and after each fix, the edge-check outputs, the diff, the planted
-  copies, the premortem and injection results, and Shreyash's inputs.
+- **`evidence/`:**
+  - test runs before and after each fix, and the edge-check outputs;
+  - the diff;
+  - the first planted copies (the newer ones are in `runs/planted/`);
+  - the premortem and injection results;
+  - the independent review and the recheck;
+  - Shreyash's inputs.
+- **Size:** the folder is about 85 MB. Most of it is raw responses: every run saves its own copy, and
+  the SEEDED runs save byte-identical copies of the 2026-11-25 files (git stores those once). They
+  stay, because the run checks (E3, check-report) read them.
 
 ## Known limitations
 
 These are discussed in EVIDENCE.md section 5, MEMORY.md section 8 and WATCHERS.md section 3.
 
-- **A wrong but well-formed notes version** can be seen only at write time. In T2, E9 caught it, but
-  `notes verify` later did not.
+- **A change that is declared, well-formed and wrong** (such as a fact from a wrong parse) passes
+  every check of the notes. Undeclared and lost changes are caught now. Until the 18:10 fix they were
+  not: T2's lost update passed `notes verify`.
+- **The second proposal after a stale write is automatic** when no key overlaps. Chapter 12 asks for a
+  review. A conflict in meaning across different keys would not be seen.
 - **"Still listed" means the board served the posting**, not that the employer is hiring. Ashby
   postings are list only.
 - **The location and sponsorship checks are term lists.** They find sentences; they do not understand
@@ -180,8 +203,9 @@ How:          Claude Code wrote the code and the tests; the tests named above we
               bytes. [Shreyash: say which of these you ran or checked yourself, and how.]
 Not checked:  - Whether a job is open: the lookups show what each board served, not whether the
                 employer is hiring; Ashby postings have no second check.
-              - A wrong but well-formed notes version after the fact: T2 left one that
-                notes verify cannot see; only E9, at write time, caught it.
+              - A notes change that is declared, well-formed and wrong: undeclared and lost
+                changes are caught since the review fix, declared wrong ones are not.
+              - Each site's terms of use: not re-read for this assignment.
               - os.link's atomicity on a network file system or across machines.
               - Whether a quote supports its claim beyond the rules coded (e.g. the sponsorship
                 sentences are found, not understood).

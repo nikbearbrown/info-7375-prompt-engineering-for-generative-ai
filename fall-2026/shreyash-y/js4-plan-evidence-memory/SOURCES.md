@@ -32,7 +32,8 @@
 - The public job-list APIs of Greenhouse (`oscar`, `klaviyo`), Lever (`palantir`, `whoop`, and the
   nonexistent `oscarhealth-doesnotexist`) and Ashby (`linear`). They were read live on 2026-11-25 by
   JS3's run and on 2026-11-30 by Day 2.
-- The single-posting endpoints of Greenhouse and Lever were read on 2026-11-30 (18 lookups).
+- The single-posting endpoints of Greenhouse and Lever were read on 2026-11-30: 18 lookups, of which
+  17 answered and 1 timed out after 10 s.
 - All requests were GET requests to three allow-listed hosts, with no login. The agent never applies,
   emails, messages or logs in.
 - One **PLANTED** posting, written for the injection test (`seed/planted-injection/`, `js4/injection.py`),
@@ -61,8 +62,11 @@ folder:
 
 It saw only `plan/review-prompt.md`. Its full answer is `plan/review-claude-2026-11-30.json`, unedited.
 
-**A helper agent** (a Claude Code subagent) read Chapters 10–12 and the prerequisites and returned the
-digest described above.
+**Two helper agents** (Claude Code subagents, `claude-opus-5-5`):
+- **One read Chapters 10–12 and the prerequisites** and returned the digest described above.
+- **The other graded commit `ee1ce0b` as a strict TA**, on copies, from 17:41 to 18:02 EST. Its report
+  is saved unedited in `evidence/ta-review-2026-11-30.md`. Its findings, and what was done about each,
+  are in FRICTIONAL.md (entries 15–16) and PLAN.md section 13 (v2.2).
 
 **No language model runs inside the agent.** Every check in the evidence matrix is code or a lookup
 against the source.
