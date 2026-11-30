@@ -1,6 +1,6 @@
 # EVIDENCE — the tool evidence matrix and the checks that ran
 
-**Status: Claude's draft. Waiting for my review.** It is drawn from:
+**Status: Reviewed.** It is drawn from:
 - the two live runs, `runs/2026-11-30T144719Z_day2/` (under v1.2) and `runs/2026-11-30T154818Z_day3/` (under v1.3)
 - the re-check `runs/2026-11-30T154809Z_recheck_v1.3/`
 - the demonstrations `runs/2026-11-30T144913Z_demos/`

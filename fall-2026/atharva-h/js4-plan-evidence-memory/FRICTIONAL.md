@@ -138,3 +138,15 @@ Each entry says what I tried, what happened, what I accepted, changed, or reject
 - **What Claude said and did:** the warnings came from its own test code opening files without closing them. It fixed them (commit `05bee18`), changing only how the tests read files, not what they check, and confirmed the suite still passes with those warnings turned into errors.
 - **My second run,** at `05bee18`: 34 tests, `OK`, no warnings. Then `python3 preflight.py` printed `preflight: ok` (order S0–S10; 14 boards need 23 requests).
 - **What this means for the review:** the fix for each review criticism I accepted is now checked by a test I ran myself (`review/tests.md`).
+
+## 2026-11-30 — Reviewed, signed, precheck, zip
+- **What I did:** reviewed `EVIDENCE.md`, `MEMORY.md`, `README.md`, `SOURCES.md`, and `SIGNOFF.md`, marked them reviewed, and signed `SIGNOFF.md` ("Atharva Hambir, 30 Nov 2026").
+- **What Claude fixed in `SOURCES.md`:** a module listed twice, and the "Pending" review row, which now says I reviewed and signed.
+- **Precheck (run with AI help):**
+  - 34 tests pass, and `preflight.py` prints ok
+  - no `.DS_Store`, caches, lock, or temp files are tracked
+  - no email address or home path anywhere in the folder
+  - no file over 4 MB
+  - every JS4 commit touches only `fall-2026/atharva-h/js4-plan-evidence-memory/`
+- **The zip:** built from the committed files only (`git archive`) as `Hambir_Atharva_INFO7375_JS4.zip`.
+- **Not pushed:** pushing waits for my separate "yes, push".

@@ -1,6 +1,6 @@
 # MEMORY — versions, the stale write, the two-day diff, and the premortem
 
-**Status: Claude's draft, from `state/`, `runs/2026-11-30T144719Z_day2/` (v1.2), and `runs/2026-11-30T154818Z_day3/` (v1.3). Waiting for my review.**
+**Status: From `state/`, `runs/2026-11-30T144719Z_day2/` (v1.2), and `runs/2026-11-30T154818Z_day3/` (v1.3). Reviewed.**
 
 ## The memory file and its versions
 - **The file:** `state/memory.json`, versioned by `store.py`. Each write states the revision it read. Under an exclusive file lock, a mismatch is rejected and logged; otherwise the new content is written to a temporary file, moved into place with `os.replace`, and the revision goes up by one.

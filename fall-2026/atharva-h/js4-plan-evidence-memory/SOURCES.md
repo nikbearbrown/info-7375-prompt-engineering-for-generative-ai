@@ -23,7 +23,7 @@
 
 - **Where the behavior described comes from:** the saved responses in `baseline/` and `runs/*/raw/`.
 
-**Python standard library modules used:** `json`, `gzip`, `datetime`, `hashlib`, `fcntl`, `os`, `re`, `subprocess`, `threading`, `copy`, `datetime`, `time`, `argparse`, `traceback`, `tempfile`, `shutil`, `glob`, `urllib`, `socket`, `html.parser`, `unittest`, and `unittest.mock`.
+**Python standard library modules used:** `json`, `gzip`, `hashlib`, `fcntl`, `os`, `re`, `subprocess`, `threading`, `copy`, `datetime`, `time`, `argparse`, `traceback`, `tempfile`, `shutil`, `glob`, `urllib`, `socket`, `html.parser`, `unittest`, and `unittest.mock`.
 
 ## What Claude Code contributed
 - **When:** I used Claude Code (desktop app, Claude Opus 5.5) in sessions on 2026-11-30.
@@ -37,6 +37,6 @@
 | Baseline | Froze the 23 files from commit `6c2dde8`, checked three ways against JS3's own trace sizes | Gave the 23-file count, and required the hashes be frozen before the run |
 | Code and tests | Wrote every Python file and all 34 tests. Ran the smoke run, the tests, the live run, and the demonstrations. Found and fixed its own `BadGzipFile` bug (T7) and two mistakes in its own tests. | — |
 | Live runs | Ran day 2 after my "yes". After I asked why the pay fix and the version history weren't there from the start, admitted that both were its own gaps. Found the memory absence bug while preparing the second run. Wrote v1.3, re-checked day 2's saved data, and ran day 3. | Approved v1.2 and the first run. Pushed for the two improvements, and approved v1.3 and the day-3 run ("yes do both now"). |
-| Documents | Drafted `README.md`, `EVIDENCE.md`, `MEMORY.md`, `review/tests.md`, this file, `SIGNOFF.md`, and the `FRICTIONAL.md` entries | **Pending:** review them, and sign `SIGNOFF.md` |
+| Documents | Drafted `README.md`, `EVIDENCE.md`, `MEMORY.md`, `review/tests.md`, this file, `SIGNOFF.md`, and the `FRICTIONAL.md` entries | Reviewed them, and signed `SIGNOFF.md` |
 
 I am responsible for everything submitted here and can explain any part of it.

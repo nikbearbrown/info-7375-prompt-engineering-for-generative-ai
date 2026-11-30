@@ -1,6 +1,6 @@
 # Sign-off — Job-Search Agent 4
 
-**Status: Claude's draft. The signature is blank until I have checked every row myself.**
+**Status: Signed.**
 
 ## Checked
 
@@ -40,7 +40,7 @@
 - **That the agent judges a posting's worth for Riley,** or applies, emails, or contacts anyone.
 
 ## Signed or withheld
-Signed or withheld: ____________
+Signed or withheld: Atharva Hambir, 30 Nov 2026
 
 ## Driver's seat
 
