@@ -3,7 +3,7 @@
 > **Authorship note:** The decisions, judgments, and predictions in this section are mine. I used ChatGPT to help organize and revise some of the wording. See `SOURCES.md` for the AI assistance disclosure.
 
 *Text below typed by me in chat 2026-11-30 (my second version, replacing the first), copied unedited. Claude Code
-wrote only the original prompts (2026-11-26). Signature: mine, added only after I reviewed the whole document.*
+wrote only the original prompts (2026-11-26). Signature: mine, typed by me in chat on 2026-11-30 after reviewing the whole document.*
 
 ```text
 Sign-off — Job-Search Agent 4
@@ -35,7 +35,7 @@ Not claiming: I am not claiming that all remembered postings are live, that the 
               accurate, or that the agent catches every incorrect new-posting claim. The evidence demonstrates the
               behavior observed in the recorded runs and my own checks, with the limitations listed above.
 
-Signed or withheld: ____________ (name, date)
+Signed or withheld: Signed — Arundhati Kandelkar 30/11/2026
 ```
 
 ## Driver's seat
