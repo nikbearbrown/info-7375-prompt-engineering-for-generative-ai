@@ -60,6 +60,10 @@ No Claude calls in the agent itself (`max_claude_calls_per_run: 0`). Claude Code
 | evidence matrix | `evidence/EVIDENCE-MATRIX.md` |
 
 ## Exact commands (from this folder)
+
+> Re-running writes new timestamps into `state/` and `out/`, over the recorded evidence. To keep the recorded runs as
+> submitted, run in a copy of this folder (or `git checkout -- state out` afterwards). Live commands (`day` without
+> `--seeded`, `live-check`) make GET requests to the two allow-listed hosts only.
 ```bash
 python3 -m unittest discover -s tests -t .
 ```
