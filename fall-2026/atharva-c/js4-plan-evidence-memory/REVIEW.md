@@ -2,7 +2,7 @@
 
 - **Reviewer:** Claude, as a first reviewer: a fresh subagent (Opus 5.5) with no access to the drafting reasoning. Its full report is in `review/claude-review-2026-11-29.md`, verbatim, with the prompt.
 - **Reviewed:** commit `3586d97` (PLAN.md v1.0 + plan.json v1.0).
-- **Not reviewed by a person yet.** No classmate or TA has reviewed this plan. The table below was checked by Claude (the drafting session) against the committed code. **Atharva still has to confirm the "Checked how" column himself before signing off** (see `SIGNOFF.md`).
+- **Not reviewed by a person yet.** No classmate or TA has reviewed this plan. The table below was checked by Claude (the drafting session) against the committed code. **I (Atharva) still have to confirm the "Checked how" column myself before signing off** (see `SIGNOFF.md`).
 
 ## Timing note (honesty)
 
