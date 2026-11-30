@@ -60,3 +60,13 @@ def check_all(ids, fetch, timeout):
         result, detail = classify(pid, r)
         res.append({"id": pid, "url": url, "http": http, "result": result, "detail": detail, "at": at})
     return res
+
+
+def split_unchecked(remembered, missing_ids, picked):
+    """Day-3 regression: missing ids not checked are either already gone in memory (S5 never re-checks them) or
+    left out because of the budget. Only the second kind is 'unchecked (budget)'."""
+    picked = set(picked); out = {"already_gone": [], "unchecked_budget": []}
+    for pid in missing_ids:
+        if pid in picked: continue
+        out["already_gone" if (remembered.get(pid) or {}).get("status") == "gone" else "unchecked_budget"].append(pid)
+    return out

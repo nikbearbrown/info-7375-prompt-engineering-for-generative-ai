@@ -84,9 +84,11 @@ def main(argv=None):
     lc = liveness.check_all(ids, make_fetch(pol, follow_redirects=False), bud["request_timeout_s"])
     for x in lc: x["why_checked"] = "missing_from_list" if x["id"] in pick else "control: still listed"
     jw(pol, f"out/{run}/live_checks.json", lc)
-    unchecked = [p for p in diff["missing_from_list"] if p not in pick]
+    sp = liveness.split_unchecked(snap.data, diff["missing_from_list"], [x["id"] for x in lc])   # day-3 regression
+    unchecked = sp["unchecked_budget"]
     from collections import Counter
-    say(f"[S5] checked {len(lc)} (missing {len(pick)}, control {len(ctrl)}): {dict(Counter((x['why_checked'], x['result']) for x in lc))}; missing but unchecked (budget) {len(unchecked)}")
+    say(f"[S5] checked {len(lc)} (missing {len(pick)}, control {len(ctrl)}): {dict(Counter((x['why_checked'], x['result']) for x in lc))}; "
+        f"missing and already gone in memory (not re-checked) {len(sp['already_gone'])}; missing but unchecked (budget) {len(unchecked)}")
     # S6 filter v1.2 on new postings
     cfg = load_filter(ROOT / "filters/filter_v1.2.json")
     ds = [evaluate(today[p], cfg) for p in diff["new"]]
@@ -152,7 +154,7 @@ def main(argv=None):
     # S10 report
     after = st.read().data
     lines = [f"# Run {run} report ({now()})", "", f"- memory: version {snap.version} -> {written}", f"- boards: {states}",
-             f"- diff: new {dg['new']}, still listed {dg['still_listed']}, missing from list {dg['missing_from_list']} (checked {len(pick)}, unchecked {len(unchecked)}), not compared {dg['not_compared']}",
+             f"- diff: new {dg['new']}, still listed {dg['still_listed']}, missing from list {dg['missing_from_list']} (checked {len(pick)}, already gone {len(sp['already_gone'])}, unchecked for budget {len(unchecked)}), not compared {dg['not_compared']}",
              f"- direct GETs: gone {dg['gone_confirmed']}, live {dg['live_confirmed']}, unknown {dg['unknown_after_check']}",
              f"- recount from saved files: {'every number and memory change checks out' if not mism else mism}",
              f"- shortlisted by filter v1.2: {len(short)}" + (" (S7 and S8 had nothing to do)" if not short else ""),
