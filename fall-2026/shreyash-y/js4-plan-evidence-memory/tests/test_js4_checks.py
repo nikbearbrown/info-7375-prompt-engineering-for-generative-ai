@@ -127,6 +127,19 @@ class StillListed(unittest.TestCase):
                          "WV4 confirms a fact from the memory that holds it: zero confirmations")
 
 
+class New(unittest.TestCase):
+    def test_a_posting_already_in_the_notes_is_not_described_as_new(self):
+        """Day 2's report said "new to the notes, not newly posted" for postings that were already in the
+        notes (a wording bug; the result was right). Written after Day 2, before the fix."""
+        job = lever_job("x")
+        notes = {"postings": {"lever:acme:x": {"board": "acme", "id": job["id"], "status": {"value": "listed"}}}, "boards": {}}
+        r = checks.verify(claim("new", False), ctx(job, notes_read=notes, board_prev_observed_at="2026-11-25T22:06:57+00:00"))
+        self.assertEqual(r["result"], "verified")
+        self.assertNotIn("new to the notes", r["establishes"])
+        r = checks.verify(claim("new", True), ctx(job, board_prev_observed_at="2026-11-25T22:06:57+00:00"))
+        self.assertIn("new to notes v0003", r["establishes"])
+
+
 class OwnRoute(unittest.TestCase):
     def test_a_check_that_is_the_producing_route_cannot_verify(self):
         job = lever_job("The pay is $100,000 - $120,000.")

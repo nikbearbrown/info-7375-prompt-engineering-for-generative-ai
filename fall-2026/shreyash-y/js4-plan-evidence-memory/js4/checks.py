@@ -101,10 +101,14 @@ def check_new(claim, ctx):
           "posted_after_previous_check": after}
     if recomputed != claim["value"]:
         return result(claim, "failed", name, "nothing", f"the recount says new={recomputed}, the claim says {claim['value']}", **ev)
-    return result(claim, "verified", name, f"new={recomputed} relative to notes v{ctx['notes_version']:04d}; "
-                  + ("the board's own date is after the previous check" if after else
-                     "the board's own date is before the previous check: new to the notes, not newly posted" if after is False
-                     else "no previous check of this board, so 'newly posted' is not established"), **ev)
+    v = f"v{ctx['notes_version']:04d}"
+    if recomputed:
+        when = ("the board's own date is after the previous check: newly posted" if after else
+                "the board's own date is before the previous check: new to the notes, not newly posted" if after is False
+                else "no previous check of this board, so 'newly posted' is not established")
+        return result(claim, "verified", name, f"new to notes {v}; {when}", **ev)
+    # Fixed after Day 2 (2026-11-30): the first wording said "new to the notes, not newly posted" here too.
+    return result(claim, "verified", name, f"already in notes {v}, as the claim says", **ev)
 
 
 def check_location(claim, ctx):
