@@ -38,8 +38,19 @@ def seed(base):
     return {"entries": entries, "boards": boards}
 
 
+def changes(data, key, fresh):
+    """v1.3: what changed on this board since MEMORY's view, not the frozen baseline's.
+    newly_absent: postings memory has as present that today's successful response lacks.
+    newly_present: postings in today's response that memory doesn't have as present."""
+    present_before = {e["id"] for e in data["entries"].values() if e["board"] == key and e["present_latest"]}
+    today = set(fresh[key]["ids"])
+    return {"newly_absent": sorted(present_before - today), "newly_present": sorted(today - present_before)}
+
+
 def apply_boards(data, keys, fresh, diff_out):
-    """Memory content with these boards updated from today's snapshot. Other boards are untouched."""
+    """Memory content with these boards updated from today's snapshot. Other boards are untouched.
+    v1.3: absence is decided against memory (changes()), so a posting first seen in a later run and then
+    gone is marked absent too. v1.2 used the diff against the frozen baseline, which missed that case."""
     data = copy.deepcopy(data)
     for key in keys:
         d, f = diff_out[key], fresh[key]
@@ -49,7 +60,10 @@ def apply_boards(data, keys, fresh, diff_out):
             continue
         src = {"run": f["source_run"], "raw": f["raw"], "sha256": f["sha256"], "fetched": f["fetched"],
                "label": "fresh"}
-        data["boards"][key] = {"latest_successful_snapshot": src}
+        ch = changes(data, key, fresh)
+        data["boards"][key] = {"latest_successful_snapshot": src,
+                               "changes_this_run": {"newly_absent": len(ch["newly_absent"]),
+                                                    "newly_present": len(ch["newly_present"])}}
         present = set(f["ids"])
         by_id = {p["id"]: p for p in f["postings"]}
         for pid in present:
@@ -57,7 +71,7 @@ def apply_boards(data, keys, fresh, diff_out):
             e = data["entries"].get(k) or {"board": key, "id": pid, "title": by_id[pid]["title"], "first_seen": src}
             e.update(last_seen=src, present_latest=True, absent_from=None)
             data["entries"][k] = e
-        for pid in d["absent"]:
+        for pid in ch["newly_absent"]:
             e = data["entries"][f"{key}/{pid}"]
             e.update(present_latest=False, absent_from={"run": src["run"], "fetched": src["fetched"],
                                                         "meaning": "absent from this board response"})

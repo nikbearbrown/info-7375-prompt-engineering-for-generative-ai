@@ -351,5 +351,75 @@ class Injection(unittest.TestCase):
         self.assertIsNone(claims_step.validate('{"verdict": "keep"}'))
 
 
+class V13_PayAndSponsorship(unittest.TestCase):
+    """PLAN v1.3, reopened decision 1: the false friends the first live run showed, as fixed test cases."""
+
+    def p(self, text):
+        return {"key": "t/t/1", "title": "Analyst", "locations": ["NYC"], "text": text}
+
+    def test_health_plan_and_stipend_amounts_are_not_pay(self):
+        self.assertEqual(checks.pay_claim(self.p("We have health plans (some as low as $0 per paycheck).\n"
+                                                 "$100 monthly work-from-home stipend"))["status"], "not stated")
+
+    def test_real_salary_lines_are_pay_including_a_pay_word_on_the_line_before(self):
+        c = checks.pay_claim(self.p("The reasonably estimated yearly salary for this role is:\n$99,000—$132,000 USD"))
+        self.assertEqual(c["amounts"][0]["quote"], "$99,000—$132,000 USD")
+        self.assertEqual(c["amounts"][0]["period_words"], "yearly")
+        c = checks.pay_claim(self.p("health plans as low as $0 per paycheck.\nThe applicable salary range for "
+                                    "this position is $90,000 - $112,000 USD."))
+        self.assertEqual([a["quote"] for a in c["amounts"]], ["$90,000 - $112,000 USD"])
+
+    def test_pay_is_never_computed(self):
+        c = checks.pay_claim(self.p("Hourly rate: $25 - $30 per hour"))
+        self.assertEqual(c["amounts"][0]["quote"], "$25 - $30 per hour")
+        self.assertNotIn("annual", json.dumps(c))
+
+    def test_social_events_are_not_sponsorship_but_visa_lines_are(self):
+        self.assertEqual(checks.sponsorship_claim(self.p("Virtual company-sponsored social events."))["status"], "not stated")
+        c = checks.sponsorship_claim(self.p("We are able to sponsor H-1B visas for this role."))
+        self.assertTrue(c["status"].startswith("mentions sponsorship"))
+        self.assertEqual(checks.sponsorship_claim(self.p("This employer does not sponsor visas."))["status"],
+                         "refuses sponsorship")
+        # Recorded, not fixed: frozen filter v1.2's R4 has "does not sponsor" but not "do not sponsor", so this
+        # refusal is only reported as a sponsorship mention, with its quote, and does not reject the posting.
+        self.assertTrue(checks.sponsorship_claim(self.p("We do not sponsor visas."))["status"].startswith("mentions"))
+
+
+class V13_History(unittest.TestCase):
+    def test_every_commit_keeps_its_content_and_history_is_never_overwritten(self):
+        d = sandbox()
+        store = VersionedStore(Tools(Policy(root=d)), "state/notes.json")
+        store.write(0, {"n": 1}, "a")
+        store.write(1, {"n": 2}, "a")
+        for rev, n in ((1, 1), (2, 2)):
+            with open(os.path.join(d, "state", "history", f"notes.r{rev}.json.gz"), "rb") as f:
+                self.assertEqual(json.loads(gzip.decompress(f.read()))["data"], {"n": n})
+        with self.assertRaises(FileExistsError):
+            open(os.path.join(d, "state", "history", "notes.r2.json.gz"), "xb")
+
+
+class V13_ThreeRuns(unittest.TestCase):
+    def test_a_posting_first_seen_in_run_2_and_gone_in_run_3_is_absent_in_memory(self):
+        """CONSTRUCTED: run 2 adds a synthetic Lever posting; run 3 lacks it. v1.2 would have kept it
+        present, because it was never in the frozen baseline."""
+        d = sandbox()
+        sid = "synthetic-new-0001"
+        r2 = run_agent({"label": "run2", "add_synthetic": {"api.lever.co/v0/postings/xsolla": sid}}, d)
+        self.assertEqual(r2["out"]["exit"], "finished")
+        import time
+        time.sleep(1.1)  # run folders are named to the second
+        r3 = run_agent({"label": "run3"}, d)
+        mem = json.load(open(os.path.join(d, "state", "memory.json")))["data"]
+        e = mem["entries"][f"lever/xsolla/{sid}"]
+        self.assertFalse(e["present_latest"])
+        self.assertEqual(e["absent_from"]["run"], r3["out"]["run"])
+        diff3 = json.load(open(os.path.join(d, r3["run_dir"], "diff.json")))["lever/xsolla"]
+        self.assertNotIn(sid, diff3["absent"])  # the baseline diff can't see it: the v1.2 bug
+        c5 = [c for c in json.load(open(os.path.join(d, r3["run_dir"], "checks.json")))["results"]
+              if c["check"] == "C5" and c["board"] == "lever/xsolla"][0]
+        self.assertEqual((c5["result"], c5["newly_absent"], c5["recomputed_absent"]), ("pass", 1, 1))
+        self.assertTrue(os.path.exists(os.path.join(d, "state", "history", "memory.r5.json.gz")))
+
+
 if __name__ == "__main__":
     unittest.main()

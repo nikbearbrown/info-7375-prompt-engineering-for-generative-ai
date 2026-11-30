@@ -7,10 +7,13 @@ revision goes up by one. The version check and the write happen inside the same 
 can never both pass the check against the same revision.
 
 Every commit and every rejection is appended to state/store_log.jsonl and to the run's trace.
+v1.3: every committed revision's full content is also kept, compressed, as
+state/history/<file>.r<N>.json.gz. It is written once, with "x" mode, and never overwritten.
 The store never interprets the content it stores: notes text is data, never instructions.
 """
 import datetime as dt
 import fcntl
+import gzip
 import json
 import os
 
@@ -60,8 +63,15 @@ class VersionedStore:
                     f.flush()
                     os.fsync(f.fileno())
                 os.replace(tmp, self.target)
+                name = os.path.basename(self.path).rsplit(".", 1)[0]
+                hist_rel = f"state/history/{name}.r{based_on + 1}.json.gz"
+                hist = self.tools.policy.check_write(hist_rel)
+                os.makedirs(os.path.dirname(hist), exist_ok=True)
+                with open(hist, "xb") as f:
+                    f.write(gzip.compress(body, mtime=0))
                 if self.trace:
                     self.trace.write(self.path + ".tmp", via="store")
+                    self.trace.write(hist_rel, via="store")
                 self._log("committed", writer, based_on, based_on + 1, note)
                 return based_on + 1
             finally:

@@ -131,8 +131,11 @@ def run(label=None, live_claims=True, policy=None, now=None, ask=claims_step.ask
         # S7
         trace.enter("S7")
         present = {k: f["ids"] for k, f in fresh.items() if f["status"] == "ok"}
+        mem_before = mem.read()["data"]
+        mem_changes = {k: M.changes(mem_before, k, fresh) for k, f in fresh.items() if f["status"] == "ok"}
         results_c = (checks.c1_present(tools, fresh, boards, present) + checks.c2_new(tools, base, fresh, boards, diff_out)
-                     + checks.c3_quotes(kept, records))
+                     + checks.c3_quotes(kept, records)
+                     + checks.c5_since_last(tools, mem_before, fresh, boards, mem_changes))
         facts = {p["key"]: {"title": p["title"], "location": checks.location_claim(p),
                             "sponsorship": checks.sponsorship_claim(p), "pay": checks.pay_claim(p)} for p in kept}
         for c in results_c:
@@ -254,7 +257,13 @@ def report(summary, base, fresh, diff_out, kept, records, facts, results_c, mem,
                          f"({e['last_seen']['label']}, `{e['last_seen']['raw']}`); absent from run "
                          f"`{e['absent_from']['run']}`")
             shown += 1
-    lines += ["" if shown else "_None today._", "", "## Kept postings (filter v1.2) and their checked claims", ""]
+    lines += ["" if shown else "_None today._", "", "## Since the previous run (memory, checked by C5)", "",
+              "Changes against memory's latest successful snapshot of each board, not the frozen baseline.", "",
+              "| Board | Previous snapshot fetched | Newly absent | Newly present |", "|---|---|---|---|"]
+    for x in [c for c in results_c if c["check"] == "C5"]:
+        if x["result"] != "skip":
+            lines.append(f"| {x['board']} | {x['previous_fetched']} | {x['newly_absent']} | {x['newly_present']} |")
+    lines += ["", "## Kept postings (filter v1.2) and their checked claims", ""]
     for p in kept:
         f, r = facts[p["key"]], records[p["key"]]
         lines += [f"### {md(p['title'])} ({p['key']})", "",

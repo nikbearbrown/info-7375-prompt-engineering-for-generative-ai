@@ -32,6 +32,16 @@ for url_part in spec.get("empty", []):
 for url_part, text in spec.get("replace_text", {}).items():
     url = next(u for u in bodies if url_part in u)
     bodies[url] = bodies[url].replace(text[0].encode(), text[1].encode())
+for url_part, new_id in spec.get("add_synthetic", {}).items():
+    url = next(u for u in bodies if url_part in u)
+    data = json.loads(bodies[url])
+    jobs = data if isinstance(data, list) else data["jobs"]
+    copy_ = dict(jobs[0], id=new_id)
+    copy_["text" if isinstance(data, list) else "title"] = "SYNTHETIC TEST POSTING (constructed)"
+    jobs.append(copy_)
+    if isinstance(data, dict) and "meta" in data:
+        data["meta"]["total"] = len(jobs)
+    bodies[url] = json.dumps(data).encode()
 transient = spec.get("transient", [])
 def fake(self, req, timeout):
     if any(t in req.full_url for t in transient):
@@ -43,7 +53,7 @@ def ask(text, timeout):
         return {"result": json.dumps({"claims": [{"property": k, "status": "supported", "quote": "an invented quote"}
                 for k in ("role", "seniority", "years", "location", "sponsorship", "skills")]}), "modelUsage": {}}
     raise AssertionError("no live call expected")
-run_dir, out = agent.run(label="test", live_claims=spec.get("live", False), sleep=lambda _: None, ask=ask)
+run_dir, out = agent.run(label=spec.get("label", "test"), live_claims=spec.get("live", False), sleep=lambda _: None, ask=ask)
 json.dump({"run_dir": run_dir, "out": out}, sys.stdout, default=str)
 '''
 
