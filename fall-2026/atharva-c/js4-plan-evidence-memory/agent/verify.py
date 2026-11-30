@@ -18,7 +18,11 @@ fails differently from the generator):
   sponsorship      quote must be a verbatim substring of the raw text and mention
                    sponsorship/authorization; 'not stated' fails if the raw text mentions it
   pay              quote must be a verbatim substring of the raw text, and the two numbers
-                   parsed from the quote (separate parser) must equal the claim
+                   parsed from the quote (separate parser) must equal the claim.
+                   v1.3 (check_pay_tiers): the claim must list as many tiers as there are
+                   $ ranges in the raw text (counted with this module's own regex), and each
+                   tier's label must be the nearest label before its quote. Applied to every
+                   claim that has tiers, and to old claims with --strict-pay.
 """
 
 from __future__ import annotations
@@ -72,6 +76,36 @@ def check_pay(claim, source_text: str):
     return row(claim, "pass" if nums == want else "fail", {"min": nums[0] if nums else None,
                "max": nums[1] if len(nums) > 1 else None},
                "" if nums == want else "numbers in the claim differ from the numbers in the quote")
+
+
+def check_pay_tiers(claim, source_text: str):
+    """v1.3: does the claim account for every $ range in the source, each under its own label?"""
+    src = source_text or ""
+    found = ANY_RANGE.findall(src)
+    m = len(found)
+    v = claim.get("value")
+    if v is None:
+        return row(claim, "fail" if m else "pass", {"ranges_in_source": m, "tiers_claimed": 0},
+                   f"source has {m} $ ranges but the claim says none" if m else "")
+    tiers = v.get("tiers")
+    if tiers is None:      # a v1.2 claim: first range only
+        return row(claim, "fail" if m > 1 else "pass", {"ranges_in_source": m, "tiers_claimed": 1},
+                   f"claim lists 1 of {m} pay ranges in the source" if m > 1 else "")
+    rd = {"ranges_in_source": m, "tiers_claimed": len(tiers)}
+    if len(tiers) != m:
+        return row(claim, "fail", rd, f"claim lists {len(tiers)} of {m} pay ranges in the source")
+    pos = 0
+    for i, t in enumerate(tiers):
+        q = src.find(t.get("quote") or "\0", pos)
+        if q < 0:
+            return row(claim, "fail", rd, f"tier {i + 1}: quote not found in the source (in order)")
+        if _quote_nums(t["quote"]) != [t["min"], t["max"]]:
+            return row(claim, "fail", rd, f"tier {i + 1}: numbers differ from its quote")
+        lab = src.rfind(t.get("label") or "\0", 0, q)
+        if lab < 0 or ANY_RANGE.search(src, lab, q):
+            return row(claim, "fail", rd, f"tier {i + 1}: label is not the nearest label before its range")
+        pos = q + len(t["quote"])
+    return row(claim, "pass", rd, "")
 
 
 def check_sponsorship(claim, source_text: str):
@@ -158,7 +192,8 @@ def recount(run_dir: Path, ok_today: list[str], prev_raw_dir, prev_ok: list[str]
     return rc, t_ids, p_ids, today
 
 
-def verify(run_dir: Path, claims, liveness_rows, prev_raw_dir, prev_ok, ok_today, root: Path):
+def verify(run_dir: Path, claims, liveness_rows, prev_raw_dir, prev_ok, ok_today, root: Path,
+           strict_pay: bool = False):
     rc, t_ids, p_ids, today = recount(run_dir, ok_today, prev_raw_dir, prev_ok, liveness_rows)
     rows = []
     for c in claims:
@@ -188,7 +223,13 @@ def verify(run_dir: Path, claims, liveness_rows, prev_raw_dir, prev_ok, ok_today
         elif k == "sponsorship":
             rows.append(check_sponsorship(c, raw_text(board, src["ats"], job)))
         elif k == "pay":
-            rows.append(check_pay(c, raw_text(board, src["ats"], job)))
+            text = raw_text(board, src["ats"], job)
+            r = check_pay(c, text)
+            if strict_pay or (isinstance(c.get("value"), dict) and "tiers" in c["value"]):
+                r2 = check_pay_tiers(c, text)
+                if r2["result"] == "fail":
+                    r = dict(r2, why=r2["why"] if r["result"] == "pass" else f"{r['why']}; {r2['why']}")
+            rows.append(r)
         else:
             rows.append(row(c, "fail", None, f"no check for kind {k}"))
     return rows, rc
@@ -217,6 +258,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m agent.verify")
     ap.add_argument("run_dir")
     ap.add_argument("--plant", action="append", default=[], help="claim_id=value, planted error (labeled)")
+    ap.add_argument("--strict-pay", action="store_true",
+                    help="v1.3: also require every pay claim to list every $ range in the source")
     args = ap.parse_args(argv)
     root = Path.cwd()
     rd = Path(args.run_dir)
@@ -228,10 +271,11 @@ def main(argv=None) -> int:
     for spec in args.plant:
         claims, what = plant(claims, spec)
         planted.append(what)
-    rows, rc = verify(rd, claims, lv, meta["prev_raw_dir"], meta["prev_ok"], meta["ok_boards"], root)
+    rows, rc = verify(rd, claims, lv, meta["prev_raw_dir"], meta["prev_ok"], meta["ok_boards"], root,
+                      strict_pay=args.strict_pay)
     fails = [r for r in rows if r["result"] == "fail"]
     status = "verified" if not fails else "WITHHELD"
-    print(f"{rd}: {len(rows)} claims, {len(rows) - len(fails)} pass, {len(fails)} fail -> summary {status}")
+    print(f"{rd}{' (--strict-pay)' if args.strict_pay else ''}: {len(rows)} claims, {len(rows) - len(fails)} pass, {len(fails)} fail -> summary {status}")
     for r in fails:
         print(f"  FAIL {r['id']}: claim {r['value']!r}, re-derived {r['rederived']!r} ({r['why']})")
     if planted:

@@ -13,7 +13,9 @@ Per shortlisted posting (worker A keeps it today):
     location     the location string                            (posting field)
     remote       true if the location says Remote               (posting field)
     sponsorship  what the posting says, with a verbatim quote   (posting text)
-    pay          first $ range in the text, with the quote      (posting text)
+    pay          EVERY $ range in the text, each with its label  (posting text)
+                 and quote (v1.3; v1.2 claimed only the first range: the
+                 multi-tier gap found by hand on affirm:8017340003)
 """
 
 from __future__ import annotations
@@ -32,11 +34,35 @@ def _num(s: str, k: str | None) -> int:
     return int(round(v * 1000 if k else v))
 
 
+def _label_for(text: str, start: int) -> str:
+    """The words that name a pay range: the text before it on its line, or, if the
+    range sits alone on its line (Robinhood zones), the previous non-empty line."""
+    ls = text.rfind("\n", 0, start) + 1
+    label = text[ls:start].strip().rstrip(":").strip()
+    end = ls - 1
+    while not label and end > 0:
+        ps = text.rfind("\n", 0, end) + 1
+        label = text[ps:end].strip().rstrip(":").strip()
+        end = ps - 1
+    return label
+
+
+def extract_pay_tiers(text: str) -> list[dict]:
+    """[{label, min, max, quote}] for every $ range, in text order (PLAN v1.3)."""
+    text = text or ""
+    out = []
+    for m in PAY.finditer(text):
+        out.append({"label": _label_for(text, m.start()), "min": _num(m.group(1), m.group(2)),
+                    "max": _num(m.group(3), m.group(4)), "quote": m.group(0).rstrip()})
+    return out
+
+
 def extract_pay(text: str):
-    m = PAY.search(text or "")
-    if not m:
+    """The first range only (the v1.2 rule); kept for the v1.2 tests and the before/after comparison."""
+    ts = extract_pay_tiers(text)
+    if not ts:
         return None
-    return {"min": _num(m.group(1), m.group(2)), "max": _num(m.group(3), m.group(4)), "quote": m.group(0)}
+    return {"min": ts[0]["min"], "max": ts[0]["max"], "quote": ts[0]["quote"]}
 
 
 def _sentence(text: str, start: int, end: int) -> str:
@@ -100,8 +126,15 @@ def build(run_id: str, postings: list[dict], diff: dict, liveness: list[dict], n
         s = extract_sponsorship(p["text"])
         claims.append({"id": f"{uid}:sponsorship", "kind": "sponsorship", "uid": uid, "value": s["value"],
                        "quote": s["quote"], "evidence": ev})
-        pay = extract_pay(p["text"])
-        claims.append({"id": f"{uid}:pay", "kind": "pay", "uid": uid,
-                       "value": None if pay is None else {"min": pay["min"], "max": pay["max"]},
-                       "quote": None if pay is None else pay["quote"], "evidence": ev})
+        claims.append(pay_claim(uid, p["text"], ev))
     return claims
+
+
+def pay_claim(uid: str, text: str, evidence: dict) -> dict:
+    """v1.3 pay claim: first range as min/max (unchanged shape) plus every tier."""
+    ts = extract_pay_tiers(text)
+    if not ts:
+        return {"id": f"{uid}:pay", "kind": "pay", "uid": uid, "value": None, "quote": None, "evidence": evidence}
+    return {"id": f"{uid}:pay", "kind": "pay", "uid": uid,
+            "value": {"min": ts[0]["min"], "max": ts[0]["max"], "tiers": ts},
+            "quote": ts[0]["quote"], "evidence": evidence}

@@ -300,12 +300,15 @@ class Run:
                 byk.setdefault(c["uid"], {})[c["kind"]] = c
         for u, k in byk.items():
             pay = k["pay"]["value"]
-            pay_s = f"${pay['min']:,}–${pay['max']:,}" if pay else "not stated"
+            if pay and pay.get("tiers"):
+                pay_s = "; ".join(f"${t['min']:,}–${t['max']:,} ({N.render_quote(t['label'])})" for t in pay["tiers"])
+            else:
+                pay_s = f"${pay['min']:,}–${pay['max']:,}" if pay else "not stated"
             title = N.render_quote(notes[u]["A"]["quoted_title"])
             L_ += [f"| `{u}` | {title} | {N.render_quote(k['location']['value'] or '')} | {k['live']['value']} | "
                    f"{'yes' if k['new']['value'] else 'no'} | {k['sponsorship']['value']} | {pay_s} |"]
         L_ += ["", "Listed means it appeared in today's board list. Live means its own API page returned 200 today. "
-               "Pay is the first $ range in the posting text.", ""]
+               "Pay lists every $ range in the posting text with its label (v1.3).", ""]
         return "\n".join(L_) + "\n"
 
 
