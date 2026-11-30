@@ -158,8 +158,10 @@ class Run:
 
         # S5 liveness
         lmeta = {}
-        if seeded:
-            rows, lmeta = [], {"skipped": "seeded"}
+        if self.replay:
+            # Any replay skips live liveness. (Before this fix only seeded replays did, so the
+            # stale-write demo rerun at 04:43 UTC made 20 unplanned live GETs; see FRICTIONAL.md.)
+            rows, lmeta = [], {"skipped": "seeded" if seeded else "replay"}
             self.w("liveness.jsonl", jl([lmeta]))
         else:
             targets = self.liveness_targets(mem_p, diff, budget)
@@ -168,7 +170,7 @@ class Run:
             lmeta = {"targets": len(targets), "checked": len(rows), "not_checked": [t["uid"] for t in rest]}
             self.w("liveness.jsonl", jl(rows))
         self.step("S5 liveness", **{k: (len(v) if isinstance(v, list) else v) for k, v in lmeta.items()})
-        self.edge("S5->S7,S8,S9 liveness", E.check_liveness(rows, lmeta, budget, pol, mem_p, seeded))
+        self.edge("S5->S7,S8,S9 liveness", E.check_liveness(rows, lmeta, budget, pol, mem_p, bool(self.replay)))
 
         # S6 workers -> one notes file
         notes = Store(root / "notes", "notes", guard=pol.check_write)

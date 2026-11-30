@@ -126,11 +126,11 @@ def check_diff(d, mem, postings, report):
     return p
 
 
-def check_liveness(rows, meta, budget, policy, mem, seeded: bool):
+def check_liveness(rows, meta, budget, policy, mem, replay: bool):
     p = []
-    if seeded:
-        if rows or meta.get("skipped") != "seeded":
-            p.append("seeded run must have 0 liveness rows and skipped=seeded")
+    if replay:
+        if rows or meta.get("skipped") not in ("seeded", "replay"):
+            p.append("a replay must have 0 liveness rows and skipped=seeded|replay")
         return p
     if len(rows) > budget["max_liveness_requests"]:
         p.append(f"{len(rows)} liveness rows > budget {budget['max_liveness_requests']}")
