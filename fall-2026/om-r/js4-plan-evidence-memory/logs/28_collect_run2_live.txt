@@ -1,0 +1,17 @@
+Mon Nov 30 12:11:46 UTC 2026
+# JS2 loop imported from /Users/omraut/Desktop/js2-loop-tools-diff/agent/loop.py
+# writing under /Users/omraut/Desktop/js4-plan-evidence-memory (evidence/, state/, logs/ only - JS2 WritePolicy)
+JS2 loop run 2026-11-30T12:11:46+00:00  EXIT: finished
+  requests 6/15  elapsed 30.563s/120s  board limit 5
+  gitlab               ok           243 postings in response, 0 new, 1 removed  (1 request(s))
+  stripe               ok           772 postings in response, 2 new, 0 removed  (1 request(s))
+  palantir             ok           301 postings in response, 0 new, 0 removed  (4 request(s))
+  new postings:
+    - [stripe] id 8420599: Account Executive, Enterprise, Irish Market 
+      https://stripe.com/jobs/search?gh_jid=8420599
+    - [stripe] id 8076652: Fraud Operations Associate (Mandarin Speaking)
+      https://stripe.com/jobs/search?gh_jid=8076652
+  removed postings (in the previous fetch, absent from this one):
+    - [gitlab] id 8926653002
+  run log: logs/run_20261130T121146Z.json
+# exit code: 0

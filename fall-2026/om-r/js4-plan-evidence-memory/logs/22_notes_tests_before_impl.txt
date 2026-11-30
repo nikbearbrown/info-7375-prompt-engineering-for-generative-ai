@@ -1,0 +1,18 @@
+E
+======================================================================
+ERROR: test_notes (unittest.loader._FailedTest.test_notes)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_notes
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/omraut/Desktop/js4-plan-evidence-memory/tests/test_notes.py", line 7, in <module>
+    from js4 import notes, store
+ImportError: cannot import name 'notes' from 'js4' (/Users/omraut/Desktop/js4-plan-evidence-memory/js4/__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

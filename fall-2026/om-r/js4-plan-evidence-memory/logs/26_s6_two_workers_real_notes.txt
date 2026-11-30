@@ -1,0 +1,15 @@
+Mon Nov 30 09:31:29 UTC 2026
+# S6 for real: workers A and B as two processes on state/notes.json (real store), released together
+worker A: {"worker": "A", "attempts": 2, "rejections": 1, "version": 2, "entries": 7, "result": "written"}
+worker B: {"worker": "B", "attempts": 1, "rejections": 0, "version": 1, "entries": 7, "result": "written"}
+notes.json version 2 written_by worker-A | 7 postings, 7 with both slots
+  gitlab:8940982002 | A: relevant [] | B: blocked_on_key
+  gitlab:8704363002 | A: relevant [] | B: blocked_on_key
+  gitlab:8556658002 | A: relevant [] | B: blocked_on_key
+  gitlab:8738179002 | A: relevant [] | B: blocked_on_key
+  gitlab:8937275002 | A: relevant [] | B: blocked_on_key
+  gitlab:8891698002 | A: relevant [] | B: blocked_on_key
+  stripe:8175656 | A: relevant [] | B: blocked_on_key
+{"at": "2026-11-30T09:31:32.058098+00:00", "store": "notes.json", "pid": 57621, "event": "write", "writer": "worker-B", "version": 1}
+{"at": "2026-11-30T09:31:32.058400+00:00", "store": "notes.json", "pid": 57620, "event": "stale_write_rejected", "writer": "worker-A", "expected": 0, "actual": 1}
+{"at": "2026-11-30T09:31:32.059982+00:00", "store": "notes.json", "pid": 57620, "event": "write", "writer": "worker-A", "version": 2}

@@ -1,0 +1,63 @@
+{
+ "config": "naive/start",
+ "trial": 8,
+ "outcome": "silent_loss",
+ "final_version": 1,
+ "final_written_by": "worker-B",
+ "postings_in_file": 7,
+ "postings_with_both_slots": 0,
+ "missing_slots": {
+  "gitlab:8940982002": [
+   "A"
+  ],
+  "gitlab:8704363002": [
+   "A"
+  ],
+  "gitlab:8556658002": [
+   "A"
+  ],
+  "gitlab:8738179002": [
+   "A"
+  ],
+  "gitlab:8937275002": [
+   "A"
+  ],
+  "gitlab:8891698002": [
+   "A"
+  ],
+  "stripe:8175656": [
+   "A"
+  ]
+ },
+ "rejections_logged": 0,
+ "events": [
+  {
+   "at": "2026-11-30T09:27:06.520478+00:00",
+   "store": "notes.json",
+   "pid": 56010,
+   "event": "write",
+   "writer": "worker-A",
+   "version": 1
+  },
+  {
+   "at": "2026-11-30T09:27:06.520834+00:00",
+   "store": "notes.json",
+   "pid": 56011,
+   "event": "write",
+   "writer": "worker-B",
+   "version": 1
+  }
+ ],
+ "workers": {
+  "A": {
+   "exit": 0,
+   "stdout": "{\"worker\": \"A\", \"attempts\": 1, \"rejections\": 0, \"version\": 1, \"entries\": 7, \"result\": \"written\"}",
+   "stderr": ""
+  },
+  "B": {
+   "exit": 0,
+   "stdout": "{\"worker\": \"B\", \"attempts\": 1, \"rejections\": 0, \"version\": 1, \"entries\": 7, \"result\": \"written\"}",
+   "stderr": ""
+  }
+ }
+}

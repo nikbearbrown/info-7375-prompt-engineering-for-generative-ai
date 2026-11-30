@@ -1,0 +1,50 @@
+{
+ "config": "real/after_read",
+ "trial": 14,
+ "outcome": "both_present",
+ "final_version": 2,
+ "final_written_by": "worker-A",
+ "postings_in_file": 7,
+ "postings_with_both_slots": 7,
+ "missing_slots": {},
+ "rejections_logged": 1,
+ "events": [
+  {
+   "at": "2026-11-30T09:29:32.533650+00:00",
+   "store": "notes.json",
+   "pid": 56938,
+   "event": "write",
+   "writer": "worker-B",
+   "version": 1
+  },
+  {
+   "at": "2026-11-30T09:29:32.533936+00:00",
+   "store": "notes.json",
+   "pid": 56937,
+   "event": "stale_write_rejected",
+   "writer": "worker-A",
+   "expected": 0,
+   "actual": 1
+  },
+  {
+   "at": "2026-11-30T09:29:32.535709+00:00",
+   "store": "notes.json",
+   "pid": 56937,
+   "event": "write",
+   "writer": "worker-A",
+   "version": 2
+  }
+ ],
+ "workers": {
+  "A": {
+   "exit": 0,
+   "stdout": "{\"worker\": \"A\", \"attempts\": 2, \"rejections\": 1, \"version\": 2, \"entries\": 7, \"result\": \"written\"}",
+   "stderr": ""
+  },
+  "B": {
+   "exit": 0,
+   "stdout": "{\"worker\": \"B\", \"attempts\": 1, \"rejections\": 0, \"version\": 1, \"entries\": 7, \"result\": \"written\"}",
+   "stderr": ""
+  }
+ }
+}

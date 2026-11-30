@@ -1,0 +1,41 @@
+memory v1 (written 2026-11-30T09:22:30.353569+00:00 by js3-20261121T132140Z:S5)
+memory v2 (written 2026-11-30T09:22:32.549612+00:00 by 20261130T091131Z:S5)
+
+board        seen v1   seen v2  fetch v1  fetch v2   new  removed
+gitlab           246       264       246       244    18       20   (run 20261130T091131Z, baseline=False)
+palantir         308       309       308       301     1        8   (run 20261130T091131Z, baseline=False)
+stripe           778       830       778       770    52       60   (run 20261130T091131Z, baseline=False)
+
+posting-level changes:
+  added (first seen in v2): 71
+  live -> gone: 88
+  still live, last_seen_live refreshed: 1244
+
+live -> gone (88), by board: {'gitlab': 20, 'stripe': 60, 'palantir': 8}
+  gitlab:8638232002  'AI Transformation Owner, CRO'
+     v1: status live  since js3-20261121T132140Z (2026-11-21T13:21:40+00:00), evidence gitlab_20261121T132140Z.json
+     v2: status gone  by check 'live' in run 20261130T091131Z: id absent from run 20261130T091131Z's fetch (244 ids)
+  gitlab:8932246002  'Business Development Representative, Financial Services '
+     v1: status live  since js3-20261121T132140Z (2026-11-21T13:21:40+00:00), evidence gitlab_20261121T132140Z.json
+     v2: status gone  by check 'live' in run 20261130T091131Z: id absent from run 20261130T091131Z's fetch (244 ids)
+  gitlab:8939857002  'Business Development Representative, Financial Services - UKI'
+     v1: status live  since js3-20261121T132140Z (2026-11-21T13:21:40+00:00), evidence gitlab_20261121T132140Z.json
+     v2: status gone  by check 'live' in run 20261130T091131Z: id absent from run 20261130T091131Z's fetch (244 ids)
+  gitlab:8932248002  'Business Development Representative - West'
+     v1: status live  since js3-20261121T132140Z (2026-11-21T13:21:40+00:00), evidence gitlab_20261121T132140Z.json
+     v2: status gone  by check 'live' in run 20261130T091131Z: id absent from run 20261130T091131Z's fetch (244 ids)
+  gitlab:8948050002  'Candidate Experience Specialist, Contractor (EMEA)'
+     v1: status live  since js3-20261121T132140Z (2026-11-21T13:21:40+00:00), evidence gitlab_20261121T132140Z.json
+     v2: status gone  by check 'live' in run 20261130T091131Z: id absent from run 20261130T091131Z's fetch (244 ids)
+  gitlab:8929253002  'Candidate Experience Specialist, Team Lead (AMER)'
+     v1: status live  since js3-20261121T132140Z (2026-11-21T13:21:40+00:00), evidence gitlab_20261121T132140Z.json
+     v2: status gone  by check 'live' in run 20261130T091131Z: id absent from run 20261130T091131Z's fetch (244 ids)
+
+check 2 (new) on run 20261130T091131Z's relevant postings, JS2 report vs memory v1:
+  gitlab:8940982002  new=False (JS2 run report)  memory says new=True  -> contradicted
+  gitlab:8704363002  new=False (JS2 run report)  memory says new=False  -> supported
+  gitlab:8556658002  new=False (JS2 run report)  memory says new=True  -> contradicted
+  gitlab:8738179002  new=False (JS2 run report)  memory says new=False  -> supported
+  gitlab:8937275002  new=False (JS2 run report)  memory says new=True  -> contradicted
+  gitlab:8891698002  new=False (JS2 run report)  memory says new=False  -> supported
+  stripe:8175656  new=False (JS2 run report)  memory says new=False  -> supported
