@@ -67,6 +67,7 @@ What each does, in order: all 62 tests; plan check (acyclic and executable); Day
 | Two workers, independence, premortem & injection | `WORKERS.md`, `PREMORTEM.md`, `out/premortem/result.json`, `out/independence.txt` |
 | Sign-off & driver's seat boundaries | `SIGNOFF.md` |
 | Sources & engineering friction log | `SOURCES.md`, `FRICTIONAL.md` |
+| Local commit hashes cited in the docs → commits on this branch | `COMMIT_MAP.md` |
 
 ## Directory Layout
 
