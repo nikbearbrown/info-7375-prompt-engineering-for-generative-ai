@@ -5,9 +5,9 @@ import socket
 import urllib.error
 import urllib.request
 
-from .policy import PolicyError, check_url
+from js4.policy import PolicyError, check_url
 
-USER_AGENT = "info7375-js3-student-agent/0.1 (read-only public job boards)"
+USER_AGENT = "info7375-js4-student-agent/0.1 (read-only public job boards)"
 
 
 class Timeout(Exception):

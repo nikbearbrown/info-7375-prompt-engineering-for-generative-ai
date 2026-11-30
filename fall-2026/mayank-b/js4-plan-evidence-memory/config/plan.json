@@ -1,0 +1,28 @@
+{
+  "_source": "Machine copy of PLAN.md §1-§2 (v0.2). tests/test_plan.py checks that every step and edge here matches the mermaid graph in PLAN.md.",
+  "version": "0.2",
+  "steps": [
+    {"id": "S0", "after": [], "inputs": ["plan-approval", "approved-files"], "outputs": ["gate-ok"]},
+    {"id": "S1", "after": ["S0"], "inputs": ["gate-ok", "config"], "outputs": ["validated-config", "order"]},
+    {"id": "S2", "after": ["S1"], "inputs": ["validated-config"], "outputs": ["raw", "trace"], "hosts": ["boards-api.greenhouse.io", "api.ashbyhq.com"]},
+    {"id": "S3", "after": ["S2"], "inputs": ["raw"], "outputs": ["records"]},
+    {"id": "S4", "after": ["S3"], "inputs": ["records", "memory"], "outputs": ["diff", "memory-version-read"]},
+    {"id": "S5", "after": ["S4"], "inputs": ["diff"], "outputs": ["liveness"], "hosts": ["boards-api.greenhouse.io", "api.ashbyhq.com"]},
+    {"id": "S6", "after": ["S2", "S3", "S4"], "inputs": ["records", "diff", "raw", "claude-cli"], "outputs": ["claims"]},
+    {"id": "S7", "after": ["S2", "S3", "S6"], "inputs": ["claims", "raw", "records", "claim-rules"], "outputs": ["checks"]},
+    {"id": "S8", "after": ["S4", "S5", "S7"], "inputs": ["diff", "liveness", "checks", "memory-version-read"], "outputs": ["memory-new-version"]},
+    {"id": "S9", "after": ["S8"], "inputs": ["liveness", "checks", "notes"], "outputs": ["notes-new-version"]},
+    {"id": "S10", "after": ["S8", "S9"], "inputs": ["memory-new-version", "notes-new-version", "claude-cli"], "outputs": ["summary", "narration"]},
+    {"id": "S11", "after": ["S3", "S5", "S7", "S10"], "inputs": ["summary", "narration", "trace", "records", "liveness", "checks"], "outputs": ["summary-check"]}
+  ],
+  "preconditions": {
+    "plan-approval": {"kind": "file", "path": "config/plan-approval.json"},
+    "approved-files": {"kind": "file", "path": "PLAN.md"},
+    "config": {"kind": "file", "path": "config/budgets.json"},
+    "memory": {"kind": "file", "path": "state/memory.json"},
+    "notes": {"kind": "file", "path": "state/notes.json"},
+    "claim-rules": {"kind": "file", "path": "config/claim-rules.json"},
+    "claude-cli": {"kind": "claude"}
+  },
+  "worst_case_list_requests": 9
+}

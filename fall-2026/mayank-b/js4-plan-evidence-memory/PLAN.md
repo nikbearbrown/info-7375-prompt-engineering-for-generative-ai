@@ -1,9 +1,9 @@
 # PLAN.md: the JS4 search run, written before the run
 
-**Version 0.2, 2026-11-30.**
+**Version 0.2, 2026-11-30, approved by me (§9).**
 - **History.** v0.1 (commit `4c430e24`, 04:25 ET) was reviewed by Claude Opus 5.5 at 04:25–04:29 ET (§8). Claude Code then drafted v0.2 from that review.
 - **Open choices.** Choices still open for me are marked ★.
-- **Status.** Nothing in this plan has run yet. The JS4 agent has not been run once. Code is being written against this plan, and its tests use fixtures only.
+- **Status at approval.** The JS4 agent had not been run once. The code was written against this plan, and its 49 tests used fixtures only.
 - **Time.** All times are UTC in files. Days are named by their US Eastern date.
 - **Changes.** My approval is §9. A finding after approval reopens a decision in §10, with its date and reason. The approved text above it is not rewritten.
 
@@ -58,7 +58,7 @@ Each runs S2–S9 on its own boards, as a separate OS process. They share `state
 | S2 fetch | One GET per board list, with ≤ 1 retry only for a timeout, network error or 5xx. The replay day reads saved files instead | the board plan; budgets | `runs/<id>/<watcher>/raw/*` plus SHA-256; `trace.jsonl`, with a UTC time on every line | GET to `boards-api.greenhouse.io` and `api.ashbyhq.com`; writes `runs/<id>/` |
 | S3 parse + filter | Normalize the postings; run the JS3 filter | raw | `records.jsonl`: board, id, title, location, the structured fields as given (`isRemote`, `workplaceType`, Greenhouse `Location Type`, `first_published`/`publishedAt`), verdict, matched words | read raw; write `runs/<id>/` |
 | S4 diff | Read memory (version N, at this moment) and compare, **per board**. A board with no memory entry is a **baseline**: nothing new, nothing missing. A board whose fetch failed today has no missing postings | records; memory version N | `diff.json`: new, still listed, missing (only postings memory holds as `listed`), reappeared | read state; write `runs/<id>/` |
-| S5 liveness | Check each missing posting, plus ★ 5 seeded still-listed controls | `diff.json` | `liveness.json`: `listed` / `gone` / `uncertain` / `unchecked(reason)`, with HTTP status, UTC time and source | Greenhouse: `GET /v1/boards/{b}/jobs/{id}`. Ashby: one second list fetch (§2, condition 2) |
+| S5 liveness | Check each missing posting, plus ★ 5 seeded still-listed Greenhouse controls (3 Anthropic, 2 HubSpot) | `diff.json` | `liveness.json`: `listed` / `gone` / `uncertain` / `unchecked(reason)`, with HTTP status, UTC time and source | Greenhouse: `GET /v1/boards/{b}/jobs/{id}`. Ashby: one second list fetch (§2, condition 2) |
 | S6 claims | Claude Haiku 5.5 (Claude Code CLI, `--tools ""`, JSON schema) reads each selected posting's text. It returns location, remote status, sponsorship and pay: each a value from a fixed set, plus a verbatim quote, or `not stated` | the selection (§5), from `records.jsonl` + `diff.json` (new ones first), and the text from raw | `claims/<id>.json` (the verbatim CLI response, with its UTC time), `claims.jsonl` | `claude -p`, no tools; write `runs/<id>/` |
 | S7 check claims | Python only, never Claude. Normalize the text; check that the quote is in the source; check the value against an **independent reading** (§3) | `claims.jsonl`; raw; records; `config/claim-rules.json` | `checks.jsonl`: `supported` / `contradicted` / `not-found` / `conflicting-source` / `unverifiable` / `call-failed`, with the evidence | read; write `runs/<id>/` |
 | S8 commit memory | Merge the watcher's facts into memory with expected version N (§4 revision rule) | diff, liveness, checks, the version read at S4 | memory version N+1, or a stale-write rejection, then **reread and re-merge** once | write `state/memory.json`, `state/versions/`, `state/rejections.jsonl`, only through `memory.write()` |
@@ -165,15 +165,17 @@ Each condition is checked on a run's own files by `js4.py verify-run runs/<id>`,
 
 ## 5. Budgets, and who can change them
 
-| Budget (per run day) | Value |
-|---|---|
-| list requests | ★ 9 (4 boards + ≤ 4 retries + 1 Notion recheck) |
-| Greenhouse per-posting requests | ★ 60, sequential, ≥ 1 s apart |
-| Claude calls, S6 | ★ W-GH 20, W-AS 10: new kept postings first, then a seeded sample of 5 HubSpot, 10 Notion, and the rest Anthropic-kept. The sample is labelled *sample, not the kept set* (review C3) |
-| Claude calls, S10 | 1, plus a 1-token probe |
-| seconds per watcher | ★ 900 |
-| request timeout | 10 s |
-| quote length kept in the notes | ≤ 300 characters |
+| Budget (per run day) | Value | `config/budgets.json` key |
+|---|---|---|
+| list requests | ★ 9 (4 boards + ≤ 4 retries + 1 Notion recheck) | `list_requests` |
+| Greenhouse per-posting requests | ★ 60, sequential, ≥ 1 s apart | `detail_requests`, `detail_spacing_seconds` |
+| still-listed liveness controls | ★ 5 seeded: 3 Anthropic + 2 HubSpot | `liveness_controls` |
+| Claude calls, S6 | ★ W-GH 20, W-AS 10: new kept postings first, then a seeded sample of 5 HubSpot, 10 Notion, and the rest Anthropic-kept. The sample is labelled *sample, not the kept set* (review C3). At most 3 calls at a time | `claude_calls`, `claude_parallel` |
+| Claude calls, S10 | 1, plus a 1-token probe | `narration_calls` |
+| seconds per watcher | ★ 900 | `seconds_per_watcher` |
+| request timeout | 10 s | `request_timeout_seconds` |
+| how long a held write (P1 trigger) may wait | 600 s | `hold_seconds` |
+| quote length kept in the notes | ≤ 300 characters | `quote_max_chars` |
 
 Only I can change a budget, and only like this:
 1. a dated line in §10;
@@ -213,9 +215,9 @@ The matrix is in `EVIDENCE-MATRIX.md`, which will be written with the code. The 
 - **When:** 2026-11-30T09:25:32Z, about 3 min 49 s.
 - **Prompt and response:** `review/review-prompt.md`, and the verbatim response in `review/claude-review-v0.1.md`.
 - **What it found:** 14 counterexamples (C1–C14), untestable edges, and present-tense claims about files that did not exist yet.
-- **The check of each criticism against the files:** `review/VERIFY.md`, with commands in `review/verify-commands.sh`. Claude Code ran it; **my own verdict column is mine to fill.**
+- **The check of each criticism against the files:** `review/VERIFY.md`, with commands in `review/verify-commands.sh`, run by Claude Code. My verdicts, chosen in chat: agree on all, partly on C5 and C13.
 
-**The counterexample that changed the plan: ★ C1.**
+**The counterexample that changed the plan: C1** (my choice).
 - Every Anthropic posting (635 of 635 on day 1) contains "We do sponsor visas!", and the next sentence says they cannot sponsor "for every role and every candidate".
 - In v0.1, S7 checked only that Claude's quote was in the text. So "sponsors", quoting "We do sponsor visas!", would have been `supported` and stored as a fact for a person who needs sponsorship.
 - In v0.2 the value is checked by separate phrase rules over the whole text, and that sentence reads as `case-by-case` (§3).
@@ -240,7 +242,13 @@ The matrix is in `EVIDENCE-MATRIX.md`, which will be written with the code. The 
 
 ★ **A decision reopened from JS2.** In JS2 I approved every `seen-ids` write by hand. In JS4 the watchers write memory themselves, under the version rule, because two concurrent writers are the point of the exercise. My approval of this plan is the human gate, and the day's memory diff is in the summary for me to read.
 
-_Not approved yet. When I approve, `config/plan-approval.json` records my name, the date, and the SHA-256 of `PLAN.md`, `config/plan.json`, `config/budgets.json` and `config/claim-rules.json`._
+**Approved by Mayank Bhadrasen on 2026-11-30, about 05:20 ET, in the Claude Code chat:** "all ★".
+- This took every ★ choice in the decisions list, D1–D10, including "approve PLAN v0.2". The question and my answer are verbatim in `notes/approval-chat-2026-11-30.txt`.
+- Claude Code recorded the approval at 10:26Z in `config/plan-approval.json`, with the SHA-256 of the four files S0 checks.
+- **Two consistency edits made after the question and before recording,** both in §5 and `config/budgets.json`, and both told to me in chat:
+  - (a) the 5 controls are split 3 Anthropic + 2 HubSpot;
+  - (b) every budgets.json key is now a row in §5, which adds `claude_parallel` = 3 and `hold_seconds` = 600.
+  If I disagree with either, it becomes a §10 change and a new approval.
 
 ## 10. Changes after approval
 
