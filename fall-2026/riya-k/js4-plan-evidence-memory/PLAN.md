@@ -1,6 +1,6 @@
 # PLAN — Job-Search Agent 4
 
-Riya Kapadnis · INFO 7375 · **v1.1, 2026-11-30, still before any JS4 code or run.**
+Riya Kapadnis · INFO 7375 · **v1.1, 2026-11-30, written before any JS4 code or run** · v1.2 amendment after Day 1 (§11).
 v1.0 (commit `d4947cb`) was written from my four design choices (start point and boards, two-day design, two
 workers, premortem failure), picked in chat on 2026-11-30. Claude Code wrote the wording. v1.0 was then reviewed (§8),
 and v1.1 is v1.0 plus the review changes logged in §9. To see the plan as it was before review:
@@ -225,3 +225,14 @@ as rare. This counterexample showed it runs every time.
 |---|---|---|
 | v1.0 | 2026-11-30 | first version, from my four choices, before any code or run (`d4947cb`) |
 | v1.1 | 2026-11-30 | review changes #1–#21 (§9); budgets confirmed by me. Still before any code or run |
+| v1.2 | 2026-11-30 (after Day 1) | **two later findings reopened earlier decisions** (§11): the lookup sample (§5) and the sponsorship phrase rule (EVIDENCE.md). Day 0 and Day 1 ran under v1.1 and are not re-run or edited |
+
+## 11. Later findings that reopened a decision (logged, not edited in)
+
+§5 and EVIDENCE.md above still say what v1.1 said. Day 0 and Day 1 ran under those rules. These amendments apply
+from Day 2 on. I chose both in chat on 2026-11-30, after reading `FINDINGS.md`.
+
+| # | Found in | What v1.1 decided | What the run showed | Amendment (v1.2) |
+|---|---|---|---|---|
+| A1 | Day 1 live (`20261130T200933Z-day1-live`) | lookups go first to "gone?" candidates, then to new postings, up to 5 per board | there were 138 and 127 candidates, so **all 10 lookups went to candidates and no listed posting got a C-LIVE check** (C-LIVE: 2,567 `not run`). "Live" was never checked against the source | per Greenhouse board: **3** "gone?" candidates (id ascending) + **2** `new_since` postings (id ascending). If either group has fewer, the other fills. Budget unchanged (10) |
+| A2 | Day 1 claims (FINDINGS F2) | sponsorship phrases as in EVIDENCE.md v1.0 | Notion's "requires authorization to work in the United States **without employer sponsorship** now or in the future" was labeled only `mentions`. OpenAI's "will sponsor the clearance process" was labeled `says_sponsorship`. **C-QUOTE passed all of them, because the quotes are real.** | `without (employer\|visa\|immigration) sponsorship` → `says_no_sponsorship`. "sponsor the (security) clearance" is not visa sponsorship (→ `mentions`). Tests written first and shown failing (`tests/logs/03-*`). "Executive/technical sponsor(s)" stays `mentions`, a known harmless false friend |
