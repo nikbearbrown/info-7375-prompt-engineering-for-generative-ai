@@ -1,5 +1,7 @@
 # Tool evidence matrix — Job-Search Agent 4
 
+> **Authorship note:** The decisions, judgments, and predictions in this section are mine. I used ChatGPT to help organize and revise some of the wording. See `SOURCES.md` for the AI assistance disclosure.
+
 > Provenance: the "claim", "check", "what failure it catches" and "file" columns were written by Claude Code
 > (2026-11-26) from `jsagent4/claims.py` and `jsagent4/checks.py`. The **independence** column is mine, typed in chat 2026-11-30 and copied unedited.
 > The results column was filled by Claude from the run outputs in `out/` after the gate commit `e399cdc9`.

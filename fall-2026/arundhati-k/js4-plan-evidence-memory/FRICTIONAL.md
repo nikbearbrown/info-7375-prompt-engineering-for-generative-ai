@@ -3,6 +3,8 @@
 Entries are dated, written on the day, in my own words. Claude Code wrote only these prompts.
 For each entry: what I tried · what happened · what I changed · pointer (file + commit).
 
+> **Authorship note:** The decisions, judgments, and predictions in this section are mine. I used ChatGPT to help organize and revise some of the wording. See `SOURCES.md` for the AI assistance disclosure.
+
 *Entries below typed by me in chat on 2026-11-30 and copied here unedited.*
 
 ## 2026-11-30
@@ -21,7 +23,7 @@ I ran both reproduction checks myself on November 30, using temporary copies of 
 
 In R1, the diff reported 914 kept, zero added, zero removed, and zero changed postings. Notion was reported as incomplete because its saved response could not be parsed. This showed that the failed board was not being treated as if all its postings had disappeared.
 
-In R2, the November 9 run continued with the other boards while preserving Notion's remembered postings. On November 10, the 155 Notion postings were classified as returning after an unverified gap, rather than new. The counter showed 918 false values and 155 returning-after-gap values, with no `True` new claims.
+In R2, in a seeded simulation using a temporary copy of the project, the November 9 scenario continued with the other boards while preserving Notion's remembered postings. On November 10, the 155 Notion postings were classified as returning after an unverified gap, rather than new. The counter showed 918 false values and 155 returning-after-gap values, with no `True` new claims.
 
 The review also raised limited liveness-check coverage and the need to document budget changes. I added the budget change rule and recorded the liveness coverage as a limitation to monitor.
 

@@ -2,8 +2,10 @@
 
 Arundhati K · persona Rohan Desai (fictional) · started from my JS3 agent (`../js3-filter-tool-score/`)
 
-> Status: DRAFT. Nothing in this folder has been run yet. Sections marked [ARUNDHATI] (bold) are mine to write in my
-> own words. The step list in section 1 was proposed by Claude (2026-11-26) as a starting structure; I accept,
+> **Authorship note:** The decisions, judgments, and predictions in this section are mine. I used ChatGPT to help organize and revise some of the wording. See `SOURCES.md` for the AI assistance disclosure.
+
+> Status: complete; committed at `e399cdc9` before any run (runs followed in `dc6429bd`). Sections marked as mine were written by me
+> (see the authorship note above). The step list in section 1 was proposed by Claude (2026-11-26) as a starting structure; I accept,
 > change or reject it below.
 
 ## 1. Steps (Claude-proposed structure — I edit this)
@@ -150,6 +152,7 @@ after the fix is in `evidence/review/02-my-checks.md`. The change is logged in �
 |---|---|---|---|---|
 | 2026-11-30 | Review R2: Notion failed on run A → on run B all 155 Notion postings were claimed `new` (scratch copy). R1: diff showed the failed board as 174 removed. | §4 rule 2 covered only the day a board fails, not the next run or the diff | Added the §4 rule above; code to compare against each board's last successful snapshot, `new` → "returning after an unverified gap", diff marks a failed board incomplete | (code commit to follow) |
 | 2026-11-30 | Review R4: §5 said budget changes are documented but not where | §5 change authority | Rule added under §5 (my wording): changes go in PLAN.md with date, previous and new limits, and reason, before the next run | this commit |
+| 2026-11-30 (after the runs) | I disclosed ChatGPT help in SOURCES.md | provenance labels only, no plan decision | Authorship note added at the top; status line updated. No rule, edge, budget or step changed | (next commit) |
 
 ---
 _Claude note 2026-11-26 (not part of the plan): code for S1–S7 exists in `jsagent4/`, tests only, no run. The

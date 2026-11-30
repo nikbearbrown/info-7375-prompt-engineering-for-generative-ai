@@ -1,5 +1,7 @@
 # PREMORTEM.md — shared memory (written BEFORE triggering the failure)
 
+> **Authorship note:** The decisions, judgments, and predictions in this section are mine. I used ChatGPT to help organize and revise some of the wording. See `SOURCES.md` for the AI assistance disclosure.
+
 ## The setup (Claude's description of the code, 2026-11-26; prompts below are questions only)
 
 Two kinds of shared memory exist:

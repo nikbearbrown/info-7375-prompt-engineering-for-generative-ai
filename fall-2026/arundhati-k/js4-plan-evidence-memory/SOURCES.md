@@ -48,10 +48,10 @@ SEEDED (`data/raw/PROVENANCE.md`). Live day: `data/raw/<date>/` once I run it. N
 
 ## What I did
 
-*Typed by me in chat 2026-11-30, copied unedited.*
+*Typed by me in chat 2026-11-30, copied unedited; two wording fixes chosen by me later the same night ("agent rules and limits", "planning decisions, review responses, and counterexample").*
 
-* Made the planning decisions for the agent, including the filter rules, memory behavior, failure handling, and run budgets.
-* Wrote PLAN.md §2–8, including my review responses, the counterexample, and the changes I wanted made to the plan.
+* Made the planning decisions for the agent, including the agent rules and limits, memory behavior, failure handling, and run budgets.
+* Wrote PLAN.md planning decisions, review responses, and counterexample, including my review responses, the counterexample, and the changes I wanted made to the plan.
 * Ran the R1 and R2 reproduction commands myself and inspected their actual outputs. My results are saved in `evidence/review/02-my-checks.md`.
 * Wrote my PREMORTEM prediction before the trigger was run and committed it in `e399cdc9`.
 * Reviewed the compare-and-set results and wrote the Prediction vs Result reflection based on the recorded outputs.
