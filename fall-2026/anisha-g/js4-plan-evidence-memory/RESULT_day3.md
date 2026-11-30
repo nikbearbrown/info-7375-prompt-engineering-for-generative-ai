@@ -41,7 +41,7 @@
   - location on word boundaries ("Bangalore" vs "Bangalore"; "Boston" vs "Boston, MA": both supported).
   - **Did not fire, because nothing triggered them:** telecommuting, not-stated vs a structured remote (no day-3 board location says remote), the null-value pay quote, and the negation in remote.
   - **So day 3 does not yet test those four rules.**
-- **Location "not stated" while the board has a structured location** (5 of 8): Claude reads only the text, so this is true of the text. The checker does not flag it; for remote, v1.3 does. Not changed.
+- **Location "not stated" while the board has a structured location** (6 of 8): Claude reads only the text, so this is true of the text. The checker does not flag it; for remote, v1.3 does. Not changed.
 
 ## Liveness GETs on 2026-11-30
 - **35 in the run, plus 2 by `tools/check_one.py`.** The second of those was a mistake (a repeated command, output discarded).

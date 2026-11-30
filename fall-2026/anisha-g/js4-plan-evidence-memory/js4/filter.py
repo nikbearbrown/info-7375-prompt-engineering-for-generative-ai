@@ -77,7 +77,7 @@ def load_corpus(path="data/corpus.jsonl.gz"):
     with op(path, "rt", encoding="utf-8") as f: return [json.loads(l) for l in f if l.strip()]
 
 def main(argv):
-    from js4.policy import Policy
+    from js4.policy import Policy   # JS4: was js3.policy
     fpath = argv[1] if len(argv) > 1 else "filters/filter_v1.0.json"
     cfg = load_filter(fpath); corpus = load_corpus()
     ds = [evaluate(p, cfg) for p in corpus]

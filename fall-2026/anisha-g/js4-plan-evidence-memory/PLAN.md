@@ -3,6 +3,8 @@
 
 **Version:** v1.0 (this file is committed alone, before code). Later changes go in §9, the change log. Earlier text is not edited to look as if I knew.
 
+**Current version: v1.3** (2026-11-30). §1–9 are v1.0; §10 (v1.1), §11 (v1.2) and §12 (v1.3) override them where they differ.
+
 ## 0. What I start from
 - **My JS3 agent** (`../js3-filter-tool-score/`):
   - the allow-list policy, fetcher, board parsers and HTML→text (`js3/policy.py`, `fetch.py`, `collect.py`, `textio.py`);
@@ -236,3 +238,11 @@ S1 → S1b → S2 → S3 (workers A ∥ B) → S4 → S5 → S6 → S7 → S8 �
 
 ### Revised order (still acyclic)
 S1 → S1b → S2 (replay pending, then read) → S3 (workers A ∥ B) → S4 (+ edge check) → S5 → S6 → S7 → S8 → S9 → S11 (from files) → S10
+
+### 12.9 Plan text that differs from the code (added after the day-3 run, 2026-11-30; the code is not changed for these)
+- **§10.3 names the lock `state/.lock`.** The code uses one lock file per target, `state/.<name>.lock`, so `.seen.lock` and `.notes.lock`. It is still a separate file that is never renamed.
+- **§5 calls the postings map `postings`.** The file stores it under `data`.
+- **§3 lists `status ∈ {live, gone, unknown}` for postings.** `suspect` is a **board** state (§10.2), never a posting status.
+- **The graph in §2 lacks S1b and S11.** The revised orders in §10 and §12 have them.
+- **§10.8 asserts "no file outside `state/notes*`, `out/`, `logs/` changes".** `tools/injection_demo.py` compares the sha256 of 4 files: `seen.json`, `budgets.json`, `boards.json` and `js4/policy.py`. That is a narrower check than the sentence.
+- **§7 gives 40 liveness GETs.** The run splits them into 35 for missing postings and 5 controls; the split is in `js4/run.py`, not in `budgets.json`.
