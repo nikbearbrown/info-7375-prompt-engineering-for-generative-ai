@@ -119,4 +119,66 @@ Second prediction: **a remembered "live" is copied forward without a re-check.**
 
 ## Review log
 
-(empty - the review has not happened yet)
+### Review 1 - 2026-11-29, reviewer: a fresh Claude subagent (sonnet-class, general-purpose agent), given only PLAN.md v1 (`d8862c4`) and the course's plan requirements
+Its numbered findings (summarized; it called 1-3 most serious, 4-5 close behind):
+1. S9 FAIL retry has no step id/edge; the verdict is not bound to the summary it checked.
+2. S9 verifies the summary, but S10 writes memory from other inputs, so the written memory is never verified.
+3. Lookup 200 versus "missing from listing" is undefined; memory could be written "gone" with a 200 as evidence.
+4. An Ashby (no lookup) or any board returning an empty/truncated 200 marks every remembered posting gone, and S3->S4 recount passes because it counts the same bad file.
+5. Budget arithmetic ignores fetch retries and the stale-write redo (20 <= 24 is wrong; redo of S5 can reach 30).
+6. S6/S7 never write the shared notes (only S10 does), contradicting "two workers, one notes file"; S11 has an input nobody produces when S9 fails; S0 and S9 inputs incomplete.
+7. Injection: 300 characters of instruction can still reach summary free text; the summary's free-text half is not covered by the verifier.
+8. Version 0 on a first run, stale lock file, duplicate note ids on retry, exit-status precedence.
+
+Vrajesh's verification of each criticism against the v1 text: TO BE WRITTEN BY VRAJESH (Claude's own check is in the next block and is not a substitute).
+
+Claude's check of the criticisms against v1 (2026-11-29): 1-8 each point at real text in v1 and I could construct the counterexample from that text.
+One sub-point of 5 is not adopted: "S3/S4 use raw files from a different hour than the memory" is not a defect, memory is a belief about the past.
+Finding 4 is nominated as **the counterexample that changed the plan**, because it comes from data, not from wording: a board that returns `{"jobs": []}`
+passes every v1 edge condition and would mark all of that board's remembered postings gone. (JS2's drop-to-zero check existed but v1 did not carry it over.)
+Vrajesh decides which finding is the one logged as the counterexample.
+
+## v2 - 2026-11-29, written after Review 1, before any code or run
+
+What changed and why (v1 above is left as written; where they differ, v2 wins):
+
+| # | Change | Because |
+|---|---|---|
+| 4 | **Drop guard** in S4: a board that now has 0 postings, or lost more than 50% of at least 10 remembered live postings, is marked `suspect`: its memory is untouched, nothing on it becomes `gone`, the run exits `incomplete`. Lookup (S5) is still tried for up to 3 of its postings and reported. | empty or truncated 200 |
+| 2 | New step **S9 build-memory-candidate** (pure, writes nothing): computes `memory_next` and `notes_next` in memory only. **S10 verify** checks the summary AND `memory_next` (version N+1, status gone only with 404 evidence, no `live` without a listing or 200-lookup source, no entry without `source`). | verified summary, unverified write |
+| 1 | The verdict carries `summary_sha256` and `memory_next_sha256`. **S11 commit** recomputes both and refuses on any mismatch. The retry is a named step instance **S8r** (regenerate summary from the trace, counted once, own line in the report), followed by a second S9/S10. | verdict not bound to what is written |
+| 3 | Rule: lookup **200** means the posting stays `live`, `last_seen.source` becomes the lookup, the listing is flagged "incomplete listing", the board becomes `suspect`. Only **404** (or Lever's 404) makes `gone`. No-endpoint boards (Ashby) can mark `gone` only if the drop guard did not trigger, and the record says `evidence: listing-absent (weaker)`. | 200 contradicts the listing |
+| 5 | Budgets: requests 32 (10 boards x 2 for one retry each = 20 worst case, plus 10 lookups, plus 2 spare). The stale-write redo **reuses** S2 and S5 outputs, it does not fetch again. S0 computes the worst case, not the nominal case. | arithmetic ignored retries |
+| 6 | **S6 and S7 write to the shared `notes.json` themselves**, through the compare-and-swap writer, as `verified: false` entries. S11 flips this run's entries to `verified: true` only on PASS. Readers ignore unverified entries. S12 report has two paths: committed, or verdict-only (no memory input). S0 also reads `policy.py` and `gate.py`; S10 also reads the lookup files. | workers must share a file; failure path unproducible |
+| 7 | The summary's free text is generated from the structured claims only. Posting-derived text appears only in `quote` fields, rendered as a code block, capped at 300 characters, never concatenated into prose or into any worker input as instruction. S10 checks that every sentence of the free text maps to a claim id. | injection reaches prose; uncovered free text |
+| 8 | Missing `memory.json` creates version 0 (baseline). Lock file holds pid and time; a lock older than 60 s is broken and reported. Note ids are `sha256(run_label, worker, posting, kind)` so a retry cannot duplicate. Exit precedence: `error` > `stale-write-rejected` > `verify-failed` > `budget-exhausted` > `incomplete` > `finished`. | minor gaps |
+
+```json plan
+{
+  "external_inputs": ["config/boards.json", "memory.json", "notes.json", "resume.json", "PLAN.md", "policy.py", "gate.py"],
+  "budgets": {"boards": 12, "requests": 32, "lookups": 10, "seconds": 180, "note_chars": 300, "cas_retries": 1, "summary_retries": 1},
+  "steps": [
+    {"id": "S0", "name": "plan-check", "needs": [], "inputs": ["PLAN.md", "config/boards.json", "policy.py", "gate.py"], "outputs": ["order.json"], "perms": ["read"]},
+    {"id": "S1", "name": "read-memory", "needs": ["S0"], "inputs": ["memory.json", "order.json"], "outputs": ["memory_snapshot"], "perms": ["read"]},
+    {"id": "S2", "name": "fetch-listings", "needs": ["S0"], "inputs": ["config/boards.json", "order.json"], "outputs": ["raw_listings"], "perms": ["net-get", "write-raw"]},
+    {"id": "S3", "name": "parse", "needs": ["S2"], "inputs": ["raw_listings"], "outputs": ["postings"], "perms": ["read"]},
+    {"id": "S4", "name": "diff-with-drop-guard", "needs": ["S1", "S3"], "inputs": ["memory_snapshot", "postings"], "outputs": ["diff"], "perms": ["read"]},
+    {"id": "S5", "name": "liveness-lookup", "needs": ["S4"], "inputs": ["diff", "config/boards.json"], "outputs": ["gone_evidence", "lookup_files"], "perms": ["net-get", "write-raw"]},
+    {"id": "S6", "name": "worker-A-relevance", "needs": ["S4"], "inputs": ["diff", "postings", "resume.json", "notes.json"], "outputs": ["notes_A"], "perms": ["read", "write-state"]},
+    {"id": "S7", "name": "worker-B-claims", "needs": ["S4"], "inputs": ["diff", "postings", "resume.json", "notes.json"], "outputs": ["notes_B"], "perms": ["read", "write-state"]},
+    {"id": "S8", "name": "summarize", "needs": ["S5", "S6", "S7"], "inputs": ["diff", "gone_evidence", "notes_A", "notes_B"], "outputs": ["summary"], "perms": ["read", "write-reports"]},
+    {"id": "S9", "name": "build-memory-candidate", "needs": ["S8"], "inputs": ["memory_snapshot", "diff", "gone_evidence", "summary"], "outputs": ["memory_next"], "perms": ["read"]},
+    {"id": "S10", "name": "verify", "needs": ["S9"], "inputs": ["summary", "memory_next", "raw_listings", "lookup_files", "gone_evidence", "memory_snapshot", "notes_A", "notes_B"], "outputs": ["verdict"], "perms": ["read"]},
+    {"id": "S11", "name": "commit", "needs": ["S10"], "inputs": ["verdict", "memory_next", "summary"], "outputs": ["memory_committed"], "perms": ["read", "write-state"], "optional": true},
+    {"id": "S12", "name": "report", "needs": ["S10"], "inputs": ["summary", "verdict"], "optional_inputs": ["memory_committed"], "outputs": ["report"], "perms": ["write-reports"]}
+  ]
+}
+```
+
+v2 edges: S0->S1, S0->S2, S2->S3, S1->S4, S3->S4, S4->S5, S4->S6, S4->S7, S5->S8, S6->S8, S7->S8, S8->S9, S9->S10, S10->S11, S10->S12.
+S11 is optional (it runs only on PASS); S12 runs on every path, so a failed check still produces a report. `plan.py` reads the **last** `json plan` block in this file.
+
+New or changed edge conditions: S4->S5 gains "no `suspect` board has any posting marked gone"; S10->S11 is "`verdict.summary_sha256` and `verdict.memory_next_sha256` equal the hashes S11 recomputes";
+S6,S7->S8 gains "the notes file's `version` at write time is recorded in each entry, and an entry written against a stale version was rejected, not merged blindly".
+Premortem (section 8) stands unchanged and is still written before any worker ran.
+
