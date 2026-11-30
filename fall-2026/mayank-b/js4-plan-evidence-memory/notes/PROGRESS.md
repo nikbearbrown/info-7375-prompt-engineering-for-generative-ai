@@ -30,11 +30,19 @@ Due **Tue 2026-12-01 23:59 ET**. Folder: `fall-2026/mayank-b/js4-plan-evidence-m
   - remote: Anthropic's metadata says On-Site while its text describes a hybrid policy, so the source disagrees with itself.
 - The narration said "wrote 2 memory versions" (2 is a version number). The S11 check passed it, because numbers match but meaning isn't checked.
 
-## Next, in order
-1. Hand-check sheet for Mayank (`labels/hand-check-sheet.md`), answered in chat.
-2. Decision E1 (★ fix the checker as v0.3: a §10 entry, a new approval, a recheck of the saved claims of both days offline). E2: remote, report only. E3: day 3 live on Dec 1, run by Mayank.
-3. Docs: EVIDENCE-MATRIX.md, MEMORY.md (versions, stale rejections, two-day diff, fresh-not-true), PREMORTEM-RESULT, INDEPENDENCE, README, SOURCES, SIGNOFF + FRICTIONAL options, review commands script.
-4. Push only on Mayank's OK; zip Bhadrasen_Mayank_INFO7375_JS4.zip.
+## Done since (05:33–05:40 ET)
+- CP6 `f8ffe007`: hand-check sheet.
+- CP7 `1944280c`: EVIDENCE-MATRIX; the replay-timestamp fix plus a test (50 tests).
+- CP8 `736c6a82`: STATE.md, WORKERS.md.
+- CP9 `83c0212c`: README, SOURCES, `review/run-review-commands.sh`, and SIGNOFF + FRICTIONAL drafted as A/B options.
+- The course validator (py3.13, full archive) reports nothing for js4. The only findings are the old JS1 `.js` files.
+
+## WAITING ON MAYANK (asked in chat about 05:33 ET)
+1. Hand-check H1–H10 (C/K/B/N/?). Record his answers verbatim in `notes/hand-check-chat-*.txt`, then fill the sheet's last column.
+2. E1 (★ checker v0.3 via PLAN §10 + re-approval + offline recheck of the saved claims), E2 (★ report only), E3 (★ he runs day 3 live on Dec 1 himself).
+3. SIGNOFF A/B choices plus signature; FRICTIONAL A/B choices plus the Modified/Rejected lines; which checks count as independent (EVIDENCE-MATRIX last column).
+4. He runs `bash review/run-review-commands.sh 2>&1 | tee review/run-by-mayank.txt`.
+5. "push", then rebase onto origin/main, push, update the hashes, and build the zip `~/Desktop/AgenticAI/Bhadrasen_Mayank_INFO7375_JS4.zip` (git archive, prefix js4-plan-evidence-memory/).
 
 ## Key facts
 - Priya: fictional, from RE `search/examples/priya-nair/profile.yml`: needs_sponsorship true, F-1 OPT year 1, OPT end 2027-01-31.
