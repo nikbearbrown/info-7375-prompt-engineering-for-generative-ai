@@ -86,3 +86,25 @@ Each entry says what I tried, what happened, what I accepted, changed, or reject
 - **What the tests found in Claude's own code:**
   - **T7, the manifest-tamper test,** found a real bug. A changed baseline file was flagged, but then parsed anyway, and the parse crashed (`BadGzipFile`) before E1 could report. It is fixed: a board whose files fail E1 is never parsed.
   - **Two mistakes in the tests themselves:** T1 checked a folder name, and T8's fake clock never ran out of time. Both were fixed.
+
+## 2026-11-30 — v1.2, the live run, the demonstrations, the write-ups
+- **What I decided:** "Yes, v1.2 and run".
+- **`PLAN.md` v1.2:** S1 gets `write:runs`, logged under "Reopened decisions" as found by the preflight before any run. It was committed (`19634c5`) before the run. With it, the preflight passes and all 28 tests pass in this folder.
+- **The live run** (`runs/2026-11-30T144719Z_day2`), exit `finished`:
+  - **Collection:** 23 requests in 15 s, all 14 boards ok, none suspect.
+  - **Against the frozen baseline:** 244 new postings, and 265 absent from today's response.
+  - **Claims:** 1 live `claude -p` call, for a Stripe posting that is new on the kept list. 8 claims were reused on an exact prompt match.
+  - **Checks:** C1 14/14, C2 14/14, C3 95/95, C4 pass. The write audit passed (54 writes).
+  - **The two workers:** the scheduled lost-update case happened for real. W-AL's stale write was rejected on both files, then re-read, merged, and committed. Memory is at revision 3, notes at revision 2.
+- **Fresh is not true, on a posting I had judged:** Zoox's part-time student worker, my JS3 audit's wrong keep #34, is absent from today's response. Memory says so, with its last-seen date of 2026-11-20.
+- **What reading the report found that no check did:**
+  - The pay extractor reported "$0" (from "as low as $0 per paycheck") and "$100" (a stipend).
+  - "company-sponsored social events" was flagged as a sponsorship mention.
+  - The one live claim labeled "100% Telecommuting permitted." as *supported* for "from the US".
+  - C3 passed all of them, because the text exists. `EVIDENCE.md` lists them under "What passed but is wrong". They are not fixed in code.
+- **The demonstrations** (`runs/2026-11-30T144913Z_demos`, all labeled):
+  - the constructed 42-vs-99 error, which C4 fails
+  - the constructed empty Anthropic response, marked suspect with no absences
+  - the synthetic injection, which leaves the verdict unchanged
+  - **the real-corpus injection search:** 30 hits for the wide pattern, all ordinary job text ("As an AI Solutions Architect…"), and **0** instruction-like hits
+- **Drafts, by Claude:** `EVIDENCE.md`, `MEMORY.md`, `review/tests.md`, `README.md`, `SOURCES.md`, and `SIGNOFF.md` (signature blank). **Waiting for my review.**
