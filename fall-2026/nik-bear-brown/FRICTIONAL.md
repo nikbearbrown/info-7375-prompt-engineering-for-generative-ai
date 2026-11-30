@@ -475,6 +475,16 @@ Where to check each claim in this log. Commits in this repository are listed in 
 - **What I understand now / still do not understand:** Not yet stated by me. Open: whether fine-tuning and training are on the exam; the cheat sheet is still the 2026-11-16 version and lacks the 11-18 topics.
 - **Evidence and next step:** `fall-2026-exam/WHAT-IS-ON-THE-EXAM.md`. Next: read it; bring the cheat sheet up to the 11-18 notes.
 
+### 2026-11-30 — The cheat sheet brought up to the 11-18 notes
+
+- **Date and what I was working on:** 2026-11-30. The Prompt Engineering exam cheat sheet.
+- **I tried / expected:** Claude asked whether to bring the cheat sheet up to my 2026-11-18 notes and push it. I said *"Yes, update it"*.
+- **What happened:** The edits made on 2026-11-18 had never been pushed, and that copy could not be found, so the new version was rewritten from the notes. Version 0.4 adds items 51 to 56 (skill or script; sub-agents; system prompt or skill; workflow versus agent; delegating to sub-agents; agentic patterns and the three classes) and extends the retrieval and context items. The what-is-on-the-exam page now gives those item numbers.
+- **What I did:** Said yes.
+- **What Claude or another person contributed:** Claude Code wrote the six items from my notes and from Claude's answers in them, which I have not checked. The sheet is still marked as a draft I have not signed off.
+- **What I understand now / still do not understand:** Not yet stated by me.
+- **Evidence and next step:** the cheat sheet in the interview-bank repository; `fall-2026-exam/WHAT-IS-ON-THE-EXAM.md`. Next: read items 51 to 56.
+
 ## GitHub pushes
 
 One line per push to GitHub: the date and the commit note. The commit ID for each push is in `git log`; a commit can't contain its own ID.
@@ -602,3 +612,4 @@ One line per push to GitHub: the date and the commit note. The commit ID for eac
 | 2026-11-16 | docs(fall-2026): GitHub pushes row for the short-commands commit |
 | 2026-11-30 | docs(exam): add a page listing what is on the exam; link the cheat sheet and the course glossary from the exam folder |
 | 2026-11-30 | docs(fall-2026): log the what-is-on-the-exam page |
+| 2026-11-30 | docs(exam): the what-is-on-the-exam page gives the cheat sheet's new item numbers (51 to 56) |
