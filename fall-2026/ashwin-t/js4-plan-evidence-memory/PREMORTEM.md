@@ -38,6 +38,17 @@ either writes, the second write replaces the first. One board's update disappear
 | P3 | **Not caught by this design:** if both watchers share a parser bug, the notes are consistently wrong, and the revision rule cannot see it. S3 reparses the same bytes with the same producer parser, so reconciliation is blind to it too. Only S4's separate raw reader, for counts and shortlisted claims, fails differently | Not triggered here; recorded as a limit |
 | P4 | **Not triggered:** a second conflict (a third writer, or a lock held longer than the 0.2 s wait) would end that board as partial for the run rather than retrying without limit | `tests/test_store.py` covers lock-busy; no three-writer test exists |
 
-## Results
+## Results (trigger run 2026-11-30 23:09:59–23:10:00 UTC, commit after `0c534970`)
 
-Filled in only after the trigger, in a separate commit (see `premortem/trigger-2026-11-30/`).
+Command: `python3 -m agent4 premortem-trigger`. Output: `premortem/trigger-2026-11-30/` (`console.txt`,
+`trigger-result.json`, each copy's `shared/notes.json`, its events log and the `worker-*.jsonl` logs).
+
+| # | Predicted | Observed | Held? |
+|---|---|---|---|
+| P1 | Wrong version: revision 2, one board's update silently lost | Both processes exited 0, and both wrote "revision 2" from revision 1. The final notes hold only klaviyo (2026-11-09). hubspotjobs' 126-posting update is gone, and its board note does not exist at all. No error was raised | Yes |
+| P2 | Design: one commit, one rejection, one rebase, revision 3 with both boards | klaviyo committed revision 2. hubspotjobs got `stale-write-rejected` (expected 1, current 2), rebased and committed revision 3. Both boards' 2026-11-09 notes are present. The rejection was a stale write, not lock-busy | Yes |
+| P3 | Shared parser bug not caught | Not triggered (a limit, not a result) | — |
+| P4 | Second conflict ends the board as partial | Not triggered | — |
+
+What the design did: it turned the silent lost update into a logged rejection followed by a rebase. It did
+**not** prevent the conflict itself, and it says nothing about whether the notes are true (P3).
