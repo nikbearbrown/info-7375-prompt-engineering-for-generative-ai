@@ -33,12 +33,24 @@ JS2_FETCHED_AT = "2026-11-10T19:45:01+00:00"
 LIMITS = {"GH": {"lists": 2, "retries": 2, "lookups": 10, "requests": 16},
           "AB": {"lists": 3, "retries": 3, "lookups": 0, "requests": 8}}
 LOOKUPS_PER_BOARD = 5
+GONE_SLOTS = 3  # PLAN.md v1.2 A1
 RUN_SECONDS = 120.0
 TIMEOUT, RETRY_TIMEOUT, RETRY_WAIT = 20.0, 40.0, 2.0
 CONTENT_MIN_FRACTION = 0.90
 WORKER_OF = {"greenhouse": "GH", "ashby": "AB"}
 EXIT_CODES = {"finished": 0, "incomplete": 3, "budget_exhausted": 4, "error": 5}
 UA = "INFO7375-js4-student-watch/1.0 (read-only)"
+
+
+def lookup_sample(candidates, new_ids):
+    """PLAN.md v1.2 A1: per Greenhouse board, 3 'gone?' candidates + 2 new postings (both already id-sorted);
+    if either group is short, the other fills, up to LOOKUPS_PER_BOARD. (v1.1 was candidates first, then new.)"""
+    g, n = candidates[:GONE_SLOTS], new_ids[:LOOKUPS_PER_BOARD - GONE_SLOTS]
+    rest = LOOKUPS_PER_BOARD - len(g) - len(n)
+    if rest > 0:
+        g = candidates[:len(g) + rest] if len(candidates) > len(g) else g
+        n = new_ids[:LOOKUPS_PER_BOARD - len(g)]
+    return (g + n)[:LOOKUPS_PER_BOARD]
 
 
 class Transient(Exception):
@@ -230,7 +242,7 @@ class Worker(threading.Thread):
                          key=lambda x: (len(x), x))
         live_v = {}
         if system == "greenhouse":
-            sample = (candidates + [i for i in new_ids if i not in candidates])[:LOOKUPS_PER_BOARD]
+            sample = lookup_sample(candidates, [i for i in new_ids if i not in candidates])
             for i in sample:
                 live_v[i] = self.c_live(board, key, i, i in listed)
         for c in bclaims:

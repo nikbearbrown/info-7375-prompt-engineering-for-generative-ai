@@ -11,9 +11,11 @@ from .text import find_span, find_word, names_non_us_place, names_us_place, plai
 SPONSOR_RULES = [
     ("says_no_sponsorship", [r"(?:not|unable to|cannot|can't|won't|will not|does not|do not|doesn't|don't)\s+"
                              r"(?:be\s+able\s+to\s+)?(?:offer\s+|provide\s+|support\s+)?(?:visa\s+|immigration\s+)?sponsor",
-                             r"(?:no|without)\s+(?:visa\s+|immigration\s+)?sponsorship",
+                             r"(?:no|without)\s+(?:employer\s+|visa\s+|immigration\s+)?sponsorship",  # v1.2 A2: + employer
                              r"sponsorship\s+(?:is\s+)?not\s+(?:available|offered|provided)"]),
-    ("says_sponsorship", [r"(?:will|can|do|does|may)\s+(?:offer\s+|provide\s+|support\s+)?(?:visa\s+|immigration\s+)?sponsor",
+    # v1.2 A2: "sponsor the (security) clearance" is not visa sponsorship
+    ("says_sponsorship", [r"(?:will|can|do|does|may)\s+(?:offer\s+|provide\s+|support\s+)?(?:visa\s+|immigration\s+)?sponsor"
+                          r"(?!\s+the\s+(?:security\s+)?clearance)",
                           r"(?:visa|immigration)\s+sponsorship\s+(?:is\s+)?(?:available|offered|provided)",
                           r"sponsor(?:ing)?\s+(?:visas|work visas|h-?1b)"]),
     ("requires_authorization", [r"(?:must|need to|required to)\s+(?:be\s+)?(?:legally\s+)?authori[sz]ed\s+to\s+work",
