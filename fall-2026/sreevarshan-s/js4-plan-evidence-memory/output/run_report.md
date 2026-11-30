@@ -64,6 +64,8 @@ This posting was in the JS3 shortlist as live on 2026-11-06. It returned 404 on 
 
 Detail: "live on 2026-11-06" means it was listed on the databricks board when JS2 fetched it at 2026-11-06T19:10:45Z; JS3 itself made no liveness check. The 404 was at 2026-11-30T16:59:43+00:00 from https://boards-api.greenhouse.io/v1/boards/databricks/jobs/7647369002, and the posting was also absent from the board's full job list (output/confirmation/confirm_gone_result.json).
 
+Which state said it was live: JS2's saved fetch of the databricks board (20261106T191045895303Z-greenhouse-databricks.json, 2026-11-06T19:10:45Z) listed this posting, and JS3 carried it forward as a passed posting in filter_results.json and the shortlist packet. That 2026-11-06 snapshot is the stale "live" fact. JS4's own memory never listed it as live: version 1 (run_1) was written after the liveness check and already records it as gone.
+
 ## Memory
 
 - **Version:** 1 (run_label run_1, written 2026-11-30T20:11:25+00:00)

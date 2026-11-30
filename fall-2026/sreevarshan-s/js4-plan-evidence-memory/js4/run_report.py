@@ -19,7 +19,7 @@ OUT = REPO / "output"
 SUMMARY = OUT / "summary.json"
 VERIFICATION = OUT / "verification_report.md"
 LIVENESS = OUT / "liveness_results.json"
-MEMORY = OUT / "memory.json"
+MEMORY = OUT / "memory_v1.json"   # this report is for run_1; memory.json is now version 2 (run_2)
 REPORT = OUT / "run_report.md"
 SHORTLIST = HOME / "eng_job_3" / "output" / "shortlist_packet.json"
 
@@ -112,6 +112,12 @@ def build_report(summary, verification_md, liveness, memory, shortlist, sources=
         f"it at {fetched}; JS3 itself made no liveness check. The 404 was at {gone['checked_at']} from "
         f"{gone.get('check_url')}, and the posting was also absent from the board's full job list "
         f"(output/confirmation/confirm_gone_result.json).",
+        "",
+        f"Which state said it was live: JS2's saved fetch of the {gone['board']} board "
+        f"({Path(sources[gone['board']][1]).name}, {fetched}) listed this posting, and JS3 carried it "
+        "forward as a passed posting in filter_results.json and the shortlist packet. That 2026-11-06 "
+        "snapshot is the stale \"live\" fact. JS4's own memory never listed it as live: version 1 "
+        "(run_1) was written after the liveness check and already records it as gone.",
     ]
 
     out += ["", "## Memory", "",
