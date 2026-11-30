@@ -8,6 +8,7 @@ recount, which was written to share nothing with the loop either.
 A result is "verified" only when the check's route is not the claim's producing route, and it says
 what the check establishes. That is often less than the claim's words: a 200 shows the board served
 the posting at that moment, not that the employer is still hiring."""
+import datetime
 import json
 import re
 
@@ -95,7 +96,12 @@ def check_new(claim, ctx):
     dates = sourcetext.fields(ctx["ats"], ctx["job"])["dates"]
     posted = dates.get("first_published") or dates.get("createdAt") or dates.get("publishedAt")
     prev = ctx.get("board_prev_observed_at")
-    after = None if not (posted and prev) else posted > prev
+    # Compared as times, not as text: the two clocks carry different UTC offsets (fixed 2026-11-30).
+    try:
+        after = None if not (posted and prev) else (datetime.datetime.fromisoformat(posted.replace("Z", "+00:00"))
+                                                    > datetime.datetime.fromisoformat(prev.replace("Z", "+00:00")))
+    except ValueError:
+        after = None
     ev = {"notes_version": ctx["notes_version"], "in_today_ids": str(ctx["id"]) in ids_today,
           "in_notes_before": str(ctx["id"]) in before, "board_date": posted, "previous_check": prev,
           "posted_after_previous_check": after}

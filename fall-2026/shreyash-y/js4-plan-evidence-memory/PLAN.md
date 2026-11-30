@@ -255,6 +255,13 @@ writes nothing to the notes, and reports the edge, the condition and the evidenc
 
 **Failure route for E10:** the report is marked `FAILED CHECK` and is not offered as a result.
 
+**(v2.1, found while writing `js4/check_report.py`, 2026-11-30)** v2's E10 says `report.md` is
+"byte-identical to the rendering of `report.json`", and section 9 says P10 "imports nothing from the
+code that wrote the report". Re-rendering would need that code, so the two sentences contradicted each
+other. As built, P10 reads every number and every claim result back out of `report.md` and compares
+each one with `report.json` and with the recount. A number changed in either copy is still caught,
+which was the purpose (F5).
+
 E10 is also where the **planted error** goes. The planted error is a copy of a real report with one
 number changed from what the trace says (the "42 in the trace, 99 in the claim" case). It is planted
 once in `report.json` and once in `report.md` (v2, F5). `check-report` must exit 1 on both copies
@@ -389,6 +396,16 @@ v1 said "found in the raw bytes". Tested on 2026-11-25's raw files, that would h
 | **Pay** | JS3's pay sentence plus number extraction (minimum, maximum, currency, period) | every number is recomputed from the quoted sentence in the decoded posting by separate code; minimum ≤ maximum; the numbers in the report equal the ones in the trace | a number changed between trace and report (42 → 99); a "k" misread; a range assembled from two sentences | It recomputes from the saved bytes with code that imports nothing from the extractor. | Pay is "not verified", and the quote is shown. |
 | **The run's counts** (fetched, new, not listed, gone, lookups) | the watchers' code | P10 recomputes every count from the traces, raw files, lookups and notes, and checks that `report.md` renders `report.json` byte for byte | a summary number that differs from the trace (the planted error) | P10 reads only saved files and imports nothing from the code that wrote the report | The report is `FAILED CHECK` (E10). |
 
+**(v2.1) What changed in this table after the first smoke run, before any real run**
+(`evidence/smoke-run-1/README.md`):
+- **Location:** the check also fails a location claim whose supporting quote is about pay (JS3's
+  false friend 4). It counts "North America" as including Boston. A place-less sentence about how
+  the work is done (such as "connect in person through team off-sites") is reported as `not-checked`
+  for a person to read; it does not fail the claim.
+- **Sponsorship:** the wide search skips non-discrimination text ("We do not discriminate on the
+  basis of ... citizenship ...").
+- **E6:** the list-based claims (still listed, new) quote the posting's `id` field.
+
 **Wrong versions the tests must catch** (Chapter 11's "a wrong version that passes"):
 - **WV1:** a store that catches a stale write and writes again at the fresh version without comparing
   (last-writer-wins).
@@ -518,6 +535,7 @@ numbers.
 |---|---|---|---|
 | v1 | 2026-11-30, 15:21 EST (`ef600c73`) | drafted by Claude Code from Shreyash's decisions; committed before any JS4 code or run | — |
 | v2 | 2026-11-30, 15:44 EST | the 12 findings applied (each change marked "(v2, F<n>)"); Shreyash's review decisions in section 0; the review record in section 12; Appendix B; predictions 5–7 added, 1–4 unchanged | Claude's review (section 12) and Shreyash's decisions on it |
+| v2.1 | 2026-11-30, 17:39 EST | text only. This row and the notes marked (v2.1) in section 5 (E10) and section 9. T1 ran on the real notes; T2 and T3 ran on scratch copies of the notes inside `runs/` (`runs/premortem-*`), so the real history holds only real runs. Appendix A and the budget table are unchanged, so `plan/APPROVED.json` still matches. | found while building (E10's contradiction) and in smoke run 1 (three checks). Not a later finding about a result. Needs Shreyash's approval. |
 
 ## Appendix A. The plan as the code reads it (drafted)
 

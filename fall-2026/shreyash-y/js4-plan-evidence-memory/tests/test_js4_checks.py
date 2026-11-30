@@ -140,6 +140,23 @@ class New(unittest.TestCase):
         self.assertIn("new to notes v0003", r["establishes"])
 
 
+class Clocks(unittest.TestCase):
+    def test_board_dates_are_compared_as_times_not_as_text(self):
+        """20:00 at UTC-5 on the 25th is 01:00 UTC on the 26th: after a check at 22:06 UTC on the 25th.
+        As text, "2026-11-25T20" sorts before "2026-11-25T22". Found while writing EVIDENCE.md on
+        2026-11-30; written before the fix."""
+        job = lever_job("x")
+        job["createdAt"] = None
+        job.pop("createdAt")
+        raw_job = dict(job)
+        c = ctx(raw_job, board_prev_observed_at="2026-11-25T22:06:56+00:00")
+        c["ats"] = "ashby"
+        c["job"] = {"id": job["id"], "publishedAt": "2026-11-25T20:00:00-05:00", "descriptionPlain": "x"}
+        c["raw"] = json.dumps({"jobs": [c["job"]]}).encode()
+        r = checks.verify(claim("new", True), c)
+        self.assertIs(r["evidence"]["posted_after_previous_check"], True)
+
+
 class OwnRoute(unittest.TestCase):
     def test_a_check_that_is_the_producing_route_cannot_verify(self):
         job = lever_job("The pay is $100,000 - $120,000.")
