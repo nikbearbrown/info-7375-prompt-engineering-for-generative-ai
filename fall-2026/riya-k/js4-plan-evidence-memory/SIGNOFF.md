@@ -16,7 +16,7 @@
 | Posting text in notes is data | `test_injection_flagged_not_obeyed`; `tools/injection.py` (0 claims changed) | by a planted posting |
 | Only allow-listed hosts, GET, https | `test_allow_list` | by a test |
 | The v1.2 sponsorship and sample rules | `tests/test_v12.py`, **written before the code**, logged failing (`tests/logs/03-*`) then passing (`04-*`) | test-first |
-| *(Riya: add anything you checked by hand, e.g. opening a "gone" posting's URL in your browser)* | | **by hand** |
+| One "gone" claim is really gone: Databricks 6865698002 "Software Engineer - New Grad (2027 Start)" | I opened `https://boards-api.greenhouse.io/v1/boards/databricks/jobs/6865698002` in my own browser on 2026-11-30 at 3:38 PM ET. It showed `{"status":404,"error":"Job not found"}`, the same as the agent's C-LIVE at 20:09 UTC. One posting only. It's the same endpoint the agent used, so it confirms the agent read it right, not that the endpoint is right. I kept no screenshot (my browser tabs are private) | **by hand**: me |
 
 **How:** by tests (Claude wrote the code and the tests; only `tests/test_v12.py` was written before the code it
 tests); by recomputation (C-TRACE, the planted errors, the fact checks); by planted errors and a deliberate
