@@ -47,5 +47,20 @@ SEEDED (`data/raw/PROVENANCE.md`). Live day: `data/raw/<date>/` once I run it. N
   `evidence/runs/FINDINGS.md`. The "Claude's read" column there is Claude's reading, not checked by me.
 
 ## What I did
-- [ARUNDHATI] PLAN.md §2–8, the review and counterexample, PREMORTEM prediction, the independence column,
-  at least one evidence lookup done myself (what I searched, what I saw), the sign-off, Frictional.
+
+*Typed by me in chat 2026-11-30, copied unedited.*
+
+* Made the planning decisions for the agent, including the filter rules, memory behavior, failure handling, and run budgets.
+* Wrote PLAN.md §2–8, including my review responses, the counterexample, and the changes I wanted made to the plan.
+* Ran the R1 and R2 reproduction commands myself and inspected their actual outputs. My results are saved in `evidence/review/02-my-checks.md`.
+* Wrote my PREMORTEM prediction before the trigger was run and committed it in `e399cdc9`.
+* Reviewed the compare-and-set results and wrote the Prediction vs Result reflection based on the recorded outputs.
+* Decided how independent each evidence check is and completed the independence column in `evidence/EVIDENCE-MATRIX.md`.
+* My own lookup, 2026-11-30: opened `https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8170920` (memory: listed live as of 2026-11-25; agent's C-LIVE: 404) in my browser. It showed `{"status":404,"error":"Job not found"}`.
+* Completed my own sign-off and recorded what I checked, what I did not check, and what I am not claiming.
+* Recorded my decisions, changes, and unresolved questions in `FRICTIONAL.md`.
+
+## Other AI assistance
+
+* Claude Code (claude-opus-5-5): Contributed the implementation, tests, documentation drafts, code reviews, and execution of the recorded runs, as detailed above.
+* ChatGPT (GPT-6): Helped me understand the assignment requirements, review the evidence, assess the independence of checks, and draft and revise parts of PLAN.md, PREMORTEM.md, SIGNOFF.md, EVIDENCE-MATRIX.md, and SOURCES.md. I reviewed the suggested wording and used it when it reflected my own decisions and work.

@@ -13,11 +13,19 @@ I made an initial commit (`faa534ed`) while some sections of PLAN.md and PREMORT
 
 ### Review changed my plan
 
+*Revised by me in chat 2026-11-30 (replaces my first version of this entry), copied unedited.*
+
 Claude's review identified two important failure cases: a failed Notion board being counted as 174 removed postings, and 155 previously known postings being incorrectly labelled as new after the board recovered.
 
-I ran both reproduction checks myself. The current code reported zero removals and marked Notion as incomplete in R1. In R2, it reported a gap and classified the 155 postings as returning after an unverified gap instead of new. I updated the plan to make the last successful snapshot the comparison point after a board failure.
+I ran both reproduction checks myself on November 30, using temporary copies of the project after the gap-rule fix. I did not reproduce the original bugs because these checks were testing the fixed code.
+
+In R1, the diff reported 914 kept, zero added, zero removed, and zero changed postings. Notion was reported as incomplete because its saved response could not be parsed. This showed that the failed board was not being treated as if all its postings had disappeared.
+
+In R2, the November 9 run continued with the other boards while preserving Notion's remembered postings. On November 10, the 155 Notion postings were classified as returning after an unverified gap, rather than new. The counter showed 918 false values and 155 returning-after-gap values, with no `True` new claims.
 
 The review also raised limited liveness-check coverage and the need to document budget changes. I added the budget change rule and recorded the liveness coverage as a limitation to monitor.
+
+My checks are saved in `evidence/review/02-my-checks.md`. They confirm the behavior of the fixed code for these two scenarios; they do not prove that the original bugs never existed.
 
 ### Planning gate commit
 
@@ -25,17 +33,52 @@ After completing the review response, counterexample, and premortem predictions,
 
 ---
 
-## Prompts still open (written by Claude Code, 2026-11-26)
+## Entries 1–4
 
-## Entry 1 — writing PLAN.md (date, commit)
-- What was hardest to make into a testable edge condition?
-- Did the review find a counterexample? What line did it change?
+*Typed by me in chat 2026-11-30, copied unedited (blanks in Entry 3 marked for me to fill after my lookup).*
 
-## Entry 2 — the premortem (date, commit)
-- What did I predict would break? What actually happened when I triggered it?
+### Entry 1 — Writing PLAN.md and the review counterexample
 
-## Entry 3 — the two-day diff / "fresh is not true" (date, commit)
-- Which posting did memory call live that was gone? How did I confirm it?
+**Date:** 2026-11-30  
+**Pointer:** `PLAN.md`, commits `e399cdc9` and `e2f746b3`
 
-## Entry 4 — the independence decision (date, commit)
-- Which check did I decide is *not* independent, and why?
+The hardest part was deciding how the agent should handle a board failure without treating missing data as removed postings. The review made this issue more concrete. It identified a case where 174 Notion postings could appear removed and another where 155 previously known postings could be incorrectly labelled as new after recovery.
+
+I accepted the underlying problems and changed the plan to compare against the last successful snapshot after a board failure. I also added the rule that previously known postings should be labelled as returning after an unverified gap, not new.
+
+### Entry 2 — The premortem
+
+**Date:** 2026-11-30  
+**Pointer:** `PREMORTEM.md`, commit `e399cdc9`, results in `evidence/runs/08-premortem-cas-off-s6-first.txt`, `09-premortem-cas-off-live-first.txt`, and `10-premortem-cas-on.txt`
+
+I predicted that when S6 and C-LIVE read the same memory version, one writer could overwrite the other's changes if compare-and-set was off. The results confirmed this in both write orders. Both writes reported success, but the final memory lost either the 1,088 day-run postings or the 40 liveness results.
+
+With compare-and-set on, the stale C-LIVE write was rejected after S6 wrote version 2. I expected the rejection, but I had not fully considered that the 40 liveness results would not be saved anywhere by that rejected write. They need to be collected again by rerunning C-LIVE against the latest memory version.
+
+One limitation is that C-LIVE used a seeded stand-in based on saved listing data, not real requests to the job boards.
+
+### Entry 3 — The two-day diff / "fresh is not true"
+
+*Revised by me in chat 2026-11-30 (replaces my first version of this entry), copied unedited.*
+
+**Date:** 2026-11-30  
+**Pointer:** `evidence/runs/FINDINGS.md`, `out/live-check-2026-11-30/fresh-not-true.json`, run 07
+
+The live check found 11 postings that memory still listed as live but whose individual Greenhouse API endpoints returned 404. I chose `stripe:8170920` to investigate because memory had still listed it as live on November 25, only five days before the November 30 check.
+
+The automated check showed that the posting endpoint returned 404. This demonstrated that a posting being marked live in saved memory does not guarantee that it is still available. The saved status was based on an earlier observation, not a current confirmation.
+
+I also considered how independent this evidence was. The checks used the same Greenhouse API platform, so the 11 results are not 11 independent confirmations. Opening one posting endpoint separately in my browser would provide another look at the same source, but it would not make the evidence fully independent.
+
+**My browser verification:** 2026-11-30, I opened `https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8170920` in my own browser. It showed: `{"status":404,"error":"Job not found"}`
+
+### Entry 4 — The independence decision
+
+**Date:** 2026-11-30  
+**Pointer:** `evidence/EVIDENCE-MATRIX.md` and `SIGNOFF.md`
+
+I decided that W-GH and W-ASHBY should not be treated as two fully independent opinions. They use the same code and checking logic, so they can share the same assumptions and implementation mistakes. What differs is the board and the source data they check.
+
+I also assessed the individual evidence checks in the matrix. Some use different methods or structured fields instead of generated text, and C-LIVE makes a fresh request rather than relying on the saved snapshot. However, using a different method does not automatically make a check fully independent when it still relies on the same source or system.
+
+I kept the independence decisions as my responsibility because I need to explain what the evidence actually proves, rather than simply accepting the code's description of its checks.

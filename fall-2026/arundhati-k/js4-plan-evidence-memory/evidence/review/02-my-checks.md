@@ -33,3 +33,16 @@ GAP: board(s) ['notion'] failed on their last run; unseen postings there are 're
 2026-11-10 (SEEDED from data/raw/2026-11-10): 1073 postings, 6438 claims, 3295 checks (98 fail); S6 memory v1 -> v2; watchers ['W-GH: notes appended', 'W-ASHBY: notes appended']; requests used 0; edges all 7 pass
 Counter({'False': 918, 'returning after an unverified gap': 155})
 ```
+
+## My browser lookup — one posting memory called live (2026-11-30)
+
+`stripe:8170920`: memory listed it as live as of 2026-11-25 (`out/live-check-2026-11-30/fresh-not-true.json`), and
+the agent's C-LIVE (run 07) got a 404. I opened the URL in my own browser:
+
+`https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8170920`
+
+```text
+{"status":404,"error":"Job not found"}
+```
+
+*(Claude's note:)* this is the same Greenhouse platform the agent asked, so it confirms the agent's reading but is not an independent source.
