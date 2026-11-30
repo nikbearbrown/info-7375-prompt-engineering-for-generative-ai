@@ -1,8 +1,53 @@
 # Frictional
 
-*Provenance: Claude (Opus 5.5) drafted the entry below on 2026-11-30 from the session record (commands run, outputs, commits). It is in first person for me to review, correct and rewrite. Anything I did not do myself is marked "Claude". The "In my own words" section is mine to write.*
+*Provenance: the dated entries below are in my own words. I wrote them on Nov 30, after the work, from memory and the commit history, not as I went. The last section, "Session record", is Claude's factual log of the same session, kept for traceability and labeled as Claude's. The "Commits:" lines are pointers I added to each entry.*
 
-## Nov 29–30, 2026 (one evening session, ET) — plan, review, build, two runs
+## Nov 29, 2026 (evening) — starting JS4
+
+- I gave Claude the JS4 assignment prompt inside the Claude Code desktop app and asked it to build the agent in `fall-2026/atharva-c/js4-plan-evidence-memory` starting from my JS3 codebase, committing `PLAN.md` v1.0 and `plan.json` (`3586d97`) before writing any JS4 code or executing a run.
+- I chose to extend my JS3 job-search agent (reusing `loop.py`, `postings.py`, `filter.py` v1.2, `skills.py`, `boards.json`, and my 90 hand labels) rather than using the Reallocation Engine or Lectern, work on a dedicated `js4-plan-evidence-memory` branch, replay my saved Nov 23 JS3 responses as a seeded Day 1 before running Day 2 live, and require explicit human sign-off and budget approval (`--approve`).
+- **Commits:** `3586d97` (PLAN v1.0 + plan.json, before any JS4 code or run).
+
+## Nov 29–30, 2026 — the plan review
+
+- The failed-board counterexample (#1) surprised me most—if an entire board timed out or failed on Day 2, all ~218 of its postings would have disappeared from the day's list and been recorded as gone, and every v1.0 edge check would still have passed silently.
+- Yes—in plain words, if a board doesn't load, you didn't observe its jobs, so you can't claim they closed. Scoping the Day 2 diff strictly to boards that returned `ok` (`8f69606`) separates "absent from a loaded board" from "board failed to load."
+- **Commits:** `3586d97` (the version reviewed), `8f69606` (PLAN v1.1 after the review); review text in `review/claude-review-2026-11-29.md`.
+
+## Nov 30, 2026 (night) — my own checks
+
+- My first runs failed with `TypeError ... NoneType` and `No module named 'agent'` because I ran `unittest` and `agent.verify` from the repository root instead of `cd`-ing into `fall-2026/atharva-c/js4-plan-evidence-memory`. Once I ran them from the JS4 folder, all 50 unit tests and all 123 claims passed.
+- On `affirm:8017340003` (Software Engineer I, Fullstack (Search), Remote US), the page listed `$130,000–$180,000` only for CA/WA/NY/NJ/CT and `$115,000–$165,000` for all other US states. It showed that substring verification can pass a literally true quote while still missing the right pay tier for most Remote US applicants.
+- The Greenhouse API posting description never mentions visa sponsorship, so `"not stated"` was accurate for the text the agent reads, even though the web application form on the same page explicitly asks about sponsorship.
+- I re-ran the code and git history checks for rows 1, 6, 7, and 12 of `REVIEW.md` myself (including `git show 3586d97` on `policy.py`, `budget.json`, and `agent.plan_check`) and trimmed the table header so it claims confirmation only for those four rows rather than all 13.
+- **Commits:** `ba6267e` (my doc rewrites, REVIEW.md narrowed to 4 rows, SIGNOFF signed). Checked against the outputs of `0525e5a` (Day 2 live run).
+
+## What I accepted, modified, and rejected from Claude
+
+- **Accepted:** I accepted the compare-and-swap versioned memory design in `agent/memory.py` (writing immutable `history/<name>-v000N.json` files first, replacing atomically with `os.replace`, and halting without auto-repair on any lock or version mismatch), the per-board diff scoping (`8f69606`), and Claude's change to keep failed-claim facts in memory as `verified: false` instead of dropping them (review finding #2).
+- **Modified:** I fixed three overclaims in my `"In my own words"` draft (clarifying the JS4 working directory requirement, that both workers are my own regex rules sharing `G1`–`G3`/`R1` rather than LLM prompts, and that `notes.json` and `seen.json` use separate compare-and-swap locks without a joint commit), and narrowed `REVIEW.md` to the four rows I re-ran myself.
+- **Rejected / don't trust:** I don't trust Worker B as an independent check on Worker A—all 4 of Worker A's errors on my 90 hand labels are also Worker B errors, and both kept the planted prompt-injection posting because its keywords matched their scoring regexes.
+- **Commits:** `874f287` (memory design), `8f69606` (diff scoping), `ba6267e` (my edits).
+
+## Unresolved
+
+- With more time, I would commit `notes.json` and `seen.json` together (or write notes only after S9 succeeds) so a rejected stale write cannot leave its notes behind, extract all location-labeled salary tiers instead of grabbing the first dollar range, and re-run the skipped `claude -p` summary-writer call after refreshing the OAuth session.
+
+## In my own words
+
+- **What I checked myself:** I ran the 50-test suite (`python3 -m unittest discover -s tests -t .`) and `python3 -m agent.verify out/run-20261130-044309Z` (123/123 passing) in my own terminal after hitting two path errors from running at the repo root instead of inside `fall-2026/atharva-c/js4-plan-evidence-memory`. I also manually opened the API response for `affirm:8005408003` at about 01:33 ET on 2026-11-30 to confirm the `404 "Job not found"` status, and read the live posting page for `affirm:8017340003` (Software Engineer I, Fullstack (Search), Remote US) line by line against the agent's extracted claims.
+- **What I changed:** I updated `SIGNOFF.md` and `FRICTIONAL.md` to record my manual verification results, document the two extraction gaps I found on `affirm:8017340003`, and note that the CLI commands must be run from the JS4 folder, not the repo root. I kept the agent code and the 50-test baseline unchanged so the committed run artifacts (`out/run-20261130-044309Z`) stay reproducible.
+- **What I learned:**
+  - **Quote verification is not semantic verification:** `verify.check_pay` confirmed that `$130,000–$180,000` appeared verbatim in the posting text, so the claim passed every automated check. Reading the page showed that tier applies only to CA/WA/NY/NJ/CT, while the Remote US tier for all other states is `$115,000–$165,000`. Checking that a substring exists in the source cannot catch a rule that grabs the first dollar range without its location condition.
+  - **The API boundary defines what "not stated" actually means:** The job description text returned by the Greenhouse API never mentions visa sponsorship, so `"not stated"` was accurate for the agent's input—even though the HTML application form on the same page explicitly asks about sponsorship.
+  - **Second workers do not guarantee independent errors:** Worker B caught zero of Worker A's 4 mistakes on my 90 hand labels because both workers are my own regex rules reading the same text, and B reuses four of A's regexes (G1, G2, G3, R1), and both kept the planted injection posting due to keyword overlap.
+- **What is still open:** I have checked 1 of the 16 shortlisted postings by hand (2 more left on my sign-off checklist), `notes.json` and memory are committed separately, so a run whose memory write is rejected can still leave its notes behind, the `claude -p` summary test was skipped due to an expired OAuth session, and the four proposed budget keys plus the 13 `REVIEW.md` rows still need my final accept/reject pass before I sign and push to GitHub.
+
+## Session record (drafted by Claude from the session log, for traceability)
+
+*Claude wrote this section on Nov 30 from the commands it ran and their outputs. It is not my writing; my account is above.*
+
+### Nov 29–30, 2026 (one evening session, ET) — plan, review, build, two runs
 
 - **What happened:** I gave Claude the JS4 assignment in the Claude Code desktop app. It moved the session into my INFO7375 repo, read my JS3 code, and created branch `js4-plan-evidence-memory`. Before writing any JS4 code, it copied the JS3 modules and the Nov 23 seed, then wrote `PLAN.md` v1.0 and `plan.json` and committed them alone (`3586d97`).
 - **Review (Claude as first reviewer):** a fresh subagent with no access to the drafting reasoning returned 13 findings (`review/claude-review-2026-11-29.md`, verbatim). Claude checked each against the committed code, for example `git show 3586d97:…/policy.py` showing `state/` writes were blocked, and the seed's `report.json` really saying `new: 162/218/20`. All 13 held up. **The one that changed the plan most:** a board that fails on Day 2 would have made the agent remember all ~218 of its postings as gone, and every v1.0 edge check would still have passed. v1.1 scopes the diff per `ok` board (`8f69606`). I took two findings in modified form (#2: keep failed facts as `verified: false` instead of dropping them; #11: stop and report instead of auto-repair) and one only in part (#8, the notes retry).
@@ -26,28 +71,3 @@
   - Notes and memory are not committed together.
   - Nothing has been pushed (this repo has no remote configured).
 - **Reference commits:** `3586d97` plan v1.0 · `8f69606` v1.1 after review · `bacab72`/`874f287` memory tests → code · `12b1f6d`/`b0d3239` run-logic tests → code · `1efc79b` run.py + premortem prediction · `21ac964` Day 1 · `c6cdb4e` premortem results · `0525e5a` Day 2 · `6f87cda` stale write, planted errors, diff, independence.
-
-## Nov 30, 2026 — my own checks, and what reading the page found
-
-- **What I ran myself:** in my terminal, `python3 -m unittest discover -s tests -t .` gave 50 tests OK, and `python3 -m agent.verify out/run-20261130-044309Z` gave 123 claims, 123 pass. My first tries failed with `TypeError … NoneType` and `No module named 'agent'` because I ran them from the repo root. They only work from the JS4 folder, so the README commands need the folder stated or a `cd` with the full path.
-- **What I read by hand:** I opened gone posting `affirm:8005408003` (404 "Job not found", in my own browser at about 01:33 ET on Nov 30) and the live posting page for `affirm:8017340003`, and compared the page with the agent's claims.
-- **Finding 1 — the pay claim passed every check and was still incomplete.** The agent says $130,000–$180,000. The page gives that range only for CA/WA/NY/NJ/CT, and $115,000–$165,000 for all other US states. For a Remote US role, that second range is the one most candidates would get. The agent's rule takes the first `$` range. `verify.check_pay` confirms the quote is in the source and the numbers match the quote, which they do, so the summary was marked "verified". This is the gap the evidence matrix warns about: a check that confirms a quote exists cannot tell whether it is the right quote. I found it only by reading.
-- **Finding 2 — "not stated" depends on what the agent can see.** The job description never says whether Affirm sponsors visas, so "not stated" is true for the text the agent reads. But the application form on the same page asks whether the candidate needs immigration sponsorship now or in the future. The Greenhouse API's posting text does not include form questions, so the agent cannot see them.
-- **What I changed:** only the docs. I updated SIGNOFF "By hand" and "Not checked" #1 and #4. I did not change the code. A fix would extract every `$` range with its location label and claim the tier that matches the persona; a "not stated" claim would also say it covers the posting text only.
-- **Unresolved:** I checked 1 of 16 shortlisted postings. The other Affirm postings probably share the two-tier format; I did not check this.
-
-## Accepted / modified / rejected from Claude (to confirm)
-
-- **Accepted:** the plan structure; S4 scoped per board (from the review); compare-and-swap with history files; liveness from the posting API, with `unknown` never meaning `gone`; the planted-error design.
-- **Modified:** review #2, #8 and #11 (see `REVIEW.md`).
-- **Rejected:** nothing yet. *(My review may change this.)*
-
-## In my own words
-
-- **What I checked myself:** I ran the 50-test suite (`python3 -m unittest discover -s tests -t .`) and `python3 -m agent.verify out/run-20261130-044309Z` (123/123 passing) in my own terminal after hitting two path errors from running at the repo root instead of inside `fall-2026/atharva-c/js4-plan-evidence-memory`. I also manually opened the API response for `affirm:8005408003` at about 01:33 ET on 2026-11-30 to confirm the `404 "Job not found"` status, and read the live posting page for `affirm:8017340003` (Software Engineer I, Fullstack (Search), Remote US) line by line against the agent's extracted claims.
-- **What I changed:** I updated `SIGNOFF.md` and `FRICTIONAL.md` to record my manual verification results, document the two extraction gaps I found on `affirm:8017340003`, and note that the CLI commands must be run from the JS4 folder, not the repo root. I kept the agent code and the 50-test baseline unchanged so the committed run artifacts (`out/run-20261130-044309Z`) stay reproducible.
-- **What I learned:**
-  - **Quote verification is not semantic verification:** `verify.check_pay` confirmed that `$130,000–$180,000` appeared verbatim in the posting text, so the claim passed every automated check. Reading the page showed that tier applies only to CA/WA/NY/NJ/CT, while the Remote US tier for all other states is `$115,000–$165,000`. Checking that a substring exists in the source cannot catch a rule that grabs the first dollar range without its location condition.
-  - **The API boundary defines what "not stated" actually means:** The job description text returned by the Greenhouse API never mentions visa sponsorship, so `"not stated"` was accurate for the agent's input—even though the HTML application form on the same page explicitly asks about sponsorship.
-  - **Second workers do not guarantee independent errors:** Worker B caught zero of Worker A's 4 mistakes on my 90 hand labels because both workers are my own regex rules reading the same text, and B reuses four of A's regexes (G1, G2, G3, R1), and both kept the planted injection posting due to keyword overlap.
-- **What is still open:** I have checked 1 of the 16 shortlisted postings by hand (2 more left on my sign-off checklist), `notes.json` and memory are committed separately, so a run whose memory write is rejected can still leave its notes behind, the `claude -p` summary test was skipped due to an expired OAuth session, and the four proposed budget keys plus the 13 `REVIEW.md` rows still need my final accept/reject pass before I sign and push to GitHub.

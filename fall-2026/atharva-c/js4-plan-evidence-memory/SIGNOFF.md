@@ -64,3 +64,7 @@
 | Implement checks that read a different source from the generator | **Decide which check counts as independent** | Claude wrote both the generator and the checks, and a second Claude reviewed the plan. If Claude also decides that its checks are independent of its generator, that is the same author grading its own work. Example from this run: worker B *looks* like a second opinion, but it shares all of A's errors. Only someone outside the generator can rule which checks count |
 | Mark seeded and replayed runs, keep failed attempts, log unplanned actions | Read the logs and confirm nothing was hidden | Honesty about verification is what I sign for |
 | Never apply, email, log in, or send anything | Apply, if I want to, myself | The agent's action surface stops at reading |
+
+### The decisions that were mine (in my own words)
+
+After reading affirm:8017340003 by hand, I decided that passing verify.check_pay was not enough to trust the salary claim and logged the missed $115,000–$165,000 national tier as an unverified gap, alongside accepting the 20-request liveness cap knowing 18 dropped postings would stay unchecked (listed: false only) and narrowing REVIEW.md to the four rows I re-ran myself. It matters that I made those calls rather than Claude because Claude wrote both the extraction rules and the verifier—letting the same author decide what counts as "verified" or "independent" just rubber-stamps its own blind spots, whereas I am the one relying on the shortlist and signing off on what is actually proven.
