@@ -1,6 +1,6 @@
 # What each review test actually showed
 
-**Status:** all tests are in `tests/test_review.py`. Claude wrote them and ran them with AI help on 2026-11-30.
+**Status:** all tests are in `tests/test_review.py`. Claude wrote them. **I ran the full suite myself** on 2026-11-30, at commit `05bee18`, and all 34 passed. Each accepted review criticism's fix is checked by a test in it.
 - **Final result:** 34 of 34 pass in this folder, under PLAN v1.3. The six v1.3 tests are at the end of the table.
 - **Before v1.2:** under v1.1, the end-to-end tests failed because the preflight refused the plan ("S1 needs write:runs"), as recorded in PLAN.md "Reopened decisions".
 

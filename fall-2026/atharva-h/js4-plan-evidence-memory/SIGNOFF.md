@@ -19,7 +19,7 @@
 | Posting text can't act as an instruction | the `Injection` tests; `demos.md` section 3; the corpus search (0 instruction-like hits) | With Claude's help |
 | Every write was allowed for the step that made it | S10 write audit in the live run (54 writes, pass); `T5_WriteAudit` | With Claude's help |
 
-All 34 tests passed when `python3 -m unittest discover -s tests` was run with AI help on 2026-11-30.
+**I ran the suite and the preflight myself**, in my own terminal on 2026-11-30, at commit `05bee18`: `python3 -m unittest discover -s tests` passed all 34 tests, and `python3 preflight.py` printed `preflight: ok`. My first run, at `8cb30bf`, also passed all 34, but printed `ResourceWarning`s from unclosed files in the tests. Claude fixed those before my second run.
 
 ## Not checked
 1. **Whether any of the 265 "absent" postings is actually closed.** The agent only knows it is absent from one board API response. No careers page was opened (it isn't on the allow-list), and no second source was consulted.

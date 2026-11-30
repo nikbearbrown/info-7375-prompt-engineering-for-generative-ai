@@ -132,3 +132,9 @@ Each entry says what I tried, what happened, what I accepted, changed, or reject
   - **The memory bug fix, on a real posting:** one of the absent postings, Stripe 8404129 "Customer Success Advisor", was first seen on day 2. v1.2 would have kept it present.
   - **History:** memory revisions 4–5 and notes 3–4 are kept in `state/history/`.
 - **Not yet done by me:** running the tests and the preflight myself, reviewing the drafts, and signing.
+
+## 2026-11-30 — I ran the tests and the preflight myself
+- **My first run,** at `8cb30bf`, in my own terminal: `python3 -m unittest discover -s tests` passed all 34 tests. It also printed several `ResourceWarning: unclosed file` lines.
+- **What Claude said and did:** the warnings came from its own test code opening files without closing them. It fixed them (commit `05bee18`), changing only how the tests read files, not what they check, and confirmed the suite still passes with those warnings turned into errors.
+- **My second run,** at `05bee18`: 34 tests, `OK`, no warnings. Then `python3 preflight.py` printed `preflight: ok` (order S0–S10; 14 boards need 23 requests).
+- **What this means for the review:** the fix for each review criticism I accepted is now checked by a test I ran myself (`review/tests.md`).
