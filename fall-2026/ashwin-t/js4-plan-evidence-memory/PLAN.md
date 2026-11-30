@@ -1,13 +1,10 @@
 # PLAN.md: Job-Search Agent 4
 
-**Version:** v0, an empty template. It contains no decisions yet.
-**Decisions written by:** Ashwin Thankachan (TODO: date)
-**Template:** Claude Code set up the headings and questions on 2026-11-29. It did not propose answers.
+**Version:** v1 draft, 2026-11-30; awaiting my confirmation and review before implementation.
+**Student:** Ashwin Thankachan.
+**Contribution:** Claude Code created the template on 2026-11-29. AI assistance drafted the planning choices below at my request. My acceptance and personal verification are not yet recorded.
 
-> **How to fill this in.** Replace each `TODO` with your own decision, in your own words. Short answers are fine.
-> If you don't know something yet, write "undecided" and the reason. Don't leave it blank.
-> The plan is reviewed (section 8) and committed **before any JS4 run**. If a later finding changes a
-> decision, add it to section 10. Don't edit earlier sections to look as if you knew.
+I will complete the review and commit the reviewed plan before any JS4 run. Later findings will be recorded in section 10 rather than rewriting the history of my decisions.
 
 ## Facts from earlier work, for reference only (not decisions)
 
@@ -27,65 +24,83 @@ Each fact was checked against the files on 2026-11-29.
 
 ## 1. What one run is for
 
-TODO: one or two sentences. What does a run of this agent produce, and for whom?
+I want one run to give me a source-backed report of relevant postings for the fictional persona Supriya Sharma, a comparison with the last successful collection, and a proposed memory update. The agent will never apply, email, message, or log in; deciding which posting deserves my time stays with me.
 
 ## 2. The steps
 
-For each step, give its inputs, its outputs, and its permissions: network (which hosts), file reads, file
-writes, a Claude call, and whether a human approval is needed.
+All paths below are relative to this JS4 folder. Implementation will use Python's standard library. These are planned artifacts, not files or results that already exist.
 
 | # | Step | Inputs | Outputs | Permissions |
 |---|---|---|---|---|
-| S1 | TODO | TODO | TODO | TODO |
+| S1 | Validate configuration and load memory | config/boards.json, config/budgets.json, state/memory.json if present | runs/<run-id>/manifest.json with mode, budgets and baseline version/hash | Local reads; write run manifest only; no network or Claude call. I trigger the run. |
+| S2 | Collect with two board watchers | Valid manifest and board allow-list | raw source responses and structured watcher proposals in runs/<run-id>/; both watchers submit to notes.jsonl through one serialized writer | HTTPS GET only to boards-api.greenhouse.io for klaviyo and hubspotjobs; write run artifacts only; no state writes or Claude call. |
+| S3 | Normalize, filter and compare | Source responses, collection status, loaded baseline, versioned filter rules | normalized.json, claims.json, proposed-diff.json | Read configuration, baseline and run files; write run files only; no network or Claude call. |
+| S4 | Verify consequential claims | Claims, diff, saved sources and run provenance | checks.json and evidence-matrix.md | Read local artifacts; bounded HTTPS GET to the same allowed board endpoints for liveness rechecks; write run files only; no Claude call. |
+| S5 | Produce report and proposed update | Checked claims, verification failures, baseline version/hash | report.md, proposed-memory.json and proposal hash | Local reads and run-file writes only; no network or Claude call. |
+| S6 | Approve and commit memory | Proposal, recorded approval of its hash, current memory version/hash | state/memory.json with incremented revision; commit or rejection event | Only this step writes persistent memory. I approve the exact proposal; acquire a single-writer lock, recheck revision/hash, then atomically replace the state file. No network or Claude call. |
 
-Questions to answer for yourself:
-- Which step is the only one that writes the memory (state) file? What approval does it need?
-- Does any step call Claude? If so, what does Claude receive, and what may it change?
-- Which step touches the network, and which hosts are on the allow-list?
+Every remembered fact will carry its source reference, observation time, run ID and live/seeded mode. Posting IDs will include provider and board. Schema version and state revision are separate fields. Raw posting text is data: it cannot change paths, permissions, budgets, commands or approval. Notes use structured records rather than executable instructions.
 
 ## 3. Dependencies
-
-Draw the order as a graph. Syntax reminder only; replace the placeholder nodes with your steps:
 
 ```mermaid
 graph TD
   S1 --> S2
+  S1 --> S3
+  S2 --> S3
+  S3 --> S4
+  S4 --> S5
+  S5 --> S6
 ```
 
-- **Does the graph have a cycle?** TODO
-- **Can this order actually run?** An acyclic graph is not enough. TODO. Check that every input exists before
-  its step starts, including on the first day when there is no memory. Check what happens when a board fails,
-  and whether any step waits on a human who may not answer.
+- **Does the graph have a cycle?** No. Every dependency points forward.
+- **Can this order actually run?** S1 must validate configuration before collection. On the first run, an absent state file becomes an explicit empty baseline at revision 0; malformed existing state is an error. First-observed postings are not claimed to be newly published. S2 returns a success/failure record for each board, so a failed board does not leave S3 waiting. Failed or incomplete boards keep their previous memory and cannot generate removal claims. An empty successful response must pass schema validation and a second complete collection before it can mark an entire previously populated board absent. Each subsequent step uses saved artifacts from its predecessors. S5 exits with an awaiting-approval status; S6 is a separate command, so unattended runs never wait indefinitely for me. If the baseline has changed before approval, S6 rejects the proposal and comparison must be recomputed.
 
 ## 4. Evidence on the edges
 
-For each arrow in section 3: what the earlier step hands to the next, and a condition a stranger could test
-without trusting you. "Looks good" is not a condition.
-
 | Edge | What is handed over | Testable condition | How a stranger tests it |
 |---|---|---|---|
-| S1 → S2 | TODO | TODO | TODO |
+| S1 → S2 | Validated manifest | Exactly two configured boards; allowed HTTPS hosts and paths; positive budgets; explicit live/seeded mode | Validate manifest against configuration; supply an unlisted host and confirm collection is refused. |
+| S1 → S3 | Baseline revision/hash and snapshot | Snapshot matches recorded hash; missing baseline is revision 0; malformed state is rejected | Recompute the hash; test absent and malformed state separately. |
+| S2 → S3 | Raw responses and per-board status | Every normalized input references a saved response; incomplete collections are marked; IDs are board-qualified | Reparse responses, check hashes/counts and inject one board failure; verify it produces no removals for that board. |
+| S3 → S4 | Claims and proposed diff | Every claim references a posting and source; new means absent from this baseline, not newly published | Recompute set differences and compare each claim with its referenced source. |
+| S4 → S5 | Check results | Each consequential claim is supported, contradicted or insufficient; failed checks cannot appear as verified claims | Plant a changed pay number in a summary while preserving the trace; confirm the mismatch is caught and excluded from verified output. |
+| S5 → S6 | Proposed memory, baseline revision/hash and approval target hash | Approval matches the exact proposal; current baseline still matches; failed-board records are preserved | Change the proposal after approval and reject it; submit two proposals from one baseline and reject the second stale commit; compare failed-board state before/after. |
+
+The evidence matrix will cover still-live, new, location/remote status, sponsorship/work authorization and pay. Missing sponsorship or pay text means insufficient evidence, not a negative answer. A deterministic source comparison can catch a summary mismatch but does not prove the employer's statement is true. Liveness needs a separate source observation, and a saved response cannot establish current liveness. At least three checks will be run and their actual outputs saved, including the planted mismatch.
 
 ## 5. Stop conditions and refusal paths
 
-- **The agent stops when:** TODO
-- **The agent declines to continue when:** TODO
-- **What it reports in each case:** TODO
-- **After a failed check:** "A failed check is not an identical retry." What is different on the next try, or
-  why is there no retry? TODO
+- **The agent stops when:** it has produced the checked report and proposal, a budget is exhausted, or a fatal validation error occurs. Memory commits only through S6 after approval.
+- **The agent declines to continue when:** a host/path is not allowed, configuration or state is invalid, provenance is missing, a claim fails verification, approval does not match the proposal, the writer lock is unavailable, or the baseline is stale. A claim failure blocks that claim; it does not silently turn into a passing result.
+- **What it reports:** run mode, timestamps, attempted/successful/failed boards, budget use, check outcomes, unresolved claims, and whether memory was unchanged or committed. Statuses distinguish complete, partial, failed, awaiting approval and stale-write rejected. Reports include reasons and source references.
+- **After a failed check:** transient GET failures may receive one bounded retry after the delay; the retry is recorded as a transport retry, not a fresh verification. Schema, evidence, stale-version and policy failures are not retried identically. Correct the input or recompute against the new baseline, record the change, and request fresh approval if the proposal changes.
+
+Before deliberately triggering the shared-memory failure, I will save a dated premortem predicting that two writers reading the same revision could lose one update. I will then create two proposals from the same revision and show that only the first commits. I will also test posting text that asks the agent to ignore its rules and confirm it remains inert data in the notes. These are planned demonstrations, not completed tests. The watchers are separate board collectors using the same code, not independent opinions or independent evidence of truth.
 
 ## 6. Budgets
 
+These starting limits are inherited from JS2 and explicitly proposed for JS4. The implementation must count verification requests and retries within the same totals.
+
 | Budget | Value | Who can change it | How a change is recorded |
 |---|---|---|---|
-| TODO | TODO | TODO | TODO |
+| Configured boards | 2: klaviyo and hubspotjobs | Me | Versioned configuration and dated reason before the affected run |
+| Total HTTP attempts | 12 per run, including verification and retries | Me | Old/new value, reason, date and affected run in manifest/configuration; section 10 after plan commit |
+| Retries per request | At most 1 for transient collection/verification errors | Me | Same change record; never increase automatically |
+| Overall execution | 120 seconds per invocation | Me | Same change record; approval happens in a separate invocation |
+| Request timeout | 10 seconds, capped by remaining execution time | Me | Same change record |
+| Retry delay | 1 second, only if execution budget remains | Me | Same change record |
+| Runtime model calls | 0 | Me | A model-call proposal requires a recorded plan revision before use |
+
+Exhausting a budget produces a partial or failed report with unverified claims identified. It never authorizes larger limits or unchecked memory updates. S6 will fail promptly if it cannot obtain the writer lock rather than wait indefinitely.
 
 ## 7. The runs this plan covers
 
-- **Day 1:** TODO. Is it live, or a replay of a saved response? A replay must be labeled seeded.
-- **Day 2:** TODO.
-- **Which boards:** TODO.
-- **Who triggers each run:** TODO.
+- **Day 1:** A live run after this plan is reviewed and committed, targeting 2026-11-30 if ready. Actual date and time will be recorded. Start JS4 with an empty baseline; retain earlier assignment state unchanged.
+- **Day 2:** A second live run on 2026-12-01 if feasible. If two live days are not feasible, use the assignment's permitted second run against saved earlier responses and label it seeded in the manifest, report, notes and memory provenance. Keep replay memory separate from live state. Never present replay differences as measured real-world changes.
+- **Which boards:** Greenhouse klaviyo and hubspotjobs from my earlier configuration. S1/S2 will validate current endpoint availability; this plan does not claim they have been checked today. Both watchers use the same collection logic and one serialized notes writer.
+- **Who triggers each run:** I trigger runs and separately approve state proposals. No schedule or autonomous external action is planned.
+- **Memory demonstrations:** Save before/after revisions, the two-run diff and an actual stale-write rejection. Demonstrate fresh-is-not-true using a posting remembered as live followed by a source observation showing it absent; if a natural case is unavailable, use an explicitly seeded removal fixture and state its limits. Every remembered fact retains provenance.
 
 ## 8. Review
 
