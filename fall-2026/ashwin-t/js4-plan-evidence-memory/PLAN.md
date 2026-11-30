@@ -1,8 +1,10 @@
 # PLAN.md: Job-Search Agent 4
 
-**Version:** v1 draft, 2026-11-30; awaiting my confirmation and review before implementation.
+**Version:** v2, reviewed. Accepted by Ashwin on 2026-11-30 and committed before any JS4 run.
 **Student:** Ashwin Thankachan.
-**Contribution:** Claude Code created the template on 2026-11-29. AI assistance drafted the planning choices below at my request. My acceptance and personal verification are not yet recorded.
+**Contribution:** Claude Code created the template and obtained the preserved Claude review. At my request, AI assistance drafted v1 and this v2 revision, checked the written plan against all 11 criticisms, and documented the proposed resolutions. I requested completion of the revision; endorsement of these specific choices and my personal checks remain to be recorded after I review them. No runtime results or personal verification are claimed here.
+
+**Acceptance (recorded by Claude Code on 2026-11-30 from Ashwin's chat message, quoted exactly):** “I reviewed and accept its revised planning choices and the proposed R1–R11 dispositions, including the R1 counterexample. The technical inspections were AI-assisted; I am not claiming I personally ran the implementation tests.”
 
 I will complete the review and commit the reviewed plan before any JS4 run. Later findings will be recorded in section 10 rather than rewriting the history of my decisions.
 
@@ -28,18 +30,27 @@ I want one run to give me a source-backed report of relevant postings for the fi
 
 ## 2. The steps
 
-All paths below are relative to this JS4 folder. Implementation will use Python's standard library. These are planned artifacts, not files or results that already exist.
+All paths are relative to this JS4 folder. Use Python standard library only. This is a deterministic job-search workflow, not an autonomous model runtime; Claude helps build/review it but receives no runtime posting data. No step applies, messages, emails or logs in. These artifacts and tests are planned, not completed.
 
 | # | Step | Inputs | Outputs | Permissions |
 |---|---|---|---|---|
-| S1 | Validate configuration and load memory | config/boards.json, config/budgets.json, state/memory.json if present | runs/<run-id>/manifest.json with mode, budgets and baseline version/hash | Local reads; write run manifest only; no network or Claude call. I trigger the run. |
-| S2 | Collect with two board watchers | Valid manifest and board allow-list | raw source responses and structured watcher proposals in runs/<run-id>/; both watchers submit to notes.jsonl through one serialized writer | HTTPS GET only to boards-api.greenhouse.io for klaviyo and hubspotjobs; write run artifacts only; no state writes or Claude call. |
-| S3 | Normalize, filter and compare | Source responses, collection status, loaded baseline, versioned filter rules | normalized.json, claims.json, proposed-diff.json | Read configuration, baseline and run files; write run files only; no network or Claude call. |
-| S4 | Verify consequential claims | Claims, diff, saved sources and run provenance | checks.json and evidence-matrix.md | Read local artifacts; bounded HTTPS GET to the same allowed board endpoints for liveness rechecks; write run files only; no Claude call. |
-| S5 | Produce report and proposed update | Checked claims, verification failures, baseline version/hash | report.md, proposed-memory.json and proposal hash | Local reads and run-file writes only; no network or Claude call. |
-| S6 | Approve and commit memory | Proposal, recorded approval of its hash, current memory version/hash | state/memory.json with incremented revision; commit or rejection event | Only this step writes persistent memory. I approve the exact proposal; acquire a single-writer lock, recheck revision/hash, then atomically replace the state file. No network or Claude call. |
+| S1 | Validate inputs and load snapshots | config/boards.json, config/budgets.json, FILTER.md, config/filter.json, state/memory.json, shared/notes.json | runs/<id>/manifest.json, baseline snapshots and their hashes | Local reads; write run artifacts; no network/model. Missing state/notes starts at revision 0; corrupt files stop the run. |
+| S2 | Run two board watchers | Valid manifest and notes revision | Raw response bytes, HTTP metadata, watcher events, shared/notes.json updates | HTTPS GET only to boards-api.greenhouse.io and configured paths for klaviyo/hubspotjobs; write run artifacts and shared notes through the notes revision protocol. No persistent seen-state writes. |
+| S3 | Normalize, filter and compare | Raw sources, committed notes snapshot, baseline, validated filter | normalized.json, claims.json, proposed-diff.json | Local reads/run writes; no network/model. Notes are an actual input, reconciled against raw responses. |
+| S4 | Check claims against sources | claims.json, raw source bytes, baseline and diff | checks.json, evidence-matrix.md, saved verification responses | Local reads/run writes; bounded allow-listed GETs using shared request/time counters; no model. Do not reuse the producer normalizer to check source fields. |
+| S5 | Render a candidate report and update | Claims/checks and baseline | report-candidate.md with claim IDs and evidence ledger; proposed-memory-candidate.json | Local reads/run writes only. Failed claims are identified, never presented as verified. |
+| S6 | Audit the rendered output | Candidate report bytes, raw sources, checks, proposed memory | final-audit.json; report.md and proposed-memory.json only if audit passes; SHA-256 hashes | Local reads/run writes only. Audit the actual displayed facts after rendering, using an independent extraction path. |
+| S7 | Approve and commit seen-state | Final-audit pass, exact proposal/report hashes, approval record, expected baseline revision/hash | state/memory.json revision +1 or rejection event | Only S7 writes persistent seen-state. Student explicitly approves the exact artifacts. Lock, recheck revision/hash, atomic replace. No network/model. |
 
-Every remembered fact will carry its source reference, observation time, run ID and live/seeded mode. Posting IDs will include provider and board. Schema version and state revision are separate fields. Raw posting text is data: it cannot change paths, permissions, budgets, commands or approval. Notes use structured records rather than executable instructions.
+**Filter inputs.** Inherit JS3 FILTER.md v1.1 unchanged: full-time early-career software/backend target for fictional Supriya Sharma; title/seniority gates; seven existing topic groups; resolved US location; threshold 7 and minimum two topic groups. Copy its rules and their source commit into JS4 FILTER.md/config/filter.json before implementation, hash both, validate their agreement in S1, and preserve the inherited uncertainty rules. Do not silently add skills or infer sponsorship. Any change gets a dated reason and version before use. The earlier JS3 Claude claims remain historical evidence only; they are not current-job claims.
+
+**Source access and liveness.** Collection requests use `/v1/boards/{board}/jobs?content=true`. S4 has a deterministic two-posting liveness sample, at most one ID per board (smallest shortlisted ID, otherwise smallest available ID), checked through a separate raw per-job GET `/v1/boards/{board}/jobs/{integer-id}`. Use a separate response parser and record status, identity, time and source bytes. A 200 response with matching ID supports “listed by the source at this time,” not actual hiring activity. A confirmed source-level 404 can support “no longer listed at this endpoint”; transport errors/403/429 do not. Other postings get “observed in collection” rather than an unperformed individual liveness check. A board-list re-fetch is not independent confirmation. Document remaining shared provider/cache failure modes.
+
+**Two workers and one notes file.** shared/notes.json is a versioned structured notes object distinct from state/memory.json (seen-postings memory). Both watchers read a notes revision and submit an update with expected revision/hash; one writer locks, rereads, checks the expected revision, merges by provider/board/id, increments revision and atomically replaces the file. A stale update is rejected, then the worker rereads/rebases its own board update and resubmits once. S3 reads the resulting notes snapshot; conflicting/missing raw references block that board. A watcher cannot approve seen-state. This remains two workers using common code, not two independent opinions.
+
+**Serialization and locking.** Hash JSON encoded as UTF-8 using sorted keys, compact separators, ensure_ascii=False and allow_nan=False; specify this as canonical within this project, not a universal JSON standard. No timestamps are regenerated between approval and commit. Hash actual final report bytes. Store approval in approvals/<proposal-hash>.json with student name, UTC timestamp, expected baseline revision/hash, proposal hash and report hash; the separate approval command is invoked only after the student explicitly authorizes the exact proposal. This is a local approval record, not cryptographic proof of identity. Notes content cannot create approvals. Use fcntl.flock on stable lock files, nonblocking, held through revision checks and replacement; do not unlink lock files. OS process exit releases the lock. A crash may leave an uncommitted temporary file: ignore it as authority, validate the last committed file, and record recovery. An unavailable lock exits with a retryable lock-busy result; no automatic forced unlock.
+
+**Untrusted text.** Encode posting strings with json.dump, never string concatenation. Validate types, exact permitted record fields and sizes on read; raw/source fields never become a command, path, configuration or approval. Test embedded newlines, quotes and a fake approval JSON fragment. Assert one string remains one field, no extra record appears, no approval/state/config changes, and S3 still treats it as posting data. This tests structural injection; it does not claim model prompt-injection resistance.
 
 ## 3. Dependencies
 
@@ -51,56 +62,65 @@ graph TD
   S3 --> S4
   S4 --> S5
   S5 --> S6
+  S6 --> S7
 ```
 
-- **Does the graph have a cycle?** No. Every dependency points forward.
-- **Can this order actually run?** S1 must validate configuration before collection. On the first run, an absent state file becomes an explicit empty baseline at revision 0; malformed existing state is an error. First-observed postings are not claimed to be newly published. S2 returns a success/failure record for each board, so a failed board does not leave S3 waiting. Failed or incomplete boards keep their previous memory and cannot generate removal claims. An empty successful response must pass schema validation and a second complete collection before it can mark an entire previously populated board absent. Each subsequent step uses saved artifacts from its predecessors. S5 exits with an awaiting-approval status; S6 is a separate command, so unattended runs never wait indefinitely for me. If the baseline has changed before approval, S6 rejects the proposal and comparison must be recomputed.
+**Cycles:** None. **Executability:** S1 validates all inputs before workers start. Missing memory means revision 0 and first-observed IDs, not newly published jobs. S2 returns board statuses even on failure, avoiding an indefinite dependency. S3 compares only usable boards and reads the committed notes snapshot. S4 supplies evidence before rendering; S6 then checks the rendered facts against the trace. S6 exits awaiting approval; S7 is a separate invocation and rejects stale proposals. No process waits indefinitely for my reply.
+
+**Completeness and removals:** Schema validity alone does not establish collection completeness. Check transport errors, duplicate IDs, required fields, provider totals/pagination metadata where available and fetched counts. A nonempty fall of more than 20% from that board's baseline is a hand-set anomaly flag, not proof that smaller drops are safe. All disappearances remain “not observed / needs recheck” until individual source verification; never declare a posting closed solely from list absence. Anomalous/incomplete boards cannot replace their previous seen-state or mark removals; freeze their records and report the issue. A later complete-looking list alone cannot automatically bypass the anomaly flag. Individual verified absences are retained as provenance-bearing status history, not deleted. The 20% threshold is a diagnostic only, not an accuracy claim.
 
 ## 4. Evidence on the edges
 
-| Edge | What is handed over | Testable condition | How a stranger tests it |
-|---|---|---|---|
-| S1 → S2 | Validated manifest | Exactly two configured boards; allowed HTTPS hosts and paths; positive budgets; explicit live/seeded mode | Validate manifest against configuration; supply an unlisted host and confirm collection is refused. |
-| S1 → S3 | Baseline revision/hash and snapshot | Snapshot matches recorded hash; missing baseline is revision 0; malformed state is rejected | Recompute the hash; test absent and malformed state separately. |
-| S2 → S3 | Raw responses and per-board status | Every normalized input references a saved response; incomplete collections are marked; IDs are board-qualified | Reparse responses, check hashes/counts and inject one board failure; verify it produces no removals for that board. |
-| S3 → S4 | Claims and proposed diff | Every claim references a posting and source; new means absent from this baseline, not newly published | Recompute set differences and compare each claim with its referenced source. |
-| S4 → S5 | Check results | Each consequential claim is supported, contradicted or insufficient; failed checks cannot appear as verified claims | Plant a changed pay number in a summary while preserving the trace; confirm the mismatch is caught and excluded from verified output. |
-| S5 → S6 | Proposed memory, baseline revision/hash and approval target hash | Approval matches the exact proposal; current baseline still matches; failed-board records are preserved | Change the proposal after approval and reject it; submit two proposals from one baseline and reject the second stale commit; compare failed-board state before/after. |
+| Edge | Handoff and condition | Planned reproducible check |
+|---|---|---|
+| S1 → S2 | Manifest pins two boards, hosts/paths, budgets, mode and input hashes | Reject unlisted host, invalid filter, malformed state or changed snapshot. |
+| S1 → S3 | Frozen baseline/filter snapshots match manifest hashes | Recompute hashes; absent state is revision 0, never silently substitute earlier assignment memory. |
+| S2 → S3 | Notes revision and watcher results reconcile with hashed raw bytes, IDs and collection status | Run two watcher processes from the same revision; preserve both board updates after explicit stale rejection/rebase; simulate a failed board and a 150-to-3 nonempty truncation. Neither may generate verified removals or replace that board's state. |
+| S3 → S4 | Every claim has ID, source field/reference and explicit semantics | Independently read raw JSON paths without importing the producer normalizer; mutate normalized pay/location and show raw comparison detects disagreement; recompute newness from baseline key sets. |
+| S4 → S5 | Evidence ledger contains supported/contradicted/insufficient plus failure modes | Run at least three checks: raw field comparison, baseline newness recomputation, sampled individual liveness. Missing pay/sponsorship stays insufficient. |
+| S5 → S6 | Actual rendered candidate report, claim ledger and proposal | Plant 120000–160000 in a candidate report whose source says 120000–150000; audit rendered numbers/units/qualifiers against raw evidence, fail and retain the bad artifact. Repair in a separate candidate and rerun the audit. |
+| S6 → S7 | Audit pass binds exact report/proposal hashes and expected baseline | Reject edited report/proposal, missing approval, or stale state. Assert report facts and proposed memory agree before commit. |
 
-The evidence matrix will cover still-live, new, location/remote status, sponsorship/work authorization and pay. Missing sponsorship or pay text means insufficient evidence, not a negative answer. A deterministic source comparison can catch a summary mismatch but does not prove the employer's statement is true. Liveness needs a separate source observation, and a saved response cannot establish current liveness. At least three checks will be run and their actual outputs saved, including the planted mismatch.
+Evidence-matrix rows cover liveness, newness, location/remote status, employer wording about sponsorship/work authorization, and pay including currency/unit/range. Direct source spans support only what they actually say; quote presence is not semantic entailment. Ambiguous paraphrases remain insufficient pending human review. Source-field checks use raw JSON/HTML extraction separate from production normalization; both can still share source misinformation. Newness uses independent set recomputation; liveness uses a different per-job request. Record each check's caught failure and remaining common-mode limits. No guaranteed pay/sponsorship coverage is claimed before fetching actual fields.
 
 ## 5. Stop conditions and refusal paths
 
-- **The agent stops when:** it has produced the checked report and proposal, a budget is exhausted, or a fatal validation error occurs. Memory commits only through S6 after approval.
-- **The agent declines to continue when:** a host/path is not allowed, configuration or state is invalid, provenance is missing, a claim fails verification, approval does not match the proposal, the writer lock is unavailable, or the baseline is stale. A claim failure blocks that claim; it does not silently turn into a passing result.
-- **What it reports:** run mode, timestamps, attempted/successful/failed boards, budget use, check outcomes, unresolved claims, and whether memory was unchanged or committed. Statuses distinguish complete, partial, failed, awaiting approval and stale-write rejected. Reports include reasons and source references.
-- **After a failed check:** transient GET failures may receive one bounded retry after the delay; the retry is recorded as a transport retry, not a fresh verification. Schema, evidence, stale-version and policy failures are not retried identically. Correct the input or recompute against the new baseline, record the change, and request fresh approval if the proposal changes.
+- **Run-fatal:** invalid configuration/state, forbidden destination, corrupted provenance or notes, and internal integrity failure stop processing; save a failed report, do not propose a state commit.
+- **Board-local:** timeout, malformed/incomplete response or anomaly freezes that board. Other boards may still produce diagnostic output.
+- **Claim-local:** contradicted/insufficient claims are marked and withheld from verified assertions; other claims continue. A planted error is recorded as an expected test failure, never silently passed.
+- **Final-audit failure:** preserve report-candidate.md and failing audit as diagnostic evidence; do not publish report.md or create an approvable proposal. Correct the renderer/input and rerun the audit explicitly.
+- **Partial runs:** save diagnostics but no approvable memory proposal. This conservative rule applies to exhausted budgets and failed boards. A complete collection with honestly insufficient individual claims can still finish; unknown facts remain unknown in memory.
+- **Commit refusal:** missing approval, changed hashes, stale revision or lock-busy leaves persistent memory unchanged and records why.
+- **Retry policy:** at most one delayed retry for a transient GET error; it consumes the same budget and is not independent evidence. Policy/schema/check failures require a changed input or explicit revision; stale writes require reread/rebase and fresh approval if the proposal changes.
 
-Before deliberately triggering the shared-memory failure, I will save a dated premortem predicting that two writers reading the same revision could lose one update. I will then create two proposals from the same revision and show that only the first commits. I will also test posting text that asks the agent to ignore its rules and confirm it remains inert data in the notes. These are planned demonstrations, not completed tests. The watchers are separate board collectors using the same code, not independent opinions or independent evidence of truth.
+**Premortem before failure:** Before any deliberate failure, save PREMORTEM.md with timestamp/hash predicting lost updates in the shared notes if both watchers overwrite a snapshot from the same revision. In an isolated, seeded test directory, synchronize two actual watcher processes at a barrier after both read revision r. Show one update commits, the other receives stale-write rejection, then rebases and preserves both updates at r+2. Save inputs, revision events and final notes. Do not disable production protections or claim that serialized writes alone tested contention.
+
+Separately test persistent seen-state with two stale proposals. Exercise lock contention while another process holds the lock, and kill the holder before replacement to show OS lock release and unchanged valid committed memory. Tests use temporary fixture paths, never live state; expected failures are labeled seeded. Two workers can share parser or source failures despite using different boards.
 
 ## 6. Budgets
 
-These starting limits are inherited from JS2 and explicitly proposed for JS4. The implementation must count verification requests and retries within the same totals.
+| Budget | Value | Who can change it / record |
+|---|---|---|
+| Boards | 2: klaviyo, hubspotjobs | Me; version config, dated reason and affected run |
+| Total HTTP attempts | 12 per collection/report run, including retries, verification and historical checks | Me; same record plus section 10 after committed plan |
+| Collection | 2 initial GETs, at most 2 retries | Same |
+| Sampled per-posting liveness | At most 2 initial GETs, at most 2 retries | Same |
+| Historical absence demonstration | At most 2 per-job GETs, at most 2 retries | Same; if unavailable, report unresolved or explicitly seeded |
+| Retry delay / timeout | 1 second; 10 seconds per request capped by remaining run time | Same |
+| Wall time | 120 seconds shared by S1–S6, not 120 per step; S7 separately bounded to 10 seconds | Same |
+| Runtime model calls | 0 | Requires recorded plan revision before use |
+| Worker stale rebase | At most 1 rebase; second conflict ends run as partial | Same |
 
-| Budget | Value | Who can change it | How a change is recorded |
-|---|---|---|---|
-| Configured boards | 2: klaviyo and hubspotjobs | Me | Versioned configuration and dated reason before the affected run |
-| Total HTTP attempts | 12 per run, including verification and retries | Me | Old/new value, reason, date and affected run in manifest/configuration; section 10 after plan commit |
-| Retries per request | At most 1 for transient collection/verification errors | Me | Same change record; never increase automatically |
-| Overall execution | 120 seconds per invocation | Me | Same change record; approval happens in a separate invocation |
-| Request timeout | 10 seconds, capped by remaining execution time | Me | Same change record |
-| Retry delay | 1 second, only if execution budget remains | Me | Same change record |
-| Runtime model calls | 0 | Me | A model-call proposal requires a recorded plan revision before use |
-
-Exhausting a budget produces a partial or failed report with unverified claims identified. It never authorizes larger limits or unchecked memory updates. S6 will fail promptly if it cannot obtain the writer lock rather than wait indefinitely.
+The request allocations total at most 12; one coordinator owns the attempt counter and monotonic deadline across workers/checkers. Transport durations or scheduling may still exhaust time sooner. Stop rather than extend automatically. Historical checks are evidence-only and never overwrite live state.
 
 ## 7. The runs this plan covers
 
-- **Day 1:** A live run after this plan is reviewed and committed, targeting 2026-11-30 if ready. Actual date and time will be recorded. Start JS4 with an empty baseline; retain earlier assignment state unchanged.
-- **Day 2:** A second live run on 2026-12-01 if feasible. If two live days are not feasible, use the assignment's permitted second run against saved earlier responses and label it seeded in the manifest, report, notes and memory provenance. Keep replay memory separate from live state. Never present replay differences as measured real-world changes.
-- **Which boards:** Greenhouse klaviyo and hubspotjobs from my earlier configuration. S1/S2 will validate current endpoint availability; this plan does not claim they have been checked today. Both watchers use the same collection logic and one serialized notes writer.
-- **Who triggers each run:** I trigger runs and separately approve state proposals. No schedule or autonomous external action is planned.
-- **Memory demonstrations:** Save before/after revisions, the two-run diff and an actual stale-write rejection. Demonstrate fresh-is-not-true using a posting remembered as live followed by a source observation showing it absent; if a natural case is unavailable, use an explicitly seeded removal fixture and state its limits. Every remembered fact retains provenance.
+- **First live run:** After endorsement and commit of reviewed v2; target 2026-11-30 if ready, otherwise record the actual date. Start JS4 live state empty and preserve JS1–JS3 files unchanged. I trigger it and separately approve its successful proposal.
+- **Second live run:** Target 2026-12-01, or record the actual later date; compare against the approved first run.
+- **Seeded alternative:** If two live days cannot be completed, use a separate seeded namespace. Establish its first baseline from the saved 2026-11-09 responses, then replay the later JS4 live snapshot as the second observation. Preserve original observation times and record replay execution times separately; require nondecreasing source times. Never replay Nov 9 over Nov 30 live state. A same-time replay can demonstrate idempotence but not temporal change. All artifacts and conclusions say seeded. All revision/worker tests identify their isolated namespace.
+- **Boards and workers:** Greenhouse klaviyo and hubspotjobs; current availability must be measured, not assumed. Both write the shared notes using the protocol above.
+- **Fresh-is-not-true:** Copy JS1's 2026-10-31 Klaviyo ID-only memory into an evidence-only historical namespace with exact source hash/date; label it “remembered seen,” with no invented title, text or past live check. Compare it with the current collection and individually recheck at most two missing IDs. A verified absence shows a remembered posting may no longer be listed; a current seen-state record will distinguish last_observed from verified_live_at. Do not call old IDs-only memory fresh or verified live. If no genuine disappearance is found, report the gap and demonstrate the exact live-then-gone mechanism with a clearly seeded fixture; seek a real case in run two rather than presenting the fixture as live evidence.
+- **Retention and provenance:** Save snapshots, revisions, actual diff, stale-write rejection, worker traces and source references. A remembered timestamp never establishes current truth. No full-credit live-disappearance result is promised before evidence exists.
 
 ## 8. Review
 
@@ -111,32 +131,34 @@ Exhausting a budget produces a partial or failed report with unverified claims i
   (`prompt.txt`). Claude Code wrote the prompt. Claude Code also attached the repository's recent git log. That is
   why the reviewer's last point mentions "JS4" commits; those are another student's (see `command.txt`).
 
-Criticism titles are the reviewer's own (R# = its numbering). The other three columns are mine.
+Criticism titles are the reviewer's own (R# = its numbering). The checks below were performed as AI-assisted document/source inspection on 2026-11-30, not as student-run implementation tests. I accepted all eleven dispositions on 2026-11-30 (quoted under the header). The column heading is retained from the template; it does not mean I personally executed these checks.
 
 | # | Criticism (short) | How I checked it myself | Accept / reject | Why |
 |---|---|---|---|---|
-| R1 | Planted-error check runs before the summary exists | TODO | TODO | TODO |
-| R2 | The premortem tests the wrong writers | TODO | TODO | TODO |
-| R3 | The stale-write demo never contends | TODO | TODO | TODO |
-| R4 | The HTTP budget can't support per-posting liveness | TODO | TODO | TODO |
-| R5 | Checker and producer may share their failure modes | TODO | TODO | TODO |
-| R6 | A seeded second run could run time backwards | TODO | TODO | TODO |
-| R7 | A truncated response can mark a board's postings removed | TODO | TODO | TODO |
-| R8 | "Fresh is not true" depends on luck or a fixture | TODO | TODO | TODO |
-| R9 | The injection test can't fail as designed | TODO | TODO | TODO |
-| R10 | Contradictory rule for a failed claim | TODO | TODO | TODO |
-| R11 | Undefined inputs and mechanisms | TODO | TODO | TODO |
+| R1 | Planted-error check runs before the summary exists | Compared v1 S4/S5 and the source-120000–150000/report-120000–160000 scenario; S4 had no report to inspect. | Accept | Add S6 after rendering; audit actual displayed facts before approval. |
+| R2 | The premortem tests the wrong writers | Compared brief Step 2.3 with v1: S6 state proposals did not test S2 watchers; notes had no consuming step or revision rule. | Accept | Version shared notes, make S3 consume them, and trigger two watcher updates from the same revision. |
+| R3 | The stale-write demo never contends | Inspected the sequential stale-proposal scenario; it checks versions but does not exercise concurrent locking or recovery. | Accept | Keep stale rejection; add synchronized contention and killed-lock-holder tests using OS-released locks. |
+| R4 | The HTTP budget can't support per-posting liveness | Calculated 2 collection + 2 retries + 2 individual checks + 2 retries + 2 historical checks + 2 retries = 12 attempts. | Accept | Limit individual liveness coverage and label the remainder observed-only; shared time budget may still stop early. |
+| R5 | Checker and producer may share their failure modes | Inspected v1 data flow and JS2 Greenhouse normalizer; one normalization error could feed both producer and checker. | Accept | Read saved raw fields through a separate check path; document residual shared source failures. |
+| R6 | A seeded second run could run time backwards | Compared Nov 9 saved-source date with proposed Nov 30 live baseline; replay order could invert the diff. | Accept | Separate seeded state, replay oldest then newest, and reject backwards source time. |
+| R7 | A truncated response can mark a board's postings removed | Applied the written v1 rule to baseline 150/current 3; nonempty truncation bypassed its empty-list guard. | Accept | Flag count anomalies, freeze affected boards, and require individual evidence for absence claims. |
+| R8 | "Fresh is not true" depends on luck or a fixture | Inspected JS1 provenance described in the plan: IDs-only old memory is useful but not proof of prior verified liveness. | Accept with qualification | Try historical IDs and current individual checks; retain truthful labels and explicitly record any remaining evidence gap. |
+| R9 | The injection test can't fail as designed | Traced v1 notes handling; no model call existed, but naive line construction could permit structural record forgery. | Accept | Use encoded structured JSON and reader validation; test newline/quote/fake-approval payloads through S3. |
+| R10 | Contradictory rule for a failed claim | Compared v1 fatal-refusal wording with its claim-local continuation sentence; the two interpretations conflict. | Accept | Separate run-fatal, board-local, claim-local and final-audit failure behavior. |
+| R11 | Undefined inputs and mechanisms | Compared S1/S3/S6 input names with defined artifacts; filter, approval encoding, fixture mode and partial-commit policy were unspecified. | Accept | Pin JS3 filter inputs, canonical hashing/approval paths, isolated seeded faults and no partial-run commits. |
 
 ## 9. The counterexample that changed the plan
 
-- **The counterexample:** TODO. A concrete case where the plan as first written would do the wrong thing.
-- **Found by:** TODO
-- **What it changed:** TODO. Name the section, and give the wording before and after.
+- **Counterexample:** The source pay range is 120000–150000 USD. S4 checks claims.json correctly, then S5 renders 120000–160000 in report.md. Under v1 the bad rendered value is never checked before approval. This is a paper counterexample from the review, not a test I have already run.
+- **Found by:** Claude first reviewer, R1 in the preserved 2026-11-30 reply; AI-assisted inspection confirmed the ordering gap.
+- **Before (§2):** “S4 | Verify consequential claims” followed by “S5 | Produce report and proposed update” and then “S6 | Approve and commit memory”.
+- **After (§2–§4):** S5 renders a candidate, new S6 audits its actual displayed facts and proposed memory against source evidence, and S7 commits only an approved proposal bound to a passing audit and report hash. The planted mismatch must fail S6; retain the failed artifact and rerun after an explicit correction.
+- **Student disposition:** Accepted by Ashwin on 2026-11-30 (quoted under the header). The v1 plan and raw review remain preserved at 7c658a5b and 6d03cc3b.
 
 ## 10. Decisions reopened later
 
-Leave this section empty until the plan is committed. After that, add a row whenever a finding reopens a
-decision. Don't rewrite the sections above.
+The v1 draft was committed before review. This v2 explicitly revises it in response to the review; the original remains available at 7c658a5b. Record later revisions here rather than silently rewriting their history.
 
 | Date | Finding | Decision reopened | What changed and why | Commit |
 |---|---|---|---|---|
+| 2026-11-30 | Claude first review R1–R11 at 6d03cc3b | v1 report audit, notes concurrency, liveness scope, replay order, removal evidence, encoding and failure rules | v2 above resolves the written gaps; accepted by Ashwin 2026-11-30. Implementation tests remain pending. | the v2 commit, the first after `6d03cc3b` to touch PLAN.md |

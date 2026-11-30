@@ -2,8 +2,7 @@
 
 **Student:** Ashwin Thankachan · INFO 7375, Fall 2026 · Assignment JS4 (due 2026-12-01)
 
-**Status (2026-11-29):** the folder is set up. Nothing has been built or run yet. `PLAN.md` is an empty template.
-I write its decisions, it gets reviewed, and it is committed before any run.
+**Status (2026-11-30):** PLAN.md v1 and the Claude first review are preserved at `7c658a5b` and `6d03cc3b`. PLAN.md v2 answers all 11 review points (sections 8–9). I accepted it on 2026-11-30, and it was committed before any JS4 run. Implementation is in progress; nothing in this folder has run yet.
 
 **Started from:** my own earlier assignments, which stay unchanged:
 
