@@ -29,6 +29,13 @@ The review also raised limited liveness-check coverage and the need to document 
 
 My checks are saved in `evidence/review/02-my-checks.md`. They confirm the behavior of the fixed code for these two scenarios; they do not prove that the original bugs never existed.
 
+### What I modified from the review
+
+*Typed by me in chat 2026-11-30, copied unedited.*  
+**Pointer:** `PLAN.md` §5 (rule added after review R4), §7, §8; gate commit `e399cdc9`
+
+I modified the plan based on the review rather than accepting every suggestion as written. I turned the R4 budget-documentation finding into an explicit rule in PLAN.md, and rewrote §7 to explain the Notion failure counterexample and its effect on the two-day diff instead of repeating an existing rule. These changes reflect decisions I made after reviewing the failure cases.
+
 ### Planning gate commit
 
 After completing the review response, counterexample, and premortem predictions, I committed PLAN.md and PREMORTEM.md together as `e399cdc9`. This keeps the planning and prediction evidence ahead of the implementation and real test results.
