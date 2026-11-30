@@ -1,7 +1,7 @@
 """The merge rule for remembered postings (PLAN v1.1 §10.4, §10.6).
 
 An observation is {id, status, at, source, [title, board]}. Per posting, the observation with the newer source time
-wins; at the same time, a direct-get beats a board-list. A posting with no observation is left exactly as it was
+wins; at the same time, a direct-get beats a board-list. Only live/gone observations count (v1.3 §12.4). A posting with no observation is left exactly as it was
 (failed/suspect boards and unchecked ids produce no observations). A posting listed again goes gone -> live."""
 import copy
 
@@ -17,6 +17,7 @@ def _newer(obs, rec):
 def merge(postings, observations):
     out = copy.deepcopy(postings)
     for o in observations:
+        if o.get("status") not in ("live", "gone"): continue      # v1.3 §12.4: unknown (or anything else) changes nothing
         r = out.get(o["id"])
         if r is None:
             out[o["id"]] = {"title": o.get("title"), "board": o.get("board"), "first_seen": o["at"],

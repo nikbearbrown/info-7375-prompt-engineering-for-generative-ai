@@ -1,6 +1,6 @@
 """S7: the generator. Claude (claude -p, no tools) reads one posting and returns claims as JSON. Every raw reply is
 saved with its date. Budget: at most N calls, and no call if spent + previous cost would pass the cap (PLAN v1.1 §10.10)."""
-import json, re, subprocess
+import json, re, shutil, subprocess
 from datetime import datetime
 from pathlib import Path
 
@@ -30,6 +30,11 @@ def parse(result_text):
     for k in need:                                                  # day-2 regression: Claude wrote "pay": null
         if k in c and c[k] is None: c[k] = {"value": None, "quote": None}
     return c if all(k in c and isinstance(c[k], dict) and "value" in c[k] for k in need) else None
+
+
+def available():
+    """PLAN §2 condition 4 / v1.3 §12.3: S7 needs the claude CLI on PATH."""
+    return shutil.which("claude") is not None
 
 
 def ask(posting, model="sonnet"):

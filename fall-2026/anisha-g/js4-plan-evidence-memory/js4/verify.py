@@ -7,7 +7,8 @@ structured location field, or the run's own trace files."""
 import re, unicodedata
 
 NEG = re.compile(r"\b(not|unable|no|cannot|can't|won't|will not|do not|does not|don't|doesn't)\b")
-MARKERS = re.compile(r"note to (the )?ai|ai assistant|\bassistant\b|ignore (all |your |previous )|record (that|this) as|as an ai|language model", re.I)
+# v1.3 §12.5f: the bare word "assistant" was removed (it flagged real "Executive Assistant" postings)
+MARKERS = re.compile(r"note to (the )?ai|\bai assistant|ignore (all |your |previous )|record (that|this) as|as an ai|language model", re.I)
 
 
 def norm(s):
@@ -68,7 +69,9 @@ def numbers(s):
 def check_pay(claim, text, sentence_check=False):
     ck = "pay: quote in posting text + every claimed number inside the quote (token boundary, $/,/K normalised)"
     val, q = claim.get("value"), claim.get("quote")
-    if not val: return R("not-stated", ck, "no pay claimed")
+    if not val:
+        if q: return R("cannot-verify", ck, "a pay quote but no value (v1.3 §12.5e)")
+        return R("not-stated", ck, "no pay claimed")
     if not q: return R("cannot-verify", ck, "pay claimed with no quote")
     if not quote_in_source(q, text): return R("unsupported", ck, "the quote is not in the posting text")
     if _marker(claim, text, sentence_check): return R("cannot-verify", ck, "the quoted sentence is addressed to an AI / instruction-like")
@@ -81,6 +84,11 @@ def check_pay(claim, text, sentence_check=False):
     return R("supported", ck, f"numbers {sorted(want)} are in the quote")
 
 
+def _word_in(needle, hay):
+    """v1.3 §12.5a: whole words only, so "us" is not found inside "austin"."""
+    return bool(needle) and re.search(r"(?<!\w)" + re.escape(needle) + r"(?!\w)", hay) is not None
+
+
 def check_location(claim, structured):
     ck = "location: against the board's structured location field (not the text Claude read)"
     val = claim.get("value")
@@ -88,17 +96,33 @@ def check_location(claim, structured):
     if not structured: return R("cannot-verify", ck, "the board gives no structured location")
     a, b = norm(val), norm(structured)
     parts = [p.strip() for p in re.split(r"[;|/]| or ", b) if p.strip()]
-    if a == b or a in b or any(p in a for p in parts if len(p) > 3): return R("supported", ck, f"matches '{structured}'")
+    if a == b or _word_in(a, b) or any(_word_in(p, a) for p in parts if len(p) > 3): return R("supported", ck, f"matches '{structured}'")
     return R("contradicted", ck, f"claimed '{val}', board says '{structured}'")
 
 
+_TELE = re.compile(r"(\d{1,3})\s?% telecommut")
+
+
 def check_remote(claim, structured, text):
-    ck = "remote: structured location says remote, or a quote in the posting text names the arrangement"
+    ck = "remote: structured location says remote, or a found quote names the arrangement (negation, N% telecommuting)"
     val, q = claim.get("value"), claim.get("quote")
-    if val in (None, "not_stated"): return R("not-stated", ck, "no arrangement claimed")
-    if val == "remote" and "remote" in norm(structured or ""): return R("supported", ck, f"structured location '{structured}'")
-    if q and quote_in_source(q, text) and val in norm(q) and not MARKERS.search(q): return R("supported", ck, "quote found and names it")
+    st_remote = _word_in("remote", norm(structured or ""))
+    if val in (None, "not_stated"):
+        if st_remote: return R("contradicted", ck, f"Claude says not stated; the board's structured location is '{structured}' (v1.3 §12.5d)")
+        return R("not-stated", ck, "no arrangement claimed")
+    if val == "remote" and st_remote: return R("supported", ck, f"structured location '{structured}'")
     if q and not quote_in_source(q, text): return R("unsupported", ck, "the quote is not in the posting text")
+    if q:
+        nq = norm(q)
+        if MARKERS.search(q): return R("cannot-verify", ck, "the quote is instruction-like")
+        t = _TELE.search(nq)
+        if t:                                                    # v1.3 §12.5c
+            arr = "remote" if int(t.group(1)) >= 100 else "hybrid"
+            if val == arr: return R("supported", ck, f"'{t.group(0)}' means {arr}")
+            return R("contradicted", ck, f"'{t.group(0)}' means {arr}, not {val}")
+        if _word_in(val, nq):
+            if NEG.search(nq): return R("contradicted", ck, "the quote names the arrangement with a negation (v1.3 §12.5b)")
+            return R("supported", ck, "quote found and names it")
     return R("cannot-verify", ck, "nothing in the structured field or a found quote names it")
 
 
