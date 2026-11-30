@@ -1,0 +1,185 @@
+{
+ "recomputed": {
+  "run_id": "live-20261128",
+  "boards_collected": [
+   "airbnb",
+   "figma",
+   "linear",
+   "spotify"
+  ],
+  "new_by_board": {
+   "airbnb": 37,
+   "figma": 15,
+   "linear": 0,
+   "spotify": 27
+  },
+  "new_total": 79,
+  "gone_total": 36,
+  "missing_unverified_total": 3,
+  "kept_total": 2,
+  "ids": {
+   "new": {
+    "airbnb": [
+     "7826337",
+     "8207095",
+     "8225578",
+     "8225785",
+     "8231431",
+     "8259224",
+     "8274152",
+     "8283730",
+     "8300926",
+     "8350696",
+     "8360478",
+     "8360678",
+     "8374427",
+     "8376045",
+     "8383877",
+     "8385577",
+     "8393253",
+     "8393522",
+     "8393726",
+     "8393912",
+     "8394382",
+     "8394407",
+     "8394471",
+     "8401203",
+     "8402949",
+     "8403001",
+     "8406316",
+     "8406333",
+     "8406371",
+     "8411254",
+     "8411290",
+     "8412312",
+     "8412322",
+     "8413908",
+     "8417974",
+     "8417975",
+     "8418573"
+    ],
+    "figma": [
+     "5422236004",
+     "5564202004",
+     "6147761004",
+     "6251104004",
+     "6251950004",
+     "6253947004",
+     "6253961004",
+     "6261239004",
+     "6261622004",
+     "6262341004",
+     "6263992004",
+     "6263994004",
+     "6264943004",
+     "6265726004",
+     "6266479004"
+    ],
+    "linear": [],
+    "spotify": [
+     "1a1c0754-29b1-4651-a399-3c078866b9d0",
+     "22437625-9527-4e5a-a6d2-a114a889db90",
+     "288ef608-a1e5-4127-b606-3a9981640f91",
+     "2c51f265-b95b-4b47-b467-e0fdc7744b5c",
+     "358dac9a-7d46-432e-a1f3-2660cbe26591",
+     "3a0d23b5-5dda-456a-967b-0fcada78daf1",
+     "3dee8969-3910-4624-a401-45222202522c",
+     "419c2f72-1e1f-4832-a375-7d19fba8cd6a",
+     "436046d9-6ac2-4d0f-92ee-a36d957cb566",
+     "4e375351-b130-4f51-b9f1-e0fffee023d2",
+     "529a1618-32b9-4619-b727-ae28ddf0dc61",
+     "5ddb2fa1-4494-48a9-84c0-b646da91edb8",
+     "6ddd19d7-b4ed-4a1f-b8e9-3e6e55066d4b",
+     "6ee8557a-5161-48e6-bba6-c3f8ffe30fda",
+     "71eb64a0-ce99-4166-8462-bad3901a967c",
+     "77d3435e-569e-4644-876d-afc960da8d0a",
+     "82c278ac-c73b-460a-b955-f11097447bff",
+     "a2f4ff98-1cdc-4529-a202-4119acfa722b",
+     "b24fe5e5-dcb2-4238-a883-5fdb6bd404db",
+     "bcd66391-12eb-4b15-b938-2b5b844e4f2b",
+     "cb29d857-395b-401d-9749-367e666ff870",
+     "ced2c220-6b5c-4e74-8e06-37d50985097c",
+     "d83cbddf-871a-4f9a-9b29-52cd676e2b3c",
+     "dbf22fdf-5dd4-4a7e-9a2a-2438ca93790e",
+     "e86c76f2-b652-4953-919c-77e56e742f29",
+     "fb3f185c-961c-4b7b-a568-b42a37d66ead",
+     "fea3133a-822a-43fa-b3a6-f37ef743f783"
+    ]
+   }
+  }
+ },
+ "checks": {
+  "C0_collected": {
+   "result": "PASS",
+   "boards_collected": [
+    "airbnb",
+    "figma",
+    "linear",
+    "spotify"
+   ]
+  },
+  "C1_summary": {
+   "result": "FAIL",
+   "differences": [
+    {
+     "field": "missing_unverified_total",
+     "claimed": 0,
+     "recomputed": 3
+    }
+   ],
+   "model": [
+    "claude-sonnet-5-5"
+   ],
+   "asked_at": "2026-11-28T22:10:29+00:00"
+  },
+  "C2_planted": {
+   "result": "CAUGHT",
+   "planted": "PLANTED ERROR (deliberate): Claude's real summary of this run with new_total changed from 79 to 99. The trace's S3 events add up to 79.",
+   "differences": [
+    {
+     "field": "new_total",
+     "claimed": 99,
+     "recomputed": 79
+    },
+    {
+     "field": "missing_unverified_total",
+     "claimed": 0,
+     "recomputed": 3
+    }
+   ]
+  },
+  "C3_quotes": {
+   "result": "PASS",
+   "quotes_checked": 45,
+   "not_found": []
+  },
+  "C4_gone": {
+   "result": "PASS",
+   "gone_checked": 36,
+   "without_evidence": []
+  },
+  "C5_untouched": {
+   "result": "PASS",
+   "boards": {}
+  },
+  "C6_memory_log": {
+   "result": "PASS",
+   "accepted": {
+    "state.json": [
+     3,
+     4
+    ],
+    "notes.json": [
+     3,
+     4
+    ]
+   },
+   "rejected": []
+  },
+  "C7_data_only": {
+   "result": "PASS",
+   "problems": [],
+   "flagged_notes": []
+  }
+ }
+}

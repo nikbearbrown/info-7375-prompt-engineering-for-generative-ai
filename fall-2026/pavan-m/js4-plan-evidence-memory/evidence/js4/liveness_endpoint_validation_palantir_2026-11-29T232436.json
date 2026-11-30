@@ -1,0 +1,28 @@
+{
+  "board": "lever:palantir",
+  "endpoint_template": "https://api.lever.co/v0/postings/palantir/{id}",
+  "checked_at_utc": "2026-11-30T04:24:36+00:00",
+  "gone_id": "2aa14e4f-d406-486e-9aa8-6ff3358d70a0",
+  "live_id": "PALANTIR_LIVE",
+  "requests_sent": 2,
+  "results": {
+    "gone": {
+      "url": "https://api.lever.co/v0/postings/palantir/2aa14e4f-d406-486e-9aa8-6ff3358d70a0",
+      "expected_status": 404,
+      "status": 404,
+      "redirects": 0,
+      "bytes": 41,
+      "body_sha256": "66f6c1fa69105316e3220df0561d630283dadaec8478dab1994692912daefb53"
+    },
+    "live": {
+      "url": "https://api.lever.co/v0/postings/palantir/PALANTIR_LIVE",
+      "expected_status": 200,
+      "status": 404,
+      "redirects": 0,
+      "bytes": 41,
+      "body_sha256": "66f6c1fa69105316e3220df0561d630283dadaec8478dab1994692912daefb53"
+    }
+  },
+  "usable": false,
+  "rule": "usable only if the known-gone id returns 404 and the listed id returns 200"
+}

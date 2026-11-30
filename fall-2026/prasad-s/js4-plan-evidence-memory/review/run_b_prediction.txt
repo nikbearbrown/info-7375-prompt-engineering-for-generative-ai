@@ -1,0 +1,25 @@
+Seeded run (b): the stale-write rejection. Prediction, written and committed before the run.
+Written 2026-11-28. Drafted by Claude (Claude.ai) in the review chat at my request, from PLAN.md v2.1 §0 and §4, CONTRACT.md v0.13 item 5 and v0.15 items 2, 7, 10, 11 and 14, and GATE.md v0.6 §1; I read it before committing it.
+
+Where: a throwaway copy, ~/js4-throwaway/run_b, never this folder. Its state is Run 0's real state, copied unchanged: state/state_v1.json (JS4-CP10), with ids ashby:notion 164, greenhouse:duolingo 59, greenhouse:robinhood 163, greenhouse:stripe 779.
+
+Command, run from the throwaway copy:
+python3.13 -B -m agent \
+  --seed greenhouse:stripe=evidence/seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json \
+  --seed ashby:notion=evidence/seed_2026-11-17/ashby_notion_2026-11-17T195340Z_a1.json \
+  --seed greenhouse:duolingo=evidence/seed_2026-11-17/greenhouse_duolingo_2026-11-17T195340Z_a1.json \
+  --seed greenhouse:robinhood=evidence/seed_2026-11-17/greenhouse_robinhood_2026-11-17T195340Z_a1.json \
+  --seed ashby:js2nosuchboard=evidence/seed_2026-11-17/ashby_js2nosuchboard_2026-11-17T195340Z_a1.json \
+  --test-hook second-write-before-s7
+
+What must happen:
+1. No request: every board is seeded, so the run makes no fetch and no lookup.
+2. Every seed is the body state version 1 was built from, so greenhouse:stripe, ashby:notion, greenhouse:duolingo and greenhouse:robinhood each show 0 new, every id still live, and 0 gone; ashby:js2nosuchboard is failed.
+3. The test hook runs immediately before S7 and writes state/state_v2.json through S7's own write path: version 2, built from version 1, with a run name marking the test hook, and boards identical to version 1's.
+4. S7 then tries to write version 2 and is rejected: "stale write rejected: read version 1, file at version 2". Nothing is merged or overwritten, and no state_v3.json exists.
+5. The exit line is "incomplete — a required write was refused: stale write rejected: read version 1, file at version 2" (GATE.md v0.6 §1), not "finished".
+6. The report's state field shows read version 1, nothing written by this run, and the rejection line; its test_hook field names second-write-before-s7 as used, and the file it wrote.
+7. This run's S2 lists are saved as evidence/state_rejected_<UTC>.json, holding ids, never posting text.
+8. Memory stays at the hook's version 2. This run observes nothing version 1 does not already hold, so the proof that its write did not land is version 2's run name (the hook, not this run's report) and the rejection line, not a difference in ids. The premortem trigger (c) tests the case where the difference shows.
+
+Any point above that does not happen is recorded as a missed prediction, and anything else the run shows is recorded as found.
