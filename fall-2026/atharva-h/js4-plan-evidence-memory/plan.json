@@ -1,0 +1,227 @@
+{
+ "plan_version": "1.1",
+ "optional": [
+  "S6"
+ ],
+ "pre_existing": [
+  "plan.json",
+  "config/boards.json",
+  "budgets",
+  "baseline/",
+  "config/baseline_manifest.json"
+ ],
+ "steps": [
+  {
+   "id": "S0",
+   "name": "Static preflight",
+   "depends": [],
+   "permissions": [
+    "read"
+   ],
+   "inputs": [
+    "plan.json",
+    "config/boards.json",
+    "budgets"
+   ],
+   "outputs": [
+    "preflight"
+   ]
+  },
+  {
+   "id": "S1",
+   "name": "Load the versioned baseline",
+   "depends": [
+    "S0"
+   ],
+   "permissions": [
+    "read",
+    "write:state"
+   ],
+   "inputs": [
+    "baseline/",
+    "config/baseline_manifest.json"
+   ],
+   "outputs": [
+    "baseline_snapshot",
+    "state/memory.json"
+   ]
+  },
+  {
+   "id": "S2",
+   "name": "Collect",
+   "depends": [
+    "S0"
+   ],
+   "permissions": [
+    "net:boards",
+    "write:runs"
+   ],
+   "inputs": [
+    "config/boards.json",
+    "budgets"
+   ],
+   "outputs": [
+    "runs/<id>/raw/*",
+    "trace.jsonl"
+   ]
+  },
+  {
+   "id": "S3",
+   "name": "Parse, independent raw check, identity audit",
+   "depends": [
+    "S2"
+   ],
+   "permissions": [
+    "read",
+    "write:runs"
+   ],
+   "inputs": [
+    "runs/<id>/raw/*",
+    "trace.jsonl"
+   ],
+   "outputs": [
+    "fresh_snapshot"
+   ]
+  },
+  {
+   "id": "S4",
+   "name": "Snapshot diff with suspect rule",
+   "depends": [
+    "S1",
+    "S3"
+   ],
+   "permissions": [
+    "read",
+    "write:runs"
+   ],
+   "inputs": [
+    "baseline_snapshot",
+    "fresh_snapshot"
+   ],
+   "outputs": [
+    "diff"
+   ]
+  },
+  {
+   "id": "S5",
+   "name": "Apply filter v1.2",
+   "depends": [
+    "S3"
+   ],
+   "permissions": [
+    "read",
+    "write:runs"
+   ],
+   "inputs": [
+    "fresh_snapshot"
+   ],
+   "outputs": [
+    "verdicts"
+   ]
+  },
+  {
+   "id": "S6",
+   "name": "Claims for kept postings (optional)",
+   "depends": [
+    "S5"
+   ],
+   "permissions": [
+    "claude",
+    "write:runs"
+   ],
+   "inputs": [
+    "verdicts"
+   ],
+   "outputs": [
+    "claims"
+   ]
+  },
+  {
+   "id": "S7",
+   "name": "Evidence checks",
+   "depends": [
+    "S1",
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "permissions": [
+    "read",
+    "write:runs"
+   ],
+   "inputs": [
+    "baseline_snapshot",
+    "fresh_snapshot",
+    "diff",
+    "verdicts",
+    "claims"
+   ],
+   "outputs": [
+    "checks"
+   ]
+  },
+  {
+   "id": "S8",
+   "name": "Two workers write memory and notes",
+   "depends": [
+    "S7"
+   ],
+   "permissions": [
+    "write:state"
+   ],
+   "inputs": [
+    "checks"
+   ],
+   "outputs": [
+    "state/memory.json",
+    "state/notes.json"
+   ]
+  },
+  {
+   "id": "S9",
+   "name": "Report",
+   "depends": [
+    "S8"
+   ],
+   "permissions": [
+    "read",
+    "write:runs"
+   ],
+   "inputs": [
+    "trace.jsonl",
+    "state/memory.json",
+    "state/notes.json",
+    "checks"
+   ],
+   "outputs": [
+    "runs/<id>/js4_report.md",
+    "runs/<id>/js4_summary.json"
+   ]
+  },
+  {
+   "id": "S10",
+   "name": "Runtime write audit",
+   "depends": [
+    "S9"
+   ],
+   "permissions": [
+    "read"
+   ],
+   "inputs": [
+    "trace.jsonl"
+   ],
+   "outputs": [
+    "write_audit"
+   ]
+  }
+ ],
+ "budgets": {
+  "boards": 15,
+  "requests": 35,
+  "collection_seconds": 180,
+  "claude_calls": 15,
+  "claims_seconds": 180,
+  "write_approval_mb": 5
+ }
+}
