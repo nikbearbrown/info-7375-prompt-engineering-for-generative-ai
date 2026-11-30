@@ -1,0 +1,8 @@
+# 2026-11-30 02:42 EST — run by Claude Code at Arundhati's go-ahead (audit fix, second version); code commit a8a1133f
+$ python3 run.py recheck-silent --date 2026-11-30
+G-PLAN open (PLAN.md at a8a1133f)
+2026-11-30 (saved raw, recorded claims; memory not touched)
+  C-SILENT on 1031 'silent' claims: {'pass': 1031} (121 pass with citizenship only in a non-discrimination list)
+  C-MENTIONS on 50 'mentions' claims: {'fail': 40, 'pass': 10} (fail = quote is business 'sponsor' / card 'Visa')
+  planted: 50 'mentions' relabelled silent -> C-SILENT fails 10; agrees with C-MENTIONS on 10 of 10 real statements; fails where C-MENTIONS found no real statement: []; misses a real statement: []
+exit=0

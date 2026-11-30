@@ -46,6 +46,10 @@ SEEDED (`data/raw/PROVENANCE.md`). Live day: `data/raw/<date>/` once I run it. N
   (outputs in `evidence/runs/`), filled the facts table in PREMORTEM.md's Trigger section, and wrote
   `evidence/runs/FINDINGS.md`. The "Claude's read" column there is Claude's reading, not checked by me.
 
+- 2026-11-30, after I asked for a gap check: found that 'silent' work-auth claims were never checked; wrote C-SILENT
+  and later C-MENTIONS, tests first (logs 06–09); ran runs 11a and 11b; read all 50 'mentions' quotes and classified
+  them (10 real, 40 business sense); updated the matrix (claim/check/failure/why/result columns), FINDINGS, README.
+
 ## What I did
 
 *Typed by me in chat 2026-11-30, copied unedited; two wording fixes chosen by me later the same night ("agent rules and limits", "planning decisions, review responses, and counterexample").*

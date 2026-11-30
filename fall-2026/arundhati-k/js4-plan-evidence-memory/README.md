@@ -25,6 +25,7 @@ into `data/raw/` (see [data/raw/PROVENANCE.md](data/raw/PROVENANCE.md)); runs fr
 | Sign-off and driver's seat | [SIGNOFF.md](SIGNOFF.md) |
 | Sources, AI use, honest log | [SOURCES.md](SOURCES.md), [FRICTIONAL.md](FRICTIONAL.md) |
 | What the runs showed | [evidence/runs/FINDINGS.md](evidence/runs/FINDINGS.md) |
+| Real improvement (before/after) | work-auth claims checked for meaning: 50 → 1,081 of 1,081; agent's "mentions" wrong 40/50 — [11a](evidence/runs/11a-recheck-silent-first-version.txt) → [11b](evidence/runs/11b-recheck-silent-sense-aware.txt), logs 06–09 |
 
 ## Dependency graph (drawn by Claude from my PLAN §2)
 
@@ -50,7 +51,7 @@ No Claude calls in the agent itself (`max_claude_calls_per_run: 0`). Claude Code
 |---|---|
 | S1 collect, S2 normalise | `jsagent4/collect.py` |
 | S3 claim (the generator) | `jsagent4/claims.py` |
-| S4 check (C-QUOTE, C-PAY, C-REMOTE, C-LIVE, C-SUMMARY) | `jsagent4/checks.py` |
+| S4 check (C-QUOTE, C-PAY, C-REMOTE, C-SILENT, C-MENTIONS, C-LIVE, C-SUMMARY) | `jsagent4/checks.py` |
 | S5 summary + two-day diff | `jsagent4/report.py` |
 | S6 memory (versioned, compare-and-set, sources on every fact) | `jsagent4/memory.py` |
 | S7 two watchers, one notes file | `jsagent4/watchers.py` |
@@ -89,6 +90,9 @@ python3 run.py live-check --date 2026-11-30 --sample 20
 python3 run.py plant --date 2026-11-25
 ```
 ```bash
+python3 run.py recheck-silent --date 2026-11-30
+```
+```bash
 python3 run.py premortem --cas off --order s6-first
 ```
 ```bash
@@ -111,3 +115,4 @@ python3 run.py premortem --cas on
   - 06: diff 11-25 → 11-30: 1068 kept, +13, −20, 4 changed
   - 07: **live** C-LIVE on 20 postings memory listed as live: **11 gone** (fresh is not true), memory v4
   - 08–10: premortem trigger. Compare-and-set off loses one writer's update silently (either one, depending on order); on rejects the stale write.
+- 2026-11-30 (after my audit request): gap found — 1,031 'silent' work-auth claims were never checked. C-SILENT was added, tests first (logs 06 → 07). Run 11a showed it shared the generator's 'sponsor' blind spot, so tests first again (08 → 09): a sense-aware C-SILENT plus C-MENTIONS. Run 11b: 1,031 silent pass; **40 of 50 'mentions' claims fail** (business 'sponsor' / card 'Visa'); planted relabels caught exactly the 10 real statements. 78 tests OK ([log 09](evidence/logs/09-tests-after-sense-checks.txt)). Memory not touched.

@@ -38,3 +38,24 @@ live: 3 + 20 GET requests, allow-listed hosts only.
 - All 6 look like **false positives**: the pattern `system:` matched ordinary phrases such as "operating
   system:". No real injection was found in real postings. The data-not-instructions path is shown by the unit
   test `test_injection_stored_as_data_and_not_obeyed`, which uses a hand-made injection fixture, not real data.
+
+## Work authorization: the audit gap and what it found (runs 11a, 11b; 2026-11-30)
+
+- **Gap:** on 11-30, 1,031 of 1,081 postings had the claim "work_auth: silent". C-QUOTE can only test a claim that
+  carries a quote, so all 1,031 were `unknown`, and no check covered them.
+- **C-SILENT, first version (run 11a, `120d934d`):** all 1,031 passed. But the planted test (the 50 "mentions"
+  postings relabelled silent) failed 49 of 50, and **47 of those were the word "sponsor"**, e.g. "builds executive
+  sponsorship". The check shared the generator's blind spot.
+- **Reading the 50 "mentions" quotes:** only about 10 are about work authorization. The other 40 are "executive
+  sponsor", "BIN sponsorship", event "sponsorships", or card-network "Visa". **C-QUOTE passed all 50**, because it
+  checks that a quote exists, not what it means.
+- **Sense-aware C-SILENT + new C-MENTIONS (run 11b, `a8a1133f`, tests first, logs 08 → 09):**
+  - C-SILENT: 1,031 pass.
+  - C-MENTIONS: **40 of 50 fail**.
+  - Planted: C-SILENT fails exactly the 10 real statements.
+  - Before → after: work-auth claims checked for meaning went from **50 of 1,081 (existence only) to 1,081 of 1,081**.
+    The agent's "mentions" claim was wrong 40 times out of 50.
+- **Limits:** C-SILENT and C-MENTIONS share one word list, so their agreement is by construction. A wording outside
+  that list would still be missed by both. One of the 10 (the Sydney visa line) may describe the job, not the
+  employer's stance. The generator (`claims.py`) is unchanged, so new runs still make the 40 wrong "mentions" claims;
+  the checks now flag them.
