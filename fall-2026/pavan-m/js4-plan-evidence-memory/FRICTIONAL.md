@@ -35,3 +35,8 @@ Accepted: liveness sends nothing until evidence/js4/liveness_endpoint_validation
 Noted, not changed: live mode still updates the old out/state/ files as a side effect; root=None skips policy.check_write in unit tests only; evidence/js4/ writes use their own path check because policy.py only allows out/; Palantir currently has no KEEPs, so KEEP liveness targets are all Glean.
 Reopened decision: EVIDENCE.md named agent/net.py as the shared client; it is policy.make_client (net.py does not allow Lever). Logged as a dated revision in EVIDENCE.md rather than an edit.
 Not done yet: a demo that forces a stale write on the real memory file (only the unit test covers it).
+
+## Entry 7 — November 29, 2026: Validating the liveness endpoints (first attempt wrong)
+First attempt (23:24 local): I ran the validation commands without replacing the placeholders GLEAN_LIVE and PALANTIR_LIVE, so the "live" requests asked for those literal IDs and got 404; both boards were marked usable: false. The gone IDs (Glean 4388073005, Palantir 2aa14e4f-…) did return 404 correctly. The rule worked as intended: a check that could not tell live from gone was not trusted. Kept the timestamped files from that attempt.
+Second attempt with real listed IDs (Glean 4006731005, Palantir 00c2c97b-…): see the result below and evidence/js4/liveness_endpoint_validation_<board>.json.
+Result: Glean live 200 / gone 404 (usable: true); Palantir live 200 / gone 404 (usable: true). Validation used 8 requests in total across both attempts, outside any run budget.
