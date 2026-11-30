@@ -345,13 +345,16 @@ class Watcher:
                         dict(base, field="title", fact=memory.fact(j["title"], src, at)),
                         dict(base, field="first_seen", fact=memory.fact(at, src, at)),
                         dict(base, field="published_at", fact=memory.fact(rj.get("first_published") or rj.get("publishedAt"), src, at))]
+        list_at = {r["board"]: r.get("observed_at") for r in fetched if r.get("result") == "ok"}
+        list_kind = {r["board"]: r.get("source_kind") for r in fetched if r.get("result") == "ok"}
         for lv in liveness:
             if lv["result"] == "unchecked" or (lv.get("role") == "control" and lv["result"] in ("listed", "uncertain")):
                 if lv["result"] == "unchecked" and lv.get("role") != "control":
                     k = memory.key(lv["board"], lv["id"])
                     ups.append({"key": k, "board": lv["board"], "id": lv["id"], "field": "status",
-                                "fact": memory.fact("missing-unconfirmed", {"kind": "board-list", "run": self.run_id,
-                                                                            "note": f"missing from today's list; liveness {lv['reason']}"}, utc_now())})
+                                "fact": memory.fact("missing-unconfirmed", {"kind": list_kind.get(lv["board"], "board-list"), "run": self.run_id,
+                                                                            "note": f"missing from the list observed at {list_at.get(lv['board'])}; liveness {lv['reason']}"},
+                                                    list_at.get(lv["board"]) or utc_now())})   # the list's time, not now (a replayed old list must not win)
                 continue
             k = memory.key(lv["board"], lv["id"])
             src = {"kind": lv["source_kind"], "run": self.run_id, "url": lv.get("url"), "http_status": lv.get("status"), "sha256": lv.get("sha256")}

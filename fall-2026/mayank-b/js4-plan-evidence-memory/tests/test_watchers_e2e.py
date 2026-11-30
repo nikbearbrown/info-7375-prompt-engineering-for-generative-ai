@@ -118,6 +118,33 @@ class TwoDays(unittest.TestCase):
         self.assertTrue(all(e["pass"] for e in watcher_edges), [e for e in watcher_edges if not e["pass"]])
 
 
+class OldReplayAfterNewerDay(unittest.TestCase):
+    def test_replaying_an_older_list_cannot_overwrite_newer_facts(self):
+        """Fact-time rule (PLAN §4 rule 2): day 1's list replayed AFTER day 2 is version-fresh but observation-stale."""
+        from js4.store import Store
+        root = make_root()
+        run_day(root, "2026-11-30T00-00-00Z-a", 1)
+        run_day(root, "2026-11-30T00-00-01Z-b", 2)
+        cfg = load_cfg(root)
+        old = {k: v for k, v in day_tables(1).items()}
+        net = FakeNet(old)
+        w = Watcher(root, "2026-11-30T00-00-02Z-c", "W-GH", cfg, mode="live", fetch=net, call_claude=None, sleep=lambda s: None)
+        w.s2_fetch_orig = w.s2_fetch
+        def older():
+            res = w.s2_fetch_orig()
+            w.mode = "replay"                                         # as a real replay: no live liveness checks
+            for r in res:
+                r["observed_at"] = "2026-01-01T00:00:00Z"            # this list is older than everything in memory
+                r["source_kind"] = "board-list-REPLAYED"
+            return res
+        w.s2_fetch = older
+        rep = w.run()
+        mem = json.loads((root / "state/memory.json").read_text())
+        self.assertEqual(mem["postings"]["greenhouse/acme/2"]["facts"]["status"]["value"], "gone")   # not resurrected
+        self.assertEqual(mem["postings"]["greenhouse/acme/4"]["facts"]["status"]["value"], "listed")  # not marked missing by an old list
+        self.assertGreater(rep["memory_write"]["refused_older_facts"], 0)
+
+
 class LastWriterWins(unittest.TestCase):
     def test_p1_without_the_version_check_loses_greenhouse(self):
         root = make_root()
