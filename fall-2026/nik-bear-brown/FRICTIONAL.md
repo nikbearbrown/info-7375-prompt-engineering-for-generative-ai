@@ -505,6 +505,16 @@ Where to check each claim in this log. Commits in this repository are listed in 
 - **What I understand now / still do not understand:** Not yet stated by me.
 - **Evidence and next step:** cheat sheet item 43; fall-2026-exam/WHAT-IS-ON-THE-EXAM.md. Asked whether to add the two files to the course glossary and the exam term list, I said *"Yes, add them"*: they are now in `glossary/GLOSSARY.md` under "Instructor additions" and in Part D of the compact term list. Next: no practice question on them is in the bank.
 
+### 2026-11-30 — The practice prompt now follows the cheat sheet
+
+- **Date and what I was working on:** 2026-11-30. The Prompt Engineering practice-exam prompt.
+- **I tried / expected:** I said *"Double check the exam generator prompt that it reflects the cheat sheet, that it's not generating questions that are not on the cheat sheet and not on the exam."*
+- **What happened:** It did not reflect the cheat sheet. Its 29 knowledge notes were written from the 15 chapters, so it could ask about things the cheat sheet does not have (path and symlink checks, idempotency and retries, concurrency and locks, approval fingerprints, diff review, governance records, random seeds), and it had nothing on about half of the cheat sheet (the plausibility audit, cost versus risk, skills, skill or script, sub-agents, the delegation contract, MCP is not trust, and more). It also had two different notes on the agentic loop. The knowledge section is now rewritten from the cheat sheet, item by item with the item numbers, with a scope rule, a do-not-test list and the questions every full practice exam must include.
+- **What I did:** Asked for the check.
+- **What Claude or another person contributed:** Claude Code compared the prompt with the cheat sheet and rewrote the section. Two choices are Claude's and not mine: fine-tuning and training, whose exam status I have not settled, are limited to at most one multiple-answer item per practice exam and never a case; and the chapter topics that are not on the cheat sheet are named in the do-not-test list. The prompt has not been run in a Claude Project since the change.
+- **What I understand now / still do not understand:** Not yet stated by me.
+- **Evidence and next step:** fall-2026-exam/EXAM-GENERATOR-PROMPT.md. Next: decide fine-tuning; this folder's README and the two guides still name chapter terms that are not on the cheat sheet (idempotency key, content binding, containment, version check and lock, fingerprint).
+
 ## GitHub pushes
 
 One line per push to GitHub: the date and the commit note. The commit ID for each push is in `git log`; a commit can't contain its own ID.
@@ -638,3 +648,4 @@ One line per push to GitHub: the date and the commit note. The commit ID for eac
 | 2026-11-30 | docs(exam): knowing what CLAUDE.md and AGENTS.md are is on the exam |
 | 2026-11-30 | docs(exam): instruction files should be thin and point to other files and skills for detail |
 | 2026-11-30 | docs(exam): add CLAUDE.md, AGENTS.md and instruction file to the glossary and the exam term list |
+| 2026-11-30 | docs(exam): the practice prompt's knowledge notes now follow the cheat sheet item by item, with a do-not-test list |
