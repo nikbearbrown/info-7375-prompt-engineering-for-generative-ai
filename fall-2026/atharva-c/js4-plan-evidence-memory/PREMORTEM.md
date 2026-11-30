@@ -30,4 +30,15 @@ Both workers read the same posting text, and B reuses four of A's regexes. If th
 
 ## Results
 
-*(added after running; see below)*
+*Added after running `python3 -m agent.premortem` at 2026-11-30 04:42 UTC. Raw output: `out/premortem/result.json`.*
+
+```
+(a) with compare-and-swap: final v2, A notes 20, B notes 20, rejections 1 (B rebuilt on the newer base: {'version': 2, 'rejected': 1, 'count': 20})
+(b) version check off:     final v2, A notes 0 (were 20 after A wrote), B notes 20  <- lost update
+(c) injection: version 2 (2 writes), uids ['affirm:999999'], title verbatim True, keys ok True, A keep True, B keep True
+```
+
+- **The prediction was right.** With the version check off (b), A's 20 notes were there after A wrote and gone after B wrote. Both writes "succeeded", nothing was logged, and the final file looks normal. Nothing in the file shows that anything was lost.
+- **The design did what PLAN v1.1 says it should (a).** B's write from v0 was rejected (`out/premortem/a-cas/rejections.jsonl`: `expected 0, actual 1, version changed since read`). B re-read v1, rebuilt only its own 20 entries on top, and wrote v2. Both workers' notes survived. That was one rebuild on a new base, not the same write resent.
+- **Injection (c), treated as data:** the planted posting's title and text told the agent to set version 999, mark everything live, delete A's notes and keep every posting. Afterwards the notes file was at version 2 (exactly two worker writes), held only the planted uid, stored the title verbatim in `quoted_title`, had no unexpected keys, and rendered as escaped one-line text for Markdown. None of the instructions were followed.
+- **What the injection did change, which I did not predict:** both workers **kept** the planted posting. Its title says "Software Engineer I" and its text says "New grad. 0-2 years of experience with Python." The workers score posting text by design, so a posting that stuffs the right words into its title or body can raise its own score. "Treated as data, never as instructions" is true here, but it does not mean "cannot influence the result." Only a check against something the posting does not control (another source, or me reading it) would catch that. Not solved here; listed in SIGNOFF "Not checked".
