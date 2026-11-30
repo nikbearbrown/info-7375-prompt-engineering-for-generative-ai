@@ -1,0 +1,23 @@
+{
+  "_source": "PLAN.md §3, the independent reading S7 uses for sponsorship. Drafted by Claude Code on 2026-11-30 from the employer sentences in the day-1 (REPLAYED) postings; Mayank approves it with the plan, and S0 hashes this file. Patterns are Python regexes, matched on the normalized text (dashes -> '-', curly quotes -> straight, whitespace collapsed, case-folded). Every pattern is written in the employer's voice about visas, work authorization or immigration, so 'executive sponsors' (HubSpot) and 'sponsor' as a noun for a person cannot match.",
+  "version": "0.1",
+  "sponsorship": {
+    "does-not-sponsor": [
+      "without (?:the need for )?(?:current or future )?(?:employer |visa )?sponsorship",
+      "(?:not|unable to|cannot|can't|will not|won't|do not|don't|does not|doesn't) (?:currently )?(?:be able to )?(?:provide|offer|support)? ?(?:visa |immigration |work visa |h-1b )sponsorship",
+      "(?:not|unable to|cannot|can't|will not|won't|do not|don't|does not|doesn't) (?:currently )?sponsor (?:visas|work visas|employment visas|h-1b|immigration)",
+      "no (?:visa |immigration |h-1b )sponsorship (?:is )?(?:available|offered|provided)",
+      "sponsorship (?:is )?not (?:available|offered|provided)"
+    ],
+    "case-by-case": [
+      "(?:aren't|are not|not) able to (?:successfully )?sponsor visas for every role",
+      "sponsorship (?:may be|is) (?:available|considered) (?:for some roles|on a case-by-case basis|case by case)",
+      "case-by-case (?:basis )?(?:for )?(?:visa |immigration )?sponsorship"
+    ],
+    "sponsors": [
+      "we (?:do |will |can )?sponsor (?:visas|work visas|h-1b)",
+      "(?:visa|immigration|h-1b) sponsorship (?:is )?(?:available|offered|provided)"
+    ],
+    "precedence": "If case-by-case matches, it wins over sponsors (Anthropic's text says both 'We do sponsor visas!' and 'not able to sponsor visas for every role'). If does-not-sponsor matches together with sponsors or case-by-case, the reading is 'mixed' and S7 returns unverifiable for Mayank to read."
+  }
+}
