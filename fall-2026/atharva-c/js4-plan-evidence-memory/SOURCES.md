@@ -2,7 +2,7 @@
 
 ## AI Assistance & Section Attribution (JS4)
 
-- **Code, tests, and initial documentation drafts:** Claude (Opus 5.5) wrote the JS4 modules, the 50 `unittest` tests, and the initial drafts of the documentation files, and ran the logged execution runs; a separate Claude subagent produced the initial `PLAN.md` v1.0 review (`review/claude-review-2026-11-29.md`).
+- **Code, tests, and initial documentation drafts:** Claude (Opus 5.5) wrote the JS4 modules, the 62 `unittest` tests (including the 12 for the v1.3 pay fix), and the initial drafts of the documentation files, and ran the logged execution runs; a separate Claude subagent produced the initial `PLAN.md` v1.0 review (`review/claude-review-2026-11-29.md`).
 - **Human verification, edits, and remaining Claude-drafted sections:** I (Atharva) reviewed the plan, verified 4 of the 13 review checks myself (rows 1, 6, 7, 12 in `REVIEW.md`), re-ran the tests and `agent.verify` (`SIGNOFF.md`), manually checked `affirm:8005408003` (`404`) and `affirm:8017340003` (discovering the two-tier pay and application-form sponsorship gaps), wrote the `"In my own words"` section of `FRICTIONAL.md`, and rewrote the headers and opening sections of `README.md`, `EVIDENCE_MATRIX.md`, `MEMORY.md`, and `WORKERS.md`. The following sections remain Claude-drafted text that I read and verified against the code and run outputs:
   - `README.md`: the two paragraphs between `Commands` and `Committed Runs` (`What each does, in order` and `Re-running changes state`)
   - `MEMORY.md`: from `"The stored version stayed at 2..."` through the end of the file
@@ -24,7 +24,7 @@
 | `PLAN.md` v1.0, `plan.json` | Drafted both from my JS3 code and the assignment text | Accept/reject at sign-off; the plan's choices (two days, seeded Day 1, liveness budget) need my confirmation |
 | Plan review | A fresh Claude subagent reviewed v1.0; its full report is in `review/` | Must confirm the "Checked how" column of `REVIEW.md` myself |
 | PLAN v1.1 / v1.2, `REVIEW.md` | Drafted from the review and from what the runs found | Same |
-| All code in `agent/` beyond the JS3 copies; all 50 tests | Wrote them. Tests-first for `memory.py` (`bacab72` before `874f287`) and for diff/edges/claims/verify/notes (`12b1f6d` before `b0d3239`). The tests for liveness, scorers, plan_check and run.py were written **after** the code | Approve; spot-check by reading |
+| All code in `agent/` beyond the JS3 copies; all 62 tests | Wrote them. Tests-first for `memory.py` (`bacab72` before `874f287`) and for diff/edges/claims/verify/notes (`12b1f6d` before `b0d3239`). The tests for liveness, scorers, plan_check and run.py were written **after** the code | Approve; spot-check by reading |
 | Running everything (Day 1, Day 2 live, premortem, planted errors, stale write) | Ran all of it in this session | Must re-run at least the test suite and one verify myself |
 | All Markdown write-ups | Drafted | Rewrite in my own words (as in JS3) |
 | The `claude -p` summary-writer test | Wrote `agent/claude_summary.py` and ran it once; the call failed authentication | — |

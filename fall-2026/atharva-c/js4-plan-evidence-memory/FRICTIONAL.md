@@ -71,3 +71,10 @@
   - Notes and memory are not committed together.
   - Nothing has been pushed (this repo has no remote configured).
 - **Reference commits:** `3586d97` plan v1.0 · `8f69606` v1.1 after review · `bacab72`/`874f287` memory tests → code · `12b1f6d`/`b0d3239` run-logic tests → code · `1efc79b` run.py + premortem prediction · `21ac964` Day 1 · `c6cdb4e` premortem results · `0525e5a` Day 2 · `6f87cda` stale write, planted errors, diff, independence.
+
+### Nov 30, 2026 (~07:30 UTC) — v1.3 pay-tier fix (Claude's record)
+
+- **What happened:** After Atharva's hand check of `affirm:8017340003` found the missed second pay tier, he asked Claude to fix it. Checking the saved Day 2 data first showed that the gap was not one posting: 12 of the 16 shortlisted postings list 2 (Affirm) or 3 (Robinhood zone) ranges, and every v1.2 claim kept only the first.
+- **Order:** 12 tests from real posting excerpts were committed alone and seen failing (`a333a03`, 12 errors). The code followed in `40fbc73`: `claims.extract_pay_tiers`, `verify.check_pay_tiers` (counts the `$` ranges in the raw text with its own regex and requires each tier under its nearest label), `--strict-pay`, and `agent.paytiers`.
+- **Result on saved Day 2 files (no network, no memory write):** v1.2 claims 12/16 fail the tier check; v1.3 claims 0/16; `--strict-pay` makes the original Day 2 summary WITHHELD (111/123). The committed run outputs were not edited; the rebuild is labeled in `v1.3-pay-tiers/`. 62/62 tests pass.
+- **Not done:** choosing which tier applies to the persona (Sam has no US state).

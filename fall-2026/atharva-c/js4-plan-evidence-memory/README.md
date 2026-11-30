@@ -33,9 +33,11 @@ python3 -m agent.verify out/run-20261130-044309Z --plant 'count:new=99'
 python3 -m agent.memdiff state/history/seen-v0001.json state/history/seen-v0002.json
 python3 -m agent.premortem
 python3 -m agent.independence
+python3 -m agent.paytiers out/run-20261130-044309Z
+python3 -m agent.verify out/run-20261130-044309Z --strict-pay
 ```
 
-What each does, in order: all 50 tests; plan check (acyclic and executable); Day 1 **seeded** replay (no network); Day 2 **live** (3 board GETs + up to 20 liveness GETs); the deliberate stale write; re-checking every Day 2 claim; a planted error (`WITHHELD`); the two-day memory diff; the premortem trigger plus the injection case; worker independence against my labels.
+What each does, in order: all 62 tests; plan check (acyclic and executable); Day 1 **seeded** replay (no network); Day 2 **live** (3 board GETs + up to 20 liveness GETs); the deliberate stale write; re-checking every Day 2 claim; a planted error (`WITHHELD`); the two-day memory diff; the premortem trigger plus the injection case; worker independence against my labels; the v1.3 pay-tier before/after on the saved Day 2 files (no network, no memory write); the original Day 2 claims under the v1.3 tier check (`WITHHELD`, 111/123).
 
 **Re-running changes state.** `agent.run` writes new memory and notes versions. To reproduce from scratch, check out the commit, delete `state/`, `notes/` and `out/`, then run Day 1 and Day 2. Day 2 is live, so its numbers will differ from mine.
 
@@ -50,6 +52,7 @@ What each does, in order: all 50 tests; plan check (acyclic and executable); Day
 | `04:43:42` | Stale-write rerun (from `v1`) | Memory write rejected (`state/rejections.jsonl`); made 20 unplanned live liveness `GET`s (subsequently fixed) |
 | `04:44`–`04:45` | 5 planted errors + 1 known gap | All 5 planted errors caught (`WITHHELD`); sponsorship quote-misreading gap passes as documented |
 | `04:45:31` | Claude summary-writer (1 budgeted call) | Failed (`OAuth session expired`); skipped per budget policy |
+| later Nov 30 | v1.3 pay-tier fix (after my hand check), rebuilt on saved Day 2 | v1.2: 12/16 pay claims miss tiers; v1.3: 0/16 (`out/run-20261130-044309Z/v1.3-pay-tiers/`) |
 
 ## Requirement Map
 
@@ -68,7 +71,7 @@ What each does, in order: all 50 tests; plan check (acyclic and executable); Day
 ## Directory Layout
 
 - `agent/` — Core agent, planner, verifier, memory, and worker modules
-- `tests/` — 50 `unittest` tests
+- `tests/` — 62 `unittest` tests
 - `seed/` — Saved Nov 23 board responses from JS3
 - `state/` — Current memory, version history (`state/history/`), and stale-write rejections (`state/rejections.jsonl`)
 - `notes/` — Shared worker notes and version history
