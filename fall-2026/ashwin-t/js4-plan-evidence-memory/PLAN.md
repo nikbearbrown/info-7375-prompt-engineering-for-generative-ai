@@ -104,13 +104,28 @@ Exhausting a budget produces a partial or failed report with unverified claims i
 
 ## 8. Review
 
-- **Reviewer:** TODO. A classmate, a TA, or Claude as a first reviewer: name which one, and the date.
-- **Where the reviewer's words are saved, unedited:** TODO
-- **What I gave the reviewer:** TODO
+- **Reviewer:** Claude as a first reviewer (`claude-opus-5-5`, headless, no tools), on 2026-11-30 at 20:14–20:15 UTC.
+- **Where the reviewer's words are saved, unedited:** `review/2026-11-30-claude-first-review/reply.md`, with the full
+  output in `reply.json`.
+- **What the reviewer was given:** this plan as committed at `7c658a5b`, plus the brief's Step 1 and Step 2 text
+  (`prompt.txt`). Claude Code wrote the prompt. Claude Code also attached the repository's recent git log. That is
+  why the reviewer's last point mentions "JS4" commits; those are another student's (see `command.txt`).
+
+Criticism titles are the reviewer's own (R# = its numbering). The other three columns are mine.
 
 | # | Criticism (short) | How I checked it myself | Accept / reject | Why |
 |---|---|---|---|---|
-| R1 | TODO | TODO | TODO | TODO |
+| R1 | Planted-error check runs before the summary exists | TODO | TODO | TODO |
+| R2 | The premortem tests the wrong writers | TODO | TODO | TODO |
+| R3 | The stale-write demo never contends | TODO | TODO | TODO |
+| R4 | The HTTP budget can't support per-posting liveness | TODO | TODO | TODO |
+| R5 | Checker and producer may share their failure modes | TODO | TODO | TODO |
+| R6 | A seeded second run could run time backwards | TODO | TODO | TODO |
+| R7 | A truncated response can mark a board's postings removed | TODO | TODO | TODO |
+| R8 | "Fresh is not true" depends on luck or a fixture | TODO | TODO | TODO |
+| R9 | The injection test can't fail as designed | TODO | TODO | TODO |
+| R10 | Contradictory rule for a failed claim | TODO | TODO | TODO |
+| R11 | Undefined inputs and mechanisms | TODO | TODO | TODO |
 
 ## 9. The counterexample that changed the plan
 
