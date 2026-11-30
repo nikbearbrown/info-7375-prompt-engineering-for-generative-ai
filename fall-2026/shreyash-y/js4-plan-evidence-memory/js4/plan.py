@@ -226,7 +226,7 @@ def check_replay_map(map_path, project):
     return out
 
 
-def check_plan(project, mode, replay_map=None):
+def check_plan(project, mode, replay_map=None, memory="runs/memory"):
     """P0. Returns plan-check.json's content; 'ok' only if every check passed."""
     project = pathlib.Path(project)
     text = (project / "PLAN.md").read_text()
@@ -240,6 +240,8 @@ def check_plan(project, mode, replay_map=None):
     else:
         problems.append("plan/APPROVED.json does not exist: the plan is not approved")
     problems += check_budgets(p, budget_rows(text))
+    if not (project / memory / "notes-v0000.json").exists():
+        problems.append(f"{memory} has no notes-v0000.json: run `python3 -m js4 init` once (PLAN.md section 4, item 2)")
     if mode == "SEEDED":
         problems += check_replay_map(project / replay_map, project) if replay_map else ["a SEEDED run needs a replay map"]
     return {"mode": mode, "plan_version": p.get("plan_version"), "acyclic": live["acyclic"] and seeded["acyclic"],

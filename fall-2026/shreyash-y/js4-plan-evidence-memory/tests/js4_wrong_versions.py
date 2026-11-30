@@ -18,3 +18,13 @@ class LastWriterWins(store.Store):
             notes = store.apply(old_notes, changes)  # the mistake: built on the old base, not the newest
             k = self._create(newest, notes, changes, writer, run, mode, self.load(newest)[1])
             return {"result": "accepted-after-reread", "version": k}
+
+
+def failed_board_means_gone(notes, token):
+    """WV2: a watcher that reads a failed board as "every posting on it is gone"."""
+    postings = {}
+    for k, r in notes["postings"].items():
+        if r["board"] == token:
+            r = dict(r, status={"value": "gone", "source": r["status"]["source"], "misses": 0, "reason": "board failed"})
+            postings[k] = r
+    return {"postings": postings, "boards": {}, "sources": {}}
