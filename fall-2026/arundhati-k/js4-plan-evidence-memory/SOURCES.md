@@ -42,6 +42,10 @@ SEEDED (`data/raw/PROVENANCE.md`). Live day: `data/raw/<date>/` once I run it. N
   wiring). 63 tests (log 05). Reran R1/R2 on scratch: fixed. Copied my §5 and §7 text into PLAN.md unedited and wrote
   the §8 log row from my answers.
 
+- 2026-11-30, after my gate commit `e399cdc9`: committed the code separately (`e2f746b3`), then ran runs 01–10
+  (outputs in `evidence/runs/`), filled the facts table in PREMORTEM.md's Trigger section, and wrote
+  `evidence/runs/FINDINGS.md`. The "Claude's read" column there is Claude's reading, not checked by me.
+
 ## What I did
 - [ARUNDHATI] PLAN.md §2–8, the review and counterexample, PREMORTEM prediction, the independence column,
   at least one evidence lookup done myself (what I searched, what I saw), the sign-off, Frictional.

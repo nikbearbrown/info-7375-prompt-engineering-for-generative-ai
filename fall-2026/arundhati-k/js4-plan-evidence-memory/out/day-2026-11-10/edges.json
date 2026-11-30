@@ -1,0 +1,44 @@
+[
+ {
+  "checked": 3,
+  "detail": "all 3 processed raw responses pass",
+  "edge": "S1 -> S2",
+  "ok": true
+ },
+ {
+  "checked": 1073,
+  "detail": "all 1073 postings pass",
+  "edge": "S2 -> S3",
+  "ok": true
+ },
+ {
+  "checked": 6438,
+  "detail": "all 6438 claims pass",
+  "edge": "S3 -> S4",
+  "ok": true
+ },
+ {
+  "checked": 3219,
+  "detail": "all 3219 checked claims pass",
+  "edge": "S1 -> S4",
+  "ok": true
+ },
+ {
+  "checked": 8,
+  "detail": "all 8 summary check counts pass",
+  "edge": "S4 -> S5",
+  "ok": true
+ },
+ {
+  "checked": 1073,
+  "detail": "all 1073 postings written pass",
+  "edge": "S4 -> S6",
+  "ok": true
+ },
+ {
+  "checked": 1077,
+  "detail": "all 1077 watcher writes + notes pass",
+  "edge": "S6 -> S7",
+  "ok": true
+ }
+]

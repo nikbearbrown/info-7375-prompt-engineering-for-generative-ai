@@ -1,0 +1,34 @@
+# 2026-11-30 02:15 EST — run by Claude Code on Arundhati's go-ahead; PREMORTEM prediction committed at e399cdc9 BEFORE this trigger
+$ python3 run.py premortem --cas on
+G-PLAN open (PLAN.md at e399cdc9)
+{
+ "cas": true,
+ "order": [
+  "S6 day 2026-11-25",
+  "C-LIVE 2026-11-25 (stand-in)"
+ ],
+ "both_read_version": 1,
+ "writes": [
+  {
+   "writer": "S6 day 2026-11-25",
+   "outcome": "written",
+   "read_version": 1,
+   "version": 2
+  },
+  {
+   "writer": "C-LIVE 2026-11-25 (stand-in)",
+   "outcome": "rejected: stale write (nothing written)",
+   "detail": "C-LIVE 2026-11-25 (stand-in) read v1 but disk is v2; write rejected",
+   "read_version": 1,
+   "latest_version": 2,
+   "latest_written_by": "S6 day 2026-11-25",
+   "latest_written_at": "2026-11-30T07:15:29+00:00"
+  }
+ ],
+ "final_version": 2,
+ "final_written_by": "S6 day 2026-11-25",
+ "day2_listing_in_memory": "1088 of 1088",
+ "live_results_in_memory": "0 of 40",
+ "rejections_logged": 1
+}
+exit=0

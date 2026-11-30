@@ -34,4 +34,23 @@ If both watchers agree, it gives me evidence that the same logic produced consis
 
 ## Trigger (filled in after the prediction commit)
 
-_Not run yet._
+*Facts filled in by Claude, 2026-11-30 02:15 EST. The prediction above was committed at `e399cdc9` before these
+runs. C-LIVE here is a **SEEDED STAND-IN**: no request is made, and "gone" means "absent from the saved
+2026-11-25 listing". It runs in scratch folders under `out/premortem-*`, never in `state/`.*
+
+Both writers read memory v1 (the 2026-11-10 listing). S6 then applies the 2026-11-25 listing (1088 postings), and
+C-LIVE writes liveness results for 40 postings.
+
+| run | compare-and-set | order | writes | in memory afterwards | output |
+|---|---|---|---|---|---|
+| 08 | off | S6 first | both "written" (v2, then v3) | day-2 listing **0 of 1088**; liveness 40 of 40 | `evidence/runs/08-premortem-cas-off-s6-first.txt` |
+| 09 | off | C-LIVE first | both "written" (v2, then v3) | day-2 listing 1088 of 1088; liveness **0 of 40** | `evidence/runs/09-premortem-cas-off-live-first.txt` |
+| 10 | on | S6 first | S6 written v2; C-LIVE **rejected: stale write (nothing written)**, latest v2 reported | day-2 listing 1088 of 1088; liveness 0 of 40 (not written, must re-read and re-run) | `evidence/runs/10-premortem-cas-on.txt`, `out/premortem-cas-on/rejections.jsonl` |
+
+With compare-and-set off, neither write reported an error. The loss was silent.
+
+## Prediction vs result (my words)
+
+**[ARUNDHATI]** Was my prediction right? What matched, what did I not predict (for example, that with
+compare-and-set on the rejected liveness results are not saved anywhere until C-LIVE re-runs), and what would I
+change in the design because of it?
