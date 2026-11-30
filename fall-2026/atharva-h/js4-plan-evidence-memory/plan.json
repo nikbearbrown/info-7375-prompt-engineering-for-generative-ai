@@ -1,5 +1,5 @@
 {
- "plan_version": "1.1",
+ "plan_version": "1.2",
  "optional": [
   "S6"
  ],
@@ -35,6 +35,7 @@
    ],
    "permissions": [
     "read",
+    "write:runs",
     "write:state"
    ],
    "inputs": [
@@ -43,7 +44,8 @@
    ],
    "outputs": [
     "baseline_snapshot",
-    "state/memory.json"
+    "state/memory.json",
+    "runs/<id>/baseline_snapshot.json"
    ]
   },
   {

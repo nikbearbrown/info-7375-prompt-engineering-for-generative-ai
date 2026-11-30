@@ -1,8 +1,9 @@
 # PLAN — Job-Search Agent 4
 
-**Version 1.1, 2026-11-30.** Written before any JS4 run.
+**Version 1.2, 2026-11-30.** Written before any JS4 run.
 - **v1.0** was drafted from my interview answers.
 - **v1.1** adds the review: a fresh Claude reviewer's 10 findings and 3 minor points, my decisions on each, and the counterexample I chose.
+- **v1.2** gives S1 `write:runs`, after the preflight refused v1.1 (see "Reopened decisions").
 - **Where the wording came from:** Claude wrote it from my answers and decisions.
 - **Changes:** a step, check, budget, or permission changes only by a new dated version in "Version history". A later finding that reopens a decision goes in "Reopened decisions". The plan is never edited to look as if I knew.
 
@@ -38,7 +39,7 @@ Each step's permissions are stated as tokens; anything not listed is not permitt
 | Step | What it does | Inputs | Outputs | Depends on | Permission tokens |
 |---|---|---|---|---|---|
 | S0 | **Static preflight:** the plan and the configuration | `plan.json`, `config/boards.json`, budgets | preflight result | — | `read` |
-| S1 | **Load the versioned baseline** | `baseline/`, `config/baseline_manifest.json` | baseline snapshot; `state/memory.json` revision 1, seeded and labeled (only if absent) | S0 | `read`, `write:state` |
+| S1 | **Load the versioned baseline** | `baseline/`, `config/baseline_manifest.json` | baseline snapshot, written to `runs/<id>/baseline_snapshot.json`; `state/memory.json` revision 1, seeded and labeled (only if absent) | S0 | `read`, `write:runs`, `write:state` |
 | S2 | **Collect.** Uses JS3's adapters and HTTP tool through a JS4 wrapper, never JS3's `loop.run`, so it can't write JS3-style state or a `report.md` (finding #5). | `config/boards.json`, budgets | `runs/<id>/raw/*`, `trace.jsonl` | S0 | `net:boards`, `write:runs` |
 | S3 | **Parse, check each raw response independently, and audit identity** | S2's raw files and trace | fresh snapshot: ids per board, tied to raw file and hash | S2 | `read`, `write:runs` |
 | S4 | **Snapshot diff, with the suspect-snapshot rule** | baseline snapshot (S1), fresh snapshot (S3) | per board: new ids, absent ids, or "suspect" | S1, S3 | `read`, `write:runs` |
@@ -233,6 +234,8 @@ Each hand-off is a named check in the code, run before the next step starts. A f
 ## Reopened decisions
 - **2026-11-30, the permission root (from finding #1).** v1.0 said JS2's policy carries over unchanged, and so used JS3's folder as its root. That turned out to make the plan unrunnable, and it would have allowed writes into JS3. The root is now this folder, and the baseline is copied in. The rest of the policy is unchanged.
 
+- **2026-11-30, S1's permissions (found by the preflight, before any run).** The first time `preflight.py` ran, it refused v1.1: "3 permissions: S1 needs ['write:runs'] but is not given it". S1 produces the baseline snapshot, and a snapshot a stranger can inspect belongs in the run folder. v1.1's table gave S1 only `read` and `write:state`. Claude proposed the fix and I adopted it as v1.2. Nothing had run, so no result depended on the old table.
+
 ## Version history
 - **v1.0 (draft, 2026-11-30):** from my interview answers. My #24 named SQLite, which JS3 never used, so per my instruction the plan uses standard-library JSON files.
 - **v1.1 (2026-11-30):** the review.
@@ -244,3 +247,4 @@ Each hand-off is a named check in the code, run before the next step starts. A f
   - S6 made optional;
   - S10, the runtime write audit, added;
   - E1–E8 revised as stated.
+- **v1.2 (2026-11-30):** S1 gets `write:runs`, so it can write the baseline snapshot to the run folder. The preflight found the gap; I adopted the fix before any run.
