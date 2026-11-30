@@ -23,16 +23,16 @@
 
 - **Where the behavior described comes from:** the saved responses in `baseline/` and `runs/*/raw/`.
 
-**Python standard library modules used:** `json`, `gzip`, `hashlib`, `fcntl`, `os`, `re`, `subprocess`, `threading`, `copy`, `datetime`, `time`, `argparse`, `traceback`, `tempfile`, `shutil`, `glob`, `urllib`, `socket`, `html.parser`, `unittest`, and `unittest.mock`.
+**Python standard library modules used:** `json`, `gzip`, `datetime`, `hashlib`, `fcntl`, `os`, `re`, `subprocess`, `threading`, `copy`, `datetime`, `time`, `argparse`, `traceback`, `tempfile`, `shutil`, `glob`, `urllib`, `socket`, `html.parser`, `unittest`, and `unittest.mock`.
 
 ## What Claude Code contributed
 - **When:** I used Claude Code (desktop app, Claude Opus 5.5) in sessions on 2026-11-30.
-- **Where the code calls Claude:** only `claims_step.py`, through `claude -p`. It made one live call in the run, and each call's prompt and result are saved in `runs/*/claims.json`.
+- **Where the code calls Claude:** only `claims_step.py`, through `claude -p`. It made one live call in each live run (day 2 and day 3), and each call's prompt and result are saved in `runs/*/claims.json`.
 - **The reviewer:** a separate fresh Claude subagent, which reviewed PLAN.md v1.0.
 
 | Part | Claude Code | Me |
 |---|---|---|
-| `PLAN.md` | Gave the 25 interview questions in one list, with a recommendation for each. Wrote v1.0 from my answers. Checked my factual answers (board counts, the retry delay, and the 12-to-14-board trap, re-run in a scratch copy). Replaced my SQLite answer, as I had instructed. Wrote v1.1 and v1.2 from my decisions. | Answered all 25 questions, many more specifically than the recommendations. Found the board-list trap. Decided on every review finding: accepted #1–4 and #9–10, revised the fixes for #5–8, and chose #10 as the counterexample with its threshold. Adopted v1.2. |
+| `PLAN.md` | Gave the 25 interview questions in one list, with a recommendation for each. Wrote v1.0 from my answers. Checked my factual answers (board counts, the retry delay, and the 12-to-14-board trap, re-run in a scratch copy). Replaced my SQLite answer, as I had instructed. Wrote v1.1, v1.2, and v1.3 from my decisions. | Answered all 25 questions, many more specifically than the recommendations. Found the board-list trap. Decided on every review finding: accepted #1–4 and #9–10, revised the fixes for #5–8, and chose #10 as the counterexample with its threshold. Adopted v1.2. |
 | The review | A fresh subagent wrote the report. Claude, in my session, re-ran findings #1, #2, #3, and #5 before I decided, and corrected its own false line saying #4 and #6–10 had been checked. | Decided what to accept and how each fix should change |
 | Baseline | Froze the 23 files from commit `6c2dde8`, checked three ways against JS3's own trace sizes | Gave the 23-file count, and required the hashes be frozen before the run |
 | Code and tests | Wrote every Python file and all 34 tests. Ran the smoke run, the tests, the live run, and the demonstrations. Found and fixed its own `BadGzipFile` bug (T7) and two mistakes in its own tests. | — |
