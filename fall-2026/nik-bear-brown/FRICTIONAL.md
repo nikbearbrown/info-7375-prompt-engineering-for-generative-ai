@@ -515,6 +515,16 @@ Where to check each claim in this log. Commits in this repository are listed in 
 - **What I understand now / still do not understand:** Not yet stated by me.
 - **Evidence and next step:** fall-2026-exam/EXAM-GENERATOR-PROMPT.md. Next: decide fine-tuning; this folder's README and the two guides still name chapter terms that are not on the cheat sheet (idempotency key, content binding, containment, version check and lock, fingerprint).
 
+### 2026-11-30 — Fine-tuning is on the exam
+
+- **Date and what I was working on:** 2026-11-30. Setting what the Prompt Engineering exam covers.
+- **I tried / expected:** Asked whether fine-tuning and training are on the exam, I said *"So fine-tuning is on the exam."* I also said *"it's an exam, not a midterm."*
+- **What happened:** Fine-tuning and training had been listed as "not settled" on the page that says what is on the exam, and the practice prompt limited them to one question. Both now treat them as on the exam, and the cheat sheet says so (its items 19 to 29).
+- **What I did:** Made the call.
+- **What Claude or another person contributed:** Claude Code made the changes and wrote this entry.
+- **What I understand now / still do not understand:** Not yet stated by me. How deep the fine-tuning questions go is still mine to say.
+- **Evidence and next step:** fall-2026-exam/WHAT-IS-ON-THE-EXAM.md; the cheat sheet's "Where it stops" paragraph. Next: the cheat sheet still calls itself a midterm sheet in one place.
+
 ## GitHub pushes
 
 One line per push to GitHub: the date and the commit note. The commit ID for each push is in `git log`; a commit can't contain its own ID.
@@ -649,3 +659,4 @@ One line per push to GitHub: the date and the commit note. The commit ID for eac
 | 2026-11-30 | docs(exam): instruction files should be thin and point to other files and skills for detail |
 | 2026-11-30 | docs(exam): add CLAUDE.md, AGENTS.md and instruction file to the glossary and the exam term list |
 | 2026-11-30 | docs(exam): the practice prompt's knowledge notes now follow the cheat sheet item by item, with a do-not-test list |
+| 2026-11-30 | docs(exam): fine-tuning and training are on the exam |
