@@ -494,3 +494,46 @@ class SilentCheck(unittest.TestCase):
         r = checks.check_silent(self._claim("mentions"), self._job("We sponsor visas."))
         self.assertEqual(r["verdict"], "unknown")
         self.assertIn("not a 'silent' claim", r["detail"])
+
+
+class AuthSense(unittest.TestCase):
+    """Added after running C-SILENT on real 11-30 data (run 11): 'sponsor' and 'Visa' have business senses
+    ('executive sponsor', 'BIN sponsorship', 'Visa, Mastercard'). 40 of the generator's 50 'mentions' claims were that
+    sense, and C-QUOTE passed them because it only checks the quote exists. Fixtures quote the real phrases."""
+    def _c(self, value, quote=None):
+        return {"posting": "stripe:1", "kind": "work_auth", "value": value, "quote": quote}
+
+    def _job(self, text):
+        return {"id": 1, "content": f"&lt;p&gt;{text}&lt;/p&gt;", "metadata": []}
+
+    def test_silent_executive_sponsorship_is_not_work_auth(self):
+        t = "You build executive sponsorship and serve as an executive sponsor for key accounts."
+        self.assertEqual(checks.check_silent(self._c("silent"), self._job(t))["verdict"], "pass")
+
+    def test_silent_card_network_visa_is_not_work_auth(self):
+        t = "Familiarity with BIN sponsorship models or issuing bank integrations (Visa, Mastercard, or equivalent)."
+        self.assertEqual(checks.check_silent(self._c("silent"), self._job(t))["verdict"], "pass")
+
+    def test_silent_employment_eligibility_fails(self):  # stripe:8241260 was missed in run 11
+        t = "Ability to meet the employment eligibility, minimum age, and documentation requirements for the role."
+        self.assertEqual(checks.check_silent(self._c("silent"), self._job(t))["verdict"], "fail")
+
+    def test_silent_without_employer_sponsorship_fails(self):
+        t = "This position requires authorization to work in the United States without employer sponsorship."
+        self.assertEqual(checks.check_silent(self._c("silent"), self._job(t))["verdict"], "fail")
+
+    def test_mentions_real_sponsorship_statement_passes(self):
+        q = "This position requires authorization to work in the United States without employer sponsorship now or in the future"
+        r = checks.check_mentions(self._c("mentions", q), self._job(q))
+        self.assertEqual((r["check"], r["verdict"]), ("C-MENTIONS", "pass"))
+
+    def test_mentions_executive_sponsor_fails(self):
+        q = "Serve as an executive sponsor for strategic customer opportunities"
+        self.assertEqual(checks.check_mentions(self._c("mentions", q), self._job(q))["verdict"], "fail")
+
+    def test_mentions_bin_sponsorship_card_visa_fails(self):
+        q = "Familiarity with card network protocols, BIN sponsorship models, or issuing bank integrations (Visa, Mastercard, or equivalent)"
+        self.assertEqual(checks.check_mentions(self._c("mentions", q), self._job(q))["verdict"], "fail")
+
+    def test_mentions_only_checks_mentions_claims(self):
+        self.assertEqual(checks.check_mentions(self._c("silent"), self._job("x"))["verdict"], "unknown")

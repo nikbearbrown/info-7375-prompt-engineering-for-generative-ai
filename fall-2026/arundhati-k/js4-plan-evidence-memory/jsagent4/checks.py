@@ -95,8 +95,13 @@ def check_remote(claim, job):
 SILENT_TERMS = [
     ("H-1B", re.compile(r"\bH-?1B\b")), ("OPT", re.compile(r"\b(?:STEM )?OPT\b")), ("CPT", re.compile(r"\bCPT\b")),
     ("ITAR/EAR", re.compile(r"\bITAR\b|\bEAR\b")),
-    ("sponsor", re.compile(r"(?i)sponsor")), ("visa", re.compile(r"(?i)\bvisas?\b")),
-    ("work authorization", re.compile(r"(?i)work authori[sz]ation|authori[sz]ed to work|right to work|work permit")),
+    # 'sponsor' only in its immigration sense: 'executive sponsor', 'BIN sponsorship', event sponsorships do not count
+    ("visa sponsorship", re.compile(r"(?i)(?:employer|visa|immigration|work|employment)[- ]sponsor|"
+                                    r"sponsor(?:ship|s|ed|ing)?\s+(?:for\s+|of\s+)?(?:an?\s+)?(?:visa|work|employment|"
+                                    r"immigration|H-?1B)|without\s+(?:employer\s+)?sponsorship|sponsorship\s+now")),
+    ("visa", re.compile(r"(?i)\bvisas?\b")),  # card-network 'Visa' filtered in _auth_hits
+    ("work authorization", re.compile(r"(?i)work authori[sz]ation|authori[sz](?:ed|ation) to work|right to work|"
+                                      r"work permit|employment eligibility")),
     ("eligible to work", re.compile(r"(?i)(?:eligible|legally authori[sz]ed|lawfully permitted) to work|e-?verify")),
     ("green card", re.compile(r"(?i)green card|permanent residen")),
     ("U.S. citizen / person", re.compile(r"(?i)\bU\.?S\.? (?:citizen|person)s?\b")),
@@ -106,6 +111,38 @@ SILENT_TERMS = [
 EEO_CUES = ("regard to", "race", "religion", "national origin", "discriminat", "equal opportunity", "protected")
 EEO_ONLY = {"citizenship", "immigration"}  # these two words alone are a non-discrimination list, not a sponsorship stance
 TEXT_FIELDS = {"content", "descriptionPlain", "descriptionHtml"}
+
+
+CARD_CUES = ("mastercard", "card", "amex", "american express", "issuer", "network", "discover")
+
+
+def _auth_hits(s):
+    """(term, snippet) for work-authorization language in s, skipping non-discrimination-only words and card-network Visa.
+    Returns (hits, eeo_count)."""
+    hits, eeo = [], 0
+    for name, rx in SILENT_TERMS:
+        for m in rx.finditer(s):
+            ctx = s[max(0, m.start() - 200):m.end() + 50].lower()
+            if name in EEO_ONLY and any(c in ctx for c in EEO_CUES):
+                eeo += 1
+                continue
+            if name == "visa" and any(c in s[max(0, m.start() - 60):m.end() + 60].lower() for c in CARD_CUES):
+                continue
+            hits.append((name, s[max(0, m.start() - 60):m.end() + 40].strip()))
+            break
+    return hits, eeo
+
+
+def check_mentions(claim, job):
+    """C-MENTIONS: a work_auth claim of 'mentions' must quote work-authorization language in its immigration sense.
+    Catches the generator's regex matching 'executive sponsor', 'BIN sponsorship' or 'Visa, Mastercard'."""
+    if claim.get("value") != "mentions":
+        return result(claim, "C-MENTIONS", "unknown", "not a 'mentions' claim")
+    hits, _ = _auth_hits(claim.get("quote") or "")
+    if hits:
+        return result(claim, "C-MENTIONS", "pass", f"quote has {hits[0][0]!r} in its work-authorization sense")
+    return result(claim, "C-MENTIONS", "fail", f"quote has no work-authorization sense (business 'sponsor' or card "
+                                              f"'Visa'?): {(claim.get('quote') or '')[:100]!r}")
 
 
 def check_silent(claim, job):
@@ -120,14 +157,9 @@ def check_silent(claim, job):
     other = json.dumps({k: v for k, v in job.items() if k not in TEXT_FIELDS}, ensure_ascii=False)
     found, eeo = [], 0
     for where, s in (("text", text), ("other JSON fields", other)):
-        for name, rx in SILENT_TERMS:
-            for m in rx.finditer(s):
-                ctx = s[max(0, m.start() - 200):m.end() + 50].lower()
-                if name in EEO_ONLY and any(c in ctx for c in EEO_CUES):
-                    eeo += 1
-                    continue
-                found.append(f"{name!r} in {where}: ...{s[max(0, m.start() - 60):m.end() + 40].strip()}...")
-                break
+        hits, e = _auth_hits(s)
+        eeo += e
+        found += [f"{name!r} in {where}: ...{snip}..." for name, snip in hits]
     if found:
         return result(claim, "C-SILENT", "fail", "claim says silent, raw record has: " + " | ".join(found[:3]))
     note = f"; {eeo} citizenship/immigration mention(s) only inside a non-discrimination list" if eeo else ""

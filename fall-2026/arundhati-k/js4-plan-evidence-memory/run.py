@@ -6,7 +6,7 @@
   python3 run.py diff 2026-11-10 2026-11-25              # two-day diff
   python3 run.py live-check --date <today> --sample 20   # C-LIVE against memory: "fresh is not true"
   python3 run.py plant --date 2026-11-25                 # planted 42-vs-99 summary error, caught by C-SUMMARY
-  python3 run.py recheck-silent --date 2026-11-30       # C-SILENT on recorded claims + planted relabels (reads only)
+  python3 run.py recheck-silent --date 2026-11-30       # C-SILENT + C-MENTIONS on recorded claims, planted relabels (reads only)
   python3 run.py premortem --cas off|on                  # S6 vs C-LIVE race on state.json, on purpose (scratch)
 
 Outputs go to out/<name>/ ; memory lives in state/ (versions in state/versions/).
@@ -90,7 +90,12 @@ def cmd_day(a):
             checked.append(c)
             j = jobs.setdefault(c["posting"], collect.raw_job(raw, c["posting"]))
             if c["kind"] == "work_auth":  # C-SILENT for 'silent' claims (added 2026-11-30 after the audit)
-                res.append(checks.check_silent(c, j) if c["value"] == "silent" else checks.check_quote(c, j))
+                if c["value"] == "silent":
+                    res.append(checks.check_silent(c, j))
+                else:
+                    res.append(checks.check_quote(c, j))
+                    if c["value"] == "mentions":  # C-MENTIONS: the quote must be work-auth in meaning, not just exist
+                        res.append(checks.check_mentions(c, j))
             elif c["kind"] == "pay":
                 res.append(checks.check_pay(c, j))
                 if c.get("quote"):
@@ -210,25 +215,37 @@ def cmd_plant(a):
 
 
 def cmd_recheck_silent(a):
-    """C-SILENT on a recorded day, from saved raw + the recorded claims.json. Reads only; never writes memory.
-    Part 1: every 'silent' work_auth claim. Part 2 (planted): the postings the generator said MENTION work
-    authorization, re-labelled 'silent' on purpose; C-SILENT must fail every one."""
+    """C-SILENT and C-MENTIONS on a recorded day, from saved raw + the recorded claims.json. Reads only; never writes
+    memory. (1) every 'silent' work_auth claim; (2) every 'mentions' claim (does the quote mean work authorization?);
+    (3) planted: each 'mentions' posting re-labelled 'silent' on purpose. C-SILENT must fail exactly those whose
+    quote C-MENTIONS accepts as real work-authorization language."""
     src, raw = OUT / f"day-{a.date}", HERE / "data" / "raw" / a.date
     cl = [c for c in json.loads((src / "claims.json").read_text()) if c["kind"] == "work_auth"]
-    real = [checks.check_silent(c, collect.raw_job(raw, c["posting"])) for c in cl if c["value"] == "silent"]
-    planted = [checks.check_silent(dict(c, value="silent", planted="was 'mentions'"), collect.raw_job(raw, c["posting"]))
+    job = lambda c: collect.raw_job(raw, c["posting"])
+    silent = [checks.check_silent(c, job(c)) for c in cl if c["value"] == "silent"]
+    ment = [checks.check_mentions(c, job(c)) for c in cl if c["value"] == "mentions"]
+    real_ment = {r["posting"] for r in ment if r["verdict"] == "pass"}
+    planted = [checks.check_silent(dict(c, value="silent", planted="was 'mentions'"), job(c))
                for c in cl if c["value"] == "mentions"]
+    caught = {r["posting"] for r in planted if r["verdict"] == "fail"}
     out = OUT / f"silent-check-{a.date}"
-    dump(out / "checks.json", real)
+    dump(out / "silent.json", silent)
+    dump(out / "mentions.json", ment)
     dump(out / "planted.json", planted)
+    for old_name in ("checks.json",):
+        (out / old_name).unlink(missing_ok=True)
     from collections import Counter
-    rv, pv = Counter(r["verdict"] for r in real), Counter(r["verdict"] for r in planted)
-    eeo = sum(1 for r in real if "non-discrimination" in r["detail"])
-    unk = sum(1 for c in cl if c["value"] == "unknown")
-    print(f"C-SILENT on {a.date} (saved raw, recorded claims; memory not touched): {len(real)} 'silent' claims -> "
-          f"{dict(rv)} ({eeo} pass only with citizenship in a non-discrimination list). Planted ('mentions' relabelled "
-          f"silent): {len(planted)} -> {dict(pv)}. work_auth 'unknown' (no text): {unk}")
-    return 0 if pv.get("pass", 0) == 0 else 1
+    sv, mv = Counter(r["verdict"] for r in silent), Counter(r["verdict"] for r in ment)
+    eeo = sum(1 for r in silent if "non-discrimination" in r["detail"])
+    print(f"{a.date} (saved raw, recorded claims; memory not touched)")
+    print(f"  C-SILENT on {len(silent)} 'silent' claims: {dict(sv)} ({eeo} pass with citizenship only in a "
+          f"non-discrimination list)")
+    print(f"  C-MENTIONS on {len(ment)} 'mentions' claims: {dict(mv)} (fail = quote is business 'sponsor' / card 'Visa')")
+    print(f"  planted: {len(planted)} 'mentions' relabelled silent -> C-SILENT fails {len(caught)}; "
+          f"agrees with C-MENTIONS on {len(caught & real_ment)} of {len(real_ment)} real statements; "
+          f"fails where C-MENTIONS found no real statement: {sorted(caught - real_ment)}; "
+          f"misses a real statement: {sorted(real_ment - caught)}")
+    return 0 if caught == real_ment else 1
 
 
 def cmd_premortem(a):
