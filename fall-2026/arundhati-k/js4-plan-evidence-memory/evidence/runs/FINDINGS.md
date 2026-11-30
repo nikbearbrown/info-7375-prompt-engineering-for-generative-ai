@@ -55,6 +55,16 @@ live: 3 + 20 GET requests, allow-listed hosts only.
   - Planted: C-SILENT fails exactly the 10 real statements.
   - Before → after: work-auth claims checked for meaning went from **50 of 1,081 (existence only) to 1,081 of 1,081**.
     The agent's "mentions" claim was wrong 40 times out of 50.
+- **The 1,031 "silent" claims, in three parts (run 11b):**
+  - relevant language found: **0**
+  - no relevant language in the text checked: **1,031** (121 of them mention citizenship only inside a
+    non-discrimination list)
+  - unresolved (no raw text to check): **0**
+- **What a C-SILENT "pass" means, and what it does not:** it supports only the narrow claim "this posting does not
+  mention work authorization or sponsorship in the text and fields checked". It is **not** evidence about the
+  employer's sponsorship policy. Many employers that sponsor never say so in a posting.
+- **No check changes a claim or memory.** C-SILENT and C-MENTIONS only report verdicts. The generator's claims and
+  `state/` are untouched (`recheck-silent` reads only; the planted relabel works on a copy).
 - **Limits:** C-SILENT and C-MENTIONS share one word list, so their agreement is by construction. A wording outside
   that list would still be missed by both. One of the 10 (the Sydney visa line) may describe the job, not the
   employer's stance. The generator (`claims.py`) is unchanged, so new runs still make the 40 wrong "mentions" claims;
