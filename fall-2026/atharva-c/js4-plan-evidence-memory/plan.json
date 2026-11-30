@@ -1,0 +1,18 @@
+{
+  "_note": "Machine-readable copy of PLAN.md sections 2-3 (v1.0). Checked by agent/plan_check.py. Protected: changed only together with PLAN.md.",
+  "version": "v1.0",
+  "on_disk": ["boards.json", "budget.json", "examples/persona.example.json"],
+  "granted": ["read", "get-allowlisted", "write-out", "write-notes-cas", "write-state-cas"],
+  "steps": [
+    {"id": "S0", "name": "load",      "needs": ["boards.json", "budget.json", "examples/persona.example.json"], "makes": ["config"], "perm": ["read"]},
+    {"id": "S1", "name": "recall",    "needs": [], "makes": ["base_version", "memory"], "perm": ["read"]},
+    {"id": "S2", "name": "collect",   "needs": ["config"], "makes": ["raw", "report", "trace"], "perm": ["get-allowlisted", "write-out"]},
+    {"id": "S3", "name": "parse",     "needs": ["raw"], "makes": ["postings"], "perm": ["read"]},
+    {"id": "S4", "name": "diff",      "needs": ["memory", "postings"], "makes": ["diff"], "perm": []},
+    {"id": "S5", "name": "liveness",  "needs": ["memory", "diff", "config"], "makes": ["liveness"], "perm": ["get-allowlisted", "write-out"]},
+    {"id": "S6", "name": "workers",   "needs": ["postings", "config"], "makes": ["notes"], "perm": ["write-notes-cas"]},
+    {"id": "S7", "name": "claims",    "needs": ["diff", "liveness", "notes", "report", "trace"], "makes": ["claims"], "perm": ["write-out"]},
+    {"id": "S8", "name": "verify",    "needs": ["claims", "raw", "trace", "liveness"], "makes": ["verdict"], "perm": ["read"]},
+    {"id": "S9", "name": "commit",    "needs": ["base_version", "diff", "liveness", "notes", "verdict"], "makes": ["memory_next"], "perm": ["write-state-cas"]}
+  ]
+}
