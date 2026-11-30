@@ -45,23 +45,26 @@ def classify(pid: str, status: int | None, body: str | None) -> tuple[str, str]:
     return "live", "HTTP 200, body id matches"
 
 
-def check(targets, fetch, policy, max_requests: int, pause: float, sleep=time.sleep):
+def check(targets, fetch, policy, max_requests: int, pause: float, sleep=time.sleep,
+          max_seconds: float | None = None, timeout: float = 5, clock=time.monotonic):
     """targets: [{'uid','ats','board','id','why_checked'}]. Returns (rows, not_checked).
 
     Each target gets one GET (no retry: a failed liveness check is recorded as
     unknown, not retried). Stops when max_requests is spent; the rest are
-    returned as not_checked so the report can say so.
+    returned as not_checked so the report can say so. max_seconds is S5's own
+    time budget (PLAN v1.1 change 5), separate from S2's.
     """
     rows, not_checked = [], []
+    start = clock()
     for n, t in enumerate(targets):
-        if n >= max_requests:
+        if n >= max_requests or (max_seconds is not None and clock() - start >= max_seconds):
             not_checked = targets[n:]
             break
         url = posting_url(t["ats"], t["board"], t["id"])
         policy.check_request("GET", url)
         at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         try:
-            resp = fetch(url, 10)
+            resp = fetch(url, timeout)
             status, body = resp.status, resp.body
         except TimeoutError:
             status, body = None, None
