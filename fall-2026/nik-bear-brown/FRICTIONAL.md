@@ -495,6 +495,16 @@ Where to check each claim in this log. Commits in this repository are listed in 
 - **What I understand now / still do not understand:** Not yet stated by me.
 - **Evidence and next step:** `fall-2026-exam/WHAT-IS-ON-THE-EXAM.md`; cheat sheet items 8 and 56. Next: read them.
 
+### 2026-11-30 — CLAUDE.md and AGENTS.md are on the exam
+
+- **Date and what I was working on:** 2026-11-30. Setting what the Prompt Engineering exam covers.
+- **I tried / expected:** I said *"Knowing what Claude MD and Agents MD should be part of the exam."* (Dictated; the files are CLAUDE.md and AGENTS.md.)
+- **What happened:** The cheat sheet already explained both files in item 43, marked as common usage because the chapters do not discuss them. That item is now marked as on the exam. The page that lists what is on the exam has a row and an expected-question line for them, both preparation guides have two new look-alike pairs (instruction file versus skill, instruction file versus gate), and the practice prompt has a starter note so the coach can ask about them.
+- **What I did:** Made the call.
+- **What Claude or another person contributed:** Claude Code made the changes and wrote this entry. It found that the course glossary and the exam term list do not have either file, because both are built from the chapters and decks, which do not cover them.
+- **What I understand now / still do not understand:** Not yet stated by me.
+- **Evidence and next step:** cheat sheet item 43; fall-2026-exam/WHAT-IS-ON-THE-EXAM.md. Next: decide whether to add the two files to the glossary; no practice question on them is in the bank.
+
 ## GitHub pushes
 
 One line per push to GitHub: the date and the commit note. The commit ID for each push is in `git log`; a commit can't contain its own ID.
@@ -625,3 +635,4 @@ One line per push to GitHub: the date and the commit note. The commit ID for eac
 | 2026-11-30 | docs(exam): the what-is-on-the-exam page gives the cheat sheet's new item numbers (51 to 56) |
 | 2026-11-30 | docs(exam): lay out the agentic loop step by step and list the patterns in each class, in the exam page, the guides and the practice prompt |
 | 2026-11-30 | docs(fall-2026): log my confirmation that agentic patterns are examined at class level only |
+| 2026-11-30 | docs(exam): knowing what CLAUDE.md and AGENTS.md are is on the exam |

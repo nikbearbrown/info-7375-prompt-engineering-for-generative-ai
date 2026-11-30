@@ -143,6 +143,8 @@ For each pair, make a card with a definition, deciding question, original exampl
 | Plan / result | What was meant to happen, or what did happen? |
 | Version check / lock | Does it spot a stale write, or keep writers from interleaving? |
 | Approval / fingerprint | Did someone say yes, or is that yes tied to the exact proposal? |
+| Instruction file (CLAUDE.md, AGENTS.md) / skill | Is it loaded at the start of every session, or only when a request matches its description? |
+| Instruction file / gate | Is the rule text the model is asked to follow, or is it enforced outside the model (a permission, a hook, a test)? |
 | Workflow / agent | Does the code fix the next step, or does the model choose it? |
 | Run ended / task closed | Did the loop return (finished, incomplete, budget spent), or did a check a person designed accept the result? |
 | Workflow pattern / reasoning pattern / loop check | What decides the next step: the code, the model, or a check? |

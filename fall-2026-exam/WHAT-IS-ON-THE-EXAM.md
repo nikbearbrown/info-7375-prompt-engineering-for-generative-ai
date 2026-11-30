@@ -5,7 +5,7 @@
 ## Executive summary
 
 - **What it tests:** using the course's terms precisely to direct an AI agent and to audit what it hands back. Concepts, not dates or names, and the things an AI cannot do for you: deciding what to do, checking the result, and owning the outcome.
-- **On the exam:** how a language model works at overview depth; prompts and system prompts; context; agents and the agent loop; retrieval (RAG); tools and MCP; skills and scripts; delegating to other agents; agentic patterns at the level of the three classes (reasoning, workflow, loop check); and seeing, stopping and checking an agent's work.
+- **On the exam:** how a language model works at overview depth; prompts and system prompts; context; agents and the agent loop; retrieval (RAG); tools and MCP; skills and scripts; delegating to other agents; instruction files (CLAUDE.md and AGENTS.md); agentic patterns at the level of the three classes (reasoning, workflow, loop check); and seeing, stopping and checking an agent's work.
 - **Not on the exam:** the A2A (agent-to-agent) protocol, the 20 individual agentic patterns, formulas, layer widths, recurrent networks, and dates or names.
 - **Format:** 100 points. Five cases at 10 points each, and ten multiple-answer questions at 5 points each. You may bring a cheat sheet that you write yourself. The format, the scoring and how to practise are in the [README](README.md).
 - **One page of the terms:** the [cheat sheet](https://github.com/nikbearbrown/interview-bank/blob/main/info-7375-prompt-engineering-for-generative-ai/CHEAT-SHEET.md). It is a study aid for writing your own sheet, not the sheet you bring in.
@@ -28,7 +28,8 @@ The item numbers are the cheat sheet's.
 | Delegating to other agents | What a sub-agent is: it has a context of its own. Delegating the task does not delegate the responsibility. A delegation contract is the explicit, written agreement for delegated work, and it works best as structured data such as JSON. Check what comes back, and plan for work that never comes back. Fan-out and fan-in: split independent work across workers, and make every worker return the same structure so the results can be combined | 17, 52, 55 |
 | Agentic patterns | What an agentic pattern is: a reusable structure for which steps run, in what order, and what triggers the next one. The three classes: reasoning (the model decides the next step), workflow (code decides), and loop check (a check decides whether to go round again). Be able to look at a system and say which class it is. The patterns in each class are listed below | 56; [agentic-patterns](../agentic-patterns/README.md): start with the three-classes deck |
 | Seeing and stopping a run | Observability and the trace; provenance; stop conditions written before the run starts; the harness (the program around the model); sandboxes; need to know: give an agent only what its task needs | 11, 30 to 34, 40 |
-| Words to keep apart | Verification and validation; baseline; chain of thought as a story, not proof; effort (how thoroughly the model works on a task); instruction files such as CLAUDE.md | 35, 37, 43 to 45 |
+| Instruction files: CLAUDE.md and AGENTS.md | An instruction file is standing text that the program around the model loads into the context at the start of every session: how to work in this project, what never to do, and which check to run. CLAUDE.md is the file Claude Code reads; AGENTS.md is the tool-neutral file other coding agents read. They carry over between sessions, which the model's own memory does not. They are context, a request, not a gate: a rule that must hold is enforced outside the model. Whoever can edit the file steers the agent | 43 |
+| Words to keep apart | Verification and validation; baseline; chain of thought as a story, not proof; effort (how thoroughly the model works on a task) | 35, 37, 44, 45 |
 
 ## The agentic loop, laid out
 
@@ -110,6 +111,7 @@ The decks are in [agentic-patterns](../agentic-patterns/README.md): start with t
 - **MCP gets at least two questions:** at least one multiple-answer question and at least one case.
 - **What the AI should do and what the human should do is a big part of the exam.** At least one case makes that split the point.
 - **One multiple-answer question asks what a skill is.**
+- **Know what CLAUDE.md and AGENTS.md are** (Professor Bear, 2026-11-30): what they are for, when they are loaded, and what they cannot do.
 - **A recognize-the-class question:** you are shown a system and asked whether it is a workflow or an agent, or which class of pattern it follows.
 - **A multiple-answer statement about "next word prediction" is false.** The model predicts the next token.
 
