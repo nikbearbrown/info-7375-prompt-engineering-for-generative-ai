@@ -38,6 +38,12 @@ Not claiming: I am not claiming that all remembered postings are live, that the 
 Signed or withheld: Signed — Arundhati Kandelkar 30/11/2026
 ```
 
+*Added after signing, typed by me in chat 2026-11-30, copied unedited. The signature and its date above are unchanged.*
+
+**Post-signing update — November 30, 2026:** C-SILENT and C-MENTIONS were added after I signed this document. I reviewed the recorded results for runs 11a and 11b, including the finding that 40 of 50 sponsorship-mention claims were incorrect. These checks extend the evidence reviewed at signing; they do not change the scope of my original sign-off.
+
+**Also not checked (added after signing):** I did not independently review the terms of use for each job-board source. The project used public posting endpoints, but I am not claiming that I verified each site's terms or confirmed that every aspect of the collection process complies with them.
+
 ## Driver's seat
 
 *All "Who" and "Why" cells typed by me in chat 2026-11-30, copied unedited. The Evidence pointer column was filled

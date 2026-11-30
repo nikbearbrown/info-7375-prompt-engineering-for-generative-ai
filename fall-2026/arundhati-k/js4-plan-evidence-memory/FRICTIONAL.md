@@ -36,6 +36,13 @@ My checks are saved in `evidence/review/02-my-checks.md`. They confirm the behav
 
 I modified the plan based on the review rather than accepting every suggestion as written. I turned the R4 budget-documentation finding into an explicit rule in PLAN.md, and rewrote §7 to explain the Notion failure counterexample and its effect on the two-day diff instead of repeating an existing rule. These changes reflect decisions I made after reviewing the failure cases.
 
+### Unresolved
+
+*Typed by me in chat 2026-11-30, copied unedited.*  
+**Pointer:** `evidence/runs/11a-recheck-silent-first-version.txt`, `11b-recheck-silent-sense-aware.txt`, `evidence/runs/FINDINGS.md`
+
+The sponsorship checks improved coverage, but 40 of the 50 claims that an employer mentioned sponsorship were incorrect. This remains an unresolved reliability issue: keyword-based checks can identify relevant language, but they do not necessarily establish what an employer's sponsorship policy actually is.
+
 ### Planning gate commit
 
 After completing the review response, counterexample, and premortem predictions, I committed PLAN.md and PREMORTEM.md together as `e399cdc9`. This keeps the planning and prediction evidence ahead of the implementation and real test results.
