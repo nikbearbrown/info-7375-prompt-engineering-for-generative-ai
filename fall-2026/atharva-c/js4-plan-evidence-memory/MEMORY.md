@@ -1,40 +1,38 @@
-# MEMORY.md — versioned memory, the stale write, and the two-day diff (Chapter 12)
+# MEMORY.md — Versioned Memory, Stale-Write Rejection, and Two-Day Diff
 
-*Drafted by Claude (Opus 5.5) on 2026-11-30 from the run outputs. I (Atharva) review it and rewrite it in my own words before signing.*
+## Revision & Concurrency Rule
 
-## The revision rule
+`agent/memory.py` (`Store`) stores a single JSON envelope: `{"version", "written_by", "written_at", "note", "data"}`.
 
-`agent/memory.py` `Store` holds one JSON document, `{"version", "written_by", "written_at", "note", "data"}`.
+- **Compare-and-swap under file lock:** Every writer passes the `expected_version` it originally read. Under an exclusive lock file (`O_CREAT | O_EXCL`), the store re-reads the current version on disk. If it differs, `StaleWrite` is raised and an entry is appended to `rejections.jsonl`.
+- **Immutable history + atomic swap:** An accepted write increments `version` by 1, writes `history/<name>-v000N.json` first, and atomically replaces the active JSON file with `os.replace`.
+- **Fail-closed startup:** If any lock file is present (S1 cannot tell a crashed writer's leftover lock from a live one) or the active `version` disagrees with the count of history files, S1 halts with `memory-inconsistent` and performs no automatic repair.
+- **Premortem-only bypass:** `write_unchecked` (which skips version comparison) exists solely so `agent/premortem.py` can demonstrate the lost update that compare-and-swap prevents. No normal run step calls it.
 
-- A writer passes the version it read. Under a lock file (`O_CREAT|O_EXCL`), the store re-reads the current version. If it differs, the write is **rejected**: `StaleWrite` is raised and a line is appended to `rejections.jsonl`.
-- An accepted write gets version + 1. The store writes an immutable `history/<name>-v000N.json` first, then atomically renames the current file into place.
-- If a lock file is present, or the version doesn't match the number of history files, S1 stops with `memory-inconsistent` and repairs nothing.
-- `write_unchecked` (no version check) exists only so the premortem can show what the rule prevents. No run step calls it.
+Two stores use this mechanism: `state/seen.json` (posting memory, written at S9) and `notes/notes.json` (shared worker notes, written at S6).
 
-Two stores use this rule: `state/seen.json` (seen postings, written by S9) and `notes/notes.json` (shared by the two workers, written by S6).
+## Committed Store Versions
 
-## Every version that exists
+| File | Version | Written by | Timestamp (UTC, Nov 30) |
+|---|---|---|---|
+| `state/history/seen-v0001.json` | 1 | Day 1 seeded replay (`seeded-20261130-044216Z-of-run-20261123-185425Z`) | `04:42:16` |
+| `state/history/seen-v0002.json` | 2 | Day 2 live run (`run-20261130-044309Z`) | `04:43:25` |
+| `notes/history/notes-v0001.json`, `v0002` | 1, 2 | Worker A, then Worker B (Day 1) | `04:42:16` |
+| `notes/history/notes-v0003.json`, `v0004` | 3, 4 | Worker A, then Worker B (Day 2) | `04:43:25` |
+| `notes/history/notes-v0005.json`, `v0006` | 5, 6 | Worker A, then Worker B (stale-write rerun) | `04:43:56` |
 
-| File | Version | Written by | At (UTC) |
-| :--- | :--- | :--- | :--- |
-| `state/history/seen-v0001.json` | 1 | Day 1 **seeded** run `seeded-20261130-044216Z-of-run-20261123-185425Z` | 2026-11-30 04:42:16 |
-| `state/history/seen-v0002.json` | 2 | Day 2 **live** run `run-20261130-044309Z` | 2026-11-30 04:43:25 |
-| `notes/history/notes-v0001/2.json` | 1, 2 | worker A, then worker B (Day 1) | 04:42:16 |
-| `notes/history/notes-v0003/4.json` | 3, 4 | worker A, then worker B (Day 2) | 04:43:25 |
-| `notes/history/notes-v0005/6.json` | 5, 6 | worker A, then worker B (the stale-write rerun, below) | 04:43:56 |
+## Stale-Write Rejection on Real Memory
 
-## The stale write, rejected on the real memory
+Running `python3 -m agent.run --replay out/run-20261130-044309Z --as-of-version 1` simulates a second process that read memory `v1` before Day 2 committed `v2`:
 
-`python3 -m agent.run --replay out/run-20261130-044309Z --as-of-version 1` starts a run from memory **v1**, as a second process would if it began before Day 2 finished. By the time it reaches S9, the store is at v2:
-
-```
-  S1 recall  {"base_version": 1, "stored_version": 2, "remembered": 400, "as_of": 1}
-  ...
-  S9 commit  {"rejected": "stale write to seen by run rerun-20261130-044342Z-of-run-20261130-044309Z: read v1, stored is 2 (version changed since read)"}
+```text
+S1 recall  {"base_version": 1, "stored_version": 2, "remembered": 400, "as_of": 1}
+...
+S9 commit  {"rejected": "stale write to seen by run rerun-20261130-044342Z-of-run-20261130-044309Z: read v1, stored is 2 (version changed since read)"}
 rerun-20261130-044342Z-of-run-20261130-044309Z: exit stale-write | summary verified
 ```
 
-`state/rejections.jsonl`:
+Recorded in `state/rejections.jsonl`:
 
 ```json
 {"at": "2026-11-30T04:43:56Z", "store": "seen", "writer": "run rerun-20261130-044342Z-of-run-20261130-044309Z", "expected": 1, "actual": 2, "why": "version changed since read"}

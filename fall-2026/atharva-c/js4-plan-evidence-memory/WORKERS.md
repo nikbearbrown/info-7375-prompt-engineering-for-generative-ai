@@ -1,29 +1,26 @@
-# WORKERS.md — two workers, one notes file (Chapter 12)
+# WORKERS.md — Two Workers, One Notes File
 
-*Drafted by Claude (Opus 5.5) on 2026-11-30 from the run outputs. I (Atharva) review it and rewrite it in my own words before signing.*
+## Worker Definitions
 
-## The two workers
+| Dimension | Worker A (`rules-v1.2`) | Worker B (`title-loc-v1`) |
+|---|---|---|
+| **Inputs read** | `title`, `location`, and full posting text | `title` and `location` only |
+| **Scoring rule** | My JS3 filter, unchanged (`agent/filter.py`) | Title/location regex filter: no seniority/intern keywords, not all-non-US, target role phrase in title, no level II+ in title |
+| **Output written** | Writes its own keyed entry per `uid` in `notes/notes.json` | Writes its own keyed entry per `uid` in `notes/notes.json` |
 
-| | Worker A `rules-v1.2` | Worker B `title-loc-v1` |
-| :--- | :--- | :--- |
-| Reads | title, location, full posting text | title and location only |
-| Rule | my JS3 filter, unchanged (`agent/filter.py`) | no seniority/intern word, not all-non-US, role phrase in title, no level II+ in title |
-| Writes | its own entry per uid in `notes/notes.json` | its own entry per uid in the same file |
+Both workers write via `agent.notes.worker_write`, which uses the versioned `Store` (compare-and-swap) and—on a stale-write conflict—rebuilds only that worker's own entries once on top of the newer base version.
 
-Both write through `agent.notes.worker_write`, which uses the versioned `Store` (compare-and-swap) and on a stale write rebuilds only that worker's own entries, once.
+## Independence Measurement
 
-## Are they independent? No, and here is the measurement
+Worker A and Worker B are **not** independent. Both are regex rule sets I wrote reading the same posting fields, and Worker B reuses four of Worker A's regexes (`G1`, `G2`, `G3`, `R1`). Running `python3 -m agent.independence` (`out/independence.txt`) against my 90 JS3 hand labels on Day 1 notes gives:
 
-They are two scoring schemes I wrote, reading the same posting text, and B reuses four of A's regexes (G1, G2, G3, R1). That is one author's opinion run twice, not two opinions. `python3 -m agent.independence` (`out/independence.txt`), on Day 1 notes against my 90 JS3 hand labels:
-
-```
-  A: tp 11 fp 4 fn 0 tn 75  errors 4
-  B: tp 5 fp 10 fn 6 tn 69  errors 16
-  errors made by both: 4;  only A: 0;  only B: 12
-  if errors were independent, expected both-wrong ≈ 0.7 of 90; observed 4
-  P(A wrong | B wrong) = 4/16   vs   P(A wrong) = 4/90
-  A and B agree on 78/90 labeled postings
-Day 2 live (notes v4, 399 postings): A keeps 16, B keeps 17, both keep 10, agree on 386/399
+```text
+A: tp 11 fp 4 fn 0 tn 75  errors 4
+B: tp 5 fp 10 fn 6 tn 69  errors 16
+errors made by both: 4;  only A: 0;  only B: 12
+if errors were independent, expected both-wrong ≈ 0.7 of 90; observed 4
+P(A wrong | B wrong) = 4/16   vs   P(A wrong) = 4/90
+A and B agree on 78/90 labeled postings
 ```
 
 - **Every one of A's 4 errors is also a B error:** three Robinhood "Software Engineer, Backend" roles and the Wealthfront iOS role. If the errors were independent, about 0.7 shared errors would be expected. When A is wrong, B agreeing with it is no evidence at all.

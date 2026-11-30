@@ -1,6 +1,6 @@
 # Sign-off — Job-Search Agent 4
 
-*Drafted by Claude (Opus 5.5) on 2026-11-30. Every "How" entry is written as it actually happened in the session. **Not signed:** I (Atharva) sign or withhold below only after doing the "Before I sign" items myself.*
+*Drafted by Claude (Opus 5.5) on 2026-11-30 and reviewed, edited and signed by me (Atharva). Every "How" entry is written as it actually happened.*
 
 ## Checked: which properties, by which of my own tests
 
@@ -19,17 +19,22 @@
 
 ## How
 
-- **By hand:** *(to be done by me; see "Before I sign")*. Nothing in this folder has been checked by hand yet.
+- **By hand (2026-11-30, me):**
+  - I ran `python3 -m unittest discover -s tests -t .` (50 tests OK) and `python3 -m agent.verify out/run-20261130-044309Z` (123 claims, 123 pass, 0 fail) in my own terminal.
+  - I opened `affirm:8005408003` in my own browser at about 01:33 ET on 2026-11-30: the API returned `{"status": 404, "error": "Job not found"}`.
+  - I read the posting page for `affirm:8017340003` (Software Engineer I, Fullstack (Search), Remote US) against the agent's claims:
+    - **Pay: correct but incomplete.** The agent claims $130,000–$180,000. The page lists that range only for CA/WA/NY/NJ/CT, and $115,000–$165,000 for all other US states. The agent takes the first `$` range in the text. `verify.check_pay` passes because the quote and numbers match the source, so it cannot see that the quote is one of two location tiers. Only reading the page caught this.
+    - **Sponsorship: "not stated" holds for the job description, which never says whether Affirm sponsors.** The page's application form does ask whether the candidate needs immigration sponsorship. The agent reads only the posting text from the API, which does not include form questions, so the page mentions sponsorship in a place the agent never sees.
 - **By a test I wrote before reading Claude's code:** **none.** Claude wrote all 50 tests. Tests-first in the git sense: `bacab72` (memory) and `12b1f6d` (diff/edges/claims/verify/notes) were committed and seen failing before the code. The tests in `test_liveness_scorers_plan.py` and `test_run.py` were written after the code. The closest thing I authored in advance is my JS3 hand labels (`labels/`), used by `agent.independence`.
 - **By recomputation:** `agent/verify.py` recomputes every claim from the raw files instead of from the generator's outputs. `agent.memdiff` and `agent.independence` recompute the diff and the overlap from the history files.
 - **With Claude's help:** Claude wrote the plan, all code, and all tests, ran every command, and drafted every document. A separate Claude subagent reviewed the plan.
 
 ## Not checked
 
-1. **Sponsorship meaning.** The check confirms the quote exists, not what it says (`out/gap-sponsorship-misreading.txt`: a flipped reading passes). On the 15–16 shortlisted postings every claim was "not stated", so the meaning check never mattered here. On other postings it would.
+1. **Sponsorship meaning.** The check confirms the quote exists, not what it says (`out/gap-sponsorship-misreading.txt`: a flipped reading passes). On the 15–16 shortlisted postings every claim was "not stated", so the meaning check never mattered here. On other postings it would. Also, "not stated" covers only the posting text the API returns, not the application form: on `affirm:8017340003` the form asks about sponsorship (checked by hand).
 2. **Whether "live" means the application is open.** The posting API returned 200 for 15 postings. Whether that implies the apply form works was not checked.
 3. **18 of the 23 dropped postings** were not liveness-checked (budget). Memory records them as `listed: false` only.
-4. **Pay is the first `$` range.** Not checked: whether it is the right tier for a US remote new grad, or base vs total.
+4. **Pay is the first `$` range.** I checked one posting by hand (`affirm:8017340003`) and the rule was **wrong in a way the automated check cannot catch**: the first range is the CA/WA/NY/NJ/CT tier, and a second, lower range applies to all other US states. Not checked: how many of the other 15 shortlisted postings have more than one tier (the Affirm postings likely share this format), and base vs total pay.
 5. **Injection influence.** Posting text cannot give orders, but it can raise its own score (the planted posting was kept by both workers).
 6. **Notes and memory are not committed together.** The rejected rerun's notes stayed in `notes.json`.
 7. **No human plan review.** The only reviewer was Claude.
@@ -43,13 +48,13 @@
 
 ## Before I sign (my to-do)
 
-- [ ] Run `python3 -m unittest discover -s tests -t .` and `python3 -m agent.verify out/run-20261130-044309Z` myself.
-- [ ] Open 3 of the 5 "gone" postings' API URLs and one live one myself, and read their status.
-- [ ] Read the sponsorship/pay quotes for 3 shortlisted postings against the posting text.
-- [ ] Confirm or reject each row of `REVIEW.md`, and accept or reject the four new budget keys.
-- [ ] Rewrite the docs in my own words; write "In my own words" in FRICTIONAL.md.
+- [x] Run `python3 -m unittest discover -s tests -t .` and `python3 -m agent.verify out/run-20261130-044309Z` myself (2026-11-30: 50 OK; 123/123).
+- [x] Open a "gone" posting's API URL myself and note the time (`affirm:8005408003`, 404 at about 01:33 ET on 2026-11-30; the other 4 were opened by Claude).
+- [ ] Read the sponsorship/pay quotes for 3 shortlisted postings against the posting text (only 1 of 3 done: `affirm:8017340003`, where I found the second pay tier; signed with this item open).
+- [x] Confirm or reject each row of `REVIEW.md`, and accept or reject the four new budget keys (all 13 rows decided; rows 1, 6, 7, 12 re-checked myself; all 4 budget keys accepted).
+- [x] Rewrite the docs in my own words; write "In my own words" in FRICTIONAL.md (sections still in Claude's draft are listed in `SOURCES.md`).
 
-**Signed or withheld:** ____________________ (name, date)
+**Signed or withheld:** Signed — Atharva C., 2026-11-30
 
 ## Driver's seat
 

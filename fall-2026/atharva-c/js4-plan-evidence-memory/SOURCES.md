@@ -1,6 +1,13 @@
 # SOURCES.md
 
-*Drafted by Claude (Opus 5.5) on 2026-11-30. I (Atharva) review it and rewrite it in my own words before submitting.*
+## AI Assistance & Section Attribution (JS4)
+
+- **Code, tests, and initial documentation drafts:** Claude (Opus 5.5) wrote the JS4 modules, the 50 `unittest` tests, and the initial drafts of the documentation files, and ran the logged execution runs; a separate Claude subagent produced the initial `PLAN.md` v1.0 review (`review/claude-review-2026-11-29.md`).
+- **Human verification, edits, and remaining Claude-drafted sections:** I (Atharva) reviewed the plan, verified 4 of the 13 review checks myself (rows 1, 6, 7, 12 in `REVIEW.md`), re-ran the tests and `agent.verify` (`SIGNOFF.md`), manually checked `affirm:8005408003` (`404`) and `affirm:8017340003` (discovering the two-tier pay and application-form sponsorship gaps), wrote the `"In my own words"` section of `FRICTIONAL.md`, and rewrote the headers and opening sections of `README.md`, `EVIDENCE_MATRIX.md`, `MEMORY.md`, and `WORKERS.md`. The following sections remain Claude-drafted text that I read and verified against the code and run outputs:
+  - `README.md`: the two paragraphs between `Commands` and `Committed Runs` (`What each does, in order` and `Re-running changes state`)
+  - `MEMORY.md`: from `"The stored version stayed at 2..."` through the end of the file
+  - `WORKERS.md`: from `"Every one of A's 4 errors..."` through the end of the file
+  - `SOURCES.md`: the remainder of this file outside this attribution section
 
 ## Code and data I started from
 
