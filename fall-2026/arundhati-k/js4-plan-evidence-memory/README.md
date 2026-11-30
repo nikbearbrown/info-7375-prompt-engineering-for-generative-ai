@@ -1,0 +1,65 @@
+# Job-Search Agent 4: The Plan, the Evidence, and the Memory
+
+Arundhati K · INFO 7375 · Fall 2026 · persona: Rohan Desai (fictional, `persona/rohan-desai.resume.example.json`)
+
+**Started from** my JS3 agent (`../js3-filter-tool-score/`): same three boards (Stripe and Figma on Greenhouse,
+Notion on Ashby), same allow-list, same persona. Saved raw from 2026-11-10 (JS2) and 2026-11-25 (JS3) is copied
+into `data/raw/` (see [data/raw/PROVENANCE.md](data/raw/PROVENANCE.md)); runs from those folders are **SEEDED**.
+
+> Status 2026-11-26: code and offline tests written. **No run in this folder yet.** `run.py` refuses to run until
+> PLAN.md has no `[ARUNDHATI]` markers and is committed (gate G-PLAN, `jsagent4/gate.py`); the premortem trigger
+> also needs PREMORTEM.md's prediction committed (G-PREMORTEM).
+
+## Language and toolchain
+Python 3, standard library only (developed on Python 3.15.0, macOS). Network only in `day` without `--seeded`
+and in `live-check`: GET to `boards-api.greenhouse.io` and `api.ashbyhq.com`, allow-listed in `jsagent4/collect.py`.
+No Claude calls in the agent itself (`max_claude_calls_per_run: 0`). Claude Code wrote most of the code (see SOURCES.md).
+
+## Layout (plan step → file)
+| step | file |
+|---|---|
+| S1 collect, S2 normalise | `jsagent4/collect.py` |
+| S3 claim (the generator) | `jsagent4/claims.py` |
+| S4 check (C-QUOTE, C-PAY, C-REMOTE, C-LIVE, C-SUMMARY) | `jsagent4/checks.py` |
+| S5 summary + two-day diff | `jsagent4/report.py` |
+| S6 memory (versioned, compare-and-set, sources on every fact) | `jsagent4/memory.py` |
+| S7 two watchers, one notes file | `jsagent4/watchers.py` |
+| PLAN §3 edge conditions, checked between steps (a failing edge stops the run) | `jsagent4/edges.py` |
+| gate (plan + premortem, in code) | `jsagent4/gate.py` |
+| budgets | `config/budgets.json` (Claude defaults, pending PLAN §5) |
+| evidence matrix | `evidence/EVIDENCE-MATRIX.md` |
+
+## Exact commands (from this folder)
+```bash
+python3 -m unittest discover -s tests -t .
+```
+```bash
+python3 run.py day --date 2026-11-10 --seeded
+```
+```bash
+python3 run.py day --date 2026-11-25 --seeded
+```
+```bash
+python3 run.py diff 2026-11-10 2026-11-25
+```
+```bash
+python3 run.py day --date 2026-11-30
+```
+```bash
+python3 run.py live-check --date 2026-11-30 --sample 20
+```
+```bash
+python3 run.py plant --date 2026-11-25
+```
+```bash
+python3 run.py premortem --cas off
+```
+```bash
+python3 run.py premortem --cas on
+```
+
+## What ran
+- 2026-11-26: `python3 -m unittest` — 35 tests OK ([log](evidence/logs/01-tests.txt)).
+- 2026-11-26: code changed to match PLAN §2–3 (memory file created at v0; a failed board no longer stops the run or marks its postings gone; "listed" kept apart from "confirmed live"; notes record watcher + memory version; `edges.py`). `python3 -m unittest` — 49 tests OK ([log](evidence/logs/02-tests-after-plan-s2-s3.txt)). No agent run in this folder yet.
+- 2026-11-26: code changed to match my PLAN §4 rules. S6 is now one compare-and-set write against the version read before S4. On a stale write it rejects, re-reads the latest version, reports the conflict and writes nothing. The second writer of `state.json` is C-LIVE (`live-check`). The watchers (S7) only append notes. `collect` rejects bad JSON or postings with a reason and does not retry. Posting text missing → claim is `unknown`. `live-check` reports unchecked postings when the request budget runs out. `python3 -m unittest` — 54 tests OK ([log](evidence/logs/03-tests-after-s6-s7-restructure.txt)). No agent run in this folder yet.
+- 2026-11-30: Claude's first review of PLAN.md ([evidence/review/01-claude-first-review.md](evidence/review/01-claude-first-review.md)) found R1 (the diff counted a failed board as 174 removed) and R2 (after a failed run, 155 postings were claimed new). I added a §4 rule (PLAN §7, §8). 9 tests were written first and failed ([log 04](evidence/logs/04-gap-tests-before-code.txt)). Then code: per-board last success/failure kept in memory, `new` = "returning after an unverified gap", `diff` uses the last successful snapshot and marks a failed board incomplete. 63 tests OK ([log 05](evidence/logs/05-tests-after-gap-rule.txt)). No agent run in this folder yet.
