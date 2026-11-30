@@ -1,0 +1,13 @@
+{
+ "approved_by": "Shreyash Yadav",
+ "his_words": "Approve v2",
+ "how": "chosen in a Claude Code dialog; the question (Claude Code's words): \"Approve PLAN.md v2 (commit 91e1255) as the plan the agent runs? Your approval is recorded with your words, the time, and the sha256 of the two parts the code executes (Appendix A and the budget table). Nothing runs before you approve.\" Options: \"Approve v2\" / \"Not yet\".",
+ "when": "2026-11-30, answered between 15:45 and 17:05 EST: the dialog opened right after commit 91e12557 (15:45 EST); the session clock read 17:05:54 EST when Claude Code read the answer",
+ "plan_commit": "91e12557860a201cbb205987981fbe2dfc60b2f3",
+ "plan_version": 2,
+ "sha256_appendix_a_json": "063a1b03f44bfd709ff6f7ab61d52f058ce36c90e5624da4664ce2ebcc731cb8",
+ "sha256_budget_table": "db373f56219a28ccb680c169e749339b2c5c8ea544849e62070aa4b44fc80032",
+ "sha256_plan_md_at_approval": "ba979238f4e41cd1d7bd856d6a3322a281b0a025b0338ea52eb7189c211d0513",
+ "covers": "Appendix A's JSON block (exact text between the fences) and section 7's budget table (from the '| Date | Boards | List requests' header line to the blank line after it). P0 refuses a run if either differs.",
+ "written_by": "Claude Code, on Shreyash's answer"
+}

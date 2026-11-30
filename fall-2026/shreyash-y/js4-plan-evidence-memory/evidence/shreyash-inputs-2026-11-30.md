@@ -1,0 +1,12 @@
+# Shreyash's inputs to JS4, with how and when each was given
+
+Claude Code keeps this log during the session. It records each input as it arrived. For inputs
+chosen in a dialog, Claude Code wrote the question and the options, and the log quotes them so it
+is clear which words are Shreyash's.
+
+| # | When (EST, 2026-11-30) | How | Input, verbatim | Used in |
+|---|---|---|---|---|
+| 1 | received 15:16 (session clock 15:16:13 when read) | typed and pasted in the chat, answering Claude Code's six plan questions (PLAN.md Appendix B) | the six answers quoted in PLAN.md section 0 | PLAN.md v1 and v2 |
+| 2 | between 15:27 and 15:41 (dialog opened about 15:27; read at 15:41:51) | dialog of four questions, each with Claude Code's options; he chose the recommended option on each | "Accept all 12 (Recommended)"; "Inside runs/ (Recommended)"; "300 s per watcher; PLAN.md rules (Recommended)"; "F1: seeded day can't run (Recommended)" | PLAN.md v2 section 0, section 12, GATE.md budget row |
+| 3 | between 15:45 and 17:05 (dialog opened right after commit 91e12557 at 15:45:14; read at 17:05:54) | dialog: "Approve PLAN.md v2 (commit 91e1255) as the plan the agent runs? …" with options "Approve v2" / "Not yet" | "Approve v2" | plan/APPROVED.json |
+| 4 | same dialog as row 3 | dialog: "Before you read my analysis: are watchers A and B independent? …", with options "Not independent" / "Partly independent" / "Independent", and a request for a sentence of reasoning in the notes | "Not independent" (no reasoning note came back with the answer) | WATCHERS.md (independence), his first judgment before Claude Code's analysis |
