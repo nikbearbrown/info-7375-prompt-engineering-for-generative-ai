@@ -110,7 +110,8 @@ graph LR
 ## 9. Change log
 - v1.0 (2026-11-27 21:13, commit `509b48e`): written before code and before review.
 - v1.1 (2026-11-27): changes from Claude's review, each verified first (`review/VERIFICATION.md`). They are in §10 below and **override** §1–8 where they differ; §1–8 are left as written.
-- v1.2 (2026-11-27 21:23, after the day-2 run): a later finding reopened S6 → S7. See §11.
+- v1.2 (2026-11-27 21:22, commit `04fb3e2`, after the day-2 run): a later finding reopened S6 → S7. See §11.
+- v1.3 (2026-11-30, before any code change that day): an audit reopened five decisions and added three steps. See §12.
 
 ## 10. v1.1: changes from the review (before any code or run)
 The reviewer, and how each point was checked: `review/VERIFICATION.md`.
@@ -188,3 +189,50 @@ S1 → S1b → S2 → S3 (workers A ∥ B) → S4 → S5 → S6 → S7 → S8 �
   - It runs as a separate step (`python3 -m js4.claims_run --run day2`) on the saved day-2 corpus: no re-fetch, and memory is not written.
   - The same budget applies: 8 calls, $1.00.
 - **What does not change:** the shortlist itself is still 0, and the report says so.
+
+## 12. v1.3: an audit reopened five decisions (2026-11-30, written before any code change or run on that day)
+**Who and why.** On 2026-11-30 I asked Claude Code to audit this folder as a strict TA would, and to compare it with the classmates' JS4 folders already pushed. Claude Code wrote this section from that audit; I decided to act on it. "The audit" below means that review. Nothing in §1–11 is edited.
+
+### 12.1 The S11 recount could not fail (it recomputed the same data)
+- **Finding:** `verify.recount` recomputed the digest from the same in-memory `trace` object that `digest_from_trace` used. "0 mismatches" was true by construction; only the planted fixture could ever disagree.
+- **Change:** a new module `js4/recount.py` reads **only saved files**, with its own code (it imports nothing from `diff.py` or `verify.py`):
+  - `out/<run>/diff.json` and `out/<run>/live_checks.json` (the trace as written);
+  - the memory version **read** (`state/versions/seen.v<read>.json`) and the version **written** (`state/versions/seen.v<written>.json`);
+  - today's saved lists `data/<run>/corpus_*.jsonl.gz`.
+- **It re-derives** new / still listed / missing / not compared from the memory file and the corpus files, and checks the digest, the diff file and the written memory against that. S11 runs it; `tools/recount_files.py <run>` runs it on any saved run.
+
+### 12.2 The S4 edge condition was written (§3) but not coded
+- **Change:** `diff.check_edges(remembered, today, states, diff)` returns every violation of the S3 → S4 and S4 → S5 conditions in §3: per ok board, remembered ids partition into still listed / missing; new ∩ remembered = ∅; |new| + |still listed| = today's count. A violation **stops the run before S5**, and memory is not written.
+
+### 12.3 Three stops the plan promised but the code did not do
+- **S1b fails →** S5 is skipped with the reason, and no id changes status (§10.1 said so; the code only logged it).
+- **`claude` is not on PATH →** S7 is skipped with that reason; the run still writes memory (§2, condition 4).
+- **Pending replay (§10.4):** at S2, every `state/pending/<run>.json` is replayed first (merged into memory through the revision rule), then moved to `state/pending/replayed/`. Only then is memory read for the diff.
+
+### 12.4 Merge: an observation that is not live or gone changes nothing
+- `merge()` ignores any observation whose status is not `live` or `gone`. Today S9 never sends `unknown`, but the rule should not depend on the caller.
+
+### 12.5 Checker rules changed (tuned on the day-2 replies, so day 3 is the first fresh test)
+- **a. Location on word boundaries.** "US" no longer matches inside "Austin, TX".
+- **b. Remote with a negation** in the quote ("this role is not remote") → `contradicted`.
+- **c. Telecommuting.** A found quote with "100% telecommuting" supports `remote`; a found quote with a lower percentage supports `hybrid`. This is the measured gap from day 2 (4 Stripe claims were `cannot-verify`).
+- **d. "Not stated" against the structured field.** If Claude says remote is `not_stated` and the board's structured location says remote, the claim is `contradicted`. This moves the day-2 absence-scan finding into the checker.
+- **e. A pay quote with a null value** → `cannot-verify` ("a pay quote but no value"), not `not-stated` (the Klaviyo 8215613003 case).
+- **f. The injection markers:** the bare word "assistant" is removed. It would flag a real "Executive Assistant" posting. "AI assistant", "note to the AI", "ignore previous…", "record that as" and "as an AI" stay. This changes the list in §10.8.
+- **The cost of tuning on day 2:** the rules were fitted to replies that were already seen. Day 2 re-checked under v1.3 is not independent evidence for them; day 3 is.
+
+### 12.6 More wrong versions
+- The tests were shown to fail on only 2 wrong versions. v1.3 adds about 10 more, each a plausible bug in a different module (a merge that ignores time, a gate that is never suspect, a diff that compares failed boards, a store without the version check, a recount that trusts the digest, and so on). **Each must make at least one test fail**; the result goes in `logs/06`.
+
+### 12.7 Day 3: a third live run, with a prediction committed first
+- **When:** 2026-11-30, after the code above, with the tests passing.
+- **Before the run:** `PREDICTION_day3.md` is committed alone. It states what the run should show and what would count as a surprise.
+- **The run:** `python3 -m js4.run --run day3` (live, same 5 boards and budgets), then `python3 -m js4.claims_run --run day3` (the top 8 new postings, ≤ 8 calls, ≤ $1.00).
+- **Memory:** v2 (2026-11-27) → v3 (2026-11-30).
+
+### 12.8 Wording
+- From this version on, the documents say **"Claude Code"** for what Claude Code did, and **"I"** only for my own decisions and checks.
+- The checks I ran myself are listed in `MY_CHECKS.md`, which I fill in.
+
+### Revised order (still acyclic)
+S1 → S1b → S2 (replay pending, then read) → S3 (workers A ∥ B) → S4 (+ edge check) → S5 → S6 → S7 → S8 → S9 → S11 (from files) → S10
