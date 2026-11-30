@@ -62,3 +62,6 @@ Live run at 15:19:46 EST (out/js4/2026-11-30T151946/), about 15.5 hours after th
 Independent liveness 3/3 supported: gone target 4732667005 returned 404 (fresh is not true, verified at the source inside a normal run); KEEPs 4006734005 and 4428090005 returned 200. Requests: 4 fetch + 3 liveness = 7 of 10, as PLAN.md allows. S9: 0 mismatches over 24 fields. Notes v4 -> v6, no conflict this time.
 Two-day diff saved in evidence/js4/two_day_diff.txt: each new posting has first_seen = today's run with today's raw file as source; each gone posting keeps last_seen = the Nov 29 run and gains gone_evidence naming the Nov 30 raw file it is absent from.
 Mistake: Claude's first diff script read the wrong keys in diff.json (the sets are under "boards") and printed 0 new / 0 gone for every board, contradicting the report. I noticed the contradiction, we inspected the file's structure, and the corrected script overwrote the wrong output before anything was committed.
+
+## Entry 11 — November 30, 2026: README, sign-off, driver's seat, SOURCES
+Wrote the README (run commands, what ran, independence notes, sign-off with named tests, driver's seat with commits) and SOURCES.md, drafted by Claude from my committed results; I reviewed the Not checked list and filled in the sign-off.
