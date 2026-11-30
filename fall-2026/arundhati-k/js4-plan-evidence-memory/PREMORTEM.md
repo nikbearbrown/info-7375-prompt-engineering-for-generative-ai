@@ -51,6 +51,16 @@ With compare-and-set off, neither write reported an error. The loss was silent.
 
 ## Prediction vs result (my words)
 
-**[ARUNDHATI]** Was my prediction right? What matched, what did I not predict (for example, that with
-compare-and-set on the rejected liveness results are not saved anywhere until C-LIVE re-runs), and what would I
-change in the design because of it?
+*Typed by me in chat 2026-11-30, after runs 08–10, copied unedited.*
+
+My prediction was mostly correct. With compare-and-set off, both writers reported that their updates were written, but one writer's changes were silently overwritten.
+
+When S6 wrote first, the final memory contained the liveness results for all 40 postings, but none of the 1,088 day-run postings. When C-LIVE wrote first, the final memory contained all 1,088 day-run postings, but none of the 40 liveness results. I had predicted that one update could be lost, and both test orders confirmed this.
+
+With compare-and-set on, the behavior was also as I expected. S6 successfully wrote version 2, but C-LIVE was rejected because it was trying to write using an outdated memory version. This prevented the newer day-run data from being overwritten.
+
+One thing I had not fully considered was what happens to the rejected update. The 40 liveness results were not saved anywhere by the rejected write. They have to be collected again by re-reading the latest memory and running C-LIVE again. So compare-and-set prevents silent data loss, but it does not automatically preserve or merge the rejected update.
+
+Based on this result, I would keep compare-and-set enabled. I would also consider adding a clear recovery process for stale writes, where the rejected writer re-reads the latest version and reruns its work instead of simply stopping. Since my current plan allows zero automatic retries, this recovery would need to be handled explicitly.
+
+One limitation of this test is that C-LIVE was a seeded stand-in. It did not make real requests to the job boards; it used the saved November 25 listing to determine which postings were absent. Therefore, this test demonstrates the memory write conflict, not the accuracy of real liveness checks.

@@ -1,16 +1,16 @@
 # Tool evidence matrix — Job-Search Agent 4
 
 > Provenance: the "claim", "check", "what failure it catches" and "file" columns were written by Claude Code
-> (2026-11-26) from `jsagent4/claims.py` and `jsagent4/checks.py`. The **independence** column is mine to decide
-> (see SIGNOFF.md driver's seat). Results get filled in from `out/` only after a real run.
+> (2026-11-26) from `jsagent4/claims.py` and `jsagent4/checks.py`. The **independence** column is mine, typed in chat 2026-11-30 and copied unedited.
+> The results column was filled by Claude from the run outputs in `out/` after the gate commit `e399cdc9`.
 
-| claim the agent makes | check | what failure the check catches | why it fails differently from the generator (Claude's draft — I verify) | independent? **[ARUNDHATI]** | run? result |
+| claim the agent makes | check | what failure the check catches | why it fails differently from the generator (Claude's draft — I verify) | independent? (mine) | run? result (facts from `out/`, filled by Claude) |
 |---|---|---|---|---|---|
-| quoted evidence (work-auth / sponsorship sentence) | C-QUOTE | quote invented, paraphrased or cut from the wrong posting | searches the raw JSON text from a different HTML parser (`checks.raw_text`), not `collect.html_to_text` | | |
-| pay range | C-PAY | min/max mis-parsed, or changed in the summary | recomputes every `$` amount from raw text; claim's min and max must both appear | | |
-| remote / location | C-REMOTE | location string says "Remote" but the structured field disagrees | reads Ashby `workplaceType`/`isRemote` or Greenhouse `offices`, not the location string the generator read; Greenhouse with no offices → `unknown` | | |
-| still live | C-LIVE | posting in memory/snapshot but gone now ("fresh is not true") | a **new** GET at check time, not the snapshot the claim came from | | |
-| new since last run | memory diff (`report.py`) | posting marked new because memory lost a write | compares two versioned `state.json` files, each fact labelled with its source date | | |
-| summary numbers | C-SUMMARY | "42 in the trace, 99 in the claim" (planted error: `run.py plant`) | compares tagged numbers against the trace dict, not against the summary's own text | | |
+| quoted evidence (work-auth / sponsorship sentence) | C-QUOTE | quote invented, paraphrased or cut from the wrong posting | searches the raw JSON text from a different HTML parser (`checks.raw_text`), not `collect.html_to_text` | Partially independent. It uses a different HTML parser to extract evidence from the raw JSON, but relies on the same underlying posting data. | ran (runs 01, 02, 05). 11-30 live: 37 fail (Stripe 20, Figma 17); most look like false fails from the "- " bullet our own text conversion adds (FINDINGS.md) |
+| pay range | C-PAY | min/max mis-parsed, or changed in the summary | recomputes every `$` amount from raw text; claim's min and max must both appear | Partially independent. It independently extracts dollar amounts from raw text instead of trusting the generated pay range, but uses the same posting source. | ran. 11-30 live: 30 fail (Stripe 24, Notion 6); many flag non-pay amounts such as "$100" (FINDINGS.md) |
+| remote / location | C-REMOTE | location string says "Remote" but the structured field disagrees | reads Ashby `workplaceType`/`isRemote` or Greenhouse `offices`, not the location string the generator read; Greenhouse with no offices → `unknown` | Partially independent. It checks structured workplace fields rather than the generated location string, but relies on the same source data. | ran. 11-30 live: 209 fail (Notion 99 `Hybrid isRemote=True`, Stripe 110 `offices='US'`); ambiguous, not checked by hand |
+| still live | C-LIVE | posting in memory/snapshot but gone now ("fresh is not true") | a **new** GET at check time, not the snapshot the claim came from | More independent. It makes a fresh GET request instead of relying on the saved snapshot. However, it still uses the same source platform and can be affected by network or API failures. | ran **live** (run 07): 20 checked, **11 gone** (fresh is not true), 0 unknown; `out/live-check-2026-11-30/` |
+| new since last run | memory diff (`report.py`) | posting marked new because memory lost a write | compares two versioned `state.json` files, each fact labelled with its source date | Partially independent. It compares versioned memory files and source dates rather than trusting the generated claim, but remains part of the same memory system. | ran (runs 03, 06). Note: in review case R2, 155 postings were wrongly claimed new while every check passed; the review found it, no check did |
+| summary numbers | C-SUMMARY | "42 in the trace, 99 in the claim" (planted error: `run.py plant`) | compares tagged numbers against the trace dict, not against the summary's own text | Partially independent. It compares tagged numbers against the trace dictionary rather than the summary text, but relies on the agent's trace data. | ran (run 04, planted): summary 251 vs trace 194 → **caught** |
 
 Checks required to **run**: at least three, including the planted error (C-SUMMARY via `run.py plant`).
