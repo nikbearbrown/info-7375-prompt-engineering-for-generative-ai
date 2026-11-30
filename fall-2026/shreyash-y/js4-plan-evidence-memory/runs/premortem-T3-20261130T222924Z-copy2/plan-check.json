@@ -1,0 +1,36 @@
+{
+ "mode": "SEEDED",
+ "plan_version": 2,
+ "acyclic": true,
+ "executable": {
+  "LIVE": true,
+  "SEEDED": true
+ },
+ "order": [
+  "check-plan",
+  "A.collect",
+  "B.collect",
+  "A.read-notes",
+  "A.filter",
+  "B.read-notes",
+  "B.filter",
+  "A.diff",
+  "B.diff",
+  "A.claims",
+  "B.claims",
+  "A.lookup",
+  "B.lookup",
+  "A.verify",
+  "B.verify",
+  "A.write-notes",
+  "B.write-notes",
+  "A.rewrite-notes",
+  "B.rewrite-notes",
+  "report",
+  "check-report"
+ ],
+ "problems": [],
+ "ok": true,
+ "sha256_appendix_a_json": "063a1b03f44bfd709ff6f7ab61d52f058ce36c90e5624da4664ce2ebcc731cb8",
+ "sha256_budget_table": "db373f56219a28ccb680c169e749339b2c5c8ea544849e62070aa4b44fc80032"
+}

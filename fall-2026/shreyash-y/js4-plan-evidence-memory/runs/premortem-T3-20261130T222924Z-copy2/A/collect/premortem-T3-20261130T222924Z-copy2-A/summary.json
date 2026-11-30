@@ -1,0 +1,52 @@
+{
+ "run_id": "premortem-T3-20261130T222924Z-copy2-A",
+ "exit": "finished",
+ "fatal": null,
+ "state_sequence": 1,
+ "previous_state_sequence": 0,
+ "budgets": {
+  "max_boards": 2,
+  "max_requests": 4,
+  "max_seconds": 120
+ },
+ "requests_used": 2,
+ "seconds_used": 0.09,
+ "boards": [
+  {
+   "name": "oscar",
+   "ats": "greenhouse",
+   "token": "oscar",
+   "status": "ok",
+   "fetched": 178,
+   "new": 0,
+   "baseline": true,
+   "requests": 1,
+   "error": null,
+   "needs_review": false,
+   "raw_files": [
+    "runs/premortem-T3-20261130T222924Z-copy2/A/collect/premortem-T3-20261130T222924Z-copy2-A/raw/greenhouse-oscar-attempt1.json"
+   ],
+   "new_postings": [],
+   "meta_total": 178
+  },
+  {
+   "name": "klaviyo",
+   "ats": "greenhouse",
+   "token": "klaviyo",
+   "status": "ok",
+   "fetched": 124,
+   "new": 0,
+   "baseline": true,
+   "requests": 1,
+   "error": null,
+   "needs_review": false,
+   "raw_files": [
+    "runs/premortem-T3-20261130T222924Z-copy2/A/collect/premortem-T3-20261130T222924Z-copy2-A/raw/greenhouse-klaviyo-attempt1.json"
+   ],
+   "new_postings": [],
+   "meta_total": 124
+  }
+ ],
+ "verified_postings": 302,
+ "needs_review": []
+}
