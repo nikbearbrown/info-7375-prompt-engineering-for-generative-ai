@@ -147,7 +147,9 @@ class CommitAfterStale(StoreTestCase):
 
     def test_no_overlap_proposes_again_on_the_newer_version(self):
         n, _, sha = self.s.newest()
-        self.s.propose(n, sha, posting_changes("lever:palantir:p1", "B's", watcher="B"), "B", {"palantir"}, "rB", "LIVE")
+        # Each writer labels its own source (fixed after the first run: both used "src-1" with different
+        # content, and the store refused B's write as relabeling A's source, which is the rule working).
+        self.s.propose(n, sha, posting_changes("lever:palantir:p1", "B's", sid="src-B", watcher="B"), "B", {"palantir"}, "rB", "LIVE")
         out = self.s.commit(n, sha, posting_changes("greenhouse:oscar:1", "A's"), "A", {"oscar"}, "rA", "LIVE")
         self.assertEqual(out["result"], "accepted-after-reread")
         final, _ = self.s.load(out["version"])
