@@ -498,10 +498,10 @@ Where to check each claim in this log. Commits in this repository are listed in 
 ### 2026-11-30 — CLAUDE.md and AGENTS.md are on the exam
 
 - **Date and what I was working on:** 2026-11-30. Setting what the Prompt Engineering exam covers.
-- **I tried / expected:** I said *"Knowing what Claude MD and Agents MD should be part of the exam."* (Dictated; the files are CLAUDE.md and AGENTS.md.)
+- **I tried / expected:** I said *"Knowing what Claude MD and Agents MD should be part of the exam."* (Dictated; the files are CLAUDE.md and AGENTS.md.) Then: *"And knowing that that should be fairly thin, but then that can look at other MD files like a Design MD, a Figma MD, a Unreal MD, any skill, to give it more detail on how to look at a particular task."*
 - **What happened:** The cheat sheet already explained both files in item 43, marked as common usage because the chapters do not discuss them. That item is now marked as on the exam. The page that lists what is on the exam has a row and an expected-question line for them, both preparation guides have two new look-alike pairs (instruction file versus skill, instruction file versus gate), and the practice prompt has a starter note so the coach can ask about them.
-- **What I did:** Made the call.
-- **What Claude or another person contributed:** Claude Code made the changes and wrote this entry. It found that the course glossary and the exam term list do not have either file, because both are built from the chapters and decks, which do not cover them.
+- **What I did:** Made the two calls.
+- **What Claude or another person contributed:** Claude Code made the changes and wrote this entry. For the second call it added to item 43, the exam page, both guides and the practice prompt that the file should be thin and should point to other Markdown files or skills for the detail of one kind of task. It added one caution of its own, from the vendor's documentation and not re-checked today: importing a file with an `@` line loads it in every session, so pointing to a file keeps the context thin and importing it does not. It found that the course glossary and the exam term list do not have either file, because both are built from the chapters and decks, which do not cover them.
 - **What I understand now / still do not understand:** Not yet stated by me.
 - **Evidence and next step:** cheat sheet item 43; fall-2026-exam/WHAT-IS-ON-THE-EXAM.md. Next: decide whether to add the two files to the glossary; no practice question on them is in the bank.
 
@@ -636,3 +636,4 @@ One line per push to GitHub: the date and the commit note. The commit ID for eac
 | 2026-11-30 | docs(exam): lay out the agentic loop step by step and list the patterns in each class, in the exam page, the guides and the practice prompt |
 | 2026-11-30 | docs(fall-2026): log my confirmation that agentic patterns are examined at class level only |
 | 2026-11-30 | docs(exam): knowing what CLAUDE.md and AGENTS.md are is on the exam |
+| 2026-11-30 | docs(exam): instruction files should be thin and point to other files and skills for detail |

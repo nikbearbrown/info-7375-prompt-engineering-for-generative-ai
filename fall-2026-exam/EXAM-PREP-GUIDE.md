@@ -144,6 +144,7 @@ For each pair, make a card with a definition, deciding question, original exampl
 | Version check / lock | Does it spot a stale write, or keep writers from interleaving? |
 | Approval / fingerprint | Did someone say yes, or is that yes tied to the exact proposal? |
 | Instruction file (CLAUDE.md, AGENTS.md) / skill | Is it loaded at the start of every session, or only when a request matches its description? |
+| Instruction file / the files it points to | Is this needed on every task (keep it in the thin CLAUDE.md or AGENTS.md), or only for one kind of task (put it in a DESIGN.md, a FIGMA.md or a skill, and point to it)? |
 | Instruction file / gate | Is the rule text the model is asked to follow, or is it enforced outside the model (a permission, a hook, a test)? |
 | Workflow / agent | Does the code fix the next step, or does the model choose it? |
 | Run ended / task closed | Did the loop return (finished, incomplete, budget spent), or did a check a person designed accept the result? |
