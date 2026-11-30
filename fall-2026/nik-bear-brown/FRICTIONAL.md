@@ -485,6 +485,16 @@ Where to check each claim in this log. Commits in this repository are listed in 
 - **What I understand now / still do not understand:** Not yet stated by me.
 - **Evidence and next step:** the cheat sheet in the interview-bank repository; `fall-2026-exam/WHAT-IS-ON-THE-EXAM.md`. Next: read items 51 to 56.
 
+### 2026-11-30 — The agentic loop and the agentic patterns, laid out precisely
+
+- **Date and what I was working on:** 2026-11-30. Reading the Prompt Engineering cheat sheet.
+- **I tried / expected:** I quoted its line *"An agent loop is a model proposing and a controller acting, observing and feeding back"* and said *"In the cheat sheet and in the exam prep, lay out the agentic loop more precisely. What is the agentic loop? And agentic patterns more precisely. What are those patterns?"*
+- **What happened:** The cheat sheet's item 8 now gives one turn of the loop as four steps (propose, run, observe and record, feed back), the three exits, the three separate jobs and the two stops, from chapter 4. Item 56 now says what decides the next step in each of the three classes, each class's strengths and weaknesses, and the patterns in each class, from the agentic-patterns folder. The same layout is in `fall-2026-exam/WHAT-IS-ON-THE-EXAM.md`; the two preparation guides point to it and add three look-alike pairs; the practice prompt has two new starter notes.
+- **What I did:** Asked for it.
+- **What Claude or another person contributed:** Claude Code wrote the layout from chapter 4, the three-classes deck and the one-page pattern list. It kept my 2026-11-18 call that students will not be asked to define each individual pattern, and listed the patterns as examples of each class. I have not confirmed that this is still what I want now that the patterns are listed.
+- **What I understand now / still do not understand:** Not yet stated by me.
+- **Evidence and next step:** `fall-2026-exam/WHAT-IS-ON-THE-EXAM.md`; cheat sheet items 8 and 56. Next: read them; say whether the individual patterns are examinable.
+
 ## GitHub pushes
 
 One line per push to GitHub: the date and the commit note. The commit ID for each push is in `git log`; a commit can't contain its own ID.
@@ -613,3 +623,4 @@ One line per push to GitHub: the date and the commit note. The commit ID for eac
 | 2026-11-30 | docs(exam): add a page listing what is on the exam; link the cheat sheet and the course glossary from the exam folder |
 | 2026-11-30 | docs(fall-2026): log the what-is-on-the-exam page |
 | 2026-11-30 | docs(exam): the what-is-on-the-exam page gives the cheat sheet's new item numbers (51 to 56) |
+| 2026-11-30 | docs(exam): lay out the agentic loop step by step and list the patterns in each class, in the exam page, the guides and the practice prompt |
