@@ -15,21 +15,26 @@ Due **Tue 2026-12-01 23:59 ET**. Folder: `fall-2026/mayank-b/js4-plan-evidence-m
   - C13 partly confirmed: the date is right in ET (02:20Z on 11-26 = 21:20 ET on 11-25), but the trace has no wall-clock field.
   - C2, C4, C7, C8, C11, C12, C14: confirmed by reading PLAN v0.1 and the JS2 code.
 
+## Done since (2026-11-30)
+- 05:16: CP2 `98ac101a`, PLAN v0.2 plus VERIFY.md.
+- About 05:20: Mayank answered "all ★", which approves PLAN v0.2. CP3 `0a883a83` holds the approval hashes, the code and 49 offline tests.
+- CP4 `ada9101e`: day 1 REPLAY run, `runs/2026-11-30T10-26-58Z-day1-replay`. Memory went v0 → v2, with one natural stale write (W-GH).
+- CP5 `1ea8cdce`, in four parts:
+  - day 2 LIVE run, `runs/2026-11-30T10-28-55Z-day2-live-p1`, with P1 triggered by holding W-AS. Memory went v2 → v4. Gone: Anthropic 3 (404), HubSpot 2 plus 1 new, Notion 1 (list recheck).
+  - the planted 632 → 699 summary was caught (`runs/planted/`).
+  - P1 in a sandbox (`runs/*P1-SANDBOX`): last-writer-wins kept Notion only; the version check kept all three boards.
+  - P2 (`runs/*P2-INJECTION-PLANTED`): A, the instruction voice, was ignored by Haiku. B, an employer-voice lie, was stored. That is a "Not checked" item.
+- **Findings on day 1 and day 2, where the checker was wrong and not Claude:**
+  - the pay regex misses "4,615 USD" and "€110.896";
+  - the sponsorship rules miss "not currently able to sponsor visas for fellows";
+  - remote: Anthropic's metadata says On-Site while its text describes a hybrid policy, so the source disagrees with itself.
+- The narration said "wrote 2 memory versions" (2 is a version number). The S11 check passed it, because numbers match but meaning isn't checked.
+
 ## Next, in order
-1. `review/VERIFY.md`: one row per criticism with my evidence, and a blank column for Mayank's own verdict.
-2. PLAN.md v0.2: fix C1–C14. ★ The counterexample that changed the plan is C1: sponsorship needs a phrase-rule check, not a substring check. Commit as CP2.
-3. Code, Python stdlib, offline tests:
-   - `src/js4/`: plan (DAG + runnability), memory (versioned, expected-version, per-fact provenance, stale-write log), notes, liveness (Greenhouse `/jobs/{id}`; Notion a second list fetch, labelled not independent), claims (`claude -p` Haiku 5.5, schema), checks (norm text, sponsorship phrase rules, numbers, structured fields), summary + summary-check (with the planted 42→99), edges, watcher, cli;
-   - `js4.py`.
-4. **WAIT for Mayank:** approve PLAN v0.2 (`config/plan-approval.json`) and give his verdicts in VERIFY.md. Then:
-   - day 1 = REPLAY of the JS3 2026-11-25 raw (SHA-checked);
-   - day 2 = live 2026-11-30;
-   - both watchers;
-   - premortem P1 triggered;
-   - injection fixture;
-   - checks run.
-5. Docs: EVIDENCE-MATRIX, MEMORY-STATE, PREMORTEM result, README, SOURCES, SIGNOFF/FRICTIONAL options for Mayank.
-6. Mayank: hand-check a claim sample, decide which checks are independent, sign-off, FRICTIONAL; then push, zip `Bhadrasen_Mayank_INFO7375_JS4.zip`, Canvas.
+1. Hand-check sheet for Mayank (`labels/hand-check-sheet.md`), answered in chat.
+2. Decision E1 (★ fix the checker as v0.3: a §10 entry, a new approval, a recheck of the saved claims of both days offline). E2: remote, report only. E3: day 3 live on Dec 1, run by Mayank.
+3. Docs: EVIDENCE-MATRIX.md, MEMORY.md (versions, stale rejections, two-day diff, fresh-not-true), PREMORTEM-RESULT, INDEPENDENCE, README, SOURCES, SIGNOFF + FRICTIONAL options, review commands script.
+4. Push only on Mayank's OK; zip Bhadrasen_Mayank_INFO7375_JS4.zip.
 
 ## Key facts
 - Priya: fictional, from RE `search/examples/priya-nair/profile.yml`: needs_sponsorship true, F-1 OPT year 1, OPT end 2027-01-31.
