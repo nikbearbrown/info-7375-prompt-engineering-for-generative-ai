@@ -63,3 +63,26 @@ Each entry says what I tried, what happened, what I accepted, changed, or reject
   - **Reopened decision:** the permission root.
 - **`plan.json`:** the step table in machine form. A sync test comes with the code.
 - **`config/boards.json`:** the 14 boards, copied from JS3's two config files.
+
+## 2026-11-30 — Build (no live run yet)
+- **What I asked for:** build the code and the tests PLAN v1.1 names.
+- **What Claude built:**
+  - **Copied from JS3 commit `6c2dde8`, each with a one-line note:** `adapters.py`, `text.py`, `tools.py` (only the User-Agent changed), `policy.py`, `loop.py`, and `filter.py` (v1.2, frozen). The JS3 saved claims are copied into `baseline/js3_claims/`. Because each module finds its own folder, the policy root is now this folder.
+  - **New modules:**
+    - `preflight.py` (S0, six checks)
+    - `snapshot.py` (S1, S3: the manifest check, an independent count and schema reading, the identity audit)
+    - `collect.py` (S2, using JS3's `Run.fetch_board` but never `loop.run`)
+    - `diff.py` (S4, the suspect rule)
+    - `claims_step.py` (S6: the JS3 prompt template, exact-prompt reuse, the caps, the schema check)
+    - `checks.py` (C1–C4, E5, and the pay, location, and sponsorship claims)
+    - `store.py` (a lock, a version check, and atomic replace)
+    - `memory.py` (provenance, and the two workers with a scheduled interleaving)
+    - `tracing.py`
+    - `agent.py` (S0–S10, the report, and S10's write audit)
+- **What the code found in the plan:**
+  - **The plan's own inconsistency:** on its first run, the preflight refused the committed plan: "S1 needs write:runs but is not given it". S1 produces the baseline snapshot, which belongs in the run folder as evidence, but v1.1 gives S1 only `read` and `write:state`. **Claude proposed v1.2 (give S1 `write:runs`); it waits for my decision.** Until then, every real run is refused at E0, which is the preflight working as intended.
+  - **The filter's recorded evidence isn't always a quote:** in an offline smoke run in a scratch copy, C3 failed on two FanDuel "Product Analyst" postings. Filter v1.2 records a bare "analyst" title signal as the label "analyst", not as the title's own text. The filter is frozen, so C3 now checks that one signal as FILTER.md defines the match (whole word, case-insensitive), and says so.
+- **Tests: 28** in `tests/test_review.py`. T1–T10, Ta–Tc, a concurrent-writers store test, the planted 42-vs-99 error (constructed), and three injection tests. In a scratch copy with the proposed v1.2 change applied, all 28 pass. In this folder, the end-to-end ones fail until v1.2 is adopted, because preflight refuses.
+- **What the tests found in Claude's own code:**
+  - **T7, the manifest-tamper test,** found a real bug. A changed baseline file was flagged, but then parsed anyway, and the parse crashed (`BadGzipFile`) before E1 could report. It is fixed: a board whose files fail E1 is never parsed.
+  - **Two mistakes in the tests themselves:** T1 checked a folder name, and T8's fake clock never ran out of time. Both were fixed.
