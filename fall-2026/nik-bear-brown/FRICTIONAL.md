@@ -465,6 +465,16 @@ Where to check each claim in this log. Commits in this repository are listed in 
 - **What I understand now / still do not understand:** Not yet stated by me.
 - **Evidence and next step:** The questions and key are private files outside this repository and are not committed. Every answer that depends on a number or on how the code behaves was checked by running `lessons/01-randomness-and-first-prompts/code/main.py`, `lessons/02-prompt-contracts-and-evaluation/code/main.py` and `lessons/04-the-agent-loop/code/main.py`; all those checks passed. Next: I read the questions and decide the scoring rule, the weight, and the topics with no source here.
 
+### 2026-11-30 — A page that says what is on the exam
+
+- **Date and what I was working on:** 2026-11-30. Checking what students can find for the Prompt Engineering exam.
+- **I tried / expected:** I gave the link to this repository's `fall-2026-exam` folder and asked *"Where's the glossary and cheat sheet for this exam?"*, then asked for a *"Summary of the topics that are on the prompt engineering and generative AI exam."* Claude offered to add a page and the missing links, and I said yes.
+- **What happened:** The glossary and the cheat sheet both existed, but not where I looked: the cheat sheet is in the interview-bank repository, and the exam folder's README linked neither it nor the course glossary. No page listed what is on the exam. A new page, `fall-2026-exam/WHAT-IS-ON-THE-EXAM.md`, now lists the topics, the questions to expect and what is not on the exam, and the README links it, the cheat sheet and the course glossary.
+- **What I did:** Asked the questions and said yes.
+- **What Claude or another person contributed:** Claude Code wrote the page from my exam notes of 2026-11-09, 11-16 and 11-18 and from the cheat sheet, added the links, and fixed a broken link at the top of the cheat sheet. I have not read the page.
+- **What I understand now / still do not understand:** Not yet stated by me. Open: whether fine-tuning and training are on the exam; the cheat sheet is still the 2026-11-16 version and lacks the 11-18 topics.
+- **Evidence and next step:** `fall-2026-exam/WHAT-IS-ON-THE-EXAM.md`. Next: read it; bring the cheat sheet up to the 11-18 notes.
+
 ## GitHub pushes
 
 One line per push to GitHub: the date and the commit note. The commit ID for each push is in `git log`; a commit can't contain its own ID.
@@ -590,3 +600,5 @@ One line per push to GitHub: the date and the commit note. The commit ID for eac
 | 2026-10-22 | docs(fall-2026): log my midterm topic list and the question bank request |
 | 2026-11-16 | Exam practice prompt: add one-word short commands (help, question, exam, drill, topics, hint, another) |
 | 2026-11-16 | docs(fall-2026): GitHub pushes row for the short-commands commit |
+| 2026-11-30 | docs(exam): add a page listing what is on the exam; link the cheat sheet and the course glossary from the exam folder |
+| 2026-11-30 | docs(fall-2026): log the what-is-on-the-exam page |
