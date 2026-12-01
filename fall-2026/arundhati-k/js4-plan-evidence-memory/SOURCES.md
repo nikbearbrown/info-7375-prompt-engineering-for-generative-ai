@@ -68,3 +68,4 @@ SEEDED (`data/raw/PROVENANCE.md`). Live day: `data/raw/<date>/` once I run it. N
 
 * Claude Code (claude-opus-5-5): Contributed the implementation, tests, documentation drafts, code reviews, and execution of the recorded runs, as detailed above.
 * ChatGPT (GPT-6): Helped me understand the assignment requirements, review the evidence, assess the independence of checks, and draft and revise parts of PLAN.md, PREMORTEM.md, SIGNOFF.md, EVIDENCE-MATRIX.md, and SOURCES.md. I reviewed the suggested wording and used it when it reflected my own decisions and work.
+* ChatGPT (GPT-6), added 2026-12-01: also helped with `FRICTIONAL.md`. For the 2026-12-01 check of the C-SILENT/C-MENTIONS fix it examined the code, interpreted the test results, and suggested what to record about the Stripe example. Opening `stripe:8319488` and the accept-with-limitations decision were mine.
