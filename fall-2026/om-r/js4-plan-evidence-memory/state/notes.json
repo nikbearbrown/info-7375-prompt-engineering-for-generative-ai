@@ -1,0 +1,750 @@
+{
+ "schema": "js4-notes-1",
+ "notes": {
+  "gitlab:8940982002": {
+   "B": {
+    "kind": "judgment",
+    "prompt_version": "shortlist-v1",
+    "requested_model": "claude-opus-5-5",
+    "status": "ok",
+    "conclusion": "relevant",
+    "error": null,
+    "claims": [
+     {
+      "claim": "The title is an Applied AI Engineer role, which aligns with 'AI Engineer' in resume.target_roles.",
+      "quote": "Applied AI Engineer, Enterprise AI",
+      "label": "supported",
+      "field": "title",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The role requires Python proficiency, which matches Python in resume.key_skills.",
+      "quote": "Strong proficiency in at least one modern scripting language (Python, JavaScript/TypeScript, or similar)",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting asks for judgment about RAG architectures, which matches RAG and LLM in resume.key_skills.",
+      "quote": "when RAG is the right architecture versus expanding the context window",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting wants agentic and multi-agent orchestration experience, which fits LangGraph and LangChain in resume.key_skills.",
+      "quote": "Agentic architecture patterns: tool use, multi-agent orchestration, human-in-the-loop designs, guardrails, evaluation frameworks, and production-grade reliability patterns.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The role is fully remote, which fits resume.location_preference.open_to_remote.",
+      "quote": "All of our roles are remote, however some roles may carry specific location-based eligibility requirements.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting states no minimum years and is open to varying experience levels, so resume.years_of_experience of 1 is not disqualifying.",
+      "quote": "we welcome interest from candidates with varying levels of experience",
+      "label": "contradicted",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": "you can deliver production-quality work independently",
+      "contradicted_by_field": "content"
+     },
+     {
+      "claim": "The posting does not mention visa sponsorship, so it is uncertain whether it can meet resume.visa_sponsorship_needed.",
+      "quote": null,
+      "label": "insufficient",
+      "field": null,
+      "quote_label": "insufficient",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting prefers enterprise business systems familiarity (Salesforce, Marketo, Zendesk, Workato), which does not appear in resume.key_skills.",
+      "quote": "Familiarity with the landscape of enterprise business systems",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     }
+    ],
+    "served_model": "claude-opus-5-5",
+    "source": {
+     "worker": "B",
+     "run": "20261130T091131Z",
+     "at": "2026-11-30T16:40:05+00:00",
+     "code": "js3.shortlist.judge",
+     "transcript": "/Users/omraut/Desktop/js4-plan-evidence-memory/logs/shortlist/transcripts/gitlab_8940982002_1.json"
+    }
+   },
+   "A": {
+    "kind": "record",
+    "conclusion": "relevant",
+    "reasons": [],
+    "matched_skills": [
+     "Python",
+     "RAG",
+     "LLM"
+    ],
+    "source": {
+     "worker": "A",
+     "run": "20261130T091131Z",
+     "at": "2026-11-30T09:31:32+00:00",
+     "code": "js3.filter_v110",
+     "filter_version": "1.1.0-candidate"
+    }
+   }
+  },
+  "gitlab:8704363002": {
+   "B": {
+    "kind": "judgment",
+    "prompt_version": "shortlist-v1",
+    "requested_model": "claude-opus-5-5",
+    "status": "ok",
+    "conclusion": "relevant",
+    "error": null,
+    "claims": [
+     {
+      "claim": "The role centers on building agentic AI features in Python with LangGraph, which matches resume.key_skills (Python, LangGraph, LLM).",
+      "quote": "Most of your work will be backend engineering in Python, using libraries such as LangGraph to build secure, reliable and scalable features in our AI Gateway.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting requires experience with LLM application frameworks like LangGraph, which aligns with resume.key_skills listing LangGraph, LangChain and LLM.",
+      "quote": "Experience with LLM application frameworks such as LangGraph, or designing and shipping AI-powered backend features or harnesses.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The AI-platform focus fits resume.target_roles (AI Engineer, LLM Platform Engineer), although the title frames it as a backend engineering role.",
+      "quote": "Backend Engineer (Python),AI Engineering: Agent Foundations",
+      "label": "supported",
+      "field": "title",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "This is an intermediate-level role. That is a stretch for resume.years_of_experience of 1, but the posting explicitly welcomes varying experience levels.",
+      "quote": "As an Intermediate Backend Engineer (Python) in GitLab's Agent Foundations stage",
+      "label": "contradicted",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": "Please note that we welcome interest from candidates with varying levels of experience; many successful candidates do not meet every single requirement.",
+      "contradicted_by_field": "content"
+     },
+     {
+      "claim": "The role is remote, which matches resume.location_preference.open_to_remote.",
+      "quote": "All of our roles are remote, however some roles may carry specific location-based eligibility requirements.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting does not mention visa sponsorship, so it is uncertain whether resume.visa_sponsorship_needed can be accommodated.",
+      "quote": null,
+      "label": "insufficient",
+      "field": null,
+      "quote_label": "insufficient",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting asks for production backend API experience (REST/GraphQL), which is not reflected in resume.key_skills and is a gap.",
+      "quote": "Experience building and maintaining production Python backend applications, including APIs, asynchronous or background processing, and data models.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     }
+    ],
+    "served_model": "claude-opus-5-5",
+    "source": {
+     "worker": "B",
+     "run": "20261130T091131Z",
+     "at": "2026-11-30T16:40:12+00:00",
+     "code": "js3.shortlist.judge",
+     "transcript": "/Users/omraut/Desktop/js4-plan-evidence-memory/logs/shortlist/transcripts/gitlab_8704363002_1.json"
+    }
+   },
+   "A": {
+    "kind": "record",
+    "conclusion": "relevant",
+    "reasons": [],
+    "matched_skills": [
+     "Python",
+     "LLM",
+     "LangChain"
+    ],
+    "source": {
+     "worker": "A",
+     "run": "20261130T091131Z",
+     "at": "2026-11-30T09:31:32+00:00",
+     "code": "js3.filter_v110",
+     "filter_version": "1.1.0-candidate"
+    }
+   }
+  },
+  "gitlab:8556658002": {
+   "B": {
+    "kind": "judgment",
+    "prompt_version": "shortlist-v1",
+    "requested_model": "claude-opus-5-5",
+    "status": "ok",
+    "conclusion": "not relevant",
+    "error": null,
+    "claims": [
+     {
+      "claim": "The title is explicitly senior-level, which is a poor match for resume.years_of_experience of 1.",
+      "quote": "Senior Applied AI Engineer, Enterprise AI",
+      "label": "supported",
+      "field": "title",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting describes a senior engineering role that requires independent production delivery, which is a stretch for someone with 1 year of experience (resume.years_of_experience).",
+      "quote": "This is a hands-on senior engineering role: you'll write production code and work directly with internal business partners to solve complex problems and deliver measurable outcomes.",
+      "label": "contradicted",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": "Please note that we welcome interest from candidates with varying levels of experience; many successful candidates do not meet every single requirement.",
+      "contradicted_by_field": "content"
+     },
+     {
+      "claim": "The posting expects a track record of owning complex initiatives end-to-end, which a 1-year engineer (resume.years_of_experience) is unlikely to have.",
+      "quote": "Track record of owning complex initiatives from discovery through delivery.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The Python requirement matches resume.key_skills, which list Python.",
+      "quote": "Strong proficiency in at least one modern scripting language (Python, JavaScript/TypeScript, or similar)",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting's focus on LLM and RAG architecture decisions aligns with resume.key_skills (RAG, LLM, LangChain, LangGraph) and with the AI Engineer entry in resume.target_roles.",
+      "quote": "when RAG is the right architecture versus expanding the context window",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The role is remote, which fits resume.location_preference.open_to_remote, though location-based eligibility may apply.",
+      "quote": "All of our roles are remote, however some roles may carry specific location-based eligibility requirements.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting says nothing about visa sponsorship, so it is unclear whether it can meet resume.visa_sponsorship_needed.",
+      "quote": null,
+      "label": "insufficient",
+      "field": null,
+      "quote_label": "insufficient",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "Mentoring junior engineers is listed as a preferred qualification, which implies a seniority level above resume.years_of_experience.",
+      "quote": "Experience mentoring or leading technical projects with junior engineers",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     }
+    ],
+    "served_model": "claude-opus-5-5",
+    "source": {
+     "worker": "B",
+     "run": "20261130T091131Z",
+     "at": "2026-11-30T16:40:18+00:00",
+     "code": "js3.shortlist.judge",
+     "transcript": "/Users/omraut/Desktop/js4-plan-evidence-memory/logs/shortlist/transcripts/gitlab_8556658002_1.json"
+    }
+   },
+   "A": {
+    "kind": "record",
+    "conclusion": "relevant",
+    "reasons": [],
+    "matched_skills": [
+     "Python",
+     "RAG",
+     "LLM"
+    ],
+    "source": {
+     "worker": "A",
+     "run": "20261130T091131Z",
+     "at": "2026-11-30T09:31:32+00:00",
+     "code": "js3.filter_v110",
+     "filter_version": "1.1.0-candidate"
+    }
+   }
+  },
+  "gitlab:8738179002": {
+   "B": {
+    "kind": "judgment",
+    "prompt_version": "shortlist-v1",
+    "requested_model": "claude-opus-5-5",
+    "status": "ok",
+    "conclusion": "not relevant",
+    "error": null,
+    "claims": [
+     {
+      "claim": "The role is a senior-level position, while resume.years_of_experience is only 1, a large seniority gap.",
+      "quote": "Senior Software Engineer, Security Factory: Code Security",
+      "label": "contradicted",
+      "field": "title",
+      "quote_label": "supported",
+      "contradicted_by": "Please note that we welcome interest from candidates with varying levels of experience; many successful candidates do not meet every single requirement.",
+      "contradicted_by_field": "content"
+     },
+     {
+      "claim": "The posting requires substantial production experience in Go and/or Rust, and neither language appears in resume.key_skills.",
+      "quote": "Substantial professional experience writing and testing production code in a systems language, particularly Go and/or Rust, with depth in at least one.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting requires demonstrated application security experience, which is absent from resume.key_skills and resume.target_roles.",
+      "quote": "Demonstrated application security experience, such as vulnerability research, secure code review, or writing detection rules, and fluency with vulnerability classes (OWASP Top 10, CWE) and the software supply chain",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting asks for experience building LLM tooling such as agent pipelines or evaluations, which partially matches the LLM, LangChain and LangGraph entries in resume.key_skills.",
+      "quote": "Experience building your own LLM tooling, such as a harness, an agent pipeline, or evaluations, with the judgment to know when output is trustworthy and when it isn't",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "Python, which is in resume.key_skills, is used only for some analyzers rather than as the core language.",
+      "quote": "Python for some analyzers",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The role is fully remote, which suits resume.location_preference.open_to_remote.",
+      "quote": "Remote-Global",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting says nothing about visa sponsorship, which leaves resume.visa_sponsorship_needed unresolved.",
+      "quote": null,
+      "label": "insufficient",
+      "field": null,
+      "quote_label": "insufficient",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The role is a senior backend security engineering position rather than one of the AI/ML Engineer roles in resume.target_roles.",
+      "quote": "As a Senior Backend Engineer on GitLab's Security Factory: Code Security team, you help developers find and fix security issues.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     }
+    ],
+    "served_model": "claude-opus-5-5",
+    "source": {
+     "worker": "B",
+     "run": "20261130T091131Z",
+     "at": "2026-11-30T16:40:28+00:00",
+     "code": "js3.shortlist.judge",
+     "transcript": "/Users/omraut/Desktop/js4-plan-evidence-memory/logs/shortlist/transcripts/gitlab_8738179002_1.json"
+    }
+   },
+   "A": {
+    "kind": "record",
+    "conclusion": "relevant",
+    "reasons": [],
+    "matched_skills": [
+     "Python",
+     "LLM"
+    ],
+    "source": {
+     "worker": "A",
+     "run": "20261130T091131Z",
+     "at": "2026-11-30T09:31:32+00:00",
+     "code": "js3.filter_v110",
+     "filter_version": "1.1.0-candidate"
+    }
+   }
+  },
+  "gitlab:8937275002": {
+   "B": {
+    "kind": "judgment",
+    "prompt_version": "shortlist-v1",
+    "requested_model": "claude-opus-5-5",
+    "status": "ok",
+    "conclusion": "not relevant",
+    "error": null,
+    "claims": [
+     {
+      "claim": "The role is a senior security research position, while resume.years_of_experience is 1 and resume.target_roles are AI/ML/LLM platform engineering rather than threat research.",
+      "quote": "Senior Threat Research Engineer, Security Factory: Threat Research",
+      "label": "supported",
+      "field": "title",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The core requirement is hands-on security research experience with published findings such as CVEs, which resume.key_skills does not show.",
+      "quote": "Hands-on security experience in research, malware analysis, penetration testing, or security tooling, with published findings such as Common Vulnerabilities and Exposures (CVE) records, responsible disclosures, blog posts, or talks.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting asks for LLM application work with LangChain or LangGraph, which overlaps with resume.key_skills (LLM, LangChain, LangGraph).",
+      "quote": "Experience researching AI agents, large language model (LLM) applications, or Model Context Protocol (MCP) servers, and using AI in real work through LLM application programming interfaces (APIs) or agent frameworks such as LangChain, LangGraph, or agent software development kits (SDKs).",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "Strong Python skills are accepted, which matches Python in resume.key_skills.",
+      "quote": "strong Go or Python skills",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The role is remote, which fits resume.location_preference.open_to_remote.",
+      "quote": "Remote-Global",
+      "label": "contradicted",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": "some roles may carry specific location-based eligibility requirements",
+      "contradicted_by_field": "content"
+     },
+     {
+      "claim": "The posting does not mention visa sponsorship, so it is unclear whether resume.visa_sponsorship_needed can be met.",
+      "quote": null,
+      "label": "insufficient",
+      "field": null,
+      "quote_label": "insufficient",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting says it welcomes candidates with varying experience levels, which somewhat softens the seniority gap with resume.years_of_experience.",
+      "quote": "we welcome interest from candidates with varying levels of experience",
+      "label": "contradicted",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": "As a senior researcher in GitLab's Threat Research group",
+      "contradicted_by_field": "content"
+     }
+    ],
+    "served_model": "claude-opus-5-5",
+    "source": {
+     "worker": "B",
+     "run": "20261130T091131Z",
+     "at": "2026-11-30T16:40:34+00:00",
+     "code": "js3.shortlist.judge",
+     "transcript": "/Users/omraut/Desktop/js4-plan-evidence-memory/logs/shortlist/transcripts/gitlab_8937275002_1.json"
+    }
+   },
+   "A": {
+    "kind": "record",
+    "conclusion": "relevant",
+    "reasons": [],
+    "matched_skills": [
+     "Python",
+     "LLM",
+     "LangChain"
+    ],
+    "source": {
+     "worker": "A",
+     "run": "20261130T091131Z",
+     "at": "2026-11-30T09:31:32+00:00",
+     "code": "js3.filter_v110",
+     "filter_version": "1.1.0-candidate"
+    }
+   }
+  },
+  "gitlab:8891698002": {
+   "B": {
+    "kind": "judgment",
+    "prompt_version": "shortlist-v1",
+    "requested_model": "claude-opus-5-5",
+    "status": "ok",
+    "conclusion": "not relevant",
+    "error": null,
+    "claims": [
+     {
+      "claim": "The role is a security threat research position, which is outside resume.target_roles (AI Engineer, ML Engineer, LLM Platform Engineer).",
+      "quote": "Threat Research Engineer, Security Factory: Threat Research",
+      "label": "supported",
+      "field": "title",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting requires hands-on security experience, and resume.key_skills lists no security, malware analysis or penetration testing skills.",
+      "quote": "Hands-on security experience in research, malware analysis, penetration testing, or security tooling",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting asks for experience with LLM APIs and agent frameworks like LangChain and LangGraph, which matches resume.key_skills.",
+      "quote": "Demonstrated experience using AI in real work, such as building with large language model APIs or agent frameworks like LangChain, LangGraph, or agent SDKs.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting accepts Python as a primary language, which matches resume.key_skills.",
+      "quote": "Strong programming skills in Go or Python",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting requires knowledge of package ecosystems and supply chain attacks, which nothing in resume.key_skills covers.",
+      "quote": "Understanding of how package ecosystems work and how software supply chain attacks happen.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The role is fully remote, which suits resume.location_preference.open_to_remote.",
+      "quote": "All of our roles are remote",
+      "label": "contradicted",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": "The base salary range for this role’s listed level is currently for residents of the EU, applicable in the specified country or countries only.",
+      "contradicted_by_field": "content"
+     },
+     {
+      "claim": "The role appears to be scoped to Poland/EU residents, which does not fit a Boston-based candidate (resume.location_preference.current_location) who needs visa sponsorship (resume.visa_sponsorship_needed).",
+      "quote": "Poland base salary range: 272,000 - 408,000 PLN",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "With only 1 year of experience (resume.years_of_experience) and no security background, the candidate is unlikely to meet the full-stack security research expectations, though the posting does welcome varying experience levels.",
+      "quote": "Please note that we welcome interest from candidates with varying levels of experience; many successful candidates do not meet every single requirement.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     }
+    ],
+    "served_model": "claude-opus-5-5",
+    "source": {
+     "worker": "B",
+     "run": "20261130T091131Z",
+     "at": "2026-11-30T16:40:40+00:00",
+     "code": "js3.shortlist.judge",
+     "transcript": "/Users/omraut/Desktop/js4-plan-evidence-memory/logs/shortlist/transcripts/gitlab_8891698002_1.json"
+    }
+   },
+   "A": {
+    "kind": "record",
+    "conclusion": "relevant",
+    "reasons": [],
+    "matched_skills": [
+     "Python",
+     "LangChain"
+    ],
+    "source": {
+     "worker": "A",
+     "run": "20261130T091131Z",
+     "at": "2026-11-30T09:31:32+00:00",
+     "code": "js3.filter_v110",
+     "filter_version": "1.1.0-candidate"
+    }
+   }
+  },
+  "stripe:8175656": {
+   "B": {
+    "kind": "judgment",
+    "prompt_version": "shortlist-v1",
+    "requested_model": "claude-opus-5-5",
+    "status": "ok",
+    "conclusion": "relevant",
+    "error": null,
+    "claims": [
+     {
+      "claim": "The core of the role is building a production RAG/LLM platform. This matches the RAG, LLM, LangChain and vector database entries in resume.key_skills and the AI Engineer target in resume.target_roles.",
+      "quote": "Our platform is built on authoritative grounding: answers are retrieved from a knowledge base we maintain and validate, not generated from first principles, so they are consistent and source-traceable.",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "A minimum requirement is comfort with retrieval-augmented architectures and AI/LLM integrations, which resume.key_skills (RAG, LLM) directly covers.",
+      "quote": "Comfort working with retrieval-augmented architectures, content pipelines, and AI/LLM integrations, or demonstrated ability to learn quickly in these areas",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "A preferred qualification is explicitly RAG system experience, which strengthens the match with resume.key_skills.",
+      "quote": "Experience building AI-driven products or workflows, particularly retrieval-augmented generation (RAG) systems or knowledge management platforms",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting requires 2+ years of software engineering experience, while resume.years_of_experience is 1. This gap cuts against fit and makes the application a stretch.",
+      "quote": "2+ years of software engineering experience building production systems",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting accepts any programming language, so the candidate's Python and SQL in resume.key_skills are sufficient for the coding bar.",
+      "quote": "Strong coding skills in any programming language",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The title is a generic Software Engineer role in a security team rather than one of the AI/ML titles in resume.target_roles, although the actual work is AI engineering.",
+      "quote": "Software Engineer, Security Business Enablement",
+      "label": "supported",
+      "field": "title",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "The posting does not mention location, remote options, or visa sponsorship, so fit on resume.location_preference (Boston, open to remote) and resume.visa_sponsorship_needed cannot be confirmed.",
+      "quote": null,
+      "label": "insufficient",
+      "field": null,
+      "quote_label": "insufficient",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     },
+     {
+      "claim": "Security, compliance, and GRC domain experience is preferred, and nothing in resume.key_skills reflects it. It is only a bonus, not a requirement.",
+      "quote": "Previous experience with security software engineering, compliance tooling, or GRC platforms",
+      "label": "supported",
+      "field": "content",
+      "quote_label": "supported",
+      "contradicted_by": null,
+      "contradicted_by_field": null
+     }
+    ],
+    "served_model": "claude-opus-5-5",
+    "source": {
+     "worker": "B",
+     "run": "20261130T091131Z",
+     "at": "2026-11-30T16:40:50+00:00",
+     "code": "js3.shortlist.judge",
+     "transcript": "/Users/omraut/Desktop/js4-plan-evidence-memory/logs/shortlist/transcripts/stripe_8175656_1.json"
+    }
+   },
+   "A": {
+    "kind": "record",
+    "conclusion": "relevant",
+    "reasons": [],
+    "matched_skills": [
+     "RAG",
+     "LLM"
+    ],
+    "source": {
+     "worker": "A",
+     "run": "20261130T091131Z",
+     "at": "2026-11-30T09:31:32+00:00",
+     "code": "js3.filter_v110",
+     "filter_version": "1.1.0-candidate"
+    }
+   }
+  }
+ },
+ "version": 3,
+ "written_at": "2026-11-30T16:41:02.093401+00:00",
+ "written_by": "worker-B"
+}

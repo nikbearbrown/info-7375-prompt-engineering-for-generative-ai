@@ -1,0 +1,26 @@
+memory v2 (written 2026-11-30T09:22:32.549612+00:00 by 20261130T091131Z:S5)
+memory v3 (written 2026-11-30T12:12:37.394021+00:00 by 20261130T121146Z:S5)
+
+board        seen v2   seen v3  fetch v2  fetch v3   new  removed
+gitlab           264       264       244       243     0        1   (run 20261130T121146Z, baseline=False)
+palantir         309       309       301       301     0        0   (run 20261130T121146Z, baseline=False)
+stripe           830       832       770       772     2        0   (run 20261130T121146Z, baseline=False)
+
+posting-level changes:
+  added (first seen in v3): 2
+  live -> gone: 1
+  still live, last_seen_live refreshed: 1314
+
+live -> gone (1), by board: {'gitlab': 1}
+  gitlab:8926653002  'Renewals Manager - Italy/ Spain'
+     v2: status live  since js3-20261121T132140Z (2026-11-21T13:21:40+00:00), evidence gitlab_20261121T132140Z.json
+     v3: status gone  by check 'live' in run 20261130T121146Z: id absent from run 20261130T121146Z's fetch (243 ids)
+
+check 2 (new) on run 20261130T121146Z's relevant postings, JS2 report vs memory v2:
+  gitlab:8940982002  new=False (JS2 run report)  memory says new=False  -> supported
+  gitlab:8704363002  new=False (JS2 run report)  memory says new=False  -> supported
+  gitlab:8556658002  new=False (JS2 run report)  memory says new=False  -> supported
+  gitlab:8738179002  new=False (JS2 run report)  memory says new=False  -> supported
+  gitlab:8937275002  new=False (JS2 run report)  memory says new=False  -> supported
+  gitlab:8891698002  new=False (JS2 run report)  memory says new=False  -> supported
+  stripe:8175656  new=False (JS2 run report)  memory says new=False  -> supported

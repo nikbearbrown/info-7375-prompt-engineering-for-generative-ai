@@ -1,0 +1,89 @@
+Tool Evidence Matrix - real run over run_20261130T091131Z.json (1315 postings) and JS3 run 20261121T132140Z (1332 postings) + 2 JS3 shortlist file(s)
+
+========================================================================
+CHECK 3 (location/remote) - ATS location field vs the posting's own text, all run-1 postings
+========================================================================
+  gitlab    supported    0   insufficient  244
+  stripe    supported   86   insufficient  684
+  palantir  supported    1   insufficient  300
+    e.g. [insufficient] gitlab 8940982002 location field 'Bangalore, India' not in title/content/lever_extra
+    e.g. [insufficient] gitlab 8771512002 location field 'Remote, Canada; Remote, United States' not in title/content/lever_extra
+    e.g. [insufficient] gitlab 8704363002 location field 'Remote, Canada; Remote, Poland; Remote, United Kingdom' not in title/content/lever_extra
+    e.g. [supported] stripe 8123027 location field 'Chicago' found in content
+    e.g. [supported] stripe 8379538 location field 'Chicago' found in content
+
+========================================================================
+CHECK 3 - JS3's REAL Claude location/remote claims, re-checked against the source text
+========================================================================
+  gitlab 8704363002  JS3 label [supported]  claim: The role is fully remote, which fits resume.location_preference.open_to_remote, though loc
+      quote: 'All of our roles are remote, however some roles may carry specific location-based eligibility requi
+      vs JS3 evidence (2026-11-21): supported   vs run 1 (2026-11-30): supported
+  gitlab 8621733002  JS3 label [contradicted]  claim: The role is remote, which fits resume.location_preference.open_to_remote.
+      quote: 'Remote-Global'
+      vs JS3 evidence (2026-11-21): supported   vs run 1 (2026-11-30): POSTING NOT IN RUN 1 (gone from the board)
+  gitlab 8738179002  JS3 label [supported]  claim: The role is remote, which suits resume.location_preference.open_to_remote.
+      quote: 'Remote-Global'
+      vs JS3 evidence (2026-11-21): supported   vs run 1 (2026-11-30): supported
+  gitlab 8891698002  JS3 label [contradicted]  claim: The role is remote, which suits resume.location_preference.open_to_remote.
+      quote: 'All of our roles are remote, however some roles may carry specific location-based eligibility requi
+      vs JS3 evidence (2026-11-21): supported   vs run 1 (2026-11-30): supported
+  gitlab 8891698002  JS3 label [supported]  claim: The listed compensation targets EU/Poland residents, a poor match for a Boston-based candi
+      quote: 'Poland base salary range: 272,000 - 408,000 PLN'
+      vs JS3 evidence (2026-11-21): supported   vs run 1 (2026-11-30): supported
+  stripe 8175656  JS3 label [insufficient]  claim: The posting does not state a location, remote policy or visa sponsorship. Fit with resume.
+      quote: None
+      vs JS3 evidence (2026-11-21): insufficient   vs run 1 (2026-11-30): insufficient
+
+========================================================================
+CHECK 4 (work authorization) - narrow patterns vs naive bare 'sponsor', all run-1 postings
+========================================================================
+  gitlab    narrow patterns:   5 mention work authorization   naive 'sponsor':   8
+  stripe    narrow patterns:   2 mention work authorization   naive 'sponsor':  22
+  palantir  narrow patterns:   7 mention work authorization   naive 'sponsor':   0
+  naive-only matches (bare 'sponsor' hit, no narrow hit): 29. First 3 contexts:
+    gitlab 8931337002: ...hts with GitLab account stakeholders and customer sponsors and executives. Translate customer pro...
+    gitlab 8533016002: ...hts with GitLab account stakeholders and customer sponsors and executives. Translate customer pro...
+    gitlab 8842171002: ...hip. You will partner closely with both executive sponsors and day-to-day end users/practitioners...
+  located sentences (first 4 postings; interpretation BLOCKED-ON-KEY, js4/authz_judge.py):
+    gitlab 8943456002 [content] 'Experience supporting international events, including visa letters, travel coordination, and regional considerations.'
+    gitlab 8928552002 [content] 'Coordinate domestic and international travel, including flights, hotels, and visas where applicable.'
+    gitlab 8940703002 [content] 'Coordinate domestic and international travel, including transportation, lodging, visas, security needs, and supporting documentation.'
+    gitlab 8948559002 [content] 'Prepare a complete itinerary for each domestic or international trip, including flights, hotels, and any required visas.'
+
+========================================================================
+CHECK 4 - JS3's REAL Claude claims about sponsorship, checked against the posting text
+========================================================================
+  gitlab 8704363002  JS3 label [insufficient]  claim: The posting does not mention visa sponsorship, so it is uncertain whether it meets resume.visa_
+      check (work_authorization_absence): consistent
+  gitlab 8621733002  JS3 label [insufficient]  claim: The posting does not mention visa sponsorship, leaving resume.visa_sponsorship_needed unaddress
+      check (work_authorization_absence): consistent
+  gitlab 8738179002  JS3 label [insufficient]  claim: The posting does not mention visa sponsorship, so it is unclear whether resume.visa_sponsorship
+      check (work_authorization_absence): consistent
+  gitlab 8891698002  JS3 label [supported]  claim: The listed compensation targets EU/Poland residents, a poor match for a Boston-based candidate 
+      check (work_authorization_absence): consistent
+  stripe 8175656  JS3 label [insufficient]  claim: The posting does not state a location, remote policy or visa sponsorship. Fit with resume.locat
+      check (work_authorization_absence): consistent
+
+========================================================================
+CHECK 5 (pay) - JS3's REAL Claude pay claims
+========================================================================
+  gitlab 8891698002  claim: The listed compensation targets EU/Poland residents, a poor match for a Boston-based candi
+      quote: 'Poland base salary range: 272,000 - 408,000 PLN'
+      -> supported  claim values [272000, 408000]  unmatched []
+
+========================================================================
+CHECK 5 - run-1 postings with a stated range: summary copied from the posting's own range
+========================================================================
+  318 postings; results: {'supported': 318}
+
+========================================================================
+CHECK 5 - PLANTED ERROR (CONSTRUCTED summary of a REAL posting)
+========================================================================
+  CONSTRUCTED planted error: real posting, hand-written summary, first number changed $59,000 -> $99,000
+  posting gitlab 8532272002 'Business Development Representative '
+  posting text (run 1 evidence): ... United States Salary Range $59,000 — $84,000 USD How GitLab Supp...
+  summary (CONSTRUCTED):         United States Salary Range $99,000 — $84,000 USD
+  -> result: MISMATCH   claim values [99000, 84000]   posting values [59000, 84000]   unmatched [99000]
+  control, same posting, correct summary: supported
+
+wrote logs/evidence_matrix_20261130T091131Z.json

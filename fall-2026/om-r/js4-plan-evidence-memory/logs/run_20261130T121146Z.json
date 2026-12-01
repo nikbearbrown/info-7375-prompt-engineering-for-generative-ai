@@ -1,0 +1,69 @@
+{
+  "started_at": "2026-11-30T12:11:46+00:00",
+  "exit": "finished",
+  "error": null,
+  "budgets": {
+    "max_boards": 5,
+    "max_requests": 15,
+    "max_seconds": 120
+  },
+  "budget_hit": null,
+  "requests_made": 6,
+  "elapsed_s": 30.563,
+  "boards": {
+    "gitlab": {
+      "board_status": "ok",
+      "error": null,
+      "baseline": false,
+      "new": [],
+      "removed": [
+        8926653002
+      ],
+      "postings_in_response": 243,
+      "evidence_files": [
+        "evidence/gitlab_20261130T121146Z.json"
+      ],
+      "requests": 1
+    },
+    "stripe": {
+      "board_status": "ok",
+      "error": null,
+      "baseline": false,
+      "new": [
+        {
+          "id": 8420599,
+          "title": "Account Executive, Enterprise, Irish Market ",
+          "url": "https://stripe.com/jobs/search?gh_jid=8420599"
+        },
+        {
+          "id": 8076652,
+          "title": "Fraud Operations Associate (Mandarin Speaking)",
+          "url": "https://stripe.com/jobs/search?gh_jid=8076652"
+        }
+      ],
+      "removed": [],
+      "postings_in_response": 772,
+      "evidence_files": [
+        "evidence/stripe_20261130T121146Z.json"
+      ],
+      "requests": 1
+    },
+    "palantir": {
+      "board_status": "ok",
+      "error": null,
+      "baseline": false,
+      "new": [],
+      "removed": [],
+      "postings_in_response": 301,
+      "evidence_files": [
+        "evidence/palantir_20261130T121146Z_p0.json",
+        "evidence/palantir_20261130T121146Z_p1.json",
+        "evidence/palantir_20261130T121146Z_p2.json",
+        "evidence/palantir_20261130T121146Z_p3.json"
+      ],
+      "requests": 4
+    }
+  },
+  "not_attempted": [],
+  "duplicates_skipped": []
+}

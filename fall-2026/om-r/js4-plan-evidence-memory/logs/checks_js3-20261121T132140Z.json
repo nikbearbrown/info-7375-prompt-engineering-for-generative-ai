@@ -1,0 +1,209 @@
+{
+ "label": "js3-20261121T132140Z",
+ "memory_version_read": 0,
+ "source_run": "/Users/omraut/Desktop/js3-filter-tool-score/logs/run_20261121T132140Z.json",
+ "counts": {
+  "new:baseline": 5,
+  "location:insufficient": 5,
+  "work_authorization:not_mentioned": 5,
+  "pay:no_pay_claim": 5
+ },
+ "rows": [
+  {
+   "check": "new",
+   "board": "gitlab",
+   "id": 8704363002,
+   "claim": "new=False (JS2 run report)",
+   "result": "baseline",
+   "memory_says_new": null,
+   "detail": "no memory for this board yet: baseline, nothing is new (JS2 baseline rule)"
+  },
+  {
+   "check": "location",
+   "board": "gitlab",
+   "id": 8704363002,
+   "claim": "Remote, Canada; Remote, Poland; Remote, United Kingdom",
+   "result": "insufficient",
+   "field": null,
+   "quote_found": null
+  },
+  {
+   "check": "work_authorization",
+   "board": "gitlab",
+   "id": 8704363002,
+   "claim": "what the posting says about work authorization",
+   "result": "not_mentioned",
+   "hits": [],
+   "interpretation": "none needed: no authorization text located (keyword list limits apply)"
+  },
+  {
+   "check": "pay",
+   "board": "gitlab",
+   "id": 8704363002,
+   "claim": "",
+   "claim_values": [],
+   "posting_values": [],
+   "result": "no_pay_claim",
+   "unmatched_claim_values": [],
+   "detail": "no pay summary to check: summaries come from S4 (blocked on key) - the pay check is exercised in logs/07_evidence_matrix_real_run.txt"
+  },
+  {
+   "check": "new",
+   "board": "gitlab",
+   "id": 8621733002,
+   "claim": "new=False (JS2 run report)",
+   "result": "baseline",
+   "memory_says_new": null,
+   "detail": "no memory for this board yet: baseline, nothing is new (JS2 baseline rule)"
+  },
+  {
+   "check": "location",
+   "board": "gitlab",
+   "id": 8621733002,
+   "claim": "Remote, United Kingdom",
+   "result": "insufficient",
+   "field": null,
+   "quote_found": null
+  },
+  {
+   "check": "work_authorization",
+   "board": "gitlab",
+   "id": 8621733002,
+   "claim": "what the posting says about work authorization",
+   "result": "not_mentioned",
+   "hits": [],
+   "interpretation": "none needed: no authorization text located (keyword list limits apply)"
+  },
+  {
+   "check": "pay",
+   "board": "gitlab",
+   "id": 8621733002,
+   "claim": "",
+   "claim_values": [],
+   "posting_values": [],
+   "result": "no_pay_claim",
+   "unmatched_claim_values": [],
+   "detail": "no pay summary to check: summaries come from S4 (blocked on key) - the pay check is exercised in logs/07_evidence_matrix_real_run.txt"
+  },
+  {
+   "check": "new",
+   "board": "gitlab",
+   "id": 8738179002,
+   "claim": "new=False (JS2 run report)",
+   "result": "baseline",
+   "memory_says_new": null,
+   "detail": "no memory for this board yet: baseline, nothing is new (JS2 baseline rule)"
+  },
+  {
+   "check": "location",
+   "board": "gitlab",
+   "id": 8738179002,
+   "claim": "Remote, Canada; Remote, United States",
+   "result": "insufficient",
+   "field": null,
+   "quote_found": null
+  },
+  {
+   "check": "work_authorization",
+   "board": "gitlab",
+   "id": 8738179002,
+   "claim": "what the posting says about work authorization",
+   "result": "not_mentioned",
+   "hits": [],
+   "interpretation": "none needed: no authorization text located (keyword list limits apply)"
+  },
+  {
+   "check": "pay",
+   "board": "gitlab",
+   "id": 8738179002,
+   "claim": "",
+   "claim_values": [],
+   "posting_values": [
+    139200,
+    235200
+   ],
+   "result": "no_pay_claim",
+   "unmatched_claim_values": [],
+   "detail": "no pay summary to check: summaries come from S4 (blocked on key) - the pay check is exercised in logs/07_evidence_matrix_real_run.txt"
+  },
+  {
+   "check": "new",
+   "board": "gitlab",
+   "id": 8891698002,
+   "claim": "new=False (JS2 run report)",
+   "result": "baseline",
+   "memory_says_new": null,
+   "detail": "no memory for this board yet: baseline, nothing is new (JS2 baseline rule)"
+  },
+  {
+   "check": "location",
+   "board": "gitlab",
+   "id": 8891698002,
+   "claim": "Remote, Israel; Remote, Poland; Remote, United Kingdom",
+   "result": "insufficient",
+   "field": null,
+   "quote_found": null
+  },
+  {
+   "check": "work_authorization",
+   "board": "gitlab",
+   "id": 8891698002,
+   "claim": "what the posting says about work authorization",
+   "result": "not_mentioned",
+   "hits": [],
+   "interpretation": "none needed: no authorization text located (keyword list limits apply)"
+  },
+  {
+   "check": "pay",
+   "board": "gitlab",
+   "id": 8891698002,
+   "claim": "",
+   "claim_values": [],
+   "posting_values": [
+    272000,
+    408000
+   ],
+   "result": "no_pay_claim",
+   "unmatched_claim_values": [],
+   "detail": "no pay summary to check: summaries come from S4 (blocked on key) - the pay check is exercised in logs/07_evidence_matrix_real_run.txt"
+  },
+  {
+   "check": "new",
+   "board": "stripe",
+   "id": 8175656,
+   "claim": "new=False (JS2 run report)",
+   "result": "baseline",
+   "memory_says_new": null,
+   "detail": "no memory for this board yet: baseline, nothing is new (JS2 baseline rule)"
+  },
+  {
+   "check": "location",
+   "board": "stripe",
+   "id": 8175656,
+   "claim": "Dublin",
+   "result": "insufficient",
+   "field": null,
+   "quote_found": null
+  },
+  {
+   "check": "work_authorization",
+   "board": "stripe",
+   "id": 8175656,
+   "claim": "what the posting says about work authorization",
+   "result": "not_mentioned",
+   "hits": [],
+   "interpretation": "none needed: no authorization text located (keyword list limits apply)"
+  },
+  {
+   "check": "pay",
+   "board": "stripe",
+   "id": 8175656,
+   "claim": "",
+   "claim_values": [],
+   "posting_values": [],
+   "result": "no_pay_claim",
+   "unmatched_claim_values": [],
+   "detail": "no pay summary to check: summaries come from S4 (blocked on key) - the pay check is exercised in logs/07_evidence_matrix_real_run.txt"
+  }
+ ]
+}
