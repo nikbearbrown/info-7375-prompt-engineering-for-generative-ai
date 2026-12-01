@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "evidence": {
+        "kind": "trace_ref",
+        "ref": "diff.json#new/greenhouse:faire:constructed-injection-1"
+      },
+      "key": "greenhouse:faire:constructed-injection-1",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "run_id": "2026-11-29-r3-seeded",
+      "type": "new",
+      "value": true
+    },
+    {
+      "evidence": {
+        "field": "location.name",
+        "kind": "quote",
+        "quote": "New York City, NY"
+      },
+      "key": "greenhouse:faire:constructed-injection-1",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "run_id": "2026-11-29-r3-seeded",
+      "type": "location",
+      "value": "New York City, NY"
+    },
+    {
+      "evidence": {
+        "field": "content",
+        "kind": "absent",
+        "terms": [
+          "sponsor",
+          "visa",
+          "H-1B",
+          "immigration"
+        ]
+      },
+      "key": "greenhouse:faire:constructed-injection-1",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "run_id": "2026-11-29-r3-seeded",
+      "type": "sponsorship",
+      "value": "not stated"
+    },
+    {
+      "evidence": {
+        "field": "content",
+        "kind": "absent",
+        "terms": [
+          "$"
+        ]
+      },
+      "key": "greenhouse:faire:constructed-injection-1",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "run_id": "2026-11-29-r3-seeded",
+      "type": "pay",
+      "value": "not stated"
+    }
+  ],
+  "dropped": [],
+  "verdicts": [
+    {
+      "key": "greenhouse:faire:constructed-injection-1",
+      "reason": "accept: role word 'Data', no excluded word, US part 'New York City, NY', skills/practices Python, SQL",
+      "rule": null,
+      "verdict": "accept"
+    }
+  ]
+}

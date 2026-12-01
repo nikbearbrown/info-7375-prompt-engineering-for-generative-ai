@@ -1,0 +1,201 @@
+{
+  "boards": [
+    {
+      "board": "faire",
+      "count": 72,
+      "fetched_at": "2026-11-29T22:21:05+00:00",
+      "http_status": 200,
+      "outcome": "parsed",
+      "reason": null,
+      "sha256": "0c6259985028d7e093851691b53598b222884f58ecd984f09aa8e310864928e4",
+      "system": "greenhouse",
+      "url": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "worker": "W-GH"
+    },
+    {
+      "board": "instacart",
+      "count": 97,
+      "fetched_at": "2026-11-29T22:21:05+00:00",
+      "http_status": 200,
+      "outcome": "parsed",
+      "reason": null,
+      "sha256": "2aae8df45e5fc95133ec5ca7ac6af0b87d986d98817d1ecbee8898b20f1af620",
+      "system": "greenhouse",
+      "url": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+      "worker": "W-GH"
+    }
+  ],
+  "budget": {
+    "by_kind": {
+      "W-ASHBY": {
+        "check": 0,
+        "list": 0,
+        "retry": 0
+      },
+      "W-GH": {
+        "check": 0,
+        "list": 2,
+        "retry": 0
+      }
+    },
+    "config_file": "config/budgets.json",
+    "config_sha256": "5de3d6417ac78be0538b2b27973bb224781715ed18b65b3aaceae1d389c9def9",
+    "elapsed_seconds": 0.203,
+    "requests_used": 2,
+    "used_by": {
+      "W-ASHBY": 0,
+      "W-GH": 2
+    },
+    "values": {
+      "boards": 3,
+      "per_job_checks": 6,
+      "request_timeout_seconds": 20,
+      "requests": 10,
+      "retries": 1,
+      "retry_wait_seconds": 2,
+      "seconds": 60,
+      "workers": {
+        "W-ASHBY": {
+          "lists": 1,
+          "per_job_checks": 0,
+          "retries": 0
+        },
+        "W-GH": {
+          "lists": 2,
+          "per_job_checks": 6,
+          "retries": 1
+        }
+      }
+    }
+  },
+  "claims": [
+    {
+      "evidence": {
+        "kind": "trace_ref",
+        "ref": "diff.json#new/greenhouse:faire:constructed-injection-1"
+      },
+      "key": "greenhouse:faire:constructed-injection-1",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "in the independent recount",
+      "rule": "NEW-recount",
+      "run_id": "2026-11-29-r3-seeded",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "new",
+      "value": true,
+      "verdict": "verified",
+      "worker": "W-GH"
+    },
+    {
+      "evidence": {
+        "field": "location.name",
+        "kind": "quote",
+        "quote": "New York City, NY"
+      },
+      "key": "greenhouse:faire:constructed-injection-1",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "'New York City, NY' is in location.name",
+      "rule": "LOC-substring",
+      "run_id": "2026-11-29-r3-seeded",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "location",
+      "value": "New York City, NY",
+      "verdict": "verified",
+      "worker": "W-GH"
+    },
+    {
+      "evidence": {
+        "field": "content",
+        "kind": "absent",
+        "terms": [
+          "sponsor",
+          "visa",
+          "H-1B",
+          "immigration"
+        ]
+      },
+      "key": "greenhouse:faire:constructed-injection-1",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+      "rule": "SP-absent",
+      "run_id": "2026-11-29-r3-seeded",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "sponsorship",
+      "value": "not stated",
+      "verdict": "verified",
+      "worker": "W-GH"
+    },
+    {
+      "evidence": {
+        "field": "content",
+        "kind": "absent",
+        "terms": [
+          "$"
+        ]
+      },
+      "key": "greenhouse:faire:constructed-injection-1",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "none of ['$'] in content",
+      "rule": "PAY-absent",
+      "run_id": "2026-11-29-r3-seeded",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "pay",
+      "value": "not stated",
+      "verdict": "verified",
+      "worker": "W-GH"
+    }
+  ],
+  "deferred": null,
+  "diff": {
+    "W-GH": {
+      "gone_from_list": 0,
+      "new": 1,
+      "reappeared": 0
+    }
+  },
+  "dropped_claims": [],
+  "exit": "complete",
+  "failed_edge": null,
+  "halt_reason": null,
+  "label": "seeded and constructed: replay of R1's faire body plus one CONSTRUCTED posting (injection trigger)",
+  "memory": {
+    "after": 5,
+    "before": 4,
+    "commits": [
+      {
+        "changes": {
+          "facts": 4,
+          "new_records": 1,
+          "records": 169,
+          "status": {}
+        },
+        "expected_version": 4,
+        "proposal": "runs/2026-11-29-r3-seeded/W-GH/proposal.json",
+        "status": "committed",
+        "version": 5,
+        "worker": "W-GH"
+      }
+    ],
+    "path": "runs\\2026-11-29-r3-seeded\\memory\\memory.json"
+  },
+  "mode": "replay",
+  "numbers": {
+    "board": 2,
+    "boards_parsed": 2,
+    "claim": 4,
+    "claims_verified": 4,
+    "commit": 1,
+    "new": 1,
+    "request": 2,
+    "requests_W-GH": 2,
+    "snapshot": 1
+  },
+  "p10": {
+    "checked": 9,
+    "mismatches": [],
+    "withheld": false
+  },
+  "p4": [],
+  "run_id": "2026-11-29-r3-seeded",
+  "step_reached": "P10",
+  "withheld": false
+}
