@@ -69,3 +69,14 @@ live: 3 + 20 GET requests, allow-listed hosts only.
   that list would still be missed by both. One of the 10 (the Sydney visa line) may describe the job, not the
   employer's stance. The generator (`claims.py`) is unchanged, so new runs still make the 40 wrong "mentions" claims;
   the checks now flag them.
+
+## Known misses of the sense-aware check (Claude's test, 2026-12-01; pinned as tests in `KnownMisses`)
+
+| sentence (hand-made) | C-SILENT | why |
+|---|---|---|
+| "You build executive sponsorship with customers." | pass | correct: business sense, no longer flagged (the case Arundhati checked on `stripe:8319488`) |
+| "We are unable to sponsor candidates for this role." | **pass (missed)** | "sponsor" has no immigration word next to it, so the pattern does not fire |
+| "Pay with Visa cards. You will need a visa to relocate." | **pass (missed)** | the card filter skips any "visa" within ~60 characters of "card" |
+| "…requires authorization to work without employer sponsorship." | fail | correct |
+
+Arundhati's decision (FRICTIONAL): accept the fix **with these limitations documented**, not as complete.

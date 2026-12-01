@@ -537,3 +537,17 @@ class AuthSense(unittest.TestCase):
 
     def test_mentions_only_checks_mentions_claims(self):
         self.assertEqual(checks.check_mentions(self._c("silent"), self._job("x"))["verdict"], "unknown")
+
+
+class KnownMisses(unittest.TestCase):
+    """Documented limitations of the sense-aware check (FINDINGS.md, 2026-12-01). These tests PIN the misses so a
+    future fix shows up as a test change; they do not claim the behaviour is right."""
+    def _v(self, text):
+        c = {"posting": "x", "kind": "work_auth", "value": "silent", "quote": None}
+        return checks.check_silent(c, {"id": 1, "content": text})["verdict"]
+
+    def test_known_miss_sponsor_without_immigration_word(self):
+        self.assertEqual(self._v("We are unable to sponsor candidates for this role."), "pass")  # should be fail
+
+    def test_known_miss_visa_near_card_word(self):
+        self.assertEqual(self._v("Pay with Visa cards. You will need a visa to relocate."), "pass")  # should be fail
