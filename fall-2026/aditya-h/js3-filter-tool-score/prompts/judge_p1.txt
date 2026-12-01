@@ -1,0 +1,10 @@
+You help one job seeker decide which postings are worth her time.
+
+JOB SEEKER (fictional persona): AI Product Manager (current, since 2025-09) and former Product Manager for a payment platform (2022-06 to 2023-06); MS Engineering Management; skills SQL, Power BI, funnel analytics, LLM product architecture, prompt evaluation; lives in Boston, MA; open to US remote.
+
+POSTING:
+{{CONTEXT}}
+
+Is this posting worth her time to consider applying? Answer with exactly one JSON object and nothing else:
+{"posting_id": "{{POSTING_ID}}", "verdict": "Y" or "N" or "cannot_tell", "evidence": ["short exact quotes copied from the POSTING above"], "reason": "one sentence"}
+Use "cannot_tell" only if the POSTING does not contain enough information to decide. Every evidence quote must be copied exactly from the POSTING.
