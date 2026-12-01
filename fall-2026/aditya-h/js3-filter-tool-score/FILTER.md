@@ -1,6 +1,6 @@
 # FILTER — Job-Search Agent 3: the filter and the evidence rules, written before the build
 
-**Author:** Aditya Hasija · **Written:** 2026-11-30, before any JS3 code · **Filter version:** `filter-v1.0`
+**Author:** Aditya Hasija · **Written:** 2026-11-30, before any JS3 code · **Filter version:** `filter-v1.1` (see the change record)
 
 **Provenance:** Aditya chose, in the Claude Code chat on 2026-11-30:
 - the role words: the JS1 five plus Aditya's JS2 additions (growth manager, business analyst, AI product);
@@ -30,7 +30,7 @@ A posting from the collection is scored on three fields only: its **title**, its
 | | **Analytics:** `SQL`, `analytics`, `funnel`, `experimentation`, `A/B` | 1 | Maya's skills: SQL, Power BI, funnel analytics. |
 | | **Health/science:** `healthcare`, `life sciences`, `scientific`, `biotech` | 1 | Maya's profile target: healthtech and scientific software. |
 | **US location** (required) | an office/country field is the US (Greenhouse `offices` = `US` / `US-…`; Ashby `addressCountry` = United States; Lever `country` = `US`), **or** the location text contains a US marker from JS1 (`US`, `USA`, `United States`, `Remote-US`, `New York`, `NYC`, `San Francisco`, `SF`, `Seattle`, `Chicago`, `Atlanta`, `Boston`, …) | gate | Maya lives in Boston and is open to US remote. If there's no US evidence, the posting is rejected with "location not US / unknown". |
-| **Keep** | **score ≥ 4 AND US** | threshold **4** | A role word alone (3) isn't enough; it also needs at least one topic that matches Maya's background. |
+| **Keep** | **a role word AND score ≥ 4 AND US** (v1.1) | threshold **4** | A role word alone (3) isn't enough; it also needs at least one topic that matches Maya's background. Topics alone never keep a posting: that is Aditya's chosen option, "a role word plus at least one topic word". |
 | **Ranking** (shortlist order) | score descending, then `published` date descending, then posting id ascending | — | Deterministic: the same input always gives the same order. |
 
 **Not part of the filter:** seniority words, salary and visa sponsorship (unchanged from JS1). Years of experience is **not** filtered on; it's handled as a *claim* in §2.
@@ -39,7 +39,8 @@ A posting from the collection is scored on three fields only: its **title**, its
 
 | version | date | change | measured by |
 |---|---|---|---|
-| `filter-v1.0` | 2026-11-30 | initial, as above | — (written before any data was run through it) |
+| `filter-v1.0` | 2026-11-30 | initial | — (written before any data was run through it) |
+| `filter-v1.1` | 2026-11-30 | **keep now requires a role word.** The v1.0 text "score ≥ 4 AND US" would keep a title with no role word whose text hits 4 topic groups (e.g. "Software Engineer" mentioning AI, payments, APIs, SQL and healthcare). That contradicts the option Aditya chose ("a role word plus at least one topic word"). | caught by `test_topics_without_role_rejected` and the ranking test, both written from Aditya's choice, **before any collected posting was filtered**. It was a transcription error in the gate, not a measured rule change. |
 
 ## 2. Evidence rules (the source-grounded shortlist)
 

@@ -16,7 +16,7 @@ PM_TEXT = "In this role you will own the payments roadmap. You will partner with
 
 class Scoring(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(FILTER_VERSION, "filter-v1.0")
+        self.assertEqual(FILTER_VERSION, "filter-v1.1")
 
     def test_role_plus_one_topic_is_kept(self):
         s = score(post(1, "Product Manager, Billing", PM_TEXT))
