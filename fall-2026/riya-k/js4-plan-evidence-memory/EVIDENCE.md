@@ -33,18 +33,18 @@ Planted copies are labeled `PLANTED` in their file names. They never replace the
 
 *Added after the runs. §1–§2 above are as committed in `757c9f0`, before the checks were coded.*
 
-**All seven checks ran** on Day 0 (SEEDED) and Day 1 (live). Counts are per claim, from `runs/runs/<run>/report.md`,
+**All seven checks ran** on Day 0 (SEEDED), Day 1 (live) and Day 2 (live, under PLAN v1.2). Counts are per claim, from `runs/runs/<run>/report.md`,
 recounted by C-TRACE from the files.
 
-| Check | Day 0 (SEEDED, 2,576 postings) | Day 1 (live, 2,567 postings) | What a pass means, and what it does not |
-|---|---|---|---|
-| C-LIVE | 2,576 not run (no lookups: replay) | **2,567 not run** (see F1) | Day 1 spent all 10 lookups on "gone?" candidates, so no listed posting was checked. Amended for Day 2 (PLAN §11 A1) |
-| C-GONE | 0 candidates (first day) | **10 fail = confirmed gone (HTTP 404)**, 410 not run | "fresh is not true": 10 postings that memory listed as live on 2026-11-10 are **gone**, confirmed by the source. 410 more are missing from today's lists but unverified |
-| C-NEW | 2,576 pass | 2,567 pass | the claim matches the sha-verified v{read} file on disk. It doesn't show the posting is new on the board; that's `published_*` (F4) |
-| C-LOC | 2,576 pass | 2,567 pass | parser = raw fields. **Not independent in the rule**, so a pass says nothing about rule blind spots |
-| C-QUOTE | 731 pass, 1,845 not run (silent) | 718 pass, 1,849 not run | the quote is really in the source. **Not that the label is right**: all of F2's mislabels passed |
-| C-PAY | 1,077 pass, 1 **fail**, 1,498 not run | 1,718 pass, 1 **fail**, 848 not run | the fail was a **real generator error** (F3): "($250 - $1B revenue)" read as pay |
-| C-TRACE | pass | pass | every summary number = the recount from the files |
+| Check | Day 0 (SEEDED, 2,576 postings) | Day 1 (live, 2,567 postings) | Day 2 (live, 2,558, v1.2) | What a pass means, and what it does not |
+|---|---|---|---|---|
+| C-LIVE | 2,576 not run (no lookups: replay) | **2,567 not run** (see F1) | **4 pass** (HTTP 200), 2,554 not run | Day 1 spent all 10 lookups on "gone?" candidates, so no listed posting was checked. Amended for Day 2 (PLAN §11 A1) |
+| C-GONE | 0 candidates (first day) | **10 fail = confirmed gone (HTTP 404)**, 410 not run | **6 fail** (404), 445 not run | "fresh is not true": 10 postings that memory listed as live on 2026-11-10 are **gone**, confirmed by the source. 410 more are missing from today's lists but unverified |
+| C-NEW | 2,576 pass | 2,567 pass | 2,558 pass | the claim matches the sha-verified v{read} file on disk. It doesn't show the posting is new on the board; that's `published_*` (F4) |
+| C-LOC | 2,576 pass | 2,567 pass | 2,558 pass | parser = raw fields. **Not independent in the rule**, so a pass says nothing about rule blind spots |
+| C-QUOTE | 731 pass, 1,845 not run (silent) | 718 pass, 1,849 not run | 726 pass, 1,832 not run (includes Notion's 7 now `says_no_sponsorship`) | the quote is really in the source. **Not that the label is right**: all of F2's mislabels passed |
+| C-PAY | 1,077 pass, 1 **fail**, 1,498 not run | 1,718 pass, 1 **fail**, 848 not run | 1,706 pass, 1 fail (the same "$250 - $1B"), 851 not run | the fail was a **real generator error** (F3): "($250 - $1B revenue)" read as pay |
+| C-TRACE | pass | pass | pass | every summary number = the recount from the files |
 
 ### Planted errors (EVIDENCE §2), all caught
 

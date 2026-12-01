@@ -23,7 +23,8 @@ Every version, from `python3 tools/versions.py` → `runs/VERSIONS.md`:
 | v2 | v1 | GH, Day 0 run (after a rejection) | Day 0 (SEEDED) |
 | v3 | v2 | AB, Day 1 run | Day 1 (live, 2026-11-30) |
 | v4 | v3 | GH, Day 1 run (after a rejection) | Day 1 (live) |
-| *v5–v6* | | *Day 2, pending* | *Day 2 (live, 2026-12-01)* |
+| v5 | v4 | AB, Day 2 run | Day 2 (live, 2026-12-01 ET) |
+| v6 | v5 | GH, Day 2 run (after a rejection) | Day 2 (live) |
 
 ## 2. A stale write, rejected (real, not staged)
 
@@ -58,7 +59,21 @@ Day 1 is **live**, 20 days later.
 Of the 411 new postings, 31 have an employer date **before** the Day 0 fetch (`new_since_published_before`: 21
 Databricks, 9 Anthropic, 1 OpenAI). They are new to my memory, not new on the board (FINDINGS F4).
 
-**Day 1 → Day 2 = v4 → v6**: *pending, Day 2 runs 2026-12-01.*
+**Day 1 → Day 2 = memory v4 → v6** (`python3 tools/diff.py --from 4 --to 6`, saved at
+`runs/diffs/v4-to-v6_day1-live_to_day2-live.md`). Both days are **live**, on two calendar days: Day 1 on 2026-11-30 at
+20:09 UTC (3:09 PM ET), and Day 2 on 2026-12-01 at 17:19 UTC (12:19 PM ET), run by me in my terminal, about 21 hours apart.
+Day 2 ran under PLAN v1.2 (A1, A2).
+
+| board | remembered v4 | remembered v6 | first seen in v6 | listed → missing (unverified) | → gone (confirmed) |
+|---|---|---|---|---|---|
+| greenhouse:databricks | 1,025 | 1,033 | 8 | 11 | 3 (2 listed on Day 1, 1 already missing) |
+| greenhouse:anthropic | 757 | 771 | 14 | 6 | 3 (all already missing on Day 1) |
+| ashby:openai | 1,017 | 1,025 | 8 | 20 | 0 (no lookup possible) |
+| ashby:notion | 188 | 190 | 2 | 2 | 0 (no lookup possible) |
+
+Of Day 2's 32 new postings, 3 have an employer date before the baseline (Databricks 2, Anthropic 1).
+
+The Day 2 run also showed the stale-write rejection again: GH `expected v4, found v5`, merged, wrote v6.
 
 ## 4. Fresh is not true
 
@@ -78,7 +93,16 @@ per-posting lookup to the source returned **HTTP 404**. Memory v4 now says `gone
 | greenhouse:databricks | 6865698002 | Software Engineer - New Grad (2027 Start) | Day 0 | C-LIVE 404 |
 | greenhouse:databricks | 6865704002 | Software Engineer - New Grad, Distributed Data Systems (2027 Start) | Day 0 | C-LIVE 404 |
 
-Two of them are **new-grad roles Arya would want**. A memory that trusts itself would still be showing them as open.
+**Day 2 (live) added 6 more**, under the v1.2 sample (`runs/runs/20261201T171943Z-day2-live/`): Databricks
+5507088002 "Staff Data Scientist", 5634684002 "Senior Data Scientist", 6866549002 "Software Engineer - New Grad (2027
+Start) - Amsterdam"; Anthropic 5098092008, 5104756008, 5108111008. Four of these were already `missing_from_list`
+(unverified) on Day 1. A day later the source confirmed them gone, which is the reason "missing" never meant "gone".
+
+On Day 2, 4 **listed** postings got a C-LIVE lookup for the first time (all HTTP 200), so memory marks them
+`live: verified`: Databricks 8644002002, 8514430002; Anthropic 5443897008, 5445989008.
+
+Two of the Day 1 ten are **new-grad roles Arya would want**. I opened one myself (6865698002) in my browser on
+2026-11-30: `{"status":404,"error":"Job not found"}`. A memory that trusts itself would still be showing them as open.
 
 The other 410 missing postings stay `missing_from_list` with `live: unverified`, never `gone`. The list leaving
 them out isn't proof by itself (PLAN §4), and Ashby has no per-posting endpoint on my allow-list.

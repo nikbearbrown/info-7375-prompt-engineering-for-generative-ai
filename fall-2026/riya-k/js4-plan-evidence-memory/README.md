@@ -70,7 +70,7 @@ recorded state, pass `--out /some/scratch/folder` after `init --out` there.
 | Premortem trigger | 2026-11-30 ~20:11 | Claude Code | demonstration | as predicted |
 | Injection demo | 2026-11-30 ~20:12 | Claude Code | **SEEDED, PLANTED** | 0 claims changed |
 | v1.2 tests before/after | 2026-11-30 | Claude Code | offline | 4 fail → 29 pass |
-| **Day 2** | *2026-12-01* | ***me (pending)*** | **live** | *pending* |
+| **Day 2** | 2026-12-01 17:19 (12:19 PM ET) | **me**, in my terminal | **live**, under PLAN v1.2 | memory v5, v6; 2,558 postings, 32 new, 6 confirmed gone, 4 listed verified live; `incomplete` (planted board) |
 
 Two probe GETs to the Ashby API before Day 1, and one smoke-test replay in a scratch folder, are disclosed in
 `SOURCES.md`. Nothing else ran.
