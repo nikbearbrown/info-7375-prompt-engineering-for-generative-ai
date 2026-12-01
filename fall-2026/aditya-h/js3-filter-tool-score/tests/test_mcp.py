@@ -18,7 +18,8 @@ def gh_raw(*jobs):
 
 class Server(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
+        (HERE / "runs").mkdir(exist_ok=True)
+        self.tmp = tempfile.TemporaryDirectory(dir=HERE / "runs", prefix="_test-")  # inside the folder: the server refuses outside paths
         run = pathlib.Path(self.tmp.name) / "runs" / "r1"
         (run / "raw").mkdir(parents=True)
         (run / "raw" / "greenhouse__stripe.attempt1.json").write_bytes(
@@ -107,6 +108,19 @@ class Server(unittest.TestCase):
         self.assertIn(("client->server", "initialize"), dirs)
         self.assertIn(("server->client", "result"), dirs)
         self.assertIn(("client->server", "tools/list"), dirs)
+
+
+class StartupRefusesOutsidePaths(unittest.TestCase):
+    def test_transcript_or_run_outside_folder_refused(self):
+        with tempfile.TemporaryDirectory() as d:  # the OS temp dir: outside the assignment folder
+            for args in (["--run", d, "--transcript", str(HERE / "runs" / "x.jsonl")],
+                         ["--run", str(HERE / "runs"), "--transcript", str(pathlib.Path(d) / "t.jsonl")]):
+                with self.subTest(args=args):
+                    p = subprocess.run([sys.executable, str(HERE / "mcp_server.py"), *args], input="",
+                                       capture_output=True, text=True, timeout=20)
+                    self.assertNotEqual(p.returncode, 0)
+                    self.assertIn("outside the assignment folder", p.stderr)
+            self.assertFalse((pathlib.Path(d) / "t.jsonl").exists())
 
 
 if __name__ == "__main__":

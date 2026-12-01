@@ -3,7 +3,8 @@
 Transport: JSON-RPC 2.0, one message per line on stdin/stdout (MCP stdio transport).
 Methods: initialize, notifications/initialized, ping, tools/list, tools/call. One tool: score_posting.
 Read-only by construction: it loads ONE saved collection run at start-up, never opens a socket, never
-writes anywhere except the transcript file it was given. Every message in both directions is appended
+writes anywhere except the transcript file it was given; both paths must be inside this assignment folder
+(refused at start-up otherwise). Every message in both directions is appended
 to that transcript as {"t", "dir", "msg"}.
 
 Usage: python3 mcp_server.py --run runs/<run-id> --transcript runs/mcp/transcript-<name>.jsonl
@@ -116,9 +117,19 @@ class Server:
                 out.flush()
 
 
+def inside_folder(path):
+    """The server may only read its collection from, and write its transcript into, this assignment folder."""
+    import os
+    real, root = os.path.realpath(path), os.path.realpath(HERE)
+    return os.path.commonpath([real, root]) == root
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
     ap.add_argument("--transcript", required=True)
     a = ap.parse_args()
+    for flag, path in (("--run", a.run), ("--transcript", a.transcript)):
+        if not inside_folder(path):
+            sys.exit(f"refused: {flag} {path} is outside the assignment folder")
     Server(a.run, a.transcript).serve()
