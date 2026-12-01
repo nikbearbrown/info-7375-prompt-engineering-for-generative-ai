@@ -465,6 +465,66 @@ Where to check each claim in this log. Commits in this repository are listed in 
 - **What I understand now / still do not understand:** Not yet stated by me.
 - **Evidence and next step:** The questions and key are private files outside this repository and are not committed. Every answer that depends on a number or on how the code behaves was checked by running `lessons/01-randomness-and-first-prompts/code/main.py`, `lessons/02-prompt-contracts-and-evaluation/code/main.py` and `lessons/04-the-agent-loop/code/main.py`; all those checks passed. Next: I read the questions and decide the scoring rule, the weight, and the topics with no source here.
 
+### 2026-11-30 — A page that says what is on the exam
+
+- **Date and what I was working on:** 2026-11-30. Checking what students can find for the Prompt Engineering exam.
+- **I tried / expected:** I gave the link to this repository's `fall-2026-exam` folder and asked *"Where's the glossary and cheat sheet for this exam?"*, then asked for a *"Summary of the topics that are on the prompt engineering and generative AI exam."* Claude offered to add a page and the missing links, and I said yes.
+- **What happened:** The glossary and the cheat sheet both existed, but not where I looked: the cheat sheet is in the interview-bank repository, and the exam folder's README linked neither it nor the course glossary. No page listed what is on the exam. A new page, `fall-2026-exam/WHAT-IS-ON-THE-EXAM.md`, now lists the topics, the questions to expect and what is not on the exam, and the README links it, the cheat sheet and the course glossary.
+- **What I did:** Asked the questions and said yes.
+- **What Claude or another person contributed:** Claude Code wrote the page from my exam notes of 2026-11-09, 11-16 and 11-18 and from the cheat sheet, added the links, and fixed a broken link at the top of the cheat sheet. I have not read the page.
+- **What I understand now / still do not understand:** Not yet stated by me. Open: whether fine-tuning and training are on the exam; the cheat sheet is still the 2026-11-16 version and lacks the 11-18 topics.
+- **Evidence and next step:** `fall-2026-exam/WHAT-IS-ON-THE-EXAM.md`. Next: read it; bring the cheat sheet up to the 11-18 notes.
+
+### 2026-11-30 — The cheat sheet brought up to the 11-18 notes
+
+- **Date and what I was working on:** 2026-11-30. The Prompt Engineering exam cheat sheet.
+- **I tried / expected:** Claude asked whether to bring the cheat sheet up to my 2026-11-18 notes and push it. I said *"Yes, update it"*.
+- **What happened:** The edits made on 2026-11-18 had never been pushed, and that copy could not be found, so the new version was rewritten from the notes. Version 0.4 adds items 51 to 56 (skill or script; sub-agents; system prompt or skill; workflow versus agent; delegating to sub-agents; agentic patterns and the three classes) and extends the retrieval and context items. The what-is-on-the-exam page now gives those item numbers.
+- **What I did:** Said yes.
+- **What Claude or another person contributed:** Claude Code wrote the six items from my notes and from Claude's answers in them, which I have not checked. The sheet is still marked as a draft I have not signed off.
+- **What I understand now / still do not understand:** Not yet stated by me.
+- **Evidence and next step:** the cheat sheet in the interview-bank repository; `fall-2026-exam/WHAT-IS-ON-THE-EXAM.md`. Next: read items 51 to 56.
+
+### 2026-11-30 — The agentic loop and the agentic patterns, laid out precisely
+
+- **Date and what I was working on:** 2026-11-30. Reading the Prompt Engineering cheat sheet.
+- **I tried / expected:** I quoted its line *"An agent loop is a model proposing and a controller acting, observing and feeding back"* and said *"In the cheat sheet and in the exam prep, lay out the agentic loop more precisely. What is the agentic loop? And agentic patterns more precisely. What are those patterns?"*
+- **What happened:** The cheat sheet's item 8 now gives one turn of the loop as four steps (propose, run, observe and record, feed back), the three exits, the three separate jobs and the two stops, from chapter 4. Item 56 now says what decides the next step in each of the three classes, each class's strengths and weaknesses, and the patterns in each class, from the agentic-patterns folder. The same layout is in `fall-2026-exam/WHAT-IS-ON-THE-EXAM.md`; the two preparation guides point to it and add three look-alike pairs; the practice prompt has two new starter notes.
+- **What I did:** Asked for it.
+- **What Claude or another person contributed:** Claude Code wrote the layout from chapter 4, the three-classes deck and the one-page pattern list. It kept my 2026-11-18 call that students will not be asked to define each individual pattern, and listed the patterns as examples of each class. Asked afterwards whether students should be asked about individual patterns or only the three classes, I answered *"Classes only"*, so the call stands.
+- **What I understand now / still do not understand:** Not yet stated by me.
+- **Evidence and next step:** `fall-2026-exam/WHAT-IS-ON-THE-EXAM.md`; cheat sheet items 8 and 56. Next: read them.
+
+### 2026-11-30 — CLAUDE.md and AGENTS.md are on the exam
+
+- **Date and what I was working on:** 2026-11-30. Setting what the Prompt Engineering exam covers.
+- **I tried / expected:** I said *"Knowing what Claude MD and Agents MD should be part of the exam."* (Dictated; the files are CLAUDE.md and AGENTS.md.) Then: *"And knowing that that should be fairly thin, but then that can look at other MD files like a Design MD, a Figma MD, a Unreal MD, any skill, to give it more detail on how to look at a particular task."*
+- **What happened:** The cheat sheet already explained both files in item 43, marked as common usage because the chapters do not discuss them. That item is now marked as on the exam. The page that lists what is on the exam has a row and an expected-question line for them, both preparation guides have two new look-alike pairs (instruction file versus skill, instruction file versus gate), and the practice prompt has a starter note so the coach can ask about them.
+- **What I did:** Made the two calls.
+- **What Claude or another person contributed:** Claude Code made the changes and wrote this entry. For the second call it added to item 43, the exam page, both guides and the practice prompt that the file should be thin and should point to other Markdown files or skills for the detail of one kind of task. It added one caution of its own, from the vendor's documentation (read later the same day): importing a file with an `@` line loads it in every session, so pointing to a file keeps the context thin and importing it does not. It found that the course glossary and the exam term list do not have either file, because both are built from the chapters and decks, which do not cover them.
+- **What I understand now / still do not understand:** Not yet stated by me.
+- **Evidence and next step:** cheat sheet item 43; fall-2026-exam/WHAT-IS-ON-THE-EXAM.md. Asked whether to add the two files to the course glossary and the exam term list, I said *"Yes, add them"*: they are now in `glossary/GLOSSARY.md` under "Instructor additions" and in Part D of the compact term list. Next: no practice question on them is in the bank.
+
+### 2026-11-30 — The practice prompt now follows the cheat sheet
+
+- **Date and what I was working on:** 2026-11-30. The Prompt Engineering practice-exam prompt.
+- **I tried / expected:** I said *"Double check the exam generator prompt that it reflects the cheat sheet, that it's not generating questions that are not on the cheat sheet and not on the exam."*
+- **What happened:** It did not reflect the cheat sheet. Its 29 knowledge notes were written from the 15 chapters, so it could ask about things the cheat sheet does not have (path and symlink checks, idempotency and retries, concurrency and locks, approval fingerprints, diff review, governance records, random seeds), and it had nothing on about half of the cheat sheet (the plausibility audit, cost versus risk, skills, skill or script, sub-agents, the delegation contract, MCP is not trust, and more). It also had two different notes on the agentic loop. The knowledge section is now rewritten from the cheat sheet, item by item with the item numbers, with a scope rule, a do-not-test list and the questions every full practice exam must include.
+- **What I did:** Asked for the check.
+- **What Claude or another person contributed:** Claude Code compared the prompt with the cheat sheet and rewrote the section. Two choices are Claude's and not mine: fine-tuning and training, whose exam status I have not settled, are limited to at most one multiple-answer item per practice exam and never a case; and the chapter topics that are not on the cheat sheet are named in the do-not-test list. The prompt has not been run in a Claude Project since the change.
+- **What I understand now / still do not understand:** Not yet stated by me.
+- **Evidence and next step:** fall-2026-exam/EXAM-GENERATOR-PROMPT.md. Next: decide fine-tuning; this folder's README and the two guides still name chapter terms that are not on the cheat sheet (idempotency key, content binding, containment, version check and lock, fingerprint).
+
+### 2026-11-30 — Fine-tuning is on the exam
+
+- **Date and what I was working on:** 2026-11-30. Setting what the Prompt Engineering exam covers.
+- **I tried / expected:** Asked whether fine-tuning and training are on the exam, I said *"So fine-tuning is on the exam."* I also said *"it's an exam, not a midterm."*
+- **What happened:** Fine-tuning and training had been listed as "not settled" on the page that says what is on the exam, and the practice prompt limited them to one question. Both now treat them as on the exam, and the cheat sheet says so (its items 19 to 29).
+- **What I did:** Made the call.
+- **What Claude or another person contributed:** Claude Code made the changes and wrote this entry.
+- **What I understand now / still do not understand:** Not yet stated by me. How deep the fine-tuning questions go is still mine to say.
+- **Evidence and next step:** fall-2026-exam/WHAT-IS-ON-THE-EXAM.md; the cheat sheet's "Where it stops" paragraph. Next: the cheat sheet still calls itself a midterm sheet in one place.
+
 ## GitHub pushes
 
 One line per push to GitHub: the date and the commit note. The commit ID for each push is in `git log`; a commit can't contain its own ID.
@@ -590,3 +650,13 @@ One line per push to GitHub: the date and the commit note. The commit ID for eac
 | 2026-10-22 | docs(fall-2026): log my midterm topic list and the question bank request |
 | 2026-11-16 | Exam practice prompt: add one-word short commands (help, question, exam, drill, topics, hint, another) |
 | 2026-11-16 | docs(fall-2026): GitHub pushes row for the short-commands commit |
+| 2026-11-30 | docs(exam): add a page listing what is on the exam; link the cheat sheet and the course glossary from the exam folder |
+| 2026-11-30 | docs(fall-2026): log the what-is-on-the-exam page |
+| 2026-11-30 | docs(exam): the what-is-on-the-exam page gives the cheat sheet's new item numbers (51 to 56) |
+| 2026-11-30 | docs(exam): lay out the agentic loop step by step and list the patterns in each class, in the exam page, the guides and the practice prompt |
+| 2026-11-30 | docs(fall-2026): log my confirmation that agentic patterns are examined at class level only |
+| 2026-11-30 | docs(exam): knowing what CLAUDE.md and AGENTS.md are is on the exam |
+| 2026-11-30 | docs(exam): instruction files should be thin and point to other files and skills for detail |
+| 2026-11-30 | docs(exam): add CLAUDE.md, AGENTS.md and instruction file to the glossary and the exam term list |
+| 2026-11-30 | docs(exam): the practice prompt's knowledge notes now follow the cheat sheet item by item, with a do-not-test list |
+| 2026-11-30 | docs(exam): fine-tuning and training are on the exam |

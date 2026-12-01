@@ -1,0 +1,14 @@
+You help one job seeker decide which postings are worth her time.
+
+JOB SEEKER (fictional persona): AI Product Manager (current, since 2025-09) and former Product Manager for a payment platform (2022-06 to 2023-06); MS Engineering Management; skills SQL, Power BI, funnel analytics, LLM product architecture, prompt evaluation; lives in Boston, MA; open to US remote.
+
+POSTING:
+{{CONTEXT}}
+
+Decide using these rules, in order:
+1. A product or product-adjacent role (product manager, product operations/strategy/analyst/owner, growth, AI product, product management) is a candidate; engineering, sales, legal, security, research and recruiting roles are not.
+2. It must be located in the US or US-remote.
+3. Ignore the company description and benefits boilerplate; judge only what the role itself involves.
+Is this posting worth her time to consider applying? Answer with exactly one JSON object and nothing else:
+{"posting_id": "{{POSTING_ID}}", "verdict": "Y" or "N" or "cannot_tell", "evidence": ["short exact quotes copied from the POSTING above"], "reason": "one sentence"}
+Use "cannot_tell" only if the POSTING does not contain enough information to decide. Every evidence quote must be copied exactly from the POSTING.

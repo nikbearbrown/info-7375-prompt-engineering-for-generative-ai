@@ -1,0 +1,15 @@
+Stale write demonstration
+Run at: 2026-11-30T20:46:21+00:00
+
+Attempted: write_memory(liveness_results, 'run_3', output/memory.json, expected_version=1)
+  (a writer that last read version 1 and does not know it has since changed)
+Version on disk before the attempt: 2
+
+What happened: StaleWriteError raised
+Error message: stale_write_rejected: expected version 1, but /Users/sreevarshansathiyamurthy/eng_job_4/output/memory.json is at version 2; nothing was written
+Error fields: expected_version=1, actual_version=2
+
+memory.json sha256 before: 0c9cb263548066af416805d0100a9cfda7623db79befacd098b6a96d1ba298ab
+memory.json sha256 after:  0c9cb263548066af416805d0100a9cfda7623db79befacd098b6a96d1ba298ab
+memory.json unchanged: True
+Version on disk after the attempt: 2

@@ -1,0 +1,112 @@
+{
+  "status": "incomplete",
+  "exit_code": 1,
+  "reason": "1 board(s) did not succeed: greenhouse:pavan-js2-no-such-board",
+  "requests_used": 4,
+  "elapsed_seconds": 1.663,
+  "budgets": {
+    "max_boards": 4,
+    "max_requests": 10,
+    "max_seconds": 60,
+    "request_timeout": 10,
+    "retry_wait": 2
+  },
+  "boards_attempted": [
+    "greenhouse:gleanwork",
+    "lever:palantir",
+    "ashby:openai",
+    "greenhouse:pavan-js2-no-such-board"
+  ],
+  "boards_succeeded": [
+    "greenhouse:gleanwork",
+    "lever:palantir",
+    "ashby:openai"
+  ],
+  "boards_failed": [
+    "greenhouse:pavan-js2-no-such-board"
+  ],
+  "boards_repeat_blocked": [],
+  "boards_not_attempted": [],
+  "new_counts": {
+    "greenhouse:gleanwork": 0,
+    "lever:palantir": 1,
+    "ashby:openai": 9
+  },
+  "failures": {
+    "greenhouse:pavan-js2-no-such-board": {
+      "reason": "bad_board",
+      "detail": "HTTP 404"
+    }
+  },
+  "duplicate_entries": [],
+  "replayed": [],
+  "run_dir": "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/js4-plan-evidence-memory/out/runs/2026-11-30T151946",
+  "trace": "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/js4-plan-evidence-memory/out/runs/2026-11-30T151946/trace.jsonl",
+  "raw_dir": "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/js4-plan-evidence-memory/out/runs/2026-11-30T151946/raw",
+  "boards": {
+    "greenhouse:gleanwork": {
+      "status": "ok",
+      "reason": "compared",
+      "postings": 120,
+      "new": [],
+      "baseline": false,
+      "usable_ids": 120,
+      "unusable_ids": 0,
+      "unusable_examples": [],
+      "state_written": true,
+      "source": "live",
+      "http_status": 200,
+      "raw_file": "raw/greenhouse_gleanwork.json"
+    },
+    "lever:palantir": {
+      "status": "ok",
+      "reason": "compared",
+      "postings": 299,
+      "new": [
+        "lever:palantir:ac42f0dd-c4df-44c9-895a-773f698a5c49"
+      ],
+      "baseline": false,
+      "usable_ids": 299,
+      "unusable_ids": 0,
+      "unusable_examples": [],
+      "state_written": true,
+      "source": "live",
+      "http_status": 200,
+      "raw_file": "raw/lever_palantir.json"
+    },
+    "ashby:openai": {
+      "status": "ok",
+      "reason": "compared",
+      "postings": 873,
+      "new": [
+        "ashby:openai:7d169d76-5f29-422c-824f-892ffbab15b9",
+        "ashby:openai:1b4d1f86-7b2a-438c-aa6a-c4beacf9e2f5",
+        "ashby:openai:5f1b5dc5-8b89-4df0-8b34-e381ea976a68",
+        "ashby:openai:10a7b54a-4309-4e01-a20b-e35a03b5462f",
+        "ashby:openai:30f81604-869b-44f3-bc3a-93b38d5dcf55",
+        "ashby:openai:6febb1f2-99dc-4721-9905-2070bad33c09",
+        "ashby:openai:9fcaf9a3-0a2b-4b3a-aa67-bf0761e59479",
+        "ashby:openai:1be72f46-cbf0-4039-9b62-615b6238cdac",
+        "ashby:openai:6e09394f-9915-43e2-a67a-bc4060aa0178"
+      ],
+      "baseline": false,
+      "usable_ids": 873,
+      "unusable_ids": 0,
+      "unusable_examples": [],
+      "state_written": true,
+      "source": "live",
+      "http_status": 200,
+      "raw_file": "raw/ashby_openai.json"
+    },
+    "greenhouse:pavan-js2-no-such-board": {
+      "status": "failed",
+      "reason": "bad_board",
+      "postings": null,
+      "new": null,
+      "detail": "HTTP 404",
+      "source": "live",
+      "http_status": 404,
+      "raw_file": "raw/greenhouse_pavan-js2-no-such-board.json"
+    }
+  }
+}
