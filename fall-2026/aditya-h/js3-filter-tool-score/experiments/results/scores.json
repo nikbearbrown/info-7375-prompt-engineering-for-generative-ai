@@ -28,5 +28,60 @@
   "fp": 0,
   "fn": 1,
   "cannot_tell_or_invalid": 0
+ },
+ {
+  "variant": "B-baseline",
+  "kind": "claude",
+  "n": 30,
+  "agree": 21,
+  "tp": 1,
+  "fp": 0,
+  "fn": 9,
+  "cannot_tell_or_invalid": 0,
+  "tool_called": null
+ },
+ {
+  "variant": "prompt-p2",
+  "kind": "claude",
+  "n": 30,
+  "agree": 29,
+  "tp": 10,
+  "fp": 0,
+  "fn": 0,
+  "cannot_tell_or_invalid": 1,
+  "tool_called": null
+ },
+ {
+  "variant": "context-title-only",
+  "kind": "claude",
+  "n": 30,
+  "agree": 18,
+  "tp": 1,
+  "fp": 0,
+  "fn": 9,
+  "cannot_tell_or_invalid": 5,
+  "tool_called": null
+ },
+ {
+  "variant": "setting-model-haiku",
+  "kind": "claude",
+  "n": 30,
+  "agree": 20,
+  "tp": 0,
+  "fp": 0,
+  "fn": 10,
+  "cannot_tell_or_invalid": 0,
+  "tool_called": null
+ },
+ {
+  "variant": "tools-jobscore",
+  "kind": "claude",
+  "n": 30,
+  "agree": 16,
+  "tp": 0,
+  "fp": 0,
+  "fn": 10,
+  "cannot_tell_or_invalid": 4,
+  "tool_called": 0
  }
 ]
