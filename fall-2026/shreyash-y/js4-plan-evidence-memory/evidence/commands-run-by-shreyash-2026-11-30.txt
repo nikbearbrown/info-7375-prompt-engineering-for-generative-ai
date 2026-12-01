@@ -1,0 +1,30 @@
+# Commands Shreyash ran himself, in the Claude Code session's shell, with their output exactly as the
+# session received it. Claude Code saved each one when it arrived. Run 1 arrived between 18:13 and
+# 19:13 EST on 2026-11-30: Claude Code's message asking for it ended right after commit 8b173f7
+# (18:13:30), and the session clock read 19:13:46 when Claude Code read the output.
+
+## Run 1: review finding F1, checked by Shreyash (the counterexample, run on the frozen PLAN v1)
+
+$ cd ~/"Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory" && python3 -m unittest -v tests.test_js4_plan
+test_a_budget_row_added_after_approval_is_refused (tests.test_js4_plan.Approval.test_a_budget_row_added_after_approval_is_refused) ... ok
+test_a_changed_appendix_is_refused (tests.test_js4_plan.Approval.test_a_changed_appendix_is_refused) ... ok
+test_the_plan_on_disk_is_the_approved_plan (tests.test_js4_plan.Approval.test_the_plan_on_disk_is_the_approved_plan) ... ok
+test_a_split_above_the_latest_row_is_refused (tests.test_js4_plan.Budgets.test_a_split_above_the_latest_row_is_refused) ... ok
+test_the_split_fits_the_latest_row (tests.test_js4_plan.Budgets.test_the_split_fits_the_latest_row) ... ok
+test_F1_v1_is_acyclic_but_a_seeded_day_cannot_run (tests.test_js4_plan.Executable.test_F1_v1_is_acyclic_but_a_seeded_day_cannot_run) ... ok
+test_a_cycle_is_found (tests.test_js4_plan.Executable.test_a_cycle_is_found) ... ok
+test_an_unknown_need_is_a_problem (tests.test_js4_plan.Executable.test_an_unknown_need_is_a_problem) ... ok
+test_every_edge_is_a_declared_need (tests.test_js4_plan.Executable.test_every_edge_is_a_declared_need) ... ok
+test_v2_runs_in_both_modes (tests.test_js4_plan.Executable.test_v2_runs_in_both_modes) ... ok
+test_an_edited_saved_file_is_refused (tests.test_js4_plan.ReplayMap.test_an_edited_saved_file_is_refused) ... ok
+test_the_real_map_matches_the_original_trace (tests.test_js4_plan.ReplayMap.test_the_real_map_matches_the_original_trace) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.019s
+
+OK
+
+# What run 1 shows: test_F1_... passed. On the frozen plan/PLAN-v1.md, the dependency graph is acyclic and
+# runs in LIVE mode, but in SEEDED mode A.verify, A.write-notes, B.verify, B.write-notes and report can
+# never start. That is review finding F1, the counterexample PLAN.md section 12 names. The test was
+# written by Claude Code (commit 0970d5f, before js4/plan.py existed); Shreyash ran it.
