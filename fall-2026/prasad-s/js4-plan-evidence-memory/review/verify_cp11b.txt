@@ -1,0 +1,42 @@
+Check of CP11b (706860f4), run by Prasad Shinde at 2026-11-28T001341Z
+CP11c's message says test_files_are_written_in_order_and_name_their_documents fails at CP11b, checked in a temporary worktree.
+That check ran: python3.13 -B -m unittest tests.test_summary_run, and reported FAILED (errors=1).
+--- 1. the earlier command again, with its error:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+  File "/private/tmp/js4_cp11b/fall-2026/prasad-s/js4-plan-evidence-memory/tests/test_summary_run.py", line 17, in <module>
+    import support
+ModuleNotFoundError: No module named 'support'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+--- 2. the same file, run the way the suite runs it (discover -s tests):
+..F................
+======================================================================
+FAIL: test_files_are_written_in_order_and_name_their_documents (test_summary_run.LiveRun.test_files_are_written_in_order_and_name_their_documents)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/js4_cp11b/fall-2026/prasad-s/js4-plan-evidence-memory/tests/test_summary_run.py", line 87, in test_files_are_written_in_order_and_name_their_documents
+    self.assertEqual((report["contract_version"], report["gate_version"]), ("v0.15", "v0.6"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('v0.16', 'v0.6') != ('v0.15', 'v0.6')
+
+First differing element 0:
+'v0.16'
+'v0.15'
+
+- ('v0.16', 'v0.6')
+?       ^
+
++ ('v0.15', 'v0.6')
+?       ^
+
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.092s
+
+FAILED (failures=1)

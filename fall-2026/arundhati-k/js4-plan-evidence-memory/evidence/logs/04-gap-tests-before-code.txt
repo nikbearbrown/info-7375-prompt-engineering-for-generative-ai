@@ -1,0 +1,13 @@
+# 2026-11-30 02:05 EST — gap-rule tests written BEFORE the code (PLAN §4 rule added after review R1/R2). Run by Claude Code.
+$ python3 -m unittest discover -s tests -t .
+ERROR: test_board_status_records_last_success_and_failure (tests.test_js4.GapRule.test_board_status_records_last_success_and_failure)
+ERROR: test_diff_failed_day1_board_uses_last_successful_snapshot (tests.test_js4.GapRule.test_diff_failed_day1_board_uses_last_successful_snapshot)
+ERROR: test_diff_failed_day2_board_is_incomplete_not_removed (tests.test_js4.GapRule.test_diff_failed_day2_board_is_incomplete_not_removed)
+ERROR: test_diff_no_earlier_success_is_incomplete (tests.test_js4.GapRule.test_diff_no_earlier_success_is_incomplete)
+ERROR: test_first_seen_after_gap_is_labelled (tests.test_js4.GapRule.test_first_seen_after_gap_is_labelled)
+ERROR: test_gap_closes_after_next_success_is_recorded (tests.test_js4.GapRule.test_gap_closes_after_next_success_is_recorded)
+ERROR: test_unseen_posting_after_gap_is_not_new (tests.test_js4.GapRule.test_unseen_posting_after_gap_is_not_new)
+ERROR: test_unseen_posting_without_gap_is_still_new (tests.test_js4.GapRule.test_unseen_posting_without_gap_is_still_new)
+ERROR: test_watcher_does_not_call_gap_posting_new (tests.test_js4.GapRule.test_watcher_does_not_call_gap_posting_new)
+Ran 63 tests in 0.025s
+FAILED (errors=9)

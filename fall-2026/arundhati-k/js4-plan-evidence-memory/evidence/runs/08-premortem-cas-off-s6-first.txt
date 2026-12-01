@@ -1,0 +1,31 @@
+# 2026-11-30 02:15 EST — run by Claude Code on Arundhati's go-ahead; PREMORTEM prediction committed at e399cdc9 BEFORE this trigger
+$ python3 run.py premortem --cas off --order s6-first
+G-PLAN open (PLAN.md at e399cdc9)
+{
+ "cas": false,
+ "order": [
+  "S6 day 2026-11-25",
+  "C-LIVE 2026-11-25 (stand-in)"
+ ],
+ "both_read_version": 1,
+ "writes": [
+  {
+   "writer": "S6 day 2026-11-25",
+   "outcome": "written",
+   "read_version": 1,
+   "version": 2
+  },
+  {
+   "writer": "C-LIVE 2026-11-25 (stand-in)",
+   "outcome": "written",
+   "read_version": 1,
+   "version": 3
+  }
+ ],
+ "final_version": 3,
+ "final_written_by": "C-LIVE 2026-11-25 (stand-in)",
+ "day2_listing_in_memory": "0 of 1088",
+ "live_results_in_memory": "40 of 40",
+ "rejections_logged": 0
+}
+exit=0

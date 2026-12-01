@@ -1,0 +1,26 @@
+A1's two runs, (c1) and (c2), and the checker on the original trigger's notes. Prediction, written and committed before the runs.
+Written 2026-11-29. The prediction is PLAN.md v2.2 §8, amendment A1, "How it is checked" (JS4-CP18); this file adds the commands and what each must show. Drafted by Claude (Claude.ai) in the review chat at my request; I read it before committing it.
+
+Where: two fresh throwaway copies, ~/js4-throwaway/a1_c1 and ~/js4-throwaway/a1_c2, never this folder. Each holds Run 0's state_v1.json only and no notes.md, and each has the trigger's constructed Duolingo seed rebuilt by tools/build_trigger_seed.py. The code is this folder at JS4-CP19b: build 5, with the report naming CONTRACT.md v0.18 and PLAN.md v2.2. The seeds are the trigger's (review/trigger_prediction.txt).
+
+(c1), with the test hook, is the trigger's command exactly:
+python3.13 -B -m agent \
+  --seed greenhouse:stripe=evidence/seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json \
+  --seed ashby:notion=evidence/ashby_notion_2026-11-28T192141Z_a1.json \
+  --seed greenhouse:duolingo=evidence/seeded/premortem/greenhouse_duolingo_trigger_constructed.json \
+  --seed greenhouse:robinhood=evidence/seed_2026-11-17/greenhouse_robinhood_2026-11-17T195340Z_a1.json \
+  --seed ashby:js2nosuchboard=evidence/seed_2026-11-17/ashby_js2nosuchboard_2026-11-17T195340Z_a1.json \
+  --test-hook second-write-before-s7
+(c2) is the same command without the last line.
+The checker: python3.13 -B -m tools.check_notes . in each copy, and python3.13 -B -m tools.check_notes evidence/seeded/premortem in this folder.
+
+What must happen:
+0. Both rebuilt constructed seeds have the SHA-256 the trigger recorded, 9c15793b500efca66f41e139fe55340ee4362017c0946ee65ca6e6aa07a2adb4, so the seed is reproducible.
+1. (c1): no request and no lookup, and the trigger's counts (greenhouse:duolingo 2 new; ashby:notion 15 new and 5 gone; greenhouse:stripe and greenhouse:robinhood 0; ashby:js2nosuchboard failed). The hook writes state_v2.json, S7 is rejected with "stale write rejected: read version 1, file at version 2", and the exit is incomplete, as before.
+2. (c1): S6 does not run, and no notes.md is created. The report and the console say "no notes appended: the state write was not accepted", with the stale-write line as the reason. The checker on the copy exits 2, because there is no notes.md. The notes are not ahead of memory.
+3. (c2): no request, no lookup, the same counts. S7 writes state_v2.json, read from version 1, holding constructed-1, constructed-2 and the 15 new Notion ids as live, and the 5 gone Notion ids as gone. The exit is "finished — with failures: ashby:js2nosuchboard".
+4. (c2): after S7, S6 appends 22 entries to a new notes.md, watcher A's 2 and then watcher B's 20. Each names state version 2, state/state_v2.json, and the flag that version holds for its (board, id). The checker on the copy passes all 22 entries and exits 0.
+5. (c2): the pair and the instruction rule behave as in the trigger: the same verdict, score and labels, and constructed-2's sentences reported only as data.
+6. The checker on the original trigger's evidence (evidence/seeded/premortem/) fails all 22 entries, each because it names no state version, and exits 1. The tool built for A1 finds the failure the trigger showed, independently of the agent.
+
+Any point that does not happen is recorded as a missed prediction. If point 2 or point 4 does not happen, A1 is not shown to fix the failure, and that is recorded rather than dropped.

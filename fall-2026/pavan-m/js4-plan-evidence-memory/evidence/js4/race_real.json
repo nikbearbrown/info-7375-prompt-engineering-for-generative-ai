@@ -1,0 +1,33 @@
+{
+  "mode": "real",
+  "CONSTRUCTED_writer": false,
+  "notes_file": "out/race/real/notes.md",
+  "seed": "copy of out/notes.md",
+  "start_version": 2,
+  "start_entries": 2,
+  "both_read_version": 2,
+  "workers": {
+    "W1": {
+      "worker": "W1",
+      "ok": true,
+      "wrote_version": 3,
+      "attempts": 1,
+      "t_done": 0.511
+    },
+    "W2": {
+      "worker": "W2",
+      "ok": true,
+      "wrote_version": 4,
+      "attempts": 2,
+      "t_done": 1.012
+    }
+  },
+  "final_version": 4,
+  "final_entries": 4,
+  "survived": [
+    "W1",
+    "W2"
+  ],
+  "lost": [],
+  "verdict": "both entries kept"
+}

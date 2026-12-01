@@ -1,0 +1,11 @@
+# 2026-11-30 02:41 EST — sense tests written BEFORE the code, after run 11 showed 'sponsor'/'Visa' business senses. Run by Claude Code.
+$ python3 -m unittest discover -s tests -t .
+ERROR: test_mentions_bin_sponsorship_card_visa_fails (tests.test_js4.AuthSense.test_mentions_bin_sponsorship_card_visa_fails)
+ERROR: test_mentions_executive_sponsor_fails (tests.test_js4.AuthSense.test_mentions_executive_sponsor_fails)
+ERROR: test_mentions_only_checks_mentions_claims (tests.test_js4.AuthSense.test_mentions_only_checks_mentions_claims)
+ERROR: test_mentions_real_sponsorship_statement_passes (tests.test_js4.AuthSense.test_mentions_real_sponsorship_statement_passes)
+FAIL: test_silent_card_network_visa_is_not_work_auth (tests.test_js4.AuthSense.test_silent_card_network_visa_is_not_work_auth)
+FAIL: test_silent_employment_eligibility_fails (tests.test_js4.AuthSense.test_silent_employment_eligibility_fails)
+FAIL: test_silent_executive_sponsorship_is_not_work_auth (tests.test_js4.AuthSense.test_silent_executive_sponsorship_is_not_work_auth)
+Ran 78 tests in 0.026s
+FAILED (failures=3, errors=4)

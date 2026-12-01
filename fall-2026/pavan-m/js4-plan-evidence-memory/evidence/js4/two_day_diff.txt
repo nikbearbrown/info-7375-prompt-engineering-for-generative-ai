@@ -1,0 +1,44 @@
+run: 2026-11-30T151946 | seeded: False | label: live run
+
+greenhouse:gleanwork: keys=['status', 'raw_file', 'memory_before', 'new', 'gone', 'still_count']
+  memory v2 (Nov 29 23:48) -> v3 (Nov 30 15:19)  new=0 gone=1
+  4732667005 status=gone first_seen=unknown (migrated) last_seen=2026-11-29T234851 gone_since=2026-11-30T151946
+     source={'board': 'greenhouse:gleanwork', 'raw_file': 'out/runs/2026-11-29T234851/raw/greenhouse_gleanwork.json', 'run': '2026-11-29T234851'}
+     gone_evidence={'absent_from': 'out/runs/2026-11-30T151946/raw/greenhouse_gleanwork.json', 'run': '2026-11-30T151946'}
+
+lever:palantir: keys=['status', 'raw_file', 'memory_before', 'new', 'gone', 'still_count']
+  memory v2 (Nov 29 23:48) -> v3 (Nov 30 15:19)  new=1 gone=3
+  ac42f0dd-c4df-44c9-895a-773f698a5c49 status=live first_seen=2026-11-30T151946 last_seen=2026-11-30T151946 gone_since=None
+     source={'board': 'lever:palantir', 'raw_file': 'out/runs/2026-11-30T151946/raw/lever_palantir.json', 'run': '2026-11-30T151946'}
+  1a581b97-ce5b-4b4c-84b0-dd54cf8cfe14 status=gone first_seen=unknown (migrated) last_seen=2026-11-29T234851 gone_since=2026-11-30T151946
+     source={'board': 'lever:palantir', 'raw_file': 'out/runs/2026-11-29T234851/raw/lever_palantir.json', 'run': '2026-11-29T234851'}
+     gone_evidence={'absent_from': 'out/runs/2026-11-30T151946/raw/lever_palantir.json', 'run': '2026-11-30T151946'}
+  20f220d8-02bb-404f-bbf1-1022ff3df6b7 status=gone first_seen=unknown (migrated) last_seen=2026-11-29T234851 gone_since=2026-11-30T151946
+     source={'board': 'lever:palantir', 'raw_file': 'out/runs/2026-11-29T234851/raw/lever_palantir.json', 'run': '2026-11-29T234851'}
+     gone_evidence={'absent_from': 'out/runs/2026-11-30T151946/raw/lever_palantir.json', 'run': '2026-11-30T151946'}
+  9804d4d1-bd2f-42d5-ae3e-3e3e51aa3830 status=gone first_seen=unknown (migrated) last_seen=2026-11-29T234851 gone_since=2026-11-30T151946
+     source={'board': 'lever:palantir', 'raw_file': 'out/runs/2026-11-29T234851/raw/lever_palantir.json', 'run': '2026-11-29T234851'}
+     gone_evidence={'absent_from': 'out/runs/2026-11-30T151946/raw/lever_palantir.json', 'run': '2026-11-30T151946'}
+
+ashby:openai: keys=['status', 'raw_file', 'memory_before', 'new', 'gone', 'still_count']
+  memory v2 (Nov 29 23:48) -> v3 (Nov 30 15:19)  new=9 gone=13
+  10a7b54a-4309-4e01-a20b-e35a03b5462f status=live first_seen=2026-11-30T151946 last_seen=2026-11-30T151946 gone_since=None
+     source={'board': 'ashby:openai', 'raw_file': 'out/runs/2026-11-30T151946/raw/ashby_openai.json', 'run': '2026-11-30T151946'}
+  1b4d1f86-7b2a-438c-aa6a-c4beacf9e2f5 status=live first_seen=2026-11-30T151946 last_seen=2026-11-30T151946 gone_since=None
+     source={'board': 'ashby:openai', 'raw_file': 'out/runs/2026-11-30T151946/raw/ashby_openai.json', 'run': '2026-11-30T151946'}
+  1be72f46-cbf0-4039-9b62-615b6238cdac status=live first_seen=2026-11-30T151946 last_seen=2026-11-30T151946 gone_since=None
+     source={'board': 'ashby:openai', 'raw_file': 'out/runs/2026-11-30T151946/raw/ashby_openai.json', 'run': '2026-11-30T151946'}
+  1ae64ddb-505f-4ad2-a731-3a857e94edee status=gone first_seen=unknown (migrated) last_seen=2026-11-29T234851 gone_since=2026-11-30T151946
+     source={'board': 'ashby:openai', 'raw_file': 'out/runs/2026-11-29T234851/raw/ashby_openai.json', 'run': '2026-11-29T234851'}
+     gone_evidence={'absent_from': 'out/runs/2026-11-30T151946/raw/ashby_openai.json', 'run': '2026-11-30T151946'}
+  38388825-65f9-46c5-b5f4-c783d1fb17d4 status=gone first_seen=unknown (migrated) last_seen=2026-11-29T234851 gone_since=2026-11-30T151946
+     source={'board': 'ashby:openai', 'raw_file': 'out/runs/2026-11-29T234851/raw/ashby_openai.json', 'run': '2026-11-29T234851'}
+     gone_evidence={'absent_from': 'out/runs/2026-11-30T151946/raw/ashby_openai.json', 'run': '2026-11-30T151946'}
+  3ae71c21-60dd-42b2-a913-58df05988976 status=gone first_seen=unknown (migrated) last_seen=2026-11-29T234851 gone_since=2026-11-30T151946
+     source={'board': 'ashby:openai', 'raw_file': 'out/runs/2026-11-29T234851/raw/ashby_openai.json', 'run': '2026-11-29T234851'}
+     gone_evidence={'absent_from': 'out/runs/2026-11-30T151946/raw/ashby_openai.json', 'run': '2026-11-30T151946'}
+
+liveness checks this run:
+  greenhouse:gleanwork 4732667005 claim=gone status=404 -> supported
+  greenhouse:gleanwork 4006734005 claim=live (KEEP) status=200 -> supported
+  greenhouse:gleanwork 4428090005 claim=live (KEEP) status=200 -> supported

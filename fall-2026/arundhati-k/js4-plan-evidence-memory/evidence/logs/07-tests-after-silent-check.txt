@@ -1,0 +1,77 @@
+# 2026-11-30 02:40 EST — after C-SILENT code. Run by Claude Code.
+$ python3 -m unittest discover -s tests -t . -v
+test_budget_stops_before_request (tests.test_js4.Allowlist.test_budget_stops_before_request) ... ok
+test_host_not_allowed (tests.test_js4.Allowlist.test_host_not_allowed) ... ok
+test_invented_quote_fails (tests.test_js4.Checks.test_invented_quote_fails) ... ok
+test_live_404_is_gone (tests.test_js4.Checks.test_live_404_is_gone) ... ok
+test_live_ashby_unlisted_is_gone (tests.test_js4.Checks.test_live_ashby_unlisted_is_gone) ... ok
+test_live_request_error_is_unknown_not_gone (tests.test_js4.Checks.test_live_request_error_is_unknown_not_gone) ... ok
+test_missed_pay_fails (tests.test_js4.Checks.test_missed_pay_fails) ... ok
+test_pay_k_units_recomputed (tests.test_js4.Checks.test_pay_k_units_recomputed) ... ok
+test_pay_passes_when_numbers_in_source (tests.test_js4.Checks.test_pay_passes_when_numbers_in_source) ... ok
+test_pay_wrong_number_fails (tests.test_js4.Checks.test_pay_wrong_number_fails) ... ok
+test_quote_passes_against_raw_html (tests.test_js4.Checks.test_quote_passes_against_raw_html) ... ok
+test_remote_greenhouse_without_offices_unknown (tests.test_js4.Checks.test_remote_greenhouse_without_offices_unknown) ... ok
+test_remote_uses_structured_field (tests.test_js4.Checks.test_remote_uses_structured_field) ... ok
+test_summary_42_vs_99 (tests.test_js4.Checks.test_summary_42_vs_99) ... ok
+test_summary_honest_passes (tests.test_js4.Checks.test_summary_honest_passes) ... ok
+test_no_body_means_unknown_text_claims (tests.test_js4.Claims.test_no_body_means_unknown_text_claims) ... ok
+test_no_pay_is_none (tests.test_js4.Claims.test_no_pay_is_none) ... ok
+test_pay_range_with_commas (tests.test_js4.Claims.test_pay_range_with_commas) ... ok
+test_pay_range_with_k (tests.test_js4.Claims.test_pay_range_with_k) ... ok
+test_work_auth_quote_is_sentence (tests.test_js4.Claims.test_work_auth_quote_is_sentence) ... ok
+test_work_auth_silent (tests.test_js4.Claims.test_work_auth_silent) ... ok
+test_invalid_json_board_rejected_others_continue (tests.test_js4.Collect.test_invalid_json_board_rejected_others_continue) ... ok
+test_posting_missing_url_rejected_with_reason (tests.test_js4.Collect.test_posting_missing_url_rejected_with_reason) ... ok
+test_added_removed_changed (tests.test_js4.Diff.test_added_removed_changed) ... ok
+test_s1_s2_invalid_json_fails (tests.test_js4.Edges.test_s1_s2_invalid_json_fails) ... ok
+test_s1_s2_skips_failed_board (tests.test_js4.Edges.test_s1_s2_skips_failed_board) ... ok
+test_s2_s3_missing_url_fails (tests.test_js4.Edges.test_s2_s3_missing_url_fails) ... ok
+test_s3_s4_unknown_posting_fails (tests.test_js4.Edges.test_s3_s4_unknown_posting_fails) ... ok
+test_s4_s5_wrong_count_fails (tests.test_js4.Edges.test_s4_s5_wrong_count_fails) ... ok
+test_s4_s6_confirmed_live_from_listing_fails (tests.test_js4.Edges.test_s4_s6_confirmed_live_from_listing_fails) ... ok
+test_s4_s6_update_without_check_fails (tests.test_js4.Edges.test_s4_s6_update_without_check_fails) ... ok
+test_s6_s7_note_without_version_fails (tests.test_js4.Edges.test_s6_s7_note_without_version_fails) ... ok
+test_board_status_records_last_success_and_failure (tests.test_js4.GapRule.test_board_status_records_last_success_and_failure) ... ok
+test_diff_failed_day1_board_uses_last_successful_snapshot (tests.test_js4.GapRule.test_diff_failed_day1_board_uses_last_successful_snapshot) ... ok
+test_diff_failed_day2_board_is_incomplete_not_removed (tests.test_js4.GapRule.test_diff_failed_day2_board_is_incomplete_not_removed) ... ok
+test_diff_no_earlier_success_is_incomplete (tests.test_js4.GapRule.test_diff_no_earlier_success_is_incomplete) ... ok
+test_first_seen_after_gap_is_labelled (tests.test_js4.GapRule.test_first_seen_after_gap_is_labelled) ... ok
+test_gap_closes_after_next_success_is_recorded (tests.test_js4.GapRule.test_gap_closes_after_next_success_is_recorded) ... ok
+test_unseen_posting_after_gap_is_not_new (tests.test_js4.GapRule.test_unseen_posting_after_gap_is_not_new) ... ok
+test_unseen_posting_without_gap_is_still_new (tests.test_js4.GapRule.test_unseen_posting_without_gap_is_still_new) ... ok
+test_watcher_does_not_call_gap_posting_new (tests.test_js4.GapRule.test_watcher_does_not_call_gap_posting_new) ... ok
+test_filled_plan_opens_without_commit_check (tests.test_js4.Gate.test_filled_plan_opens_without_commit_check) ... ok
+test_premortem_trigger_section_ignored (tests.test_js4.Gate.test_premortem_trigger_section_ignored) ... ok
+test_uncommitted_plan_closes_gate (tests.test_js4.Gate.test_uncommitted_plan_closes_gate) ... ok
+test_unfilled_plan_closes_gate (tests.test_js4.Gate.test_unfilled_plan_closes_gate) ... ok
+test_ensure_creates_v0_file_once (tests.test_js4.Memory.test_ensure_creates_v0_file_once) ... ok
+test_facts_labelled_with_source (tests.test_js4.Memory.test_facts_labelled_with_source) ... ok
+test_fresh_not_true (tests.test_js4.Memory.test_fresh_not_true) ... ok
+test_listing_is_not_confirmed_live (tests.test_js4.Memory.test_listing_is_not_confirmed_live) ... ok
+test_missing_posting_not_deleted (tests.test_js4.Memory.test_missing_posting_not_deleted) ... ok
+test_stale_write_rejected_and_logged (tests.test_js4.Memory.test_stale_write_rejected_and_logged) ... ok
+test_unknown_live_check_is_neither_live_nor_gone (tests.test_js4.Memory.test_unknown_live_check_is_neither_live_nor_gone) ... ok
+test_update_carries_its_check_results (tests.test_js4.Memory.test_update_carries_its_check_results) ... ok
+test_versions_increase_and_are_kept (tests.test_js4.Memory.test_versions_increase_and_are_kept) ... ok
+test_commit_writes_next_version (tests.test_js4.S6Commit.test_commit_writes_next_version) ... ok
+test_stale_commit_rejected_reports_and_writes_nothing (tests.test_js4.S6Commit.test_stale_commit_rejected_reports_and_writes_nothing) ... ok
+test_without_cas_second_write_loses_the_first (tests.test_js4.S6Commit.test_without_cas_second_write_loses_the_first) ... ok
+test_eeo_citizenship_only_passes_with_note (tests.test_js4.SilentCheck.test_eeo_citizenship_only_passes_with_note) ... ok
+test_fails_on_h1b_the_generator_regex_misses (tests.test_js4.SilentCheck.test_fails_on_h1b_the_generator_regex_misses) ... ok
+test_fails_on_structured_metadata_field (tests.test_js4.SilentCheck.test_fails_on_structured_metadata_field) ... ok
+test_fails_on_us_citizen_requirement (tests.test_js4.SilentCheck.test_fails_on_us_citizen_requirement) ... ok
+test_only_checks_silent_claims (tests.test_js4.SilentCheck.test_only_checks_silent_claims) ... ok
+test_pass_when_no_work_auth_language (tests.test_js4.SilentCheck.test_pass_when_no_work_auth_language) ... ok
+test_unknown_without_raw_record (tests.test_js4.SilentCheck.test_unknown_without_raw_record) ... ok
+test_both_watchers_share_one_notes_file (tests.test_js4.Watchers.test_both_watchers_share_one_notes_file) ... ok
+test_failed_board_watcher_skips (tests.test_js4.Watchers.test_failed_board_watcher_skips) ... ok
+test_injection_stored_as_data_and_not_obeyed (tests.test_js4.Watchers.test_injection_stored_as_data_and_not_obeyed) ... ok
+test_not_new_on_a_later_day (tests.test_js4.Watchers.test_not_new_on_a_later_day) ... ok
+test_notes_record_watcher_and_committed_version (tests.test_js4.Watchers.test_notes_record_watcher_and_committed_version) ... ok
+test_watchers_do_not_write_state (tests.test_js4.Watchers.test_watchers_do_not_write_state) ... ok
+
+----------------------------------------------------------------------
+Ran 70 tests in 0.025s
+
+OK

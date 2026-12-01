@@ -37,7 +37,9 @@ Drafted by Claude Code on 2026-11-25. Ashwin reviews it with Codex.
 - **Clearance rule for labeling:** "keep clearance cases uncertain where Supriya's eligibility is unknown. Don't
   treat willingness as eligibility."
 - **Audit verdicts:** supplied the 47 AI-assisted verdicts. Ashwin then stated they were Codex suggestions inferred
-  from the held-out labels, not independent hand judgments (corrected in `b03e6b29`).
+  from the held-out labels, not independent hand judgments (corrected in `b03e6b29`). Later on 2026-11-25 Ashwin
+  confirmed all 47 unchanged (`7e5c3d02`). That confirmation came after seeing the suggestions and the filter
+  results, and no per-posting reason was recorded, so it is a confirmation, not a blind judgment.
 - **The v1.1 change:** instructed it (the narrow Mission Manager exception), and kept the held-out comparison
   labeled potentially contaminated.
 - **Trust decisions and sign-off:** approved both trust decisions and the sign-off wording on 2026-11-25. Codex
@@ -49,8 +51,16 @@ Drafted by Claude Code on 2026-11-25. Ashwin reviews it with Codex.
   I6 and I9; disagreed with I5 and I7, which are recorded as unresolved; accepted I8 only as a limitation.
 - **Ran the tests personally:** 55 tests at `b616bc09`, OK, exit 0 (`drafting/checks-run-by-ashwin.txt`).
 - **FRICTIONAL.md:** supplied draft lines written with Codex, and confirmed them on 2026-11-25 as descriptions of
-  the recorded events. Asked that the three personal slots be marked "Not supplied".
-- **Not done by Ashwin:** any of the 47 hand verdicts or any human claim labels.
+  the recorded events. Asked that the three personal slots be marked "Not supplied"; later that evening chose and approved one Claude-drafted option for each.
+- **Not done by Ashwin before `7e5c3d02`:** blind audit verdicts, per-posting reasons, or human claim labels. The
+  blind checks added afterwards are in `audit/BLIND-EXTRA.md`, which counts only what Ashwin actually filled in.
+
+- **After a strict TA-style review (2026-11-25, evening; review text pasted by Ashwin):** Claude Code wrote
+  `jobfilter/such_as.py`, `jobfilter/preinit_probe.py` and `jobfilter/blind_extra.py` with their tests, ran the
+  before-`initialize` probes on both servers (22:25 UTC), and drew the blind worksheets. The 20 verdicts, 15 claim labels
+  and 2 hand scores in `audit/BLIND-EXTRA.md` are Ashwin's choices in chat (no recommended answer shown; 9 verdicts, H12 and H13 were changed after TA-style reviews, H12 because Claude Code's card had stated a false fact; the verdicts from a four-option form (6 corrected by Ashwin after review); the
+  card-fact reasons, the FILTER.md section 10 rows of that evening, one Frictional paragraph and the SIGNOFF addendum
+  were drafted by Claude Code and approved by Ashwin. A Claude Code subagent wrote `tests/test_recompute_v10.py`.
 
 ## What Codex contributed (as relayed by Ashwin)
 
@@ -89,6 +99,9 @@ Drafted by Claude Code on 2026-11-25. Ashwin reviews it with Codex.
   - Committed `cf210f14` before its test passed, fixed in `036e6fae`.
   - Recorded Codex's 29 excerpt-based claim labels as Ashwin's own (`2d01d368` … `e13682ec`, `267dfff9`); Ashwin
     corrected that on 2026-11-25.
+  - Told Ashwin, on claim card H12 and then in SHORTLIST.md (`ed75078f`), that "relocation" never appears in a
+    posting. It does ("Relocation assistance"); a case-sensitive search missed it. Corrected after a second
+    TA-style review, and Ashwin re-labeled H12 with the correct fact.
   - Printed the held-out labels while checking the sheet, which is one reason the held-out comparison is
     potentially contaminated.
 
@@ -101,7 +114,11 @@ Each is a real, dated `claude -p` response, saved unchanged. No fixture is prese
 
 ## Post-package Codex review and corrections (2026-11-25)
 
-Codex compared every ZIP file to commit `744630b1` and ran the 56 tests on Python 3.9.6 and 3.12.15.
+Codex compared every file of the **first** ZIP to commit `744630b1` and ran the 56 tests then present on Python
+3.9.6 and 3.12.15. That check covers only the first package: the folder changed after `744630b1`. Every later ZIP
+is built with `git archive` from the exact pushed commit named in that submission's Canvas comment, and its
+extracted copy is re-tested (README, "From the submitted ZIP"). A file cannot name the commit that contains it, so
+the final hash is in the Canvas comment, not here.
 An initial concurrent run collided on shared test temporary paths; separate runs passed. The ZIP contains
 103 files and 22 directory entries, not 125 files. Codex corrected stale approval/status wording, documented
 the repository-only corpus rebuild dependency, and narrowed audit uncertainty statements to resolved labels
