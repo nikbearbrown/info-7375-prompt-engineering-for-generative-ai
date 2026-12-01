@@ -51,7 +51,7 @@ python3 experiments/run_variants.py score
 ```
 
 What each one does:
-- **Tests:** 42 tests, offline.
+- **Tests:** 43 tests, offline.
 - **Wrong versions:** plants FILTER.md's 4 wrong versions in a copy of the code; each is caught by 2–4 tests.
 - **`filter.py`:** applies `filter-v1.2` to the saved collection and writes `filter-v1.2.json`.
 - **`shortlist/build.py`:** rebuilds the labeled shortlist.
