@@ -74,7 +74,7 @@ class Server(unittest.TestCase):
         self.assertFalse(r["isError"])
         body = json.loads(r["content"][0]["text"])
         self.assertEqual(body["decision"], "keep")
-        self.assertEqual(body["filter_version"], "filter-v1.1")
+        self.assertEqual(body["filter_version"], "filter-v1.2")
         self.assertTrue(any(c["id"] == "C4" and c["label"] == "supported" for c in body["claims"]))
 
     def test_unknown_posting_is_tool_error_not_invented(self):

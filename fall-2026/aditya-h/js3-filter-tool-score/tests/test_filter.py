@@ -16,7 +16,7 @@ PM_TEXT = "In this role you will own the payments roadmap. You will partner with
 
 class Scoring(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(FILTER_VERSION, "filter-v1.1")
+        self.assertEqual(FILTER_VERSION, "filter-v1.2")
 
     def test_role_plus_one_topic_is_kept(self):
         s = score(post(1, "Product Manager, Billing", PM_TEXT))
@@ -148,3 +148,40 @@ class EvidenceRules(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class V12_RulesFromTheAudit(unittest.TestCase):
+    """filter-v1.2 (Aditya's decisions after the audit, 2026-11-30). Written before the v1.2 code."""
+
+    def test_added_role_words(self):
+        for t in ("Product Management, Research", "Manager, Product Program Management", "Product Engineer, Cyber"):
+            with self.subTest(t=t):
+                self.assertEqual(score(post(50, t, "You will own AI features."))["role_points"], 3)
+
+    def test_measured_and_rejected_words_stay_out(self):
+        for t in ("Talent Program Manager", "GTM Strategy & Operations, Frontier", "Product Designer, Payments"):
+            with self.subTest(t=t):
+                self.assertEqual(score(post(51, t, "You will own AI features."))["role_points"], 0)
+
+
+class SecondTestPerWrongVersion(unittest.TestCase):
+    """A second, independent test for each FILTER.md wrong version (added after the harness showed 1 each)."""
+
+    def test_wv1_ai_inside_words_and_nosql(self):
+        for txt in ("You will maintain our email tooling.", "You will design NoSQL stores.", "You will move at a rapid pace."):
+            with self.subTest(txt=txt):
+                self.assertEqual(score(post(60, "Product Manager", txt))["topic_points"], 0)
+
+    def test_wv2_higher_score_beats_newer_date(self):
+        older_high = post("x", "Product Manager", "You will own payments and AI.", published="2026-01-01T00:00:00Z")
+        newer_low = post("y", "Product Manager", "You will own payments.", published="2026-11-29T00:00:00Z")
+        self.assertEqual([s["id"] for s in rank([score(newer_low), score(older_high)])], ["x", "y"])
+
+    def test_wv3_no_text_never_counted_as_reject_in_run_filter(self):
+        out = run_filter([post(61, "Product Manager", "", us=False, loc="London")])
+        self.assertEqual((len(out["cannot_tell"]), len(out["rejected"])), (1, 0))
+
+    def test_wv4_topic_in_benefits_sentence_is_insufficient(self):
+        p = post(62, "Product Manager", "You will own onboarding. We offer an AI-powered wellness app as a benefit.")
+        c3 = [c for c in claims(p, score(p)) if c["id"] == "C3" and c["topic"] == "ai"]
+        self.assertEqual(c3[0]["label"], "insufficient")

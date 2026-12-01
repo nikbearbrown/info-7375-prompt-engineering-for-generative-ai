@@ -1,6 +1,6 @@
 # FILTER — Job-Search Agent 3: the filter and the evidence rules, written before the build
 
-**Author:** Aditya Hasija · **Written:** 2026-11-30, before any JS3 code · **Filter version:** `filter-v1.1` (see the change record)
+**Author:** Aditya Hasija · **Written:** 2026-11-30, before any JS3 code · **Filter version:** `filter-v1.2` (see the change record)
 
 **Provenance:** Aditya chose, in the Claude Code chat on 2026-11-30:
 - the role words: the JS1 five plus Aditya's JS2 additions (growth manager, business analyst, AI product);
@@ -18,7 +18,7 @@ A posting from the collection is scored on three fields only: its **title**, its
 
 | part | rule | points | reason (one line each) |
 |---|---|---|---|
-| **Role words** (title only) | the title contains, as a phrase (no letter right before or after it), any of: `product manager`, `product analyst`, `product operations`, `product strategy`, `product owner` | **3** | JS1's five product-family phrases; Maya's two jobs are PM titles. |
+| **Role words** (title only; v1.2 adds `product management`, `product program`, `product engineer`) | the title contains, as a phrase (no letter right before or after it), any of: `product manager`, `product analyst`, `product operations`, `product strategy`, `product owner` | **3** | JS1's five product-family phrases; Maya's two jobs are PM titles. |
 | | … or `growth manager` | 3 | Aditya's JS2 reflection: growth roles run product funnels, which matches Maya's "funnel analytics" skill. |
 | | … or `business analyst` | 3 | Aditya's JS2 reflection: an analyst path that uses Maya's SQL / Power BI skills. |
 | | … or `ai product` (e.g. "AI Product Builder", "AI Product Lead") | 3 | Aditya's JS2 reflection: Maya's current title is "AI Product Manager". |
@@ -41,6 +41,9 @@ A posting from the collection is scored on three fields only: its **title**, its
 |---|---|---|---|
 | `filter-v1.0` | 2026-11-30 | initial | — (written before any data was run through it) |
 | `filter-v1.1` | 2026-11-30 | **keep now requires a role word.** The v1.0 text "score ≥ 4 AND US" would keep a title with no role word whose text hits 4 topic groups (e.g. "Software Engineer" mentioning AI, payments, APIs, SQL and healthcare). That contradicts the option Aditya chose ("a role word plus at least one topic word"). | caught by `test_topics_without_role_rejected` and the ranking test, both written from Aditya's choice, **before any collected posting was filtered**. It was a transcription error in the gate, not a measured rule change. |
+| `filter-v1.2` | 2026-11-30 | **added** role words `product management`, `product program`, `product engineer` | reject audit (`audit/REPORT.md`): Aditya judged #40 "Product Management, Research", #5 "Manager, Product Program Management" and #30 "Product Engineer, Cyber" worth Maya's time, and v1.1 rejected all three. Measured on all 2,736 postings: +1, +1 and +2 kept. Decided by Aditya. |
+| — (rejected) | 2026-11-30 | **considered and rejected:** `product designer` (+29 kept), `strategy & operations` (+18), `program manager` (+100) | the same measurement. Aditya judged program-manager titles #9 and #17 not worth her time; +100 and +18 would mostly add titles like them, and +29 designer roles are a different job family for a PM persona. **Known cost:** #7 "Product Designer, Payments" and #42 "GTM Strategy & Operations" stay missed. Decided by Aditya. |
+| — (measured, not changed in the filter) | 2026-11-30 | **false friend:** the `payments` group matched in **747 of 767** Stripe postings, mostly from Stripe's company description | `audit/REPORT.md`; the score experiment tests a candidate fix (points only for topics in role sentences) on the held-out labels |
 
 ## 2. Evidence rules (the source-grounded shortlist)
 

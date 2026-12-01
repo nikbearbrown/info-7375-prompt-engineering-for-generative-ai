@@ -4,9 +4,10 @@ import pathlib
 import re
 import sys
 
-FILTER_VERSION = "filter-v1.1"  # v1.1: keep requires a role word (FILTER.md change record)
+FILTER_VERSION = "filter-v1.2"  # v1.1: keep requires a role word; v1.2: 3 role words from the audit
 ROLE_WORDS = ("product manager", "product analyst", "product operations", "product strategy", "product owner",
-              "growth manager", "business analyst", "ai product")
+              "growth manager", "business analyst", "ai product",
+              "product management", "product program", "product engineer")  # v1.2, from the reject audit
 ROLE_POINTS = 3          # hand-set (Aditya, 2026-11-30)
 TOPIC_POINT = 1          # hand-set (Aditya)
 TOPIC_CAP = 4            # hand-set (Aditya)
