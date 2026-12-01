@@ -88,7 +88,7 @@ The server refuses run or transcript paths outside this folder.
 
 ## Sign-off — Job-Search Agent 3
 
-*Drafted by Claude Code on 2026-11-30 for Aditya to edit, then sign or withhold.*
+*Drafted by Claude Code on 2026-11-30; reviewed and signed by Aditya in chat on 2026-11-30 (signature transcribed verbatim).*
 
 **Checked**
 - **The filter does what FILTER.md says:**
@@ -102,7 +102,7 @@ The server refuses run or transcript paths outside this folder.
 - **Every score number is recomputable** from saved replies (`run_variants.py score`).
 
 **How**
-- **By hand (me):** 85 posting verdicts (55 audit + 30 held-out), all the filter-rule decisions, and the claim-label spot-check.
+- **By hand (me):** 85 posting verdicts (55 audit + 30 held-out), all the filter-rule decisions, and the claim-label spot-check (8 of 8 agree with the code; I differ from Claude's reading on #5).
 - **With tests written before the code:** FILTER.md's tests came before the implementation (`7744f7a8` before `11f9753a`), and each later fix was test-first. Claude Code wrote the tests from my decisions.
 - **By recomputation:** the Wilson intervals, the scores from saved replies, and the 747/767 false-friend count.
 - **With Claude's help:** all the code, the drafts, the tool evaluations and the live runs.
@@ -122,7 +122,7 @@ The server refuses run or transcript paths outside this folder.
 - That anything was trained. Behavior changed because files changed.
 - That the agent applies, emails, messages or logs in. It never does.
 
-**Signed or withheld:** ____________ (name, date)
+**Signed or withheld:** Signed: Aditya Hasija, 2026-11-30
 
 ## Driver's seat
 

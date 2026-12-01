@@ -44,8 +44,8 @@ In this collection, case 1 never happened (all 2,736 postings had text). It's te
 
 ## The evidence rule has its own false friend
 
-C3's "sentence about the role" test is a cue-word list, and `you` is on it. So a sentence that addresses the reader but isn't about the job counts as a role sentence. Example from the random spot-check draw, #5 "Senior Product Engineer, Education": the code labels "the work involves AI" **supported** from "You can read more about how we approach teaching and learning AI." That's a link-out sentence, not a job duty. It's the same failure mode as the C4 abstention counterexample: a mechanical cue stands in for meaning.
+C3's "sentence about the role" test is a cue-word list, and `you` is on it. So a sentence that addresses the reader but isn't about the job counts as a role sentence. Example from the random spot-check draw, #5 "Senior Product Engineer, Education": the code labels "the work involves AI" **supported** from "You can read more about how we approach teaching and learning AI." In Claude Code's reading, that's a link-out sentence, not a job duty: the same failure mode as the C4 abstention counterexample, where a mechanical cue stands in for meaning. **Aditya's hand spot-check verdict on this label was "agree"** (with the code), so the two readings differ and both are recorded.
 
 ## Spot-check of the code's labels
 
-[`../audit/claim-spotcheck.md`](../audit/claim-spotcheck.md) has 8 C3/C4 labels drawn at random (seed 20261202), checked by Aditya by hand against the quoted evidence. The results are recorded there.
+[`../audit/claim-spotcheck.md`](../audit/claim-spotcheck.md) has 8 C3/C4 labels drawn at random (seed 20261202), checked by Aditya by hand against the quoted evidence: **8 of 8 agree** with the code's label, with one recorded disagreement between Aditya and Claude Code's reading (#5).

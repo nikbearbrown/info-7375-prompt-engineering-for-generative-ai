@@ -28,7 +28,13 @@
 
 ## Part 2 — My reflections (Aditya)
 
-*To be written by Aditya, in Aditya's own words:*
-- *What surprised me:*
-- *What I accepted, changed or rejected from Claude, and why:*
-- *What I would do differently:*
+*Written by Aditya in chat on 2026-11-30. At Aditya's request, as in JS2, Claude Code fixed only the grammar; the original is kept below.*
+
+- **What surprised me:** a lot of the postings were surprisingly not a fit, and the selection criteria had to be tightened early on.
+- **What I'd do differently:** relevant product roles are sometimes worded differently, so there's a lot of work left to fine-tune the agent to the specifics.
+- **What I accepted from Claude:** most of what Claude did was spot-on, and I accepted most of it.
+
+<details><summary>Original wording (verbatim)</summary>
+
+i think a lot of the posts were surprisingly not a fit, and the criteria for selection had to be tightened initially. However, the product roles that are relevant can sometimes be worded differently, so theres a lot of work to be done to be able to fine-tune the agent to the specifics. Most of what claude did was spot-on, and i think i mostly accepted it.
+</details>
