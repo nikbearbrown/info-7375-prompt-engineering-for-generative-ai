@@ -16,7 +16,15 @@ any JS4 code or run.
 - **v2 is approved.** Shreyash chose "Approve v2" in a dialog, answered between 15:45 and 17:05 EST.
   Claude Code wrote `plan/APPROVED.json` from that answer: his words, the time, and the sha256 of
   Appendix A and of the budget table, the two parts P0 checks before every run (v2, F11).
-- **v2.1 and v2.2 change only the text** (section 13). They await his approval.
+- **v2.1 and v2.2 change only the text** (section 13). Shreyash approved both in the session at 19:15
+  EST. His words:
+
+  > If you agree after reading section 13:
+  > I approve PLAN v2.1 and v2.2 because the changes are only in the text and do not change how the watchers run.
+
+  *Claude Code's note:* the plan's executable part (Appendix A and the budget table) did not change,
+  so `plan/APPROVED.json` still matches. The code that runs the watchers did change in `469f417`, the
+  review fixes, and v2.2's text records those changes.
 - **What ran before he approved v2.1:** the three check changes logged in v2.1 were made after smoke
   run 1 and were already in the code when Day 1 and Day 2 ran.
 
@@ -557,8 +565,8 @@ numbers.
 |---|---|---|---|
 | v1 | 2026-11-30, 15:21 EST (`ef600c73`) | drafted by Claude Code from Shreyash's decisions; committed before any JS4 code or run | — |
 | v2 | 2026-11-30, 15:44 EST | the 12 findings applied (each change marked "(v2, F<n>)"); Shreyash's review decisions in section 0; the review record in section 12; Appendix B; predictions 5–7 added, 1–4 unchanged | Claude's review (section 12) and Shreyash's decisions on it |
-| v2.1 | 2026-11-30, 17:39 EST | text only. This row and the notes marked (v2.1) in section 5 (E10) and section 9. T1 ran on the real notes; T2 and T3 ran on scratch copies of the notes inside `runs/` (`runs/premortem-*`), so the real history holds only real runs. Appendix A and the budget table are unchanged, so `plan/APPROVED.json` still matches. | found while building (E10's contradiction) and in smoke run 1 (three checks). Not a later finding about a result. Needs Shreyash's approval. |
-| v2.2 | 2026-11-30, 18:10 EST | text only; the notes marked (v2.2) in sections 0, 4, 5, 8 and 9. Rule 3 is now enforced, and a version is now compared with its parent (P1, E9). E5 re-checks quotes against the bytes. E7 states the no-answer case. P0 checks permissions. P8b is logged as its own step. The runner follows Appendix A's order. check-report's coverage is wider, the location check is fixed, and `plant` and `demo-injection` write inside `runs/`. Making the runner follow Appendix A exposed a dependency the plan does not declare: P4's code read P3's output, while the plan runs P4 first. The code was changed to match the plan, so Appendix A and the budget table are unchanged and `plan/APPROVED.json` still matches. | **A later finding reopened an earlier decision.** The independent review of `ee1ce0b` (`evidence/ta-review-2026-11-30.md`) showed that F12's fix in v2 was incomplete, and that two v2 sentences (section 4 item 8, rule 3) were not true of the code. Needs Shreyash's approval. |
+| v2.1 | 2026-11-30, 17:39 EST | text only. This row and the notes marked (v2.1) in section 5 (E10) and section 9. T1 ran on the real notes; T2 and T3 ran on scratch copies of the notes inside `runs/` (`runs/premortem-*`), so the real history holds only real runs. Appendix A and the budget table are unchanged, so `plan/APPROVED.json` still matches. | found while building (E10's contradiction) and in smoke run 1 (three checks). Not a later finding about a result. Approved by Shreyash at 19:15 EST (see the heading). |
+| v2.2 | 2026-11-30, 18:10 EST | text only; the notes marked (v2.2) in sections 0, 4, 5, 8 and 9. Rule 3 is now enforced, and a version is now compared with its parent (P1, E9). E5 re-checks quotes against the bytes. E7 states the no-answer case. P0 checks permissions. P8b is logged as its own step. The runner follows Appendix A's order. check-report's coverage is wider, the location check is fixed, and `plant` and `demo-injection` write inside `runs/`. Making the runner follow Appendix A exposed a dependency the plan does not declare: P4's code read P3's output, while the plan runs P4 first. The code was changed to match the plan, so Appendix A and the budget table are unchanged and `plan/APPROVED.json` still matches. | **A later finding reopened an earlier decision.** The independent review of `ee1ce0b` (`evidence/ta-review-2026-11-30.md`) showed that F12's fix in v2 was incomplete, and that two v2 sentences (section 4 item 8, rule 3) were not true of the code. Approved by Shreyash at 19:15 EST (see the heading). |
 
 ## Appendix A. The plan as the code reads it (drafted)
 

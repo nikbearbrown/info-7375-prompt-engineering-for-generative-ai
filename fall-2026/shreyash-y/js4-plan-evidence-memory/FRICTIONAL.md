@@ -13,8 +13,15 @@ Both batches were written from the session, the commit log and the run files. Th
 
 ## Part 1 — Shreyash, in his own words
 
-*[To be written by Shreyash: what he expected, where the friction was, what he accepted, changed or
-rejected from Claude, what he learned, and what is still unresolved.]*
+*Pasted by Shreyash into the session at 19:15 EST on 2026-11-30, unchanged:*
+
+I expected two watchers to make the results more reliable. What surprised me was that both could make the same mistake even when checking different boards. I accepted the idea of splitting the boards but rejected treating their agreement as independent proof. What is still unresolved is how to make the second check truly independent.
+
+*His own checks, recorded by Claude Code as they happen (outputs in
+`evidence/commands-run-by-shreyash-2026-11-30.txt`):*
+- *Between 18:13 and 19:13 EST he ran `python3 -m unittest -v tests.test_js4_plan` (12 OK): his check
+  of review finding F1.*
+- *At 19:15 he wrote: "I will run the unit tests, check the planted error and open both Klaviyo links myself."*
 
 ## Part 2 — Claude Code's log
 

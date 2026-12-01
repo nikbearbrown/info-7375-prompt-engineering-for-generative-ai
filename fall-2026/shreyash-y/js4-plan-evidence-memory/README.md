@@ -184,10 +184,16 @@ These are discussed in EVIDENCE.md section 5, MEMORY.md section 8 and WATCHERS.m
 
 ## Sign-off — Job-Search Agent 4
 
-*Drafted by Claude Code from the files, for Shreyash to sign or withhold. Signed: not yet.*
+*Drafted by Claude Code from the files, for Shreyash to sign or withhold. **Withheld** by him at
+19:15 EST (the last line).*
 
 ```text
-Checked:      - The plan is acyclic and runnable in LIVE and SEEDED, and the review's counterexample F1
+Checked:      By Shreyash himself:
+              - Review finding F1: he ran python3 -m unittest -v tests.test_js4_plan (12 OK, including
+                the counterexample on the frozen v1; evidence/commands-run-by-shreyash-2026-11-30.txt,
+                run 1). The test is Claude Code's.
+              By Claude Code's tests and checks, not yet re-run by Shreyash:
+              - The plan is acyclic and runnable in LIVE and SEEDED, and the review's counterexample F1
                 fails on the frozen v1: tests/test_js4_plan.py (written before js4/plan.py,
                 evidence/js4-tests-before-code-2026-11-30.txt).
               - The notes: versions, stale-write rejection, owner rule, source labels, and the three
@@ -198,9 +204,10 @@ Checked:      - The plan is acyclic and runnable in LIVE and SEEDED, and the rev
                 and in Markdown (evidence/planted/).
               - Fresh is not true: 13 postings the notes listed answered 404 on Day 2 (MEMORY.md 7).
               - Injection: the PLANTED posting changed nothing but itself (evidence/injection/).
-How:          Claude Code wrote the code and the tests; the tests named above were committed before
-              the code they test. The counts are recomputations by check-report from the saved
-              bytes. [Shreyash: say which of these you ran or checked yourself, and how.]
+How:          Claude Code wrote the code and the tests; the store, plan and decoder tests were
+              committed before the code they test. The counts are recomputations by check-report from
+              the saved bytes. Shreyash ran the plan tests himself (F1). He has said he will run the
+              unit tests, check the planted error and open both Klaviyo links himself.
 Not checked:  - Whether a job is open: the lookups show what each board served, not whether the
                 employer is hiring; Ashby postings have no second check.
               - A notes change that is declared, well-formed and wrong: undeclared and lost
@@ -212,7 +219,8 @@ Not checked:  - Whether a job is open: the lookups show what each board served, 
               - Day 3, and any day other than 2026-11-25 (replayed) and 2026-11-30.
 Not claiming: That the agent finds good jobs; that the two watchers are two opinions; that a
               board's 200 means a job is open; that the checks are independent of their author.
-Signed or withheld: ____________ (name, date)
+Signed or withheld: Withheld. Shreyash Yadav, 2026-11-30, 19:15 EST:
+              "I am withholding my final sign-off until I finish my own checks and confirm that the results match the report."
 ```
 
 ## Driver's seat
@@ -224,4 +232,7 @@ Signed or withheld: ____________ (name, date)
 | The memory | build the store so the race cannot lose an update; trigger the failure on purpose | predict how it would fail (his premortem); decide what happens when a write is withdrawn (R3) | WATCHERS.md section 3 |
 | Whether a posting reaches Alex | rank it, quote it, and say "not verified" or "not checked" plainly | decide | the report's VERIFIED / NOT VERIFIED lines |
 
-**Why deciding which check counts as independent stays mine** *[Shreyash's words, to be added]*.
+**Why deciding which check counts as independent stays mine** (*Shreyash's words, pasted into the
+session at 19:15 EST on 2026-11-30*):
+
+I should decide which check is independent, not Claude. Just because two watchers agree does not mean the result is correct. I need to understand how both checks work before trusting their results.

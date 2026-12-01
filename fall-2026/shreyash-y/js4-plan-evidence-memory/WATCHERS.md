@@ -17,7 +17,11 @@ Both run the same code: the JS2 loop, filter v1.1, Alex's persona, the same clai
 between 15:45 and 17:05 EST; the question was Claude Code's, `evidence/shreyash-inputs-2026-11-30.md`
 row 4): **"Not independent".**
 
-> *[Shreyash's reasoning, in his words — to be added; see the end of this file.]*
+> The two watchers are not independent because they use the same rules and share the same notes file. If there is a mistake in the common logic, both watchers could make the same mistake.
+
+*His reasoning, pasted into the session at 19:15 EST. His one-word judgment above came first, by
+17:05. The reasoning came after Claude Code's analysis below had been written into this file
+(`ee1ce0b`, 17:39).*
 
 **Claude Code's analysis** (written after his answer):
 
@@ -103,5 +107,5 @@ posting, and without it (control). Result (`evidence/injection/injection-2026113
 
 ---
 
-*To be added in Shreyash's words: section 2's reasoning. Everything else in this file was drafted by
-Claude Code from the files named in it.*
+*Section 2's judgment and reasoning are Shreyash's (`evidence/shreyash-inputs-2026-11-30.md`, rows 4
+and 6). Everything else in this file was drafted by Claude Code from the files named in it.*
