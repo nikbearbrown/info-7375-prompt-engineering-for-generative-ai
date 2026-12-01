@@ -26,9 +26,11 @@ ID_RE = re.compile(r"^(greenhouse|ashby|lever)/[a-z0-9-]+:[A-Za-z0-9-]+$")
 TOOL = {
     "name": "score_posting",
     "title": "Score one saved job posting",
-    "description": ("Score ONE posting from the saved collection with filter-v1.0 and label each claim "
-                    "supported/contradicted/insufficient against the posting's own text. Read-only: no "
-                    "network, no writes. posting_id looks like 'greenhouse/stripe:8315943'."),
+    "description": ("Score ONE posting from a saved 2026-11-30 collection with " + FILTER_VERSION + " and label "
+                    "each claim supported/contradicted/insufficient against the posting's own text. The score and "
+                    "claim C4 are judged for a built-in fictional persona (Maya Sehgal: AI/payments PM, ~2-3 years, "
+                    "US). No network. The only write is the server's own local transcript of this session. "
+                    "posting_id looks like 'greenhouse/stripe:8315943'."),
     "inputSchema": {"type": "object", "properties": {"posting_id": {"type": "string",
                     "description": "<ats>/<slug>:<id> from the saved collection"}},
                     "required": ["posting_id"], "additionalProperties": False},
@@ -69,7 +71,7 @@ class Server:
             ver = asked if asked in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0]
             return {"jsonrpc": "2.0", "id": mid, "result": {
                 "protocolVersion": ver, "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "jobscore", "version": "1.0.0"},
+                "serverInfo": {"name": "jobscore", "version": "1.0.1"},
                 "instructions": f"Read-only scorer over saved collection {pathlib.Path(self.run).name} "
                                 f"({len(self.posts)} postings), {FILTER_VERSION}."}}
         if method == "ping":

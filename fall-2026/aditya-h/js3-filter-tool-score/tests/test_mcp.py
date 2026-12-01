@@ -69,6 +69,15 @@ class Server(unittest.TestCase):
         self.assertTrue(tools[0]["annotations"]["readOnlyHint"])
         self.assertEqual(tools[0]["inputSchema"]["required"], ["posting_id"])
 
+    def test_description_declares_persona_and_transcript_write(self):
+        """Added after the Claude Code session (2026-11-30): Claude could not tell where the persona came from."""
+        self.init()
+        d = self.rpc("tools/list")["result"]["tools"][0]["description"]
+        self.assertIn("fictional persona", d)
+        self.assertIn("transcript", d)
+        self.assertIn(json.loads(self.rpc("tools/call", {"name": "score_posting", "arguments": {
+            "posting_id": "greenhouse/stripe:7"}})["result"]["content"][0]["text"])["filter_version"], d)
+
     def test_call_returns_score_and_claims(self):
         self.init()
         r = self.rpc("tools/call", {"name": "score_posting", "arguments": {"posting_id": "greenhouse/stripe:7"}})["result"]

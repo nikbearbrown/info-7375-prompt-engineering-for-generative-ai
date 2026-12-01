@@ -35,7 +35,8 @@
 | read-only | "no network, no writes" | **mostly true, with one correction:** it never opens a socket. Importing `mcp_server` loads no `urllib`, `http`, `socket` or `ssl` module (checked 2026-11-30), and its import chain uses only `argparse`, `datetime`, `html`, `json`, `pathlib`, `re`, `sys` and `time`. But it **does write**: it appends every message to its transcript file. That write is restricted to paths inside the assignment folder, and start-up refuses anything else (`StartupRefusesOutsidePaths`). The description should have said so. |
 | input | `posting_id` matching `<ats>/<slug>:<id>`, no other arguments | matches. A traversal id, `file://`, an extra `write_to` argument, a non-string and an empty id are all refused (probe, `test_path_like_ids_rejected`). |
 | scope of data | "ONE posting from the saved collection" | matches. An unknown id says "not in the collection; nothing is invented". |
-| **what the score means** | "score … with filter-v1.2 and label each claim against the posting's own text" | **gap:** claim C4 compares the posting against a **built-in persona** (Maya, ~2–3 years). The description didn't say that. Claude Code noticed it unprompted. |
+| **which filter** | the v1.0.0 description said **"filter-v1.0"** | **gap:** it actually scored with **filter-v1.2**. The version had been bumped twice in code, and the description text the client reads was never updated. Found while fixing the persona gap below; Claude Code had been shown the stale text. |
+| **what the score means** | "score … and label each claim against the posting's own text" | **gap:** claim C4 compares the posting against a **built-in persona** (Maya, ~2–3 years). The description didn't say that. Claude Code noticed it unprompted. |
 | freshness | not declared | the data is a snapshot from 2026-11-30 19:31 EST; `instructions` names the collection, but a client can't tell how old it is |
 | version | answers the client's version if supported, else `2025-06-18` | `server/discover` and `2025-11-25` aren't supported. It worked with Claude Code by fallback, but that's not guaranteed for other clients. |
 
@@ -48,7 +49,10 @@
 
 **My trust decision about my own server:**
 - **Trust it for read-only scoring** of the saved collection, by a client on my machine.
-- **Fixed after this evaluation** (version `1.0.1`, after the score experiment so the experiment measured `1.0.0`): the description now says it judges against the fictional persona and writes a local transcript.
+- **Fixed after this evaluation** (version `1.0.1`, after the score experiment so the experiment measured `1.0.0`), with a test first (`test_description_declares_persona_and_transcript_write`, which failed before the fix):
+  - the description now names the persona and the transcript write;
+  - it takes the filter version from the code, so the two can't drift apart again.
+- `transcript-probe-v1.0.1.jsonl` re-ran the 14 probe checks on v1.0.1: 14 of 14 passed.
 - **Still not fixed:** `server/discover` and newer protocol versions.
 
 ## 3. Evaluation B — someone else's server: the official MCP **`fetch`** reference server
