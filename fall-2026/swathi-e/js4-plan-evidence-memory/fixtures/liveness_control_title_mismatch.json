@@ -1,0 +1,16 @@
+{
+  "label": "SEEDED",
+  "fixture_id": "F-CTRL-TITLE",
+  "purpose": "Positive control returns HTTP 200 with the same ID but a different title; the control fails and no lookup is run (PLAN.md section 4, S3L control).",
+  "created_on": "2026-11-27",
+  "board": "example-board-a",
+  "date": "2026-11-28",
+  "day1_ids": [5000001, 5000002, 5000003, 5000004],
+  "day2_listing": [
+    {"id": 5000003, "title": "Example Role C"},
+    {"id": 5000004, "title": "Example Role D"}
+  ],
+  "responses": {
+    "5000003": {"status": 200, "body": {"id": 5000003, "title": "A Different Example Role"}}
+  }
+}

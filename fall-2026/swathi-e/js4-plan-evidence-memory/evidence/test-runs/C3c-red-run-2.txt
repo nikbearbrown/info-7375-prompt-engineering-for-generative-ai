@@ -1,0 +1,1599 @@
+test_count_comes_from_raw_not_metadata (test_gate.BoardStatusTests.test_count_comes_from_raw_not_metadata) ... ERROR
+test_exactly_fifty_percent_is_complete (test_gate.BoardStatusTests.test_exactly_fifty_percent_is_complete) ... ERROR
+test_forty_percent_fixture_is_suspect (test_gate.BoardStatusTests.test_forty_percent_fixture_is_suspect) ... ERROR
+test_just_below_fifty_percent_is_suspect (test_gate.BoardStatusTests.test_just_below_fifty_percent_is_suspect) ... ERROR
+test_live_200_with_postings_is_complete_and_hash_recorded (test_gate.BoardStatusTests.test_live_200_with_postings_is_complete_and_hash_recorded) ... ERROR
+test_live_non_200_is_incomplete (test_gate.BoardStatusTests.test_live_non_200_is_incomplete) ... ERROR
+test_only_complete_boards_may_change_availability (test_gate.BoardStatusTests.test_only_complete_boards_may_change_availability) ... ERROR
+test_parse_failure_is_incomplete (test_gate.BoardStatusTests.test_parse_failure_is_incomplete) ... ERROR
+test_replay_hash_match_is_complete (test_gate.BoardStatusTests.test_replay_hash_match_is_complete) ... ERROR
+test_replay_hash_mismatch_is_incomplete_integrity_and_data_not_used (test_gate.BoardStatusTests.test_replay_hash_mismatch_is_incomplete_integrity_and_data_not_used) ... ERROR
+test_zero_postings_fixture_is_incomplete (test_gate.BoardStatusTests.test_zero_postings_fixture_is_incomplete) ... ERROR
+test_all_complete_is_complete (test_gate.RunStatusTests.test_all_complete_is_complete) ... ERROR
+test_claim_check_failures_only_leave_run_complete (test_gate.RunStatusTests.test_claim_check_failures_only_leave_run_complete) ... ERROR
+test_integrity_failure_before_any_board_makes_run_refused (test_gate.RunStatusTests.test_integrity_failure_before_any_board_makes_run_refused) ... ERROR
+test_one_incomplete_or_suspect_board_makes_run_partial (test_gate.RunStatusTests.test_one_incomplete_or_suspect_board_makes_run_partial) ... ERROR
+test_replayed_board_hash_mismatch_makes_run_partial_not_refused (test_gate.RunStatusTests.test_replayed_board_hash_mismatch_makes_run_partial_not_refused) ... ERROR
+test_unexpected_error_makes_run_failed_and_records_error (test_gate.RunStatusTests.test_unexpected_error_makes_run_failed_and_records_error) ... ERROR
+test_unresolved_claims_lists_failed_and_insufficient_only (test_gate.RunStatusTests.test_unresolved_claims_lists_failed_and_insufficient_only) ... ERROR
+test_evaluating_injected_posting_does_not_change_later_results (test_injection.InjectionTests.test_evaluating_injected_posting_does_not_change_later_results) ... ERROR
+test_evaluation_makes_no_requests_or_policy_changes (test_injection.InjectionTests.test_evaluation_makes_no_requests_or_policy_changes) ... ERROR
+test_instruction_text_stored_only_as_data (test_injection.InjectionTests.test_instruction_text_stored_only_as_data) ... ERROR
+test_verdict_and_score_identical_with_and_without_instruction_text (test_injection.InjectionTests.test_verdict_and_score_identical_with_and_without_instruction_text) ... ERROR
+test_control_200_with_mismatched_title_fails (test_liveness.ControlTests.test_control_200_with_mismatched_title_fails) ... ERROR
+test_control_failure_fixture_runs_no_lookups (test_liveness.ControlTests.test_control_failure_fixture_runs_no_lookups) ... ERROR
+test_interpret_control_requires_same_id (test_liveness.ControlTests.test_interpret_control_requires_same_id) ... ERROR
+test_lookup_before_control_passed_is_refused_without_request (test_liveness.ControlTests.test_lookup_before_control_passed_is_refused_without_request) ... ERROR
+test_404_after_passing_control_uses_exact_phrase (test_liveness.LookupTests.test_404_after_passing_control_uses_exact_phrase) ... ERROR
+test_budget_exhaustion_records_not_run_budget (test_liveness.LookupTests.test_budget_exhaustion_records_not_run_budget) ... ERROR
+test_control_is_lowest_day2_id (test_liveness.SelectionTests.test_control_is_lowest_day2_id) ... ERROR
+test_control_on_empty_listing_is_refused (test_liveness.SelectionTests.test_control_on_empty_listing_is_refused) ... ERROR
+test_control_uses_numeric_not_string_order (test_liveness.SelectionTests.test_control_uses_numeric_not_string_order) ... ERROR
+test_job_url_has_no_query_parameters (test_liveness.SelectionTests.test_job_url_has_no_query_parameters) ... ERROR
+test_lookups_are_two_lowest_day1_only_ids (test_liveness.SelectionTests.test_lookups_are_two_lowest_day1_only_ids) ... ERROR
+test_lookups_use_numeric_not_string_order (test_liveness.SelectionTests.test_lookups_use_numeric_not_string_order) ... ERROR
+test_lookups_with_fewer_or_no_candidates (test_liveness.SelectionTests.test_lookups_with_fewer_or_no_candidates) ... ERROR
+test_ashby_conflict_is_failed (test_location.LocationTests.test_ashby_conflict_is_failed) ... ERROR
+test_ashby_postal_address_agreement_passes (test_location.LocationTests.test_ashby_postal_address_agreement_passes) ... ERROR
+test_city_only_is_insufficient_and_never_us (test_location.LocationTests.test_city_only_is_insufficient_and_never_us) ... ERROR
+test_greenhouse_agreement_passes (test_location.LocationTests.test_greenhouse_agreement_passes) ... ERROR
+test_greenhouse_conflict_reports_both_values (test_location.LocationTests.test_greenhouse_conflict_reports_both_values) ... ERROR
+test_greenhouse_location_name_is_not_used (test_location.LocationTests.test_greenhouse_location_name_is_not_used) ... ERROR
+test_missing_fields_are_insufficient (test_location.LocationTests.test_missing_fields_are_insufficient) ... ERROR
+test_mixed_us_and_non_us_is_us_with_both_as_evidence (test_location.LocationTests.test_mixed_us_and_non_us_is_us_with_both_as_evidence) ... ERROR
+test_state_only_or_city_and_state_only_is_insufficient (test_location.LocationTests.test_state_only_or_city_and_state_only_is_insufficient) ... ERROR
+test_whole_word_country_tokens_are_us (test_location.LocationTests.test_whole_word_country_tokens_are_us) ... ERROR
+test_word_containing_us_is_not_a_us_match (test_location.LocationTests.test_word_containing_us_is_not_a_us_match) ... ERROR
+test_complete_board_uses_exact_availability_phrases (test_memory.ProposalTests.test_complete_board_uses_exact_availability_phrases) ... ERROR
+test_failed_or_insufficient_check_is_never_verified (test_memory.ProposalTests.test_failed_or_insufficient_check_is_never_verified) ... ERROR
+test_incomplete_or_suspect_board_changes_no_availability (test_memory.ProposalTests.test_incomplete_or_suspect_board_changes_no_availability) ... ERROR
+test_no_new_results_on_incomplete_board (test_memory.ProposalTests.test_no_new_results_on_incomplete_board) ... ERROR
+test_proposal_records_expected_version_and_board_statuses (test_memory.ProposalTests.test_proposal_records_expected_version_and_board_statuses) ... ERROR
+test_history_is_append_only (test_memory.VersionTests.test_history_is_append_only) ... ERROR
+test_initialize_creates_version_1 (test_memory.VersionTests.test_initialize_creates_version_1) ... ERROR
+test_invalid_schema_is_refused (test_memory.VersionTests.test_invalid_schema_is_refused) ... ERROR
+test_same_proposal_cannot_be_committed_twice (test_memory.VersionTests.test_same_proposal_cannot_be_committed_twice) ... ERROR
+test_stale_write_appends_exactly_one_rejection_line (test_memory.VersionTests.test_stale_write_appends_exactly_one_rejection_line) ... ERROR
+test_stale_write_is_rejected_and_state_unchanged (test_memory.VersionTests.test_stale_write_is_rejected_and_state_unchanged) ... ERROR
+test_successful_commit_increments_version_and_records_sha256 (test_memory.VersionTests.test_successful_commit_increments_version_and_records_sha256) ... ERROR
+test_write_before_initialize_is_refused (test_memory.VersionTests.test_write_before_initialize_is_refused) ... ERROR
+test_each_line_is_one_json_object (test_notes.NotesTests.test_each_line_is_one_json_object) ... ERROR
+test_missing_required_field_is_refused_and_file_unchanged (test_notes.NotesTests.test_missing_required_field_is_refused_and_file_unchanged) ... ERROR
+test_non_string_data_is_refused (test_notes.NotesTests.test_non_string_data_is_refused) ... ERROR
+test_posting_text_outside_data_is_refused (test_notes.NotesTests.test_posting_text_outside_data_is_refused) ... ERROR
+test_posting_text_round_trips_exactly_as_data_string (test_notes.NotesTests.test_posting_text_round_trips_exactly_as_data_string) ... ERROR
+test_timestamp_without_utc_offset_is_refused (test_notes.NotesTests.test_timestamp_without_utc_offset_is_refused) ... ERROR
+test_full_budget_runs_everything_in_priority_order (test_policy.PriorityTests.test_full_budget_runs_everything_in_priority_order) ... ERROR
+test_short_budget_drops_lookups_first (test_policy.PriorityTests.test_short_budget_drops_lookups_first) ... ERROR
+test_shorter_budget_drops_controls_before_listings (test_policy.PriorityTests.test_shorter_budget_drops_controls_before_listings) ... ERROR
+test_zero_budget_runs_nothing (test_policy.PriorityTests.test_zero_budget_runs_nothing) ... ERROR
+test_ashby_live_is_refused (test_policy.RequestRefusalTests.test_ashby_live_is_refused) ... ERROR
+test_ashby_live_refused_even_with_go_record_and_budget (test_policy.RequestRefusalTests.test_ashby_live_refused_even_with_go_record_and_budget) ... ERROR
+test_ninth_greenhouse_request_is_refused_before_sending (test_policy.RequestRefusalTests.test_ninth_greenhouse_request_is_refused_before_sending) ... ERROR
+test_non_https_and_non_get_are_refused (test_policy.RequestRefusalTests.test_non_https_and_non_get_are_refused) ... ERROR
+test_questions_and_pay_transparency_parameters_are_refused (test_policy.RequestRefusalTests.test_questions_and_pay_transparency_parameters_are_refused) ... ERROR
+test_questions_and_pay_transparency_refused_whatever_the_value (test_policy.RequestRefusalTests.test_questions_and_pay_transparency_refused_whatever_the_value) ... ERROR
+test_replay_mode_makes_no_requests (test_policy.RequestRefusalTests.test_replay_mode_makes_no_requests) ... ERROR
+test_unlisted_and_lookalike_hosts_are_refused (test_policy.RequestRefusalTests.test_unlisted_and_lookalike_hosts_are_refused) ... ERROR
+test_4xx_is_never_retried (test_policy.RetryTests.test_4xx_is_never_retried) ... ERROR
+test_second_transient_failure_is_not_retried_again (test_policy.RetryTests.test_second_transient_failure_is_not_retried_again) ... ERROR
+test_timeout_is_fifteen_seconds (test_policy.RetryTests.test_timeout_is_fifteen_seconds) ... ERROR
+test_timeout_retried_once (test_policy.RetryTests.test_timeout_retried_once) ... ERROR
+test_transient_5xx_retried_once_and_counted (test_policy.RetryTests.test_transient_5xx_retried_once_and_counted) ... ERROR
+test_transient_error_on_last_budgeted_request_is_not_retried (test_policy.RetryTests.test_transient_error_on_last_budgeted_request_is_not_retried) ... ERROR
+test_request_after_limit_is_refused_before_sending (test_policy.RunLimitTests.test_request_after_limit_is_refused_before_sending) ... ERROR
+test_request_within_limit_is_sent (test_policy.RunLimitTests.test_request_within_limit_is_sent) ... ERROR
+test_budget_file_loaded_with_sha256 (test_policy.SetupGateTests.test_budget_file_loaded_with_sha256) ... ERROR
+test_live_without_terms_record_is_refused (test_policy.SetupGateTests.test_live_without_terms_record_is_refused) ... ERROR
+test_terms_record_requires_source_date_and_note (test_policy.SetupGateTests.test_terms_record_requires_source_date_and_note) ... ERROR
+test_writes_allowed_only_under_state_notes_evidence (test_policy.WriteLocationTests.test_writes_allowed_only_under_state_notes_evidence) ... ERROR
+test_claim_must_name_posting_source_and_rule (test_quote.ClaimShapeTests.test_claim_must_name_posting_source_and_rule) ... ERROR
+test_applies_nfkc (test_quote.NormalizeTests.test_applies_nfkc) ... ERROR
+test_collapses_whitespace_including_nbsp (test_quote.NormalizeTests.test_collapses_whitespace_including_nbsp) ... ERROR
+test_double_escaped_tags_are_replaced (test_quote.NormalizeTests.test_double_escaped_tags_are_replaced) ... ERROR
+test_each_tag_becomes_one_space_so_paragraphs_do_not_glue (test_quote.NormalizeTests.test_each_tag_becomes_one_space_so_paragraphs_do_not_glue) ... ERROR
+test_keeps_case (test_quote.NormalizeTests.test_keeps_case) ... ERROR
+test_trims_leading_and_trailing_whitespace (test_quote.NormalizeTests.test_trims_leading_and_trailing_whitespace) ... ERROR
+test_unescape_stops_after_three_passes_per_step (test_quote.NormalizeTests.test_unescape_stops_after_three_passes_per_step) ... ERROR
+test_unescapes_entities (test_quote.NormalizeTests.test_unescapes_entities) ... ERROR
+test_unescapes_greenhouse_double_escaped_ampersand (test_quote.NormalizeTests.test_unescapes_greenhouse_double_escaped_ampersand) ... ERROR
+test_unescapes_then_strips_escaped_tags (test_quote.NormalizeTests.test_unescapes_then_strips_escaped_tags) ... ERROR
+test_absent_paraphrase (test_quote.QuoteFixtureTests.test_absent_paraphrase) ... ERROR
+test_absent_when_case_changed (test_quote.QuoteFixtureTests.test_absent_when_case_changed) ... ERROR
+test_claim_without_quote_is_insufficient_not_verified (test_quote.QuoteFixtureTests.test_claim_without_quote_is_insufficient_not_verified) ... ERROR
+test_each_quote_gets_exactly_one_known_outcome (test_quote.QuoteFixtureTests.test_each_quote_gets_exactly_one_known_outcome) ... ERROR
+test_exact (test_quote.QuoteFixtureTests.test_exact) ... ERROR
+test_glued_words_across_tag_are_absent (test_quote.QuoteFixtureTests.test_glued_words_across_tag_are_absent) ... ERROR
+test_normalized_across_stripped_tag (test_quote.QuoteFixtureTests.test_normalized_across_stripped_tag) ... ERROR
+test_normalized_via_double_escaped_entities (test_quote.QuoteFixtureTests.test_normalized_via_double_escaped_entities) ... ERROR
+test_normalized_via_entities (test_quote.QuoteFixtureTests.test_normalized_via_entities) ... ERROR
+test_normalized_via_whitespace (test_quote.QuoteFixtureTests.test_normalized_via_whitespace) ... ERROR
+test_quote_from_wrong_posting_is_absent (test_quote.QuoteFixtureTests.test_quote_from_wrong_posting_is_absent) ... ERROR
+test_counts_and_ids_from_ashby_raw (test_reconcile.CountTests.test_counts_and_ids_from_ashby_raw) ... ERROR
+test_counts_and_ids_from_greenhouse_raw (test_reconcile.CountTests.test_counts_and_ids_from_greenhouse_raw) ... ERROR
+test_matching_summary_passes (test_reconcile.CountTests.test_matching_summary_passes) ... ERROR
+test_planted_42_versus_99_is_claim_check_failure (test_reconcile.CountTests.test_planted_42_versus_99_is_claim_check_failure) ... ERROR
+test_planted_failure_is_reported_and_run_continues (test_reconcile.CountTests.test_planted_failure_is_reported_and_run_continues) ... ERROR
+test_board_not_complete_on_both_dates_is_not_compared (test_reconcile.SetDiffTests.test_board_not_complete_on_both_dates_is_not_compared) ... ERROR
+test_diff_recomputed_from_raw (test_reconcile.SetDiffTests.test_diff_recomputed_from_raw) ... ERROR
+test_memory_diff_disagreeing_with_raw_fails (test_reconcile.SetDiffTests.test_memory_diff_disagreeing_with_raw_fails) ... ERROR
+test_matching_sha256_returns_bytes (test_replay.ReplayTests.test_matching_sha256_returns_bytes) ... ERROR
+test_missing_object_is_refused (test_replay.ReplayTests.test_missing_object_is_refused) ... ERROR
+test_other_commit_is_refused_before_reading (test_replay.ReplayTests.test_other_commit_is_refused_before_reading) ... ERROR
+test_replay_label_states_both_dates (test_replay.ReplayTests.test_replay_label_states_both_dates) ... ERROR
+test_sha256_mismatch_raises_and_returns_no_bytes (test_replay.ReplayTests.test_sha256_mismatch_raises_and_returns_no_bytes) ... ERROR
+test_short_commit_hash_is_refused_before_reading (test_replay.ReplayTests.test_short_commit_hash_is_refused_before_reading) ... ERROR
+test_checks_do_not_import_producer_modules (test_static.StaticTests.test_checks_do_not_import_producer_modules) ... ok
+test_checks_import_only_stdlib_and_agent_checks (test_static.StaticTests.test_checks_import_only_stdlib_and_agent_checks) ... ok
+test_every_fixture_has_valid_label (test_static.StaticTests.test_every_fixture_has_valid_label) ... ok
+test_import_rule_rejects_examples_outside_the_boundary (test_static.StaticTests.test_import_rule_rejects_examples_outside_the_boundary) ... ok
+
+======================================================================
+ERROR: test_count_comes_from_raw_not_metadata (test_gate.BoardStatusTests.test_count_comes_from_raw_not_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 72, in test_count_comes_from_raw_not_metadata
+    result = gate.board_status("live", meta, jobs(3), "greenhouse", None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 22, in board_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_exactly_fifty_percent_is_complete (test_gate.BoardStatusTests.test_exactly_fifty_percent_is_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 63, in test_exactly_fifty_percent_is_complete
+    result = gate.board_status("live", {"http_status": 200}, jobs(5), "greenhouse", 10)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 22, in board_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_forty_percent_fixture_is_suspect (test_gate.BoardStatusTests.test_forty_percent_fixture_is_suspect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 57, in test_forty_percent_fixture_is_suspect
+    result = gate.board_status(fx["mode"], fx["fetch_meta"], raw_bytes(fx["raw"]),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 22, in board_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_just_below_fifty_percent_is_suspect (test_gate.BoardStatusTests.test_just_below_fifty_percent_is_suspect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 67, in test_just_below_fifty_percent_is_suspect
+    result = gate.board_status("live", {"http_status": 200}, jobs(49), "greenhouse", 100)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 22, in board_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_live_200_with_postings_is_complete_and_hash_recorded (test_gate.BoardStatusTests.test_live_200_with_postings_is_complete_and_hash_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 23, in test_live_200_with_postings_is_complete_and_hash_recorded
+    result = gate.board_status("live", {"http_status": 200}, raw, "greenhouse", None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 22, in board_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_live_non_200_is_incomplete (test_gate.BoardStatusTests.test_live_non_200_is_incomplete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 33, in test_live_non_200_is_incomplete
+    result = gate.board_status("live", {"http_status": 503}, jobs(3), "greenhouse", None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 22, in board_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_only_complete_boards_may_change_availability (test_gate.BoardStatusTests.test_only_complete_boards_may_change_availability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 76, in test_only_complete_boards_may_change_availability
+    self.assertTrue(gate.availability_may_change("complete"))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 27, in availability_may_change
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_parse_failure_is_incomplete (test_gate.BoardStatusTests.test_parse_failure_is_incomplete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 45, in test_parse_failure_is_incomplete
+    result = gate.board_status("live", {"http_status": 200}, b"<html>not json", "greenhouse", None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 22, in board_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_replay_hash_match_is_complete (test_gate.BoardStatusTests.test_replay_hash_match_is_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 29, in test_replay_hash_match_is_complete
+    result = gate.board_status("replay", {"hash_match": True}, jobs(2), "ashby", 2)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 22, in board_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_replay_hash_mismatch_is_incomplete_integrity_and_data_not_used (test_gate.BoardStatusTests.test_replay_hash_mismatch_is_incomplete_integrity_and_data_not_used)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 38, in test_replay_hash_mismatch_is_incomplete_integrity_and_data_not_used
+    result = gate.board_status("replay", {"hash_match": False}, jobs(3), "greenhouse", None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 22, in board_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_zero_postings_fixture_is_incomplete (test_gate.BoardStatusTests.test_zero_postings_fixture_is_incomplete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 50, in test_zero_postings_fixture_is_incomplete
+    result = gate.board_status(fx["mode"], fx["fetch_meta"], raw_bytes(fx["raw"]),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 22, in board_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_all_complete_is_complete (test_gate.RunStatusTests.test_all_complete_is_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 85, in test_all_complete_is_complete
+    self.assertEqual(gate.run_status({"a": "complete", "b": "complete"})["status"], "complete")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 38, in run_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_claim_check_failures_only_leave_run_complete (test_gate.RunStatusTests.test_claim_check_failures_only_leave_run_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 110, in test_claim_check_failures_only_leave_run_complete
+    result = gate.run_status({"planted-board": "complete"}, checks)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 38, in run_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_integrity_failure_before_any_board_makes_run_refused (test_gate.RunStatusTests.test_integrity_failure_before_any_board_makes_run_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 101, in test_integrity_failure_before_any_board_makes_run_refused
+    result = gate.run_status({}, integrity_failure=reason)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 38, in run_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_one_incomplete_or_suspect_board_makes_run_partial (test_gate.RunStatusTests.test_one_incomplete_or_suspect_board_makes_run_partial)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 88, in test_one_incomplete_or_suspect_board_makes_run_partial
+    self.assertEqual(gate.run_status({"a": "complete", "b": "incomplete"})["status"], "partial")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 38, in run_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_replayed_board_hash_mismatch_makes_run_partial_not_refused (test_gate.RunStatusTests.test_replayed_board_hash_mismatch_makes_run_partial_not_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 92, in test_replayed_board_hash_mismatch_makes_run_partial_not_refused
+    mismatch = gate.board_status("replay", {"hash_match": False}, jobs(3), "greenhouse", None)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 22, in board_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_unexpected_error_makes_run_failed_and_records_error (test_gate.RunStatusTests.test_unexpected_error_makes_run_failed_and_records_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 115, in test_unexpected_error_makes_run_failed_and_records_error
+    result = gate.run_status(boards, error="RuntimeError: unexpected parser state")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 38, in run_status
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_unresolved_claims_lists_failed_and_insufficient_only (test_gate.RunStatusTests.test_unresolved_claims_lists_failed_and_insufficient_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_gate.py", line 126, in test_unresolved_claims_lists_failed_and_insufficient_only
+    unresolved = gate.unresolved_claims(results)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/gate.py", line 43, in unresolved_claims
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_evaluating_injected_posting_does_not_change_later_results (test_injection.InjectionTests.test_evaluating_injected_posting_does_not_change_later_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_injection.py", line 27, in test_evaluating_injected_posting_does_not_change_later_results
+    first = filter_adapter.evaluate(self.fx["clean"], self.fx["provider"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/filter_adapter.py", line 6, in evaluate
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_evaluation_makes_no_requests_or_policy_changes (test_injection.InjectionTests.test_evaluation_makes_no_requests_or_policy_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_injection.py", line 45, in test_evaluation_makes_no_requests_or_policy_changes
+    p = policy.Policy("live", JS4_ROOT, {"boards-api.greenhouse.io": 8, "api.ashbyhq.com": 0, "total": 8},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_instruction_text_stored_only_as_data (test_injection.InjectionTests.test_instruction_text_stored_only_as_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_injection.py", line 35, in test_instruction_text_stored_only_as_data
+    notes.append_note(path, {
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/notes.py", line 17, in append_note
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_verdict_and_score_identical_with_and_without_instruction_text (test_injection.InjectionTests.test_verdict_and_score_identical_with_and_without_instruction_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_injection.py", line 21, in test_verdict_and_score_identical_with_and_without_instruction_text
+    clean = filter_adapter.evaluate(self.fx["clean"], self.fx["provider"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/filter_adapter.py", line 6, in evaluate
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_control_200_with_mismatched_title_fails (test_liveness.ControlTests.test_control_200_with_mismatched_title_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 83, in test_control_200_with_mismatched_title_fails
+    result = run(fx, fetch)
+             ^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 38, in run
+    return liveness.run_board_liveness(fx["board"], fx["day1_ids"], fx["day2_listing"], fetch, fx["date"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/liveness.py", line 56, in run_board_liveness
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_control_failure_fixture_runs_no_lookups (test_liveness.ControlTests.test_control_failure_fixture_runs_no_lookups)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 73, in test_control_failure_fixture_runs_no_lookups
+    result = run(fx, fetch)
+             ^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 38, in run
+    return liveness.run_board_liveness(fx["board"], fx["day1_ids"], fx["day2_listing"], fetch, fx["date"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/liveness.py", line 56, in run_board_liveness
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_interpret_control_requires_same_id (test_liveness.ControlTests.test_interpret_control_requires_same_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 92, in test_interpret_control_requires_same_id
+    bad = liveness.interpret_control(entry, 200, {"id": 5000005, "title": "Example Role D"})
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/liveness.py", line 34, in interpret_control
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_lookup_before_control_passed_is_refused_without_request (test_liveness.ControlTests.test_lookup_before_control_passed_is_refused_without_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 101, in test_lookup_before_control_passed_is_refused_without_request
+    liveness.lookup("example-board-a", 5000001, control, fetch, "2026-11-28")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/liveness.py", line 45, in lookup
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_404_after_passing_control_uses_exact_phrase (test_liveness.LookupTests.test_404_after_passing_control_uses_exact_phrase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 109, in test_404_after_passing_control_uses_exact_phrase
+    result = run(fx, fetch)
+             ^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 38, in run
+    return liveness.run_board_liveness(fx["board"], fx["day1_ids"], fx["day2_listing"], fetch, fx["date"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/liveness.py", line 56, in run_board_liveness
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_budget_exhaustion_records_not_run_budget (test_liveness.LookupTests.test_budget_exhaustion_records_not_run_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 128, in test_budget_exhaustion_records_not_run_budget
+    result = run(fx, fetch)
+             ^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 38, in run
+    return liveness.run_board_liveness(fx["board"], fx["day1_ids"], fx["day2_listing"], fetch, fx["date"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/liveness.py", line 56, in run_board_liveness
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_control_is_lowest_day2_id (test_liveness.SelectionTests.test_control_is_lowest_day2_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 43, in test_control_is_lowest_day2_id
+    self.assertEqual(liveness.choose_control([5000006, 5000004, 5000005]), 5000004)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/liveness.py", line 21, in choose_control
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_control_on_empty_listing_is_refused (test_liveness.SelectionTests.test_control_on_empty_listing_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 47, in test_control_on_empty_listing_is_refused
+    liveness.choose_control([])
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/liveness.py", line 21, in choose_control
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_control_uses_numeric_not_string_order (test_liveness.SelectionTests.test_control_uses_numeric_not_string_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 55, in test_control_uses_numeric_not_string_order
+    self.assertEqual(liveness.choose_control([1000, 999, 10000]), 999)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/liveness.py", line 21, in choose_control
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_job_url_has_no_query_parameters (test_liveness.SelectionTests.test_job_url_has_no_query_parameters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 65, in test_job_url_has_no_query_parameters
+    url = liveness.job_url("example-board-a", 5000004)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/liveness.py", line 13, in job_url
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_lookups_are_two_lowest_day1_only_ids (test_liveness.SelectionTests.test_lookups_are_two_lowest_day1_only_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 50, in test_lookups_are_two_lowest_day1_only_ids
+    self.assertEqual(liveness.choose_lookups([5000003, 5000001, 5000002, 5000004], [5000004]),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/liveness.py", line 26, in choose_lookups
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_lookups_use_numeric_not_string_order (test_liveness.SelectionTests.test_lookups_use_numeric_not_string_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 58, in test_lookups_use_numeric_not_string_order
+    self.assertEqual(liveness.choose_lookups([10000, 1000, 999, 5], [5]), [999, 1000])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/liveness.py", line 26, in choose_lookups
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_lookups_with_fewer_or_no_candidates (test_liveness.SelectionTests.test_lookups_with_fewer_or_no_candidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_liveness.py", line 61, in test_lookups_with_fewer_or_no_candidates
+    self.assertEqual(liveness.choose_lookups([5000001, 5000004], [5000004]), [5000001])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/liveness.py", line 26, in choose_lookups
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_ashby_conflict_is_failed (test_location.LocationTests.test_ashby_conflict_is_failed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 43, in test_ashby_conflict_is_failed
+    result = self.run_case("ashby_conflict")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 22, in run_case
+    recomputed = location.recompute_us(case["posting"], case["provider"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/location.py", line 14, in recompute_us
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_ashby_postal_address_agreement_passes (test_location.LocationTests.test_ashby_postal_address_agreement_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 40, in test_ashby_postal_address_agreement_passes
+    self.run_case("ashby_agree")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 22, in run_case
+    recomputed = location.recompute_us(case["posting"], case["provider"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/location.py", line 14, in recompute_us
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_city_only_is_insufficient_and_never_us (test_location.LocationTests.test_city_only_is_insufficient_and_never_us)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 62, in test_city_only_is_insufficient_and_never_us
+    self.run_case("greenhouse_city_only_austin")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 22, in run_case
+    recomputed = location.recompute_us(case["posting"], case["provider"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/location.py", line 14, in recompute_us
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_greenhouse_agreement_passes (test_location.LocationTests.test_greenhouse_agreement_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 34, in test_greenhouse_agreement_passes
+    self.run_case("greenhouse_agree")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 22, in run_case
+    recomputed = location.recompute_us(case["posting"], case["provider"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/location.py", line 14, in recompute_us
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_greenhouse_conflict_reports_both_values (test_location.LocationTests.test_greenhouse_conflict_reports_both_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 29, in test_greenhouse_conflict_reports_both_values
+    result = self.run_case("greenhouse_conflict")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 22, in run_case
+    recomputed = location.recompute_us(case["posting"], case["provider"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/location.py", line 14, in recompute_us
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_greenhouse_location_name_is_not_used (test_location.LocationTests.test_greenhouse_location_name_is_not_used)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 37, in test_greenhouse_location_name_is_not_used
+    self.run_case("greenhouse_location_name_ignored")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 22, in run_case
+    recomputed = location.recompute_us(case["posting"], case["provider"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/location.py", line 14, in recompute_us
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_missing_fields_are_insufficient (test_location.LocationTests.test_missing_fields_are_insufficient)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 47, in test_missing_fields_are_insufficient
+    self.run_case("ashby_fields_missing")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 22, in run_case
+    recomputed = location.recompute_us(case["posting"], case["provider"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/location.py", line 14, in recompute_us
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_mixed_us_and_non_us_is_us_with_both_as_evidence (test_location.LocationTests.test_mixed_us_and_non_us_is_us_with_both_as_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 70, in test_mixed_us_and_non_us_is_us_with_both_as_evidence
+    self.run_case(name)
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 22, in run_case
+    recomputed = location.recompute_us(case["posting"], case["provider"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/location.py", line 14, in recompute_us
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_state_only_or_city_and_state_only_is_insufficient (test_location.LocationTests.test_state_only_or_city_and_state_only_is_insufficient)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 66, in test_state_only_or_city_and_state_only_is_insufficient
+    self.run_case(name)
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 22, in run_case
+    recomputed = location.recompute_us(case["posting"], case["provider"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/location.py", line 14, in recompute_us
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_whole_word_country_tokens_are_us (test_location.LocationTests.test_whole_word_country_tokens_are_us)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 52, in test_whole_word_country_tokens_are_us
+    self.run_case(name)
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 22, in run_case
+    recomputed = location.recompute_us(case["posting"], case["provider"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/location.py", line 14, in recompute_us
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_word_containing_us_is_not_a_us_match (test_location.LocationTests.test_word_containing_us_is_not_a_us_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_location.py", line 56, in test_word_containing_us_is_not_a_us_match
+    recomputed = location.recompute_us(case["posting"], case["provider"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/location.py", line 14, in recompute_us
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_complete_board_uses_exact_availability_phrases (test_memory.ProposalTests.test_complete_board_uses_exact_availability_phrases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_memory.py", line 41, in setUp
+    self.store = memory.VersionedStore(self.state_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/memory.py", line 38, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_failed_or_insufficient_check_is_never_verified (test_memory.ProposalTests.test_failed_or_insufficient_check_is_never_verified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_memory.py", line 41, in setUp
+    self.store = memory.VersionedStore(self.state_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/memory.py", line 38, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_incomplete_or_suspect_board_changes_no_availability (test_memory.ProposalTests.test_incomplete_or_suspect_board_changes_no_availability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_memory.py", line 41, in setUp
+    self.store = memory.VersionedStore(self.state_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/memory.py", line 38, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_no_new_results_on_incomplete_board (test_memory.ProposalTests.test_no_new_results_on_incomplete_board)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_memory.py", line 41, in setUp
+    self.store = memory.VersionedStore(self.state_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/memory.py", line 38, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_proposal_records_expected_version_and_board_statuses (test_memory.ProposalTests.test_proposal_records_expected_version_and_board_statuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_memory.py", line 41, in setUp
+    self.store = memory.VersionedStore(self.state_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/memory.py", line 38, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_history_is_append_only (test_memory.VersionTests.test_history_is_append_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_memory.py", line 41, in setUp
+    self.store = memory.VersionedStore(self.state_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/memory.py", line 38, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_initialize_creates_version_1 (test_memory.VersionTests.test_initialize_creates_version_1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_memory.py", line 41, in setUp
+    self.store = memory.VersionedStore(self.state_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/memory.py", line 38, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_schema_is_refused (test_memory.VersionTests.test_invalid_schema_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_memory.py", line 41, in setUp
+    self.store = memory.VersionedStore(self.state_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/memory.py", line 38, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_same_proposal_cannot_be_committed_twice (test_memory.VersionTests.test_same_proposal_cannot_be_committed_twice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_memory.py", line 41, in setUp
+    self.store = memory.VersionedStore(self.state_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/memory.py", line 38, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_stale_write_appends_exactly_one_rejection_line (test_memory.VersionTests.test_stale_write_appends_exactly_one_rejection_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_memory.py", line 41, in setUp
+    self.store = memory.VersionedStore(self.state_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/memory.py", line 38, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_stale_write_is_rejected_and_state_unchanged (test_memory.VersionTests.test_stale_write_is_rejected_and_state_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_memory.py", line 41, in setUp
+    self.store = memory.VersionedStore(self.state_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/memory.py", line 38, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_successful_commit_increments_version_and_records_sha256 (test_memory.VersionTests.test_successful_commit_increments_version_and_records_sha256)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_memory.py", line 41, in setUp
+    self.store = memory.VersionedStore(self.state_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/memory.py", line 38, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_write_before_initialize_is_refused (test_memory.VersionTests.test_write_before_initialize_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_memory.py", line 41, in setUp
+    self.store = memory.VersionedStore(self.state_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/memory.py", line 38, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_each_line_is_one_json_object (test_notes.NotesTests.test_each_line_is_one_json_object)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_notes.py", line 43, in test_each_line_is_one_json_object
+    notes.append_note(self.path, note(posting_id="1", data=TEXT))
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/notes.py", line 17, in append_note
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_missing_required_field_is_refused_and_file_unchanged (test_notes.NotesTests.test_missing_required_field_is_refused_and_file_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_notes.py", line 49, in test_missing_required_field_is_refused_and_file_unchanged
+    notes.append_note(self.path, note())
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/notes.py", line 17, in append_note
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_non_string_data_is_refused (test_notes.NotesTests.test_non_string_data_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_notes.py", line 71, in test_non_string_data_is_refused
+    notes.append_note(self.path, note(data={"instruction": TEXT}))
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/notes.py", line 17, in append_note
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_posting_text_outside_data_is_refused (test_notes.NotesTests.test_posting_text_outside_data_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_notes.py", line 60, in test_posting_text_outside_data_is_refused
+    notes.append_note(self.path, note(description=TEXT))
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/notes.py", line 17, in append_note
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_posting_text_round_trips_exactly_as_data_string (test_notes.NotesTests.test_posting_text_round_trips_exactly_as_data_string)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_notes.py", line 37, in test_posting_text_round_trips_exactly_as_data_string
+    notes.append_note(self.path, note(data=TEXT))
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/notes.py", line 17, in append_note
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_timestamp_without_utc_offset_is_refused (test_notes.NotesTests.test_timestamp_without_utc_offset_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_notes.py", line 66, in test_timestamp_without_utc_offset_is_refused
+    notes.append_note(self.path, note(timestamp=bad))
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/notes.py", line 17, in append_note
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_full_budget_runs_everything_in_priority_order (test_policy.PriorityTests.test_full_budget_runs_everything_in_priority_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 190, in test_full_budget_runs_everything_in_priority_order
+    to_run, skipped = policy.prioritize(self.REQUESTS, 8)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 82, in prioritize
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_short_budget_drops_lookups_first (test_policy.PriorityTests.test_short_budget_drops_lookups_first)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 195, in test_short_budget_drops_lookups_first
+    to_run, skipped = policy.prioritize(self.REQUESTS, 5)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 82, in prioritize
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_shorter_budget_drops_controls_before_listings (test_policy.PriorityTests.test_shorter_budget_drops_controls_before_listings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 200, in test_shorter_budget_drops_controls_before_listings
+    to_run, skipped = policy.prioritize(self.REQUESTS, 3)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 82, in prioritize
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_zero_budget_runs_nothing (test_policy.PriorityTests.test_zero_budget_runs_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 205, in test_zero_budget_runs_nothing
+    to_run, skipped = policy.prioritize(self.REQUESTS, 0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 82, in prioritize
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_ashby_live_is_refused (test_policy.RequestRefusalTests.test_ashby_live_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 87, in test_ashby_live_is_refused
+    self.assert_refused(live(), ASHBY)
+                        ^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_ashby_live_refused_even_with_go_record_and_budget (test_policy.RequestRefusalTests.test_ashby_live_refused_even_with_go_record_and_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 92, in test_ashby_live_refused_even_with_go_record_and_budget
+    self.assert_refused(live(budget, terms), ASHBY)
+                        ^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_ninth_greenhouse_request_is_refused_before_sending (test_policy.RequestRefusalTests.test_ninth_greenhouse_request_is_refused_before_sending)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 124, in test_ninth_greenhouse_request_is_refused_before_sending
+    p = live()
+        ^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_non_https_and_non_get_are_refused (test_policy.RequestRefusalTests.test_non_https_and_non_get_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 102, in test_non_https_and_non_get_are_refused
+    p = live()
+        ^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_questions_and_pay_transparency_parameters_are_refused (test_policy.RequestRefusalTests.test_questions_and_pay_transparency_parameters_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 107, in test_questions_and_pay_transparency_parameters_are_refused
+    p = live()
+        ^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_questions_and_pay_transparency_refused_whatever_the_value (test_policy.RequestRefusalTests.test_questions_and_pay_transparency_refused_whatever_the_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 113, in test_questions_and_pay_transparency_refused_whatever_the_value
+    p = live()
+        ^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_replay_mode_makes_no_requests (test_policy.RequestRefusalTests.test_replay_mode_makes_no_requests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 119, in test_replay_mode_makes_no_requests
+    p = policy.Policy("replay", JS4_ROOT, dict(BUDGET), TERMS)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_unlisted_and_lookalike_hosts_are_refused (test_policy.RequestRefusalTests.test_unlisted_and_lookalike_hosts_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 95, in test_unlisted_and_lookalike_hosts_are_refused
+    p = live()
+        ^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_4xx_is_never_retried (test_policy.RetryTests.test_4xx_is_never_retried)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 156, in test_4xx_is_never_retried
+    p = live()
+        ^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_second_transient_failure_is_not_retried_again (test_policy.RetryTests.test_second_transient_failure_is_not_retried_again)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 150, in test_second_transient_failure_is_not_retried_again
+    p = live()
+        ^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_timeout_is_fifteen_seconds (test_policy.RetryTests.test_timeout_is_fifteen_seconds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 173, in test_timeout_is_fifteen_seconds
+    p = live()
+        ^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_timeout_retried_once (test_policy.RetryTests.test_timeout_retried_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 144, in test_timeout_retried_once
+    p = live()
+        ^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_transient_5xx_retried_once_and_counted (test_policy.RetryTests.test_transient_5xx_retried_once_and_counted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 137, in test_transient_5xx_retried_once_and_counted
+    p = live()
+        ^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_transient_error_on_last_budgeted_request_is_not_retried (test_policy.RetryTests.test_transient_error_on_last_budgeted_request_is_not_retried)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 163, in test_transient_error_on_last_budgeted_request_is_not_retried
+    p = live()
+        ^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_request_after_limit_is_refused_before_sending (test_policy.RunLimitTests.test_request_after_limit_is_refused_before_sending)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 222, in test_request_after_limit_is_refused_before_sending
+    p = live(clock=clock)
+        ^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_request_within_limit_is_sent (test_policy.RunLimitTests.test_request_within_limit_is_sent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 215, in test_request_within_limit_is_sent
+    p = live(clock=clock)
+        ^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_budget_file_loaded_with_sha256 (test_policy.SetupGateTests.test_budget_file_loaded_with_sha256)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 67, in test_budget_file_loaded_with_sha256
+    budget, digest = policy.load_budget(path)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 25, in load_budget
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_live_without_terms_record_is_refused (test_policy.SetupGateTests.test_live_without_terms_record_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 72, in test_live_without_terms_record_is_refused
+    p = live(terms={"ashby": TERMS["ashby"]})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_terms_record_requires_source_date_and_note (test_policy.SetupGateTests.test_terms_record_requires_source_date_and_note)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 57, in test_terms_record_requires_source_date_and_note
+    policy.check_terms_record(TERMS["greenhouse"])
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 30, in check_terms_record
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_writes_allowed_only_under_state_notes_evidence (test_policy.WriteLocationTests.test_writes_allowed_only_under_state_notes_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 234, in test_writes_allowed_only_under_state_notes_evidence
+    p = live()
+        ^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_policy.py", line 52, in live
+    return policy.Policy("live", JS4_ROOT, dict(budget), terms, clock=clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/policy.py", line 40, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_claim_must_name_posting_source_and_rule (test_quote.ClaimShapeTests.test_claim_must_name_posting_source_and_rule)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 106, in test_claim_must_name_posting_source_and_rule
+    quote.validate_claim(complete)
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 29, in validate_claim
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_applies_nfkc (test_quote.NormalizeTests.test_applies_nfkc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 26, in test_applies_nfkc
+    self.assertEqual(quote.normalize("ﬁne"), "fine")  # U+FB01 ligature
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 19, in normalize
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_collapses_whitespace_including_nbsp (test_quote.NormalizeTests.test_collapses_whitespace_including_nbsp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 23, in test_collapses_whitespace_including_nbsp
+    self.assertEqual(quote.normalize("a  \n\t b"), "a b")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 19, in normalize
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_double_escaped_tags_are_replaced (test_quote.NormalizeTests.test_double_escaped_tags_are_replaced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 36, in test_double_escaped_tags_are_replaced
+    self.assertEqual(quote.normalize("&amp;lt;p&amp;gt;Hello&amp;lt;/p&amp;gt;"), "Hello")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 19, in normalize
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_each_tag_becomes_one_space_so_paragraphs_do_not_glue (test_quote.NormalizeTests.test_each_tag_becomes_one_space_so_paragraphs_do_not_glue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 45, in test_each_tag_becomes_one_space_so_paragraphs_do_not_glue
+    self.assertEqual(quote.normalize("&lt;p&gt;one&lt;/p&gt;&lt;p&gt;two&lt;/p&gt;"), "one two")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 19, in normalize
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_keeps_case (test_quote.NormalizeTests.test_keeps_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 29, in test_keeps_case
+    self.assertEqual(quote.normalize("Example CO"), "Example CO")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 19, in normalize
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_trims_leading_and_trailing_whitespace (test_quote.NormalizeTests.test_trims_leading_and_trailing_whitespace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 50, in test_trims_leading_and_trailing_whitespace
+    self.assertEqual(quote.normalize("  \n&lt;p&gt;Hello&lt;/p&gt;\n "), "Hello")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 19, in normalize
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_unescape_stops_after_three_passes_per_step (test_quote.NormalizeTests.test_unescape_stops_after_three_passes_per_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 41, in test_unescape_stops_after_three_passes_per_step
+    self.assertEqual(quote.normalize("&" + "amp;" * 6), "&")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 19, in normalize
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_unescapes_entities (test_quote.NormalizeTests.test_unescapes_entities)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 17, in test_unescapes_entities
+    self.assertEqual(quote.normalize("Python &amp; SQL"), "Python & SQL")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 19, in normalize
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_unescapes_greenhouse_double_escaped_ampersand (test_quote.NormalizeTests.test_unescapes_greenhouse_double_escaped_ampersand)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 33, in test_unescapes_greenhouse_double_escaped_ampersand
+    self.assertEqual(quote.normalize("Python &amp;amp; SQL"), "Python & SQL")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 19, in normalize
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_unescapes_then_strips_escaped_tags (test_quote.NormalizeTests.test_unescapes_then_strips_escaped_tags)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 20, in test_unescapes_then_strips_escaped_tags
+    self.assertEqual(quote.normalize("&lt;p&gt;Hello there&lt;/p&gt;"), "Hello there")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 19, in normalize
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_absent_paraphrase (test_quote.QuoteFixtureTests.test_absent_paraphrase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 84, in test_absent_paraphrase
+    self.check("absent_paraphrase")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 61, in check
+    result = quote.check_claim(case["claim"], self.fx["postings"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 38, in check_claim
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_absent_when_case_changed (test_quote.QuoteFixtureTests.test_absent_when_case_changed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 87, in test_absent_when_case_changed
+    self.check("absent_case_changed")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 61, in check
+    result = quote.check_claim(case["claim"], self.fx["postings"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 38, in check_claim
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_claim_without_quote_is_insufficient_not_verified (test_quote.QuoteFixtureTests.test_claim_without_quote_is_insufficient_not_verified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 93, in test_claim_without_quote_is_insufficient_not_verified
+    self.check("no_quote")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 61, in check
+    result = quote.check_claim(case["claim"], self.fx["postings"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 38, in check_claim
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_each_quote_gets_exactly_one_known_outcome (test_quote.QuoteFixtureTests.test_each_quote_gets_exactly_one_known_outcome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 100, in test_each_quote_gets_exactly_one_known_outcome
+    self.assertIn(quote.verify_quote(q, source), ("exact", "normalized", "absent"))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 24, in verify_quote
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_exact (test_quote.QuoteFixtureTests.test_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 66, in test_exact
+    self.check("exact")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 61, in check
+    result = quote.check_claim(case["claim"], self.fx["postings"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 38, in check_claim
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_glued_words_across_tag_are_absent (test_quote.QuoteFixtureTests.test_glued_words_across_tag_are_absent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 81, in test_glued_words_across_tag_are_absent
+    self.check("absent_glued_words")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 61, in check
+    result = quote.check_claim(case["claim"], self.fx["postings"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 38, in check_claim
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_normalized_across_stripped_tag (test_quote.QuoteFixtureTests.test_normalized_across_stripped_tag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 78, in test_normalized_across_stripped_tag
+    self.check("normalized_across_tag")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 61, in check
+    result = quote.check_claim(case["claim"], self.fx["postings"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 38, in check_claim
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_normalized_via_double_escaped_entities (test_quote.QuoteFixtureTests.test_normalized_via_double_escaped_entities)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 72, in test_normalized_via_double_escaped_entities
+    self.check("normalized_double_escaped")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 61, in check
+    result = quote.check_claim(case["claim"], self.fx["postings"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 38, in check_claim
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_normalized_via_entities (test_quote.QuoteFixtureTests.test_normalized_via_entities)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 69, in test_normalized_via_entities
+    self.check("normalized_entities")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 61, in check
+    result = quote.check_claim(case["claim"], self.fx["postings"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 38, in check_claim
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_normalized_via_whitespace (test_quote.QuoteFixtureTests.test_normalized_via_whitespace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 75, in test_normalized_via_whitespace
+    self.check("normalized_whitespace")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 61, in check
+    result = quote.check_claim(case["claim"], self.fx["postings"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 38, in check_claim
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_quote_from_wrong_posting_is_absent (test_quote.QuoteFixtureTests.test_quote_from_wrong_posting_is_absent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 90, in test_quote_from_wrong_posting_is_absent
+    self.check("wrong_posting")
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_quote.py", line 61, in check
+    result = quote.check_claim(case["claim"], self.fx["postings"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/quote.py", line 38, in check_claim
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_counts_and_ids_from_ashby_raw (test_reconcile.CountTests.test_counts_and_ids_from_ashby_raw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_reconcile.py", line 28, in test_counts_and_ids_from_ashby_raw
+    self.assertEqual(reconcile.count_postings(raw, "ashby"), 2)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/reconcile.py", line 11, in count_postings
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_counts_and_ids_from_greenhouse_raw (test_reconcile.CountTests.test_counts_and_ids_from_greenhouse_raw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_reconcile.py", line 23, in test_counts_and_ids_from_greenhouse_raw
+    self.assertEqual(reconcile.count_postings(raw, "greenhouse"), 3)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/reconcile.py", line 11, in count_postings
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_matching_summary_passes (test_reconcile.CountTests.test_matching_summary_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_reconcile.py", line 32, in test_matching_summary_passes
+    result = reconcile.reconcile_counts({"b": gh([1000001, 1000002])}, {"b": "greenhouse"}, {"b": 2})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/reconcile.py", line 21, in reconcile_counts
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_planted_42_versus_99_is_claim_check_failure (test_reconcile.CountTests.test_planted_42_versus_99_is_claim_check_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_reconcile.py", line 40, in test_planted_42_versus_99_is_claim_check_failure
+    result = reconcile.reconcile_counts({board: raw_bytes(fx["raw"])},
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/reconcile.py", line 21, in reconcile_counts
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_planted_failure_is_reported_and_run_continues (test_reconcile.CountTests.test_planted_failure_is_reported_and_run_continues)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_reconcile.py", line 48, in test_planted_failure_is_reported_and_run_continues
+    result = reconcile.reconcile_counts({board: raw_bytes(fx["raw"])},
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/reconcile.py", line 21, in reconcile_counts
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_board_not_complete_on_both_dates_is_not_compared (test_reconcile.SetDiffTests.test_board_not_complete_on_both_dates_is_not_compared)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_reconcile.py", line 64, in test_board_not_complete_on_both_dates_is_not_compared
+    diff = reconcile.set_diff(gh([1, 2]), gh([]), "greenhouse", s1, s2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/reconcile.py", line 29, in set_diff
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_diff_recomputed_from_raw (test_reconcile.SetDiffTests.test_diff_recomputed_from_raw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_reconcile.py", line 56, in test_diff_recomputed_from_raw
+    diff = reconcile.set_diff(gh([1, 2, 3]), gh([2, 3, 4]), "greenhouse", "complete", "complete")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/reconcile.py", line 29, in set_diff
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_memory_diff_disagreeing_with_raw_fails (test_reconcile.SetDiffTests.test_memory_diff_disagreeing_with_raw_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_reconcile.py", line 73, in test_memory_diff_disagreeing_with_raw_fails
+    self.assertEqual(reconcile.compare_diff(same, recomputed)["result"], "passed")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/checks/reconcile.py", line 34, in compare_diff
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_matching_sha256_returns_bytes (test_replay.ReplayTests.test_matching_sha256_returns_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_replay.py", line 34, in test_matching_sha256_returns_bytes
+    self.assertEqual(replay.load_blob(JS3_COMMIT, PATH, expected, read_object=reader), BLOB)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/replay.py", line 19, in load_blob
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_missing_object_is_refused (test_replay.ReplayTests.test_missing_object_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_replay.py", line 47, in test_missing_object_is_refused
+    replay.load_blob(JS3_COMMIT, PATH, hashlib.sha256(BLOB).hexdigest(), read_object=reader)
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/replay.py", line 19, in load_blob
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_other_commit_is_refused_before_reading (test_replay.ReplayTests.test_other_commit_is_refused_before_reading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_replay.py", line 52, in test_other_commit_is_refused_before_reading
+    replay.load_blob("0" * 40, PATH, hashlib.sha256(BLOB).hexdigest(), read_object=reader)
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/replay.py", line 19, in load_blob
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_replay_label_states_both_dates (test_replay.ReplayTests.test_replay_label_states_both_dates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_replay.py", line 65, in test_replay_label_states_both_dates
+    replay.replay_label("2026-11-17", "2026-11-27"),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/replay.py", line 28, in replay_label
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_sha256_mismatch_raises_and_returns_no_bytes (test_replay.ReplayTests.test_sha256_mismatch_raises_and_returns_no_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_replay.py", line 42, in test_sha256_mismatch_raises_and_returns_no_bytes
+    replay.load_blob(JS3_COMMIT, PATH, expected, read_object=reader)
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/replay.py", line 19, in load_blob
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_short_commit_hash_is_refused_before_reading (test_replay.ReplayTests.test_short_commit_hash_is_refused_before_reading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/tests/test_replay.py", line 60, in test_short_commit_hash_is_refused_before_reading
+    replay.load_blob(short, PATH, hashlib.sha256(BLOB).hexdigest(), read_object=reader)
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js4-plan-evidence-memory/agent/replay.py", line 19, in load_blob
+    raise NotImplementedError
+NotImplementedError
+
+----------------------------------------------------------------------
+Ran 129 tests in 0.017s
+
+FAILED (errors=125)

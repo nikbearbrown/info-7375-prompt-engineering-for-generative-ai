@@ -1,0 +1,16 @@
+{
+  "label": "SEEDED",
+  "fixture_id": "F-CTRL-FAIL",
+  "purpose": "Positive control returns HTTP 404; every lookup on this board must be 'not run (control failed)' and no lookup request is made (PLAN.md sections 4, 10; EVIDENCE-MATRIX.md K1).",
+  "created_on": "2026-11-27",
+  "board": "example-board-a",
+  "date": "2026-11-28",
+  "day1_ids": [5000001, 5000002, 5000003, 5000004],
+  "day2_listing": [
+    {"id": 5000003, "title": "Example Role C"},
+    {"id": 5000004, "title": "Example Role D"}
+  ],
+  "responses": {
+    "5000003": {"status": 404, "body": null}
+  }
+}

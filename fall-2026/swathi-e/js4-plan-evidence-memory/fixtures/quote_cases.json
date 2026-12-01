@@ -1,0 +1,41 @@
+{
+  "label": "SEEDED",
+  "fixture_id": "F-QUOTE",
+  "purpose": "Quote outcomes under the PLAN.md v2.2 section 5 rule: exact, normalized via single-escaped entities, normalized via Greenhouse double-escaped entities (&amp;amp;), normalized via whitespace, normalized across a stripped tag (one space, words not glued), absent (paraphrase), absent (case changed), absent (glued words), wrong posting (EVIDENCE-MATRIX.md K2).",
+  "created_on": "2026-11-27",
+  "provider": "greenhouse",
+  "postings": {
+    "6000001": {
+      "id": 6000001,
+      "title": "Example Role One",
+      "content": "&lt;p&gt;Example Co is unable to sponsor visas for this role.&lt;/p&gt;&lt;p&gt;Tools: Python &amp; SQL.&lt;/p&gt;&lt;p&gt;We   value\n clear writing.&lt;/p&gt;"
+    },
+    "6000002": {
+      "id": 6000002,
+      "title": "Example Role Two",
+      "content": "&lt;p&gt;Candidates must already hold work authorization.&lt;/p&gt;"
+    },
+    "6000003": {
+      "id": 6000003,
+      "title": "Example Role Three",
+      "content": "&lt;p&gt;Tools: Python &amp;amp; SQL.&lt;/p&gt;&lt;p&gt;Research &amp;amp; Development team.&lt;/p&gt;"
+    },
+    "6000004": {
+      "id": 6000004,
+      "title": "Example Role Four",
+      "content": "&lt;p&gt;This role is remote within the US.&lt;/p&gt;&lt;p&gt;Sponsorship is not available.&lt;/p&gt;"
+    }
+  },
+  "cases": [
+    {"case": "exact", "claim": {"posting_id": "6000001", "source_field": "content", "rule": "sponsorship", "quote": "Example Co is unable to sponsor visas for this role."}, "expected_outcome": "exact", "expected_result": "passed"},
+    {"case": "normalized_entities", "claim": {"posting_id": "6000001", "source_field": "content", "rule": "role", "quote": "Tools: Python & SQL."}, "expected_outcome": "normalized", "expected_result": "passed"},
+    {"case": "normalized_double_escaped", "claim": {"posting_id": "6000003", "source_field": "content", "rule": "role", "quote": "Research & Development team."}, "expected_outcome": "normalized", "expected_result": "passed"},
+    {"case": "normalized_whitespace", "claim": {"posting_id": "6000001", "source_field": "content", "rule": "role", "quote": "We value clear writing."}, "expected_outcome": "normalized", "expected_result": "passed"},
+    {"case": "normalized_across_tag", "claim": {"posting_id": "6000004", "source_field": "content", "rule": "sponsorship", "quote": "within the US. Sponsorship is not available."}, "expected_outcome": "normalized", "expected_result": "passed"},
+    {"case": "absent_glued_words", "claim": {"posting_id": "6000004", "source_field": "content", "rule": "sponsorship", "quote": "within the US.Sponsorship is not available."}, "expected_outcome": "absent", "expected_result": "failed"},
+    {"case": "absent_paraphrase", "claim": {"posting_id": "6000001", "source_field": "content", "rule": "sponsorship", "quote": "Example Co does not offer visa sponsorship."}, "expected_outcome": "absent", "expected_result": "failed"},
+    {"case": "absent_case_changed", "claim": {"posting_id": "6000001", "source_field": "content", "rule": "sponsorship", "quote": "example co is unable to sponsor visas for this role."}, "expected_outcome": "absent", "expected_result": "failed"},
+    {"case": "wrong_posting", "claim": {"posting_id": "6000001", "source_field": "content", "rule": "sponsorship", "quote": "Candidates must already hold work authorization."}, "expected_outcome": "absent", "expected_result": "failed"},
+    {"case": "no_quote", "claim": {"posting_id": "6000002", "source_field": "content", "rule": "sponsorship", "quote": null}, "expected_outcome": null, "expected_result": "insufficient"}
+  ]
+}
