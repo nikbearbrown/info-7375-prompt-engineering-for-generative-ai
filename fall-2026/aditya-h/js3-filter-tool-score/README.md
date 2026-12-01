@@ -22,7 +22,7 @@
 
 - **Python 3** (tested on 3.13.3), **standard library only**; macOS 15.5.
 - **Network:** only the three job-board hosts, through JS2's permission policy.
-- **Claude:** the Claude Code CLI 2.1.316 (`claude -p`, your Claude Code / NEU login). It's needed only for live Claude calls. The tests, the filter, the audit, the shortlist and the MCP server all run offline.
+- **Claude:** the Claude Code CLI (`claude --version` 2.1.316; it announced 2.1.333 as an MCP client) (`claude -p`, your Claude Code / NEU login). It's needed only for live Claude calls. The tests, the filter, the audit, the shortlist and the MCP server all run offline.
 
 ## Exact commands (from a fresh clone)
 
@@ -79,7 +79,7 @@ The server refuses run or transcript paths outside this folder.
 | — | **Aditya** judged 55 audit postings, then 30 held-out postings | 5 filter misses in the audit, 0 false keeps | `audit/sample.csv`, `audit/heldout.csv` |
 | 19:53 | probe client → jobscore | 14/14 checks | `runs/mcp/transcript-probe.jsonl` |
 | 19:56 | **Claude Code → jobscore** (a real client) | 3 turns; scored a posting; refused path traversal; flagged the undeclared persona | `runs/mcp/transcript-claude-code-session.jsonl` |
-| 19:57–20:00 | 150 Claude calls, 5 one-change variants | prompt p2 21→29/30; tool offered but never called | `experiments/results/` |
+| 19:57–20:00 | 150 Claude calls, 5 one-change variants | prompt p2 21→29/30 (30/30 with the corrected validator); tool offered but never called | `experiments/results/` |
 | after | jobscore 1.0.1 re-probed | 14/14 | `runs/mcp/transcript-probe-v1.0.1.jsonl` |
 
 **Size:** `runs/` is ~41 MB (raw responses with posting text).
@@ -97,8 +97,8 @@ The server refuses run or transcript paths outside this folder.
 - **Abstention** happens instead of a reject when there's no text: `WrongVersion3_*`.
 - **Entailment is separate from relevance:** `WrongVersion4_*`, `SecondTestPerWrongVersion.test_wv4_*`, and the real case #62 in `shortlist/NOTES.md`.
 - **The filter's error on rejects:** from a random sample of 30 that I judged by hand, 3 misses. That's a 95% interval of 3.5–25.6%, *not* a measured rate (`audit/REPORT.md`).
-- **The tool server does only what it declares:** `tests/test_mcp.py` (10 tests), the probe (14/14), and a real Claude Code session. Two declared-versus-actual gaps were found and fixed test-first.
-- **Claude replies are grounded:** every quote must appear verbatim in the given context (`tests/test_score_claude.py`). The validator rejected 5 of 150 live replies: 2 had quotes not found verbatim, and 3 weren't a single JSON object.
+- **The tool server does only what it declares:** `tests/test_mcp.py` (10 tests), the probe (14/14), and a real Claude Code session. Two declared-versus-actual gaps were found and fixed. The new tests failed in the session before each fix, but the test and the fix share a commit (`7bdd0272`, `6a2618fa`), so git can't show the order.
+- **Claude replies are grounded:** every quote must appear verbatim in the given context (`tests/test_score_claude.py`). The validator rejected 5 of 150 live replies: 3 weren't a single JSON object, and 2 had "quotes not found verbatim". Those 2 were my validator's fault (curly versus straight apostrophe), fixed test-first in validator v2; see SCORE-REPORT §2b.
 - **Every score number is recomputable** from saved replies (`run_variants.py score`).
 
 **How**
@@ -113,7 +113,7 @@ The server refuses run or transcript paths outside this folder.
 3. **Why offering the tool lowered agreement** even though it was never called. I observed it; I didn't explain it.
 4. **The `fetch` server's actual behavior.** I evaluated it from source at one commit, not by running it.
 5. **A broader years pattern for C4.** The abstention counterexample is known and not fixed.
-6. **Interoperability** of my server with MCP clients other than Claude Code 2.1.316; `server/discover` and newer protocol versions are unsupported.
+6. **Interoperability** of my server with MCP clients other than Claude Code (clientInfo 2.1.333); `server/discover` and newer protocol versions are unsupported.
 7. **Whether v1.2 is better than v1.1 on new data.** The held-out set didn't contain the new titles.
 
 **Not claiming**

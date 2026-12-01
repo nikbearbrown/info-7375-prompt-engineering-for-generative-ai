@@ -33,6 +33,14 @@ class Contract(unittest.TestCase):
         self.assertEqual(self.v(reply(verdict="yes"))["status"], "invalid")
         self.assertEqual(self.v("Sure! " + reply())["status"], "invalid")
 
+    def test_typographic_apostrophes_and_dashes_fold(self):
+        """Added after the TA-style review: the context had a curly apostrophe, Claude quoted a straight one."""
+        p = dict(P, text="We\u2019re hiring \u2014 you will own billing.")
+        ctx = sc.context(p, "title_location_text")
+        ok = sc.validate(json.dumps({"posting_id": P["id"], "verdict": "Y", "evidence": ["We're hiring - you will own billing."],
+                                     "reason": "r"}), p, ctx)
+        self.assertEqual(ok["status"], "valid", ok.get("errors"))
+
     def test_runner_failure_is_invalid_not_verdict(self):
         def boom(prompt, model):
             raise RuntimeError("auth expired")

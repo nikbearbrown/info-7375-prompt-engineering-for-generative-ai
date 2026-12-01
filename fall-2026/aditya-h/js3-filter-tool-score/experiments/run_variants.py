@@ -6,6 +6,7 @@ baseline B = {prompt p1, context title+location+text, model sonnet, tools none}.
 Usage: python3 experiments/run_variants.py filter          # deterministic part
        python3 experiments/run_variants.py claude [names]   # live Claude calls (needs `claude` login)
        python3 experiments/run_variants.py score            # recompute every number from saved replies
+       python3 experiments/run_variants.py rescore-v2       # re-validate saved replies with validator v2
 """
 import concurrent.futures as cf
 import csv
@@ -101,6 +102,25 @@ def metrics(rows):
     return {"n": len(LABELS), "agree": agree, "tp": tp, "fp": fp, "fn": fn, "cannot_tell_or_invalid": other}
 
 
+def rescore_validator_v2():
+    """Re-validate the SAVED raw replies with the current validator (no new Claude calls)."""
+    P = {p["id"]: p for p in postings()}
+    print("| variant | agree /30 (as run, validator v1) | agree /30 (re-validated, validator v2) | invalid v1 -> v2 |")
+    print("|---|---|---|---|")
+    for name, v in CLAUDE.items():
+        rows = [json.loads(l) for l in (OUT / f"{name}.jsonl").read_text().splitlines()]
+        new = []
+        for r in rows:
+            if r.get("raw") is None:
+                new.append(r)
+                continue
+            p = P[r["posting_id"]]
+            new.append({**r, **SC.validate(r["raw"], p, SC.context(p, v["mode"]))})
+        a, b = metrics(rows), metrics(new)
+        inv = lambda rs: sum(1 for r in rs if r["status"] != "valid")
+        print(f"| {name} | {a['agree']} | {b['agree']} | {inv(rows)} -> {inv(new)} |")
+
+
 def score_all():
     table = []
     fv = json.loads((OUT / "filter_variants.json").read_text())
@@ -131,3 +151,5 @@ if __name__ == "__main__":
             claude_variant(name)
     elif cmd == "score":
         score_all()
+    elif cmd == "rescore-v2":
+        rescore_validator_v2()

@@ -9,7 +9,7 @@
 | my JS1 | the US markers, phrase matching, and the persona file (`personas/maya-sehgal.resume.json`, fictional, originally from `nikbearbrown/the-reallocation-engine` `search/examples/`) | — |
 | Lectern (`fall-2026/nik-bear-brown/lectern/keywords.json`, `audit_rejects.py`) | **reference only:** the filter as a document with a change record, and a uniform reject sample plus near-misses. No code copied. | read 2026-11-30 |
 | `modelcontextprotocol/servers` `src/fetch` at `b502fd9fc711de7285977396db3b8a732d1c9f64` | evaluation B, read from source via `gh api`; not run | 2026-11-30 |
-| Claude Code CLI 2.1.316: models `claude-sonnet-5-5`, `claude-haiku-5-5` | the live MCP client session and the 150 experiment calls | 2026-11-30 |
+| Claude Code CLI (`--version` 2.1.316; MCP `clientInfo` 2.1.333): models `claude-sonnet-5-5`, `claude-haiku-5-5` | the live MCP client session and the 150 experiment calls | 2026-11-30 |
 | the JS3 brief (Canvas, and the repo copy `assignments/assignment-js3-…md`) | requirements | 2026-11-30 |
 
 - I did not open any other student's JS3 folder.

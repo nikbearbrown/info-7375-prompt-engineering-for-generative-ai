@@ -22,7 +22,7 @@
 - Its C4 is **contradicted**: "Minimum requirements 12+ years of product management experience".
 - Remove the one false-friend word and this posting would have been rejected. The filter matched the words; it didn't establish the claim.
 
-**Claude Code made the same distinction unprompted.** Calling `score_posting` on this posting, it reported (2026-11-30): *"The only mention of payments is in Stripe's company boilerplate … which describes the company and not the Staff PM, Custom Objects role itself."*
+**Claude Code made the same distinction when asked.** The prompt, saved in `runs/mcp/claude-code-session-prompt.txt`, asked whether the payments claim is supported. After calling `score_posting`, it reported (2026-11-30): *"The only mention of payments is in Stripe's company boilerplate … which describes the company and not the Staff PM, Custom Objects role itself."*
 
 ## The abstention rule
 
@@ -41,6 +41,10 @@ In this collection, case 1 never happened (all 2,736 postings had text). It's te
 - **Two other kept postings fail the same way:** "Product Manager - Payments Experience, Bridge" ("6-10+ years in product management") and "Product Manager, Safeguards (Generalist)" ("5+ years in product management").
 - **The limit, stated plainly:** "I cannot tell" is only as good as the pattern that decides whether the text tells. Here it's a cue word, so abstention can hide a contradiction.
 - **Not fixed:** a broader years pattern would need its own false-friend audit, e.g. "5 years of runway" or "founded 8 years ago". It's recorded as an unresolved limit.
+
+## The evidence rule has its own false friend
+
+C3's "sentence about the role" test is a cue-word list, and `you` is on it. So a sentence that addresses the reader but isn't about the job counts as a role sentence. Example from the random spot-check draw, #5 "Senior Product Engineer, Education": the code labels "the work involves AI" **supported** from "You can read more about how we approach teaching and learning AI." That's a link-out sentence, not a job duty. It's the same failure mode as the C4 abstention counterexample: a mechanical cue stands in for meaning.
 
 ## Spot-check of the code's labels
 

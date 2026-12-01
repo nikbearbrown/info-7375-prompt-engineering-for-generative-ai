@@ -38,6 +38,20 @@
 | setting-model-haiku | **a setting**: the model | 20 | 0 | 0 | 0 |
 | tools-jobscore | **the tool list**: jobscore offered over MCP | 16 | 0 | 0 | 4 invalid |
 
+### 2b. A validator artifact, corrected after the run
+
+Two of the "quote not verbatim" rejections were my **validator's** fault, not Claude's: the posting text had a typographic apostrophe (`We’re`), and Claude quoted it with a straight one (`We're`). Validator v2 folds typographic marks to ASCII. It was test first: `test_typographic_apostrophes_and_dashes_fold` failed, then passed. I re-validated the **saved** replies (`python3 experiments/run_variants.py rescore-v2`, no new calls; output in `experiments/results/rescore-validator-v2.md`):
+
+| variant | agree /30 as run (v1) | agree /30 re-validated (v2) | invalid v1 → v2 |
+|---|---|---|---|
+| B-baseline | 21 | 21 | 0 → 0 |
+| prompt-p2 | 29 | **30** | 1 → 0 |
+| context-title-only | 18 | 18 | 0 → 0 |
+| setting-model-haiku | 20 | 20 | 0 → 0 |
+| tools-jobscore | 16 | 17 | 4 → 3 |
+
+The table in §2 shows the numbers **as run**. This table shows the same replies under the corrected validator. Neither changes any conclusion below.
+
 ## 3. What each change shows
 
 - **The filter file (v1.1 → v1.2): no measurable difference.** None of the 30 held-out postings has one of the three new titles. **The held-out set can't show v1.2 is better.** It only shows v1.2 didn't make anything worse on these 30.
@@ -56,6 +70,7 @@
 - **One sample per (variant, posting) pair.** Run-to-run variation wasn't re-measured here.
 - **Single-object changes from one baseline.** No interaction was tested, e.g. whether p2 + haiku behaves like p2 + sonnet.
 - **The held-out postings were stratified on filter-v1.1's decisions** (10 kept, 10 near-misses, 10 random), so agreement isn't a population rate.
+- **The held-out labels are shaped like the filter.** Aditya's 10 Y's are exactly the 10 postings filter-v1.1 kept, and prompt p2's three rules restate the filter's role and US rules. So "p2 agrees 29–30/30" largely measures **agreement with labels that already agree with the filter**, not independent proof that p2 judges postings well. It does show the size of the baseline's disagreement: B's onsite and seniority reading of the persona really does differ from Aditya's. The deterministic filter scoring 30/30 here is near-tautological for the same reason.
 
 ## 5. Persistence is not proof of training
 

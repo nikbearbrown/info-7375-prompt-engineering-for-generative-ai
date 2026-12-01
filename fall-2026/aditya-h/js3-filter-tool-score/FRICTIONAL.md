@@ -18,6 +18,8 @@
 | 10 | 150 Claude calls, one change each | The baseline prompt agreed with me on 21/30 and found 1 of my 10 Y's: it read "Boston, open to US remote" as excluding onsite SF/NYC. Prompt p2 (explicit rules) got 29/30 | **Learned:** the prompt moved the score far more than the model or the context did. Offering the tool **lowered** agreement (16/30) even though Claude never called it in any of 30 sessions | `1703d4cd`, SCORE-REPORT |
 | 11 | The abstention rule | It said "I cannot tell" for "Seller Experience", whose text says "8+ years in product management" | **Unresolved:** abstention depends on a cue word ("experience"); a broader pattern would need its own audit | `shortlist/NOTES.md` |
 
+| 12 | Independent TA-style review (a Claude Code subagent, read-only) | It found: my `.gitignore` rule `transcript*.jsonl` had kept the **three main MCP transcripts out of git**; the Claude Code version was 2.1.333 (the clientInfo), not 2.1.316; `server/discover` got `-32002`, not `-32601`; "unprompted" was unverifiable (the prompt asked about payments); the validator's curly-apostrophe false rejection; the `you` cue false friend; held-out labels shaped like the filter | **All fixed or disclosed:** transcripts and the exact prompt committed; versions, codes and wording corrected; validator v2 test-first, with the saved replies re-validated (p2 29→30); the caveat added to SCORE-REPORT §4. **Learned:** my own `.gitignore` nearly hid required evidence | this commit |
+
 ### Unresolved
 - There is one labeler, so there's no agreement rate.
 - Each Claude variant was sampled once.

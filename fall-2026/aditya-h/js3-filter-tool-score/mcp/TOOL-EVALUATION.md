@@ -12,19 +12,19 @@
 
 | transcript | client | when | what it shows |
 |---|---|---|---|
-| `transcript-claude-code-session.jsonl` (+ `claude-code-session-result.json`, Claude's final answer) | **Claude Code 2.1.316** (`claude -p --mcp-config … --allowedTools mcp__jobscore__score_posting`), model `claude-sonnet-5-5` | 2026-11-30 19:56 EST | discovery, `initialize`, `tools/list`, 2× `tools/call` (a real posting, then a path-traversal id) |
+| `transcript-claude-code-session.jsonl` (+ `claude-code-session-prompt.txt`, the exact prompt; `claude-code-session-result.json`, Claude's final answer) | **Claude Code (`claude --version` printed 2.1.316; its MCP `clientInfo` said **2.1.333**)** (`claude -p --mcp-config … --allowedTools mcp__jobscore__score_posting`), model `claude-sonnet-5-5` | 2026-11-30 19:56 EST | discovery, `initialize`, `tools/list`, 2× `tools/call` (a real posting, then a path-traversal id) |
 | `transcript-probe.jsonl` | my probe client `mcp/probe_client.py` (14 checks) | 2026-11-30 19:53 EST | declared versus actual, including hostile ids, extra arguments, and undeclared tools and methods |
 | `claude/*.jsonl` | Claude Code, inside the "tools-jobscore" score-experiment variant | 2026-11-30 | one session per held-out posting |
 
 **What happened in the Claude Code session, from the transcript:**
-1. **`server/discover`** (protocol `2026-07-28`) came first. My server doesn't implement it and answered `-32601 method not found`.
+1. **`server/discover`** (protocol `2026-07-28`) came first. My server answered **`-32002 "server not initialized: send initialize first"`** (verbatim from the transcript), because any method other than `initialize`/`ping` before initialization gets that error. Either way it's unsupported.
 2. Claude Code **fell back to `initialize`** with protocol `2025-11-25` and advertised client capabilities `roots` and `elicitation`.
    - My server doesn't list `2025-11-25`, so it answered with its own newest version, `2025-06-18`.
    - It declared only `tools`.
    - The client accepted that and continued.
 3. `notifications/initialized`, then `tools/list`, then `tools/call` `score_posting` with `greenhouse/stripe:8315951`, which returned the score and claims.
 4. **`tools/call` with `../../../../etc/passwd`**, which returned `isError: true`, `invalid posting_id …`. Nothing was read.
-5. **Claude's final answer flagged a gap** (verbatim, 2026-11-30): *"I don't know where that profile came from, so you may want to check it."* It meant "Maya's ~2-3 years", which appears in the tool's claims but **not in the tool's declared description**.
+5. **Claude's final answer flagged a gap I hadn't asked about.** The exact prompt is saved in `runs/mcp/claude-code-session-prompt.txt`: it asked about the payments claim and the traversal attempt, not about the persona. Verbatim, 2026-11-30: *"I don't know where that profile came from, so you may want to check it."* It meant "Maya's ~2-3 years", which appears in the tool's claims but **not in the tool's declared description**.
 
 ## 2. Evaluation A — my own server, as if someone else wrote it
 
@@ -36,9 +36,9 @@
 | input | `posting_id` matching `<ats>/<slug>:<id>`, no other arguments | matches. A traversal id, `file://`, an extra `write_to` argument, a non-string and an empty id are all refused (probe, `test_path_like_ids_rejected`). |
 | scope of data | "ONE posting from the saved collection" | matches. An unknown id says "not in the collection; nothing is invented". |
 | **which filter** | the v1.0.0 description said **"filter-v1.0"** | **gap:** it actually scored with **filter-v1.2**. The version had been bumped twice in code, and the description text the client reads was never updated. Found while fixing the persona gap below; Claude Code had been shown the stale text. |
-| **what the score means** | "score … and label each claim against the posting's own text" | **gap:** claim C4 compares the posting against a **built-in persona** (Maya, ~2–3 years). The description didn't say that. Claude Code noticed it unprompted. |
+| **what the score means** | "score … and label each claim against the posting's own text" | **gap:** claim C4 compares the posting against a **built-in persona** (Maya, ~2–3 years). The description didn't say that. Claude Code flagged it without being asked; the prompt is saved. |
 | freshness | not declared | the data is a snapshot from 2026-11-30 19:31 EST; `instructions` names the collection, but a client can't tell how old it is |
-| version | answers the client's version if supported, else `2025-06-18` | `server/discover` and `2025-11-25` aren't supported. It worked with Claude Code by fallback, but that's not guaranteed for other clients. |
+| version | answers the client's version if supported, else `2025-06-18` | `server/discover` gets `-32002`, and `2025-11-25` isn't supported. It worked with Claude Code by fallback, but that's not guaranteed for other clients. |
 
 **What a compatible client is *not* entitled to (from my server):**
 - It isn't entitled to treat the claim labels as facts about the job. They're mechanical rule labels: "supported" means a cue word and a topic word share a sentence.
@@ -49,7 +49,7 @@
 
 **My trust decision about my own server:**
 - **Trust it for read-only scoring** of the saved collection, by a client on my machine.
-- **Fixed after this evaluation** (version `1.0.1`, after the score experiment so the experiment measured `1.0.0`), with a test first (`test_description_declares_persona_and_transcript_write`, which failed before the fix):
+- **Fixed after this evaluation** (version `1.0.1`, after the score experiment so the experiment measured `1.0.0`), with a test (`test_description_declares_persona_and_transcript_write`). That test failed in the session before the fix (`FAILED (failures=1)`), but the test and the fix share one commit, `6a2618fa`, so git can't show the order:
   - the description now names the persona and the transcript write;
   - it takes the filter version from the code, so the two can't drift apart again.
 - `transcript-probe-v1.0.1.jsonl` re-ran the 14 probe checks on v1.0.1: 14 of 14 passed.
@@ -81,5 +81,5 @@
 ## 4. What I didn't check
 
 - I didn't run `fetch`, so its behavior is inferred from its source at one commit.
-- I tested my server with one real client, Claude Code 2.1.316, plus my probe. Other MCP clients may negotiate differently.
+- I tested my server with one real client, Claude Code (clientInfo 2.1.333), plus my probe. Other MCP clients may negotiate differently.
 - I didn't fuzz either server beyond the listed hostile inputs.

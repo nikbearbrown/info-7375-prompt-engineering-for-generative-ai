@@ -25,8 +25,12 @@ def render(prompt_text, p, mode):
     return prompt_text.replace("{{CONTEXT}}", context(p, mode)).replace("{{POSTING_ID}}", p["id"])
 
 
+FOLD = str.maketrans({"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"', "\u2014": "-", "\u2013": "-",
+                      "\u00a0": " "})  # validator v2 (after the TA-style review): typographic marks fold to ASCII
+
+
 def norm(s):
-    return " ".join(s.split()).lower()
+    return " ".join(s.translate(FOLD).split()).lower()
 
 
 def validate(text, p, ctx):
