@@ -29,6 +29,8 @@ I expected two watchers to make the results more reliable. What surprised me was
 - *Read at 20:44:29 EST, with a corrected command, he ran the whole suite: 274 tests, OK (1 expected failure).*
 - *He ran it twice more (runs 9–10, the same result). Read at 20:46:03 EST, he asked the endpoint of the gone Klaviyo
   posting (Head of Sales, ANZ) himself: `404`.*
+- *Read at 20:47:20 EST, he asked the live Klaviyo posting himself and got its title and "$148,000 — $222,000". Two earlier
+  tries failed on Claude Code's one-liner, which unescaped the HTML only once (runs 12, 14).*
 - *At 19:15 he wrote: "I will run the unit tests, check the planted error and open both Klaviyo links myself."*
 
 ## Part 2 — Claude Code's log

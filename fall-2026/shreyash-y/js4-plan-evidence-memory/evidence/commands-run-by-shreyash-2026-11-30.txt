@@ -123,3 +123,33 @@ $ curl -s -o /dev/null -w "%{http_code}\n" https://boards-api.greenhouse.io/v1/b
 
 # greenhouse:klaviyo:7985568003 ("Head of Sales, ANZ"): notes v0002 listed it (last listed 2026-11-25T22:06:56Z,
 # SEEDED); the agent's lookup got 404 on 2026-11-30 at 22:30:27Z; Shreyash's own request got 404 on 2026-12-01.
+
+## Run 12, attempt 1 (2026-12-01; the session clock read 20:46:36 EST when Claude Code read it): the live posting, asked by Shreyash himself
+
+$ curl -s https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7696724003 | python3 -c '<Claude Code's one-liner: unescape once, strip tags, search for a $ range>'
+Senior Software Engineer - Growth
+AttributeError: 'NoneType' object has no attribute 'group'      (the traceback above this line is Python's own)
+
+# The title matched what the report states. The pay search failed because of Claude Code's one-liner, not the
+# posting: it unescaped the HTML once, so the dash between the two figures stayed an entity ("&mdash;"), and its
+# pattern allowed one character there. Claude Code tested a fixed one-liner on the agent's saved Day-2 copy of
+# this posting (runs/20261130-day2-LIVE/A/lookups/004.json) before giving it to him again.
+
+## Run 13 (2026-12-01; the session clock read 20:46:45 EST when Claude Code read it): the gone posting again
+
+$ curl -s -o /dev/null -w "%{http_code}\n" https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7985568003
+404
+
+## Run 14 (2026-12-01; the session clock read 20:46:55 EST when Claude Code read it): the live posting, with the old one-liner again
+
+# The same one-liner as run 12, attempt 1 (Claude Code's, which unescapes once): the title printed again,
+# "Senior Software Engineer - Growth", and the pay search failed the same way (AttributeError).
+
+## Run 15 (2026-12-01; the session clock read 20:47:20 EST when Claude Code read it): the live posting, with the fixed one-liner
+
+$ curl -s https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7696724003 | python3 -c 'import html,json,re,sys; d=json.load(sys.stdin); t=html.unescape(re.sub(r"<[^>]+>"," ",html.unescape(d["content"]))); print(d["title"]); print(re.search(r"\$[0-9,]+[^$]{0,12}\$[0-9,]+", t).group(0))'
+Senior Software Engineer - Growth
+$148,000  —  $222,000
+
+# greenhouse:klaviyo:7696724003: the Day 2 report states "still listed" (the board served it at 2026-11-30T22:30:28Z)
+# and pay "$148,000-$222,000" as VERIFIED. Shreyash's own request on 2026-12-01 got the same title and the same range.

@@ -39,6 +39,14 @@ All numbers are from `runs/20261130-day1-SEEDED/` (Day 1, SEEDED from the 2026-1
 | **Edge conditions E2–E9** | 16 of 16 hold (8 per watcher) | 16 of 16 hold | `evidence/day1-edges-and-checks.txt`, `evidence/day2-edges-and-checks.txt` |
 | **Recheck after the review fixes** (read-only, 18:09) | 16 of 16 edges hold under the stricter E5, E7, E9; no claim result changes; check-report passes | the same | `evidence/recheck-after-review-fixes-2026-11-30.txt` |
 
+**A second reader, a day later.** On 2026-12-01 Shreyash asked two of these endpoints himself, with
+`curl` (`evidence/commands-run-by-shreyash-2026-11-30.txt`, runs 11 and 15):
+- **Head of Sales, ANZ** (gone on Day 2) answered `404`.
+- **The kept Klaviyo Senior Software Engineer - Growth** answered with its title and "$148,000 — $222,000".
+
+Both agree with the Day 2 report. The requests went to the same source, the board, so they share
+its failures. But the reader and the time are not the agent's.
+
 **The check that found something the producer did not.** The Linear Product Engineer passes every
 filter rule, and the producer's location claim says "Alex can do this job from Boston without
 moving" — resting on "North America", "Remote" and the pay sentence. JS3 recorded this as false

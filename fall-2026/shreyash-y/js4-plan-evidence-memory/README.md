@@ -231,6 +231,9 @@ Checked:      By Shreyash himself:
               - The whole suite: he ran it, and got 274 tests, OK, with 1 expected failure (run 8).
               - Fresh is not true: he asked the endpoint of greenhouse:klaviyo:7985568003 (Head of Sales,
                 ANZ) himself on 2026-12-01 and got 404, as the agent had on 2026-11-30 (run 11).
+              - One kept posting's claims: he asked greenhouse:klaviyo:7696724003 himself on 2026-12-01
+                and got its title and "$148,000 — $222,000", the pay the Day 2 report states as
+                verified (run 15).
               By Claude Code's tests and checks, not yet re-run by Shreyash:
               - The plan is acyclic and runnable in LIVE and SEEDED, and the review's counterexample F1
                 fails on the frozen v1: tests/test_js4_plan.py (written before js4/plan.py,
@@ -247,7 +250,7 @@ How:          Claude Code wrote the code and the tests; the store, plan and deco
               committed before the code they test. The counts are recomputations by check-report from
               the saved bytes. Shreyash checked review findings F1 (by running the plan tests) and F2 (by
               reading the trace code) himself. He also ran the planted-pay check and the whole suite
-              himself. He has said he will open both Klaviyo links.
+              himself. He asked both Klaviyo endpoints himself, with curl, on 2026-12-01.
 Not checked:  - Whether a job is open: the lookups show what each board served, not whether the
                 employer is hiring; Ashby postings have no second check.
               - A notes change that is declared, well-formed and wrong: undeclared and lost
