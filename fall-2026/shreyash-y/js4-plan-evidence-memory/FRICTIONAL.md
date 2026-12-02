@@ -21,6 +21,8 @@ I expected two watchers to make the results more reliable. What surprised me was
 `evidence/commands-run-by-shreyash-2026-11-30.txt`):*
 - *Between 18:13 and 19:13 EST he ran `python3 -m unittest -v tests.test_js4_plan` (12 OK): his check
   of review finding F1.*
+- *On 2026-12-01 he ran `sed -n 43,45p jsagent/loop.py` (read at 20:41:36 EST): his check of review finding F2.
+  His first three commands that day failed, because the shell started in `~/Github`, not in this folder.*
 - *At 19:15 he wrote: "I will run the unit tests, check the planted error and open both Klaviyo links myself."*
 
 ## Part 2 — Claude Code's log

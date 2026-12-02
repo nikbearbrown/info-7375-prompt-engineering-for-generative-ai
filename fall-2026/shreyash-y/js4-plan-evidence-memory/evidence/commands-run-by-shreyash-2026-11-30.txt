@@ -28,3 +28,40 @@ OK
 # runs in LIVE mode, but in SEEDED mode A.verify, A.write-notes, B.verify, B.write-notes and report can
 # never start. That is review finding F1, the counterexample PLAN.md section 12 names. The test was
 # written by Claude Code (commit 0970d5f, before js4/plan.py existed); Shreyash ran it.
+
+## Run 2, attempt 1 (2026-12-01; the session clock read 20:40:10 EST when Claude Code read it): review finding F2
+
+$ sed -n 43,45p jsagent/loop.py
+sed: jsagent/loop.py: No such file or directory
+
+# The session's shell starts in ~/Github, not in this folder, and the command had no cd in front of it.
+# Claude Code gave him the command again with the cd.
+
+## Run 3, attempt 1 (2026-12-01; the session clock read 20:40:29 EST when Claude Code read it): the full test suite
+
+$ python3 -m unittest discover -s tests -t .
+ImportError: Start directory is not importable: 'tests'      (the traceback above this line is unittest's own)
+
+# Same cause as run 2, attempt 1: the shell was in ~/Github. Claude Code gave him one command that changes
+# into this folder first and runs F2, the suite and the planted-pay check.
+
+## Run 4, attempt 1 (2026-12-01; the session clock read 20:40:51 EST when Claude Code read it): the planted-pay check
+
+$ python3 -m js4 check-report runs/20261130-day2-LIVE --report-json runs/planted/20261130-day2-LIVE/report-pay-planted.json --report-md runs/planted/20261130-day2-LIVE/report-pay-planted.md
+/opt/homebrew/opt/python@3.14/bin/python3.14: No module named js4
+
+# Same cause: the shell was in ~/Github, where there is no js4 package. Claude Code tried to open a Terminal
+# tab that starts in this folder; the app refused, because the folder is outside the session's directories.
+# So it gave him the full command again, with the cd in front.
+
+## Run 2, attempt 2 (2026-12-01; the session clock read 20:41:36 EST when Claude Code read it): review finding F2, checked by Shreyash
+
+$ cd ~/"Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory" && sed -n 43,45p jsagent/loop.py
+    def trace(event, **kw):
+        line = {"event": event, "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), **kw}
+        files.append(run_dir / "trace.jsonl", (json.dumps(line) + "\n").encode())
+
+# What run 2 shows (Claude Code's reading of his output; he has not yet added a sentence of his own): every
+# trace line, the "response" line included, is stamped with datetime.now() when it is written. So a SEEDED
+# replay's trace carries the replay time, not the time the board first answered. That is review finding F2,
+# and it is why the notes take observed_at from the original 2026-11-25 trace (PLAN.md section 8, rule 6).

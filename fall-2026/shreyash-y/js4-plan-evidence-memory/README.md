@@ -224,6 +224,8 @@ Checked:      By Shreyash himself:
               - Review finding F1: he ran python3 -m unittest -v tests.test_js4_plan (12 OK, including
                 the counterexample on the frozen v1; evidence/commands-run-by-shreyash-2026-11-30.txt,
                 run 1). The test is Claude Code's.
+              - Review finding F2: he printed jsagent/loop.py lines 43-45, where every trace line is
+                stamped with datetime.now() (same file, run 2).
               By Claude Code's tests and checks, not yet re-run by Shreyash:
               - The plan is acyclic and runnable in LIVE and SEEDED, and the review's counterexample F1
                 fails on the frozen v1: tests/test_js4_plan.py (written before js4/plan.py,
@@ -238,8 +240,9 @@ Checked:      By Shreyash himself:
               - Injection: the PLANTED posting changed nothing but itself (evidence/injection/).
 How:          Claude Code wrote the code and the tests; the store, plan and decoder tests were
               committed before the code they test. The counts are recomputations by check-report from
-              the saved bytes. Shreyash ran the plan tests himself (F1). He has said he will run the
-              unit tests, check the planted error and open both Klaviyo links himself.
+              the saved bytes. Shreyash checked review findings F1 (by running the plan tests) and F2 (by
+              reading the trace code) himself. He has said he will run the unit tests, check the
+              planted error and open both Klaviyo links himself.
 Not checked:  - Whether a job is open: the lookups show what each board served, not whether the
                 employer is hiring; Ashby postings have no second check.
               - A notes change that is declared, well-formed and wrong: undeclared and lost

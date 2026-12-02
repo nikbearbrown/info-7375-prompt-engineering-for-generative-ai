@@ -527,11 +527,15 @@ It did not see `js3/filtering.py`.
 **Its full answer:** `plan/review-claude-2026-11-30.json`, unedited.
 
 **How the criticisms were verified:**
-- **By Claude Code**, by reading the cited code and running small checks. The output is in
-  `plan/review-verification-2026-11-30.txt`.
-- **By Shreyash:** he decided on the verified list (section 0, review decisions).
+- **By Claude Code**, by reading the cited code and running small checks, for all 12 findings. The
+  output is in `plan/review-verification-2026-11-30.txt`.
+- **By Shreyash:** he decided on the verified list (section 0, review decisions). Later he checked
+  two of the findings himself (`evidence/commands-run-by-shreyash-2026-11-30.txt`):
+  - **F1:** on 2026-11-30, between 18:13 and 19:13 EST, he ran the plan tests, which include the
+    counterexample on the frozen v1.
+  - **F2:** on 2026-12-01 (read at 20:41:36 EST), he printed `jsagent/loop.py` lines 43–45.
 
-The checks are not Shreyash's own, and FRICTIONAL.md says so.
+The other ten were checked by Claude Code only, and FRICTIONAL.md says so.
 
 | Finding (the reviewer's words, shortened) | Holds? How it was checked | What changed in v2 |
 |---|---|---|
