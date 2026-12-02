@@ -21,6 +21,38 @@ Details are in SOURCES.md.
   everything else, including all code and tests.
 - **A separate Claude session reviewed PLAN v1** (`plan/`).
 
+## Start here (about five minutes)
+
+**What happened, in brief** (Claude Code's summary; every number is in the files named below):
+- **The plan:** PLAN.md was written and reviewed before anything ran. A fresh Claude session found 12
+  problems; one of them was that the seeded day could never write its notes.
+- **Two days, one notes file:** two watchers wrote to the same notes on two days. Day 1 replayed the
+  responses saved on 2026-11-25; Day 2 was live on 2026-11-30.
+- **The forced race:** Shreyash predicted that one watcher would overwrite the other. When the race
+  was forced, the store rejected the stale write and kept both updates.
+- **Fresh is not true:** on Day 2, 13 postings that the notes still listed answered 404 on their own
+  endpoints.
+- **The planted errors:** a fetched count of 99 where the trace says 178, and a pay figure of $99,000
+  where the posting says $148,000. Both were caught.
+
+Run these from this folder; they need no network:
+
+```bash
+python3 -m unittest discover -s tests -t .
+```
+
+```bash
+python3 -m js4 notes verify && python3 -m js4 notes diff 2 4 | head -25
+```
+
+```bash
+python3 -m js4 check-report runs/20261130-day2-LIVE && python3 -m js4 check-report runs/20261130-day2-LIVE --report-json runs/planted/20261130-day2-LIVE/report-pay-planted.json --report-md runs/planted/20261130-day2-LIVE/report-pay-planted.md
+```
+
+The first command should print 274 tests, OK. The second should print the five versions and the
+two-day diff. The third should pass on the real report, then print FAILED CHECK on the planted copy.
+To see what Alex would get, read `runs/20261130-day2-LIVE/report.md`.
+
 ## For the grader: each rubric item, where it is, and one command that checks it
 
 Run every command from this folder.
