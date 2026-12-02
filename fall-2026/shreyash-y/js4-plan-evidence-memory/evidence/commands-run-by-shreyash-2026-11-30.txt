@@ -65,3 +65,21 @@ $ cd ~/"Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence
 # trace line, the "response" line included, is stamped with datetime.now() when it is written. So a SEEDED
 # replay's trace carries the replay time, not the time the board first answered. That is review finding F2,
 # and it is why the notes take observed_at from the original 2026-11-25 trace (PLAN.md section 8, rule 6).
+
+## Run 5 (2026-12-01; the session clock read 20:42:58 EST when Claude Code read it): F2 again, the full suite, and the planted-pay check
+
+$ cd ~/"Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory" && sed -n 43,45p jsagent/loop.py && python3 -m unittest discover -s tests -t . 2>&1 >/dev/null | tail -3 && python3 -m js4 check-report runs/20261130-day2-LIVE --report-json runs/planted/20261130-day2-LIVE/report-pay-planted.json --report-md runs/planted/20261130-day2-LIVE/report-pay-planted.md
+    def trace(event, **kw):
+        line = {"event": event, "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), **kw}
+        files.append(run_dir / "trace.jsonl", (json.dumps(line) + "\n").encode())
+  oscarhealth-doesnotexist   lever      failed            fetched -     new -    error not-found  NEEDS REVIEW
+  whoop                      lever      failed            fetched -     new -    error not-found  NEEDS REVIEW
+summary: runs/_test-regrade2/r1/summary.md   trace: runs/_test-regrade2/r1/trace.jsonl
+FAILED CHECK: 1 findings
+  report.json greenhouse:klaviyo:7696724003 pay: says [99000.0, 222000.0], the check recomputed [148000.0, 222000.0]
+
+# The planted-pay check failed as it should, on his own run: the planted copy says $99,000 and the check
+# recomputed $148,000 from the posting. The suite's result line did NOT show, and the fault was Claude
+# Code's command: in zsh, "2>&1 >/dev/null | tail -3" also sends stdout into the pipe (zsh's MULTIOS), so the
+# last three lines were an inherited test's printed output, not unittest's summary. Claude Code gave him a
+# command that greps the summary lines instead.

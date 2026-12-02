@@ -23,6 +23,9 @@ I expected two watchers to make the results more reliable. What surprised me was
   of review finding F1.*
 - *On 2026-12-01 he ran `sed -n 43,45p jsagent/loop.py` (read at 20:41:36 EST): his check of review finding F2.
   His first three commands that day failed, because the shell started in `~/Github`, not in this folder.*
+- *Read at 20:42:58 EST, he ran the planted-pay check: FAILED CHECK, as it should. The same command was meant to
+  show the test suite's result line, but Claude Code's command hid it (zsh sent the tests' printed
+  output into the pipe too).*
 - *At 19:15 he wrote: "I will run the unit tests, check the planted error and open both Klaviyo links myself."*
 
 ## Part 2 — Claude Code's log
