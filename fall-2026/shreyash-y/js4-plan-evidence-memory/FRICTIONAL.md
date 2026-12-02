@@ -27,6 +27,8 @@ I expected two watchers to make the results more reliable. What surprised me was
   show the test suite's result line, but Claude Code's command hid it (zsh sent the tests' printed
   output into the pipe too).*
 - *Read at 20:44:29 EST, with a corrected command, he ran the whole suite: 274 tests, OK (1 expected failure).*
+- *He ran it twice more (runs 9–10, the same result). Read at 20:46:03 EST, he asked the endpoint of the gone Klaviyo
+  posting (Head of Sales, ANZ) himself: `404`.*
 - *At 19:15 he wrote: "I will run the unit tests, check the planted error and open both Klaviyo links myself."*
 
 ## Part 2 — Claude Code's log

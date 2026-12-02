@@ -229,6 +229,8 @@ Checked:      By Shreyash himself:
               - The planted error: he ran check-report on the planted copy of Day 2's report, and it
                 failed: "says [99000.0, 222000.0], the check recomputed [148000.0, 222000.0]" (run 5).
               - The whole suite: he ran it, and got 274 tests, OK, with 1 expected failure (run 8).
+              - Fresh is not true: he asked the endpoint of greenhouse:klaviyo:7985568003 (Head of Sales,
+                ANZ) himself on 2026-12-01 and got 404, as the agent had on 2026-11-30 (run 11).
               By Claude Code's tests and checks, not yet re-run by Shreyash:
               - The plan is acyclic and runnable in LIVE and SEEDED, and the review's counterexample F1
                 fails on the frozen v1: tests/test_js4_plan.py (written before js4/plan.py,

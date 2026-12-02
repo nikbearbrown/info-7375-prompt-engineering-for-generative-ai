@@ -136,6 +136,10 @@ postings, all in `runs/20261130-day2-LIVE/report.md`, section "Fresh is not true
 | lever:palantir:701a9307-… | Forward Deployed Infrastructure Engineer, New Grad | listed | 404 at 22:30:58 |
 | lever:palantir:9804d4d1-… | Corporate Counsel | listed | 404 at 22:31:08 |
 
+On 2026-12-01, Shreyash asked the first posting's endpoint himself, with `curl` (read at 20:46:03 EST). It
+answered `404` (`evidence/commands-run-by-shreyash-2026-11-30.txt`, run 11). That is a second request,
+by a different person a day later. It still asks the same source, the employer's board.
+
 The notes' "listed" was a correct record of 2026-11-25 and a false statement about 2026-11-30. A
 watcher reading its own note back counts as zero confirmations, so nothing here was ever reported as
 live from memory: on Day 1 "still listed" was `not-checked (seeded)` for every posting, and on Day 2
