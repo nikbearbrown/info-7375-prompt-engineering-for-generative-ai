@@ -228,6 +228,7 @@ Checked:      By Shreyash himself:
                 stamped with datetime.now() (same file, run 2).
               - The planted error: he ran check-report on the planted copy of Day 2's report, and it
                 failed: "says [99000.0, 222000.0], the check recomputed [148000.0, 222000.0]" (run 5).
+              - The whole suite: he ran it, and got 274 tests, OK, with 1 expected failure (run 8).
               By Claude Code's tests and checks, not yet re-run by Shreyash:
               - The plan is acyclic and runnable in LIVE and SEEDED, and the review's counterexample F1
                 fails on the frozen v1: tests/test_js4_plan.py (written before js4/plan.py,
@@ -243,8 +244,8 @@ Checked:      By Shreyash himself:
 How:          Claude Code wrote the code and the tests; the store, plan and decoder tests were
               committed before the code they test. The counts are recomputations by check-report from
               the saved bytes. Shreyash checked review findings F1 (by running the plan tests) and F2 (by
-              reading the trace code) himself. He has said he will run the unit tests, check the
-              planted error and open both Klaviyo links himself.
+              reading the trace code) himself. He also ran the planted-pay check and the whole suite
+              himself. He has said he will open both Klaviyo links.
 Not checked:  - Whether a job is open: the lookups show what each board served, not whether the
                 employer is hiring; Ashby postings have no second check.
               - A notes change that is declared, well-formed and wrong: undeclared and lost

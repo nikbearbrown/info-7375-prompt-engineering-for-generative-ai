@@ -26,6 +26,7 @@ I expected two watchers to make the results more reliable. What surprised me was
 - *Read at 20:42:58 EST, he ran the planted-pay check: FAILED CHECK, as it should. The same command was meant to
   show the test suite's result line, but Claude Code's command hid it (zsh sent the tests' printed
   output into the pipe too).*
+- *Read at 20:44:29 EST, with a corrected command, he ran the whole suite: 274 tests, OK (1 expected failure).*
 - *At 19:15 he wrote: "I will run the unit tests, check the planted error and open both Klaviyo links myself."*
 
 ## Part 2 — Claude Code's log

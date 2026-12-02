@@ -89,3 +89,17 @@ FAILED CHECK: 1 findings
 $ cd ~/"Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory" && python3 -m js4 check-report runs/20261130-day2-LIVE --report-json runs/planted/20261130-day2-LIVE/report-pay-planted.json --report-md runs/planted/20261130-day2-LIVE/report-pay-planted.md
 FAILED CHECK: 1 findings
   report.json greenhouse:klaviyo:7696724003 pay: says [99000.0, 222000.0], the check recomputed [148000.0, 222000.0]
+
+## Run 7 (2026-12-01; the session clock read 20:43:30 EST when Claude Code read it): the run-5 command again, without the sed
+
+# The same flawed "2>&1 >/dev/null | tail -3" command (Claude Code's), so again the suite's summary line was
+# hidden behind an inherited test's printed output; the planted-pay check failed as it should, as in runs 5–6.
+# Output: the same three printed lines as in run 5, then
+FAILED CHECK: 1 findings
+  report.json greenhouse:klaviyo:7696724003 pay: says [99000.0, 222000.0], the check recomputed [148000.0, 222000.0]
+
+## Run 8 (2026-12-01; the session clock read 20:44:29 EST when Claude Code read it): the full test suite, with its result line
+
+$ cd ~/"Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory" && python3 -m unittest discover -s tests -t . 2>&1 | grep -E "^(Ran|OK|FAILED)"
+Ran 274 tests in 27.756s
+OK (expected failures=1)
