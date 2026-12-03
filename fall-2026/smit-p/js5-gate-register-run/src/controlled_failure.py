@@ -32,21 +32,28 @@ def trigger(run_id):
         deferred = next(r for r in json.load(f)["rows"] if r["answer"] == "defer")
     edited = json.loads(json.dumps(original))
     edited["items"][0]["claims"]["pay"] = "$150,000 - $180,000"
-    edited["_DELIBERATE_TRIGGER"] = "one claim edited after approval (pay 'not stated' -> a number); fingerprint field left as approved"
+
     swapped = json.loads(json.dumps(original))
     swapped["items"].append({k: deferred[k] for k in ("board", "id", "title", "url", "claims")})
-    swapped["_DELIBERATE_TRIGGER"] = f"a deferred posting ({deferred['board']}:{deferred['id']}) swapped in after approval"
+    # The labels live in the result file, NOT inside the proposals: a label inside a proposal would
+    # itself change the fingerprint, and the test would not show that the posting change was caught.
+    unchanged = json.loads(json.dumps(original))
+    labels = {"proposal-UNCHANGED-copy.json": "CONTROL: an exact copy of the approved proposal (must be allowed)",
+              "proposal-EDITED.json": "DELIBERATE: one claim edited after approval (pay 'not stated' -> '$150,000 - $180,000')",
+              "proposal-SWAPPED-IN.json": f"DELIBERATE: a deferred posting ({deferred['board']}:{deferred['id']}) added after approval"}
     results = []
-    for name, prop in (("proposal-EDITED.json", edited), ("proposal-SWAPPED-IN.json", swapped)):
+    for name, prop in (("proposal-UNCHANGED-copy.json", unchanged), ("proposal-EDITED.json", edited),
+                       ("proposal-SWAPPED-IN.json", swapped)):
         path = os.path.join(t, name)
         with open(path, "w", encoding="utf-8") as f:
             json.dump(prop, f, indent=1, ensure_ascii=False)
         before = sorted(os.listdir(os.path.join(ROOT, "private"))) if os.path.isdir(os.path.join(ROOT, "private")) else []
         rec = use.use(run_id, proposal_path=path)
         after = sorted(os.listdir(os.path.join(ROOT, "private"))) if os.path.isdir(os.path.join(ROOT, "private")) else []
-        results.append({"trigger": prop["_DELIBERATE_TRIGGER"], "proposal": os.path.relpath(path, ROOT),
+        results.append({"trigger": labels[name], "proposal": os.path.relpath(path, ROOT),
+                        "fingerprint_of_this_file": gate.fingerprint(prop),
                         "use_allowed": rec["allowed"], "reasons": rec["reasons"],
-                        "private_files_unchanged": before == after})
+                        "private_file_list_unchanged": before == after})
     original_check = gate.verify(run_id)
     out = {"approved_fingerprint": original["fingerprint"], "triggers": results,
            "original_proposal_still_counts": original_check["counts"]}
