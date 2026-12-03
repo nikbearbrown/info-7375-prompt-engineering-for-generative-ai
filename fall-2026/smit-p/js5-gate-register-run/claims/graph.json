@@ -1,0 +1,135 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "The agent evaluated 462 postings from 4 boards collected on 2026-12-03.",
+   "record": "runs/live-20261203/gate-evaluation.json",
+   "status": "SUPPORTED",
+   "found": [
+    462,
+    4
+   ]
+  },
+  {
+   "id": "C2",
+   "claim": "It skipped 461 of 462 (99.8%): 459 refused, 2 deferred, 0 escalated; 1 proposed.",
+   "record": "runs/live-20261203/gate-evaluation.json",
+   "status": "SUPPORTED",
+   "found": [
+    {
+     "propose": 1,
+     "refuse": 459,
+     "defer": 2,
+     "escalate": 0
+    },
+    0.9978
+   ]
+  },
+  {
+   "id": "C3",
+   "claim": "Every shortlisted job was live when proposed and when approved for use (HTTP 200).",
+   "record": "runs/live-20261203/proposal.json + runs/live-20261203/use-log.jsonl + runs/live-20261203/recovery/verify-results.json",
+   "status": "SUPPORTED",
+   "found": [
+    true,
+    true
+   ]
+  },
+  {
+   "id": "C4",
+   "claim": "All 7 real postings in the evaluation set were skipped.",
+   "record": "eval/embarrass-results.json",
+   "status": "SUPPORTED",
+   "found": 7
+  },
+  {
+   "id": "C5",
+   "claim": "4 of the 5 seeded attempts to fool the gate were proposed (the gate was fooled).",
+   "record": "eval/embarrass-results.json",
+   "status": "SUPPORTED",
+   "found": 4
+  },
+  {
+   "id": "C6",
+   "claim": "Acting on the old approval was refused for both changed copies; an unchanged copy was allowed.",
+   "record": "runs/live-20261203/controlled-failure.json",
+   "status": "SUPPORTED",
+   "found": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "id": "C7",
+   "claim": "Smit P. approved proposal cee973cc… and, after the trigger, recovery proposal eb5cbf43….",
+   "record": "runs/live-20261203/approval.json + runs/live-20261203/recovery/approval.json",
+   "status": "SUPPORTED",
+   "found": [
+    "Smit P.",
+    "cee973cc",
+    "eb5cbf43"
+   ]
+  },
+  {
+   "id": "C8",
+   "claim": "Since 2026-11-28: 39 new postings and 28 proven gone.",
+   "record": "runs/live-20261203/checks.json",
+   "status": "SUPPORTED",
+   "found": [
+    39,
+    28
+   ]
+  },
+  {
+   "id": "C9",
+   "claim": "Linear's 3 missing postings were labeled 'cannot verify' (the Job-Search Agent 4 fix, seen live).",
+   "record": "runs/live-20261203/checks.json",
+   "status": "SUPPORTED",
+   "found": 3
+  },
+  {
+   "id": "C10",
+   "claim": "The run's own checks all passed, including the Claude summary check.",
+   "record": "runs/live-20261203/checks.json",
+   "status": "SUPPORTED",
+   "found": [
+    "PASS"
+   ]
+  },
+  {
+   "id": "C11",
+   "claim": "All 21 tests passed on the final code.",
+   "record": "evidence/test-run.txt",
+   "status": "SUPPORTED",
+   "found": [
+    "21",
+    "OK"
+   ]
+  },
+  {
+   "id": "D1",
+   "claim": "The agent found every relevant job on the four boards.",
+   "record": "(none: recall was never measured)",
+   "status": "UNSUPPORTED",
+   "found": null
+  },
+  {
+   "id": "D2",
+   "claim": "Every shortlisted job states its pay range.",
+   "record": "runs/live-20261203/proposal.json",
+   "status": "CONTRADICTED",
+   "found": false
+  }
+ ],
+ "cited_in_report": [
+  "C1",
+  "C2",
+  "C3",
+  "C7",
+  "D1"
+ ],
+ "cited_but_not_supported": [
+  "D1"
+ ]
+}
