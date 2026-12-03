@@ -38,15 +38,15 @@ graph LR
 | C1 | The agent evaluated 462 postings from 4 boards collected on 2026-12-03. | `runs/live-20261203/gate-evaluation.json` | **SUPPORTED** | `[462, 4]` | yes |
 | C2 | It skipped 461 of 462 (99.8%): 459 refused, 2 deferred, 0 escalated; 1 proposed. | `runs/live-20261203/gate-evaluation.json` | **SUPPORTED** | `[{"propose": 1, "refuse": 459, "defer": 2, "escalate": 0}, 0.9978]` | yes |
 | C3 | Every shortlisted job was live when proposed and when approved for use (HTTP 200). | `runs/live-20261203/proposal.json + runs/live-20261203/use-log.jsonl + runs/live-20261203/recovery/verify-results.json` | **SUPPORTED** | `[true, true]` | yes |
-| C4 | All 7 real postings in the evaluation set were skipped. | `eval/embarrass-results.json` | **SUPPORTED** | `7` | no |
-| C5 | 4 of the 5 seeded attempts to fool the gate were proposed (the gate was fooled). | `eval/embarrass-results.json` | **SUPPORTED** | `4` | no |
-| C6 | Acting on the old approval was refused for both changed copies; an unchanged copy was allowed. | `runs/live-20261203/controlled-failure.json` | **SUPPORTED** | `[true, false, false]` | no |
+| C4 | All 7 real postings in the evaluation set were skipped. | `eval/embarrass-results.json` | **SUPPORTED** | `7` | yes |
+| C5 | 4 of the 5 seeded attempts to fool the gate were proposed (the gate was fooled). | `eval/embarrass-results.json` | **SUPPORTED** | `4` | yes |
+| C6 | Acting on the old approval was refused for both changed copies; an unchanged copy was allowed. | `runs/live-20261203/controlled-failure.json` | **SUPPORTED** | `[true, false, false]` | yes |
 | C7 | Smit P. approved proposal cee973cc… and, after the trigger, recovery proposal eb5cbf43…. | `runs/live-20261203/approval.json + runs/live-20261203/recovery/approval.json` | **SUPPORTED** | `["Smit P.", "cee973cc", "eb5cbf43"]` | yes |
-| C8 | Since 2026-11-28: 39 new postings and 28 proven gone. | `runs/live-20261203/checks.json` | **SUPPORTED** | `[39, 28]` | no |
-| C9 | Linear's 3 missing postings were labeled 'cannot verify' (the Job-Search Agent 4 fix, seen live). | `runs/live-20261203/checks.json` | **SUPPORTED** | `3` | no |
-| C10 | The run's own checks all passed, including the Claude summary check. | `runs/live-20261203/checks.json` | **SUPPORTED** | `["PASS"]` | no |
-| C11 | All 21 tests passed on the final code. | `evidence/test-run.txt` | **SUPPORTED** | `["21", "OK"]` | no |
-| D1 | The agent found every relevant job on the four boards. | `(none: recall was never measured)` | **UNSUPPORTED** | `null` | yes |
+| C8 | Since 2026-11-28: 39 new postings and 28 proven gone. | `runs/live-20261203/checks.json` | **SUPPORTED** | `[39, 28]` | yes |
+| C9 | Linear's 3 missing postings were labeled 'cannot verify' (the Job-Search Agent 4 fix, seen live). | `runs/live-20261203/checks.json` | **SUPPORTED** | `3` | yes |
+| C10 | The run's own checks all passed, including the Claude summary check. | `runs/live-20261203/checks.json` | **SUPPORTED** | `["PASS"]` | yes |
+| C11 | All 21 tests passed on the final code. | `evidence/test-run.txt` | **SUPPORTED** | `["21", "OK"]` | yes |
+| D1 | The agent found every relevant job on the four boards. | `(none: recall was never measured)` | **UNSUPPORTED** | `null` | no (removed) |
 | D2 | Every shortlisted job states its pay range. | `runs/live-20261203/proposal.json` | **CONTRADICTED** | `false` | no (removed) |
 
-REPORT.md cites 5 claims; cited but not supported: ['D1'].
+REPORT.md cites 11 claims; cited but not supported: none.
