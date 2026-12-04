@@ -77,6 +77,17 @@
   - **2 `cannot-verify` that are right when read by hand:** a hybrid arrangement without the word, and a Japanese quote.
 - **Then these write-ups,** plus `MY_CHECKS.md`, the checks I do myself before signing.
 
+## In my own words (Anisha), written by me, not drafted by Claude
+*Every line in this section is typed by me. The rest of this file was drafted by Claude Code from the commit log.*
+
+- **2026-11-27, what I asked for and decided:** ____________
+- **2026-11-30, why I asked for the audit and what I decided after it:** ____________
+- **2026-12-04, the checks I did myself (MY_CHECKS.md) and what I found:** ____________
+- **One thing Claude got wrong that I caught or confirmed myself:** ____________
+- **What I accepted from Claude, what I modified, what I rejected:** ____________
+- **What is still unresolved, in my view:** ____________
+- **Why this was submitted late:** ____________
+
 ## What was learned
 - **"Acyclic is not runnable" was literally true.** The permission layer inherited from JS3 made a whole step impossible, and only running the policy showed it.
 - **A check that cannot fail is not a check.** The 11-27 recount always agreed with itself. Re-deriving from files with separate code is what made it a check, and the test with a wrong `diff.json` proves the difference.

@@ -131,6 +131,7 @@ python3 tools/injection_demo.py                                  # the construct
   - that the two workers are two opinions;
   - that Claude resists prompt injection (one constructed example);
   - that the checks catch a false employer statement.
+- **My own "Not checked" and "Not claiming" choices, in my words** (the lists above were drafted by Claude Code. Here I say which of them I agree with, which I would add, and which I would remove): ____________
 - **Signed or withheld:** ____________ (name, date)
 
 ## Driver's seat
