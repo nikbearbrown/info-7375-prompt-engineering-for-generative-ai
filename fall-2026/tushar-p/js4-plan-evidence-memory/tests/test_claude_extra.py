@@ -373,3 +373,53 @@ def test_claude_serialize_is_deterministic_and_escapes(root):
     assert serialize(doc) == serialize(json.loads(serialize(doc)))
     data = serialize({"x": 'a\nb"\\'})
     assert b'"a\\nb\\"\\\\"' in data and json.loads(data)["x"] == 'a\nb"\\'
+
+
+# ---------- checks/gate_report.py and checks/memory_history.py ----------
+
+LIVE_DAY2 = PROJECT / "evidence" / "runs" / "live-day2"
+LIVE_RUN_DIR = LIVE_DAY2 / "run-20261204T175113Z-77684b"
+
+
+def test_claude_gate_report_agrees_and_catches_a_wrong_trace_outcome(tmp_path):
+    """Claude-written, not from EXPECTED.md: gate_report agrees with an accepted synthetic run, and
+    reports a disagreement when a copied trace claims an anomalous listing was accepted."""
+    import shutil
+    root, run_dir = _checked_run(tmp_path)
+    ok_run = _run("checks/gate_report.py", run_dir)
+    assert ok_run.returncode == 0 and "PASS" in ok_run.stdout
+    bad = tmp_path / "bad-run"
+    shutil.copytree(run_dir, bad)
+    raw = bad / "raw/greenhouse/stripe/attempt-1.raw"
+    data = json.loads(raw.read_bytes())
+    data["meta"]["total"] = 999                       # mismatched total -> anomalous by the rule
+    raw.write_text(json.dumps(data))
+    out = _run("checks/gate_report.py", bad)
+    assert out.returncode == 1 and "meta.total 999" in out.stdout and "NO" in out.stdout
+
+
+def test_claude_memory_history_premortem_chain_and_broken_chain(tmp_path):
+    """Claude-written, not from EXPECTED.md: memory_history reports the synthetic premortem's rejection
+    and v3 merge, and fails when memory.json no longer equals the newest snapshot."""
+    from demos.cases import case_premortem
+    case_premortem(tmp_path)
+    root = tmp_path / "out"
+    run_dir = root / "runs/run-synthetic-premortem"
+    out = _run("checks/memory_history.py", run_dir, root / "memory", root / "memory.json")
+    assert out.returncode == 0
+    assert "REJECTED (expected_version 1, current_version 2)" in out.stdout and "COMMITTED as v3" in out.stdout
+    stale = tmp_path / "stale-memory.json"
+    stale.write_bytes((root / "memory" / "v2.json").read_bytes())
+    out = _run("checks/memory_history.py", run_dir, root / "memory", stale)
+    assert out.returncode == 1 and "memory.json differs from the newest snapshot" in out.stdout
+
+
+@pytest.mark.skipif(not LIVE_RUN_DIR.exists(), reason="committed live day-2 evidence not present")
+def test_claude_report_scripts_pass_on_the_committed_live_copy():
+    """Claude-written, not from EXPECTED.md: both report scripts reproduce their step V results offline
+    from the committed live day-2 copy."""
+    gate = _run("checks/gate_report.py", LIVE_RUN_DIR)
+    assert gate.returncode == 0 and "greenhouse/stripe   200   749" in gate.stdout
+    hist = _run("checks/memory_history.py", LIVE_RUN_DIR, LIVE_DAY2 / "memory", LIVE_DAY2 / "memory.json")
+    assert hist.returncode == 0
+    assert "greenhouse-submit-1.json" in hist.stdout and "REJECTED (expected_version 1, current_version 2)" in hist.stdout

@@ -201,10 +201,38 @@ def test_case17_synthetic_summary_checker_clean_and_corrupted(tmp_path):
     assert all(v == [] for v in cases.checker_imports_production().values())
 
 
-def test_case18_real_planted_error_is_step_v():
-    """EXPECTED 18: "This demonstration waits until step V." Not runnable in step B: there is no
-    real JS4 summary yet. Recorded as pending, not as a pass."""
-    pytest.skip("EXPECTED 18 belongs to step V (needs the real JS4 run summary); not run in step B")
+LIVE_RUN = PROJECT / "evidence" / "runs" / "live-day2" / "run-20261204T175113Z-77684b"
+
+
+@pytest.mark.skipif(not LIVE_RUN.exists(), reason="committed live day-2 evidence not present")
+def test_case18_real_planted_error_on_the_live_day2_summary(tmp_path):
+    """EXPECTED 18: "Change the Stripe new-to-JS4-memory count in a copy of the real JS4 summary from
+    its recorded value N to N + 1 ... If the original summary is correct, the checker accepts it with
+    exit 0. It rejects the corrupted copy with a nonzero exit and identifies the changed count,
+    showing the claimed value N + 1 and the independently recomputed value N."
+    Runs offline against the committed copy of the LIVE run (evidence/runs/live-day2/); the
+    original is only read, and the corrupted copy lives in tmp_path."""
+    import subprocess
+    import sys
+    original = LIVE_RUN / "summary.json"
+    before = original.read_bytes()
+    data = json.loads(before)
+    n = next(b for b in data["boards"] if b["board"] == "greenhouse/stripe")["new"]
+    assert isinstance(n, int)
+    text = before.decode("utf-8")
+    assert text.count(f'"new": {n},') == 1           # the field to change is unambiguous
+    copy = tmp_path / "summary-corrupted.json"
+    copy.write_text(text.replace(f'"new": {n},', f'"new": {n + 1},'))
+
+    def check(summary):
+        return subprocess.run([sys.executable, "checks/summary_check.py", str(LIVE_RUN), "--summary", str(summary)],
+                              cwd=PROJECT, capture_output=True, text=True)
+    control, corrupted = check(original), check(copy)
+    assert control.returncode == 0 and "RESULT: PASS" in control.stdout
+    assert corrupted.returncode != 0
+    assert (f"MISMATCH boards[greenhouse/stripe].new: summary claims {n + 1}; "
+            f"recomputed from trace and evidence: {n}") in corrupted.stdout
+    assert original.read_bytes() == before
 
 
 # ---------- day-1 import expectations ----------
