@@ -1,0 +1,34 @@
+{
+  "label": "SYNTHETIC / OFFLINE fixture - not a live observation",
+  "network_stop_s": 115,
+  "attempt_starts_elapsed_s": [
+    0.0,
+    60.0
+  ],
+  "refusals": [
+    {
+      "worker": "ashby",
+      "target": "listing ashby/linear",
+      "limit": "deadline",
+      "elapsed_s": 120.0
+    },
+    {
+      "worker": "greenhouse",
+      "target": "lookup 105",
+      "limit": "deadline",
+      "elapsed_s": 120.0
+    }
+  ],
+  "requests_sent": [
+    "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+    "https://api.ashbyhq.com/posting-api/job-board/notion"
+  ],
+  "exit": "budget-exhausted",
+  "exit_code": 4,
+  "budget_limit_hit": "deadline",
+  "board_outcomes": {
+    "greenhouse/stripe": "accepted",
+    "ashby/notion": "accepted",
+    "ashby/linear": "not-attempted"
+  }
+}
