@@ -12,8 +12,8 @@ import pathlib
 import tempfile
 import unittest
 
-from _support import (HOUR, NO_PHRASES, NOV28_REVIEW, SECOND, UTC, at, block_network, load_run_record,
-                      unblock_network)
+from _support import (HOUR, NO_PHRASES, NOV28_REVIEW, SECOND, UTC, at, block_network, load_fixture, load_run_record,
+                      seeded_posting, seeded_run_record, seeded_verdict, unblock_network)
 from agent import gate
 
 setUpModule = block_network
@@ -237,9 +237,19 @@ class PendingTests(Case12, unittest.TestCase):
 
     def test_approving_another_proposal_leaves_this_one_pending(self):
         # 3.3: the old proposal does not automatically become approved.
-        other = gate.build_proposal(self.record, [self.key])
-        other["postings"][0]["title"] += " (other run)"
-        event = self.approve(NOV28_REVIEW, proposal=other)
+        # Setup changed on 2026-12-03 in C4: the original setup altered a recorded title, which decision 14
+        # (made after C3b) correctly refuses. The test's purpose and assertions are unchanged.
+        # The other proposal now comes from a different valid SEEDED run record (a different run_id).
+        fixture = load_fixture("authorization_seeded.json")
+        if seeded_verdict(fixture, "no_phrase_control")["verdict"] != "shortlisted":
+            self.fail("invalid fixture: no_phrase_control is not shortlisted")
+        other_record = seeded_run_record(fixture, ["no_phrase_control"])
+        self.assertNotEqual(other_record["run_id"], self.record["run_id"])
+        other_posting = seeded_posting(fixture, "no_phrase_control")
+        other_key = gate.posting_key(fixture["board"], other_posting["id"])
+        other = gate.build_proposal(other_record, [other_key])
+        event = gate.approve(other, other_record, sim(at(fixture["requested_at"]) + HOUR), gate.OWNER,
+                             gate.fingerprint(other), {other_key: gate.authorization_phrases(other_posting["content"])})
         self.assertEqual(event["event"], "approval")
         self.assertEqual(gate.proposal_status(self.proposal, [event], sim(NOV28_REVIEW + HOUR)),
                          gate.PENDING_REVIEW)
