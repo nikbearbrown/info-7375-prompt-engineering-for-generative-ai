@@ -1,9 +1,6 @@
-# DRAFT: SOURCES.md, Job-Search Agent 4
+# SOURCES.md — Job-Search Agent 4
 
-> **DRAFT** written by Claude Code on 2026-12-04 from the git history and the committed files.
-> Tushar has to check and correct it before submission, especially the "What I wrote" and
-> "Claude chat" sections, which rely on his account of the conversations.
-
+Originally compiled by Claude Code on 2026-12-04. Updated by Tushar Patel.
 Tushar Patel · INFO 7375 · Fall 2026
 
 ## What I wrote or decided
@@ -15,18 +12,29 @@ Tushar Patel · INFO 7375 · Fall 2026
 - **The review decisions:** accepting R1–R5, the follow-up corrections to R2 and R5, choosing
   R1 and R4 as the counterexamples that changed the plan, and the budget and limit values in
   PLAN section 4.
-- **EXPECTED.md** (commit `99f768b7`, 2026-12-04, with no Co-Authored-By trailer): my
-  predictions for every case, committed before any JS4 code.
+- **EXPECTED.md** (commit `99f768b7`, 2026-12-04): committed before JS4 implementation. I drafted the predictions and proposed the N → N + 1 corruption; the subsequent reports show those cases were implemented and checked. These are my predictions.
 - **The live day-2 run:** I ran it myself in Terminal on 2026-12-04
   (`run-20261204T175113Z-77684b`, started 17:51:13Z, exit 0, 23 attempts).
-- **The judgments still to come:** the "why it fails differently" and "independent?" columns of
-  EVIDENCE-MATRIX.md, the README sign-off, and FRICTIONAL.
 
 ## What Claude contributed
 
 ### Claude chat (claude.ai; Claude Opus 5.5)
 
-- **2026-11-30, before my plan draft:** suggestions on the decisions the plan needed.
+- **2026-11-30, before my plan draft:** nine suggested decisions covering the starting point, baseline, liveness, budgets, memory, workers, evidence checks, premortem and injection. The later plan and reports show the following outcomes; these suggestions preceded my draft.
+
+| Suggestion | Outcome recorded in the conversation |
+|---|---|
+| Copy JS3 into a separate JS4 folder and output root | Retained. JS3 is the starting point; its state is not the JS4 output root. |
+| Import November 22 as day 1; run a fresh day 2 | Retained, with day 2 postponed until December 4 for the exam. The comparison uses the actual timestamps. |
+| Stripe absence plus single-job lookup; Ashby membership only | Retained, with the lookup cap and Ashby's weaker evidence stated explicitly. |
+| 30 combined attempts, 20 lookups, 120 seconds | Retained. Only a dated user decision can change the plan's limits. Supervisor timing details and extra exit codes were Claude Code choices. |
+| Versioned memory, source labels, stale-write rejection and snapshots | Retained and implemented. |
+| Greenhouse and Ashby workers using shared memory | Retained; review clarified one controller with two threads and a supervisor-owned output-root lock. |
+| Liveness, recount, summary, location, sponsorship and pay checks | Modified: the real corruption moved to step V; pay remains not checked; Ashby uses addressCountry; Stripe offices[].name was added. The actual location check covers the JS3 baseline only. |
+| A stale-writer premortem | The plan retained that failure scenario after Claude supplied an example of its shape. The controlled demonstration rejected Ashby; the live run rejected Greenhouse. |
+| Store instruction-like posting text as data | Retained and demonstrated offline with escaped text. |
+
+- **Review corrections:** R1 was qualified as an ordering ambiguity because a synthetic summary could be tested before a real run. R4 narrowed “new” to JS4's imported-baseline scope instead of importing all earlier history. R5 added a testable listing gate. Claude chat's claim that Stripe lacked structured location data was wrong: Claude Code identified `offices[].name`. The follow-up also corrected Ashby's country-field name.
 - **Review of PLAN v0.1 (R1–R5)**, saved verbatim in
   [evidence/review/claude-review-v0.1-2026-11-30.md](evidence/review/claude-review-v0.1-2026-11-30.md),
   including a second pass on the v0.2 draft.
@@ -46,8 +54,7 @@ Tushar Patel · INFO 7375 · Fall 2026
   - the synthetic demonstrations in `demos/`;
   - `evidence/checks/live-day2/two-day-recount.py`.
   Every build choice the plan left open is listed in [BUILD-NOTES.md](BUILD-NOTES.md) (C1–C30, A1–A4).
-- **Tests:** all tests in `tests/test_expected_cases.py` (they assert my EXPECTED.md
-  predictions) and all `test_claude_*` tests in `tests/test_claude_extra.py`.
+- **Tests:** all tests in `tests/test_expected_cases.py` (they assert my EXPECTED.md predictions) and all `test_claude_*` tests in `tests/test_claude_extra.py`.
 - **Runs:**
   - step B, the offline synthetic EXPECTED cases 1–17 and the suite;
   - step I, the supervised offline import;
@@ -57,7 +64,7 @@ Tushar Patel · INFO 7375 · Fall 2026
 - **Drafts:**
   - BUILD-NOTES.md and `evidence/expected-vs-actual.md` (the actual results; the predictions are quoted from my file);
   - `evidence/diff-day1-day2.md`;
-  - README.md, RESULTS.md and EVIDENCE-MATRIX.md (except the two columns I fill);
+  - README.md, RESULTS.md and the first five columns of EVIDENCE-MATRIX.md;
   - FACTS-FOR-SIGNOFF.md and this file.
 
 ### Claude through the API
@@ -128,4 +135,4 @@ employers, and this repository claims no license over it.
 
 - **No trailer:** `20836137` (PLAN v0.1), `8ed5038e` (PLAN v0.2) and `99f768b7` (EXPECTED.md).
 - **`Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`:** `33f4c015`, `cd5ef85a`,
-  `63eb7735`, `5341c1bb` and the write-up commit that adds this file.
+  `63eb7735`, `5341c1bb` and `40924ee6` (the write-up commit).
