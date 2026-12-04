@@ -1,0 +1,107 @@
+{
+ "labels": {
+  "parts_A_B": "historical evaluation, simulated clock: not a real approval",
+  "part_C": "real clock"
+ },
+ "run_at": "2026-12-04T21:25:57.725335+00:00",
+ "network": "blocked",
+ "source": "evidence/run-records/nov28-run-record.json",
+ "fingerprints": {
+  "proposal": "461b4fe39200043e64a69fa6b715680df16ddd7e5ab53a8b169130611a97bd14",
+  "proposal_changed": "8b834eae695540bc80245cc970b1a93388aeb4d6178be0821d26b6c32f26f732"
+ },
+ "part_a_positive_control": {
+  "label": "historical evaluation, simulated clock: not a real approval",
+  "clock": {
+   "source": "simulated",
+   "approve_at": "2026-11-29T12:00:00+00:00",
+   "check_use_at": "2026-11-29T13:00:00+00:00"
+  },
+  "phrase_evidence": "saved in the run record (authorization_phrases), none passed in",
+  "approval_event": {
+   "event": "approval",
+   "outcome": "APPROVED",
+   "fingerprint": "461b4fe39200043e64a69fa6b715680df16ddd7e5ab53a8b169130611a97bd14",
+   "approver": "Swathi (project owner)",
+   "timestamp": "2026-11-29T12:00:00+00:00",
+   "expiry": "2026-11-30T12:00:00+00:00",
+   "clock_source": "simulated",
+   "reasons": []
+  },
+  "check_use_plus_1h": {
+   "valid": true,
+   "outcome": "APPROVED",
+   "reasons": []
+  }
+ },
+ "part_b_f1_changed_posting": {
+  "label": "historical evaluation, simulated clock: not a real approval",
+  "clock": {
+   "source": "simulated",
+   "at": "2026-11-29T13:00:00+00:00"
+  },
+  "changed_field": "title",
+  "fingerprint_changed": "8b834eae695540bc80245cc970b1a93388aeb4d6178be0821d26b6c32f26f732",
+  "check_use_part_a_approval": {
+   "valid": false,
+   "outcome": "REFUSE",
+   "reasons": [
+    "fingerprint_mismatch: the approval is for a different proposal"
+   ]
+  },
+  "decide": {
+   "outcome": "REFUSE",
+   "reasons": [
+    "stripe 8128744: field_mismatch: title differs from the saved run record"
+   ]
+  }
+ },
+ "part_c_real_clock": {
+  "label": "real clock",
+  "clock": {
+   "source": "real",
+   "at": "2026-12-04T21:25:57.727013+00:00"
+  },
+  "decide_unchanged": {
+   "outcome": "DEFER",
+   "reasons": [
+    "data_too_old: the oldest source response is more than 48 hours old"
+   ]
+  },
+  "check_use_part_a_approval": {
+   "valid": false,
+   "outcome": "REFUSE",
+   "reasons": [
+    "clock_mismatch: a simulated-clock approval cannot authorize use under the real clock"
+   ]
+  }
+ },
+ "audit_log": "evidence/runs/c7-gate-demonstration/audit.jsonl",
+ "audit_note": "check_use and decide return results, not events; only gate.approve produced an event here. Each audit line is the gate's event plus 'label' and 'part' fields.",
+ "comparison": [
+  {
+   "prediction": "Positive control: unchanged proposal under the simulated clock is approved",
+   "predicted": "approval; use valid at +1 hour",
+   "actual": "event approval (APPROVED); use at +1 hour valid=True (APPROVED)",
+   "held": "held"
+  },
+  {
+   "prediction": "F1: changing 8128744 and reusing the old approval: the fingerprint changes and the gate refuses",
+   "predicted": "new fingerprint; REFUSE",
+   "actual": "fingerprint changed=True; check_use REFUSE; decide REFUSE",
+   "held": "held"
+  },
+  {
+   "prediction": "Real clock: the unchanged November 28 proposal is deferred (data older than 48 hours)",
+   "predicted": "DEFER",
+   "actual": "decide DEFER",
+   "held": "held"
+  },
+  {
+   "prediction": "F2: a simulated-clock approval used under the real clock is refused",
+   "predicted": "REFUSE",
+   "actual": "check_use valid=False (REFUSE)",
+   "held": "held"
+  }
+ ]
+}

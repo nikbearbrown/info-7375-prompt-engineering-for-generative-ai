@@ -1,0 +1,41 @@
+{
+ "label": "historical evaluation, simulated clock: not a real approval",
+ "change": "title of stripe 8128744 + ' (changed for F1)'",
+ "fingerprint": "8b834eae695540bc80245cc970b1a93388aeb4d6178be0821d26b6c32f26f732",
+ "proposal": {
+  "run_id": "c7-live-2026-11-28",
+  "sources": [
+   {
+    "board": "databricks",
+    "sha256": "94ad14399c17242aadfce7f35068d3134cee7407542206edbbc2fe19df66fbc0",
+    "requested_at": "2026-11-28T22:54:25.855367+00:00"
+   },
+   {
+    "board": "stripe",
+    "sha256": "17af113cbbabe94d0dd28c385db09f4dfd92188fba90bf5a7ddd258ea3d97b11",
+    "requested_at": "2026-11-28T22:54:26.535708+00:00"
+   }
+  ],
+  "postings": [
+   {
+    "board": "stripe",
+    "posting_id": "8128744",
+    "title": "Software Engineer, New Grad (changed for F1)",
+    "employer": "Stripe",
+    "location": "San Francisco, Seattle, New York",
+    "score": 5,
+    "rules": {
+     "R1": "pass",
+     "R2": "not applied",
+     "R3": "pass",
+     "R4": "pass",
+     "R5": "pass",
+     "R6": "pass",
+     "R7": "fail"
+    },
+    "k2": "passed",
+    "k3": "insufficient"
+   }
+  ]
+ }
+}
