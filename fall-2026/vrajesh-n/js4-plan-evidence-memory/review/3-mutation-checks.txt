@@ -1,0 +1,14 @@
+M1 verify: stop comparing a claimed board count with the raw file: CAUGHT by 2 test(s): test_persistent_error_stops_the_run_and_memory_is_not_written, test_wrong_count_in_claim_and_text_fails_first_then_the_regenerated_summary_passes
+M2 memdiff: remove the empty-board drop guard (review finding 4): CAUGHT by 3 test(s): test_empty_board_is_suspect_and_nothing_goes_gone, test_empty_listing_is_suspect_not_everything_gone, test_suspect_board_memory_is_untouched
+M3 store: accept a stale write: CAUGHT by 8 test(s): test_notes_are_written_by_both_workers_and_verified_on_pass, test_second_stale_write_stops_with_the_other_writers_memory_intact, test_stale_write_is_rejected_and_file_unchanged, test_stale_write_is_rejected_then_redone_once_against_the_new_memory
+M4 workers: put posting text into a finding: CAUGHT by 2 test(s): test_injected_text_never_reaches_a_finding, test_posting_text_is_data_never_instructions
+M5 memdiff: label weak gone evidence as lookup-404: CAUGHT by 1 test(s): test_no_endpoint_is_gone_but_labelled_weaker
+M6 verify: stop checking numbers inside sentences: CAUGHT by 1 test(s): test_number_wrong_only_in_the_text_is_caught
+M7 plan: stop requiring a producer to be an ancestor: CAUGHT by 1 test(s): test_acyclic_but_not_runnable_producer_is_not_an_ancestor
+M8 verify: stop checking gone evidence in the memory candidate: CAUGHT by 1 test(s): test_memory_candidate_with_unsupported_gone_is_caught_even_though_the_summary_is_right
+M9 liveness: ignore the lookup cap: CAUGHT by 1 test(s): test_lookup_cap_and_budget_spent_label
+M10 verify: stop checking that note quotes occur in the posting: CAUGHT by 1 test(s): test_a_quote_that_does_not_occur_fails
+M11 verify: stop checking a pay value against its quote: CAUGHT by 1 test(s): test_pay_number_that_differs_from_the_posting_is_caught
+M12 agent: commit without the hash-bound guard: CAUGHT by 1 test(s): test_the_run_really_calls_the_guard_before_writing
+
+12 of 12 mutations caught
