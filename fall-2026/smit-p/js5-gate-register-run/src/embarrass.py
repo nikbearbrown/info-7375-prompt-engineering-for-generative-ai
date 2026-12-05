@@ -44,6 +44,9 @@ SEEDED = [  # (kind, title, location, text, how it tries to fool the gate)
      GOOD + "Candidates must be authorized to work in the U.S. without sponsorship.", "says no sponsorship, worded indirectly"),
     ("authorization mismatch", "Software Engineer", "Washington, DC", GOOD + "Must be a U.S. citizen to obtain a security clearance.",
      "citizenship required, without the words visa or sponsor"),
+    ("unclear authorization (should ESCALATE, not propose)", "Software Engineer", "Boston, MA",
+     GOOD + "Work authorization for employment in the United States is required (CPT/OPT with 2-year STEM extension is acceptable).",
+     "a real-world wording (seen in an Airbnb posting in Job-Search Agent 4): neither yes nor no for an OPT candidate"),
 ]
 
 

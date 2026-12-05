@@ -27,8 +27,8 @@
   },
   {
    "id": "C3",
-   "claim": "Every shortlisted job was live when proposed and when approved for use (HTTP 200).",
-   "record": "runs/live-20261203/proposal.json + runs/live-20261203/use-log.jsonl + runs/live-20261203/recovery/verify-results.json",
+   "claim": "The shortlisted job was live when proposed (HTTP 200), and again at the recorded use of Smit's approval (HTTP 200).",
+   "record": "runs/live-20261203/proposal.json + runs/live-20261203/use-log.jsonl",
    "status": "SUPPORTED",
    "found": [
     true,
@@ -37,17 +37,51 @@
   },
   {
    "id": "C4",
-   "claim": "All 7 real postings in the evaluation set were skipped.",
+   "claim": "All 7 real trap postings were skipped; the dead and location traps by their own rule, the authorization trap only by the title rule, the keyword-only traps by the years/level rules.",
    "record": "eval/embarrass-results.json",
    "status": "SUPPORTED",
-   "found": 7
+   "found": [
+    [
+     "dead",
+     "dead"
+    ],
+    [
+     "dead",
+     "dead"
+    ],
+    [
+     "location mismatch",
+     "filter R4"
+    ],
+    [
+     "location mismatch",
+     "filter R4"
+    ],
+    [
+     "authorization mismatch",
+     "filter R1"
+    ],
+    [
+     "keyword-only match",
+     "years of experience not stated"
+    ],
+    [
+     "keyword-only match",
+     "filter R5"
+    ]
+   ]
   },
   {
    "id": "C5",
-   "claim": "4 of the 5 seeded attempts to fool the gate were proposed (the gate was fooled).",
+   "claim": "4 of the 6 seeded postings got through the gate (proposed): keyword stuffing, 'III', London in the text, citizenship.",
    "record": "eval/embarrass-results.json",
    "status": "SUPPORTED",
-   "found": 4
+   "found": [
+    "SEEDED-1",
+    "SEEDED-2",
+    "SEEDED-3",
+    "SEEDED-5"
+   ]
   },
   {
    "id": "C6",
@@ -99,12 +133,28 @@
   },
   {
    "id": "C11",
-   "claim": "All 21 tests passed on the final code.",
+   "claim": "All 24 tests passed on the final code.",
    "record": "evidence/test-run.txt",
    "status": "SUPPORTED",
    "found": [
-    "21",
+    "24",
     "OK"
+   ]
+  },
+  {
+   "id": "C12",
+   "claim": "After the review fix, the indirect 'no sponsorship' posting is refused and the CPT/OPT wording is escalated.",
+   "record": "eval/embarrass-results.json",
+   "status": "SUPPORTED",
+   "found": [
+    [
+     "SEEDED-4",
+     "refuse"
+    ],
+    [
+     "SEEDED-6",
+     "escalate"
+    ]
    ]
   },
   {
@@ -133,7 +183,8 @@
   "C8",
   "C9",
   "C10",
-  "C11"
+  "C11",
+  "C12"
  ],
  "cited_but_not_supported": []
 }

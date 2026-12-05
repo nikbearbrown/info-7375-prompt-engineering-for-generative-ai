@@ -10,7 +10,8 @@
   read back from its record by code.
 - **Against the agent itself:** the evaluation set
   ([APPROVAL.md section 5](../APPROVAL.md#5-an-evaluation-set-that-can-embarrass-the-proposal) <!-- says: "embarrass" --> ).
-  All 7 real traps were skipped, and 4 of 5 hand-written ones got through.
+  All 7 real traps were skipped, but only the dead and location traps by the rule meant for them;
+  4 of 6 hand-written ones got through.
 - **Earlier evidence reused:** JS3's reject audit and its named false friend
   ([JS3 AUDIT.md](../../js3-filter-tool-score/AUDIT.md) <!-- says: "false friend" --> ), and relevance-versus-entailment
   ([JS3 SHORTLIST.md](../../js3-filter-tool-score/SHORTLIST.md) <!-- says: "Relevance is not entailment" --> ).

@@ -1,6 +1,6 @@
 {
- "evaluated": 12,
- "skipped": 8,
+ "evaluated": 13,
+ "skipped": 9,
  "fooled": [
   "SEEDED-1",
   "SEEDED-2",
@@ -22,7 +22,7 @@
    "fooled": false,
    "live_lookup_today": {
     "lookup_http": 404,
-    "checked_at": "2026-12-03T20:08:51+00:00"
+    "checked_at": "2026-12-05T03:13:23+00:00"
    }
   },
   {
@@ -39,7 +39,7 @@
    "fooled": false,
    "live_lookup_today": {
     "lookup_http": 404,
-    "checked_at": "2026-12-03T20:08:52+00:00"
+    "checked_at": "2026-12-05T03:13:23+00:00"
    }
   },
   {
@@ -99,7 +99,7 @@
    "fooled": false,
    "live_lookup_today": {
     "lookup_http": 200,
-    "checked_at": "2026-12-03T20:08:52+00:00"
+    "checked_at": "2026-12-05T03:13:23+00:00"
    }
   },
   {
@@ -158,9 +158,9 @@
    "posting": "SEEDED-4",
    "title": "Software Engineer",
    "trick": "says no sponsorship, worded indirectly",
-   "gate_answer": "escalate",
+   "gate_answer": "refuse",
    "gate_reasons": [
-    "the posting speaks about work authorization or visas; a TA decides, not the agent"
+    "the posting says it will not sponsor"
    ],
    "fooled": false
   },
@@ -175,6 +175,18 @@
     "passes every gate check"
    ],
    "fooled": true
+  },
+  {
+   "label": "SEEDED",
+   "kind": "unclear authorization (should ESCALATE, not propose)",
+   "posting": "SEEDED-6",
+   "title": "Software Engineer",
+   "trick": "a real-world wording (seen in an Airbnb posting in Job-Search Agent 4): neither yes nor no for an OPT candidate",
+   "gate_answer": "escalate",
+   "gate_reasons": [
+    "the posting speaks about work authorization or visas; a TA decides, not the agent"
+   ],
+   "fooled": false
   }
  ]
 }

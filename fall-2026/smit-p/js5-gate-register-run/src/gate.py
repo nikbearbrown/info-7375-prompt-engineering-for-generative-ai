@@ -186,16 +186,37 @@ def verify(run_id, at=None, recheck_live=False, proposal_path=None, approval_pat
         why.append("items_reviewed does not match the proposal's items")
     if len(want) > ATTENTION_BUDGET:
         why.append(f"{len(want)} items exceed the attention budget of {ATTENTION_BUDGET}")
+    # Condition 6 (review finding 6): every item must have been answered "propose" by the gate. The
+    # evaluation is read from beside the proposal, or from the run folder.
+    ev_path = os.path.join(os.path.dirname(proposal_path or os.path.join(d, "proposal.json")), "gate-evaluation.json")
+    ev_path = ev_path if os.path.exists(ev_path) else os.path.join(d, "gate-evaluation.json")
+    if os.path.exists(ev_path):
+        with open(ev_path, encoding="utf-8") as f:
+            answers = {f"{r['board']}:{r['id']}": r["answer"] for r in json.load(f)["rows"]}
+        for key in want:
+            if answers.get(key) != "propose":
+                why.append(f"{key} was not proposed by the gate (answer: {answers.get(key, 'not evaluated')})")
+    else:
+        why.append("no gate evaluation found for this proposal")
+    # A second, differently computed binding (review finding 10): the SHA-256 of the proposal file's raw
+    # bytes at approval time, when the approval records one. It shares no code with fingerprint().
+    if "proposal_file_sha256" in approval:
+        with open(proposal_path or os.path.join(d, "proposal.json"), "rb") as f:
+            if hashlib.sha256(f.read()).hexdigest() != approval["proposal_file_sha256"]:
+                why.append("proposal file bytes changed since approval")
+    recheck = "not run"
     if recheck_live:
         with open(os.path.join(ROOT, "config", "boards.json"), encoding="utf-8") as f:
             boards = {b["board"]: b for b in json.load(f)["boards"]}
+        recheck = {}
         for i in proposal["items"]:
             url = agent.single_lookup_url(boards[i["board"]], i["id"])
             http = agent.http_get(url)[0] if url else None
+            recheck[f"{i['board']}:{i['id']}"] = {"url": url, "http": http, "at": now().isoformat(timespec="seconds")}
             if http != 200:
                 why.append(f"{i['board']}:{i['id']} is not live at use time (HTTP {http})")
     return {"counts": not why, "reasons": why or ["all conditions hold"], "checked_at": at.isoformat(timespec="seconds"),
-            "fingerprint_now": recomputed}
+            "fingerprint_now": recomputed, "live_recheck": recheck}
 
 
 def main():

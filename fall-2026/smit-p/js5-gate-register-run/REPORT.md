@@ -8,11 +8,13 @@
 
 On 2026-12-03 the agent read four public job boards and put every posting through the human
 approval gate [C1]. It proposed one job and skipped the rest: 459 refused, 2 deferred for missing
-facts [C2]. The one job was live when proposed, and again when the approval was used [C3]. Smit
+facts [C2]. The one job was live when proposed and again at the recorded use of the approval [C3]. Smit
 approved it, and after a deliberate stale-approval test he approved a rebuilt proposal [C7].
 
-The run is not proof the agent is good at finding jobs. Its evaluation set skipped every real trap
-[C4], but four of five hand-written postings designed to fool it got through [C5].
+The run is not proof the agent is good at finding jobs. Its evaluation set skipped every real trap,
+but only the dead and location traps were caught by the rule meant for them [C4]. Four of six
+hand-written postings designed to fool it got through [C5]. A fix made after the review now refuses
+an indirect "no sponsorship" and escalates unclear visa wording [C12].
 
 ## What the run found
 

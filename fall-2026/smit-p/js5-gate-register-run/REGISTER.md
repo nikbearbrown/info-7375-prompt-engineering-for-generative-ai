@@ -41,7 +41,7 @@ Labels follow the privacy rules this project has used since Job-Search Agent 1:
 |---|---|
 | Who decides what the agent may do? | **Smit P.**, by editing `APPROVAL.md`, this register, or the agent's budgets (Job-Search Agent 4's plan rule B2), in a commit. |
 | Who may approve a shortlist? | **Smit P. only** (APPROVAL.md section 2; enforced by `gate.verify`, test `test_only_smit_may_approve`). |
-| Who can pause it? | **Anyone** with access to the folder, by creating `config/PAUSE`. Pausing is always allowed. Every entry point (`gate.py`, `use.py`) then refuses to run (test `test_pause_file_is_seen`). **Only Smit** removes the file to resume. |
+| Who can pause it? | **Anyone** with access to the folder, by creating `config/PAUSE`. Pausing is always allowed. The gate (`gate.py`) and the only action (`use.py`) then refuse to run. The collector (`agent.py`) and the test scripts (`embarrass.py`, `controlled_failure.py`) do **not** check it, so a pause stops approval and use, not collection. The test `test_pause_file_is_seen` checks that the pause is detected, not that each script refuses. **Only Smit** removes the file to resume. |
 | Who answers questions the agent must not decide? | a **course TA** (Smit's choice; APPROVAL.md section 3). |
 
 ## 3. Never
@@ -63,7 +63,7 @@ The agent may never do any of these. None of them exists in the code, so the age
 |---|---|---|---|
 | Smit P. (owner) | his decisions and name ("Smit P.") | chose to build and run the project, and to commit his decisions as course work | he owns the files; he can change or remove them |
 | Aarav Patel | **fictional**: an invented persona | **a simulated person cannot consent, and none is claimed**. Using a persona is what keeps a real person's data out | — |
-| Employers and their staff | public posting text. The only email addresses in today's responses are role mailboxes (`reasonableaccommodations@airbnb.com`, `accommodations-ext@figma.com`, `security@linear.app`), and none of them was copied into the notes | **no consent was asked**. The postings are published for job seekers to read; the project relies on that, and on each API's public terms | write to Smit (through the course repository's issues). The posting's entries are then removed from memory, and the change is committed and logged. A wrong verdict ("dead", "non-US") can be checked against the live source |
+| Employers and their staff | public posting text. The only email addresses in today's responses are role mailboxes (`reasonableaccommodations@airbnb.com` and its French form `raisonnableaccommodations@airbnb.com`, `accommodations-ext@figma.com`, `security@linear.app`), and none of them was copied into the notes | **no consent was asked**. The postings are published for job seekers to read; the project relies on that, and on each API's public terms | write to Smit (through the course repository's issues). The posting's entries are then removed from memory, and the change is committed and logged. A wrong verdict ("dead", "non-US") can be checked against the live source |
 | A course TA | the escalation contact: receives a quote from a posting, never personal data | asked at the time of escalation; no TA data is stored | — |
 
 **Not checked:** posting texts were scanned for email addresses only, not for people's names, so a
@@ -77,8 +77,17 @@ extension is acceptable)", a real Airbnb sentence seen in Job-Search Agent 4.
 
 For an F-1 OPT candidate, whether that sentence is good news depends on details only a person with
 the facts can weigh: the OPT end date, the STEM extension, and the employer's E-Verify status. The
-agent's answer is **escalate**. It stops, shows the exact quote, and sends it to a TA; it never
-labels such a posting suitable or unsuitable. That is enforced by `gate.judge_posting`, tested by
-`test_escalate_unclear_authorization`, and observed on the seeded posting SEEDED-4 in
-`eval/embarrass-results.json`. The live run on 2026-12-03 had **no** such posting among those that
-passed the filter (escalate count 0 in `runs/live-20261203/gate-evaluation.json`).
+agent's answer is **escalate**: it stops, shows the exact quote, and marks the posting
+"needs a TA". **It sends nothing:** the person takes the quote to the TA. It never labels such a
+posting suitable or unsuitable.
+
+This is enforced by `gate.judge_posting`, tested by `test_escalate_unclear_authorization`, and
+observed on **SEEDED-6**, a posting written with that real wording, in `eval/embarrass-results.json`.
+The live run on 2026-12-03 had no such posting among those that passed the filter (escalate count 0
+in `runs/live-20261203/gate-evaluation.json`).
+
+**Correction after the review (finding 3, judged genuine by Smit).** An earlier version of this
+section cited SEEDED-4 as this case. SEEDED-4 says "authorized to work in the U.S. without
+sponsorship", which is a plain no. It was escalated only because the sentence splitter cut it at
+"U.S." and lost the "without". That was a detection miss, not the deferral working. After the fix it
+is refused.

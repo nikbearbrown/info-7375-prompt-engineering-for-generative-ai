@@ -92,3 +92,4 @@ proposal holds the first 10, ordered by score and then by id **[defined by Claud
 | Version | Date | Change | Why | Who decided |
 |---|---|---|---|---|
 | 1.0 | 2026-12-03 | first version, before any gate code | — | Smit P. (choices), written up by Claude |
+| 1.1 | 2026-12-04 | condition 6 now **enforced** in code (it was written above but not checked); the use-time live re-check is the **default** and its result is **recorded**; a second binding (the proposal file's raw SHA-256) is checked when an approval records it. The evaluation set lives in `src/embarrass.py` with results in `eval/embarrass-results.json`, not `eval/embarrass.json` as section 5 says | the cold review (AUDIT-NOTE.md, findings 1, 6, 10, judged genuine by Smit; the file name is a factual correction) | Smit P. (verdicts), written up by Claude |

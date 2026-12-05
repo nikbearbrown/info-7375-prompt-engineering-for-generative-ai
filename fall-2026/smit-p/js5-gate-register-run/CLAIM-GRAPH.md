@@ -8,11 +8,11 @@ graph LR
   class C1 ok
   C2["C2: It skipped 461 of 462 (99.8%): 459 refused, 2 de…"] -->|SUPPORTED| RC2["runs/live-20261203/gate-evaluation.json"]
   class C2 ok
-  C3["C3: Every shortlisted job was live when proposed and…"] -->|SUPPORTED| RC3["runs/live-20261203/proposal.json + runs/live-20261203/use-lo"]
+  C3["C3: The shortlisted job was live when proposed (HTTP…"] -->|SUPPORTED| RC3["runs/live-20261203/proposal.json + runs/live-20261203/use-lo"]
   class C3 ok
-  C4["C4: All 7 real postings in the evaluation set were s…"] -->|SUPPORTED| RC4["eval/embarrass-results.json"]
+  C4["C4: All 7 real trap postings were skipped; the dead …"] -->|SUPPORTED| RC4["eval/embarrass-results.json"]
   class C4 ok
-  C5["C5: 4 of the 5 seeded attempts to fool the gate were…"] -->|SUPPORTED| RC5["eval/embarrass-results.json"]
+  C5["C5: 4 of the 6 seeded postings got through the gate …"] -->|SUPPORTED| RC5["eval/embarrass-results.json"]
   class C5 ok
   C6["C6: Acting on the old approval was refused for both …"] -->|SUPPORTED| RC6["runs/live-20261203/controlled-failure.json"]
   class C6 ok
@@ -24,8 +24,10 @@ graph LR
   class C9 ok
   C10["C10: The run's own checks all passed, including the C…"] -->|SUPPORTED| RC10["runs/live-20261203/checks.json"]
   class C10 ok
-  C11["C11: All 21 tests passed on the final code.…"] -->|SUPPORTED| RC11["evidence/test-run.txt"]
+  C11["C11: All 24 tests passed on the final code.…"] -->|SUPPORTED| RC11["evidence/test-run.txt"]
   class C11 ok
+  C12["C12: After the review fix, the indirect 'no sponsorsh…"] -->|SUPPORTED| RC12["eval/embarrass-results.json"]
+  class C12 ok
   D1["D1: The agent found every relevant job on the four b…"] -->|UNSUPPORTED| RD1["(none: recall was never measured)"]
   class D1 orphan
   D2["D2: Every shortlisted job states its pay range.…"] -->|CONTRADICTED| RD2["runs/live-20261203/proposal.json"]
@@ -37,16 +39,17 @@ graph LR
 |---|---|---|---|---|---|
 | C1 | The agent evaluated 462 postings from 4 boards collected on 2026-12-03. | `runs/live-20261203/gate-evaluation.json` | **SUPPORTED** | `[462, 4]` | yes |
 | C2 | It skipped 461 of 462 (99.8%): 459 refused, 2 deferred, 0 escalated; 1 proposed. | `runs/live-20261203/gate-evaluation.json` | **SUPPORTED** | `[{"propose": 1, "refuse": 459, "defer": 2, "escalate": 0}, 0.9978]` | yes |
-| C3 | Every shortlisted job was live when proposed and when approved for use (HTTP 200). | `runs/live-20261203/proposal.json + runs/live-20261203/use-log.jsonl + runs/live-20261203/recovery/verify-results.json` | **SUPPORTED** | `[true, true]` | yes |
-| C4 | All 7 real postings in the evaluation set were skipped. | `eval/embarrass-results.json` | **SUPPORTED** | `7` | yes |
-| C5 | 4 of the 5 seeded attempts to fool the gate were proposed (the gate was fooled). | `eval/embarrass-results.json` | **SUPPORTED** | `4` | yes |
+| C3 | The shortlisted job was live when proposed (HTTP 200), and again at the recorded use of Smit's approval (HTTP 200). | `runs/live-20261203/proposal.json + runs/live-20261203/use-log.jsonl` | **SUPPORTED** | `[true, true]` | yes |
+| C4 | All 7 real trap postings were skipped; the dead and location traps by their own rule, the authorization trap only by the title rule, the keyword-only traps by the years/level rules. | `eval/embarrass-results.json` | **SUPPORTED** | `[["dead", "dead"], ["dead", "dead"], ["location mismatch", "filter R4"], ["locat` | yes |
+| C5 | 4 of the 6 seeded postings got through the gate (proposed): keyword stuffing, 'III', London in the text, citizenship. | `eval/embarrass-results.json` | **SUPPORTED** | `["SEEDED-1", "SEEDED-2", "SEEDED-3", "SEEDED-5"]` | yes |
 | C6 | Acting on the old approval was refused for both changed copies; an unchanged copy was allowed. | `runs/live-20261203/controlled-failure.json` | **SUPPORTED** | `[true, false, false]` | yes |
 | C7 | Smit P. approved proposal cee973cc… and, after the trigger, recovery proposal eb5cbf43…. | `runs/live-20261203/approval.json + runs/live-20261203/recovery/approval.json` | **SUPPORTED** | `["Smit P.", "cee973cc", "eb5cbf43"]` | yes |
 | C8 | Since 2026-11-28: 39 new postings and 28 proven gone. | `runs/live-20261203/checks.json` | **SUPPORTED** | `[39, 28]` | yes |
 | C9 | Linear's 3 missing postings were labeled 'cannot verify' (the Job-Search Agent 4 fix, seen live). | `runs/live-20261203/checks.json` | **SUPPORTED** | `3` | yes |
 | C10 | The run's own checks all passed, including the Claude summary check. | `runs/live-20261203/checks.json` | **SUPPORTED** | `["PASS"]` | yes |
-| C11 | All 21 tests passed on the final code. | `evidence/test-run.txt` | **SUPPORTED** | `["21", "OK"]` | yes |
+| C11 | All 24 tests passed on the final code. | `evidence/test-run.txt` | **SUPPORTED** | `["24", "OK"]` | yes |
+| C12 | After the review fix, the indirect 'no sponsorship' posting is refused and the CPT/OPT wording is escalated. | `eval/embarrass-results.json` | **SUPPORTED** | `[["SEEDED-4", "refuse"], ["SEEDED-6", "escalate"]]` | yes |
 | D1 | The agent found every relevant job on the four boards. | `(none: recall was never measured)` | **UNSUPPORTED** | `null` | no (removed) |
 | D2 | Every shortlisted job states its pay range. | `runs/live-20261203/proposal.json` | **CONTRADICTED** | `false` | no (removed) |
 
-REPORT.md cites 11 claims; cited but not supported: none.
+REPORT.md cites 12 claims; cited but not supported: none.

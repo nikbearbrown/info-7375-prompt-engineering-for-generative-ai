@@ -18,12 +18,14 @@ import gate  # noqa: E402
 ROOT = gate.ROOT
 
 
-def use(run_id, proposal_path=None, recheck_live=False):
+def use(run_id, proposal_path=None, recheck_live=True):
     d = os.path.join(ROOT, "runs", run_id)
     proposal_path = proposal_path or os.path.join(d, "proposal.json")
     result = gate.verify(run_id, recheck_live=recheck_live, proposal_path=proposal_path)
     rec = {"at": gate.now().isoformat(timespec="seconds"), "proposal": os.path.relpath(proposal_path, ROOT),
-           "allowed": result["counts"], "reasons": result["reasons"], "fingerprint_now": result.get("fingerprint_now")}
+           "allowed": result["counts"], "reasons": result["reasons"], "fingerprint_now": result.get("fingerprint_now"),
+           # recorded, so a claim like "live when used" can be read back (review finding 1)
+           "live_recheck": result.get("live_recheck", "not run")}
     if result["counts"]:
         with open(proposal_path, encoding="utf-8") as f:
             items = json.load(f)["items"]
@@ -43,11 +45,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--proposal")
-    ap.add_argument("--recheck-live", action="store_true")
+    ap.add_argument("--no-recheck-live", action="store_true", help="skip the use-time liveness re-check (not for real use)")
     a = ap.parse_args()
     if gate.paused():
         raise SystemExit("PAUSED: config/PAUSE exists")
-    rec = use(a.run_id, a.proposal, a.recheck_live)
+    rec = use(a.run_id, a.proposal, not a.no_recheck_live)
     print(json.dumps(rec, indent=1))
     sys.exit(0 if rec["allowed"] else 4)
 

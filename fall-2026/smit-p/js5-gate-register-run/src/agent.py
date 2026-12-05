@@ -158,7 +158,9 @@ def sentences(text):
     check C3 in the first day-1 replay)."""
     out = []
     for piece in re.split(r"\n+|\s*•\s*", flt.plain_text(text or "")):
-        out += [norm(s) for s in re.split(r"(?<=[.!?;])\s+", piece) if norm(s)]
+        # "U.S." / "e.g." are not sentence ends (JS5 review finding 3: "authorized to work in the U.S.
+        # without sponsorship" was split, and the "no" was lost)
+        out += [norm(s) for s in re.split(r"(?<![A-Z]\.[A-Z]\.)(?<!\be\.g\.)(?<!\bi\.e\.)(?<=[.!?;])\s+", piece) if norm(s)]
     return out
 
 

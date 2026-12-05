@@ -76,13 +76,17 @@ class Approval(unittest.TestCase):
         self.proposal["fingerprint"] = gate.fingerprint(self.proposal)
         self.approval = {"approver": "Smit P.", "decision": "approve", "fingerprint": self.proposal["fingerprint"],
                          "decided_at": created.isoformat(), "items_reviewed": ["airbnb:c1", "airbnb:c2"]}
+        self.answers = {}
         self.write()
 
     def tearDown(self):
         self.tmp.cleanup()
 
     def write(self):
-        for name, obj in (("proposal.json", self.proposal), ("approval.json", self.approval)):
+        ev = {"rows": [{"board": i["board"], "id": i["id"], "answer": self.answers.get(i["id"], "propose")}
+                       for i in self.proposal["items"]]}
+        for name, obj in (("proposal.json", self.proposal), ("approval.json", self.approval),
+                          ("gate-evaluation.json", ev)):
             with open(os.path.join(self.dir, name), "w") as f:
                 json.dump(obj, f)
 
@@ -134,6 +138,35 @@ class Approval(unittest.TestCase):
         self.approval.update(fingerprint=self.proposal["fingerprint"], items_reviewed=[f"airbnb:c{i}" for i in range(11)])
         self.write()
         self.assertTrue(any("attention budget" in x for x in self.check()["reasons"]))
+
+
+    def test_an_item_the_gate_did_not_propose_cannot_be_approved(self):
+        # APPROVAL.md condition 6 (review finding 6): a hand-built proposal holding a deferred item
+        self.answers = {"c2": "defer"}
+        self.write()
+        r = self.check()
+        self.assertFalse(r["counts"])
+        self.assertTrue(any("was not proposed by the gate" in x for x in r["reasons"]))
+
+    def test_file_bytes_binding_is_checked_when_recorded(self):
+        # a second binding that shares no code with fingerprint() (review finding 10)
+        import hashlib
+        with open(os.path.join(self.dir, "proposal.json"), "rb") as f:
+            self.approval["proposal_file_sha256"] = hashlib.sha256(f.read()).hexdigest()
+        with open(os.path.join(self.dir, "approval.json"), "w") as f:
+            json.dump(self.approval, f)
+        self.assertTrue(self.check()["counts"])
+        with open(os.path.join(self.dir, "proposal.json"), "a") as f:
+            f.write(" ")                       # same JSON, different bytes
+        r = self.check()
+        self.assertTrue(any("bytes changed" in x for x in r["reasons"]))
+
+
+class Sentences(unittest.TestCase):
+    def test_us_abbreviation_does_not_end_a_sentence(self):
+        # review finding 3: the "no" was split off at "U.S."
+        t = GOOD + "Candidates must be authorized to work in the U.S. without sponsorship."
+        self.assertEqual(answer(posting(text=t)), "refuse")
 
 
 class Pause(unittest.TestCase):

@@ -23,8 +23,9 @@ shown not to count on the new proposal.
 | 20:12:28 | first use: the approval counts; the posting re-checked live (HTTP 200); copied to `private/` | `runs/live-20261203/use-log.jsonl` |
 | after `ca523528` | **trigger** (described below) | `runs/live-20261203/controlled-failure.json` |
 | 20:13:12 | **recovery**: the agent re-evaluated all 462 postings with fresh lookups and built a new proposal: same posting, fingerprint `eb5cbf43…` | `runs/live-20261203/recovery/proposal.json` |
-| 20:13 | **Smit reviewed and approved** the recovery proposal | `runs/live-20261203/recovery/approval.json` |
-| 20:13:26 | check: the new approval counts (with a live re-check); the **old** approval on the new proposal does **not** | `runs/live-20261203/recovery/verify-results.json` |
+| 20:13:26 | **Smit reviewed and approved** the recovery proposal (`decided_at`) | `runs/live-20261203/recovery/approval.json` |
+| 20:13:36 | check: the new approval counts (with a live re-check); the **old** approval on the new proposal does **not** | `runs/live-20261203/recovery/verify-results.json` |
+| 2026-12-05 03:13:24 | after the review: **a real use** of the original approval, the live re-check **recorded** (HTTP 200), shortlist rewritten | `runs/live-20261203/use-log.jsonl`, last line |
 
 ## The trigger and what the check did
 
@@ -36,12 +37,23 @@ shown not to count on the new proposal.
 | one claim edited after approval (pay "not stated" → "$150,000 - $180,000") | `eacd8ec4…` | **no** | fingerprint mismatch |
 | a deferred posting (Figma 5691911004) added after approval | `8a71f79d…` | **no** | fingerprint mismatch; items reviewed do not match |
 
-In both refusals, the list of files in `private/` was unchanged.
+In both refusals, `use-log.jsonl` has no `wrote` entry, which is the real evidence that nothing was
+written. The "file list unchanged" field only compares file names.
 
-**Why the check is independent of what made the shortlist.** `gate.propose()` writes the proposal
-and stores its fingerprint. At use time, `gate.verify()` ignores that stored field and recomputes the
-fingerprint from the file's current content. Test `test_stored_fingerprint_is_not_trusted` covers
-exactly this.
+**Found by the review (finding 1, judged genuine by Smit):** the trigger ran `use.use()` *without*
+the live re-check, and the CONTROL copy (allowed) **re-wrote** `private/shortlist-live-20261203.md`
+at 20:13:03 without one. The log also did not record whether a re-check ran. Now the re-check is
+the default and its result is logged, and the shortlist was rewritten by a real, re-checked use on
+2026-12-05 03:13 UTC.
+
+**How independent the check is.** `gate.propose()` writes the proposal and stores its fingerprint. At
+use time, `gate.verify()` ignores that stored field and recomputes the fingerprint from the file's
+current content (test `test_stored_fingerprint_is_not_trusted`). But both use the **same**
+`fingerprint()` function, so a canonicalization bug would hit both: the independence is thin
+(finding 10, judged genuine by Smit). Since the review, an approval may also record the SHA-256 of the
+proposal file's raw bytes, a binding that shares no code with `fingerprint()` (test
+`test_file_bytes_binding_is_checked_when_recorded`). Smit's two recorded approvals predate this and
+do not carry it.
 
 ## A flaw in the first trigger, kept as evidence
 

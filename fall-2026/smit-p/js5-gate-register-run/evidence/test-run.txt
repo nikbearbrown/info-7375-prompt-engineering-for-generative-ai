@@ -1,4 +1,7 @@
-test_a_claim_the_record_contradicts_is_caught (test_claim_graph.Graph.test_a_claim_the_record_contradicts_is_caught) ... /Users/smitpatel/Developer/info-7375-prompt-engineering-for-generative-ai/fall-2026/smit-p/js5-gate-register-run/src/claim_graph.py:68: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/smitpatel/Developer/info-7375-prompt-engineering-for-generative-ai/fall-2026/smit-p/js5-gate-register-run/evidence/test-run.txt' mode='r' encoding='utf-8'>
+test_a_claim_the_record_contradicts_is_caught (test_claim_graph.Graph.test_a_claim_the_record_contradicts_is_caught) ... /Users/smitpatel/Developer/info-7375-prompt-engineering-for-generative-ai/fall-2026/smit-p/js5-gate-register-run/src/claim_graph.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/smitpatel/Developer/info-7375-prompt-engineering-for-generative-ai/fall-2026/smit-p/js5-gate-register-run/runs/live-20261203/use-log.jsonl' mode='r' encoding='utf-8'>
+  any(r["proposal"].endswith("live-20261203/proposal.json") and r["allowed"] and isinstance(r.get("live_recheck"), dict)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/smitpatel/Developer/info-7375-prompt-engineering-for-generative-ai/fall-2026/smit-p/js5-gate-register-run/src/claim_graph.py:75: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/smitpatel/Developer/info-7375-prompt-engineering-for-generative-ai/fall-2026/smit-p/js5-gate-register-run/evidence/test-run.txt' mode='r' encoding='utf-8'>
   "evidence/test-run.txt", lambda: re.search(r"Ran (\d+) tests.*?\n(OK)", open(os.path.join(ROOT, "evidence/test-run.txt")).read(), re.S).groups(),
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -13,8 +16,10 @@ test_refuse_dead (test_gate.Answers.test_refuse_dead) ... ok
 test_refuse_filter_reject (test_gate.Answers.test_refuse_filter_reject) ... ok
 test_refuse_no_sponsorship (test_gate.Answers.test_refuse_no_sponsorship) ... ok
 test_refuse_non_us (test_gate.Answers.test_refuse_non_us) ... ok
+test_an_item_the_gate_did_not_propose_cannot_be_approved (test_gate.Approval.test_an_item_the_gate_did_not_propose_cannot_be_approved) ... ok
 test_every_item_must_be_reviewed (test_gate.Approval.test_every_item_must_be_reviewed) ... ok
 test_expired (test_gate.Approval.test_expired) ... ok
+test_file_bytes_binding_is_checked_when_recorded (test_gate.Approval.test_file_bytes_binding_is_checked_when_recorded) ... ok
 test_one_changed_posting_breaks_the_fingerprint (test_gate.Approval.test_one_changed_posting_breaks_the_fingerprint) ... ok
 test_only_smit_may_approve (test_gate.Approval.test_only_smit_may_approve) ... ok
 test_over_the_attention_budget (test_gate.Approval.test_over_the_attention_budget) ... ok
@@ -22,8 +27,9 @@ test_refusal_and_deferral_do_not_count (test_gate.Approval.test_refusal_and_defe
 test_stored_fingerprint_is_not_trusted (test_gate.Approval.test_stored_fingerprint_is_not_trusted) ... ok
 test_valid_approval_counts (test_gate.Approval.test_valid_approval_counts) ... ok
 test_pause_file_is_seen (test_gate.Pause.test_pause_file_is_seen) ... ok
+test_us_abbreviation_does_not_end_a_sentence (test_gate.Sentences.test_us_abbreviation_does_not_end_a_sentence) ... ok
 
 ----------------------------------------------------------------------
-Ran 21 tests in 0.026s
+Ran 24 tests in 0.030s
 
 OK
