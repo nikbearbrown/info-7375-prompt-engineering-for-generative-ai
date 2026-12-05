@@ -224,3 +224,9 @@ Why it matters: the gap from Day 0 to Day 1 is now 10 days, not 5, so more posti
 What changed: step I0 reads a byte-identical copy of the five Day 0 files in this folder (`evidence/raw/20261125T204144Z-*.json`), not the files in `../js3-filter-tool-score/`. The sha256 check against JS3 commit `3ba9255` is unchanged; the hashes are recorded in `config/day0.json`.
 
 Why: so this folder runs on its own from the Canvas zip, without the JS3 folder next to it.
+
+### A3, 2026-12-05: the strict JSON rule rejected 2 of 8 real Claude answers
+
+Finding, from the Day 1 run `20261205T231819Z`: Claude wrapped 2 of its 8 claims answers (`ashby:ramp:4859cd5e...`, `lever:spotify:ced2c220...`) in a json code fence. The JSON inside both fences was valid. As section 4 planned (R6), the agent rejected both as invalid replies, recorded their prompt hashes as failed, and will not send those prompts again. One of the two answers would have been worth checking: Claude said the Spotify posting is "hybrid", and Lever's `workplaceType` field says "remote".
+
+This reopens the R6 decision to report a fenced answer and never repair it. Decision for Day 2: no change. The prompt stays `claims-v1`, so the Day 2 run tests the plan as it was reviewed: the 6 good answers should be reused by hash with no new call, and the 2 failed prompts should not be sent again. The cost: those 2 shortlisted postings have no checked claims on either day. Proposed for after JS4, not done here: a `claims-v2` prompt that says "no code fence". It changes every prompt's hash, so it is a new question and not an identical retry; the parser stays strict.

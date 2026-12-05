@@ -30,4 +30,18 @@ Not covered: losing power. A killed process is not a power cut, and whether a fi
 
 ## 4. What happened
 
-To be filled in after the trigger, with the date, the output and the commit.
+Triggered on 2026-12-05 at 23:19:47 UTC by `python3 scripts/trigger_premortem.py --replay runs/20261205T231819Z`, run `20261205T231947Z-premortem`. TRIGGERED ON PURPOSE. The trigger script and the pause hook were in build commit `e2f2551`, after this premortem (`e6e3c53`).
+
+What ran: the script copied memory versions 1 to 3 into `runs/20261205T231947Z-premortem/memory-copy/`. It started a real watcher B process on that copy, reading its board lists from the saved Day 1 run (REPLAY, no network) and with no Claude calls. The watcher read version 3, built its changes, wrote its new version to the temporary file `.tmp-B-86221-2e485816`, and paused before the link. The script then sent SIGKILL. The process ended with code -9.
+
+| Condition | Result |
+|---|---|
+| 1. no `state.v4.json` | PASS: versions after the kill were 1, 2, 3 |
+| 2. highest version still v3, same sha256 | PASS: `a7cac9e3a1bd...` before and after |
+| 3. the next read (S1) uses v3 and passes its edge condition | PASS |
+| 4. the temporary file is left behind and not read as memory | PASS: `.tmp-B-86221-2e485816` (1,130,497 bytes) is still in the copy; S1 ignores it |
+| 5. the killed watcher has no committed exit file | PASS: no `exit-B.json` |
+
+My prediction held: all five conditions passed. Full output: `runs/20261205T231947Z-premortem/premortem-result.md`. The real `memory/` was not touched.
+
+What this does not show: a power cut (section 3), and what happens to the leftover temporary file over many crashes. Nothing deletes it; it only takes disk space.
