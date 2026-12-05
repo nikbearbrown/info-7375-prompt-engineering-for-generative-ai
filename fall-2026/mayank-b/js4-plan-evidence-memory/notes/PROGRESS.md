@@ -1,6 +1,6 @@
 # JS4 progress (resume file, kept by Claude Code)
 
-Due **Tue 2026-12-01 23:59 ET**. Folder: `fall-2026/mayank-b/js4-plan-evidence-memory/`. Local commits only; nothing is pushed until Mayank says so.
+Due **Sun 2026-12-06 23:59 ET** (moved from Tue Dec 1; Canvas, relayed 2026-12-05 by Mayank's Jarvis session). Next: JS5 due Sun Dec 13, Final Project due Sun Dec 20. Folder: `fall-2026/mayank-b/js4-plan-evidence-memory/`. Local commits only; nothing is pushed until Mayank says so.
 
 ## Done (2026-11-30, ET)
 - 04:25: **CP1 `4c430e24`**, PLAN.md v0.1, before any code or run. ★ marks the choices left for Mayank.
@@ -44,11 +44,11 @@ Due **Tue 2026-12-01 23:59 ET**. Folder: `fall-2026/mayank-b/js4-plan-evidence-m
   - 56 tests OK.
 - Re-approved: `config/plan-approval.json`, with the v0.2 record kept in `plan-approval-v0.2.json`. The verbatim chat is in `notes/approval-chat-2026-11-30-E1.txt`. The times come from the session log (Claude 10:33:23Z, Mayank 10:40:24Z).
 - Recheck (`scripts/recheck_v03.py` → `runs/recheck-v0.3/`): 8 verdicts changed, 7 pay rows to supported and the Fellows sponsorship row to unverifiable. Still contradicted: H6 "€132,82".
-- E2: report only. E3: Mayank runs day 3 on Dec 1 (command in README; S0 now hashes v0.3).
+- E2: report only. E3: Mayank was to run day 3 on Dec 1; as of 2026-12-05 it has not run (no day-3 run folder). PLAN §2 and §10 still say 2026-12-01. They are hashed, so changing the date needs his OK plus a §10 line and a re-approval.
 
 ## WAITING ON MAYANK (asked in chat about 05:33 ET)
 1. Hand-check H1–H10 (C/K/B/N/?). Record his answers verbatim in `notes/hand-check-chat-*.txt`, then fill the sheet's last column.
-2. ~~E1–E3~~ decided, all ★. E1 is done (see above). E3: he runs `python3 -I js4.py day --label day3-live --mode live` on Dec 1.
+2. ~~E1–E3~~ decided, all ★. E1 is done (see above). E3: not run yet. He runs `python3 -I js4.py day --label day3-live --mode live` before Dec 6 (or skips it; day 1 replay + day 2 live already meet the brief).
 3. SIGNOFF A/B choices plus signature; FRICTIONAL A/B choices plus the Modified/Rejected lines; which checks count as independent (EVIDENCE-MATRIX last column).
 4. He runs `bash review/run-review-commands.sh 2>&1 | tee review/run-by-mayank.txt`.
 5. "push", then rebase onto origin/main, push, update the hashes, and build the zip `~/Desktop/AgenticAI/Bhadrasen_Mayank_INFO7375_JS4.zip` (git archive, prefix js4-plan-evidence-memory/).
