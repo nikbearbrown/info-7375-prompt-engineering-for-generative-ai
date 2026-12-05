@@ -20,7 +20,7 @@ shown not to count on the new proposal.
 | (before the run) | prediction committed | `FAILURE-PREDICTION.md`, `3d3caf64` |
 | 20:09 | proposal built: 1 posting, fingerprint `cee973cc…`, expires 2026-12-06 20:09 | `runs/live-20261203/proposal.json` |
 | 20:12:25 | **Smit approved** that fingerprint | `runs/live-20261203/approval.json` |
-| 20:12:28 | first use: the approval counts; the posting re-checked live (HTTP 200); copied to `private/` | `runs/live-20261203/use-log.jsonl` |
+| 20:12:28 | first use: the approval counts; copied to `private/`. The command was run with `--recheck-live`, but the log did **not** record the re-check's result (finding 1), so this row cannot show the posting was live at that moment | `runs/live-20261203/use-log.jsonl`, line 1 |
 | after `ca523528` | **trigger** (described below) | `runs/live-20261203/controlled-failure.json` |
 | 20:13:12 | **recovery**: the agent re-evaluated all 462 postings with fresh lookups and built a new proposal: same posting, fingerprint `eb5cbf43…` | `runs/live-20261203/recovery/proposal.json` |
 | 20:13:26 | **Smit reviewed and approved** the recovery proposal (`decided_at`) | `runs/live-20261203/recovery/approval.json` |
