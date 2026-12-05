@@ -1,24 +1,30 @@
-# Job-Search Agent 5 — The Gate, the Register, and the Supervised Run
+# Job-Search Agent 5: The Gate, the Register, and the Supervised Run
 
-**Smit P. · INFO 7375 · Fall 2026 · Chapters 13–15 · the capstone**
+Smit Patel · INFO 7375 · Fall 2026 · Chapters 13 to 15 · Capstone
 
 ## Executive summary
 
-The agent's shortlist is a proposal, and this layer makes a person accountable for acting on it.
-Before any gate code existed, the rules were written down: what a "yes" covers, who may give it, how
-long it lasts, and when the agent must say no, not yet, or "ask someone else". The "yes" is then
-bound to a fingerprint of the exact shortlist.
+I use this layer to control what happens after the agent produces a shortlist. I chose
+who can approve it, how long approval lasts, and how many items one review can cover.
+The approval belongs to the exact proposal shown at review time. If the proposal
+changes, its fingerprint changes and the old approval no longer counts.
 
-On 2026-12-03 the agent read four public job boards. It put all 462 postings through the gate and
-proposed one; Smit approved it. When the shortlist was changed on purpose after his approval, the
-agent refused to act on the old yes, as Smit had predicted before the run. A set of postings built to
-fool the agent caught every real trap. But 4 of 6 hand-written fakes got through.
+The saved run collected 462 postings from four boards and proposed one. I approved
+that proposal. The controlled failure then changed copies of the approved shortlist:
+both changed copies were refused, while the unchanged control was allowed. The
+failure prediction was recorded before the run.
 
-A cold review found 15 problems. Smit judged 5 genuine, and they were fixed. His decision for his own
-search is to **narrow** the agent: use it as a dead-posting and location filter, and read every
-proposed posting himself.
+The evaluation set gives me a reason to limit how I use the agent. It skipped all
+seven real traps, but four of six seeded postings still passed. The 99.8% skip rate
+also depends heavily on title rejects, so I do not treat it as a quality score.
+My decision is to narrow the agent to dead-posting and location filtering and read
+each proposed posting myself.
 
-**What it started from:** Job-Search Agents 1–4 (contract and watch, loop and policy, filter and tool
+The cold review returned 15 findings. I judged five genuine, and those were fixed.
+The audit note preserves all 15 verdicts and identifies factual corrections made even
+where my verdict was false positive.
+
+**What it started from:** Job-Search Agents 1 to 4 (contract and watch, loop and policy, filter and tool
 server, plan, evidence and memory). JS4's agent, filter, memory (at version 4) and fictional persona
 were copied in, with one line changed (`src/agent.py` reads its budgets from `PLAN-from-js4.md`).
 Madison was not used: the persona is fictional, so there is no real résumé to verify. Packet:
@@ -94,10 +100,10 @@ python3 src/use.py --run-id live-20261203
 
 | What | When (UTC) | Kind | Result | Record |
 |---|---|---|---|---|
-| APPROVAL.md v1.0 | 2026-12-03 20:01 | before any gate code | — | commit `d024d91a` |
-| gate code + 19 tests | 20:03 | before any real run | — | `90170b62` |
+| APPROVAL.md v1.0 | 2026-12-03 20:01 | before any gate code | N/A | commit `d024d91a` |
+| gate code + 19 tests | 20:03 | before any real run | N/A | `90170b62` |
 | failure prediction | 20:06 | before the run | a stale yes | `FAILURE-PREDICTION.md`, `3d3caf64` |
-| collection (day 3 of the agent's memory) | 20:06–20:07 | **live**, 4 board GETs + lookups, 1 Claude call ($0.009) | 39 new, 28 gone, 3 Linear correctly "cannot verify"; all run checks pass | `runs/live-20261203/` |
+| collection (day 3 of the agent's memory) | 20:06 to 20:07 | **live**, 4 board GETs + lookups, 1 Claude call ($0.009) | 39 new, 28 gone, 3 Linear correctly "cannot verify"; all run checks pass | `runs/live-20261203/` |
 | the gate | 20:08 | **live** lookups | 462 evaluated: 1 propose, 459 refuse, 2 defer, 0 escalate (skip rate 99.8%) | `gate-evaluation.json` |
 | evaluation set | 20:08, again 2026-12-05 03:13 | 7 **real** postings (live lookups) + 6 **SEEDED** | 7/7 real skipped; 4/6 seeded got through | `eval/embarrass-results.json` (first run kept as `-before-review-fixes`) |
 | Smit's approval | 20:12 | **his decision**, recorded by Claude | approve `cee973cc…` | `approval.json` |
@@ -122,10 +128,10 @@ The committed times are US Eastern in `git log` (UTC−5).
 | the decision and transfer reflection | [packet/10-transfer-reflection.md](packet/10-transfer-reflection.md) <!-- says: "NARROW" --> |
 | SOURCES, FRICTIONAL | [SOURCES.md](SOURCES.md), [FRICTIONAL.md](FRICTIONAL.md) |
 
-## Sign-off — Job-Search Agent 5
+## Sign-off: Job-Search Agent 5
 
-> **DRAFT by Claude. Not signed.** Smit must read every line, correct anything that is not true for
-> him, and sign or withhold. Withholding is an honest result if the record does not support signing.
+> Signed by Smit Patel on 2026-12-04 (see the end of this section). The two recorded shortlist
+> approvals remain separate decisions.
 
 **Checked**
 
@@ -140,12 +146,17 @@ The committed times are US Eastern in `git log` (UTC−5).
 | pause is detected | `test_pause_file_is_seen` (detection only; see REGISTER) |
 | the tests notice deliberate bugs in the gate and the claim graph | `tests/mutation-log.md`: 12 of 12 caught |
 
-**How:** By hand, by Smit: the choices in APPROVAL.md and REGISTER.md, the failure prediction, both
-approval decisions, the audit predictions, the verdict on each review finding, the Gap Account, the
-decision and the transfer choices. With Claude's help: Claude wrote all code, tests and documents and
-ran every command. The gate tests were committed before the gate ran on real data, but they were
-written by Claude, so none is a test Smit wrote before reading Claude's code. By recomputation: the
-claim graph reads every reported number back from its record.
+**How:** I chose the rules in APPROVAL.md and REGISTER.md, predicted the stale-approval
+failure, and made both shortlist approval decisions. I made the audit predictions,
+judged each review finding, selected the Gap Account items, and chose to narrow the
+agent's use. The cited files record those decisions.
+I ran the 24 offline tests myself on 2026-12-04; all 24 passed.
+
+The implementation record attributes the code, tests, original document drafts, and
+command execution to Claude. The gate tests were committed before the gate ran on
+real data, but I did not write those tests before reading Claude's code. The claim
+graph checks the report by reading each cited value from its saved record. My
+responsibility is deciding what that evidence supports and what I will rely on.
 
 **Cleared by**
 
@@ -156,7 +167,7 @@ claim graph reads every reported number back from its record.
 | the recovery proposal `eb5cbf43…` | **Smit P.**, approve | 2026-12-03 20:13:26 |
 | the use of the approval | code (`gate.verify`, with live re-check) | 2026-12-05 03:13:24 |
 | budgets (inherited JS4 rule B2) | code; a change needs Smit | each run |
-| escalation to a TA | not needed on this run (0 escalations) | — |
+| escalation to a TA | not needed on this run (0 escalations) | N/A |
 | the review's findings | **Smit P.**, a verdict on each of 15 | 2026-12-04 |
 
 **Not checked**
@@ -173,7 +184,11 @@ mostly title rejects); that "propose" means a posting is suitable (4 of 6 fakes 
 the approvals prove Smit read the posting carefully (the record shows what was approved and when,
 not how long it was read); that a pause stops collection (it stops the gate and the action).
 
-**Signed or withheld:** ____________ (name, date)
+**Signed:** Smit Patel, 2026-12-04.
+
+I sign this sign-off with the checks, the limits under "Not checked", and the points under "Not
+claiming" above. This signature is separate from my two shortlist approvals, which remain as
+recorded. (Decision given in the Claude Code session as "sign"; Claude wrote this line.)
 
 ## Driver's seat
 
