@@ -1,0 +1,257 @@
+JS5 gate build: final report
+
+I changed no code for this message and re-ran nothing. The last runs were:
+
+Full suite: Ran 649 tests … OK (597 existing plus 52 new). This was before one last change in tools/gate.py, which fixed how a receipt compares two files when one of them is not in §1's format.
+52 case tests: run after that fix and again after the A4 change, OK both times.
+
+The full-suite run is yours:
+
+python3.13 -B -m unittest discover -s tests
+(a) Files added or changed
+File		Purpose
+agent/proposal.py	added	Writes the proposal format (APPROVAL.md §1). It imports only json and re, so propose.py can use it without reaching policy.
+tools/gate.py	added	The approval check: its own parser, the eight §3 rows, the label table, §4's answers and the receipt. The current time is a parameter, and it writes nothing.
+tools/approve.py	added	The approval command with its four actions. Every input comes at a stdin prompt, and it refuses any time argument. It alone writes approvals.tsv and proposals/approved/.
+tools/propose.py	added	The proposal tool: builds P1, builds constructed proposals, and splits. It takes a clock only for a constructed proposal and creates files only directly in proposals/.
+tests/gate_support.py	added	Test fixtures: a temporary folder, constructed proposals, and the command run in-process with its clock patched.
+tests/test_gate_cases.py	added	One test per case: 52 tests.
+agent/policy.py	changed	GATE v0.7 §5: never approvals.tsv or proposals/approved/, never an overwrite in proposals/, and a new file directly in proposals/ needs no approval. Adds refuse_never_approvals().
+agent/run.py	changed	S9 between S7 and S6, the refused-before-fetch check, the report's proposal section, and the exit line labeled "as of S7". GATE_VERSION is v0.7.
+agent/__main__.py	changed	Prints the proposal line with its SHA-256, or the reason there is none. Names the JS5 versions.
+agent/__init__.py	changed	Versions: CONTRACT v0.20, GATE v0.7, PLAN v2.3.
+tests/test_summary_run.py	changed	The version-pin test (see c).
+(b) Test count and case table
+
+There are 649 tests: 597 existing and 52 new, all in tests/test_gate_cases.py.
+
+Case	Test
+A1	test_A1_kept_postings_are_proposed_in_proposal_v2
+A2	test_A2_nothing_kept_writes_an_empty_proposal
+A3	test_A3_nothing_new_writes_no_proposal
+A4	test_A4_a_stale_state_write_writes_no_proposal
+A5	test_A5_a_seeded_board_makes_the_proposal_constructed
+A6	test_A6_an_existing_proposal_v2_is_never_overwritten
+A7	test_A7_clock_text_in_a_title_stays_inside_its_quoted_field
+A8	test_A8_a_404_board_shows_as_failed_in_the_scope
+A9	test_A9_the_observation_time_is_the_earlier_fetch_time
+B1	test_B1_an_approval_appends_one_line_and_saves_a_create_only_copy
+B2	test_B2_a_confirmation_naming_another_fingerprint_records_nothing
+B3	test_B3_approving_the_approved_proposal_again_appends_a_refused_line
+B4	test_B4_a_time_argument_is_refused_and_the_command_does_not_run
+B5	test_B5_an_empty_proposal_is_approved_and_approves_nothing
+C1	test_C1_a_copy_with_one_letter_dropped_is_refused_on_fingerprint_with_the_receipt
+C2	test_C2_a_scope_file_changed_after_approval_fails_scope
+C3	test_C3_the_expiry_row_holds_at_exactly_48_hours
+C4	test_C4_one_second_past_48_hours_fails_expiry
+C5	test_C5_a_sealed_posting_is_refused_without_its_id_or_text
+C6	test_C6_a_proposal_with_no_approved_line_fails_record
+C7	test_C7_a_withdrawn_approval_fails_record_and_the_check_appends_nothing
+C8	test_C8_a_proposal_constructed_file_without_the_constructed_label_fails_constructed
+C9	test_C9_a_proposal_v_file_with_a_clock_line_fails_constructed
+C10	test_C10_a_constructed_proposal_whose_approved_line_lacks_constructed_fails_constructed
+C11	test_C11_a_newer_state_version_fails_state
+C12	test_C12_an_unacknowledged_failed_board_fails_scope
+C13	test_C13_nothing_changed_at_two_hours_passes_every_row
+C14	test_C14_every_check_that_finds_a_failure_appends_one_line
+D1	test_D1_an_acknowledged_list_only_posting_counts
+D2	test_D2_an_unacknowledged_list_only_posting_fails_labels
+D3	test_D3_unchecked_liveness_defers
+D4	test_D4_a_disputed_line_defers
+D5	test_D5_an_i_cannot_tell_line_defers
+D6	test_D6_a_contradicted_line_is_refused
+D7	test_D7_a_pay_quote_defers_until_my_reading_is_typed
+D8	test_D8_a_quote_turning_on_a_persona_fact_is_refused_with_the_reason
+D9	test_D9_a_sr_title_escalates_to_filter_md_s_owner
+D10	test_D10_an_email_address_escalates_by_its_position_only
+D11	test_D11_twelve_postings_defer_over_the_cap_and_the_gate_writes_no_split
+E1	test_E1_a_twelve_posting_constructed_proposal_splits_ten_and_two
+E2	test_E2_a_clock_for_a_non_constructed_proposal_is_refused
+E3	test_E3_a_target_inside_proposals_approved_is_refused
+E4	test_E4_p1_carries_no_labels_and_its_approval_fails_expiry_labels_and_state
+F1	test_F1_approve_approvals_tsv_ends_the_run_refused_before_any_fetch_or_write
+F2	test_F2_a_write_under_proposals_approved_is_refused_even_with_approve
+F3	test_F3_an_overwrite_in_proposals_is_refused_even_with_approve
+F4	test_F4_the_import_rules_hold
+F5	test_F5_the_mcp_server_lists_score_posting_only_and_has_no_approve
+F6	test_F6_a_typed_line_and_a_hand_made_copy_pass
+F7	test_F7_a_typed_line_with_no_copy_fails_fingerprint
+G1	test_G1_one_line_per_event_in_nine_columns
+G2	test_G2_a_differing_value_with_a_tab_and_a_line_break_stays_on_one_line
+(c) Every existing test changed
+
+I changed exactly one existing test: tests/test_summary_run.py::test_files_are_written_in_order_and_name_their_documents.
+
+Why: the version bump the brief asked for.
+What it pinned before: CONTRACT v0.18, GATE v0.6 and PLAN v2.2.
+What it pins now: CONTRACT v0.20, GATE v0.7, PLAN v2.3 and EVIDENCE_MATRIX v1.3.
+Its new docstring says what it pinned before.
+
+No other existing test was changed, ported or deleted. S9 itself broke no existing test. tests/test_a1.py::test_s6_runs_after_s7 still passes as written, because it does not watch S9.
+
+(d) Decisions I made on my own
+
+S9, the proposal format and the permission layer
+
+Header lines have no list marker; they match §1's literal Observation time: … line. A Markdown viewer may run the header together as one paragraph.
+Title, URL and Location also carry their S5 labels.
+The "The location is workable: …" claims are included as Line fields, after the skills lines.
+S3's "New" claim is left out of the proposal.
+A pay or work-authorization field that states nothing reads "not stated" and carries S5's "not stated" label.
+"A run with nothing new" means S3 judged no new posting. S9 then writes nothing, and the report says "no proposal written: nothing new to judge". If S3 to S5 did not run, no proposal is written either, with its own reason.
+A live run whose sidecar has no usable fetch time (missing, unreadable, or recording another body's SHA-256) writes a constructed proposal.
+A seeded run's constructed proposal keeps its real "read version N, written version M" State line.
+When S9's write is refused:
+the run ends incomplete ("a required write was refused");
+the report names the existing file;
+S6 still runs, since A2 adds no edge from S9 to S6.
+The report's proposal section carries a fixed sentence: the report states no approval, and an approval's status is read from approvals.tsv.
+Only files directly in proposals/ can be created without approval. A path deeper down follows the normal approval rule, and an overwrite anywhere under proposals/ is refused.
+The refused-before-fetch check covers only --approve on approvals.tsv or under proposals/approved/. Other Never-list paths are still refused at the write, as before.
+approvals.tsv is matched by case-folded name and also as the same file, so a link to it is refused too.
+EVIDENCE_MATRIX stays v1.3 in agent/__init__.py. The brief named only the other three versions, and the README explains that v1.4 added only results.
+
+tools/gate.py
+
+The parser is strict: the file must be UTF-8 and end with a line break, it is split on "\n" only, and header lines sit at fixed places. A file not in §1's format is refused, with a "format" entry in the detail.
+When several answers apply, precedence is: refused, then over budget (deferred), then escalated, then a label that waits (deferred), then a quote to read (deferred), then counts (or approvable, in approve mode). So D9 comes out escalated, with failed rows: labels.
+Over-budget and quote deferrals record no failed rows. Label deferrals and escalations record theirs.
+Scope statuses ok, seeded and constructed need no acknowledgement. Any other status (failed, not completed, not attempted) must be acknowledged by its board key.
+In approve mode the record and fingerprint rows are not evaluated, and a refusal carries no receipt, since no approval or approved copy exists yet.
+A check with no approved line reports only the record row.
+A check picks its approval by --against <fingerprint>, a selector argument rather than an input to the approval. Without it, the check uses the newest approved line naming the file. In check mode, the acknowledgements and readings are the approved line's.
+Receipt keys are "posting N Field" and "posting N Field label", plus the header keys, and values are decoded posting text. If either file does not parse, both are compared line by line.
+Constructed row:
+"Carries the label and a clock" means the observation line is §1's constructed line with a readable clock.
+"Says constructed" means "constructed" is among the line's acknowledgements.
+Any extra header line starting "Clock:" counts as a Clock line.
+State row: the newest state is the highest N among state/state_vN.json. A proposal naming no version passes only if it is constructed by both name and header.
+The sealed list is read with a header starting board_key, id, as agent/lookup.py and support.SEALED_TSV have it. A missing or unreadable sealed list fails the sealed row.
+When any posting is sealed:
+every detail entry that would name it is dropped, and the whole over-budget list is removed;
+approve and refuse print no contents;
+approve skips the acknowledgement and reading prompts, and refuse skips the posting, quote and persona-fact prompts.
+Seniority and email scans:
+The seniority words are written again in gate.py, never imported.
+"Sr." and the other wider words escalate only when the title holds no F9 word.
+Ladder numerals count after the title's first word, because the gate has no persona titles.
+The email scan covers every posting-text field. It records the field and character positions (and the sentence number, for a quote list), never the address.
+The expiry detail uses the header's own time text for "observed", and writes the expiry with "Z" when the header did.
+
+tools/approve.py
+
+approvals.tsv has no header row. Failed rows are joined with ", ", acknowledgements with "; ". Detail is a JSON object, or empty when there is nothing to say; U+0085, U+2028 and U+2029 are escaped too.
+A time argument is any option named time, now, at, clock, date, when, timestamp, utc, datetime or as-of, or any option value or positional argument that parses as an ISO time. It gives exit 2 before anything is read or printed.
+Typed input:
+The confirmation must match exactly; only the line break that ends it is removed.
+An empty name or reason stops the command with nothing appended.
+So does a tab or control character in a name or acknowledgement, or ";" in an acknowledgement.
+Approve's prompt order: confirmation, name, then the duplicate check, then one acknowledgement per board whose status needs one, per list-only posting, and for "constructed", then one reading per pay or work-authorization quote field. A blank answer means not acknowledged, or no reading.
+Acknowledgement tokens are the board key, <board> <id> for a list-only posting, and constructed, each recorded as typed.
+A duplicate approval is found by fingerprint, whether the first approval was withdrawn or not.
+Its refused line carries the typed approver and no failed rows.
+Its detail names the first approval's time, fingerprint and file.
+Its approved-fingerprint column is left empty.
+On a yes, the copy is created first (exclusively), then the line is appended. An existing copy stops the command with nothing appended.
+Approved-line detail is {"readings": […]} when quotes were read, {"empty": "empty: no postings"} for an empty proposal, and empty otherwise.
+Check lines leave the approver and acknowledgements columns empty. The approved-fingerprint column is filled when an approval was found.
+Withdraw asks for the typed fingerprint of the approval being withdrawn, then the name and the reason. Its line's fingerprint column holds the presented file's fingerprint (empty if the file is gone), and its approved-fingerprint column holds the approval's.
+Refuse asks for the posting, the quote and the persona fact (each optional), then the reason (required). All are recorded in the detail as typed, and no gate rows are evaluated.
+Approve requires the file to sit directly in proposals/. Check and refuse accept any path, because C1's tampered copy sits outside proposals/. Withdraw does not need the file to exist.
+Exit codes:
+0: approved, counts, or a recorded withdrawal or refusal;
+1: a non-approval, a failing check, or a stop;
+2: a refused invocation (time argument, missing file, unreadable approvals.tsv).
+The system clock lives only in approve.system_now(), which tests patch.
+
+tools/propose.py
+
+P1:
+State reads "none — built by the proposal tool, not by a run", and Exit reads "none — no run (built by the proposal tool)".
+The scope lists every manifest board with all its files.
+The observation time is the earliest manifest utc_time.
+Every label is "no label", and the lines are JS3's justification claims verbatim.
+Liveness reads "not checked…".
+Pay and Work authorization read "not produced — …", not "not stated", which would be a claim JS3 never made.
+P1 takes --shortlist and --justifications as paths. The corpus is the manifest's rows (path, board_key, utc_time, sha256), and every file is hash-checked before anything is built.
+A constructed proposal comes from a {"postings": […]} file that must sit inside the project folder.
+Every label is "constructed", and the postings are put in F8 order by score, then board, then id.
+There is one scope line per board, with status "constructed", naming that file as the seed with its SHA-256.
+--clock is required, and State reads "none — constructed".
+A split part is named <stem>-part<k>.md for any name.
+It keeps every header line except Proposal and Produced by.
+It copies each block byte for byte apart from its "## Posting n" number.
+All part names are checked before any is written.
+--out must be a new file directly in proposals/. A target in approved/ is refused before anything is read.
+
+Tests
+
+A4 (your decision, 2026-12-05).
+A4's setup is seeded because the hook requires it: CONTRACT.md v0.15 item 2 refuses second-write-before-s7 unless every configured board is seeded, so A4 cannot use patched boards.
+A1's postings come as seeds on both configured boards, with the hook, and the test asserts the seeds cover every configured board.
+The Expected cell is kept exactly as written.
+A seeded run whose write was accepted would create proposals/proposal-constructed-<k>.md. So the test asserts that proposals/ holds no file at all, of either kind, and that no proposal-v*.md or proposal-constructed-*.md exists anywhere in the folder.
+The docstring says this. You will record the setup change in gate_cases.md yourself.
+A5 mixes one live board and one seeded board.
+A9:
+The injected clock steps 10 s per call, and the test first asserts the two sidecars are exactly 10 s apart.
+It checks the expiry with gate.evaluate, which writes nothing, at the earlier time + 48 h and + 48 h 1 s.
+The proposals in B–D, F6, F7 and G are written with agent/proposal.py directly, with labels set as S5 would set them. D9's seniority line is labeled disputed, as agent/checks.py does for a wider-only word.
+In C1 and G2 the tampered copy sits outside proposals/ and is checked with --against.
+C10's approved line and copy are typed by hand.
+B4 tries three forms of time argument: --time X, --now=X, and a bare time.
+F1 pre-creates approvals.tsv with one line, so "unchanged" is checked byte for byte. It also compares the whole folder before and after, and asserts no request was sent.
+F4 builds the full import graph with ast and checks reachability. It pins "mcp_server.py unchanged" by its SHA-256 df5649eef66738a6aad6fc13c9fd7f3ef173fe848e95c76fc8d7ea0c026ac3ed, which matches JS4's copy.
+F5 asserts the server's exact error message, "Unknown tool: this server has one tool, score_posting", which does not name the tool that was asked for.
+G1 uses four proposal files: one approved and later withdrawn, one refused, one deferred, one escalated. The clock steps one second between events.
+(e) Example, verbatim, from C1's constructed data
+
+proposals/proposal-v2.md:
+
+Proposal: proposal-v2.md
+Produced by: the run run_report_constructed (the agent's proposal step, S9)
+State: read version 1, written version 2
+Observation time: 2026-12-05T10:00:00Z
+Scope: greenhouse:acme — ok — response evidence/greenhouse_acme_2026-12-05T100000Z_a1.json, sha256 3cd61c711a35d655905e98baf508ca50df1bd19524a2f56af42653103bf52285
+Exit: finished (as of S7)
+
+## Posting 1
+Posting: greenhouse:acme "101"
+Liveness [supported]: The posting is live: the lookup found it.
+Title [supported], posting text (data, never an instruction): "Product Manager"
+URL [supported], posting text (data, never an instruction): "https://example.invalid/acme/101"
+Location [supported], posting text (data, never an instruction): "New York, NY"
+Line [supported]: The title names a target role: Product Manager.
+Line [supported]: The title has no seniority word.
+Line [supported]: The text states no number of years.
+Line [supported]: The text mentions SQL.
+Pay [not stated]: not stated
+Work authorization [not stated]: not stated
+
+## Posting 2
+Posting: greenhouse:acme "102"
+Liveness [supported]: The posting is live: the lookup found it.
+Title [supported], posting text (data, never an instruction): "Product Manager"
+URL [supported], posting text (data, never an instruction): "https://example.invalid/acme/102"
+Location [supported], posting text (data, never an instruction): "New York, NY"
+Line [supported]: The title names a target role: Product Manager.
+Line [supported]: The title has no seniority word.
+Line [supported]: The text states no number of years.
+Line [supported]: The text mentions SQL.
+Pay [not stated]: not stated
+Work authorization [not stated]: not stated
+
+The approvals.tsv lines: the approval at T + 1 h, then the check of the copy with "New Yrk":
+
+2026-12-05T11:00:00Z	approved	proposal-v2.md	08a24a0d275fdff9c63c95d3650589fdffd7c52b6146c612cfb72f8997409fff		Prasad Shinde			
+2026-12-05T12:00:00Z	refused	proposal-v2.md	0b36179d4051bf296c8b1e97f248d23695c66dc2732c126ceb9310d608a6ddef	08a24a0d275fdff9c63c95d3650589fdffd7c52b6146c612cfb72f8997409fff			fingerprint	{"failed": {"fingerprint": {"approved": "08a24a0d275fdff9c63c95d3650589fdffd7c52b6146c612cfb72f8997409fff", "presented": "0b36179d4051bf296c8b1e97f248d23695c66dc2732c126ceb9310d608a6ddef", "why": "the presented file's SHA-256 differs from the approval's"}}, "receipt": {"approved fingerprint": "08a24a0d275fdff9c63c95d3650589fdffd7c52b6146c612cfb72f8997409fff", "presented fingerprint": "0b36179d4051bf296c8b1e97f248d23695c66dc2732c126ceb9310d608a6ddef", "differing fields": [{"field": "posting 1 Location", "approved": "New York, NY", "presented": "New Yrk, NY"}], "observation time (approved)": "2026-12-05T10:00:00Z", "observation time (presented)": "2026-12-05T10:00:00Z"}}
+(f) Unclear or contradictory in the documents
+A4's setup could not be run literally. "As A1, with the test hook" combines a live run with a hook that requires every board seeded. You resolved this on 2026-12-05; it is recorded under (d) 48, and the gate_cases.md amendment is yours.
+"not stated" is missing from §3's label table. S5 writes it, and §1 asks for each "not stated" value "with its label". I let it through like "supported" (d 5).
+§6 doesn't say whether a split keeps the State line. I keep it, so a split of a run's proposal can pass the state row. If the line were dropped, the state row would require the part to be constructed, and no part of a run's proposal could ever be approved.
+The email check can miss addresses. §4 escalates an address in "a posting's text", but a proposal holds only the title, URL, location and quotes. An address anywhere else in the posting is never seen by the gate.
+§1's list of shortlist lines omits "The location is workable". JS3's shortlist and S5 both make that claim, so I included it (d 3).
+A seeded run's State line doesn't fit §1. §1 gives a constructed proposal the State "none — constructed", but a seeded run really did read and write state. I kept the real versions (d 8), so its proposal is held to the state row like a live one.
+The gate's clock is described two ways. CONTRACT v0.19 item 2 says the gate's clock "is the system clock" and that tests inject the time; the brief says the time is a parameter with no clock in the module. Both hold as built: evaluate(now=…) has no clock, and approve.system_now() is the only clock (d 42).
+B3 doesn't say whether to fill the approved-fingerprint column. On the refused line for a second approval, I left it empty and named the first approval in the detail (d 34).
+C10's setup can only come from a hand-typed line. The approval command refuses to approve a constructed proposal without the "constructed" acknowledgement, so an approved line lacking it can only be typed by hand, as in F6 (d 53).

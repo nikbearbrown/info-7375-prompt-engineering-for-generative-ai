@@ -79,13 +79,16 @@ class LiveRun(SummaryCase):
         self.on(AS, "notion", ok(ashby_body(ashby_job("n1"), ashby_job("n2"))))
 
     def test_files_are_written_in_order_and_name_their_documents(self):
+        """Before the JS5 gate build this pinned CONTRACT.md v0.18, GATE.md v0.6 and PLAN.md v2.2 (JS4's
+        versions). The build brings them to CONTRACT.md v0.20, GATE.md v0.7 and PLAN.md v2.3; EVIDENCE_MATRIX.md
+        stays v1.3 as the code names it. The rest of the test is unchanged."""
         self.controls()
         for posting_id, step in (("3", found("3")), ("2", NOT_FOUND), ("4", found("4"))):
             self.look(posting_id, step)
         report = self.go()
         self.assertEqual(report["documents"], DOCUMENTS)
-        self.assertEqual((report["contract_version"], report["gate_version"]), ("v0.18", "v0.6"))
-        self.assertEqual(DOCUMENTS, {"GATE.md": "v0.6", "CONTRACT.md": "v0.18", "PLAN.md": "v2.2",
+        self.assertEqual((report["contract_version"], report["gate_version"]), ("v0.20", "v0.7"))
+        self.assertEqual(DOCUMENTS, {"GATE.md": "v0.7", "CONTRACT.md": "v0.20", "PLAN.md": "v2.3",
                                      "EVIDENCE_MATRIX.md": "v1.3"})
         for name in ("trace", "draft_summary", "checks"):
             data = self.read(report, name)

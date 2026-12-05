@@ -56,6 +56,11 @@ def print_summary(report):
             if claim.startswith(f"{entry['board']}: "):
                 claim = claim[len(entry["board"]) + 2:]  # a board-level claim names its board once
             print(f"  WITHDRAWN {where}: {claim} (claimed {entry['claimed']}, found {entry['found']})")
+    proposal = report.get("proposal")
+    if proposal:
+        # S9 (PLAN.md v2.3 §8 A2): the proposal and its SHA-256; never an approval (APPROVAL.md §0).
+        print(proposal["line"] + (f" (sha256 {proposal['sha256']})" if proposal.get("sha256")
+                                  else f" ({proposal['reason']})"))
     notes = report.get("notes")
     if notes and notes.get("line"):
         print(f"{notes['line']} ({notes['reason']})")
@@ -92,7 +97,7 @@ def print_summary(report):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python3.13 -m agent",
-                                     description="JS4 agent (GATE.md v0.6, CONTRACT.md v0.18, PLAN.md v2.2, "
+                                     description="JS5 agent (GATE.md v0.7, CONTRACT.md v0.20, PLAN.md v2.3, "
                                                  "EVIDENCE_MATRIX.md v1.3)")
     parser.add_argument("--config", default="config.json", help="config file (default: config.json)")
     parser.add_argument("--seed", type=seed_arg, action="append", default=[], metavar="BOARD_KEY=PATH",

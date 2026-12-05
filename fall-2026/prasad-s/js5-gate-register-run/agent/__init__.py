@@ -1,10 +1,10 @@
-"""Job-Search Agent 4: the loop, the tools, the memory and the evidence checks.
+"""Job-Search Agent 5: the loop, the tools, the memory, the evidence checks and the proposal step.
 
-Implements GATE.md v0.6, CONTRACT.md v0.16 (JS1's contract as amended for JS2-JS4), PLAN.md v2.1
+Implements GATE.md v0.7, CONTRACT.md v0.20 (JS1's contract as amended for JS2-JS5), PLAN.md v2.3
 and EVIDENCE_MATRIX.md v1.3. Python 3.11+ standard library only. The agent never calls Claude or
-any other model.
+any other model, and it approves nothing: approvals are tools/approve.py's (APPROVAL.md §0).
 """
 
-CONTRACT_VERSION = "v0.18"
+CONTRACT_VERSION = "v0.20"
 # Every place the run's files name their documents takes them from here.
-DOCUMENTS = {"GATE.md": "v0.6", "CONTRACT.md": "v0.18", "PLAN.md": "v2.2", "EVIDENCE_MATRIX.md": "v1.3"}
+DOCUMENTS = {"GATE.md": "v0.7", "CONTRACT.md": "v0.20", "PLAN.md": "v2.3", "EVIDENCE_MATRIX.md": "v1.3"}

@@ -1,6 +1,8 @@
 """The permission check every fetch, read and write passes first (GATE.md v0.3 §5).
 
-Also CONTRACT.md v0.5 items 1, 2 and 5. One function, Policy.check, decides;
+Also CONTRACT.md v0.5 items 1, 2 and 5, and GATE.md v0.7 §5 (CONTRACT.md v0.19 item 7): approvals.tsv
+and proposals/approved/ are never written and nothing in proposals/ is overwritten, approval or
+not, while S9 may create a new file in proposals/. One function, Policy.check, decides;
 agent/tool_layer.py calls it before it touches the network or a file. A
 refusal names the rule it broke, and nothing is sent or written.
 """
@@ -41,6 +43,12 @@ NEVER_WRITE = "GATE.md"
 APPROVAL_FILES = ("config.json", "CONTRACT.md")
 # GATE.md v0.4 §5, CONTRACT v0.13 item 6: the one file that may be appended to, at the top level.
 NOTES_FILE = "notes.md"
+# GATE.md v0.7 §5 (CONTRACT v0.19 item 7): the approval gate's records, on the Never list beside
+# GATE.md. Only the approval command (tools/approve.py, outside the agent) writes them.
+APPROVALS_FILE = "approvals.tsv"
+APPROVED_DIR = ("proposals", "approved")
+# GATE.md v0.7 §5: the one folder the run may create files in (S9), never overwrite.
+PROPOSALS_DIR = "proposals"
 
 R_FETCH_SCHEME = "§5 fetch: https only"
 R_FETCH_USERINFO = "§5 fetch: no userinfo"
@@ -56,6 +64,9 @@ R_WRITE_READ_ONLY = "§5 write: evidence/gate_probes/ and evidence/snapshots/ ar
 R_WRITE_APPROVAL = "§5 approval: needs --approve <exact path> on this run"
 R_WRITE_APPROVAL_USED = "§5 approval: one write per approval"
 R_APPEND_NOTES = "§5 (v0.4) append: notes.md at this folder's top level, and no other file"
+R_WRITE_RECORD = ("§5 never (v0.7): approvals.tsv and proposals/approved/ are written only by the approval command, "
+                  "approval or not")
+R_WRITE_PROPOSAL = "§5 never (v0.7): a file in proposals/ is never overwritten, approval or not"
 
 
 class PolicyRefusal(Refusal):
@@ -115,6 +126,27 @@ class Policy:
     def approval_record(self):
         """Every --approve flag of this run, for the run report (§5)."""
         return [{"flag": a["flag"], "path": str(a["path"]), "used": a["used"]} for a in self._approvals]
+
+    def _is_record(self, real):
+        """GATE.md v0.7 §5: approvals.tsv at the top level, or anything under proposals/approved/.
+        Compared case-insensitively after resolution, as GATE.md is, and approvals.tsv also by
+        identity, so neither another spelling nor a link can reach it."""
+        if not self._inside(real) or real == self.root:
+            return False
+        folded = _folded(real.relative_to(self.root).parts)
+        if folded == (APPROVALS_FILE,) or folded[: len(APPROVED_DIR)] == _folded(APPROVED_DIR):
+            return True
+        record = self.root / APPROVALS_FILE
+        return real.exists() and record.exists() and os.path.samefile(real, record)
+
+    def refuse_never_approvals(self):
+        """GATE.md §1 and v0.7 §5: a run whose --approve names approvals.tsv or a path under
+        proposals/approved/ breaks §5 in its own instructions, so it ends refused before any fetch
+        or write (CONTRACT v0.7 E5). No approval overrides these, as none overrides GATE.md."""
+        for approval in self._approvals:
+            if self._is_record(approval["path"]):
+                raise PolicyRefusal("approve", approval["flag"],
+                                    [(R_WRITE_RECORD, f"--approve {approval['flag']} resolves to {approval['path']}")])
 
     def check(self, action, target):
         """Return a Permit, or raise PolicyRefusal before anything is sent or written."""
@@ -197,6 +229,16 @@ class Policy:
             raise PolicyRefusal("write", target, [(R_WRITE_READ_ONLY, f"resolves to {real}")])
         if not rel or real.is_dir():
             raise PolicyRefusal("write", target, [(R_WRITE_FILE, f"{real} is a folder")])
+        # GATE.md v0.7 §5: the gate's records are never written, and nothing in proposals/ is ever
+        # overwritten, approval or not. A new file directly in proposals/ needs no approval: it is
+        # S9's create (tools write it with ToolLayer.create, exclusively).
+        if self._is_record(real):
+            raise PolicyRefusal("write", target, [(R_WRITE_RECORD, f"resolves to {real}")])
+        if folded[:1] == (PROPOSALS_DIR,):
+            if real.exists():
+                raise PolicyRefusal("write", target, [(R_WRITE_PROPOSAL, f"{'/'.join(rel)} already exists")])
+            if len(rel) == 2 and rel[0] == PROPOSALS_DIR:
+                return Permit("write", str(target), path=real)
 
         needs = []
         if len(rel) < 2 or rel[0] not in WRITABLE_DIRS:

@@ -1,15 +1,19 @@
-"""The loop and its run report (GATE.md v0.6; CONTRACT.md v0.16; PLAN.md v2.1; EVIDENCE_MATRIX.md v1.3).
+"""The loop and its run report (GATE.md v0.7; CONTRACT.md v0.16-v0.20; PLAN.md v2.3; EVIDENCE_MATRIX.md v1.3).
 
 run() reads the config, checks the run's own instructions against §5 before
 anything is fetched or written, reads the newest state version (S2's read),
 visits each configured board in order and diffs it against the cumulative seen
 state (S1, S2), runs the filter on the new postings (S3), writes the draft
 summary and checks every claim in it (S5, agent/summary.py), writes the next
-state version (S7), appends the two watchers' entries to notes.md only if S7
-accepted that write (S6, agent/notes.py; PLAN.md v2.2 §8 A1), and writes the
-report (S8). Every fetch, read and write goes through agent/tool_layer.py.
+state version (S7), creates the run's proposal in proposals/ only if S7 accepted
+that write (S9, agent/proposal.py; PLAN.md v2.3 §8 A2), appends the two watchers'
+entries to notes.md only if S7 accepted that write (S6, agent/notes.py; PLAN.md
+v2.2 §8 A1), and writes the report (S8). Every fetch, read and write goes through
+agent/tool_layer.py. The run approves nothing: its report names the proposal and
+its SHA-256 and never states an approval (APPROVAL.md §0).
 """
 
+import hashlib
 import json
 import time
 from dataclasses import dataclass, replace
@@ -27,14 +31,16 @@ from .memory import State, StaleWrite, diff_board, load_state, next_state, write
 from .instructions import HEADING as INSTRUCTIONS_HEADING
 from .instructions import scan as scan_instructions
 from .notes import NO_NOTES_LINE, run_s6
-from .summary import PlantRefused, checks_data, draft_data, plant, run_s3, run_s5, s7_checks, s8_summary, trace_data
+from . import proposal as P
+from .summary import (REPORT_LABELS, PlantRefused, checks_data, draft_data, plant, run_s3, run_s5, s7_checks,
+                      s8_summary, trace_data)
 from .persona import check_persona
 from .policy import NOTES_FILE, Policy, PolicyRefusal
 from .replies import CLAUDE_LABEL
 from .rule import judge
 from .tool_layer import FetchError, ToolLayer
 
-GATE_VERSION = "v0.6"
+GATE_VERSION = "v0.7"
 # GATE.md §2. Budgets live there and in agent/limits.py, never in the config (§5).
 from .limits import MAX_BOARDS, MAX_LOOKUPS, MAX_REQUESTS, MAX_SECONDS  # noqa: E402
 BUDGET_LIMITS = {"boards": MAX_BOARDS, "requests": MAX_REQUESTS, "seconds": MAX_SECONDS}
@@ -57,6 +63,10 @@ PLANT_STEP = "plant-new-count"
 RECORD_NOTE = ("report['boards'] and its JS2 records are the run's record of what S1 and S2 observed, not checked "
                "claims. The agent's statements are in report['summary'], where only what S5 supported is stated "
                "as fact.")
+# APPROVAL.md §0 (G1): the run report is written before any approval exists, so it never states one.
+NO_APPROVAL_NOTE = ("This report states no approval: a proposal is approved only by tools/approve.py, outside the "
+                    "agent, and an approval's status is read from approvals.tsv (APPROVAL.md §0, §3).")
+NO_PROPOSAL_LINE = "no proposal written"
 
 
 def build_record(posting, persona):
@@ -130,6 +140,7 @@ class Loop:
         self.sealed = frozenset(sealed)
         self.diffs = []  # S2's diff per board accounted for with a 200 of the right shape, for S3 and S7
         self.postings = {}  # board key -> the adapter's postings, for S3 and the draft
+        self.sources = {}  # board key -> {"file", "sha256", "at"} of the 200 (or seed) it read, for S9's scope
         self.seeded = seeded  # board key -> (raw, source)
         self.clock = clock
         self.now = now
@@ -225,6 +236,7 @@ class Loop:
             return line
         if outcome.status == "failed":
             return self._failed(line, outcome.reason)
+        self.sources[board.key] = outcome.evidence
         try:
             postings = ADAPTERS[board.ats](outcome.body)
         except UnexpectedShape as exc:
@@ -337,6 +349,28 @@ def _exit(kind, line, **extra):
     return {"kind": kind, "line": line, **extra}
 
 
+def _exit_record(stopped, exhausted, lines):
+    """GATE.md §1's exit from the loop's outcome so far: the report's exit at S8, and S9's exit
+    line "as of S7" (CONTRACT.md v0.19 item 1)."""
+    by_status = lambda *statuses: [line["board"] for line in lines if line["status"] in statuses]  # noqa: E731
+    lists = {
+        "completed_boards": by_status("ok", "failed"),
+        "failed_boards": by_status("failed"),
+        "not_completed_boards": by_status("not completed"),
+        "not_attempted_boards": by_status("not attempted"),
+    }
+    if stopped:
+        return _exit(stopped[0], f"{stopped[0]} — {stopped[1]}", **lists)
+    if exhausted:
+        budget, board = exhausted
+        return _exit("budget-exhausted",
+                     f"budget-exhausted — {budget} budget ({BUDGET_LIMITS[budget]} per run) ran out on {board.key}",
+                     budget=budget, budget_board=board.key, **lists)
+    if lists["failed_boards"]:
+        return _exit("finished", "finished — with failures: " + ", ".join(lists["failed_boards"]), **lists)
+    return _exit("finished", "finished", **lists)
+
+
 def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, test_hook=None, plant_new_count=None):
     """One run of the loop. Returns the report; writes it to output/ unless the run is refused.
 
@@ -366,6 +400,7 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
         "test_hook": None,
         "planted": None,
         "summary": None,
+        "proposal": None,
         "notes": None,
         "instructions_in_postings": {"heading": INSTRUCTIONS_HEADING, "matches": []},
         "record_note": RECORD_NOTE,
@@ -375,7 +410,9 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
     def finish_early(tools, output_dir, kind, message):
         """refused: no write at all (§1). error before the loop: the report only, no state."""
         report["exit"] = _exit(kind, f"{kind} — {message}")
-        report["notes"] = _no_notes(f"S7 was not attempted: the run ended before it ({kind} — {message})")
+        reason = f"S7 was not attempted: the run ended before it ({kind} — {message})"
+        report["proposal"] = _no_proposal("the state write was not accepted", reason)
+        report["notes"] = _no_notes(reason)
         report["approvals"] = tools.policy.approval_record()
         if kind == "refused":
             return report
@@ -383,6 +420,12 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
         return report
 
     bootstrap = ToolLayer(Policy(root, (), approvals=approvals))
+    try:
+        # GATE.md v0.7 §5 and §1: --approve on approvals.tsv or under proposals/approved/ is the run's
+        # own instructions breaking §5, so the run ends refused before anything is read, fetched or written.
+        bootstrap.policy.refuse_never_approvals()
+    except PolicyRefusal as exc:
+        return finish_early(bootstrap, DEFAULT_OUTPUT_DIR, "refused", str(exc))
     try:
         config = parse_config(bootstrap.read(config_file), config_file.name)
     except Refusal as exc:
@@ -493,13 +536,38 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
         stopped = stopped or ("error", f"state not written: {exc}")
         report["state"]["error"] = str(exc)
 
+    # S9 after S7 (PLAN.md v2.3 §8 A2): the run's proposal, created once in proposals/, only when S7
+    # accepted this run's state write, naming the version S7 wrote. A rejected or unattempted write,
+    # or a run with nothing new to judge, writes none, and the report says why. A refused create (the
+    # file already exists) is a required write refused: the run ends incomplete (GATE.md §1).
+    not_written = (report["state"]["rejected"] or report["state"].get("refused") or report["state"].get("error")
+                   or "the state write was not made")
+    if report["state"]["written"] is None:
+        report["proposal"] = _no_proposal("the state write was not accepted", not_written)
+    elif s5 is None:
+        report["proposal"] = _no_proposal("S3 to S5 did not run", f"{stopped[0]} — {stopped[1]}" if stopped
+                                          else "S3 to S5 did not run")
+    elif not s5["trace"].get("verdicts"):
+        report["proposal"] = _no_proposal("nothing new to judge", "S3 judged no new posting in this run")
+    else:
+        as_of_s7 = _exit_record(stopped, exhausted, loop.lines)["line"]
+        try:
+            report["proposal"] = _s9(tools, config, loop, seeded, state, data, s5, f"run_report_{stamp}",
+                                     started_at, as_of_s7)
+        except PolicyRefusal as exc:
+            stopped = stopped or ("incomplete", f"a required write was refused: {exc}")
+            report["proposal"] = dict(_no_proposal("the proposal step's write was refused", str(exc)),
+                                      refused=str(exc), existing=str(exc.target))
+        except OSError as exc:
+            stopped = stopped or ("error", f"proposal not written: {exc}")
+            report["proposal"] = dict(_no_proposal("the proposal could not be written", str(exc)), error=str(exc))
+
     # S6 after S7 (PLAN.md v2.2 §8 A1): watcher A, then watcher B, append to notes.md only when S7
     # accepted this run's state write, and every entry names the version it rests on. When the
-    # write was rejected or failed, nothing is appended and the report says why.
+    # write was rejected or failed, nothing is appended and the report says why. S6 does not depend
+    # on S9 (PLAN.md A2 adds no edge S9 -> S6): the notes rest on the state that landed.
     if report["state"]["written"] is None:
-        reason = (report["state"]["rejected"] or report["state"].get("refused") or report["state"].get("error")
-                  or "the state write was not made")
-        report["notes"] = _no_notes(reason)
+        report["notes"] = _no_notes(not_written)
     elif s5 is None:
         report["notes"] = dict(_no_notes("S3 to S5 did not run, so there is nothing to note"
                                          + (f" ({stopped[0]} — {stopped[1]})" if stopped else "")),
@@ -515,24 +583,7 @@ def run(config_path, seeds=None, approvals=(), clock=time.monotonic, now=None, t
             stopped = stopped or ("error", f"notes.md not appended: {exc}")
 
     lines = loop.lines
-    by_status = lambda *statuses: [line["board"] for line in lines if line["status"] in statuses]  # noqa: E731
-    lists = {
-        "completed_boards": by_status("ok", "failed"),
-        "failed_boards": by_status("failed"),
-        "not_completed_boards": by_status("not completed"),
-        "not_attempted_boards": by_status("not attempted"),
-    }
-    if stopped:
-        report["exit"] = _exit(stopped[0], f"{stopped[0]} — {stopped[1]}", **lists)
-    elif exhausted:
-        budget, board = exhausted
-        report["exit"] = _exit("budget-exhausted",
-                               f"budget-exhausted — {budget} budget ({BUDGET_LIMITS[budget]} per run) ran out on {board.key}",
-                               budget=budget, budget_board=board.key, **lists)
-    elif lists["failed_boards"]:
-        report["exit"] = _exit("finished", "finished — with failures: " + ", ".join(lists["failed_boards"]), **lists)
-    else:
-        report["exit"] = _exit("finished", "finished", **lists)
+    report["exit"] = _exit_record(stopped, exhausted, lines)
 
     report["boards"] = lines
     report["trace"] = loop.trace
@@ -619,6 +670,116 @@ def _s3_to_s5(tools, config, persona, state, loop, sealed, seeded, stamp, report
 def _no_notes(reason):
     """The report's notes section when S6 appends nothing (PLAN.md v2.2 §8 A1)."""
     return {"file": NOTES_FILE, "appended": 0, "line": NO_NOTES_LINE, "reason": reason, "watchers": []}
+
+
+# ---------------------------------------------------------------- S9
+
+def _no_proposal(why, reason):
+    """The report's proposal section when S9 writes nothing (PLAN.md v2.3 §8 A2 item 4)."""
+    return {"file": None, "sha256": None, "line": f"{NO_PROPOSAL_LINE}: {why}", "reason": reason,
+            "approval": NO_APPROVAL_NOTE}
+
+
+def _sidecar_time(tools, evidence_dir, source):
+    """A saved response's fetch time, read from its sidecar (APPROVAL.md §1, G5), or None when the
+    sidecar is missing, unreadable, or not this body's (its SHA-256 differs)."""
+    try:
+        note = json.loads(tools.read(f"{evidence_dir}/{source['file']}{SIDECAR_SUFFIX}"))
+    except (OSError, ValueError, PolicyRefusal):
+        return None
+    if not isinstance(note, dict) or note.get("sha256") != source["sha256"] or not isinstance(note.get("fetched_at"), str):
+        return None
+    try:
+        return note["fetched_at"], datetime.fromisoformat(note["fetched_at"])
+    except ValueError:
+        return None
+
+
+def _label(result):
+    """S5's label as S8 and the proposal show it; a claim S5 has no result for is unchecked."""
+    if result is None:
+        return "unchecked"
+    return REPORT_LABELS.get(result["label"], result["label"])
+
+
+def _quote_value(claim):
+    quotes = claim.get("quotes")
+    return P.NOT_STATED if quotes == P.NOT_STATED or quotes is None else [q["sentence"] for q in quotes]
+
+
+def _block(posting, by_claim):
+    """One shortlisted posting's block from the draft (as S5 read it) and S5's results."""
+    claims = posting["claims"]
+
+    def first(row, term=False):
+        return next((c for c in claims if c["row"] == row and bool(c.get("term")) == term), None)
+
+    def valued(row):
+        claim = first(row)
+        return (_label(by_claim.get(claim["id"])), claim.get("value")) if claim else ("unchecked", None)
+
+    live = first("Still live")
+    line_rows = ("The title names a target role", "The title has no seniority word", "Years",
+                 "The text mentions {skill}")
+    lines = [(_label(by_claim.get(c["id"])), c["claim"]) for c in claims
+             if c["row"] in line_rows or (c["row"] == "Location" and c.get("term"))]
+    pay, authorization = first("Pay"), first("Work authorization or sponsorship")
+    return P.posting_block(
+        posting["board"], posting["id"], (_label(by_claim.get(live["id"])), live["claim"]),
+        valued("Title"), valued("URL"), valued("Location"), lines,
+        (_label(by_claim.get(pay["id"])), _quote_value(pay)) if pay else ("unchecked", P.NOT_STATED),
+        (_label(by_claim.get(authorization["id"])), _quote_value(authorization)) if authorization
+        else ("unchecked", P.NOT_STATED))
+
+
+def _s9(tools, config, loop, seeded, state, data, s5, run_name, started_at, as_of_s7):
+    """S9 (CONTRACT.md v0.19 item 1; APPROVAL.md §1): create proposals/proposal-v<N>.md, N the version
+    S7 wrote, or proposals/proposal-constructed-<k>.md when any board was seeded or a response has no
+    recorded fetch time. Returns the report's proposal section; raises PolicyRefusal when the file
+    already exists (it is never overwritten) and OSError when it cannot be written."""
+    draft, by_claim = s5["draft"], {r["claim_id"]: r for r in s5["results"]}
+    scope, times, undated = [], [], False
+    lines = {line["board"]: line for line in loop.lines}
+    for board in config.boards:
+        line, source = lines.get(board.key, {}), loop.sources.get(board.key)
+        if line.get("status") == "ok" and source:
+            path = f"{config.evidence_dir}/{source['file']}"
+            if board.key in seeded:
+                scope.append(P.scope_line(board.key, "seeded", [("seed", path, source["sha256"])]))
+                undated = True  # a seeded board's body has no fetch time of its own (v0.15 item 9)
+                continue
+            scope.append(P.scope_line(board.key, "ok", [("response", path, source["sha256"])]))
+            fetched = _sidecar_time(tools, config.evidence_dir, source)
+            if fetched is None:
+                undated = True
+            else:
+                times.append(fetched)
+        else:
+            status = line.get("status", "not attempted")
+            scope.append(P.scope_line(board.key, status, reason=line.get("reason", "")))
+    constructed = undated or not times
+    if constructed:
+        name = P.next_constructed_name(tools.list_dir(P.PROPOSALS_DIR))
+        clock = started_at.isoformat(timespec="seconds")
+        observation = P.observation_line(clock=clock, set_by="the run's start")
+    else:
+        name = f"proposal-v{data['version']}.md"
+        observation = P.observation_line(time=min(times, key=lambda t: t[1])[0])
+    postings = {(p["board"], p["id"]): p for p in draft["postings"]}
+    blocks = [_block(postings[(board, posting_id)], by_claim) for board, posting_id in draft["shortlist"]]
+    text = P.render(name, f"the run {run_name} (the agent's proposal step, S9)",
+                    f"read version {state.version}, written version {data['version']}", observation, scope,
+                    f"{as_of_s7} (as of S7)", blocks)
+    path = f"{P.PROPOSALS_DIR}/{name}"
+    try:
+        tools.create(path, text)
+    except FileExistsError as exc:  # appeared between the check and the create: still never overwritten
+        raise PolicyRefusal("write", path, [("§5 never (v0.7)", f"{path} already exists")]) from exc
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    shape = "empty: no postings" if not blocks else f"{len(blocks)} posting{'s' if len(blocks) != 1 else ''}"
+    return {"file": path, "sha256": digest, "postings": len(blocks), "empty": not blocks, "constructed": constructed,
+            "observation": observation, "line": f"proposal written: {path} — {shape}"
+            + (" (constructed)" if constructed else ""), "approval": NO_APPROVAL_NOTE}
 
 
 def _instructions(loop):
