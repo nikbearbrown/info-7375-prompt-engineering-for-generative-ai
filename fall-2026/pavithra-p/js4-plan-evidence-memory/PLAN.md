@@ -212,3 +212,15 @@ What I did with each criticism (Claude Code proposed each decision; I approved t
 ## 9. Changes after the plan
 
 Version 1.1 is the reviewed plan, and the first run uses it. A later finding that reopens a decision is added here with the date, what changed and why. The sections above are not rewritten to look as if I knew.
+
+### A1, 2026-12-05: the run dates moved
+
+What changed: the assignment was postponed (the new Canvas due date is Sunday 2026-12-06), and I paused the work on 2026-11-30 before any run. Day 1 is now 2026-12-05 and Day 2 is 2026-12-06. Day 0 stays 2026-11-25. Nothing else in the plan changes.
+
+Why it matters: the gap from Day 0 to Day 1 is now 10 days, not 5, so more postings will be missing on Day 1 than Reviewer 1's estimate (11 to 19 for Watcher A, made for 5 days). The lookup budget stays 20 per watcher; missing postings beyond it are "cannot tell", as stop R5 says.
+
+### A2, 2026-12-05: where step I0 reads Day 0
+
+What changed: step I0 reads a byte-identical copy of the five Day 0 files in this folder (`evidence/raw/20261125T204144Z-*.json`), not the files in `../js3-filter-tool-score/`. The sha256 check against JS3 commit `3ba9255` is unchanged; the hashes are recorded in `config/day0.json`.
+
+Why: so this folder runs on its own from the Canvas zip, without the JS3 folder next to it.
