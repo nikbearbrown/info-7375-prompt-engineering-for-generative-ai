@@ -22,5 +22,7 @@ The JS4 work was built in a local repository and copied onto this branch on 2026
 | `40fbc73` | `183faf4a` | 2026-11-30 | JS4 v1.3: pay claims list every tier with its label; check_pay_tiers counts $ ranges in the raw text (--strict-pay for old claims); agent.paytiers before/after on saved Day 2: v1.2 12/16 fail, v1.3 0/16; 62/62 tests |
 | `a45ba4d` | `5461e52d` | 2026-11-30 | JS4 v1.3 docs: PLAN v1.3 changelog (after the runs), EVIDENCE_MATRIX row 8 + runs, SIGNOFF Not checked #4, README commands/counts, SOURCES counts, FRICTIONAL session record |
 | `c383745` | `93274153` | 2026-11-30 | JS4: FRICTIONAL session record wording |
+| `831abec` | `fce2abbc` | 2026-11-30 | Local copy of this branch's COMMIT_MAP/README commit (synced back after the push; same content as `fce2abbc`) |
+| `fff21c2` | `726e4451` | 2026-12-05 | JS4: two more postings checked by hand (Dec 5: robinhood:7263592, wealthfront Backend Engineer; Lever one-city location gap -> SIGNOFF Not checked #8); FRICTIONAL Unresolved/still-open in my words; SOURCES 'My role' brought up to date |
 
-This file was added on the branch after the cherry-picks, so it has no local hash.
+The COMMIT_MAP commits were added on the branch after the cherry-picks (`fce2abbc`, and the one after the 2026-12-05 cherry-pick), so they have no separate local hash.
