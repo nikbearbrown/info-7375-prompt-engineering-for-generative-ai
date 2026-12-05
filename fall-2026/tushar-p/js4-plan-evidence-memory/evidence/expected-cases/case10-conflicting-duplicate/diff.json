@@ -1,0 +1,75 @@
+{
+ "run_id": "run-synthetic-gate-conflict",
+ "mode": "offline-synthetic (SYNTHETIC)",
+ "scope": "JS4 memory begins with the import of JS3 run-20261122T042828Z. 'new' means new to JS4 memory since that imported baseline, not newly published and not unseen in JS1/JS2. first_seen is the first observation inside JS4 memory.",
+ "pre_run_memory": {
+  "version": 1,
+  "sha256": "c17f9ee5ee2f844e4f52ac56faaded6a954426332ea4334fc46f996eb52d78be",
+  "path": "runs/run-synthetic-gate-conflict/pre-run-memory.json",
+  "frozen_at": "2026-12-04T00:00:00.000000Z"
+ },
+ "boards": [
+  {
+   "board": "greenhouse/stripe",
+   "listing_outcome": "anomalous",
+   "listing_reasons": [
+    "1 conflicting duplicate ID(s)"
+   ],
+   "diff_available": false,
+   "lookups": {
+    "candidates": [],
+    "selected": [],
+    "not_selected_cap": [],
+    "unchecked": [],
+    "stopped_by": null,
+    "results": {}
+   },
+   "confirmed_gone": [],
+   "lookup_live": [],
+   "new": null,
+   "still_present": null,
+   "reappeared": null,
+   "absent": null,
+   "unresolved": null,
+   "previously_gone_absent": null,
+   "changed": null,
+   "unavailable_reason": "listing anomalous: 1 conflicting duplicate ID(s)"
+  },
+  {
+   "board": "ashby/notion",
+   "listing_outcome": "accepted",
+   "listing_reasons": [],
+   "diff_available": true,
+   "lookups": null,
+   "confirmed_gone": [],
+   "lookup_live": [],
+   "new": [],
+   "still_present": [
+    "n1"
+   ],
+   "reappeared": [],
+   "absent": [],
+   "previously_gone_absent": [],
+   "unresolved": [],
+   "changed": {}
+  },
+  {
+   "board": "ashby/linear",
+   "listing_outcome": "accepted",
+   "listing_reasons": [],
+   "diff_available": true,
+   "lookups": null,
+   "confirmed_gone": [],
+   "lookup_live": [],
+   "new": [],
+   "still_present": [
+    "l1"
+   ],
+   "reappeared": [],
+   "absent": [],
+   "previously_gone_absent": [],
+   "unresolved": [],
+   "changed": {}
+  }
+ ]
+}

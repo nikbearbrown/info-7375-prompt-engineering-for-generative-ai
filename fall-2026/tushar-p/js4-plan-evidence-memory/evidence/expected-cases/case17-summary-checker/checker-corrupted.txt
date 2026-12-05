@@ -1,0 +1,7 @@
+$ checks/summary_check.py ... (corrupted)
+exit 1
+summary: <scratch>/checker/summary-corrupted-SYNTHETIC.json
+run: run-synthetic-checker  mode: offline-synthetic (SYNTHETIC)
+values compared: 77
+MISMATCH boards[greenhouse/stripe].new: summary claims 3; recomputed from trace and evidence: 2
+RESULT: FAIL (1 mismatch(es), 0 unverified)

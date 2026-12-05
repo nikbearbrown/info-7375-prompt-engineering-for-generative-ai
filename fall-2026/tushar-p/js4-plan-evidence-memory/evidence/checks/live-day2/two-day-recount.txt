@@ -1,0 +1,10 @@
+# independent two-day recount from raw files (no agent/ import) - 2026-12-04T17:53:33Z
+$ .venv/bin/python evidence/checks/live-day2/two-day-recount.py evidence/import/source-js3-live-text-1 evidence/runs/live-day2/run-20261204T175113Z-77684b evidence/runs/live-day2/memory/v3.json
+day 1: JS3 raw listings (observed 2026-11-22T04:28:28Z) = evidence/import/source-js3-live-text-1
+day 2: live raw listings + lookups (2026-12-04) = evidence/runs/live-day2/run-20261204T175113Z-77684b
+board               day1  day2  new  still  reappeared  absent  gone(404)  lookup_live  unknown(absent, not confirmed)  v3_status_gone  v3_status_unknown
+greenhouse/stripe    777   749   79    670           0     107         20            0                              87              20                 87
+ashby/notion         170   175   16    159           0      11          0            0                              11               0                 11
+ashby/linear          32    31    1     30           0       2          0            0                               2               0                  2
+reappeared is 0 by construction: every day-1 record was imported as live, so nothing was gone/unknown before day 2
+exit 0

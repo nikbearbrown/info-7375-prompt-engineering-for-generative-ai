@@ -1,0 +1,135 @@
+{
+  "run_id": "run-synthetic-premortem",
+  "mode": "offline-synthetic (SYNTHETIC)",
+  "scope": "JS4 memory begins with the import of JS3 run-20261122T042828Z. 'new' means new to JS4 memory since that imported baseline, not newly published and not unseen in JS1/JS2. first_seen is the first observation inside JS4 memory.",
+  "started_at": "2026-12-04T00:00:00.000000Z",
+  "exit": "finished",
+  "exit_code": 0,
+  "error": null,
+  "limits": {
+    "max_http_attempts": 30,
+    "max_lookup_targets": 20,
+    "run_seconds": 120,
+    "network_stop_seconds": 115,
+    "attempt_cap_seconds": 10,
+    "retry_wait_seconds": 1,
+    "max_retries_per_target": 1,
+    "memory_conflict_reruns": 1
+  },
+  "attempts_used": 3,
+  "budget_limit_hit": null,
+  "elapsed_s": 0.01,
+  "threads_unfinished": [],
+  "pre_run_memory": {
+    "version": 1,
+    "sha256": "26327203f50bc6fd03f4fdbdd96b50064f2c145175859a19c1d369a35bbe126a",
+    "path": "runs/run-synthetic-premortem/pre-run-memory.json",
+    "frozen_at": "2026-12-04T00:00:00.000000Z"
+  },
+  "memory": {
+    "final_version": 3,
+    "commits": 2,
+    "rejected_writes": 1,
+    "workers": {
+      "greenhouse": "committed",
+      "ashby": "committed"
+    }
+  },
+  "boards": [
+    {
+      "board": "greenhouse/stripe",
+      "worker": "greenhouse",
+      "listing_outcome": "accepted",
+      "listing_reasons": [],
+      "raw_path": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+      "unique_ids": 7,
+      "jobs_in_response": 7,
+      "exact_duplicates_removed": 0,
+      "conflicting_ids": 0,
+      "declared_total": 7,
+      "total_check": "match",
+      "baseline_count": 5,
+      "diff_available": true,
+      "new": 2,
+      "still_present": 5,
+      "reappeared": 0,
+      "absent": 0,
+      "confirmed_gone": 0,
+      "lookup_live": 0,
+      "unresolved": 0,
+      "previously_gone_absent": 0,
+      "changed": 0,
+      "new_ids": [
+        201,
+        202
+      ],
+      "lookups": {
+        "candidates": 0,
+        "selected": 0,
+        "not_selected_cap": 0,
+        "checked": 0,
+        "unchecked": 0,
+        "unchecked_ids": [],
+        "results": {}
+      }
+    },
+    {
+      "board": "ashby/notion",
+      "worker": "ashby",
+      "listing_outcome": "accepted",
+      "listing_reasons": [],
+      "raw_path": "runs/run-synthetic-premortem/raw/ashby/notion/attempt-1.raw",
+      "unique_ids": 4,
+      "jobs_in_response": 4,
+      "exact_duplicates_removed": 0,
+      "conflicting_ids": 0,
+      "declared_total": null,
+      "total_check": "not applicable",
+      "baseline_count": 3,
+      "diff_available": true,
+      "new": 1,
+      "still_present": 3,
+      "reappeared": 0,
+      "absent": 0,
+      "confirmed_gone": 0,
+      "lookup_live": 0,
+      "unresolved": 0,
+      "previously_gone_absent": 0,
+      "changed": 0,
+      "new_ids": [
+        "n4"
+      ],
+      "lookups": null
+    },
+    {
+      "board": "ashby/linear",
+      "worker": "ashby",
+      "listing_outcome": "accepted",
+      "listing_reasons": [],
+      "raw_path": "runs/run-synthetic-premortem/raw/ashby/linear/attempt-1.raw",
+      "unique_ids": 3,
+      "jobs_in_response": 3,
+      "exact_duplicates_removed": 0,
+      "conflicting_ids": 0,
+      "declared_total": null,
+      "total_check": "not applicable",
+      "baseline_count": 2,
+      "diff_available": true,
+      "new": 1,
+      "still_present": 2,
+      "reappeared": 0,
+      "absent": 0,
+      "confirmed_gone": 0,
+      "lookup_live": 0,
+      "unresolved": 0,
+      "previously_gone_absent": 0,
+      "changed": 0,
+      "new_ids": [
+        "l3"
+      ],
+      "lookups": null
+    }
+  ],
+  "trace": "runs/run-synthetic-premortem/trace.jsonl",
+  "diff": "runs/run-synthetic-premortem/diff.json"
+}
