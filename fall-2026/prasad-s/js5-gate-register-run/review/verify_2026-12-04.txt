@@ -1,0 +1,82 @@
+== Checks behind the review of APPROVAL.md v1 (2694bf72), run 2026-12-04 from js5-gate-register-run/
+
+G3 $ grep -n 'outside those subfolders' ../js4-plan-evidence-memory/GATE.md
+71:- Writes that need my approval, and how approval is given: any write outside those subfolders, any overwrite of an existing file, and any change to CONTRACT.md or the config. Approval is mine, for one named path and one write. I say it in chat; the approval the program acts on is the flag typed on its command line — --approve <exact path> — on that run only. The program honors the flag for that one write to that exact path, records the flag in the run report, and ignores it on any later run. No flag, no write.
+
+G5 $ grep -n 'otherwise it is the run' ../js4-plan-evidence-memory/CONTRACT.md
+933:9. **Seeded observation times.** A seeded board's observation time comes from a sidecar beside the seed when that sidecar holds the body's SHA-256; otherwise it is the run's start time, and the report says so.
+
+G7 $ grep -n 'list-only, or disputed' ../js4-plan-evidence-memory/CONTRACT.md
+894:4. **The state file.** Replaces v0.5 item 4's id lists and v0.6 item 1's layout. Each accepted write creates state/state_v<N>.json, where N is the state's version; Run 0 writes version 1 from the checked Nov 17 bodies. The file holds its version, the version it was built from, the run that wrote it, and the UTC time. For every (board, id) ever seen it holds: when and where it was first seen (response file and SHA-256); its live flag (live, gone, or disputed); that flag's source (response file and SHA-256, or the lookup's evidence file); the UTC time of that observation; and its label (supported, unchecked, list-only, or disputed). No (board, id) is ever removed (§2: "all ids seen up to and including this run"). The newest state is the highest version.
+
+G10 $ grep -n 'S6 appends only when S7' ../js4-plan-evidence-memory/PLAN.md
+154:2. **When S6 writes (§1 S6).** S6 appends only when S7 accepted this run's state write. Every entry names the state version it rests on, the one S7 wrote. When S7's write is rejected or not attempted, S6 appends nothing, and the report says so: no notes appended, because the state write was not accepted, with the reason. The two watchers, the append-only rule, the fresh read before each append, and the posting-text rules are unchanged.
+
+G12 $ grep -nE 'only when no board is seeded|in a seeded run are unchecked' ../js4-plan-evidence-memory/CONTRACT.md
+953:2. **Lookups.** They run only when no board is seeded, so a seeded run makes none. After the two controls, the order is: new shortlisted Greenhouse postings; then Greenhouse ids gone in this run, which is how a remembered live flag is shown no longer to be true; then other new Greenhouse postings, until the lookup budget or the clock runs out.
+965:14. **Liveness labels.** Ashby liveness claims are always list-only, seeded runs included; Greenhouse liveness claims in a seeded run are unchecked.
+
+G13 $ grep -n 'F6' ../js4-plan-evidence-memory/FILTER.md
+21:| F6 | Verdict: relevant if C1 and C2 both pass and the score is 2 or more; otherwise not_relevant | This is §4 unchanged: the gates decide what the role is and where it is, the threshold is part of the verdict, and nothing outside the three conditions enters | §4; rule.py:9, :74–75 |
+32:| F6 (v2) | Verdict: relevant if C1, C2 and C4 pass and the text is present (C3 now only asks that the text exist: skills_needed 0); not_relevant if any present condition fails; cannot_tell under F7 | The audit's only wrong rejects (2 of 94) were product-management postings with a score of 0: the five persona skills rarely appear in PM postings (AUDIT.md §7) | fitted on the audit labels (§6) |
+102:- **v1 — 2026-11-15.** Written before any JS3 code and before any posting was opened for JS3. Reviewed by Claude (Claude.ai), 2026-11-13 to 2026-11-15; the decisions are mine. Claude.ai proposed the section layout and rule IDs, the W6–W8 candidates, and the leans I adopted (F7, F8, §2's disagreeing spans, §3's unreadable file, the verdict names). Main contents: JS2's rule carried over unchanged as F1–F6; F7 (missing fields, cannot_tell) and F8 (ranking) added; evidence rules for shortlist claims (§2); the frozen 20-file corpus and its sources (§3); wrong versions W6–W8 (§4); hand verdicts for JS3 (§5).
+104:- **v2 — 2026-11-19.** Three rules changed after measuring: F6's skills threshold goes from 2 to 0, so the score only orders the shortlist, and F9 (level by title) and F10 (level by text) add C4. Measured with tools/measure.py on the 94 audited development postings, against pass 4 of my hand labels; the held-out set (SEAL.md) was not used. I chose these after seeing the development results, so the numbers below are fitted to the audit; the held-out measurement on 2026-11-20 is the independent one. Claude (Claude.ai) typed the v2 text at my request; the decisions are mine.
+108:| 2026-11-19 | F6: skills threshold 2 → 1 (T1) | rejected | 94 audited postings, pass 4 (output/measure_2026-11-19T194702Z/) | kept worth / kept not_worth / missed worth: 0/0/2 → 0/4/2 | keeps 4 wrong postings and neither right one |
+109:| 2026-11-19 | F6: skills threshold 2 → 0 (T0), alone | rejected alone | same | 0/0/2 → 2/25/0 | finds both, but lets in 25 wrong ones: the false friend (AUDIT.md §8) |
+
+G15 $ grep -rnI 'non-agentic' ../final-film-job-search-agent
+../final-film-job-search-agent/SHOTLIST.md:39:    non-agentic — plain code, not AI", with its source line; AsAsked and
+../final-film-job-search-agent/make_sheet.py:134:           "'AP2 (v0.2): the approval screen must be non-agentic — plain code, not AI', with its "
+../final-film-job-search-agent/clips/_work/resolved-sheet.json:448:        "visual_intent": "Group 3, 'Approval checks from AI payments': AP2's rule, paraphrased with no quote marks, 'AP2 (v0.2): the approval screen must be non-agentic — plain code, not AI', with its source line; AsAsked and Mandate Shield named; 'Oct: payments pitch → job applications'.",
+../final-film-job-search-agent/clips/_work/resolved-sheet.json:476:        "motion_claim": "Group 3, 'Approval checks from AI payments': AP2's rule, paraphrased with no quote marks, 'AP2 (v0.2): the approval screen must be non-agentic — plain code, not AI', with its source line; AsAsked and Mandate Shield named; 'Oct: payments pitch → job applications'."
+../final-film-job-search-agent/OUTLINE.md:26:   checks from AI payments — AP2 requires a non-agentic approval screen,
+../final-film-job-search-agent/SOURCES.md:18:  non-agentic (B6).
+../final-film-job-search-agent/beat_sheet.json:448:        "visual_intent": "Group 3, 'Approval checks from AI payments': AP2's rule, paraphrased with no quote marks, 'AP2 (v0.2): the approval screen must be non-agentic — plain code, not AI', with its source line; AsAsked and Mandate Shield named; 'Oct: payments pitch → job applications'.",
+../final-film-job-search-agent/beat_sheet.json:476:        "motion_claim": "Group 3, 'Approval checks from AI payments': AP2's rule, paraphrased with no quote marks, 'AP2 (v0.2): the approval screen must be non-agentic — plain code, not AI', with its source line; AsAsked and Mandate Shield named; 'Oct: payments pitch → job applications'."
+../final-film-job-search-agent/scenes.py:486:        rule1 = lab_l("AP2 (v0.2): the approval screen must be non-agentic —", -5.6, 1.55, 36)
+../final-film-job-search-agent/FACTCHECK.md:24:  The Trusted Surface must be non-agentic.
+../final-film-job-search-agent/APPENDIX.md:42:  asks the person, be non-agentic. AsAsked (github.com/ginjikurata/asasked)
+
+G16 $ grep -n 'adding the run to' ../js4-plan-evidence-memory/PLAN.md
+105:| Runs under this plan | The runs listed in §0 | Each further run is a new fact about memory over time and must be planned, not improvised | Prasad only, by adding the run to §0 with a changelog entry, before it runs |
+
+G15b $ grep -rnI --exclude-dir=_work -e 'content hash' -e 'MCP tool' ../final-film-job-search-agent
+../final-film-job-search-agent/APPENDIX.md:149:### The MCP tool
+
+G18 $ git show 2694bf72:fall-2026/prasad-s/js5-gate-register-run/APPROVAL.md | grep -c 'no normalization'
+0
+
+G15b $ grep -rnI --exclude-dir=_work -e 'content hash' -e 'MCP tool' ../final-film-job-search-agent
+../final-film-job-search-agent/APPENDIX.md:149:### The MCP tool
+
+G18 $ git show 2694bf72:fall-2026/prasad-s/js5-gate-register-run/APPROVAL.md | grep -c 'no normalization'
+0
+
+G15c $ sed -n '149,175p' ../final-film-job-search-agent/APPENDIX.md
+### The MCP tool
+Claude reaches the scorer through a standard plug: tools/mcp_server.py, an
+MCP server over stdio written with the standard library only, with one
+tool, score_posting (TOOLSERVER.md line 11). It takes a board_key (one of
+the four boards) and a posting_id, and returns FILTER v2's verdict, each
+condition's status and reason, the score, any missing fields, and, for a
+kept posting, the claims behind it. It never returns the posting's text.
+
+It refuses, as a tool error: an extra, missing or non-string argument; an
+unknown board; a posting in a sealed set, checked before the corpus loads
+("refused: this posting is in a sealed set"); a corpus file that fails its
+hash check; and an id that isn't in the corpus (tools/mcp_server.py lines
+180-202). On 2026-11-20 it ran with Claude Code: a Stripe posting, 7737124,
+came back relevant, and an id from the final's set was refused
+(TOOLSERVER.md lines 14-18).
+
+### The budget, and the five ways a run ends
+Each run stops at 10 requests or 60 seconds, whichever comes first, with at
+most 5 boards and 2 attempts per board; retries count as requests, and a
+single request times out at 10 s (agent/run.py lines 30-34; GATE.md lines
+34-36). A run ends in one of five ways (GATE.md lines 22-26):
+1. **finished**: every board was visited and accounted for. A run with a
+   failed board still ends "finished — with failures", naming the board; it
+   is not a separate exit.
+2. **incomplete**: an operator interrupt, or a required write was refused.
+3. **budget-exhausted**: the boards, requests or seconds ran out; boards
+   not attempted are listed as not attempted, never as zero.
