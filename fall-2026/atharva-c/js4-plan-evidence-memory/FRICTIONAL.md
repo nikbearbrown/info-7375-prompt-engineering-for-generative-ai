@@ -22,6 +22,13 @@
 - I re-ran the code and git history checks for rows 1, 6, 7, and 12 of `REVIEW.md` myself (including `git show 3586d97` on `policy.py`, `budget.json`, and `agent.plan_check`) and trimmed the table header so it claims confirmation only for those four rows rather than all 13.
 - **Commits:** `ba6267e` (my doc rewrites, REVIEW.md narrowed to 4 rows, SIGNOFF signed). Checked against the outputs of `0525e5a` (Day 2 live run).
 
+## Dec 5, 2026 — two more postings by hand
+
+- **`robinhood:7263592` (Software Engineer, Backend):** Pay (`v1.3` multi-tier claim) matches. The page lists all three zones verbatim under Base Pay Range: Zone 1 (Menlo Park, CA; New York, NY; Bellevue, WA; Washington, DC) $166,000 - $195,000 USD; Zone 2 (Denver, CO; Westlake, TX; Chicago, IL) $147,000 - $172,000 USD; Zone 3 (Lake Mary, FL; Clearwater, FL; Gainesville, FL) $130,000 - $152,000 USD. Sponsorship shows the same API-boundary pattern as `affirm:8017340003`: the job description text never states whether Robinhood sponsors visas (`"not stated"` holds for the API body text), while the Greenhouse application form at the bottom of the page explicitly asks: "Will you now (or in the future) require visa sponsorship in order to work in the US?" The location header lists `Menlo Park, CA; New York, NY`, and the body explicitly emphasizes in-office work ("At Robinhood, we believe in the power of in-person work..."); nothing about remote work is stated, so `remote: false` matches the page.
+- **`wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe` (Backend Engineer):** Pay (`v1.3` claim) matches: the posting lists a single base pay range of $150,000 - $189,000. Sponsorship is not stated in the posting text (matches `"not stated"` for the Lever API description; Lever's `/apply` form is on a separate tab/endpoint rather than embedded below the description like Greenhouse). The page header and first line specify Hybrid ("Palo Alto, CA; New York City, NY; Seattle, WA; San Francisco, CA | Hybrid" and "This role supports hybrid in-office US-based work in San Francisco - Bay Area, New York, and Seattle"). The agent's `remote` check only tests whether `"remote"` appears in the raw `categories.location` string, so it outputs `remote: false`—matching the non-remote check, while confirming Row #6 of `EVIDENCE_MATRIX.md` ("hybrid is not modeled").
+- **Correction from checking the raw file (Claude):** `categories.location` holds only `"Palo Alto, CA"`, not the four cities. The other three are in `allLocations` and "hybrid" is in `workplaceType`, which the agent does not read. So the location claim lists 1 of 4 cities, and the location check passes because it reads the same field. Recorded in SIGNOFF "Not checked" #8; not fixed in code.
+- **Commits:** this entry and the SIGNOFF/EVIDENCE_MATRIX updates are in the commit after `831abec`.
+
 ## What I accepted, modified, and rejected from Claude
 
 - **Accepted:** I accepted the compare-and-swap versioned memory design in `agent/memory.py` (writing immutable `history/<name>-v000N.json` files first, replacing atomically with `os.replace`, and halting without auto-repair on any lock or version mismatch), the per-board diff scoping (`8f69606`), and Claude's change to keep failed-claim facts in memory as `verified: false` instead of dropping them (review finding #2).
@@ -31,7 +38,7 @@
 
 ## Unresolved
 
-- With more time, I would commit `notes.json` and `seen.json` together (or write notes only after S9 succeeds) so a rejected stale write cannot leave its notes behind, extract all location-labeled salary tiers instead of grabbing the first dollar range, and re-run the skipped `claude -p` summary-writer call after refreshing the OAuth session.
+- With more time, I would commit `notes.json` and `seen.json` together (or write notes only after S9 succeeds) so a rejected stale write cannot leave its notes behind, decide which pay tier applies to Sam (since `persona.example.json` has no US state), and re-run the skipped `claude -p` summary-writer call after refreshing the OAuth session.
 
 ## In my own words
 
@@ -41,7 +48,7 @@
   - **Quote verification is not semantic verification:** `verify.check_pay` confirmed that `$130,000–$180,000` appeared verbatim in the posting text, so the claim passed every automated check. Reading the page showed that tier applies only to CA/WA/NY/NJ/CT, while the Remote US tier for all other states is `$115,000–$165,000`. Checking that a substring exists in the source cannot catch a rule that grabs the first dollar range without its location condition.
   - **The API boundary defines what "not stated" actually means:** The job description text returned by the Greenhouse API never mentions visa sponsorship, so `"not stated"` was accurate for the agent's input—even though the HTML application form on the same page explicitly asks about sponsorship.
   - **Second workers do not guarantee independent errors:** Worker B caught zero of Worker A's 4 mistakes on my 90 hand labels because both workers are my own regex rules reading the same text, and B reuses four of A's regexes (G1, G2, G3, R1), and both kept the planted injection posting due to keyword overlap.
-- **What is still open:** I have checked 1 of the 16 shortlisted postings by hand (2 more left on my sign-off checklist), `notes.json` and memory are committed separately, so a run whose memory write is rejected can still leave its notes behind, the `claude -p` summary test was skipped due to an expired OAuth session, and the four proposed budget keys plus the 13 `REVIEW.md` rows still need my final accept/reject pass before I sign and push to GitHub.
+- **What is still open:** I have checked 3 of the 16 shortlisted postings by hand, `notes.json` and memory are committed separately so a run whose memory write is rejected can still leave its notes behind, deciding which pay tier applies to Sam (who has no US state) is still open after the v1.3 multi-tier extraction fix, and the `claude -p` summary test was skipped due to an expired OAuth session.
 
 ## Session record (drafted by Claude from the session log, for traceability)
 
@@ -64,7 +71,7 @@
 - **Tests:** 50 pass. Tests-first: `bacab72` → `874f287` (memory) and `12b1f6d` → `b0d3239` (diff/edges/claims/verify/notes). Written after the code: `tests/test_liveness_scorers_plan.py`, `tests/test_run.py`.
 - **Unresolved:**
   - No human reviewer of the plan.
-  - The four new budget keys await my acceptance.
+  - The four new budget keys await my acceptance. *(Accepted on Nov 30; see `REVIEW.md`.)*
   - Sponsorship checks verify quotes, not their meaning.
   - A 200 from the posting API is not proof the application is open.
   - 18 dropped postings were not liveness-checked.

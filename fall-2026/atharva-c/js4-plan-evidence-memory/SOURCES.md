@@ -3,7 +3,7 @@
 ## AI Assistance & Section Attribution (JS4)
 
 - **Code, tests, and initial documentation drafts:** Claude (Opus 5.5) wrote the JS4 modules, the 62 `unittest` tests (including the 12 for the v1.3 pay fix), and the initial drafts of the documentation files, and ran the logged execution runs; a separate Claude subagent produced the initial `PLAN.md` v1.0 review (`review/claude-review-2026-11-29.md`).
-- **Human verification, edits, and remaining Claude-drafted sections:** I (Atharva) reviewed the plan, verified 4 of the 13 review checks myself (rows 1, 6, 7, 12 in `REVIEW.md`), re-ran the tests and `agent.verify` (`SIGNOFF.md`), manually checked `affirm:8005408003` (`404`) and `affirm:8017340003` (discovering the two-tier pay and application-form sponsorship gaps), wrote the `"In my own words"` section of `FRICTIONAL.md`, and rewrote the headers and opening sections of `README.md`, `EVIDENCE_MATRIX.md`, `MEMORY.md`, and `WORKERS.md`. The following sections remain Claude-drafted text that I read and verified against the code and run outputs:
+- **Human verification, edits, and remaining Claude-drafted sections:** I (Atharva) reviewed the plan, verified 4 of the 13 review checks myself (rows 1, 6, 7, 12 in `REVIEW.md`), re-ran the tests and `agent.verify` (`SIGNOFF.md`), manually checked `affirm:8005408003` (`404`) and `affirm:8017340003` (discovering the two-tier pay and application-form sponsorship gaps), and on 2026-12-05 `robinhood:7263592` and `wealthfront:f5a0963a-…` (pay matched v1.3; found the Lever one-city location gap), wrote the `"In my own words"` section of `FRICTIONAL.md`, and rewrote the headers and opening sections of `README.md`, `EVIDENCE_MATRIX.md`, `MEMORY.md`, and `WORKERS.md`. The following sections remain Claude-drafted text that I read and verified against the code and run outputs:
   - `README.md`: the two paragraphs between `Commands` and `Committed Runs` (`What each does, in order` and `Re-running changes state`)
   - `MEMORY.md`: from `"The stored version stayed at 2..."` through the end of the file
   - `WORKERS.md`: from `"Every one of A's 4 errors..."` through the end of the file
@@ -21,12 +21,13 @@
 
 | Part | Claude's role | My role |
 | :--- | :--- | :--- |
-| `PLAN.md` v1.0, `plan.json` | Drafted both from my JS3 code and the assignment text | Accept/reject at sign-off; the plan's choices (two days, seeded Day 1, liveness budget) need my confirmation |
-| Plan review | A fresh Claude subagent reviewed v1.0; its full report is in `review/` | Must confirm the "Checked how" column of `REVIEW.md` myself |
-| PLAN v1.1 / v1.2, `REVIEW.md` | Drafted from the review and from what the runs found | Same |
-| All code in `agent/` beyond the JS3 copies; all 62 tests | Wrote them. Tests-first for `memory.py` (`bacab72` before `874f287`) and for diff/edges/claims/verify/notes (`12b1f6d` before `b0d3239`). The tests for liveness, scorers, plan_check and run.py were written **after** the code | Approve; spot-check by reading |
-| Running everything (Day 1, Day 2 live, premortem, planted errors, stale write) | Ran all of it in this session | Must re-run at least the test suite and one verify myself |
-| All Markdown write-ups | Drafted | Rewrite in my own words (as in JS3) |
+| `PLAN.md` v1.0, `plan.json` | Drafted both from my JS3 code and the assignment text | Chose the starting point and the two-day design (seeded Day 1, live Day 2); accepted the plan and signed off on 2026-11-30 |
+| Plan review | A fresh Claude subagent reviewed v1.0; its full report is in `review/` | Re-ran the checks for rows 1, 6, 7 and 12 myself on 2026-11-30; the other 9 rows rely on Claude's check (`REVIEW.md`) |
+| PLAN v1.1 / v1.2, `REVIEW.md` | Drafted from the review and from what the runs found | Decided every review row and accepted all 4 budget keys (`REVIEW.md`) |
+| All code in `agent/` beyond the JS3 copies; all 62 tests | Wrote them. Tests-first for `memory.py` (`bacab72` before `874f287`) and for diff/edges/claims/verify/notes (`12b1f6d` before `b0d3239`). The tests for liveness, scorers, plan_check and run.py were written **after** the code | Checked the code through the tests, `agent.verify` and my hand checks; I did not review every module line by line |
+| Running everything (Day 1, Day 2 live, premortem, planted errors, stale write) | Ran all of it in this session | Re-ran the 50 tests and `agent.verify` (123/123) myself on 2026-11-30; opened `affirm:8005408003` (404) and read `affirm:8017340003` by hand |
+| All Markdown write-ups | Drafted | Rewrote most sections in my own words; the sections still in Claude's draft are listed at the top of this file |
+| v1.3 pay-tier fix (after the runs) | Wrote the 12 tests first (`a333a03`), then `extract_pay_tiers`, `check_pay_tiers` and `agent.paytiers` (`40fbc73`) | Found the missed second pay tier by reading `affirm:8017340003`; asked for the fix |
 | The `claude -p` summary-writer test | Wrote `agent/claude_summary.py` and ran it once; the call failed authentication | — |
 
 No Claude response is shown as successful output anywhere in this folder except the review, which is verbatim with its date.
