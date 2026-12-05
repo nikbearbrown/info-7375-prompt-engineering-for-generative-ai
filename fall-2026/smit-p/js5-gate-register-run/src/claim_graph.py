@@ -24,6 +24,11 @@ def j(path):
         return json.load(f)
 
 
+def text(path):
+    with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+        return f.read()
+
+
 def ev():
     return j(f"{RUN}/gate-evaluation.json")
 
@@ -47,7 +52,7 @@ CLAIMS = [
      lambda: (all(i["claims"]["live"]["lookup_http"] == 200 for i in j(f"{RUN}/proposal.json")["items"]),
               any(r["proposal"].endswith("live-20261203/proposal.json") and r["allowed"] and isinstance(r.get("live_recheck"), dict)
                   and all(v["http"] == 200 for v in r["live_recheck"].values())
-                  for r in map(json.loads, open(os.path.join(ROOT, RUN, "use-log.jsonl"))))),
+                  for r in map(json.loads, text(f"{RUN}/use-log.jsonl").splitlines()))),
      (True, True)),
     ("C4", "All 7 real trap postings were skipped; the dead and location traps by their own rule, the authorization trap only by the title rule, the keyword-only traps by the years/level rules.",
      "eval/embarrass-results.json",
@@ -72,7 +77,7 @@ CLAIMS = [
     ("C10", "The run's own checks all passed, including the Claude summary check.",
      f"{RUN}/checks.json", lambda: sorted({v["result"] for v in j(f"{RUN}/checks.json")["checks"].values()}), ["PASS"]),
     ("C11", "All 24 tests passed on the final code.",
-     "evidence/test-run.txt", lambda: re.search(r"Ran (\d+) tests.*?\n(OK)", open(os.path.join(ROOT, "evidence/test-run.txt")).read(), re.S).groups(),
+     "evidence/test-run.txt", lambda: re.search(r"Ran (\d+) tests.*?\n(OK)", text("evidence/test-run.txt"), re.S).groups(),
      ("24", "OK")),
     ("C12", "After the review fix, the indirect 'no sponsorship' posting is refused and the CPT/OPT wording is escalated.",
      "eval/embarrass-results.json", lambda: [(r["posting"], r["gate_answer"]) for r in emb()["rows"] if r["posting"] in ("SEEDED-4", "SEEDED-6")],
