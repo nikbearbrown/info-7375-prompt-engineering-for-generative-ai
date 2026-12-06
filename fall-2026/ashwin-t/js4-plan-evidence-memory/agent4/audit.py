@@ -44,6 +44,7 @@ def run_audit(run_dir: Path, report_text: str, proposal: dict, historical_doc=No
     checks_doc = json.loads((run_dir / "checks.json").read_text())
     checks = checks_doc["claims"]
     baseline = json.loads((run_dir / "baseline-memory.json").read_text())
+    notes_snap = json.loads((run_dir / "notes-snapshot.json").read_text())
     trace = [json.loads(l) for l in (run_dir / "trace.jsonl").read_text().splitlines() if l.strip()]
     failures, seen = [], []
     raw_cache = {}
@@ -80,6 +81,17 @@ def run_audit(run_dir: Path, report_text: str, proposal: dict, historical_doc=No
         q = QUAL.search(body)
         shown_q = q.group(1) if q else None
         body_nq = body[:q.start()] if q else body
+        if tag.startswith("seen-"):
+            board = tag[len("seen-"):]
+            bk = f"greenhouse/{board}"
+            if f"count-{board}" in claims:   # usable this run: the time the watcher recorded in the notes
+                when = (notes_snap["boards"].get(bk) or {}).get("observed_utc") or ""
+            else:                            # not usable: memory's own last complete observation
+                when = ((baseline["boards"].get(bk) or {}).get("last_complete") or {}).get("observed_utc") or ""
+            if nums(body) != nums(when):
+                failures.append({"line": i, "why": "displayed observation time differs from notes/memory",
+                                 "shown": nums(body), "expected": nums(when)})
+            continue
         if tag.startswith("absent-") or tag == "hist-summary":
             failures += _audit_absence(i, tag, body_nq, shown_q, run_dir, trace, baseline, historical_doc, checks_doc)
             continue

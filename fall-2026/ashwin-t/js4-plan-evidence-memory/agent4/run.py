@@ -1,7 +1,9 @@
 """S1-S6 in one invocation (PLAN.md sections 2-5). S7 (approve, commit) is a separate command (approve.py).
 
-Exit codes: 0 awaiting approval (complete, audit passed) · 1 partial (diagnostics only, no approvable proposal)
-· 3 run-fatal (invalid config/state/notes) · 4 final audit failed (report.md not published).
+Exit codes: 0 awaiting approval (complete, audit passed) · 1 partial: a board failed or was frozen; if at least
+one board is usable the run still offers an approvable proposal that keeps the failed board's records unchanged
+(Ashwin's decision A7, MY-DECISIONS.md, 2026-12-06), otherwise nothing to approve · 3 run-fatal (invalid
+config/state/notes) · 4 final audit failed (report.md not published, nothing approvable).
 """
 from __future__ import annotations
 
@@ -31,7 +33,7 @@ def historical_store(root: Path) -> VersionedStore:
 
 
 def run(root: Path, mode: str = "live", transport=None, run_id: str = None, after_read=None,
-        namespace: str = None, clock=None, sleep=None) -> int:
+        namespace: str = None, clock=None, sleep=None, source_times: dict = None) -> int:
     root = Path(root)
     namespace = namespace or mode
     run_id = run_id or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%SZ") + f"-{mode}"
@@ -50,6 +52,8 @@ def run(root: Path, mode: str = "live", transport=None, run_id: str = None, afte
 
     # ---- S1: validate inputs and load snapshots ----------------------------------------------------------
     try:
+        if source_times and mode == "live":
+            raise ConfigError("source_times replays original observation times; it is allowed in seeded mode only")
         boards = load_boards(root)
         budgets = load_budgets(root)
         flt = check_filter(root)
@@ -83,6 +87,7 @@ def run(root: Path, mode: str = "live", transport=None, run_id: str = None, afte
         "historical": {"path": HISTORICAL, "doc_hash": hist_hash} if hist_doc else None,
         "code_sha256": {p.name: file_hash(p) for p in code_files},
         "runtime_model_calls": 0,
+        "source_times": dict(source_times or {}) or None,
     }
     write_json(run_dir / "manifest.json", manifest)
 
@@ -93,6 +98,7 @@ def run(root: Path, mode: str = "live", transport=None, run_id: str = None, afte
     if sleep:
         kw["sleep"] = sleep
     coord = Coordinator(budgets, boards, run_dir, transport or live_transport, mode, **kw)
+    coord.source_times = dict(source_times or {})  # SEEDED replays only: the original observation times
     coord.log({"event": "start", "run_id": run_id, "mode": mode, "baseline_revision": base_rev})
     results = {}
 
@@ -175,9 +181,11 @@ def run(root: Path, mode: str = "live", transport=None, run_id: str = None, afte
 
     # ---- S5: render candidate ------------------------------------------------------------------------------
     usable = all(b["usable"] for b in compared["boards"].values())
+    any_usable = any(b["usable"] for b in compared["boards"].values())
     refused = [e for e in _trace(run_dir) if e.get("event") == "budget-refused" and e.get("category") == "collection"]
     complete = usable and not refused
-    text = render.report(manifest, compared, compared["claims"], checks, absence, hist_summary)
+    text = render.report(manifest, compared, compared["claims"], checks, absence, hist_summary,
+                         baseline_boards=snap["boards"])
     (run_dir / "report-candidate.md").write_text(text, encoding="utf-8")
     proposal = render.propose(snap, compared, manifest, liveness, absence)
     write_json(run_dir / "proposed-memory-candidate.json", proposal)
@@ -193,8 +201,8 @@ def run(root: Path, mode: str = "live", transport=None, run_id: str = None, afte
     if not audit["passed"]:
         status["status"] = "audit-failed"
         return finish(status, 4)
-    if not complete:
-        status["status"] = "partial"
+    if not any_usable:
+        status["status"] = "partial-nothing-to-approve"
         return finish(status, 1)
     report_bytes = text.encode("utf-8")
     (run_dir / "report.md").write_bytes(report_bytes)
@@ -202,8 +210,8 @@ def run(root: Path, mode: str = "live", transport=None, run_id: str = None, afte
     from .canon import bytes_hash
     write_json(run_dir / "hashes.json", {"report_sha256": bytes_hash(report_bytes), "proposal_hash": doc_hash(proposal),
                                          "baseline_revision": base_rev, "baseline_hash": base_hash})
-    status["status"] = "awaiting-approval"
-    return finish(status, 0)
+    status["status"] = "awaiting-approval" if complete else "partial-awaiting-approval"
+    return finish(status, 0 if complete else 1)
 
 
 def _trace(run_dir: Path) -> list:

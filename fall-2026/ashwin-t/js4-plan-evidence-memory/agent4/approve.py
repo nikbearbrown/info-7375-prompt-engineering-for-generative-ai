@@ -26,7 +26,7 @@ def _load(run_dir: Path):
 
 def _verify(run_dir: Path):
     status, audit, hashes = _load(run_dir)
-    if status["status"] != "awaiting-approval" or not audit["passed"] or hashes is None:
+    if status["status"] not in ("awaiting-approval", "partial-awaiting-approval") or not audit["passed"] or hashes is None:
         return None, f"run status is {status['status']!r}; only a complete run with a passed audit can be approved"
     report = (run_dir / "report.md").read_bytes()
     proposal = json.loads((run_dir / "proposed-memory.json").read_text())

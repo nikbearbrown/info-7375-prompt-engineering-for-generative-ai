@@ -29,7 +29,7 @@ def collect(coord, board: str) -> dict:
     bk = f"greenhouse/{board}"
     res = coord.get(list_url(board), "collection", f"list__greenhouse__{board}")
     note = {"watcher": f"watcher-{board}", "run_id": coord.run_dir.name, "mode": coord.mode,
-            "observed_utc": utc_now(), "status": "failed", "count": None, "meta_total": None,
+            "observed_utc": getattr(coord, "source_times", {}).get(board) or utc_now(), "status": "failed", "count": None, "meta_total": None,
             "source_sha256": res.get("sha256"), "source_raw": res.get("raw"), "problems": []}
     postings = []
     if res["outcome"] != "http":

@@ -43,6 +43,12 @@ class Audit(unittest.TestCase):
         f = self.audit(bad)["failures"]
         self.assertTrue(any(x.get("shown", [None])[0] == 99 and x["recomputed"][0] == 11 for x in f))
 
+    def test_changed_observation_time_is_caught(self):
+        import re
+        bad = re.sub(r"(\[seen-klaviyo\][^\n]*?)(\d{4})-", lambda m: m.group(1) + "1999-", self.text, count=1)
+        self.assertNotEqual(bad, self.text)
+        self.assertTrue(any("observation time" in x["why"] for x in self.audit(bad)["failures"]))
+
     def test_unexplained_number_and_dropped_claim_are_caught(self):
         bad = self.text.replace("## Boards", "## Boards\n\nWe found 42 great jobs.")
         self.assertTrue(any("outside a tagged" in x["why"] for x in self.audit(bad)["failures"]))

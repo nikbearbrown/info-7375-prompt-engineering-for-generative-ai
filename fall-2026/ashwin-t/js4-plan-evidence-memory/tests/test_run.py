@@ -65,18 +65,27 @@ class Flow(unittest.TestCase):
         self.assertEqual(commit(self.root, "c-seeded", memory_store(self.root)), 2)
         self.assertFalse((self.root / "state/memory.json").exists())
 
-    def test_failed_board_is_partial_and_proposes_nothing(self):
+    def test_failed_board_is_partial_and_healthy_board_still_saves(self):
+        # MY-DECISIONS A7 (Ashwin, 2026-12-06): the healthy board may update after approval; the failed board
+        # keeps its previous records and its own last complete observation time; the run stays labeled partial.
         k, h = standard_jobs()
-        self.go("e1-seeded", k, h)
+        self.go("e1-seeded", k, h, source_times={"klaviyo": "2026-11-09T20:21:52Z", "hubspotjobs": "2026-11-09T20:21:52Z"})
         self.ok("e1-seeded")
         fail = {list_url("hubspotjobs"): TransportFailure("timeout", "seeded timeout")}
-        self.assertEqual(self.go("e2-seeded", k, h, extra=fail), 1)
+        self.assertEqual(self.go("e2-seeded", k + [job(201)], h, extra=fail), 1)
         rd = self.root / "runs/e2-seeded"
-        self.assertFalse((rd / "proposed-memory.json").exists())
-        cand = json.loads((rd / "proposed-memory-candidate.json").read_text())
+        self.assertEqual(json.loads((rd / "status.json").read_text())["status"], "partial-awaiting-approval")
+        report = (rd / "report.md").read_text()
+        self.assertIn("**Partial run:** greenhouse/hubspotjobs not usable", report)
+        self.assertIn("[seen-hubspotjobs] greenhouse/hubspotjobs: last complete observation 2026-11-09T20:21:52Z", report)
         before = json.loads((rd / "baseline-memory.json").read_text())
-        hub = lambda d: {k: v for k, v in d["postings"].items() if v["board"] == "hubspotjobs"}
-        self.assertEqual(hub(cand), hub(before))         # frozen: no removals for the failed board
+        self.assertEqual(self.ok("e2-seeded"), 0)
+        mem, rev, _ = memory_store(self.root).read()
+        hub = lambda d: ({k: v for k, v in d["postings"].items() if v["board"] == "hubspotjobs"},
+                         d["boards"]["greenhouse/hubspotjobs"])
+        self.assertEqual((rev, hub(mem)), (2, hub(before)))   # frozen: records and last_complete unchanged
+        self.assertIn("greenhouse/klaviyo/201", mem["postings"])  # the healthy board moved forward
+        self.assertEqual(mem["boards"]["greenhouse/klaviyo"]["last_complete"]["run_id"], "e2-seeded")
         attempts = [json.loads(l) for l in (rd / "trace.jsonl").read_text().splitlines()]
         hub_tries = [e for e in attempts if e.get("event") == "attempt" and "hubspotjobs/jobs?" in e.get("url", "")]
         self.assertEqual(len(hub_tries), 2)               # one retry, then stop
@@ -88,10 +97,35 @@ class Flow(unittest.TestCase):
         self.ok("t1-seeded")
         self.assertEqual(self.go("t2-seeded", k[:3], h), 1)
         rd = self.root / "runs/t2-seeded"
+        prop = json.loads((rd / "proposed-memory.json").read_text())
+        base = json.loads((rd / "baseline-memory.json").read_text())
+        kl = lambda d: {k: v for k, v in d["postings"].items() if v["board"] == "klaviyo"}
+        self.assertEqual(kl(prop), kl(base))                 # 147 postings are not marked gone
         boards = json.loads((rd / "proposed-diff.json").read_text())
         self.assertFalse(boards["boards"]["greenhouse/klaviyo"]["usable"])
         self.assertIn("anomaly", boards["boards"]["greenhouse/klaviyo"]["why"][0])
         self.assertNotIn("greenhouse/klaviyo", boards["diff"])   # no removal claims at all
+
+    def test_source_time_going_backwards_freezes_the_board(self):
+        # R6 (MY-DECISIONS A5): replaying an older observation over newer memory must not reverse the diff.
+        k, h = standard_jobs()
+        later = "2026-12-06T15:00:00Z"
+        self.go("r1-seeded", k, h, source_times={"klaviyo": later, "hubspotjobs": later})
+        self.ok("r1-seeded")
+        older = [j for j in k if j["id"] != 100]
+        self.assertEqual(self.go("r2-seeded", older, h, source_times={"klaviyo": "2026-11-09T20:21:52Z",
+                                                                      "hubspotjobs": later}), 1)
+        d = json.loads((self.root / "runs/r2-seeded/proposed-diff.json").read_text())
+        self.assertFalse(d["boards"]["greenhouse/klaviyo"]["usable"])
+        self.assertIn("source time goes backwards", d["boards"]["greenhouse/klaviyo"]["why"][0])
+        self.assertNotIn("greenhouse/klaviyo", d["diff"])         # 100 is not reported as removed
+        self.assertTrue(d["boards"]["greenhouse/hubspotjobs"]["usable"])
+
+    def test_source_times_refused_in_live_mode(self):
+        k, h = standard_jobs()
+        code = run(self.root, mode="live", transport=transport(k, h), run_id="st-live", sleep=lambda s: None,
+                   source_times={"klaviyo": "2026-11-09T20:21:52Z"})
+        self.assertEqual(code, 3)
 
     def test_meta_total_mismatch_is_incomplete(self):
         k, h = standard_jobs()

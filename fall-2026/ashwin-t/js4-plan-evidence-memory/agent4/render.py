@@ -23,13 +23,20 @@ def header(manifest: dict) -> str:
             f"memory baseline revision {manifest['baseline']['revision']}")
 
 
-def report(manifest: dict, compared: dict, claims: list, checks: dict, absence: list, historical) -> str:
+def report(manifest: dict, compared: dict, claims: list, checks: dict, absence: list, historical,
+           baseline_boards: dict = None) -> str:
     L = ["# Run report: Job-Search Agent", header(manifest), ""]
     if manifest["mode"] != "live":
         L += ["**SEEDED: this run replays saved responses; it is not a live observation.**", ""]
+    blocked = [bk for bk, b in compared["boards"].items() if not b["usable"]]
+    if blocked:
+        L += [f"**Partial run:** {', '.join(blocked)} not usable; memory keeps that board's earlier records unchanged.", ""]
     L += ["## Boards", ""]
     for bk, b in compared["boards"].items():
         board = bk.split("/", 1)[1]
+        prev = ((baseline_boards or {}).get(bk) or {}).get("last_complete")
+        seen = b["observed_utc"] if b["usable"] else (prev["observed_utc"] if prev else None)
+        L.append(f"- [seen-{board}] {bk}: last complete observation {seen or 'none recorded'}")
         if b["usable"]:
             c = next(x for x in claims if x["claim_id"] == f"count-{board}")["value"]
             L.append(f"- [count-{board}] {bk}: {c['observed']} observed, {c['new']} new to memory, "

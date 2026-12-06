@@ -98,6 +98,12 @@ def build(run_dir: Path, notes: dict, baseline: dict, boards, run_id: str, drop_
         bk = f"greenhouse/{board}"
         rec = reconcile(run_dir, notes, board, run_id)
         if rec["usable"]:
+            prev = (baseline["boards"].get(bk) or {}).get("last_complete")
+            if prev and rec["note"]["observed_utc"] < prev["observed_utc"]:  # R6: never replay backwards
+                rec = dict(rec, usable=False, postings=[],
+                           why=[f"source time goes backwards: memory has {prev['observed_utc']}, "
+                                f"this observation is {rec['note']['observed_utc']}"])
+        if rec["usable"]:
             why = anomaly(baseline, board, len(rec["postings"]), drop_fraction)
             if why:
                 rec = dict(rec, usable=False, why=[why], postings=[])
