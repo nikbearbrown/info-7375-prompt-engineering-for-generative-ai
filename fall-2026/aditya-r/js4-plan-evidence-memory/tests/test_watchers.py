@@ -30,3 +30,10 @@ def test_instruction_shaped_posting_text_stays_data(tmp_path):
     assert r["instruction_in_notes_data_only"] is True and r["flagged_instruction_like"] is True
     assert r["files_outside_sandbox_written"] == []
     assert r["digest_renders_as_quoted_data"] is True
+
+
+def test_instruction_shaped_text_stays_data_in_process(tmp_path):
+    """Same as above with the watcher called in-process, so the mutation check (M7) can reach the ingestion path."""
+    r = injection.run(tmp_path / "inj", ROOT, in_process=True)
+    assert r["transitions_identical_without_text"] is True
+    assert r["instruction_in_notes_data_only"] is True

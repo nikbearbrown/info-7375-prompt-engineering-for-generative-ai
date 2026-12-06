@@ -186,8 +186,9 @@ def test_capture_table_keeps_original_and_ingest_times(tmp_path):
     st = memory.empty_state()
     rel = gh_capture(tmp_path, "a", [1], T1)
     ingest(st, tmp_path, rel)
-    sha = captures.load_file(tmp_path, rel)["sha256"]
-    c = st["captures"][sha]
+    loaded = captures.load_file(tmp_path, rel)
+    c = st["captures"][loaded["capture_id"]]
+    assert c["body_sha256"] == loaded["sha256"]
     assert c["observed_utc"] == T1 and c["ingested_utc"] == "2026-12-06T00:00:00Z" and c["ingest_mode"] == "replay"
     assert c["completeness"] == "verified" and "meta.total" in c["completeness_basis"]
 
@@ -215,3 +216,11 @@ def test_real_oct30_to_nov10_databricks_events():
         e = [x for x in ev if x["posting"] == f"greenhouse:databricks:{i}"]
         assert [x["e"] for x in e] == ["first_observed_by_watch"]
         assert e[0]["at"] == "2026-11-10T23:21:15Z" and e[0]["board_first_capture"] is False
+
+
+def test_identical_bodies_at_different_times_are_two_observations(tmp_path):
+    """Found while implementing: an unchanged board gives byte-identical bodies on two days."""
+    st = memory.empty_state()
+    ingest(st, tmp_path, gh_capture(tmp_path, "a", [1], T1))
+    ingest(st, tmp_path, gh_capture(tmp_path, "b", [1], T2))
+    assert len(st["captures"]) == 2 and len({c["body_sha256"] for c in st["captures"].values()}) == 1

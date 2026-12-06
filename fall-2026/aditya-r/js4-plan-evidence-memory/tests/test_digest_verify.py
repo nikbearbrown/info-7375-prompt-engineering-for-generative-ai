@@ -15,7 +15,9 @@ STDLIB = set(sys.stdlib_module_names)
 @pytest.fixture(scope="module")
 def seeded(tmp_path_factory):
     d = tmp_path_factory.mktemp("seeded")
-    assert run.main(["seeded", "--memory", str(d / "memory"), "--out", str(d / "out")]) == 0
+    # exit 3, not 0: the deliberate 404 board is an unavailable source (PLAN §7). Corrected after the
+    # tests-first commit, which wrongly expected 0.
+    assert run.main(["seeded", "--memory", str(d / "memory"), "--out", str(d / "out")]) == 3
     text = digest.build(ROOT, d / "memory")
     return d, text
 
@@ -73,7 +75,7 @@ def test_planted_pay_change_fails_on_exactly_that_fact(seeded):
 
 def test_planted_count_change_fails(seeded):
     _, text = seeded
-    line = next(l for l in fact_lines(text) if "first_observed_by_watch (" in l and "greenhouse:databricks ·" in l)
+    line = next(l for l in fact_lines(text) if "first_observed_by_watch (raw/js1" in l and "greenhouse:databricks ·" in l)
     bad = text.replace(line, re.sub(r"\*\*93\*\*", "**99**", line))
     assert bad != text
     assert verify.verify_text(ROOT, bad)["verdict"] == "FAIL"
