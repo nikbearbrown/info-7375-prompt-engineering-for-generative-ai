@@ -59,6 +59,10 @@ than the plan claimed, and that's logged.
   - 68 of the 277 "new" postings are dated before Nov 25
   - Zoox states pay only in a structured field the text never mentions
 - **The premortem:** my prediction came true with the rule off; with it on, the stale write was rejected and recomputed.
+- **A second premortem.** Asked whether I could still write a "what would surprise me" line, I chose a new premortem instead: a worker
+  killed mid-write. Its prediction (drafted with Claude; I adopted it) was committed before the trigger existed. All 7 points were
+  right, including the weakness I predicted: a killed write leaves no trace in the log. One thing I didn't predict: the leftover
+  temporary file is labeled version 2 but holds different content from the real version 2.
 
 ## 7. What I learned, and what is still open
 

@@ -426,3 +426,11 @@ and before the rename that makes that file the real `notes.json`. Nobody has tri
 - `notes.json` is broken, half-written, or holds the dead worker's version
 - the lock is broken without `--clear-lock`, or the next worker writes straight through it
 - a gap or a duplicate in the version numbers
+
+**Result (added after the trigger, 2026-12-06):** all 7 predictions were right, and none of the "design is wrong" conditions appeared
+(`out/seeded/premortem-midwrite/result.json`). W-L was killed after writing the complete temporary file and before the rename.
+`notes.json` stayed version 1, byte for byte. `.tmp-<pid>-2.json` was left behind, and the lock still named the dead pid.
+`writes.jsonl` had no line for the killed write. W-G was refused with a stale lock, then wrote version 2 after `--clear-lock`, with no
+gap in `versions/`. W-L's change is simply missing. One thing I didn't predict: the leftover temporary file is labeled version 2 but
+holds the dead worker's content, which differs from the accepted version 2. Someone auditing the folder would find two different
+"version 2"s.

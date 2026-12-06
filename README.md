@@ -24,6 +24,7 @@ to `evidence/…` point to my earlier submissions.
 /usr/bin/python3 -B scripts/js4_run_a.py --run 2026-12-06 # Run A: S0-S5 (network: S2). Refuses an existing snapshot folder
 /usr/bin/python3 -B scripts/js4_run_b.py --run 2026-12-06 # Run B: S0, S6-S9 (network: S6)
 /usr/bin/python3 -B scripts/js4_premortem.py --from memory/versions/v0002.json.gz --clear-lock   # SEEDED
+/usr/bin/python3 -B scripts/js4_premortem_midwrite.py --from memory/versions/v0002.json.gz --clear-lock   # SEEDED
 /usr/bin/python3 -B scripts/js4_injection.py              # SEEDED
 /usr/bin/python3 -B scripts/js4_planted.py --run 2026-12-06   # SEEDED
 # --dry-run on either runner serves Day 1's saved bytes instead of the network; use it only in a throwaway copy
@@ -43,6 +44,7 @@ exist now.
 | The evidence matrix (C1–C7) | C3 caught a real filter bug (Tel Aviv, IL read as Illinois); C2b: 68 "new" postings dated before Day 1; C5: Zoox pay only in a structured field | `EVIDENCE.md` §2 |
 | Memory | 6 versions, every write logged, every fact sourced | `memory/` |
 | SEEDED premortem | Rule off: the predicted lost update happened. Rule on: the stale write was rejected and recomputed. Stale lock: reported, not broken | `out/seeded/premortem/` |
+| SEEDED premortem, mid-write | Prediction committed first; all 7 predictions right | `out/seeded/premortem-midwrite/`, PLAN.md §15 |
 | SEEDED injection, planted 99 | 8/8 conditions; 99 vs a recount of 277 caught by key, report refused | `out/seeded/` |
 
 ## Files

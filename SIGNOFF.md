@@ -9,6 +9,7 @@
 | The JS4 ceilings match PLAN.md §10 | `test_js4_budgets_match_plan` |
 | A stale write is rejected and shown; the worker re-reads and recomputes (not a resend); repeated contention stops | `tests/test_js4_memory.py`; SEEDED premortem, rule on (`out/seeded/premortem/rule_on/memory/writes.jsonl`) |
 | Without the rule an update is silently lost, and the rule can't be switched off on the real memory | `test_rule_off_silently_loses_an_update`, `test_rule_off_is_refused_on_the_real_memory`; SEEDED premortem, rule off |
+| A worker killed mid-write leaves `notes.json` intact (the old version), the lock held, no log line, and a stray temporary file; the version numbers stay continuous | SEEDED mid-write premortem: my 7 predictions, committed before the trigger (`c17b102`), all right (`out/seeded/premortem-midwrite/result.json`) |
 | A dead lock holder is reported, not broken; only an approved clear removes it | `test_lock_of_a_dead_process_is_reported_not_broken`; SEEDED stale-lock case |
 | Every remembered fact has a source, and memory never stores a bare "live" | `TestProvenance`; `memory.unsourced()` = 0 on the final real memory |
 | JS2's retry rule, request counting (hops included) and the deadline rule | `tests/test_js4_collect.py` |
@@ -56,20 +57,22 @@
   - checking the reviewer's claims
 
 **Not checked:**
-1. **A real race between the two workers.** In the real runs their writes never overlapped, so the revision rule was exercised only by
+1. **Recovery after a crash.** A killed write leaves no log line and a stray temporary file labeled with the next version number. The
+   mid-write premortem showed this gap, but no recovery or cleanup was built or tested.
+2. **A real race between the two workers.** In the real runs their writes never overlapped, so the revision rule was exercised only by
    the SEEDED premortem and the tests, on one machine and one disk.
-2. **Whether "live" means the job is still open for applications.** A 200 comes from the same ATS that lists the posting, so a job
+3. **Whether "live" means the job is still open for applications.** A 200 comes from the same ATS that lists the posting, so a job
    closed by the company but still served passes both.
-3. **A dropped-off posting that is still live.** None turned up in the 19 looked up, so "list absence is not gone" is designed and
+4. **A dropped-off posting that is still live.** None turned up in the 19 looked up, so "list absence is not gone" is designed and
    tested, but not shown on real data.
-4. **The 209 genuinely new postings, by hand.** The filter kept none of them, and I haven't labeled any. A miss there would be
+5. **The 209 genuinely new postings, by hand.** The filter kept none of them, and I haven't labeled any. A miss there would be
    invisible.
-5. **Location on Greenhouse (C3), and omissions beyond the 13 shortlisted postings (C4).** The scan's word list is incomplete: my own
+6. **Location on Greenhouse (C3), and omissions beyond the 13 shortlisted postings (C4).** The scan's word list is incomplete: my own
    reading found "the legal right to work" in a posting the scan reported clean. The JS3 claim checker's "list of
    alternatives" bug is still unfixed.
-6. **The 40 Lever postings whose description the filter never read** (empty `descriptionPlain`). The JS2 parser has the same gap, so
+7. **The 40 Lever postings whose description the filter never read** (empty `descriptionPlain`). The JS2 parser has the same gap, so
    JS3's results do too. Not fixed: the parser would change the filter's input after the real runs.
-7. **How independent the span checks are:** after the dry-run fix, C4(a) and C5's span check share the filter's text cleaning.
+8. **How independent the span checks are:** after the dry-run fix, C4(a) and C5's span check share the filter's text cleaning.
 
 **Not claiming:**
 - that the plan is right, only that the checker found it runnable

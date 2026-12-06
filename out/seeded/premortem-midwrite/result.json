@@ -1,0 +1,102 @@
+{
+ "SEEDED": true,
+ "prediction": "PLAN.md section 15, committed in c17b102 before this script existed",
+ "paused_before_rename": true,
+ "killed_pid": 94982,
+ "before": {
+  "version": 1,
+  "sha256": "d7f580f160474aaeac7d21c1e266233aefbdf6ae8c25b3dbbd111d25091a1523"
+ },
+ "after_kill": {
+  "notes_sha_unchanged": true,
+  "notes_readable": true,
+  "notes_version": 1
+ },
+ "temporary_files": {
+  ".tmp-94982-2.json": 2
+ },
+ "lock_after_kill": {
+  "pid": 94982,
+  "worker": "W-L",
+  "at": "2026-12-06T06:04:56-05:00"
+ },
+ "writes_after_kill": [
+  {
+   "at": "2026-12-06T06:04:56-05:00",
+   "base": 0,
+   "current": 0,
+   "new": 1,
+   "note": "SEEDED: trimmed copy of memory/versions/v0002.json.gz",
+   "outcome": "accepted",
+   "revision_rule": true,
+   "worker": "seed"
+  }
+ ],
+ "next_writer_first": "{\"worker\": \"W-G\", \"result\": \"stale_lock\", \"holder\": {\"pid\": 94982, \"worker\": \"W-L\", \"at\": \"2026-12-06T06:04:56-05:00\"}}",
+ "next_writer_after_clear": "{\"worker\": \"W-G\", \"result\": \"written\", \"version\": 2}",
+ "final_version": 2,
+ "versions": [
+  "v0001.json.gz",
+  "v0002.json.gz"
+ ],
+ "writes": [
+  {
+   "at": "2026-12-06T06:04:56-05:00",
+   "base": 0,
+   "current": 0,
+   "new": 1,
+   "note": "SEEDED: trimmed copy of memory/versions/v0002.json.gz",
+   "outcome": "accepted",
+   "revision_rule": true,
+   "worker": "seed"
+  },
+  {
+   "at": "2026-12-06T06:04:56-05:00",
+   "holder": {
+    "at": "2026-12-06T06:04:56-05:00",
+    "pid": 94982,
+    "worker": "W-L"
+   },
+   "outcome": "stale_lock_refused",
+   "worker": "W-G"
+  },
+  {
+   "approved_by": "Ethan (--clear-lock on the mid-write premortem command line, run by Claude)",
+   "at": "2026-12-06T06:04:56-05:00",
+   "holder": {
+    "at": "2026-12-06T06:04:56-05:00",
+    "pid": 94982,
+    "worker": "W-L"
+   },
+   "outcome": "lock_cleared"
+  },
+  {
+   "at": "2026-12-06T06:04:56-05:00",
+   "base": 1,
+   "current": 1,
+   "new": 2,
+   "note": "SEEDED mid-write premortem",
+   "outcome": "accepted",
+   "revision_rule": true,
+   "worker": "W-G"
+  }
+ ],
+ "changes_present": {
+  "W-G": true,
+  "W-L": false
+ },
+ "predictions_right": {
+  "1 notes.json is still the last good version (N), complete and readable": true,
+  "2 a complete temporary file holding version N+1 is left behind": true,
+  "3 the lock is still held by the dead worker": true,
+  "4 the killed write leaves no trace in writes.jsonl": true,
+  "5 the next worker reports a stale lock naming the dead worker, and writes nothing": true,
+  "6 after --clear-lock, the next write is accepted as version N+1, no gap or duplicate in versions/": true,
+  "7 the dead worker's change is missing, and nothing claims it was saved": true
+ },
+ "design_wrong_conditions_seen": {
+  "notes.json broken, half-written, or holding the dead worker's version": false,
+  "the lock broken without --clear-lock, or written straight through": false,
+  "a gap or a duplicate in the version numbers": false
+ }
+}

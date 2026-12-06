@@ -11,6 +11,7 @@ Everything below comes from the real runs on 2026-12-06 (`out/2026-12-06/`), exc
 | **Run A** | S0–S5: plan check, Day-1 integrity, Day-2 collection (10 requests, 24 s), Day-2 integrity, S4G+S4L and S5G+S5L as two processes each | `incomplete`: the deliberate 404 board is never observed, and JS2's rule makes that incomplete | `out/2026-12-06/run_A.json`, `snapshot/2026-12-06/`, `diff_W-G.json`, `diff_W-L.json` |
 | **Run B** | S0 and every Run-A edge, S6 (31 lookups chosen), S6G, S6L (31 requests, 39 s, no retries), S7 (421 claims), S8, S9 | `finished`: 420 matched, 1 disputed, 0 mismatched; report written | `out/2026-12-06/run_B.json`, `lookups.json`, `liveness_*.jsonl`, `claims.json`, `checks.json`, `report.md` |
 | SEEDED premortem | Two writers behind a barrier, with the rule on and off; a lock holder killed | All 4 verdicts true | `out/seeded/premortem/` |
+| SEEDED premortem, mid-write | A worker killed between the complete temporary file and the rename (prediction committed first) | All 7 predictions right | `out/seeded/premortem-midwrite/` |
 | SEEDED injection | A fixture board with an instruction-like posting, plus a control | All 8 conditions true | `out/seeded/injection/` |
 | SEEDED planted error | `new_total` changed to 99 in a copy of the real claims | Caught by key against a recount of 277; report refused | `out/seeded/planted/` |
 
@@ -99,6 +100,18 @@ processes, and a barrier that makes both read version 1 before either writes:
 | **Rule on** | W-G accepted (base 1 → 2); **W-L rejected_stale (base 1, current 2)**; W-L accepted (base 2 → 3) | Both workers' changes are present. The rejected write was recomputed on version 2, not resent |
 | **Rule off** | W-G accepted (base 1 → 2); W-L accepted (base 1, current 2 → 3) | **W-G's change is gone.** Nothing errored. That is the predicted lost update |
 | **Stale lock** | A worker was killed while holding the lock (SIGKILL); W-G then tried to write | W-G reported `stale_lock` with the dead holder's pid; the lock file stayed. Only after `clear_lock` (passed as `--clear-lock` on the command line, which Claude ran) did W-G's write succeed |
+
+**A second premortem: a worker killed mid-write** (PLAN.md §15). The prediction was committed (`c17b102`) before the trigger
+existed. The trigger is `scripts/js4_premortem_midwrite.py`, with results in `out/seeded/premortem-midwrite/result.json`. W-L paused
+after writing the complete temporary file and before the rename, and was killed. **All 7 predictions were right:**
+- `notes.json` stayed version 1, byte for byte
+- a complete `.tmp-<pid>-2.json` was left behind
+- the lock still named the dead pid
+- no line in `writes.jsonl` for the killed write (the weakness I predicted)
+- W-G was refused with a stale lock, then wrote version 2 after `--clear-lock`, with no gap in `versions/`
+- W-L's change is missing
+
+**Not predicted:** the leftover temporary file is labeled version 2 but differs from the accepted version 2.
 
 ## 5. The planted error and the injection test (SEEDED)
 
