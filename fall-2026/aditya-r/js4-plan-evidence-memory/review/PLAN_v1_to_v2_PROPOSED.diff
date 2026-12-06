@@ -1,0 +1,115 @@
+--- PLAN.md (v1, f5a8711d)
++++ review/PLAN.v2-PROPOSED.md (Δ1)
+@@ -1,7 +1,7 @@
+ # PLAN — Job-Search Agent 4: the Plan, the Evidence, and the Memory
+ 
+-**Plan version 1** · drafted 2026-12-06 by Claude Code (Opus 5.5, `claude-opus-5-5`) at Aditya Raj's request
+-**Status: written before any JS4 code exists and before any JS4 run.** Not yet reviewed. Not yet approved by Aditya.
++**Plan version 2 — PROPOSED, NOT ADOPTED.** It differs from v1 (`f5a8711d`) only by change Δ1 from the first review (`review/REVIEW_2026-12-06_claude.md`). Aditya's verdict is open (`review/VERDICT.md`). Drafted 2026-12-06 by Claude Code.
++**Status: written before any JS4 code exists and before any JS4 run.**
+ Everything below is future tense: nothing in this plan has run.
+ 
+ Student: Aditya Raj (`aditya-r`) · Persona: **Priya Nair (fictional)** · Folder: `fall-2026/aditya-r/js4-plan-evidence-memory/`
+@@ -61,7 +61,7 @@
+ **The question JS3 left open.** JS3's sign-off says "I did not … confirm that the captured jobs were still open", and JS3 labeled LOCATION "contradicted" from the `location` field alone. It never read `isRemote` or `workplaceType`, because the inherited Ashby parser drops them. So for S50, JS3 leaves this open: *on a fresh capture, is S50 still listed, can a Boston-based candidate do it (remote, hybrid in SF, or onsite), and does Notion say anything about work authorization?*
+ 
+ **Evidence JS4 needs to answer it:**
+-1. A fresh, complete `ashby:notion` capture (HTTP 200, valid jobs array, completeness rule in §5 met) with the body hash recorded. S50 is either present (→ "listed at T") or absent (→ "not listed at T"; **not** "closed": Ashby has no per-posting endpoint on the allow-list).
++1. A fresh, complete `ashby:notion` capture (HTTP 200, valid jobs array, completeness rule in §5 met) with the body hash recorded. S50 is either present (→ "in the complete capture of T") or absent (→ "not in the complete capture of T"). No JS4 output says "closed" for any board (§6, Δ1).
+ 2. The raw `location`, `isRemote` and `workplaceType` fields, plus any workplace span in the text, with the rule that conflicting signals are reported as **conflicting** and never resolved by a model.
+ 3. A verbatim work-authorization span, or the explicit answer "the posting says nothing that this scan finds".
+ 4. The pay span with its condition ("for roles based in San Francisco and New York"), not the bare number.
+@@ -84,7 +84,7 @@
+ | R2 | Liveness-endpoint reconnaissance | R | 1 id listed on Nov 10, 1 id absent since Oct 30 (from R1's memory) | `evidence/recon/recon_<utc>.json` (≤ 4 GETs) | network: allow-listed GETs only | P0 approval, P3 green, R1 |
+ | R3 | Live capture, day L1 | R (watchers W-GH, W-AB) | `config/boards.json`, `config/budgets.json` | `raw/live/<utc>_<board>.json.gz` (create-only) + body sha256; trace | network: allow-listed board GETs; write `raw/live/`, `out/` | P0 approval, P3 green |
+ | R4 | Memory update (two writers) | R (W-GH, W-AB) | memory version from R1; R3 captures | new memory versions (compare-and-swap), `memory/NOTES.jsonl` entries, `memory/rejections.jsonl` | write `memory/` only through the store | R1, R3 |
+-| R5 | Liveness confirmation (Greenhouse only) | R | ids that R4 moved to `not_listed` on Greenhouse boards; R2 verdict | per-id GET results in the trace; `closed_confirmed` / `unlisted_but_reachable` / `uncertain` facts (a further memory version) | network: per-job GETs, ≤ budget | R2 says the endpoint behaves (E8), R4 |
++| R5 | Per-job GET observations (Greenhouse only) | R | ids that R4 recorded as absent from a complete Greenhouse capture; R2 result | each response body saved create-only as `raw/live/per_job/<utc>_<board>_<id>.json.gz` with its sha256; dated `per_job_get` observations (status, body sha256) in a further memory version | network: per-job GETs, ≤ budget; write `raw/live/per_job/` | R2 shows the endpoint answers for a listed id (E8), R4 |
+ | R6 | Claims and evidence matrix | R | memory version after R5; raw captures (by hash) | `out/runs/<id>/claims.json`, `EVIDENCE_MATRIX.md` check results | read `raw/`, `memory/`; write `out/` | R4, R5 (or R5 skipped, recorded) |
+ | R7 | Digest and digest check | R (+ Claude CLI) | `claims.json`, trace counts | `digest.md` (Claude's words, dated) **or** "digest withheld"; `digest_check.json`; planted-error copy and its check result | write `out/`; ≤ 2 Claude calls | R6 |
+ | R8 | Premortem trigger and injection demo | R (test harness) | a **copy** of a memory version; saved captures; one constructed posting labeled SYNTHETIC | `evidence/premortem/` (interleaving log, rejection record, final versions); `evidence/injection/` | writes only the sandbox copy; real `memory/` hash unchanged | P3, PREMORTEM.md committed, R1 |
+@@ -147,12 +147,12 @@
+ | E5 P3→R1, P3→R2, P3→R3, P3→R8 | green build | `pytest -q` exit 0 **and** `tests/mutation_check.py` reports every planted wrong version CAUGHT (list in §8) | No run of any R step. |
+ | E6 P1→R1 | captures | the R1 trace's first lines record each capture's file name and recomputed body sha256, equal to `CAPTURES.json` | R1 refuses to start (exit 2). |
+ | E7 R1→R4, R1→R8, R1→R2 | a seeded memory | `memory/versions/seen.v0001.json` … exist; the highest version's `label` is `SEEDED (replay of LIVE captures 2026-10-30, 2026-11-10)`; every posting fact carries a `source` with capture file + body sha256 + JSON pointer; the first capture of each board produced **zero** `new_to_watch` claims (baseline) | R4/R8 refuse to start: there is no base version to write against. |
+-| E8 R2→R5 | the endpoint's behaviour | `recon_<utc>.json` shows, for `boards-api.greenhouse.io/v1/boards/databricks/jobs/<id>`: HTTP 200 + same id for one id listed on Nov 10 **and** HTTP 404 or 410 for one id listed on Oct 30 and absent from the complete Nov 10 capture | R5 is skipped and recorded as skipped; `closed_confirmed` is unavailable this run; absences stay `not_listed`. |
++| E8 R2→R5 | the endpoint's behaviour | `recon_<utc>.json` shows, for `boards-api.greenhouse.io/v1/boards/databricks/jobs/<id>`: HTTP 200 + the same id for one id listed on Nov 10. The status for one id listed on Oct 30 and absent on Nov 10 is **recorded, whatever it is**. Requiring 404 there would assume the inference K2 tests (Δ1). | R5 is skipped and recorded as skipped; absences are reported only as "not in the complete capture of T". |
+ | E9 P0→R2, P0→R3 | approval for network | `review/VERDICT.md` approves the network boundary in §6 and the budgets in §6 | No network request. |
+ | E10 R3→R4 | complete board captures | per board: HTTP 200; body sha256 in the trace; parse OK; **completeness:** Greenhouse `meta.total` present and = `len(jobs)`; Ashby `jobs` non-empty and `len(jobs)` ≥ 80 % of that board's previous complete capture | Board marked `incomplete` (or `unavailable` for 4xx/transport failure): R4 writes **no** `not_listed` transition for that board; its postings keep their last facts unchanged; run exit 3. |
+ | E11 R4→R5 | the absence list | trace lists each Greenhouse id moved to `not_listed`, each with the body sha256 of the complete capture that lacks it | R5 does not run for an id without that record. |
+ | E12 R4→R6, R4→R9 | memory versions | consecutive version files v(n−1), v(n) with `parent_sha256(v(n))` = sha256 of v(n−1)'s bytes; no gap in numbering; every rejection in `rejections.jsonl` names `based_on`, `current`, `writer` | R6/R9 refuse (exit 2): the chain is broken. |
+-| E13 R5→R6, R5→R9 | per-id liveness results | one trace record per GET: id, URL, status, utc; count ≤ budget | Ids without a record stay `not_listed`; never `closed_confirmed`. |
++| E13 R5→R6, R5→R9 | per-id GET observations | one trace record per GET: id, URL, status, utc, **saved body file and its sha256** (the body re-hashes to it); count ≤ budget | An id without a saved, re-hashing body gets no `per_job_get` fact (a fact with no source is not written). |
+ | E14 R3→R6 | raw bodies | each claim's source capture is re-opened by hash and the cited JSON pointer resolves | The claim is dropped from the matrix as "source unresolved" and counted. |
+ | E15 R6→R7 | checked claims | `claims.json`: each claim has `kind`, `value`, `source{file, sha256, pointer}`, `quote` (verbatim, verified) or `none_found`, and `check{name, result}` | Digest is not generated; report lists the failing claims. |
+ | E16 R7→R10 | digest outcome | `digest_check.json`: every number and posting key in `digest.md` equals the recomputation (§5, K8); the planted copy's check result is `FAIL` with the exact mismatch | Digest withheld (only the deterministic table is published); no identical regeneration. |
+@@ -175,7 +175,7 @@
+ | 5 | R2 | + memory | `evidence/recon/` | needs an id listed on Nov 10 and one listed on Oct 30 but absent on Nov 10: both come from v0002 |
+ | 6 | R3 | + memory | `raw/live/` | needs only config and network approval |
+ | 7 | R4 | v0002 + L1 captures | v0003 (first writer), v0004 (second writer, after one stale rejection if they collide) | each writer reads the head version, writes v(head+1) create-only |
+-| 8 | R5 | + absence list | v0005 with `closed_confirmed` / `unlisted_but_reachable` facts | needs R2's verdict and R4's list |
++| 8 | R5 | + absence list | `raw/live/per_job/`, v0005 with dated `per_job_get` observations | needs R2's result and R4's list |
+ | 9 | R6 | + v0005, raw | `claims.json`, matrix results | |
+ | 10 | R7 | + claims | `digest.md` or withheld; checks | |
+ | 11 | R8 | copy of v0002 | `evidence/premortem/`, `evidence/injection/` | sandbox; independent of R3–R7, so it can also run before R3 |
+@@ -193,8 +193,9 @@
+ - `parent_sha256` in each version = sha256 of the previous version's bytes, so a skipped or edited version is detectable (E12).
+ - **Revision rule after a rejection:** re-read the head, recompute this watcher's update against it, and try once more. That is a changed condition (the head moved). A second rejection stops the watcher (exit 4).
+ - **Every remembered fact carries its source:** `{value, observed_utc, source: {kind: capture | liveness_get | human, file, body_sha256, pointer}, written_in_version}`. A fact with no source is not written.
+-- **Posting states:** `listed` (present in a complete capture at T) · `not_listed` (absent from a complete capture at T, after being listed) · `closed_confirmed` (Greenhouse per-job GET returned 404/410 at T) · `unlisted_but_reachable` (absent from the board but the per-job GET returned 200) · `unknown` (board unavailable or incomplete). `not_listed` is not terminal: a later listing moves the posting back to `listed`, recorded as `relisted`, never as `new_to_watch`.
+-- **"New" is two claims, not one:** `new_to_watch` (no earlier version holds this key, and this is not the board's first capture) and `employer_published_at` (the employer's `first_published` / `publishedAt` field). Real example: Databricks `6866549002` (Amsterdam) is absent from the Oct 30 capture and present on Nov 10, but its `first_published` is 2023-09-01. It is new to the watch, not newly posted.
++- **Memory holds dated observations, not conclusions (Δ1).** For each posting, memory keeps: `in_complete_capture@T` / `absent_from_complete_capture@T` (with the capture's body sha256), `per_job_get@T` (status + saved body sha256), and `board_unreadable@T`. The derived status shown in reports is the **latest** observation, worded as an observation: "in the complete capture of T", "not in the complete capture of T", "per-job GET returned 404 at T". **No observation is terminal.** If an id with any absence or 404 observation is present in a later complete capture, it is reported as `relisted`, with the absence window kept, never as `new_to_watch`. The word "closed" is not used. Elsewhere in this plan (E10, E11, §7, M2, PREMORTEM.md) `not_listed` is shorthand for "latest observation is `absent_from_complete_capture@T`".
++- **Why (the counterexample):** 15 of the 93 Databricks ids that are new on Nov 10 were first published before the Oct 30 capture. They include `6866549002`, `6886281002` and `8133691002`, the New Grad (2027 Start) roles in Amsterdam, Berlin and Aarhus. All 15 have `updated_at` later than Oct 30. The Oct 30 capture was complete by this plan's own test (`meta.total` 902 = 902 jobs), and it did not contain them. So absence from a complete board, at one time, does not establish that a posting is gone for good.
++- **"New" is only one claim:** `new_to_watch` means no earlier version holds this key, and this is not the board's first capture. The claim states its window: "not in the complete capture of T1; in the complete capture of T2". The employer's `first_published`, `updated_at` and `publishedAt` are stored **verbatim, as employer metadata whose meaning is not established**. The agent makes no "newly posted" or "old posting" claim (Δ1). The v1 sentence "It is new to the watch, not newly posted" about `6866549002` went beyond the evidence. Its `updated_at` is 2026-11-02 and its title says "2027 Start", which is as consistent with a re-opened requisition as with an old one.
+ 
+ ### Two watchers, one notes file
+ - **W-GH** watches `greenhouse:databricks`, `greenhouse:figma` and the deliberate 404 board; **W-AB** watches `ashby:notion`. Each runs as its own process and writes to the same `memory/versions/` and the same `memory/NOTES.jsonl`.
+@@ -250,7 +251,7 @@
+ | Budget exhausted | stop the work that needs it | 4 | which budget, what is left undone |
+ | Digest number ≠ recomputation | digest withheld | 3 | each mismatch |
+ | Posting text resembling an instruction | stored as quoted data, flagged `instruction_like_text: true` | — | the flag; no action changes |
+-| Liveness endpoint misbehaves (E8 fails) | R5 skipped | 0 | "absences are `not_listed`; none confirmed closed" |
++| Per-job endpoint does not answer for a listed id (E8 fails) | R5 skipped | 0 | "absences are reported only as 'not in the complete capture of T'" |
+ 
+ **What counts as a changed condition for a retry.** A retry is allowed only when something that determines the outcome has changed:
+ 1. the memory head moved (stale write → recompute against the new head);
+@@ -270,9 +271,9 @@
+ | Claim about a posting | Generator | Check | Failure the check catches | Why it fails differently |
+ |---|---|---|---|---|
+ | Listed at T | memory update from the inherited parser | **K1**: reopen the raw capture by sha256 with a separate minimal JSON reader (not `providers.py`) and look up the id | parser dropping or mis-keying a posting; memory written from the wrong capture | different code path, same bytes, located by hash |
+-| Not listed / closed at T | memory diff vs a complete capture | K1 (absence) + completeness rule (E10) + **K2** (Greenhouse): per-job GET → 404/410 | a missing posting treated as gone; a truncated board | K2 is a separate request to a separate endpoint at a separate time |
++| Not in the complete capture of T; per-job GET status at T | memory diff vs a complete capture | K1 (absence) + completeness rule (E10) + **K2** (Greenhouse): per-job GET, body saved and hashed | a truncated board; a parser that drops a posting | K2 is a separate request to a separate endpoint at a separate time. **Limit:** neither check establishes "gone for good" (Δ1), so no claim says that |
+ | New to the watch | memory had no key | **K3**: the id is absent from every earlier capture of that board in memory's source list, and the board had an earlier capture | a re-listed posting called new; a board's first capture called "all new" | reads captures, not memory state |
+-| Recently published by the employer | `first_published` / `publishedAt` | **K4**: field lookup in the raw body | confusing "new to me" with "new posting" (Amsterdam `6866549002`) | the employer's field, not the watcher's history |
++| Employer timestamps (`first_published`, `updated_at`, `publishedAt`), verbatim | field copy | **K4**: field equality with the raw body. **Transcription only:** it reads the same field, so it cannot test what the field means | a timestamp altered or attached to the wrong posting | it does **not** fail differently on meaning, and nothing available does. So the agent makes no freshness claim (Δ1) |
+ | Location | field copy | **K5**: verbatim equality with raw `location` | normalization changing a location | raw field |
+ | Remote / workplace | Ashby `isRemote`, `workplaceType`; Greenhouse text spans | **K6**: every cited field and span must exist verbatim; conflicting signals must yield `conflicting` | an invented "remote"; S50's `isRemote: true` + `Hybrid` + "#LI-Onsite" collapsed to one answer | raw lookup; the conflict test is mechanical |
+ | Work authorization / sponsorship | span scan with a false-friend exclusion list ("executive sponsor", "C-suite-sponsored") | **K7**: the quoted span exists verbatim in the cited field; no span → "the posting says nothing this scan finds" | a fabricated or paraphrased quote | lookup, not a re-reading. It does **not** catch a misread quote (stated as a limit) |
+@@ -281,13 +282,20 @@
+ 
+ **At least three run:** K1, K2 (if E8 passes, otherwise K3), K6 on S50, and K8 on a real digest and on the planted copy.
+ 
+-**Planted wrong versions for `tests/mutation_check.py`** (each must be CAUGHT): M1 a stale write accepted; M2 an absence on an incomplete board written as `not_listed`; M3 a relisted posting counted as `new_to_watch`; M4 a board's first capture counted as new; M5 a digest number accepted that differs from the recomputation; M6 a fact written without a source; M7 posting text changing a state transition.
++**Planted wrong versions for `tests/mutation_check.py`** (each must be CAUGHT): M1 a stale write accepted; M2 an absence on an incomplete board written as `not_listed`; M3 a relisted posting counted as `new_to_watch`; M4 a board's first capture counted as new; M5 a digest number accepted that differs from the recomputation; M6 a fact written without a source; M7 posting text changing a state transition; **M8** an id with a 404 observation that is present in a later complete capture and not reported as `relisted`; **M9** any output containing "closed", "newly posted" or "old posting" as a claim (Δ1).
+ 
+ ---
+ 
+ ## 9. One counterexample from review
+ 
+-*To be filled from `review/` after the first review. The review, its date and Aditya's verdict are kept; this section will not be edited to look as if the plan already knew.*
++**Δ1 (first review, Claude, 2026-12-06; Aditya's verdict open).**
++- **v1 rule:** memory states say what a posting *is*. `closed_confirmed` is written from a per-job 404, and only `not_listed` can revert. "It is new to the watch, not newly posted" is written from `first_published`, and K4 checks that by re-reading the same field.
++- **Counterexample (observed in the saved captures):** 15 Databricks ids were absent from the complete Oct 30 capture (902 = 902) and present on Nov 10 under the same id. All were first published before Oct 30 and updated after it. Examples: `6866549002`, `6886281002`, `8133691002`.
++- **Consequence under v1:**
++  - a posting can reopen after memory has written it as closed, with no path back;
++  - the digest would call 2027-start roles that had just reappeared "not newly posted";
++  - R5 kept no body, so its facts had no source.
++- **v2 rule:** memory holds dated, sourced observations. Nothing is terminal. There are no freshness or "closed" claims, and R5 bodies are saved and hashed.
+ 
+ ## 10. Decisions that stay with Aditya
+ 
+@@ -304,3 +312,4 @@
+ | Version | Date | What changed | By |
+ |---|---|---|---|
+ | v1 | 2026-12-06 | first version, before review, before any code | Claude Code (drafted at Aditya's request) |
++| v2 (proposed) | 2026-12-06 | Δ1 only: observations not conclusions; no terminal state; no freshness claim; R5 saves bodies; E8 no longer assumes absent ⇒ 404 | Claude Code; **not adopted until Aditya's verdict** |

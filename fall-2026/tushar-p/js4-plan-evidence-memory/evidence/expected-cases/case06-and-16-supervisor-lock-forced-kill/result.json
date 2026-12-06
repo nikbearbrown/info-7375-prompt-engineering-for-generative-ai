@@ -1,0 +1,194 @@
+{
+  "label": "SYNTHETIC / OFFLINE fixture - not a live observation",
+  "holder_record": {
+    "kind": "live",
+    "run_id": "run-synthetic-holder",
+    "root": "<scratch>/supervisor/out",
+    "started_at": "2026-12-04T17:40:30.439772Z",
+    "stop_after_s": 3.0,
+    "kill_after_s": 5.0,
+    "events": [
+      {
+        "elapsed_s": 0.0,
+        "at": "2026-12-04T17:40:30.439889Z",
+        "event": "lock-acquired",
+        "lock": ".js4-root.lock"
+      },
+      {
+        "elapsed_s": 0.002,
+        "at": "2026-12-04T17:40:30.441464Z",
+        "event": "child-started",
+        "pid": 60707,
+        "module": "agent.controller",
+        "args": [
+          "--config",
+          "<scratch>/supervisor/boards.json",
+          "--out",
+          "<scratch>/supervisor/out",
+          "--run-id",
+          "run-synthetic-holder",
+          "--offline-fixtures",
+          "<scratch>/supervisor/hang.json"
+        ]
+      },
+      {
+        "elapsed_s": 3.042,
+        "at": "2026-12-04T17:40:33.482034Z",
+        "event": "stop-requested",
+        "signal": "SIGTERM"
+      },
+      {
+        "elapsed_s": 5.003,
+        "at": "2026-12-04T17:40:35.442603Z",
+        "event": "forced-kill",
+        "signal": "SIGKILL"
+      },
+      {
+        "elapsed_s": 5.058,
+        "at": "2026-12-04T17:40:35.497769Z",
+        "event": "child-exited",
+        "returncode": -9
+      },
+      {
+        "elapsed_s": 5.129,
+        "at": "2026-12-04T17:40:35.568416Z",
+        "event": "cleanup-done"
+      }
+    ],
+    "child_returncode": -9,
+    "memory_check": {
+      "result": "consistent",
+      "version": 1
+    },
+    "incomplete_record": "supervisor/run-synthetic-holder.incomplete-run.json",
+    "exit_code": 6
+  },
+  "incomplete_record": {
+    "run_id": "run-synthetic-holder",
+    "kind": "live",
+    "termination": "SIGKILL",
+    "returncode": -9,
+    "stop_requested": true,
+    "forced_kill": true,
+    "elapsed_s": 5.06,
+    "memory_check": {
+      "result": "consistent",
+      "version": 1
+    },
+    "artifacts": [
+      "runs/run-synthetic-holder/pre-run-memory.json",
+      "runs/run-synthetic-holder/trace.jsonl"
+    ],
+    "note": "No success is claimed and memory was not repaired."
+  },
+  "competitors": {
+    "during-controller": {
+      "exit": 5,
+      "stdout": "",
+      "stderr": "refused (exit 5): output root <scratch>/supervisor/out is locked by another supervisor; nothing was started",
+      "memory_unchanged": true,
+      "memory_state": {
+        "memory.json": "fdde2f938a8ac86e9cf2668454cd259917ae5745070b514ff441943692b210e8",
+        "version": 1,
+        "snapshots": {
+          "v1.json": "fdde2f938a8ac86e9cf2668454cd259917ae5745070b514ff441943692b210e8"
+        }
+      },
+      "new_run_folders": []
+    },
+    "during-cleanup": {
+      "exit": 5,
+      "stdout": "",
+      "stderr": "refused (exit 5): output root <scratch>/supervisor/out is locked by another supervisor; nothing was started",
+      "memory_unchanged": true,
+      "memory_state": {
+        "memory.json": "fdde2f938a8ac86e9cf2668454cd259917ae5745070b514ff441943692b210e8",
+        "version": 1,
+        "snapshots": {
+          "v1.json": "fdde2f938a8ac86e9cf2668454cd259917ae5745070b514ff441943692b210e8"
+        }
+      },
+      "new_run_folders": []
+    },
+    "during-import": {
+      "exit": 5,
+      "stdout": "",
+      "stderr": "refused (exit 5): output root <scratch>/supervisor/import-root is locked by another supervisor; nothing was started",
+      "memory_unchanged": false,
+      "memory_state": {
+        "memory.json": null,
+        "version": null,
+        "snapshots": {}
+      },
+      "new_run_folders": []
+    }
+  },
+  "import_record": {
+    "kind": "import",
+    "run_id": "import-synthetic",
+    "root": "<scratch>/supervisor/import-root",
+    "started_at": "2026-12-04T17:40:35.570099Z",
+    "stop_after_s": 115,
+    "kill_after_s": 120,
+    "events": [
+      {
+        "elapsed_s": 0.0,
+        "at": "2026-12-04T17:40:35.570228Z",
+        "event": "lock-acquired",
+        "lock": ".js4-root.lock"
+      },
+      {
+        "elapsed_s": 0.001,
+        "at": "2026-12-04T17:40:35.571462Z",
+        "event": "child-started",
+        "pid": 60712,
+        "module": "agent.importer",
+        "args": [
+          "--source",
+          "<scratch>/supervisor/import-src",
+          "--out",
+          "<scratch>/supervisor/import-root",
+          "--import-id",
+          "import-synthetic"
+        ]
+      },
+      {
+        "elapsed_s": 0.051,
+        "at": "2026-12-04T17:40:35.620929Z",
+        "event": "child-exited",
+        "returncode": 0
+      },
+      {
+        "elapsed_s": 0.051,
+        "at": "2026-12-04T17:40:35.621151Z",
+        "event": "cleanup-done"
+      }
+    ],
+    "child_returncode": 0,
+    "memory_check": {
+      "result": "consistent",
+      "version": 1
+    },
+    "exit_code": 0
+  },
+  "next_startup_check": {
+    "result": "consistent",
+    "version": 1
+  },
+  "after_release": {
+    "exit": 3,
+    "stdout": "incomplete (exit 3): run run-20261204T174035Z-fbe8c4; attempts 6; summary: runs/run-20261204T174035Z-fbe8c4/summary.json\nsupervisor: live run-20261204T174035Z-fbe8c4 child exit 3; supervisor exit 3; memory {'result': 'consistent', 'version': 3}; record: <scratch>/supervisor/out/supervisor/run-20261204T174035Z-fbe8c4.json",
+    "stderr": "",
+    "memory_unchanged": false,
+    "memory_state": {
+      "memory.json": "fdde2f938a8ac86e9cf2668454cd259917ae5745070b514ff441943692b210e8",
+      "version": 1,
+      "snapshots": {
+        "v1.json": "fdde2f938a8ac86e9cf2668454cd259917ae5745070b514ff441943692b210e8"
+      }
+    },
+    "new_run_folders": [
+      "run-20261204T174035Z-fbe8c4"
+    ]
+  }
+}

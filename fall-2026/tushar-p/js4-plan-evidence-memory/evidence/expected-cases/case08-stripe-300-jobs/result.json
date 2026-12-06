@@ -1,0 +1,65 @@
+{
+  "label": "SYNTHETIC / OFFLINE fixture - not a live observation",
+  "variant": "300",
+  "jobs_in_listing": 300,
+  "baseline": 777,
+  "threshold": 621.6,
+  "listing_outcome": "anomalous",
+  "reasons": [
+    "300 unique IDs is below 80% of the accepted baseline 777 (621.6)"
+  ],
+  "diff_available": false,
+  "aggregate_counts": {
+    "new": null,
+    "absent": null,
+    "still_present": null,
+    "unresolved": null,
+    "confirmed_gone": 0
+  },
+  "unavailable_reason": "listing anomalous: 300 unique IDs is below 80% of the accepted baseline 777 (621.6)",
+  "lookups": {
+    "candidates": 477,
+    "selected": 20,
+    "not_selected_cap": 457,
+    "checked": 20,
+    "unchecked": 0,
+    "unchecked_ids": [],
+    "results": {
+      "1000301": "unknown",
+      "1000302": "unknown",
+      "1000303": "unknown",
+      "1000304": "unknown",
+      "1000305": "unknown",
+      "1000306": "unknown",
+      "1000307": "unknown",
+      "1000308": "unknown",
+      "1000309": "unknown",
+      "1000310": "unknown",
+      "1000311": "unknown",
+      "1000312": "unknown",
+      "1000313": "unknown",
+      "1000314": "unknown",
+      "1000315": "unknown",
+      "1000316": "unknown",
+      "1000317": "unknown",
+      "1000318": "unknown",
+      "1000319": "unknown",
+      "1000320": "unknown"
+    }
+  },
+  "stripe_status_counts_before": {
+    "live": 777
+  },
+  "stripe_status_counts_after": {
+    "live": 777
+  },
+  "stripe_status_changes": 0,
+  "accepted_count_before": 777,
+  "accepted_count_after": 777,
+  "last_listing_after": "anomalous",
+  "exit": "incomplete",
+  "conflicting_ids": 0,
+  "jobs_in_response": 300,
+  "unique_ids": 300,
+  "declared_total": 300
+}

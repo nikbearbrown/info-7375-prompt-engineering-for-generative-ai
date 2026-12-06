@@ -1,0 +1,26 @@
+$ PYTHONDONTWRITEBYTECODE=1 /opt/anaconda3/bin/python3 checks/verify_memory_v1.py   # run 2026-12-05 22:35:50 EST / 2026-12-06T03:35:50Z
+memory/postings.json: version 1, written_by S0, 1502 postings
+  anthropic PASS  raw sha256 starts with the PLAN §1 pin  9c705a6bd2889b36…
+  anthropic PASS  raw ids unique  677
+  anthropic PASS  memory ids == raw ids  677 vs 677
+  anthropic PASS  memory ids == JS2 state seen_ids  677 vs 677
+  anthropic PASS  every key is '<board>:<id>'  
+  anthropic PASS  every fact labeled js2-import with this raw file's sha256  677 facts
+  anthropic PASS  every json_path jobs[i] points at that posting's id in the raw file  
+  anthropic PASS  board's last_listing_sha256 == raw sha256  
+  openai    PASS  raw sha256 starts with the PLAN §1 pin  faf9491cab0106cb…
+  openai    PASS  raw ids unique  825
+  openai    PASS  memory ids == raw ids  825 vs 825
+  openai    PASS  memory ids == JS2 state seen_ids  825 vs 825
+  openai    PASS  every key is '<board>:<id>'  
+  openai    PASS  every fact labeled js2-import with this raw file's sha256  825 facts
+  openai    PASS  every json_path jobs[i] points at that posting's id in the raw file  
+  openai    PASS  board's last_listing_sha256 == raw sha256  
+  memory    PASS  postings.json == postings.v1.json (bytes)
+  memory    PASS  write log's accepted postings v1 sha256 == file
+  memory    PASS  write log's accepted notes v1 sha256 == notes.json
+  memory    PASS  notes.json == notes.v1.json
+  memory    PASS  lock files exist and are empty
+postings.json sha256 b72e81e3d83148bf85ed4e626f24a62dc6a18abe4ee9a81c62f84754a5879f5b
+RESULT: all checks pass
+exit code: 0

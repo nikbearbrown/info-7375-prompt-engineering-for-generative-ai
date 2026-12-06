@@ -1,0 +1,20 @@
+$ PYTHONDONTWRITEBYTECODE=1 /opt/anaconda3/bin/python3 s12_checks.py --run-id day1-2026-12-05 --checks-dir checks/absence-fix-2026-12-05/s12-recheck-day1 --no-record   # run 2026-12-05 23:08:51 EST / 2026-12-06T04:08:51Z; reads the committed runs/ and memory/, writes nothing there
+S12 FAILED: 17 problem(s)  ->  checks/absence-fix-2026-12-05/s12-recheck-day1/day1-2026-12-05/checks.json
+  - anthropic: anthropic:5390992008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range"> £195,000 — £225,000 GBP'
+  - anthropic: anthropic:5433843008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range"> £185,000 — £185,000 GBP'
+  - anthropic: anthropic:5437933008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range"> €175.000 — €175.000 EUR'
+  - anthropic: anthropic:5473999008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range"> £160,000 — £200,000 GBP'
+  - anthropic: anthropic:5475136008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range"> €140.000 — €170.000 EUR'
+  - anthropic: anthropic:5477416008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range"> £375,000 — £640,000 GBP'
+  - anthropic: anthropic:5482967008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range"> €190.000 — €220.000 EUR'
+  - anthropic: anthropic:5484144008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range"> £325,000 — £390,000 GBP'
+  - anthropic: anthropic:5496899008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range"> €160.000 — €220.000 EUR'
+  - anthropic: anthropic:5497703008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range"> €265.000 — €310.000 EUR'
+  - anthropic: anthropic:5497776008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range"> €265.000 — €310.000 EUR'
+  - anthropic: anthropic:5497805008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range"> £160,000 — £215,000 GBP'
+  - anthropic: anthropic:5499991008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range"> €205.000 — €265.000 EUR'
+  - anthropic: anthropic:5502013008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range"> £165,000 — £190,000 GBP'
+  - openai: openai:b8ee8378-63a1-4741-a07f-647ece282dea remote is claimed 'not stated', but a location field says Remote: 'US - Remote'
+  - openai: openai:c233b365-dcda-4104-b6c1-793cf20c2b1b remote is claimed 'not stated', but a location field says Remote: 'Bangalore - Remote'
+  - openai: openai:f23e6564-d8a4-403c-87ac-5c77c810bf3d remote is claimed 'not stated', but a location field says Remote: 'US - Remote'
+exit code: 1

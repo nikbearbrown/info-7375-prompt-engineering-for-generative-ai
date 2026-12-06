@@ -1,0 +1,210 @@
+{
+ "called_at": "2026-11-30T10:27:01.945164Z",
+ "route": "claude -p (Claude Code CLI), --tools '', JSON schema",
+ "model_requested": "claude-haiku-5-5",
+ "model_used": [
+  "claude-haiku-5-5"
+ ],
+ "prompt_sha256": "638a323536a6a879870be1da6c040f738efd38eb2c300e1e180ad027e7b56546",
+ "why_selected": "seeded sample of ashby/notion (sample, not the kept set)",
+ "response": {
+  "duration_api_ms": 5658,
+  "stop_reason": "tool_use",
+  "session_id": "e0898d1d-923b-4464-9db2-135b0360bdb2",
+  "total_cost_usd": 0.0029245,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 9823,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 1071,
+   "output_tokens_details": {
+    "thinking_tokens": 763
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 9823,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1071,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 9823,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 9823
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 4129,
+    "outputTokens": 1094,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 9823,
+    "webSearchRequests": 0,
+    "costUSD": 0.0029245,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 763,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 9823,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "extra_usage_disabled",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"location\":{\"value\":\"Dublin, Ireland\",\"quote\":\"This role will be based in Dublin.\"},\"remote\":{\"value\":\"hybrid\",\"quote\":\"We work from our offices on Mondays, Tuesdays and Thursdays (our Anchor Days) because we do our best thinking and building together in person.\"},\"sponsorship\":{\"value\":\"not stated\",\"quote\":\"\"},\"pay\":{\"min\":94000,\"max\":105000,\"currency\":\"EUR\",\"period\":\"year\",\"quote\":\"The estimated range for total on target earnings (including base salary and on target incentive pay) for this role is €94,000 - €105,000 per year.\"}}",
+  "structured_output": {
+   "location": {
+    "value": "Dublin, Ireland",
+    "quote": "This role will be based in Dublin."
+   },
+   "remote": {
+    "value": "hybrid",
+    "quote": "We work from our offices on Mondays, Tuesdays and Thursdays (our Anchor Days) because we do our best thinking and building together in person."
+   },
+   "sponsorship": {
+    "value": "not stated",
+    "quote": ""
+   },
+   "pay": {
+    "min": 94000,
+    "max": 105000,
+    "currency": "EUR",
+    "period": "year",
+    "quote": "The estimated range for total on target earnings (including base salary and on target incentive pay) for this role is €94,000 - €105,000 per year."
+   }
+  },
+  "ttft_ms": 4300,
+  "type": "result",
+  "duration_ms": 5058,
+  "uuid": "df08ef0f-7ceb-4c1c-a68a-9a63098425d5",
+  "ttft_stream_ms": 817,
+  "time_to_request_ms": 88,
+  "time_to_request_phases_ms": {
+   "other": 2,
+   "system_prompt": 25,
+   "resume_other": 0,
+   "process_user_input": 2,
+   "input_attachments": 5,
+   "input_hooks": 1,
+   "conversation_append": 0,
+   "tool_pool_refresh": 1,
+   "init_message": 6,
+   "init_frame_send": 3,
+   "engine_pickup": 8,
+   "loop_entry": 4,
+   "message_prep": 0,
+   "model_config_wait": 2,
+   "autocompact": 1,
+   "request_announcements": 18,
+   "query_setup": 1,
+   "model_gates": 0,
+   "tool_schema_build": 1,
+   "message_normalization": 1,
+   "client_creation": 4,
+   "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 33,
+  "time_to_request_cpu_ms": 111,
+  "time_to_request_major_faults": 3,
+  "input_attachments_detail": {
+   "slowest_producer": "model",
+   "slowest_producer_ms": 1,
+   "cpu_ms": 7,
+   "major_faults": 0,
+   "setup_ms": 0,
+   "prompt_producers_ms": 0,
+   "ambient_start_ms": 2,
+   "ambient_wait_ms": 0,
+   "render_ms": 0,
+   "producers": 40,
+   "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+   "betas_ms": 0,
+   "waits_ms": 0,
+   "placement_ms": 1,
+   "render_ms": 0,
+   "after_ms": 0,
+   "other_ms": 0,
+   "tools": 1,
+   "new_schemas": 1
+  },
+  "message_normalization_detail": {
+   "before_ms": 0,
+   "normalize_ms": 1,
+   "images_ms": 0,
+   "post_process_ms": 0,
+   "after_ms": 0,
+   "other_ms": 0,
+   "messages": 13,
+   "wire_messages": 2
+  },
+  "request_build_detail": {
+   "records_ms": 0,
+   "system_ms": 0,
+   "headers_ms": 1,
+   "cache_break_record_ms": 0,
+   "plans_ms": 0,
+   "retry_setup_ms": 0,
+   "sent_build_ms": 2,
+   "record_attempt_ms": 0,
+   "other_ms": 0,
+   "sent_build_safety_context_ms": 0,
+   "sent_build_cache_breakpoints_ms": 0,
+   "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 817,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-27T09:54:18.231Z",
+  "_exit_code": 0
+ }
+}

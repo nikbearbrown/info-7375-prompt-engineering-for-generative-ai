@@ -1,0 +1,33 @@
+{
+ "label": "LIVE (JS4 run 20261206T205652Z_live)",
+ "budgets_sha256": "958f8ce72c04443d333c149d14b6f4d2ad94a77b5532d4d277441dcb9c36cc82",
+ "steps": {
+  "R2_A1": {
+   "calibration_id": "greenhouse:databricks:8091041002",
+   "calibration_capture": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+   "result": [
+    {
+     "posting": "greenhouse:databricks:8091041002",
+     "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8091041002",
+     "status": 200,
+     "observed_utc": "2026-12-06T20:56:52Z",
+     "body_sha256": "6602cecb4903d08505c861698e8194d78860b683e21f436a875a8e2833050e50",
+     "file": "raw/live/per_job/20261206T205652Z_live_recon_databricks_8091041002.json.gz",
+     "origin": "LIVE by JS4 run 20261206T205652Z_live (recon)"
+    }
+   ],
+   "body_id": 8091041002,
+   "recon_gets_used_total": 3
+  },
+  "E8_endpoint_answers_for_a_listed_id": true,
+  "R5_candidates": 211,
+  "R5": {
+   "order": "watchlist first, then ascending id",
+   "checked": 30,
+   "not_checked": 181,
+   "status_counts": {
+    "404": 30
+   }
+  }
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "called_at": "2026-11-30T10:29:07.054162Z",
+ "route": "claude -p (Claude Code CLI), --tools '', JSON schema",
+ "model_requested": "claude-haiku-5-5",
+ "model_used": [
+  "claude-haiku-5-5"
+ ],
+ "prompt_sha256": "5485726b0e4923e5671bcd02d2dacc63fdd3d0ddcf780517196b25874337ee5f",
+ "why_selected": "seeded sample of ashby/notion (sample, not the kept set)",
+ "response": {
+  "duration_api_ms": 5394,
+  "stop_reason": "tool_use",
+  "session_id": "276a274c-5230-424f-822a-1f62aefb7804",
+  "total_cost_usd": 0.0021437400000000003,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 5737,
+   "cache_read_input_tokens": 4094,
+   "output_tokens": 1079,
+   "output_tokens_details": {
+    "thinking_tokens": 763
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 5737,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1079,
+     "cache_read_input_tokens": 4094,
+     "cache_creation_input_tokens": 5737,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 5737
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 4034,
+    "outputTokens": 1104,
+    "cacheReadInputTokens": 4094,
+    "cacheCreationInputTokens": 5737,
+    "webSearchRequests": 0,
+    "costUSD": 0.0021437400000000003,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 763,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 5737,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "extra_usage_disabled",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"location\":{\"value\":\"San Francisco, California\",\"quote\":\"This role is based in San Francisco.\"},\"remote\":{\"value\":\"hybrid\",\"quote\":\"We work from our offices on Mondays, Tuesdays and Thursdays (our Anchor Days) because we do our best thinking and building together in person.\"},\"sponsorship\":{\"value\":\"not stated\",\"quote\":\"\"},\"pay\":{\"min\":230000,\"max\":280000,\"currency\":\"USD\",\"period\":\"year\",\"quote\":\"For roles based in San Francisco, the estimated range for total on target earnings (including base salary and on target incentive pay) for this role is $230,000 - $280,000 per year.\"}}",
+  "structured_output": {
+   "location": {
+    "value": "San Francisco, California",
+    "quote": "This role is based in San Francisco."
+   },
+   "remote": {
+    "value": "hybrid",
+    "quote": "We work from our offices on Mondays, Tuesdays and Thursdays (our Anchor Days) because we do our best thinking and building together in person."
+   },
+   "sponsorship": {
+    "value": "not stated",
+    "quote": ""
+   },
+   "pay": {
+    "min": 230000,
+    "max": 280000,
+    "currency": "USD",
+    "period": "year",
+    "quote": "For roles based in San Francisco, the estimated range for total on target earnings (including base salary and on target incentive pay) for this role is $230,000 - $280,000 per year."
+   }
+  },
+  "ttft_ms": 3905,
+  "type": "result",
+  "duration_ms": 4714,
+  "uuid": "ee7df5a3-a545-4449-b51e-938b159a1d49",
+  "ttft_stream_ms": 760,
+  "time_to_request_ms": 44,
+  "time_to_request_phases_ms": {
+   "other": 2,
+   "system_prompt": 16,
+   "resume_other": 1,
+   "process_user_input": 1,
+   "input_attachments": 3,
+   "input_hooks": 1,
+   "conversation_append": 0,
+   "tool_pool_refresh": 1,
+   "init_message": 2,
+   "init_frame_send": 3,
+   "engine_pickup": 3,
+   "loop_entry": 2,
+   "message_prep": 0,
+   "model_config_wait": 1,
+   "autocompact": 1,
+   "request_announcements": 2,
+   "query_setup": 0,
+   "model_gates": 0,
+   "tool_schema_build": 1,
+   "message_normalization": 1,
+   "client_creation": 1,
+   "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 66,
+  "time_to_request_major_faults": 0,
+  "input_attachments_detail": {
+   "slowest_producer": "model",
+   "slowest_producer_ms": 1,
+   "cpu_ms": 5,
+   "major_faults": 0,
+   "setup_ms": 0,
+   "prompt_producers_ms": 0,
+   "ambient_start_ms": 1,
+   "ambient_wait_ms": 0,
+   "render_ms": 0,
+   "producers": 40,
+   "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+   "betas_ms": 0,
+   "waits_ms": 0,
+   "placement_ms": 0,
+   "render_ms": 1,
+   "after_ms": 0,
+   "other_ms": 0,
+   "tools": 1,
+   "new_schemas": 1
+  },
+  "message_normalization_detail": {
+   "before_ms": 0,
+   "normalize_ms": 0,
+   "images_ms": 0,
+   "post_process_ms": 0,
+   "after_ms": 0,
+   "other_ms": 1,
+   "messages": 13,
+   "wire_messages": 2
+  },
+  "request_build_detail": {
+   "records_ms": 0,
+   "system_ms": 0,
+   "headers_ms": 0,
+   "cache_break_record_ms": 1,
+   "plans_ms": 0,
+   "retry_setup_ms": 0,
+   "sent_build_ms": 0,
+   "record_attempt_ms": 0,
+   "other_ms": 1,
+   "sent_build_safety_context_ms": 0,
+   "sent_build_cache_breakpoints_ms": 0,
+   "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 760,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-27T09:54:18.231Z",
+  "_exit_code": 0
+ }
+}

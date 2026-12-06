@@ -1,0 +1,97 @@
+{
+ "run": "2026-11-30T10-26-58Z-day1-replay",
+ "pass": true,
+ "edges": [
+  {
+   "edge": "S0->S1",
+   "pass": true,
+   "detail": "gate.json ok, and the SHA-256 of the 4 approved files at run time == config/plan-approval.json"
+  },
+  {
+   "edge": "S1->S2",
+   "pass": true,
+   "detail": "plan-check.json: order ['S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11'], failures []"
+  },
+  {
+   "edge": "W-GH S2->S3",
+   "pass": true,
+   "detail": "every raw file's SHA-256 == trace; ok boards' record counts == trace postings; errors have no count"
+  },
+  {
+   "edge": "W-GH S3->S4",
+   "pass": true,
+   "detail": "776 records, 776 unique, trace total 776"
+  },
+  {
+   "edge": "W-GH S4->S5",
+   "pass": true,
+   "detail": "missing == memory-listed minus today's ids, per ok board; baseline boards have none"
+  },
+  {
+   "edge": "W-GH S5->S8",
+   "pass": true,
+   "detail": "0 missing, 0 liveness rows; each has a time or an unchecked reason"
+  },
+  {
+   "edge": "W-GH S6->S7",
+   "pass": true,
+   "detail": "20 claim rows, each on a known posting with the 4 fields and allowed values"
+  },
+  {
+   "edge": "W-GH S7->S8",
+   "pass": true,
+   "detail": "80 check rows for 80 claims; only supported claims stored"
+  },
+  {
+   "edge": "W-GH S8->S9",
+   "pass": true,
+   "detail": "written v2; 1 stale attempts, 1 rejection rows"
+  },
+  {
+   "edge": "W-AS S2->S3",
+   "pass": true,
+   "detail": "every raw file's SHA-256 == trace; ok boards' record counts == trace postings; errors have no count"
+  },
+  {
+   "edge": "W-AS S3->S4",
+   "pass": true,
+   "detail": "174 records, 174 unique, trace total 174"
+  },
+  {
+   "edge": "W-AS S4->S5",
+   "pass": true,
+   "detail": "missing == memory-listed minus today's ids, per ok board; baseline boards have none"
+  },
+  {
+   "edge": "W-AS S5->S8",
+   "pass": true,
+   "detail": "0 missing, 0 liveness rows; each has a time or an unchecked reason"
+  },
+  {
+   "edge": "W-AS S6->S7",
+   "pass": true,
+   "detail": "10 claim rows, each on a known posting with the 4 fields and allowed values"
+  },
+  {
+   "edge": "W-AS S7->S8",
+   "pass": true,
+   "detail": "40 check rows for 40 claims; only supported claims stored"
+  },
+  {
+   "edge": "W-AS S8->S9",
+   "pass": true,
+   "detail": "written v1; 0 stale attempts, 0 rejection rows"
+  },
+  {
+   "edge": "S10->S11",
+   "pass": true,
+   "detail": "summary-check.json lists every summary number next to a recomputed value"
+  }
+ ],
+ "approved_file_hashes_now": {
+  "PLAN.md": "6c1a00c713b5428061b03878f279e53f8457fe0f3b634cd620ccab38cdd1724e",
+  "config/plan.json": "daf08e6022915d1fae8b62b166b72353b0c152cd3e9e2632772fd5c9573c655c",
+  "config/budgets.json": "58c647366f86239bb412939078696388cdaa79ac2f5dd2b9d5932c8c1f94925a",
+  "config/claim-rules.json": "4bc0568b39f57b32c521414e14fc4d2dccf5a40950cf5450dcca3d46ec689d5d"
+ }
+}

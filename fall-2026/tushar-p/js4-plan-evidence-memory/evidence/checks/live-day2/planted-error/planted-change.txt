@@ -1,0 +1,12 @@
+# diff original vs corrupted copy (only the planted change should appear)
+$ diff evidence/runs/live-day2/run-20261204T175113Z-77684b/summary.json evidence/checks/live-day2/planted-error/summary-CORRUPTED-stripe-new-79-to-80.json
+53c53
+<       "new": 79,
+---
+>       "new": 80,
+diff exit 1
+
+field: boards[greenhouse/stripe].new  original value: 79 (N)  planted value: 80 (N + 1)
+original sha256 before and after this step:
+50976dc7a0e790cfccd74e6dba30bfc8af700abd7bc02e0ea128f60f14b811f6  evidence/runs/live-day2/run-20261204T175113Z-77684b/summary.json
+50976dc7a0e790cfccd74e6dba30bfc8af700abd7bc02e0ea128f60f14b811f6  out/runs/run-20261204T175113Z-77684b/summary.json

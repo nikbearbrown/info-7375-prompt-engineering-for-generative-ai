@@ -1,7 +1,7 @@
 """Step 6 (PLAN.md): write output/run_report.md from the files Steps 1-5 wrote.
 
 Reads only: summary.json, verification_report.md, liveness_results.json, memory.json,
-and (for the "fresh is not true" case) eng_job_3/output/shortlist_packet.json and the
+and (for the "fresh is not true" case) inputs/js3/shortlist_postings.json and the
 JS2 raw file timestamps. Writes output/run_report.md only.
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-from js4.load_postings import HOME, SOURCES
+from js4.load_postings import INPUTS, SOURCES
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "output"
@@ -21,7 +21,7 @@ VERIFICATION = OUT / "verification_report.md"
 LIVENESS = OUT / "liveness_results.json"
 MEMORY = OUT / "memory_v1.json"   # this report is for run_1; memory.json is now version 2 (run_2)
 REPORT = OUT / "run_report.md"
-SHORTLIST = HOME / "eng_job_3" / "output" / "shortlist_packet.json"
+SHORTLIST = INPUTS / "js3" / "shortlist_postings.json"   # subset of eng_job_3/output/shortlist_packet.json
 
 _RAW_STAMP = re.compile(r"^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})")
 

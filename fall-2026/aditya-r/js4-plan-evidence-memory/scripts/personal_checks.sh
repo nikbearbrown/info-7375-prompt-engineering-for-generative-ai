@@ -1,0 +1,7 @@
+#!/bin/sh
+# Read-only checks for Aditya (README "Personal verification"). Run from the JS4 folder. Writes nothing.
+set -eu
+echo "== 1. S50 in the raw live Notion capture (no js4 code involved) =="
+python3 -I -c 'import gzip,json;d=json.load(gzip.open("raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz"));i,j=next((i,j) for i,j in enumerate(d["jobs"]) if j["id"].startswith("85947779"));print("index",i,"| location",j["location"],"| isRemote",j["isRemote"],"| workplaceType",j["workplaceType"],"| #LI-Onsite in text:","#LI-Onsite" in j["descriptionHtml"],"| pay sentence:","$130,000-$150,000" in j["descriptionHtml"],"| jobs in response",len(d["jobs"]),"| has meta.total:","meta" in d)'
+echo "== 2. the two watchers' forced run: final sandbox version and the rejection =="
+python3 -I -c 'import json,gzip;r=json.load(open("evidence/premortem/forced/result.json"));print("rejections:",[(x["writer"],x["based_on"],x["current"]) for x in r["rejections"]]);print("v2 sha before/after W-AB:",r["accepted_v2_sha256_before"][:16],r["accepted_v2_sha256_after"][:16]);v=json.load(gzip.open("evidence/premortem/forced/versions/seen.v0003.json.gz"));caps=sorted(c["file"].split("/")[-1][:60] for c in v["captures"].values());print("v3 writer",v["writer"],"based_on",v["based_on_version"]);print("v3 captures:",caps);print("S50 in v3:","ashby:notion:85947779-6b87-466a-98bc-30a640448c28" in v["postings"],"| absences in v3:",sum(e["e"]=="absent_from_verified_complete_board" for p in v["postings"].values() for e in p["events"]))'

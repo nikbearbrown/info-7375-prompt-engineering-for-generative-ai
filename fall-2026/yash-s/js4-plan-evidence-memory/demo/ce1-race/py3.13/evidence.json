@@ -1,0 +1,179 @@
+{
+ "label": "TEST: CONSTRUCTED memory, made by the committed race tests in a temporary folder and copied here",
+ "run_at_utc": "2026-12-06T03:26:02Z",
+ "python": "3.13.5",
+ "scenarios": {
+  "scenario-A-v1.0-lock": {
+   "test": "tests/test_ce1_race.py::CE1Race::test_v10_design_loses_an_update",
+   "test_passed": true,
+   "skipped": 0,
+   "write_log": [
+    {
+     "t": "2026-12-06T03:26:02.634554Z",
+     "who": "test",
+     "event": "accepted",
+     "expected": null,
+     "found": null,
+     "new_version": 1,
+     "snapshot": "postings.v1.json",
+     "sha256": "1e79145383efb650e109038c953fb74cb9bb6d751862520c68ac9643202fa8aa"
+    },
+    {
+     "t": "2026-12-06T03:26:02.635328Z",
+     "who": "A",
+     "event": "accepted",
+     "expected": 1,
+     "found": 1,
+     "new_version": 2,
+     "snapshot": null,
+     "sha256": "655a7ef532653f8af5516d543644f2b4386dc822103502dc3700c072b5065067"
+    },
+    {
+     "t": "2026-12-06T03:26:02.635786Z",
+     "who": "B",
+     "event": "accepted",
+     "expected": 1,
+     "found": 1,
+     "new_version": 2,
+     "snapshot": null,
+     "sha256": "d2dd3ad3ed1df852345d405e233d00e3b5a0595a3fbc8713db5dfafd9398e38a"
+    }
+   ],
+   "final_postings_json": {
+    "version": 2,
+    "written_by": "B",
+    "posting_keys": [
+     "test:B"
+    ],
+    "sha256": "d2dd3ad3ed1df852345d405e233d00e3b5a0595a3fbc8713db5dfafd9398e38a"
+   },
+   "files": {
+    "postings.json": {
+     "bytes": 205,
+     "sha256": "d2dd3ad3ed1df852345d405e233d00e3b5a0595a3fbc8713db5dfafd9398e38a"
+    },
+    "postings.lock": {
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "postings.v1.json": {
+     "bytes": 119,
+     "sha256": "1e79145383efb650e109038c953fb74cb9bb6d751862520c68ac9643202fa8aa"
+    },
+    "write-log.jsonl": {
+     "bytes": 719,
+     "sha256": "222f36d466e487fa67e4ee0fca9ddecec723c3e6e4fb4a1611934cc9299883d0"
+    }
+   },
+   "accepted_writes": 3,
+   "accepted_versions_in_order": [
+    1,
+    2,
+    2
+   ],
+   "accepted_writes_with_no_copy_left_on_disk": [
+    {
+     "who": "A",
+     "new_version": 2,
+     "sha256": "655a7ef532653f8af5516d543644f2b4386dc822103502dc3700c072b5065067"
+    }
+   ],
+   "rejected_writes": []
+  },
+  "scenario-B-v1.1-stable-lock": {
+   "test": "tests/test_ce1_race.py::CE1Race::test_stable_lock_rejects_the_stale_write_and_one_rebuild_keeps_both",
+   "test_passed": true,
+   "skipped": 0,
+   "write_log": [
+    {
+     "t": "2026-12-06T03:26:02.639309Z",
+     "who": "test",
+     "event": "accepted",
+     "expected": null,
+     "found": null,
+     "new_version": 1,
+     "snapshot": "postings.v1.json",
+     "sha256": "15739ba7af82c23d6702ae2584730425c5fbe0a93370e931e9fa94ddf6677232"
+    },
+    {
+     "t": "2026-12-06T03:26:02.640279Z",
+     "who": "A",
+     "event": "accepted",
+     "expected": 1,
+     "found": 1,
+     "new_version": 2,
+     "snapshot": "postings.v2.json",
+     "sha256": "db690240cfb6464ec7d7a69c06658c20b7e5abfa6217c9deab6e8ad50e73daca"
+    },
+    {
+     "t": "2026-12-06T03:26:02.641240Z",
+     "who": "B",
+     "event": "rejected",
+     "expected": 1,
+     "found": 2,
+     "reason": "stale write: the version changed since this worker read it"
+    },
+    {
+     "t": "2026-12-06T03:26:02.642587Z",
+     "who": "B (rebuild)",
+     "event": "accepted",
+     "expected": 2,
+     "found": 2,
+     "new_version": 3,
+     "snapshot": "postings.v3.json",
+     "sha256": "926cb5a86163f17cc3e8da6ff51e13c65d5f1b1f020048fd9ddb9e4d2838cb0a"
+    }
+   ],
+   "final_postings_json": {
+    "version": 3,
+    "written_by": "B (rebuild)",
+    "posting_keys": [
+     "test:A",
+     "test:B"
+    ],
+    "sha256": "926cb5a86163f17cc3e8da6ff51e13c65d5f1b1f020048fd9ddb9e4d2838cb0a"
+   },
+   "files": {
+    "postings.json": {
+     "bytes": 303,
+     "sha256": "926cb5a86163f17cc3e8da6ff51e13c65d5f1b1f020048fd9ddb9e4d2838cb0a"
+    },
+    "postings.lock": {
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "postings.v1.json": {
+     "bytes": 119,
+     "sha256": "15739ba7af82c23d6702ae2584730425c5fbe0a93370e931e9fa94ddf6677232"
+    },
+    "postings.v2.json": {
+     "bytes": 205,
+     "sha256": "db690240cfb6464ec7d7a69c06658c20b7e5abfa6217c9deab6e8ad50e73daca"
+    },
+    "postings.v3.json": {
+     "bytes": 303,
+     "sha256": "926cb5a86163f17cc3e8da6ff51e13c65d5f1b1f020048fd9ddb9e4d2838cb0a"
+    },
+    "write-log.jsonl": {
+     "bytes": 947,
+     "sha256": "10a535dc3214e48a4b6d83d4f7826449792396d2f220b179490144223807a888"
+    }
+   },
+   "accepted_writes": 3,
+   "accepted_versions_in_order": [
+    1,
+    2,
+    3
+   ],
+   "accepted_writes_with_no_copy_left_on_disk": [],
+   "rejected_writes": [
+    {
+     "who": "B",
+     "expected": 1,
+     "found": 2,
+     "reason": "stale write: the version changed since this worker read it"
+    }
+   ]
+  }
+ }
+}

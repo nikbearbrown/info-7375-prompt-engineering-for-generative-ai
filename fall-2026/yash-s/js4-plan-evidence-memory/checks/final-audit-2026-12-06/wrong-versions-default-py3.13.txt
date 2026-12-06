@@ -1,0 +1,58 @@
+$ PYTHONDONTWRITEBYTECODE=1 /opt/anaconda3/bin/python3 wrong_versions.py   # started 2026-12-06 17:36:17 EST, HEAD c592dc5e + the final documents
+baseline (no change): 60 tests, all pass, 3 skipped
+
+WV1: S12 recomputes only the posting count, so a planted summary number passes
+  CAUGHT - 1 of 60 tests failed (3 skipped)
+    FAIL test_end_to_end.EndToEnd.test_s12_catches_a_planted_summary_number
+
+WV2: A claim's cited path is not checked against the claimed posting (review CE3)
+  CAUGHT - 1 of 60 tests failed (3 skipped)
+    FAIL test_claims_and_plan.Claims.test_a_claim_citing_another_postings_text_is_rejected
+
+WV3: Posting text that reads like an instruction is stored outside quoted_untrusted
+  CAUGHT - 3 of 60 tests failed (3 skipped)
+    FAIL test_end_to_end.EndToEnd.test_injection_is_data_and_changes_no_decision
+    FAIL test_end_to_end.EndToEnd.test_s12_catches_a_planted_summary_number
+    FAIL test_end_to_end.EndToEnd.test_s12_passes_on_the_real_outputs
+
+WV4: Suspicious drop BLOCKs: the missing postings' evidence is not kept
+  CAUGHT - 1 of 60 tests failed (3 skipped)
+    FAIL test_stops_and_s12.Stops.test_a_suspicious_drop_is_flagged_and_its_evidence_kept
+
+WV5: Memory keys mix id types, so every remembered Greenhouse posting looks new
+  CAUGHT - 1 of 52 tests failed (3 skipped)
+    ERROR test_end_to_end.EndToEnd.setUpClass
+
+WV6: A 429 is retried immediately
+  CAUGHT - 1 of 60 tests failed (3 skipped)
+    ERROR test_stops_and_s12.Stops.test_a_429_is_not_retried
+
+WV9: Day 1's pay bug: only "$" amounts count, so GBP and EUR ranges become 'not stated'
+  CAUGHT - 3 of 60 tests failed (3 skipped)
+    ERROR test_absence_fixes.TheEighteenDay1Errors.test_pay_keeps_the_currency_exactly_as_written
+    FAIL test_absence_fixes.TheEighteenDay1Errors.test_each_one_now_gets_the_right_status_with_evidence_that_holds
+    FAIL test_absence_fixes.TheEighteenDay1Errors.test_s12_check_8_finds_no_contradiction_in_the_corrected_claims
+
+WV10: Day 1's remote bug: OpenAI's location fields are ignored
+  CAUGHT - 3 of 60 tests failed (3 skipped)
+    FAIL test_absence_fixes.TheEighteenDay1Errors.test_each_one_now_gets_the_right_status_with_evidence_that_holds
+    FAIL test_absence_fixes.TheEighteenDay1Errors.test_remote_in_a_location_field_is_stated_and_cites_that_field
+    FAIL test_absence_fixes.TheEighteenDay1Errors.test_s12_check_8_finds_no_contradiction_in_the_corrected_claims
+
+WV11: Export-control wording is counted as visa or work-authorization wording
+  CAUGHT - 3 of 60 tests failed (3 skipped)
+    FAIL test_absence_fixes.ExportControlIsKeptSeparate.test_export_control_is_never_counted_as_visa_or_work_authorization_wording
+    FAIL test_absence_fixes.ExportControlIsKeptSeparate.test_export_controlled_environments_describes_the_work_not_eligibility
+    FAIL test_absence_fixes.ExportControlIsKeptSeparate.test_the_three_get_their_own_claim_and_an_unclear_sponsorship_claim
+
+WV12: S12's check 8 is switched off, so a planted incorrect 'not stated' claim passes
+  CAUGHT - 1 of 60 tests failed (3 skipped)
+    FAIL test_stops_and_s12.S12CatchesPlantedDefects.test_an_incorrect_not_stated_claim
+
+WV13: S12's check 8 calls an ambiguous currency amount a contradiction
+  CAUGHT - 2 of 60 tests failed (3 skipped)
+    FAIL test_absence_fixes.AmbiguousIsUnverifiedNotAnError.test_a_revenue_target_is_not_pay
+    FAIL test_absence_fixes.TheEighteenDay1Errors.test_s12_check_8_finds_no_contradiction_in_the_corrected_claims
+
+11 of 11 wrong versions caught  (WV7 and WV8, v1.0's lock design, are held: run with JS4_CONTENTION=1)
+exit code: 0

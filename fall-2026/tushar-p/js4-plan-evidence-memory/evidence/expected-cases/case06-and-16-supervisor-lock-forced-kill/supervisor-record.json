@@ -1,0 +1,63 @@
+{
+  "kind": "live",
+  "run_id": "run-synthetic-holder",
+  "root": "<scratch>/supervisor/out",
+  "started_at": "2026-12-04T17:40:30.439772Z",
+  "stop_after_s": 3.0,
+  "kill_after_s": 5.0,
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "at": "2026-12-04T17:40:30.439889Z",
+      "event": "lock-acquired",
+      "lock": ".js4-root.lock"
+    },
+    {
+      "elapsed_s": 0.002,
+      "at": "2026-12-04T17:40:30.441464Z",
+      "event": "child-started",
+      "pid": 60707,
+      "module": "agent.controller",
+      "args": [
+        "--config",
+        "<scratch>/supervisor/boards.json",
+        "--out",
+        "<scratch>/supervisor/out",
+        "--run-id",
+        "run-synthetic-holder",
+        "--offline-fixtures",
+        "<scratch>/supervisor/hang.json"
+      ]
+    },
+    {
+      "elapsed_s": 3.042,
+      "at": "2026-12-04T17:40:33.482034Z",
+      "event": "stop-requested",
+      "signal": "SIGTERM"
+    },
+    {
+      "elapsed_s": 5.003,
+      "at": "2026-12-04T17:40:35.442603Z",
+      "event": "forced-kill",
+      "signal": "SIGKILL"
+    },
+    {
+      "elapsed_s": 5.058,
+      "at": "2026-12-04T17:40:35.497769Z",
+      "event": "child-exited",
+      "returncode": -9
+    },
+    {
+      "elapsed_s": 5.129,
+      "at": "2026-12-04T17:40:35.568416Z",
+      "event": "cleanup-done"
+    }
+  ],
+  "child_returncode": -9,
+  "memory_check": {
+    "result": "consistent",
+    "version": 1
+  },
+  "incomplete_record": "supervisor/run-synthetic-holder.incomplete-run.json",
+  "exit_code": 6
+}

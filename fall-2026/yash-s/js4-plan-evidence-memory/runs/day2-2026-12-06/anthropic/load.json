@@ -1,0 +1,26 @@
+{
+ "worker": "anthropic",
+ "board": "anthropic",
+ "ats": "greenhouse",
+ "slug": "anthropic",
+ "mode": "live",
+ "listing_url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",
+ "postings_version": 3,
+ "postings_sha256": "40e97bf24abce61c280f404c502211a64097e65ffc52c876582a16ac76881f11",
+ "notes_version": 3,
+ "notes_sha256": "5562a9d7b939280b3e6baf2b4d099a4a26d78c2f9b540377dca6a9c4f71a346e",
+ "baseline": "verified by S12",
+ "persona": "fictional check passed",
+ "pins": "all match",
+ "budgets": {
+  "listing_requests_per_worker": 2,
+  "lookups_per_run": 10,
+  "requests_per_run": 14,
+  "seconds_per_worker": 180,
+  "request_timeout": 30,
+  "retry_wait": 5,
+  "reserve": 20,
+  "lookup_start_limit": 130,
+  "rereads_after_stale": 1
+ }
+}

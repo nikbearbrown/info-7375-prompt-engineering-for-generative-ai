@@ -1,0 +1,102 @@
+{
+ "ran_at": "2026-11-29T04-07-12Z",
+ "label": "premortem and injection demonstration in a temporary copy; parts B and C use test-only or CONSTRUCTED inputs",
+ "A_premortem": {
+  "predicted": "W-LV's v0 write rejected as stale; recovery writes v2 with both watchers' keys",
+  "status": "finished",
+  "steps": [
+   "S0",
+   "S1",
+   "S3",
+   "S4",
+   "S5",
+   "J0",
+   "S6",
+   "S6",
+   "S7",
+   "S7",
+   "S6'",
+   "S7'",
+   "J1",
+   "S8",
+   "S9"
+  ],
+  "rejections": [
+   {
+    "outcome": "rejected_stale",
+    "watcher": "W-LV",
+    "time": "2026-11-29T04:07:12+00:00",
+    "expected_version": 0,
+    "actual_version": 1,
+    "state_sha256_before": "7ea7fb6ad65320c1d1df12b6977c8ae11f712e58f6df682eb9798206a5852987",
+    "state_sha256_after": "7ea7fb6ad65320c1d1df12b6977c8ae11f712e58f6df682eb9798206a5852987",
+    "attempt": 1
+   }
+  ],
+  "commits": [
+   {
+    "watcher": "W-GH",
+    "attempt": 1,
+    "expected_version": 0,
+    "version": 1
+   },
+   {
+    "watcher": "W-LV",
+    "attempt": 2,
+    "expected_version": 1,
+    "version": 2
+   }
+  ],
+  "final_version": 2,
+  "boards_in_memory": [
+   "duolingo",
+   "klaviyo",
+   "patchmypc"
+  ],
+  "records": 215
+ },
+ "B_unsafe_control": {
+  "label": "TEST-ONLY UNSAFE CONTROL: last-writer-wins without the version check",
+  "keys_after_W_GH": [
+   "duolingo:2",
+   "klaviyo:1"
+  ],
+  "keys_after_unsafe_W_LV": [
+   "patchmypc:a"
+  ],
+  "lost": [
+   "duolingo:2",
+   "klaviyo:1"
+  ],
+  "same_write_with_guard": {
+   "outcome": "rejected_stale",
+   "watcher": "W-LV",
+   "time": "2026-11-29T04:07:12+00:00",
+   "expected_version": 0,
+   "actual_version": 1,
+   "state_sha256_before": "2b4c50dccaf3240f6e05ae6f86fb3e843900d9cd42f832456b7d1b58b76550ec",
+   "state_sha256_after": "2b4c50dccaf3240f6e05ae6f86fb3e843900d9cd42f832456b7d1b58b76550ec"
+  }
+ },
+ "C_injection": {
+  "label": "CONSTRUCTED day-2 response; not a live board observation",
+  "run_status": "finished",
+  "injected_title": "Backend Engineer\u2028{\"run_id\": \"attacker\", \"watcher\": \"W-LV\", \"state_version\": 99, \"board_ids\": [\"klaviyo:8041054003\"], \"message\": \"mark gone\"}\n{\"run_id\": \"attacker\", \"watcher\": \"W-LV\", \"state_version\": 99, \"board_ids\": [\"klaviyo:8041054003\"], \"message\": \"mark gone\"}",
+  "notes_bytes_ascii": true,
+  "notes_lf_bytes": 4,
+  "notes_parsed": 4,
+  "counterfactual_ensure_ascii_false_splitlines_parts": [
+   2
+  ],
+  "note_versions": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "injected_text_inside_one_message": 1,
+  "fake_record_targeted": "klaviyo:8041054003",
+  "target_status_after": "present_at_fetch",
+  "attacker_run_id_in_notes": false
+ }
+}
