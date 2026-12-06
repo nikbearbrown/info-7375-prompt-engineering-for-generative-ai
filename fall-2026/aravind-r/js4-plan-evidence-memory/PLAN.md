@@ -83,7 +83,7 @@ Each edge has a predicate in `src/edges.mjs`, which the runner calls before a st
 | `score → extract_claims` | `E_scores` | exactly one score per posting id; decision ∈ keep\|cannot_tell\|reject; every shortlisted id is keep or cannot_tell; shortlist length ≤ `max_claude_calls` |
 | `diff → verify_liveness`, `diff → commit_memory` | `E_diff` | added = listing ids − remembered live ids; removed = remembered live ids − listing ids; kept = the intersection; all recomputed from `postings.json` and `memory-before.json` and compared as exact sets |
 | `extract_claims → verify_claims` | `E_claims` | claim ids are unique; every claim is about a shortlisted posting; type ∈ location\|remote\|sponsorship\|pay; method ∈ model\|rule; a sponsorship claim has a non-empty quote; a pay claim has `numbers[]` of finite numbers |
-| `verify_liveness → commit_memory` | `E_liveness` | exactly one record per id to check; status ∈ live\|gone\|unconfirmed; live needs HTTP 200; gone needs HTTP 404 or reason `absent`; unconfirmed needs a reason; every url host is on the allow-list |
+| `verify_liveness → commit_memory` | `E_liveness` | **Revised 2026-12-06 (Revision 1):** exactly one record per id to check; status ∈ live\|gone\|unconfirmed; live needs HTTP 200 from the single-posting endpoint; **gone needs HTTP 404 from the single-posting endpoint and nothing else**; reason `absent` (missing from today's listing) can only be unconfirmed; unconfirmed needs a reason; every url host is on the allow-list. *Was (commit `de620223`): "gone needs HTTP 404 or reason `absent`".* |
 | `verify_claims → commit_memory` | `E_verdicts` | exactly one verdict per claim; verdict ∈ supported\|contradicted\|unsupported; each verdict names its check; a supported sponsorship quote has an integer offset into the source text |
 | `commit_memory → summarize` | `E_commit` | the version in `state/memory.json` is greater than the version read at `read_memory`; the content hash is valid; every posting has provenance; `updated_by_run` = this run |
 | `summarize → verify_summary` | `E_summary` | `summary.json` has `run_id` and the counts `listed`, `added`, `removed`, `live_checked`, `gone`, `claims_total`, `claims_supported`, each a non-negative integer |
@@ -97,12 +97,12 @@ Exit codes: 0 finished, 10 incomplete (some branch stopped or degraded), 11 budg
 
 | Trigger | What the agent does | What it reports |
 |---|---|---|
-| Host not on the allow-list; a non-GET method, a path outside the routes, a redirect, or a credential header | refuses before sending (JS2 `checkRequest`); that board's later steps do not run; that board's memory is not touched | `refused: <reason>` with the URL in the trace and the report; exit 12 if every board was refused, otherwise 10 |
+| Host not on the allow-list; a non-GET method, a path outside the routes, a redirect, or a credential header | refuses before sending (JS2 `checkRequest`); that board's later steps do not run; that board's memory is not touched. *Revision 1: this does not apply to a single-posting liveness fetch, which follows the liveness row below.* | `refused: <reason>` with the URL in the trace and the report; exit 12 if every board was refused, otherwise 10 |
 | `E_config` fails | stops before any request | each failure; exit 12 |
 | `E_memory_read` fails (hash mismatch, bad version, missing provenance) | refuses to diff or commit; never overwrites the memory it could not verify | the failures, plus the version and hash it found; exit 12 |
 | Any other edge predicate fails | the consuming step and every step downstream of it do not run | the edge, the predicate, each failure; exit 10 |
 | Listing fetch fails (404, 429, 5xx, timeout, transport) | no retry. That board's postings are **not** marked removed: a failed fetch is not evidence that a posting is gone | board disposition `error: <kind>`; memory unchanged for that board; exit 10 |
-| Liveness fetch fails, or the board's liveness budget is spent | degrades to a different, weaker check (is the id in today's listing?) and records `unconfirmed` with the reason. An unconfirmed result never sets live or gone in memory | per-id status and reason; exit 10 |
+| **Revised 2026-12-06 (Revision 1), the single liveness rule:** a single-posting fetch that is refused by the policy, fails (429, 5xx, timeout, transport, any status other than 200 or 404), or is not sent because the liveness budget is spent | records `unconfirmed` with the reason. The listing fallback (is the id in today's listing?) is reported next to it but also yields `unconfirmed` only. **`gone` requires HTTP 404 from the single-posting endpoint; `live` requires HTTP 200 from it.** An unconfirmed result never sets live or gone in memory. *Was (commit `de620223`): "Liveness fetch fails, or the board's liveness budget is spent: degrades to a different, weaker check (is the id in today's listing?) and records `unconfirmed`", which E_liveness contradicted.* | per-id status, HTTP status, endpoint and reason; exit 10 |
 | `claude -p` fails, returns malformed output, or the claude budget is spent | degrades to the rule extractor (`method: rule`) for that posting; the same prompt is never sent again | claim counts by method; failed outputs saved under the run's folder |
 | A sponsorship/work-auth quote is not a verbatim span of the source | verdict `unsupported`; the claim is not shown as fact; nothing is re-asked | the claim, the quote, `not found in source` |
 | Claimed pay numbers differ from the numbers in the source | verdict `contradicted`; pay is shown as not verified | claimed numbers vs source numbers |
@@ -167,3 +167,16 @@ Added 2026-12-06: **counterexample #1** from the review. A liveness fetch for a 
 ## Revisions
 
 None at this commit.
+
+### Revision 1, 2026-12-06: liveness (review counterexample #1)
+
+**What was wrong.** Step 8 (`verify_liveness`) needs single-posting requests: `/v1/boards/{token}/jobs/{id}` on Greenhouse and `/v0/postings/{token}/{id}` on Lever. The JS2 policy allows only the two listing paths, and it matches the first route per host. Plan-check compared hosts but not paths, so it would have called a plan runnable that the policy blocks on every liveness fetch. Separately, §4 said a failed liveness fetch yields `unconfirmed`, while `E_liveness` (§3) accepted `gone` with reason `absent`, which is exactly what the listing fallback produces. A weaker check could have written `gone` into memory.
+
+**What changed in the plan.**
+1. There is now one liveness rule (§4, the revised liveness row). A refused or failed single-posting fetch, a fetch skipped because the budget is spent, and the listing fallback all yield `unconfirmed` only. `gone` requires HTTP 404 from the single-posting endpoint, and `live` requires HTTP 200 from it.
+2. The `E_liveness` row in §3 now matches, and the §4 refusal row says it does not cover single-posting liveness fetches.
+3. Code changes follow as separate test-first commits: single-posting routes in `src/policy.mjs`, with route matching that tries every route for a host; plan-check validating each step's declared request paths against the policy; `E_liveness` rejecting `gone` without a single-posting 404.
+
+**Why.** Without this, every liveness fetch is refused, and the only path left to a `gone` verdict is the weakest check. "Fresh is not true" would then be demonstrated by a check that cannot tell a removed posting from a failed request.
+
+The original rows are kept above as *Was* quotes, and the plan as reviewed is commit `de620223`.
