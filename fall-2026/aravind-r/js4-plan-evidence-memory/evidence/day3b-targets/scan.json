@@ -1,0 +1,814 @@
+{
+  "source_run": "20261206T221652Z-day3-live",
+  "decoder": "src/verify/source.mjs sourceText",
+  "pay_pattern": "/[$£€]\\s?\\d|\\b(?:salary|compensation)\\b[^.]{0,60}\\brange\\b|\\brange\\b[^.]{0,40}\\b(?:salary|compensation)\\b/i",
+  "work_auth_pattern": "/\\bsponsor(?:s|ed|ing|ship)?\\b|\\bvisas?\\b|\\bwork authori[sz]ation\\b|\\bauthori[sz]ed to work\\b|\\bimmigration\\b|\\bright to work\\b|\\bwork permit\\b/i",
+  "scanned": {
+    "gh-stripe": 750,
+    "lv-spotify": 110
+  },
+  "counts": {
+    "pay": 57,
+    "work_auth": 31,
+    "by_board": {
+      "gh-stripe": {
+        "pay": 30,
+        "work_auth": 25
+      },
+      "lv-spotify": {
+        "pay": 27,
+        "work_auth": 6
+      }
+    }
+  },
+  "matches": [
+    {
+      "board": "gh-stripe",
+      "id": "7461966",
+      "title": "Global Strategic Alliances Lead, PwC",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Responsibilities Build, enable, and operate the global PwC strategy and business, owning the global business plan and associated KPIs Set partnership objectives, goals, and strategic direction while acting as the senior counterpart to PwC executive sponsors Collaborate on joint GTM strategy, including strategic priorities, target markets, and industry focus areas Partner with global, regional, and local teams (Stripe PDMs, A&C leadership, and GSI counterparts) to drive strategy, solution development, partner enablement, pipeline growth, and deal closure Enable joint sales success by activating teams on the combined value proposition, leading account mapping, executing blitz activities, and co-creating opportunities Orchestrate cross-functional resources to support co-sell and GTM motions while building and maintaining a scalable long-term joint GTM model that drives partner and customer success Accelerate key partner deals through pre- and post-sales support and lead pipeline reviews to uncover growth opportunities Broker internal resources, tools, references, and investments required to achieve quarterly business goals Who you are We’re looking for someone who meets the minimum requirements to be considered for the role."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "7793636",
+      "title": "Senior Designer, Brand Advertising",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Minimum requirements 5+ years of design and art direction experience, ideally at technical or product-driven companies A strong track record of independently delivering work while also influencing the output of other designers, contractors, and agencies Deep cross-functional collaboration skills, comfortable working across creative, product, marketing, and strategy Strategic instincts for building ambitious, globally facing brands in fast-moving environments Strong instincts across film, digital, print, OOH, and activations, with a genuine pulse on culture and the ability to translate that into concepts that earn attention A proven ability to sell ambitious creative work: concepting ideas and presenting them in a way that earns buy-in from senior leadership without flattening them A strong partnership mindset, particularly with producer leads, to drive programs forward with quality, clarity, and momentum Confident stakeholder management skills: able to navigate ambiguity, align competing priorities, and bring people in on the creative Proficiency in Figma, Adobe Creative Suite, and the latest AI workflows Exceptional craft and impeccable taste Preferred qualifications Genuinely curious, ambitious, and creative, with a sharp eye for typography, a deep appreciation for craft and the creative process, and a digitally native sensibility Persuasive and considered in presenting your work and process; skilled at facilitating stakeholder conversations without losing creative integrity Active experimentation with AI tools in the creative process, with an honest point of view on how they can shape the way work gets made Excellent written and verbal communication; strong organization and presentation skills Experience in sports marketing, sponsorship activations, or brand-in-culture work, with a perspective on how brands earn credibility in spaces they don't own Created work that generated genuine cultural traction, beyond media spend alone Able to art direct at a high level and think through how a design system or campaign idea can evolve and deepen over time Experience in environments where product and brand both had to pull their weight, and where the product itself was central to the creative story A history of award-caliber work, and the perspective to know that awards aren't always the goal, but that they have a real place in raising ambition, sharpening craft, and setting a team's creative standard"
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "7939868",
+      "title": "Staff Engineer, ML Platform",
+      "pay_sentences": [
+        "About the team Stripe processes over $1.9T in payments volume per year, which is roughly 1.6% of the world's GDP, for millions of customers from startups to enterprises."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "7981587",
+      "title": "Technical Customer Support Associate - Product Support Operations (CDMX)",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Minimum requirements You have a user first mindset and are energized by the challenge of solving difficult problems You have excellent communication skills, both written and verbal You have business proficiency in written and spoken English You excel in analytical thinking and problem solving You might have prior experience in customer service or internal/external user facing operations You enjoy learning about technical products and processes, you are an organized, self-starter with passion for finding solutions to user’s challenges You have a process-oriented mindset and ability to get things done You enjoy working in an in-office environment with strong cross team collaboration and support You are able to prioritize and enjoy working in a quick-moving environment You are humble and have a proven track record for working well across teams and with external partners You're willing to periodically work a weekend day for which you will receive a weekday off; the SDC operates during daytime hours with shifts from the morning through early evening Preferred Qualifications Prior experience or knowledge in user support Prior experience working on projects or process improvement initiatives Familiarity with SQL and ability to use template or premade SQL queries as part of investigations Applicants are personally responsible for obtaining and maintaining the right to work in Mexico."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8029043",
+      "title": "Account Executive, Product Sales, Metronome (Hunter) ",
+      "pay_sentences": [
+        "Revenue suite Product Sales is tasked with attacking a $100B market opportunity for back office finance automation across billing, tax, revenue reporting, and data."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8029128",
+      "title": "Enterprise Account Executive, Revenue Suite (Grower)",
+      "pay_sentences": [
+        "The Sales team has been tasked with attacking a $100B market opportunity for back office finance automation across billing, tax, revenue reporting, and data."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8154295",
+      "title": "Account Executive, Product Sales, Metronome",
+      "pay_sentences": [
+        "Revenue suite Product Sales is tasked with attacking a $100B market opportunity for back office finance automation across billing, tax, revenue reporting, and data."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8156998",
+      "title": "Sales Manager, Billing",
+      "pay_sentences": [
+        "Billing Sales is tasked with attacking a $100B market opportunity for automating the entire order to cash process and helping companies not get left behind in the AI era."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8163542",
+      "title": "Manager, Solutions Architecture- Platforms",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Be an advocate for the solution architecture team within the organization Nurture and be the role-model of a positive outlook, can-do attitude and growth mindset, while leading and keeping the SAs motivated in a fast paced and ever changing environment Manage your team’s KPI’s and deliver outstanding results Define and drive success for your team by strengthening their skills at landing new enterprise users Partner with Sales Leaders in identifying top opportunities and helping SA’s execute on strategies Align closely with Sales, Marketing and Technical Teams (Professional Services, Partners, Product, Development, etc) to develop joint go-to-market initiatives that drive positive user experience and outcomes while driving revenue retention and growth Be the Technical Sponsor on key deals for Stripe’s Hunter Team and serve as an executive champion and lead Executive Business Calls with key customers Demonstrate high executive engagement skills and presence, with an ability to establish strong relationships with key decision makers and build credibility at all levels."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8165855",
+      "title": "Head of Private Equity and Advisory Partnerships",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Responsibilities Lead and develop a team of Partnerships Managers with experience in sales and private equity Set the team’s long-term vision and strategy, manage day-to-day operations, and deliver against key metrics Build and maintain partner-level relationships with private equity firms and their portfolio companies through strategic planning and collaboration Partner with Americas and global go-to-market leadership to communicate the team’s strategy, results, performance metrics, and industry insights Work cross-functionally across sales, marketing, communications, business operations, people operations, finance, and product management to deliver the program’s goals Represent Stripe in the financial sponsor ecosystem, including through relevant industry events and speaking opportunities Advise private equity firms on prospective investment opportunities and payments monetization across their portfolios, and educate financial sponsors on Stripe’s products, roadmap, and vision for financial technology and money movement Who you are We're looking for someone who meets the minimum requirements to be considered for the role."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8173467",
+      "title": "People Project Manager - Change Management and Enablement ",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Stakeholder Engagement & Influencing: Building cross-functional buy-in, managing resistance, and guiding sponsors and leaders."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8175633",
+      "title": "Manager, Solutions Architecture - Enterprise (East)",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Be an advocate for the solution architecture team within the organization Nurture and be the role-model of a positive outlook, can-do attitude and growth mindset, while leading and keeping the SAs motivated in a fast paced and ever changing environment Manage your team’s KPI’s and deliver outstanding results Define and drive success for your team by strengthening their skills at landing new enterprise users Partner with Sales Leaders in identifying top opportunities and helping SA’s execute on strategies Align closely with Sales, Marketing and Technical Teams (Professional Services, Partners, Product, Development, etc) to develop joint go-to-market initiatives that drive positive user experience and outcomes while driving revenue retention and growth Be the Technical Sponsor on key deals for Stripe’s Hunter Team and serve as an executive champion and lead Executive Business Calls with key customers Demonstrate high executive engagement skills and presence, with an ability to establish strong relationships with key decision makers and build credibility at all levels."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8175834",
+      "title": "Head of Customer Success Management (China Market)",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Who You Are We’re looking for someone who has: 12+ years of customer success management or account management or sales experience with 3-5 years of people management experience Ability to hire, train, and coach a high-performance Customer Success team Ability to support the Customer Success Managers’ efforts through strategic advice on account strategies, and serving as executive sponsor with key relationships Excellent written and verbal command of English and Mandarin as the position will require you to primarily work with China-based merchants Demonstrated passion for Stripe’s mission Nice to haves: Prior experience at a growth stage Internet/software company Payments experience"
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8177513",
+      "title": "Staff Software Engineer, Money Movement Platform",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Familiarity with card network protocols, BIN sponsorship models, or issuing bank integrations (Visa, Mastercard, or equivalent)."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8180845",
+      "title": "Head of Events, Works in Progress",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "You will design events that people want to attend and that you can sell and grow sponsorship for.",
+        "You will identify sponsors and partners, approach and pitch to them, and be responsible for meeting pre-agreed revenue and audience targets.",
+        "Responsibilities Design a model for US events, including sponsorship, ticketing, partnerships and invites Set events strategy and build an events calendar Own the events P&L and set and hit revenue targets Sell and manage sponsorships, and build relationships with sponsors across energy, housing, science, culture, economics and other core Works in Progress topics Lead events end to end from concept to on-site delivery Work with the editorial and operations teams to identify the right ideas and people for live events, and build guest lists with genuine influence Manage budgets, vendors, venues, production partners and timelines Who you are We're looking for someone who meets the minimum requirements to be considered for the role.",
+        "Minimum requirements Experience launching or substantially expanding a commercial events program, including developing its commercial model, operating plan, and performance measures A proven record selling and closing event sponsorship and hitting revenue targets Based in, or able to be based in, New York or San Francisco, with regular travel Preferred qualifications Events experience at a media company Experience building commercially successful events for a high-value audience, not just a large one Existing relationships with sponsors and brands, and with the kind of people we want on our guest lists Be an existing fan of Works in Progress"
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8181022",
+      "title": "Manager, Customer Success Platforms",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "We’re looking for someone who has: 12+ years of customer-facing experience in customer success, account management, or sales with 3-5 years of people management experience Payments or Billing experience Experience leading sales or account management in a high-growth technology environment Ability to hire, train, and coach a high-performing user-facing team Ability to support the Customer Success Managers’ efforts through strategic advice on account strategies, and serving as executive sponsor with key relationships Ability to operate in a high-growth environment and work through ambiguity to solve complex customer and business problems Demonstrated passion for Stripe’s mission, and helping users succeed Nice to haves: Prior experience at a growth stage Internet/software company Prior experience in customer success, enterprise account management, partnerships and/or business development"
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8181032",
+      "title": "Manager, Customer Success Enterprise",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "We’re looking for someone who has: 12+ years of customer-facing experience in customer success, account management, or sales with 5 years of people management experience Payments or Fintech experience and/or experience in a complex SaaS consumption environment Experience leading sales or account management in a high-growth technology environment Ability to hire, train, and coach a high-performing user-facing team Ability to support the Customer Success Managers’ efforts through strategic advice on account strategies, and serving as executive sponsor with key relationships Ability to operate in a high-growth environment and work through ambiguity to solve complex customer and business problems Demonstrated passion for Stripe’s mission, and helping users succeed Nice to haves: Prior experience at a high-growth stage Internet/software company"
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8181034",
+      "title": "Manager, Customer Success Manager",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "We’re looking for someone who has: 12+ years of customer-facing experience in customer success, account management, or sales with 3-5 years of people management experience Experience leading sales or account management in a high-growth technology environment Ability to hire, train, and coach a high-performing user-facing team Ability to support the Customer Success Managers’ efforts through strategic advice on account strategies, and serving as executive sponsor with key relationships Ability to operate in a high-growth environment and work through ambiguity to solve complex customer and business problems Demonstrated passion for Stripe’s mission, and helping users succeed Nice to haves: Prior experience leading a customer success team Prior experience at a growth stage Internet/software company Payments or Billing experience Prior experience in customer success, enterprise account management, partnerships and/or business development"
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8188088",
+      "title": "Account Executive Product - Billing (Japanese Fluency) ",
+      "pay_sentences": [
+        "Revenue suite Product Sales is tasked with attacking a $100B market opportunity for back office finance automation across billing, tax, revenue reporting, and data."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8190042",
+      "title": "Account Executive, Product Sales, Metronome",
+      "pay_sentences": [
+        "Revenue suite Product Sales is tasked with attacking a $100B market opportunity for back office finance automation across billing, tax, revenue reporting, and data."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8190048",
+      "title": "Account Executive, Product Sales - Tax",
+      "pay_sentences": [
+        "Revenue suite Product Sales is tasked with pursuing a $100B market opportunity for back-office finance automation across billing, tax, revenue reporting, and data."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8190050",
+      "title": " Account Executive, Product Sales - Billing",
+      "pay_sentences": [
+        "Revenue suite Product Sales is tasked with attacking a $100B market opportunity for back office finance automation across billing, tax, revenue reporting, and data."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8190059",
+      "title": "Account Executive, Product Sales (Data)",
+      "pay_sentences": [
+        "Revenue and Finance Automation (RFA) Product Sales is tasked with attacking a $100B market opportunity for back office finance automation across billing, tax, revenue reporting, and data."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8196254",
+      "title": "Account Executive, Product Sales (Billing) - French speaking",
+      "pay_sentences": [
+        "Revenue and Finance Automation (RFA) Product Sales is tasked with attacking a $100B market opportunity for back-office finance automation across billing, tax, revenue reporting, and data."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8197135",
+      "title": "Software Engineer, High Availability and Disaster Recovery",
+      "pay_sentences": [
+        "Salary: $206,086 - $285,600/yr.",
+        "This salary range represents the base salary range for the role and any sales commissions/sales bonuses targets, if applicable, would be in addition to the base salary."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8201690",
+      "title": "Account Executive, DACH, Commercial (Existing Business)",
+      "pay_sentences": [
+        "Our Commercial segment includes businesses typically processing $20M–$50M in annual payment volume."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8203201",
+      "title": "Sales Manager, Billing ",
+      "pay_sentences": [
+        "Billing Sales is tasked with attacking a $100B market opportunity for automating the entire order to cash process."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8203216",
+      "title": "Editorial Director, Brand & Creative Partnerships",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "You have experience developing original editorial work, sponsored media, advertising, creative partnerships, or other high-quality audience-facing programs."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8211151",
+      "title": "Account Executive, Product Sales (Billing) - Grower",
+      "pay_sentences": [
+        "Revenue and Finance Automation (RFA) Product Sales is tasked with attacking a $100B market opportunity for back-office finance automation across billing, tax, revenue reporting, and data."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8215758",
+      "title": "Account Executive, Product Sales, Billing (Grower)",
+      "pay_sentences": [
+        "Revenue suite Product Sales is tasked with attacking a $100B market opportunity for back office finance automation across billing, tax, revenue reporting, and data."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8233889",
+      "title": "Offensive Security Engineer",
+      "pay_sentences": [
+        "Compensation & Benefits The annual US base salary range for this role is $170,400 – $255,700."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8241260",
+      "title": "High School Internship, Software Engineering (Summer 2027)",
+      "pay_sentences": [
+        "Please note that this is an hourly position with a pay rate of $60 per hour."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8264005",
+      "title": "Senior Staff Product Manager, Risk",
+      "pay_sentences": [
+        "At Stripe’s scale—$1.9T in annual payment volume, equivalent to 1.6% of global GDP, across millions of businesses—we face risk problems no other company has encountered."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8264423",
+      "title": "Head of Southern Europe Revenue & Growth",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Ability to support teams with strategic account guidance and serve as an executive sponsor for key user and partner relationships."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8273741",
+      "title": "Senior Staff Product Manager, Risk",
+      "pay_sentences": [
+        "At Stripe’s scale—$1.9T in annual payment volume, equivalent to 1.6% of global GDP, across millions of businesses—we face risk problems no other company has encountered."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8275259",
+      "title": "Manager, Integration Engineering",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Responsibilities Oversee and guide the day-to-day operations of the team, including staffing, metrics, reporting, team management, and engagement sponsorship.",
+        "Serve as engagement sponsor, ensuring projects are on track; engage with key customer and Stripe contacts as needed to resolve issues and drive progress."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8279850",
+      "title": "Head of Commercial Solutions",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Responsibilities Lead and scale the Commercial Solutions team, focusing on developing, implementing, and evolving Enterprise-ready commercial programs Set a strategic vision while balancing program management office (PMO) maturity, capacity management, and stakeholder needs Provide reporting and progress updates to senior leadership on status of key initiatives Collaborate with key internal teams—including Accounting, Commercial Legal, Engineering, Billing, Business Practices, Deal Strategy, and Deal Pricing—to drive commercial construct initiatives and NPI processes, serving as the Global Business Services’ Commercial Program PMO supporting the Go-To-Market (GTM) organization Work cross-functionally to create and drive the development of global mechanisms for efficient deal making processes Quickly build credibility and trust with internal customers, including senior leadership and Stripe C-Suite Provide strong leadership, communication, program management skills, and coaching Advocate and sponsor radical change of the commercial construct space, including evolving commercial program management, expanding commercial variant and approval standardization, driving policy and process enablement, and implementing broad system/process changes to streamline deal cycles Who you are We're looking for someone who meets the minimum requirements to be considered for the role."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8293768",
+      "title": "Manager, Professional Services",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Roles and responsibilities include: Leadership & Strategic Vision Inspire & motivate individual development and career growth Develop and execute the long-term strategy and vision of the Professional Services team Identify, develop, launch, and execute to completion strategic and operational initiatives designed to uplevel the team’s capabilities Management Oversee and guide the day-to-day operations of the team, including staffing, metrics, reporting, team management, and engagement sponsorship.",
+        "Serve as engagement sponsor, ensuring projects are on track; engage with key customer and Stripe contacts as needed to resolve issues and drive progress."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8316059",
+      "title": "Account Executive, Product Sales (Terminal), Enterprise Retail ",
+      "pay_sentences": [
+        "The Terminal Product Sales is tasked with attacking a $15T market opportunity for unified online and offline commerce."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8319488",
+      "title": "Account Executive- Enterprise Grower",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Who you are You’re a consultative salesperson who builds executive sponsorship and turns existing customer relationships into long-term partnerships."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8325807",
+      "title": "Technical Operations Engineer",
+      "pay_sentences": [
+        "Salary: $137,000.00 - $205,600.00 /yr.",
+        "This salary range represents the base salary range for the role and any sales commissions/sales bonuses targets, if applicable, would be in addition to the base salary."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8326098",
+      "title": "Risk Partnerships Manager, Networks and Acquiring",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "What you’ll do You’ll work with key banking and network partners across North America that provide bank identification number (BIN) sponsorship for merchant acquiring and card issuing."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8326189",
+      "title": "Sales Manager, Billing",
+      "pay_sentences": [
+        "Billing Sales is tasked with attacking a $100B market opportunity for automating the entire order to cash process and helping companies not get left behind in the AI era."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8330801",
+      "title": "Enterprise Account Executive,  Hunter",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Map complex organisations, identify decision-makers, and build relationships with executive sponsors and stakeholders across Finance, Product, Engineering, and Payments."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8331852",
+      "title": "Staff Product Manager, Risk",
+      "pay_sentences": [
+        "At Stripe’s scale—$1.9 trillion in annual payment volume, equivalent to 1.6% of global GDP, processed across millions of businesses—we face risk problems no other company has encountered."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8357043",
+      "title": "Head of Renewals, EMEA & APAC ",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Provide strategic guidance on complex renewals and serve as an executive sponsor or senior escalation partner for key customer relationships."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8358044",
+      "title": "Global Head of Partner Solutions Architecture",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Be the executive sponsor and owner of the Stripe Partner Advocate Program."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8395417",
+      "title": "Account Executive, New Business, UK Financial Services, Banking",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Responsibilities Own a named account list of Tier 1 UK banks and develop detailed account plans for winning and expanding business across complex organisations Act as the banking expert within the UK Financial Services team, sharing market insight and helping colleagues navigate the sector Own the full sales cycle, from initial outbound engagement and use case discovery through business case development, deal structuring, negotiation, and close Design and execute sales strategies suited to the extended decision making, budgeting, procurement, risk, and regulatory processes of large financial institutions Develop relationships with executive stakeholders and senior leaders across business, technology, digital, operations, finance, risk, compliance, legal, and procurement Navigate complex stakeholder ecosystems, building consensus between commercial sponsors, technical teams, control functions, and executive decision makers Identify and develop new use cases for Stripe across customer propositions, digital channels, financial operations, and new business models Translate banks’ strategic priorities and technical requirements into compelling, multi product solutions and clear commercial outcomes Coordinate closely with Solutions Architecture, Product, Partnerships, Legal, Risk, Compliance, Marketing, and other internal teams throughout the sales process Lead deal strategy and commercial negotiations for large, complex, and strategically important agreements Build and maintain a strong understanding of the UK banking landscape, including market dynamics, technology priorities, regulatory considerations, and competitive developments Bring structured feedback from banks and prospects to Stripe’s Product and GTM teams, helping to inform our product roadmap, value proposition, and market positioning Contribute to team initiatives that refine our financial services sales methodology, account planning approach, playbooks, and best practices Maintain a high quality pipeline and consistently deliver against ambitious revenue targets Who you are We’re looking for someone who meets the minimum requirements to be considered for the role."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8399913",
+      "title": "Staff Offensive Security Engineer, Proactive threat",
+      "pay_sentences": [
+        "Compensation & Benefits The annual US base salary range for this role is [TBD: L4 range from Recruiting]."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8411219",
+      "title": "Sales Manager, Tax",
+      "pay_sentences": [
+        "Revenue suite Product Sales is tasked with attacking a $100B market opportunity for back office finance automation across billing, tax, revenue reporting, and data."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8414532",
+      "title": "Infrastructure Engineer, Workflow Engine",
+      "pay_sentences": [
+        "Salary: $156,800 - $235,200/yr This salary range represents the base salary range for the role and any sales commissions/sales bonuses targets, if applicable, would be in addition to the base salary."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8415849",
+      "title": "Partner Development Manager, Global Networks",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "Our team is responsible for developing and managing relationships with critical partners, such as Visa, Mastercard, and American Express, which are fundamental to the success of Stripe's product strategy and the delivery of new capabilities to Stripe users."
+      ]
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8421263",
+      "title": "Product Strategy & Operations, Crypto S&O",
+      "pay_sentences": [
+        "Salary: $161,637 - $238,700/yr.",
+        "This salary range represents the base salary range for the role and any sales commissions/sales bonuses targets, if applicable, would be in addition to the base salary."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8421413",
+      "title": "Business Operations",
+      "pay_sentences": [
+        "Salary: $124,000.00 - $186,000.00/yr This salary range represents the base salary range for the role and any sales commissions / sales bonuses targets, if applicable, would be in addition to the base salary."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "gh-stripe",
+      "id": "8421452",
+      "title": "Software Engineer",
+      "pay_sentences": [
+        "Salary: $193,149.00 - $285,600.00/yr.",
+        "This salary range represents the base salary range for the role and any sales commissions/sales bonuses targets, if applicable, would be in addition to the base salary."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "0eebb462-b5a2-4e3a-b830-d8ef7505b014",
+      "title": "Research Scientist - Generative Audio",
+      "pay_sentences": [
+        "The United States base range for this position is $133,194 - $190,278 plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "1961fa91-bdba-450a-bfb6-fc8d8d5c9e9c",
+      "title": "State and Local Government Affairs Manager",
+      "pay_sentences": [
+        "The United States base range for this position is $139,683–199,548, plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "1a1c0754-29b1-4651-a399-3c078866b9d0",
+      "title": "VP, Head of Product - Advertising",
+      "pay_sentences": [
+        "The United States base range for this position is $373,310 to $533,300 plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "1bbaf909-5ff3-4ed6-87ca-f7ff007a169c",
+      "title": "Data Scientist - Music Mission",
+      "pay_sentences": [
+        "The United States base range for this position is $ 116, 994- $ 167, 135, plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "1ee5dcb7-a5fe-465b-91da-d42ebab374c8",
+      "title": "Security Engineer - Product Security",
+      "pay_sentences": [
+        "The Canada base range for this position is $103,321.00 – $147,602.00 plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "25fac63d-d4ba-48b9-80b1-b8e87b55e448",
+      "title": "Global Creative Lead, Reverb",
+      "pay_sentences": [
+        "The United States base range for this position is $113,278.00–$161,826.00, plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "2a55d6c9-c564-443a-be3e-a3851db5a93b",
+      "title": "Account Executive - Commercial, Spotify Technology",
+      "pay_sentences": [
+        "The United States base range for this position is $87,069-$124,385 plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "2c51f265-b95b-4b47-b467-e0fdc7744b5c",
+      "title": "VP, Head of Engineering - Advertising",
+      "pay_sentences": [
+        "The United States base range for this position is $384,952 to $549,932, plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "2fa4af32-a782-4a77-b510-206ccf12f8b1",
+      "title": "2027 Summer Internship, Research Scientist - PhD, Personalization (Stockholm)",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "You have a graduation year date of 2027 or 2028 You currently have valid work authorization to work in the country in which this role is based that will extend from June to September 2027 You are available from June 7th onwards for a 10 or 12 week summer internship ."
+      ]
+    },
+    {
+      "board": "lv-spotify",
+      "id": "419c2f72-1e1f-4832-a375-7d19fba8cd6a",
+      "title": "Demand Generation & Campaign Operations Manager",
+      "pay_sentences": [
+        "The United States base range for this position is $102,981.00–$147,116.00 USD, plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "47aeb6ee-f8c9-4f1e-9197-25c4c5676e5d",
+      "title": "Director of Sales - Emerging & Scaled (New Business)",
+      "pay_sentences": [
+        "The United States base range for this position is $137,999 - $197,142, plus equity, plus bonus or commission."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "47c5651e-c37c-4bcd-bee5-2a1e701b0c94",
+      "title": "2027 Summer Internship, Research Scientist - PhD, Personalization (New York City)",
+      "pay_sentences": [
+        "The United States hourly rate for this position is $60 USD and is overtime eligible."
+      ],
+      "work_auth_sentences": [
+        "You have a graduation year date of 2027 or 2028 You currently have valid work authorization to work in the country in which this role is based that will extend from June to September 2027 You are available from June 7th onwards for a 10 or 12 week summer internship ."
+      ]
+    },
+    {
+      "board": "lv-spotify",
+      "id": "47d4eabf-8d5a-4dab-ac72-de7b5b56841c",
+      "title": "Senior Staff Machine Learning Engineer - Content Platform",
+      "pay_sentences": [
+        "The United States base range for this position is $281,196 - $401,709 plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "4e375351-b130-4f51-b9f1-e0fffee023d2",
+      "title": "Manager, Sales Strategy & Operations - North America",
+      "pay_sentences": [
+        "The United States base range for this position is $119,981 - $171,402, plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "56ea6f2e-f20b-4e46-ab94-d3eb0a89482d",
+      "title": "Data Scientist - Music Promotion",
+      "pay_sentences": [
+        "The United States base range for this position is $ 94, 584- $ 135, 121, plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "58b9221c-f938-4c9c-b462-0c3bb5d0f1a4",
+      "title": "Security Engineer -  Enterprise Security",
+      "pay_sentences": [
+        "The Canada base range for this position is $103,321.00 – $147,602.00 plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "6af8894a-752f-4485-be70-a6685e5fd696",
+      "title": "Staff Machine Learning Engineer, Home Surfaces",
+      "pay_sentences": [
+        "The United States base range for this position is $227,495- $324,993 plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "80774cf2-a4f5-47b0-a585-2c122500cfd0",
+      "title": "Sales Manager, Enterprise — Spotify Technology",
+      "pay_sentences": [
+        "The United States base range for this position is $143,510 - $205,015 plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "8251142e-f213-45df-89a9-914e814bd7a7",
+      "title": "Associate Director, Proposition Strategy",
+      "pay_sentences": [
+        "The United States base range for this position is $191,274–$273,249, plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "82c278ac-c73b-460a-b955-f11097447bff",
+      "title": "Senior Program Manager – Financial Engineering (FinE)",
+      "pay_sentences": [
+        "There will be some in person meetings, but still allows for flexibility to work from home The United States base range for this position is $163,412 - 233,447 , plus equity, plus bonus or commission."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "8d54dd6d-d7e0-4298-b051-423bcec4089e",
+      "title": "Legal Counsel, Litigation and Copyright",
+      "pay_sentences": [
+        "The United States base range for this position is $170,366 to 243,380, plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "9899871a-4307-4367-9f74-039569d7a650",
+      "title": "Full Stack Engineer - Music",
+      "pay_sentences": [
+        "The United States base range for this position is $132,948 - $189,927 plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "9d1c90b5-a8a4-4218-b2f3-7bbaefae7fd1",
+      "title": "Senior Digital Learning Experience Designer - Learning & Inclusion",
+      "pay_sentences": [
+        "The United States base range for this position is $87,000 – $125,000 USD, plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "a2f4ff98-1cdc-4529-a202-4119acfa722b",
+      "title": "Head of Advertising Business Development, New York",
+      "pay_sentences": [
+        "The United States base range for this position is $242,532 - $346,475 , plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "a3c9129a-2160-4f3b-a2b5-d07868074aa1",
+      "title": "Markets Strategy & Operations Manager, SEA",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "There will be some in person meetings, but still allows for flexibility to work from home Please note that this role requires candidates to possess a valid right to work in Singapore.",
+        "We are unable to provide work visa sponsorship for this position in accordance with Singapore's employment regulations."
+      ]
+    },
+    {
+      "board": "lv-spotify",
+      "id": "a7434f24-4a92-4771-9a5e-82d3f73da02f",
+      "title": "2027 Summer Internship, Research Scientist - PhD, Content Platform (London)",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "You have a graduation year date of 2027 or 2028 You currently have valid work authorization to work in the country in which this role is based that will extend from June to September 2027 You are available from June 7th onwards for a 10 or 12 week summer internship You have publications in communities such as the ACL, NeurIPS, ICML, CVPR, RecSys, KDD, SIGIR, ICWSM, AAAI, IC2S2, NetSci, SIAM, or related venues."
+      ]
+    },
+    {
+      "board": "lv-spotify",
+      "id": "b9533f31-7bff-43f6-aaf0-60003f017d88",
+      "title": "Senior Director, Global Advertising Product Marketing",
+      "pay_sentences": [
+        "The United States base range for this position is $291,071 - $414,388, plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "c71bde83-3569-4602-95ef-8bd438f24e56",
+      "title": "2027 Summer Internship, Research Scientist - PhD, Content Platform (New York City)",
+      "pay_sentences": [
+        "The United States hourly rate for this position is $60 USD and is overtime eligible."
+      ],
+      "work_auth_sentences": [
+        "You have a graduation year date of 2027 or 2028 You currently have valid work authorization to work in the country in which this role is based that will extend from June to September 2027 You are available from June 7th onwards for a 10 or 12 week summer internship You have publications in communities such as the ACL, NeurIPS, ICML, CVPR, RecSys, KDD, SIGIR, ICWSM, AAAI, IC2S2, NetSci, SIAM, or related venues."
+      ]
+    },
+    {
+      "board": "lv-spotify",
+      "id": "cf13d272-92ac-407d-89bf-7f20d20f7961",
+      "title": "Account Executive - Enterprise, Spotify Technology",
+      "pay_sentences": [
+        "The United States base range for this position is $110,392-157,704 plus equity."
+      ],
+      "work_auth_sentences": []
+    },
+    {
+      "board": "lv-spotify",
+      "id": "e7f1ad5a-0cde-4c1b-ba0b-b8fcbde00304",
+      "title": "2027 Summer Internship, Research Scientist - PhD, Personalization (London)",
+      "pay_sentences": [],
+      "work_auth_sentences": [
+        "You have a graduation year date of 2027 or 2028 You currently have valid work authorization to work in the country in which this role is based that will extend from June to September 2027 You are available from June 7th onwards for a 10 or 12 week summer internship ."
+      ]
+    },
+    {
+      "board": "lv-spotify",
+      "id": "f263a2af-0a4e-4540-a0f6-adb3655e027b",
+      "title": "Account Executive - Commercial, Spotify Technology",
+      "pay_sentences": [
+        "The Canada base range for this position is $82,902 – $118,432 CAD plus equity."
+      ],
+      "work_auth_sentences": []
+    }
+  ]
+}
