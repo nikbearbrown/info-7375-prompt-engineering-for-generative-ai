@@ -165,6 +165,11 @@ export async function runAgent({
       save('claude-calls.json', ex.calls);
       for (const c of ex.calls) trace({ event: 'claude_call', posting: c.posting, outcome: c.outcome, prompt_sha256: c.prompt_sha256, timed_out: c.timed_out, models: c.models });
       if (ex.calls.some(c => /budget/.test(c.outcome))) worse('budget-exhausted');
+      const failedCalls = ex.calls.filter(c => c.outcome !== 'ok');
+      if (failedCalls.length) {
+        worse('incomplete');
+        notes.push(`Degraded: ${failedCalls.length} of ${ex.calls.length} claude calls did not return usable claims (${[...new Set(failedCalls.map(c => c.outcome.slice(0, 120)))].join(' | ')}); those postings use the rule extractor (method rule).`);
+      }
       trace({ event: 'claims', total: ex.claims.length, by_method: { model: ex.claims.filter(c => c.method === 'model').length, rule: ex.claims.filter(c => c.method === 'rule').length } });
       claimsOk = edge('E_claims', 'extract_claims', 'verify_claims', { shortlist, claims: ex.claims });
       if (!claimsOk) { worse('incomplete'); stop(['verify_claims', 'commit_memory', 'summarize', 'verify_summary'], 'E_claims failed'); }
