@@ -1,0 +1,18 @@
+{
+  "_note": "Machine-readable copy of PLAN.md sections 2-3. v1.1 after review (REVIEW.md). Edges are DERIVED from needs/makes by agent/plan_check.py; PLAN.md v1.1 section 4 gives every derived edge a condition. Protected: changed only together with PLAN.md. v1.0 is at commit 3586d97.",
+  "version": "v1.1",
+  "on_disk": ["boards.json", "budget.json", "examples/persona.example.json", "agent/policy.py"],
+  "granted": ["read", "get-allowlisted", "write-out", "write-notes-cas", "write-state-cas"],
+  "steps": [
+    {"id": "S0", "name": "load",     "needs": ["boards.json", "budget.json", "examples/persona.example.json", "agent/policy.py"], "makes": ["config"], "perm": ["read"]},
+    {"id": "S1", "name": "recall",   "needs": ["config"], "makes": ["base_version", "memory"], "perm": ["read"]},
+    {"id": "S2", "name": "collect",  "needs": ["config"], "makes": ["raw", "report", "trace"], "perm": ["get-allowlisted", "write-out"]},
+    {"id": "S3", "name": "parse",    "needs": ["raw", "report"], "makes": ["postings"], "perm": ["read", "write-out"]},
+    {"id": "S4", "name": "diff",     "needs": ["memory", "postings", "report"], "makes": ["diff"], "perm": ["write-out"]},
+    {"id": "S5", "name": "liveness", "needs": ["memory", "diff", "config"], "makes": ["liveness"], "perm": ["get-allowlisted", "write-out"]},
+    {"id": "S6", "name": "workers",  "needs": ["postings", "config"], "makes": ["notes"], "perm": ["write-notes-cas"]},
+    {"id": "S7", "name": "claims",   "needs": ["postings", "memory", "diff", "liveness", "notes", "report"], "makes": ["claims"], "perm": ["write-out"]},
+    {"id": "S8", "name": "verify",   "needs": ["claims", "raw", "report", "trace", "liveness", "memory"], "makes": ["verdict"], "perm": ["read", "write-out"]},
+    {"id": "S9", "name": "commit",   "needs": ["base_version", "memory", "postings", "diff", "liveness", "notes", "verdict"], "makes": ["memory_next"], "perm": ["write-state-cas"]}
+  ]
+}
