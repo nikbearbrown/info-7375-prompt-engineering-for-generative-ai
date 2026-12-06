@@ -1,0 +1,42 @@
+{
+ "label": "LIVE (JS4 run 20261206T205449Z_live)",
+ "budgets_sha256": "958f8ce72c04443d333c149d14b6f4d2ad94a77b5532d4d277441dcb9c36cc82",
+ "steps": {
+  "R2": [
+   {
+    "posting": "greenhouse:databricks:6865698002",
+    "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/6865698002",
+    "status": 404,
+    "observed_utc": "2026-12-06T20:54:49Z",
+    "body_sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe",
+    "file": "raw/live/per_job/20261206T205449Z_live_recon_databricks_6865698002.json.gz",
+    "origin": "LIVE by JS4 run 20261206T205449Z_live (recon)"
+   },
+   {
+    "posting": "greenhouse:databricks:7011263002",
+    "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/7011263002",
+    "status": 200,
+    "observed_utc": "2026-12-06T20:54:51Z",
+    "body_sha256": "8b2f6d72bd7c156f20bb5736f1a9ea98e72f340dc78133a00bcecf041d9d855c",
+    "file": "raw/live/per_job/20261206T205449Z_live_recon_databricks_7011263002.json.gz",
+    "origin": "LIVE by JS4 run 20261206T205449Z_live (recon)"
+   }
+  ],
+  "E8_endpoint_answers_for_a_listed_id": false,
+  "R3_R4": {
+   "W-GH": {
+    "exit": 3,
+    "stderr": ""
+   },
+   "W-AB": {
+    "exit": 0,
+    "stderr": ""
+   }
+  },
+  "R5_candidates": 246,
+  "R5": {
+   "skipped": true,
+   "reason": "E8 failed"
+  }
+ }
+}
