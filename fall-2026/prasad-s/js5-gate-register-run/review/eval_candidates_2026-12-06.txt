@@ -1,0 +1,167 @@
+== Evaluation-set candidates, run 2026-12-06T19:36Z from js5-gate-register-run/
+postings indexed (sealed and JS3 held-out excluded): 1342; body files with an unrecognized name: 9
+
+== A. Dead-posting candidates: Run 1's looked-up gone ids (output/run_report_2026-11-28T*.json)
+report run_report_2026-11-28T192141Z.json, run_at 2026-11-28T19:21:41+00:00
+  greenhouse:stripe: 10 gone_confirmed; first entry as stored: "6606581"
+    greenhouse:stripe  6606581  | Full Stack Engineer, Money as a Service | In-person | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [title does not fit]
+    greenhouse:stripe  7337544  | Manager, Sales Development | Dublin  | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [title does not fit]
+    greenhouse:stripe  7557899  | Backend Engineer, Developer SDKs | Toronto, NY, SEA, SF | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [title does not fit]
+    greenhouse:stripe  7663023  | Product Designer, Connect | Canada | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [title does not fit]
+    greenhouse:stripe  7747640  | Forward Deployed AI Accelerator, Marketing | Seattle, San Francisco, New York, Chicago, Atlanta, Remote in the US, Canada | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [title does not fit]
+    greenhouse:stripe  7805386  | Marketing Operations Manager | India, Bangalore  | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [title does not fit]
+    greenhouse:stripe  7882492  | Solutions Architect, Enterprise, UK  | London, UK | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [title does not fit]
+    greenhouse:stripe  7913700  | Backend Engineer, Data | Canada | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [title does not fit]
+    greenhouse:stripe  7950828  | Head of Finance Operations | Bengaluru | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [title does not fit]
+    greenhouse:stripe  7955056  | Technical Account Manager - GCN | Singapore | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [title does not fit]
+
+== B. Location 'Remote' + 'California': 0 with a target-role title, not senior
+
+== C. Work-authorization wording: 0 with a target-role title, not senior
+
+== D. Python and SQL both in the text: 0 with a target-role title, not senior
+
+== Body files behind the lines above, with SHA-256
+  67cf03ace3b95b145c0a1bc649f2c37e32395ca04f3bd034c8f3f94ca1884a98  ../js4-plan-evidence-memory/evidence/seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json
+
+== E. JS3's shortlist pair (the must-keep controls): SHORTLIST.md lines 9-20
+(Brief: "For each posting on your shortlist, label every claim in its justification supported / contradicted / insufficient against the posting text.")
+
+FILTER v2 kept 2 of the 1,248 development postings; the 50 sealed postings were not judged. In F8 order:
+
+| Position | Posting | Location |
+|---|---|---|
+| 1 | ashby:notion 11e56782-ee28-4025-ba0e-76222b0bfcea, "AI Product Manager, Growth Marketing" | New York, New York; San Francisco, California |
+| 2 | greenhouse:stripe 7737124, "Product Manager: New Grad Accelerator" | San Francisco, New York City, Seattle |
+
+Both score 0 (no persona skill in the text), so they tie on score, and F8 orders them by board key: ashby:notion before greenhouse:stripe.
+
+## 2. Every claim, labeled
+
+== F. The 2026-11-20 comparison's files (the false friends)
+false_friend_candidates.tsv
+rows.tsv
+summary.txt
+
+== G. Row 31's corpus body (greenhouse:stripe 8204227)
+../js1-contract-and-watch/evidence/state_after_run1_2026-10-27.json
+../js1-contract-and-watch/evidence/state_after_run2_2026-10-28.json
+../js1-contract-and-watch/evidence/stripe_jobs_content_true_2026-10-25.json
+
+== Second pass, run 2026-12-06T19:38Z: corpus files mapped, Run 3 added
+postings indexed (sealed and JS3 held-out excluded): 1533
+files skipped: 5: run_report_run1_2026-10-27.json, run_report_run2_2026-10-28.json, run_report_run2_seeded_rerun_with_claude_2026-10-29.json, state_after_run1_2026-10-27.json, state_after_run2_2026-10-28.json
+
+== A2. Gone ids with a target-role title, not senior, from Runs 1-3 (confirmed = looked up and not found)
+  run_report_2026-11-28T192141Z.json gone_labeled: greenhouse:stripe  8275556  | Product Manager, Sandboxes | Seattle, San Francisco | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)
+  run_report_2026-11-28T192141Z.json gone_labeled: greenhouse:duolingo  8888045002  | Product Manager, MBA Intern | Pittsburgh, PA | greenhouse_duolingo_2026-11-17T195340Z_a1.json (seed 2026-11-17)
+  run_report_2026-11-28T192141Z.json: 2 shown, 143 other gone ids not shown
+  run_report_2026-11-29T172212Z.json: 0 shown, 0 other gone ids not shown
+  run_report_2026-12-06T181708Z.json gone_labeled: greenhouse:stripe  8393939  | Product Manager, Finance Operations | US-Remote | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)
+  run_report_2026-12-06T181708Z.json: 1 shown, 89 other gone ids not shown
+
+== H. Every posting with a target-role title, not senior
+  25 in all
+  ashby:notion  11e56782-ee28-4025-ba0e-76222b0bfcea  | AI Product Manager, Growth Marketing | New York, New York | ashby_notion_2026-11-17T195340Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  ashby:notion  be6e1a35-d467-48e6-96bf-62afc4ad0126  | Product Manager, Connections | San Francisco, California | ashby_notion_2026-11-17T195340Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:duolingo  8888045002  | Product Manager, MBA Intern | Pittsburgh, PA | greenhouse_duolingo_2026-11-17T195340Z_a1.json (seed 2026-11-17)
+  greenhouse:stripe  7392697  | Product Manager, Link - Consumer | SF, SEA, NY, Remote-US | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  7586413  | Product Manager, Terminal Developer Experiences | San Francisco, Seattle | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  7737124  | Product Manager: New Grad Accelerator | San Francisco, New York City, Seattle | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  7901987  | Product Manager, Startup Products | NYC, Chicago, Seattle, San Francisco | greenhouse_stripe_2026-11-28T192141Z_a1.json (JS4 Run 1/Run 2)  [listed 2026-12-06]
+  greenhouse:stripe  7983856  | Product Manager, Treasury for Platforms | Seattle, New-York, San Francisco | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  7984866  | Product Manager, Ecosystem Risk | Toronto | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  7994443  | Product Manager, Global Payouts | New York | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  8041655  | Product Manager, E-Invoicing | Dublin, Ireland | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  8143563  | Product Manager, Support Platform  | Dublin, Ireland  | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  8165265  | Product Manager, Infrastructure | US-Seattle, US-Remote | greenhouse_stripe_2026-11-28T192141Z_a1.json (JS4 Run 1/Run 2)  [listed 2026-12-06]
+  greenhouse:stripe  8186541  | Product Manager, Connected Account Onboarding Experiences | San Francisco, New-York, Seattle | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  8195440  | Product Manager, Connect Growth & Monetization | Seattle, New-York, San Francisco | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  8199593  | Product Manager, Card Networks | Singapore | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  8204227  | Product Manager - Developer Experience, Bridge | San Francisco Or New York | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  8234705  | Product Manager, Ecosystem  | US | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  8275556  | Product Manager, Sandboxes | Seattle, San Francisco | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)
+  greenhouse:stripe  8384434  | Product Manager, Financial Connections | SSF, Seattle, NYC, Chicago, Toronto | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  8384438  | Product Manager, Consumer Bank Network | SF, SEA, NYC, Chicago, Toronto | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)  [listed 2026-12-06]
+  greenhouse:stripe  8384780  | Product Manager, Payment Methods, EMEA | London | greenhouse_stripe_2026-11-28T192141Z_a1.json (JS4 Run 1/Run 2)  [listed 2026-12-06]
+  greenhouse:stripe  8393939  | Product Manager, Finance Operations | US-Remote | greenhouse_stripe_2026-11-17T195339Z_a1.json (seed 2026-11-17)
+  greenhouse:stripe  8406995  | Product Manager, Payment Methods, EMEA | Dublin | greenhouse_stripe_2026-11-28T192141Z_a1.json (JS4 Run 1/Run 2)  [listed 2026-12-06]
+  greenhouse:stripe  8414351  | Product Manager, Stripe Business Network | NYC, SSF, SEA, Chicago, Toronto, US-Remote | greenhouse_stripe_2026-11-28T192141Z_a1.json (JS4 Run 1/Run 2)  [listed 2026-12-06]
+
+== B. Location 'Remote' + 'California': 0
+
+== C. Work-authorization wording: 0
+
+== D. Python and SQL both in the text: 0
+
+== E2. The must-keep controls in Run 3's board lists (2026-12-06)
+  ashby:notion  11e56782-ee28-4025-ba0e-76222b0bfcea: listed on 2026-12-06
+  greenhouse:stripe  7737124: listed on 2026-12-06
+
+== Body files behind the lines above, with SHA-256
+  67cf03ace3b95b145c0a1bc649f2c37e32395ca04f3bd034c8f3f94ca1884a98  ../js4-plan-evidence-memory/evidence/seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json
+  682a19dcacf85aa13bd8a2263c9106f19351dca4ace8e68c9b7ab5131da555f3  ../js4-plan-evidence-memory/evidence/seed_2026-11-17/greenhouse_duolingo_2026-11-17T195340Z_a1.json
+  ab416a8f2cd0c0abc86e7d81830b7e048cbc795b1b6b2f568a78862685147ac4  ../js4-plan-evidence-memory/evidence/seed_2026-11-17/ashby_notion_2026-11-17T195340Z_a1.json
+  17af113cbbabe94d0dd28c385db09f4dfd92188fba90bf5a7ddd258ea3d97b11  ../js4-plan-evidence-memory/evidence/greenhouse_stripe_2026-11-28T192141Z_a1.json
+
+== F2. The false-friend candidates, 2026-11-20 comparison
+position	board_key	id	title	location	in_A	in_B	in_C	in_exposed	rule_verdict	C1	C2	C3	score	title_match	location_match	skills_found	hand_verdict	hand_parts	hand_evidence	w
+5	greenhouse:robinhood	8265728	Senior Product Manager, Advisor Marketplace	Menlo Park, CA; New York, NY	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	New Yor
+7	greenhouse:robinhood	8257655	Senior Product Manager, Trading Tools	Menlo Park, CA; New York, NY	no	yes	yes	no	not_relevant	pass	pass	fail	1	Product Manager	New York	use
+9	greenhouse:stripe	7913702	Staff Product Manager, Dashboard	San Francisco, Seattle, NYC, Chicago, Atlanta, US Remote	no	no	yes	no	not_relevant	pass	pass	fail	0	Product M
+18	greenhouse:stripe	8209996	Staff Product Manager, Payments Intelligence	NYC, SF, Seattle, US - Remote	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	NYC; Re
+25	greenhouse:stripe	7517535	Staff Product Manager, ML Foundations and GenAI	Seattle, San Francisco, New York, US - Remote	no	no	yes	no	not_relevant	pass	pass	fail	0	Prod
+27	greenhouse:duolingo	8932477002	Staff Product Manager, Core App Experience	New York, NY; Pittsburgh, PA	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	New Y
+28	greenhouse:robinhood	8044746	Staff Product Manager, Banking	Menlo Park, CA; New York, NY; Washington, DC	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	New
+32	greenhouse:robinhood	8204521	Senior Product Manager, Capital Markets	Menlo Park, CA; New York, NY	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	New York		
+35	greenhouse:stripe	8140438	Staff Product Manager, Mobile	New York City, Toronto, Chicago, or Remote	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	New York;
+36	greenhouse:stripe	8176254	Staff Product Manager, Startup Products	NYC, Chicago, Seattle, San Francisco	no	no	yes	yes	not_relevant	pass	pass	fail	0	Product Manager	NYC	
+37	greenhouse:robinhood	8082718	Senior Product Manager, Crypto Wallet	Menlo Park, CA; New York, NY	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	New York		no
+44	greenhouse:duolingo	8530395002	Senior Product Manager, DET	New York, NY; Pittsburgh, PA	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	New York		not_worth	
+50	greenhouse:stripe	8226893	Staff Product Manager, Agentic Commerce	Seattle, San Francisco, New York	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	New York	
+52	greenhouse:duolingo	8747099002	Senior Product Manager, Notifications	New York, NY; Pittsburgh, PA	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	New York		
+57	greenhouse:stripe	8165137	Product Manager, Identity & Access Management	US-Remote, US-Chicago	no	no	yes	yes	not_relevant	pass	pass	fail	0	Product Manager	Remote		not_w
+62	greenhouse:stripe	7994443	Product Manager, Global Payouts	New York	no	yes	yes	no	not_relevant	pass	pass	fail	1	Product Manager	New York	user research	not_worth	level	M
+63	greenhouse:duolingo	8474673002	Staff Product Manager, Monetization	New York, NY	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	New York		not_worth	level	St
+71	greenhouse:stripe	8306158	Product Manager, Radar - Fraud and Abuse Prevention	San Francisco, Seattle, New York, US-Remote	no	yes	yes	yes	not_relevant	pass	pass	fail	1	
+72	greenhouse:stripe	7392697	Product Manager, Link - Consumer	SF, SEA, NY, Remote-US	no	yes	yes	no	not_relevant	pass	pass	fail	1	Product Manager	Remote	SQL	not_worth	leve
+77	greenhouse:stripe	8234243	Staff Product Manager, Accounting Products	SF, SEA, NYC	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	NYC		not_worth	level	Staff
+81	greenhouse:duolingo	8827944002	Senior Product Manager, Learning	New York, NY; Pittsburgh, PA	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	New York		not_w
+88	greenhouse:robinhood	8247333	Senior Product Manager, Gold Growth	Menlo Park, CA; New York, NY	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	New York		not_
+90	greenhouse:stripe	7812856	Staff Product Manager, Enterprise	San Francisco, Seattle, New York, Chicago, Atlanta, Remote	no	no	yes	no	not_relevant	pass	pass	fail	0	Produ
+91	greenhouse:stripe	8275556	Product Manager, Sandboxes	Seattle, San Francisco	yes	no	no	no	not_relevant	pass	fail	fail	1	Product Manager		user research	not_worth	level	5
+94	greenhouse:stripe	7913698	Staff Product Manager, Sail Core	New York, US - Remote (East Coast), Toronto	no	no	yes	no	not_relevant	pass	pass	fail	0	Product Manager	New Y
+
+== G2. Row 31's corpus body: its SHA-256, and its line in the corpus manifest
+de04ad85474172a2b7124b92943265efa8a9aff0644793f96af90a927e17d055  ../js1-contract-and-watch/evidence/stripe_jobs_content_true_2026-10-25.json
+2:../js1-contract-and-watch/evidence/stripe_jobs_content_true_2026-10-25.json	greenhouse:stripe	2026-10-25T00:00:00Z	de04ad85474172a2b7124b92943265efa8a9aff0644793f96af90a927e17d055	719	719	not listed
+
+== Third pass, run 2026-12-06T19:40Z: the dead-posting text and the false friends
+-- greenhouse:stripe 8393939
+   title: Product Manager, Finance Operations | location: US-Remote
+   body: ../js4-plan-evidence-memory/evidence/seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json  67cf03ace3b95b145c0a1bc649f2c37e32395ca04f3bd034c8f3f94ca1884a98
+   > Minimum requirements 5+ years of product management or equivalent experience leading the development of complex software products Experience independently taking a product from problem discovery through launch, adoption,
+
+-- false friends with in_exposed = no
+     5  greenhouse:robinhood  8265728  | Senior Product Manager, Advisor Marketplace | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_robinhood_2026-11-17T195340Z_a1.json  16c2884823d8d301…
+     7  greenhouse:robinhood  8257655  | Senior Product Manager, Trading Tools | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_robinhood_2026-11-17T195340Z_a1.json  16c2884823d8d301…
+     9  greenhouse:stripe  7913702  | Staff Product Manager, Dashboard | C1 pass C2 pass C3 fail | NOT listed 2026-12-06 | stripe_jobs_content_true_2026-10-25.json  de04ad85474172a2…
+    18  greenhouse:stripe  8209996  | Staff Product Manager, Payments Intelligence | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_stripe_2026-11-17T195339Z_a1.json  67cf03ace3b95b14…
+    25  greenhouse:stripe  7517535  | Staff Product Manager, ML Foundations and GenAI | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_stripe_2026-11-17T195339Z_a1.json  67cf03ace3b95b14…
+    27  greenhouse:duolingo  8932477002  | Staff Product Manager, Core App Experience | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_duolingo_2026-11-17T195340Z_a1.json  682a19dcacf85aa1…
+    28  greenhouse:robinhood  8044746  | Staff Product Manager, Banking | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_robinhood_2026-11-17T195340Z_a1.json  16c2884823d8d301…
+    32  greenhouse:robinhood  8204521  | Senior Product Manager, Capital Markets | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_robinhood_2026-11-17T195340Z_a1.json  16c2884823d8d301…
+    35  greenhouse:stripe  8140438  | Staff Product Manager, Mobile | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_stripe_2026-11-17T195339Z_a1.json  67cf03ace3b95b14…
+    37  greenhouse:robinhood  8082718  | Senior Product Manager, Crypto Wallet | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_robinhood_2026-11-17T195340Z_a1.json  16c2884823d8d301…
+    44  greenhouse:duolingo  8530395002  | Senior Product Manager, DET | C1 pass C2 pass C3 fail | NOT listed 2026-12-06 | greenhouse_duolingo_2026-11-07T000611Z_a1.json  08971080cf76c5d2…
+    50  greenhouse:stripe  8226893  | Staff Product Manager, Agentic Commerce | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_stripe_2026-11-17T195339Z_a1.json  67cf03ace3b95b14…
+    52  greenhouse:duolingo  8747099002  | Senior Product Manager, Notifications | C1 pass C2 pass C3 fail | NOT listed 2026-12-06 | greenhouse_duolingo_2026-11-07T000611Z_a1.json  08971080cf76c5d2…
+    62  greenhouse:stripe  7994443  | Product Manager, Global Payouts | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_stripe_2026-11-17T195339Z_a1.json  67cf03ace3b95b14…
+    63  greenhouse:duolingo  8474673002  | Staff Product Manager, Monetization | C1 pass C2 pass C3 fail | NOT listed 2026-12-06 | greenhouse_duolingo_2026-11-17T195340Z_a1.json  682a19dcacf85aa1…
+    72  greenhouse:stripe  7392697  | Product Manager, Link - Consumer | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_stripe_2026-11-17T195339Z_a1.json  67cf03ace3b95b14…
+    77  greenhouse:stripe  8234243  | Staff Product Manager, Accounting Products | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_stripe_2026-11-17T195339Z_a1.json  67cf03ace3b95b14…
+    81  greenhouse:duolingo  8827944002  | Senior Product Manager, Learning | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_duolingo_2026-11-17T195340Z_a1.json  682a19dcacf85aa1…
+    88  greenhouse:robinhood  8247333  | Senior Product Manager, Gold Growth | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_robinhood_2026-11-17T195340Z_a1.json  16c2884823d8d301…
+    90  greenhouse:stripe  7812856  | Staff Product Manager, Enterprise | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_stripe_2026-11-17T195339Z_a1.json  67cf03ace3b95b14…
+    91  greenhouse:stripe  8275556  | Product Manager, Sandboxes | C1 pass C2 fail C3 fail | NOT listed 2026-12-06 | greenhouse_stripe_2026-11-17T195339Z_a1.json  67cf03ace3b95b14…
+    94  greenhouse:stripe  7913698  | Staff Product Manager, Sail Core | C1 pass C2 pass C3 fail | listed 2026-12-06 | greenhouse_stripe_2026-11-17T195339Z_a1.json  67cf03ace3b95b14…
