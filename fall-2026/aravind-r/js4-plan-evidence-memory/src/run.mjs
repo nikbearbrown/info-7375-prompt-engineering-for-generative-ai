@@ -44,13 +44,20 @@ const inside = (p, dir) => { const r = relative(dir, p); return r !== '' && !r.s
 export async function runAgent({
   root = ROOT, outRoot = root, label, seed = null, maxClaudeCalls,
   statePath, fetchImpl = globalThis.fetch, callClaudeImpl = callClaude,
-  now = () => new Date(), check, beforeCommit, sleep, boardIds = null, holdBeforeCommit = null,
+  now = () => new Date(), check, beforeCommit, sleep, boardIds = null, holdBeforeCommit = null, evidenceTargetsFile = null,
 } = {}) {
   if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,60}$/.test(label ?? '')) throw new Error(`label ${JSON.stringify(label)} must match /^[A-Za-z0-9][A-Za-z0-9-]{0,60}$/`);
   statePath = resolve(statePath ?? join(outRoot, 'state', 'memory.json'));
   if (!inside(statePath, join(outRoot, 'state')) && !inside(statePath, join(outRoot, 'evidence', 'runs'))) throw new Error(`state path ${statePath} is outside the write roots (state/, evidence/runs/)`);
   const t0 = now();
-  const runId = `${stampOf(t0)}-${label}${seed ? '-SEEDED' : ''}`;
+  // plan.json 1.2.0 (PLAN.md Revision 3): a committed list of target postings replaces the filter's shortlist for this run.
+  let targets = null;
+  if (evidenceTargetsFile) {
+    const tf = JSON.parse(readFileSync(evidenceTargetsFile, 'utf8'));
+    if (!Array.isArray(tf?.targets) || !tf.targets.every(x => typeof x?.board === 'string' && typeof x?.id === 'string')) throw new Error(`${evidenceTargetsFile}: targets must be [{board, id}] with string ids`);
+    targets = tf.targets;
+  }
+  const runId = `${stampOf(t0)}-${label}${seed ? '-SEEDED' : ''}${targets ? '-EVIDENCE-TARGETS' : ''}`;
   const runDir = join(outRoot, 'evidence', 'runs', runId);
   const rel = p => relative(outRoot, p).split(sep).join('/');
   const save = (name, obj) => writeFileSync(join(runDir, name), JSON.stringify(obj, null, 2) + '\n');
@@ -78,7 +85,7 @@ export async function runAgent({
     return r.ok;
   };
   const stop = (steps, why) => { for (const s of steps) if (!stopped.some(x => x.step === s)) stopped.push({ step: s, why }); trace({ event: 'steps_stopped', steps, why }); };
-  const mode = seed ? 'SEEDED' : /SIMULATED/.test(label) ? 'SIMULATED' : 'live';
+  const mode = (seed ? 'SEEDED' : /SIMULATED/.test(label) ? 'SIMULATED' : 'live') + (targets ? ' + EVIDENCE-TARGETS' : '');
   trace({ event: 'run_start', run_id: runId, mode, seed });
 
   let summary = null; let check2 = null; let summaryRan = false;
@@ -153,11 +160,23 @@ export async function runAgent({
     const shared = share != null ? boilerplateLines(all, share) : null;
     const scores = all.map(p => scorePosting(p, { spec, prefs, shared }));
     const ranked = rankResults(scores);
-    const shortlistScores = ranked.filter(s => s.decision === 'keep' || s.decision === 'cannot_tell').slice(0, budget.max_claude_calls);
+    let shortlistScores;
+    if (targets) {
+      const byKey = new Map(scores.map(s => [`${s.board}:${s.id}`, s]));
+      const mine = targets.filter(x => cfg.boards.some(b => b.id === x.board));
+      shortlistScores = [];
+      for (const x of mine) {
+        const s = byKey.get(`${x.board}:${x.id}`);
+        if (!s) { trace({ event: 'target_missing', posting: `${x.board}:${x.id}` }); notes.push(`Target ${x.board}:${x.id} is not in today's listing; skipped.`); worse('incomplete'); continue; }
+        shortlistScores.push(s);
+      }
+      shortlistScores = shortlistScores.slice(0, budget.max_claude_calls);
+      trace({ event: 'evidence_targets', file: rel(resolve(evidenceTargetsFile)), targets: mine.map(x => `${x.board}:${x.id}`) });
+    } else shortlistScores = ranked.filter(s => s.decision === 'keep' || s.decision === 'cannot_tell').slice(0, budget.max_claude_calls);
     const shortlist = shortlistScores.map(s => s.id);
     save('scores.json', { spec_version: spec.version, shortlist: shortlistScores.map(s => `${s.board}:${s.id}`), scores: ranked.map(s => ({ id: s.id, board: s.board, title: s.title, decision: s.decision, score: s.score, lo: s.lo, hi: s.hi, reason: s.reason })) });
     trace({ event: 'score', postings: scores.length, keep: scores.filter(s => s.decision === 'keep').length, cannot_tell: scores.filter(s => s.decision === 'cannot_tell').length, reject: scores.filter(s => s.decision === 'reject').length, shortlist: shortlistScores.map(s => `${s.board}:${s.id}`) });
-    const scoresOk = edge('E_scores', 'score', 'extract_claims', { postings: all, scores, shortlist, maxShortlist: budget.max_claude_calls });
+    const scoresOk = edge('E_scores', 'score', 'extract_claims', { postings: all, scores, shortlist, maxShortlist: budget.max_claude_calls, targets: targets ? targets.map(x => x.id) : null });
 
     // ---- extract_claims
     let claimsOk = false;
@@ -378,9 +397,10 @@ function reportText({ runId, mode, seed, rep, status, exit, ctx, edgeLog, stoppe
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const { values } = parseArgs({ options: { label: { type: 'string' }, seed: { type: 'string' }, 'max-claude-calls': { type: 'string' }, board: { type: 'string', multiple: true }, 'hold-before-commit': { type: 'string' } } });
+  const { values } = parseArgs({ options: { label: { type: 'string' }, seed: { type: 'string' }, 'max-claude-calls': { type: 'string' }, board: { type: 'string', multiple: true }, 'hold-before-commit': { type: 'string' }, 'evidence-targets': { type: 'string' } } });
   const r = await runAgent({ label: values.label, seed: values.seed ?? null, maxClaudeCalls: values['max-claude-calls'] !== undefined ? Number(values['max-claude-calls']) : undefined,
-    boardIds: values.board ?? null, holdBeforeCommit: values['hold-before-commit'] ? resolve(values['hold-before-commit']) : null });
+    boardIds: values.board ?? null, holdBeforeCommit: values['hold-before-commit'] ? resolve(values['hold-before-commit']) : null,
+    evidenceTargetsFile: values['evidence-targets'] ? resolve(values['evidence-targets']) : null });
   console.log(`${r.runId}: status ${r.status ?? 'refused'}, exit ${r.exit}`);
   console.log(`report: ${relative(process.cwd(), join(r.runDir, 'REPORT.md'))}`);
   process.exit(r.exit);

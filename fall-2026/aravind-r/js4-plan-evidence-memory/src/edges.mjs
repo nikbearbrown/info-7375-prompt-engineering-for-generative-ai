@@ -118,7 +118,7 @@ export const PREDICATES = {
   },
 
   // score -> extract_claims
-  E_scores({ postings, scores, shortlist, maxShortlist }) {
+  E_scores({ postings, scores, shortlist, maxShortlist, targets = null }) {
     const f = [];
     const ids = new Set(postings.map(p => p.id));
     const scored = new Map(scores.map(s => [s.id, s]));
@@ -129,6 +129,12 @@ export const PREDICATES = {
     if (scored.size !== scores.length) f.push('more than one score for a posting');
     for (const s of scores) if (!DECISIONS.includes(s.decision)) f.push(`posting ${s.id}: decision ${show(s.decision)} not in ${DECISIONS.join('|')}`);
     for (const id of shortlist) {
+      if (targets) {
+        // plan.json 1.2.0, --evidence-targets: any decision, but only committed targets in today's postings
+        if (!targets.includes(id)) f.push(`shortlisted ${id} is not in the targets file`);
+        if (!ids.has(id)) f.push(`shortlisted target ${id} is not in today's postings`);
+        continue;
+      }
       const d = scored.get(id)?.decision;
       if (d !== 'keep' && d !== 'cannot_tell') f.push(`shortlisted ${id} has decision ${show(d)}; only keep or cannot_tell may be shortlisted (a reject is not)`);
     }
