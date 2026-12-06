@@ -149,7 +149,16 @@ Outside the budget (`logs/js4-00`):
 - **The Claude probe is a real call:** `test_claude_call.TestCommand.test_probe_fails_on_auth_error_even_with_exit_0`, using the text the CLI really printed on 2026-12-06.
 
 **How:**
-- **By hand:** *(to be filled in by me after my own checks)*
+- **By hand** (my three checks in my own browser, 2026-12-06 evening, reported to Claude in chat):
+  1. **A "gone" posting.** I opened `https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8929038002`, which memory v1 listed as live. It said "Job not found". This confirms one fresh-is-not-true case myself.
+  2. **Claude's 4 claims on the shortlisted posting.** I read `databricks.com/…?gh_jid=8910846002`:
+     - location: Mountain View / Remote – California, Hub Cities: **yes**;
+     - **hybrid**: the page says hybrid. This is the one claim my code could **not** check, so it is checked by me, by hand, not by code;
+     - sponsorship: nothing on the page;
+     - pay: nothing on the page.
+
+     All 4 matched.
+  3. **The planted error.** `out/summary.md` says Notion **16** new, `out/planted/summary-planted.md` says **99**, and `out/planted/planted-results.json` says **withdrawn** ("summary says 99, raw recount 16").
 - **By a test written before the code it tests:** `tests/test_memory.py` (`e7edfa5` before `39da73a`; v1 tests `d2130e8` before `000bb59`; the baseline test `9ac8028` before the fix `e18fee1`). **Claude wrote these tests, not me.** The other JS4 tests were written together with their code.
 - **By recomputation:**
   - C6 recounts every summary number from the two days' raw JSON, not from memory;
@@ -160,7 +169,7 @@ Outside the budget (`logs/js4-00`):
 
 **Not checked:**
 1. **The shortlist is one posting, and A's keep on it rests on boilerplate.** Without the Databricks footer, A scores it 4, below the threshold. The JS3 false friend is still unfixed. B's yes rests on body text, so the two agree for different reasons.
-2. **Claude's claims were checked on one posting only (4 claims).** One of them, "hybrid", is **unchecked**: Greenhouse has no structured field to look it up against. The location claim's "Hub Cities: NYC" part has no structured support either.
+2. **Claude's claims were checked on one posting only (4 claims).** The "hybrid" claim has no code check, because Greenhouse has no structured field for it; only my hand reading supports it. The location claim's "Hub Cities: NYC" part has no structured support either.
 3. **"Gone" is mostly a listing fact.** 277 of 284 absences were never looked up directly, and the 74 + 11 Ashby absences can't be, because Ashby has no per-posting endpoint. The 3 possible reposts were not opened.
 4. **The quote check does not stop an obeyed injection.** Claude ignored the planted instruction in one call. If it had obeyed, its quote was real posting text and would have passed.
 5. **Worker A's rejects outside B's sample:** 276 of 286 were never seen by B, so the 10/10 agreement on rejects says nothing about them.
