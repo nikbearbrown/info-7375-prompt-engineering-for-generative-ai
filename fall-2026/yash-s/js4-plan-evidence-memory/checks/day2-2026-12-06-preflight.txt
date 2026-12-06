@@ -1,0 +1,23 @@
+$ (read-only memory preflight for Day 2)   # run 2026-12-05 23:13:22 EST / 2026-12-06T04:13:22Z, HEAD ec1850c4
+PASS  memory/, runs/day1-2026-12-05/, checks/day1-2026-12-05/ are identical to HEAD (committed in f1a9ab2e)
+PASS  postings: accepted versions in the write log are [1, 2, 3]
+PASS  postings: postings.v1.json sha256 b72e81e3d831… equals the write log (S0)
+PASS  postings: postings.v2.json sha256 9b9a95e23689… equals the write log (openai day1-2026-12-05)
+PASS  postings: postings.v3.json sha256 40e97bf24abc… equals the write log (anthropic day1-2026-12-05 (rebuild))
+PASS  postings.json equals its newest snapshot postings.v3.json
+PASS  postings.json says version 3
+PASS  postings.lock exists and is empty (never replaced)
+PASS  notes: accepted versions in the write log are [1, 2, 3]
+PASS  notes: notes.v1.json sha256 bd45593b3dfe… equals the write log (S0)
+PASS  notes: notes.v2.json sha256 9e2db60e0726… equals the write log (openai day1-2026-12-05)
+PASS  notes: notes.v3.json sha256 5562a9d7b939… equals the write log (anthropic day1-2026-12-05 (rebuild))
+PASS  notes.json equals its newest snapshot notes.v3.json
+PASS  notes.json says version 3
+PASS  notes.lock exists and is empty (never replaced)
+PASS  S1's own check accepts postings
+PASS  S1's own check accepts notes
+PASS  Day 1 anthropic summary's memory write = postings.v3.json
+PASS  Day 1 openai summary's memory write = postings.v2.json
+PASS  S12's verification record: [('day1-2026-12-05', 'passed', [1, 2, 3])]
+PASS  no Day 2 entries yet
+RESULT: memory is consistent; Day 2 can start from postings version 3 and notes version 3

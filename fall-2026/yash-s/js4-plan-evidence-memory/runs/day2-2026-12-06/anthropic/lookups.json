@@ -1,0 +1,28 @@
+{
+ "applicable": true,
+ "seed": 20261206,
+ "draw": "random.Random(seed).sample over sorted keys: not_listed first, then controls",
+ "controls_short_by": 0,
+ "lookups": [
+  {
+   "key": "anthropic:5497209008",
+   "role": "control",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5497209008",
+   "status": 200,
+   "raw_file": "lookup-5497209008-http200.json",
+   "raw_sha256": "5b3a238a8fdcc588b4fe016c0a93045a60cd5d813140e4563dd0ca9b28a90151",
+   "outcome": "listed (lookup)",
+   "conflict": false
+  },
+  {
+   "key": "anthropic:5110511008",
+   "role": "control",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5110511008",
+   "status": 200,
+   "raw_file": "lookup-5110511008-http200.json",
+   "raw_sha256": "aeb89e80c1123aa9dbf25d88b073f0adf41fd8544fa8af911c381a5c6a8a6aa3",
+   "outcome": "listed (lookup)",
+   "conflict": false
+  }
+ ]
+}
