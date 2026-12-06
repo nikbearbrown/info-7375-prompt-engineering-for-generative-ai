@@ -16,11 +16,11 @@
 
 ## Phases
 - [x] 0 Scaffold and baseline
-- [x] 1 PLAN.md drafted, reviewed, committed before any JS4 run (v1 d7bc007, v2 e533360, review text 83b18f3)
-- [x] 2 Premortem committed before triggering the failure (e533360)
-- [ ] 3 Build: versioned memory, evidence checks, planted-error check, two workers, injection-as-data
-- [ ] 4 Seeded run: Nov 10 saved Scale AI response (labeled seeded)
-- [ ] 5 Live run (Dec 6) and two-day diff
+- [x] 1 PLAN.md drafted, reviewed, committed before any JS4 run (order shown in evidence/git-timeline.txt)
+- [x] 2 Premortem committed before triggering the failure (order shown in evidence/git-timeline.txt)
+- [x] 3 Build: versioned memory, evidence checks, planted-error check, two workers, injection-as-data
+- [x] 4 Seeded run: Nov 10 saved Scale AI response (labeled seeded)
+- [x] 5 Live run (Dec 6) and two-day diff
 - [ ] 6 Evidence matrix, sign-off, driver's seat, README, SOURCES, FRICTIONAL, fresh clone, zip
 
 ## Process rules
