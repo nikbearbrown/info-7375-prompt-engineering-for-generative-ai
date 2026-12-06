@@ -1,0 +1,33 @@
+{
+ "trace": "runs/js4/2026-11-29T04-05-43Z_day1-seeded_trace.json",
+ "summary": {
+  "run_id": "2026-11-29T04-05-43Z_day1-seeded",
+  "day": "day1-seeded",
+  "planted": true,
+  "boards": {
+   "klaviyo": {
+    "postings": 99
+   },
+   "duolingo": {
+    "postings": 61
+   },
+   "patchmypc": {
+    "postings": 5
+   }
+  },
+  "text": "klaviyo: 99 postings\nduolingo: 61 postings\npatchmypc: 5 postings",
+  "label": "PLANTED ERROR (demonstration only): klaviyo.postings set to 99"
+ },
+ "check": {
+  "ok": false,
+  "check": "raw_recount",
+  "mismatches": [
+   {
+    "board": "klaviyo",
+    "field": "postings",
+    "summary": 99,
+    "recomputed": 149
+   }
+  ]
+ }
+}
