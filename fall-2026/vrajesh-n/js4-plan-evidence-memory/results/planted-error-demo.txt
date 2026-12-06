@@ -1,0 +1,14 @@
+REPLAY of saved 2026-12-05 listing files, served from disk by this script (liveness lookups: stand-in 404s). Not a live run.
+Raw file greenhouse_figma.json holds 132 postings. The plant puts 99 in the claim and in its sentence.
+
+Case 1: the plant is made once. Expect: FAIL, the summary is rebuilt from the trace, PASS, memory version 2.
+  exit=finished  first verdict=FAIL  summary retries=1  final verdict=PASS  memory version written=2
+  first-verdict discrepancy: c1 board_count greenhouse:figma: claim 99, raw file has 132
+  final summary board_count claim = 132
+
+Case 2: the plant survives the rebuild (it is re-applied). Expect: FAIL twice, exit verify-failed, memory file unchanged.
+  exit=verify-failed  first verdict=FAIL  summary retries=1  final verdict=FAIL  memory version written=None
+  first-verdict discrepancy: c1 board_count greenhouse:figma: claim 99, raw file has 132
+  memory.json sha256 prefix before=06cd0edb1973205a after=06cd0edb1973205a (unchanged)
+
+Result: case 1 as expected; case 2 as expected.

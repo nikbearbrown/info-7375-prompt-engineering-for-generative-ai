@@ -1,0 +1,65 @@
+EEEE
+======================================================================
+ERROR: test_agent (unittest.loader._FailedTest.test_agent)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_agent
+Traceback (most recent call last):
+  File "C:\Users\vraje\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\vraje\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\NEU course\PEAI\_js4-worktree\fall-2026\vrajesh-n\js4-plan-evidence-memory\tests\test_agent.py", line 8, in <module>
+    from earlybird import agent, store
+ImportError: cannot import name 'agent' from 'earlybird' (C:\NEU course\PEAI\_js4-worktree\fall-2026\vrajesh-n\js4-plan-evidence-memory\earlybird\__init__.py)
+
+
+======================================================================
+ERROR: test_memory (unittest.loader._FailedTest.test_memory)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_memory
+Traceback (most recent call last):
+  File "C:\Users\vraje\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\vraje\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\NEU course\PEAI\_js4-worktree\fall-2026\vrajesh-n\js4-plan-evidence-memory\tests\test_memory.py", line 7, in <module>
+    from earlybird import boards as boardmod, gate, liveness, memdiff
+ImportError: cannot import name 'liveness' from 'earlybird' (C:\NEU course\PEAI\_js4-worktree\fall-2026\vrajesh-n\js4-plan-evidence-memory\earlybird\__init__.py)
+
+
+======================================================================
+ERROR: test_plan_store (unittest.loader._FailedTest.test_plan_store)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_plan_store
+Traceback (most recent call last):
+  File "C:\Users\vraje\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\vraje\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\NEU course\PEAI\_js4-worktree\fall-2026\vrajesh-n\js4-plan-evidence-memory\tests\test_plan_store.py", line 10, in <module>
+    from earlybird import gate, plan, store
+ImportError: cannot import name 'plan' from 'earlybird' (C:\NEU course\PEAI\_js4-worktree\fall-2026\vrajesh-n\js4-plan-evidence-memory\earlybird\__init__.py)
+
+
+======================================================================
+ERROR: test_workers (unittest.loader._FailedTest.test_workers)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_workers
+Traceback (most recent call last):
+  File "C:\Users\vraje\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\vraje\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\NEU course\PEAI\_js4-worktree\fall-2026\vrajesh-n\js4-plan-evidence-memory\tests\test_workers.py", line 9, in <module>
+    from earlybird import store, workers
+ImportError: cannot import name 'store' from 'earlybird' (C:\NEU course\PEAI\_js4-worktree\fall-2026\vrajesh-n\js4-plan-evidence-memory\earlybird\__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (errors=4)
