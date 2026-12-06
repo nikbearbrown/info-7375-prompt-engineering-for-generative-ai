@@ -61,3 +61,25 @@ Dated entries. **Claude Code's session notes** are labeled as Claude's. They rec
 - **The absent id `7011263002` returned 200** and is back on today's board: a real present → absent → present sequence.
 - *What I did:* followed the plan (R5 skipped) and logged amendment A1 in PLAN §12 before using it.
 - *Unexpected help from the verifier:* a digest built from seeded-only memory now **fails** verification against the folder, because the verifier finds the newer capture on disk. The tests now use a seeded-only root, and a new test keeps that rejection as a property.
+
+**9. Amendment A1 in use (`20261206T205652Z_live`)**
+- **Calibration:** `8091041002`, present in today's capture, returned 200 with the same id, so E8 passed.
+- **R5:** 211 Databricks candidates, watchlist first. 30 checked, **all 30 returned 404**; 181 not checked (budget).
+- **"Fresh is not true" is authentic:** `6865698002` was "observed present" in memory v0005 (Nov 10), and its endpoint returned 404 today.
+- **Not exercised:** I had expected some candidates to return 200 ("reachable but unlisted"). None of the 30 did. The two-recon-id case `7011263002` (200) is a relisted posting, not an unlisted one.
+
+**10. The checker caught what the producer missed**
+- The verifier's broader authorization scan flagged `8760167002` (U.S. Public Sector FDE): "citizenship and eligibility for a U.S. government secret clearance are required". My narrow generator scan said "no statement found by this scan".
+- For a persona whose visa status is unstated, this is the most consequential miss in the run. It is visible only because K7 uses a different vocabulary.
+- **Not fixed.** Changing the generator now would be a new rule with no new evidence to judge it. Recorded as limitation 1 in the README.
+- The other two flags are false friends of the broader scan: EEO boilerplate ("regardless of … citizenship") and "authentication, authorization" in a software-security sentence.
+
+**11. Reproducibility gap found by my own check**
+- `offline` first verified a seeded-only digest against the whole folder. After the live run, that correctly failed, because newer evidence exists on disk.
+- `offline` now replays in a seeded-only temporary root and re-verifies the committed results against the real folder.
+- Result: `ALL_OK: true`. v1–v3 reproduced after removing time fields; the committed digest re-verified PASS and regenerated identically below its timestamp line.
+
+**12. `validate_course.py`: exit 1, none of it mine**
+- Ran in a temporary full worktree of this branch. All 15 lessons and the integration suite passed.
+- The 84 failure lines are course glossary links and three other students' folders. 0 lines name `aditya-r`.
+- My first attempt silently checked out nothing, because I had hidden the output of `git sparse-checkout set`. Seen and redone. Output saved in `evidence/validate_course/`.
