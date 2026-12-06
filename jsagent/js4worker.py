@@ -89,12 +89,14 @@ def _src(snap_dir, row):
     return {"file": f"{_rel(snap_dir)}/{row['file']}", "sha256": row["sha256"]} if row.get("file") else {"manifest": _rel(snap_dir)}
 
 
-def _record_postings(doc, provider, row, items, snap_dir, day, run, by):
+def _record_postings(doc, provider, row, items, snap_dir, day, run, by, seeded=False):
     src = _src(snap_dir, row)
     at = row.get("fetched_at") or memory.now()
     for k, raw, p, r in items:
         e = doc["postings"].setdefault(k, {"board": row["board"], "provider": provider, "id": p["id"]})
         e["title"] = p["title"]
+        if seeded:
+            e["seeded"] = True
         listed = e.setdefault("listed", [])
         if not any(l["value"] == day for l in listed):
             listed.append(memory.fact(day, "observed", src, at, run, by))
@@ -108,7 +110,7 @@ def _day_info(row, outcome, count, snap_dir):
     return {"outcome": outcome, "count": count, "fetched_at": row.get("fetched_at"), "from": _src(snap_dir, row)}
 
 
-def remember(store, worker, snap_dir, day, run, js4=None):
+def remember(store, worker, snap_dir, day, run, js4=None, seeded=False):
     """S4: record every posting on the worker's boards for `day` (the Day-1 version), with sources; full facts for kept/cannot-tell."""
     provider = WORKER_PROVIDER[worker]
     boards = _prepare(snap_dir, provider)
@@ -117,14 +119,14 @@ def remember(store, worker, snap_dir, day, run, js4=None):
         for row, items in boards:
             b = doc["boards"].setdefault(row["board"], {"provider": provider, "worker": worker, "days": {}})
             b["days"][day] = _day_info(row, row["outcome"], len(items), snap_dir)
-            _record_postings(doc, provider, row, items, snap_dir, day, run, worker)
+            _record_postings(doc, provider, row, items, snap_dir, day, run, worker, seeded)
 
     rereads = (js4 or {}).get("stale_rereads_per_write", 2)
     v = memory.update(store, worker, change, rereads=rereads, note=f"S4 {worker} remember {day}")
     return {"worker": worker, "day": day, "memory_version": v, "boards": {r["board"]: r["outcome"] for r, _ in boards}}
 
 
-def diff(store, worker, snap_dir, day, run, js4):
+def diff(store, worker, snap_dir, day, run, js4, seeded=False):
     """S5: filter Day 2 on the worker's boards, diff against memory, and write the new memory version. Returns the diff."""
     provider = WORKER_PROVIDER[worker]
     boards = _prepare(snap_dir, provider)
@@ -159,7 +161,7 @@ def diff(store, worker, snap_dir, day, run, js4):
                 entries.append(entry)
                 continue
             b["days"][day] = _day_info(row, "observed", len(items), snap_dir)
-            _record_postings(doc, provider, row, items, snap_dir, day, run, worker)
+            _record_postings(doc, provider, row, items, snap_dir, day, run, worker, seeded)
             src, at = _src(snap_dir, row), row.get("fetched_at") or memory.now()
             by_key = {k: (raw, p, r) for k, raw, p, r in items}
             for k in new:
