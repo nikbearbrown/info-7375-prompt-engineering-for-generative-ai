@@ -1,0 +1,23 @@
+# Implementation notes: where the build had to be more specific than PLAN.md v1.1
+
+**Written by Claude Code on 2026-12-05, during the build, before any live run.**
+
+PLAN.md v1.1 (commit `4bf5440c`) is not changed by this file. Each note says whether it **reopens a decision**, which needs my approval and a new plan version, or only **makes v1.1's wording more specific** without changing what the plan decided.
+
+| # | Where in v1.1 | What the code does | Why | Reopens a decision? |
+|---|---|---|---|---|
+| 1 | §4, edge S7: "The excerpt equals `value[start:end]`" (one excerpt) | A claim may cite **several items**. Each item meets the condition on its own. | In Anthropic's raw content the pay range is split by HTML markup (`$190,000&lt;/span&gt;…&lt;span&gt;$230,000`). No single slice holds both amounts, so a pay claim cites the low and high amounts as two exact spans. | No. It makes §4 more specific |
+| 2 | §4, edge S7 (defined for strings) | For a non-string value, such as OpenAI's `isRemote: true`, the excerpt is `json.dumps(value)` and must equal it exactly. | §4 had no rule for booleans or numbers. | No. It makes §4 more specific |
+| 3 | §2 S7, "sponsorship wording" | **Anthropic:** the exact company sentence "We do sponsor visas!" is labeled "company text", and S7 counts how many postings contain it (C7). **OpenAI:** only visa or work-authorization phrases count, never the bare word "sponsor". | In the saved 2026-11-10 OpenAI data, the plain word "sponsor" is a **false friend**: "report to exec sponsors". With the phrase rule, 0 of 825 OpenAI postings state visa or work-authorization wording. | No. It makes S7 more specific |
+| 4 | §4, edge S10: "no run of 20 or more characters of a posting's raw text" | "Raw text" means the posting's **text fields**: title, location, description and pay summary. The posting id is excluded. | The note's key (`openai:<id>`) contains the id, which is the agent's own identifier, not posting prose. Checking against the whole raw JSON flagged every key as a leak. The narrower check still catches a planted title outside `quoted_untrusted` (test `test_posting_text_outside_quoted_untrusted`). | No. It makes §4 more specific |
+| 5 | §2 S7, which postings get claims | Field claims (location, remote, pay, sponsorship) are made for **new and reappeared** postings. Not-listed claims cover **every** not-listed posting. Lookup claims cover S6's sample. | v1.1 named the claim types but not which postings. This follows v1.0's "new, plus the S6 sample". | No. It makes §2 more specific |
+| 6 | §7, label kinds: `live`, `seeded`, `js2-import`, `constructed` | Adds the kind **`test`**, used only by tests, in temporary folders. A `test` run makes its lookups against a fake network. | The tests exercise S6's lookup logic without ever writing "live". `watcher.py` refuses a live run outside `runs/` and `memory/`, and a seeded run inside them. | No. It adds a label used only in tests |
+| 7 | §8, the CE1 race test: "worker B is paused while waiting for the lock" | B is paused **after opening its lock target and before requesting the lock**. A then completes its whole write, including the rename. | The result is the same: B's handle refers to the file it opened before A's rename. Pausing a thread *inside* a blocking `flock` cannot be done reliably. The test still fails against v1.0's design and passes with v1.1's. **(The test is held until PREMORTEM.md is committed.)** | No, but worth knowing |
+| 8 | §7, the write log | One `write-log.jsonl` is shared by the postings store, the notes store and S12. Each record is a single `O_APPEND` write followed by `fsync`. A store's writes append under that store's own lock; S12 appends under `postings.lock`. | v1.1 named one write log but not how three writers share it. | No. It makes §7 more specific |
+| 9 | §5, unverified baseline | Memory version 1 is labeled **"S0 cross-checked"**: S0 checked it against JS2's state, but S12 did not check it. Later versions are "verified by S12" only after a passing S12 record names them; otherwise they are "unverified baseline". | S12 reads only `runs/` and `memory/` (its §2 permissions), so it cannot re-read JS2 to recheck version 1. | No. **It is a limitation:** version 1's only check is S0's own |
+
+**Other choices that v1.1 left open:**
+- The memory-write lock timeout is 10 s, which fits inside the 20 s reserve for S7–S11.
+- A listing redirect is recognized by the `PolicyViolation` message from JS2's `RefuseRedirects` ("refusing redirect"). Tests cover both a listing redirect (stop) and a lookup redirect ("unknown").
+
+**My decision needed:** whether to fold notes 1–6 and 8 into a PLAN.md v1.2 wording update, or leave them as notes. None of them changes a decision v1.1 made.
