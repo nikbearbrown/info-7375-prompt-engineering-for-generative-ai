@@ -6,6 +6,10 @@ Ethan Gomes · INFO 7375 · **v1** · 2026-12-06
 session reviewed it and made 20 criticisms. I accepted all 20, and v1 is the result. The steps below run only after the tools they
 need are built and tested (§13).
 
+**Status update (added 2026-12-06, after the runs):** Runs A and B ran on 2026-12-06 under this plan; the plan's fingerprint recorded by
+both runs matches §2–§10 as they stand. What the runs and my hand checks found afterwards is logged in §12, my judgments on independence
+are in §14, and a second premortem, written before its trigger, is in §15. The reviewer's full reply is in Appendix A.
+
 ## 1. Goal and scope
 
 The agent remembers the postings it has seen, compares two days, and reports only what it can back with a check that fails differently
@@ -294,7 +298,7 @@ IDs and in Toast's 299. It is committed as a test and also run once, with the ou
 
 - **Reviewer:** a fresh Claude Code session (2026-12-06), with no memory of building this. I gave it the JS4 brief and v0.1 of this
   file. **It also read the repo** (policy.py, collect_snapshot.py, the Day-1 manifest and raw files, the Samsara 2026-10-31 baseline,
-  labels.csv and shortlist.json), so it was not limited to the plan. It edited no files.
+  labels.csv and shortlist.json), so it was not limited to the plan. It edited no files. Its full reply is in Appendix A.
 - **How I verified:** Claude (this session) checked each factual claim against the repo and showed me the output. I accepted all 20
   criticisms as Claude recommended them. Every factual claim held up. The verification was therefore done with Claude's help, not
   independently by me, except where the "How checked" column says otherwise.
@@ -436,3 +440,117 @@ and before the rename that makes that file the real `notes.json`. Nobody has tri
 gap in `versions/`. W-L's change is simply missing. One thing I didn't predict: the leftover temporary file is labeled version 2 but
 holds the dead worker's content, which differs from the accepted version 2. Someone auditing the folder would find two different
 "version 2"s.
+
+## Appendix A. The review, word for word
+
+The reply from the fresh Claude Code session (2026-12-06), reviewing v0.1 as of commit `723bbce`, exactly as I received it. The only
+change: criticism #20 is left out at my request, because it concerns the course's submission date, not the plan. §11 summarizes it as
+"The deadline".
+
+```text
+I read PLAN.md against the brief and checked its claims against the repo: policy.py, collect_snapshot.py, the Day-1 manifest and raw files, the Samsara 2026-10-31 baseline, labels.csv and shortlist.json. §11 says the reviewer gets only the brief and PLAN.md, so record that this review also read the repo. I edited no files. The items are ordered by how badly they would break the run.
+
+A. The plan would refuse itself or fail to run
+1. Run B fails the plan's own checker, rule 3. Rule 3 refuses a run whose steps' worst-case time is over 420 s, counting every request at the full 15 s timeout. Run B's S6 alone is 60 × 15 s = 900 s, and rule 3 has no exception for "relies on the S6 time rule."
+
+Counterexample: build check_plan.py exactly as §3 describes. S0 prints runnable: no for Run B and nothing runs. If you loosen the checker until Run B passes, the planted test for case 3 no longer tests what §3 says it does.
+2. Run A's "worst case 28 × 15 s = 420 s" leaves out the retry waits and S1, S3–S5. GATE §4 waits 2 s and then 4 s before retries, and §5 spaces requests at least 1 s apart. Then S3–S5 still have to decompress and parse about 40 MB of JSON.
+
+Counterexample: nine boards each time out twice. That is 28 × 15 s + 9 × 6 s = 474 s before S3 starts.
+3. The S6 time rule doesn't cap the time, and it leaves none for S7 and S8. It only checks that one 15 s timeout fits before starting a lookup. Retries are not new lookups, so one lookup can run 15+2+15+4+15 = 51 s, or longer after a 429 with Retry-After.
+
+Counterexample: a lookup starts at 405 s and finishes at 456 s.
+Even when S6 stops on time, it can use all 420 s. Then S7 (recounting from the raw bytes) and S8 either run past the ceiling or never run. Either way there is no report and no check output.
+4. The steps' permissions break the policy that §1 says "still holds." jsagent/policy.py only allows reads from config persona baseline prompts tests/fixtures and the output root (READABLE, line 15). It only allows writes inside the output root (check_write).
+
+S1, S3, S4, S5 and S7 read snapshot/. S6 reads labels/labels.csv (§10). S0 reads PLAN.md.
+S2 writes snapshot/<day2>/. S4–S6 write memory/.
+Counterexample: implement checker rule 2 against the real policy and it refuses S1, so nothing runs. Implement it against the table's own prose and it checks nothing.
+You need to either move memory/ and Day 2 under out/, or log a dated policy change that says who approved it.
+5. Rules 1 and 2 can't be checked mechanically, because the table is written in prose. Inputs such as "Day 2 raw", "allow-list, budgets", "check outputs" and "memory: the shortlist plus up to 27…" are not paths, and permissions are free text.
+
+Counterexample: plant rule 1's own example by deleting S3 from S5's needs. S5's input is "Day 2 raw", which matches nothing literally. A literal checker then refuses every step, and a fuzzy one won't notice the planted fault.
+Fix: write inputs and outputs as path globs, and permissions as tokens from a fixed list that maps onto policy.py.
+6. S2's specification doesn't match any code that exists. scripts/collect_snapshot.py has no retries, counts no requests, has no time budget, and writes outside the policy. The JS2 loop does have retries, but it writes to out/.
+
+The 28-request budget also assumes the 404 board is never retried. GATE §4 still retries a timeout on that board, and redirect hops count against the request budget (GATE §2).
+Counterexample: every board times out on Day 2. The 404 board's retry would be request 29, so the run ends budget-exhausted instead of marking that board "not observed."
+7. The run can't re-collect Day 2 on the same day. The Day-2 folder is named by its collection date, and the collector exits if the folder already exists (collect_snapshot.py:34). §5's stop rule asks for a new dated folder.
+
+Counterexample: S3 fails on 2026-12-07. The re-collection is refused because snapshot/2026-12-07/ exists, so the earliest retry is 12-08, the deadline.
+Also run S1 before S2, so a Day-1 failure doesn't use up the one Day-2 collection.
+B. The planted-error check and the edge conditions
+8. The "42 vs 99" check sits where it can't run. S7 runs the claim checks, but S8 writes the report afterwards. The S7 → S8 condition is about the report, which is S8's output, and no step produces a draft or a claims file.
+
+"Every number in the report" is also undefined. The report will hold dates, 420 s, "13 shortlist" and so on.
+Counterexample: the planted "99 new postings" passes a check that only asks whether the number appears somewhere in the trace. Toast has 299 postings, and posting IDs contain 99.
+Fix: add a step that writes claims.json (key → value → source pointer), compare by key, and render the report only from matched claims.
+9. Edge conditions check that what's present is valid, not that everything is present.
+
+S5 → S6: "every ID in diff.json appears in…" is true of an empty diff. Counterexample: a diff bug that returns new=[] gone=[] for every board passes the edge, and memory records no change.
+S6 → S7: a liveness.jsonl with 10 of the 40 lines passes.
+Fix: per observed board, require |new| = |D2∖D1| and |gone| = |D1∖D2|. Require one liveness line per selected posting, each with an outcome from a closed set.
+10. The S0 hash check blocks you from logging a reopened decision mid-assignment, which the brief requires. Run B's S0 re-checks Run A's outputs, including plan_check.txt, whose sha256 of PLAN.md must match the file at run time.
+
+Counterexample: after Run A you log a reopened decision in §12. PLAN.md's hash changes, and Run B refuses.
+The design pushes you to delay the log, which is exactly what the brief forbids. Hash only the executable sections (§2–§10), or allow §12 appends with a logged re-check.
+C. Memory, "new", and fresh-is-not-true
+11. The 50% mass-disappearance threshold is contradicted by your own data. Samsara went from 323 postings on 2026-10-31 to 289 on 2026-11-25. 147 of the 323 (46%) disappeared in 25 days, and 113 were new. §12's "normal turnover over twelve days is well below half" was never checked.
+
+50% sits inside the range real turnover reaches, so the rule fails both ways:
+A fast-turnover board gets held as "needs review," which hides its real drop-offs.
+A partial response missing 40% of postings passes, and records 40% as gone.
+It also divides by zero for Kraken, which had 0 postings on Day 1.
+12. "New" has three definitions that disagree, and nothing guards against mass appearance.
+
+§6 says "new" is "not in memory."
+The S5 → S6 edge says it is "in the Day-2 raw file and not the Day-1 raw file."
+GATE says a board's first observation is a labeled baseline, with nothing reported as new.
+Counterexample: Kraken's Lever board returns its roughly 92 postings on Day 2. Because Kraken's Day 1 was empty, all of them become "new," although GATE recorded them on Ashby in early November. The 50% rule only looks at disappearance.
+It is also unstated whether the Samsara 10-31 baseline is loaded into memory. If it is, a posting listed on 10-31, missing on 11-25 and back on 12-07 is "not new" by memory's definition and "new" by the edge's.
+C2b works on Greenhouse: 6 of Samsara's 113 new IDs had a first_published date before 10-31. It has never been tried on Lever's createdAt, because no Lever board has an earlier day.
+13. The fresh-is-not-true demonstration can't show memory being wrong. By S6, the memory version written by S5 already records the dropped-off postings as missing from Day 2's list. A 404 on them confirms the diff; it doesn't contradict memory.
+
+§6 also states the result before it happens ("The run shows at least one…"), with no fallback if none of the 27 lookups returns 404.
+Counterexample: all 27 return 404. You have shown that memory was right.
+Fix: say which memory version is the claim, for example the Day-1 version, and include postings that memory still lists.
+14. No step runs the filter on Day 2. S4 applies FILTER v1.3 to Day 1 only, and S5 has no filter input. S6's "13 shortlist postings" are JS3's Day-1 list (10 kept + 3 cannot_tell).
+
+Counterexample: a new Boston data-analyst posting on Day 2 that would pass the filter never gets filtered. It gets no stored facts, no liveness lookup and no C3–C5 checks, and shows up only as an ID under "new."
+The 13 + 27 split of the 40 lookups is fixed by the old shortlist size.
+15. The two workers aren't in the graph. S4 and S5 are marked "(W-G, W-L)" and run as two processes, but each is one node, and the S4 → S5 condition covers every board.
+
+Counterexample: W-G finishes S4 (v1, Greenhouse postings only) and starts S5 reading v1 before W-L's S4 write lands. Either the edge fails because the Lever entries are missing, or W-G's S5 write races W-L's S4 write.
+S2 and S6 are single shared steps. That contradicts §7's claim that one ATS being down doesn't stop the other, and leaves S6's by undefined.
+Fix: split the nodes into S4G, S4L, S5G and S5L, with per-worker conditions.
+D. Premortem and injection
+16. The premortem trigger depends on timing luck. "The same timing" isn't specified, and two OS processes may never both read version N before either writes.
+
+Counterexample: W-L starts 200 ms after W-G's write. There is no conflict, and "nothing lost" gets logged as the design working, though the revision rule never ran.
+Fix: add a deterministic barrier between read and write, and assert that writes.jsonl contains a rejection.
+The "rule off" switch needs a guard so it can't be on in a real run.
+A failure the plan doesn't consider: a crashed worker leaves the lock held. With "never break automatically" and no recovery owner, memory stays locked indefinitely.
+17. The injection test can't pass through S4–S8 as written. Adding a SEEDED posting to Day-1 raw changes its bytes, so S1 reports a hash mismatch and the run stops.
+
+Rewriting the manifest to get past that shows the integrity check is defeated by anyone who rewrites both files.
+"No other entry changes" needs a control run without the injected posting, because S5 legitimately changes many entries.
+S6 could look up the fake ID. That spends a real request, gets a 404, and records "gone (checked)," which breaks "liveness still not checked."
+"Quoted" in Markdown needs escaping: a description containing a triple backtick or | breaks out of a code fence or table.
+E. Evidence matrix and admin
+18. The evidence matrix leaves out claims and misses omissions.
+
+The most frequent claim, "dropped off/gone" for hundreds of postings, has no row. The filter's keep or score verdict, the thing you would act on, has none either.
+C3, C4 and C5 check spans the generator produced, so a miss produces no claim and nothing to check.
+Counterexample: a posting says "must be authorized to work in the US without sponsorship now or in the future," and V1–V2 miss it. C4 never sees it, and the posting stays shortlisted.
+C2a's "separate parser" has the same author and the same idea of what an ID is. On Day-1 Samsara, 52 internal_job_ids are shared by more than one posting.
+C3 on Greenhouse is admitted to be weak, so don't count it toward the brief's three checks.
+19. Two places claim authority over the budgets. The note in config/budgets.json says ceilings change only through a dated decision in GATE.md (test_W18). PLAN §10 says a dated row in PLAN §12. Several things don't exist yet, and the plan doesn't say who writes and tests them before S0 trusts them:
+
+scripts/check_plan.py
+jsagent/memory.py
+config/js4_budgets.json
+the config-matches-table test
+20. [Left out at my request: it concerns the course's submission date, not the plan.]
+
+The strongest candidates for §11's "counterexample that changed the plan" are #1 (Run B can't pass the checker), #8 (the planted-error check has no draft to check) and #11 (the 50% threshold against Samsara's real 46%). Each is reproducible from files in the repo. Verify them yourself before logging them.
+```
