@@ -1,10 +1,10 @@
 # PLAN.md — Job-Search Agent 4: one search run, planned before it runs
 
-**Status:** v4, 2026-12-06, revised after the first review (Claude), my second review, and a read-only check of S2 against JS2's code and traces. **No JS4 code exists and no JS4 run has happened yet.**
+**Status:** v5, 2026-12-06, revised after the first review (Claude), my second, third and fourth reviews, and read-only checks of JS2's code, tests and traces. **No JS4 code exists and no JS4 run has happened yet.**
 **Who:**
 - Claude Code drafted this file.
 - Decisions P1–P6 are mine (P1–P4 before the review, P5–P6 after it).
-- The first draft is kept unchanged in git (`bc79d54d`) and as [review/PLAN-draft-v1.md](review/PLAN-draft-v1.md). v2 is kept in git (`39ee8469`) and as [review/PLAN-v2.md](review/PLAN-v2.md); v3 in git (`d6845794`) and as [review/PLAN-v3.md](review/PLAN-v3.md).
+- The first draft is kept unchanged in git (`bc79d54d`) and as [review/PLAN-draft-v1.md](review/PLAN-draft-v1.md). v2 is kept in git (`39ee8469`) and as [review/PLAN-v2.md](review/PLAN-v2.md); v3 in git (`d6845794`) and as [review/PLAN-v3.md](review/PLAN-v3.md); v4 in git (`2f9af3d9`) and as [review/PLAN-v4.md](review/PLAN-v4.md).
 - The review is kept verbatim in [review/](review/), and **Changes** at the end lists what changed and why.
 
 ## 0. What one run does
@@ -20,7 +20,7 @@ It compares what my agent saw on **Day 1 (2026-11-10)** with what it sees on **D
 - **Day 2 is live:** one fetch today.
 
 **The candidate:** the fictional persona Aarav Patel.
-**Reused, not changed:** JS2's loop, policy and tools; JS3's filter v1.1 and evidence rules; JS1's rule and Claude judge. They are copied into this folder. JS1–JS3 are not written to.
+**Reused, not changed:** JS2's loop, policy and tools; JS3's filter v1.1 and evidence rules; JS1's rule and Claude judge. They are **copied byte for byte into this folder and run from here** (section 3, "Which code runs"). JS1–JS3 are only read, when the copies are made. Nothing is written to them.
 
 ## 1. My decisions
 
@@ -60,11 +60,34 @@ It compares what my agent saw on **Day 1 (2026-11-10)** with what it sees on **D
 
 **Never:** apply, email, message, log in, POST, contact a host off the allow-list, or write outside this folder.
 
+**Which code runs, from where, and where it writes (S2).**
+- S2 runs the **copy** in this folder, `agent/loop.py`, with the working directory `fall-2026/varnika-m/js4-plan-evidence-memory/`:
+
+  ```bash
+  python3 -m agent.loop
+  ```
+
+- `--root` defaults to the parent of the `agent/` package (`loop.py` lines 531–533), which is this folder. So the policy's root is this folder, and every write lands in **`js4-plan-evidence-memory/jobs/`**. Nothing is written into `../js2-loop-tools-diff/`.
+- The copies are byte-identical to JS2's files at commit `5e876a39`, and S2 checks their SHA-256 before it runs (section 8):
+
+  | Copy in this folder | SHA-256 of JS2's original |
+  |---|---|
+  | `agent/loop.py` | `b523d56d8455…` |
+  | `agent/policy.py` | `0dabea8a20d3…` |
+  | `agent/tools.py` | `ba14859c8a1b…` |
+  | `agent/boards.py` | `f17c20cc6217…` |
+  | `agent/resume.py` | `200667127e94…` |
+  | `agent/rule.py` | `2aa429001369…` |
+  | `agent/__init__.py` | `1a3c673f4eb2…` |
+
+- The loop also reads `config/boards.json` and `persona/aarav-patel.resume.example.json` **from this folder**.
+- Line numbers quoted below are those of JS2's original, and therefore of the identical copy.
+
 **JS2's own state, unused.** JS2's loop also keeps its own per-board state (`jobs/state/`) and labels each board `baseline` or `watch`. In this folder that state starts empty, so every board will be called `baseline` on Day 2. **JS4 does not use JS2's state or its `new` counts.** The Day 1 to Day 2 diff is S4's, and the memory is S5's (`state/memory.json`).
 
 ### S2 as JS2 actually implements it (checked read-only, 2026-12-06)
 
-S2 reuses `../js2-loop-tools-diff/agent/loop.py` unchanged. What it does, by line:
+S2 runs the copy `agent/loop.py`, which is identical to `../js2-loop-tools-diff/agent/loop.py`. What it does, by line:
 
 **A board's status** (`classify`, lines 67–87, and `watch_board`):
 
@@ -72,13 +95,13 @@ S2 reuses `../js2-loop-tools-diff/agent/loop.py` unchanged. What it does, by lin
 |---|---|---|---|
 | `failed` | `not_found` | HTTP 404 or 410 | 69–70 |
 | `failed` | `forbidden` | HTTP 401 or 403 | 71–72 |
-| `failed` | `transient` | 429 or 5xx (500, 502, 503, 504), or a timeout or connection error (`TRANSIENT_ERRORS`, line 36), after the allowed retries; also when a retry does not fit the budget (`retry_not_affordable`, line 312) | 73–74, 312 |
+| `failed` | `transient` | 429 or 5xx (500, 502, 503, 504), or a timeout or connection error (`TRANSIENT_ERRORS`, line 36; lines 277–278 map a fetch error's kind to `transient`), after the allowed retries (`should_retry`, lines 90–92: only `transient`, at most 2). Also when a retry is due but `requests ≥ limit` **or** `seconds left ≤ the wait` (line 310); the board then carries `retry_not_affordable: true` (line 312). | 73–74, 277–278, 306–312 |
 | `failed` | `http_4xx` | any other 4xx | 77–78 |
 | `failed` | `http_<code>` | any other status that is not 200 (e.g. 204, 501) | 79–80 |
 | `failed` | `bad_shape` | 200, but not this system's JSON shape | 81–84 |
-| `failed` | `too_large` | over the byte budget (a `FetchError` kind) | `watch_board` |
-| `failed` | `refused_redirect` | a redirect the policy refuses, with no `Location`, back to a URL already requested, or more than 2 | 294 |
-| `failed` | `out_of_budget` | a redirect that the request or seconds budget cannot afford | 297 |
+| `failed` | `too_large` | over the byte budget. `tools.py` line 127 raises `FetchError("too_large")`; `request` catches it (line 237) and returns no response; line 278 keeps the kind `too_large`, because it is not in `TRANSIENT_ERRORS`; `should_retry` refuses it, because it is not `transient` (line 92), so the board fails at lines 306–309 | 237, 277–278, 306–309 |
+| `failed` | `refused_redirect` | a 3xx whose target the policy refuses, or with no `Location`, or back to a URL already requested this board, or after 2 redirects (lines 286–294) | 286–294 |
+| `failed` | `out_of_budget` | an allowed redirect, when `requests ≥ limit` **or** `seconds left ≤ 0` (line 296) | 296–297 |
 | `failed` | `refused_repeat` | the same URL already fetched successfully in this run | 270 |
 | `suspect` | `empty` | 200 with zero postings | 85–86 |
 | `skipped_repeat` | — | the same board listed twice in the config; not a failure | 400–405 |
@@ -96,7 +119,13 @@ S2 reuses `../js2-loop-tools-diff/agent/loop.py` unchanged. What it does, by lin
 **What the saved traces show:**
 - JS2's live run `2026-11-10T215306Z`: trace step 11 is a `fetch` of `greenhouse/js2-deliberately-missing-board` with `http_status` 404, step 12 is `classify` → `failed`, `not_found`, and step 13 is `exit` → `incomplete`, code 2. The record shows that board with `counts: null` and `not_attempted: []`.
 - All three saved live runs ended `incomplete`, because of that board. The seeded demonstration runs ended `finished` and `incomplete`.
-- **No saved trace ends in `error` or `budget_exhausted`.** Those two exits are shown only by JS2's tests: `test_request_budget_runs_out_before_every_board`, `test_seconds_budget_runs_out_before_a_board`, `test_board_name_the_policy_refuses_is_an_error`, `test_unreadable_state_file_is_an_error_not_a_fresh_start`, `test_a_real_looking_resume_stops_the_run_before_any_request`.
+- **No saved trace ends in `error` or `budget_exhausted`.** Those two exits are shown only by JS2's tests (`tests/test_loop.py`; read, not run):
+  - `test_request_budget_runs_out_before_every_board` (line 153): with `requests: 2` and 3 boards, it asserts the exit is `budget_exhausted`, code 3, reason `requests`, `not_attempted == ["ashby/linear"]`, and exactly 2 network calls.
+  - `test_seconds_budget_runs_out_before_a_board` (line 164): the first board takes 130 s, and it asserts `budget_exhausted`, reason `seconds`, with the other two boards not attempted.
+  - `test_board_name_the_policy_refuses_is_an_error` (line 282): board `../etc` gives `error`, reason `policy_refused`, and no network calls.
+  - `test_unreadable_state_file_is_an_error_not_a_fresh_start` (line 274): `error`, code 1.
+  - `test_a_real_looking_resume_stops_the_run_before_any_request` (line 259): `error`.
+  - **No JS2 test asserts the exit after a `retry_not_affordable` or `out_of_budget` board.** `test_retry_that_does_not_fit_the_request_budget_is_not_made` (line 189) has a single board and asserts only one call and the reason `transient`.
 - **Consequence for JS4:** with the deliberately missing board in the config, the Day 2 run is expected to end `incomplete`, never `finished`.
 
 ## 4. Dependencies, order, and whether it can run
@@ -138,7 +167,7 @@ S8 and S9 run one after the other, so the **order** of notes is fixed. Worker B'
 | Step | Needs, when it starts | If missing (the report is in section 8) |
 |---|---|---|
 | S1 | the three Day 1 files, with body hashes equal to JS2's record | stop before any network request |
-| S2 | network; every URL allowed by the policy; HTTP budgets above zero | a **board-level** failure excludes that board; a **run-level** failure stops the run (section 8, S2 rules) |
+| S2 | the copied `agent/` files with hashes equal to JS2's; `config/boards.json` and the persona in this folder; network; every URL allowed by the policy; HTTP budgets above zero | a copy that differs: stop before any request. A **board-level** failure excludes that board; a **run-level** failure stops the run (section 8, S2 rules). |
 | S3–S4 | at least one board usable on **both** days | no board usable: stop before S5 |
 | S5 | the memory file and its version | stale write: section 6 |
 | S8–S9 | each shortlisted job's text, with its hash | that job is not scored and is reported |
@@ -212,9 +241,10 @@ The memory (`state/memory.json`) and the notes (`state/notes.json`) use the **sa
 
 | Edge or event | Condition, testable by a stranger | If it fails, the agent… | …and reports |
 |---|---|---|---|
+| **Copies → S2** | each copied file in `agent/` hashes to the JS2 original listed in section 3 | **stops** before any network request | "copy differs from JS2: <file>, <expected>, <found>" |
 | **S1 →** S4, S7 | each Day 1 body hash equals JS2's record (`ff2a4167…`, `68278bad…`, `ac2e3421…`), and the posting counts are 677, 304, 33 | **stops** before any network request | "Day 1 is not the data JS2 recorded: <file>, <expected>, <found>" |
 | **S2, board-level** (one board) | the run record's status for that board is `failed` (any reason in the JS2 table in section 3) or `suspect` (`empty`) | **goes on.** That board is **not usable**: it is excluded from S4–S9, and its memory is **not** changed. The deliberately missing board always lands here (`failed`, `not_found`). | "<board>: not checked (<reason>)", or "<board>: empty, cannot tell; memory unchanged", never "no postings" |
-| S2, board-level, then out of budget | a board ended `failed` with `transient` and `retry_not_affordable`, or with `out_of_budget`, and later boards remain | JS2 raises `budget_exhausted` at the next board, so this becomes the run-level row below | as below |
+| S2, board-level, caused by a budget | a board ended `failed` with `out_of_budget` (line 296: `requests ≥ limit` or `seconds left ≤ 0`), or with `retry_not_affordable` (line 310: `requests ≥ limit` or `0 < seconds left ≤ wait`) | **Read from the code, not tested by JS2:** the next config entry that is not a repeat meets the pre-board checks at lines 408–413. (i) If `requests ≥ limit`, line 410 raises `OutOfBudget("requests")`, so the exit is `budget_exhausted` (run-level, below). (ii) If `seconds left ≤ 0`, line 412 raises `OutOfBudget("seconds")`, the same. (iii) If `retry_not_affordable` was caused by `0 < seconds left ≤ wait`, the next board's check **can pass**, so that board is attempted and the run need **not** end `budget_exhausted`. (iv) If the failed board was the last entry, no check runs, and the exit is `incomplete`. | the board, its reason, and which budget; then the run-level report if it applies |
 | **S2, run-level** (the whole fetch) | the run is valid only if **all** of these hold: (a) the exit is `incomplete` or `finished`; (b) every board the record calls `ok` has a stored body that hashes to the trace's `raw_sha256`; (c) at least one of the 3 real boards is `ok` on Day 2. (a) is JS2's exit. (b) and (c) are JS4's own rules, which JS2 does not check. | **stops** after S2 if any fails: (a) exit `error` (any reason in the JS2 table) or `budget_exhausted`; (b) the evidence is corrupt; (c) nothing to compare | (a) the exit, its reason and `error_detail`, and the boards not attempted; (b) the board and its two hashes; (c) "no real board usable on Day 2" |
 | **S3 →** S4 | for each usable board, the parser's posting count equals the checker's posting count (section 2) | goes on **without that board**: it is excluded from S4 and S5 | "<board>: count mismatch <parser> vs <checker>, excluded" |
 | **S4 →** S5, S6 | for each **included** board: new + still-there = Day 2 unique ids, and gone + still-there = Day 1 unique ids; every excluded board is listed with a reason | **stops** before S5, because the memory would be wrong | the board and the four numbers |
@@ -233,7 +263,7 @@ The memory (`state/memory.json`) and the notes (`state/notes.json`) use the **sa
 
 ## 9. Planned failure tests (after the main run, never inside it)
 
-The prediction comes first. **I write my premortem before either test is triggered.** It is saved with its time as `premortem/PREDICTION.md` and committed before the test code runs. A premortem written after the failure is not a premortem.
+The prediction comes first. **I write my premortem before any of these tests is triggered.** It is saved with its time as `premortem/PREDICTION.md` and committed before the test code runs. A premortem written after the failure is not a premortem.
 
 ### T1: two workers, one notes file, a stale write
 
@@ -273,6 +303,33 @@ The prediction comes first. **I write my premortem before either test is trigger
 - every version of the notes file;
 - the writer's log of the accepted and refused writes;
 - the test output, run as `python3 -m unittest tests.test_premortem -v`, saved to `premortem/t1/test-output.txt`.
+
+### T1m: the shared memory, a stale write
+
+The same test as T1, on a copy of `state/memory.json` in `premortem/t1-memory/`, never the main run's `state/`. Two writers record different boards' observations. Watcher A records Anthropic; Watcher B records Palantir. The ids below are constructed for the test.
+
+| # | What happens | `memory.json` afterwards |
+|---|---|---|
+| 0 | start | `{"version": 1, "boards": {"greenhouse/anthropic": {"seen": ["1","2"], "live": ["1","2"]}, "lever/palantir": {"seen": ["a"], "live": ["a"]}}}` (each board also carries its `source`) |
+| 1 | Watcher A reads version 1 | unchanged |
+| 2 | Watcher B reads version 1 | unchanged |
+| 3 | A observes Anthropic ids `2`, `3` and writes, naming version 1 → **accepted** | version 2: Anthropic `seen ["1","2","3"]`, `live ["2","3"]`; Palantir unchanged |
+| 4 | B observes Palantir ids `a`, `b` and writes, naming version 1 → **refused as stale** (the file is at version 2) | version 2, unchanged |
+| 5 | B re-reads version 2, merges (it replaces only Palantir's live set and unions Palantir's seen set; it keeps Anthropic exactly as A wrote it), and writes naming version 2 → **accepted** | version 3: Anthropic `seen ["1","2","3"]`, `live ["2","3"]`; Palantir `seen ["a","b"]`, `live ["a","b"]` |
+
+**Expected:**
+- the history holds versions 1, 2 and 3;
+- version 3 has **both** watchers' observations;
+- the refusal is recorded with both version numbers;
+- every board entry keeps its own `source`.
+
+**For comparison, the broken writer** (the version check off; B writes its version-1 snapshot plus its Palantir change over the whole file at step 4):
+- the result is version 2, with Anthropic `seen ["1","2"]`, `live ["1","2"]` and Palantir `seen ["a","b"]`, `live ["a","b"]`;
+- **A's observation is lost:** id `3` is no longer seen, and id `1`, which A found gone, is listed as **live** again. That is "fresh is not true", caused by the writer itself, not by the board.
+
+This is a **controlled interleaving** test, not proof of simultaneous execution.
+
+**Evidence saved** in `premortem/t1-memory/`: every version, the writer's log, and the test output.
 
 ### T2: text from a posting that looks like an instruction
 
@@ -322,6 +379,15 @@ They are in v3; see **Changes**.
 
 The check found four places where v3 did not match JS2. They are in v4; see **Changes**.
 
+**My fourth review of v4 (2026-12-06).** I asked for:
+- the copy-versus-reuse contradiction to be resolved;
+- `retry_not_affordable` and `out_of_budget` to be verified against the code, and not over-claimed;
+- a stale-write test for the memory, not only the notes;
+- JS2's test assertions and `watch_board` code to be shown;
+- the graph to be printed and checked again.
+
+They are in v5; see **Changes**. One v4 statement was wrong (v4 Changes item 2(d)), and v5 corrects it.
+
 ## Changes
 
 - **2026-12-06, v1 → v2, after the first review (decided by me):** all 10 criticisms accepted. P5 and P6 added.
@@ -360,3 +426,21 @@ The check found four places where v3 did not match JS2. They are in v4; see **Ch
      - every S2 row in section 8 names its report.
 
   v3 is unchanged in `d6845794` and in `review/PLAN-v3.md`.
+- **2026-12-06, v4 → v5, after my fourth review (mine), with read-only checks of JS2's code and test bodies (no test run):**
+  1. **Copy versus reuse resolved** (section 3, "Which code runs"):
+     - the **copy** `agent/loop.py` runs from this folder as `python3 -m agent.loop`;
+     - its root, and so all writes, is this folder's `jobs/`;
+     - the copies' SHA-256 values are listed, and checked before S2 (a new first row in section 8, and the S2 row in section 4);
+     - nothing is written into JS2.
+  2. **Correction of v4, item 2(d).** v4 said a `retry_not_affordable` or `out_of_budget` board "turns into" `budget_exhausted` when boards remain. **That was over-stated.** The code shows:
+     - `out_of_budget` (line 296) and `retry_not_affordable` caused by `requests ≥ limit` do lead to `budget_exhausted` at the next board that is not a repeat (lines 410–413);
+     - `retry_not_affordable` caused by `0 < seconds left ≤ wait` (line 310) **does not** necessarily, because the next board's check (`seconds left ≤ 0`, line 412) can pass;
+     - when the failed board is the last entry, the exit is `incomplete`;
+     - no JS2 test asserts any of these exits.
+
+     The section 8 row is rewritten to say exactly this.
+  3. **T1m is new:** a stale-write test for `state/memory.json` (two watchers on different boards; one accepted write, one refused stale write, a merge that keeps both), with the broken-writer comparison. T1 (notes) is unchanged.
+  4. **Section 3:** JS2's test assertions for `error` and `budget_exhausted` are quoted with their lines, and the `watch_board` code paths for `too_large`, retries and refused redirects are spelled out with their lines.
+  5. **Agreement checked again:** the graph and the execution order are unchanged, and every section 8 row, including the new copy-check row, names its report.
+
+  v4 is unchanged in `2f9af3d9` and in `review/PLAN-v4.md`.
