@@ -193,14 +193,21 @@ export function loadAndCheck(planPath, root = dirname(planPath)) {
   return { plan, result: checkPlan(plan, opts) };
 }
 
+// One text form of a result, used by the CLI and by src/preflight.mjs, so the saved output is
+// the same thing a person would see.
+export function formatResult(plan, r, label = 'plan.json') {
+  const out = [`plan: ${label} (plan_version ${plan.plan_version}), ${plan.steps.length} steps, ${(plan.edges ?? []).length} edges`];
+  out.push(`acyclic:  ${r.acyclic ? 'YES' : 'NO'}${r.acyclic ? `  order: ${r.order.join(' -> ')}` : `  cycle: ${r.cycle.join(' -> ')}`}`);
+  out.push(`runnable: ${r.runnable ? 'YES' : 'NO'}  worst case: ${r.worst_case.http_requests} HTTP requests, ${r.worst_case.claude_calls} claude calls`);
+  for (const p of r.problems) out.push(`  - ${p.kind}${p.step ? ` [${p.step}]` : ''}: ${p.detail}`);
+  return out.join('\n');
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const { values } = parseArgs({ options: { plan: { type: 'string', default: join(ROOT, 'plan.json') } } });
   let out;
   try { out = loadAndCheck(resolve(values.plan)); } catch (e) { console.error(`plan-check: ${e.message}`); process.exit(2); }
   const { plan, result: r } = out;
-  console.log(`plan: ${values.plan.replace(ROOT + '/', '')} (plan_version ${plan.plan_version}), ${plan.steps.length} steps, ${(plan.edges ?? []).length} edges`);
-  console.log(`acyclic:  ${r.acyclic ? 'YES' : 'NO'}${r.acyclic ? `  order: ${r.order.join(' -> ')}` : `  cycle: ${r.cycle.join(' -> ')}`}`);
-  console.log(`runnable: ${r.runnable ? 'YES' : 'NO'}  worst case: ${r.worst_case.http_requests} HTTP requests, ${r.worst_case.claude_calls} claude calls`);
-  for (const p of r.problems) console.log(`  - ${p.kind}${p.step ? ` [${p.step}]` : ''}: ${p.detail}`);
+  console.log(formatResult(plan, r, values.plan.replace(ROOT + '/', '')));
   process.exit(!r.acyclic ? 4 : r.runnable ? 0 : 3);
 }
