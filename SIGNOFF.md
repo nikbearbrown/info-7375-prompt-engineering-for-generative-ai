@@ -85,7 +85,7 @@
 - that the review was independent of Claude in every way: it was a fresh session of the same model, and my verification used this
   session's checks
 
-**Signed or withheld:** Withheld. Not yet signed; Ethan will sign after reading the evidence and doing the hand checks above.
+**Signed or withheld:** Signed, Ethan Gomes, 6 December 2026
 
 ---
 
