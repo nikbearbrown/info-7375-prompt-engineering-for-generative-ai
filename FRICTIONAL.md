@@ -134,9 +134,13 @@ messages mentioned the deadline, and the README's test count was wrong after C3b
 
 ## 12. What I learned
 
-⟨ETHAN: your own words. For example: a plan with no cycles can still be unrunnable; a check written by the same author as the
-generator can quietly share its assumptions; "listed on Nov 25" is not "open today"; the two things only my reading caught were things
-no check was looking for.⟩
+A plan can look complete and still not run: mine had no cycles, yet its own time budget made it impossible, and only working through
+the worst case showed that. A number I wrote down without checking (50%) was disproved by data I already had, so a plan is only as
+good as the facts its numbers rest on. A check is only worth what it doesn't share with the thing it checks. Two of mine turned out to
+read the same cleaned-up text as the filter, and the two workers that looked like two opinions shared every line of the diff. Memory
+is a record of when something was seen, not proof that it's still true: 19 postings my memory still listed from Nov 25 were gone. And
+the most useful checks were the ones I did by hand. Reading a few postings myself found two problems no automated check was looking
+for, which is why deciding what counts as a real check has to stay with me.
 
 The requests above are from 2026-11-30 and 2026-12-06. `git log --oneline` shows each step in order: "PLAN.md v0.1", then "PLAN.md v1:
 the review (19 criticisms of the plan…)"; the "Test first" commits before each "Build" commit; the dry-run fixes; "Run A (real…)", "Run
