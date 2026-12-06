@@ -1,0 +1,25 @@
+JS5 gate build 2: three fixes and five new cases. Same rules as build 1: build and test only,
+work only in this folder, standard library only, no git writes, no network, no real
+proposals/ or approvals.tsv in this folder, no .md edits; if a case cannot be met exactly as
+written, stop and ask me.
+
+Read first: tests/expected/gate_cases.md v1.2 (A4's setup, and B6, B7, B8, F8, F9), and
+APPROVAL.md v2.3 §4's "Settled by build 1 and its review".
+
+1. agent/policy.py: under proposals/, compared ignoring case, an existing file is refused; a
+   new file exactly one level down, in a folder spelled exactly "proposals", is permitted (S9's
+   create); every other write under proposals/ (a deeper path, or any other spelling of the
+   folder) is refused, approval or not, with a rule text of its own. Tests F8 and F9.
+2. tools/approve.py: when proposals/approved/<fingerprint>.md already exists and no approved
+   line names that fingerprint, reuse it unchanged and append the approved line if its bytes
+   hash to the fingerprint; if they do not, stop, name the file, append nothing and leave the
+   file unchanged. Tests B6 and B7.
+3. tools/gate.py and tools/approve.py: evaluate takes the bytes to judge (for example a data=
+   parameter); approve passes the exact bytes it showed and the approver confirmed, so the rows,
+   the approved line and the copy all rest on those bytes. Check mode still reads the presented
+   file. Test B8, with the file changed on disk after the confirmation.
+Also bring A4's test docstring in line with v1.2's setup text; its assertions stay as they are.
+
+Report: every file changed, with a one-line purpose; the test count; the five new tests' names;
+every decision you made on your own, numbered; and any existing test you changed, with what it
+pinned before. I will run the full suite myself.

@@ -15,10 +15,13 @@ my reading of each pay or work-authorization quote, and the reason for a refusal
 Each is recorded as typed; none is verified (APPROVAL.md §7). The command takes no time argument
 and refuses one: its time is the system clock (system_now below).
 
-approve prints the proposal and its fingerprint, takes the yes only as the typed confirmation, and
-asks tools/gate.py for the verdict; on a yes it saves the create-only copy
-proposals/approved/<fingerprint>.md and then appends the approved line; otherwise it appends the
-refused, deferred or escalated line the gate gives. A mistyped confirmation appends nothing.
+approve reads the proposal's bytes once, prints them and their fingerprint, takes the yes only as
+the typed confirmation, and asks tools/gate.py for the verdict on those same bytes, never on a
+second read of the file (APPROVAL.md v2.3 §4, what you see is what you sign). On a yes it saves the
+create-only copy proposals/approved/<fingerprint>.md of those bytes — or reuses a copy already
+there whose bytes hash to its name, as an approval interrupted between the copy and the line
+leaves it, and stops on a file there that does not — and then appends the approved line; otherwise
+it appends the refused, deferred or escalated line the gate gives. A mistyped confirmation appends nothing.
 Approving the same proposal twice appends a refused line with no failed rows (v0.20 item 3).
 check presents a file against an approval — the newest approved line naming --against, or else
 naming the file — and appends one line when it finds a failure, nothing when every row passes, and
@@ -206,20 +209,16 @@ def do_approve(root, path, stdin, stdout):
     if proposal is not None and not sealed:
         acks = acknowledgements(stdin, stdout, name, proposal)
         read = readings(stdin, stdout, proposal)
-    verdict = gate.evaluate(root, path, now, mode="approve", acknowledgements=acks, readings=read)
+    # What you see is what you sign (APPROVAL.md v2.3 §4): the rows, the line and the copy all rest on
+    # raw, the bytes shown above and confirmed, never on a second read of the file.
+    verdict = gate.evaluate(root, path, now, mode="approve", acknowledgements=acks, readings=read, data=raw)
     if verdict.outcome != "approvable":
         append(root, record_line(utc_text(now), verdict.outcome, name, digest, approver=who, acknowledgements=acks,
                                  failed=verdict.failed, detail=verdict.detail))
         stdout.write(f"{verdict.outcome}: failed rows: {', '.join(verdict.failed) or 'none'}; recorded in "
                      f"{gate.APPROVALS_FILE}; no approval\n")
         return 1
-    copy = root / gate.APPROVED_DIR / f"{digest}.md"
-    copy.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        with open(copy, "xb") as handle:  # create-only: an existing copy is never replaced
-            handle.write(raw)
-    except FileExistsError as exc:
-        raise Stop(f"{gate.APPROVED_DIR}/{digest}.md already exists; nothing recorded") from exc
+    saved = save_copy(root, digest, raw)
     detail = {}
     if read:
         detail["readings"] = read
@@ -227,8 +226,34 @@ def do_approve(root, path, stdin, stdout):
         detail["empty"] = "empty: no postings"
     append(root, record_line(utc_text(now), "approved", name, digest, approver=who, acknowledgements=acks,
                              detail=detail))
-    stdout.write(f"approved: {name} ({digest}) at {utc_text(now)}; copy saved as {gate.APPROVED_DIR}/{digest}.md\n")
+    stdout.write(f"approved: {name} ({digest}) at {utc_text(now)}; {saved}\n")
     return 0
+
+
+def save_copy(root, digest, raw):
+    """The create-only copy proposals/approved/<fingerprint>.md, or the one already there.
+
+    No approved line names this fingerprint when this runs (do_approve's duplicate check), so a
+    copy already present is what an approval interrupted between the copy and the line leaves:
+    it is reused, never rewritten, when its bytes hash to its name. A file under that name whose
+    bytes do not, or that is not a regular file, stops the command and is left unchanged
+    (APPROVAL.md v2.3 §4; gate_cases.md B6, B7)."""
+    shown = f"{gate.APPROVED_DIR}/{digest}.md"
+    copy = root / gate.APPROVED_DIR / f"{digest}.md"
+    if copy.is_symlink() or (copy.exists() and not copy.is_file()):
+        raise Stop(f"{shown} already exists and is not a regular file; it is left unchanged, nothing recorded")
+    if copy.exists():
+        if gate.fingerprint(copy.read_bytes()) != digest:
+            raise Stop(f"{shown} already exists and its bytes do not hash to {digest}; it is left unchanged, "
+                       "nothing recorded")
+        return f"the copy already at {shown} holds these bytes and is reused unchanged"
+    copy.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with open(copy, "xb") as handle:  # create-only: an existing copy is never replaced
+            handle.write(raw)
+    except FileExistsError as exc:  # appeared since the check above: judged on the next attempt, never overwritten
+        raise Stop(f"{shown} appeared while saving the copy; it is left unchanged, nothing recorded") from exc
+    return f"copy saved as {shown}"
 
 
 def do_check(root, path, against, stdout):

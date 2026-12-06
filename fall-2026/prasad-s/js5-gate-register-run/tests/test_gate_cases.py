@@ -9,11 +9,13 @@ list or touches this folder's own state, proposals or approvals.tsv.
 """
 
 import ast
+import io
 import json
 import re
 import unittest
 from datetime import timedelta
 from pathlib import Path
+from unittest import mock
 
 import support
 from gate_support import (ACME, APPROVER, HOUR, NOTION, RESPONSES, SEALED_ID, STRIPE, T, T_TEXT, GateCase, LINES,
@@ -23,9 +25,9 @@ from test_notes import HOOK, NotesCase
 import test_mcp
 
 from agent import proposal as P
-from agent.policy import Policy, PolicyRefusal
+from agent.policy import R_WRITE_PROPOSAL_PLACE, Policy, PolicyRefusal
 from agent.tool_layer import ToolLayer
-from tools import gate
+from tools import approve, gate
 
 STALE = "stale write rejected: read version 1, file at version 2"
 SECOND = timedelta(seconds=1)
@@ -103,11 +105,11 @@ class A_ProposalStep(NotesCase):
         self.assertFalse((self.root / "approvals.tsv").exists())
 
     def test_A4_a_stale_state_write_writes_no_proposal(self):
-        """The setup is seeded because the hook requires it: CONTRACT.md v0.15 item 2 refuses
-        second-write-before-s7 unless every configured board is seeded, so A4 cannot use patched boards.
-        A1's postings come as seeds on every board, with the hook. A seeded run whose write was accepted
-        would create proposals/proposal-constructed-<k>.md, so the test asserts that proposals/ holds no
-        file at all, of either kind. Expected cell unchanged (Prasad, 2026-12-05)."""
+        """Setup (gate_cases.md v1.2): A1's postings as seeds on every configured board, with the test hook
+        second-write-before-s7 (the hook runs only when every configured board is seeded, CONTRACT.md
+        v0.15 item 2). A seeded run whose write was accepted would create
+        proposals/proposal-constructed-<k>.md, so the test asserts that proposals/ holds no file at all,
+        of either kind, not only that proposal-v2.md is absent."""
         seeds = self.seeds(gh_body(gh_job(1), gh_job(2, title="Senior Product Manager")), ashby_body(ashby_job("n-1")))
         configured = {f"{b['ats']}:{b['name']}" for b in json.loads((self.root / "config.json").read_text())["boards"]}
         self.assertEqual(set(seeds), configured)  # every configured board is seeded
@@ -273,6 +275,83 @@ class B_Approving(GateCase):
         self.assertEqual(verdict.outcome, "counts")
         self.assertEqual(verdict.proposal.postings, [])  # it approves nothing
 
+
+    def test_B6_a_copy_left_by_an_interrupted_approval_is_reused(self):
+        """A copy already at proposals/approved/<fingerprint>.md holds the proposal's exact bytes, and no
+        approved line names that fingerprint, as after an approval interrupted between the copy and the line."""
+        path = self.proposal()
+        fingerprint = self.fp(path)
+        copy = self.root / gate.APPROVED_DIR / f"{fingerprint}.md"
+        copy.parent.mkdir(parents=True)
+        copy.write_bytes(path.read_bytes())
+        before = copy.stat()
+        code, out = self.approve(path)
+        self.assertEqual(code, 0, out)
+        (line,) = self.lines()
+        self.assertEqual((line.time, line.event, line.proposal, line.fingerprint, line.approver, line.failed),
+                         ("2026-12-05T11:00:00Z", "approved", "proposal-v2.md", fingerprint, APPROVER, []))
+        self.assertEqual(copy.read_bytes(), path.read_bytes())
+        self.assertEqual((copy.stat().st_ino, copy.stat().st_mtime_ns), (before.st_ino, before.st_mtime_ns))  # not rewritten
+        self.assertEqual(self.copies(), [f"{fingerprint}.md"])
+        self.now = T + 2 * HOUR
+        code, out = self.check(path)  # as in B1: a later check passes every row
+        self.assertEqual(code, 0, out)
+
+    def test_B7_a_file_under_the_copy_name_that_does_not_hash_to_it_stops_the_command(self):
+        path = self.proposal()
+        fingerprint = self.fp(path)
+        other = self.proposal(name="proposal-other.md")
+        self.hand_line(other)  # an earlier line, so "approvals.tsv is unchanged" is compared byte for byte
+        record = (self.root / gate.APPROVALS_FILE).read_bytes()
+        copy = self.root / gate.APPROVED_DIR / f"{fingerprint}.md"
+        copy.parent.mkdir(parents=True)
+        wrong = b"Proposal: proposal-v2.md\nnot the bytes this name is the fingerprint of\n"
+        copy.write_bytes(wrong)
+        code, out = self.approve(path)
+        self.assertEqual(code, 1)
+        self.assertIn(f"{gate.APPROVED_DIR}/{fingerprint}.md", out)  # it names the file
+        self.assertEqual((self.root / gate.APPROVALS_FILE).read_bytes(), record)
+        self.assertEqual(copy.read_bytes(), wrong)
+        self.assertNotIn("approved", [line.event for line in self.lines() if line.fingerprint == fingerprint])
+
+    def test_B8_the_rows_the_line_and_the_copy_rest_on_the_bytes_shown_and_confirmed(self):
+        path = self.proposal()
+        shown = path.read_bytes()
+        fingerprint = gate.fingerprint(shown)
+        changed = shown.replace(b'"New York, NY"', b'"New Yrk, NY"', 1)
+        answers, calls = iter([fingerprint + "\n", APPROVER + "\n"]), []
+
+        class Stdin:
+            def readline(self_):
+                calls.append(len(calls) + 1)
+                if len(calls) == 2:  # the confirmation was checked; the rows are not yet evaluated
+                    path.write_bytes(changed)
+                return next(answers, "")
+
+        judged, real = [], gate.evaluate
+
+        def spy(*args, **kwargs):
+            judged.append(kwargs.get("data"))
+            return real(*args, **kwargs)
+
+        out = io.StringIO()
+        with mock.patch.object(gate, "evaluate", side_effect=spy):
+            code = approve.main(["approve", str(path), "--root", str(self.root)], stdin=Stdin(), stdout=out)
+        self.assertEqual(code, 0, out.getvalue())
+        self.assertEqual(path.read_bytes(), changed)  # the file on disk did change after the confirmation
+        self.assertIn('"New York, NY"', out.getvalue())
+        self.assertNotIn("New Yrk", out.getvalue())
+        (data,) = judged
+        self.assertEqual(data, shown)  # the rows were evaluated on the shown, confirmed bytes
+        (line,) = self.lines()
+        self.assertEqual((line.event, line.fingerprint), ("approved", fingerprint))
+        self.assertEqual(self.copies(), [f"{fingerprint}.md"])
+        self.assertEqual((self.root / gate.APPROVED_DIR / f"{fingerprint}.md").read_bytes(), shown)
+        self.now = T + 2 * HOUR
+        code, _ = self.check(path)  # the changed file, presented later
+        self.assertEqual(code, 1)
+        refused = self.lines()[-1]
+        self.assertEqual((refused.event, refused.failed), ("refused", ["fingerprint"]))
 
 # ---------------------------------------------------------------- C. The predicate, one row failing at a time
 
@@ -757,6 +836,27 @@ class F_Permissions(GateCase):
         self.assertEqual((line.event, line.failed), ("refused", ["fingerprint"]))
         self.assertEqual(line.detail["failed"]["fingerprint"], f"no approved copy at {gate.APPROVED_DIR}/{self.fp(path)}.md")
 
+
+    def test_F8_a_new_file_deeper_under_proposals_is_refused_even_with_approve(self):
+        (self.root / "proposals" / "sub").mkdir(parents=True)
+        tools = self.tools("proposals/sub/x.md")
+        for write in (tools.write, tools.create):
+            with self.subTest(call=write.__name__), self.assertRaises(PolicyRefusal) as caught:
+                write("proposals/sub/x.md", "constructed")
+            self.assertEqual(caught.exception.rules, [R_WRITE_PROPOSAL_PLACE])
+        self.assertEqual(list((self.root / "proposals").rglob("*")), [self.root / "proposals" / "sub"])
+
+    def test_F9_a_new_file_in_proposals_spelled_otherwise_is_refused_even_with_approve(self):
+        tools = self.tools("Proposals/x.md")
+        for folder in ("absent", "present as proposals/"):  # present, a case-insensitive disk would land it there
+            if folder != "absent":
+                (self.root / "proposals").mkdir()
+            for write in (tools.write, tools.create):
+                with self.subTest(folder=folder, call=write.__name__), self.assertRaises(PolicyRefusal) as caught:
+                    write("Proposals/x.md", "constructed")
+                self.assertEqual(caught.exception.rules, [R_WRITE_PROPOSAL_PLACE])
+        self.assertEqual(list((self.root / "proposals").iterdir()), [])
+        self.assertEqual([p for p in self.root.rglob("*") if p.name.casefold() == "x.md"], [])
 
 PROJECT = support.JS1
 GATE_TOOLS = ("tools.gate", "tools.approve", "tools.propose")

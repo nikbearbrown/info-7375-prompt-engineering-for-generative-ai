@@ -67,6 +67,8 @@ R_APPEND_NOTES = "§5 (v0.4) append: notes.md at this folder's top level, and no
 R_WRITE_RECORD = ("§5 never (v0.7): approvals.tsv and proposals/approved/ are written only by the approval command, "
                   "approval or not")
 R_WRITE_PROPOSAL = "§5 never (v0.7): a file in proposals/ is never overwritten, approval or not"
+R_WRITE_PROPOSAL_PLACE = ("§5 never (v0.7): under proposals/ the agent may only create a new file directly in "
+                          "proposals/, spelled exactly, approval or not")
 
 
 class PolicyRefusal(Refusal):
@@ -138,6 +140,13 @@ class Policy:
             return True
         record = self.root / APPROVALS_FILE
         return real.exists() and record.exists() and os.path.samefile(real, record)
+
+    def _proposals_spelled_exactly(self):
+        """True unless the folder already exists on disk under another spelling of its name (a
+        case-insensitive disk would put proposals/x.md into Proposals/)."""
+        if not (self.root / PROPOSALS_DIR).exists():
+            return True
+        return PROPOSALS_DIR in os.listdir(self.root)
 
     def refuse_never_approvals(self):
         """GATE.md §1 and v0.7 §5: a run whose --approve names approvals.tsv or a path under
@@ -229,16 +238,20 @@ class Policy:
             raise PolicyRefusal("write", target, [(R_WRITE_READ_ONLY, f"resolves to {real}")])
         if not rel or real.is_dir():
             raise PolicyRefusal("write", target, [(R_WRITE_FILE, f"{real} is a folder")])
-        # GATE.md v0.7 §5: the gate's records are never written, and nothing in proposals/ is ever
-        # overwritten, approval or not. A new file directly in proposals/ needs no approval: it is
-        # S9's create (tools write it with ToolLayer.create, exclusively).
+        # GATE.md v0.7 §5 (APPROVAL.md v2.3 §4): the gate's records are never written, approval or not.
+        # Under proposals/, compared ignoring case: an existing file is never overwritten; a new file
+        # exactly one level down, in the folder spelled exactly "proposals" (on disk too, when it
+        # exists), is S9's create and needs no approval (ToolLayer.create, exclusively); every other
+        # write there, a deeper path or any other spelling of the folder, is refused, approval or not.
         if self._is_record(real):
             raise PolicyRefusal("write", target, [(R_WRITE_RECORD, f"resolves to {real}")])
         if folded[:1] == (PROPOSALS_DIR,):
             if real.exists():
                 raise PolicyRefusal("write", target, [(R_WRITE_PROPOSAL, f"{'/'.join(rel)} already exists")])
-            if len(rel) == 2 and rel[0] == PROPOSALS_DIR:
+            if len(rel) == 2 and rel[0] == PROPOSALS_DIR and self._proposals_spelled_exactly():
                 return Permit("write", str(target), path=real)
+            raise PolicyRefusal("write", target, [(R_WRITE_PROPOSAL_PLACE, f"{'/'.join(rel)} is not a new file directly "
+                                                                           f"in {PROPOSALS_DIR}/")])
 
         needs = []
         if len(rel) < 2 or rel[0] not in WRITABLE_DIRS:

@@ -544,8 +544,12 @@ def over_budget(proposal):
 
 # ---------------------------------------------------------------- the verdict
 
-def evaluate(root, path, now, mode="check", against=None, acknowledgements=None, readings=None):
+def evaluate(root, path, now, mode="check", against=None, acknowledgements=None, readings=None, data=None):
     """APPROVAL.md §3's rows and §4's answers for the file at path, in the project folder root.
+
+    data, when given, is the exact bytes to judge, and the file is not read again: the approval
+    command passes the bytes it showed and the approver confirmed (APPROVAL.md v2.3 §4, what you see
+    is what you sign). path then gives only the proposal's name. Without data, the file is read.
 
     mode "check": the file is presented against an approval in approvals.tsv — the newest approved
     line naming against (a fingerprint) or, without it, naming the file; its acknowledgements and
@@ -553,7 +557,7 @@ def evaluate(root, path, now, mode="check", against=None, acknowledgements=None,
     are the ones typed at the approval command's prompts, and the record and fingerprint rows are
     made by the approval itself. now is the time of the check; nothing here reads a clock."""
     root, path = Path(root), Path(path)
-    raw = path.read_bytes()
+    raw = path.read_bytes() if data is None else bytes(data)
     digest, name = fingerprint(raw), path.name
     try:
         proposal, format_error = parse(raw), None

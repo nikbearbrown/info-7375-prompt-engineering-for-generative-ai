@@ -1,0 +1,63 @@
+JS5 gate build 2: report
+
+All three fixes are in, the five new cases pass, and every case could be met exactly as written. After all changes I ran the full suite once: Ran 654 tests … OK. The final run is yours:
+
+python3.13 -B -m unittest discover -s tests
+
+Nothing was written to the real folder: there is no proposals/, no Proposals/ and no approvals.tsv.
+
+Files changed
+File	Purpose
+agent/policy.py	New rule for proposals/: a new file directly in proposals/ (spelled exactly) is S9's create; every other write there is refused with a rule text of its own (F8, F9).
+tools/gate.py	evaluate(…, data=None) takes the exact bytes to judge, and doesn't read the file again when they are given.
+tools/approve.py	Approve gives the gate the bytes it showed and the approver confirmed (B8). A copy already at the copy name is reused if its bytes hash to the fingerprint (B6), and stops the command if they don't (B7).
+tests/test_gate_cases.py	Adds B6, B7, B8, F8 and F9. A4's docstring now follows v1.2's setup.
+Test count
+
+There are 654 tests: 597 from JS4 and 57 case tests. The five new tests:
+
+test_B6_a_copy_left_by_an_interrupted_approval_is_reused
+test_B7_a_file_under_the_copy_name_that_does_not_hash_to_it_stops_the_command
+test_B8_the_rows_the_line_and_the_copy_rest_on_the_bytes_shown_and_confirmed
+test_F8_a_new_file_deeper_under_proposals_is_refused_even_with_approve
+test_F9_a_new_file_in_proposals_spelled_otherwise_is_refused_even_with_approve
+Decisions I made on my own
+
+agent/policy.py
+
+The new rule's text is "§5 never (v0.7): under proposals/ the agent may only create a new file directly in proposals/, spelled exactly, approval or not". The refusal names the path.
+Under proposals/, the checks run in this order:
+approvals.tsv and proposals/approved/, in any spelling, keep their existing record rule;
+then an existing file, at any depth and in any spelling, is refused with the overwrite rule;
+then the new rule.
+"Spelled exactly" is checked on disk too. If the folder already exists as "Proposals", even a write to proposals/x.md is refused, because a case-insensitive disk would put it in that folder. No case covers this; I checked it by hand: the write was refused and nothing was written.
+The target's spelling is judged on the path as typed, which Path.resolve() keeps on this Mac.
+
+tools/approve.py and tools/gate.py
+
+A symlink, or anything that isn't a regular file, at the copy name stops the command and is left unchanged, the same as a file whose bytes don't match.
+The copy name is looked at only when the gate's verdict is approvable. If the gate refuses or defers, its line is appended as before and whatever is at the copy name is never examined.
+Reuse is decided after the duplicate check. An approved line naming the fingerprint still gives B3's refused line; a copy is reused only when no such line exists.
+If a copy appears between that check and the exclusive create, the command stops and leaves it unchanged.
+Approve's output says which happened: "copy saved as …" or "the copy already at … holds these bytes and is reused unchanged".
+When data is given, the path supplies only the proposal's name.
+Approve now reads the file exactly once. The printout, sealed check, prompts, rows, line and copy all use those bytes.
+
+Tests
+
+B6 checks that the copy is byte for byte unchanged, and also that its inode and modification time are the same, so it wasn't rewritten. It also repeats B1's later passing check.
+B7 puts an unrelated line in approvals.tsv first, so "unchanged" is a byte comparison rather than "still doesn't exist".
+B8 changes the file during the name prompt: after the confirmation was compared, before the rows run.
+A spy on gate.evaluate asserts the bytes it judged equal the bytes shown.
+The change is one letter in a location, so the later check fails only on fingerprint, as the case expects.
+F8 creates proposals/sub/ first, so the write is refused by the rule, not by a missing folder.
+F9 runs twice: once with no proposals folder, then with one spelled proposals/.
+Existing test changed
+
+test_A4_a_stale_state_write_writes_no_proposal, docstring only; its assertions are unchanged.
+
+Before: it said the setup is seeded because CONTRACT.md v0.15 item 2 requires it, and ended "Expected cell unchanged (Prasad, 2026-12-05)".
+Now: it quotes v1.2's setup text, and keeps why it asserts that proposals/ holds no file of either kind.
+It pins exactly what it pinned before.
+
+No other existing test changed. F3 still passes: its assertion only requires the rule text to start with "§5 never (v0.7)", which the overwrite rule still does.
