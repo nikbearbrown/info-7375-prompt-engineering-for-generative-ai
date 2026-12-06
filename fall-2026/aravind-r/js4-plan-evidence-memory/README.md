@@ -50,3 +50,9 @@ cd fall-2026/aravind-r/js4-plan-evidence-memory
 ```bash
 node --test
 ```
+
+Check the plan (acyclic and runnable are reported separately; exit 0 runnable, 3 acyclic but not runnable, 4 cyclic):
+
+```bash
+node src/plan-check.mjs --plan plan.json
+```
