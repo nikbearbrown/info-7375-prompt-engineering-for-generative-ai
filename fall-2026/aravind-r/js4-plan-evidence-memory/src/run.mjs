@@ -11,7 +11,7 @@
 // -SEEDED and every listing fact it remembers has provenance method "seeded".
 // STALE_WRITE at commit: this version stops with nothing written (exit 12). The re-read-and-merge
 // retry in PLAN.md §4 is not built yet (review #7, open until PREMORTEM.md is committed).
-import { readFileSync, writeFileSync, appendFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, existsSync } from 'node:fs';
 import { join, resolve, dirname, relative, sep, isAbsolute } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -44,7 +44,7 @@ const inside = (p, dir) => { const r = relative(dir, p); return r !== '' && !r.s
 export async function runAgent({
   root = ROOT, outRoot = root, label, seed = null, maxClaudeCalls,
   statePath, fetchImpl = globalThis.fetch, callClaudeImpl = callClaude,
-  now = () => new Date(), check, beforeCommit, sleep,
+  now = () => new Date(), check, beforeCommit, sleep, boardIds = null, holdBeforeCommit = null,
 } = {}) {
   if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,60}$/.test(label ?? '')) throw new Error(`label ${JSON.stringify(label)} must match /^[A-Za-z0-9][A-Za-z0-9-]{0,60}$/`);
   statePath = resolve(statePath ?? join(outRoot, 'state', 'memory.json'));
@@ -87,7 +87,14 @@ export async function runAgent({
     // ---- load_config
     const cfg = loadConfig(root);
     const budget = cfg.budget;
-    if (maxClaudeCalls !== undefined && (!Number.isInteger(maxClaudeCalls) || maxClaudeCalls < 0 || maxClaudeCalls > budget.max_claude_calls)) throw new Error(`--max-claude-calls ${maxClaudeCalls}: a flag may lower a budget (0..${budget.max_claude_calls}), never raise it`);
+    if (maxClaudeCalls !== undefined && (!Number.isInteger(maxClaudeCalls) || maxClaudeCalls < 0 || maxClaudeCalls > budget.max_claude_calls)) throw Object.assign(new Error(`--max-claude-calls ${maxClaudeCalls}: a flag may lower a budget (0..${budget.max_claude_calls}), never raise it`), { argError: true });
+    // A watcher (Phase 4) is this runner limited to some of the configured boards.
+    if (boardIds) {
+      const unknown = boardIds.filter(id => !cfg.boards.some(b => b.id === id));
+      if (unknown.length || boardIds.length === 0) throw Object.assign(new Error(`unknown board(s) ${JSON.stringify(unknown)}; configured: ${cfg.boards.map(b => b.id).join(', ')}`), { argError: true });
+      cfg.boards = cfg.boards.filter(b => boardIds.includes(b.id));
+      trace({ event: 'watcher', boards: boardIds });
+    }
     const claudeCap = maxClaudeCalls ?? budget.max_claude_calls;
     const deadline = t0.getTime() + budget.wall_seconds * 1000;
     save('context.json', { run_id: runId, mode, seed, started_at: t0.toISOString(), budget, claude_calls_cap: claudeCap, boards: cfg.boards, state_path: rel(statePath), plan_version: JSON.parse(readFileSync(join(root, 'plan.json'), 'utf8')).plan_version });
@@ -242,7 +249,18 @@ export async function runAgent({
         stop(['commit_memory', 'summarize', 'verify_summary'], 'SEED_OLDER_THAN_MEMORY');
       }
       if (next) {
-        if (beforeCommit) beforeCommit();
+        if (holdBeforeCommit) {
+          // Forced interleave (Phase 4): wait, after read_memory and before the compare-and-swap,
+          // until the release file exists. Real time, at most 10 minutes.
+          const h0 = Date.now();
+          trace({ event: 'hold_before_commit', release_file: holdBeforeCommit, expected_version: versionBefore });
+          while (!existsSync(holdBeforeCommit)) {
+            if (Date.now() - h0 > 600_000) throw new Error(`hold: release file ${holdBeforeCommit} did not appear within 600 s`);
+            await new Promise(r => setTimeout(r, 100));
+          }
+          trace({ event: 'hold_released', waited_ms: Date.now() - h0 });
+        }
+        if (beforeCommit) await beforeCommit();
         try {
           const w = writeMemory(statePath, next, { expectedVersion: versionBefore, runId, now });
           committed = true;
@@ -278,7 +296,7 @@ export async function runAgent({
     if (!e.handled) { trace({ event: 'error', message: e.message, stack: String(e.stack).split('\n').slice(0, 4).join(' | ') }); notes.push(`Run error: ${e.message}`); }
     else notes.push(e.message);
     worse('error');
-    if (/never raise/.test(e.message)) throw e;
+    if (e.argError) throw e;
   }
 
   // ---- report (runs even when an upstream edge failed)
@@ -336,8 +354,9 @@ function reportText({ runId, mode, seed, rep, status, exit, ctx, edgeLog, stoppe
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const { values } = parseArgs({ options: { label: { type: 'string' }, seed: { type: 'string' }, 'max-claude-calls': { type: 'string' } } });
-  const r = await runAgent({ label: values.label, seed: values.seed ?? null, maxClaudeCalls: values['max-claude-calls'] !== undefined ? Number(values['max-claude-calls']) : undefined });
+  const { values } = parseArgs({ options: { label: { type: 'string' }, seed: { type: 'string' }, 'max-claude-calls': { type: 'string' }, board: { type: 'string', multiple: true }, 'hold-before-commit': { type: 'string' } } });
+  const r = await runAgent({ label: values.label, seed: values.seed ?? null, maxClaudeCalls: values['max-claude-calls'] !== undefined ? Number(values['max-claude-calls']) : undefined,
+    boardIds: values.board ?? null, holdBeforeCommit: values['hold-before-commit'] ? resolve(values['hold-before-commit']) : null });
   console.log(`${r.runId}: status ${r.status ?? 'refused'}, exit ${r.exit}`);
   console.log(`report: ${relative(process.cwd(), join(r.runDir, 'REPORT.md'))}`);
   process.exit(r.exit);
