@@ -1,0 +1,66 @@
+# JS4 final audit, 2026-12-06 17:38:34 EST, HEAD c592dc5e + the final documents
+
+## 1. Placeholders and whitespace
+markers ([YASH / TODO / TBD / To be filled / DRAFT for Yash) in .md outside runs/: 0 files
+git diff --check: clean
+
+## 2. Git history (JS4 folder, oldest first)
+9e85a1b3 2026-11-30 15:30:21  JS4: PLAN.md v1.0, my predictions, and pre-review observations, before the review and before any run
+568a798c 2026-11-30 15:49:38  JS4: independent plan review of v1.0 before revision
+4bf5440c 2026-12-05 21:39:47  JS4: reviewed PLAN v1.1 with CE1 memory fix
+6051f268 2026-12-05 21:56:51  JS4: implementation and tests before premortem demonstration
+eac5d175 2026-12-05 22:20:07  JS4: premortem predictions before deliberate failure
+a8e78c7f 2026-12-05 22:33:53  JS4: CE1 race results and evidence after premortem
+f1a9ab2e 2026-12-05 22:50:19  JS4: Day 1 live run and S12 verification
+56ad1b8a 2026-12-05 22:58:39  JS4: planted-error, injection demonstrations, and absence-claim audit
+ec1850c4 2026-12-05 23:12:44  JS4: PLAN entry A, correct absence claims and strengthen S12
+c592dc5e 2026-12-06 17:10:26  JS4: Day 2 live run, two-run diff, and S12 verification
+
+## 3. Premortem and predictions preserved
+PREMORTEM sections 1-5 (lines 9-106): identical to eac5d175
+PREMORTEM lines changed vs HEAD: @@ -7 +7 @@ (line 7, the commit placeholder)
+commits touching PREMORTEM.md: a8e78c7f eac5d175
+FRICTIONAL lines 1-79 vs 9e85a1b3, differing text lines (the newline at end of file excluded): 2
+FRICTIONAL lines removed vs HEAD: 1 (0 means appended only)
+  Explained: both figures come from the committed files lacking a final newline. Compared with that newline added,
+  FRICTIONAL lines 1-79 are text-identical to 9e85a1b3, and every line committed at HEAD is still present,
+  unchanged, at the start of the file (appended only).
+
+## 4. Plan, code, tests and config unchanged since the last commit
+PLAN.md, all .py, tests/, config/, review/: identical to HEAD
+PLAN v1.0 still retrievable from 9e85a1b3, sha256 4c586d2f…
+
+## 5. Evidence integrity
+runs/, memory/, demo/, Day 1 and Day 2 checks, records, known errors, audit: identical to HEAD
+raw listings and lookup files vs their recorded sha256: 0 mismatches
+postings: versions [1, 2, 3, 4, 5], every snapshot = write log, current = v5: True; rejected stale writes: 2
+notes: versions [1, 2, 3, 4, 5], every snapshot = write log, current = v5: True; rejected stale writes: 2
+S12 verification records: [('day1-2026-12-05', 'passed', [1, 2, 3]), ('day2-2026-12-06', 'passed', [3, 4, 5])]
+
+## 6. JS2 and JS3 unchanged
+js2-loop-tools-diff: changed tracked files 0, commits since 2026-11-30 0
+js3-filter-tool-score: changed tracked files 0, commits since 2026-11-30 0
+pins.verify(): all 10 pinned files match
+
+## 7. Changes outside this folder (whole repository)
+modified or untracked paths outside fall-2026/yash-s/js4-plan-evidence-memory: 0
+branch: ## main...origin/main [ahead 11]
+
+## 8. Secrets, local paths, personal data, caches
+key/token/password patterns: 0 files
+"/Users/": 0 files
+"claude-501": 0 files
+"/private/tmp": 0 files
+"/var/folders": 0 files
+"saraf.y@": 0 files
+"northeastern.edu": 0 files
+macOS user name as a word: 0 files
+__pycache__/.pyc/.DS_Store: 0
+real résumé: only the fictional persona Priya Nair (JS2, pinned) is used; no résumé file in this folder: 0 files
+
+## 9. Sizes
+  14.6 MB  ./runs/day2-2026-12-06/openai/raw-ashby-openai-attempt1-http200.json
+  14.6 MB  ./runs/day1-2026-12-05/openai/raw-ashby-openai-attempt1-http200.json
+   9.6 MB  ./runs/day2-2026-12-06/anthropic/raw-greenhouse-anthropic-attempt1-http200.json
+   9.6 MB  ./runs/day1-2026-12-05/anthropic/raw-greenhouse-anthropic-attempt1-http200.json
+folder:  72M; tracked + new files: 207 + 15

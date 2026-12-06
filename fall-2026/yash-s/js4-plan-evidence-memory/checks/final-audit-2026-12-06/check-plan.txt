@@ -1,0 +1,11 @@
+$ PYTHONDONTWRITEBYTECODE=1 /opt/anaconda3/bin/python3 review/check_plan.py   # started 2026-12-06 17:36:17 EST, HEAD c592dc5e + the final documents
+PASS  1. graph is acyclic: order S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12
+PASS  5. every step S0-S12 is in both tables and the graph: inputs all, permissions all, graph all
+PASS  2. every input's producing step runs earlier (is an ancestor)
+PASS  3. every input's folder is in the step's Reads
+PASS  4. every output's folder is in the step's Writes
+PASS  6a. worst-case requests fit the budget: 2 workers x 2 listing + 10 lookups = 14 <= 14
+PASS  6b. the lookup time rule matches the budgets: 180 - 30 - 20 = 130 (plan says 130)
+PASS  6c. each worker's worst case fits its time budget: A: max(65, 130+30) + 20 = 180 s; B: 65 + 20 = 85 s; budget 180 s
+ALL CHECKS PASSED
+exit code: 0

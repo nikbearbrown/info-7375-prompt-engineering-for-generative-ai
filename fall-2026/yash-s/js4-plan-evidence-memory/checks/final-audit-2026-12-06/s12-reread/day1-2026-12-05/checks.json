@@ -1,0 +1,278 @@
+{
+ "run": "day1-2026-12-05",
+ "checked_at": "2026-12-06T22:37:48Z",
+ "result": "failed",
+ "problems": [
+  "anthropic: anthropic:5390992008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range\"> £195,000 — £225,000 GBP'",
+  "anthropic: anthropic:5433843008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range\"> £185,000 — £185,000 GBP'",
+  "anthropic: anthropic:5437933008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range\"> €175.000 — €175.000 EUR'",
+  "anthropic: anthropic:5473999008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range\"> £160,000 — £200,000 GBP'",
+  "anthropic: anthropic:5475136008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range\"> €140.000 — €170.000 EUR'",
+  "anthropic: anthropic:5477416008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range\"> £375,000 — £640,000 GBP'",
+  "anthropic: anthropic:5482967008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range\"> €190.000 — €220.000 EUR'",
+  "anthropic: anthropic:5484144008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range\"> £325,000 — £390,000 GBP'",
+  "anthropic: anthropic:5496899008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range\"> €160.000 — €220.000 EUR'",
+  "anthropic: anthropic:5497703008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range\"> €265.000 — €310.000 EUR'",
+  "anthropic: anthropic:5497776008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range\"> €265.000 — €310.000 EUR'",
+  "anthropic: anthropic:5497805008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range\"> £160,000 — £215,000 GBP'",
+  "anthropic: anthropic:5499991008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range\"> €205.000 — €265.000 EUR'",
+  "anthropic: anthropic:5502013008 pay is claimed 'not stated', but the pay-range block states an amount: 'pay-range\"> £165,000 — £190,000 GBP'",
+  "openai: openai:b8ee8378-63a1-4741-a07f-647ece282dea remote is claimed 'not stated', but a location field says Remote: 'US - Remote'",
+  "openai: openai:c233b365-dcda-4104-b6c1-793cf20c2b1b remote is claimed 'not stated', but a location field says Remote: 'Bangalore - Remote'",
+  "openai: openai:f23e6564-d8a4-403c-87ac-5c77c810bf3d remote is claimed 'not stated', but a location field says Remote: 'US - Remote'"
+ ],
+ "workers": {
+  "anthropic": {
+   "status": "finished",
+   "recomputed": {
+    "postings": 667,
+    "new": 155,
+    "reappeared": 0,
+    "still_listed": 512,
+    "not_listed": 165,
+    "listed_in_memory": 677
+   },
+   "field_claims_checked": 893,
+   "negative_claims": {
+    "checked": 180,
+    "holds": 165,
+    "unverified": 1,
+    "contradicted": 14,
+    "unverified_cases": [
+     {
+      "posting_key": "anthropic:5501749008",
+      "type": "remote",
+      "reason": "the title or description mentions 'remote', which may not be about this role",
+      "excerpt": "er infrastructure Harden the services and networking behind remote sessions, from how sessions start and authenticate to what "
+     }
+    ],
+    "contradicted_cases": [
+     {
+      "posting_key": "anthropic:5390992008",
+      "type": "pay",
+      "reason": "the pay-range block states an amount",
+      "excerpt": "pay-range\"> £195,000 — £225,000 GBP"
+     },
+     {
+      "posting_key": "anthropic:5433843008",
+      "type": "pay",
+      "reason": "the pay-range block states an amount",
+      "excerpt": "pay-range\"> £185,000 — £185,000 GBP"
+     },
+     {
+      "posting_key": "anthropic:5437933008",
+      "type": "pay",
+      "reason": "the pay-range block states an amount",
+      "excerpt": "pay-range\"> €175.000 — €175.000 EUR"
+     },
+     {
+      "posting_key": "anthropic:5473999008",
+      "type": "pay",
+      "reason": "the pay-range block states an amount",
+      "excerpt": "pay-range\"> £160,000 — £200,000 GBP"
+     },
+     {
+      "posting_key": "anthropic:5475136008",
+      "type": "pay",
+      "reason": "the pay-range block states an amount",
+      "excerpt": "pay-range\"> €140.000 — €170.000 EUR"
+     },
+     {
+      "posting_key": "anthropic:5477416008",
+      "type": "pay",
+      "reason": "the pay-range block states an amount",
+      "excerpt": "pay-range\"> £375,000 — £640,000 GBP"
+     },
+     {
+      "posting_key": "anthropic:5482967008",
+      "type": "pay",
+      "reason": "the pay-range block states an amount",
+      "excerpt": "pay-range\"> €190.000 — €220.000 EUR"
+     },
+     {
+      "posting_key": "anthropic:5484144008",
+      "type": "pay",
+      "reason": "the pay-range block states an amount",
+      "excerpt": "pay-range\"> £325,000 — £390,000 GBP"
+     },
+     {
+      "posting_key": "anthropic:5496899008",
+      "type": "pay",
+      "reason": "the pay-range block states an amount",
+      "excerpt": "pay-range\"> €160.000 — €220.000 EUR"
+     },
+     {
+      "posting_key": "anthropic:5497703008",
+      "type": "pay",
+      "reason": "the pay-range block states an amount",
+      "excerpt": "pay-range\"> €265.000 — €310.000 EUR"
+     },
+     {
+      "posting_key": "anthropic:5497776008",
+      "type": "pay",
+      "reason": "the pay-range block states an amount",
+      "excerpt": "pay-range\"> €265.000 — €310.000 EUR"
+     },
+     {
+      "posting_key": "anthropic:5497805008",
+      "type": "pay",
+      "reason": "the pay-range block states an amount",
+      "excerpt": "pay-range\"> £160,000 — £215,000 GBP"
+     },
+     {
+      "posting_key": "anthropic:5499991008",
+      "type": "pay",
+      "reason": "the pay-range block states an amount",
+      "excerpt": "pay-range\"> €205.000 — €265.000 EUR"
+     },
+     {
+      "posting_key": "anthropic:5502013008",
+      "type": "pay",
+      "reason": "the pay-range block states an amount",
+      "excerpt": "pay-range\"> £165,000 — £190,000 GBP"
+     }
+    ]
+   },
+   "lookups_checked": 10,
+   "postings_version_started": 1,
+   "memory_versions_written": [
+    3
+   ],
+   "notes_versions_written": [
+    3
+   ]
+  },
+  "openai": {
+   "status": "finished",
+   "recomputed": {
+    "postings": 884,
+    "new": 247,
+    "reappeared": 0,
+    "still_listed": 637,
+    "not_listed": 188,
+    "listed_in_memory": 825
+   },
+   "field_claims_checked": 1138,
+   "negative_claims": {
+    "checked": 344,
+    "holds": 331,
+    "unverified": 10,
+    "contradicted": 3,
+    "unverified_cases": [
+     {
+      "posting_key": "openai:0a1722e3-493a-459d-841f-523ae46ef33e",
+      "type": "pay",
+      "reason": "the text has a currency amount that may not be this role's pay",
+      "excerpt": "ice and/or software-as-a-service Achieving revenue targets >$1M per year for more than 3 years Designing and executing com"
+     },
+     {
+      "posting_key": "openai:0cbc1196-37ee-4c41-b02b-12653309a8f7",
+      "type": "sponsorship",
+      "reason": "the description has wording that may concern visas or eligibility",
+      "excerpt": "rs to implement practical improvements. To comply with U.S. export control laws and regulations, candidates for this role may need to "
+     },
+     {
+      "posting_key": "openai:1b4d1f86-7b2a-438c-aa6a-c4beacf9e2f5",
+      "type": "pay",
+      "reason": "the text has a currency amount that may not be this role's pay",
+      "excerpt": "ice and/or software-as-a-service Achieving revenue targets >$2M per year for more than 3 years Designing and executing com"
+     },
+     {
+      "posting_key": "openai:1ca0d397-e17c-4cf5-83f0-89b51b942892",
+      "type": "pay",
+      "reason": "the text has a currency amount that may not be this role's pay",
+      "excerpt": "ice and/or software-as-a-service Achieving revenue targets >$2M per year for more than 3 years Designing and executing com"
+     },
+     {
+      "posting_key": "openai:343d9176-1bd5-48cf-a771-dd4ecf726b77",
+      "type": "sponsorship",
+      "reason": "the description has wording that may concern visas or eligibility",
+      "excerpt": "tion development and production ramp-up To comply with U.S. export control laws and regulations, candidates for this role may need to "
+     },
+     {
+      "posting_key": "openai:5d258f2f-6031-477d-b49c-aabd9e4ca443",
+      "type": "sponsorship",
+      "reason": "the description has wording that may concern visas or eligibility",
+      "excerpt": "th a semiconductor partner or customer. To comply with U.S. export control laws and regulations, candidates for this role may need to "
+     },
+     {
+      "posting_key": "openai:9635775d-18fa-47bb-9ede-9a4137618de0",
+      "type": "remote",
+      "reason": "the title or description mentions 'remote', which may not be about this role",
+      "excerpt": "this person is based in our New York, NY office but open to remote (US-East). We use a hybrid work model of 3 days in the offi"
+     },
+     {
+      "posting_key": "openai:e778df45-93d4-4b29-a994-f7d960af6d5c",
+      "type": "pay",
+      "reason": "the text has a currency amount that may not be this role's pay",
+      "excerpt": "ency in both French and English. Achieving revenue targets >$2M per year for more than 3 years. Designing and executing co"
+     },
+     {
+      "posting_key": "openai:efa4ffde-fc8e-4ec7-a31f-77b22f07bcfb",
+      "type": "pay",
+      "reason": "the text has a currency amount that may not be this role's pay",
+      "excerpt": "ice and/or software-as-a-service Achieving revenue targets >$2M per year for more than 3 years Designing and executing com"
+     },
+     {
+      "posting_key": "openai:f68233de-f299-4732-ae4e-cee354159d4a",
+      "type": "sponsorship",
+      "reason": "the description has wording that may concern visas or eligibility",
+      "excerpt": "ucture, data systems, and engineering toolchains, including export-controlled environments. Partner with Product and Research so platf"
+     }
+    ],
+    "contradicted_cases": [
+     {
+      "posting_key": "openai:b8ee8378-63a1-4741-a07f-647ece282dea",
+      "type": "remote",
+      "reason": "a location field says Remote",
+      "excerpt": "US - Remote"
+     },
+     {
+      "posting_key": "openai:c233b365-dcda-4104-b6c1-793cf20c2b1b",
+      "type": "remote",
+      "reason": "a location field says Remote",
+      "excerpt": "Bangalore - Remote"
+     },
+     {
+      "posting_key": "openai:f23e6564-d8a4-403c-87ac-5c77c810bf3d",
+      "type": "remote",
+      "reason": "a location field says Remote",
+      "excerpt": "US - Remote"
+     }
+    ]
+   },
+   "lookups_checked": 0,
+   "postings_version_started": 1,
+   "memory_versions_written": [
+    2
+   ],
+   "notes_versions_written": [
+    2
+   ]
+  }
+ },
+ "memory_chain": {
+  "postings": {
+   "versions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "rejected_writes": 2
+  },
+  "notes": {
+   "versions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "rejected_writes": 2
+  }
+ },
+ "two_run_diff": "not requested",
+ "imports": "none of the agent's code"
+}

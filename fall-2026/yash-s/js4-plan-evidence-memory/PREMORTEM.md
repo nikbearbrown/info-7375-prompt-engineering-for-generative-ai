@@ -4,7 +4,7 @@
 
 **Written on:** December 5, 2026
 
-**Committed in:** To be filled with the Git commit hash after this file is committed. The commit timestamp will establish that these predictions were recorded before the deliberate failure demonstration.
+**Committed in:** `eac5d175` (2026-12-05 22:20:07 EST). The commit timestamp will establish that these predictions were recorded before the deliberate failure demonstration.
 
 ## 1. The failure I predict
 
