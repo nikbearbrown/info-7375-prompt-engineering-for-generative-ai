@@ -25,13 +25,10 @@ first, then data titles. And I decided that nothing relies on pay: it is only re
 ## 3. The review, and verifying it myself
 
 I didn't know what the review session was, so I asked. A fresh Claude Code session reviewed v0.1 and returned 19 criticisms of the
-plan, and it also read the repo, which the plan had said it wouldn't. The biggest were:
-- JS2's permission policy blocked the plan's own steps
-- the planted-error check had nothing to check
-- my own data contradicted my 50% threshold: Samsara lost 46% of its postings in 25 days
-
-I accepted the recommendations, set the threshold to 80%, and chose #11 as the counterexample. Before approving the permission change,
-I asked what option 4a meant and what "Day 1" and "Day 2" meant.
+plan; it also read the repo, which the plan had said it wouldn't. The biggest were that JS2's permission policy blocked the plan's own
+steps, that the planted-error check had nothing to check, and that my own data contradicted my 50% threshold: Samsara lost 46% of its
+postings in 25 days. I accepted the recommendations, set the threshold to 80%, and chose #11 as the counterexample, after first asking
+what option 4a meant and what "Day 1" and "Day 2" meant.
 
 At first my acceptance rested on Claude's checks. Later I went through all 19 myself, one by one, against the files and a copy of
 v0.1. When I asked whether Claude had already checked them, the answer was that it had checked only the five claims about the repo and
@@ -102,66 +99,49 @@ When I asked Claude to go through Step 2 thoroughly, it found that C3 ("Location
 run on the saved Day-2 data, found 28 postings Lever marks remote that F3 doesn't. 16 of them are in the US, including the shortlisted
 Spotify "Backend Engineer - Data Infrastructure", which would score 53 instead of 48 with the remote bonus. A C8 row records that years
 and skills were checked in JS3, not in JS4, and both were labeled as added after the runs. I also asked whether the assignment allows
-Claude to write both the generators and the checks. The answer became the first line of my §14 independence verdicts.
+Claude to write both the generators and the checks; the answer became the first line of my §14 independence verdicts.
 
-When I asked whether PLAN.md was correct with nothing extra, and why it still said "not yet run" after the runs, Claude:
-- labeled the status as before and after the runs
-- fixed a §11 quote that said "eleven days" where the reviewed plan said "twelve"
-- logged two options the plan describes but the runners never built
-- added the reviewer's full reply as Appendix A
-
-I asked for the deadline criticism to be left out, and the appendix notes that one item about the course schedule isn't reproduced.
-When an old commit message still said "20 criticisms", I had it changed. That rewrote the git history from that commit on: commit
-times and contents are unchanged, the commit IDs are new, and the quoted IDs were updated, including one string in the premortem's
-`result.json`, which was changed by hand and disclosed.
+When I asked whether PLAN.md was correct with nothing extra, and why it still said "not yet run" after the runs, Claude labeled the
+status as before and after the runs, fixed a §11 quote that said "eleven days" where the reviewed plan said "twelve", logged two
+options the plan describes but the runners never built, and added the reviewer's full reply as Appendix A. I asked for the deadline
+criticism to be left out, and the appendix notes that one item about the course schedule isn't reproduced. When an old commit message
+still said "20 criticisms", I had it changed. That rewrote the git history from that commit on: commit times and contents are
+unchanged, the commit IDs are new, and the quoted IDs were updated, including one string in the premortem's `result.json`, which was
+changed by hand and disclosed.
 
 ## 11. What I accepted, modified and rejected from Claude
 
-Most of my decisions followed Claude's recommendation, after I asked why. I accepted:
-- the four recommended answers on the first draft
-- two runs, the permission change, the lookup sample, and 80% after the review
-- all 19 criticisms, with #11 as the counterexample
-- C3b and C8, and the clauses saying what each check catches and why it fails differently
+Most of my decisions followed Claude's recommendation, after I asked why. I accepted the four recommended answers on the first draft;
+two runs, the permission change, the lookup sample, and 80% after the review; all 19 criticisms, with #11 as the counterexample; and
+C3b and C8, with the clauses saying what each check catches and why it fails differently. I modified Claude's drafts of §14
+(independence), the §12 "Why" column and the driver's-seat paragraph by rewriting them in my own words, and I renamed the second
+premortem to just "Premortem".
 
-I modified Claude's drafts of §14 (independence), the §12 "Why" column and the driver's-seat paragraph by rewriting them in my own
-words, and I renamed the second premortem to just "Premortem". I rejected:
-- Claude's advice to skip the "what would surprise me" line: I ran a new premortem instead
-- its suggested §14 lines for C3b and C8, after I asked whether they were necessary
-- keeping the schedule criticism in the review
-- leaving the old commit message, and the old ID in `result.json`, as they were
+I rejected Claude's advice to skip the "what would surprise me" line and ran a new premortem instead. I also turned down its suggested
+§14 lines for C3b and C8 after asking whether they were necessary, rejected keeping the schedule criticism in the review, and didn't
+leave the old commit message or the old ID in `result.json` as they were. Several of Claude's mistakes were caught along the way:
+§11 overstated how much Claude had checked (my question exposed it), a §11 quote said "eleven days" instead of "twelve", its first
+sign-off draft had a made-up commit reference, a subclass inflated the test count by re-running 15 tests, one of its own commit
+messages mentioned the deadline, and the README's test count was wrong after C3b was added.
 
-Several of Claude's mistakes were caught along the way:
-- §11 overstated how much Claude had checked, and my question exposed it
-- a wrong "eleven days" quote
-- a made-up commit reference in its first sign-off draft
-- a test count inflated by a subclass that re-ran 15 tests
-- one of its own commit messages that mentioned the deadline
-- the README's test count after C3b was added
-
-## 12. What I learned, and known limits
+## 12. What I learned
 
 ⟨ETHAN: your own words. For example: a plan with no cycles can still be unrunnable; a check written by the same author as the
 generator can quietly share its assumptions; "listed on Nov 25" is not "open today"; the two things only my reading caught were things
 no check was looking for.⟩
 
-The requests above are from 2026-11-30 and 2026-12-06, and `git log --oneline` shows each step in order:
-- "PLAN.md v0.1", then "PLAN.md v1: the review (19 criticisms of the plan…)"
-- the "Test first" commits before each "Build" commit
-- the dry-run fixes
-- "Run A (real…)", "Run B (real…)" and "SEEDED runs"
-- "PLAN.md section 15: premortem…" before "The mid-write premortem trigger…"
-- the hand-check commits and the C3b commits
+The requests above are from 2026-11-30 and 2026-12-06. `git log --oneline` shows each step in order: "PLAN.md v0.1", then "PLAN.md v1:
+the review (19 criticisms of the plan…)"; the "Test first" commits before each "Build" commit; the dry-run fixes; "Run A (real…)", "Run
+B (real…)" and "SEEDED runs"; "PLAN.md section 15: premortem…" before "The mid-write premortem trigger…"; and the hand-check and C3b
+commits. There are 216 tests, and the evidence is in `out/2026-12-06/`, `out/seeded/` and `memory/`.
 
-There are 216 tests. The evidence is in `out/2026-12-06/`, `out/seeded/` and `memory/`.
+## 13. Known limits (found during JS4, deliberately not fixed, so the code still matches what the runs measured)
 
-**Known limits (found during JS4, deliberately not fixed, so the code still matches what the runs measured):**
-- **The filter and parser have three problems, left for the next version:**
-  - F3 reads "IL" as Illinois
-  - F3 ignores Lever's remote field (16 remote US postings missed, one on my shortlist)
-  - 40 Lever postings were filtered without their main description
-- **The omission scan's word list** misses phrasings like "the legal right to work", which I only caught by reading.
-- **Years and skills** were checked in JS3 but not re-checked in JS4.
-- **Recovery after a crash** isn't handled: a killed write leaves no log line and a stray temporary file.
+The filter and parser have three problems I'm leaving for the next version: F3 reads "IL" as Illinois; F3 ignores Lever's remote
+field, so 16 remote US postings were missed, one of them on my shortlist; and 40 Lever postings were filtered without their main
+description. The omission scan's word list misses phrasings like "the legal right to work", which I only caught by reading. Years and
+skills were checked in JS3 but not re-checked in JS4. And recovery after a crash isn't handled: a killed write leaves no log line and a
+stray temporary file.
 
 **Decided:** the 68 new postings dated before Day 1 (likely reposts) still count as new to memory and are listed separately. None of
 them would have reached my shortlist.
