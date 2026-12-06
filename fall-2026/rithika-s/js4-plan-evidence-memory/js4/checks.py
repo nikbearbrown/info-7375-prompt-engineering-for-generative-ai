@@ -15,9 +15,12 @@ C5 pay          every number in value and text (except the posting's own
 C6 count        value.n equals the trace count named by value.of.
 C7 Worker B     every quoted_evidence string is an exact substring of the
                 once HTML-unescaped raw content of that posting.
+C4/C7 failures that WOULD match after a second html.unescape stay FAIL; the
+detail says so ("would match after second unescape ...").
 A claim about a posting id that is not in this run's raw file fails.
 """
 
+import html
 import json
 import re
 import urllib.error
@@ -42,6 +45,21 @@ def numbers_in(text):
         if n:
             found.add(n)
     return found
+
+
+NOT_SUBSTRING = "quote is not an exact substring of raw content"
+SECOND_UNESCAPE = ("would match after second unescape (likely formatting "
+                   "difference)")
+
+
+def quote_fail_detail(quote, posting):
+    """Detail for a failed quote. The result stays FAIL either way: the
+    note only says whether a second html.unescape of the content would
+    have matched (e.g. "R&D" against "R&amp;D")."""
+    if (isinstance(quote, str) and quote.strip()
+            and quote in html.unescape(posting["content_unescaped"])):
+        return f"{NOT_SUBSTRING}; {SECOND_UNESCAPE}"
+    return NOT_SUBSTRING
 
 
 def default_fetcher(url, timeout):
@@ -140,7 +158,7 @@ def check_claim(claim, ctx):
     if ctype == "sponsorship":
         if value.strip() and value in posting["content_unescaped"]:
             return check, PASS, "quote found in raw content"
-        return check, FAIL, "quote is not an exact substring of raw content"
+        return check, FAIL, quote_fail_detail(value, posting)
     if ctype == "pay":
         claimed = (numbers_in(value) | numbers_in(claim["text"])) - {str(pid)}
         if not claimed:
@@ -165,8 +183,14 @@ def check_b_quotes(b_entries, postings):
             ok = (posting is not None and isinstance(q, str) and q.strip()
                   and q in posting["content_unescaped"])
             results.append(PASS if ok else FAIL)
-            per_quote.append({"posting_id": pid, "quote": q,
-                              "check": "C7", "result": results[-1]})
+            record = {"posting_id": pid, "quote": q, "check": "C7",
+                      "result": results[-1]}
+            if not ok:
+                record["detail"] = (quote_fail_detail(q, posting)
+                                    if posting is not None else
+                                    f"posting {pid} is not in this run's "
+                                    f"raw file")
+            per_quote.append(record)
         per_entry.append({"posting_id": pid, "check": "C7",
                           "result": PASS if results and
                           all(r == PASS for r in results) else FAIL})

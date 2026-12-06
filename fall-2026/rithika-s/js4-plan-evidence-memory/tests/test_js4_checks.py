@@ -122,6 +122,22 @@ class C2toC6Tests(CheckCase):
         ])
         self.assertEqual(self.results(ev), [PASS, FAIL, PASS, FAIL, FAIL])
 
+    def test_second_unescape_is_noted_but_still_fails(self):
+        entries = [make_entry("R1", "B", 1, status="judged", verdict="fit",
+                              quoted_evidence=["R&D team & friends",
+                                               "We offer visa sponsorship"])]
+        ev = self.check([claim(1, "sponsorship", "R&D team"),
+                         claim(1, "sponsorship", "invented text")],
+                        b_entries=entries)
+        self.assertEqual(self.results(ev), [FAIL, FAIL])
+        self.assertIn("would match after second unescape",
+                      ev["claims"][0]["detail"])
+        self.assertNotIn("second unescape", ev["claims"][1]["detail"])
+        quotes = ev["worker_b_quotes"]
+        self.assertEqual([q["result"] for q in quotes], [FAIL, FAIL])
+        self.assertIn("would match after second unescape", quotes[0]["detail"])
+        self.assertNotIn("second unescape", quotes[1]["detail"])
+
     def test_c5_pay_numbers(self):
         ev = self.check([
             claim(1, "pay", "$180,000 - $250,000", "Pays $180,000-$250,000."),
