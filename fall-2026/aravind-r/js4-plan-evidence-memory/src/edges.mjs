@@ -5,6 +5,10 @@
 // downstream of it (PLAN.md, "Stop conditions").
 import { existsSync, readFileSync } from 'node:fs';
 import { sha256, contentHash } from './canonical.mjs';
+import { checkRequest } from './policy.mjs';
+
+// The policy's own reading of a URL: 'posting', 'listing', or null if it would be refused.
+const endpointKind = url => { const d = checkRequest({ method: 'GET', url }); return d.decision === 'allow' ? d.kind : null; };
 
 const GH_ID = /^[1-9]\d*$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -173,8 +177,11 @@ export const PREDICATES = {
       if (rs.length !== 1) { f.push(`id ${id}: ${rs.length} liveness record(s), need exactly 1`); continue; }
       const r = rs[0];
       if (!LIVENESS.includes(r.status)) f.push(`id ${id}: status ${show(r.status)} not in ${LIVENESS.join('|')}`);
-      if (r.status === 'gone' && !(r.http_status === 404 || r.reason === 'absent')) f.push(`id ${id}: gone needs HTTP 404 or reason "absent", got ${show(r.http_status)}`);
+      // Revision 1: gone only on a 404, live only on a 200, each from the single-posting endpoint.
+      // Absence from the listing ("absent") or a refused/failed fetch can only be unconfirmed.
+      if (r.status === 'gone' && r.http_status !== 404) f.push(`id ${id}: gone needs HTTP 404 from the single-posting endpoint, got ${show(r.http_status)}${r.reason ? ` (reason ${show(r.reason)})` : ''}`);
       if (r.status === 'live' && r.http_status !== 200) f.push(`id ${id}: live needs HTTP 200, got ${show(r.http_status)}`);
+      if ((r.status === 'gone' || r.status === 'live') && endpointKind(r.url) !== 'posting') f.push(`id ${id}: ${r.status} must come from the single-posting endpoint, url ${show(r.url)} is not one`);
       if (r.status === 'unconfirmed' && (typeof r.reason !== 'string' || !r.reason)) f.push(`id ${id}: unconfirmed needs a reason`);
       if (!H.has(hostOf(r.url))) f.push(`id ${id}: url host ${show(hostOf(r.url))} not on the allow-list`);
     }
