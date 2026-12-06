@@ -14,7 +14,7 @@ from js4.common import sha256
 VERDICTS = ("supported", "not supported", "cannot tell", "unresolvable")
 TAG = re.compile(r"<[^>]+>")
 SPACE = re.compile(r"\s+")
-DOLLARS = re.compile(r"\$\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*([kK]?)(?![A-Za-z])")
+DOLLARS = re.compile(r"\$\s*([0-9][0-9,]*(?:\.[0-9]+)?)(?![0-9])\s*([kK](?![A-Za-z])|)")
 
 
 def top_list(system, decoded):

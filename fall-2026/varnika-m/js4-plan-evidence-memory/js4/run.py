@@ -26,7 +26,6 @@ def main(argv=None):
     sub.add_parser("preflight", help="the copy check and S1, before the live fetch")
     analyze = sub.add_parser("analyze", help="S3-S11 on a live Day 2 run of agent.loop")
     analyze.add_argument("--day2", required=True, help="the run id of the live Day 2 fetch")
-    analyze.add_argument("--fake-claude", action="store_true", help="tests only: Worker B answers from a stub")
     args = parser.parse_args(argv)
     try:
         if args.command == "preflight":
@@ -38,7 +37,7 @@ def main(argv=None):
             print("Preflight passed: S2 may run.")
             return 0
         from js4.pipeline import analyze as run_analyze
-        return run_analyze(args.day2, fake_claude=args.fake_claude)
+        return run_analyze(args.day2)
     except StopRun as stop:
         print("STOP at %s: %s" % (stop.edge, stop.report), file=sys.stderr)
         return 1
