@@ -403,3 +403,26 @@ partly so. The two workers are **not independent** of each other: they share the
 
 What I learned from checking by hand: the two things only my own reading caught (the "right to work" sentence and the 40 Lever postings
 that got filtered without their description) were both things no check was even looking for.
+
+## 15. Premortem: a worker killed mid-write (written before its trigger, 2026-12-06)
+
+Drafted with Claude; adopting it is my decision. It was committed before the trigger was built or run, and the commit order shows that.
+
+**The failure:** a worker is killed in the middle of writing the notes file, after it has written the new version to a temporary file
+and before the rename that makes that file the real `notes.json`. Nobody has triggered this yet.
+
+**My prediction:**
+1. `notes.json` will still be the **last good version (N)**, complete and readable, because the new version only replaces it by a
+   rename once it is fully written.
+2. A complete **temporary file** holding version N+1 will be **left behind**, because nothing cleans it up.
+3. The **lock will still be held** by the dead worker.
+4. **The killed write will leave no trace in `writes.jsonl`**, because the log line is written only after the rename. Apart from the
+   leftover temporary file, nothing will record that the write was attempted. I expect this to be a real weakness of my design.
+5. The **next worker will report a stale lock** naming the dead worker, and will write nothing.
+6. After `--clear-lock`, the next worker's write will be **accepted as version N+1**, with no gap or duplicate in `versions/`.
+7. The dead worker's change will simply be **missing**: it was never saved, and nothing claims it was.
+
+**What would prove my design wrong:**
+- `notes.json` is broken, half-written, or holds the dead worker's version
+- the lock is broken without `--clear-lock`, or the next worker writes straight through it
+- a gap or a duplicate in the version numbers
