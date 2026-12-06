@@ -119,7 +119,8 @@ def utc_stamp():
 
 
 def run(boards, *, policy, get, limits, kind="live", approver=no_approval,
-        clock=time.monotonic, sleep=time.sleep, stamp=None, source=None):
+        clock=time.monotonic, sleep=time.sleep, stamp=None, source=None,
+        update_state=True):
     stamp = stamp or utc_stamp()
     run_dir = f"runs/{stamp}-{kind}"
     budget = Budget(limits, clock)
@@ -230,6 +231,7 @@ def run(boards, *, policy, get, limits, kind="live", approver=no_approval,
             res["jobs"] = 0                 # what the board said; new = None
         if res["status"] == "ok":
             res["jobs"] = len(postings)
+        if res["status"] == "ok" and update_state:   # JS4 uses memory/ instead
             _update_state(res, postings, policy, approver, stamp, kind,
                           observe)
 

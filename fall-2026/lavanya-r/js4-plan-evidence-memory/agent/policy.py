@@ -20,7 +20,7 @@ ALLOWED_HOSTS = frozenset({
 })
 ALLOWED_ACTIONS = frozenset({"fetch_board", "read_file", "write_file"})
 NEVER_ACTIONS = frozenset({"apply", "email", "message", "login"})
-WRITE_DIRS = ("runs", "state")
+WRITE_DIRS = ("runs", "state", "memory", "out")   # JS4: + memory/, out/ (PLAN §6)
 
 ALLOW, REFUSE, ASK = "allow", "refuse", "ask"
 
