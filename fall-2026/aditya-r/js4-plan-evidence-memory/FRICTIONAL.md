@@ -1,0 +1,40 @@
+# FRICTIONAL — Job-Search Agent 4
+
+Dated entries. **Claude Code's session notes** are labeled as Claude's. They record what happened in the session, with commits. **Aditya's entries** are his own words, added by him. Claude does not write his experience for him.
+
+---
+
+## 2026-12-06 — Claude Code session notes (planning stage)
+
+**1. Where my work actually was**
+- *Expected:* a course checkout in the JS4 folder.
+- *What happened:* the JS4 folder held only the four assignment PDFs. The up-to-date checkout was the JS3 one (`Job Search Agent 3/course-repo`). It was clean, `main` included the JS3 merge `75d89d06`, and the local branch `aditya-r/js3-filter-tool-score` was at `a87097d`.
+- *What I did:*
+  - fetched `origin`, which had moved to `10292a07`;
+  - confirmed that the JS2 and JS3 folder trees are identical at `a87097d` and at `10292a07`;
+  - created a worktree of the same repository at `Job Search Agent 4/course-repo` on `aditya-r/js4-plan-evidence-memory`. The JS3 checkout was left as it was.
+- *Checked:* all five capture body hashes and four inherited-file hashes recomputed equal to their manifests.
+
+**2. The data contradicted two easy assumptions**
+- **"New" means new.** Databricks `6866549002` (Amsterdam) is absent from the complete Oct 30 capture and present on Nov 10, but its `first_published` is 2023-09-01. So PLAN v1 splits "new to the watch" from "published by the employer".
+- **"Sponsor" means sponsorship.** Every top hit was "executive sponsors" or "C-suite-sponsored". A narrower scan found no work-authorization statement in any of the 15 shortlisted postings. That says nothing about postings the scan's patterns miss.
+- **S50 is remote.** The Ashby record says `isRemote: true` and `workplaceType: "Hybrid"`, and the text says "#LI-Onsite". The inherited parser drops both fields, so JS3 never saw the conflict.
+
+**3. PLAN v1 committed alone (`f5a8711d`)**
+- Committed before any other JS4 file, so that the plan's precedence is visible in history.
+- Corrected before that commit: E8 and the §5 walk disagreed about which id the reconnaissance would use. Both now say an id listed on Oct 30 and absent on Nov 10.
+
+**4. A validator I could not run**
+- `AGENTS.md` asks for `scripts/validate_course.py` before handoff. It needs the whole course tree (`course.json` and 15 week folders), and this checkout is sparse.
+- I applied the rules that concern this folder by hand instead: no non-Python implementation files, `.py` files parse, markdown links resolve. The full validator was **not** run.
+
+**5. The review found the plan claiming more than its evidence (review committed with this entry)**
+- *Expected:* the fresh reviewer to find gaps in the edge conditions.
+- *What happened:* its strongest finding came from data I had already looked at. I used Amsterdam `6866549002` in v1 as an example of "new to the watch, not newly posted". The reviewer showed that 15 ids were absent from the complete Oct 30 capture and back on Nov 10, all updated after Oct 30. So v1's "not newly posted" and its "closed" state both say more than one observation can.
+- *What I did:*
+  - re-ran each observed claim with my own script; all held;
+  - marked where the reviewer overstated: v1 is silent about `closed_confirmed`, it does not call it terminal; "very likely reopened" is an inference;
+  - drafted Δ1 as a separate file and diff, leaving `PLAN.md` at v1;
+  - Δ2 is proposed but not drafted.
+- *Learned:* I picked the counterexample out of the captures myself, and still wrote the conclusion it contradicts. Having the data was not enough. The rule had to be phrased as an observation.
+- *Open:* whether the Greenhouse per-job endpoint returns 404 for a temporarily absent posting. Untested: the network is not allowed before Aditya's verdict.
