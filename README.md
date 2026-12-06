@@ -19,7 +19,7 @@ to `evidence/…` point to my earlier submissions.
 ## Exact commands (run from this folder)
 
 ```
-/usr/bin/python3 -B -m unittest discover -s tests       # 215 tests (158 from JS3, 57 for JS4)
+/usr/bin/python3 -B -m unittest discover -s tests       # 216 tests (158 from JS3, 58 for JS4)
 /usr/bin/python3 -B scripts/check_plan.py                 # S0: is PLAN.md runnable? (no cycles is not enough)
 /usr/bin/python3 -B scripts/js4_run_a.py --run 2026-12-06 # Run A: S0-S5 (network: S2). Refuses an existing snapshot folder
 /usr/bin/python3 -B scripts/js4_run_b.py --run 2026-12-06 # Run B: S0, S6-S9 (network: S6)

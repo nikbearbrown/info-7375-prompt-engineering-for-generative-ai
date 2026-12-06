@@ -71,7 +71,7 @@ than the plan claimed, and that's logged.
 generator can quietly share its assumptions; "listed on Nov 25" is not "open today".⟩
 
 **Traceability:** `git log --oneline` shows each step in order, from "PLAN.md v0.1" through "PLAN.md v1: the review…", the "Test
-first" commits before each "Build" commit, the dry-run fixes, "Run A (real…)", "Run B (real…)" and "SEEDED runs". 215 tests.
+first" commits before each "Build" commit, the dry-run fixes, "Run A (real…)", "Run B (real…)" and "SEEDED runs". 216 tests.
 
 **Still open:**
 - F3's "IL" bug, which FILTER v1.3 doesn't fix
