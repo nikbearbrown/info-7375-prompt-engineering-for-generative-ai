@@ -83,7 +83,7 @@ not ok 4 - SIMULATED: one STALE_WRITE at commit: the run re-reads the newer memo
   actual: 12
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///Users/aravindravi/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/info-7375-prompt-engineering-for-generative-ai/fall-2026/aravind-r/js4-plan-evidence-memory/test/run.test.mjs:97:10)
+    TestContext.<anonymous> (file://test/run.test.mjs:97:10)
     async Test.run (node:internal/test_runner/test:797:9)
     async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
   ...
@@ -97,7 +97,7 @@ not ok 5 - SIMULATED: a second STALE_WRITE after the merge stops the commit with
   code: 'ERR_TEST_FAILURE'
   name: 'TypeError'
   stack: |-
-    TestContext.<anonymous> (file:///Users/aravindravi/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/info-7375-prompt-engineering-for-generative-ai/fall-2026/aravind-r/js4-plan-evidence-memory/test/run.test.mjs:121:18)
+    TestContext.<anonymous> (file://test/run.test.mjs:121:18)
     async Test.run (node:internal/test_runner/test:797:9)
     async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
   ...

@@ -1,7 +1,7 @@
 # RED: fix 4f tests (claude -p timeout against wall time, hanging stub) before the change  (20261206T212636Z, node v20.20.2, at commit 8ba68591)
 # node --test test/claude-timeout.test.mjs
 TAP version 13
-# file:///Users/aravindravi/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/info-7375-prompt-engineering-for-generative-ai/fall-2026/aravind-r/js4-plan-evidence-memory/test/claude-timeout.test.mjs:8
+# file://test/claude-timeout.test.mjs:8
 # import { callClaude, CLAUDE_MAX_MS } from '../src/judge.mjs';
 #                      ^^^^^^^^^^^^^
 # SyntaxError: The requested module '../src/judge.mjs' does not provide an export named 'CLAUDE_MAX_MS'

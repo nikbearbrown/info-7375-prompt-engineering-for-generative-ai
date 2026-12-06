@@ -59,7 +59,7 @@ not ok 8 - acyclic but not runnable: a network host not on the allow-list
     1: 'host_not_allowed'
   operator: 'deepStrictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///Users/aravindravi/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/info-7375-prompt-engineering-for-generative-ai/fall-2026/aravind-r/js4-plan-evidence-memory/test/plan-check.test.mjs:108:10)
+    TestContext.<anonymous> (file://test/plan-check.test.mjs:108:10)
     Test.runInAsyncScope (node:async_hooks:206:9)
     Test.run (node:internal/test_runner/test:796:25)
     Test.processPendingSubtests (node:internal/test_runner/test:526:18)
@@ -179,7 +179,7 @@ not ok 24 - plan.json: every dependency edge has an implemented predicate; hosts
       detail: 'step has network hosts but declares no request shapes'
   operator: 'deepStrictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///Users/aravindravi/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/info-7375-prompt-engineering-for-generative-ai/fall-2026/aravind-r/js4-plan-evidence-memory/test/plan.test.mjs:21:10)
+    TestContext.<anonymous> (file://test/plan.test.mjs:21:10)
     Test.runInAsyncScope (node:async_hooks:206:9)
     Test.run (node:internal/test_runner/test:796:25)
     Test.processPendingSubtests (node:internal/test_runner/test:526:18)
