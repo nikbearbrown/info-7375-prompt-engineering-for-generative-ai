@@ -79,6 +79,11 @@ version and Claude Code's rubric feedback on it, which named gaps but drafted no
 > 3. I will check the worker logs for starting revisions, commit results, stale-write or lock-busy events, and the rebase. I will compare the final notes with both expected board updates. The protected prediction fails if either update is missing or the final revision is not 2. The wrong-version prediction fails if both updates survive.
 > 4. Even if the protection works, it cannot establish that the postings are accurate. Bad source data, a shared parsing bug or an incorrect claim can still enter a valid update. The two watchers use common code, so they are not independent checks of truth.
 
+B3. After the trigger (`premortem/trigger-2026-12-06-ashwin/`, run by me, commit `6f5f5ee0`): for each
+prediction in B2, did it hold or not, and what did the design do and not do? Point to the file or log line.
+
+> 
+
 ---
 
 ## Part C: hand checks, after the live run
