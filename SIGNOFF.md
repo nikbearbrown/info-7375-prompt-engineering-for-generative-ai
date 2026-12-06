@@ -25,8 +25,15 @@
     with c, 5a
   - my verdicts on the reviewer's 20 criticisms. Claude checked each factual claim against the repo and showed me the output; I
     accepted all 20 as recommended, so this was done with Claude's help
-  - ⟨ETHAN: hand checks to do before signing. See the list in the chat: open two lookup URLs, the Tel Aviv posting, one "repost"
-    date. Write here what you checked and what you saw.⟩
+  - on 2026-12-06 I opened the lookup URLs myself:
+    - the Zoox student Data Analyst posting answered `{"ok":false,"error":"Document not found"}`: gone, as recorded
+    - Samsara 8141959 is live, titled "Senior Data Engineer" (retitled since Day 1), "Remote - US", base salary $99,365–$167,000, all
+      as claimed
+    - **reading that posting, I found a work-authorization sentence the C4 omission scan missed:** "All offers of employment are
+      contingent upon an individual's ability to secure and maintain the legal right to work…". The scan's words ("sponsor", "work
+      authorization", "authorized to work") don't include "right to work". Its `offices` field also says "Remote - SF Bay Area" while
+      its location says "Remote - US"
+  - ⟨ETHAN: still to do: the Tel Aviv posting and the #11 command⟩
 - **By a test written before Claude's code:**
   - each test commit came before the code it tests:
     - memory (`3f741d3` → `820ddce`; one assertion about the saved-version format was changed with the code)
@@ -53,7 +60,8 @@
    tested, but not shown on real data.
 4. **The 209 genuinely new postings, by hand.** The filter kept none of them, and I haven't labeled any. A miss there would be
    invisible.
-5. **Location on Greenhouse (C3), and omissions beyond the 13 shortlisted postings (C4).** The JS3 claim checker's "list of
+5. **Location on Greenhouse (C3), and omissions beyond the 13 shortlisted postings (C4).** The scan's word list is incomplete: my own
+   reading found "the legal right to work" in a posting the scan reported clean. The JS3 claim checker's "list of
    alternatives" bug is still unfixed.
 6. **How independent the span checks are:** after the dry-run fix, C4(a) and C5's span check share the filter's text cleaning.
 

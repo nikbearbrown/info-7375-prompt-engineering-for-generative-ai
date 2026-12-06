@@ -365,6 +365,7 @@ Later findings that reopen a decision are logged here with their date. Earlier r
 | 2026-12-06 | C5 finding: the pay extractor reads only the posting text, and Zoox states pay only in its structured `salaryRange` | 218 Zoox postings. A "no pay stated" claim on a Lever board with that field is wrong. Pay is relied on for nothing (option 5a), so no decision changes; the claim is shown as disputed | Reopens C5's generator |
 | 2026-12-06 | C2b finding: 68 of 277 "new" postings are dated before Day 1 | New IDs, old postings (likely reposts). "New" still means "not in memory" (§6), and the report lists the reposts separately | Open: whether to report reposts as new is my call |
 | 2026-12-06 | Limit: a posting's title is overwritten by the latest day | Samsara retitled two postings on the same ID (e.g. "Data Engineer" became "Senior Data Engineer"). The old title survives only in the Day-1 memory version | Reopens §6 (title history) |
+| 2026-12-06 | My hand check: the C4 omission scan missed a work-authorization sentence | Reading Samsara 8141959 myself, I found "the legal right to work", which none of the scan's words match; the scan had reported 0. The code is not changed after the run. This is the omission the plan said only my reading would catch | Reopens C4(b)'s word list |
 
 ## 13. Build order (before S0 can trust anything)
 
