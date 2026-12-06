@@ -315,6 +315,13 @@ It made **10 criticisms**. Claude Code checked the factual ones against the data
 
 They are in v3; see **Changes**.
 
+**My third review of v3 (2026-12-06).** I asked for:
+- the T1 broken-writer comparison to be made deterministic;
+- S2 to be verified against JS2's actual code and saved traces, read-only;
+- the S2 rules, graph, executable-order table and reports to be checked for agreement.
+
+The check found four places where v3 did not match JS2. They are in v4; see **Changes**.
+
 ## Changes
 
 - **2026-12-06, v1 → v2, after the first review (decided by me):** all 10 criticisms accepted. P5 and P6 added.
