@@ -40,7 +40,7 @@ The checker (`scripts/check_plan.py`) parses this table. Its job is to check the
 
 | id | run | worker | step | needs | reads | writes | permissions | requests ≤ |
 |---|---|---|---|---|---|---|---|---|
-| S0 | A,B | — | Check the plan (and, in Run B, Run A's outputs) | — | `PLAN.md`; `config/*` | `out/<run>/plan_check.txt` | read:plan read:config write:out | 0 |
+| S0 | A,B | — | Check the plan (and, in Run B, Run A's outputs) | — | `PLAN.md`; `config/*` | `out/<run>/plan_check_<letter>.txt` | read:plan read:config write:out | 0 |
 | S1 | A | — | Verify Day 1 | S0 | `snapshot/2026-11-25/*` | `out/<run>/integrity_day1.json` | read:snapshot write:out | 0 |
 | S2 | A | collector | Collect Day 2 | S1 | `config/*` | `snapshot/<day2>/*` | read:config net:get create:snapshot | 30 |
 | S3 | A | — | Verify Day 2 | S2 | `snapshot/<day2>/*` | `out/<run>/integrity_day2.json` | read:snapshot write:out | 0 |
@@ -112,7 +112,7 @@ be there is there, not just that what's present is valid.**
 
 | Edge | Condition (testable) |
 |---|---|
-| S0 → all | `plan_check.txt` says `runnable: yes`, and its sha256 of PLAN.md's executable sections (§2–§10, between the markers) matches the file at run time. §11–§13 can change without blocking a run |
+| S0 → all | `plan_check_<letter>.txt` says `runnable: yes`, and its sha256 of PLAN.md's executable sections (§2–§10, between the markers) matches the file at run time. §11–§13 can change without blocking a run |
 | S1 → S4G, S4L | For every Day-1 file, the sha256 of the decompressed bytes equals `manifest.json`'s `sha256` |
 | S2 → S3 | `snapshot/<day2>/manifest.json` exists, has one row for each of the ten boards (outcome observed, empty or not observed), and says `requests` ≤ 30 |
 | S3 → S5G, S5L | The same hash check as S1, for Day 2 |
@@ -130,7 +130,7 @@ A failed check is never followed by the same action again. The only identical re
 
 | Condition | What happens | What never happens |
 |---|---|---|
-| The plan check fails (S0) | Stop. Nothing is fetched or written except `plan_check.txt` | Running "just the steps that look fine" |
+| The plan check fails (S0) | Stop. Nothing is fetched or written except `plan_check_<letter>.txt` | Running "just the steps that look fine" |
 | A sha256 mismatch on Day 1 | Stop before S2, so a Day-1 problem doesn't use up the Day-2 collection | Collecting Day 2 anyway |
 | A sha256 mismatch on Day 2 | Stop before S5. A re-collection goes to `snapshot/<day2>-b/`, only with my `--approve` | Overwriting the folder, or diffing unverified data |
 | A board fails or is empty on Day 2 | "not observed" or "0 postings, needs review"; its memory entries are unchanged | Marking its postings dropped off |
@@ -355,6 +355,7 @@ Later findings that reopen a decision are logged here with their date. Earlier r
 | 2026-12-06 | Pay is reported and checked, but nothing relies on it | The filter has no pay rule | |
 | 2026-12-06 | File permissions changed as in §6a (option 4a) | The JS2 policy blocked the plan's own steps (review #4). Day 1 and Day 2 stay side by side in `snapshot/` | |
 | 2026-12-06 | Accepted all 20 review criticisms; #11 is the counterexample that changed the plan | Each factual claim checked against the repo | |
+| 2026-12-06 | Build: S0 writes `plan_check_<letter>.txt`, one per run | Found while building (by Claude): Run B writes into Run A's folder (it reads Run A's diffs), so one `plan_check.txt` would be overwritten, which `write:out` doesn't allow | |
 
 ## 13. Build order (before S0 can trust anything)
 

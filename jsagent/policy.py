@@ -132,3 +132,63 @@ def write_new(files, path, data):
     with open(rp, "xb") as f:
         f.write(data)
     return rp
+
+
+# ---------------------------------------------------------------- JS4 permission tokens (PLAN.md section 6a)
+# Approved by Ethan on 2026-12-06 (PLAN.md section 12, option 4a). A test fails if these differ from the section 6a table.
+# mode: "read", "write" (memory only through jsagent/memory.py), "create" (one new snapshot folder) or "net".
+
+JS4_TOKENS = {
+    "read:plan": ("read", "PLAN.md"),
+    "read:config": ("read", "config/"),
+    "read:persona": ("read", "persona/"),
+    "read:snapshot": ("read", "snapshot/"),
+    "read:runs": ("read", "runs/filter-v1.3/"),
+    "read:labels": ("read", "labels/labels.csv"),
+    "read:memory": ("read", "memory/"),
+    "write:memory": ("write", "memory/"),
+    "read:out": ("read", "out/"),
+    "write:out": ("write", "out/"),
+    "create:snapshot": ("create", "snapshot/"),
+    "net:get": ("net", None),
+}
+
+
+def js4_covers(token, mode, path):
+    """True if the token grants `mode` (read | write) on the repo-relative `path`. create:snapshot covers writes under snapshot/."""
+    if token not in JS4_TOKENS:
+        return False
+    tmode, root = JS4_TOKENS[token]
+    if root is None:
+        return False
+    if mode == "read" and tmode != "read":
+        return False
+    if mode == "write" and tmode not in ("write", "create"):
+        return False
+    return path == root or (root.endswith("/") and path.startswith(root))
+
+
+class Js4Files:
+    """Runtime guard for one JS4 step: every read and write is checked against that step's tokens, on the resolved path."""
+
+    def __init__(self, tokens, root=ROOT):
+        unknown = [t for t in tokens if t not in JS4_TOKENS]
+        if unknown:
+            raise PolicyViolation("js4.tokens", f"unknown permission token(s): {unknown}")
+        self.tokens, self.root = list(tokens), Path(root).resolve()
+
+    def _rel(self, path):
+        rp = _resolve(path, self.root)
+        if not _inside(rp, self.root):
+            raise PolicyViolation("js4.files", f"outside the project: {path}")
+        rel = rp.relative_to(self.root).as_posix()
+        return rp, rel + ("/" if rp.is_dir() else "")
+
+    def check(self, path, mode):
+        rp, rel = self._rel(path)
+        if any(js4_covers(t, mode, rel) for t in self.tokens):
+            return rp
+        raise PolicyViolation(f"js4.{mode}", f"{mode} of {rel} is not granted by {self.tokens}")
+
+    def can_net(self):
+        return "net:get" in self.tokens
