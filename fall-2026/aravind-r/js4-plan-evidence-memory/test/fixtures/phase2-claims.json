@@ -1,0 +1,15 @@
+{
+  "_label": "CONSTRUCTED and PLANTED claims about REAL postings in the SEEDED 2026-11-10 snapshot (data/seed/). Written by Claude Code on 2026-12-06 to exercise the Phase 2 checks; no model call or agent run produced them. CONSTRUCTED = copied from the posting by hand and expected to pass. PLANTED = deliberately wrong and expected to fail. FALSE-FRIEND = a claim the check is EXPECTED TO PASS WRONGLY, to show what it does not catch.",
+  "claims": [
+    { "claim_id": "S1", "label": "CONSTRUCTED", "expect": "supported", "board": "lv-spotify", "posting_id": "a3c9129a-2160-4f3b-a2b5-d07868074aa1", "type": "sponsorship", "method": "rule", "value": "requires right to work in Singapore", "quote": "Please note that this role requires candidates to possess a valid right to work in Singapore." },
+    { "claim_id": "S2", "label": "PLANTED paraphrase", "expect": "unsupported", "board": "lv-spotify", "posting_id": "a3c9129a-2160-4f3b-a2b5-d07868074aa1", "type": "sponsorship", "method": "model", "value": "requires right to work in Singapore", "quote": "This role requires candidates to have the right to work in Singapore." },
+    { "claim_id": "S3", "label": "FALSE-FRIEND (verbatim, has the word 'sponsor', not about work authorization)", "expect": "supported", "board": "gh-stripe", "posting_id": "8279850", "type": "sponsorship", "method": "model", "value": "the employer sponsors", "quote": "Advocate and sponsor radical change of the commercial construct space" },
+    { "claim_id": "P1", "label": "CONSTRUCTED", "expect": "supported", "board": "lv-spotify", "posting_id": "2a55d6c9-c564-443a-be3e-a3851db5a93b", "type": "pay", "method": "rule", "numbers": [87069, 124385] },
+    { "claim_id": "P2", "label": "PLANTED wrong number", "expect": "contradicted", "board": "lv-spotify", "posting_id": "2a55d6c9-c564-443a-be3e-a3851db5a93b", "type": "pay", "method": "model", "numbers": [87069, 142385] },
+    { "claim_id": "P3", "label": "PLANTED false friend ($20M-$50M is payment volume, not pay)", "expect": "unsupported", "board": "gh-stripe", "posting_id": "8201690", "type": "pay", "method": "model", "numbers": [20000000, 50000000] },
+    { "claim_id": "P4", "label": "CONSTRUCTED", "expect": "supported", "board": "gh-stripe", "posting_id": "8267684", "type": "pay", "method": "rule", "numbers": [121600, 182400] },
+    { "claim_id": "L1", "label": "CONSTRUCTED", "expect": "supported", "board": "lv-spotify", "posting_id": "a3c9129a-2160-4f3b-a2b5-d07868074aa1", "type": "location", "method": "rule", "value": "Singapore" },
+    { "claim_id": "R1", "label": "PLANTED (workplaceType is onsite)", "expect": "contradicted", "board": "lv-spotify", "posting_id": "a3c9129a-2160-4f3b-a2b5-d07868074aa1", "type": "remote", "method": "model", "value": true },
+    { "claim_id": "L2", "label": "PLANTED (structured location is South San Francisco)", "expect": "contradicted", "board": "gh-stripe", "posting_id": "8267684", "type": "location", "method": "model", "value": "San Francisco" }
+  ]
+}
