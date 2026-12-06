@@ -137,9 +137,32 @@ Phase 4 runs two watchers that write to the same `state/memory.json`: the `gh-st
 
 Status at this commit: not reviewed yet. The review, its reviewer, and my check of each criticism will be added here after it happens.
 
+### Review, added 2026-12-06 (the plan reviewed is commit `de620223`)
+
+**Reviewer:** a fresh Claude subagent launched by this Claude Code session on 2026-12-06. It was given only these paths: `PLAN.md`, `plan.json`, `budget.json`, `config/permissions.json`, `config/boards.json`, `src/plan-check.mjs`, `src/edges.mjs`, `src/policy.mjs`, and `evidence/plan-check/` (one file, `20261206T210008Z-phase1.txt`). It also had a review prompt drafted in a separate claude.ai chat. It is the same model family as the author, so it is not independent in model, only in context. Its reply is saved unedited in `evidence/review/20261206-claude-subagent-review.md` (commit `501a6e9c`).
+
+The response ran about 730 words against a 500-word limit.
+
+**My verification of #1, verbatim:**
+
+"I checked #1 against the code myself on 2026-12-06. ROUTES in src/policy.mjs (lines 30–31) allows only the listing paths: /v1/boards/{token}/jobs for Greenhouse and /v0/postings/{token} for Lever. Line 75 requires an exact segment count, so a single-posting path like /v1/boards/stripe/jobs/{id} is denied as 'path not on the allow-list'. Every liveness fetch in step 8 would be refused. plan-check.mjs line 111 only compares network hosts, never paths, so it reports a plan runnable that the policy will block. Beyond what the review said, line 71 uses ROUTES.find by host, which returns only the first route for a host, so adding a second Greenhouse route would still not work unless matching tries every route for that host. PLAN.md also contradicts itself: line 105 says a failed liveness fetch falls back to checking today's listing and records unconfirmed, never gone, but E_liveness (line 86) accepts gone with reason 'absent', which is exactly what that fallback would produce. So a weaker check could write gone into memory."
+
+**Also verified by me:**
+
+- **#2.** `retriesPerBoard: 1` is at line 22, and line 153 allows one repeat of the same request. That is an identical retry, which breaks `max_retries: 0`. The request cap is the hard-coded `LIMITS.requests`, not `budget.json`. The policy-limits issue was flagged to me in a separate chat before the review, so I do not count it as a review finding.
+- **#3.** `E_diff` at edges.mjs line 153 takes one global `listingIds`/`memoryLiveIds` with no board dimension. A failed Spotify listing therefore makes the recomputed "removed" contain every Spotify id: a correct diff fails the edge and a wrong one passes. That contradicts PLAN line 104.
+
+**Rejected or deferred:**
+
+- **#7 and #8: deferred to Phase 3.** #8 must be fixed before the seeded day-1 run. #7 stays open until `PREMORTEM.md` is committed.
+- **#9 and #10: not fixed.** I will list them as Not checked.
+- **#6: partly fixed** (empty `claims[]` fails its edge; a missing hash fails instead of skipping the check). The rest of #6 is deferred.
+
 ### Counterexample that changed the plan
 
 None yet: the review has not happened.
+
+Added 2026-12-06: **counterexample #1** from the review. A liveness fetch for a single posting is refused by the policy, and the weaker fallback could write `gone` into memory. What it changed is in Revision 1 below.
 
 ## Revisions
 
