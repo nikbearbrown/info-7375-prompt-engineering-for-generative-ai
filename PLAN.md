@@ -2,13 +2,16 @@
 
 Ethan Gomes · INFO 7375 · **v1** · 2026-12-06
 
-**Status: reviewed (§11), not yet run.** v0.1 was written on 2026-11-30, before any JS4 code or run. On 2026-12-06 a fresh Claude Code
-session reviewed it and made 19 criticisms of the plan. I accepted all 19, and v1 is the result. The steps below run only after the tools they
-need are built and tested (§13).
-
-**Status update (added 2026-12-06, after the runs):** Runs A and B ran on 2026-12-06 under this plan; the plan's fingerprint recorded by
-both runs matches §2–§10 as they stand. What the runs and my hand checks found afterwards is logged in §12, my judgments on independence
-are in §14, and a second premortem, written before its trigger, is in §15. The reviewer's full reply is in Appendix A.
+**Status**
+- **When v1 was written (before the runs):** reviewed (§11), not yet run. v0.1 was written on 2026-11-30, before any JS4 code or run.
+  On 2026-12-06 a fresh Claude Code session reviewed it and made 19 criticisms of the plan. I accepted all 19, and v1 is the result.
+  The steps run only after the tools they need are built and tested (§13).
+- **Now (added after the runs):** Runs A and B ran on 2026-12-06 under v1. The plan's fingerprint recorded by both runs still matches
+  §2–§10.
+  - What the runs and my hand checks found afterwards is in §12.
+  - My judgments on independence are in §14.
+  - A second premortem, written before its trigger, is in §15.
+  - The reviewer's full reply is in Appendix A.
 
 ## 1. Goal and scope
 
@@ -331,7 +334,7 @@ IDs and in Toast's 299. It is committed as a test and also run once, with the ou
 | 19 | Two places claim authority over budgets; the tools don't exist yet | The note in `config/budgets.json`. **Confirmed by me:** the `config/budgets.json` note names GATE.md; v0.1 §10 names §12; the tools it relies on didn't exist yet | Accepted | §10 "Who changes them"; §13 build order |
 
 **The counterexample that changed the plan (#11).** v0.1 said a board missing more than 50% of its Day-1 postings was a broken response,
-and claimed that "normal turnover over eleven days is well below half". I never checked that. My own data shows Samsara losing 46% of its
+and claimed that "normal turnover over twelve days is well below half" (twelve while Day 2 was planned for 2026-12-07). I never checked that. My own data shows Samsara losing 46% of its
 postings in 25 days. So a fast-moving board could be wrongly held as "needs review", and a partial response missing 40% would have
 recorded 40% of the board as gone. v1 changes two things:
 
@@ -379,6 +382,7 @@ The "Why" column of my own decisions was reworded in my own words on 2026-12-06.
 | 2026-12-06 | My hand check: 40 Lever postings were filtered without their description | Reading the Tel Aviv posting, I saw `descriptionPlain` empty and the text in `description`. The parser from JS2 reads only `descriptionPlain`: 40 such postings on Day 2 (11 Spotify, 29 Zoox) and 41 on Day 1. Not fixed, because it would change the filter's input after the real runs. It affects JS3's results too | Reopens the Lever parser (JS2) and the filter's input |
 | 2026-12-06 | Added after the runs: C3b, a remote-status check | Reviewing Step 2, I saw the matrix's C3 ("Location / remote") only compares countries. C3b compares F3's remote reading with Lever's `workplaceType`, on the saved Day-2 snapshot: 28 postings are remote by the field but not to F3, 16 of them in the US, including the shortlisted Spotify "Backend Engineer - Data Infrastructure" (48; 53 with the remote bonus). §9 is not edited: the check is in EVIDENCE.md | Reopens F3's remote reading, and §9's C3 |
 | 2026-12-06 | Added after the runs: a matrix row (C8) for years and skills | The agent relies on them (F4, the +16 bonus, the skill points) but §9 had no row. Their check is JS3's claim checker and my JS3 hand check (3 of 39 wrong); JS4 did not re-check them | Reopens §9 (a missing row) |
+| 2026-12-06 | Not built: the runners' `<day2>-b` re-collection with `--approve`, and a `--clear-lock` option | §5 and §6a describe both, but the runners never got them. Neither was needed: Day 2 passed its integrity check, and no lock went stale in the real runs. The memory store's `clear_lock` exists and is tested, and the premortem scripts use it. §5 and §6a are not edited, because they are what the runs were checked against | Reopens §5 and §6a (two paths described but not built) |
 
 ## 13. Build order (before S0 can trust anything)
 
