@@ -1,0 +1,46 @@
+# WV7 alone, in a scratch copy of the project, run after the wrong_versions runs (finished 2026-12-06T03:28:25Z) and before 2026-12-06T03:29:13Z (2026-12-05 ET). The scratch folder's absolute path is replaced by <scratch copy>; nothing else is edited.
+$ (WV7 planted in a scratch copy) JS4_CONTENTION=1 python3 -m unittest discover -s tests -p test_ce1_race.py -v
+planted diff:
+96c96
+<         return self.lock_path            # a stable file that is never replaced
+---
+>         return self.current              # v1.0: lock the file that os.replace swaps out
+99c99
+<         return self.read()               # re-open BY PATH while holding the lock; lock_fd is not read
+---
+>         return json.loads(os.pread(lock_fd, 1 << 26, 0))   # v1.0: read through that same handle
+
+test_stable_lock_rejects_the_stale_write_and_one_rebuild_keeps_both (test_ce1_race.CE1Race.test_stable_lock_rejects_the_stale_write_and_one_rebuild_keeps_both) ... Exception in thread Thread-1 (worker_b):
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch copy>/WV7/tests/test_ce1_race.py", line 44, in worker_b
+    results["B"] = store.write(1, add_fact("B"), who="B", hooks={"before_lock": pause})
+                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch copy>/WV7/shared_memory.py", line 141, in write
+    with open(snap, "xb") as f:               # create-only (review CE2)
+         ~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '/tmp/tmp6aprxu1j/postings.v2.json'
+ERROR
+test_v10_design_loses_an_update (test_ce1_race.CE1Race.test_v10_design_loses_an_update)
+v1.0's design, kept as a planted wrong version: this must LOSE A's update. ... ok
+
+======================================================================
+ERROR: test_stable_lock_rejects_the_stale_write_and_one_rebuild_keeps_both (test_ce1_race.CE1Race.test_stable_lock_rejects_the_stale_write_and_one_rebuild_keeps_both)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch copy>/WV7/tests/test_ce1_race.py", line 61, in test_stable_lock_rejects_the_stale_write_and_one_rebuild_keeps_both
+    self.assertFalse(r["B"]["accepted"])
+                     ~^^^^^
+KeyError: 'B'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+FAILED (errors=1)
+
+exit code: 1

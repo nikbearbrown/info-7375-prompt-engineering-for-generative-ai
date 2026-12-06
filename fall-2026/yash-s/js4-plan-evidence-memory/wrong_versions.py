@@ -7,8 +7,10 @@ one file in exactly the way described, runs the whole test suite there, and repo
 tests failed. A wrong version counts as caught only if at least one test fails. The real
 files are never changed. A baseline with no change comes first and must pass.
 
-v1.0's locking design (review CE1) is planted inside tests/test_ce1_race.py itself, and
-that test is HELD until PREMORTEM.md is committed (JS4_CONTENTION=1).
+v1.0's locking design (review CE1) is planted twice: inside tests/test_ce1_race.py, where
+it must lose an update, and as WV7 and WV8 here, where it is planted into shared_memory.py
+and the stable-lock race test must fail. Both need JS4_CONTENTION=1 (held until
+PREMORTEM.md was committed); this script passes that setting on to its copies.
 """
 import os
 import re
@@ -40,6 +42,22 @@ WRONG_VERSIONS = [
        '            if r["status"] == 429:\n                retry = True\n                continue')]),
 ]
 
+# v1.0's lock design, planted into shared_memory.py itself (PLAN v1.1 section 8: the race
+# test must FAIL against it). Only with JS4_CONTENTION=1, because the race test is held.
+CE1_UNDONE = [('        return self.lock_path            # a stable file that is never replaced',
+               '        return self.current              # v1.0: lock the file that os.replace swaps out'),
+              ('        return self.read()               # re-open BY PATH while holding the lock; lock_fd is not read',
+               '        return json.loads(os.pread(lock_fd, 1 << 26, 0))   # v1.0: read through that same handle')]
+CONTENTION_WRONG_VERSIONS = [
+    ("WV7", "CE1's fix undone: lock postings.json itself and read through that handle (create-only snapshots kept)",
+     "shared_memory.py", CE1_UNDONE),
+    ("WV8", "v1.0's whole memory design: WV7 plus no snapshots", "shared_memory.py",
+     CE1_UNDONE + [('        self.keep_snapshots = True', '        self.keep_snapshots = False')]),
+]
+CONTENTION = os.environ.get("JS4_CONTENTION") == "1"
+if CONTENTION:
+    WRONG_VERSIONS = WRONG_VERSIONS + CONTENTION_WRONG_VERSIONS
+
 
 def copy_project(dest):
     for f in HERE.glob("*.py"):
@@ -52,12 +70,16 @@ def copy_project(dest):
 
 def run_tests(folder):
     env = {"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"}
+    if CONTENTION:
+        env["JS4_CONTENTION"] = "1"         # without this, the copies skip the race tests
     proc = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=folder,
                           capture_output=True, text=True, env=env)
     out = proc.stdout + proc.stderr
-    failed = sorted(set(re.findall(r"^(?:FAIL|ERROR): (\S+) \(([^)]+)\)", out, re.M)))
+    failed = sorted(set(re.findall(r"^(FAIL|ERROR): (\S+) \(([^)]+)\)", out, re.M)))
     ran = re.search(r"Ran (\d+) tests?", out)
-    return proc.returncode, int(ran.group(1)) if ran else 0, [f"{w}.{t}" for t, w in failed], out
+    skipped = re.search(r"skipped=(\d+)", out)
+    names = [f"{kind} {w if w.endswith('.' + t) else w + '.' + t}" for kind, t, w in failed]   # 3.11+ prints module.Class.test
+    return proc.returncode, int(ran.group(1)) if ran else 0, names, out, int(skipped.group(1)) if skipped else 0
 
 
 def main():
@@ -68,8 +90,8 @@ def main():
         base = Path(tmp) / "baseline"
         base.mkdir()
         copy_project(base)
-        code, ran, failed, out = run_tests(base)
-        print(f"baseline (no change): {ran} tests, {'all pass' if code == 0 else f'{len(failed)} FAILED'}")
+        code, ran, failed, out, skipped = run_tests(base)
+        print(f"baseline (no change): {ran} tests, {'all pass' if code == 0 else f'{len(failed)} FAILED'}, {skipped} skipped")
         if code != 0:
             print(out)
             return 1
@@ -85,14 +107,15 @@ def main():
                     return 1
                 src = src.replace(old, new)
             (folder / fname).write_text(src, encoding="utf-8")
-            code, ran, failed, _ = run_tests(folder)
+            code, ran, failed, _, skipped = run_tests(folder)
             caught = code != 0 and bool(failed)
             caught_all = caught_all and caught
-            print(f"\n{key}: {label}\n  {'CAUGHT' if caught else 'NOT CAUGHT'} - {len(failed)} of {ran} tests failed")
+            print(f"\n{key}: {label}\n  {'CAUGHT' if caught else 'NOT CAUGHT'} - {len(failed)} of {ran} tests failed"
+                  f" ({skipped} skipped)")
             for name in failed:
                 print(f"    {name}")
         print(f"\n{sum(1 for _ in WRONG_VERSIONS) if caught_all else 'NOT all'} of {len(WRONG_VERSIONS)} wrong versions caught"
-              + ("" if os.environ.get("JS4_CONTENTION") == "1" else "  (v1.0's lock design: held in tests/test_ce1_race.py)"))
+              + ("" if CONTENTION else "  (WV7 and WV8, v1.0's lock design, are held: run with JS4_CONTENTION=1)"))
         return 0 if caught_all else 1
 
 
