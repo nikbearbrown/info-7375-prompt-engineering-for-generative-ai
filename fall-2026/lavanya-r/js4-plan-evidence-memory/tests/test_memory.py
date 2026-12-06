@@ -118,6 +118,14 @@ class TestEquationV1(unittest.TestCase):
             memory.empty_state(), obs(T1, {GH: ("ok", ["g/1", "g/2", "g/3"]),
                                            LV: ("ok", ["l/1", "l/2"])}))
 
+    def test_baseline_balances(self):
+        # found by the first real day-1 run (logs/js4-01)
+        _, d1 = memory.apply_observation(
+            memory.empty_state(), obs(T1, {GH: ("ok", ["g/1", "g/2"])}))
+        self.assertEqual(d1["boards"][GH]["baseline_recorded"],
+                         ["g/1", "g/2"])
+        self.assertEqual(memory.equation_problems(d1), [])
+
     def test_timeout_board_balances(self):
         s2, d2 = memory.apply_observation(
             self.s1, obs(T2, {GH: ("ok", ["g/1"]), LV: ("timeout", [])}))
