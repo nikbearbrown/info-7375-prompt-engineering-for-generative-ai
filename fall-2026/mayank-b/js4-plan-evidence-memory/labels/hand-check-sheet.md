@@ -11,16 +11,16 @@ Claude Code chose these ten before you answered: the six kinds of disagreement s
 
 | # | Run | Posting | Field | Claude said | Checker said | My answer |
 |---|---|---|---|---|---|---|
-| H1 | day 1 | Anthropic Fellows Program, ML Systems & Reinforcement Learning (anthropic) | sponsorship | does-not-sponsor | **contradicted** (rules read: case-by-case) | |
-| H2 | day 1 | Anthropic Fellows Program, ML Systems & Reinforcement Learning (anthropic) | pay | 4615–4615 USD/not stated | **contradicted** (amounts it found: [4.6, 15000]) | |
-| H3 | day 1 | Account Executive - Mid Market, DACH (hubspotjobs) | pay | 110896–129724 EUR/year | **contradicted** (amounts it found: [110.896, 129.724]) | |
-| H4 | day 1 | Controls Specialist, Security GRC  (anthropic) | remote | hybrid | **contradicted** (structured fields: {'metadata.Location Type': 'On-Site'}) | |
-| H5 | day 1 | Global Security Program Manager (notion) | remote | remote | **conflicting-source** (structured fields: {'workplaceType': 'Hybrid', 'isRemote': True}) | |
-| H6 | day 2 | Sales Manager, Small Business - DACH (hubspotjobs) | pay | None–None EUR/year | **contradicted** (amounts it found: [132, 172]) | |
-| H7 | day 1 | Controls Specialist, Security GRC  (anthropic) | sponsorship | case-by-case | **supported** (rules read: case-by-case) | |
-| H8 | day 1 | Enterprise Solutions Consultant (New York, NY) (notion) | sponsorship | does-not-sponsor | **supported** (rules read: does-not-sponsor) | |
-| H9 | day 1 | Account Executive - Mid Market, DACH (hubspotjobs) | sponsorship | not stated | **supported** (rules read: none) | |
-| H10 | day 2 | ML/Research Engineer, Safeguards (anthropic) | pay | 350000–500000 USD/year | **supported** (amounts it found: [350000, 500000]) | |
+| H1 | day 1 | Anthropic Fellows Program, ML Systems & Reinforcement Learning (anthropic) | sponsorship | does-not-sponsor | **contradicted** (rules read: case-by-case) | C |
+| H2 | day 1 | Anthropic Fellows Program, ML Systems & Reinforcement Learning (anthropic) | pay | 4615–4615 USD/not stated | **contradicted** (amounts it found: [4.6, 15000]) | N |
+| H3 | day 1 | Account Executive - Mid Market, DACH (hubspotjobs) | pay | 110896–129724 EUR/year | **contradicted** (amounts it found: [110.896, 129.724]) | B |
+| H4 | day 1 | Controls Specialist, Security GRC  (anthropic) | remote | hybrid | **contradicted** (structured fields: {'metadata.Location Type': 'On-Site'}) | K |
+| H5 | day 1 | Global Security Program Manager (notion) | remote | remote | **conflicting-source** (structured fields: {'workplaceType': 'Hybrid', 'isRemote': True}) | C |
+| H6 | day 2 | Sales Manager, Small Business - DACH (hubspotjobs) | pay | None–None EUR/year | **contradicted** (amounts it found: [132, 172]) | K |
+| H7 | day 1 | Controls Specialist, Security GRC  (anthropic) | sponsorship | case-by-case | **supported** (rules read: case-by-case) | B |
+| H8 | day 1 | Enterprise Solutions Consultant (New York, NY) (notion) | sponsorship | does-not-sponsor | **supported** (rules read: does-not-sponsor) | B |
+| H9 | day 1 | Account Executive - Mid Market, DACH (hubspotjobs) | sponsorship | not stated | **supported** (rules read: none) | B |
+| H10 | day 2 | ML/Research Engineer, Safeguards (anthropic) | pay | 350000–500000 USD/year | **supported** (amounts it found: [350000, 500000]) | B |
 
 ## The posting's own words
 
@@ -64,3 +64,28 @@ Claude Code chose these ten before you answered: the six kinds of disagreement s
 - Claude's quote: "Annual Salary: $350,000 — $500,000 USD"
 - In context: …range includes both the sales commissions/sales bonuses target and annual base salary for the role. Annual Salary: $350,000 — $500,000 USD Logistics Minimum education: Bachelor’s degree or an equivalent combination of education, training, and/or experience Required field of study: A field relevant to the role as demonstrated through coursework, training, or professional experience Minimum years of experience: Years o…
 
+
+## Results (computed by Claude Code from my answers, 2026-12-06)
+
+| # | Field | My answer | Checker as it ran (v0.2) | Checker on the recheck (v0.3) |
+|---|---|---|---|---|
+| H1 | sponsorship | **C** | contradicted | unverifiable |
+| H2 | pay | **N** | contradicted | supported |
+| H3 | pay | **B** | contradicted | supported |
+| H4 | remote | **K** | contradicted | contradicted |
+| H5 | remote | **C** | conflicting-source | conflicting-source |
+| H6 | pay | **K** | contradicted | contradicted |
+| H7 | sponsorship | **B** | supported | supported |
+| H8 | sponsorship | **B** | supported | supported |
+| H9 | sponsorship | **B** | supported | supported |
+| H10 | pay | **B** | supported | supported |
+**What the counts say (by my labels):**
+- **Claude was right on 7 of 10** (C or B: H1, H3, H5, H7–H10) and **wrong on 3** (H2, H4, H6).
+- **Where Claude was wrong:**
+  - The checker as it ran said "contradicted" on all three.
+  - On H2 it was right for the wrong reason. It misread the amounts, while Claude's real error was the period: "not stated" against the posting's "per week".
+  - **The v0.3 fix turns H2 into "supported".** Removing the false alarm also hid Claude's real error, because v0.3 doesn't check the period (SIGNOFF, "Not checked").
+- **Where Claude was right but the checker as it ran said "contradicted"** (H1, H3), the checker was wrong (decision E1). v0.3 marks H3 supported and sends H1 to me as unverifiable, and I said C.
+- **H3:** I answered B. At run time the checker said contradicted, so "both agree" holds only for the v0.3 recheck.
+- **H4:** I sided with the structured field (On-Site) over the text's "hybrid policy". **H5:** I sided with the text ("a remote role") over the structured fields.
+- **Not a miss rate.** Ten cases chosen by Claude Code, mostly disagreements.

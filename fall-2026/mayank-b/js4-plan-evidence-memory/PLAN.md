@@ -285,3 +285,13 @@ Still contradicted: HubSpot `7774493`, which prints "€132,82 — €172,67" (H
 - Budgets.
 
 **From here.** Day 3 (E3, run by me on 2026-12-01) uses v0.3.
+
+### Change 2: day 3 not run, 2026-12-06 (my decision in chat at 02:28 ET: "skip day 3")
+
+**What it replaces.** §2 makes day 3 optional ("live on 2026-12-01"), and change 1 said day 3 "uses v0.3". The deadline moved to 2026-12-06, and day 3 was never run. I chose to skip it.
+
+**What that means:**
+- The two days are still day 1 (REPLAY of the JS3 2026-11-25 responses) and day 2 (LIVE, 2026-11-30), as §2 already allows.
+- The v0.3 checker ran only on the recheck of the saved claims (`runs/recheck-v0.3/`). No live run used it.
+
+**What did not change:** steps, edges, budgets and rules. The record of the approval in force before this change is kept in `config/plan-approval-v0.3.json`, and v0.2's, which both runs ran under, in `config/plan-approval-v0.2.json`.

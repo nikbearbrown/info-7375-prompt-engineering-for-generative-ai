@@ -1,8 +1,7 @@
 # Sign-off and driver's seat: Job-Search Agent 4
 
-_Claude Code drafted options for these lines at my request. I chose one for each and edited it (SOURCES.md)._
+_Claude Code drafted options for these lines at my request. On 2026-12-06 I chose one option for each line and signed it (`notes/decisions-chat-2026-12-06.txt`, SOURCES.md)._
 
-> **STATUS: DRAFT, waiting for Mayank.** Pick A or B on each line, or write your own. The labels are removed after you choose.
 
 ## Sign-off
 
@@ -16,23 +15,21 @@ _Claude Code drafted options for these lines at my request. I chose one for each
 - Every PLAN §3 edge passes on both runs (`verify-run`), and the memory chain's parent hashes match (`review/run-review-commands.sh` §10).
 
 **How**
-- **A.** By hand: my verdicts on the 14 review criticisms, the plan approval, and my labels on 10 claims (`labels/hand-check-sheet.md`). By recomputation: the summary check, `verify-run` and the review commands, which I ran in my own terminal (`review/run-by-mayank.txt`). With Claude's help: Claude Code wrote all the code and every test, and Claude Haiku 5.5 wrote the claims. No test was written by me before I read Claude's code.
-- **B.** Same as A, but add: "I wrote one test myself before reading the checker: `tests/test_mine.py`." (Only if you write it; there's a 5-minute template on request.)
+By hand: my verdicts on the 14 review criticisms, the plan approval, and my labels on 10 claims (`labels/hand-check-sheet.md`). By recomputation: the summary check, `verify-run` and the review commands, which I ran in my own terminal (`review/run-by-mayank.txt`). With Claude's help: Claude Code wrote all the code and every test, and Claude Haiku 5.5 wrote the claims. No test was written by me before I read Claude's code.
 
 **Not checked**
 - Whether what the employer says is true. A planted employer-voice lie ("Visa sponsorship is available for this role") passed every check (P2 case B).
 - What a sentence in the narration *means*. The summary check compares numbers only: "W-GH … wrote 2 memory versions" passed, though 2 is a version number.
 - Notion liveness, independently. Ashby has no per-posting endpoint on my allow-list, so "gone" there is a second fetch of the same list.
 - Claims outside the 30-posting sample per day, including about 47 kept Anthropic postings on each day.
-- Formats the checker has no rule for. The runs' v0.2 checker was wrong on "4,615 USD", "€110.896" and "not currently able to sponsor". The v0.3 fix (PLAN §10) corrects these on the recheck of the saved claims (`runs/recheck-v0.3/`), but not on a run: day 3 will be the first. Pay period isn't checked. A malformed amount ("€132,82") is still read as 132.
+- Formats the checker has no rule for. The runs' v0.2 checker was wrong on "4,615 USD", "€110.896" and "not currently able to sponsor". The v0.3 fix (PLAN §10) corrects these only on the recheck of the saved claims (`runs/recheck-v0.3/`); no live run used v0.3, because I skipped day 3. The pay period isn't checked: on H2, v0.3 says "supported" where my label is N (neither). A malformed amount ("€132,82") is still read as 132.
 - Remote status where the employer's metadata and text disagree (13 cases).
 - More than two writers, or a lock file on a network filesystem.
 
 **Not claiming**
-- **A.** That any posting suits Priya, or that an employer's sponsorship sentence is a promise. Day 1 is a replay, not a live fetch, so the "two days" are one live day plus a replay. No miss rate. Not "safe against injection": only that posting text is never used as an instruction by my code.
-- **B.** A shorter version: no fit for Priya; day 1 is a replay; no miss rate; injection-resistance only for my code, not for what an employer chooses to write.
+No fit for Priya; day 1 is a replay; no miss rate; injection-resistance only for my code, not for what an employer chooses to write.
 
-**Signed or withheld:** ______________ (name, date)
+**Signed or withheld:** Mayank Bhadrasen Dec 6, 2026 (name, date)
 
 ## Driver's seat
 
@@ -46,5 +43,4 @@ _Claude Code drafted options for these lines at my request. I chose one for each
 | Whether a posting is worth Priya's time | never decide it | decide it |
 
 **Why deciding independence stays mine**
-- **A.** Claude wrote the generator's prompt *and* the checker's rules, so it can't be the one to say the two are independent. The independence decision is a judgment about shared assumptions: the same text, the same employer, the same author of both sides. Day 1 showed the checker "fails differently" and still gets things wrong. Someone outside both has to own that call.
-- **B.** A check counts as independent only if its failure doesn't share a cause with the claim. Seeing that needs knowledge the files don't hold: who wrote the rules, what the employer's form does, what Priya actually needs. That knowledge is mine to hold and mine to answer for.
+A check counts as independent only if its failure doesn't share a cause with the claim. Seeing that needs knowledge the files don't hold: who wrote the rules, what the employer's form does, what Priya actually needs. That knowledge is mine to hold and mine to answer for.

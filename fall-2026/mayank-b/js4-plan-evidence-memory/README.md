@@ -48,7 +48,7 @@ Details are in `SOURCES.md`.
 
 ```bash
 cd fall-2026/mayank-b/js4-plan-evidence-memory
-python3 -I -m unittest discover -s tests                 # 50 offline tests (fixtures; no network, no Claude)
+python3 -I -m unittest discover -s tests                 # 60 offline tests (fixtures; no network, no Claude)
 bash review/run-review-commands.sh                       # everything below that is offline, in one go
 
 python3 -I js4.py plan-check                             # S1: order + runnable (probes claude; --no-probe offline)

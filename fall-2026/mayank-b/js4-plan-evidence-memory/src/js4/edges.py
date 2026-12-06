@@ -31,9 +31,14 @@ def verify(root, run_dir) -> dict:
         rows.append({"edge": edge, "pass": bool(ok), "detail": detail})
 
     gate = json.loads((run_dir / "gate.json").read_text()) if (run_dir / "gate.json").exists() else {}
-    appr = json.loads((root / "config/plan-approval.json").read_text()) if (root / "config/plan-approval.json").exists() else {}
-    add("S0->S1", gate.get("ok") and appr.get("sha256") == gate.get("hashes_at_run"),
-        "gate.json ok, and the SHA-256 of the 4 approved files at run time == config/plan-approval.json")
+    # The run must have been approved: its hashes equal an approval ON RECORD. That is the current
+    # config/plan-approval.json or a kept earlier one (config/plan-approval-v*.json, e.g. v0.2 after the
+    # v0.3 re-approval in PLAN §10). Fixed 2026-12-06: it used to compare only with the current record.
+    records = sorted((root / "config").glob("plan-approval*.json"))
+    match = next((p.name for p in records if json.loads(p.read_text()).get("sha256") == gate.get("hashes_at_run")), None)
+    add("S0->S1", gate.get("ok") and match is not None,
+        f"gate.json ok, and the SHA-256 of the 4 approved files at run time == config/{match}" if match
+        else f"run hashes match none of {[p.name for p in records]}")
     pc = json.loads((run_dir / "plan-check.json").read_text()) if (run_dir / "plan-check.json").exists() else {}
     add("S1->S2", pc.get("order") and not pc.get("failures"), f"plan-check.json: order {pc.get('order')}, failures {pc.get('failures')}")
 

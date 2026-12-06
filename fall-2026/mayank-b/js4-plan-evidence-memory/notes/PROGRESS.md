@@ -46,6 +46,12 @@ Due **Sun 2026-12-06 23:59 ET** (moved from Tue Dec 1; Canvas, relayed 2026-12-0
 - Recheck (`scripts/recheck_v03.py` → `runs/recheck-v0.3/`): 8 verdicts changed, 7 pay rows to supported and the Fellows sponsorship row to unverifiable. Still contradicted: H6 "€132,82".
 - E2: report only. E3: Mayank was to run day 3 on Dec 1; as of 2026-12-05 it has not run (no day-3 run folder). PLAN §2 and §10 still say 2026-12-01. They are hashed, so changing the date needs his OK plus a §10 line and a re-approval.
 
+## Done 2026-12-06 (Mayank's message at 02:28 ET, verbatim in notes/decisions-chat-2026-12-06.txt)
+- Hand-check H1–H10: he typed the answers into the sheet himself. Results are appended to the sheet: Claude was right on 7 of 10, wrong on H2, H4, H6.
+- EVIDENCE-MATRIX: he agrees with every row. SIGNOFF: How A, Not claiming B, Why B, signed by him. FRICTIONAL: 1A 2A 3A 4B 6A; Modified nothing; Rejected the unselected options.
+- Day 3 skipped: PLAN §10 change 2, re-approved; v0.3 record kept.
+- His review run (`review/run-by-mayank-1-2026-12-06T07-27Z.txt`) showed the S0->S1 edge failing on both runs. Cause: the edge compared the runs (approved under v0.2) with the later v0.3 record. Fixed, test first (`tests/test_edges_approval.py`: 1 of 4 failed before, 4 of 4 pass after). 60 tests OK; both runs now pass every edge. He re-runs the review commands to produce the final `review/run-by-mayank.txt`.
+
 ## WAITING ON MAYANK (asked in chat about 05:33 ET)
 1. Hand-check H1–H10 (C/K/B/N/?). Record his answers verbatim in `notes/hand-check-chat-*.txt`, then fill the sheet's last column.
 2. ~~E1–E3~~ decided, all ★. E1 is done (see above). E3: not run yet. He runs `python3 -I js4.py day --label day3-live --mode live` before Dec 6 (or skips it; day 1 replay + day 2 live already meet the brief).
