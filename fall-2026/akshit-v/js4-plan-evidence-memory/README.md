@@ -103,7 +103,7 @@ Outside the run, the review used 1 session and the injection test 1.
 - That memory knows what it hasn't observed. It records what each run saw, and where.
 - That anything was learned across days. Memory is a file with versions.
 
-**Signed or withheld:** ____________ (name, date)
+**Signed or withheld:** Akshit Verma, 12/6/2026
 
 ## Driver's seat
 

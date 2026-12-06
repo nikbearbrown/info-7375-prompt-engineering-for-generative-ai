@@ -53,12 +53,24 @@
 - Injection resistance rests on one session.
 
 **What surprised me, and what I learned (my own words):**
+The most surprising thing was that the patch I made for my foreseen problem would have made it happen. I had mentioned lost update as the risk and my own "write only if still at version N" was a check-then-write, which is what leads to lost updates. I was told that if something fails, it does not mean it will be impossible to defend against if it was predictable. The defense will have to withstand the failure it's designed to withstand, and that's exactly what the premortem did.
 
-____________
+What was the second surprise? – How many of my checks were unable to fail! The sponsorship rule passed "does not say" without reading the text and "no pay" was only ever a cannot check. If all postings were devoid of sponsorships or pay on that day, it was a day of success, even if it was for nothing. What I learned is that it's not enough that a check does not fail when tested with real data; it needs its own check.
+
+I also caught my own breath short of being amazed at the 8 failed reads at the remote end and not a mistake in reading. Claude was replying to a text that in no way had an answer in it. The check didn't catch anything in the model, it did catch something in the input; and that changed my understanding of how to think about where claims should be used from.
+
+Lastly, I was also a judge on the generator. Note: I didn't put C8 (the criticism that would have prevented the first run), as it did not appear to be on the surface very significant. I'm having an issue with my pre-planned survey that is losing out on a pay from Greenhouse; it's due to an em dash. Both didn't have any other way to verify it.
 
 **What I would do differently next time (my own words):**
+On source text, not just on constructed test cases, I would want each check to fail at least once prior to every run. R1 and R2 would have been discovered before the run, rather than after.
 
-____________
+I'd also structure the run to ensure that each check is exercised. On Day 2 only Snowflake postings were kept, thus the live check on Greenhouse and Lever did not fire; and 72 were lost postings that were not checked due to the cap. Another time, I would allocate a portion of the budget to ensure coverage: have at least one one kept posting per board if possible, have liveness checks distributed over the boards instead of in order.
+
+Before excluding any reviews, I would check all the criticism, to make sure it points to something that can be improved. They should be evaluated on the route that the run would be followed rather than on their severity.
+
+I would include structured fields in the claim if the board had them, and would only have Claude read them when there were no fields.
+
+Last but not least, I'd give the prose claims of the summary a check, as the recount only protects numbers.
 
 ## 3. What I accepted, modified, or rejected from Claude
 
@@ -70,7 +82,7 @@ ____________
 | Review criticisms C4, C7, C8 | not selected at first; **accepted on a second pass** after Claude flagged that C8 would block the run | PLAN.md section 8 |
 | Claude budget 30 → 31 (from C7) | accepted | PLAN.md section 5 |
 | Reopening R1 and R2 | accepted, fix both (my choice of three options) | PLAN.md section 10 |
-| Drafts of the documents | ____________ | git diff after `4c1c6d1` |
+| Drafts of the documents | accepted Claude Code's drafted documents without editing; I wrote the "My view" lines (EVIDENCE_MATRIX, TWO_WORKERS), the section 2 reflections, and the signature | git diff after `4c1c6d1` |
 
 ## 4. Traceability
 
