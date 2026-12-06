@@ -1,0 +1,59 @@
+# RED: --evidence-targets mode and E_scores for it  (20261206T222221Z, node v20.20.2, at commit c3c434ca)
+# node --test test/evidence-targets.test.mjs
+TAP version 13
+# Subtest: E_scores in evidence-targets mode: any decision may be shortlisted, but only target ids, and within the budget
+not ok 1 - E_scores in evidence-targets mode: any decision may be shortlisted, but only target ids, and within the budget
+  ---
+  duration_ms: 1.739167
+  location: './test/evidence-targets.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://./test/evidence-targets.test.mjs:16:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    node:internal/test_runner/harness:255:12
+    node:internal/process/task_queues:140:7
+    AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+    AsyncResource.runMicrotask (node:internal/process/task_queues:137:8)
+  ...
+# Subtest: SIMULATED: --evidence-targets sends exactly the targets that are in today's listing to claude, in file order; a missing target is recorded; the run id says EVIDENCE-TARGETS
+not ok 2 - SIMULATED: --evidence-targets sends exactly the targets that are in today's listing to claude, in file order; a missing target is recorded; the run id says EVIDENCE-TARGETS
+  ---
+  duration_ms: 39.548458
+  location: './test/evidence-targets.test.mjs:32:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /-EVIDENCE-TARGETS$/. Input:
+    
+    '20261206T220000Z-SIMULATED-day3b'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '20261206T220000Z-SIMULATED-day3b'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file://./test/evidence-targets.test.mjs:40:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95.243375
