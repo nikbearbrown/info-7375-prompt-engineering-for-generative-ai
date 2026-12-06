@@ -179,3 +179,15 @@ test('E_summary_checked: the summary-vs-trace check passed with no mismatches', 
   assert.match(fails(checkEdge('E_summary_checked', { check: { ok: false, mismatches: [{ field: 'added', trace: 42, summary: 99 }] } })), /added.*42.*99/);
   fails(checkEdge('E_summary_checked', { check: { ok: true, mismatches: [{ field: 'x' }] } }));
 });
+
+// Fix 4c (PLAN.md Revision 1): gone only on a 404 from the single-posting endpoint.
+test('E_liveness: absent-from-listing cannot produce gone; a listing URL cannot back live or gone', () => {
+  const hosts = ['boards-api.greenhouse.io'];
+  const listing = 'https://boards-api.greenhouse.io/v1/boards/a/jobs?content=true';
+  const posting = 'https://boards-api.greenhouse.io/v1/boards/a/jobs/4';
+  passes(checkEdge('E_liveness', { toCheck: ['4'], liveness: [{ id: '4', status: 'gone', http_status: 404, url: posting }], hosts }));
+  assert.match(fails(checkEdge('E_liveness', { toCheck: ['4'], liveness: [{ id: '4', status: 'gone', http_status: null, reason: 'absent', url: posting }], hosts })), /gone/);
+  assert.match(fails(checkEdge('E_liveness', { toCheck: ['4'], liveness: [{ id: '4', status: 'gone', http_status: 404, reason: 'absent', url: listing }], hosts })), /single-posting/);
+  assert.match(fails(checkEdge('E_liveness', { toCheck: ['4'], liveness: [{ id: '4', status: 'live', http_status: 200, url: listing }], hosts })), /single-posting/);
+  passes(checkEdge('E_liveness', { toCheck: ['4'], liveness: [{ id: '4', status: 'unconfirmed', http_status: null, reason: 'absent from listing; single-posting fetch refused', url: posting }], hosts }));
+});
