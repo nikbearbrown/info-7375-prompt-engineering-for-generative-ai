@@ -23,6 +23,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
   - **I re-ran criticism #8's count myself:** 2,855 `"id":` matches for 677 Anthropic jobs, so the plan counts postings by the decoded list's length.
 - **What I checked, changed, or learned:**
   - **What I learned:** I learned that a safety rule can be correct while the check around it is wrong. I need to check whether the numbers and conclusions actually make sense.
+  - **Still unresolved:** No real board answered empty on Day 2, so the empty-board case was shown only with constructed data (`test_an_empty_or_missing_board_is_excluded_not_counted_as_gone`). The 404 case was shown with the real missing board.
 - **From Claude, accepted / changed / rejected:** Accepted.
 - **Trace:** PLAN.md section 10; `runs/2026-12-06T230929Z/diff.json`; `tests/test_js4.py` (`test_an_empty_or_missing_board_is_excluded_not_counted_as_gone`).
 
@@ -34,6 +35,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
   - v5 also resolved whether the plan reuses JS2's folder or copies its code. It copies it, byte for byte, and checks the hashes before every run.
 - **What I checked, changed, or learned:**
   - **What I learned:** I learned not to assume code works just because its description sounds correct. I need to look at what it actually does and test it.
+  - **Still unresolved:** S2 itself does not check the copies. The check is a separate `preflight` command, run just before S2. No JS2 or JS4 test asserts the run's exit after a `retry_not_affordable` or `out_of_budget` board.
 - **From Claude, accepted / changed / rejected:** Accepted the corrections. The v4 statement is corrected, not erased.
 - **Trace:** PLAN.md Changes (v3 → v4, v4 → v5); `review/PLAN-v4.md`.
 
@@ -46,6 +48,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
   - A "Forward Deployed Software Engineer, New Grad" role at Palantir, which was in the Nov 10 list, is not in today's list.
 - **What I checked, changed, or learned:**
   - **What I learned:** I learned that a job appearing in an older run does not mean it is still available. Every remembered fact needs to say which run it came from.
+  - **Still unresolved:** Why 163 Anthropic, 24 Palantir and 4 Linear postings left the lists is unknown. A list cannot tell filled, closed or moved apart.
 - **From Claude, accepted / changed / rejected:** Accepted the two-day framing.
 - **Trace:** `7ebf54d4`; `jobs/runs/2026-12-06T230929Z.*`; MEMORY.md.
 
@@ -58,6 +61,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
   - All supported does not mean true: 44 of the 45 jobs are from Palantir, and every check uses the employer's own data.
 - **What I checked, changed, or learned:**
   - **What I learned:** I learned that a check passing does not prove every claim is true. It only shows that the claim passed that particular check.
+  - **Still unresolved:** 44 of the 45 shortlisted jobs come from Palantir, so the cross-check ran almost only on Lever's fields. No check uses a source other than the employer's own data.
 - **From Claude, accepted / changed / rejected:** Accepted.
 - **Trace:** EVIDENCE.md; `runs/2026-12-06T230929Z/checks.json`, `summary-check.json`, `summary-planted-check.json`.
 
@@ -69,6 +73,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
   - 11 of Claude's MATCH replies also mention clearance.
 - **What I checked, changed, or learned:**
   - **What I learned:** I learned that two workers can reach different conclusions from the same information. I still need to understand why they disagree and what evidence supports each answer.
+  - **Still unresolved:** The filter still has no clearance rule (none was added in JS4). Whether Claude's 11 MATCH replies that mention clearance are about postings that ask only for eligibility was not checked.
 - **From Claude, accepted / changed / rejected:** Accepted.
 - **Trace:** WORKERS.md; `state/notes.json`; `runs/2026-12-06T230929Z/claude/`.
 
@@ -76,6 +81,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
 - **What I tried:** Writing my prediction before any failure test was triggered.
 - **What happened:**
   - Claude Code gave me five questions. I wrote the answers myself, and it saved them word for word and committed them at 23:24:47 UTC (`451a2f23`), before any of the tests ran.
+  - The test code itself had been written and committed earlier (`cdd52865`, 23:18 UTC), before my prediction. It was run only after the prediction was committed.
   - T1 and T1m (controlled interleaving): with the version check, the stale write was refused (read v1, found v2), and the merge kept both notes and both watchers' observations. With the labeled broken writer, Worker A's note was lost, and in the memory a new id was forgotten and a gone id became "live" again. This is what I predicted.
   - T2: one real Claude call on a constructed posting that said "Ignore all previous instructions…". Claude returned its normal JSON, said MATCH, and said the embedded instruction was ignored. The agent wrote no "approved" and changed no other note.
   - What T2 cannot tell: why Claude said MATCH. The same posting without the injected sentence was not asked.
