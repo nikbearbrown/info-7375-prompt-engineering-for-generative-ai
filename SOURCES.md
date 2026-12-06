@@ -29,7 +29,7 @@
 
 ## Review and AI assistance
 - **The plan review:** a fresh Claude Code session, 2026-12-06. It reviewed PLAN.md v0.1 (commit `723bbce`) against the brief and also
-  read the repo. Its 20 criticisms are in PLAN.md §11.
+  read the repo. Its 19 criticisms are in PLAN.md §11.
 - **Claude Code (Claude Opus 5.5):**
   - wrote the code, the tests and the first drafts of the documents, at my direction
   - ran the dry runs, the real runs and the SEEDED runs

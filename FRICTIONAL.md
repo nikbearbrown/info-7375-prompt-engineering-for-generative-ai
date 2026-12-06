@@ -25,7 +25,7 @@ When I asked what edits I could make, Claude listed gaps it found on re-reading,
 ## 3. The review
 
 I didn't know what the review session was, and asked "what is the review session?". A fresh Claude Code session reviewed v0.1 and
-returned 20 criticisms. It also read the repo, which the plan said it wouldn't. Claude checked each factual claim, and they all held:
+returned 19 criticisms of the plan. It also read the repo, which the plan said it wouldn't. Claude checked each factual claim, and they all held:
 - JS2's permission policy blocked the plan's own steps
 - the planted-error check had nothing to check
 - **my 50% threshold was contradicted by my own data:** Samsara lost 46% of its postings in 25 days

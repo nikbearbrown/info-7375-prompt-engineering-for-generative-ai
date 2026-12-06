@@ -37,7 +37,7 @@ exist now.
 
 | What | Result | Where |
 |---|---|---|
-| PLAN.md v0.1, a review by a fresh Claude Code session, then v1 | 20 criticisms, all accepted; #11 (the 50% threshold against Samsara's real 46%) changed the plan | `PLAN.md` §11–§12 |
+| PLAN.md v0.1, a review by a fresh Claude Code session, then v1 | 19 criticisms, all accepted; #11 (the 50% threshold against Samsara's real 46%) changed the plan | `PLAN.md` §11–§12 |
 | 4 dry runs in throwaway copies | Found two bugs before any real request (a span check reading different text; unchecked board outcomes) | `EVIDENCE.md` §6 |
 | Run A: Day 2 and the diff | 10 requests, 24 s; 277 new, 293 dropped off the list; Kraken's board now 404 | `out/2026-12-06/`, `snapshot/2026-12-06/` |
 | Run B: lookups, claims, checks, report | 31 lookups: 19 postings listed in memory's Day-1 version are gone. 421 claims: 420 matched, 1 disputed | `out/2026-12-06/report.md` |

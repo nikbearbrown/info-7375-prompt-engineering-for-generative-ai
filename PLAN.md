@@ -3,7 +3,7 @@
 Ethan Gomes · INFO 7375 · **v1** · 2026-12-06
 
 **Status: reviewed (§11), not yet run.** v0.1 was written on 2026-11-30, before any JS4 code or run. On 2026-12-06 a fresh Claude Code
-session reviewed it and made 20 criticisms. I accepted all 20, and v1 is the result. The steps below run only after the tools they
+session reviewed it and made 19 criticisms of the plan. I accepted all 19, and v1 is the result. The steps below run only after the tools they
 need are built and tested (§13).
 
 **Status update (added 2026-12-06, after the runs):** Runs A and B ran on 2026-12-06 under this plan; the plan's fingerprint recorded by
@@ -299,7 +299,7 @@ IDs and in Toast's 299. It is committed as a test and also run once, with the ou
 - **Reviewer:** a fresh Claude Code session (2026-12-06), with no memory of building this. I gave it the JS4 brief and v0.1 of this
   file. **It also read the repo** (policy.py, collect_snapshot.py, the Day-1 manifest and raw files, the Samsara 2026-10-31 baseline,
   labels.csv and shortlist.json), so it was not limited to the plan. It edited no files. Its full reply is in Appendix A.
-- **How I verified:** Claude (this session) checked each factual claim against the repo and showed me the output. I accepted all 20
+- **How I verified:** Claude (this session) checked each factual claim against the repo and showed me the output. I accepted all 19
   criticisms as Claude recommended them. Every factual claim held up. The verification was therefore done with Claude's help, not
   independently by me, except where the "How checked" column says otherwise.
 
@@ -324,7 +324,6 @@ IDs and in Toast's 299. It is committed as a test and also run once, with the ou
 | 17 | The injection test breaks the Day-1 hash; "no other change" needs a control; escaping | v0.1 §8 | Accepted | A separate SEEDED fixture board, a control run, seeded IDs never looked up, escaping |
 | 18 | The matrix leaves out "dropped off" and the keep verdict, and misses omissions; C3 on Greenhouse is weak | v0.1 §9 | Accepted | C6, C7, the C4(b) omission scan; Greenhouse C3 not counted |
 | 19 | Two places claim authority over budgets; the tools don't exist yet | The note in `config/budgets.json` | Accepted | §10 "Who changes them"; §13 build order |
-| 20 | The deadline | — | Accepted | Day 2 is collected 2026-12-06 |
 
 **The counterexample that changed the plan (#11).** v0.1 said a board missing more than 50% of its Day-1 postings was a broken response,
 and claimed that "normal turnover over eleven days is well below half". I never checked that. My own data shows Samsara losing 46% of its
@@ -360,7 +359,7 @@ The "Why" column of my own decisions was reworded in my own words on 2026-12-06.
 | 2026-12-06 | The 27 dropped-off lookups go first to postings I labeled in JS3, then to data-related titles | I'd rather find out "fresh is not true" on jobs I judged myself than on sales roles. The trade-off: a hand-picked sample can't give a rate for the whole site, and I don't claim one | |
 | 2026-12-06 | Pay is reported and checked, but nothing relies on it | There's no pay rule in my filter, so nothing ought to depend on pay. All I want is for whatever numbers get reported to be right | |
 | 2026-12-06 | File permissions changed as in §6a (option 4a) | The old permissions would have stopped the plan's own steps from running (review #4). I'd rather sign off on one clear, listed change than shuffle files around to get past the rule, and this way Day 1 and Day 2 stay next to each other in `snapshot/` | |
-| 2026-12-06 | Accepted all 20 review criticisms; #11 is the counterexample that changed the plan | Every factual claim checked out against the repo. I chose #11 because my own data (Samsara's 46%) showed my number was wrong, and I reran that check myself | |
+| 2026-12-06 | Accepted all 19 review criticisms; #11 is the counterexample that changed the plan | Every factual claim checked out against the repo. I chose #11 because my own data (Samsara's 46%) showed my number was wrong, and I reran that check myself | |
 | 2026-12-06 | Build: S0 writes `plan_check_<letter>.txt`, one per run | Found while building (by Claude): Run B writes into Run A's folder (it reads Run A's diffs), so one `plan_check.txt` would be overwritten, which `write:out` doesn't allow | |
 | 2026-12-06 | Dry run (a throwaway copy, no network): the C4/C5 span checks compare against the text the filter read | Found by the dry run: two real Palantir pay quotes were "not in the posting", because the filter cleans Lever text twice and the check cleaned it once. The report was correctly refused. Fixed test-first. **This makes C4(a) and C5's span check share the filter's text cleaning, so they are less independent than §9 says** | Reopens §9 C4/C5 "why it fails differently" |
 | 2026-12-06 | Dry run: board outcome claims are checked against the Day-2 manifest | Found by the second dry run: outcomes were never checked, so the report's board table was empty. Fixed test-first | |
@@ -443,9 +442,9 @@ holds the dead worker's content, which differs from the accepted version 2. Some
 
 ## Appendix A. The review, word for word
 
-The reply from the fresh Claude Code session (2026-12-06), reviewing v0.1 as of commit `723bbce`, exactly as I received it. The only
-change: criticism #20 is left out at my request, because it concerns the course's submission date, not the plan. §11 summarizes it as
-"The deadline".
+The reply from the fresh Claude Code session (2026-12-06), reviewing v0.1 as of commit `723bbce`, exactly as I received it, except that one final
+item about the course schedule, which isn't about the plan, is not reproduced, and one phrase about the schedule in #7 is cut (marked
+[…]).
 
 ```text
 I read PLAN.md against the brief and checked its claims against the repo: policy.py, collect_snapshot.py, the Day-1 manifest and raw files, the Samsara 2026-10-31 baseline, labels.csv and shortlist.json. §11 says the reviewer gets only the brief and PLAN.md, so record that this review also read the repo. I edited no files. The items are ordered by how badly they would break the run.
@@ -477,7 +476,7 @@ The 28-request budget also assumes the 404 board is never retried. GATE §4 stil
 Counterexample: every board times out on Day 2. The 404 board's retry would be request 29, so the run ends budget-exhausted instead of marking that board "not observed."
 7. The run can't re-collect Day 2 on the same day. The Day-2 folder is named by its collection date, and the collector exits if the folder already exists (collect_snapshot.py:34). §5's stop rule asks for a new dated folder.
 
-Counterexample: S3 fails on 2026-12-07. The re-collection is refused because snapshot/2026-12-07/ exists, so the earliest retry is 12-08, the deadline.
+Counterexample: S3 fails on 2026-12-07. The re-collection is refused because snapshot/2026-12-07/ exists, so the earliest retry is the next day […].
 Also run S1 before S2, so a Day-1 failure doesn't use up the one Day-2 collection.
 B. The planted-error check and the edge conditions
 8. The "42 vs 99" check sits where it can't run. S7 runs the claim checks, but S8 writes the report afterwards. The S7 → S8 condition is about the report, which is S8's output, and no step produces a draft or a claims file.
@@ -550,7 +549,5 @@ scripts/check_plan.py
 jsagent/memory.py
 config/js4_budgets.json
 the config-matches-table test
-20. [Left out at my request: it concerns the course's submission date, not the plan.]
-
 The strongest candidates for §11's "counterexample that changed the plan" are #1 (Run B can't pass the checker), #8 (the planted-error check has no draft to check) and #11 (the 50% threshold against Samsara's real 46%). Each is reproducible from files in the repo. Verify them yourself before logging them.
 ```
