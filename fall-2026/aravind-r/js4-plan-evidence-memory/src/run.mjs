@@ -9,8 +9,8 @@
 // Writes only under evidence/runs/<run id>/ and state/ (config/permissions.json write_roots).
 // A SEEDED run (--seed) sends no listing request and no liveness request; its run id ends in
 // -SEEDED and every listing fact it remembers has provenance method "seeded".
-// STALE_WRITE at commit: this version stops with nothing written (exit 12). The re-read-and-merge
-// retry in PLAN.md §4 is not built yet (review #7, open until PREMORTEM.md is committed).
+// STALE_WRITE at commit: re-read, merge this run's own results onto the newer memory, and try the
+// compare-and-swap once more; a second STALE_WRITE stops with nothing written (exit 12).
 import { readFileSync, writeFileSync, appendFileSync, existsSync } from 'node:fs';
 import { join, resolve, dirname, relative, sep, isAbsolute } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -260,17 +260,41 @@ export async function runAgent({
           }
           trace({ event: 'hold_released', waited_ms: Date.now() - h0 });
         }
-        if (beforeCommit) await beforeCommit();
-        try {
-          const w = writeMemory(statePath, next, { expectedVersion: versionBefore, runId, now });
-          committed = true;
-          trace({ event: 'memory_commit', path: rel(statePath), version_before: versionBefore, version_after: w.version, content_hash: w.content_hash });
-        } catch (e) {
-          if (e.code !== 'STALE_WRITE' && e.code !== 'MEMORY_LOCKED') throw e;
-          trace({ event: e.code === 'STALE_WRITE' ? 'stale_write' : 'memory_locked', expected: e.expected ?? versionBefore, current: e.current ?? null, message: e.message });
-          notes.push(`${e.code}: ${e.message}. This run's memory changes were not written; the memory on disk is the other writer's. (Re-read and merge is not built yet: review #7.)`);
-          worse('error');
-          stop(['summarize', 'verify_summary'], e.code);
+        // Compare-and-swap. On one STALE_WRITE: re-read the newer memory (integrity-checked),
+        // re-apply THIS run's own listing, liveness and claims onto it, and try once more against
+        // its version. No request or claude call is repeated; the base, the content written and
+        // the expected version all differ from the first attempt. A second STALE_WRITE stops
+        // the commit with nothing written (PLAN.md section 4; PREMORTEM.md).
+        let baseVersion = versionBefore; let candidate = next;
+        for (let attempt = 1; attempt <= 2 && !committed; attempt++) {
+          if (beforeCommit) await beforeCommit({ attempt });
+          try {
+            const w = writeMemory(statePath, candidate, { expectedVersion: baseVersion, runId, now });
+            committed = true;
+            trace({ event: 'memory_commit', path: rel(statePath), attempt, version_before: baseVersion, version_after: w.version, content_hash: w.content_hash });
+          } catch (e) {
+            if (e.code !== 'STALE_WRITE' && e.code !== 'MEMORY_LOCKED') throw e;
+            trace({ event: e.code === 'STALE_WRITE' ? 'stale_write' : 'memory_locked', attempt, expected: e.expected ?? baseVersion, current: e.current ?? null, message: e.message });
+            if (e.code === 'STALE_WRITE' && attempt === 1) {
+              const cur = readMemory(statePath);
+              let merged;
+              try { merged = applyRun(cur, run); } catch (e2) {
+                if (e2.code !== 'SEED_OLDER_THAN_MEMORY') throw e2;
+                trace({ event: 'seed_refused', message: e2.message }); notes.push(`Memory not written after STALE_WRITE: ${e2.message}`); worse('error');
+                stop(['summarize', 'verify_summary'], 'SEED_OLDER_THAN_MEMORY'); break;
+              }
+              trace({ event: 'merge_retry', base_version: cur.version, base_updated_by_run: cur.updated_by_run ?? null, first_content_hash: candidate.content_hash, merged_content_hash: merged.content_hash, boards_reapplied: run.boards.filter(b => b.ok).map(b => b.board) });
+              notes.push(`STALE_WRITE: memory moved from v${baseVersion} to v${cur.version} (written by ${cur.updated_by_run}) after this run read it. The run re-read v${cur.version}, re-applied its own results onto it, and tried the compare-and-swap once more.`);
+              baseVersion = cur.version; candidate = merged;
+              continue;
+            }
+            notes.push(e.code === 'STALE_WRITE'
+              ? `memory contention: nothing written. A second STALE_WRITE after the merge (${e.message}). This run's memory changes were not written.`
+              : `${e.code}: ${e.message}. Nothing written; a lock is not retried.`);
+            worse('error');
+            stop(['summarize', 'verify_summary'], e.code);
+            break;
+          }
         }
       }
       if (committed) {
