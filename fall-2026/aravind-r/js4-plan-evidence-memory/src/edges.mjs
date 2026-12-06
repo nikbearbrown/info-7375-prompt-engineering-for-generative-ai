@@ -152,15 +152,31 @@ export const PREDICATES = {
     return f;
   },
 
-  // diff -> verify_liveness, commit_memory
-  E_diff({ listingIds, memoryLiveIds, diff }) {
+  // diff -> verify_liveness, commit_memory. Fix 4e (review #3): scoped per board. A board whose
+  // listing failed is excluded from both sides: its remembered ids are neither removed nor kept.
+  E_diff({ boards, diff }) {
     const f = [];
-    const L = new Set(listingIds);
-    const M = new Set(memoryLiveIds);
-    const want = { added: new Set(minus(L, M)), removed: new Set(minus(M, L)), kept: new Set([...L].filter(x => M.has(x))) };
-    for (const k of Object.keys(want)) {
-      const got = new Set(diff?.[k] ?? []);
-      if (!setEq(got, want[k]) || (diff?.[k] ?? []).length !== got.size) f.push(`${k}: got ${got.size} id(s), recomputed ${want[k].size} (missing ${minus(want[k], got).slice(0, 3).join(',') || '-'}, extra ${minus(got, want[k]).slice(0, 3).join(',') || '-'})`);
+    if (!Array.isArray(boards) || boards.length === 0) return ['no boards given to recompute the diff'];
+    const got = diff?.boards ?? {};
+    const excluded = new Set(diff?.excluded ?? []);
+    const known = new Set(boards.map(b => b.board));
+    for (const k of Object.keys(got)) if (!known.has(k)) f.push(`diff has unknown board ${k}`);
+    for (const x of excluded) if (!known.has(x)) f.push(`diff excludes unknown board ${x}`);
+    for (const b of boards) {
+      if (b.listing_ok !== true) {
+        if (got[b.board] !== undefined) f.push(`${b.board}: listing failed, so it must not appear in the diff (no removed, no kept), but it does`);
+        if (!excluded.has(b.board)) f.push(`${b.board}: listing failed, so it must be listed in diff.excluded`);
+        continue;
+      }
+      if (excluded.has(b.board)) f.push(`${b.board}: listing succeeded but the board is excluded`);
+      const L = new Set(b.listingIds);
+      const M = new Set(b.memoryLiveIds);
+      const want = { added: new Set(minus(L, M)), removed: new Set(minus(M, L)), kept: new Set([...L].filter(x => M.has(x))) };
+      for (const k of Object.keys(want)) {
+        const arr = got[b.board]?.[k] ?? [];
+        const g = new Set(arr);
+        if (!setEq(g, want[k]) || arr.length !== g.size) f.push(`${b.board} ${k}: got ${g.size} id(s), recomputed ${want[k].size} (missing ${minus(want[k], g).slice(0, 3).join(',') || '-'}, extra ${minus(g, want[k]).slice(0, 3).join(',') || '-'})`);
+      }
     }
     return f;
   },
