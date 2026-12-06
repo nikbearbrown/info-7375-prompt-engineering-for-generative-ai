@@ -1,0 +1,39 @@
+# Clean extraction of ONLY this folder at commit 51a767ab (run 2026-12-06 by Claude Code: sh scripts/clean_extract_check.sh 51a767ab).
+# The next commit adds only this file. Temp path shortened to <tmp>.
+extracted 51a767ab:fall-2026/aditya-r/js4-plan-evidence-memory to a fresh directory (192 files)
+
+Python 3.12.8
+58 passed in 2.77s
+=== mutation check ===
+CAUGHT  M1 stale write accepted (overwrite)
+CAUGHT  M2 negatives written for an inconsistent board
+CAUGHT  M3 no earlier positive observation called relisted
+CAUGHT  M4 board first capture not flagged
+CAUGHT  M5 verifier accepts a mismatched value
+CAUGHT  M6 fact written without a source
+CAUGHT  M7 posting text changes a transition
+CAUGHT  M8 not_observed then present called relisted
+CAUGHT  M9 digest says 'closed' for an absence
+   "F020"
+  ],
+  "planted_fact": "F020"
+ },
+ "two_date_diff_E18": true,
+ "premortem_forced": {
+  "rejections": 1,
+  "both_survived": true,
+  "accepted_v2_unchanged": true
+ },
+ "premortem_control_lost_gh_update": true,
+ "injection_ok": true,
+ "committed_seeded_versions_reproduced": true,
+ "committed_memory_chain_ok_to_version": 7,
+ "committed_digest": "out/runs/20261206T205828Z_digest/digest.md",
+ "committed_digest_reverified": "PASS",
+ "committed_digest_regenerated_identically": true,
+ "committed_planted_copy_reverified": [
+  "F037"
+ ],
+ "ALL_OK": true
+}
+clean extraction check finished (exit codes above); removing <tmp>
