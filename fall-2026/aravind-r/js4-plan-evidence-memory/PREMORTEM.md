@@ -127,3 +127,22 @@ The merge was built test-first (`78bbc614` red, `c70f79ad` green), and then the 
 - No warning, conflict record or failed edge says that a `gone` from a 404 was overwritten by an older listing. The merge silently picks the last writer.
 
 If this prediction holds, it is a finding about the design, not a pass.
+
+### Trigger #3 result, 2026-12-06 (run `evidence/runs/20261206T220807Z-premortem-trigger-3-same-posting-SIMULATED/`, SIMULATED)
+
+**The prediction held. This is a finding against the design.**
+
+| | v1 | v2 (A) | v3 (B, after merge) |
+|---|---|---|---|
+| `gh-stripe:1001` status | live (listing) | **gone** (single-posting 404, method check) | **live** (B's older listing, method api) |
+
+- Both watchers exited 0. B's run had 0 failed edges.
+- B's report says only that memory moved and that B re-applied its results. Nothing says that a `gone` backed by a 404 was overwritten by an older listing. The merge silently picked the last writer.
+
+**Worse than predicted:**
+- B's `merge_retry` event shows `merged_content_hash` **equal to** `first_content_hash` (`d6868576…`). On a board both watchers own, re-applying B's run onto v2 produced exactly what B would have written onto v1.
+- Every posting on that board was overwritten with B's facts: all three records in v3 carry B's `last_seen_run`, and none of v2's records survive unchanged.
+- So on an overlapping board the "merge" is in effect an identical retry, and A's whole update is lost. That is the classic lost update, through the merge path instead of around the compare-and-swap.
+- The trigger #2 result holds only because its watchers' boards were disjoint.
+
+**Not fixed.** A fix would need per-fact precedence, for example that a newer check or fetch time wins, or that a `gone` from a 404 is never reset by an older listing. Or it would need a refusal to merge when the boards overlap. Neither is built.
