@@ -1,0 +1,9 @@
+# The JS4 folder's absolute path is replaced by <js4> (3 places); nothing else is edited.
+$ PYTHONDONTWRITEBYTECODE=1 /opt/anaconda3/bin/python3 run_day.py --live --run-id day1-2026-12-05 --seed 20261205
+started: 2026-12-05 22:36:04 EST / 2026-12-06T03:36:04Z   HEAD a8e78c7f (+ uncommitted run_day.py --seed pass-through, IMPLEMENTATION-NOTES 11)
+FINISHED  openai  <js4>/runs/day1-2026-12-05/openai  requests=1  counts={'new': 247, 'reappeared': 0, 'still_listed': 637, 'not_listed': 188, 'listed_in_memory': 825, 'postings': 884}
+FINISHED  anthropic  <js4>/runs/day1-2026-12-05/anthropic  requests=11  counts={'new': 155, 'reappeared': 0, 'still_listed': 512, 'not_listed': 165, 'listed_in_memory': 677, 'postings': 667}
+S12 PASSED: 0 problem(s)  ->  <js4>/checks/day1-2026-12-05/checks.json
+workers: anthropic exit 0, openai exit 0; S12 exit 0
+exit code: 0
+ended: 2026-12-05 22:36:09 EST / 2026-12-06T03:36:09Z

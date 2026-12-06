@@ -29,6 +29,8 @@ def main(argv=None):
     ap.add_argument("--demo", help="with --seeded: the demo/<name> folder to use")
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--earlier", help="an earlier run id, for S12's two-run diff")
+    ap.add_argument("--seed", type=int, help="S6's lookup seed (PLAN §4: 20261205 on day 1, 20261206 on day 2); "
+                                             "without it each worker uses the UTC date, which is already the next day after 19:00 ET")
     a = ap.parse_args(argv)
     if a.live:
         runs, memory, checks, extra = HERE / "runs", HERE / "memory", HERE / "checks", ["--mode", "live"]
@@ -38,6 +40,8 @@ def main(argv=None):
         base = HERE / "demo" / a.demo
         runs, memory, checks = base / "runs", base / "memory", base / "checks"
         extra = ["--mode", "seeded", "--replay", a.seeded, "--runs-dir", str(runs), "--memory-dir", str(memory)]
+    if a.seed is not None:
+        extra += ["--seed", str(a.seed)]
     if not (memory / "postings.json").is_file():
         print(f"REFUSED: {memory} has no memory yet; run build_memory_v1.py first", file=sys.stderr)
         return 2
