@@ -20,9 +20,9 @@
 | JS4 fixtures (SEEDED and PLANTED) | synthetic | GitHub: JS4 branch | As submitted coursework | No deletion planned | FACT |
 | JS5 derived evidence and demonstration audit records | internal | GitHub: JS5 branch | As submitted coursework | No deletion planned | RULE: only demonstration and fictional-persona records are committed; personal approval decisions for a real search stay local |
 | Priya Nair persona (JS1–JS3) | synthetic | GitHub: JS1–JS3 folders | As submitted coursework | No deletion planned | FACT: fictional, from the Reallocation Engine (`search/examples/priya-nair/`), marked "FICTIONAL EXAMPLE PERSONA"; example.com email and 555 phone number |
-| JS3 committed raw responses (`runs/` for November 17 and 19) | **personal**: two Databricks files name recruiters (8 and 11 mentions); the Plaid files contain a company role address, not a person's | GitHub: public in JS3's history on my fork and in PR #48 | Indefinitely, in Git history | Cannot follow the 30-day rule | **UNRESOLVED**: committed before JS4's "not redistributed" rule; awaiting guidance (section 5) |
+| JS3 committed raw responses (`runs/` for November 17 and 19) | **personal**: two Databricks files name recruiters (8 and 11 mentions); the Plaid files contain a company role address, not a person's | GitHub: public in JS3's history on my fork and in PR #48 | Indefinitely, in Git history | Cannot follow the 30-day rule | **UNRESOLVED**: committed before JS4's "not redistributed" rule; no guidance was requested: I decided not to request it, and the issue remains unresolved (section 5) |
 | My name | personal | Project documents in JS1–JS5 | As submitted coursework | — | FACT: included by my choice |
-| My Mac home path | personal | 25 committed log files: 1 in JS3, 24 in my final-project-film and week-01-video folders on the course repository's main branch | Indefinitely, in Git history | — | **UNRESOLVED**: awaiting guidance (section 5). RULE: future evidence must not record local home paths |
+| My Mac home path | personal | 25 committed log files: 1 in JS3, 24 in my final-project-film and week-01-video folders on the course repository's main branch | Indefinitely, in Git history | — | **UNRESOLVED**: no guidance was requested: I decided not to request it, and the issue remains unresolved (section 5). RULE: future evidence must not record local home paths |
 | My real résumé, contacts, tracker and private conversations | personal | Outside JS5 entirely | — | — | FACT: never used or committed in JS5 |
 | Temporary copies made by tools (e.g. Claude Code scratch folders) | unknown | Local temporary folders | Unknown | Checked at deletion time | RULE |
 
@@ -48,7 +48,7 @@ Deleting the working files does not remove copies already committed to Git histo
 ## 2. Owners
 
 - **I decide** what the agent may do. Only I can approve a proposal (APPROVAL.md section 2.2).
-- **Pausing (RULE, to be tested):** if a local `PAUSED` file exists, the agent refuses to start at S0, processes no postings, and records `paused_by_owner`. Only I authorize removing the file and restarting the agent.
+- **Pausing (tested in `tests/test_pause.py` (`gate.s0_check`); not called by any run script):** if a local `PAUSED` file exists, the agent refuses to start at S0, processes no postings, and returns the status `paused_by_owner` (nothing is written). Only I authorize removing the file and restarting the agent.
 - The agent stops before any further collection or processing if I identify a privacy issue or revoke permission; I do this by creating the `PAUSED` file.
 - **My instructor or TA** can require me to stop or correct something for the course, but cannot approve job recommendations on my behalf.
 
@@ -109,3 +109,14 @@ Other deferral rules, from APPROVAL.md: conflicting authorization wording escala
 - **Not checked:** the future redaction rule (no new live run in JS5).
 - **Not checked:** whether backups or other tools hold further copies of the raw files.
 - **Not checked:** whether the recruiters gave any consent beyond the public job posting; no consent for this project is documented.
+
+---
+
+## Corrections (Dec 5, 2026)
+
+Reason for all three: the independent review of December 4, 2026 (`evidence/review/REVIEW-2026-12-04.md`), finding 5 (corrections 1 and 2) and finding 7 (correction 3). Nothing else in this register was changed.
+
+1. **Section 1, JS3 committed raw responses, Status.** Old: "awaiting guidance (section 5)". New: "no guidance was requested: I decided not to request it, and the issue remains unresolved (section 5)". Reason: no guidance was requested, as section 5 already states; no one was contacted.
+2. **Section 1, My Mac home path, Status.** Old: "awaiting guidance (section 5)". New: "no guidance was requested: I decided not to request it, and the issue remains unresolved (section 5)". Reason: as correction 1.
+3. **Section 2, Pausing.** Old: "Pausing (RULE, to be tested)". New: "Pausing (tested in `tests/test_pause.py` (`gate.s0_check`); not called by any run script)". Reason: the pause check has tests that pass, but neither committed run script calls it.
+4. **Section 2, Pausing.** Old: "and records `paused_by_owner`". New: "and returns the status `paused_by_owner` (nothing is written)". Reason: s0_check returns the status but writes no record (found while making correction 3).
