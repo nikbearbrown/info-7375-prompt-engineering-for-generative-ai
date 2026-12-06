@@ -197,3 +197,17 @@ The original rows are kept above as *Was* quotes, and the plan as reviewed is co
 - **Preflight gate.** `src/preflight.mjs` runs plan-check before any run, saves `plan-check.txt` in the run's folder, and refuses the run (exit 12) unless it prints `runnable: YES`.
 
 Still open from the review: #6 (the rest), #7, #8, #9, #10, as listed in §7.
+
+### Revision 3, 2026-12-06: an evidence-targets mode for one run (day 3b)
+
+**Finding.** In the day-3 live run (`20261206T221652Z-day3-live`), all 6 claude calls succeeded. But the 6 postings the filter shortlisted (§1, step 5) contain no pay figure and no work-authorization sentence; the source scan is saved in that run folder. The model correctly returned only location claims. So quote-grounding and pay, the two checks that matter most for sponsorship and pay, have **never seen a live model claim**. The shortlist ranks postings by fit for the persona, and fit says nothing about whether a posting has the text those checks need.
+
+**Change.**
+- `plan.json` is now version 1.2.0. The `score` step gains a mode, `--evidence-targets <file>`. In that mode the filter still scores every posting, but the shortlist sent to `extract_claims` is a fixed list of postings, chosen before the run by a committed, deterministic scan:
+  - postings with a pay pattern;
+  - postings with work-authorization wording.
+- `E_scores` changes in this mode only. Every shortlisted id must be in the targets file and in today's listing, and the shortlist is still capped at `max_claude_calls`. A targeted posting may have the decision `reject`.
+- A target id missing from today's listing is recorded and skipped.
+- **The mode is for one run (day 3b), labeled in its run id.** It is not the default.
+
+**This reopens the step-5 shortlist decision.** Choosing what to extract by persona fit means the claim checks are exercised only by chance. Whether the default shortlist should also guarantee some posting with pay or work-authorization text is not decided here.

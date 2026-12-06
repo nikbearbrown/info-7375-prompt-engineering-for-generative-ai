@@ -1,6 +1,6 @@
 {
-  "plan_version": "1.1.0",
-  "_revision": "1.1.0, 2026-12-06 (PLAN.md Revision 1): network steps declare request shapes, checked against the policy routes by plan-check; E_liveness evidence revised. 1.0.0 is commit de620223.",
+  "plan_version": "1.2.0",
+  "_revision": "1.2.0, 2026-12-06 (PLAN.md Revision 3): score step gains the --evidence-targets mode and E_scores its evidence for that mode. 1.1.0 (PLAN.md Revision 1): network steps declare request shapes, checked against the policy routes by plan-check; E_liveness evidence revised. 1.0.0 is commit de620223.",
   "written": "2026-12-06",
   "_paths": "{run} is the run id, <UTC stamp>-<label>; every per-run file lives under evidence/runs/{run}/. Steps run once per run; steps marked per_board do their work for each board in config/boards.json.",
   "config": { "budget": "budget.json", "permissions": "config/permissions.json", "boards": "config/boards.json" },
@@ -69,7 +69,7 @@
       "cost": {}
     },
     {
-      "id": "score", "does": "Score every posting with the JS3 filter (FILTER.md v1.1.0-e); shortlist the top keep/cannot_tell postings, at most budget.max_claude_calls of them.",
+      "id": "score", "does": "Score every posting with the JS3 filter (FILTER.md v1.1.0-e); shortlist the top keep/cannot_tell postings, at most budget.max_claude_calls of them. (1.2.0, Revision 3) In --evidence-targets mode the shortlist is instead the committed list of target postings that are in today's listing, in file order, at most budget.max_claude_calls; the filter still scores every posting.",
       "tool": "src/filter.mjs", "binaries": ["node"], "depends_on": ["normalize"],
       "inputs": ["postings", "filter_spec", "prefs"], "outputs": ["scores"],
       "permissions": { "network": [], "writes": ["evidence/runs/{run}/scores.json", "evidence/runs/{run}/trace.jsonl"], "claude": false },
@@ -139,7 +139,7 @@
     { "from": "read_memory", "to": "diff", "predicate": "E_memory_read", "evidence": "memory absent (baseline), or: version is an integer >= 1, content_hash = sha256(canonical JSON of postings), and every posting has >= 1 provenance record with board, url, fetched_at (ISO UTC), run_id, method in api|seeded|model|check, source_file" },
     { "from": "normalize", "to": "score", "predicate": "E_normalized", "evidence": "postings count = raw count - postings skipped for a null id; ids unique non-empty strings; each url is https; each provenance.source_sha256 equals the raw file's sha256" },
     { "from": "normalize", "to": "diff", "predicate": "E_normalized", "evidence": "same as normalize -> score" },
-    { "from": "score", "to": "extract_claims", "predicate": "E_scores", "evidence": "exactly one score per posting id; decision in keep|cannot_tell|reject; every shortlisted id has decision keep or cannot_tell; shortlist length <= budget.max_claude_calls" },
+    { "from": "score", "to": "extract_claims", "predicate": "E_scores", "evidence": "exactly one score per posting id; decision in keep|cannot_tell|reject; every shortlisted id has decision keep or cannot_tell; shortlist length <= budget.max_claude_calls. (1.2.0) In --evidence-targets mode: every shortlisted id is in the targets file and in today's postings (any decision); shortlist length <= budget.max_claude_calls" },
     { "from": "diff", "to": "verify_liveness", "predicate": "E_diff", "evidence": "(revised 1.1.0, fix 4e) per board: for each board whose listing succeeded, added = listing ids - remembered live ids, removed = remembered live ids - listing ids, kept = the intersection, recomputed from postings.json and memory-before.json and compared as exact sets; a board whose listing failed is in diff.excluded and absent from the diff, so none of its remembered ids is removed or kept" },
     { "from": "diff", "to": "commit_memory", "predicate": "E_diff", "evidence": "same as diff -> verify_liveness" },
     { "from": "extract_claims", "to": "verify_claims", "predicate": "E_claims", "evidence": "unique claim_ids; every claim is about a shortlisted posting; type in location|remote|sponsorship|pay; method in model|rule; a sponsorship claim has a non-empty quote; a pay claim has numbers[] of finite numbers" },
