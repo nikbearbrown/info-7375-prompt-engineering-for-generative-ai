@@ -1,6 +1,74 @@
 # Job-Search Agent 5 — The Gate, the Register, and the Supervised Run
 
-Work in progress. The full README (language, toolchain, exact commands, what ran, sign-off) is written at the end of JS5.
+An approval gate, an AI-use register and a supervised run for the job-search agent built in JS1–JS4. The gate reviews the agent's November 28, 2026 shortlist offline; JS5 makes no live network request.
+
+## Language and toolchain
+
+- **Language:** Python 3, standard library only (no third-party packages). `agent/js3/rule.py` imports a `persona` module only inside a function nothing in JS5 calls; that module is not in JS5 (ACTION-SURFACE.md).
+- **Python:** 3.12.2 (all saved test runs).
+- **Test runner:** `unittest` from the standard library.
+- **Version control:** git 2.54.0 (Apple Git-157), on macOS 26.7.3.
+- **Assistants:** Claude Code (Opus 5.5) and Claude Chat; see SOURCES.md.
+
+## Commands
+
+From the repository root:
+
+```bash
+cd fall-2026/swathi-e/js5-gate-register-run
+```
+
+Run the full suite (144 tests, offline; `tests/_support.py` blocks network access):
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests
+```
+
+The same, listing each test:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -v
+```
+
+Saved test logs are in `evidence/test-runs/` (home path replaced with `~`).
+
+**Local-file dependency (review finding 8):** `test_evaluation_set.Case12DescriptionTests` reads the November 28 raw Stripe listing from the JS4 folder (`js4-plan-evidence-memory/evidence/live-raw/`), which is local only and never committed (REGISTER.md section 1). Where that file is absent, on another machine or after the planned December 28, 2026 deletion, the test skips, and the run reports it as skipped rather than passed. All saved runs above were made with the file present.
+
+The C5 and C7b scripts (`evidence/runs/*/run.py`) each ran once and refuse to overwrite their own folders. They are not commands to re-run; PACKET.md describes the C5 reproduction in a separate worktree.
+
+## What ran
+
+| When (2026) | Step | What ran | Result | Commit | Record |
+|---|---|---|---|---|---|
+| Dec 3, 22:57 UTC | C3b red | full suite against gate stubs | 95 tests: 12 pass, 83 `NotImplementedError` | `aed97bf7` | `evidence/test-runs/C3b-red-run.txt` |
+| Dec 3, 23:17 UTC | C4 red run 2 | full suite after the decision tests, before gate code | 123 tests, failing before the gate code (errors=117 in unittest's count) | `69cc4f1c` | `evidence/test-runs/C4-red-run-2.txt` |
+| Dec 4, 00:16 UTC | C4 green | full suite after the gate code | 130/130 pass | `69cc4f1c` | `evidence/test-runs/C4-green-run.txt` |
+| Dec 4, 00:47 UTC | C5 | controlled failure, real clock, SEEDED posting 9000003, run once | filter shortlisted it; gate REFUSED; owner review recorded | `044593d8` | `evidence/runs/c5-controlled-failure/` |
+| Dec 4, 21:25 UTC | C7b | gate demonstration on the November 28 proposal, run once | simulated-clock approval; F1 and F2 refused; real-clock DEFER | `72f6000a` | `evidence/runs/c7-gate-demonstration/` |
+| Dec 4, 21:53 UTC | Review | independent review in a fresh Claude Code session (read-only, offline; one in-memory probe) | 10 findings | `c59b1b64` | `evidence/review/REVIEW-2026-12-04.md` |
+| Dec 6, 02:32 UTC (Dec 5 ET) | C9 red | full suite with the new run-record tests | 140 tests: 7 failures, 2 errors, all new | `4269d560` | `evidence/test-runs/C9-red-run.txt` |
+| Dec 6, 02:33 UTC (Dec 5 ET) | C9 green | full suite after the gate change | 140/140 pass | `9886fccb` | `evidence/test-runs/C9-green-run.txt` |
+| Dec 6, 02:38 UTC (Dec 5 ET) | C9b red | full suite with missing-source and required-run-record tests | 144 tests: 4 failures, all new | `173c22f0` | `evidence/test-runs/C9b-red-run.txt` |
+| Dec 6, 02:42 UTC (Dec 5 ET) | C9b green | full suite after the gate change and run-record-only test call updates | 144/144 pass | `dc30f6a6` | `evidence/test-runs/C9b-green-run.txt` |
+
+Exact run times are in each log's header. **Network:** JS5 made no live request. The only live GET requests behind this work were JS4's single November 28 run (8 requests to `boards-api.greenhouse.io`; ACTION-SURFACE.md).
+
+## Packet documents
+
+[PACKET.md](PACKET.md) indexes the ten Chapter 15 documents:
+
+1. Brief: [BRIEF.md](BRIEF.md)
+2. Data-boundary: [REGISTER.md](REGISTER.md) section 1
+3. Action-surface map: [ACTION-SURFACE.md](ACTION-SURFACE.md)
+4. Plan: [JS4 PLAN.md](https://github.com/BESWATHI/info-7375-prompt-engineering-for-generative-ai/blob/07bf7f9a75a7af3095df42b7bf2f8b67fe0f9e7f/fall-2026/swathi-e/js4-plan-evidence-memory/PLAN.md) and the JS5 steps in PACKET.md
+5. Gates: [APPROVAL.md](APPROVAL.md)
+6. Pre-mortem: [PREMORTEM.md](PREMORTEM.md)
+7. Evidence: [CLAIM-EVIDENCE.md](CLAIM-EVIDENCE.md), [evidence/runs/](evidence/runs/), [evidence/test-runs/](evidence/test-runs/)
+8. Artifact: [evidence/runs/c7-gate-demonstration/proposal.json](evidence/runs/c7-gate-demonstration/proposal.json) and [evidence/runs/c5-controlled-failure/](evidence/runs/c5-controlled-failure/)
+9. Audit note: [AUDIT-NOTE.md](AUDIT-NOTE.md) and [evidence/review/REVIEW-2026-12-04.md](evidence/review/REVIEW-2026-12-04.md)
+10. Transfer reflection: [TRANSFER-REFLECTION.md](TRANSFER-REFLECTION.md)
+
+Also: [PROVENANCE.md](PROVENANCE.md) (files reused from JS4) and [SOURCES.md](SOURCES.md) (contributions).
 
 ## Implementation choices (2026-12-03)
 
@@ -27,7 +95,7 @@ One test written before the gate code was changed after the C4 red run. Only its
 
 - **Test:** `tests/test_approval_lifecycle.py`, `PendingTests.test_approving_another_proposal_leaves_this_one_pending` (APPROVAL.md 3.3: approving another proposal does not approve the pending one).
 - **Reason:** the original setup (C3b) made the "other" proposal by appending " (other run)" to the recorded title of posting 8128744. Decision 14, made after C3b, correctly refuses any proposal whose title differs from the saved run record, so that setup could no longer produce an approval.
-- **Change:** the other proposal is now built, unaltered, from a different valid SEEDED run record (`no_phrase_control` from `fixtures/authorization_seeded.json`, a different run_id) and approved at its own fixture time plus one hour. The import line gained the SEEDED helpers it needs. The test's purpose and both assertions are unchanged, and no other existing test was changed.
+- **Change:** the other proposal is now built, unaltered, from a different valid SEEDED run record (`no_phrase_control` from `fixtures/authorization_seeded.json`, a different run_id) and approved at its own fixture time plus one hour. The import line gained the SEEDED helpers it needs. The test's purpose and both assertions are unchanged, and no other existing test was changed (at C4; see the Dec 5 subsection below).
 
 Decision 11 had no test in C4's first pass. Its tests were added afterwards, before its gate code, in a new file `tests/test_decision11.py`; they failed (missing functions) and then passed after the implementation.
 
