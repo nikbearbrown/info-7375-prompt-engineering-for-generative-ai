@@ -97,4 +97,63 @@ This showed me that passing tests doesn't automatically mean the gate is safe. I
 
 I'll preserve the original review, correct the stale-data bypass test-first, complete the required documents and record any limitations that remain.
 
-**Gap Account:** To be completed after the corrections, including what this independent review could not observe or verify.
+## Part 3 — Corrections and Gap Account
+
+**Date:** December 5, 2026
+
+### Corrections I made after the independent review
+
+The review helped me find problems my original tests had missed. I separated what I actually corrected from the limitations I chose to keep visible.
+
+**Finding 1 — Stale-data approval bypass (fixed, test-first)**
+
+This was the most serious issue, and I had not predicted it. The reviewer demonstrated that altered timestamps, source hashes, and K2/K3 values could make November 28 data appear valid under the real clock because the gate trusted fields in the proposal instead of comparing them with the saved run record.
+
+I specified the expected outcomes before the regression tests were written. The first RED commit, `4269d560`, reproduced the problem; the first GREEN commit, `9886fccb`, made `decide` and `approve` compare the proposal's sources and K2/K3 with the saved run record. That first correction was still incomplete: `check_use` could omit the run record, and missing board sources were not refused.
+
+I decided to finish those checks rather than leave a bypass. The C9b RED commit, `173c22f0`, recorded four failing new tests. The C9b GREEN commit, `dc30f6a6`, made the run record mandatory for `check_use` and `proposal_status`, and made missing board sources cause REFUSE with `run_record_mismatch`. The full suite then passed **144/144 tests**. Twenty-seven existing test calls were updated only to pass the run record; each is listed in README.md. No existing assertions or expected outcomes were changed.
+
+I see this as a tested correction to the demonstrated bypass, not proof that every possible malformed input or future data source is safe.
+
+**Findings 5 and 7 — REGISTER wording (corrected, not code fixes)**
+
+The reviewer found that REGISTER.md said guidance was awaited, even though I had decided not to request it. I corrected the entries to say that no guidance was requested and the privacy issues remain unresolved. I did not contact the TA or claim that I had.
+
+I also corrected the pause description. `gate.s0_check` is tested, but neither committed run script calls it, and the function **returns** `paused_by_owner` instead of writing an audit event. The dated corrections and their reasons are in REGISTER.md. The commits are `a7c1d1e1` and `fa1046d8`.
+
+### What remains unresolved or unfinished
+
+**Finding 2 — Submission documents:** The reviewer was right that the submission was incomplete at the time. I am finishing README, SOURCES, FRICTIONAL, the packet, final reflection and sign-off before submission; I will not mark an unfinished item complete.
+
+**Finding 3 — Incomplete audit trail:** I chose to document this instead of adding another code change. `decide` and `check_use` return refusal and deferral results without automatically appending all of them to the gate's audit log; review-session plans are also returned in memory, not persisted. The C7b demonstration's one-line audit log makes this limitation visible. This does not fully meet the event-recording behavior described in APPROVAL.md.
+
+**Finding 4 — Approver identity:** The gate checks a string naming me but does not authenticate the person entering it. Demonstration events created by scripts at my instruction can use that string without identifying the script as the actor. I will not treat those entries as independently verified human approvals.
+
+**Finding 6 — Packet index:** PACKET.md still needs a final update to link the completed audit note, gate demonstration, reflection and supporting records. I will verify those links rather than claim the index is finished now.
+
+**Finding 7 — Pause integration:** The REGISTER wording is now accurate, but the pause check has not been integrated into or demonstrated by the committed run scripts.
+
+**Finding 8 — Local raw-file test:** One test requires a locally held November 28 raw file and can be skipped when that file is absent. I will describe this in README and not assume the same test coverage on another machine.
+
+**Finding 9 — AI contribution records:** SOURCES.md needs to accurately identify the contributions to tests, code and writing. The missing and inconsistent credits have not yet been fully reconciled.
+
+**Finding 10 — Controlled-failure independence:** C5 met the predict, trigger, catch and recover sequence, but the outcome was checked in memory beforehand, and the filter and gate share a text-processing helper. I will not describe that demonstration as fully independent.
+
+The remaining privacy and retention issues in REGISTER.md are also unresolved. The planned December 28 deletion of local raw files has not happened, and deleting local files would not erase earlier public Git history.
+
+### Gap Account — What this reviewer could not verify
+
+The fresh-session reviewer examined code and saved evidence offline at commit `f4f27bfd`, **before** my C9, C9b and REGISTER corrections. Its review was useful, but it could not establish everything I would need to trust the workflow in a real search.
+
+1. **Current job availability:** The reviewer could see that Stripe posting 8128744 appeared in the November 28 listing, not whether it is still open now. That posting was not directly looked up in the saved K1 controls.
+2. **Recruiter consent and old public history:** Reading the repository could not establish consent for retaining recruiters' names, or make the earlier public Git history disappear.
+3. **Work-authorization meaning:** A phrase list cannot determine an employer's actual sponsorship policy, immigration requirements, or an applicant's eligibility. That needs reliable outside clarification.
+4. **Human review and identity:** The reviewer could inspect event strings and my written account, but could not authenticate who entered an approval or independently verify each human review action.
+5. **Real-person relevance:** The filter was built for the fictional Priya Nair persona. The reviewer could not show that its criteria fit my real résumé or another applicant's situation; my real résumé was not used.
+6. **Shared blind spots:** The reviewer was in a fresh Claude Code session, but the same tool family helped implement the gate and tests. A separate session reduces direct development context; it does not guarantee independent assumptions or catch all errors.
+7. **Corrected code after the review:** **The Finding 1 fixes (C9 and C9b) were checked by the regression tests, not by a second independent review.** The independent reviewer examined the earlier commit, so its report cannot certify the corrected implementation.
+
+### My conclusion
+
+Finding 1 was the most important surprise: the original suite passed, but a reviewer changed fields I had not thought to test. I corrected that specific bypass with RED/GREEN evidence and kept the remaining limits visible. I would not claim that the whole agent, its audit process, or its real-world suitability is fully verified.
+
