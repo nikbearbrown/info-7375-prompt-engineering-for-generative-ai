@@ -44,7 +44,8 @@ class TestRevisionRule(unittest.TestCase):
         self.assertEqual(self.s.write(v, "W-G", doc, note="t"), 1)
         self.assertEqual(self.s.read()[0], 1)
         saved = json.loads(gzip.decompress((self.d / "versions" / "v0001.json.gz").read_bytes()))
-        self.assertIn("samsara", saved["boards"])
+        self.assertEqual(saved["version"], 1)
+        self.assertIn("samsara", saved["doc"]["boards"])
         self.assertEqual(writes(self.d)[-1]["outcome"], "accepted")
         self.assertEqual([p.name for p in self.d.iterdir() if p.name.startswith(".tmp")], [])
 
