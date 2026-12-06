@@ -183,7 +183,7 @@ Outside the budget (`logs/js4-00`):
 - that my design stops prompt injection inside Claude. It stops posting text from changing memory or notes;
 - that anyone but Claude reviewed PLAN.md.
 
-**Signed or withheld:** *(Lavanya R, date — to be filled in by me)*
+**Signed** Lavanya R, 2026-12-06
 
 ## Driver's seat
 
