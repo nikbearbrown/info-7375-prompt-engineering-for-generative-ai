@@ -1,0 +1,73 @@
+# RED: a failed claude call must make the run incomplete (exit 10)  (20261206T214804Z, node v20.20.2, at commit 083bbf9f)
+# node --test test/run.test.mjs
+TAP version 13
+# Subtest: SIMULATED: preflight refusal stops the run before any request or write to memory (exit 12)
+ok 1 - SIMULATED: preflight refusal stops the run before any request or write to memory (exit 12)
+  ---
+  duration_ms: 5.576791
+  ...
+# Subtest: SIMULATED two days: day 1 builds memory; day 2 finds a removed posting, a 404 marks it gone with check provenance; summaries match their traces
+ok 2 - SIMULATED two days: day 1 builds memory; day 2 finds a removed posting, a 404 marks it gone with check provenance; summaries match their traces
+  ---
+  duration_ms: 44.264583
+  ...
+# Subtest: SIMULATED: a failed listing on one board excludes it; its remembered postings are untouched; exit 10
+ok 3 - SIMULATED: a failed listing on one board excludes it; its remembered postings are untouched; exit 10
+  ---
+  duration_ms: 11.8635
+  ...
+# Subtest: SIMULATED: STALE_WRITE at commit (another writer committed after read_memory) writes nothing, stops, exit 12, and says so
+ok 4 - SIMULATED: STALE_WRITE at commit (another writer committed after read_memory) writes nothing, stops, exit 12, and says so
+  ---
+  duration_ms: 4.078375
+  ...
+# Subtest: SIMULATED: claude claims carry board and id from code; instruction-like posting text is flagged, not obeyed
+ok 5 - SIMULATED: claude claims carry board and id from code; instruction-like posting text is flagged, not obeyed
+  ---
+  duration_ms: 5.284
+  ...
+# Subtest: SIMULATED SEEDED run: the run id says SEEDED, no listing request is sent, every remembered fact is method seeded
+ok 6 - SIMULATED SEEDED run: the run id says SEEDED, no listing request is sent, every remembered fact is method seeded
+  ---
+  duration_ms: 274.308375
+  ...
+# Subtest: SIMULATED: the runner writes only under <outRoot>/evidence/runs/ and <outRoot>/state/, and refuses a state path outside them
+ok 7 - SIMULATED: the runner writes only under <outRoot>/evidence/runs/ and <outRoot>/state/, and refuses a state path outside them
+  ---
+  duration_ms: 21.287041
+  ...
+# Subtest: SIMULATED: a claude-call flag may lower the budget, never raise it
+ok 8 - SIMULATED: a claude-call flag may lower the budget, never raise it
+  ---
+  duration_ms: 3.539
+  ...
+# Subtest: SIMULATED: a claude call that fails degrades that posting to the rule extractor and the run to incomplete (exit 10)
+not ok 9 - SIMULATED: a claude call that fails degrades that posting to the rule extractor and the run to incomplete (exit 10)
+  ---
+  duration_ms: 12.8025
+  location: './test/run.test.mjs:146:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 10
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 10
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/aravindravi/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/info-7375-prompt-engineering-for-generative-ai/fall-2026/aravind-r/js4-plan-evidence-memory/test/run.test.mjs:150:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 451.685209

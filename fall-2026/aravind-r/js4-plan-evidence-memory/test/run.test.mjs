@@ -140,3 +140,16 @@ test('SIMULATED: a claude-call flag may lower the budget, never raise it', async
   const { out, state } = setup();
   await assert.rejects(runAgent({ outRoot: out, statePath: state, label: 'SIMULATED-raise', maxClaudeCalls: 99, fetchImpl: stubNet({ gh: [1], lv: [1] }), callClaudeImpl: noClaude, now: clock('2026-12-06T22:00:00Z') }), /never raise/);
 });
+
+// Found in the day-2 live run (083bbf9f): every claude call failed and the run still exited 0.
+// PLAN.md §4: a degraded branch is exit 10, and the report says the claims fell back to rules.
+test('SIMULATED: a claude call that fails degrades that posting to the rule extractor and the run to incomplete (exit 10)', async () => {
+  const { out, state } = setup();
+  const claude = () => ({ error: 'Failed to authenticate (stub)', text: null, models: [] });
+  const r = await runAgent({ outRoot: out, statePath: state, label: 'SIMULATED-claude-fails', fetchImpl: stubNet({ gh: [1], lv: [1] }), callClaudeImpl: claude, now: clock('2026-12-06T22:00:00Z') });
+  assert.equal(r.exit, 10);
+  const claims = JSON.parse(readFileSync(join(r.runDir, 'claims.json'), 'utf8'));
+  assert.ok(claims.length > 0 && claims.every(c => c.method === 'rule'));
+  assert.match(readFileSync(join(r.runDir, 'REPORT.md'), 'utf8'), /degraded/i);
+  assert.equal(readMemory(state).version, 1);
+});
