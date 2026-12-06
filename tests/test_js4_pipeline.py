@@ -204,9 +204,10 @@ class TestSpanCheckReadsTheFiltersText(unittest.TestCase):
 
     def test_pay_span_from_the_filter_is_found_by_the_check(self):
         from jsagent import filter as flt, providers
-        raw = dict(lv(U1, "Data Engineer"), descriptionPlain="Build pipelines.",
-                   lists=[{"text": "Requirements", "content": "<li>Python and SQL</li><li>Airflow</li>"},
-                          {"text": "Salary", "content": "<li>The salary range is $100,000 - $145,000/year.</li>"}])
+        # Lever's descriptionPlain keeps newlines and non-breaking spaces; the filter's second cleaning collapses them
+        raw = dict(lv(U1, "Data Engineer"), descriptionPlain="Build pipelines in Python and SQL.\n\xa0\nThe salary range is\n"
+                   "$100,000 - $145,000/year.", lists=[])
         p = providers.parse_list("lever", json.dumps([raw]).encode(), "lv1")[0]
         span = js4claims.extract_pay(flt.evaluate(p)["content"])["span"]
+        self.assertNotIn(span, js4claims._text("lever", raw))       # the old check's text: the bug the dry run found
         self.assertIn(span, js4claims.filter_text("lever", raw))

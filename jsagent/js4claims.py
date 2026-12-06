@@ -145,6 +145,12 @@ def _text(provider, j):
     return " ".join(x for x in parts if x).strip()
 
 
+def filter_text(provider, j):
+    """The exact text the filter read: providers builds the posting text, and filter.evaluate cleans it again (html_to_text). A span
+    check must compare against this text, or a real quote looks missing (found by the dry run, 2026-12-06)."""
+    return fetch.html_to_text(_text(provider, j))
+
+
 def check(claims, day1_dir, day2_dir, lines, day1_doc, doc, frac=0.8, labels=None):
     d1, d2 = _raw_boards(day1_dir), _raw_boards(day2_dir)
     by_key = {c["key"]: c for c in claims["claims"]}
@@ -270,7 +276,7 @@ def check(claims, day1_dir, day2_dir, lines, day1_doc, doc, frac=0.8, labels=Non
             sr = j.get("salaryRange")
             if not sr:
                 continue
-            ex = extract_pay(_text(providers.LEVER, j))
+            ex = extract_pay(filter_text(providers.LEVER, j))
             k = f"lever:{name}:{pid}"
             if ex is None:
                 f_none.append(k)
@@ -291,7 +297,7 @@ def check(claims, day1_dir, day2_dir, lines, day1_doc, doc, frac=0.8, labels=Non
         if j is None:
             status[k] = "unchecked"
             continue
-        text = _text(prov, j)
+        text = filter_text(prov, j)
         v = c["value"]
         if kind == "location":
             raw_loc = (((j.get("location") or {}).get("name")) if prov == providers.GREENHOUSE
