@@ -39,7 +39,7 @@ right. "Needs" lists the steps that must finish first. "Run" says which of the t
 | S3 | A | Verify Day 2 | S2 | `snapshot/<day2>/` | `out/<run>/integrity_day2.json` | read snapshot; write `out/` | 0 |
 | S4 | A | Remember Day 1 (W-G, W-L) | S1 | Day 1 raw, FILTER v1.3 | memory version with every Day-1 posting and its source | read snapshot; write memory **through the store only** | 0 |
 | S5 | A | Diff Day 2 (W-G, W-L) | S3, S4 | Day 2 raw, current memory | `out/<run>/diff.json`; a new memory version | read snapshot and memory; write memory through the store; write `out/` | 0 |
-| S6 | B | Check liveness | S5 | memory: the shortlist plus a sample of postings gone from the list | `out/<run>/liveness.jsonl`; a new memory version | network: GET detail URLs on the allow-list; write memory through the store | 60 |
+| S6 | B | Check liveness | S5 | memory: the shortlist plus up to 27 postings that dropped off the list, chosen as in §10 | `out/<run>/liveness.jsonl`; a new memory version | network: GET detail URLs on the allow-list; write memory through the store | 60 |
 | S7 | B | Run the claim checks | S5, S6 | diff, liveness, memory, raw files | `out/<run>/checks/*.json`; the evidence matrix outputs | read only; write `out/` | 0 |
 | S8 | B | Write the report | S7 | check outputs | `out/<run>/report.md`, written only if the gate in §5 passes | write `out/` | 0 |
 
@@ -129,7 +129,8 @@ A failed check is never followed by the same action again. The only identical re
   - `by`: which worker
 - **Fresh is not true.** Memory never stores "live". It stores "listed on <board> at <time>" (observed) and, separately, "detail lookup
   <status> at <time>" (checked). Being on the Day-1 list doesn't make a posting live today. The run shows at least one posting that
-  memory lists from Day 1 and that the lookup shows is gone.
+  memory lists from Day 1 and that the lookup shows is gone. The 27 dropped-off postings looked up are chosen, not random (§10). So
+  the run shows that the case happens, and how often within this sample, but it **claims no rate** for the whole snapshot.
 - **What memory holds** (my decision):
   - every posting ID seen on each day (about 2,600), each with its source
   - full facts (location, pay, sponsorship, liveness) only for the postings the filter keeps or can't decide on
@@ -196,7 +197,8 @@ go red, and S8 must refuse to write the report. It is committed as a test and al
 | Ceiling | Value | Where |
 |---|---|---|
 | Requests, S2 (collect Day 2) | 28: 10 list GETs + up to 18 JS2 retries | `config/js4_budgets.json` |
-| Requests, S6 (liveness) | 60: 40 lookups (the 13 shortlist postings + up to 27 dropped-off postings, sampled with seed 7375) + at most 20 retries **in total** | `config/js4_budgets.json` |
+| Requests, S6 (liveness) | 60: 40 lookups (the 13 shortlist postings + up to 27 dropped-off postings) + at most 20 retries **in total** | `config/js4_budgets.json` |
+| Which dropped-off postings get the 27 lookups | Postings from my JS3 labels (`labels/labels.csv`, 72) that dropped off come first. Any remaining places go to dropped-off postings with a data-related title (the JS3 label-pool rule: data, analytics, analyst, BI, business intelligence, ETL, warehouse, pipeline). If a group has more than the places left, the pick within it is random with seed 7375 | `config/js4_budgets.json` |
 | Requests per run, in total | ≤ 100 for each of Runs A and B (the JS2 ceiling). A: ≤ 28. B: ≤ 60 | `config/budgets.json` (unchanged) |
 | Time per run | 420 s for each of Runs A and B (JS2). A's worst case is 28 × 15 s = 420 s. B relies on the S6 time rule in §5 | `config/budgets.json` |
 | Mass-disappearance threshold | More than 50% of a board's Day-1 postings missing on Day 2 means "needs review" | `config/js4_budgets.json` |
@@ -235,4 +237,5 @@ Later findings that reopen a decision are logged here with their date. Earlier t
 | 2026-11-30 | Memory holds every seen ID with its source; full facts only for kept / cannot-tell | Enough for the diff, without thousands of unchecked facts | |
 | 2026-12-06 | Two runs: A (S0–S5) and B (S0, S6–S8), each with the JS2 budgets, plus S6's time rule | Found by Claude while re-reading the draft: one run held S2 and S6, whose worst case (88 requests × 15 s ≈ 1,300 s) is three times the 420 s ceiling. The graph had no cycle, but the run couldn't fit (§3, case 3). I kept the ceiling instead of raising it so the plan would fit | |
 | 2026-12-06 | A board missing more than 50% of its Day-1 postings on Day 2 is "needs review", not gone | A partial response must not become hundreds of "gone" postings. Normal turnover over twelve days is well below half | |
+| 2026-12-06 | The 27 dropped-off lookups go first to postings I labeled in JS3, then to data-related titles | "Fresh is not true" is shown on jobs I judged by hand, not on sales jobs. The cost: a chosen sample gives no site-wide rate, and the plan claims none | |
 | 2026-12-06 | Pay is reported and checked, but nothing relies on it | The filter has no pay rule. The check makes sure a reported number matches the posting | |
