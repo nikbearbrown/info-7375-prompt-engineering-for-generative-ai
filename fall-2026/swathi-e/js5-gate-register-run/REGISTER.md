@@ -114,7 +114,7 @@ Other deferral rules, from APPROVAL.md: conflicting authorization wording escala
 
 ## Corrections (Dec 5, 2026)
 
-Reason for all three: the independent review of December 4, 2026 (`evidence/review/REVIEW-2026-12-04.md`), finding 5 (corrections 1 and 2) and finding 7 (correction 3). Nothing else in this register was changed.
+Reason for all four: the independent review of December 4, 2026 (`evidence/review/REVIEW-2026-12-04.md`), finding 5 (corrections 1 and 2) and finding 7 (corrections 3 and 4). Nothing else in this register was changed.
 
 1. **Section 1, JS3 committed raw responses, Status.** Old: "awaiting guidance (section 5)". New: "no guidance was requested: I decided not to request it, and the issue remains unresolved (section 5)". Reason: no guidance was requested, as section 5 already states; no one was contacted.
 2. **Section 1, My Mac home path, Status.** Old: "awaiting guidance (section 5)". New: "no guidance was requested: I decided not to request it, and the issue remains unresolved (section 5)". Reason: as correction 1.
