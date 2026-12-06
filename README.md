@@ -25,6 +25,7 @@ to `evidence/…` point to my earlier submissions.
 /usr/bin/python3 -B scripts/js4_run_b.py --run 2026-12-06 # Run B: S0, S6-S9 (network: S6)
 /usr/bin/python3 -B scripts/js4_premortem.py --from memory/versions/v0002.json.gz --clear-lock   # SEEDED
 /usr/bin/python3 -B scripts/js4_premortem_midwrite.py --from memory/versions/v0002.json.gz --clear-lock   # SEEDED
+/usr/bin/python3 -B scripts/js4_check_remote.py --run 2026-12-06   # C3b, added after the runs (no network)
 /usr/bin/python3 -B scripts/js4_injection.py              # SEEDED
 /usr/bin/python3 -B scripts/js4_planted.py --run 2026-12-06   # SEEDED
 # --dry-run on either runner serves Day 1's saved bytes instead of the network; use it only in a throwaway copy
@@ -41,7 +42,7 @@ exist now.
 | 4 dry runs in throwaway copies | Found two bugs before any real request (a span check reading different text; unchecked board outcomes) | `EVIDENCE.md` §6 |
 | Run A: Day 2 and the diff | 10 requests, 24 s; 277 new, 293 dropped off the list; Kraken's board now 404 | `out/2026-12-06/`, `snapshot/2026-12-06/` |
 | Run B: lookups, claims, checks, report | 31 lookups: 19 postings listed in memory's Day-1 version are gone. 421 claims: 420 matched, 1 disputed | `out/2026-12-06/report.md` |
-| The evidence matrix (C1–C7) | C3 caught a real filter bug (Tel Aviv, IL read as Illinois); C2b: 68 "new" postings dated before Day 1; C5: Zoox pay only in a structured field | `EVIDENCE.md` §2 |
+| The evidence matrix (C1–C8, plus C3b added after the runs) | C3 caught a real filter bug (Tel Aviv, IL read as Illinois); C2b: 68 "new" postings dated before Day 1; C5: Zoox pay only in a structured field | `EVIDENCE.md` §2 |
 | Memory | 6 versions, every write logged, every fact sourced | `memory/` |
 | SEEDED premortem | Rule off: the predicted lost update happened. Rule on: the stale write was rejected and recomputed. Stale lock: reported, not broken | `out/seeded/premortem/` |
 | SEEDED premortem, mid-write | Prediction committed first; all 7 predictions right | `out/seeded/premortem-midwrite/`, PLAN.md §15 |

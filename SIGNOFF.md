@@ -17,6 +17,7 @@
 | The diff is exact; a first non-empty day is a baseline; a mass change is flagged, not recorded; dropped off is not gone | `tests/test_js4_pipeline.py`; on real data, the S5→S6 edge (every board's sets equal the recount) in `run_B.json` |
 | A planted 99 is caught by key and the report is refused | `test_planted_99_is_caught_by_key_and_the_report_is_refused`; SEEDED planted run (99 vs 277) |
 | Posting text is stored as data, never looked up when seeded, and escaped and flagged in the report | `test_report_escapes_and_flags_posting_text`; SEEDED injection run with a control (8/8) |
+| Remote status: F3's remote reading against Lever's `workplaceType` (C3b, added after the runs) | `TestRemoteCheck`; `out/2026-12-06/c3b_remote.json`: 28 disagreements, 16 in the US, one shortlisted |
 | The span checks read the text the filter read; board outcomes are checked | The regression tests written after the dry runs found them |
 | The plan's edges hold on the real data | Run B's S0 and edges, `out/2026-12-06/run_B.json` |
 
@@ -71,9 +72,10 @@
 6. **Location on Greenhouse (C3), and omissions beyond the 13 shortlisted postings (C4).** The scan's word list is incomplete: my own
    reading found "the legal right to work" in a posting the scan reported clean. The JS3 claim checker's "list of
    alternatives" bug is still unfixed.
-7. **The 40 Lever postings whose description the filter never read** (empty `descriptionPlain`). The JS2 parser has the same gap, so
+7. **Years of experience and skills (C8).** These were checked in JS3 (3 of my 39 hand-checked labels were wrong), not in JS4.
+8. **The 40 Lever postings whose description the filter never read** (empty `descriptionPlain`). The JS2 parser has the same gap, so
    JS3's results do too. Not fixed: the parser would change the filter's input after the real runs.
-8. **How independent the span checks are:** after the dry-run fix, C4(a) and C5's span check share the filter's text cleaning.
+9. **How independent the span checks are:** after the dry-run fix, C4(a) and C5's span check share the filter's text cleaning.
 
 **Not claiming:**
 - that the plan is right, only that the checker found it runnable

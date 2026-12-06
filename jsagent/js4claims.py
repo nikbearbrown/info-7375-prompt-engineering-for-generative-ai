@@ -430,3 +430,28 @@ def report(claims, checks, header=""):
     if unchecked:
         L += [f"**Unchecked claims:** {len(unchecked)} (listed in checks.json).", ""]
     return "\n".join(L) + "\n"
+
+
+# ---------------------------------------------------------------- C3b (added after the runs, 2026-12-06)
+
+def check_remote(day2_dir):
+    """C3b: does F3 read a Lever posting as remote-US exactly when Lever's structured workplaceType says "remote"?
+    The generator is F3's location kind (from the location text); the check is a field the filter never reads."""
+    d2 = _raw_boards(day2_dir)
+    agree, missed, false_remote = 0, [], []
+    for name, b in d2.items():
+        if b["provider"] != providers.LEVER:
+            continue
+        for pid, j in b["jobs"].items():
+            loc = ((j.get("categories") or {}).get("location") or "").strip()
+            kind = flt.check_f3(loc)[1]
+            f3_remote, field_remote = kind == "remote_us", j.get("workplaceType") == "remote"
+            row = {"key": f"lever:{name}:{pid}", "title": _raw_title(providers.LEVER, j), "location": loc, "f3_kind": kind,
+                   "workplace_type": j.get("workplaceType"), "country": j.get("country")}
+            if f3_remote == field_remote:
+                agree += 1
+            elif field_remote:
+                missed.append(row)
+            else:
+                false_remote.append(row)
+    return {"agree": agree, "field_remote_f3_not": missed, "f3_remote_field_not": false_remote}
