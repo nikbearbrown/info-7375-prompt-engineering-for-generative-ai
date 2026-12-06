@@ -34,7 +34,7 @@ would have argued with?
 
 > 
 
-A6. Two days: it is now 2026-12-01 and only one live day is left before the deadline. What do I use as the
+A6. Two days: it is now 2026-12-06, the extended deadline day, so only one live day is possible. What do I use as the
 second observation, and how is it labeled so nobody mistakes it for a live change? (PLAN §7 allows a seeded
 second run.)
 
