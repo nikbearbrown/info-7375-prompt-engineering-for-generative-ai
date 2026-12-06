@@ -97,7 +97,7 @@ def print_summary(report):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python3.13 -m agent",
-                                     description="JS5 agent (GATE.md v0.7, CONTRACT.md v0.20, PLAN.md v2.3, "
+                                     description="JS5 agent (GATE.md v0.8, CONTRACT.md v0.22, PLAN.md v2.3, "
                                                  "EVIDENCE_MATRIX.md v1.3)")
     parser.add_argument("--config", default="config.json", help="config file (default: config.json)")
     parser.add_argument("--seed", type=seed_arg, action="append", default=[], metavar="BOARD_KEY=PATH",

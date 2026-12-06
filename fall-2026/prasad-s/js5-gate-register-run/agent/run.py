@@ -1,4 +1,4 @@
-"""The loop and its run report (GATE.md v0.7; CONTRACT.md v0.16-v0.20; PLAN.md v2.3; EVIDENCE_MATRIX.md v1.3).
+"""The loop and its run report (GATE.md v0.8; CONTRACT.md v0.16-v0.22; PLAN.md v2.3; EVIDENCE_MATRIX.md v1.3).
 
 run() reads the config, checks the run's own instructions against §5 before
 anything is fetched or written, reads the newest state version (S2's read),
@@ -40,7 +40,7 @@ from .replies import CLAUDE_LABEL
 from .rule import judge
 from .tool_layer import FetchError, ToolLayer
 
-GATE_VERSION = "v0.7"
+GATE_VERSION = "v0.8"
 # GATE.md §2. Budgets live there and in agent/limits.py, never in the config (§5).
 from .limits import MAX_BOARDS, MAX_LOOKUPS, MAX_REQUESTS, MAX_SECONDS  # noqa: E402
 BUDGET_LIMITS = {"boards": MAX_BOARDS, "requests": MAX_REQUESTS, "seconds": MAX_SECONDS}
