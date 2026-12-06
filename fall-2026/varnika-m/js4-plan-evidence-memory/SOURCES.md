@@ -20,7 +20,7 @@ Nothing in JS1, JS2 or JS3 was changed: they were only read, when the copies wer
 | 22:23:27 | the first review of PLAN draft v1: one `claude -p` call, no tools, empty folder (76 s, $0.21; `claude-opus-5-5`, with `claude-haiku-4-5-20251001` also in the usage record) | Claude Code | yes, as part of Phase 2 |
 | 23:09:29 (18:09 Eastern) | **S2, the one live Day 2 fetch:** 4 GET requests through JS2's copied loop (Greenhouse `anthropic`, Lever `palantir`, Ashby `linear`, and the deliberately missing Greenhouse board), 3.0 s | Claude Code | **yes, asked and answered just before it ran** |
 | 23:16:26–23:17:29 | **S9, Worker B:** 45 `claude -p` calls, no tools, empty folders ($1.88; each record lists `claude-opus-5-5` and `claude-haiku-4-5-20251001`) | Claude Code | yes: P5 and the approved plan |
-| *(pending)* | T2: one `claude -p` call on the constructed injection posting | Claude Code | the approved plan, section 9 |
+| 23:25:06 | T2: one `claude -p` call on the constructed injection posting ($0.02; `claude-opus-5-5` and `claude-haiku-4-5-20251001`) | Claude Code | the approved plan, section 9, after my premortem |
 
 Nothing else went to the network. No login, no application, no message, no POST.
 
@@ -35,12 +35,12 @@ Claude Code (`claude-opus-5-5`) in one Claude Code session in VS Code.
 | The first review | ran a fresh Claude reviewer on draft v1 and saved its reply verbatim (`review/`); checked the factual criticisms (#1, #3, #8) against the data and code | read every criticism with the check next to it; chose criticism #2 as the counterexample; **re-ran the #8 count myself** (2,855 `"id":` matches for 677 jobs) |
 | Code and tests | wrote `js4/` (S1, S3–S11, the versioned writer, the checker, the separate summary checker, T2) and all tests, **after** the plan was approved; ran a dry run with a stub judge in a scratch copy, which is not kept | — |
 | Runs | ran the preflight, then the live fetch after my "go", then the main run | approved the live fetch |
-| Documents | drafted README, EVIDENCE, MEMORY, WORKERS, this file and FRICTIONAL's factual lines from the saved files | *(to do: check, change, sign)* |
+| Documents | drafted README, EVIDENCE, MEMORY, WORKERS, this file and FRICTIONAL's factual lines from the saved files; gave me five premortem questions and topics for the "What I learned" lines (not sentences) | wrote the premortem; *(the "What I learned" lines, the independence sentence and the sign-off are pending)* |
 
 **Claude responses shown in this folder:**
 - the reviewer's 10 criticisms (`review/review-claude-2026-12-06.md`, the `result` field of `review/review-raw.json`, unedited);
 - the 45 Worker B replies (`runs/2026-12-06T230929Z/claude/`, raw, with the prompt as sent);
-- *(pending)* the T2 reply.
+- the T2 reply (`premortem/t2/live/claude-reply.json`, raw), quoted in WORKERS.md.
 
 **Not Claude:** the replies marked STUB in `tests/` and `premortem/t2/stub-*` were written for tests, and say so.
 
@@ -53,6 +53,7 @@ Claude Code (`claude-opus-5-5`) in one Claude Code session in VS Code.
 | Plan reviews | my second, third and fourth reviews of the plan, each asking for specific changes (PLAN.md section 10) |
 | Approvals | PLAN v5 (18:01 Eastern), the live fetch (18:09 Eastern) |
 | The #8 count | re-ran it myself |
-| Premortem | *(pending: written by me before the failure tests)* |
+| Premortem | my five answers, saved word for word in `premortem/PREDICTION.md` and committed before the failure tests (`451a2f23`) |
 | FRICTIONAL "What I learned" lines | *(pending: written by me)* |
+| Driver's seat | *(pending: the "why it stays mine" sentence of the independence row)* |
 | Sign-off | *(pending)* |

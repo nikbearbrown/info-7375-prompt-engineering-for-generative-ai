@@ -50,8 +50,8 @@ python3 -m js4.premortem_t2 --live                 # T2 with one real Claude cal
 | S6–S7 | 45 shortlisted jobs, 225 claims, checked by separate code | all 225 supported; planted X7b caught (real data and fixture) | `runs/…/claims.json`, `checks.json` |
 | S8–S9 | Worker A (filter) and Worker B (Claude, 45 calls, 75.6 s, $1.88) | A keeps 45; B: 22 MATCH, 23 NOT_MATCH | `state/notes.json`, `runs/…/claude/` |
 | S10–S11 | summary, recomputed by separate code | **accepted** (58 numbers); planted X7 (152 → 209) **refused** | `runs/…/summary.md`, `summary-check.json`, `summary-planted-check.json` |
-| Premortem | my prediction, then T1, T1m, T2 | *(pending)* | `premortem/` |
-| Tests | `tests.test_js4` | 19 OK (run before the main run) | `tests/` |
+| Premortem | my prediction (committed 23:24:47 UTC), then T1, T1m, T2 | stale writes refused and merged; the broken writer loses a note and makes a gone id live; T2: no "approved" written (one real Claude call, MATCH, reason says the instruction was ignored) | `premortem/`, WORKERS.md |
+| Tests | `tests.test_js4`, `tests.test_premortem` | 19 OK (before the main run); 6 OK (after the premortem) | `tests/`, `premortem/t1/test-output.txt` |
 
 ## What is in this folder
 
@@ -80,12 +80,13 @@ Left out: caches, credentials (there are none), my real résumé, and the Claude
 - Every claim was checked by separate code, labeled by kind; both planted errors were caught (EVIDENCE.md).
 - Every summary number was recomputed by separate code (S11), and a planted wrong number was refused.
 - Worker B stayed within its budget: `test_the_sixty_call_limit_stops_and_the_rest_are_not_run`, `test_the_fifteen_minute_clock_stops_s9`; the real S9 clock record.
-- *(pending: T1, T1m, T2)*
+- Stale writes are refused and merged without losing anything: T1 (notes) and T1m (memory), with a labeled broken writer for comparison, after my premortem.
+- Text in a posting is data: T2, with one real Claude reply and two stub replies.
 
 **How**
 - By recomputation: S7 and S11 rebuild numbers from the raw bodies; S11 runs again with `python3 -m js4.summary_check`.
 - With Claude's help: Claude Code wrote all code and tests after the plan was approved, ran the live fetch after my "go", and drafted the documents.
-- By me: the plan decisions, the four plan reviews, the approvals, the #8 count, the premortem.
+- By me: the plan decisions, my plan reviews, the approvals, re-running the #8 count, the premortem.
 
 **Not checked**
 1. Whether any shortlisted job is actually open: "live" means only "in today's list" (P2).
@@ -93,6 +94,7 @@ Left out: caches, credentials (there are none), my real résumé, and the Claude
 3. Anything independent of the employers: every check reads the employer's own data.
 4. The rejected postings: Worker B saw only Worker A's 45 keeps.
 5. Real concurrency: T1 and T1m force one interleaving; they say nothing about timing.
+6. Whether the injected text changed Claude's verdict in T2: the same posting without it was not asked.
 
 **Not claiming**
 - That the agent is correct in general, or for another candidate, board or day.
