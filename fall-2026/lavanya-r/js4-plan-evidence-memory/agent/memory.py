@@ -67,50 +67,52 @@ def apply_observation(state, obs):
                 "raw_sha256": b.get("raw_sha256")}
         mine = {k: p for k, p in state["postings"].items()
                 if p["board"] == bkey}
-        live_before = sorted(k for k, p in mine.items()
-                             if p["status"] == "live")
         d = {"status": b["status"], "baseline": last is None,
-             "live_before": len(live_before),
-             "new": [], "gone": [], "reappeared": [], "unknown": [],
+             "live_before": sum(1 for p in mine.values()
+                                if p["status"] == "live"),
+             "new": [], "gone_from_live": [], "gone_from_unknown": [],
+             "to_unknown": [], "from_unknown": [], "reappeared": [],
              "still_live": 0}
         new["boards"][bkey] = {"last_observed_at": obs["observed_at"],
                                "last_status": b["status"],
                                "last_run": obs["run"]}
         if b["status"] != "ok":
-            # A failed or empty board tells us nothing about its postings.
+            # A failed or empty board tells us nothing about its postings:
+            # live ones become unknown, never gone (PLAN §5).
             for k in sorted(k for k, p in mine.items()
-                            if p["status"] in ("live", "unknown")):
-                if new["postings"][k]["status"] == "live":
-                    new["postings"][k]["status"] = "unknown"
-                    new["postings"][k]["unknown_since"] = seen
-                d["unknown"].append(k)
-            d["live_after"] = 0
-            diff["boards"][bkey] = d
-            continue
-
-        today = {p["key"]: p for p in b["postings"]}
-        for k, p in sorted(today.items()):
-            old = new["postings"].get(k)
-            if old is None:
-                new["postings"][k] = {"board": bkey, "title": p["title"],
-                                      "status": "live", "first_seen": seen,
-                                      "last_seen": seen, "gone_since": None}
-                if last is not None:
-                    d["new"].append(k)
-            else:
-                if old["status"] == "gone":
-                    d["reappeared"].append(k)
-                elif old["status"] == "live":
+                            if p["status"] == "live"):
+                new["postings"][k]["status"] = "unknown"
+                new["postings"][k]["unknown_since"] = seen
+                d["to_unknown"].append(k)
+        else:
+            today = {p["key"]: p for p in b["postings"]}
+            for k, p in sorted(today.items()):
+                old = new["postings"].get(k)
+                if old is None:
+                    new["postings"][k] = {
+                        "board": bkey, "title": p["title"], "status": "live",
+                        "first_seen": seen, "last_seen": seen,
+                        "gone_since": None}
+                    if last is not None:
+                        d["new"].append(k)
+                    continue
+                {"gone": d["reappeared"], "unknown": d["from_unknown"]}.get(
+                    old["status"], []).append(k)
+                if old["status"] == "live":
                     d["still_live"] += 1
                 old.update(status="live", last_seen=seen, gone_since=None,
                            title=p["title"])
                 old.pop("unknown_since", None)
-        for k, p in sorted(mine.items()):
-            if k not in today and p["status"] in ("live", "unknown"):
-                new["postings"][k]["status"] = "gone"
-                new["postings"][k]["gone_since"] = seen
-                new["postings"][k].pop("unknown_since", None)
-                d["gone"].append(k)
+            for k, p in sorted(mine.items()):
+                if k not in today and p["status"] in ("live", "unknown"):
+                    d["gone_from_" + p["status"]].append(k)
+                    new["postings"][k]["status"] = "gone"
+                    new["postings"][k]["gone_since"] = seen
+                    new["postings"][k].pop("unknown_since", None)
+        d["gone"] = d["gone_from_live"] + d["gone_from_unknown"]
+        d["unknown"] = sorted(k for k, p in new["postings"].items()
+                              if p["board"] == bkey
+                              and p["status"] == "unknown")
         d["live_after"] = sum(1 for p in new["postings"].values()
                               if p["board"] == bkey and p["status"] == "live")
         diff["boards"][bkey] = d
@@ -119,9 +121,25 @@ def apply_observation(state, obs):
     return new, diff
 
 
+def equation_problems(diff):
+    """PLAN v1 §4, S3 edge: per board, live_after = live_before
+    - gone_from_live - to_unknown + new + reappeared + from_unknown."""
+    bad = []
+    for bkey, d in diff["boards"].items():
+        want = (d["live_before"] - len(d["gone_from_live"])
+                - len(d["to_unknown"]) + len(d["new"])
+                + len(d["reappeared"]) + len(d["from_unknown"]))
+        if want != d["live_after"]:
+            bad.append(f"{bkey}: equation gives {want}, diff says "
+                       f"live_after {d['live_after']}")
+    return bad
+
+
 # ---------------- the shared notes file ----------------
 
-NOTE_KEYS = {"key", "worker", "verdict", "reason", "quote", "source"}
+NOTE_KEYS = {"key", "worker", "run", "memory_version", "filter_or_prompt",
+             "verdict", "reason", "quote", "source"}
+B_ONLY = {"sampled_from_notes_version"}
 VERDICTS = {"A": {"keep", "reject", "cannot_tell"},
             "B": {"yes", "no", "cannot_tell", "INVALID"}}
 
@@ -134,11 +152,12 @@ def add_note(notes_state, note, known_keys):
     """A worker's note for one posting. The schema is closed: a note cannot
     carry any other field (so it cannot set a posting's status), cannot be
     about a posting memory doesn't know, and its verdict must be one of its
-    worker's verdicts. `reason` and `quote` are stored as given: data."""
-    extra = set(note) - NOTE_KEYS
+    worker's verdicts. Append-only: one note per worker, key and run. `reason` and `quote` are stored as given: data."""
+    allowed = NOTE_KEYS | (B_ONLY if note.get("worker") == "B" else set())
+    extra = set(note) - allowed
     if extra:
         raise ValueError(f"note has fields outside the schema: {sorted(extra)}")
-    missing = NOTE_KEYS - set(note)
+    missing = allowed - set(note)
     if missing:
         raise ValueError(f"note is missing {sorted(missing)}")
     if note["worker"] not in VERDICTS:
@@ -152,7 +171,12 @@ def add_note(notes_state, note, known_keys):
         if not isinstance(note[f], str):
             raise ValueError(f"{f} must be a string")
     new = copy.deepcopy(notes_state)
-    new["notes"].setdefault(note["key"], {})[note["worker"]] = dict(note)
+    mine = new["notes"].setdefault(note["key"], {}).setdefault(
+        note["worker"], [])
+    if any(n["run"] == note["run"] for n in mine):
+        raise ValueError(f"worker {note['worker']} already has a note for "
+                         f"{note['key']} in run {note['run']} (append-only)")
+    mine.append(dict(note))
     return new
 
 
