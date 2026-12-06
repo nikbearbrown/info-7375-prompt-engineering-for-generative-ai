@@ -18,6 +18,6 @@ Both files were checked by the same verifier (`js4/verify.py`) against the same 
 **What the verifier read** (raw evidence for F037):
 - claimed: `$130,000–$190,000`;
 - found: `$130,000–$150,000`;
-- quote, re-found in its own rendering of the raw `descriptionHtml` of `raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz`: “For roles based in San Francisco and New York, the estimated base salary range for this role is $130,000-$150,000”.
+- quote, re-found in its own rendering of the raw `descriptionHtml` of `raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz` (sha256 `22ceced960bf…`, the file F037 cites and the verifier opens): “For roles based in San Francisco and New York, the estimated base salary range for this role is $130,000-$150,000”.
 
 **Effect downstream:** the gate publishes no part of a digest with a failed fact. The planted copy's `REPORT.md` says WITHHELD and lists the mismatch. There is no regeneration: a failed check is not an identical retry (PLAN §7).

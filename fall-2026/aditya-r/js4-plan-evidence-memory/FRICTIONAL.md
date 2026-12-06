@@ -1,6 +1,90 @@
 # FRICTIONAL — Job-Search Agent 4
 
-Dated entries. **Claude Code's session notes** are labeled as Claude's. They record what happened in the session, with commits. **Aditya's entries** are his own words, added by him. Claude does not write his experience for him.
+Dated entries in two parts.
+
+- **Aditya Raj's personal retrospective** (first): in his own words. He ran the personal checks and made the decisions it describes. He wrote the entries and supplied them on 2026-12-06. At his request, Claude Code placed them here and added only the file/commit references, after checking that each one exists. The decisions they describe carry their original dates.
+- **Claude Code's session notes** (entries 1–13): labeled as Claude's. They record what happened in the session, with commits. Claude did not write Aditya's experience for him.
+
+No terminal screenshots or chat transcripts are included.
+
+---
+
+## Aditya Raj — personal retrospective, December 6, 2026
+
+_Retrospective: written after the runs, on December 6, 2026, about decisions made earlier that day. The plan-review decisions were committed in `fc1f5681`, before any JS4 code; the final review is in [`review/VERDICT.md`](review/VERDICT.md)._
+
+During plan review, I checked three Databricks IDs myself. That led me to narrow the claim to what the two dated captures showed. For the worker experiment, I wanted to see the final state, because a rejection message alone would not tell me whether both updates survived.
+*Evidence:* [`review/VERDICT.md`](review/VERDICT.md) (my check and decisions); [`evidence/premortem/forced/result.json`](evidence/premortem/forced/result.json) (the forced run).
+
+**A. Why I changed the meaning of "relisted"** _(decision at plan review, committed in `fc1f5681`)_
+
+During plan review, I ran the read-only command in §5 of the critique against the October 30 and November 10 Databricks captures.
+- **The counts:** the October response contained 902 jobs and reported 902. The November response contained 920 and reported 920.
+- **The three IDs:** I checked the Amsterdam, Berlin and Aarhus new-grad IDs individually. All three were absent on October 30 and present on November 10.
+- **The dates:** the employer's `first_published` dates went back to 2023 or 2025, even though all three records showed a November 2, 2026 update.
+
+The decision was what I could fairly tell Priya from those two observations. I could say when this watch first saw each ID. I could not reconstruct whether the employer had closed a role, reopened it, or changed an existing posting.
+- I modified Claude's proposal so that "relisted on the board" requires a prior positive observation, then an absence from a verified-complete board, then a later positive observation.
+- I also accepted narrower wording for Ashby: "not observed in this response" when completeness is unknown.
+
+My terminal check covered three IDs. The broader 15-ID analysis belongs to Claude.
+*Evidence:* [`review/VERDICT.md`](review/VERDICT.md); the adopted plan at `fc1f5681` ([`PLAN.md`](PLAN.md) §6, §9).
+
+**B. What I would actually tell Priya about the Notion posting** _(final check)_
+
+I ran `sh scripts/personal_checks.sh` and compared its raw S50 output with F035 and F037 in the digest. The Notion record gave San Francisco as the location, set `isRemote` to true, set `workplaceType` to Hybrid, and included "#LI-Onsite" in the description. Looking only at the remote flag would have produced a confident answer to the wrong question: can Priya do this job from Boston? My decision was to keep "conflicting" and leave Boston eligibility unresolved.
+
+I checked the pay claim separately. The posting gives $130,000–$150,000 and explicitly ties that estimate to San Francisco and New York. I would keep the location clause whenever I repeat that range.
+
+This is why I count K6 as an independent check on the generator's reading of workplace information: it goes back to the fields and text that produced the claim. It still depends on the employer's own description, which contains the conflict.
+*Evidence:* [`scripts/personal_checks.sh`](scripts/personal_checks.sh) (check 1); F035 and F037 in [`out/runs/20261206T205828Z_digest/digest.md`](out/runs/20261206T205828Z_digest/digest.md).
+
+**C. What convinced me the pay verifier could catch an error** _(digest choice at plan review, `fc1f5681`; experiment checked at final verification)_
+
+I chose a fixed-template digest with zero Claude digest calls because I wanted to change one salary figure and see exactly how the checker responded. I ran the same verification command on the clean digest and on the labeled planted copy.
+- **Clean run:** 158 facts, zero failures, three items flagged for human review.
+- **Planted run:** failed on F037 alone. The altered claim said $130,000–$190,000, while the source quote still said $130,000–$150,000.
+
+That comparison is why I count K8 as an independent check on salary transcription. It caught a $40,000 overstatement even though the surrounding sentence still looked plausible. Claude wrote the generator and the verifier, and both use the same employer source. My conclusion is limited to the discrepancy I saw the checker catch.
+
+ChatGPT also spotted a separate traceability issue: the demonstration write-up named the November capture, while F037 cited December. I asked for that reference to be checked and corrected. The salary experiment and the documentation correction have different authors and different evidence.
+*Evidence:* [`evidence/planted/PLANTED.md`](evidence/planted/PLANTED.md); [`evidence/planted/planted/REPORT.md`](evidence/planted/planted/REPORT.md) (withheld); the correction is recorded in [`review/VERDICT.md`](review/VERDICT.md) under *Final review*.
+
+**D. How I judged the two-watcher experiment** _(prediction adopted before implementation, `fc1f5681`; result checked at final verification)_
+
+Before implementation, I adopted P1 from Claude's premortem. My prediction was that if both watchers read v1, Greenhouse wrote first, and Ashby then tried to save its work from v1, Ashby's stale write should be rejected. I wanted to inspect the final state, because a rejection message alone would leave one practical question unanswered: did both watchers' work survive?
+
+In my terminal, the forced-run evidence showed:
+- the rejection `('W-AB', 1, 2)`;
+- a v2 hash prefix of `d21ff8bdd25eb5ad` both before and after the rejected attempt;
+- Ashby then writing v3, based on v2;
+- S50 present in v3, with the 75 Greenhouse absence observations still there.
+
+I also inspected the unprotected control, which reported `final_contains_gh_update: false`. Seeing the protected and unprotected outcomes side by side gave me a reason to accept the result. I inspected the saved experiment using Claude's script. The overlap was deliberately forced in a sandbox; the live watchers did not naturally collide.
+*Evidence:* [`PREMORTEM.md`](PREMORTEM.md) (*Aditya's changes*, *Observations*); [`evidence/premortem/control_last_writer_wins/result.json`](evidence/premortem/control_last_writer_wins/result.json).
+
+**E. Why I accept amendment A1 after the run** _(final check)_
+
+I reviewed PLAN.md §12 during my final terminal check.
+- **What happened:** Claude's first live run selected Databricks ID 6865698002 as its "currently listed" calibration example, because it had appeared on November 10. Its endpoint returned 404 on December 6, and the plan correctly skipped R5.
+- **What it exposed:** a dependency in the original plan. At the point where the plan needed a current example, it had only an older observation.
+
+I accept A1 because it moves calibration after the current board capture, which gives the check a source for its premise. Keep the failed first run visible, and record that Claude proposed and applied A1 and that I accepted it afterwards. I reviewed the run record; Claude made the live requests. The run checked 30 of 211 Databricks absence candidates at their endpoints. I would report the results for those 30 and leave the other 181 unresolved.
+*Evidence:* [`PLAN.md`](PLAN.md) §12; [`out/runs/20261206T205449Z_live/report.json`](out/runs/20261206T205449Z_live/report.json) (failed E8) and [`out/runs/20261206T205652Z_live/report.json`](out/runs/20261206T205652Z_live/report.json) (A1: 30 checked, 181 not).
+
+**F. Why I kept F124 visible despite the overall PASS** _(final check)_
+
+My clean verification run returned PASS and also printed NEEDS_HUMAN_READ for F124, F149 and F157. F124 matters for a job-search agent. The generator reported that its scan found no work-authorization statement for posting 8760167002, while the verifier's broader scan flagged citizenship and clearance language. A user reading only the overall verdict could easily miss the qualification.
+
+My decision is to preserve F124 as a documented generator miss and retain the human-review flag in the report.
+- **What I personally verified:** that the verifier raised the flag.
+- **Not my finding:** the identification of the employer's wording belongs to the saved source and Claude's analysis.
+- **What I will not do:** make an eligibility recommendation from the generator's silence.
+- **If I change the rule later:** I would test it on both a genuine requirement and on unrelated uses of "authorization" or "citizenship" before trusting the change.
+
+*Evidence:* [`out/runs/20261206T205828Z_digest/REPORT.md`](out/runs/20261206T205828Z_digest/REPORT.md) (PASS plus 3 flags); [`README.md`](README.md), limitation 1.
+
+---
 
 ---
 
@@ -83,3 +167,9 @@ Dated entries. **Claude Code's session notes** are labeled as Claude's. They rec
 - Ran in a temporary full worktree of this branch. All 15 lessons and the integration suite passed.
 - The 84 failure lines are course glossary links and three other students' folders. 0 lines name `aditya-r`.
 - My first attempt silently checked out nothing, because I had hidden the output of `git sparse-checkout set`. Seen and redone. Output saved in `evidence/validate_course/`.
+
+**13. Final packaging (after Aditya's final review)**
+- **The source reference:** at Aditya's request, I checked the F037 source reference that ChatGPT had flagged.
+  - The verifier opens the file the fact line cites, the Dec 6 live Notion capture. `PLANTED.md` named the Nov 10 capture, because I had hard-coded that path in `js4/run.py`.
+  - Fixed by parsing the cited file with the verifier's own pattern. After regenerating, `git diff` showed only that one line of `PLANTED.md` changed: no digest, verdict or report changed, so Aditya's checked results stand.
+- **Recorded:** his decisions (A1 accepted after the fact, F124 kept as a documented miss, K6/K8 counted within scope) and his signed sign-off.

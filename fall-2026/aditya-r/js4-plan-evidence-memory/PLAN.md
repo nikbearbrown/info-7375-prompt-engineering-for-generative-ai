@@ -380,6 +380,7 @@ Each amendment is dated and says what changed, why, and who decided it. Nothing 
   - The calibration and R5 run as `python -m js4.run live --per-job-only`, which makes no board GETs.
 - **Unchanged:** the recorded E8 failure of run 1, every budget (recon GETs: 2 used of 4, this uses 1; live runs: this is 2 of 3; per-job ≤ 30 per run), and every other edge.
 - **Who decided:** Claude Code, under Aditya's instruction to log a dated amendment when a later result changes an earlier decision. **Aditya has not reviewed it yet.**
+- **Review (added 2026-12-06, after A1 had been applied and run): accepted by Aditya Raj** ([`review/VERDICT.md`](review/VERDICT.md), *Final review*). The line above is kept as written when A1 was applied. The first run's failed E8 check stays on record (`out/runs/20261206T205449Z_live/report.json`). Claude Code proposed A1, applied it and made the live requests; Aditya reviewed the run record and accepted it afterwards.
 
 ## Change log
 

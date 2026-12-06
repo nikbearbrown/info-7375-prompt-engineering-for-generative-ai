@@ -37,13 +37,26 @@
 | 2026-12-06 | Runs | Ran R1, both live runs, the digest, the verifier, the planted copy, the diff, the reappearance list, the premortem, the injection demonstration, fresh-is-not-true, `offline --check`, the clean extraction and the validator. |
 | 2026-12-06 | Amendment A1 (PLAN §12) | Proposed and applied it after the first live run. **Aditya has not reviewed it yet.** |
 | 2026-12-06 | Documents | Wrote README.md, EVIDENCE_MATRIX.md, the PREMORTEM observations, and Claude's FRICTIONAL entries. |
+| 2026-12-06 | Final packaging | Recorded Aditya's final review and sign-off in VERDICT/PLAN §12/README. Placed his retrospective in FRICTIONAL, adding only checked references. Fixed the PLANTED.md source line. Rebuilt the ZIP and compared paths and hashes with the commit. Re-ran the clean extraction and the validator. |
 
 ## What Aditya contributed (only what he has done)
 
 - Ran the review's §5 command himself and sent the output (the three ids and two counts in VERDICT).
 - Decided Δ1 (modify, with the event names and the "relisted" rule), Δ2 (accept, with the "not observed in this response" qualification), seeded replay for the two dates, the deterministic digest with an independent verifier, and the network boundary and budgets with zero Claude calls.
 - Adopted P1 as his own prediction.
-- **Pending:** his final personal checks, his judgment on independence, and the sign-off.
+- **Final review (2026-12-06, after the runs):**
+  - ran `scripts/personal_checks.sh`, compared F035 and F037 with the raw output, ran the verifier on the clean and the planted digest, and inspected the forced run and the last-writer-wins control;
+  - accepted amendment A1, after it had been applied;
+  - kept F124 as a documented generator miss;
+  - counted K6 and K8 as independent checks within a stated scope;
+  - wrote his FRICTIONAL retrospective (entries A–F);
+  - signed.
+
+## Other assistance
+
+- **ChatGPT**, consulted by Aditya, found a documentation traceability issue: `evidence/planted/PLANTED.md` named the Nov 10 Notion capture, while F037 cites the Dec 6 live capture.
+- Claude Code confirmed which file the verifier opens (the one F037 cites) and corrected the generator of that paragraph (`js4/run.py`). Regenerating changed only that line. No result changed.
+- ChatGPT contributed no code, data, check or run.
 
 ## Not included (kept local)
 

@@ -32,3 +32,4 @@
 - **Meaning:** a misread quote passes K7 and K8 if it is verbatim.
 - **Consistent truncation:** a server that truncates a board and its own `meta.total` together passes K0.
 - **Shared author:** both producer and checker were written by Claude Code in one session. Their independence is in their code paths and inputs, not in who designed them. **Which check counts as independent is Aditya's decision** (README, driver's seat).
+- **Aditya's decision (2026-12-06):** he counts **K6** (workplace) and **K8** (pay) as independent checks on the digest's reading of the source. K6 goes back to the raw workplace fields and posting text. K8 checks the quoted salary range against the source, and he saw it catch the planted upper bound. Both still depend on the employer's posting, Claude wrote both code paths, and neither establishes whether Priya can work from Boston ([`review/VERDICT.md`](review/VERDICT.md)).

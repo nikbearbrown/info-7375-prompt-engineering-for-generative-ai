@@ -35,3 +35,23 @@ Oct30 meta.total 902 jobs 902 | Nov10 meta.total 920 jobs 920
 | Network boundary and budgets (§6) | **Approved as written** | "I approve the network boundary and numerical budgets in §6 as written. For this assignment, use the fixed-template digest with zero Claude digest calls." | Budget row "Claude digest calls" = **0**. Every other number unchanged. |
 | PREMORTEM P1–P3 | Claude's draft, attribution kept; Aditya adopts P1 | "Claude drafted PREMORTEM P1–P3. Keep that attribution. My pre-run prediction: I'm adopting P1 because both watchers can read the same version of memory before either one writes. If Greenhouse saves first, I expect the Ashby watcher's first write to be rejected because it's working from an older version. I'll check the final state after Ashby retries to see whether it contains both watchers' updates." | Added under *Aditya's changes* in PREMORTEM.md. The predictions are not edited. |
 | Which check counts as independent (D5) | stays with Aditya | — | Left for his sign-off. |
+
+---
+
+## Final review: Aditya Raj, 2026-12-06 (after the runs)
+
+Transcribed by Claude Code from Aditya's message. The decisions and the quoted words are his.
+
+| Item | Decision | Aditya's words (transcribed) |
+|---|---|---|
+| Amendment A1 (PLAN §12) | **Accept**, recorded as a review **after** the amendment was applied. The failed first E8 check is kept | "The first run used a November 10 posting as its example of a currently listed job. Its endpoint returned 404 on December 6. I agree with selecting the calibration ID from the latest live board capture." |
+| F124 (`8760167002`, citizenship/clearance) | **Leave as a documented generator miss**; keep the human-review flag visible alongside the overall PASS | "I'm not treating 'no statement found by this scan' as evidence about the employer's actual requirements." |
+| Independent checks (D5) | **K6 (workplace) and K8 (pay), within a specific scope** | "I count them as independent checks on the digest's reading of the source. K6 goes back to the raw workplace fields and posting text. K8 checks the quoted salary range against the source, and I saw it catch the altered upper bound. Both checks still depend on the employer's posting, and Claude wrote both code paths. Neither establishes whether Priya can work from Boston." |
+| Personal checks | done | "I ran scripts/personal_checks.sh, compared F035 and F037 with the raw-check output, ran the verifier on both digests, and inspected the last-writer-wins control. The clean digest had 158 facts, zero failures, and three human-review flags. The planted digest failed on F037. In the forced worker run, Ashby's stale write was rejected, v2's hash stayed the same, and the retry preserved both workers' observations in v3. The control lost the Greenhouse update. Claude wrote the scripts; I ran them and compared the results myself." |
+| Sign-off | **Signed** | "Signed, Aditya Raj, December 6, 2026." |
+
+**Documentation correction found before packaging.** ChatGPT, consulted by Aditya, noticed that `evidence/planted/PLANTED.md` named the Nov 10 Notion capture as the source the verifier read, while F037 cites the Dec 6 live capture.
+- **What the verifier actually opens:** the file the fact line cites, `raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz`.
+- **The cause:** the paragraph's path was hard-coded in `js4/run.py`.
+- **The fix:** the path is now parsed from the fact line with the verifier's own pattern.
+- **After regenerating:** only that one line of `PLANTED.md` changed. Every digest, `digest_check.json` and `REPORT.md` is byte-identical, and `js4/verify.py` is unchanged. So no checked result changed, and the sign-off stands.

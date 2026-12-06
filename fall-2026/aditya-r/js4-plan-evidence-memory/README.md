@@ -9,7 +9,7 @@ The agent watches public job boards with two watchers and one shared, versioned 
 - **Evidence-bound memory:** it remembers only dated, sourced observations. It never writes "closed" or "newly posted".
 - **Boundaries:** it never applies, emails, messages or logs in. The only network requests are allow-listed GETs to two public board APIs.
 
-_Technical documentation drafted by Claude Code. The plan decisions are Aditya's ([`review/VERDICT.md`](review/VERDICT.md)). The sign-off below is his to complete._
+_Technical documentation drafted by Claude Code. The plan decisions, the final review and the sign-off are Aditya's ([`review/VERDICT.md`](review/VERDICT.md)). He signed on 2026-12-06._
 
 ---
 
@@ -22,7 +22,7 @@ S50 = `ashby:notion:85947779-6b87-466a-98bc-30a640448c28`, "Software Engineer, E
 | 1. The raw record | `raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz`, `jobs[24]`; sidecar `….meta.json` (LIVE 2026-12-06T20:54:51Z, body sha256 `22ceced960bf…`) | `location` "San Francisco, California", `isRemote` true, `workplaceType` "Hybrid", "#LI-Onsite" in the text, the pay sentence; no count in the response |
 | 2. Memory | `memory/versions/seen.v0007.json` → `postings["ashby:notion:85947779-…"]` | observations `present` (Nov 10, SEEDED) and `present` (Dec 6, LIVE), each citing a capture; facts with `src` [capture id, `/jobs/24/…`] |
 | 3. The digest's claims | [`out/runs/20261206T205828Z_digest/digest.md`](out/runs/20261206T205828Z_digest/digest.md), facts **F031–F037** | see the table below |
-| 4. The independent check | [`…/digest_check.json`](out/runs/20261206T205828Z_digest/digest_check.json) | F031–F037: PASS, each with the raw field or quote the verifier read |
+| 4. The independent check | [`…/digest_check.json`](out/runs/20261206T205828Z_digest/digest_check.json) | F031–F037: PASS, each with the raw field or quote the verifier read. The digest overall: **PASS with 3 NEEDS_HUMAN_READ flags**. F124 (`8760167002`: citizenship/clearance language that the generator's scan missed) is kept visible as a documented generator miss |
 | 5. A planted error on S50 | [`evidence/planted/PLANTED.md`](evidence/planted/PLANTED.md) | F037 changed to $190,000 → FAIL on F037 only → report **WITHHELD** |
 
 | Fact | Claim | What Priya can conclude |
@@ -84,6 +84,7 @@ A **fresh extraction is self-contained.** Every input is in this folder (`raw/`,
 | E8 failed (calibration id from 26-day-old memory returned 404), so R5 was skipped. Amendment A1 logged | **LIVE** | PLAN §12 A1; run 1 `report.json` |
 | Live run 2 `20261206T205652Z_live` (A1): 1 calibration GET (200), 30 per-job GETs (30 × 404), no board GETs | **LIVE** | `raw/live/per_job/`, `out/runs/20261206T205652Z_live/` |
 | Digest, verifier, planted copy, diff, reappearance, fresh | REPLAY over the saved files | `out/`, `evidence/planted/`, `evidence/fresh_is_not_true/` |
+| Aditya's final personal verification: `scripts/personal_checks.sh`, the verifier on both digests, the control inspected | **human**, using Claude's scripts | [`review/VERDICT.md`](review/VERDICT.md) *Final review*; [`FRICTIONAL.md`](FRICTIONAL.md) A–F |
 | Forced two-watcher interleaving + control | **TRIGGERED ON PURPOSE**, sandbox, REPLAY inputs | `evidence/premortem/` |
 | Injection demonstration | **SYNTHETIC** postings, real ingestion path | `evidence/injection/` |
 | `scripts/validate_course.py` | full course tree, temporary worktree | [`evidence/validate_course/`](evidence/validate_course/) (see below) |
@@ -105,10 +106,10 @@ A **fresh extraction is self-contained.** Every input is in this folder (`raw/`,
 | Component | Evidence |
 |---|---|
 | **The plan (14)** | [`PLAN.md`](PLAN.md) v2. The v1 → review → verdict → v2 trail is under [`review/`](review/). |
-| **Evidence matrix (14)** | [`EVIDENCE_MATRIX.md`](EVIDENCE_MATRIX.md). Every emitted claim is a fact line and every fact line is checked (158/158). |
+| **Evidence matrix (14)** | [`EVIDENCE_MATRIX.md`](EVIDENCE_MATRIX.md). Every emitted claim is a fact line and every fact line is checked (158/158: PASS, with 3 NEEDS_HUMAN_READ flags kept visible). |
 | **Memory (14)** | the 7 versions below; the stale write in `evidence/premortem/forced/`; the two-date diff [`out/diff/DIFF.md`](out/diff/DIFF.md) (Oct 30 → Nov 10 Databricks: 827 in both, 93 first observed, 75 absent from the verified-complete board; = raw recomputation); [`evidence/fresh_is_not_true/FRESH_IS_NOT_TRUE.md`](evidence/fresh_is_not_true/FRESH_IS_NOT_TRUE.md); every fact has `src` [capture id, JSON pointer] |
 | **Two workers and premortem (12)** | [`PREMORTEM.md`](PREMORTEM.md): predictions (`341fcba0`, before code) + Aditya's adoption + observations; `evidence/premortem/`, `evidence/injection/`; independence below |
-| **Sign-off and driver's seat (6)** | below; **pending Aditya** |
+| **Sign-off and driver's seat (6)** | below; **signed by Aditya, 2026-12-06** |
 | Frictional · Sources | [`FRICTIONAL.md`](FRICTIONAL.md) · [`SOURCES.md`](SOURCES.md) |
 
 **The plan (14), in detail:**
@@ -153,7 +154,7 @@ A **fresh extraction is self-contained.** Every input is in this folder (`raw/`,
   - so a bug in shared code fails both the same way (e.g. mutants M1, M2, M3 and M8 sit in `memory.py`, which both watchers call);
   - the compare-and-swap that protected them is itself shared code.
 - **What they do not share:** their inputs. Different boards, from different ATS providers, with different completeness guarantees (Greenhouse `meta.total`; Ashby none).
-- **They are two writers, not two opinions.** Whether any check counts as independent is **Aditya's decision**.
+- **They are two writers, not two opinions.** Whether any check counts as independent is **Aditya's decision**. He counts **K6 (workplace) and K8 (pay)**, within a stated scope (driver's seat below).
 
 ### `scripts/validate_course.py`
 
@@ -180,21 +181,32 @@ A **fresh extraction is self-contained.** Every input is in this folder (`raw/`,
 |---|---|---|---|
 | The plan and its changes | draft, review (a fresh subagent), propose Δ1/Δ2, log amendment A1 | accept / modify / reject each change; review A1 | the plan decides what evidence counts; he answers for it |
 | Budgets and the network boundary | read them, enforce them, refuse beyond them | set them and change them (PLAN §12) | they are permissions |
-| Which check counts as independent | build checks with separate code paths and say what they share | **decide** which ones he trusts as independent of the generator | the same author built both sides. Independence is a judgment about failure modes, not a property code can certify |
+| Which check counts as independent | build checks with separate code paths and say what they share | **decide** which ones he trusts as independent of the generator. **Decided 2026-12-06:** K6 and K8, "as independent checks on the digest's reading of the source… Both checks still depend on the employer's posting, and Claude wrote both code paths. Neither establishes whether Priya can work from Boston." | the same author built both sides. Independence is a judgment about failure modes, not a property code can certify |
 | What Priya concludes from S50 | report facts with sources and what they do not establish | judge whether to read, ask or apply | eligibility and fit are human judgments |
 | The sign-off | prepare the checks and the record | run his own checks; sign or withhold | it attests to his own verification |
 
 ## Sign-off — Job-Search Agent 4
 
-_To be completed by Aditya. Claude Code has not filled in any line and claims nothing on his behalf._
+_Assembled by Claude Code from Aditya's final-review message (2026-12-06, [`review/VERDICT.md`](review/VERDICT.md)). Every statement is his; nothing is added._
 
-- **Checked** (properties, and which of my own tests): ____________________
-- **How** (by hand / a test I wrote before reading Claude's code / recomputation / with Claude's help: which parts): ____________________
-- **Not checked** (at least three real items; see the list above): ____________________
-- **Not claiming:** ____________________
-- **Signed or withheld:** ____________ (name, date)
-
-**Already on record from Aditya** (review/VERDICT.md, 2026-12-06): his run of the §5 review command (three ids, two counts); his decisions on Δ1, Δ2, the two dates, the digest, budgets and the network boundary; and P1 as his prediction.
+- **Checked:**
+  - S50's workplace (F035) and pay (F037) against the raw capture, via `scripts/personal_checks.sh` check 1;
+  - the verifier on the clean digest (158 facts, 0 failures, 3 human-review flags) and on the planted copy (failed on F037 alone);
+  - the forced two-watcher run: `('W-AB', 1, 2)`, v2 hash prefix `d21ff8bdd25eb5ad` unchanged, v3 holding both watchers' observations (S50 present, 75 Greenhouse absences);
+  - the last-writer-wins control (`final_contains_gh_update: false`);
+  - during plan review, three Databricks ids and both counts in the Oct 30 / Nov 10 captures.
+- **How:** "Claude wrote the scripts; I ran them and compared the results myself." Comparison by hand against the raw output.
+- **Not checked:**
+  - the other 181 of 211 Databricks absence candidates, which are unresolved at their endpoints;
+  - the broader 15-id reappearance analysis (Claude's; I checked three ids);
+  - the employer's actual authorization requirements for `8760167002` (I verified only that the verifier raised the flag);
+  - a natural collision between the live watchers, which did not occur; the overlap was forced in a sandbox.
+- **Not claiming:**
+  - that Priya can work from Boston, or is eligible for any posting;
+  - that two board snapshots show an employer closing or reopening a role;
+  - that "no statement found by this scan" says anything about an employer's requirements;
+  - independence beyond K6 and K8 in the stated scope.
+- **Signed or withheld:** **Signed, Aditya Raj, December 6, 2026.**
 
 ## Privacy
 
