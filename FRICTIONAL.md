@@ -58,7 +58,7 @@ own test scripts.
 
 Both real bugs were fixed test-first before the real runs. The first regression test didn't actually reproduce its bug and had to be
 corrected. The first fix also left two checks reading the filter's own text, which makes them less independent than the plan claimed,
-and I logged that in PLAN §12.
+and I logged that in PLAN 12.
 
 ## 6. The real runs
 
