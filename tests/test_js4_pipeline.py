@@ -222,3 +222,20 @@ class TestSpanCheckReadsTheFiltersText(unittest.TestCase):
         self.assertNotIn(span, js4claims._text("lever", raw))       # the old check's text: the bug the dry run found
         self.assertIn(span, js4claims.filter_text("lever", raw))
 
+
+
+class TestRemoteCheck(unittest.TestCase):
+    """C3b (added after the runs, 2026-12-06): F3's remote reading against Lever's structured workplaceType field."""
+
+    def test_remote_field_against_f3(self):
+        with tempfile.TemporaryDirectory() as t:
+            u3, u4, u5 = ("33333333-3333-4333-8333-333333333333", "44444444-4444-4444-8444-444444444444",
+                          "55555555-5555-4555-8555-555555555555")
+            remote_text = dict(lv(u3, "Data Engineer", loc="Remote - US"), workplaceType="remote")
+            remote_field_only = dict(lv(u4, "Data Engineer", loc="New York, NY"), workplaceType="remote")
+            onsite = dict(lv(u5, "Data Engineer", loc="Boston, MA"), workplaceType="onsite")
+            d = make_snapshot(Path(t) / "d2", [("lever", "lv1", [remote_text, remote_field_only, onsite])])
+            r = js4claims.check_remote(d)
+            self.assertEqual(r["agree"], 2)                                   # remote/remote and onsite/onsite
+            self.assertEqual([x["key"] for x in r["field_remote_f3_not"]], [f"lever:lv1:{u4}"])
+            self.assertEqual(r["f3_remote_field_not"], [])
