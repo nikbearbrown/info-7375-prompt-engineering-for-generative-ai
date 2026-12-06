@@ -185,6 +185,10 @@ def check(claims, day1_dir, day2_dir, lines, day1_doc, doc, frac=0.8, labels=Non
         recount[name] = r
         tot_new += r["new"]
         tot_drop += r["dropped"]
+        k = f"outcome:{name}"
+        if k in by_key:
+            expected = "needs review (mass change)" if r.get("flagged") else b2["outcome"]
+            mark(k, by_key[k]["value"] == expected, expected)
         for field, ck in (("day2_count", "day2_count"), ("new", "new_count"), ("dropped", "dropped_count")):
             k = f"{ck}:{name}"
             if k in by_key:
