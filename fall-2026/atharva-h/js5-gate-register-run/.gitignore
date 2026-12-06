@@ -1,0 +1,9 @@
+# REGISTER.md: personal gate records stay local and out of GitHub.
+state/approvals.jsonl
+state/tracker.jsonl
+state/PAUSED
+config/approver.json
+# A sitting's summary holds per-item decisions and review times. Its raw re-check responses and trace are public.
+runs/*_sitting/sitting.json
+# FAILURE.md: the controlled failure's scratch workspace holds copies of the personal records.
+failure_workspace/
