@@ -27,6 +27,7 @@ def main(argv=None) -> int:
     c.add_argument("run_id")
     sub.add_parser("import-js1")
     sub.add_parser("premortem-trigger")
+    sub.add_parser("premortem-trigger-dec6")
     args = ap.parse_args(argv)
     root = PROJECT_ROOT
     if args.cmd == "run":
@@ -45,6 +46,9 @@ def main(argv=None) -> int:
     if args.cmd == "premortem-trigger":
         from .race import premortem_trigger
         return premortem_trigger(root, root / "premortem/trigger-2026-11-30")
+    if args.cmd == "premortem-trigger-dec6":
+        from .race import premortem_trigger_dec6
+        return premortem_trigger_dec6(root, root / "premortem/trigger-2026-12-06-ashwin")
     return 2
 
 

@@ -151,3 +151,49 @@ def premortem_trigger(project: Path, out: Path) -> int:
         print(f"{label}: revision {r['revision_before']} -> {r['revision_after']}; both updates kept: "
               f"{r['both_updates_kept']}; board notes now from {r['kept_board_notes']}")
     return 0
+
+
+DEC6_LIVE = "runs/2026-12-06T18-57-28Z-live/raw/list__greenhouse__{board}__attempt-1.json"
+
+
+def premortem_trigger_dec6(project: Path, out: Path) -> int:
+    """SEEDED trigger for Ashwin's premortem (MY-DECISIONS.md Part B). Saved responses only; no network.
+
+    Both copies start from EMPTY notes (revision 0) in their own folder under `out`; the live state/ and shared/
+    folders are never opened. Two watcher processes race to write the 2026-12-06 live list responses (klaviyo and
+    hubspotjobs), once with the labeled wrong version and once with the design.
+    """
+    import shutil
+    project, out = Path(project), Path(out)
+    if out.exists():
+        print(f"{out} exists; refusing to overwrite an earlier trigger")
+        return 2
+    boards = ("klaviyo", "hubspotjobs")
+    src = out / "sources"
+    src.mkdir(parents=True)
+    sources = {}
+    for b in boards:
+        orig = project / DEC6_LIVE.format(board=b)
+        shutil.copy(orig, src / f"{b}-2026-12-06.json")
+        sources[b] = {"copied_from": DEC6_LIVE.format(board=b), "sha256": bytes_hash((src / f"{b}-2026-12-06.json").read_bytes()),
+                      "postings": len(greenhouse.parse_list((src / f"{b}-2026-12-06.json").read_bytes(), b)["postings"])}
+    results = {}
+    for label, safe in (("wrong-version", False), ("design", True)):
+        root = out / label
+        root.mkdir()
+        results[label] = race(root, {b: src / f"{b}-2026-12-06.json" for b in boards}, safe=safe,
+                              run_id="live-2026-12-06-seeded", observed_utc="2026-12-06T18:57:28Z")
+        doc = notes_store(root).read()[0] or schema.empty("seeded")
+        results[label]["kept_board_notes"] = {bk: n["run_id"] for bk, n in doc["boards"].items()}
+    write_json(out / "trigger-result.json", {
+        "label": "SEEDED premortem trigger for MY-DECISIONS Part B (saved 2026-12-06 live responses, no network, "
+                 "empty notes at revision 0, live memory untouched)",
+        "utc": utc_now(), "sources": sources, "results": results})
+    for b, s in sources.items():
+        print(f"source {b}: {s['postings']} postings, sha256 {s['sha256'][:12]}…")
+    for label, r in results.items():
+        print(f"{label}: exit codes {r['exit_codes']}; revision {r['revision_before']} -> {r['revision_after']}; "
+              f"postings kept {r['postings_from_this_race']}; both updates kept: {r['both_updates_kept']}")
+        for b, evs in r["worker_events"].items():
+            print(f"  {b}: " + "; ".join(e["event"] + (f" ({e['result']})" if 'result' in e else "") for e in evs))
+    return 0

@@ -3,7 +3,7 @@ import json
 import unittest
 
 from agent4 import schema
-from agent4.race import race
+from agent4.race import DEC6_LIVE, premortem_trigger_dec6, race
 from agent4.run import run
 from agent4.store import StoreError
 from agent4.watcher import notes_store
@@ -35,6 +35,33 @@ class Race(unittest.TestCase):
         r = race(self.root, self.raws, safe=False, run_id="race-seeded", observed_utc="2026-11-30T00:00:00Z")
         self.assertEqual(r["revision_after"], 1)  # both wrote "revision 1" over the same snapshot
         self.assertFalse(r["both_updates_kept"])
+
+
+class Dec6TriggerPlumbing(unittest.TestCase):
+    """The Dec 6 trigger's plumbing on FIXTURE boards in a throwaway project, so the real Dec 6 trigger is first
+    run by Ashwin. It checks the folders, labels and refusal, not the outcome he predicted."""
+
+    def setUp(self):
+        self.root = make_root()
+        k, h = standard_jobs()
+        for b, jobs in (("klaviyo", k), ("hubspotjobs", h)):
+            p = self.root / DEC6_LIVE.format(board=b)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(board(jobs))
+
+    def tearDown(self):
+        cleanup(self.root)
+
+    def test_trigger_writes_both_copies_and_refuses_a_rerun(self):
+        out = self.root / "premortem/trigger-dec6"
+        self.assertEqual(premortem_trigger_dec6(self.root, out), 0)
+        res = json.loads((out / "trigger-result.json").read_text())
+        self.assertIn("SEEDED", res["label"])
+        self.assertEqual({b: s["postings"] for b, s in res["sources"].items()}, {"klaviyo": 11, "hubspotjobs": 10})
+        self.assertEqual(sorted(res["results"]), ["design", "wrong-version"])
+        self.assertTrue(all(r["revision_before"] == 0 for r in res["results"].values()))   # empty notes
+        self.assertFalse((self.root / "shared").exists() or (self.root / "state").exists())  # live folders untouched
+        self.assertEqual(premortem_trigger_dec6(self.root, out), 2)
 
 
 class Injection(unittest.TestCase):
