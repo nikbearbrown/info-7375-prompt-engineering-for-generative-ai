@@ -211,3 +211,15 @@ class TestSpanCheckReadsTheFiltersText(unittest.TestCase):
         span = js4claims.extract_pay(flt.evaluate(p)["content"])["span"]
         self.assertNotIn(span, js4claims._text("lever", raw))       # the old check's text: the bug the dry run found
         self.assertIn(span, js4claims.filter_text("lever", raw))
+
+
+class TestBoardOutcomesAreChecked(Pipeline):
+    """Found by the second dry run: outcome claims were never checked, so the report's board table was empty."""
+
+    def test_every_outcome_claim_is_checked_and_rendered(self):
+        claims, checks = self.claims_and_checks()
+        outcome_keys = [c["key"] for c in claims["claims"] if c["key"].startswith("outcome:")]
+        self.assertEqual({checks["status"].get(k) for k in outcome_keys}, {"matched"})
+        md = js4claims.report(claims, checks)
+        self.assertIn("| gh2 | needs review (mass change) |", md)
+        self.assertIn("| lv1 | observed |", md)
