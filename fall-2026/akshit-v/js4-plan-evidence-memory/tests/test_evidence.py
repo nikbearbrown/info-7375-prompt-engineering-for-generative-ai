@@ -32,8 +32,11 @@ class Sponsorship(unittest.TestCase):
 
     def test_invented_quote_and_no_quote(self):
         self.assertEqual(ev.check_sponsorship({"value": "sponsors", "quote": "We sponsor H-1B visas"}, TEXT)["status"], "failed")
-        self.assertEqual(ev.check_sponsorship({"value": "does_not_say", "quote": ""}, TEXT)["status"], "verified")
         self.assertEqual(ev.check_sponsorship({"value": "sponsors", "quote": ""}, TEXT)["status"], "failed")
+
+    def test_reopened_R1_does_not_say_reads_the_text(self):
+        self.assertEqual(ev.check_sponsorship({"value": "does_not_say", "quote": ""}, TEXT)["status"], "failed")   # TEXT says "unable to sponsor"
+        self.assertEqual(ev.check_sponsorship({"value": "does_not_say", "quote": ""}, "We build pipelines.")["status"], "verified")
 
     def test_quote_about_something_else_fails(self):
         r = ev.check_sponsorship({"value": "sponsors", "quote": "You will build pipelines."}, TEXT)
@@ -50,6 +53,10 @@ class Pay(unittest.TestCase):
     def test_non_pay_dollars_cannot_be_verified(self):        # C6: a regex/verbatim match alone never passes
         r = ev.check_pay({"min": 6000, "max": None}, TEXT, {}, "greenhouse")
         self.assertEqual(r["status"], "cannot_check")
+
+    def test_reopened_R2_no_pay_reads_the_text(self):
+        self.assertEqual(ev.check_pay({"min": None, "max": None}, TEXT, {}, "greenhouse")["status"], "failed")     # TEXT states a range
+        self.assertEqual(ev.check_pay({"min": None, "max": None}, "A 401(k) match up to $6,000.", {}, "greenhouse")["status"], "verified")
 
     def test_lever_salary_range(self):
         raw = {"salaryRange": {"min": 100, "max": 200, "currency": "USD"}}

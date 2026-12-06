@@ -148,4 +148,18 @@ S-1 ──> S0 ──┬──>  │ S1 ──> S2 ──> S4 ──> S3 ──>
 
 ## 10. Reopened decisions (dated, never edited away)
 
-_(none yet)_
+### R1 and R2, 2026-12-06: two checks that could not fail on their most common claim (my decision: reopen and fix both)
+
+**Found by:** the day-2 live run `20261206T135829Z`, after it finished. All 12 kept postings came back with sponsorship `does_not_say` (no quote) and no pay.
+- **R1, sponsorship.** Section 6 as written: "No quote → only `does_not_say` passes." So a `does_not_say` claim passed **without the text being read**; "12/12 verified" could not have caught Claude missing a real "we cannot sponsor" sentence. The reviewer did not catch this (C6 covered the quoted case only).
+- **R2, pay.** A "no pay stated" claim was always `cannot_check`, though it can be checked by reading the text.
+- **What changed (`agent4/evidence.py`, tests in `tests/test_evidence.py`):**
+  - R1: a `does_not_say` claim now **fails** if any sentence of the raw text mentions `sponsor…`, `visa`, `work authoriz…`, `authorized to work` or `right to work`, and is verified only if none does.
+  - R2: a "no pay" claim now **fails** if any sentence holds a pay phrase and an amount, and is verified only if none does.
+- **Measured on the same inputs, offline** (`scripts/recheck_s6.py`, no new fetch or Claude call; `out/runs/20261206T135829Z/recheck_s6_reopen_R1_R2.json`): sponsorship 12 verified → 12 verified, now by a check that could have failed; pay 12 `cannot_check` → 12 verified.
+- **The new checks can fail on real text:** applied to a hypothetical `does_not_say` / "no pay" claim on every day-2 posting, R1 would reject 15 (Figma), 6 (Spotify) and 24 (Snowflake) postings, and R2 would reject 76, 25 and 5 (`recheck_s6_can_it_fail.txt`).
+- **The day-2 run itself is not re-run or edited.** Its recorded statuses stay as they were; the re-check is a separate file.
+
+### Correction, 2026-12-06: section 0 missed Greenhouse pay
+
+Section 0 says pay is "otherwise free text" and my pre-plan survey found "$… – $…" ranges in 21 Lever and 7 Ashby postings and **none on Greenhouse**. The survey pattern allowed "-", "–" or "to" between the numbers; Figma writes "Annual Base Salary Range: $165,000 **—** $190,000 USD" with an em dash (U+2014). R2's search finds such a sentence in **76 of 132** Figma postings on day 2. The section 0 table is left as written; this entry corrects it. No kept posting on day 2 was a Figma posting, so no claim in the run was affected.

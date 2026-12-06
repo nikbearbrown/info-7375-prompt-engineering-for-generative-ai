@@ -117,12 +117,22 @@ def sponsorship_rule(sentence: str):
     return "does_not_sponsor" if NEGATION.search(sentence) else "sponsors"
 
 
+MENTIONS_SPONSORSHIP = re.compile(r"\b(sponsor\w*|visas?|work authori[sz]\w*|authori[sz]ed to work|right to work)\b", re.I)
+
+
 def check_sponsorship(claim: dict, text: str) -> dict:
     q = claim["quote"].strip()
     if not q:
-        ok = claim["value"] == "does_not_say"
-        return {"status": "verified" if ok else "failed", "check": "no quote", "check_value": "does_not_say",
-                "why": "" if ok else f"claim {claim['value']!r} has no quote; only does_not_say passes"}
+        if claim["value"] != "does_not_say":
+            return {"status": "failed", "check": "no quote", "check_value": "does_not_say",
+                    "why": f"claim {claim['value']!r} has no quote; only does_not_say passes"}
+        # Reopened 2026-12-06 (PLAN.md section 10, R1): "does_not_say" used to pass without reading the text.
+        hit = next((s for s in sentences(text) if MENTIONS_SPONSORSHIP.search(s)), None)
+        if hit:
+            return {"status": "failed", "check": "whole-text keyword search", "check_value": hit[:160],
+                    "why": "Claude says the posting does not say; this sentence mentions sponsorship or authorization"}
+        return {"status": "verified", "check": "whole-text keyword search", "check_value": "no mention of sponsor/visa/authorization",
+                "why": ""}
     sent = sentence_with(q, text)
     if sent is None:
         return {"status": "failed", "check": "verbatim lookup", "check_value": "quote not in the posting",
@@ -149,8 +159,13 @@ def check_pay(claim: dict, text: str, posting_raw: dict, ats: str) -> dict:
         return {"status": "verified" if ok else "failed", "check": "Lever salaryRange", "check_value": f"{want} {sr.get('currency')}",
                 "why": "" if ok else f"Claude read {(lo, hi)}; salaryRange says {want}"}
     if lo is None and hi is None:
-        return {"status": "cannot_check", "check": "pay-phrase rule", "check_value": None,
-                "why": "no pay claimed, and no structured field to check that against"}
+        # Reopened 2026-12-06 (PLAN.md section 10, R2): "no pay" used to be cannot_check without reading the text.
+        hit = next((s for s in sentences(text) if PAY_PHRASE.search(s) and re.search(r"[$€£]\s?\d[\d,]{2,}", s)), None)
+        if hit:
+            return {"status": "failed", "check": "whole-text pay-phrase search", "check_value": hit[:160],
+                    "why": "Claude says no pay is stated; this sentence states pay"}
+        return {"status": "verified", "check": "whole-text pay-phrase search",
+                "check_value": "no sentence with a pay phrase and an amount", "why": ""}
     for s in sentences(text):
         if PAY_PHRASE.search(s):
             got = _nums(s)
