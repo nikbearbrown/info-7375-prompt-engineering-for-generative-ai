@@ -1,0 +1,208 @@
+# after the plan-check change, before plan.json declares request shapes  (20261206T212401Z, node v20.20.2, at commit 73d98d94)
+# node --test test/plan-check.test.mjs test/plan.test.mjs
+TAP version 13
+# Subtest: topoSort orders a chain and reports it acyclic
+ok 1 - topoSort orders a chain and reports it acyclic
+  ---
+  duration_ms: 1.28025
+  ...
+# Subtest: topoSort finds a cycle and names the steps on it
+ok 2 - topoSort finds a cycle and names the steps on it
+  ---
+  duration_ms: 0.15475
+  ...
+# Subtest: the good plan is acyclic AND runnable
+ok 3 - the good plan is acyclic AND runnable
+  ---
+  duration_ms: 1.609125
+  ...
+# Subtest: a cyclic plan is reported not acyclic and not runnable
+ok 4 - a cyclic plan is reported not acyclic and not runnable
+  ---
+  duration_ms: 0.501167
+  ...
+# Subtest: ACYCLIC BUT NOT RUNNABLE: an input is produced by a step that is not upstream
+ok 5 - ACYCLIC BUT NOT RUNNABLE: an input is produced by a step that is not upstream
+  ---
+  duration_ms: 0.337333
+  ...
+# Subtest: acyclic but not runnable: an input nobody produces and that does not exist before the run
+ok 6 - acyclic but not runnable: an input nobody produces and that does not exist before the run
+  ---
+  duration_ms: 0.229875
+  ...
+# Subtest: acyclic but not runnable: a pre-existing input file is absent (optional ones may be absent)
+ok 7 - acyclic but not runnable: a pre-existing input file is absent (optional ones may be absent)
+  ---
+  duration_ms: 0.538917
+  ...
+# Subtest: acyclic but not runnable: a network host not on the allow-list
+not ok 8 - acyclic but not runnable: a network host not on the allow-list
+  ---
+  duration_ms: 1.20075
+  location: './test/plan-check.test.mjs:103:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'host_not_allowed',
+        'host_not_allowed'
+      ]
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'host_not_allowed'
+  actual:
+    0: 'host_not_allowed'
+    1: 'host_not_allowed'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/aravindravi/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/info-7375-prompt-engineering-for-generative-ai/fall-2026/aravind-r/js4-plan-evidence-memory/test/plan-check.test.mjs:108:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: acyclic but not runnable: a write outside the write roots, to a protected file, or undeclared
+ok 9 - acyclic but not runnable: a write outside the write roots, to a protected file, or undeclared
+  ---
+  duration_ms: 0.280333
+  ...
+# Subtest: acyclic but not runnable: a claude step when claude is not allowed
+ok 10 - acyclic but not runnable: a claude step when claude is not allowed
+  ---
+  duration_ms: 0.148167
+  ...
+# Subtest: acyclic but not runnable: a missing tool file and a missing binary
+ok 11 - acyclic but not runnable: a missing tool file and a missing binary
+  ---
+  duration_ms: 0.133875
+  ...
+# Subtest: acyclic but not runnable: worst-case requests exceed the budget
+ok 12 - acyclic but not runnable: worst-case requests exceed the budget
+  ---
+  duration_ms: 0.104583
+  ...
+# Subtest: acyclic but not runnable: worst-case claude calls exceed the budget
+ok 13 - acyclic but not runnable: worst-case claude calls exceed the budget
+  ---
+  duration_ms: 0.390791
+  ...
+# Subtest: acyclic but not runnable: a dependency edge with no evidence predicate, or one not implemented
+ok 14 - acyclic but not runnable: a dependency edge with no evidence predicate, or one not implemented
+  ---
+  duration_ms: 0.125833
+  ...
+# Subtest: an edge listed in plan.edges that is not a dependency is reported
+ok 15 - an edge listed in plan.edges that is not a dependency is reported
+  ---
+  duration_ms: 0.071334
+  ...
+# Subtest: an unknown dependency id and a duplicate producer are reported
+ok 16 - an unknown dependency id and a duplicate producer are reported
+  ---
+  duration_ms: 0.135541
+  ...
+# Subtest: checkRunnable never mutates the plan
+ok 17 - checkRunnable never mutates the plan
+  ---
+  duration_ms: 0.074375
+  ...
+# Subtest: ACYCLIC BUT NOT RUNNABLE: a step needs a request path the policy denies
+ok 18 - ACYCLIC BUT NOT RUNNABLE: a step needs a request path the policy denies
+  ---
+  duration_ms: 0.183958
+  ...
+# Subtest: a single-posting liveness request is runnable under the JS4 policy
+ok 19 - a single-posting liveness request is runnable under the JS4 policy
+  ---
+  duration_ms: 0.134209
+  ...
+# Subtest: review counterexample \#1 reproduced: under a listing-only policy the liveness request is not runnable
+ok 20 - review counterexample \#1 reproduced: under a listing-only policy the liveness request is not runnable
+  ---
+  duration_ms: 0.138916
+  ...
+# Subtest: a step with network hosts but no declared request shapes is not runnable
+ok 21 - a step with network hosts but no declared request shapes is not runnable
+  ---
+  duration_ms: 0.057875
+  ...
+# Subtest: a request to a host the step did not declare is reported
+ok 22 - a request to a host the step did not declare is reported
+  ---
+  duration_ms: 0.05975
+  ...
+# Subtest: plan.json is acyclic
+ok 23 - plan.json is acyclic
+  ---
+  duration_ms: 5.018542
+  ...
+# Subtest: plan.json: every dependency edge has an implemented predicate; hosts, writes, budget, inputs-upstream all hold
+not ok 24 - plan.json: every dependency edge has an implemented predicate; hosts, writes, budget, inputs-upstream all hold
+  ---
+  duration_ms: 4.192667
+  location: './test/plan.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   {
+    +     detail: 'step has network hosts but declares no request shapes',
+    +     kind: 'request_not_declared',
+    +     step: 'fetch_listing'
+    +   },
+    +   {
+    +     detail: 'step has network hosts but declares no request shapes',
+    +     kind: 'request_not_declared',
+    +     step: 'verify_liveness'
+    +   }
+    + ]
+    - []
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      kind: 'request_not_declared'
+      step: 'fetch_listing'
+      detail: 'step has network hosts but declares no request shapes'
+    1:
+      kind: 'request_not_declared'
+      step: 'verify_liveness'
+      detail: 'step has network hosts but declares no request shapes'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/aravindravi/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/info-7375-prompt-engineering-for-generative-ai/fall-2026/aravind-r/js4-plan-evidence-memory/test/plan.test.mjs:21:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: plan.json: no step writes budget.json, plan.json, or config/
+ok 25 - plan.json: no step writes budget.json, plan.json, or config/
+  ---
+  duration_ms: 0.277
+  ...
+# Subtest: budget.json allows no identical retries (max_retries 0)
+ok 26 - budget.json allows no identical retries (max_retries 0)
+  ---
+  duration_ms: 0.099125
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 24
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 61.704959

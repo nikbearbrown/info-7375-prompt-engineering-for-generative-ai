@@ -105,7 +105,8 @@ test('acyclic but not runnable: a network host not on the allow-list', () => {
   p.steps[0].permissions.network = ['example.com'];
   const r = checkPlan(p, opts());
   assert.equal(r.acyclic, true);
-  assert.deepEqual(kinds(r), ['host_not_allowed']);
+  // Since fix 4b the step's declared request shape (on a host it no longer declares) is reported too.
+  assert.deepEqual([...new Set(kinds(r))], ['host_not_allowed']);
 });
 
 test('acyclic but not runnable: a write outside the write roots, to a protected file, or undeclared', () => {

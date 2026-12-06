@@ -16,7 +16,12 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname, delimiter, normalize } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { PREDICATES } from './edges.mjs';
+import { PREDICATES, SYSTEM_HOST } from './edges.mjs';
+import { checkRequest as policyCheckRequest } from './policy.mjs';
+
+// Sample ids that satisfy the policy's id patterns, used only to instantiate {id} in a
+// declared request shape. Nothing is sent.
+const SAMPLE_ID = { greenhouse: '123456', lever: '00000000-0000-4000-8000-000000000000' };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -74,7 +79,7 @@ function resolveCost(v, budget, where, problems) {
   return 0;
 }
 
-export function checkRunnable(plan, { budget, permissions, boards, predicates, fileExists, binaryExists }) {
+export function checkRunnable(plan, { budget, permissions, boards, predicates, fileExists, binaryExists, checkRequest = policyCheckRequest }) {
   const problems = [];
   const add = (kind, step, detail) => problems.push({ kind, step, detail });
   const steps = plan.steps ?? [];
@@ -110,6 +115,21 @@ export function checkRunnable(plan, { budget, permissions, boards, predicates, f
     }
     const perm = s.permissions ?? {};
     for (const h of perm.network ?? []) if (!hosts.has(h)) add('host_not_allowed', s.id, `network host ${h} is not on the allow-list`);
+    // Fix 4b (PLAN.md Revision 1): every request shape a step declares is instantiated for each
+    // board on that host and put through the same checkRequest the run uses. Hosts alone are not enough.
+    const reqs = perm.requests ?? [];
+    if ((perm.network ?? []).length > 0 && reqs.length === 0) add('request_not_declared', s.id, 'step has network hosts but declares no request shapes');
+    for (const tpl of reqs) {
+      let host;
+      try { host = new URL(tpl.replace(/\{token\}|\{id\}/g, 'x')).hostname; } catch { add('request_not_permitted', s.id, `request shape ${tpl} is not a URL`); continue; }
+      if (!(perm.network ?? []).includes(host) || !hosts.has(host)) add('host_not_allowed', s.id, `request shape ${tpl} uses host ${host}, not declared by the step or not on the allow-list`);
+      const onHost = (boards ?? []).filter(b => SYSTEM_HOST[b.system] === host);
+      for (const b of onHost) {
+        const url = tpl.replaceAll('{token}', b.token).replaceAll('{id}', SAMPLE_ID[b.system]);
+        const d = checkRequest({ method: 'GET', url, headers: { accept: 'application/json' } });
+        if (d.decision !== 'allow') add('request_not_permitted', s.id, `${url} (board ${b.id}) is denied by the policy: ${d.reason}`);
+      }
+    }
     const writes = perm.writes ?? [];
     for (const w of writes) {
       const prot = protectedPaths.find(p => under(w, p));

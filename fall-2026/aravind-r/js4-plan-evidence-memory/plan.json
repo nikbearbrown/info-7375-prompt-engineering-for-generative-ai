@@ -1,5 +1,6 @@
 {
-  "plan_version": "1.0.0",
+  "plan_version": "1.1.0",
+  "_revision": "1.1.0, 2026-12-06 (PLAN.md Revision 1): network steps declare request shapes, checked against the policy routes by plan-check; E_liveness evidence revised. 1.0.0 is commit de620223.",
   "written": "2026-12-06",
   "_paths": "{run} is the run id, <UTC stamp>-<label>; every per-run file lives under evidence/runs/{run}/. Steps run once per run; steps marked per_board do their work for each board in config/boards.json.",
   "config": { "budget": "budget.json", "permissions": "config/permissions.json", "boards": "config/boards.json" },
@@ -57,7 +58,7 @@
       "id": "fetch_listing", "per_board": true, "does": "GET each board's public listing through the JS2 policy session (or, in a SEEDED run, copy a saved raw response from data/seed/ and send no request); save the raw body and its sha256.",
       "tool": "src/fetch-listing.mjs", "binaries": ["node"], "depends_on": ["load_config"],
       "inputs": ["run_context", "seed_raw"], "outputs": ["raw_listing"],
-      "permissions": { "network": ["boards-api.greenhouse.io", "api.lever.co"], "writes": ["evidence/runs/{run}/raw/", "evidence/runs/{run}/trace.jsonl"], "claude": false },
+      "permissions": { "network": ["boards-api.greenhouse.io", "api.lever.co"], "requests": ["https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true", "https://api.lever.co/v0/postings/{token}?mode=json"], "writes": ["evidence/runs/{run}/raw/", "evidence/runs/{run}/trace.jsonl"], "claude": false },
       "cost": { "http_per_board": 1 }
     },
     {
@@ -89,10 +90,10 @@
       "cost": {}
     },
     {
-      "id": "verify_liveness", "per_board": true, "does": "Re-fetch individual postings by id (removed ids first, then shortlisted ids), separate from the listing fetch: 200 = live, 404 = gone, anything else = unconfirmed. At most budget.liveness_max_per_board per board; ids past the budget are unconfirmed, not live.",
+      "id": "verify_liveness", "per_board": true, "does": "Re-fetch individual postings by id (removed ids first, then shortlisted ids), separate from the listing fetch: 200 = live, 404 = gone, anything else (including a refused request and the listing fallback) = unconfirmed (Revision 1). At most budget.liveness_max_per_board per board; ids past the budget are unconfirmed, not live.",
       "tool": "src/verify/liveness.mjs", "binaries": ["node"], "depends_on": ["diff"],
       "inputs": ["diff"], "outputs": ["liveness"],
-      "permissions": { "network": ["boards-api.greenhouse.io", "api.lever.co"], "writes": ["evidence/runs/{run}/liveness.json", "evidence/runs/{run}/trace.jsonl"], "claude": false },
+      "permissions": { "network": ["boards-api.greenhouse.io", "api.lever.co"], "requests": ["https://boards-api.greenhouse.io/v1/boards/{token}/jobs/{id}", "https://api.lever.co/v0/postings/{token}/{id}"], "writes": ["evidence/runs/{run}/liveness.json", "evidence/runs/{run}/trace.jsonl"], "claude": false },
       "cost": { "http_per_board": "budget.liveness_max_per_board" }
     },
     {
@@ -142,7 +143,7 @@
     { "from": "diff", "to": "verify_liveness", "predicate": "E_diff", "evidence": "added = listing ids - remembered live ids; removed = remembered live ids - listing ids; kept = the intersection; each recomputed from postings.json and memory-before.json and compared as exact sets" },
     { "from": "diff", "to": "commit_memory", "predicate": "E_diff", "evidence": "same as diff -> verify_liveness" },
     { "from": "extract_claims", "to": "verify_claims", "predicate": "E_claims", "evidence": "unique claim_ids; every claim is about a shortlisted posting; type in location|remote|sponsorship|pay; method in model|rule; a sponsorship claim has a non-empty quote; a pay claim has numbers[] of finite numbers" },
-    { "from": "verify_liveness", "to": "commit_memory", "predicate": "E_liveness", "evidence": "exactly one record per id to check; status in live|gone|unconfirmed; live has HTTP 200; gone has HTTP 404 or reason \"absent\"; unconfirmed has a reason; every url host is on the allow-list" },
+    { "from": "verify_liveness", "to": "commit_memory", "predicate": "E_liveness", "evidence": "(revised 1.1.0) exactly one record per id to check; status in live|gone|unconfirmed; live has HTTP 200 and gone has HTTP 404, each from the single-posting endpoint (the url passes the policy as a posting request); reason \"absent\" (missing from the listing) can only be unconfirmed; unconfirmed has a reason; every url host is on the allow-list" },
     { "from": "verify_claims", "to": "commit_memory", "predicate": "E_verdicts", "evidence": "exactly one verdict per claim; verdict in supported|contradicted|unsupported; each names its check; a supported sponsorship quote has an integer offset into the source text" },
     { "from": "commit_memory", "to": "summarize", "predicate": "E_commit", "evidence": "state/memory.json version > the version read at read_memory; content_hash valid; provenance on every posting; updated_by_run = this run" },
     { "from": "summarize", "to": "verify_summary", "predicate": "E_summary", "evidence": "summary.json has run_id and counts listed, added, removed, live_checked, gone, claims_total, claims_supported, each a non-negative integer" },
