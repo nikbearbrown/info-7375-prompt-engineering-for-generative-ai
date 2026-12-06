@@ -465,30 +465,65 @@ def _normalized_versions(memory_dir, upto):
 
 
 def cmd_offline(a):
+    """Offline replay in a temporary seeded-only root (the five saved captures + config), then, with --check,
+    re-verification of the committed results against this folder."""
     tmp = Path(tempfile.mkdtemp(prefix="js4_offline_"))
-    ns = argparse.Namespace(memory=str(tmp / "memory"), out=str(tmp / "out"))
-    results = {"seeded": cmd_seeded(ns)}
-    results["digest"] = cmd_digest(ns)
-    dg = sorted((tmp / "out" / "runs").glob("*_digest"))[-1] / "digest.md"
-    results["planted"] = cmd_planted(argparse.Namespace(digest=str(dg), out=str(tmp / "planted")))
-    results["diff"] = cmd_diff(argparse.Namespace(memory=ns.memory, out=str(tmp / "diff")))
-    results["premortem"] = cmd_premortem(argparse.Namespace(out=str(tmp / "premortem")))
-    results["injection"] = cmd_injection(argparse.Namespace(out=str(tmp / "injection")))
-    ok = results == {"seeded": 3, "digest": 0, "planted": 0, "diff": 0, "premortem": 0, "injection": 0}
+    sroot = tmp / "root"
+    (sroot / "raw").mkdir(parents=True)
+    shutil.copy(ROOT / "raw" / "CAPTURES.json", sroot / "raw")
+    for _, reps in SEEDED_STEPS:
+        for r in reps:
+            shutil.copy(ROOT / r, sroot / r)
+    shutil.copytree(ROOT / "config", sroot / "config")
+    mem = tmp / "memory"
+    res = {}
+    codes = []
+    for w, reps in SEEDED_STEPS:
+        args = ["--watcher", w, "--memory", str(mem), "--root", str(sroot), "--label",
+                "SEEDED-REPLAY of saved LIVE captures (original observation times kept; JS4 ingest time separate)"]
+        for r in reps:
+            args += ["--replay", r]
+        codes.append(watcher.main(args))
+    res["seeded_exit_codes"] = codes
+    text = digest.build(sroot, mem)
+    _write(tmp / "digest.md", text)
+    res["seeded_digest"] = report.publish(sroot, tmp / "digest.md", tmp / "pub")[0]
+    planted, fid = plant_one_change(text)
+    _write(tmp / "planted.md", planted)
+    pv = verify.verify_text(sroot, planted)
+    res["planted_copy"] = {"verdict": pv["verdict"], "failed": [f["id"] for f in pv["facts"] if f["result"] == "FAIL"], "planted_fact": fid}
+    s = store_diff(mem, 1, 2, "greenhouse:databricks")
+    r = verify.recompute_board_diff(sroot, s["from_capture"], s["to_capture"])
+    res["two_date_diff_E18"] = all(s[k + "_ids"] == r[k + "_ids"] for k in ("present_in_both", "first_observed_by_watch",
+                                                                          "absent_from_verified_complete_board"))
+    pm = premortem.run(tmp / "pm", ROOT, control=False)
+    ctl = premortem.run(tmp / "ctl", ROOT, control=True)
+    res["premortem_forced"] = {"rejections": len(pm["rejections"]), "both_survived": pm["both_intended_observations_survived"],
+                               "accepted_v2_unchanged": pm["accepted_v2_sha256_before"] == pm["accepted_v2_sha256_after"]}
+    res["premortem_control_lost_gh_update"] = not ctl["final_contains_gh_update"]
+    inj = injection.run(tmp / "inj", ROOT)
+    res["injection_ok"] = inj["transitions_identical_without_text"] and inj["instruction_in_notes_data_only"] and \
+        inj["digest_renders_as_quoted_data"] and not inj["files_outside_sandbox_written"]
+    ok = (codes == [0, 3, 0] and res["seeded_digest"] == "PASS" and res["planted_copy"]["failed"] == [fid]
+          and res["two_date_diff_E18"] and res["premortem_forced"] == {"rejections": 1, "both_survived": True,
+                                                                      "accepted_v2_unchanged": True}
+          and res["premortem_control_lost_gh_update"] and res["injection_ok"])
     if a.check:
         committed = ROOT / "memory"
-        same = _normalized_versions(committed, 3) == _normalized_versions(ns.memory, 3)
-        results["committed_seeded_versions_reproduced"] = same
-        digests = sorted((ROOT / "out" / "runs").glob("*_digest"))
-        if digests:
-            v = verify.verify_text(ROOT, (digests[-1] / "digest.md").read_text(encoding="utf-8"))
-            results["committed_digest_reverified"] = v["verdict"]
-            regen = digest.build(ROOT, committed).splitlines()[3:]
-            results["committed_digest_regenerated_identically"] = regen == \
-                (digests[-1] / "digest.md").read_text(encoding="utf-8").splitlines()[3:]
-            ok = ok and v["verdict"] == "PASS" and results["committed_digest_regenerated_identically"]
-        ok = ok and same
-    print(json.dumps(results, indent=1))
+        res["committed_seeded_versions_reproduced"] = _normalized_versions(committed, 3) == _normalized_versions(mem, 3)
+        n, _ = memory.VersionedStore(committed).head()  # raises MemoryCorrupt on any broken link
+        res["committed_memory_chain_ok_to_version"] = n
+        dg = sorted((ROOT / "out" / "runs").glob("*_digest"))[-1] / "digest.md"
+        res["committed_digest"] = str(dg.relative_to(ROOT))
+        res["committed_digest_reverified"] = verify.verify_text(ROOT, dg.read_text(encoding="utf-8"))["verdict"]
+        res["committed_digest_regenerated_identically"] = digest.build(ROOT, committed).splitlines()[3:] == \
+            dg.read_text(encoding="utf-8").splitlines()[3:]
+        pc = verify.verify_text(ROOT, (ROOT / "evidence" / "planted" / "digest.PLANTED_TEST_COPY.md").read_text(encoding="utf-8"))
+        res["committed_planted_copy_reverified"] = [f["id"] for f in pc["facts"] if f["result"] == "FAIL"]
+        ok = ok and res["committed_seeded_versions_reproduced"] and res["committed_digest_reverified"] == "PASS" \
+            and res["committed_digest_regenerated_identically"] and len(res["committed_planted_copy_reverified"]) == 1
+    res["ALL_OK"] = ok
+    print(json.dumps(res, indent=1))
     shutil.rmtree(tmp)
     return 0 if ok else 3
 
