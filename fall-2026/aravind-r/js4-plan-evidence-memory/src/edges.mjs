@@ -78,7 +78,9 @@ export const PREDICATES = {
     if (!path || !existsSync(path)) return [`raw file ${show(path)} does not exist`];
     const buf = readFileSync(path);
     const f = [];
-    if (expected !== undefined && sha256(buf) !== expected) f.push(`raw file sha256 ${sha256(buf)} != recorded ${expected}`);
+    // Fix 4h: a missing recorded hash is a failure, not a skipped check.
+    if (typeof expected !== 'string' || !SHA256.test(expected)) f.push(`no recorded sha256 for the raw file (got ${show(expected)})`);
+    else if (sha256(buf) !== expected) f.push(`raw file sha256 ${sha256(buf)} != recorded ${expected}`);
     let j;
     try { j = JSON.parse(buf.toString('utf8')); } catch { return [...f, 'raw file does not parse as JSON']; }
     const jobs = system === 'greenhouse' ? j?.jobs : system === 'lever' ? j : undefined;
@@ -140,6 +142,10 @@ export const PREDICATES = {
     const sl = new Set(shortlist);
     const d = dupes(claims.map(c => c.claim_id));
     if (d.length) f.push(`duplicate claim_id(s) ${d.map(show).join(', ')}`);
+    // Fix 4h: no silent pass. Every shortlisted posting has at least one claim (the rule extractor
+    // always yields a location claim, so an empty list means extraction did not happen).
+    if (shortlist.length > 0 && claims.length === 0) f.push(`no claims for a shortlist of ${shortlist.length}`);
+    else for (const id of shortlist) if (!claims.some(c => c.posting_id === id)) f.push(`shortlisted posting ${id} has no claim`);
     for (const c of claims) {
       const w = `claim ${show(c.claim_id)}`;
       if (typeof c.claim_id !== 'string' || !c.claim_id) f.push('claim without claim_id');
