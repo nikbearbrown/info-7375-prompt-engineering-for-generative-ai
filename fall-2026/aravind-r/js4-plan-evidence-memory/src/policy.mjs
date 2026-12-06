@@ -26,10 +26,21 @@ export const LIMITS = Object.freeze({
 
 export const TOKEN_RE = /^[a-z0-9-]{1,64}$/;
 const TOKEN = Symbol('token');
-const ROUTES = [
-  { system: 'greenhouse', host: 'boards-api.greenhouse.io', segments: ['v1', 'boards', TOKEN, 'jobs'], query: 'content=true' },
-  { system: 'lever', host: 'api.lever.co', segments: ['v0', 'postings', TOKEN], query: 'mode=json' },
-];
+const ID = Symbol('id');
+// JS4 fix 4a (PLAN.md Revision 1): single-posting routes for the liveness check. A Greenhouse
+// id is a positive safe integer written without leading zeros; a Lever id is a lower-case UUID.
+// A single-posting request takes no query string. Route matching tries every route for a host.
+export const ID_RE = {
+  greenhouse: /^[1-9]\d{0,15}$/,
+  lever: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,
+};
+const validId = (system, id) => typeof id === 'string' && ID_RE[system]?.test(id) === true && (system !== 'greenhouse' || Number.isSafeInteger(Number(id)));
+export const ROUTES = Object.freeze([
+  { system: 'greenhouse', kind: 'listing', host: 'boards-api.greenhouse.io', segments: ['v1', 'boards', TOKEN, 'jobs'], query: 'content=true' },
+  { system: 'greenhouse', kind: 'posting', host: 'boards-api.greenhouse.io', segments: ['v1', 'boards', TOKEN, 'jobs', ID], query: null },
+  { system: 'lever', kind: 'listing', host: 'api.lever.co', segments: ['v0', 'postings', TOKEN], query: 'mode=json' },
+  { system: 'lever', kind: 'posting', host: 'api.lever.co', segments: ['v0', 'postings', TOKEN, ID], query: null },
+]);
 // Header allow-list. Anything else (Authorization, Cookie, Proxy-Authorization, API-key
 // headers) is refused, so no credential-bearing header can be sent.
 const ALLOWED_HEADERS = new Set(['accept', 'user-agent']);
@@ -45,9 +56,38 @@ export function validToken(t) {
 // Validate the token before building the URL (wrong version 13).
 export function boardUrl(system, token) {
   if (!validToken(token)) throw new PolicyError(`token ${JSON.stringify(token)} fails ${TOKEN_RE}`);
-  const r = ROUTES.find(x => x.system === system);
+  const r = ROUTES.find(x => x.system === system && x.kind === 'listing');
   if (!r) throw new PolicyError(`unknown system ${JSON.stringify(system)}`);
   return `https://${r.host}/${r.segments.map(s => (s === TOKEN ? token : s)).join('/')}?${r.query}`;
+}
+
+// The single-posting URL for the liveness check; the token and the id are validated first.
+export function postingUrl(system, token, id) {
+  if (!validToken(token)) throw new PolicyError(`token ${JSON.stringify(token)} fails ${TOKEN_RE}`);
+  const r = ROUTES.find(x => x.system === system && x.kind === 'posting');
+  if (!r) throw new PolicyError(`unknown system ${JSON.stringify(system)}`);
+  if (!validId(system, id)) throw new PolicyError(`${system} id ${JSON.stringify(id)} fails ${ID_RE[system]}`);
+  return `https://${r.host}/${r.segments.map(s => (s === TOKEN ? token : s === ID ? id : s)).join('/')}`;
+}
+
+// One route against a raw path and query: the match, or the reason it does not match.
+function matchRoute(route, rawPath, rawQuery) {
+  const segs = rawPath.split('/');
+  if (segs[0] !== '' || segs.length !== route.segments.length + 1) return { reason: 'path not on the allow-list' };
+  let token, id;
+  for (let i = 0; i < route.segments.length; i++) {
+    const want = route.segments[i];
+    const got = segs[i + 1];
+    if (want === TOKEN) {
+      if (!validToken(got)) return { reason: `token ${JSON.stringify(got)} fails ${TOKEN_RE}` };
+      token = got;
+    } else if (want === ID) {
+      if (!validId(route.system, got)) return { reason: `${route.system} id ${JSON.stringify(got)} fails ${ID_RE[route.system]}` };
+      id = got;
+    } else if (got !== want) return { reason: 'path not on the allow-list' };
+  }
+  if (rawQuery !== undefined && (route.query === null || rawQuery !== route.query)) return { reason: `query ${JSON.stringify(rawQuery)} not allowed` };
+  return { token, id };
 }
 
 // One HTTP request. The raw string is checked before new URL() can normalize it
@@ -68,27 +108,21 @@ export function checkRequest({ method, url, headers = {} } = {}) {
   if (u.username || u.password) return deny('credentials in URL');
   if (u.port !== '') return deny(`non-default port ${u.port}`);
   if (u.hostname.endsWith('.')) return deny('trailing-dot hostname');
-  const route = ROUTES.find(r => r.host === u.hostname); // u.hostname is DNS-lowercased
-  if (!route) return deny(`host ${u.hostname} not on the allow-list`);
-
-  const segs = rawPath.split('/');
-  if (segs[0] !== '' || segs.length !== route.segments.length + 1) return deny('path not on the allow-list');
-  let token;
-  for (let i = 0; i < route.segments.length; i++) {
-    const want = route.segments[i];
-    const got = segs[i + 1];
-    if (want === TOKEN) {
-      if (!validToken(got)) return deny(`token ${JSON.stringify(got)} fails ${TOKEN_RE}`);
-      token = got;
-    } else if (got !== want) return deny('path not on the allow-list');
+  const candidates = ROUTES.filter(r => r.host === u.hostname); // u.hostname is DNS-lowercased
+  if (candidates.length === 0) return deny(`host ${u.hostname} not on the allow-list`);
+  let route = null, match = null, firstReason = null;
+  for (const r of candidates) {
+    const m = matchRoute(r, rawPath, rawQuery);
+    if (m.reason === undefined) { route = r; match = m; break; }
+    firstReason ??= m.reason;
   }
-  if (rawQuery !== undefined && rawQuery !== route.query) return deny(`query ${JSON.stringify(rawQuery)} not allowed`);
+  if (!route) return deny(firstReason);
 
   for (const name of Object.keys(headers)) {
     if (!ALLOWED_HEADERS.has(name.toLowerCase())) return deny(`header ${name} not allowed`);
   }
   const canonical = `https://${route.host}${rawPath}${rawQuery !== undefined ? `?${rawQuery}` : ''}`;
-  return { decision: 'allow', canonical, system: route.system, token };
+  return { decision: 'allow', canonical, system: route.system, kind: route.kind, token: match.token, ...(match.id !== undefined ? { id: match.id } : {}) };
 }
 
 // Retry-After: delta seconds or an HTTP date. Returns whole seconds, or null when the
