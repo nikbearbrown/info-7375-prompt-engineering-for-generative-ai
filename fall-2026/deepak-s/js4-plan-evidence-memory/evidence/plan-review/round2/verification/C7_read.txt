@@ -1,0 +1,4 @@
+== PLAN.md section 4 S5 seconds rule (at 6d0e0d3)
+106:    "S5": {"reads": ["runs/R", "config"], "writes": ["runs/R/js4"], "hosts": ["boards-api.greenhouse.io", "api.lever.co", "api.eu.lever.co"], "requests": "max_liveness_lookups * (1 + liveness_retries)", "seconds": "max_liveness_lookups * (request_timeout_seconds + min_seconds_between_same_host)"
+200:| budget exhausted (`max_requests`, `max_seconds`) | S2, S5 | stops requesting at once. S2: unvisited boards are UNVISITED and S3 to S9 do not run. S5: remaining candidates stay `unverified (budget)`; S5 stops at `max_seconds` minus S2's elapsed time (first and last ts of runs/R/trace.jsonl) | `
+248:| C4 | plan_check ignores time; S2's worst case is 132 s > 120 | blocks the run | "Verified by reading (Recommended)" | accepted | `seconds` formulas and `on_exceed` in the graph; S5 gets max_seconds minus S2's elapsed time |

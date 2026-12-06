@@ -1,0 +1,19 @@
+== jobwatch/loop.py:114-127
+def validate_state(raw):
+    """GATE.md section 0: corrupt state is ERROR, not baseline."""
+    if not raw.strip():
+        raise LoopError("corrupt state: empty")
+    doc = _json(raw, "corrupt state: state/seen.json")
+    if not isinstance(doc, dict) or doc.get("schema_version") != STATE_SCHEMA_VERSION:
+        raise LoopError("corrupt state: unknown schema_version")
+    boards = doc.get("boards")
+    if not isinstance(boards, dict):
+        raise LoopError("corrupt state: boards is not an object")
+    for k, v in boards.items():
+        seen = v.get("seen_ids") if isinstance(v, dict) else None
+        if not isinstance(seen, list) or not all(isinstance(s, str) for s in seen) or len(set(seen)) != len(seen):
+            raise LoopError(f"corrupt state: {k}.seen_ids is not a list of unique strings")
+== jobwatch/loop.py:394-396
+        if state_updated:
+            try:
+                self._commit_state(state_doc, status)

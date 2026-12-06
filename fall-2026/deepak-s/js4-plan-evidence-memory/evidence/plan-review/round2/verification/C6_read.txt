@@ -1,0 +1,12 @@
+== config/js4_budgets.json
+{
+  "decided_by": "Deepak Kumaran T S",
+  "decided_on": "2026-12-06",
+  "decision_ref": "private/DECISIONS.md item 15 (AskUserQuestion, Phase 1a)",
+  "max_liveness_lookups": 6,
+  "per_system": {"greenhouse": 3, "lever": 3, "ashby": 0},
+  "ashby_liveness": "list membership in the same run's fetched list (0 requests)",
+  "shares_max_requests_with": "config/budgets.json max_requests (the loop's requests plus these lookups)"
+}
+== scripts/plan_check.py budget source
+85:    steps, edges, perm, bud = g["steps"], g["edges"], g["permissions"], g["budgets"]

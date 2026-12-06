@@ -1,0 +1,4 @@
+== PLAN.md:47 (at commit 7ea728f)
+| S10 | the report | `python -m jobwatch report --run runs/R` | runs/R/summary.json, runs/R/js4/{diff,liveness,claims,checks,state_write,workers}.json | runs/R/js4/report.md and report.json; every number in report.json recounted from trace and files before writing | none | runs/, state/, notes/ | runs/R/js4/ |
+== PLAN.md:146
+| S2→S3 | Exit ERROR or BUDGET_EXHAUSTED: S3 to S9 do not run. S10 reports the stop. A sha mismatch is an ERROR and is never re-fetched in the same run. |

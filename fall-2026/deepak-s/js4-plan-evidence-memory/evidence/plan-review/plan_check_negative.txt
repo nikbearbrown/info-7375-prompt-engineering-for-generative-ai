@@ -1,0 +1,15 @@
+# plan_check.py on three deliberately broken copies of PLAN.md (made in a scratch folder, 2026-12-06):
+#  neg_cycle: adds an edge S10 -> S1; neg_producer: S6 also reads runs/R/js4/report.json; neg_budget: PLAN copy says max_requests 25
+== neg_cycle
+budgets: PLAN.md copy equals config/budgets.json + config/js4_budgets.json (12 values)
+CYCLE: steps never become ready: S1, S2, S3, S4, S5, S6, S7, S8, S9, S10
+exit=1
+== neg_producer
+budgets: PLAN.md copy equals config/budgets.json + config/js4_budgets.json (12 values)
+acyclic: topological order S1 -> S2 -> S3 -> S4 -> S5 -> S6 -> S7 -> S8 -> S9 -> S10
+S6: 3 input edge(s); requests 0 (running 18/20); seconds 0 (running 198/120): NOT RUNNABLE: reads runs/R/js4/report.json, which no ancestor step writes and is not a precondition
+executable: NO (1 problem(s))
+exit=1
+== neg_budget
+budget max_requests: PLAN.md says 25, config files say 20
+exit=1

@@ -1,0 +1,4 @@
+== PLAN.md S2->S5 edge (at 6d0e0d3)
+118:    {"from": "S2", "to": "S5", "hands": "requests_used and board status", "cond": "input: jq .requests_used runs/R/summary.json is an integer <= max_requests; output: jq .lookups_sent runs/R/js4/liveness.json <= max_requests - requests_used and <= max_liveness_lookups, and every candidate not looked up has live = unverified (budget)"},
+== config/js4_budgets.json per_system
+6:  "per_system": {"greenhouse": 3, "lever": 3, "ashby": 0},

@@ -1,0 +1,36 @@
+== jobwatch/tools.py:96-110
+def retry_is_sound(result):
+    """Tools' own reading of GATE.md section 4: retry only a timeout, connection error, 5xx or non-JSON 200."""
+    if result.error is not None:
+        return True
+    if result.status is not None and result.status >= 500:
+        return True
+    if result.status == 200:
+        if _media_type(result.content_type) != "application/json":
+            return True
+        try:
+            json.loads(result.body)
+        except ValueError:
+            return True
+    return False
+
+== jobwatch/tools.py:154-172
+    def fetch_json(self, url):
+        args = {"url": url, "method": "GET"}
+        decision = self.policy.check("fetch", url, method="GET")
+        if not decision.allowed:
+            self._event("fetch_json", args, decision, "denied")
+            raise PolicyDenied(decision)
+        action = ("fetch_json", "GET", canonical_url(url))
+        previous = self._fetches.setdefault(action, [])
+        if previous and (len(previous) > self.max_retries or not retry_is_sound(previous[-1])):
+            self._event("fetch_json", args, decision, "REPEAT")
+            raise RepeatRefused(action)
+        result = self._send(url)
+        previous.append(result)
+        self._event("fetch_json", args, decision,
+                    "error:" + result.error if result.error else "response",
+                    http_status=result.status,
+                    bytes=len(result.body) if result.error is None else None,
+                    sha256=result.sha256 if result.error is None else None)
+        return result

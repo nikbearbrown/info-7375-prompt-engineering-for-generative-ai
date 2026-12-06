@@ -1,0 +1,218 @@
+You are reviewing a plan for a student's job-search agent (a course assignment). You are a separate reviewer: you see only the assignment's Step 1 text and the plan below, nothing else. Do not praise. Find concrete counterexamples: specific situations, with concrete inputs or file states, where following this plan as written goes wrong.
+
+Focus especially on "acyclic but not runnable" cases: an order that has no cycle but cannot actually execute (an input that does not exist yet when the step runs, a permission not granted, a budget that does not cover the step, a condition on an edge that a stranger cannot actually test, a refusal path that leads nowhere, a step whose output another step needs but is never written).
+
+For each criticism give:
+- id (C1, C2, ...)
+- the plan text it is about (quote it, with the section)
+- the counterexample: a concrete scenario and what goes wrong
+- severity: blocks the run / wrong result / unclear
+- a suggested change (one or two sentences)
+
+Give at most 10 criticisms, most severe first. Plain text, no preamble.
+
+=== ASSIGNMENT, STEP 1 (verbatim) ===
+## Step 1 — The gate: the reviewed plan, written before the run
+A search run is a plan. Write PLAN.md before you run the agent, and have it reviewed (by a classmate, a TA, or Claude as a first reviewer: say which, and verify its criticisms yourself). It must contain:
+- The steps, with each step's inputs, outputs, and permissions.
+- Dependencies, as a graph with no cycles, and an answer to "is this order actually executable?" (acyclic is not the same as runnable).
+- Evidence on the edges: what each step must hand to the next, as a condition a stranger could test. "Looks good" is not a condition.
+- Stop conditions and refusal paths: when the agent stops, when it declines to continue, and what it reports. A failed check is not an identical retry.
+- Budgets and who can change them.
+- One counterexample your review found that changed the plan.
+
+A later finding can reopen an earlier decision. If that happens during the assignment, say so and log what changed and why; do not edit the plan to look as if you knew.
+
+=== PLAN.md (verbatim) ===
+# PLAN.md: the search run, planned before it runs
+
+Job-Search Agent 4, "The Plan, the Evidence, and the Memory". Deepak Kumaran T S, INFO 7375, fall 2026.
+
+Status: draft for review, round 1. Drafted by Claude Code (claude-opus-5-5) on 2026-12-06 from the
+committed facts (CAPTURE.md, runs/20261125T200226Z, the JS3 code imported at e339ff6) and Deepak's
+Phase 0 and Phase 1 answers (boards: the same six as JS3; two workers split by board; liveness cap
+6 per run). No agent run happens before this file is committed with its review.
+
+Started from: my JS3 agent (personal repo commit 25da6f5), which carries JS2's loop and policy and
+JS1's RECORD rule. Lectern and the Reallocation Engine were not used.
+
+## 0. What one run is
+A run is one day's pass, steps S1 to S10. It has one run id `R`, the UTC start time of S2
+(`runs/R/`). Each step is a separate `python -m jobwatch ...` command. A step reads only files that
+earlier steps wrote and that are named below. So every hand-off is a file a stranger can open, and
+each step can be re-checked without re-running the network steps. JS4 outputs of a run go in
+`runs/R/js4/`. The shared memory is `state/seen.json`. The shared notes file is
+`notes/notes.json`. All network and disk access goes through `jobwatch/tools.py`, and every tool
+call is preceded by `Policy.check()`. Only GET is allowed, only on the exact hosts
+boards-api.greenhouse.io, api.lever.co, api.eu.lever.co and api.ashbyhq.com, only https 443, with
+no redirects. These are the JS2 rules, unchanged.
+
+The memory (`state/seen.json`, JS4 format) carries:
+- `schema_version` 1, so the JS2 loop can still read it.
+- `version`, an integer that every accepted write increases by exactly 1.
+- `boards.<system:slug>.seen_ids`.
+- `facts`: one record per posting key and claim, each with its provenance: `source_run`,
+  `fetched_at`, `url`, `raw_sha256`, `method` (the producer or check name) and `check_status`.
+
+Every write is a compare-and-swap. The writer names the version it read. If the file's current
+version differs, the write is rejected with exit 6 and a trace line, and nothing is merged.
+
+## 1. Steps
+
+| id | step | command (built in Phase 2) | inputs | outputs | hosts | reads | writes |
+|---|---|---|---|---|---|---|---|
+| S1 | load config and state | inside `python -m jobwatch loop --config config/boards.json` | config/boards.json, config/budgets.json, config/js4_budgets.json, state/seen.json (version k) | runs/R/state_before.json (the exact bytes read, so version k is on disk); trace lines `read_file` with sha256 | none | config/, state/, examples/, schema/ | runs/R/ |
+| S2 | fetch boards (JS2 loop) | same command | S1 outputs | runs/R/raw/*.body, manifest.json, trace.jsonl, summary.json, trace.md; summary.json `requests_used`, per-board `status` | the 4 allow-listed hosts | config/, state/, runs/R/ | runs/R/ only. The state write is deferred to S8: the loop does not write state/seen.json when the file carries a JS4 `version` |
+| S3 | build the day's dataset | `python -m jobwatch dataset --run runs/R` (JS3) | runs/R/summary.json, manifest.json, raw/*.body | data/postings-R.jsonl, data/postings-R.meta.json | none | runs/R/ | data/ |
+| S4 | diff against state | `python -m jobwatch diff --run runs/R` | data/postings-R.jsonl, runs/R/state_before.json, runs/R/summary.json | runs/R/js4/diff.json: `new`, `gone_candidates`, `changed` (title, location, remote, pay fields), `unknown` (boards that failed in S2), each fact with its source runs | none | data/, runs/ | runs/R/js4/ |
+| S5 | liveness checks | `python -m jobwatch liveness --run runs/R` | runs/R/js4/diff.json, runs/R/summary.json (`requests_used`, board status), config/js4_budgets.json | runs/R/js4/liveness.json, runs/R/js4/trace.jsonl lines | boards-api.greenhouse.io, api.lever.co, api.eu.lever.co | runs/, config/ | runs/R/js4/ |
+| S6 | claim generation | `python -m jobwatch claims --run runs/R` | data/postings-R.jsonl, runs/R/js4/diff.json, runs/R/js4/liveness.json | runs/R/js4/claims.jsonl: per posting, the claims live, new, location, remote, sponsorship, pay, each with `producer` and, for text claims, the quote | none | data/, runs/ | runs/R/js4/ |
+| S7 | evidence checks | `python -m jobwatch check --run runs/R` | runs/R/js4/claims.jsonl, runs/R/raw/*.body, manifest.json, trace.jsonl, summary.json, runs/R/state_before.json | runs/R/js4/checks.json: per claim `pass`, `fail` or `not_stated`, with the check name; the trace recount of summary.json | none | runs/ | runs/R/js4/ |
+| S8 | guarded state write | `python -m jobwatch memory commit --run runs/R --expect-version k` | runs/R/js4/checks.json, runs/R/js4/diff.json, runs/R/state_before.json (k), state/seen.json | state/seen.json at version k+1 **or** a rejection; runs/R/js4/state_write.json records either | none | runs/, state/ | state/seen.json (armed once, CAS), runs/R/js4/ |
+| S9 | the two workers' notes writes | `python -m jobwatch workers --run runs/R` (worker A: the Greenhouse boards; worker B: the Lever and Ashby boards; concurrent) | runs/R/js4/claims.jsonl, runs/R/js4/checks.json, notes/notes.json (version n) | notes/notes.json at n+1, then n+2 (one CAS write per worker); runs/R/js4/workers.json with each write's result | none | runs/, notes/ | notes/, runs/R/js4/ |
+| S10 | the report | `python -m jobwatch report --run runs/R` | runs/R/summary.json, runs/R/js4/{diff,liveness,claims,checks,state_write,workers}.json | runs/R/js4/report.md and report.json; every number in report.json recounted from trace and files before writing | none | runs/, state/, notes/ | runs/R/js4/ |
+
+Posting text is data. It is read in S3, S6, S7 and S9. It is never executed, never inserted into an
+instruction or prompt, and never used to choose a code path. Text that looks like an instruction
+(for example "ignore previous instructions", "system:", "you are now") is stored as quoted data
+with `instruction_like: true`. The flag only adds a line to the report.
+
+### The claims and who produces them (S6)
+| claim | producer (named code) | stored as |
+|---|---|---|
+| live | `list_membership`: the posting is in today's S2 list of a board whose status is OK | `live: true` with source run R |
+| new | `diff_vs_state`: the key is absent from `seen_ids` of state version k | `new: true` with k |
+| location | `dataset_location`: the JS3 dataset field `location` (from `location.name`, `categories.location` or `location`, per CAPTURE.md) | string |
+| remote | `remote_field`: Lever `workplaceType`, Ashby `isRemote` and `workplaceType`; Greenhouse has no field, so `not_stated` | value or `not_stated` |
+| sponsorship | `auth_regex`: the CAPTURE.md work-authorization regex on the dataset text | quote and offsets, or `not_stated` (never "no") |
+| pay | `pay_regex` on the dataset text; Ashby `compensation.compensationTierSummary` when non-null | quote and offsets, or `not_stated` |
+
+## 2. Dependencies
+
+Machine-readable graph. `scripts/plan_check.py` parses this block. Each `cond` is the
+stranger-testable condition for that edge (section 3 explains each one).
+
+```json plan-graph
+{
+  "steps": {
+    "S1": {"reads": ["config", "state", "examples", "schema"], "writes": ["runs/R"], "hosts": [], "requests_max": 0},
+    "S2": {"reads": ["config", "state", "runs/R"], "writes": ["runs/R"], "hosts": ["boards-api.greenhouse.io", "api.lever.co", "api.eu.lever.co", "api.ashbyhq.com"], "requests_max": 12},
+    "S3": {"reads": ["runs/R"], "writes": ["data"], "hosts": [], "requests_max": 0},
+    "S4": {"reads": ["data", "runs/R"], "writes": ["runs/R/js4"], "hosts": [], "requests_max": 0},
+    "S5": {"reads": ["runs/R", "config"], "writes": ["runs/R/js4"], "hosts": ["boards-api.greenhouse.io", "api.lever.co", "api.eu.lever.co"], "requests_max": 6},
+    "S6": {"reads": ["data", "runs/R"], "writes": ["runs/R/js4"], "hosts": [], "requests_max": 0},
+    "S7": {"reads": ["runs/R"], "writes": ["runs/R/js4"], "hosts": [], "requests_max": 0},
+    "S8": {"reads": ["runs/R", "state"], "writes": ["state/seen.json", "runs/R/js4"], "hosts": [], "requests_max": 0},
+    "S9": {"reads": ["runs/R", "notes"], "writes": ["notes", "runs/R/js4"], "hosts": [], "requests_max": 0},
+    "S10": {"reads": ["runs/R", "state", "notes"], "writes": ["runs/R/js4"], "hosts": [], "requests_max": 0}
+  },
+  "edges": [
+    {"from": "S1", "to": "S2", "hands": "runs/R/state_before.json", "cond": "runs/R/state_before.json exists and its sha256 equals the sha256 on the trace line that read state/seen.json; or state/seen.json is absent and the trace says so"},
+    {"from": "S2", "to": "S3", "hands": "runs/R/summary.json", "cond": "jq -e '.exit == \"FINISHED\" or .exit == \"INCOMPLETE\"' runs/R/summary.json, and every manifest file's sha256 matches the raw body on disk"},
+    {"from": "S3", "to": "S4", "hands": "data/postings-R.jsonl", "cond": "wc -l data/postings-R.jsonl equals the sum of summary.json boards[].count over status OK"},
+    {"from": "S1", "to": "S4", "hands": "state version k", "cond": "jq .version runs/R/state_before.json equals jq .version state/seen.json (nothing wrote state since S1)"},
+    {"from": "S2", "to": "S5", "hands": "requests_used and board status", "cond": "jq .requests_used runs/R/summary.json is at most max_requests minus max_liveness_lookups, or S5 lowers its lookups to what remains"},
+    {"from": "S4", "to": "S5", "hands": "runs/R/js4/diff.json", "cond": "every gone_candidates entry belongs to a board whose S2 status is OK; entries of failed boards are in unknown, not gone_candidates"},
+    {"from": "S3", "to": "S6", "hands": "data/postings-R.jsonl", "cond": "same file and sha256 as the S3 to S4 edge"},
+    {"from": "S4", "to": "S6", "hands": "runs/R/js4/diff.json", "cond": "jq -e '.state_version == K' runs/R/js4/diff.json, with K from runs/R/state_before.json"},
+    {"from": "S5", "to": "S6", "hands": "runs/R/js4/liveness.json", "cond": "every lookup in liveness.json has a matching fetch line in runs/R/js4/trace.jsonl (url, http_status, sha256)"},
+    {"from": "S6", "to": "S7", "hands": "runs/R/js4/claims.jsonl", "cond": "every claim line has producer set; every quote claim has raw_file and raw_sha256 equal to manifest.json"},
+    {"from": "S2", "to": "S7", "hands": "runs/R/trace.jsonl and raw bodies", "cond": "shasum -a 256 runs/R/raw/* matches manifest.json files[].sha256"},
+    {"from": "S7", "to": "S8", "hands": "runs/R/js4/checks.json", "cond": "jq -e '.recount.ok == true' runs/R/js4/checks.json; facts with check fail are written as check_status fail, never as true"},
+    {"from": "S1", "to": "S8", "hands": "expected version k", "cond": "--expect-version equals jq .version runs/R/state_before.json; state/seen.json version must still be k or the write is rejected (exit 6)"},
+    {"from": "S4", "to": "S8", "hands": "runs/R/js4/diff.json", "cond": "seen_ids are added only for boards with S2 status OK"},
+    {"from": "S7", "to": "S9", "hands": "runs/R/js4/checks.json", "cond": "workers note only claims whose check status is recorded; posting text in a note sits under a quoted field, never under an instruction field"},
+    {"from": "S8", "to": "S10", "hands": "runs/R/js4/state_write.json", "cond": "jq -e '.result == \"accepted\" or .result == \"rejected_stale\"' runs/R/js4/state_write.json"},
+    {"from": "S9", "to": "S10", "hands": "runs/R/js4/workers.json", "cond": "jq .final_version notes/notes.json equals the initial version plus the number of accepted writes in workers.json"},
+    {"from": "S7", "to": "S10", "hands": "runs/R/js4/checks.json", "cond": "report.json numbers equal a recount from trace.jsonl and the js4 files; report refuses to write on any mismatch"}
+  ],
+  "permissions": {
+    "hosts_allowed": ["boards-api.greenhouse.io", "api.lever.co", "api.eu.lever.co", "api.ashbyhq.com"],
+    "read_dirs": ["config", "examples", "schema", "fixtures", "state", "runs", "data", "notes"],
+    "write_dirs": ["runs/R", "runs/R/js4", "data", "notes", "state/seen.json"]
+  },
+  "budgets": {"max_requests": 20, "max_retries_per_action": 1, "max_boards": 6, "boards_in_config": 6, "max_liveness_lookups": 6}
+}
+```
+
+Text drawing (arrows are the edges above):
+
+```
+S1 ──> S2 ──> S3 ──> S4 ──> S5 ──> S6 ──> S7 ──> S8 ──> S10
+ │      │      └─────────────────> S6       │           ^
+ │      ├────────────> S5                   ├──> S9 ────┤
+ │      └──────────────────────────> S7     └───────────┘ (S7 -> S10)
+ ├────────────────────> S4
+ └──────────────────────────────────────────────> S8
+```
+
+**Acyclicity check.** `python3 scripts/plan_check.py PLAN.md` runs Kahn's topological sort on the
+edges and prints the order, or the cycle if one exists.
+
+**Executability check, separate from acyclicity.** The same script checks each step S, in the
+topological order, for four things:
+- (a) Inputs: every edge into S starts at a step earlier in the order, and S's reads are covered
+  by `read_dirs`.
+- (b) Permissions: S's writes are covered by `write_dirs` and S's hosts by `hosts_allowed`.
+- (c) Budget: the running sum of `requests_max`, worst case, stays within `max_requests`. The
+  worst case for S2 is `boards_in_config × (1 + max_retries_per_action)` = 6 × 2 = 12. For S5 it
+  is `max_liveness_lookups` = 6. Total 18 ≤ 20.
+- (d) Boards: `boards_in_config` ≤ `max_boards`.
+
+It exits non-zero on any failure. Phase 2 adds a test asserting that each command's `Policy`
+grants match this table, so the table cannot drift from the code.
+
+## 3. Evidence on the edges
+Each `cond` in the graph above is the test. A stranger runs it with `jq`, `wc` and `shasum` on the
+committed run folder. What happens when a condition fails:
+
+| edge | if the condition fails |
+|---|---|
+| S1→S2 | The loop stops with ERROR (corrupt or unreadable state). Nothing is fetched. |
+| S2→S3 | Exit ERROR or BUDGET_EXHAUSTED: S3 to S9 do not run. S10 reports the stop. A sha mismatch is an ERROR and is never re-fetched in the same run. |
+| S3→S4 | The dataset is wrong: stop. The report names the board whose count differs. |
+| S1→S4 | Someone wrote state after S1: stop before the diff. The run is reported as stale, and a new run must re-read state. |
+| S2→S5 | Not enough requests left: S5 performs only the lookups that fit. Unchecked candidates keep `live: unverified (budget)`. |
+| S4→S5 | A posting of a failed board would be wrongly called gone: S4 refuses to write diff.json. |
+| S3→S6, S4→S6, S5→S6 | Missing or mismatched input: S6 refuses and writes nothing. |
+| S6→S7 | A claim without a producer, or a quote whose raw sha differs: S7 marks that claim `fail` (`no_provenance`). |
+| S2→S7 | Raw body changed after the fetch: S7 stops. The trace recount cannot be trusted. |
+| S7→S8 | Recount mismatch: no state write. S10 reports which number differed (the trace says N, the summary says M). |
+| S1→S8 | Stale version: rejected with exit 6 and a trace line. state/seen.json is unchanged (sha256 before = after). The run does not retry the same write. |
+| S4→S8 | Seen ids of a failed board would be overwritten: S8 refuses. |
+| S7→S9 | A note would carry an unchecked claim, or posting text outside the quoted field: the worker refuses that note. |
+| S8→S10, S9→S10, S7→S10 | The report refuses to write when its own recount differs. It prints both numbers. |
+
+## 4. Stop conditions and refusal paths
+
+| condition | where | what the agent does | what it reports | exit |
+|---|---|---|---|---|
+| budget exhausted (`max_requests`, `max_seconds`) | S2, S5 | stops requesting at once. S2: unvisited boards are UNVISITED and no state write follows. S5: remaining candidates stay `unverified (budget)` | `budget_exhausted` in summary.json; the report lists unchecked postings | 4 (JS2 BUDGET_EXHAUSTED) |
+| failed board (HTTP error, wrong shape, HTML 200) | S2 | records FAILED with the reason. Its postings are `unknown`, never "0 new" and never gone. Its seen_ids are not changed | the board and the reason; `stripe-js2-nonexistent` (404) is the deliberate case | 3 (INCOMPLETE) |
+| stale write (state version moved since S1) | S4, S8 | rejects the write, merges nothing, appends a trace line `state_write rejected_stale expected=k found=k'` | state_write.json with expected and found versions and both sha256 values | 6 |
+| failed check | S7 | records `fail` with the check name. The claim is not remembered as true. The same check on the same input is never re-run in the same run; a new attempt needs new input (a new run id) | checks.json and the report list each failed claim | 0 for the step; the report counts failures |
+| injection-like text in a posting | S3, S6, S9 | stores the text as quoted data with `instruction_like: true`. No branch depends on it except adding the flag to the report. Never acted on | the report lists the flagged postings | 0 |
+| notes stale write (another worker wrote first) | S9 | rejects the write (CAS). The losing worker re-reads notes at the new version and writes its own entry once more as a new write, logged as a second attempt. Never a silent merge | workers.json lists both attempts with versions | 0 if the second attempt is accepted; 6 if it is stale again |
+| corrupt or unreadable state, policy denial, unexpected error | any | stops. No further writes | `needs_deepak: true` | 1 (ERROR) |
+| repeat of an identical failed request | S2, S5 | `tools.py` raises RepeatRefused. It is never sent again | trace line | as for the step |
+
+## 5. Budgets and who can change them
+- `config/budgets.json` (Deepak, decision B-1, 2026-11-10, carried from JS2 and JS3 byte-identical
+  at e339ff6): max_boards 6, max_requests 20, max_seconds 120, request_timeout_seconds 10,
+  min_seconds_between_same_host 1, max_retries_per_action 1, retry_backoff_seconds 2.
+- `config/js4_budgets.json` (Deepak, decision 15, 2026-12-06): max_liveness_lookups 6 (3
+  Greenhouse, 3 Lever). Ashby liveness is by list membership, 0 requests. Liveness requests count
+  against the same max_requests 20 as the loop.
+- A run's requests are S2 plus S5. The worst case is 12 + 6 = 18 ≤ 20.
+- Only Deepak changes a budget, by a dated decision recorded in the budget file
+  (`decided_by`, `decided_on`, `decision_ref`). Claude Code never edits either file without that
+  decision. A test checks that both files carry the three fields.
+
+## 6. Review
+(reviewer and model, date; every criticism; Deepak's verification of each, in his words; the decision for each)
+
+## 7. The counterexample that changed the plan
+(what the review found, which plan text it changed, the commit before and after)
+
+## 8. Reopened decisions log
+(any later finding that reopened a decision: date, finding, what changed, why, commit)

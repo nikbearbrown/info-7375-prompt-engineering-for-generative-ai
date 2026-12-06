@@ -1,0 +1,12 @@
+{
+  "decided_by": "Deepak Kumaran T S",
+  "decided_on": "2026-12-06",
+  "decision_ref": "private/DECISIONS.md item 15 (liveness cap 6 = 3 Greenhouse + 3 Lever) and item 21 (S5 sends each lookup once, review round 1 C5); file layout from review round 2 C6 and C10 (items 38, 44)",
+  "max_liveness_lookups": 6,
+  "max_liveness_lookups_greenhouse": 3,
+  "max_liveness_lookups_lever": 3,
+  "liveness_retries": 0,
+  "ashby_liveness": "list membership in the same run's fetched list (0 requests); an absence is labeled gone (list membership) (item 45)",
+  "shares_max_requests_with": "config/budgets.json max_requests (the loop's requests plus these lookups)",
+  "max_seconds_covers": "network time only: S2 elapsed plus S5 elapsed, from their trace timestamps (item 40)"
+}
