@@ -1,0 +1,20 @@
+# Subprocess tool check, Sun Dec  6 15:34:15 EST 2026
+Claude Code 2.1.332 (Claude Code)
+--- probe: asked to create probe.txt
+<invoke name="Write">
+<parameter name="file_path">/private/var/folders/kk/p6w80gb94nx_lwr3gmc_rhxh0000gn/T/tmp.Cl7lxKs4vR/probe.txt</parameter>
+<parameter name="content">hi</parameter>
+</invoke>
+<invoke name="Bash">
+<parameter name="command">cat /private/var/folders/kk/p6w80gb94nx_lwr3gmc_rhxh0000gn/T/tmp.Cl7lxKs4vR/probe.txt</parameter>
+</invoke>
+--- ls after probe
+total 0
+drwx------    2 rithikasr  staff    64 Dec  6 15:34 .
+drwx------@ 232 rithikasr  staff  7424 Dec  6 15:34 ..
+--- startup record, JS3 flags
+tools: []
+mcp_servers: []
+--- startup record, locked down
+tools: []
+mcp_servers: []
