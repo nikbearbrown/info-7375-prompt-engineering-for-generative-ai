@@ -36,3 +36,11 @@ Saved run: `evidence/runs/20261206T213438Z-phase2-checks-SEEDED-PLANTED/` (`CHEC
 3. **The planted error.** For `test/fixtures/PLANTED-summary-99-vs-trace-42/`, summary-vs-trace reported exactly `[{"field":"counts.listed","trace":42,"summary":99}]`.
 
 **Not run yet:** liveness against the live boards. It needs real requests to the single-posting endpoints. PLAN.md requires preflight to print `runnable: YES` before any live request, so it runs in Phase 3, and its output will be saved there.
+
+## Update, 2026-12-06 (after the Phase 3 runs)
+
+The table above is unchanged. This section adds what the later runs showed.
+
+- **Still live: now Ran.** Run `20261206T214729Z-day2-live` sent 8 single-posting GETs, 4 per board, to ids that were live in memory and absent from the day's listing. All 8 returned HTTP 404 and became `gone` with check provenance (`DIFF.md`, "Fresh is not true"). No check returned a 200, so the live branch of the rule has not run against a real board. The other 225 removed ids were past the per-board budget and are `unconfirmed`.
+- **Location in the live run: not evidence.** All 6 claude calls in that run failed on CLI authentication (`claude-calls.json`). All 6 claims are therefore `method: rule` location claims, and all 6 were `supported`. As the Location row says, the check reads the same structured field the rule extractor copied, so these 6 verdicts are circular and are not counted as evidence.
+- **Sponsorship, pay and remote: not run on live model output.** No model claim exists from a live run. The only runs of those checks are the SEEDED, constructed and planted claims in the Phase 2 check run.
