@@ -113,9 +113,6 @@ after writing the complete temporary file and before the rename, and was killed.
 
 **Not predicted:** the leftover temporary file is labeled version 2 but differs from the accepted version 2.
 
-*(Commit IDs: an old commit message was reworded on 2026-12-06, which gave every later commit a new ID. The run's own
-`result.json` names the prediction commit by its earlier ID, `c17b102`; it is now `aef1fa4`, with the same content and time.)*
-
 ## 5. The planted error and the injection test (SEEDED)
 
 - **Planted** (`out/seeded/planted/result.json`): a copy of the real `claims.json` with `new_total` set to 99. S8 compared it by key
