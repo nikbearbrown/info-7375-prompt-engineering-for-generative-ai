@@ -4,16 +4,28 @@ An honest, dated log of 2026-12-06 (ET), including what went wrong and what is u
 
 **How this was written:**
 - The dated entries below were drafted by Claude from the commits, logs and outputs they cite (commit hashes in brackets). I read them and corrected them.
-- The section "In my own words" is mine.
+- The section "In my own words" is my edited version of a draft Claude made from my chat messages.
 
 ## In my own words (Lavanya R)
 
-*(to be written by me)*
+**How this section was written:**
+- On 2026-12-06 I didn't know where to start, so Claude drafted four answers from things I had actually done and said in our chat that day.
+- I edited them, and this is my edited version, word for word.
+- My edits: I removed the sentence linking the login problem to CE1; I changed "sentence starters" to "some pointers"; and in #4 I removed "start earlier next time" and "write my premortem in my own words".
 
-- **What surprised me most:**
-- **What was hard, and what I did:**
-- **What I checked myself:**
-- **What I still don't understand:**
+**1. What surprised me most:** The login problem. My Terminal said I was logged in (`loggedIn: true`), but every Claude call still failed, because an old key in my `.zshrc` wasn't real. It showed me that a status check saying "yes" doesn't prove something actually works.
+
+**2. What was hard, and what I did:** At the start I didn't understand what the assignment was asking, and things were moving too fast, so I asked Claude to slow down and explain the assignment and the steps first. Writing Frictional was also hard: I didn't know where to start, so I asked for some pointers and for an explanation of why the first run stopped.
+
+**3. What I checked myself:** I did three checks in my own browser.
+
+- I opened a Databricks posting that memory said was live, and it said "Job not found".
+- I read the one shortlisted job and compared it to Claude's 4 claims. Location, hybrid, no sponsorship and no pay all matched. Hybrid was the one my code couldn't check.
+- I compared the real summary (16 new) with the planted one (99) and saw it was withdrawn.
+
+I also asked whether the two workers really clashed, and found out they didn't in the real run; the clash only happened when we forced it on purpose.
+
+**4. What I still don't understand / would do differently:** I'm still not completely sure how compare-and-swap works inside the code. I'd also fix the Databricks footer first, because my only shortlisted job passed partly because of it.
 
 ## 15:55 — starting late, and starting from JS3
 
@@ -70,4 +82,8 @@ An honest, dated log of 2026-12-06 (ET), including what went wrong and what is u
 
 ## What I accepted, modified or rejected from Claude
 
-See SOURCES.md. *(to be completed by me)*
+See SOURCES.md for the full table. In short:
+- **Accepted:** Claude's recommendation on 12 of the 13 review points; Claude's premortem wording ("lost update"); all of the code and tests; Claude's draft of the dated entries above.
+- **Partly rejected:** W10's "test that only Lavanya edits budgets", since no file test can show who edited a file.
+- **Modified:** Claude's draft of "In my own words". I cut three sentences and reworded one.
+- **Checked myself, not taken on trust:** the three hand checks in my browser (README sign-off, "By hand").

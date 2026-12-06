@@ -35,10 +35,10 @@ The Reallocation Engine was not used. Classmates' JS4 folders were not read.
 | All code and tests | wrote all of it; found its own equation bug when the first day-1 run stopped | — |
 | Runs | ran every command and every Claude call | — |
 | Findings | the 284 absences, the 3 possible reposts, the footer deciding A's keep, and the gap in the quote check under injection | — |
-| Documents | first drafts of README, EVIDENCE, MEMORY, SOURCES and FRICTIONAL | *(my hand checks, my own words in FRICTIONAL, signing: to be done by me)* |
+| Documents | first drafts of README, EVIDENCE, MEMORY, SOURCES and FRICTIONAL, including a draft of my "In my own words" answers from my chat messages | three hand checks in my browser; edited the "In my own words" draft (cut three sentences, reworded one); the sign-off decision |
 
 ## What I accepted, modified or rejected from Claude
 
 - **Accepted:** 12 of the 13 review points as recommended; Claude's premortem wording; every design choice in the code.
 - **Partly rejected:** review point W10's "test that only Lavanya edits budgets". I agreed with Claude that no file test can show who edited a file, so the plan states the limit instead.
-- **Modified:** *(to be filled in by me if I change anything at review)*
+- **Modified:** Claude's draft of my FRICTIONAL "In my own words" answers. I removed the CE1 link from #1, changed "sentence starters" to "some pointers" in #2, and removed two "would do differently" items from #4.
