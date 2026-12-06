@@ -7,7 +7,7 @@
 **What this is.** My JS2/JS3 agent now plans before it acts, checks what it claims, and remembers across days without fooling itself. It does this for Priya Nair, a fictional F-1 OPT job seeker who **needs sponsorship**.
 
 1. **The plan was written, reviewed and approved before any run.**
-   - `PLAN.md` v0.1 was committed at 04:25 ET (`4c430e24`) with no code.
+   - `PLAN.md` v0.1 was committed at 04:25 ET (`7ce4e806`) with no code.
    - Claude Opus 5.5 reviewed it as a first reviewer, read-only, at 09:25Z, and found 14 counterexamples.
    - Claude Code checked each one against the files, and I gave my verdicts (`review/VERIFY.md`).
    - **The counterexample that changed the plan is C1.** "We do sponsor visas!" appears in 635 of 635 Anthropic postings, and the next sentence hedges it. v0.1's quote-in-text check would have stored "sponsors" as a fact for someone who needs sponsorship. v0.2 checks the value with separate phrase rules.

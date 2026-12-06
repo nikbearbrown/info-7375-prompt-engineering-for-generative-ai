@@ -3,7 +3,7 @@
 _Claude Code drafted options for these entries at my request. On 2026-12-06 I chose one option for each entry (`notes/decisions-chat-2026-12-06.txt`, SOURCES.md)._
 
 
-### 1. The review changed the plan (PLAN v0.1 `4c430e24` → v0.2 `98ac101a`; `review/`)
+### 1. The review changed the plan (PLAN v0.1 `7ce4e806` → v0.2 `533f6eb7`; `review/`)
 I expected the reviewer to nitpick wording. Its first counterexample was about Priya: "We do sponsor visas!" is in all 635 Anthropic postings, and my v0.1 check would have accepted it as "sponsors" because the quote really is in the text. The next sentence says they can't sponsor every role. I chose C1 as the counterexample and agreed with the rest, partly on C5 and C13.
 
 ### 2. The checker failed differently, and was still wrong (day 1 run; EVIDENCE-MATRIX "What the checks got wrong")

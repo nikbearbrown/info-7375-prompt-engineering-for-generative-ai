@@ -22,7 +22,7 @@ Which check counts as independent is my call (SIGNOFF.md, driver's seat).
 
 ## 3. The premortem, predicted before the run
 
-The predictions are PLAN.md §7. The plan was approved 2026-11-30 at about 05:20 ET (commit `0a883a83`), before any run. The day 1 run started at 10:26:58Z, which is 05:26:58 ET.
+The predictions are PLAN.md §7. The plan was approved 2026-11-30 at about 05:20 ET (commit `82342ec8`), before any run. The day 1 run started at 10:26:58Z, which is 05:26:58 ET.
 
 **P1 (the one triggered on purpose): lost update between the watchers.**
 > *Prediction:* both read version N; W-GH writes N+1; W-AS's merge built from N … Without the version check (planted wrong version `last-writer-wins`), memory ends at N+1 holding Notion only. With the version check, W-AS's write is rejected as stale (expected N, found N+1), W-AS rereads N+1, re-merges, and writes N+2 holding all three boards.

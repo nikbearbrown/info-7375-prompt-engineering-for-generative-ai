@@ -3,7 +3,7 @@
 Due **Sun 2026-12-06 23:59 ET** (moved from Tue Dec 1; Canvas, relayed 2026-12-05 by Mayank's Jarvis session). Next: JS5 due Sun Dec 13, Final Project due Sun Dec 20. Folder: `fall-2026/mayank-b/js4-plan-evidence-memory/`. Local commits only; nothing is pushed until Mayank says so.
 
 ## Done (2026-11-30, ET)
-- 04:25: **CP1 `4c430e24`**, PLAN.md v0.1, before any code or run. ★ marks the choices left for Mayank.
+- 04:25: **CP1 `7ce4e806`**, PLAN.md v0.1, before any code or run. ★ marks the choices left for Mayank.
 - 04:25–04:29: **the review.** Claude Opus 5.5 via `claude -p`, read-only tools. The prompt is in `review/review-prompt.md`. The response is saved verbatim in `review/claude-review-v0.1.md` and `.raw.json`. It reported 14 counterexamples, C1–C14.
 - **My check of the criticisms against the files:**
   - C1 confirmed: "We do sponsor visas" is in 635/635 Anthropic postings, so a quote lookup would wrongly support "will sponsor".
@@ -16,10 +16,10 @@ Due **Sun 2026-12-06 23:59 ET** (moved from Tue Dec 1; Canvas, relayed 2026-12-0
   - C2, C4, C7, C8, C11, C12, C14: confirmed by reading PLAN v0.1 and the JS2 code.
 
 ## Done since (2026-11-30)
-- 05:16: CP2 `98ac101a`, PLAN v0.2 plus VERIFY.md.
-- About 05:20: Mayank answered "all ★", which approves PLAN v0.2. CP3 `0a883a83` holds the approval hashes, the code and 49 offline tests.
-- CP4 `ada9101e`: day 1 REPLAY run, `runs/2026-11-30T10-26-58Z-day1-replay`. Memory went v0 → v2, with one natural stale write (W-GH).
-- CP5 `1ea8cdce`, in four parts:
+- 05:16: CP2 `533f6eb7`, PLAN v0.2 plus VERIFY.md.
+- About 05:20: Mayank answered "all ★", which approves PLAN v0.2. CP3 `82342ec8` holds the approval hashes, the code and 49 offline tests.
+- CP4 `1ccd7472`: day 1 REPLAY run, `runs/2026-11-30T10-26-58Z-day1-replay`. Memory went v0 → v2, with one natural stale write (W-GH).
+- CP5 `ab5d1e86`, in four parts:
   - day 2 LIVE run, `runs/2026-11-30T10-28-55Z-day2-live-p1`, with P1 triggered by holding W-AS. Memory went v2 → v4. Gone: Anthropic 3 (404), HubSpot 2 plus 1 new, Notion 1 (list recheck).
   - the planted 632 → 699 summary was caught (`runs/planted/`).
   - P1 in a sandbox (`runs/*P1-SANDBOX`): last-writer-wins kept Notion only; the version check kept all three boards.
@@ -31,10 +31,10 @@ Due **Sun 2026-12-06 23:59 ET** (moved from Tue Dec 1; Canvas, relayed 2026-12-0
 - The narration said "wrote 2 memory versions" (2 is a version number). The S11 check passed it, because numbers match but meaning isn't checked.
 
 ## Done since (05:33–05:40 ET)
-- CP6 `f8ffe007`: hand-check sheet.
-- CP7 `1944280c`: EVIDENCE-MATRIX; the replay-timestamp fix plus a test (50 tests).
-- CP8 `736c6a82`: STATE.md, WORKERS.md.
-- CP9 `83c0212c`: README, SOURCES, `review/run-review-commands.sh`, and SIGNOFF + FRICTIONAL drafted as A/B options.
+- CP6 `77d52f77`: hand-check sheet.
+- CP7 `e10195eb`: EVIDENCE-MATRIX; the replay-timestamp fix plus a test (50 tests).
+- CP8 `b5e4e10a`: STATE.md, WORKERS.md.
+- CP9 `567cc07e`: README, SOURCES, `review/run-review-commands.sh`, and SIGNOFF + FRICTIONAL drafted as A/B options.
 - The course validator (py3.13, full archive) reports nothing for js4. The only findings are the old JS1 `.js` files.
 
 ## Done since (05:40 ET: Mayank said "E1-E3 all ★, hand-check answers coming next")
