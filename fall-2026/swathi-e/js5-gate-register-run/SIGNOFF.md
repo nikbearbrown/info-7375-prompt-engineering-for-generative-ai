@@ -2,7 +2,7 @@
 
 **Project:** Job-Search Agent 5 — The Gate, the Register, and the Supervised Run  
 **Prepared:** December 6, 2026  
-**Status:** OWNER SIGNATURE DECISION REQUIRED — this draft does not itself represent my signature.
+**Status:** Signed by the owner on December 6, 2026, for the limited scope stated below.
 
 ## Checked — which properties and which tests
 
@@ -72,13 +72,8 @@ I am **not** claiming that older Git history has been cleaned of personal inform
 
 **NARROW.** For my own search, I would limit use to preparing a bounded shortlist from authorized saved job data, showing uncertainties, and leaving every real decision with me. I would not allow autonomous applying, login, messaging, or an unsupervised live run.
 
-## Signed or withheld — owner action required
+## Signed or withheld
 
-**Proposed sign-off decision:** Sign **only the limited JS5 coursework record and NARROW decision**, not a claim that the agent is production-ready. The unresolved issues above remain part of the signed record.
+**Signed:** Swathi Baba Eswarappa — December 6, 2026.
 
-**I must personally choose the final state before submission** and replace this section with either:
-
-- **Signed:** `Swathi Baba Eswarappa — [actual date]`. I have read the checked, not-checked, and not-claiming sections, and I sign only for the limited scope stated above.
-- **Withheld:** `Swathi Baba Eswarappa — [actual date]`. I withhold sign-off because [my specific reason].
-
-This draft intentionally does not invent my signature or claim that I personally completed an unreported final review.
+I have read the Checked, Not checked and Not claiming sections. I sign only for the limited JS5 coursework record and my NARROW decision, not for a claim that the agent is production-ready. The unresolved issues listed above remain part of this signed record.
