@@ -39,9 +39,12 @@ test('a plan-check that cannot read the plan refuses too (no default to "go")', 
   assert.ok(existsSync(join(runDir, 'plan-check.txt')));
 });
 
-test('the real plan.json, at this commit, is refused by preflight (its tools are not all built)', () => {
+// Until the pipeline tools existed (commit 4de246da and before) this test asserted the opposite:
+// the real plan.json was refused because its tools were not built. With every tool present,
+// plan-check prints runnable: YES and preflight lets the run start.
+test('the real plan.json, with every tool built, passes preflight and the saved output says runnable: YES', () => {
   const runDir = mkdtempSync(join(tmpdir(), 'js4-run-'));
   const r = preflight({ planPath: join(ROOT, 'plan.json'), runDir });
-  assert.equal(r.ok, false);
-  assert.match(readFileSync(join(runDir, 'plan-check.txt'), 'utf8'), /acyclic: +YES[\s\S]*runnable: NO/);
+  assert.equal(r.ok, true);
+  assert.match(readFileSync(join(runDir, 'plan-check.txt'), 'utf8'), /acyclic: +YES[\s\S]*runnable: YES/);
 });
