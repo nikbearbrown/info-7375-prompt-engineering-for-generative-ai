@@ -125,7 +125,7 @@
       "cost": {}
     },
     {
-      "id": "report", "does": "Write REPORT.md. If the summary check failed, the report withholds the summary and lists the mismatches instead.",
+      "id": "report", "runs_on_upstream_failure": true, "does": "Write REPORT.md. (Revised 1.1.0, fix 4g) Runs even when an upstream edge failed. If E_summary or E_summary_checked failed, or verify_summary did not run, the report withholds the summary, lists the reasons, and the run exits 13.",
       "tool": "src/report.mjs", "binaries": ["node"], "depends_on": ["verify_summary"],
       "inputs": ["summary_check", "summary"], "outputs": ["report"],
       "permissions": { "network": [], "writes": ["evidence/runs/{run}/REPORT.md", "evidence/runs/{run}/trace.jsonl"], "claude": false },
