@@ -164,6 +164,10 @@ None yet: the review has not happened.
 
 Added 2026-12-06: **counterexample #1** from the review. A liveness fetch for a single posting is refused by the policy, and the weaker fallback could write `gone` into memory. What it changed is in Revision 1 below.
 
+### Erratum, 2026-12-06
+
+My verification note above cites "plan-check.mjs line 111" as the line that compares network hosts and never paths. The right line is **112**. In the reviewed commit `de620223`, line 111 is `const perm = s.permissions ?? {};`, and line 112 is the host comparison, `for (const h of perm.network ?? []) if (!hosts.has(h)) add('host_not_allowed', ...)`. The quoted note is left as I wrote it.
+
 ## Revisions
 
 None at this commit.
