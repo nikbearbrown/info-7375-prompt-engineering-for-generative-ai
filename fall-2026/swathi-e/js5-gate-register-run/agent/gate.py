@@ -175,6 +175,24 @@ def build_proposal(run_record, keys):
     return {"run_id": run_record["run_id"], "sources": _proposal_sources(run_record), "postings": postings}
 
 
+def _run_record_mismatches(proposal, run_record):
+    """Reasons where the proposal's source requested_at/sha256 or posting K2/K3 differ from the run record (review finding 1)."""
+    reasons = []
+    recorded = {s["board"]: s for s in _proposal_sources(run_record)}
+    for s in proposal.get("sources") or []:
+        board = s.get("board")
+        for field in ("requested_at", "sha256"):
+            if field in s and s[field] != recorded.get(board, {}).get(field):
+                reasons.append(f"run_record_mismatch: sources.{field} for {board} differs from the saved run record")
+    by_key = _record_postings(run_record)
+    for p in proposal.get("postings") or []:
+        key = posting_key(p.get("board"), p.get("posting_id"))
+        for field in ("k2", "k3"):
+            if key in by_key and field in p and p[field] != by_key[key].get(field):
+                reasons.append(f"run_record_mismatch: {key[0]} {key[1]} {field} differs from the saved run record")
+    return reasons
+
+
 def _canonical(proposal):
     data = json.loads(json.dumps(proposal))
     for p in data.get("postings", []):
@@ -305,6 +323,9 @@ def decide(proposal, run_record, clock, authorization_evidence=None):
     if proposal.get("run_id") != run_record.get("run_id"):
         outcomes.append(REFUSE)
         reasons.append("run_mismatch: the proposal names a different run than the saved run record")
+    mismatches = _run_record_mismatches(proposal, run_record)
+    outcomes.extend(REFUSE for _ in mismatches)
+    reasons.extend(mismatches)
     postings = proposal.get("postings") or []
     if not postings:
         outcomes.append(REFUSE)
@@ -379,10 +400,11 @@ def _result(valid, outcome, reasons):
     return {"valid": valid, "outcome": outcome, "reasons": reasons}
 
 
-def check_use(approval, proposal, clock, events=(), new_evidence=()):
+def check_use(approval, proposal, clock, events=(), new_evidence=(), run_record=None):
     """Check at use time whether an approval still counts for this proposal (1.3, 2.3, 3.5).
 
     events: later events (for example revocations). new_evidence: K1-style records found after approval.
+    run_record: when given, the proposal's sources and K2/K3 must match it (REFUSE, after the clock check).
     Returns {"valid": bool, "outcome": ..., "reasons": [...]}. Order: REFUSE (unverifiable approval,
     fingerprint mismatch, clock-source mismatch), REVOKED, REFUSE (new 404 evidence), DEFER (data over
     48 hours), EXPIRED (24 hours reached).
@@ -401,6 +423,10 @@ def check_use(approval, proposal, clock, events=(), new_evidence=()):
     if approval["clock_source"] != clock.source:
         return _result(False, REFUSE, [f"clock_mismatch: a {approval['clock_source']}-clock approval cannot "
                                        f"authorize use under the {clock.source} clock"])
+    if run_record is not None:
+        mismatches = _run_record_mismatches(proposal, run_record)
+        if mismatches:
+            return _result(False, REFUSE, mismatches)
     now = clock.now()
     if _revocation_of(approval, events, now):
         return _result(False, REVOKED, ["revoked: the owner revoked this approval"])
