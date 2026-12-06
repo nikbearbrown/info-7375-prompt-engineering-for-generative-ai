@@ -53,6 +53,8 @@ PLAN.md §2–§3 has the full step tables, the graph and the evidence on each e
 
 Run everything from this folder: `fall-2026/yash-s/js4-plan-evidence-memory/`.
 
+**Running JS4 needs the sibling folders `../js2-loop-tools-diff/` and `../js3-filter-tool-score/` from the course repository** (read in place and pinned), so run it from a checkout of the repository. The Canvas ZIP contains this JS4 folder only.
+
 ```bash
 # Tests (60). The two CE1 race tests run only with JS4_CONTENTION=1 (held until PREMORTEM.md was committed)
 JS4_CONTENTION=1 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v

@@ -70,8 +70,8 @@
 | Two workers, one notes file; independence discussed | `memory/notes.json` (402 notes from both workers); README, "Are the two watchers independent?" | ✓ |
 | Premortem predicted, committed, then triggered | `PREMORTEM.md` in `eac5d175` (2026-12-05 22:20:07 ET), after the race test's commit `6051f268` (21:56:51) and before the first contention run (22:25:44). Sections 1–5 unchanged since (final audit) | ✓ |
 | Injection treated as data | C6; `test_injection_is_data_and_changes_no_decision`; `test_posting_text_outside_quoted_untrusted`. LIVE: one real posting flagged ("system prompts"), a false alarm stored as data | ✓ |
-| Sign-off with real "Not checked"; driver's seat | `SIGNOFF.md` | **Drafted. Yours to review, complete and sign** |
-| README, SOURCES, FRICTIONAL | `README.md`, `SOURCES.md`, `FRICTIONAL.md` | ✓ (FRICTIONAL's reflection is yours to write) |
+| Sign-off with real "Not checked"; driver's seat | `SIGNOFF.md` | ✓ Signed by me on 2026-12-06: 10 "Not checked" items, the driver's seat, and my paragraph on independence |
+| README, SOURCES, FRICTIONAL | `README.md`, `SOURCES.md`, `FRICTIONAL.md` | ✓ (FRICTIONAL includes my completed 2026-12-06 reflection) |
 | No caches, credentials or real résumé | The fictional persona Priya Nair (JS2, pinned); the final audit's search | ✓ |
 | Never applies, emails, messages or logs in | Only GETs to 3 URL patterns (`test_path_allow_list`); both traces list every request | ✓ |
 
