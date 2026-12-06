@@ -1,0 +1,172 @@
+# GREEN run, after src/plan-check.mjs, src/edges.mjs, src/canonical.mjs. 20261206T205710Z
+# node --test test/plan-check.test.mjs test/edges.test.mjs   (node v20.20.2)
+TAP version 13
+# Subtest: canonicalJson sorts keys at every depth; contentHash is its SHA-256
+ok 1 - canonicalJson sorts keys at every depth; contentHash is its SHA-256
+  ---
+  duration_ms: 0.6995
+  ...
+# Subtest: every predicate named in the registry is a function
+ok 2 - every predicate named in the registry is a function
+  ---
+  duration_ms: 0.070875
+  ...
+# Subtest: checkEdge refuses an unknown predicate name instead of passing it
+ok 3 - checkEdge refuses an unknown predicate name instead of passing it
+  ---
+  duration_ms: 0.095542
+  ...
+# Subtest: E_config: budget integers in range, retries 0, every board host allowed
+ok 4 - E_config: budget integers in range, retries 0, every board host allowed
+  ---
+  duration_ms: 0.363167
+  ...
+# Subtest: E_raw_listing: file exists, parses, jobs[] N >= 1, ids match the board format, sha256 matches
+ok 5 - E_raw_listing: file exists, parses, jobs[] N >= 1, ids match the board format, sha256 matches
+  ---
+  duration_ms: 2.86075
+  ...
+# Subtest: E_memory_read: absent memory is a baseline; present memory has version, matching hash, provenance on every posting
+ok 6 - E_memory_read: absent memory is a baseline; present memory has version, matching hash, provenance on every posting
+  ---
+  duration_ms: 0.674833
+  ...
+# Subtest: E_normalized: count = raw count minus skipped null ids, unique ids, https url, provenance tied to the raw file
+ok 7 - E_normalized: count = raw count minus skipped null ids, unique ids, https url, provenance tied to the raw file
+  ---
+  duration_ms: 0.19125
+  ...
+# Subtest: E_scores: one score per posting, valid decisions, shortlist only keeps/cannot_tell and within budget
+ok 8 - E_scores: one score per posting, valid decisions, shortlist only keeps/cannot_tell and within budget
+  ---
+  duration_ms: 0.169792
+  ...
+# Subtest: E_claims: claims only about shortlisted postings, known types and methods, quotes and numbers present
+ok 9 - E_claims: claims only about shortlisted postings, known types and methods, quotes and numbers present
+  ---
+  duration_ms: 0.242125
+  ...
+# Subtest: E_diff: added/removed/kept equal the sets recomputed from listing ids and remembered live ids
+ok 10 - E_diff: added/removed/kept equal the sets recomputed from listing ids and remembered live ids
+  ---
+  duration_ms: 0.179375
+  ...
+# Subtest: E_liveness: one record per id to check; gone needs a 404 or absence; live needs a 200; host allowed
+ok 11 - E_liveness: one record per id to check; gone needs a 404 or absence; live needs a 200; host allowed
+  ---
+  duration_ms: 0.162916
+  ...
+# Subtest: E_verdicts: one verdict per claim, named check, supported quotes carry an offset
+ok 12 - E_verdicts: one verdict per claim, named check, supported quotes carry an offset
+  ---
+  duration_ms: 0.098334
+  ...
+# Subtest: E_commit: version went up from the version read, hash valid, written by this run
+ok 13 - E_commit: version went up from the version read, hash valid, written by this run
+  ---
+  duration_ms: 0.184916
+  ...
+# Subtest: E_summary: run id and every count present as a non-negative integer
+ok 14 - E_summary: run id and every count present as a non-negative integer
+  ---
+  duration_ms: 0.167375
+  ...
+# Subtest: E_summary_checked: the summary-vs-trace check passed with no mismatches
+ok 15 - E_summary_checked: the summary-vs-trace check passed with no mismatches
+  ---
+  duration_ms: 0.0845
+  ...
+# Subtest: topoSort orders a chain and reports it acyclic
+ok 16 - topoSort orders a chain and reports it acyclic
+  ---
+  duration_ms: 0.670833
+  ...
+# Subtest: topoSort finds a cycle and names the steps on it
+ok 17 - topoSort finds a cycle and names the steps on it
+  ---
+  duration_ms: 0.079584
+  ...
+# Subtest: the good plan is acyclic AND runnable
+ok 18 - the good plan is acyclic AND runnable
+  ---
+  duration_ms: 0.713208
+  ...
+# Subtest: a cyclic plan is reported not acyclic and not runnable
+ok 19 - a cyclic plan is reported not acyclic and not runnable
+  ---
+  duration_ms: 0.137292
+  ...
+# Subtest: ACYCLIC BUT NOT RUNNABLE: an input is produced by a step that is not upstream
+ok 20 - ACYCLIC BUT NOT RUNNABLE: an input is produced by a step that is not upstream
+  ---
+  duration_ms: 0.311
+  ...
+# Subtest: acyclic but not runnable: an input nobody produces and that does not exist before the run
+ok 21 - acyclic but not runnable: an input nobody produces and that does not exist before the run
+  ---
+  duration_ms: 0.17175
+  ...
+# Subtest: acyclic but not runnable: a pre-existing input file is absent (optional ones may be absent)
+ok 22 - acyclic but not runnable: a pre-existing input file is absent (optional ones may be absent)
+  ---
+  duration_ms: 0.358083
+  ...
+# Subtest: acyclic but not runnable: a network host not on the allow-list
+ok 23 - acyclic but not runnable: a network host not on the allow-list
+  ---
+  duration_ms: 0.111875
+  ...
+# Subtest: acyclic but not runnable: a write outside the write roots, to a protected file, or undeclared
+ok 24 - acyclic but not runnable: a write outside the write roots, to a protected file, or undeclared
+  ---
+  duration_ms: 0.179375
+  ...
+# Subtest: acyclic but not runnable: a claude step when claude is not allowed
+ok 25 - acyclic but not runnable: a claude step when claude is not allowed
+  ---
+  duration_ms: 0.195542
+  ...
+# Subtest: acyclic but not runnable: a missing tool file and a missing binary
+ok 26 - acyclic but not runnable: a missing tool file and a missing binary
+  ---
+  duration_ms: 0.193709
+  ...
+# Subtest: acyclic but not runnable: worst-case requests exceed the budget
+ok 27 - acyclic but not runnable: worst-case requests exceed the budget
+  ---
+  duration_ms: 0.096333
+  ...
+# Subtest: acyclic but not runnable: worst-case claude calls exceed the budget
+ok 28 - acyclic but not runnable: worst-case claude calls exceed the budget
+  ---
+  duration_ms: 0.051791
+  ...
+# Subtest: acyclic but not runnable: a dependency edge with no evidence predicate, or one not implemented
+ok 29 - acyclic but not runnable: a dependency edge with no evidence predicate, or one not implemented
+  ---
+  duration_ms: 0.412334
+  ...
+# Subtest: an edge listed in plan.edges that is not a dependency is reported
+ok 30 - an edge listed in plan.edges that is not a dependency is reported
+  ---
+  duration_ms: 0.066333
+  ...
+# Subtest: an unknown dependency id and a duplicate producer are reported
+ok 31 - an unknown dependency id and a duplicate producer are reported
+  ---
+  duration_ms: 0.110125
+  ...
+# Subtest: checkRunnable never mutates the plan
+ok 32 - checkRunnable never mutates the plan
+  ---
+  duration_ms: 0.288416
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 43.436833
