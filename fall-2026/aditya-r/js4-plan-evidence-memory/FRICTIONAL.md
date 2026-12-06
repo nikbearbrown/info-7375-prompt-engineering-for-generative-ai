@@ -38,3 +38,12 @@ Dated entries. **Claude Code's session notes** are labeled as Claude's. They rec
   - Δ2 is proposed but not drafted.
 - *Learned:* I picked the counterexample out of the captures myself, and still wrote the conclusion it contradicts. Having the data was not enough. The rule had to be phrased as an observation.
 - *Open:* whether the Greenhouse per-job endpoint returns 404 for a temporarily absent posting. Untested: the network is not allowed before Aditya's verdict.
+
+**6. Aditya's verdict changed my proposal, not just approved it (plan v2 committed with this entry)**
+- *What happened:* Aditya modified Δ1.
+  - **"First observed by this watch"** replaces my vaguer "new to the watch".
+  - **"Relisted"** applies only to an evidenced present → verified-absent → present sequence.
+  - **A per-job 404** is only an observation of that endpoint at T.
+- *Also:* he accepted Δ2 with a qualification ("not observed in this response"), chose a deterministic digest with zero Claude calls, and adopted P1 as his own prediction.
+- *His check:* he ran §5's command himself. His output matched the prediction (902 = 902, 920 = 920, and the three ids absent on Oct 30). VERDICT.md attributes to him only what that output shows. The 15-id claim stays mine. PLAN §11 adds an exhaustive check as code.
+- *What his wording fixes in my Δ1 draft:* the draft fired `relisted` after "any absence or 404 observation". That includes an Ashby response whose completeness cannot be verified, and a 404 from a different endpoint. Neither is board evidence of an absence. His rule names the board observations it needs. (I first wrote here that Δ1 would have called his three ids `relisted`. That was wrong: memory records absences only for ids it has seen, so they would have been `new_to_watch`. Corrected before commit.)

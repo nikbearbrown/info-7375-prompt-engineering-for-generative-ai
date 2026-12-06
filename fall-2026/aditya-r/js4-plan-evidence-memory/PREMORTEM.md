@@ -82,7 +82,12 @@ Drafted by Claude Code (Opus 5.5) at Aditya Raj's request, against PLAN.md v1 (`
 
 ## Aditya's changes
 
-_None yet._
+**2026-12-06, before any JS4 code or run.** Transcribed by Claude Code from Aditya's message; the words are his.
+
+> Claude drafted PREMORTEM P1–P3. Keep that attribution. My pre-run prediction: I'm adopting P1 because both watchers can read the same version of memory before either one writes. If Greenhouse saves first, I expect the Ashby watcher's first write to be rejected because it's working from an older version. I'll check the final state after Ashby retries to see whether it contains both watchers' updates.
+
+- **Attribution:** P1–P3 above are Claude's draft. Aditya adopts P1 as his prediction. P2 and P3 remain Claude's predictions.
+- **The plan this premortem applies to** is PLAN.md v2 (§6). In v2, "k ids → `not_listed`" in P1 reads as "k `absent_from_verified_complete_board` events". The interleaving and the evidence list are unchanged.
 
 ## Observations
 
