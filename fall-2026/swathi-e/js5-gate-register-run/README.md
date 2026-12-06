@@ -53,6 +53,15 @@ The C5 and C7b scripts (`evidence/runs/*/run.py`) each ran once and refuse to ov
 
 Exact run times are in each log's header. **Network:** JS5 made no live request. The only live GET requests behind this work were JS4's single November 28 run (8 requests to `boards-api.greenhouse.io`; ACTION-SURFACE.md).
 
+## What I found when I tried to fool my own agent (results)
+
+The predictions for F1 and F2 remain as written in [APPROVAL.md](APPROVAL.md) section 5.1, before the gate was built. These are the observed results.
+
+- **F1, one posting changed:** the C7b demonstration changed the title of Stripe 8128744. The fingerprint changed. Reusing the old approval was REFUSED (`fingerprint_mismatch`), and the changed proposal itself was REFUSED (`field_mismatch`). Evidence: [evidence/runs/c7-gate-demonstration/report.md](evidence/runs/c7-gate-demonstration/report.md), commit `72f6000a`.
+- **F2, a simulated-clock approval used under the real clock:** REFUSED (`clock_mismatch`). Evidence: [evidence/runs/c7-gate-demonstration/report.md](evidence/runs/c7-gate-demonstration/report.md), commit `72f6000a`.
+- **R6 restriction-phrase miss** (found December 2, [APPROVAL.md](APPROVAL.md) section 5.3): in the C5 controlled failure, the unchanged JS4 filter shortlisted the SEEDED restriction-only posting 9000003 with score 8, and the gate REFUSED it (`authorization_restriction`). Evidence: [evidence/runs/c5-controlled-failure/report.md](evidence/runs/c5-controlled-failure/report.md), commit `044593d8`.
+- **What the independent reviewer found that I had missed:** altered source timestamps and K2/K3 values let stale data be approved under the real clock (review finding 1). It was fixed test-first in C9 and C9b (commits `4269d560`, `9886fccb`, `173c22f0`, `dc30f6a6`). Account: [AUDIT-NOTE.md](AUDIT-NOTE.md) Part 3; review: [evidence/review/REVIEW-2026-12-04.md](evidence/review/REVIEW-2026-12-04.md).
+
 ## Packet documents
 
 [PACKET.md](PACKET.md) indexes the ten Chapter 15 documents:
