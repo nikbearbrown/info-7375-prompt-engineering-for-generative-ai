@@ -173,3 +173,6 @@ My decision is to preserve F124 as a documented generator miss and retain the hu
   - The verifier opens the file the fact line cites, the Dec 6 live Notion capture. `PLANTED.md` named the Nov 10 capture, because I had hard-coded that path in `js4/run.py`.
   - Fixed by parsing the cited file with the verifier's own pattern. After regenerating, `git diff` showed only that one line of `PLANTED.md` changed: no digest, verdict or report changed, so Aditya's checked results stand.
 - **Recorded:** his decisions (A1 accepted after the fact, F124 kept as a documented miss, K6/K8 counted within scope) and his signed sign-off.
+- **Correction to entry 12:** the validator run at `0ab81956` was not a full-tree run. Its non-cone sparse patterns left the student folders partly checked out, so the "84 lines" covered part of the tree only.
+  - **Full run:** I re-ran at `39a19c97` with sparse checkout disabled (every student folder present): exit 1, 15/15 lessons and the integration suite OK, 184 failure lines, **0** in `fall-2026/aditya-r`.
+  - **Corrected:** the README and `evidence/validate_course/` now show the full run.

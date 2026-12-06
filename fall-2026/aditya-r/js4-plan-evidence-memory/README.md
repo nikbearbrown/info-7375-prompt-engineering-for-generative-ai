@@ -156,12 +156,17 @@ A **fresh extraction is self-contained.** Every input is in this folder (`raw/`,
 - **What they do not share:** their inputs. Different boards, from different ATS providers, with different completeness guarantees (Greenhouse `meta.total`; Ashby none).
 - **They are two writers, not two opinions.** Whether any check counts as independent is **Aditya's decision**. He counts **K6 (workplace) and K8 (pay)**, within a stated scope (driver's seat below).
 
-### `scripts/validate_course.py`
+### `scripts/validate_course.py` (the course validator, not a JS4 test)
 
-- **How it was run:** on 2026-12-06 in a temporary worktree of this branch at `0ab81956`, which materialized the whole course tree, including every student folder.
-- **Exit 1, not a pass.** 15/15 lessons and the integration suite passed. The 84 failure lines are all outside this folder: course `glossary/GLOSSARY.md` links (30), `fall-2026-exam` (1), and three other students' folders (Non-Python files and broken links).
+- **How it was run:** on 2026-12-06 in a temporary **full** checkout of this branch at `39a19c97` (sparse checkout disabled, 3.4 GB, every student folder present).
+- **Exit status: 1, a failure.** 15/15 lessons were checked and the 13-test integration suite is OK.
+- **All 184 failure lines are outside this folder:**
+  - course `glossary/GLOSSARY.md` links (30) and `fall-2026-exam` (1);
+  - other students' folders: Non-Python files and broken links.
 - **This folder:** **0** lines mention `fall-2026/aditya-r`.
-- **Output:** [`evidence/validate_course/`](evidence/validate_course/). I did not touch other people's files.
+- **Output:** [`evidence/validate_course/`](evidence/validate_course/).
+- **An earlier run was partial.** At `0ab81956`, a non-cone sparse checkout left student folders partly materialized. It reported 84 lines and was **not** the full tree, though this README first said it was. Corrected here.
+- **Separate from the JS4 results:** the validator's exit 1 is not a JS4 test result. JS4's own checks are pytest (58 passed), the mutation check (M1–M9 CAUGHT) and `offline --check` (ALL_OK).
 
 ---
 
