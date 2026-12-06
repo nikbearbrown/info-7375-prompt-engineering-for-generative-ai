@@ -1,0 +1,11 @@
+--- job_agent/search.py	2026-11-25 05:03:04
++++ runs/demos/js4-planted-error/mutant-code/job_agent/search.py	2026-11-25 05:49:25
+@@ -328,7 +328,7 @@
+         if board.status == "read":
+             mine = [r for r in records if r["board"] == board.key]
+             d = diffs[board.key]
+-            entry["counts"] = {"postings": len(board.postings), "new": len(d["new"]), "gone": len(d["gone"]),
++            entry["counts"] = {"postings": len(board.postings), "new": 99, "gone": len(d["gone"]),  # PLANTED
+                                "kept": sum(1 for r in mine if r["fate"] == "kept"),
+                                "rejected": sum(1 for r in mine if r["fate"] == "rejected"),
+                                "cannot_tell": sum(1 for r in mine if r["fate"] == "cannot_tell")}

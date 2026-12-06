@@ -1,0 +1,43 @@
+{
+ "run_id": "2026-11-26T051113.854261Z-W2",
+ "worker": "W2",
+ "source": "live",
+ "plan_version": "1.0",
+ "exit": {
+  "status": "incomplete",
+  "code": 1,
+  "reasons": [
+   "greenhouse-verkada unverified: no answer from the board (gaierror: [Errno 8] nodename nor servname provided, or not known) (after one retry)",
+   "lever-palantir unverified: no answer from the board (gaierror: [Errno 8] nodename nor servname provided, or not known) (after one retry)",
+   "greenhouse-no-such-board-js2-test unverified: no answer from the board (gaierror: [Errno 8] nodename nor servname provided, or not known) (after one retry)"
+  ]
+ },
+ "exit_code": 1,
+ "boards": [
+  {
+   "board": "greenhouse-verkada",
+   "status": "unverified",
+   "reason": "no answer from the board (gaierror: [Errno 8] nodename nor servname provided, or not known) (after one retry)",
+   "memory_version_read": 0
+  },
+  {
+   "board": "lever-palantir",
+   "status": "unverified",
+   "reason": "no answer from the board (gaierror: [Errno 8] nodename nor servname provided, or not known) (after one retry)",
+   "memory_version_read": 0
+  },
+  {
+   "board": "greenhouse-no-such-board-js2-test",
+   "status": "unverified",
+   "reason": "no answer from the board (gaierror: [Errno 8] nodename nor servname provided, or not known) (after one retry)",
+   "memory_version_read": 0
+  }
+ ],
+ "answers": {},
+ "code_sha256": "77e4a51f8c3a22768579e3860958acd1b562c93418aea3b29a84c6a5fb7b8898",
+ "written": {},
+ "evidence": {
+  "blocking_failed": 0,
+  "blocking_not_checked": 0
+ }
+}
