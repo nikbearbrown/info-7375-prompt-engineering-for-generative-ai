@@ -380,3 +380,26 @@ Tests are written first, then the code they test:
 6. the workers (S4, S5), the lookups (S6) and the claims, checks and report (S7–S9), with the planted-error and injection tests
 
 Only after all of these pass do Runs A and B run.
+
+## 14. How independent I think each check is (written after the runs, 2026-12-06)
+
+Since Claude wrote both the generators and the checks, whether a check "fails differently" is something I have to judge for myself; no test
+can prove it. Here's where I landed on each one:
+
+| Check | My verdict | Why |
+|---|---|---|
+| C1 Live (lookup) | **Partly independent** | It hits a different endpoint when the check runs, and it showed that 19 postings on memory's **Day-1 version** no longer exist today. Still, it's the same ATS, so a job the company has closed but the ATS keeps serving would get through both |
+| C2a New / counts (recount) | **Partly independent** | It's separate code working from the raw bytes, and it spotted the 99 I planted against the actual 277. But one author wrote both, with one idea of what counts as an ID, so if that idea is wrong, both would pass it |
+| C2b New (posting date) | **Independent** | It uses a different signal than the diff (a date rather than set membership), even though it reads from the same downloaded file. It disagreed with the diff on 68 of the 277 postings marked "new" |
+| C3 Location, Lever (country field) | **Independent** | It's a structured field the filter never looks at. It caught an actual bug ("Tel Aviv, IL" being read as Illinois), and I checked the field myself |
+| C3 Location, Greenhouse (offices) | **Not independent** | Most of the time it's just the same text as the location (on Samsara 8141959 the two even disagreed). I didn't count it |
+| C4 Sponsorship (span check + scan) | **Not independent; only my reading is** | Since the dry-run fix, the span check reads the filter's own cleaned-up text. The omission scan missed "the legal right to work" in a posting I read myself |
+| C5 Pay, Zoox (salaryRange field) | **Independent** | It compares a structured field against text. It showed the extractor misses every single Zoox salary (218) |
+| C6 Dropped off (recount + lookups) | **Partly independent** | It's the same recount as C2a plus the lookups. All 19 I looked up were gone, so it never turned up a posting that had fallen off the list but was still live |
+| C7 Kept (my JS3 labels) | **Mostly independent** | These are my own calls, not the filter's rules, and I made them without seeing what the filter decided. That said, my second labeling pass was steered by Claude's list of rule breaks |
+
+Of the checks that count toward the brief's three, **C2b, C3 on Lever and C5 on Zoox are fully independent**, while C1 and C2a are only
+partly so. The two workers are **not independent** of each other: they share the filter, the diff, the store and the author.
+
+What I learned from checking by hand: the two things only my own reading caught (the "right to work" sentence and the 40 Lever postings
+that got filtered without their description) were both things no check was even looking for.
