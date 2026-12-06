@@ -180,3 +180,16 @@ None at this commit.
 **Why.** Without this, every liveness fetch is refused, and the only path left to a `gone` verdict is the weakest check. "Fresh is not true" would then be demonstrated by a check that cannot tell a removed posting from a failed request.
 
 The original rows are kept above as *Was* quotes, and the plan as reviewed is commit `de620223`.
+
+### Revision 2, 2026-12-06: the other review fixes (#2, #3, #4, #5, part of #6) and the preflight gate
+
+`plan.json` is now version 1.1.0; 1.0.0 is commit `de620223`. Each code change was test-first, and its red and green outputs are under `evidence/tests/`.
+
+- **#2, budgets.** `src/policy.mjs` now reads its limits from `budget.json`, read-only (`loadBudget`, `validateBudget`). The old hard-coded `LIMITS.requests` (8) and `retriesPerBoard` (1) are gone. Retries now come from `max_retries`, which is 0, so a failed request is never re-sent identically. A flag can lower a limit, never raise it. Plan-check's worst case now counts retries: requests × (1 + `max_retries`).
+- **#3, per-board diff.** `E_diff` is now checked per board. A board whose listing failed goes in `diff.excluded` and is left out of the diff, so none of its remembered ids is marked removed or kept. This replaces the §3 `E_diff` condition; the old text stays above.
+- **#4, claude -p timeout.** Every `claude -p` call has a timeout of min(120 s, wall time left). A call that runs past it is killed and recorded as a timeout. When no wall time is left, the call is not started.
+- **#5, the withheld summary.** The `report` step runs even after an upstream edge fails (`runs_on_upstream_failure`), as the one exception to the §4 rule that skips downstream steps. If `E_summary` or `E_summary_checked` fails, or `verify_summary` did not run, the report withholds the summary and the run exits 13.
+- **#6, partly fixed.** `E_claims` now fails when the claims list is empty or a shortlisted posting has no claim. `E_raw_listing` now fails when no sha256 was recorded, instead of skipping the check.
+- **Preflight gate.** `src/preflight.mjs` runs plan-check before any run, saves `plan-check.txt` in the run's folder, and refuses the run (exit 12) unless it prints `runnable: YES`.
+
+Still open from the review: #6 (the rest), #7, #8, #9, #10, as listed in §7.
