@@ -110,3 +110,20 @@ The merge was built test-first (`78bbc614` red, `c70f79ad` green), and then the 
 **Also seen:**
 - A's 4 single-posting checks in trigger #2 all returned HTTP 200 for postings still in the listing. These are the first `live` results from a real board; until now every real check had returned 404.
 - B shortlisted no Spotify posting, so it made no claim. In a Spotify-only run, the filter gave every Spotify posting `reject`.
+
+### Trigger #3 plan, 2026-12-06: prediction 3 (same posting, same board), written before it runs
+
+**Why it is SIMULATED.** Claude still fails to authenticate (checked 2026-12-06 with one tool-less call), so a model-vs-rule pair of writers is not possible. Scores are not stored in memory, so two scoring schemes cannot conflict on a stored fact. The fact that two writers on the same board can conflict on is a posting's **status**. A real board cannot be made to drop a posting on cue, so this trigger uses a stubbed network and a private memory file. It is labeled SIMULATED.
+
+**Setup.**
+- Memory v1 has `gh-stripe:X` as live.
+- Watcher B (gh-stripe) reads v1. Its stubbed listing still contains X. It holds before its commit.
+- While B holds, watcher A (gh-stripe) runs. A's stubbed listing no longer contains X, and A's single-posting check of X returns 404. A commits v2 with X `gone`, with check provenance.
+- B is released. It gets STALE_WRITE, re-reads v2, and re-applies its own run.
+
+**Prediction.**
+- B's re-applied listing sets X back to `live`. `applyRun` treats every listed posting as live and replaces the status provenance.
+- B commits v3, and both watchers exit 0.
+- No warning, conflict record or failed edge says that a `gone` from a 404 was overwritten by an older listing. The merge silently picks the last writer.
+
+If this prediction holds, it is a finding about the design, not a pass.
