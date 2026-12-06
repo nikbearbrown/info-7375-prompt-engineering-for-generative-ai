@@ -99,8 +99,12 @@
 | **The checks** | Build checks on different signals from the generators, and run them | **Decide which check counts as independent** | See below |
 | **Acting on the report** | Never apply; quote posting text as data | Read the report and decide what to apply to | It's my application and my time |
 
-**Why deciding which check counts as independent stays mine:** ⟨ETHAN: rewrite in your own words. A draft to start from:⟩
-Independence is a judgment about how two things can fail together, not something a test can show. The span check looked independent
-until the dry run showed it reads the filter's own cleaned text. The two workers look like two opinions, but they share every line of
-the diff. Claude wrote both the generators and the checks, so when Claude calls a check independent it is grading its own work. And a
-wrong "live" or "new" costs me, not Claude. Deciding which check counts is deciding what I'm willing to rely on.
+**Why the call on which checks are independent stays with me:** whether a check "fails differently" from the thing it checks comes down
+to how the two could break in the same way, and that's not something a test can answer. Claude wrote both the generators and the checks,
+so if Claude labels its own check independent, it's marking its own homework. In this assignment, checks that seemed independent
+sometimes turned out not to be: the span check looked separate until the dry run showed it reads the filter's own cleaned-up text, and
+the two workers look like two opinions but share every single line of the diff. The strongest evidence came from checking things by
+hand. When I read postings myself, I found a "legal right to work" sentence the omission scan missed and 40 Lever postings the filter
+judged without their description. No check was even looking for either of them. And if I trust the wrong check, I'm the one who pays
+for it, not Claude: a posting wrongly marked "live" or "new" means a wasted application, and one wrongly dropped is a job I never get to
+see. Choosing which checks count is choosing what I'm prepared to rely on, so that decision has to stay mine.
