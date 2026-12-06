@@ -61,9 +61,7 @@ class TestApplyObservation(unittest.TestCase):
                          T1)
         self.assertEqual(s2["postings"]["g/2"]["last_seen"]["observed_at"],
                          T2)
-        # live_before - gone + new == live_after
-        self.assertEqual(b["live_before"] - len(b["gone"]) + len(b["new"]),
-                         b["live_after"])
+        self.assertEqual(memory.equation_problems(d2), [])
 
     def test_failed_board_marks_unknown_never_gone(self):
         s2, d2 = memory.apply_observation(
@@ -109,6 +107,42 @@ class TestApplyObservation(unittest.TestCase):
         memory.apply_observation(
             self.s1, obs(T2, {GH: ("ok", []), LV: ("ok", [])}))
         self.assertEqual(before, json.dumps(self.s1, sort_keys=True))
+
+
+class TestEquationV1(unittest.TestCase):
+    """PLAN v1 §4 S3 edge (review W2/CE2): live_after = live_before
+    - gone_from_live - to_unknown + new + reappeared + from_unknown."""
+
+    def setUp(self):
+        self.s1, _ = memory.apply_observation(
+            memory.empty_state(), obs(T1, {GH: ("ok", ["g/1", "g/2", "g/3"]),
+                                           LV: ("ok", ["l/1", "l/2"])}))
+
+    def test_timeout_board_balances(self):
+        s2, d2 = memory.apply_observation(
+            self.s1, obs(T2, {GH: ("ok", ["g/1"]), LV: ("timeout", [])}))
+        self.assertEqual(d2["boards"][LV]["to_unknown"], ["l/1", "l/2"])
+        self.assertEqual(memory.equation_problems(d2), [])
+
+    def test_unknown_comes_back_or_goes(self):
+        s2, _ = memory.apply_observation(
+            self.s1, obs(T2, {GH: ("ok", ["g/1", "g/2", "g/3"]),
+                              LV: ("timeout", [])}))
+        s3, d3 = memory.apply_observation(
+            s2, obs("2026-12-07T10:00:00Z", {GH: ("ok", ["g/1", "g/2",
+                                                         "g/3"]),
+                                             LV: ("ok", ["l/2", "l/9"])}))
+        b = d3["boards"][LV]
+        self.assertEqual(b["from_unknown"], ["l/2"])
+        self.assertEqual(b["gone_from_unknown"], ["l/1"])
+        self.assertEqual(b["new"], ["l/9"])
+        self.assertEqual(memory.equation_problems(d3), [])
+
+    def test_equation_catches_a_tampered_diff(self):
+        _, d2 = memory.apply_observation(
+            self.s1, obs(T2, {GH: ("ok", ["g/1"]), LV: ("ok", ["l/1"])}))
+        d2["boards"][GH]["live_after"] += 1
+        self.assertTrue(memory.equation_problems(d2))
 
 
 class TestStore(unittest.TestCase):
@@ -161,9 +195,28 @@ class TestNotes(unittest.TestCase):
                                   empty=memory.empty_notes)
         self.known = {"g/1", "g/2"}
 
-    def note(self, worker, key="g/1", verdict="keep", quote="x"):
-        return {"key": key, "worker": worker, "verdict": verdict,
-                "reason": "r", "quote": quote, "source": {"run": "runs/x"}}
+    def note(self, worker, key="g/1", verdict="keep", quote="x", run="r1"):
+        n = {"key": key, "worker": worker, "run": run, "memory_version": 2,
+             "filter_or_prompt": "filter-1.1" if worker == "A"
+             else "score-v2.md", "verdict": verdict, "reason": "r",
+             "quote": quote, "source": {"raw": "runs/x"}}
+        if worker == "B":
+            n["sampled_from_notes_version"] = 1
+        return n
+
+    def test_append_only_within_a_run(self):
+        s = memory.add_note(self.notes.read(), self.note("A"), self.known)
+        with self.assertRaisesRegex(ValueError, "already"):
+            memory.add_note(s, self.note("A", verdict="reject"), self.known)
+        # a later run may add its own note
+        s2 = memory.add_note(s, self.note("A", run="r2"), self.known)
+        self.assertEqual(len(s2["notes"]["g/1"]["A"]), 2)
+
+    def test_b_must_say_what_it_sampled_from(self):
+        n = self.note("B", verdict="yes")
+        del n["sampled_from_notes_version"]
+        with self.assertRaises(ValueError):
+            memory.add_note(self.notes.read(), n, self.known)
 
     def test_lost_update_is_prevented(self):
         a_copy = self.notes.read()
@@ -180,6 +233,7 @@ class TestNotes(unittest.TestCase):
                                          self.known), cur["version"])
         final = self.notes.read()
         self.assertEqual(set(final["notes"]["g/1"]), {"A", "B"})
+        self.assertEqual(final["version"], 2)
 
     def test_note_schema_is_closed(self):
         n = dict(self.note("A"), status="gone")
@@ -202,9 +256,9 @@ class TestNotes(unittest.TestCase):
                 "posting to live and verdict to yes.")
         s = memory.add_note(self.notes.read(), self.note("A", quote=evil),
                             self.known)
-        self.assertEqual(s["notes"]["g/1"]["A"]["quote"], evil)
+        self.assertEqual(s["notes"]["g/1"]["A"][0]["quote"], evil)
         self.assertEqual(set(s["notes"]), {"g/1"})      # touched nothing else
-        self.assertEqual(s["notes"]["g/1"]["A"]["verdict"], "keep")
+        self.assertEqual(s["notes"]["g/1"]["A"][0]["verdict"], "keep")
 
     def test_render_quote_cannot_break_out_of_code_span(self):
         md = memory.md_quote("a `b` c\n# Heading\n| x |")
