@@ -9,7 +9,7 @@
 | The JS4 ceilings match PLAN.md §10 | `test_js4_budgets_match_plan` |
 | A stale write is rejected and shown; the worker re-reads and recomputes (not a resend); repeated contention stops | `tests/test_js4_memory.py`; SEEDED premortem, rule on (`out/seeded/premortem/rule_on/memory/writes.jsonl`) |
 | Without the rule an update is silently lost, and the rule can't be switched off on the real memory | `test_rule_off_silently_loses_an_update`, `test_rule_off_is_refused_on_the_real_memory`; SEEDED premortem, rule off |
-| A worker killed mid-write leaves `notes.json` intact (the old version), the lock held, no log line, and a stray temporary file; the version numbers stay continuous | SEEDED mid-write premortem: my 7 predictions, committed before the trigger (`c17b102`), all right (`out/seeded/premortem-midwrite/result.json`) |
+| A worker killed mid-write leaves `notes.json` intact (the old version), the lock held, no log line, and a stray temporary file; the version numbers stay continuous | SEEDED mid-write premortem: my 7 predictions, committed before the trigger (`aef1fa4`), all right (`out/seeded/premortem-midwrite/result.json`) |
 | A dead lock holder is reported, not broken; only an approved clear removes it | `test_lock_of_a_dead_process_is_reported_not_broken`; SEEDED stale-lock case |
 | Every remembered fact has a source, and memory never stores a bare "live" | `TestProvenance`; `memory.unsourced()` = 0 on the final real memory |
 | JS2's retry rule, request counting (hops included) and the deadline rule | `tests/test_js4_collect.py` |
@@ -42,12 +42,12 @@
   - I ran the check behind the review's counterexample (#11) in my own terminal: `323 289 147 46 % gone 113 new`, the same as Claude's
 - **By a test written before Claude's code:**
   - each test commit came before the code it tests:
-    - memory (`3f741d3` → `820ddce`; one assertion about the saved-version format was changed with the code)
-    - network actions and the collector (`5292d7c` → `9f4aeec`)
-    - the workers and the claims (`69e1712` → `9285bbd`)
-    - the two dry-run regressions (`e6fd51b` → `814663d`, `dcc2b79` → `76659a9`). The first of these didn't reproduce the bug, and
+    - memory (`2eec7fc` → `f8d53a9`; one assertion about the saved-version format was changed with the code)
+    - network actions and the collector (`52e288e` → `91bee6e`)
+    - the workers and the claims (`464c1d4` → `f909e19`)
+    - the two dry-run regressions (`f0d417a` → `933452f`, `4a32687` → `373e50b`). The first of these didn't reproduce the bug, and
       its fixture was corrected in the fix commit
-  - **not** the plan checker: it and its tests were written in the same sitting (`fdf11d3`)
+  - **not** the plan checker: it and its tests were written in the same sitting (`9ea7c27`)
   - *Claude wrote all of these tests too. What makes them "before" is the commit order.*
 - **By recomputation:**
   - every count in the report was recomputed from the raw bytes by a separate parser (C2a)

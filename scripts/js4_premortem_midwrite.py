@@ -1,6 +1,6 @@
 """JS4 premortem: a worker killed mid-write (PLAN.md section 15). SEEDED, under out/seeded/premortem-midwrite/.
 
-The prediction was committed in PLAN.md section 15 (commit c17b102) before this script existed.
+The prediction was committed in PLAN.md section 15 (commit aef1fa4) before this script existed.
 
 The trigger: W-L writes to a seeded copy of the memory. Inside this test process only, os.replace is wrapped so that W-L pauses after
 the new version is fully written to the temporary file and before the rename. The parent kills W-L (SIGKILL) at that moment. The
@@ -154,7 +154,7 @@ def main():
         "the lock broken without --clear-lock, or written straight through": '"written"' in first.stdout,
         "a gap or a duplicate in the version numbers": nums != list(range(1, final_v + 1)),
     }
-    result = {"SEEDED": True, "prediction": "PLAN.md section 15, committed in c17b102 before this script existed",
+    result = {"SEEDED": True, "prediction": "PLAN.md section 15, committed in aef1fa4 before this script existed",
               "paused_before_rename": paused, "killed_pid": p.pid, "before": {"version": before_version, "sha256": before_sha},
               "after_kill": after_kill, "temporary_files": dict(zip(tmps, tmp_versions)), "lock_after_kill": lock,
               "writes_after_kill": log_after_kill, "next_writer_first": first.stdout.strip(),

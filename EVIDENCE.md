@@ -101,7 +101,7 @@ processes, and a barrier that makes both read version 1 before either writes:
 | **Rule off** | W-G accepted (base 1 → 2); W-L accepted (base 1, current 2 → 3) | **W-G's change is gone.** Nothing errored. That is the predicted lost update |
 | **Stale lock** | A worker was killed while holding the lock (SIGKILL); W-G then tried to write | W-G reported `stale_lock` with the dead holder's pid; the lock file stayed. Only after `clear_lock` (passed as `--clear-lock` on the command line, which Claude ran) did W-G's write succeed |
 
-**A second premortem: a worker killed mid-write** (PLAN.md §15). The prediction was committed (`c17b102`) before the trigger
+**A second premortem: a worker killed mid-write** (PLAN.md §15). The prediction was committed (`aef1fa4`) before the trigger
 existed. The trigger is `scripts/js4_premortem_midwrite.py`, with results in `out/seeded/premortem-midwrite/result.json`. W-L paused
 after writing the complete temporary file and before the rename, and was killed. **All 7 predictions were right:**
 - `notes.json` stayed version 1, byte for byte
@@ -112,6 +112,9 @@ after writing the complete temporary file and before the rename, and was killed.
 - W-L's change is missing
 
 **Not predicted:** the leftover temporary file is labeled version 2 but differs from the accepted version 2.
+
+*(Commit IDs: an old commit message was reworded on 2026-12-06, which gave every later commit a new ID. The run's own
+`result.json` names the prediction commit by its earlier ID, `c17b102`; it is now `aef1fa4`, with the same content and time.)*
 
 ## 5. The planted error and the injection test (SEEDED)
 
