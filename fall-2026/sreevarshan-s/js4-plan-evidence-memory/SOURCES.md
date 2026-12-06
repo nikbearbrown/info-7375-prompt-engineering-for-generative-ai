@@ -16,16 +16,17 @@ Where the data in this repo comes from, and how AI assistance was used.
 | Greenhouse job board API | `https://boards-api.greenhouse.io/v1/boards/{databricks,stripe}/jobs/{id}` | Step 2 liveness, 2026-11-30 |
 | Lever postings API | `https://api.lever.co/v0/postings/spotify/{id}` | Step 2 liveness, 2026-11-30 |
 | Board job lists (one-off, approved) | the same hosts' list endpoints | Confirming the 12 gone results (PLAN.md 6c) |
+| Bundled inputs (added 2026-12-01) | `inputs/` (built by `js4/bundle_inputs.py`; originals' sizes and sha256 in `inputs/MANIFEST.json`) | What the code reads since 2026-12-01: the 47 passed filter rows, the matching 47 JS2 raw records (unchanged), shortlist ids and titles, and an unchanged copy of the JS3 scorer. Lets the project run from a clean extraction |
 | AI-assisted external cross-check by ChatGPT, 2026-11-30 | `output/external_checks/JS4_AI_Assisted_External_Check.md` | A second look at six postings against public career pages. Kept exactly as received |
 
-The JS2 and JS3 files are read-only inputs and were not modified. A test checks the JS3 and JS2 files' hashes before and after loading.
+The JS2 and JS3 files are read-only inputs and were not modified. A test checks the JS3 and JS2 files' hashes before and after loading. Since 2026-12-01 the code reads the bundled subsets in `inputs/` instead of the sibling folders; `python3 -m js4.bundle_inputs --check` re-derives them from the originals and compares byte for byte.
 
 ## AI assistance
 
 All code, tests and generated output files were written by Claude (Claude Code), following my instructions:
 
-- PLAN.md v0.1: text supplied by me and committed unchanged. Later versions (v0.2–v0.4) were edited by Claude at my direction. Claude's review findings are in Section 6. My own verification of those findings is in Section 6a, separate from Claude's checks in 6b.
-- `js4/load_postings.py`, `js4/liveness.py`, `js4/memory.py`, `js4/workers.py`, `js4/verify.py`, `js4/run_report.py`, `js4/run_2.py`, `js4/stale_write_demo.py`, `js4/trigger_premortem.py`, and all of `tests/`: written by Claude to my specification. Claude made the choices it reported to me, including:
+- PLAN.md v0.1: drafted by me with assistance from Claude in a separate conversation (not this Claude Code session), then supplied as text and committed unchanged (cc04f2d). This drafting credit was added on 2026-12-01; earlier versions of this file did not mention it. Later versions (v0.2–v0.4) were edited by Claude at my direction. Claude's review findings are in Section 6. My own verification of those findings is in Section 6a, separate from Claude's checks in 6b.
+- `js4/load_postings.py`, `js4/liveness.py`, `js4/memory.py`, `js4/workers.py`, `js4/verify.py`, `js4/run_report.py`, `js4/run_2.py`, `js4/stale_write_demo.py`, `js4/trigger_premortem.py`, `js4/bundle_inputs.py`, `js4/fresh_not_true.py`, and all of `tests/`: written by Claude to my specification. Claude made the choices it reported to me, including:
   - a 200 response is "live" only if the body's id matches
   - a request is started only if it can finish within the time budget
   - postings are matched on board and id

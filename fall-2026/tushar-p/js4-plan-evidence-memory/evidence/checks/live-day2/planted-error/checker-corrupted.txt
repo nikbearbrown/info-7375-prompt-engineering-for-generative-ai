@@ -1,0 +1,8 @@
+# step V planted-error demonstration (corrupted) on the LIVE day-2 run run-20261204T175113Z-77684b - 2026-12-04T17:53:58Z
+$ .venv/bin/python checks/summary_check.py evidence/runs/live-day2/run-20261204T175113Z-77684b --summary evidence/checks/live-day2/planted-error/summary-CORRUPTED-stripe-new-79-to-80.json
+summary: evidence/checks/live-day2/planted-error/summary-CORRUPTED-stripe-new-79-to-80.json
+run: run-20261204T175113Z-77684b  mode: live
+values compared: 97
+MISMATCH boards[greenhouse/stripe].new: summary claims 80; recomputed from trace and evidence: 79
+RESULT: FAIL (1 mismatch(es), 0 unverified)
+exit 1

@@ -1,0 +1,146 @@
+{
+ "run": "A-2026-12-06",
+ "steps": {
+  "S0": "runnable: yes",
+  "S1": "pass",
+  "S2": {
+   "status": "incomplete",
+   "requests": 10,
+   "boards": {
+    "samsara": "observed",
+    "databricks": "observed",
+    "toast": "observed",
+    "klaviyo": "observed",
+    "datadog": "observed",
+    "palantir": "observed",
+    "spotify": "observed",
+    "zoox": "observed",
+    "kraken": "not observed",
+    "samsara-does-not-exist": "not observed"
+   }
+  },
+  "S3": "pass",
+  "S4G": {
+   "exit": 0,
+   "stdout": "{\"worker\": \"W-G\", \"day\": \"2026-11-25\", \"memory_version\": 2}",
+   "stderr": ""
+  },
+  "S4L": {
+   "exit": 0,
+   "stdout": "{\"worker\": \"W-L\", \"day\": \"2026-11-25\", \"memory_version\": 1}",
+   "stderr": ""
+  },
+  "S5G": {
+   "exit": 0,
+   "stdout": "{\"worker\": \"W-G\", \"day\": \"2026-12-06\", \"run\": \"A-2026-12-06\", \"memory_version\": 4}",
+   "stderr": ""
+  },
+  "S5L": {
+   "exit": 0,
+   "stdout": "{\"worker\": \"W-L\", \"day\": \"2026-12-06\", \"run\": \"A-2026-12-06\", \"memory_version\": 3}",
+   "stderr": ""
+  }
+ },
+ "started": "2026-12-06T05:22:39-05:00",
+ "day1_version": 2,
+ "edge_S4_S5": {
+  "ok": true,
+  "boards": {
+   "samsara": {
+    "raw": 289,
+    "memory": 289,
+    "equal": true
+   },
+   "databricks": {
+    "raw": 889,
+    "memory": 889,
+    "equal": true
+   },
+   "toast": {
+    "raw": 299,
+    "memory": 299,
+    "equal": true
+   },
+   "klaviyo": {
+    "raw": 120,
+    "memory": 120,
+    "equal": true
+   },
+   "datadog": {
+    "raw": 388,
+    "memory": 388,
+    "equal": true
+   },
+   "palantir": {
+    "raw": 305,
+    "memory": 305,
+    "equal": true
+   },
+   "spotify": {
+    "raw": 92,
+    "memory": 92,
+    "equal": true
+   },
+   "zoox": {
+    "raw": 247,
+    "memory": 247,
+    "equal": true
+   },
+   "kraken": {
+    "raw": 0,
+    "memory": 0,
+    "equal": true
+   },
+   "samsara-does-not-exist": {
+    "raw": 0,
+    "memory": 0,
+    "equal": true
+   }
+  }
+ },
+ "writes": [
+  {
+   "at": "2026-12-06T05:22:54-05:00",
+   "base": 0,
+   "current": 0,
+   "new": 1,
+   "note": "S4 W-L remember 2026-11-25",
+   "outcome": "accepted",
+   "revision_rule": true,
+   "worker": "W-L"
+  },
+  {
+   "at": "2026-12-06T05:22:58-05:00",
+   "base": 1,
+   "current": 1,
+   "new": 2,
+   "note": "S4 W-G remember 2026-11-25",
+   "outcome": "accepted",
+   "revision_rule": true,
+   "worker": "W-G"
+  },
+  {
+   "at": "2026-12-06T05:23:00-05:00",
+   "base": 2,
+   "current": 2,
+   "new": 3,
+   "note": "S5 W-L diff 2026-12-06",
+   "outcome": "accepted",
+   "revision_rule": true,
+   "worker": "W-L"
+  },
+  {
+   "at": "2026-12-06T05:23:03-05:00",
+   "base": 3,
+   "current": 3,
+   "new": 4,
+   "note": "S5 W-G diff 2026-12-06",
+   "outcome": "accepted",
+   "revision_rule": true,
+   "worker": "W-G"
+  }
+ ],
+ "status": "incomplete: S2 incomplete",
+ "finished": "2026-12-06T05:23:03-05:00",
+ "seconds": 24.0
+}

@@ -1,0 +1,95 @@
+{
+ "watcher": "W-GH",
+ "run": "2026-11-30T10-28-55Z-day2-live-p1",
+ "mode": "live",
+ "boards": [
+  {
+   "board": "greenhouse/anthropic",
+   "result": "ok",
+   "postings": 632,
+   "error": null,
+   "attempts": [
+    {
+     "attempt": 1,
+     "status": 200,
+     "kind": "ok",
+     "observed_at": "2026-11-30T10:29:03.517981Z",
+     "raw": "raw/greenhouse__anthropic__a1__200.json.gz",
+     "bytes": 9567306,
+     "sha256": "2f0b7991e1cc959d699186e732fe78faf4aab223d3afae1a156245da26be14c6",
+     "postings": 632
+    }
+   ]
+  },
+  {
+   "board": "greenhouse/hubspotjobs",
+   "result": "ok",
+   "postings": 140,
+   "error": null,
+   "attempts": [
+    {
+     "attempt": 1,
+     "status": 200,
+     "kind": "ok",
+     "observed_at": "2026-11-30T10:29:06.707066Z",
+     "raw": "raw/greenhouse__hubspotjobs__a1__200.json.gz",
+     "bytes": 2329649,
+     "sha256": "413aa437dcd603beb4eacfe01af4c34fde6c03ff7f281aa4ad23a169061d26ad",
+     "postings": 140
+    }
+   ]
+  },
+  {
+   "board": "greenhouse/mayank-js2-no-such-board",
+   "result": "error",
+   "postings": null,
+   "error": "HTTP 404",
+   "attempts": [
+    {
+     "attempt": 1,
+     "status": 404,
+     "kind": "http-4xx",
+     "observed_at": "2026-11-30T10:29:07.030343Z",
+     "raw": "raw/greenhouse__mayank-js2-no-such-board__a1__404.json.gz",
+     "bytes": 38,
+     "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe"
+    }
+   ]
+  }
+ ],
+ "requests": 3,
+ "detail_requests": 10,
+ "claude_calls": 20,
+ "claims_over_cap": [],
+ "call_failed": 0,
+ "memory_write": {
+  "expected": 2,
+  "attempts": [
+   {
+    "attempt": 1,
+    "expected": 2,
+    "result": "accepted as v3"
+   }
+  ],
+  "result": "written",
+  "version": 3,
+  "parent_version": 2,
+  "refused_older_facts": 0,
+  "refused_examples": []
+ },
+ "notes_write": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "expected": 2,
+    "result": "accepted as v3"
+   }
+  ],
+  "result": "written",
+  "version": 3,
+  "added": 93,
+  "duplicate_noop": 0,
+  "conflict": 0
+ },
+ "seconds": 64.1
+}

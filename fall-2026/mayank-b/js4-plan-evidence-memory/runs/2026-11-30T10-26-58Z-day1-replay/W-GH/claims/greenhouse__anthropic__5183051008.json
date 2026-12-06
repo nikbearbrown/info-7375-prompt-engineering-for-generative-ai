@@ -1,0 +1,210 @@
+{
+ "called_at": "2026-11-30T10:27:04.157189Z",
+ "route": "claude -p (Claude Code CLI), --tools '', JSON schema",
+ "model_requested": "claude-haiku-5-5",
+ "model_used": [
+  "claude-haiku-5-5"
+ ],
+ "prompt_sha256": "a6be2ff3c15f4112c358dd51ce8a2e4c625061bb891f361e9db31d8854aaddf6",
+ "why_selected": "seeded sample of greenhouse/anthropic (sample, not the kept set)",
+ "response": {
+  "duration_api_ms": 8594,
+  "stop_reason": "tool_use",
+  "session_id": "47cadf01-acf8-4e6f-bd66-9b9d3885058c",
+  "total_cost_usd": 0.00286114,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 6833,
+   "cache_read_input_tokens": 4094,
+   "output_tokens": 1839,
+   "output_tokens_details": {
+    "thinking_tokens": 1372
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 6833,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1839,
+     "cache_read_input_tokens": 4094,
+     "cache_creation_input_tokens": 6833,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6833
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 5231,
+    "outputTokens": 1861,
+    "cacheReadInputTokens": 4094,
+    "cacheCreationInputTokens": 6833,
+    "webSearchRequests": 0,
+    "costUSD": 0.00286114,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1372,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 6833,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "extra_usage_disabled",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"location\":{\"value\":\"London, UK; Ontario, CAN; Remote-Friendly, United States; San Francisco, CA\",\"quote\":\"Workspace Locations: We have designated shared workspaces in SF. We are also open to remote fellows in the UK, US, or Canada . \"},\"remote\":{\"value\":\"remote\",\"quote\":\"Workspace Locations: We have designated shared workspaces in SF. We are also open to remote fellows in the UK, US, or Canada . \"},\"sponsorship\":{\"value\":\"does-not-sponsor\",\"quote\":\"Visa Sponsorship: We are not currently able to sponsor visas for fellows. To participate in the Fellows program, you need to have or independently obtain full-time work authorization in the UK, the US, or Canada.\"},\"pay\":{\"min\":4615,\"max\":4615,\"currency\":\"USD\",\"period\":\"not stated\",\"quote\":\"The expected base stipend for this role is 4,615 USD / 3,440 GBP / 6,470 CAD / 4,110 EUR per week, with an expectation of 40 hours per week for 4 months (with possible extension).\"}}",
+  "structured_output": {
+   "location": {
+    "value": "London, UK; Ontario, CAN; Remote-Friendly, United States; San Francisco, CA",
+    "quote": "Workspace Locations: We have designated shared workspaces in SF. We are also open to remote fellows in the UK, US, or Canada . "
+   },
+   "remote": {
+    "value": "remote",
+    "quote": "Workspace Locations: We have designated shared workspaces in SF. We are also open to remote fellows in the UK, US, or Canada . "
+   },
+   "sponsorship": {
+    "value": "does-not-sponsor",
+    "quote": "Visa Sponsorship: We are not currently able to sponsor visas for fellows. To participate in the Fellows program, you need to have or independently obtain full-time work authorization in the UK, the US, or Canada."
+   },
+   "pay": {
+    "min": 4615,
+    "max": 4615,
+    "currency": "USD",
+    "period": "not stated",
+    "quote": "The expected base stipend for this role is 4,615 USD / 3,440 GBP / 6,470 CAD / 4,110 EUR per week, with an expectation of 40 hours per week for 4 months (with possible extension)."
+   }
+  },
+  "ttft_ms": 6861,
+  "type": "result",
+  "duration_ms": 7984,
+  "uuid": "2533d038-4ae6-41ea-bf24-ba654a53581e",
+  "ttft_stream_ms": 841,
+  "time_to_request_ms": 121,
+  "time_to_request_phases_ms": {
+   "other": 1,
+   "system_prompt": 30,
+   "resume_other": 0,
+   "process_user_input": 2,
+   "input_attachments": 60,
+   "input_hooks": 1,
+   "conversation_append": 0,
+   "tool_pool_refresh": 1,
+   "init_message": 4,
+   "init_frame_send": 4,
+   "engine_pickup": 5,
+   "loop_entry": 2,
+   "message_prep": 0,
+   "model_config_wait": 1,
+   "autocompact": 1,
+   "request_announcements": 3,
+   "query_setup": 1,
+   "model_gates": 0,
+   "tool_schema_build": 1,
+   "message_normalization": 0,
+   "client_creation": 2,
+   "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 21,
+  "time_to_request_cpu_ms": 142,
+  "time_to_request_major_faults": 11,
+  "input_attachments_detail": {
+   "slowest_producer": "at_mentioned_files",
+   "slowest_producer_ms": 29,
+   "cpu_ms": 61,
+   "major_faults": 11,
+   "setup_ms": 0,
+   "prompt_producers_ms": 30,
+   "ambient_start_ms": 3,
+   "ambient_wait_ms": 23,
+   "render_ms": 1,
+   "producers": 40,
+   "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+   "betas_ms": 0,
+   "waits_ms": 0,
+   "placement_ms": 0,
+   "render_ms": 1,
+   "after_ms": 0,
+   "other_ms": 0,
+   "tools": 1,
+   "new_schemas": 1
+  },
+  "message_normalization_detail": {
+   "before_ms": 0,
+   "normalize_ms": 0,
+   "images_ms": 0,
+   "post_process_ms": 0,
+   "after_ms": 0,
+   "other_ms": 0,
+   "messages": 13,
+   "wire_messages": 2
+  },
+  "request_build_detail": {
+   "records_ms": 0,
+   "system_ms": 0,
+   "headers_ms": 1,
+   "cache_break_record_ms": 0,
+   "plans_ms": 0,
+   "retry_setup_ms": 0,
+   "sent_build_ms": 0,
+   "record_attempt_ms": 0,
+   "other_ms": 1,
+   "sent_build_safety_context_ms": 0,
+   "sent_build_cache_breakpoints_ms": 0,
+   "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 841,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-27T09:54:18.231Z",
+  "_exit_code": 0
+ }
+}

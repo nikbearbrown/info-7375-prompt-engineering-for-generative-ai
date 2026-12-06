@@ -1,0 +1,27 @@
+# step V check on the LIVE day-2 run run-20261204T175113Z-77684b (preserved copy, identical to out/; see evidence/runs/live-day2/MANIFEST.json) - 2026-12-04T17:53:09Z
+$ .venv/bin/python checks/memory_history.py evidence/runs/live-day2/run-20261204T175113Z-77684b evidence/runs/live-day2/memory evidence/runs/live-day2/memory.json
+run run-20261204T175113Z-77684b
+-- write requests (runs/<id>/writes/) and the trace's verdicts
+ashby-submit-1.json        worker=ashby      try=1 base_version=1 boards=['ashby/notion', 'ashby/linear']
+                           -> COMMITTED as v2 (base v1, sha256 41044c3dbb1ed8d079fa6d561d5d137f19c864d23d08ab374a4acf191afc0e23)
+greenhouse-submit-1.json   worker=greenhouse try=1 base_version=1 boards=['greenhouse/stripe']
+                           -> REJECTED (expected_version 1, current_version 2): stale write: submitted against version 1, current version is 2
+greenhouse-submit-2.json   worker=greenhouse try=2 base_version=2 boards=['greenhouse/stripe']
+                           -> COMMITTED as v3 (base v2, sha256 3df9947814a73c58c6e04cf57035553d152d5d06941dddb088256ed665ada071)
+re-read by greenhouse: version 2
+-- snapshots
+v1: sha256 1947f37a6cb0816cc27e3f624cc11a99f7246dac924ea854411b75477cb56983  postings 979  commit {'base_version': 0, 'committed_at': '2026-12-04T17:43:44.268004Z', 'run_id': 'import-20261204T174344Z-200e42', 'version': 1, 'writer': 'importer'}
+v2: sha256 41044c3dbb1ed8d079fa6d561d5d137f19c864d23d08ab374a4acf191afc0e23  postings 996  commit {'base_version': 1, 'committed_at': '2026-12-04T17:51:13.964228Z', 'run_id': 'run-20261204T175113Z-77684b', 'version': 2, 'writer': 'ashby'}
+v3: sha256 3df9947814a73c58c6e04cf57035553d152d5d06941dddb088256ed665ada071  postings 1075  commit {'base_version': 2, 'committed_at': '2026-12-04T17:51:16.152508Z', 'run_id': 'run-20261204T175113Z-77684b', 'version': 3, 'writer': 'greenhouse'}
+memory.json equals v3.json byte for byte: True
+v1 -> v2: postings lost 0; added 17
+v2 -> v3: postings lost 0; added 79
+v3 first_seen sources: {'import:JS3': 979, 'listing:run-20261204T175113Z-77684b': 96}
+v3 last_seen sources: {'listing:run-20261204T175113Z-77684b': 955, 'import:JS3': 120}
+v3 status sources: {'listing:run-20261204T175113Z-77684b': 1055, 'lookup:run-20261204T175113Z-77684b': 20}
+v3 status value x source: {('gone', 'lookup:run-20261204T175113Z-77684b'): 20, ('live', 'listing:run-20261204T175113Z-77684b'): 955, ('unknown', 'listing:run-20261204T175113Z-77684b'): 100}
+v3 posting-fact sources: {'import:JS3': 4695, 'listing:run-20261204T175113Z-77684b': 481}
+v3 history entries by source: {'import:JS3': 1867}
+v3 postings whose status comes from this run, per board: {'ashby/linear': 33, 'ashby/notion': 186, 'greenhouse/stripe': 856}
+RESULT: PASS
+exit 0

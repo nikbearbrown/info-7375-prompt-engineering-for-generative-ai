@@ -1,0 +1,13 @@
+# sha256 of memory.json, its v1 snapshot, and the copied JS3 source files
+1947f37a6cb0816cc27e3f624cc11a99f7246dac924ea854411b75477cb56983  out/memory.json
+1947f37a6cb0816cc27e3f624cc11a99f7246dac924ea854411b75477cb56983  out/memory/v1.json
+1947f37a6cb0816cc27e3f624cc11a99f7246dac924ea854411b75477cb56983  evidence/import/memory.json
+1947f37a6cb0816cc27e3f624cc11a99f7246dac924ea854411b75477cb56983  evidence/import/memory/v1.json
+38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed  ./pre-run-state.json
+524afb88861691052c5918efaf370df9b48f14b41ba76b99bef637cfbc227c4c  ./raw/ashby/linear/attempt-1.raw
+17b10f5c326f329473b75cff44af282f1feebf4a076b991fbf1c9cca6f597c49  ./raw/ashby/notion/attempt-1.raw
+78a087fe628c25c24c7be9cfdf37f684dfd8c4f0e9b78564e4e67c2c3f6d3bca  ./raw/greenhouse/stripe/attempt-1.raw
+004b9199201e67a0be917766c6ebf8bd77f56ebbc68f96f32b61c62168f7ffc1  ./summary.json
+2575e318f56cec83400a32ecf7bf255c42c4d96e60ada6216fdcb5849c258320  ./trace.jsonl
+cmp out/memory.json out/memory/v1.json:
+identical
