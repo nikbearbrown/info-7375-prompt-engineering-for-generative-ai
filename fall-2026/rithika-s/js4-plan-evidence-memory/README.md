@@ -15,7 +15,7 @@ Rithika Sankar Rajeswari · INFO 7375 · Fall 2026 · built on my JS3 agent (`5d
 | SOURCES.md, FRICTIONAL.md | Sources and AI contributions; my log |
 
 ## Toolchain
-Python 3.13 or newer (tested on 3.14.10), standard library only. On 3.12 one inherited test fails because `pathlib` imports `urllib.parse` at startup. `claude` (Claude Code CLI, logged in) only for the live run. `jq` and `curl` only for the independent checks.
+Language: Python. Python 3.13 or newer (tested on 3.14.10), standard library only. On 3.12 one inherited test fails because `pathlib` imports `urllib.parse` at startup. `claude` (Claude Code CLI, logged in) only for the live run. `jq` and `curl` only for the independent checks.
 
 ## Setup and tests (offline)
 ```bash
@@ -33,6 +33,6 @@ python3 -m js4.demo_premortem                                                   
 ```
 Outputs are committed in `out/` and `evidence/`. Running again adds new state versions. A seeded replay of Nov 10 is now refused (the chronology rule), which is intended.
 
-Known issue: `python3 -m js4.demo_premortem --help` runs the demo instead of printing help.
+Known issue: `python3 -m js4.demo_premortem --help` runs the demo instead of printing help. That is how the demo actually ran on 2026-12-06 (outputs in `evidence/premortem-trigger.txt` and `evidence/planted-error.txt`).
 
 License: MIT.

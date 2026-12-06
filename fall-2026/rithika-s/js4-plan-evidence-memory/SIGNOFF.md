@@ -25,6 +25,7 @@
 6. Subprocess isolation was checked from the startup record once, on Claude Code 2.1.332. It is not re-checked on every run.
 7. `js4/checks.py` reuses a private name from `agent/fetch.py` (`_AllowListRedirectHandler`); a change there could break C1 silently.
 8. The injection tripwire is a substring list. A paraphrased instruction would not be flagged (the structural protection still applies).
+9. Remote status is not checked on its own: C3 compares only the location field, not remote statements in the posting body.
 
 **Not claiming**
 - That any posting is a good fit for the persona, or that Worker B's judgments are accurate.
