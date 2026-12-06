@@ -1,0 +1,31 @@
+$ PYTHONDONTWRITEBYTECODE=1 /opt/anaconda3/bin/python3 wrong_versions.py   # default: race tests held
+baseline (no change): 44 tests, all pass, 2 skipped
+
+WV1: S12 recomputes only the posting count, so a planted summary number passes
+  CAUGHT - 1 of 44 tests failed (2 skipped)
+    FAIL test_end_to_end.EndToEnd.test_s12_catches_a_planted_summary_number
+
+WV2: A claim's cited path is not checked against the claimed posting (review CE3)
+  CAUGHT - 1 of 44 tests failed (2 skipped)
+    FAIL test_claims_and_plan.Claims.test_a_claim_citing_another_postings_text_is_rejected
+
+WV3: Posting text that reads like an instruction is stored outside quoted_untrusted
+  CAUGHT - 3 of 44 tests failed (2 skipped)
+    FAIL test_end_to_end.EndToEnd.test_injection_is_data_and_changes_no_decision
+    FAIL test_end_to_end.EndToEnd.test_s12_catches_a_planted_summary_number
+    FAIL test_end_to_end.EndToEnd.test_s12_passes_on_the_real_outputs
+
+WV4: Suspicious drop BLOCKs: the missing postings' evidence is not kept
+  CAUGHT - 1 of 44 tests failed (2 skipped)
+    FAIL test_stops_and_s12.Stops.test_a_suspicious_drop_is_flagged_and_its_evidence_kept
+
+WV5: Memory keys mix id types, so every remembered Greenhouse posting looks new
+  CAUGHT - 1 of 36 tests failed (2 skipped)
+    ERROR test_end_to_end.EndToEnd.setUpClass
+
+WV6: A 429 is retried immediately
+  CAUGHT - 1 of 44 tests failed (2 skipped)
+    ERROR test_stops_and_s12.Stops.test_a_429_is_not_retried
+
+6 of 6 wrong versions caught  (WV7 and WV8, v1.0's lock design, are held: run with JS4_CONTENTION=1)
+exit code: 0

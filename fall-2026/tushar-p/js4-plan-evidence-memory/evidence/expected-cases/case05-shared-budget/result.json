@@ -1,0 +1,67 @@
+{
+  "label": "SYNTHETIC / OFFLINE fixture - not a live observation",
+  "work_demanded": "Stripe listing (0 jobs, anomalous) + 20 lookups x (503, retry 503) + 2 Ashby listings x (503, retry 503) = 45 attempts wanted",
+  "attempts_used": 30,
+  "transport_calls": 30,
+  "attempts_by_worker": {
+    "greenhouse": 26,
+    "ashby": 4
+  },
+  "max_run_attempt_number": 30,
+  "first_refusal": {
+    "target": "lookup 113",
+    "limit": "attempts",
+    "retry": true,
+    "attempts_used": 30,
+    "when": "before the retry wait"
+  },
+  "refusals": 1,
+  "refusal_events": [
+    {
+      "worker": "greenhouse",
+      "operation": "retry-pending",
+      "target": "lookup 113",
+      "limit": "attempts",
+      "attempts_used": null
+    }
+  ],
+  "budget_limit_hit": "attempts",
+  "exit": "budget-exhausted",
+  "exit_code": 4,
+  "stripe_lookups": {
+    "candidates": 25,
+    "selected": 20,
+    "not_selected_cap": 5,
+    "checked": 13,
+    "unchecked": 7,
+    "unchecked_ids": [
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120
+    ],
+    "results": {
+      "101": "unknown",
+      "102": "unknown",
+      "103": "unknown",
+      "104": "unknown",
+      "105": "unknown",
+      "106": "unknown",
+      "107": "unknown",
+      "108": "unknown",
+      "109": "unknown",
+      "110": "unknown",
+      "111": "unknown",
+      "112": "unknown",
+      "113": "unknown"
+    }
+  },
+  "board_outcomes": {
+    "greenhouse/stripe": "anomalous",
+    "ashby/notion": "failed",
+    "ashby/linear": "failed"
+  }
+}

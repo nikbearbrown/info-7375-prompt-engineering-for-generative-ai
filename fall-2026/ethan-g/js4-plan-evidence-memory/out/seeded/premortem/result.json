@@ -1,0 +1,153 @@
+{
+ "SEEDED": true,
+ "prediction": "lost update (PLAN.md section 7, written before this ran)",
+ "from": "memory/versions/v0002.json.gz",
+ "rule_on": {
+  "case": "rule_on",
+  "final_version": 3,
+  "children": [
+   "{\"worker\": \"W-G\", \"result\": \"written\", \"version\": 2}",
+   "{\"worker\": \"W-L\", \"result\": \"written\", \"version\": 3}"
+  ],
+  "child_errors": [
+   "",
+   ""
+  ],
+  "writes": [
+   {
+    "worker": "seed",
+    "outcome": "accepted",
+    "base": 0,
+    "current": 0,
+    "new": 1
+   },
+   {
+    "worker": "W-G",
+    "outcome": "accepted",
+    "base": 1,
+    "current": 1,
+    "new": 2
+   },
+   {
+    "worker": "W-L",
+    "outcome": "rejected_stale",
+    "base": 1,
+    "current": 2,
+    "new": null
+   },
+   {
+    "worker": "W-L",
+    "outcome": "accepted",
+    "base": 2,
+    "current": 2,
+    "new": 3
+   }
+  ],
+  "changes_present": {
+   "W-G": true,
+   "W-L": true
+  },
+  "lost": [],
+  "rejections": 1
+ },
+ "rule_off": {
+  "case": "rule_off",
+  "final_version": 3,
+  "children": [
+   "{\"worker\": \"W-G\", \"result\": \"written\", \"version\": 2}",
+   "{\"worker\": \"W-L\", \"result\": \"written\", \"version\": 3}"
+  ],
+  "child_errors": [
+   "",
+   ""
+  ],
+  "writes": [
+   {
+    "worker": "seed",
+    "outcome": "accepted",
+    "base": 0,
+    "current": 0,
+    "new": 1
+   },
+   {
+    "worker": "W-G",
+    "outcome": "accepted",
+    "base": 1,
+    "current": 1,
+    "new": 2
+   },
+   {
+    "worker": "W-L",
+    "outcome": "accepted",
+    "base": 1,
+    "current": 2,
+    "new": 3
+   }
+  ],
+  "changes_present": {
+   "W-G": false,
+   "W-L": true
+  },
+  "lost": [
+   "W-G"
+  ],
+  "rejections": 0
+ },
+ "stale_lock": {
+  "case": "stale_lock",
+  "killed_holder_pid": 88038,
+  "first_attempt": "{\"worker\": \"W-G\", \"result\": \"stale_lock\", \"holder\": {\"pid\": 88038, \"worker\": \"W-L (killed while holding the lock)\", \"at\": \"2026-12-06T05:24:44-05:00\"}}",
+  "first_exit": 3,
+  "lock_still_there": true,
+  "after_clear": "{\"worker\": \"W-G\", \"result\": \"written\", \"version\": 2}",
+  "after_clear_exit": 0,
+  "writes": [
+   {
+    "at": "2026-12-06T05:24:44-05:00",
+    "base": 0,
+    "current": 0,
+    "new": 1,
+    "note": "SEEDED: trimmed copy of memory/versions/v0002.json.gz",
+    "outcome": "accepted",
+    "revision_rule": true,
+    "worker": "seed"
+   },
+   {
+    "at": "2026-12-06T05:24:44-05:00",
+    "holder": {
+     "at": "2026-12-06T05:24:44-05:00",
+     "pid": 88038,
+     "worker": "W-L (killed while holding the lock)"
+    },
+    "outcome": "stale_lock_refused",
+    "worker": "W-G"
+   },
+   {
+    "approved_by": "Ethan (--clear-lock on the premortem command line, run by Claude)",
+    "at": "2026-12-06T05:24:44-05:00",
+    "holder": {
+     "at": "2026-12-06T05:24:44-05:00",
+     "pid": 88038,
+     "worker": "W-L (killed while holding the lock)"
+    },
+    "outcome": "lock_cleared"
+   },
+   {
+    "at": "2026-12-06T05:24:44-05:00",
+    "base": 1,
+    "current": 1,
+    "new": 2,
+    "note": "SEEDED premortem",
+    "outcome": "accepted",
+    "revision_rule": true,
+    "worker": "W-G"
+   }
+  ]
+ },
+ "verdict": {
+  "rule_on: one stale write rejected and nothing lost": true,
+  "rule_off: an update was silently lost": true,
+  "stale lock reported, not broken": true,
+  "write succeeds only after the approved clear": true
+ }
+}

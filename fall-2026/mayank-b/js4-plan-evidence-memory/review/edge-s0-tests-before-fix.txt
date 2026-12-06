@@ -1,0 +1,17 @@
+test_gate_not_ok_fails_even_if_hashes_match (test_edges_approval.S0EdgeAfterReapproval) ... ok
+test_run_matching_no_approval_on_record_fails (test_edges_approval.S0EdgeAfterReapproval) ... ok
+test_run_under_current_approval_passes (test_edges_approval.S0EdgeAfterReapproval) ... ok
+test_run_under_kept_older_approval_passes_and_names_it (test_edges_approval.S0EdgeAfterReapproval) ... FAIL
+
+======================================================================
+FAIL: test_run_under_kept_older_approval_passes_and_names_it (test_edges_approval.S0EdgeAfterReapproval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/js4-plan-evidence-memory/tests/test_edges_approval.py", line 45, in test_run_under_kept_older_approval_passes_and_names_it
+    self.assertTrue(e["pass"], e)
+AssertionError: False is not true : {'edge': 'S0->S1', 'pass': False, 'detail': 'gate.json ok, and the SHA-256 of the 4 approved files at run time == config/plan-approval.json'}
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+FAILED (failures=1)

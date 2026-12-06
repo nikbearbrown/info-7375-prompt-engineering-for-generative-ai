@@ -1,0 +1,9 @@
+# step V check on the LIVE day-2 run run-20261204T175113Z-77684b (preserved copy, identical to out/; see evidence/runs/live-day2/MANIFEST.json) - 2026-12-04T17:53:09Z
+$ .venv/bin/python checks/gate_report.py evidence/runs/live-day2/run-20261204T175113Z-77684b
+board               http  jobs  unique  exact_dups  conflicts  meta.total      baseline  floor(80%)  anomaly(mine)  trace_outcome  agree
+ashby/linear        200   31    31      0           0          n/a (Ashby)     32        25.6        no             accepted       yes
+ashby/notion        200   175   175     0           0          n/a (Ashby)     170       136.0       no             accepted       yes
+greenhouse/stripe   200   749   749     0           0          749             777       621.6       no             accepted       yes
+note: passing the gate does not show the feed is complete; 80% is a chosen review threshold
+RESULT: PASS (my verdicts equal the trace's gate outcomes)
+exit 0

@@ -1,0 +1,11 @@
+{"t": 0.063, "step": "S1", "event": "loaded", "postings_version": 1, "notes_version": 1, "baseline": "S0 cross-checked"}
+{"t": 0.064, "step": "S2", "event": "request", "url": "https://api.ashbyhq.com/posting-api/job-board/openai?includeCompensation=true", "attempt": 1, "requests_used": 1}
+{"t": 1.097, "step": "S2", "event": "observation", "attempt": 1, "http_status": 200, "bytes": 15347871, "sha256": "9ddbc7aeccbbcc955fcc97bf70b980b03ac8a63f5daf96f1aa8426ece4643595", "raw_file": "raw-ashby-openai-attempt1-http200.json"}
+{"t": 1.154, "step": "S3", "event": "parsed", "count": 884}
+{"t": 1.21, "step": "S4", "event": "recounted", "count": 884}
+{"t": 1.22, "step": "S5", "event": "diffed", "new": 247, "reappeared": 0, "still_listed": 637, "not_listed": 188, "listed_in_memory": 825, "suspicious": false}
+{"t": 1.221, "step": "S6", "event": "skipped", "reason": "not applicable: no single-posting endpoint is on the allow-list for Ashby (PLAN §9, C8)"}
+{"t": 1.376, "step": "S7", "event": "claims", "kept": 1670, "dropped": 0}
+{"t": 2.502, "step": "S8", "event": "scored", "count": 247, "filter_version": "1.2"}
+{"t": 2.565, "step": "S9", "event": "memory write", "attempts": [[true, 1, 1]]}
+{"t": 2.705, "step": "S10", "event": "notes write", "attempts": [[true, 1, 1]], "notes": 247}

@@ -1,0 +1,60 @@
+[
+ {
+  "mode": "naive",
+  "notes_before": 16,
+  "version_before": 2,
+  "both_read_version": {
+   "A": 2,
+   "B": 2
+  },
+  "A": {
+   "role": "A",
+   "based_on": 2,
+   "result": "written",
+   "version": 3
+  },
+  "B": {
+   "role": "B",
+   "based_on": 2,
+   "result": "written",
+   "version": 3
+  },
+  "version_after": 3,
+  "notes_after": 17,
+  "survived": {
+   "A": false,
+   "B": true
+  },
+  "lost_update": true
+ },
+ {
+  "mode": "protocol",
+  "notes_before": 16,
+  "version_before": 2,
+  "both_read_version": {
+   "A": 2,
+   "B": 2
+  },
+  "A": {
+   "role": "A",
+   "based_on": 2,
+   "result": "written",
+   "version": 3
+  },
+  "B": {
+   "role": "B",
+   "based_on": 2,
+   "result": "stale write refused, then re-read and re-applied",
+   "refusal": "stale write refused: notes.json is at version 3, this write was based on version 2",
+   "version": 4,
+   "log": []
+  },
+  "version_after": 4,
+  "notes_after": 18,
+  "survived": {
+   "A": true,
+   "B": true
+  },
+  "lost_update": false
+ }
+]

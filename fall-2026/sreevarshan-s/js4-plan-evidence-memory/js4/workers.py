@@ -1,8 +1,8 @@
 """Step 4 (PLAN.md): two workers write notes about the live postings.
 
-worker_a  scores each live posting with JS3's own scorer (eng_job_3/js3/scorer.py,
-          weights title_match=60, topic_bonus=20, description=20). The scorer file is
-          loaded read-only from JS3 so the logic is not copied and cannot drift.
+worker_a  scores each live posting with JS3's own scorer (inputs/js3/scorer.py, a
+          byte-for-byte copy of eng_job_3/js3/scorer.py; weights title_match=60,
+          topic_bonus=20, description=20). The file is loaded as is, not re-implemented.
 worker_b  flags live postings whose title has no seniority word as
           entry_level_candidate.
 
@@ -29,7 +29,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-from js4.load_postings import FILTER_RESULTS, HOME
+from js4.load_postings import FILTER_RESULTS, INPUTS
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "output"
@@ -39,7 +39,7 @@ TRACE = OUT / "trace.jsonl"
 LIVENESS = OUT / "liveness_results.json"
 MEMORY = OUT / "memory.json"
 
-JS3_SCORER = HOME / "eng_job_3" / "js3" / "scorer.py"
+JS3_SCORER = INPUTS / "js3" / "scorer.py"   # byte-for-byte copy of eng_job_3/js3/scorer.py
 SENIORITY_WORDS = ("senior", "staff", "principal", "lead", "head", "director", "manager")
 _SENIORITY = re.compile(r"\b(" + "|".join(SENIORITY_WORDS) + r")\b", re.IGNORECASE)
 
@@ -58,14 +58,14 @@ _scorer_cache: dict = {}
 
 
 def js3_scorer(path: Path = JS3_SCORER):
-    """Load eng_job_3/js3/scorer.py as a module without adding JS3 to sys.path."""
+    """Load the JS3 scorer file as a module without adding it to sys.path."""
     path = Path(path)
     if path not in _scorer_cache:
         if not path.exists():
             raise FileNotFoundError(f"missing_input: JS3 scorer not found at {path}")
         spec = importlib.util.spec_from_file_location("js3_scorer_readonly", path)
         module = importlib.util.module_from_spec(spec)
-        # Do not write a __pycache__ folder into eng_job_3: JS3 stays unmodified.
+        # Do not write a __pycache__ folder next to the scorer (originally: into eng_job_3).
         previous = sys.dont_write_bytecode
         sys.dont_write_bytecode = True
         try:

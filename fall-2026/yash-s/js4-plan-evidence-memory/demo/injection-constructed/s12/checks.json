@@ -1,0 +1,72 @@
+{
+ "run": "injection-demo-2026-12-05",
+ "checked_at": "2026-12-06T03:54:48Z",
+ "result": "passed",
+ "problems": [],
+ "workers": {
+  "anthropic": {
+   "status": "finished",
+   "recomputed": {
+    "postings": 669,
+    "new": 2,
+    "reappeared": 0,
+    "still_listed": 667,
+    "not_listed": 0,
+    "listed_in_memory": 667
+   },
+   "field_claims_checked": 10,
+   "lookups_checked": 0,
+   "postings_version_started": 3,
+   "memory_versions_written": [
+    4
+   ],
+   "notes_versions_written": [
+    4
+   ]
+  },
+  "openai": {
+   "status": "finished",
+   "recomputed": {
+    "postings": 886,
+    "new": 2,
+    "reappeared": 0,
+    "still_listed": 884,
+    "not_listed": 0,
+    "listed_in_memory": 884
+   },
+   "field_claims_checked": 10,
+   "lookups_checked": 0,
+   "postings_version_started": 3,
+   "memory_versions_written": [
+    5
+   ],
+   "notes_versions_written": [
+    5
+   ]
+  }
+ },
+ "memory_chain": {
+  "postings": {
+   "versions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "rejected_writes": 2
+  },
+  "notes": {
+   "versions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "rejected_writes": 2
+  }
+ },
+ "two_run_diff": "not requested",
+ "imports": "none of the agent's code"
+}

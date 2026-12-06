@@ -1,0 +1,32 @@
+# planted: started 2026-12-05 22:54:36 EST / 2026-12-06T03:54:36Z; python 3.13.5
+$ <python> day1_demos.py planted --work <work> --out demo/planted-summary-99
+
+copied 47 Day 1 files to <work>; every sha256 equals the committed file
+
+--- 1. S12 on the UNCHANGED copy (must pass)
+$ <python> <js4>/s12_checks.py --run-id day1-2026-12-05 --runs-dir <work>/runs --memory-dir <work>/memory --checks-dir <work>/checks-unchanged --no-record
+  S12 PASSED: 0 problem(s)  ->  <work>/checks-unchanged/day1-2026-12-05/checks.json
+  exit code: 0
+
+--- 2. PLANTED: anthropic summary.json counts.new 155 -> 99 (one line; the trace still says new=155)
+--- runs/day1-2026-12-05/anthropic/summary.json (Day 1, committed)
++++ runs/day1-2026-12-05/anthropic/summary.json (PLANTED copy)
+@@ -30,7 +30,7 @@
+   "rereads_after_stale": 1
+  },
+  "counts": {
+-  "new": 155,
++  "new": 99,
+   "reappeared": 0,
+   "still_listed": 512,
+   "not_listed": 165,
+files that now differ from Day 1: ['runs/day1-2026-12-05/anthropic/summary.json']
+
+--- 3. S12 on the PLANTED copy (must report exactly that number)
+$ <python> <js4>/s12_checks.py --run-id day1-2026-12-05 --runs-dir <work>/runs --memory-dir <work>/memory --checks-dir <work>/checks-planted --no-record
+  S12 FAILED: 1 problem(s)  ->  <work>/checks-planted/day1-2026-12-05/checks.json
+    - anthropic: summary.counts.new = 99, recomputed 155 from the raw listing and postings.v1.json
+  exit code: 1
+
+real runs/, memory/, checks/ unchanged (52 files, sha256 before == after): True
+RESULT: as expected; ended 2026-12-05 22:54:38 EST / 2026-12-06T03:54:38Z

@@ -1,13 +1,13 @@
 # PLAN.md — Job-Search Agent 4
-Version: 0.4
-Written by Sreevarshan Sathiyamurthy, 2026-11-30, before any code.
+Version: 0.5
+Written by Sreevarshan Sathiyamurthy, with drafting assistance from Claude in a separate conversation, 2026-11-30, before any code. (Drafting credit added in v0.5; v0.1–v0.4 said only "Written by Sreevarshan Sathiyamurthy".)
 Reviewed by: Claude Code (first reviewer), 2026-11-30. Review findings and their status are in Section 6.
 
 ## 1. Steps, inputs, outputs, permissions
 
 | Step | Name | Inputs | Outputs | Permissions |
 |---|---|---|---|---|
-| 1 | Load filter results and URLs | eng_job_3/output/filter_results.json; JS2 raw files in "eng_job 2/output/raw/" (databricks, stripe, spotify) | 47 passed postings in memory, each with company, id, title, and URL | Read only. No writes. |
+| 1 | Load filter results and URLs | eng_job_3/output/filter_results.json; JS2 raw files in "eng_job 2/output/raw/" (databricks, stripe, spotify). Since v0.5, read from the bundled copies in inputs/ (1e) | 47 passed postings in memory, each with company, id, title, and URL | Read only. No writes. |
 | 2 | Liveness check | 47 postings from Step 1 | eng_job_4/output/liveness_results.json: each posting marked live, gone, or error | HTTP GET only, to the ATS API hosts in Section 1a. No login, no apply. Write liveness_results.json only. |
 | 3 | Build versioned memory | liveness_results.json + previous memory.json (if exists) | memory.json v2 (or v1 if first run) | Write to eng_job_4/output/memory.json only. Reject stale writes. |
 | 4 | Run two workers | filter_results.json, memory.json | notes.json with entries from both workers; summary.json (the agent's claims about the run); trace.jsonl (one line per action taken) | Write to eng_job_4/output/notes.json, summary.json, trace.jsonl only. Each worker appends its notes to notes.json while holding an exclusive lock on notes.json.lock. Workers treat posting text as data, not instructions. |
@@ -34,11 +34,12 @@ The current memory version is whatever is in output/memory.json; nothing else st
 
 ### 1c. Claims Step 5 checks
 
-Each is a cross_check: the expected value is recomputed from liveness_results.json (or trace.jsonl), not from the code that wrote summary.json.
+a–c are cross_checks: the expected value is recomputed from liveness_results.json, not from the code that wrote summary.json. d–e are trace_checks: the claim is compared with trace.jsonl, the run's own record. A trace check catches a summary that disagrees with its trace, not a bug that corrupts both. (v0.4 called all four cross_checks; d was relabelled and e added in v0.5.)
 - a. live_count equals the number of live entries in liveness_results.json
 - b. every top_5_by_score posting is live in liveness_results.json with the same board, id and title
 - c. gone_count equals the number of gone entries in liveness_results.json
 - d. trace.jsonl has at least one action, including the write_summary action for this run_label
+- e. live_count equals live_postings in the trace's load action (added in v0.5)
 
 ### 1d. Demonstrations (not part of the six-step chain)
 
@@ -46,7 +47,12 @@ Each is a cross_check: the expected value is recomputed from liveness_results.js
 |---|---|---|
 | js4/run_2.py | A second run for the two-day diff. Run 2 reuses run_1's saved liveness results, labelled SEEDED; it is not a real second day. One gone posting is changed to live in a separate PLANTED copy to show the diff detecting a change. The planted copy is never written to memory.json. | output/memory.json (version 2, seeded), output/memory_v2.json (copy of version 2), output/run_2_diff.md |
 | js4/stale_write_demo.py | A write with the wrong expected_version is rejected | output/stale_write_demo.txt |
+| js4/fresh_not_true.py (added in v0.5) | Fresh is not true: a HISTORICAL SEEDED STATE derived from JS2's saved 2026-11-06 responses, diffed against memory version 1. It has no version number, is not written by write_memory, and does not modify memory_v1.json or memory_v2.json. | output/fresh_not_true/seeded_state_2026-11-06.json, output/fresh_not_true/FRESH_NOT_TRUE.md |
 | js4/trigger_premortem.py | The failure predicted in output/PREMORTEM.md, triggered on purpose with the lock removed | output/premortem_result.txt; notes files only in a temporary folder |
+
+### 1e. Bundled inputs (added in v0.5)
+
+Before v0.5, Step 1 and the workers read eng_job_3 and "eng_job 2" directly, so a clean copy of eng_job_4 could not run on its own. From v0.5 they read inputs/, which holds the smallest part of each original that JS4 uses: the 47 passed rows of filter_results.json, the 47 matching records of each JS2 raw file (unchanged, original file names), the n/board/id/title of each shortlist posting, and an unchanged copy of the JS3 scorer. js4/bundle_inputs.py builds inputs/ from the originals, which it only reads. `python3 -m js4.bundle_inputs --check` re-derives every file and compares it byte for byte. inputs/MANIFEST.json lists each original's size and sha256.
 
 ## 2. Dependencies
 
@@ -110,7 +116,7 @@ Reviewer: Claude Code, 2026-11-30. Each finding gives the criticism, how to chec
 
 6. **The run-time budget could not be met in the worst case, and the plan did not say what happens then.** Fix: added a per-request timeout, the worst-case arithmetic, and a budget_exceeded stop (Sections 4 and 5).
 
-Status: proposed by the reviewer. Author verification of each finding is pending.
+Status at v0.2 (30f8e01): proposed by the reviewer; author verification pending. Updated in v0.5: all six findings were verified by the author on 2026-11-30 (6a, commit 61c900d).
 
 ### 6a. Author verification (Sreevarshan Sathiyamurthy, 2026-11-30)
 
@@ -147,7 +153,7 @@ Permitted endpoints for Step 2:
 
 Not yet confirmed: JS2 only used the list endpoints. The single-job endpoints above, and the claim that they return 404 for a removed job, have not been tested, because Phase 1 makes no network requests. Step 2 must confirm both on its first request, before it trusts any live or gone result.
 
-Status: findings 1–6 verified by the author (6a). Endpoint behaviour for Step 2 is still open (6b).
+Status: findings 1–6 verified by the author (6a). Endpoint behaviour for Step 2 is still open (6b). Updated in v0.5: closed for run_1 by 6c.
 
 ### 6c. One-off confirmation of "gone" results (approved by the author, 2026-11-30)
 
@@ -158,7 +164,7 @@ The first live Step 2 run (2026-11-30T16:59:42Z) returned 35 live and 12 gone. T
 
 These are the same list endpoints JS2 used. Test: every posting marked gone must be absent from its company's current list, and every posting marked live must be present. This is a one-off verification, not part of Step 2, and it counts against nothing in Section 5.
 
-Result (reviewer, 2026-11-30, about 1 minute after the Step 2 run): all three lists returned HTTP 200 (databricks 889 jobs, stripe 769, spotify 101). All 47 postings agree: the 35 marked live are all in their lists, and the 12 marked gone are all absent. For these boards, a 404 from the single-job endpoint matched removal from the board. The 6b open item is closed for this run.
+Result (reviewer, 2026-11-30, about 5 minutes after the Step 2 run; the board lists were fetched at 17:04:49Z, Step 2 ran 16:59:42–16:59:55Z. Corrected in v0.5; earlier versions said "about 1 minute"): all three lists returned HTTP 200 (databricks 889 jobs, stripe 769, spotify 101). All 47 postings agree: the 35 marked live are all in their lists, and the 12 marked gone are all absent. For these boards, a 404 from the single-job endpoint matched removal from the board. The 6b open item is closed for this run.
 
 ## 7. Version history
 
@@ -169,3 +175,4 @@ Result (reviewer, 2026-11-30, about 1 minute after the Step 2 run): all three li
 | 0.2 | 2026-11-30 | Author verification recorded (6a); reviewer's offline checks and exact Step 2 hosts and endpoints added (6b). No plan steps changed. |
 | 0.3 | 2026-11-30 | Added duplicate_id stop condition and title_mismatch skip condition found during Phase 1 build. |
 | 0.4 | 2026-11-30 | Step 5 may write summary_with_error.json (1, Step 5); memory version rule (1b); claims a–d that Step 5 checks (1c); demonstration scripts and their outputs (1d); Step 4 workers append to notes.json under a lock. Written before the Step 6–9 code. |
+| 0.5 | 2026-12-01 | After the author's audit of the submitted zip: bundled inputs so the project runs on its own (1e, Step 1); trace check e and d relabelled trace_check (1c); fresh-is-not-true seeded-state demonstration (1d); drafting credit for Claude in the header; outdated status lines in 6 and 6b annotated; 6c timing corrected from about 1 minute to about 5 minutes. No step, budget or stop condition changed. |

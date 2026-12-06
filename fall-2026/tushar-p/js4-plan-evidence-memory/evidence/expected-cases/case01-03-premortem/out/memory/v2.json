@@ -1,0 +1,965 @@
+{
+ "boards": {
+  "ashby/linear": {
+   "accepted_listing_count": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": 2
+   },
+   "last_listing": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "reasons": [],
+    "source": "import:synthetic-fixture",
+    "value": "accepted"
+   },
+   "provider": "ashby",
+   "token": "linear"
+  },
+  "ashby/notion": {
+   "accepted_listing_count": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": 3
+   },
+   "last_listing": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "reasons": [],
+    "source": "import:synthetic-fixture",
+    "value": "accepted"
+   },
+   "provider": "ashby",
+   "token": "notion"
+  },
+  "greenhouse/stripe": {
+   "accepted_listing_count": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": 7
+   },
+   "last_listing": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "reasons": [],
+    "source": "listing:run-synthetic-premortem",
+    "value": "accepted"
+   },
+   "provider": "greenhouse",
+   "token": "stripe"
+  }
+ },
+ "commits": [
+  {
+   "base_version": 0,
+   "committed_at": "2026-12-04T17:40:30.365827Z",
+   "run_id": "import-synthetic",
+   "version": 1,
+   "writer": "importer"
+  },
+  {
+   "base_version": 1,
+   "committed_at": "2026-12-04T00:00:00.000000Z",
+   "run_id": "run-synthetic-premortem",
+   "version": 2,
+   "writer": "greenhouse"
+  }
+ ],
+ "format": "js4-memory/1",
+ "postings": {
+  "ashby/linear/l1": {
+   "board": "linear",
+   "facts": {
+    "address": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": {
+      "postalAddress": {
+       "addressCountry": "United States"
+      }
+     }
+    },
+    "applyUrl": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/ashby/l1/apply"
+    },
+    "isRemote": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": false
+    },
+    "jobUrl": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/ashby/l1"
+    },
+    "location": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "San Francisco"
+    },
+    "secondaryLocations": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": []
+    },
+    "title": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Synthetic Engineer l1"
+    },
+    "workplaceType": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Hybrid"
+    }
+   },
+   "first_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "history": [],
+   "last_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "posting_id": "l1",
+   "provider": "ashby",
+   "status": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+    "note": "listed at that time; not a current observation",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "live"
+   }
+  },
+  "ashby/linear/l2": {
+   "board": "linear",
+   "facts": {
+    "address": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": {
+      "postalAddress": {
+       "addressCountry": "United States"
+      }
+     }
+    },
+    "applyUrl": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/ashby/l2/apply"
+    },
+    "isRemote": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": false
+    },
+    "jobUrl": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/ashby/l2"
+    },
+    "location": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "San Francisco"
+    },
+    "secondaryLocations": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": []
+    },
+    "title": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Synthetic Engineer l2"
+    },
+    "workplaceType": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Hybrid"
+    }
+   },
+   "first_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "history": [],
+   "last_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "posting_id": "l2",
+   "provider": "ashby",
+   "status": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/linear/attempt-1.raw",
+    "note": "listed at that time; not a current observation",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "live"
+   }
+  },
+  "ashby/notion/n1": {
+   "board": "notion",
+   "facts": {
+    "address": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": {
+      "postalAddress": {
+       "addressCountry": "United States"
+      }
+     }
+    },
+    "applyUrl": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/ashby/n1/apply"
+    },
+    "isRemote": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": false
+    },
+    "jobUrl": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/ashby/n1"
+    },
+    "location": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "San Francisco"
+    },
+    "secondaryLocations": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": []
+    },
+    "title": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Synthetic Engineer n1"
+    },
+    "workplaceType": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Hybrid"
+    }
+   },
+   "first_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "history": [],
+   "last_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "posting_id": "n1",
+   "provider": "ashby",
+   "status": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+    "note": "listed at that time; not a current observation",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "live"
+   }
+  },
+  "ashby/notion/n2": {
+   "board": "notion",
+   "facts": {
+    "address": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": {
+      "postalAddress": {
+       "addressCountry": "United States"
+      }
+     }
+    },
+    "applyUrl": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/ashby/n2/apply"
+    },
+    "isRemote": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": false
+    },
+    "jobUrl": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/ashby/n2"
+    },
+    "location": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "San Francisco"
+    },
+    "secondaryLocations": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": []
+    },
+    "title": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Synthetic Engineer n2"
+    },
+    "workplaceType": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Hybrid"
+    }
+   },
+   "first_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "history": [],
+   "last_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "posting_id": "n2",
+   "provider": "ashby",
+   "status": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+    "note": "listed at that time; not a current observation",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "live"
+   }
+  },
+  "ashby/notion/n3": {
+   "board": "notion",
+   "facts": {
+    "address": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": {
+      "postalAddress": {
+       "addressCountry": "United States"
+      }
+     }
+    },
+    "applyUrl": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/ashby/n3/apply"
+    },
+    "isRemote": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": false
+    },
+    "jobUrl": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/ashby/n3"
+    },
+    "location": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "San Francisco"
+    },
+    "secondaryLocations": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": []
+    },
+    "title": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Synthetic Engineer n3"
+    },
+    "workplaceType": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Hybrid"
+    }
+   },
+   "first_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "history": [],
+   "last_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "posting_id": "n3",
+   "provider": "ashby",
+   "status": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/ashby/notion/attempt-1.raw",
+    "note": "listed at that time; not a current observation",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "live"
+   }
+  },
+  "greenhouse/stripe/101": {
+   "board": "stripe",
+   "facts": {
+    "absolute_url": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/stripe/101"
+    },
+    "location": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": {
+      "name": "Seattle, WA"
+     }
+    },
+    "offices": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": [
+      {
+       "id": 1,
+       "name": "US"
+      }
+     ]
+    },
+    "title": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Synthetic Software Engineer 101"
+    }
+   },
+   "first_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "history": [
+    {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "field": "last_seen",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "2026-12-01T12:00:00Z"
+    },
+    {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "field": "status",
+     "note": "listed at that time; not a current observation",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "live"
+    }
+   ],
+   "last_seen": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "2026-12-04T00:00:00.000000Z"
+   },
+   "posting_id": 101,
+   "provider": "greenhouse",
+   "status": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "live"
+   }
+  },
+  "greenhouse/stripe/102": {
+   "board": "stripe",
+   "facts": {
+    "absolute_url": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/stripe/102"
+    },
+    "location": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": {
+      "name": "Seattle, WA"
+     }
+    },
+    "offices": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": [
+      {
+       "id": 1,
+       "name": "US"
+      }
+     ]
+    },
+    "title": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Synthetic Software Engineer 102"
+    }
+   },
+   "first_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "history": [
+    {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "field": "last_seen",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "2026-12-01T12:00:00Z"
+    },
+    {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "field": "status",
+     "note": "listed at that time; not a current observation",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "live"
+    }
+   ],
+   "last_seen": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "2026-12-04T00:00:00.000000Z"
+   },
+   "posting_id": 102,
+   "provider": "greenhouse",
+   "status": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "live"
+   }
+  },
+  "greenhouse/stripe/103": {
+   "board": "stripe",
+   "facts": {
+    "absolute_url": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/stripe/103"
+    },
+    "location": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": {
+      "name": "Seattle, WA"
+     }
+    },
+    "offices": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": [
+      {
+       "id": 1,
+       "name": "US"
+      }
+     ]
+    },
+    "title": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Synthetic Software Engineer 103"
+    }
+   },
+   "first_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "history": [
+    {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "field": "last_seen",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "2026-12-01T12:00:00Z"
+    },
+    {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "field": "status",
+     "note": "listed at that time; not a current observation",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "live"
+    }
+   ],
+   "last_seen": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "2026-12-04T00:00:00.000000Z"
+   },
+   "posting_id": 103,
+   "provider": "greenhouse",
+   "status": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "live"
+   }
+  },
+  "greenhouse/stripe/104": {
+   "board": "stripe",
+   "facts": {
+    "absolute_url": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/stripe/104"
+    },
+    "location": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": {
+      "name": "Seattle, WA"
+     }
+    },
+    "offices": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": [
+      {
+       "id": 1,
+       "name": "US"
+      }
+     ]
+    },
+    "title": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Synthetic Software Engineer 104"
+    }
+   },
+   "first_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "history": [
+    {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "field": "last_seen",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "2026-12-01T12:00:00Z"
+    },
+    {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "field": "status",
+     "note": "listed at that time; not a current observation",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "live"
+    }
+   ],
+   "last_seen": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "2026-12-04T00:00:00.000000Z"
+   },
+   "posting_id": 104,
+   "provider": "greenhouse",
+   "status": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "live"
+   }
+  },
+  "greenhouse/stripe/105": {
+   "board": "stripe",
+   "facts": {
+    "absolute_url": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "https://example.invalid/stripe/105"
+    },
+    "location": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": {
+      "name": "Seattle, WA"
+     }
+    },
+    "offices": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": [
+      {
+       "id": 1,
+       "name": "US"
+      }
+     ]
+    },
+    "title": {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "Synthetic Software Engineer 105"
+    }
+   },
+   "first_seen": {
+    "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-01T12:00:00Z",
+    "source": "import:synthetic-fixture",
+    "value": "2026-12-01T12:00:00Z"
+   },
+   "history": [
+    {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "field": "last_seen",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "2026-12-01T12:00:00Z"
+    },
+    {
+     "evidence": "<scratch>/premortem/synthetic-js3-run/raw/greenhouse/stripe/attempt-1.raw",
+     "field": "status",
+     "note": "listed at that time; not a current observation",
+     "observed_at": "2026-12-01T12:00:00Z",
+     "source": "import:synthetic-fixture",
+     "value": "live"
+    }
+   ],
+   "last_seen": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "2026-12-04T00:00:00.000000Z"
+   },
+   "posting_id": 105,
+   "provider": "greenhouse",
+   "status": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "live"
+   }
+  },
+  "greenhouse/stripe/201": {
+   "board": "stripe",
+   "facts": {
+    "absolute_url": {
+     "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-04T00:00:00.000000Z",
+     "source": "listing:run-synthetic-premortem",
+     "value": "https://example.invalid/stripe/201"
+    },
+    "location": {
+     "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-04T00:00:00.000000Z",
+     "source": "listing:run-synthetic-premortem",
+     "value": {
+      "name": "Seattle, WA"
+     }
+    },
+    "offices": {
+     "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-04T00:00:00.000000Z",
+     "source": "listing:run-synthetic-premortem",
+     "value": [
+      {
+       "id": 1,
+       "name": "US"
+      }
+     ]
+    },
+    "title": {
+     "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-04T00:00:00.000000Z",
+     "source": "listing:run-synthetic-premortem",
+     "value": "Synthetic Software Engineer 201"
+    }
+   },
+   "first_seen": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "2026-12-04T00:00:00.000000Z"
+   },
+   "history": [],
+   "last_seen": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "2026-12-04T00:00:00.000000Z"
+   },
+   "posting_id": 201,
+   "provider": "greenhouse",
+   "status": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "live"
+   }
+  },
+  "greenhouse/stripe/202": {
+   "board": "stripe",
+   "facts": {
+    "absolute_url": {
+     "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-04T00:00:00.000000Z",
+     "source": "listing:run-synthetic-premortem",
+     "value": "https://example.invalid/stripe/202"
+    },
+    "location": {
+     "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-04T00:00:00.000000Z",
+     "source": "listing:run-synthetic-premortem",
+     "value": {
+      "name": "Seattle, WA"
+     }
+    },
+    "offices": {
+     "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-04T00:00:00.000000Z",
+     "source": "listing:run-synthetic-premortem",
+     "value": [
+      {
+       "id": 1,
+       "name": "US"
+      }
+     ]
+    },
+    "title": {
+     "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+     "observed_at": "2026-12-04T00:00:00.000000Z",
+     "source": "listing:run-synthetic-premortem",
+     "value": "Synthetic Software Engineer 202"
+    }
+   },
+   "first_seen": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "2026-12-04T00:00:00.000000Z"
+   },
+   "history": [],
+   "last_seen": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "2026-12-04T00:00:00.000000Z"
+   },
+   "posting_id": 202,
+   "provider": "greenhouse",
+   "status": {
+    "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+    "observed_at": "2026-12-04T00:00:00.000000Z",
+    "source": "listing:run-synthetic-premortem",
+    "value": "live"
+   }
+  }
+ },
+ "provenance": [
+  {
+   "counts": {
+    "ashby/linear": 2,
+    "ashby/notion": 3,
+    "greenhouse/stripe": 5
+   },
+   "imported_at": "2026-12-04T17:40:30.365827Z",
+   "label": "SYNTHETIC fixture imported from run-20261201T120000Z-synthe",
+   "observed_at": "2026-12-01T12:00:00Z",
+   "observed_at_basis": "UTC run start encoded in the run ID; JS3's trace stores elapsed seconds only",
+   "run_id": "run-20261201T120000Z-synthe",
+   "source_label": "import:synthetic-fixture"
+  }
+ ],
+ "scope": "JS4 memory begins with the import of JS3 run-20261122T042828Z. 'new' means new to JS4 memory since that imported baseline, not newly published and not unseen in JS1/JS2. first_seen is the first observation inside JS4 memory.",
+ "version": 2
+}
