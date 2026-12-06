@@ -30,3 +30,15 @@ One test written before the gate code was changed after the C4 red run. Only its
 - **Change:** the other proposal is now built, unaltered, from a different valid SEEDED run record (`no_phrase_control` from `fixtures/authorization_seeded.json`, a different run_id) and approved at its own fixture time plus one hour. The import line gained the SEEDED helpers it needs. The test's purpose and both assertions are unchanged, and no other existing test was changed.
 
 Decision 11 had no test in C4's first pass. Its tests were added afterwards, before its gate code, in a new file `tests/test_decision11.py`; they failed (missing functions) and then passed after the implementation.
+
+### Dec 5, 2026 (C9b, review finding 1)
+
+**Reason:** check_use and proposal_status now require the run record (review finding 1, expected value 7); assertions unchanged.
+
+**Change:** each call below gained only the argument `run_record=self.record` (or `run_record=record` where the test builds its own record in a local variable). No assertion, expected result or setup changed. Line numbers are in the changed files.
+
+- `tests/test_approval_lifecycle.py`: `check_use` at lines 123, 127, 148, 149, 162, 177, 186, 195, 202, 266; `proposal_status` at lines 85, 115, 172, 216, 223, 254, 272.
+- `tests/test_decisions.py`: `check_use` at lines 65, 74 and 75 (`run_record=record`), 85, 105, 111, 116, 222.
+- `tests/test_decision11.py`: `proposal_status` at lines 67, 79.
+
+**Committed run scripts:** `evidence/runs/c5-controlled-failure/run.py` and `evidence/runs/c7-gate-demonstration/run.py` reflect the gate at their own commits (`044593d8` and `72f6000a`) and are not re-run. They call `proposal_status` or `check_use` without a run record, so they would not run unchanged against the current gate.

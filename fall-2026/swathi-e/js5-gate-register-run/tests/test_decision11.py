@@ -64,7 +64,7 @@ class Decision11EscalationResponseTests(unittest.TestCase):
         again = gate.approve(self.proposal, self.record, sim(self.t0 + 2 * HOUR), gate.OWNER,
                              gate.fingerprint(self.proposal), self.evidence, events=[self.escalation])
         self.assertEqual(again["event"], "escalation")
-        self.assertNotEqual(gate.proposal_status(self.proposal, [self.escalation, again], sim(self.t0 + 2 * HOUR)),
+        self.assertNotEqual(gate.proposal_status(self.proposal, [self.escalation, again], sim(self.t0 + 2 * HOUR), run_record=self.record),
                             gate.APPROVED)
 
     def test_refused_response_does_not_unblock(self):
@@ -76,7 +76,7 @@ class Decision11EscalationResponseTests(unittest.TestCase):
         self.assertEqual(gate.escalation_status(self.proposal, [self.escalation, response]), gate.RESPONSE_RECORDED)
         # APPROVAL.md 4: the response is recorded before the owner decides whether to create a revised proposal;
         # recording it never approves the escalated proposal.
-        self.assertNotEqual(gate.proposal_status(self.proposal, [self.escalation, response], sim(self.t0 + 2 * HOUR)),
+        self.assertNotEqual(gate.proposal_status(self.proposal, [self.escalation, response], sim(self.t0 + 2 * HOUR), run_record=self.record),
                             gate.APPROVED)
 
     def test_response_for_another_proposal_does_not_unblock(self):

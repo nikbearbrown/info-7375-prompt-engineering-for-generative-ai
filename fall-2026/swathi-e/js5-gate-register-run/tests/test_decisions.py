@@ -62,7 +62,7 @@ class Decision3BoundaryTests(Case12, Seeded, unittest.TestCase):
 
     def test_approval_is_expired_at_exactly_24_hours(self):
         event = self.approve(NOV28_REVIEW)
-        result = gate.check_use(event, self.proposal, sim(NOV28_REVIEW + DAY))
+        result = gate.check_use(event, self.proposal, sim(NOV28_REVIEW + DAY), run_record=self.record)
         self.assertFalse(result["valid"])
         self.assertEqual(result["outcome"], "EXPIRED")
 
@@ -71,8 +71,8 @@ class Decision3BoundaryTests(Case12, Seeded, unittest.TestCase):
         proposal, record, evidence, _ = self.seeded(["no_phrase_control"])
         event = gate.approve(proposal, record, sim(self.t0 + 30 * HOUR), gate.OWNER, gate.fingerprint(proposal), evidence)
         self.assertEqual(event["event"], "approval")
-        self.assertTrue(gate.check_use(event, proposal, sim(self.t0 + 48 * HOUR))["valid"])
-        late = gate.check_use(event, proposal, sim(self.t0 + 48 * HOUR + SECOND))
+        self.assertTrue(gate.check_use(event, proposal, sim(self.t0 + 48 * HOUR), run_record=record)["valid"])
+        late = gate.check_use(event, proposal, sim(self.t0 + 48 * HOUR + SECOND), run_record=record)
         self.assertFalse(late["valid"])
         self.assertEqual(late["outcome"], gate.DEFER)
 
@@ -82,7 +82,7 @@ class Decision4OutcomeTests(Case12, unittest.TestCase):
 
     def test_use_after_24_hours_is_expired(self):
         event = self.approve(NOV28_REVIEW)
-        self.assertEqual(gate.check_use(event, self.proposal, sim(NOV28_REVIEW + DAY + SECOND))["outcome"], "EXPIRED")
+        self.assertEqual(gate.check_use(event, self.proposal, sim(NOV28_REVIEW + DAY + SECOND), run_record=self.record)["outcome"], "EXPIRED")
 
     def test_non_owner_approver_is_refused(self):
         for approver in ("claude-code", "claude-chat", "agent", ""):
@@ -102,18 +102,18 @@ class Decision4OutcomeTests(Case12, unittest.TestCase):
         event = self.approve(NOV28_REVIEW)
         evidence = [{"board": "stripe", "posting_id": "8128744", "http_status": 404, "control_result": "passed",
                      "requested_at": "2026-11-29T10:00:00+00:00"}]
-        result = gate.check_use(event, self.proposal, sim(NOV28_REVIEW + 12 * HOUR), new_evidence=evidence)
+        result = gate.check_use(event, self.proposal, sim(NOV28_REVIEW + 12 * HOUR), new_evidence=evidence, run_record=self.record)
         self.assertEqual(result["outcome"], gate.REFUSE)
 
     def test_use_after_revocation_is_revoked(self):
         event = self.approve(NOV28_REVIEW)
         revocation = gate.revoke(event, sim(NOV28_REVIEW + HOUR), gate.OWNER)
-        result = gate.check_use(event, self.proposal, sim(NOV28_REVIEW + 2 * HOUR), events=[revocation])
+        result = gate.check_use(event, self.proposal, sim(NOV28_REVIEW + 2 * HOUR), events=[revocation], run_record=self.record)
         self.assertEqual(result["outcome"], "REVOKED")
 
     def test_data_over_48_hours_at_use_is_deferred(self):
         event = self.approve(at("2026-11-30T12:00:00+00:00"))
-        result = gate.check_use(event, self.proposal, sim(at("2026-11-30T22:55:00+00:00")))
+        result = gate.check_use(event, self.proposal, sim(at("2026-11-30T22:55:00+00:00")), run_record=self.record)
         self.assertEqual(result["outcome"], gate.DEFER)
 
 
@@ -219,7 +219,7 @@ class Decision10RevocationTests(Case12, unittest.TestCase):
         attempt = gate.revoke(event, sim(NOV28_REVIEW + HOUR), "claude-code")
         self.assertEqual(attempt["event"], "refusal")
         self.assertEqual(attempt["outcome"], gate.REFUSE)
-        self.assertTrue(gate.check_use(event, self.proposal, sim(NOV28_REVIEW + 2 * HOUR), events=[attempt])["valid"])
+        self.assertTrue(gate.check_use(event, self.proposal, sim(NOV28_REVIEW + 2 * HOUR), events=[attempt], run_record=self.record)["valid"])
 
 
 class Decision12PauseTests(unittest.TestCase):

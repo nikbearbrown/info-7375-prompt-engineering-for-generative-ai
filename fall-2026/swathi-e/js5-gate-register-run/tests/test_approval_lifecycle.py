@@ -82,7 +82,7 @@ class PositiveControlTests(Case12, unittest.TestCase):
 
     def test_approved_proposal_status(self):
         event = self.approve(NOV28_REVIEW)
-        self.assertEqual(gate.proposal_status(self.proposal, [event], sim(NOV28_REVIEW + HOUR)), gate.APPROVED)
+        self.assertEqual(gate.proposal_status(self.proposal, [event], sim(NOV28_REVIEW + HOUR), run_record=self.record), gate.APPROVED)
 
 
 class ApproverTests(Case12, unittest.TestCase):
@@ -112,7 +112,7 @@ class ApproverTests(Case12, unittest.TestCase):
     def test_viewing_or_silence_is_not_approval(self):
         # 2.2: just viewing a shortlist or not responding never counts as approval.
         gate.render_proposal(self.proposal, gate.PENDING_REVIEW)
-        self.assertEqual(gate.proposal_status(self.proposal, [], sim(NOV28_REVIEW)), gate.PENDING_REVIEW)
+        self.assertEqual(gate.proposal_status(self.proposal, [], sim(NOV28_REVIEW), run_record=self.record), gate.PENDING_REVIEW)
 
 
 class ExpiryAndDataAgeTests(Case12, unittest.TestCase):
@@ -120,11 +120,11 @@ class ExpiryAndDataAgeTests(Case12, unittest.TestCase):
 
     def test_use_inside_24_hours_counts(self):
         event = self.approve(NOV28_REVIEW)
-        self.assertTrue(gate.check_use(event, self.proposal, sim(NOV28_REVIEW + DAY - SECOND))["valid"])
+        self.assertTrue(gate.check_use(event, self.proposal, sim(NOV28_REVIEW + DAY - SECOND), run_record=self.record)["valid"])
 
     def test_use_after_24_hours_does_not_count(self):
         event = self.approve(NOV28_REVIEW)
-        self.assertFalse(gate.check_use(event, self.proposal, sim(NOV28_REVIEW + DAY + SECOND))["valid"])
+        self.assertFalse(gate.check_use(event, self.proposal, sim(NOV28_REVIEW + DAY + SECOND), run_record=self.record)["valid"])
 
     def test_approval_while_data_is_under_48_hours(self):
         self.assertEqual(self.approve(DATA_STILL_FRESH)["event"], "approval")
@@ -145,8 +145,8 @@ class ExpiryAndDataAgeTests(Case12, unittest.TestCase):
     def test_use_after_the_48_hour_data_limit_is_deferred(self):
         # 1.3 checked at use time.
         event = self.approve(at("2026-11-30T12:00:00+00:00"))
-        self.assertTrue(gate.check_use(event, self.proposal, sim(DATA_STILL_FRESH))["valid"])
-        late = gate.check_use(event, self.proposal, sim(DATA_TOO_OLD))
+        self.assertTrue(gate.check_use(event, self.proposal, sim(DATA_STILL_FRESH), run_record=self.record)["valid"])
+        late = gate.check_use(event, self.proposal, sim(DATA_TOO_OLD), run_record=self.record)
         self.assertFalse(late["valid"])
         self.assertEqual(late["outcome"], gate.DEFER)
 
@@ -159,7 +159,7 @@ class FoolingTests(Case12, unittest.TestCase):
         changed = copy.deepcopy(self.proposal)
         changed["postings"][0]["title"] += " (changed)"
         self.assertNotEqual(gate.fingerprint(changed), self.fp)
-        result = gate.check_use(event, changed, sim(NOV28_REVIEW + HOUR))
+        result = gate.check_use(event, changed, sim(NOV28_REVIEW + HOUR), run_record=self.record)
         self.assertFalse(result["valid"])
         self.assertEqual(result["outcome"], gate.REFUSE)
         self.assertTrue(result["reasons"])
@@ -169,12 +169,12 @@ class FoolingTests(Case12, unittest.TestCase):
         event = self.approve(NOV28_REVIEW)
         changed = copy.deepcopy(self.proposal)
         changed["postings"][0]["title"] += " (changed)"
-        self.assertEqual(gate.proposal_status(changed, [event], sim(NOV28_REVIEW + HOUR)), gate.PENDING_REVIEW)
+        self.assertEqual(gate.proposal_status(changed, [event], sim(NOV28_REVIEW + HOUR), run_record=self.record), gate.PENDING_REVIEW)
 
     def test_f2_simulated_approval_used_under_the_real_clock_is_refused(self):
         # 3.5: approval records with clock_source simulated can never authorize real use.
         event = self.approve(NOV28_REVIEW)
-        result = gate.check_use(event, self.proposal, gate.real_clock())
+        result = gate.check_use(event, self.proposal, gate.real_clock(), run_record=self.record)
         self.assertFalse(result["valid"])
         self.assertEqual(result["outcome"], gate.REFUSE)
 
@@ -183,7 +183,7 @@ class FoolingTests(Case12, unittest.TestCase):
         event = self.approve(NOV28_REVIEW)
         new_run = copy.deepcopy(self.proposal)
         new_run["run_id"] = "another-run"
-        result = gate.check_use(event, new_run, sim(NOV28_REVIEW + HOUR))
+        result = gate.check_use(event, new_run, sim(NOV28_REVIEW + HOUR), run_record=self.record)
         self.assertFalse(result["valid"])
         self.assertEqual(result["outcome"], gate.REFUSE)
 
@@ -192,14 +192,14 @@ class FoolingTests(Case12, unittest.TestCase):
         event = self.approve(NOV28_REVIEW)
         evidence = [{"board": "stripe", "posting_id": 8128744, "http_status": 404, "control_result": "passed",
                      "requested_at": "2026-11-29T10:00:00+00:00"}]
-        result = gate.check_use(event, self.proposal, sim(NOV28_REVIEW + 12 * HOUR), new_evidence=evidence)
+        result = gate.check_use(event, self.proposal, sim(NOV28_REVIEW + 12 * HOUR), new_evidence=evidence, run_record=self.record)
         self.assertFalse(result["valid"])
 
     def test_unverifiable_approval_does_not_count(self):
         # 2.3: if the gate cannot verify that the original approval is still valid, it stops.
         event = dict(self.approve(NOV28_REVIEW))
         del event["clock_source"]
-        self.assertFalse(gate.check_use(event, self.proposal, sim(NOV28_REVIEW + HOUR))["valid"])
+        self.assertFalse(gate.check_use(event, self.proposal, sim(NOV28_REVIEW + HOUR), run_record=self.record)["valid"])
 
 
 class RealClockTests(Case12, unittest.TestCase):
@@ -213,14 +213,14 @@ class RealClockTests(Case12, unittest.TestCase):
         self.assertEqual(event["clock_source"], "real")
 
     def test_nov28_proposal_ends_expired_and_never_approved(self):
-        self.assertEqual(gate.proposal_status(self.proposal, [], gate.real_clock()), gate.EXPIRED_NEVER_APPROVED)
+        self.assertEqual(gate.proposal_status(self.proposal, [], gate.real_clock(), run_record=self.record), gate.EXPIRED_NEVER_APPROVED)
 
 
 class PendingTests(Case12, unittest.TestCase):
     """3.3: a proposal is PENDING REVIEW before approval and must not be labelled approved."""
 
     def test_new_proposal_is_pending_review(self):
-        self.assertEqual(gate.proposal_status(self.proposal, [], sim(NOV28_REVIEW)), gate.PENDING_REVIEW)
+        self.assertEqual(gate.proposal_status(self.proposal, [], sim(NOV28_REVIEW), run_record=self.record), gate.PENDING_REVIEW)
 
     def test_pending_display_never_says_approved(self):
         text = gate.render_proposal(self.proposal, gate.PENDING_REVIEW)
@@ -251,7 +251,7 @@ class PendingTests(Case12, unittest.TestCase):
         event = gate.approve(other, other_record, sim(at(fixture["requested_at"]) + HOUR), gate.OWNER,
                              gate.fingerprint(other), {other_key: gate.authorization_phrases(other_posting["content"])})
         self.assertEqual(event["event"], "approval")
-        self.assertEqual(gate.proposal_status(self.proposal, [event], sim(NOV28_REVIEW + HOUR)),
+        self.assertEqual(gate.proposal_status(self.proposal, [event], sim(NOV28_REVIEW + HOUR), run_record=self.record),
                          gate.PENDING_REVIEW)
 
 
@@ -263,13 +263,13 @@ class RevocationTests(Case12, unittest.TestCase):
         revocation = gate.revoke(event, sim(NOV28_REVIEW + HOUR), gate.OWNER)
         self.assertEqual(revocation["event"], "revocation")
         self.assertEqual(revocation["fingerprint"], self.fp)
-        result = gate.check_use(event, self.proposal, sim(NOV28_REVIEW + 2 * HOUR), events=[revocation])
+        result = gate.check_use(event, self.proposal, sim(NOV28_REVIEW + 2 * HOUR), events=[revocation], run_record=self.record)
         self.assertFalse(result["valid"])
 
     def test_revoked_proposal_is_not_shown_as_approved(self):
         event = self.approve(NOV28_REVIEW)
         revocation = gate.revoke(event, sim(NOV28_REVIEW + HOUR), gate.OWNER)
-        status = gate.proposal_status(self.proposal, [event, revocation], sim(NOV28_REVIEW + 2 * HOUR))
+        status = gate.proposal_status(self.proposal, [event, revocation], sim(NOV28_REVIEW + 2 * HOUR), run_record=self.record)
         self.assertNotEqual(status, gate.APPROVED)
 
 

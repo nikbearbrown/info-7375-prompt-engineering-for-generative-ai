@@ -176,9 +176,13 @@ def build_proposal(run_record, keys):
 
 
 def _run_record_mismatches(proposal, run_record):
-    """Reasons where the proposal's source requested_at/sha256 or posting K2/K3 differ from the run record (review finding 1)."""
+    """Reasons where the proposal's sources (missing board, requested_at, sha256) or posting K2/K3 differ from
+    the run record (review finding 1)."""
     reasons = []
     recorded = {s["board"]: s for s in _proposal_sources(run_record)}
+    proposed = {s.get("board") for s in proposal.get("sources") or []}
+    for board in sorted(set(recorded) - proposed):
+        reasons.append(f"run_record_mismatch: sources missing board {board} from the saved run record")
     for s in proposal.get("sources") or []:
         board = s.get("board")
         for field in ("requested_at", "sha256"):
@@ -400,11 +404,11 @@ def _result(valid, outcome, reasons):
     return {"valid": valid, "outcome": outcome, "reasons": reasons}
 
 
-def check_use(approval, proposal, clock, events=(), new_evidence=(), run_record=None):
+def check_use(approval, proposal, clock, events=(), new_evidence=(), *, run_record):
     """Check at use time whether an approval still counts for this proposal (1.3, 2.3, 3.5).
 
     events: later events (for example revocations). new_evidence: K1-style records found after approval.
-    run_record: when given, the proposal's sources and K2/K3 must match it (REFUSE, after the clock check).
+    run_record: required; the proposal's sources and K2/K3 must match it (REFUSE, after the clock check).
     Returns {"valid": bool, "outcome": ..., "reasons": [...]}. Order: REFUSE (unverifiable approval,
     fingerprint mismatch, clock-source mismatch), REVOKED, REFUSE (new 404 evidence), DEFER (data over
     48 hours), EXPIRED (24 hours reached).
@@ -423,10 +427,9 @@ def check_use(approval, proposal, clock, events=(), new_evidence=(), run_record=
     if approval["clock_source"] != clock.source:
         return _result(False, REFUSE, [f"clock_mismatch: a {approval['clock_source']}-clock approval cannot "
                                        f"authorize use under the {clock.source} clock"])
-    if run_record is not None:
-        mismatches = _run_record_mismatches(proposal, run_record)
-        if mismatches:
-            return _result(False, REFUSE, mismatches)
+    mismatches = _run_record_mismatches(proposal, run_record)
+    if mismatches:
+        return _result(False, REFUSE, mismatches)
     now = clock.now()
     if _revocation_of(approval, events, now):
         return _result(False, REVOKED, ["revoked: the owner revoked this approval"])
@@ -476,16 +479,16 @@ def escalation_status(proposal, events):
     return AWAITING_REVIEW
 
 
-def proposal_status(proposal, events, clock):
+def proposal_status(proposal, events, clock, *, run_record):
     """PENDING_REVIEW, APPROVED, REVOKED, EXPIRED or EXPIRED_NEVER_APPROVED for a proposal (3.3, 3.4)."""
     fp = fingerprint(proposal)
     approvals = [e for e in events or () if e.get("event") == "approval" and e.get("fingerprint") == fp]
     for approval in approvals:
-        result = check_use(approval, proposal, clock, events)
+        result = check_use(approval, proposal, clock, events, run_record=run_record)
         if result["valid"]:
             return APPROVED
     if approvals:
-        outcomes = {check_use(a, proposal, clock, events)["outcome"] for a in approvals}
+        outcomes = {check_use(a, proposal, clock, events, run_record=run_record)["outcome"] for a in approvals}
         return REVOKED if REVOKED in outcomes else EXPIRED
     if _data_too_old(_oldest_source(proposal.get("sources")), clock.now()):
         return EXPIRED_NEVER_APPROVED
