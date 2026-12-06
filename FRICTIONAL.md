@@ -3,6 +3,14 @@
 > **DRAFT for Ethan to rewrite in his own words.** Claude wrote this from the session record: my requests are paraphrased, and the
 > facts, numbers and commit messages are real. Replace the wording, keep what's true, and remove anything you don't agree with.
 
+For JS4 I kept the habit from JS2 and JS3: I wrote PLAN.md first, before any code, and had it reviewed before anything ran. Every
+decision was mine, and Claude Code wrote the wording, the code and the tests from them. What made this assignment hard wasn't the
+build. It was learning that a plan with no cycles can still be impossible to run, that a check written by the same author as the claim
+it checks can quietly share its blind spots, and that "listed on Nov 25" is not "open today". The review found 19 problems in my plan,
+including one my own data had already disproved. The dry runs caught two bugs before any real request. And the two most useful
+findings came from postings I read myself, which no check was even looking for. This log walks through those moments, with the
+decisions, commits and tests behind each one.
+
 ## 1. Starting point and the plan before anything ran
 
 I copied my submitted JS3 agent into a new local repo: its code and 158 tests, FILTER.md v1.3 and the Nov 25 snapshot, without JS3's
