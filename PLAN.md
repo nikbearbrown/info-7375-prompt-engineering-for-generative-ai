@@ -1,6 +1,6 @@
 # PLAN.md — Job-Search Agent 4: the plan, the evidence and the memory
 
-Ethan Gomes · INFO 7375 · **v0.1 draft** · 2026-11-30
+Ethan Gomes · INFO 7375 · **v0.1 draft** · 2026-11-30 (Day-2 dates updated 2026-12-06)
 
 **Status: written before any JS4 run, not yet reviewed.** Nothing in this plan has been run yet. The steps run only after the review in
 §11 is done and I have checked each of the reviewer's criticisms myself.
@@ -11,8 +11,9 @@ The agent remembers the postings it has seen, compares two days, and reports onl
 from whatever produced the claim. It works for the fictional persona Evan Gordon (`persona/`), with FILTER.md v1.3 unchanged.
 
 - **Day 1** is the JS3 snapshot `snapshot/2026-11-25/`, already collected, with a sha256 for every raw file in `manifest.json`.
-- **Day 2** is one fresh snapshot, `snapshot/2026-11-30/`, collected after this plan is reviewed: the same ten boards, one GET each.
-- The two days are **five days apart, not consecutive**. Both are real collections, and nothing in the diff is seeded. The only seeded
+- **Day 2** is one fresh snapshot, `snapshot/<day2>/`, collected after this plan is reviewed: the same ten boards, one GET each. It
+  is planned for 2026-12-07, and the folder is named by the date it is actually collected.
+- The two days are **about twelve days apart, not consecutive**. Both are real collections, and nothing in the diff is seeded. The only seeded
   inputs are the premortem (§7) and the injection test (§8), and each is labeled SEEDED where it appears.
 - **Two workers** share one notes file (`memory/notes.json`):
   - **W-G** watches the six Greenhouse boards: samsara, databricks, toast, klaviyo, datadog, and samsara-does-not-exist (the 404).
@@ -31,8 +32,8 @@ right. "Needs" lists the steps that must finish first.
 |---|---|---|---|---|---|---|
 | S0 | Check the plan | — | `PLAN.md`, `config/` | `out/<run>/plan_check.txt` | read repo; write `out/` | 0 |
 | S1 | Verify Day 1 | S0 | `snapshot/2026-11-25/` | `out/<run>/integrity_day1.json` | read snapshot; write `out/` | 0 |
-| S2 | Collect Day 2 | S0 | `config/boards.json`, allow-list, budgets | `snapshot/2026-11-30/` (raw + manifest) | network: GET to the allow-list; create a new snapshot folder (never overwrite) | 28 |
-| S3 | Verify Day 2 | S2 | `snapshot/2026-11-30/` | `out/<run>/integrity_day2.json` | read snapshot; write `out/` | 0 |
+| S2 | Collect Day 2 | S0 | `config/boards.json`, allow-list, budgets | `snapshot/<day2>/` (raw + manifest) | network: GET to the allow-list; create a new snapshot folder (never overwrite) | 28 |
+| S3 | Verify Day 2 | S2 | `snapshot/<day2>/` | `out/<run>/integrity_day2.json` | read snapshot; write `out/` | 0 |
 | S4 | Remember Day 1 (W-G, W-L) | S1 | Day 1 raw, FILTER v1.3 | memory version with every Day-1 posting and its source | read snapshot; write memory **through the store only** | 0 |
 | S5 | Diff Day 2 (W-G, W-L) | S3, S4 | Day 2 raw, current memory | `out/<run>/diff.json`; a new memory version | read snapshot and memory; write memory through the store; write `out/` | 0 |
 | S6 | Check liveness | S5 | memory: the shortlist plus a sample of postings gone from the list | `out/<run>/liveness.jsonl`; a new memory version | network: GET detail URLs on the allow-list; write memory through the store | 60 |
@@ -57,7 +58,7 @@ S0 ──► S1 ──► S4 ──┐
 **No cycles does not mean it can run.** The checker also refuses the plan if any of the following holds:
 
 1. **A missing input.** A step reads an input that neither exists before the run nor appears as an output of a step it needs. Example:
-   S5 reads `snapshot/2026-11-30/` but does not list S3. The graph has no cycle, yet S5 could start before Day 2 exists.
+   S5 reads `snapshot/<day2>/` but does not list S3. The graph has no cycle, yet S5 could start before Day 2 exists.
 2. **A permission that isn't granted.** A step needs a permission the policy doesn't give it. Example: S6 needs the network, but it
    runs under `--offline`, or one of its detail URLs is not on the allow-list.
 3. **A budget the steps can't fit.** The steps' combined "requests ≤" is more than the run budget in §10. Each step can run on its own,
@@ -77,7 +78,7 @@ Each edge has a condition that someone who has never seen this project can test 
 |---|---|
 | S0 → all | `plan_check.txt` says `runnable: yes`, and its sha256 of `PLAN.md` matches the file at run time |
 | S1 → S4 | For every Day-1 board, the sha256 of the decompressed raw file equals `manifest.json`'s `sha256` |
-| S2 → S3 | `snapshot/2026-11-30/manifest.json` exists, lists all ten boards, and says `requests` ≤ 28 |
+| S2 → S3 | `snapshot/<day2>/manifest.json` exists, lists all ten boards, and says `requests` ≤ 28 |
 | S3 → S5 | The same hash check as S1, for Day 2 |
 | S4 → S5 | The memory version that S5 reads holds one entry for every posting ID in the Day-1 raw files of observed boards, and the counts match the manifest |
 | S5 → S6 | Every ID in `diff.json` (new or gone) appears in the Day-2 raw file (new) or the Day-1 raw file (gone), and in nothing else |
@@ -217,7 +218,7 @@ Later findings that reopen a decision are logged here with their date. Earlier t
 |---|---|---|---|
 | 2026-11-30 | Two workers by ATS (Greenhouse / Lever), not two scoring schemes | They watch different sources with different shapes; both share one notes file | |
 | 2026-11-30 | Reviewer: a fresh Claude Code session | The fastest independent context; a criticism counts only after I verify it | |
-| 2026-11-30 | Day 2 is a real collection, five days after Day 1 | A real diff, and real postings to have gone since | |
+| 2026-11-30 | Day 2 is a real collection, five days after Day 1 | A real diff, and real postings to have gone since | 2026-12-06: reopened. The collection didn't happen on 2026-11-30, and the deadline moved to 2026-12-08. Day 2 is now planned for 2026-12-07, about twelve days after Day 1, still a real collection. The plan names the folder `snapshot/<day2>/` |
 | 2026-11-30 | Liveness: 40 lookups (13 shortlist + up to 27 dropped-off, seed 7375) | Covers everything I'd act on, plus a sample to show list absence vs. gone | |
 | 2026-11-30 | S6 retries are capped at 20 in total, not 2 per lookup | Found while drafting (by Claude): JS2's per-request rule allows 40 + 80 = 120 requests, over the 100 ceiling. The graph had no cycle, but the run couldn't fit (§3, case 3). With the cap, S2 + S6 ≤ 28 + 60 = 88. When the retries run out, the remaining failures are "cannot tell" | |
 | 2026-11-30 | Premortem prediction: a lost update | Two whole-file writers on one notes file is the classic case | |
