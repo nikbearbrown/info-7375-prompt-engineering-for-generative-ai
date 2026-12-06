@@ -86,7 +86,7 @@ Left out: caches, credentials (there are none), my real résumé, and the Claude
 **How**
 - By recomputation: S7 and S11 rebuild numbers from the raw bodies; S11 runs again with `python3 -m js4.summary_check`.
 - With Claude's help: Claude Code wrote all code and tests after the plan was approved, ran the live fetch after my "go", and drafted the documents.
-- By me: the plan decisions, my plan reviews, the approvals, re-running the #8 count, the premortem.
+- By me: the plan decisions, my plan reviews, the approvals, re-running the #8 count, the premortem, the "What I learned" lines, and the independence sentence.
 
 **Not checked**
 1. Whether any shortlisted job is actually open: "live" means only "in today's list" (P2).
@@ -105,13 +105,13 @@ Left out: caches, credentials (there are none), my real résumé, and the Claude
 
 ## Driver's seat
 
-*(Draft by Claude Code. Varnika: check every row; the "why it stays mine" for the independence row is yours to write.)*
+*Drafted by Claude Code, except the "why it stays mine" of the independence row, which I wrote.*
 
 | Part | What Claude should do (and did) | What I should do (and did) | Why it stays mine | Evidence |
 |---|---|---|---|---|
 | The plan | draft it; run a reviewer; check it against my code | decide P1–P6; review it; approve it before any run | a plan nobody approved is not a plan; the run had to follow my decisions | PLAN.md section 10; `7c85088c` |
 | The live fetch | say exactly what it will touch, then run it once | say "go" or "wait" | a request to someone else's server is an action in my name | SOURCES.md, network table |
-| **Which check counts as independent** | label each check by kind; recompute what can be recomputed | decide which checks I trust as independent, and of what | *(Varnika to write, in your own words)* | EVIDENCE.md; WORKERS.md |
+| **Which check counts as independent** | label each check by kind; recompute what can be recomputed | decide which checks I trust as independent, and of what | I have to decide which checks are truly independent because two checks can use the same source or repeat the same mistake. Passing two checks does not automatically mean the result was independently verified. *(my words)* | EVIDENCE.md; WORKERS.md |
 | The memory | keep versions, refuse stale writes, label every fact's source | decide what the memory may say about today | a remembered posting is not a live one | MEMORY.md |
 | The two workers | score, record, count where they disagree | decide what the disagreement means for Aarav | only my judgment of a posting can say which worker is right | WORKERS.md |
 | The premortem | wait for it; run the tests only after it is committed | write the prediction before the failure | a prediction written after the failure is not a prediction | `premortem/PREDICTION.md` |

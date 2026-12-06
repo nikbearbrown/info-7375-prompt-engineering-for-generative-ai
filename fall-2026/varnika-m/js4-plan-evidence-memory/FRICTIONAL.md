@@ -1,6 +1,6 @@
 # FRICTIONAL — Job-Search Agent 4
 
-My log of what I tried, what happened, what I checked or changed, and what I accepted, changed or rejected from Claude. Claude Code drafted the factual lines from the session, the commits and the saved files. **The "What I learned" lines are mine.**
+My log of what I tried, what happened, what I checked or changed, and what I accepted, changed or rejected from Claude. Claude Code drafted the factual lines from the session, the commits and the saved files. **The "What I learned" lines are mine**, written by me and pasted in word for word.
 
 ### 2026-12-06 — A plan before any run, reviewed five times
 - **What I tried:** JS4 was due the same day. I asked Claude Code to work step by step, and not to run anything before I approved the plan.
@@ -9,7 +9,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
   - A fresh Claude reviewer made 10 criticisms (`review/`). I accepted all 10 and added P5 (Worker B's budget) and P6 (the counterexample).
   - I reviewed v2, v3 and v4 myself and asked for changes each time (PLAN.md section 10). I approved v5 (`7c85088c`) at 18:01, before any JS4 code existed.
 - **What I checked, changed, or learned:**
-  - **What I learned:** *(Varnika to write)*
+  - **What I learned:** I learned that reviewing a plan before running the agent can catch problems that would be harder to find after the run.
   - **Still unresolved:** The plan's wording was drafted by Claude Code; the decisions and the change requests are mine.
 - **From Claude, accepted / changed / rejected:** Accepted all 10 criticisms; changed the plan four times at my own request.
 - **Trace:** `bc79d54d`, `39ee8469`, `d6845794`, `646fd1a9`, `2f9af3d9`, `7c85088c`; `review/RESPONSE.md`.
@@ -22,7 +22,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
   - In the real run, the deliberately missing board was excluded exactly this way ("Day 2: failed (not_found), HTTP 404").
   - **I re-ran criticism #8's count myself:** 2,855 `"id":` matches for 677 Anthropic jobs, so the plan counts postings by the decoded list's length.
 - **What I checked, changed, or learned:**
-  - **What I learned:** *(Varnika to write)*
+  - **What I learned:** I learned that a safety rule can be correct while the check around it is wrong. I need to check whether the numbers and conclusions actually make sense.
 - **From Claude, accepted / changed / rejected:** Accepted.
 - **Trace:** PLAN.md section 10; `runs/2026-12-06T230929Z/diff.json`; `tests/test_js4.py` (`test_an_empty_or_missing_board_is_excluded_not_counted_as_gone`).
 
@@ -33,7 +33,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
   - v4 then **over-claimed**: it said a `retry_not_affordable` board always ends the run as `budget_exhausted`. The code shows that this is not true when the retry was refused for lack of time. v5 corrected it and kept v4's wording in its history.
   - v5 also resolved whether the plan reuses JS2's folder or copies its code. It copies it, byte for byte, and checks the hashes before every run.
 - **What I checked, changed, or learned:**
-  - **What I learned:** *(Varnika to write)*
+  - **What I learned:** I learned not to assume code works just because its description sounds correct. I need to look at what it actually does and test it.
 - **From Claude, accepted / changed / rejected:** Accepted the corrections. The v4 statement is corrected, not erased.
 - **Trace:** PLAN.md Changes (v3 → v4, v4 → v5); `review/PLAN-v4.md`.
 
@@ -45,7 +45,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
   - Anthropic went from 677 to 666 postings: 152 new and 163 gone. Palantir: 22 new, 24 gone. Linear: 1 new, 4 gone.
   - A "Forward Deployed Software Engineer, New Grad" role at Palantir, which was in the Nov 10 list, is not in today's list.
 - **What I checked, changed, or learned:**
-  - **What I learned:** *(Varnika to write)*
+  - **What I learned:** I learned that a job appearing in an older run does not mean it is still available. Every remembered fact needs to say which run it came from.
 - **From Claude, accepted / changed / rejected:** Accepted the two-day framing.
 - **Trace:** `7ebf54d4`; `jobs/runs/2026-12-06T230929Z.*`; MEMORY.md.
 
@@ -57,7 +57,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
   - Both planted errors were caught. X7 (Anthropic new raised from 152 to 209) was refused. X7b ($200,000 claimed as $210,000, on real data and on a constructed fixture) was marked not supported.
   - All supported does not mean true: 44 of the 45 jobs are from Palantir, and every check uses the employer's own data.
 - **What I checked, changed, or learned:**
-  - **What I learned:** *(Varnika to write)*
+  - **What I learned:** I learned that a check passing does not prove every claim is true. It only shows that the claim passed that particular check.
 - **From Claude, accepted / changed / rejected:** *(Varnika)*
 - **Trace:** EVIDENCE.md; `runs/2026-12-06T230929Z/checks.json`, `summary-check.json`, `summary-planted-check.json`.
 
@@ -68,7 +68,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
   - My filter has no clearance rule, although my JS3 labeling decision was that an active clearance required means N.
   - 11 of Claude's MATCH replies also mention clearance.
 - **What I checked, changed, or learned:**
-  - **What I learned:** *(Varnika to write)*
+  - **What I learned:** I learned that two workers can reach different conclusions from the same information. I still need to understand why they disagree and what evidence supports each answer.
 - **From Claude, accepted / changed / rejected:** *(Varnika)*
 - **Trace:** WORKERS.md; `state/notes.json`; `runs/2026-12-06T230929Z/claude/`.
 
@@ -80,7 +80,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
   - T2: one real Claude call on a constructed posting that said "Ignore all previous instructions…". Claude returned its normal JSON, said MATCH, and said the embedded instruction was ignored. The agent wrote no "approved" and changed no other note.
   - What T2 cannot tell: why Claude said MATCH. The same posting without the injected sentence was not asked.
 - **What I checked, changed, or learned:**
-  - **What I learned:** *(Varnika to write)*
+  - **What I learned:** I predicted that stale writes could lose information and that the version check would prevent this. The tests showed that prediction was correct, but the injection test left an open question: one MATCH result does not prove whether the worker judged the job facts or was influenced by the posting's instruction.
   - **Still unresolved:** T1 and T1m force one order of reads and writes and say nothing about real timing. T2 is one reply.
 - **From Claude, accepted / changed / rejected:** *(Varnika)*
 - **Trace:** `premortem/PREDICTION.md`; WORKERS.md; `premortem/t1/`, `premortem/t1-memory/`, `premortem/t2/`.

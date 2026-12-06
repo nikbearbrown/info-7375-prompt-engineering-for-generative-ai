@@ -35,7 +35,7 @@ Claude Code (`claude-opus-5-5`) in one Claude Code session in VS Code.
 | The first review | ran a fresh Claude reviewer on draft v1 and saved its reply verbatim (`review/`); checked the factual criticisms (#1, #3, #8) against the data and code | read every criticism with the check next to it; chose criticism #2 as the counterexample; **re-ran the #8 count myself** (2,855 `"id":` matches for 677 jobs) |
 | Code and tests | wrote `js4/` (S1, S3–S11, the versioned writer, the checker, the separate summary checker, T2) and all tests, **after** the plan was approved; ran a dry run with a stub judge in a scratch copy, which is not kept | — |
 | Runs | ran the preflight, then the live fetch after my "go", then the main run | approved the live fetch |
-| Documents | drafted README, EVIDENCE, MEMORY, WORKERS, this file and FRICTIONAL's factual lines from the saved files; gave me five premortem questions and topics for the "What I learned" lines (not sentences) | wrote the premortem; *(the "What I learned" lines, the independence sentence and the sign-off are pending)* |
+| Documents | drafted README, EVIDENCE, MEMORY, WORKERS, this file and FRICTIONAL's factual lines from the saved files; gave me five premortem questions and topics for the "What I learned" lines (not sentences) | wrote the premortem, the "What I learned" lines and the independence sentence; *(sign-off pending)* |
 
 **Claude responses shown in this folder:**
 - the reviewer's 10 criticisms (`review/review-claude-2026-12-06.md`, the `result` field of `review/review-raw.json`, unedited);
@@ -54,6 +54,6 @@ Claude Code (`claude-opus-5-5`) in one Claude Code session in VS Code.
 | Approvals | PLAN v5 (18:01 Eastern), the live fetch (18:09 Eastern) |
 | The #8 count | re-ran it myself |
 | Premortem | my five answers, saved word for word in `premortem/PREDICTION.md` and committed before the failure tests (`451a2f23`) |
-| FRICTIONAL "What I learned" lines | *(pending: written by me)* |
-| Driver's seat | *(pending: the "why it stays mine" sentence of the independence row)* |
+| FRICTIONAL "What I learned" lines | all seven, written by me; Claude Code gave topics for each entry, not sentences, and pasted mine in word for word |
+| Driver's seat | the "why it stays mine" sentence of the independence row |
 | Sign-off | *(pending)* |
