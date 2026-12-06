@@ -1,0 +1,2 @@
+== PLAN.md:88 (at commit 7ea728f)
+    {"from": "S2", "to": "S5", "hands": "requests_used and board status", "cond": "jq .requests_used runs/R/summary.json is at most max_requests minus max_liveness_lookups, or S5 lowers its lookups to what remains"},

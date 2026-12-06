@@ -1,0 +1,80 @@
+# S7 check outputs for runs/20261206T190004Z (7698 claim checks)
+claim | producer | check | status | count
+gone | list_membership | raw_membership | pass | 10
+gone | liveness_lookup | trace_match | not_stated | 86
+gone | liveness_lookup | trace_match | pass | 6
+live | list_membership | raw_membership | pass | 1266
+location | dataset_location | raw_field_lookup | pass | 1266
+new | diff_vs_state | state_lookup | pass | 1266
+pay | pay_regex | exact_quote | fail | 15
+pay | pay_regex | exact_quote | not_stated | 911
+pay | pay_regex | exact_quote | pass | 340
+remote | remote_text | raw_field_lookup | fail | 140
+remote | remote_text | raw_field_lookup | not_stated | 751
+remote | remote_text | raw_field_lookup | pass | 375
+sponsorship | auth_regex | exact_quote | fail | 35
+sponsorship | auth_regex | exact_quote | not_stated | 1226
+sponsorship | auth_regex | exact_quote | pass | 5
+
+# recount: ok=True
+  ok  requests_used (runs/R/trace.jsonl fetch lines): trace 6 / summary 6
+  ok  greenhouse:stripe retries_used: trace 0 / summary 0
+  ok  greenhouse:stripe sha256 (last fetch line vs summary): trace f4bda27dbafcba1a1d6106bd25b69e9b41b4ff49cdd6a464914db58054bc414d / summary f4bda27dbafcba1a1d6106bd25b69e9b41b4ff49cdd6a464914db58054bc414d
+  ok  greenhouse:stripe count (postings in the raw body): trace 751 / summary 751
+  ok  greenhouse:stripe-js2-nonexistent retries_used: trace 0 / summary 0
+  ok  lever:lever retries_used: trace 0 / summary 0
+  ok  lever:lever sha256 (last fetch line vs summary): trace 5179dcd2ca0165aeabc34f43670a1403874c19448e09d70fd7d281a6de3a4b92 / summary 5179dcd2ca0165aeabc34f43670a1403874c19448e09d70fd7d281a6de3a4b92
+  ok  lever:lever count (postings in the raw body): trace 6 / summary 6
+  ok  lever:palantir retries_used: trace 0 / summary 0
+  ok  lever:palantir sha256 (last fetch line vs summary): trace 003dc5dd1fa1db6664d2c4c20399e7e0f8c83677556ba0373958e034748de0f5 / summary 003dc5dd1fa1db6664d2c4c20399e7e0f8c83677556ba0373958e034748de0f5
+  ok  lever:palantir count (postings in the raw body): trace 302 / summary 302
+  ok  ashby:linear retries_used: trace 0 / summary 0
+  ok  ashby:linear sha256 (last fetch line vs summary): trace 985f786b4b072d0021e7b69283d31eee961c8425958f3a461aef86a9f084a02a / summary 985f786b4b072d0021e7b69283d31eee961c8425958f3a461aef86a9f084a02a
+  ok  ashby:linear count (postings in the raw body): trace 30 / summary 30
+  ok  ashby:notion retries_used: trace 0 / summary 0
+  ok  ashby:notion sha256 (last fetch line vs summary): trace 22ceced960bff04946e340f0d842db95c38fff9f9c14b345989668199e1beee1 / summary 22ceced960bff04946e340f0d842db95c38fff9f9c14b345989668199e1beee1
+  ok  ashby:notion count (postings in the raw body): trace 177 / summary 177
+  ok  lookups_sent (runs/R/js4/trace.jsonl fetch lines): trace 6 / summary 6
+  ok  S2 + S5 sends <= max_requests: trace 12 / summary 20
+
+# pay pass: 340 (first 3 by key)
+  ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b: value='stated'; exact_quote: quote found in the raw field, with context
+    quote (data): 'For US-based candidates, the expected cash compensation range for this role is $174,000—$245,000.'
+  ashby:linear:12f8f208-0b9c-4569-bb3d-41c8a197029e: value='stated'; exact_quote: quote found in the raw field, with context
+    quote (data): 'For US-based candidates, the expected cash compensation range for this role is $240,000—$320,000.'
+  ashby:linear:1aa6f672-5917-49aa-b015-70ebff901923: value='stated'; exact_quote: quote found in the raw field, with context
+    quote (data): 'For US-based candidates, the expected cash compensation range for this role is $172,000—$220,000.'
+
+# pay fail: 15 (first 3 by key)
+  greenhouse:stripe:8029043: value='stated'; exact_quote: keyword '$100' found, but the quote has no pay context
+    quote (data): 'Revenue suite Product Sales is tasked with attacking a $100B market opportunity for back office finance automation across billing, tax, revenue reporting, and data.'
+  greenhouse:stripe:8029128: value='stated'; exact_quote: keyword '$100' found, but the quote has no pay context
+    quote (data): 'The Revenue Suite Product Sales is a team of functional and technical specialists who both lead and advise on deals for the most strategically important products in Stripe’s portfolio. The Sales team has been tasked with'
+  greenhouse:stripe:8154295: value='stated'; exact_quote: keyword '$100' found, but the quote has no pay context
+    quote (data): 'Revenue suite Product Sales is tasked with attacking a $100B market opportunity for back office finance automation across billing, tax, revenue reporting, and data.'
+
+# sponsorship pass: 5 (first 3 by key)
+  ashby:notion:c25bba57-f0f2-4d2b-8363-fbe04bc1fba0: value='stated'; exact_quote: quote found in the raw field, with context
+    quote (data): 'A candidate in Sydney gets a visa on a timeline they can plan around.'
+  greenhouse:stripe:8177513: value='stated'; exact_quote: quote found in the raw field, with context
+    quote (data): 'Familiarity with card network protocols, BIN sponsorship models, or issuing bank integrations (Visa, Mastercard, or equivalent).'
+  greenhouse:stripe:8415849: value='stated'; exact_quote: quote found in the raw field, with context
+    quote (data): "Our team is responsible for developing and managing relationships with critical partners, such as Visa, Mastercard, and American Express, which are fundamental to the success of Stripe's product strategy and the delivery"
+
+# sponsorship fail: 35 (first 3 by key)
+  ashby:linear:1d652292-04d9-405c-8101-578efd020e94: value='stated'; exact_quote: keyword 'sponsored' found, but the quote has no work-authorization context
+    quote (data): 'Build relationships with engineering and product-focused creators and collaborate on content that feels authentic rather than sponsored'
+  ashby:linear:4c4f5bf5-0628-4145-b211-eb533edab8d1: value='stated'; exact_quote: keyword 'sponsorship' found, but the quote has no work-authorization context
+    quote (data): 'Evaluate conferences and sponsorship offers by audience quality, account coverage, and expected return, then plan how we show up: booth or no booth, side dinners, customer meetings, and speaking slots'
+  ashby:linear:62a4524c-75da-499e-b150-7f68ce9f2da3: value='stated'; exact_quote: keyword 'sponsored' found, but the quote has no work-authorization context
+    quote (data): 'Build relationships with engineering and product-focused creators and collaborate on content that feels authentic rather than sponsored'
+
+# remote fail: 140 (first 3 by key)
+  ashby:linear:069c4628-88d7-4e4d-b393-c996fc7f3076: value='not_stated'; raw_field_lookup: structured field {'isRemote': True, 'workplaceType': 'Remote'}
+  ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b: value='not_stated'; raw_field_lookup: structured field {'isRemote': True, 'workplaceType': 'Remote'}
+  ashby:linear:0dbd1790-2652-49fc-861f-7451ae4eb1cf: value='not_stated'; raw_field_lookup: structured field {'isRemote': True, 'workplaceType': 'Remote'}
+
+# gone pass: 16 (first 3 by key)
+  ashby:linear:7ee0355b-85dd-4019-8e7f-8f3f38dc17cb: value='gone (list membership)'; raw_membership: id absent from the raw list body
+  ashby:notion:2b587e66-deac-421a-a824-9415ba78b5a7: value='gone (list membership)'; raw_membership: id absent from the raw list body
+  ashby:notion:77af0faa-8f69-4dc5-baa6-6e253823bccb: value='gone (list membership)'; raw_membership: id absent from the raw list body

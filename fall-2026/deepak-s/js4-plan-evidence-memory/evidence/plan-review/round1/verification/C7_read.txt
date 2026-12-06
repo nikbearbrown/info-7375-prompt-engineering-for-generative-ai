@@ -1,0 +1,18 @@
+== jobwatch/tools.py:96-110
+def retry_is_sound(result):
+    """Tools' own reading of GATE.md section 4: retry only a timeout, connection error, 5xx or non-JSON 200."""
+    if result.error is not None:
+        return True
+    if result.status is not None and result.status >= 500:
+        return True
+    if result.status == 200:
+        if _media_type(result.content_type) != "application/json":
+            return True
+        try:
+            json.loads(result.body)
+        except ValueError:
+            return True
+    return False
+
+== jobwatch/tools.py:162
+        if previous and (len(previous) > self.max_retries or not retry_is_sound(previous[-1])):

@@ -1,0 +1,4 @@
+== PLAN.md claims table and S8 row (at 6d0e0d3)
+59:| S8 | guarded state write | `python -m jobwatch memory commit --run runs/R --expect-version k` | runs/R/js4/checks.json, runs/R/js4/diff.json, runs/R/state_before.json (k), state/seen.json | state/seen.json at version k+1, or no change; **always** runs/R/js4/state_write.json with `result` = `acc
+74:| live | `list_membership`: the posting is in today's S2 list of a board whose status is OK | `live: true` with source run R |
+75:| new | `diff_vs_state`: the key is absent from `seen_ids` of state version k | `new: true` with k |

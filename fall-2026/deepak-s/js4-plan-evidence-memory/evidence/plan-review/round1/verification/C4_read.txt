@@ -1,0 +1,20 @@
+== config/budgets.json
+{
+  "decision_ref": "GATE.md, Budget decisions, B-1",
+  "decided_by": "Deepak Kumaran T S",
+  "decided_on": "2026-11-10",
+  "max_boards": 6,
+  "max_requests": 20,
+  "max_seconds": 120,
+  "request_timeout_seconds": 10,
+  "min_seconds_between_same_host": 1,
+  "max_retries_per_action": 1,
+  "retry_backoff_seconds": 2
+}
+== jobwatch/loop.py:142-147
+    def exhausted(self):
+        """Checked before every request, retries included. Returns (budget, value) or None."""
+        if self.requests >= self.limits["max_requests"]:
+            return "max_requests", self.requests
+        if self.elapsed() >= self.limits["max_seconds"]:
+            return "max_seconds", round(self.elapsed(), 3)

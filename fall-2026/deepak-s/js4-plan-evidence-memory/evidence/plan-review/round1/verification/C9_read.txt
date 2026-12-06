@@ -1,0 +1,9 @@
+== jobwatch/loop.py:176-181
+    def __init__(self, config_path, *, root=".", transport=None, now=None, clock=time.monotonic,
+                 sleep=time.sleep, approver=None, label="live", wall_clock=None):
+        self.config_path = config_path
+        self.now = now or datetime.now(timezone.utc)
+        self.run_id = run_id_for(self.now)
+        self.run_dir = f"runs/{self.run_id}"
+== PLAN.md:14 (at commit 7ea728f)
+A run is one day's pass, steps S1 to S10. It has one run id `R`, the UTC start time of S2

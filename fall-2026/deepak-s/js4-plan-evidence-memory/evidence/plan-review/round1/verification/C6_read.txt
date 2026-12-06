@@ -1,0 +1,4 @@
+== PLAN.md:98 (at commit 7ea728f)
+    {"from": "S7", "to": "S9", "hands": "runs/R/js4/checks.json", "cond": "workers note only claims whose check status is recorded; posting text in a note sits under a quoted field, never under an instruction field"},
+== edges from S8 in plan-graph
+99:    {"from": "S8", "to": "S10", "hands": "runs/R/js4/state_write.json", "cond": "jq -e '.result == \"accepted\" or .result == \"rejected_stale\"' runs/R/js4/state_write.json"},

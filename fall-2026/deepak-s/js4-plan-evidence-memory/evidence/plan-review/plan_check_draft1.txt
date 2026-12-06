@@ -1,0 +1,12 @@
+acyclic: topological order S1 -> S2 -> S3 -> S4 -> S5 -> S6 -> S7 -> S8 -> S9 -> S10
+S1: inputs 0 edge(s), requests 0 (running 0/20): ok
+S2: inputs 1 edge(s), requests 12 (running 12/20): ok
+S3: inputs 1 edge(s), requests 0 (running 12/20): ok
+S4: inputs 2 edge(s), requests 0 (running 12/20): ok
+S5: inputs 2 edge(s), requests 6 (running 18/20): ok
+S6: inputs 3 edge(s), requests 0 (running 18/20): ok
+S7: inputs 2 edge(s), requests 0 (running 18/20): ok
+S8: inputs 3 edge(s), requests 0 (running 18/20): ok
+S9: inputs 1 edge(s), requests 0 (running 18/20): ok
+S10: inputs 3 edge(s), requests 0 (running 18/20): ok
+executable: yes (worst-case requests 18 <= 20)

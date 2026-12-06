@@ -1,0 +1,59 @@
+C1
+Plan text: §3, S2→S3 row: "Exit ERROR or BUDGET_EXHAUSTED: S3 to S9 do not run. S10 reports the stop." Also S7→S8: "S10 reports which number differed", and S1→S4: "stop before the diff. The run is reported as stale". §1, S10 inputs: "runs/R/js4/{diff,liveness,claims,checks,state_write,workers}.json". §2, edge S8→S10 cond: "jq -e '.result == \"accepted\" or .result == \"rejected_stale\"'".
+Counterexample: S2 hits max_seconds after 4 boards, so summary.json shows BUDGET_EXHAUSTED. S3 to S9 are skipped, so diff.json, liveness.json, claims.jsonl, checks.json, state_write.json and workers.json never exist. S10 requires all of them, and its S8→S10 jq test fails on a missing file. The report "refuses to write on any mismatch," so the run produces no report at all. The same happens when S7's recount fails: S8 does not write, so state_write.json is missing or has a result outside the two allowed values. Each of these refusal paths ends at a step that cannot run.
+Severity: blocks the run.
+Change: Give S10 a defined "stopped run" mode whose only required inputs are summary.json and a `stop.json` written by whichever step stopped. Widen state_write.json's allowed results to include `not_attempted` with a reason, and require S8 to always write it.
+
+C2
+Plan text: §1, S6: "sponsorship | auth_regex ... on the dataset text | quote and offsets". §2, edge S6→S7: "every quote claim has raw_file and raw_sha256 equal to manifest.json". S7 checks quotes against "runs/R/raw/*.body".
+Counterexample: a Greenhouse board returns `"content": "&lt;p&gt;We are unable to sponsor H\u20111B visas&lt;/p&gt;"`. The JS3 dataset decodes the JSON escapes and the HTML entities and strips tags, giving "We are unable to sponsor H‑1B visas". S6 stores that quote and its offsets into the dataset text. In S7 the quote does not appear byte-for-byte in the raw body, and the offsets point at the wrong place. Every correct Greenhouse sponsorship and pay claim is marked `fail`. Lever `descriptionPlain` and other JSON-escaped text (`\n`, `\"`) have the same problem.
+Severity: wrong result.
+Change: Say what S7 compares against: either the same dataset normalization re-applied to the raw body (and name that function), or offsets into the decoded raw field. Add a fixture test with entity-encoded Greenhouse content.
+
+C3
+Plan text: §1, S2 writes: "the loop does not write state/seen.json when the file carries a JS4 `version`". §2, edge S1→S2: "or state/seen.json is absent and the trace says so". Edge S1→S4: "jq .version runs/R/state_before.json equals jq .version state/seen.json".
+Counterexample: on the first JS4 run, state/seen.json is still the JS3 file (schema_version 1, no `version`). Because there is no `version`, the JS2 loop in S2 writes seen_ids directly, before any check. The S1→S4 test compares `null == null` and passes. S4 diffs against state_before, but the live file has already been changed outside the CAS. S8 then runs `--expect-version null`, so k+1 is undefined. If the file is absent instead, S8 gets no k at all.
+Severity: wrong result. If S8 rejects null, it blocks the run.
+Change: Add a one-time migration step S0 that writes `version: 0` and is checked before the first run. Make S1 refuse any state without an integer `version`, so the S2 write path can never trigger.
+
+C4
+Plan text: §2, executability check (c): "the running sum of `requests_max` ... stays within `max_requests`". §5: "max_seconds 120, request_timeout_seconds 10, ... max_retries_per_action 1, retry_backoff_seconds 2".
+Counterexample: all six boards time out. S2 alone takes 6 × (10 + 2 + 10) = 132 s, plus same-host spacing, which is more than max_seconds 120. S5 then adds up to 6 × 22 s more. plan_check never checks time, so it reports "runnable" for a plan whose worst case exceeds the seconds budget. The plan also does not say whether max_seconds is per process or per run. S5 is a separate command and has no recorded S2 elapsed time to subtract from.
+Severity: blocks the run (unpredictable BUDGET_EXHAUSTED; plan_check is wrong).
+Change: Add worst-case seconds per step to plan-graph and check their sum against max_seconds in (c). Have S2 write `seconds_used` to summary.json so S5 can enforce the remainder.
+
+C5
+Plan text: §2 (c): "For S5 it is `max_liveness_lookups` = 6. Total 18 ≤ 20." Budgets: "max_retries_per_action": 1.
+Counterexample: S5 lookups go through the same tools.py retry policy as S2. If all 6 lookups return 503, S5 sends 12 requests, for a total of 12 + 12 = 24 > 20. plan_check prices S5 without retries, so it passes a plan that can overrun. The plan also does not say whether `requests_used` counts retries.
+Severity: wrong result (plan_check passes an over-budget plan; in practice S5 hits the cap and leaves candidates unverified without warning).
+Change: Price S5 as `max_liveness_lookups × (1 + max_retries_per_action)` = 12, and either lower the lookup cap to 4 or cap S5's retries at 0. State explicitly that requests_used counts every send, including retries.
+
+C6
+Plan text: §2, edge S7→S9 cond: "workers note only claims whose check status is recorded". Edge S7→S8: "jq -e '.recount.ok == true'". The graph has no S8→S9 edge.
+Counterexample: S7's recount finds that the trace has 11 requests but summary.json says 12, so `recount.ok` is false and S8 writes no state. S9 depends only on "check status is recorded", which is true for every claim, so both workers still commit notes from this untrusted run. The same happens when S8 is rejected as stale: notes advance to n+2 for a run that memory rejected. Notes and seen.json now disagree about what was seen.
+Severity: wrong result.
+Change: Add `recount.ok == true` to the S7→S9 condition. Add an S8→S9 edge that requires `state_write.result == "accepted"`, or else tag notes with the run's state result.
+
+C7
+Plan text: §4: "repeat of an identical failed request | S2, S5 | `tools.py` raises RepeatRefused. It is never sent again". §5: "max_retries_per_action 1, retry_backoff_seconds 2".
+Counterexample: a GET to api.lever.co/v0/postings/acme times out. The configured retry is the same URL with the same method, which is an identical failed request, so RepeatRefused blocks it. Either retries never happen, and the 12-request worst case and the backoff setting are fiction, or RepeatRefused does not apply to retries, and the "never sent again" rule is false. A stranger cannot tell which from the plan.
+Severity: unclear.
+Change: Define "identical": for example, a resend beyond `max_retries_per_action` is refused, or a resend after a non-transient status (4xx, wrong shape) is refused. State which one tools.py does.
+
+C8
+Plan text: §2, edge S2→S5 cond: "requests_used ... is at most max_requests minus max_liveness_lookups, or S5 lowers its lookups to what remains".
+Counterexample: requests_used = 20. The first clause is false, but the "or" clause is always satisfiable: S5 lowers its lookups to 0. The condition can never fail, so it gates nothing. A stranger also has no file to check whether S5 actually lowered its lookups.
+Severity: unclear.
+Change: Make the test checkable on S5's output: `liveness.json.lookups_sent ≤ 20 − summary.requests_used`, with every skipped candidate listed as `unverified (budget)`.
+
+C9
+Plan text: §0: "one run id `R`, the UTC start time of S2 (`runs/R/`)". §1, S1 outputs: "runs/R/state_before.json".
+Counterexample: S1 runs before S2, so when S1 wants to write runs/R/state_before.json, R (S2's start time) does not exist yet. If the code instead picks R at S1 and S2 starts a second later, R matches neither definition, and a stranger comparing R to the first S2 trace timestamp finds a mismatch.
+Severity: unclear. If implemented literally, it blocks the run.
+Change: Define R as the UTC time at which S1 starts, and record it as the first trace line.
+
+C10
+Plan text: §2, edge S7→S10 cond: "report.json numbers equal a recount from trace.jsonl and the js4 files; report refuses to write on any mismatch". Also two traces: runs/R/trace.jsonl (S2) and runs/R/js4/trace.jsonl (S5).
+Counterexample: this condition is about report.json, which is S10's own output. It is not evidence that S7 hands to S10, so it cannot be tested before S10 runs. It also does not say which trace to recount. The report's "requests used" is 14 (S2's 12 plus S5's 2), but recounting only runs/R/trace.jsonl gives 12, so the report refuses on a correct run.
+Severity: unclear (can block the run).
+Change: Replace it with an input condition, for example "checks.json sha256 equals the value recorded at S7's end". Name both trace files in every recount that covers requests.

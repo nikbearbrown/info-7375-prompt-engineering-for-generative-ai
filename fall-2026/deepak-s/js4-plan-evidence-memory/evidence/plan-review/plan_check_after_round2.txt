@@ -1,0 +1,13 @@
+budgets: PLAN.md copy equals config/budgets.json + config/js4_budgets.json (12 values)
+acyclic: topological order S1 -> S2 -> S3 -> S4 -> S5 -> S6 -> S7 -> S8 -> S9 -> S10
+S1: 0 input edge(s); requests 0 (running 0/20); seconds 0 (running 0/120): ok
+S2: 1 input edge(s); requests 12 (running 12/20); seconds 132 (running 132/120): ok; covered by stop path: BUDGET_EXHAUSTED (exit 4): the loop checks max_requests and max_seconds before every request (jobwatch/loop.py:142-147) (worst-case seconds 132 > max_seconds 120)
+S3: 1 input edge(s); requests 0 (running 12/20); seconds 0 (running 132/120): ok
+S4: 3 input edge(s); requests 0 (running 12/20); seconds 0 (running 132/120): ok
+S5: 2 input edge(s); requests 6 (running 18/20); seconds 66 (running 198/120): ok; covered by stop path: S5 sends nothing once S2 elapsed plus S5 elapsed leaves <= request_timeout_seconds of max_seconds (network time, decision 40); remaining candidates stay unverified (budget) (worst-case seconds 198 > max_seconds 120)
+S6: 3 input edge(s); requests 0 (running 18/20); seconds 0 (running 198/120): ok
+S7: 2 input edge(s); requests 0 (running 18/20); seconds 0 (running 198/120): ok
+S8: 3 input edge(s); requests 0 (running 18/20); seconds 0 (running 198/120): ok
+S9: 2 input edge(s); requests 0 (running 18/20); seconds 0 (running 198/120): ok
+S10: 6 input edge(s); requests 0 (running 18/20); seconds 0 (running 198/120): ok
+executable: yes (worst case 18 requests: requests within budget; 198 s: seconds covered by stop path in S2, S5)

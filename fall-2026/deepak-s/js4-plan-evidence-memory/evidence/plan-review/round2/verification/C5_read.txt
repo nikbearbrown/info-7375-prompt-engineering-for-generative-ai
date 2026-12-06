@@ -1,0 +1,14 @@
+== PLAN.md section 0 CAS text (at 6d0e0d3)
+34:Every write is a compare-and-swap. The writer names the version it read. If the file's current
+== jobwatch/evidence.py:28-38
+def atomic_write(path, data):
+    """Write bytes to a temp file in the same directory, then rename over `path`."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)

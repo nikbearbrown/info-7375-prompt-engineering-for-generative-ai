@@ -1,0 +1,24 @@
+S1->S2   PASS  state_before.json version 1; its sha256 equals the trace line that read state/seen.json
+S2->S3   PASS  exit INCOMPLETE; 6 manifest files match their sha256
+S2->S4   PASS  0 unknown entries, none from an OK board
+S3->S4   PASS  wc -l data/postings-20261206T190004Z.jsonl = 1266; sum of OK counts = 1266
+S1->S4   PROXY HANDOFF-ONLY (state/seen.json is now v2); PROXY: diff.json state_version 1 = state_before version 1
+S2->S5   PASS  requests_used 6; lookups 6 <= 14; greenhouse 3 <= 3; lever 3 <= 3
+S4->S5   PASS  102 gone candidates, all on OK boards
+S3->S6   PROXY HANDOFF-ONLY (no dataset sha256 was recorded at S4); PROXY: meta run_id 20261206T190004Z, postings 1266 = 1266 lines
+S4->S6   PASS  diff state_version 1 = K 1
+S5->S6   PASS  6 lookups each match a js4 trace fetch line; 102 results = 102 candidates
+S6->S7   PASS  7698 claims with a producer; quote claims name field and a manifest raw_file; one gone claim per candidate
+S2->S7   PASS  raw bodies match manifest.json
+S7->S8   PASS  recount.ok True (19 items)
+S1->S8   PROXY HANDOFF-ONLY for 'still k under the lock'; PROXY: state_write.json expected 1, version_before 1, result accepted
+S4->S8   PASS  no id removed from v1 to v2; boards whose seen_ids changed ['ashby:linear', 'ashby:notion', 'greenhouse:stripe', 'lever:palantir'] are all OK boards
+S7->S9   PASS  recount ok; all 50 note entries keep posting text under 'data'
+S8->S9   PASS  state_write.json result accepted
+S4->S10  PASS  report new 83 = diff new 83 = new claims
+S5->S10  PASS  report lookups 6 = 6; unverified 86
+S6->S10  PASS  report claims_total 7698 = 7698 lines
+S8->S10  PASS  state_write.json result accepted
+S9->S10  PASS  notes version 2 = initial 0 + accepted 2 (live file, unchanged since S9)
+S7->S10  PASS  the last checks_end line for checks.json carries its sha256 (True); read literally, 'S7's last line' is the later recount of recount_SEEDED_summary_planted_wrong.json (does not name checks.json): PLAN.md section 8 entry 9
+edges: 23; PASS 20; PROXY (hand-off-only, checked on recorded evidence) 3; FAIL 0
