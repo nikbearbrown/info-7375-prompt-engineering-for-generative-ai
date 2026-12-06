@@ -9,6 +9,6 @@ mcp/client-config.json
 
 # JS4: the live memory file is runtime state, not committed (each run saves memory-before.json
 # and memory-changes.json under evidence/runs/<run>/ instead)
-state/
+/state/
 # a SEEDED run's raw/ is a byte-identical copy of data/seed/ (same sha256, recorded in its trace)
 evidence/runs/*-SEEDED/raw/
