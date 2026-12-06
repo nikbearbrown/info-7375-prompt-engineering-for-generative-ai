@@ -7,7 +7,7 @@ import { join, dirname } from 'node:path';
 import { loadAndCheck, formatResult } from './plan-check.mjs';
 import { EXIT } from './report.mjs';
 
-export function preflight({ planPath, runDir, check = p => loadAndCheck(p, dirname(p)), now = () => new Date() }) {
+export function preflight({ planPath, shownPath = planPath, runDir, check = p => loadAndCheck(p, dirname(p)), now = () => new Date() }) {
   let text, ok;
   try {
     const { plan, result } = check(planPath);
@@ -17,7 +17,7 @@ export function preflight({ planPath, runDir, check = p => loadAndCheck(p, dirna
     text = `plan-check could not run: ${e.message}`;
     ok = false;
   }
-  const header = `# preflight ${now().toISOString()}: plan-check on ${planPath}`;
+  const header = `# preflight ${now().toISOString()}: plan-check on ${shownPath}`;
   const verdict = ok ? 'preflight: runnable: YES, the run may start' : 'REFUSED: plan-check did not print "runnable: YES"; the run does not start';
   mkdirSync(runDir, { recursive: true });
   writeFileSync(join(runDir, 'plan-check.txt'), `${header}\n${text}\n${verdict}\n`);

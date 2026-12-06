@@ -56,7 +56,7 @@ export async function runAgent({
   const save = (name, obj) => writeFileSync(join(runDir, name), JSON.stringify(obj, null, 2) + '\n');
 
   // ---- preflight: no step runs unless plan-check prints "runnable: YES"
-  const pre = preflight({ planPath: join(root, 'plan.json'), runDir, now, ...(check ? { check } : {}) });
+  const pre = preflight({ planPath: join(root, 'plan.json'), shownPath: 'plan.json', runDir, now, ...(check ? { check } : {}) });
   if (!pre.ok) {
     writeFileSync(join(runDir, 'REPORT.md'), `# Run report: ${runId}\n\n**REFUSED by preflight.** plan-check did not print "runnable: YES", so no step ran, no request was sent and memory was not read or written.\n\n\`\`\`\n${pre.text}\n\`\`\`\n`);
     return { exit: EXIT.error, runId, runDir, refused: true };
@@ -253,7 +253,7 @@ export async function runAgent({
           // Forced interleave (Phase 4): wait, after read_memory and before the compare-and-swap,
           // until the release file exists. Real time, at most 10 minutes.
           const h0 = Date.now();
-          trace({ event: 'hold_before_commit', release_file: holdBeforeCommit, expected_version: versionBefore });
+          trace({ event: 'hold_before_commit', release_file: rel(holdBeforeCommit), expected_version: versionBefore });
           while (!existsSync(holdBeforeCommit)) {
             if (Date.now() - h0 > 600_000) throw new Error(`hold: release file ${holdBeforeCommit} did not appear within 600 s`);
             await new Promise(r => setTimeout(r, 100));

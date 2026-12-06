@@ -47,3 +47,17 @@ test('SIMULATED watcher: holdBeforeCommit waits for the release file before comm
   assert.ok(hold > 0 && t[hold].waited_ms >= 100, JSON.stringify(t[hold]));
   assert.ok(hold < t.findIndex(e => e.event === 'memory_commit'));
 });
+
+// Found in premortem trigger #1: the hold event and plan-check.txt recorded absolute local paths.
+test('SIMULATED: run output records paths relative to the project, never the absolute local path', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'js4-watch-'));
+  const release = join(out, 'evidence', 'runs', 'release');
+  setTimeout(() => writeFileSync(release, 'go'), 50);
+  const r = await runAgent({ outRoot: out, statePath: join(out, 'state', 'memory.json'), label: 'SIMULATED-paths', boardIds: ['lv-spotify'], holdBeforeCommit: release, fetchImpl: stubNet({ gh: [], lv: [1] }), callClaudeImpl: noClaude, maxClaudeCalls: 0 });
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const root = join(import.meta.dirname ?? new URL('..', import.meta.url).pathname, '..');
+  for (const f of readdirSync(r.runDir).filter(f => /\.(txt|jsonl|md|json)$/.test(f))) {
+    const s = readFileSync(join(r.runDir, f), 'utf8');
+    assert.ok(!s.includes(out) && !s.includes(root), `${f} contains an absolute path`);
+  }
+});
