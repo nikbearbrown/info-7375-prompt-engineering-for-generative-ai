@@ -203,7 +203,10 @@ def workers_md(s):
 
 
 def run(diff_name, *, live_gets=True, out=print, get=None):
+    """With live_gets=False (a re-check), outputs go to out/recheck/ so the
+    committed day-2 results (with their C1b lookups) are not overwritten."""
     policy = Policy(ROOT)
+    od = "out" if live_gets else "out/recheck"
     diff, posts, new = workers.load_day(diff_name)
     v1 = json.loads((ROOT / "memory/versions" /
                      f"v{diff['base_version']}.json").read_text())
@@ -287,7 +290,7 @@ def run(diff_name, *, live_gets=True, out=print, get=None):
                                   "generated_by": "memory v2"}, "C1b",
                                  r["url"], r["verdict"], r["detail"]))
     summary = write_summary(diff, notes, claims, diff["run"])
-    policy.write_bytes("out/summary.md", summary.encode())
+    policy.write_bytes(f"{od}/summary.md", summary.encode())
     results += c6(summary, day1_ids, today_ids)
     report = {"diff": diff_name, "results": results,
               "fresh_is_not_true": {"memory_version": diff["base_version"],
@@ -296,9 +299,9 @@ def run(diff_name, *, live_gets=True, out=print, get=None):
                                     "absent_today": len(fresh["withdrawn"]),
                                     "absent_keys": fresh["withdrawn"]},
               "c2_all_new": c2_all, "c1b": c1b}
-    policy.write_bytes("out/checks.json", (json.dumps(
+    policy.write_bytes(f"{od}/checks.json", (json.dumps(
         report, indent=1, ensure_ascii=False) + "\n").encode())
-    policy.write_bytes("out/summary-checked.md", render(report, summary)
+    policy.write_bytes(f"{od}/summary-checked.md", render(report, summary)
                        .encode())
     out(render(report, summary))
     return report
