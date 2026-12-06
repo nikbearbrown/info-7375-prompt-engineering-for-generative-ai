@@ -197,3 +197,16 @@ class Pipeline(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSpanCheckReadsTheFiltersText(unittest.TestCase):
+    """Found by the dry run (2026-12-06): the filter cleans Lever text twice, so a real pay span was 'not in the posting'."""
+
+    def test_pay_span_from_the_filter_is_found_by_the_check(self):
+        from jsagent import filter as flt, providers
+        raw = dict(lv(U1, "Data Engineer"), descriptionPlain="Build pipelines.",
+                   lists=[{"text": "Requirements", "content": "<li>Python and SQL</li><li>Airflow</li>"},
+                          {"text": "Salary", "content": "<li>The salary range is $100,000 - $145,000/year.</li>"}])
+        p = providers.parse_list("lever", json.dumps([raw]).encode(), "lv1")[0]
+        span = js4claims.extract_pay(flt.evaluate(p)["content"])["span"]
+        self.assertIn(span, js4claims.filter_text("lever", raw))
