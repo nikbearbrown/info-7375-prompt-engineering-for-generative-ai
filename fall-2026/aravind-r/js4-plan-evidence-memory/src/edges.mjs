@@ -5,7 +5,7 @@
 // downstream of it (PLAN.md, "Stop conditions").
 import { existsSync, readFileSync } from 'node:fs';
 import { sha256, contentHash } from './canonical.mjs';
-import { checkRequest } from './policy.mjs';
+import { checkRequest, BUDGET_RANGES } from './policy.mjs';
 
 // The policy's own reading of a URL: 'posting', 'listing', or null if it would be refused.
 const endpointKind = url => { const d = checkRequest({ method: 'GET', url }); return d.decision === 'allow' ? d.kind : null; };
@@ -23,7 +23,6 @@ export const LIVENESS = ['live', 'gone', 'unconfirmed'];
 export const VERDICTS = ['supported', 'contradicted', 'unsupported'];
 export const SUMMARY_COUNTS = ['listed', 'added', 'removed', 'live_checked', 'gone', 'claims_total', 'claims_supported'];
 export const PROVENANCE_KEYS = ['board', 'url', 'fetched_at', 'run_id', 'method', 'source_file'];
-const BUDGET_RANGES = { max_http_requests: [1, 50], max_claude_calls: [0, 20], wall_seconds: [1, 600], liveness_max_per_board: [0, 20], max_retries: [0, 0] };
 
 const isInt = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 const show = v => JSON.stringify(v);

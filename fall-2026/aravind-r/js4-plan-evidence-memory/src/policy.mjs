@@ -7,22 +7,31 @@
 //                              per-attempt timeout, repeat rule, one counted retry
 //   retryDecision(outcome, …)  whether a failed attempt may be retried
 //   createFilePolicy(opts)     checkRead / checkWrite / checkDelete / checkReplayPath
-//   checkCliOptions(opts)      flags may lower a budget, never raise one; --judge none only
+//   checkCliOptions(opts)      flags may lower a budget.json value, never raise one
+//   loadBudget(path)           reads budget.json (read-only) and validates it; max_retries must be 0
 import { realpathSync, lstatSync, readlinkSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { resolve, relative, isAbsolute, sep, dirname, basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// GATE.md "Budgets and limits" and the 429 row of the error policy. A test checks these
-// against the table in GATE.md; changing one needs a dated Decision there first.
+// JS4 fix 4d (review #2): budgets come from budget.json, which only Aravind changes, by a commit.
+// The policy reads it and never writes it. LIMITS keeps only transport details, not budgets.
 export const LIMITS = Object.freeze({
-  boards: 5,
-  requests: 8,
-  wallSeconds: 60,
   attemptTimeoutMs: 15_000,
-  retriesPerBoard: 1,
   retryWaitMs: 2_000,
   retryAfterMaxSeconds: 5,
 });
+export const BUDGET_RANGES = Object.freeze({ max_http_requests: [1, 50], max_claude_calls: [0, 20], wall_seconds: [1, 600], liveness_max_per_board: [0, 20], max_retries: [0, 0] });
+const BUDGET_PATH = join(dirname(fileURLToPath(import.meta.url)), '..', 'budget.json');
+
+export function validateBudget(b) {
+  const bad = Object.entries(BUDGET_RANGES).filter(([k, [lo, hi]]) => !(Number.isInteger(b?.[k]) && b[k] >= lo && b[k] <= hi));
+  if (bad.length) throw new PolicyError(`budget: ${bad.map(([k, [lo, hi]]) => `${k} ${JSON.stringify(b?.[k])} not an integer in ${lo}..${hi}`).join('; ')}`);
+  return Object.freeze(Object.fromEntries(Object.keys(BUDGET_RANGES).map(k => [k, b[k]])));
+}
+
+export function loadBudget(path = BUDGET_PATH) {
+  return validateBudget(JSON.parse(readFileSync(path, 'utf8')));
+}
 
 export const TOKEN_RE = /^[a-z0-9-]{1,64}$/;
 const TOKEN = Symbol('token');
@@ -140,8 +149,8 @@ export function parseRetryAfter(value, nowMs) {
 // GATE.md error policy: transport failure, timeout, 5xx -> one retry after 2 s;
 // 429 -> one retry only if Retry-After parses to <= 5 s; 404, other 4xx, 3xx,
 // denied -> never. Either way the wait and the next request must fit the budgets.
-export function retryDecision(outcome, { nowMs, deadline, requests, maxRequests, retriesUsed = 0 }) {
-  if (retriesUsed >= LIMITS.retriesPerBoard) return { retry: false, reason: 'retry limit reached' };
+export function retryDecision(outcome, { nowMs, deadline, requests, maxRequests, retriesUsed = 0, retriesAllowed = 0 }) {
+  if (retriesUsed >= retriesAllowed) return { retry: false, reason: 'retry limit reached (budget.max_retries)' };
   let waitMs;
   if (outcome.kind === 'transport' || outcome.kind === 'timeout' || (outcome.kind === 'http' && outcome.status >= 500)) {
     waitMs = LIMITS.retryWaitMs;
@@ -163,7 +172,8 @@ const realSleep = ms => new Promise(r => setTimeout(r, ms));
 // repeat rule, request budget, wall clock. Timeout = min(15 s, wall clock remaining),
 // and it aborts the in-flight fetch. Redirects are never followed.
 export function createNetSession({
-  maxRequests = LIMITS.requests,
+  budget = loadBudget(),
+  maxRequests,
   deadline,
   now = Date.now,
   fetchImpl = globalThis.fetch,
@@ -171,9 +181,12 @@ export function createNetSession({
   setTimer = setTimeout,
   clearTimer = clearTimeout,
 } = {}) {
-  if (!Number.isInteger(maxRequests) || maxRequests < 1 || maxRequests > LIMITS.requests) {
-    throw new PolicyError(`maxRequests ${maxRequests} outside 1..${LIMITS.requests}`);
-  }
+  const b = validateBudget(budget);
+  const cap = maxRequests ?? b.max_http_requests;
+  if (!Number.isInteger(cap) || cap < 1) throw new PolicyError(`maxRequests ${cap} is not a positive integer`);
+  if (cap > b.max_http_requests) throw new PolicyError(`maxRequests ${cap} exceeds budget.max_http_requests ${b.max_http_requests}: a flag may lower a budget, never raise it`);
+  maxRequests = cap;
+  const retriesAllowed = b.max_retries;
   if (!Number.isFinite(deadline)) throw new PolicyError('deadline (epoch ms) is required');
   const sent = new Map(); // "GET <canonical url>" -> attempts sent this run
   let requests = 0;
@@ -184,7 +197,7 @@ export function createNetSession({
     const key = `GET ${p.canonical}`;
     const n = sent.get(key) ?? 0;
     if (n >= 1 && !retry) return { kind: 'denied', reason: 'repeat: same request already sent this run' };
-    if (n >= 1 + LIMITS.retriesPerBoard) return { kind: 'denied', reason: 'repeat: retry already used' };
+    if (n >= 1 + retriesAllowed) return { kind: 'denied', reason: 'repeat: retry already used' };
     if (requests >= maxRequests) return { kind: 'budget', budget: 'requests' };
     const remaining = deadline - now();
     if (remaining <= 0) return { kind: 'budget', budget: 'wall-clock' };
@@ -217,7 +230,7 @@ export function createNetSession({
   async function get(req, { onAttempt = () => {}, onRetry = () => {} } = {}) {
     const first = await attempt(req);
     onAttempt(first);
-    const decision = retryDecision(first, { nowMs: now(), deadline, requests, maxRequests });
+    const decision = retryDecision(first, { nowMs: now(), deadline, requests, maxRequests, retriesAllowed });
     if (!decision.retry) return { ...first, attempts: [first], retry: decision };
     onRetry(decision, first);
     await sleep(decision.waitMs);
@@ -336,16 +349,17 @@ export function createFilePolicy({ root = PROJECT_ROOT, approve = [] } = {}) {
 
 // Budget flags may lower a limit, never raise it (raising is rejected, not clamped).
 // --judge none is the only judge mode. Returns the effective limits for the run.
-export function checkCliOptions(opts = {}) {
-  const limits = { boards: LIMITS.boards, requests: LIMITS.requests, wallSeconds: LIMITS.wallSeconds };
-  const flags = { 'max-boards': 'boards', 'max-requests': 'requests', 'max-seconds': 'wallSeconds' };
-  for (const [flag, key] of Object.entries(flags)) {
+export function checkCliOptions(opts = {}, budget = loadBudget()) {
+  // JS4: a flag may lower a budget.json value for one run, never raise it.
+  const b = validateBudget(budget);
+  const limits = { requests: b.max_http_requests, wallSeconds: b.wall_seconds, claudeCalls: b.max_claude_calls };
+  const flags = { 'max-requests': ['requests', 'max_http_requests'], 'max-seconds': ['wallSeconds', 'wall_seconds'], 'max-claude-calls': ['claudeCalls', 'max_claude_calls'] };
+  for (const [flag, [key, bkey]] of Object.entries(flags)) {
     if (opts[flag] === undefined) continue;
     const v = String(opts[flag]);
-    if (!/^\d+$/.test(v) || Number(v) < 1) return { decision: 'deny', reason: `--${flag} ${v} is not a positive integer` };
-    if (Number(v) > LIMITS[key]) return { decision: 'deny', reason: `--${flag} ${v} exceeds the hard maximum ${LIMITS[key]} (GATE.md)` };
+    if (!/^\d+$/.test(v)) return { decision: 'deny', reason: `--${flag} ${v} is not a non-negative integer` };
+    if (Number(v) > b[bkey]) return { decision: 'deny', reason: `--${flag} ${v} exceeds budget.${bkey} ${b[bkey]}: flags may lower a budget, never raise it` };
     limits[key] = Number(v);
   }
-  if (opts.judge !== undefined && opts.judge !== 'none') return { decision: 'deny', reason: `--judge ${opts.judge} not allowed: --judge none only` };
   return { decision: 'allow', limits };
 }

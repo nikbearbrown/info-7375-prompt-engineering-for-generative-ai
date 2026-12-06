@@ -144,7 +144,8 @@ export function checkRunnable(plan, { budget, permissions, boards, predicates, f
     if (perm.claude && !permissions?.claude_allowed) add('claude_not_allowed', s.id, 'step calls claude -p, but permissions.claude_allowed is false');
     if (s.tool && !fileExists(s.tool)) add('tool_missing', s.id, `tool ${s.tool} does not exist`);
     for (const b of s.binaries ?? []) if (!binaryExists(b)) add('binary_missing', s.id, `binary ${b} is not on the PATH`);
-    http += resolveCost(s.cost?.http_per_board, budget, s.id, problems) * nBoards;
+    // Fix 4d: each request may be retried budget.max_retries times, so the worst case counts them.
+    http += resolveCost(s.cost?.http_per_board, budget, s.id, problems) * nBoards * (1 + (budget?.max_retries ?? 0));
     claude += resolveCost(s.cost?.claude_per_run, budget, s.id, problems);
   }
   if (http > (budget?.max_http_requests ?? 0)) add('budget_infeasible', null, `worst-case HTTP requests ${http} > budget.max_http_requests ${budget?.max_http_requests}`);
