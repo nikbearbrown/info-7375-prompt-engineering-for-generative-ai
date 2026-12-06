@@ -40,6 +40,13 @@ second run.)
 
 > 
 
+A7. If one board fails during a real run (timeout, error, truncated list) and the other board is fine: should the
+run still save memory for the healthy board, keeping the failed board's old records unchanged and reporting the
+failure, or should it save nothing at all? PLAN v2 §5 currently says save nothing. In JS2 the TA took a point off
+because no real run could ever save state. What do I decide, and why?
+
+> 
+
 ---
 
 ## Part B: my own premortem, before a second trigger
