@@ -1,0 +1,86 @@
+# Sign-off — Job-Search Agent 4
+
+**Checked:** which properties, by which of my own tests or runs
+
+| Property | Test(s) or evidence |
+|---|---|
+| No cycles is not enough: each of the five "acyclic but not runnable" cases is refused | `tests/test_js4_plan.py`: a cycle, plus cases 1–5 planted into the real PLAN.md text |
+| The permission tokens match PLAN.md §6a; a step can't read or write outside its tokens | `test_js4_tokens_match_plan_6a`, `test_tokens_cover_only_their_roots`, `test_runtime_guard_refuses_ungranted`; the runners check every path before each step |
+| The JS4 ceilings match PLAN.md §10 | `test_js4_budgets_match_plan` |
+| A stale write is rejected and shown; the worker re-reads and recomputes (not a resend); repeated contention stops | `tests/test_js4_memory.py`; SEEDED premortem, rule on (`out/seeded/premortem/rule_on/memory/writes.jsonl`) |
+| Without the rule an update is silently lost, and the rule can't be switched off on the real memory | `test_rule_off_silently_loses_an_update`, `test_rule_off_is_refused_on_the_real_memory`; SEEDED premortem, rule off |
+| A dead lock holder is reported, not broken; only an approved clear removes it | `test_lock_of_a_dead_process_is_reported_not_broken`; SEEDED stale-lock case |
+| Every remembered fact has a source, and memory never stores a bare "live" | `TestProvenance`; `memory.unsourced()` = 0 on the final real memory |
+| JS2's retry rule, request counting (hops included) and the deadline rule | `tests/test_js4_collect.py` |
+| Lookup URLs come only from the fixed templates | `test_ids_from_posting_text_are_refused` |
+| The diff is exact; a first non-empty day is a baseline; a mass change is flagged, not recorded; dropped off is not gone | `tests/test_js4_pipeline.py`; on real data, the S5→S6 edge (every board's sets equal the recount) in `run_B.json` |
+| A planted 99 is caught by key and the report is refused | `test_planted_99_is_caught_by_key_and_the_report_is_refused`; SEEDED planted run (99 vs 277) |
+| Posting text is stored as data, never looked up when seeded, and escaped and flagged in the report | `test_report_escapes_and_flags_posting_text`; SEEDED injection run with a control (8/8) |
+| The span checks read the text the filter read; board outcomes are checked | The regression tests written after the dry runs found them |
+| The plan's edges hold on the real data | Run B's S0 and edges, `out/2026-12-06/run_B.json` |
+
+**How:**
+- **By hand (me):**
+  - my decisions: the liveness budget, the premortem prediction, "new", the memory scope, 2a, the 50% (then 80%) threshold, 4a, 4b
+    with c, 5a
+  - my verdicts on the reviewer's 20 criticisms. Claude checked each factual claim against the repo and showed me the output; I
+    accepted all 20 as recommended, so this was done with Claude's help
+  - ⟨ETHAN: hand checks to do before signing. See the list in the chat: open two lookup URLs, the Tel Aviv posting, one "repost"
+    date. Write here what you checked and what you saw.⟩
+- **By a test written before Claude's code:**
+  - each test commit came before the code it tests:
+    - memory (`3f741d3` → `820ddce`; one assertion about the saved-version format was changed with the code)
+    - network actions and the collector (`5292d7c` → `9f4aeec`)
+    - the workers and the claims (`69e1712` → `9285bbd`)
+    - the two dry-run regressions (`e6fd51b` → `814663d`, `dcc2b79` → `76659a9`). The first of these didn't reproduce the bug, and
+      its fixture was corrected in the fix commit
+  - **not** the plan checker: it and its tests were written in the same sitting (`fdf11d3`)
+  - *Claude wrote all of these tests too. What makes them "before" is the commit order.*
+- **By recomputation:**
+  - every count in the report was recomputed from the raw bytes by a separate parser (C2a)
+  - the edges were recomputed from the files in Run B
+- **With Claude's help:**
+  - all the code and the drafts of every document
+  - the dry runs, the real runs and the SEEDED runs
+  - checking the reviewer's claims
+
+**Not checked:**
+1. **A real race between the two workers.** In the real runs their writes never overlapped, so the revision rule was exercised only by
+   the SEEDED premortem and the tests, on one machine and one disk.
+2. **Whether "live" means the job is still open for applications.** A 200 comes from the same ATS that lists the posting, so a job
+   closed by the company but still served passes both.
+3. **A dropped-off posting that is still live.** None turned up in the 19 looked up, so "list absence is not gone" is designed and
+   tested, but not shown on real data.
+4. **The 209 genuinely new postings, by hand.** The filter kept none of them, and I haven't labeled any. A miss there would be
+   invisible.
+5. **Location on Greenhouse (C3), and omissions beyond the 13 shortlisted postings (C4).** The JS3 claim checker's "list of
+   alternatives" bug is still unfixed.
+6. **How independent the span checks are:** after the dry-run fix, C4(a) and C5's span check share the filter's text cleaning.
+
+**Not claiming:**
+- that the plan is right, only that the checker found it runnable
+- that the agent finds every relevant new job, or that a posting it keeps is worth applying to
+- that 19 of 31 is a rate of stale memory: the sample was chosen
+- that the two workers are two opinions: they share the filter, the diff, the store and the author
+- that the review was independent of Claude in every way: it was a fresh session of the same model, and my verification used this
+  session's checks
+
+**Signed or withheld:** Withheld. Not yet signed; Ethan will sign after reading the evidence and doing the hand checks above.
+
+---
+
+## Driver's seat
+
+| Part | What Claude should do | What I should do | Why that part stays mine |
+|---|---|---|---|
+| **The plan** | Draft it from my decisions; make it machine-checkable; check it for runnability; log what it finds | Make each decision; choose the reviewer; rule on every criticism; pick the counterexample | A plan says what I am willing to let run, and with what limits |
+| **Budgets and permissions** | Enforce them in code and fail a test when the config drifts from the plan | Set every ceiling and approve every permission change (§6a) | A ceiling is a promise about cost and reach that I answer for |
+| **Memory** | Version it, reject stale writes, attach a source to every fact | Decide what memory holds and what "new" means | What counts as new decides what I see |
+| **The checks** | Build checks on different signals from the generators, and run them | **Decide which check counts as independent** | See below |
+| **Acting on the report** | Never apply; quote posting text as data | Read the report and decide what to apply to | It's my application and my time |
+
+**Why deciding which check counts as independent stays mine:** ⟨ETHAN: rewrite in your own words. A draft to start from:⟩
+Independence is a judgment about how two things can fail together, not something a test can show. The span check looked independent
+until the dry run showed it reads the filter's own cleaned text. The two workers look like two opinions, but they share every line of
+the diff. Claude wrote both the generators and the checks, so when Claude calls a check independent it is grading its own work. And a
+wrong "live" or "new" costs me, not Claude. Deciding which check counts is deciding what I'm willing to rely on.
