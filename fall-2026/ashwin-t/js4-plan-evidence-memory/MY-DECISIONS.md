@@ -10,42 +10,44 @@ Answer in plain sentences; don't paste AI text here.
 
 *Commit before running `python3 -m agent4 run`.*
 
+**Answered by Ashwin in chat on 2026-12-06** and pasted here unchanged by Claude Code. Before writing them, Ashwin had Claude Code's factual context for each question (`review/2026-12-06-context-for-part-A.md`). Claude Code declined to draft the answers.
+
 A1. In one or two sentences: what is one run of my agent for, and what does it never do?
 
-> 
+> I want each run to show relevant jobs for Supriya, what changed since the previous observation, and the evidence behind those results. The agent can collect and report information, but saving memory needs my approval, and it must never apply, email, message or log in.
 
 A2. Budgets: the plan allows 12 requests and 120 seconds per run. Why are those enough, or too few, for two boards
 plus rechecks? Who may change them, and what would make me change them?
 
-> 
+> I would keep the 12-request and 120-second limits because they cover the two boards, the planned checks and bounded retries without letting the run continue indefinitely. I accept that only two postings get individual liveness checks; everything else must say “observed-only.” Any budget change needs a recorded reason.
 
 A3. Stop or continue: name one situation where the agent must stop and propose nothing, and one where it
 continues but marks a claim as unknown. Why is each the right call?
 
-> 
+> I would stop without an approvable proposal if configuration, state or notes are invalid, or if the after-render audit fails. Missing pay, unclear sponsorship or an unverified liveness claim should stay unknown without stopping the whole report. For a failed board, I would preserve its previous records and allow a checked update for the healthy board, as explained in A7.
 
 A4. The counterexample that changed the plan: which one do I choose (R1 report pay, R6 replay backwards, or R7
 truncated list), and what exactly would have gone wrong without the change?
 
-> 
+> I choose R1 as the counterexample because checking a claim before rendering does not catch a mistake introduced while writing the report. The change is to audit the actual rendered report before approval, so a source value of $150,000 cannot become $160,000 and still appear verified.
 
 A5. The review: for at least three of R1–R11, say in my own words why I accept or reject it. Is there any I
 would have argued with?
 
-> 
+> I accept the proposed changes for R1–R11 because each addresses a specific gap in the report checks, shared notes, locking, evidence, replay order or approval process. R6 still needs implementation and testing. The existing tests were written and run by Claude; I am accepting the design changes here, not claiming I personally performed those tests.
 
 A6. Two days: it is now 2026-12-06, the extended deadline day, so only one live day is possible. What do I use as the
 second observation, and how is it labeled so nobody mistakes it for a live change? (PLAN §7 allows a seeded
 second run.)
 
-> 
+> I choose the saved November 9 responses as the first observation and the later live snapshot as the second, replayed in a separate seeded memory. This covers both boards and keeps source dates in chronological order. The report must clearly say SEEDED, and the replay must not change live memory.
 
 A7. If one board fails during a real run (timeout, error, truncated list) and the other board is fine: should the
 run still save memory for the healthy board, keeping the failed board's old records unchanged and reporting the
 failure, or should it save nothing at all? PLAN v2 §5 currently says save nothing. In JS2 the TA took a point off
 because no real run could ever save state. What do I decide, and why?
 
-> 
+> I choose to allow the healthy board’s update after my approval while keeping the failed board’s previous records unchanged. Otherwise, one repeatedly failing board could prevent memory from advancing, as happened in JS2. The report and memory must show each board’s own last successful observation time, and the run must remain labeled partial.
 
 ---
 
