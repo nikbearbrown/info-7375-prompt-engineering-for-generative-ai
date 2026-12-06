@@ -356,6 +356,15 @@ Later findings that reopen a decision are logged here with their date. Earlier r
 | 2026-12-06 | File permissions changed as in §6a (option 4a) | The JS2 policy blocked the plan's own steps (review #4). Day 1 and Day 2 stay side by side in `snapshot/` | |
 | 2026-12-06 | Accepted all 20 review criticisms; #11 is the counterexample that changed the plan | Each factual claim checked against the repo | |
 | 2026-12-06 | Build: S0 writes `plan_check_<letter>.txt`, one per run | Found while building (by Claude): Run B writes into Run A's folder (it reads Run A's diffs), so one `plan_check.txt` would be overwritten, which `write:out` doesn't allow | |
+| 2026-12-06 | Dry run (a throwaway copy, no network): the C4/C5 span checks compare against the text the filter read | Found by the dry run: two real Palantir pay quotes were "not in the posting", because the filter cleans Lever text twice and the check cleaned it once. The report was correctly refused. Fixed test-first. **This makes C4(a) and C5's span check share the filter's text cleaning, so they are less independent than §9 says** | Reopens §9 C4/C5 "why it fails differently" |
+| 2026-12-06 | Dry run: board outcome claims are checked against the Day-2 manifest | Found by the second dry run: outcomes were never checked, so the report's board table was empty. Fixed test-first | |
+| 2026-12-06 | Run A: Kraken's Lever board now answers 404 | On Day 1 it was 200 with `[]`. It is recorded "not observed", never "no jobs", and not retried (a 404) | |
+| 2026-12-06 | Run A: the real run had no stale rejection | The two workers' writes did not overlap in time. The revision rule was exercised only by the SEEDED premortem, not by the real run | |
+| 2026-12-06 | Run B used 31 of 40 lookups | Only 18 dropped-off postings were in my labels or had a data title, and no Day-2 posting was newly kept | |
+| 2026-12-06 | C3 finding: F3 reads "IL" in "Tel Aviv, IL" as Illinois | Lever's country field says IL (Israel). FILTER.md v1.3 is not changed in JS4. The finding is logged for a future version, and the C3 disagreement is shown in the report | Reopens trust in F3 for "City, XX" locations |
+| 2026-12-06 | C5 finding: the pay extractor reads only the posting text, and Zoox states pay only in its structured `salaryRange` | 218 Zoox postings. A "no pay stated" claim on a Lever board with that field is wrong. Pay is relied on for nothing (option 5a), so no decision changes; the claim is shown as disputed | Reopens C5's generator |
+| 2026-12-06 | C2b finding: 68 of 277 "new" postings are dated before Day 1 | New IDs, old postings (likely reposts). "New" still means "not in memory" (§6), and the report lists the reposts separately | Open: whether to report reposts as new is my call |
+| 2026-12-06 | Limit: a posting's title is overwritten by the latest day | Samsara retitled two postings on the same ID (e.g. "Data Engineer" became "Senior Data Engineer"). The old title survives only in the Day-1 memory version | Reopens §6 (title history) |
 
 ## 13. Build order (before S0 can trust anything)
 
