@@ -12,6 +12,12 @@ Swathi's expected values (written by her, Dec 5, 2026):
    under the labelled simulated clock -> APPROVED, use valid at +1 hour. (REFUSE still wins over DEFER for a
    mismatched proposal with old data.)
 
+Added by Claude Code (Opus 5.5) on 2026-12-05 from Swathi's expected values 6 and 7 (written by her, Dec 5, 2026),
+before the gate change (C9b red):
+6. If a proposal is missing a board source that exists in the saved run record, the gate returns REFUSE with
+   "run_record_mismatch" identifying the missing board (in decide, approve and check_use).
+7. check_use requires the saved run record, so no caller can skip the validation.
+
 check_use has no run record of its own, so these tests pass it as the keyword argument run_record.
 """
 
@@ -115,6 +121,45 @@ class OneFieldTests(Case12, unittest.TestCase):
         result = self.decide_one(lambda p: p["postings"][0].update(k3="forged"))
         self.assertEqual(result["outcome"], gate.REFUSE)
         self.assertMismatch(result["reasons"], "k3")
+
+
+class MissingSourceTests(Case12, unittest.TestCase):
+    """Expected value 6: the Databricks source is left out; Stripe 8128744 alone stays, under the simulated clock."""
+
+    def setUp(self):
+        super().setUp()
+        self.missing = self.changed(lambda p: p.update(sources=[s for s in p["sources"] if s["board"] != "databricks"]))
+
+    def test_decide_refuses_a_missing_board_source(self):
+        result = gate.decide(self.missing, self.record, sim(NOV28_REVIEW), self.evidence)
+        self.assertEqual(result["outcome"], gate.REFUSE)
+        self.assertMismatch(result["reasons"], "databricks")
+
+    def test_approve_refuses_a_missing_board_source(self):
+        event = gate.approve(self.missing, self.record, sim(NOV28_REVIEW), gate.OWNER,
+                             gate.fingerprint(self.missing), self.evidence)
+        self.assertNotEqual(event["event"], "approval")
+        self.assertEqual(event["outcome"], gate.REFUSE)
+        self.assertMismatch(event["reasons"], "databricks")
+
+    def test_check_use_refuses_an_approval_of_a_missing_board_source(self):
+        approval = {"event": "approval", "outcome": gate.APPROVED, "fingerprint": gate.fingerprint(self.missing),
+                    "approver": gate.OWNER, "timestamp": gate._iso(NOV28_REVIEW),
+                    "expiry": gate._iso(NOV28_REVIEW + 24 * HOUR), "clock_source": "simulated", "reasons": []}
+        result = gate.check_use(approval, self.missing, sim(NOV28_REVIEW + HOUR), run_record=self.record)
+        self.assertFalse(result["valid"])
+        self.assertEqual(result["outcome"], gate.REFUSE)
+        self.assertMismatch(result["reasons"], "databricks")
+
+
+class CheckUseRequiresRunRecordTests(Case12, unittest.TestCase):
+    """Expected value 7: check_use cannot be called without the saved run record."""
+
+    def test_check_use_without_the_run_record_fails(self):
+        event = gate.approve(self.proposal, self.record, sim(NOV28_REVIEW), gate.OWNER,
+                             gate.fingerprint(self.proposal), self.evidence)
+        with self.assertRaises(TypeError):
+            gate.check_use(event, self.proposal, sim(NOV28_REVIEW + HOUR))
 
 
 class UnchangedBehaviourTests(Case12, unittest.TestCase):
