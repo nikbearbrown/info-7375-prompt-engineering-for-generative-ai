@@ -1,0 +1,21 @@
+{
+ "expected": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "expected": 0,
+   "found": 1,
+   "result": "rejected: stale"
+  },
+  {
+   "attempt": 2,
+   "expected": 1,
+   "result": "accepted as v2"
+  }
+ ],
+ "result": "written",
+ "version": 2,
+ "parent_version": 1,
+ "refused_older_facts": 0,
+ "refused_examples": []
+}

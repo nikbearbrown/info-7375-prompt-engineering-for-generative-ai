@@ -1,0 +1,29 @@
+{
+  "label": "SYNTHETIC / OFFLINE fixture - not a live observation",
+  "run_dir": "<scratch>/checker/out/runs/run-synthetic-checker",
+  "root": "<scratch>/checker/out",
+  "summary_new_by_board": {
+    "greenhouse/stripe": 2,
+    "ashby/notion": 0,
+    "ashby/linear": 0
+  },
+  "total_new": 2,
+  "changed_field": "boards[greenhouse/stripe].new",
+  "original_value": 2,
+  "corrupted_value": 3,
+  "clean": {
+    "exit": 0,
+    "stdout": "summary: <scratch>/checker/out/runs/run-synthetic-checker/summary.json\nrun: run-synthetic-checker  mode: offline-synthetic (SYNTHETIC)\nvalues compared: 77\nRESULT: PASS (every numeric result recomputed and equal)\n",
+    "stderr": ""
+  },
+  "corrupted": {
+    "exit": 1,
+    "stdout": "summary: <scratch>/checker/summary-corrupted-SYNTHETIC.json\nrun: run-synthetic-checker  mode: offline-synthetic (SYNTHETIC)\nvalues compared: 77\nMISMATCH boards[greenhouse/stripe].new: summary claims 3; recomputed from trace and evidence: 2\nRESULT: FAIL (1 mismatch(es), 0 unverified)\n",
+    "stderr": ""
+  },
+  "new_count_checker": {
+    "exit": 0,
+    "stdout": "board               summary_new  recount_new  listing_ids  pre_run_ids  result\ngreenhouse/stripe              2            2            5            3  match\nashby/notion                   0            0            2            2  match\nashby/linear                   0            0            1            1  match\nscope: new to JS4 memory since the imported JS3 baseline (not new to JS1/JS2 or newly published)\nRESULT: PASS\n"
+  },
+  "corrupted_path": "<scratch>/checker/summary-corrupted-SYNTHETIC.json"
+}

@@ -1,0 +1,14 @@
+Premortem trigger result
+Run at: 2026-11-30T20:49:01+00:00
+Postings: 35 live (memory version 2, run_2)
+
+Prediction (output/PREMORTEM.md): without the lock, the second writer overwrites the first; notes.json contains only worker_b's output.
+
+unlocked: file holds worker_a 35/35, worker_b 0/35 notes; finish order ['worker_b', 'worker_a']; LOST: worker_b's notes were overwritten
+locked: file holds worker_a 35/35, worker_b 35/35 notes; finish order ['worker_a', 'worker_b']; both workers' notes survived
+
+What actually happened:
+- Without the lock, the failure happened: worker_b's notes were overwritten. The file kept only the notes of whichever worker saved last (worker_a).
+- The prediction named worker_b as the survivor. In this run the survivor was worker_a: which one survives depends on thread timing, not on the worker.
+- With the lock, both workers' notes survived: the second writer waited and appended.
+- The barrier forces both threads to read before either writes. Without it the race is real but rarely hit, because each write takes milliseconds.

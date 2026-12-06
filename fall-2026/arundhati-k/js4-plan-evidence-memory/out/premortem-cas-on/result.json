@@ -1,0 +1,30 @@
+{
+ "both_read_version": 1,
+ "cas": true,
+ "day2_listing_in_memory": "1088 of 1088",
+ "final_version": 2,
+ "final_written_by": "S6 day 2026-11-25",
+ "live_results_in_memory": "0 of 40",
+ "order": [
+  "S6 day 2026-11-25",
+  "C-LIVE 2026-11-25 (stand-in)"
+ ],
+ "rejections_logged": 1,
+ "writes": [
+  {
+   "outcome": "written",
+   "read_version": 1,
+   "version": 2,
+   "writer": "S6 day 2026-11-25"
+  },
+  {
+   "detail": "C-LIVE 2026-11-25 (stand-in) read v1 but disk is v2; write rejected",
+   "latest_version": 2,
+   "latest_written_at": "2026-11-30T07:15:29+00:00",
+   "latest_written_by": "S6 day 2026-11-25",
+   "outcome": "rejected: stale write (nothing written)",
+   "read_version": 1,
+   "writer": "C-LIVE 2026-11-25 (stand-in)"
+  }
+ ]
+}

@@ -22,7 +22,7 @@ Every term in every deck in `decks/`, with its meaning and a tag: **in the chapt
 | [Governance and ethics](decks/14%20Governance%20and%20ethics.html) | 14 | 33 |
 | [Supervised capstone](decks/15%20Supervised%20capstone.html) | 14 | 34 |
 
-Total: 15 decks, 461 term entries.
+Total: 15 decks, 461 term entries. Three more terms, added by the instructor and not in any deck, are in "Instructor additions" near the end.
 
 ---
 
@@ -594,6 +594,16 @@ Total: 15 decks, 461 term entries.
 
 ---
 
+## Instructor additions (not in a deck)
+
+Terms Professor Bear put on the exam that the chapters and decks do not cover. Added by hand on 2026-11-30, so a rebuild of this file from the decks must keep this section. Explained in full in item 43 of the [exam cheat sheet](https://github.com/nikbearbrown/interview-bank/blob/main/info-7375-prompt-engineering-for-generative-ai/CHEAT-SHEET.md). Source: Claude Code's memory documentation, read 2026-11-30.
+
+| Term | Meaning | Tag |
+|---|---|---|
+| Instruction file | Standing text that the program around the model loads into the context at the start of every session: how to work in this project, what never to do, and which check to run. Context, a request, not a gate. Keep it thin, and point to other Markdown files or skills for the detail of one kind of task. | outside source |
+| CLAUDE.md | The instruction file Claude Code reads at the start of every session. Keep it thin (the vendor suggests under 200 lines); it can point to other files such as a DESIGN.md, or to skills, for task detail. | outside source |
+| AGENTS.md | A tool-neutral instruction file that other coding agents read. Claude Code reads it when there is no CLAUDE.md, or a one-line CLAUDE.md can import it. | outside source |
+
 ## Alphabetical index
 
 | Term | Deck | Meaning |
@@ -610,6 +620,7 @@ Total: 15 decks, 461 term entries.
 | Acyclic, not executable | Planning before acting | An order exists, but the declared arrows may omit real dependencies or allow an unsafe action. |
 | Agent | Chat, assistant, agent | Can reason, read and write, so it can change state. |
 | Agent loop | The agent loop | Propose, carry out, record, then go on or stop. |
+| AGENTS.md | Instructor addition | A tool-neutral instruction file that other coding agents read. Claude Code reads it when there is no CLAUDE.md, or a one-line CLAUDE.md can import it. |
 | All-x plan | Planning before acting | Every field holds the string x: nothing is missing, nothing is meant. |
 | Allowed-file list | Claude Code and diff review | The files a fix may change, chosen by the task owner before the plan. |
 | Allowlist | Tool use and verification | The closed set of operations the application will run. Any other name is refused. |
@@ -661,6 +672,7 @@ Total: 15 decks, 461 term entries.
 | Classify by presence | Chat, assistant, agent | Label a trace by which events appear: write gives agent, read gives assistant, else chat. |
 | Classroom allowlist | Governance and ethics | The three data classes accepted without review: public, synthetic, internal; case-sensitive. |
 | Claude Code permissions | Tools and permissions | Runtime rules that mediate tool actions, unlike a prompt asking for caution. |
+| CLAUDE.md | Instructor addition | The instruction file Claude Code reads at the start of every session. Keep it thin (the vendor suggests under 200 lines); it can point to other files such as a DESIGN.md, or to skills, for task detail. |
 | Complete but hollow | Governance and ethics | Every field is filled while nobody has accepted a role and no threshold fires. |
 | Completed | Chat, assistant, agent | The runtime reported success. |
 | Concrete harm | Governance and ethics | Names who is affected, how it happens and the consequence, such as a wrong deadline. |
@@ -792,6 +804,7 @@ Total: 15 decks, 461 term entries.
 | Initialize request | MCP from scratch | First message; the reply gives version and capabilities, and the server is initialized. |
 | Initialized notification | MCP from scratch | Follow-up with no id and no reply; it makes the server ready. |
 | Inspect state | Supervised capstone | Check what ended up true, not only that the planned calls ran. |
+| Instruction file | Instructor addition | Standing text that the program around the model loads into the context at the start of every session: how to work in this project, what never to do, and which check to run. Context, a request, not a gate. Keep it thin, and point to other Markdown files or skills for the detail of one kind of task. |
 | Insufficient | Retrieval and Cowork | On topic, but the passage does not settle the claim. |
 | Interoperability | MCP from scratch | Whether two programs can exchange messages both understand. |
 | Intervention | Training and configuration | What happens if we do something; observational data alone cannot settle it. |

@@ -1,0 +1,33 @@
+{
+  "report": "report.json",
+  "seeded": false,
+  "fields_checked": 24,
+  "mismatches": [],
+  "recomputed": {
+    "requests.s2": 4,
+    "requests.liveness": 3,
+    "requests.total": 7,
+    "postings.greenhouse:gleanwork": 120,
+    "diff.greenhouse:gleanwork.new": 0,
+    "diff.greenhouse:gleanwork.gone": 1,
+    "diff.greenhouse:gleanwork.still": 120,
+    "postings.lever:palantir": 299,
+    "diff.lever:palantir.new": 1,
+    "diff.lever:palantir.gone": 3,
+    "diff.lever:palantir.still": 298,
+    "postings.ashby:openai": 873,
+    "diff.ashby:openai.new": 9,
+    "diff.ashby:openai.gone": 13,
+    "diff.ashby:openai.still": 864,
+    "filter.greenhouse:gleanwork.REJECT": 115,
+    "filter.greenhouse:gleanwork.KEEP": 5,
+    "filter.lever:palantir.REJECT": 292,
+    "filter.lever:palantir.CANNOT TELL": 7,
+    "filter.ashby:openai.REJECT": 856,
+    "filter.ashby:openai.KEEP": 17,
+    "filter.total.KEEP": 22,
+    "filter.total.REJECT": 1263,
+    "filter.total.CANNOT TELL": 7
+  },
+  "final_exit_code": 1
+}

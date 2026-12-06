@@ -1,0 +1,27 @@
+Gate-1 decisions, in the Claude Code chat on 2026-11-30 (US Eastern). Copied verbatim. Claude Code asked; Mayank answered.
+
+--- Claude Code, about 05:16 ET (after commit 98ac101a, PLAN v0.2) ---
+Gate 1 — before any live run:
+D1  Your verdict on each review criticism C1–C14 (review/VERIFY.md): ★ "agree all, except C13 and C5 partly"
+D2  Which counterexample "changed the plan": ★ C1 — "We do sponsor visas!" is in 635/635 Anthropic postings but the
+    next sentence hedges it; a quote check would have stored "sponsors" for Priya, who needs sponsorship
+D3  Two days: ★ Day 1 = REPLAY of your real JS3 Nov 25 responses (SHA-checked); Day 2 = live today; Day 3 = live Dec 1 (optional)
+D4  Filter version: ★ v0.2 ("Lead" cut, from your audit)
+D5  Budgets: ★ list 9; per-posting liveness 60 (1 s apart); Claude 20 (Greenhouse) + 10 (Notion) + 1 summary; 900 s per watcher
+D6  Sponsorship phrase rules (config/claim-rules.json): ★ approve — on Nov 25 data they read Anthropic 635 case-by-case,
+    Notion 7 does-not-sponsor / 167 none, HubSpot 141 none
+D7  Notion liveness: ★ second list fetch, labelled not independent (don't add jobs.ashbyhq.com)
+D8  Premortem failure to trigger on purpose: ★ P1 lost update
+D9  Reopened JS2 decision: ★ accept — watchers write memory under the version rule; your plan approval is the human gate
+D10 Approve PLAN v0.2: say "PLAN v0.2 approved" (I record it verbatim with file hashes in config/plan-approval.json)
+
+--- Mayank, about 05:20 ET ---
+all ★
+
+--- Recorded by Claude Code at 2026-11-30 05:26 ET (10:26Z) ---
+Read as: D1-D10 all as starred, including D10 (approval of PLAN v0.2).
+
+Between the question and recording the approval, Claude Code made two consistency edits to PLAN.md §5 / config/budgets.json.
+They are told to Mayank in chat and listed in PLAN §9:
+ (a) the 5 controls are split 3 Anthropic + 2 HubSpot;
+ (b) every budgets.json key is now a row in PLAN §5, adding claude_parallel = 3 and hold_seconds = 600, which the question did not list.

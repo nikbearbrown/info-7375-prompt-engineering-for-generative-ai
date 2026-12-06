@@ -56,3 +56,6 @@ For every executed check, record:
 - Any limitation, such as same-source-only verification.
 
 Do not mark a check as passed merely because the agent produced the expected claim. Preserve failed and skipped checks in the run evidence.
+
+## Revision — November 29, 2026 (after the build)
+The common-mode note above says the liveness check and the board fetch share agent/net.py. During the build, Claude Code found that net.py does not allow api.lever.co, so both use policy.make_client instead. The point is unchanged (same transport code, different endpoint and request); only the module name was wrong.

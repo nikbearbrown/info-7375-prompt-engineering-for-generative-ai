@@ -1,0 +1,15 @@
+{
+  "demo": "stale write on a copy of real memory (out/stale_demo/)",
+  "both_read_version": 1,
+  "after_writer_A": [
+    2,
+    "d850e8d00d75"
+  ],
+  "writer_B": "REJECTED: out/stale_demo/greenhouse_gleanwork.json: expected version 1, found 2 on disk",
+  "after_writer_B": [
+    2,
+    "d850e8d00d75"
+  ],
+  "file_unchanged_by_B": true,
+  "at": "2026-11-29T23:47:15"
+}

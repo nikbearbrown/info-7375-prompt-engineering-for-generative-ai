@@ -1,0 +1,39 @@
+$ .venv/bin/python checks/location_check.py --listing ../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw --provider greenhouse --board greenhouse/stripe --g3 evidence/checks/location-js3-live-text-1/g3-results.jsonl
+exit 1
+board greenhouse/stripe: 777 postings; G3 results {'pass': 348, 'fail': 387, 'unknown': 42}
+outcomes: {'DISAGREE': 3, 'agree': 333, 'g3-unknown': 25, 'unresolved': 416}
+coverage: structured field decided agreement/disagreement for 336 of 777
+  DISAGREE             7943804  G3=fail  office US but G3 fail; offices ['US']
+  DISAGREE             8317306  G3=fail  office US but G3 fail; offices ['US']
+  DISAGREE             8112043  G3=fail  office US but G3 fail; offices ['US']
+  g3-unknown           5601879  G3=unknown  office US; G3 unknown
+  g3-unknown           8350430  G3=unknown  office US; G3 unknown
+  g3-unknown           8172499  G3=unknown  office US; G3 unknown
+  g3-unknown           8161567  G3=unknown  office US; G3 unknown
+  g3-unknown           8330131  G3=unknown  office US; G3 unknown
+  g3-unknown           8232858  G3=unknown  office US; G3 unknown
+  g3-unknown           8205280  G3=unknown  office US; G3 unknown
+  g3-unknown           8069506  G3=unknown  office US; G3 unknown
+  g3-unknown           8383460  G3=unknown  office US; G3 unknown
+  g3-unknown           8118929  G3=unknown  office US; G3 unknown
+  g3-unknown           8214618  G3=unknown  office US; G3 unknown
+  g3-unknown           8175647  G3=unknown  office US; G3 unknown
+  g3-unknown           8080454  G3=unknown  office US; G3 unknown
+  g3-unknown           8190038  G3=unknown  office US; G3 unknown
+  g3-unknown           8224617  G3=unknown  office US; G3 unknown
+  unresolved           8345653  G3=fail  no office named US (['Japan Locations']); absence does not prove non-US
+  unresolved           8258078  G3=fail  no office named US (['Australia Locations']); absence does not prove non-US
+  unresolved           7789539  G3=fail  no office named US (['Japan Locations']); absence does not prove non-US
+  unresolved           8352489  G3=fail  no office named US (['India Locations']); absence does not prove non-US
+  unresolved           7893199  G3=fail  no office named US (['Singapore Locations']); absence does not prove non-US
+  unresolved           8201690  G3=fail  no office named US (['Ireland Locations']); absence does not prove non-US
+  unresolved           8319488  G3=fail  no office named US (['United Kingdom Locations']); absence does not prove non-US
+  unresolved           8267851  G3=fail  no office named US (['Netherlands Locations']); absence does not prove non-US
+  unresolved           8288561  G3=fail  no office named US (['Germany Locations']); absence does not prove non-US
+  unresolved           8284962  G3=fail  no office named US (['France Locations']); absence does not prove non-US
+  unresolved           8114458  G3=fail  no office named US (['Israel Locations']); absence does not prove non-US
+  unresolved           8129956  G3=fail  no office named US (['Israel Locations']); absence does not prove non-US
+  unresolved           8284970  G3=fail  no office named US (['Belgium Locations']); absence does not prove non-US
+  unresolved           7825578  G3=fail  no office named US (['Germany Locations']); absence does not prove non-US
+  unresolved           8202836  G3=fail  no office named US (['France Locations']); absence does not prove non-US
+RESULT: DISAGREEMENTS FOUND
