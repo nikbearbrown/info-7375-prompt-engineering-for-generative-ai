@@ -299,31 +299,36 @@ IDs and in Toast's 299. It is committed as a test and also run once, with the ou
 - **Reviewer:** a fresh Claude Code session (2026-12-06), with no memory of building this. I gave it the JS4 brief and v0.1 of this
   file. **It also read the repo** (policy.py, collect_snapshot.py, the Day-1 manifest and raw files, the Samsara 2026-10-31 baseline,
   labels.csv and shortlist.json), so it was not limited to the plan. It edited no files. Its full reply is in Appendix A.
-- **How I verified:** Claude (this session) checked each factual claim against the repo and showed me the output. I accepted all 19
-  criticisms as Claude recommended them. Every factual claim held up. The verification was therefore done with Claude's help, not
-  independently by me, except where the "How checked" column says otherwise.
+- **How I verified:**
+  - **Claude's check:** before I accepted them, Claude checked the five claims about the repo (#4, #6, #7, #11, #19) and showed me
+    the output. It judged the other fourteen, which are about v0.1's own text, by reading them against v0.1.
+  - **My check:** after the runs, on 2026-12-06, **I opened each file and each v0.1 section myself and confirmed all 19.** The "How
+    checked" column says what I saw for each. I reran #11's numbers in my own terminal.
+  - **One slip I found:** the reviewer cited line 34 for #7; the refusal is on line 35.
+  - **Not checked by either of us:** three side numbers in the review that no verdict depends on: #12's "6 of Samsara's 113" and
+    "about 92 Kraken postings on Ashby", and #18's "52 shared internal_job_ids"
 
 | # | Criticism (the reviewer's point, shortened) | How checked | Verdict | What changed |
 |---|---|---|---|---|
-| 1 | Run B fails the plan's own time rule: S6 alone is 60 × 15 s = 900 s | Arithmetic against v0.1 §3 and §10 | Accepted | The deadline rule (§10): worst case per action plus a reserve, enforced in code |
-| 2 | Run A's "28 × 15 = 420 s" leaves out retry waits and the offline steps | GATE.md §4 (2 s and 4 s waits) | Accepted | The same deadline rule, with a 60 s reserve |
-| 3 | The S6 time rule doesn't count retries (one lookup ≤ 51 s) and leaves no time for S7–S8 | Arithmetic | Accepted | The worst case per action is 51 s; there is a reserve |
-| 4 | The steps break the JS2 file policy that §1 says still holds | `jsagent/policy.py` line 15 (READABLE) and `check_write` | Accepted | §6a: an approved permission change, with permission tokens |
-| 5 | The steps table is prose, so the checker can't check rules 1 and 2 | v0.1 §2 | Accepted | Paths and permission tokens in §2 |
-| 6 | No collector with retries or request counting exists; the 28 is wrong for the 404 board | `scripts/collect_snapshot.py` has no retry and no count | Accepted | S2 gets JS2's retries and counting; its budget is 30 |
-| 7 | Day 2 can't be re-collected the same day; S1 should run before S2 | `collect_snapshot.py:35` refuses an existing folder | Accepted | `<day2>-b` with my approval; S2 needs S1 |
-| 8 | The "42 vs 99" check has no draft to check, and "every number" is undefined | v0.1 §2 and §4 | Accepted | S7 writes `claims.json`; S8 checks by key; S9 renders matched claims only |
-| 9 | Edge conditions accept an empty diff or a short liveness file | v0.1 §4 | Accepted | "Complete" conditions in §4 |
-| 10 | Hashing all of PLAN.md blocks logging a reopened decision between runs | v0.1 §4 | Accepted | Only §2–§10 are hashed |
+| 1 | Run B fails the plan's own time rule: S6 alone is 60 × 15 s = 900 s | Arithmetic against v0.1 §3 and §10. **Confirmed by me:** v0.1 §3 case 3 counts each request at 15 s, and §10 gives S6 60 requests: 900 s against 420 s | Accepted | The deadline rule (§10): worst case per action plus a reserve, enforced in code |
+| 2 | Run A's "28 × 15 = 420 s" leaves out retry waits and the offline steps | GATE.md §4 (2 s and 4 s waits). **Confirmed by me:** `GATE.md` line 85: retries wait 2 s, then 4 s; v0.1's 28 × 15 = 420 s leaves them out | Accepted | The same deadline rule, with a 60 s reserve |
+| 3 | The S6 time rule doesn't count retries (one lookup ≤ 51 s) and leaves no time for S7–S8 | Arithmetic. **Confirmed by me:** v0.1 §5, "Run B's time is nearly up": it checks for one 15 s timeout, but a lookup with retries can take 51 s | Accepted | The worst case per action is 51 s; there is a reserve |
+| 4 | The steps break the JS2 file policy that §1 says still holds | `jsagent/policy.py` line 15 (READABLE) and `check_write`. **Confirmed by me:** `jsagent/policy.py` line 15: READABLE lists only config, persona, baseline, prompts and tests/fixtures | Accepted | §6a: an approved permission change, with permission tokens |
+| 5 | The steps table is prose, so the checker can't check rules 1 and 2 | v0.1 §2. **Confirmed by me:** v0.1 §2: inputs like "Day 2 raw" and "check outputs", and permissions in free text | Accepted | Paths and permission tokens in §2 |
+| 6 | No collector with retries or request counting exists; the 28 is wrong for the 404 board | `scripts/collect_snapshot.py` has no retry and no count. **Confirmed by me:** `scripts/collect_snapshot.py` has no "retry": one fetch per board | Accepted | S2 gets JS2's retries and counting; its budget is 30 |
+| 7 | Day 2 can't be re-collected the same day; S1 should run before S2 | `collect_snapshot.py:35` refuses an existing folder. **Confirmed by me:** `scripts/collect_snapshot.py` line 35 (the reviewer said 34) | Accepted | `<day2>-b` with my approval; S2 needs S1 |
+| 8 | The "42 vs 99" check has no draft to check, and "every number" is undefined | v0.1 §2 and §4. **Confirmed by me:** v0.1 §2: no step writes a claims file; §4 S7 → S8 checks S8's own output | Accepted | S7 writes `claims.json`; S8 checks by key; S9 renders matched claims only |
+| 9 | Edge conditions accept an empty diff or a short liveness file | v0.1 §4. **Confirmed by me:** v0.1 §4: S5 → S6 passes an empty diff; S6 → S7 doesn't require a line for every posting | Accepted | "Complete" conditions in §4 |
+| 10 | Hashing all of PLAN.md blocks logging a reopened decision between runs | v0.1 §4. **Confirmed by me:** v0.1 §4: the S0 row hashes all of PLAN.md | Accepted | Only §2–§10 are hashed |
 | 11 | **The 50% mass-disappearance threshold is contradicted by my own data: Samsara lost 46% in 25 days** | Recomputed from `baseline/2026-10-31/samsara.json` and the Day-1 Samsara file: 323 → 289 postings, 147 gone (46%), 113 new. **I ran this myself in my own terminal (2026-12-06) and got the same: `323 289 147 46 % gone 113 new`** | Accepted | **The counterexample that changed the plan** (below) |
-| 12 | "New" has three definitions that disagree; nothing guards against mass appearance; Kraken | v0.1 §4, §6 and GATE.md | Accepted | One definition (§6); baselines; mass appearance flagged |
-| 13 | The "fresh is not true" demonstration can't show memory being wrong, and it states the result in advance | v0.1 §6 | Accepted | The Day-1 version is the claim; the shortlist is looked up too; "not shown" if no case appears |
-| 14 | No step runs the filter on Day 2 | v0.1 §2 | Accepted | S5 filters Day 2; new kept postings join the lookups |
-| 15 | The two workers aren't in the graph | v0.1 §2 | Accepted | S4G/S4L, S5G/S5L, S6G/S6L |
-| 16 | The premortem depends on timing luck; a crashed lock holder has no owner | v0.1 §7 | Accepted | A barrier; the rule-off mode is guarded; stale-lock trigger and `--clear-lock` |
-| 17 | The injection test breaks the Day-1 hash; "no other change" needs a control; escaping | v0.1 §8 | Accepted | A separate SEEDED fixture board, a control run, seeded IDs never looked up, escaping |
-| 18 | The matrix leaves out "dropped off" and the keep verdict, and misses omissions; C3 on Greenhouse is weak | v0.1 §9 | Accepted | C6, C7, the C4(b) omission scan; Greenhouse C3 not counted |
-| 19 | Two places claim authority over budgets; the tools don't exist yet | The note in `config/budgets.json` | Accepted | §10 "Who changes them"; §13 build order |
+| 12 | "New" has three definitions that disagree; nothing guards against mass appearance; Kraken | v0.1 §4, §6 and GATE.md. **Confirmed by me:** v0.1 §6 "not in memory", §4 S5 → S6 "in the Day-2 raw file", and `GATE.md` line 48 "a labeled baseline" | Accepted | One definition (§6); baselines; mass appearance flagged |
+| 13 | The "fresh is not true" demonstration can't show memory being wrong, and it states the result in advance | v0.1 §6. **Confirmed by me:** v0.1 §6 states the result in advance and names no memory version | Accepted | The Day-1 version is the claim; the shortlist is looked up too; "not shown" if no case appears |
+| 14 | No step runs the filter on Day 2 | v0.1 §2. **Confirmed by me:** v0.1 §2: S5's inputs have no filter | Accepted | S5 filters Day 2; new kept postings join the lookups |
+| 15 | The two workers aren't in the graph | v0.1 §2. **Confirmed by me:** v0.1 §2: S4 and S5 are single rows marked "(W-G, W-L)" | Accepted | S4G/S4L, S5G/S5L, S6G/S6L |
+| 16 | The premortem depends on timing luck; a crashed lock holder has no owner | v0.1 §7. **Confirmed by me:** v0.1 §7 "the same timing": no barrier, and no one owns a crashed worker's lock | Accepted | A barrier; the rule-off mode is guarded; stale-lock trigger and `--clear-lock` |
+| 17 | The injection test breaks the Day-1 hash; "no other change" needs a control; escaping | v0.1 §8. **Confirmed by me:** v0.1 §8 sends a seeded posting through S4–S8, which breaks §4's S1 → S4 hash check | Accepted | A separate SEEDED fixture board, a control run, seeded IDs never looked up, escaping |
+| 18 | The matrix leaves out "dropped off" and the keep verdict, and misses omissions; C3 on Greenhouse is weak | v0.1 §9. **Confirmed by me:** v0.1 §9: only C1–C5, no row for dropped off or the keep verdict, and no omission check | Accepted | C6, C7, the C4(b) omission scan; Greenhouse C3 not counted |
+| 19 | Two places claim authority over budgets; the tools don't exist yet | The note in `config/budgets.json`. **Confirmed by me:** the `config/budgets.json` note names GATE.md; v0.1 §10 names §12; the tools it relies on didn't exist yet | Accepted | §10 "Who changes them"; §13 build order |
 
 **The counterexample that changed the plan (#11).** v0.1 said a board missing more than 50% of its Day-1 postings was a broken response,
 and claimed that "normal turnover over eleven days is well below half". I never checked that. My own data shows Samsara losing 46% of its

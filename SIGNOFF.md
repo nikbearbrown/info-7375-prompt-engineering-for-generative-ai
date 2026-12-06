@@ -24,8 +24,9 @@
 - **By hand (me):**
   - my decisions: the liveness budget, the premortem prediction, "new", the memory scope, 2a, the 50% (then 80%) threshold, 4a, 4b
     with c, 5a
-  - my verdicts on the reviewer's 19 criticisms. Claude checked each factual claim against the repo and showed me the output; I
-    accepted all 19 as recommended, so this was done with Claude's help
+  - my verdicts on the reviewer's 19 criticisms. I first accepted them after Claude checked the five claims about the repo. Then I
+    opened each file and each v0.1 section myself and confirmed all 19, noting what I saw for each in PLAN.md §11. I found one slip:
+    #7 cites line 34, but the refusal is on line 35
   - on 2026-12-06 I opened the lookup URLs myself:
     - the Zoox student Data Analyst posting answered `{"ok":false,"error":"Document not found"}`: gone, as recorded
     - Samsara 8141959 is live, titled "Senior Data Engineer" (retitled since Day 1), "Remote - US", base salary $99,365–$167,000, all

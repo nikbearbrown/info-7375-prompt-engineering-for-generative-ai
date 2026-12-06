@@ -30,8 +30,9 @@ returned 19 criticisms of the plan. It also read the repo, which the plan said i
 - the planted-error check had nothing to check
 - **my 50% threshold was contradicted by my own data:** Samsara lost 46% of its postings in 25 days
 
-I answered "accept the recommended, 11 = 80%, counterexample #11". The verification was done with Claude's help, and §11 of PLAN.md
-says so. The permission change was 4a, after I asked what it meant and what "Day 1 and Day 2" meant.
+I answered "accept the recommended, 11 = 80%, counterexample #11". At first that rested on Claude's checks. Later I went through all 19
+myself, against the files and a copy of v0.1, and confirmed each one. One slip: the reviewer cited line 34 of the collector, and the
+refusal is on line 35. I asked whether confirming all of them would look like rubber-stamping, so each row in §11 says what I saw. The permission change was 4a, after I asked what it meant and what "Day 1 and Day 2" meant.
 
 ## 4. The deadline
 
