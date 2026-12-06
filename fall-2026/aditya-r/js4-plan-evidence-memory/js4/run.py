@@ -269,6 +269,8 @@ def cmd_live(a):
     store = memory.VersionedStore(a.memory)
     wl = json.loads((ROOT / "config" / "watchlist.json").read_text())["postings"]
     rep = {"label": f"LIVE (JS4 run {run_id})", "budgets_sha256": bsha, "steps": {}}
+    if a.per_job_only:
+        return _per_job_only(a, run_id, run_dir, trace, store, wl, rep, budgets)
     # R2 reconnaissance (once in the assignment: ≤ 4 GETs in total)
     recon_done = list((ROOT / "raw" / "live" / "per_job").glob("*_recon_*.meta.json")) if (ROOT / "raw" / "live" / "per_job").exists() else []
     n, head = store.head()
@@ -320,6 +322,58 @@ def cmd_live(a):
     print(json.dumps({k: v for k, v in rep["steps"].items() if k != "R2"}, indent=1)[:3000])
     codes = [v["exit"] for v in rep["steps"]["R3_R4"].values()]
     return 2 if 2 in codes else 4 if 4 in codes else 3 if 3 in codes else 0
+
+
+def _r5_candidates(head, wl, live_caps):
+    cands = []
+    for k, p in head["postings"].items():
+        bo = memory.board_obs(p)
+        if p["board"].startswith("greenhouse:") and len(bo) >= 2 and bo[-1][0] == "absent_verified" \
+                and bo[-1][1] in live_caps and bo[-2][0] == "present":
+            cands.append(k)
+    return sorted(cands, key=lambda k: (k not in wl, wl.index(k) if k in wl else 0, int(k.rsplit(":", 1)[1])))
+
+
+def _per_job_only(a, run_id, run_dir, trace, store, wl, rep, budgets):
+    """PLAN §12 amendment A1: E8 calibrates on an id present in a verified-complete capture made in the latest
+    live run (R2 after R3), then R5. No board GETs. Recon budget (4 in total) is counted across runs."""
+    used = len(list((ROOT / "raw" / "live" / "per_job").glob("*_recon_*.meta.json")))
+    n, head = store.head()
+    live_caps = {c: v for c, v in head["captures"].items() if v["ingest_mode"] == "live" and v["completeness"] == "verified"
+                 and v["board"] == "greenhouse:databricks"}
+    latest = max(live_caps, key=lambda c: live_caps[c]["observed_utc"])
+    current = [k for k in wl if k.startswith("greenhouse:databricks:") and memory.board_obs(head["postings"][k])[-1] == ["present", latest]]
+    calib = current[0] if current else sorted(k for k, p in head["postings"].items() if memory.board_obs(p) and
+                                              memory.board_obs(p)[-1] == ["present", latest])[0]
+    budget = live.Budget(budgets)
+    budget.used["recon_gets_total"] = used
+    obs, budget = live.per_job(ROOT, [("databricks", calib.rsplit(":", 1)[1], calib)], run_id, trace,
+                               purpose="recon", budget=budget, budget_name="recon_gets_total")
+    body = json.loads(gzip.decompress((ROOT / obs[0]["file"]).read_bytes())) if obs else {}
+    e8 = bool(obs) and obs[0]["status"] == 200 and str(body.get("id")) == calib.rsplit(":", 1)[1]
+    rep["steps"]["R2_A1"] = {"calibration_id": calib, "calibration_capture": head["captures"][latest]["file"],
+                             "result": obs, "body_id": body.get("id"), "recon_gets_used_total": used + len(obs)}
+    rep["steps"]["E8_endpoint_answers_for_a_listed_id"] = e8
+    st = copy.deepcopy(head)
+    evs = []
+    for o in obs:
+        evs += memory.ingest_endpoint(st, o["posting"], o)
+    order = _r5_candidates(head, wl, {latest: live_caps[latest]})
+    rep["steps"]["R5_candidates"] = len(order)
+    if e8 and order:
+        reqs = [(k.split(":")[1], k.rsplit(":", 1)[1], k) for k in order]
+        obs5, _ = live.per_job(ROOT, reqs, run_id, trace, purpose="perjob", budget_name="per_job_gets_per_run")
+        for o in obs5:
+            evs += memory.ingest_endpoint(st, o["posting"], o)
+        rep["steps"]["R5"] = {"order": "watchlist first, then ascending id", "checked": len(obs5),
+                              "not_checked": len(order) - len(obs5),
+                              "status_counts": {str(s): sum(1 for o in obs5 if o["status"] == s) for s in sorted({o["status"] for o in obs5})}}
+    else:
+        rep["steps"]["R5"] = {"skipped": True, "reason": "E8 failed" if not e8 else "no candidates"}
+    store.write(st, based_on=n, writer="W-GH", label=f"LIVE per-job GETs, amendment A1 (JS4 run {run_id})", changes=evs)
+    _write(run_dir / "report.json", json.dumps(rep, indent=1) + "\n")
+    print(json.dumps({k: v for k, v in rep["steps"].items()}, indent=1)[:2500])
+    return 0 if e8 else 3
 
 
 def cmd_fresh(a):
@@ -444,6 +498,8 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("seeded", "live", "digest", "diff", "fresh"):
         p = sub.add_parser(name)
+        if name == "live":
+            p.add_argument("--per-job-only", action="store_true", help="PLAN §12 A1: calibrate E8, then R5; no board GETs")
         p.add_argument("--memory", default=str(ROOT / "memory"))
         p.add_argument("--out", default=str(ROOT / ("out" if name in ("seeded", "live", "digest") else
                                                      {"diff": "out/diff", "fresh": "evidence/fresh_is_not_true"}[name])))

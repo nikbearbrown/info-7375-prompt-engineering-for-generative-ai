@@ -1,0 +1,64 @@
+{
+ "label": "SEEDED-REPLAY (no network)",
+ "steps": [
+  {
+   "watcher": "W-GH",
+   "captures": [
+    "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz"
+   ],
+   "exit": 0
+  },
+  {
+   "watcher": "W-GH",
+   "captures": [
+    "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+    "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz",
+    "raw/js2_20261110T232115022Z_04_greenhouse_js2-no-such-board-zzz_a1.json.gz"
+   ],
+   "exit": 3
+  },
+  {
+   "watcher": "W-AB",
+   "captures": [
+    "raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz"
+   ],
+   "exit": 0
+  }
+ ],
+ "head_version": 3,
+ "unavailable_sources": [
+  "raw/js2_20261110T232115022Z_04_greenhouse_js2-no-such-board-zzz_a1.json.gz"
+ ],
+ "captures": {
+  "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz": {
+   "originally_observed_utc": "2026-11-10T23:21:15Z",
+   "origin": "JS2 agent.loop, LIVE run 20261110T232115022Z_live",
+   "js4_ingested_utc": "2026-12-06T20:54:42Z",
+   "completeness": "verified"
+  },
+  "raw/js2_20261110T232115022Z_04_greenhouse_js2-no-such-board-zzz_a1.json.gz": {
+   "originally_observed_utc": "2026-11-10T23:21:15Z",
+   "origin": "JS2 agent.loop, LIVE run 20261110T232115022Z_live",
+   "js4_ingested_utc": "2026-12-06T20:54:42Z",
+   "completeness": "unavailable"
+  },
+  "raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz": {
+   "originally_observed_utc": "2026-11-10T23:21:15Z",
+   "origin": "JS2 agent.loop, LIVE run 20261110T232115022Z_live",
+   "js4_ingested_utc": "2026-12-06T20:54:42Z",
+   "completeness": "unverifiable"
+  },
+  "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz": {
+   "originally_observed_utc": "2026-10-30T21:38:24Z",
+   "origin": "JS1 agent.watch, LIVE run 20261030T213823Z_live",
+   "js4_ingested_utc": "2026-12-06T20:54:42Z",
+   "completeness": "verified"
+  },
+  "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz": {
+   "originally_observed_utc": "2026-11-10T23:21:15Z",
+   "origin": "JS2 agent.loop, LIVE run 20261110T232115022Z_live",
+   "js4_ingested_utc": "2026-12-06T20:54:42Z",
+   "completeness": "verified"
+  }
+ }
+}

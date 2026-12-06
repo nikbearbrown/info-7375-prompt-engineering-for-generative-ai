@@ -365,7 +365,21 @@ The **producer** is `js4.digest`, which reads memory, which `js4.observe` and `j
 
 ## 12. Amendments after adoption
 
-_None yet._ Each amendment will be dated and will say what changed, why, and who decided it.
+Each amendment is dated and says what changed, why, and who decided it. Nothing above this section was edited.
+
+### A1 (2026-12-06, after live run `20261206T205449Z_live`). Proposed and applied by Claude Code; for Aditya's review
+
+- **What happened:** E8 (R2→R5) failed in the first live run, so R5 was skipped, as the plan required.
+  - The calibration id from §2/§5, "1 id present on Nov 10", was `greenhouse:databricks:6865698002`.
+  - Its per-job endpoint returned **404** at 2026-12-06T20:54:49Z.
+  - The verified-complete Databricks capture made seconds later (845 = 845) does not contain it.
+  - The second recon id, `7011263002` (present Oct 30, absent Nov 10), returned **200** with the same id. It **is** in today's capture.
+- **Why the rule was wrong:** R2 ran before R3, so it took its "listed" id from a capture 26 days old. That is an input unavailable at the step that needed it: a currently listed id exists only after R3. The plan read old memory as current, which is the failure "fresh is not true" warns about.
+- **Change:**
+  - E8's calibration id must be **present in a verified-complete capture made in the latest live run** (R2 after R3). The watchlist comes first; otherwise the smallest such id.
+  - The calibration and R5 run as `python -m js4.run live --per-job-only`, which makes no board GETs.
+- **Unchanged:** the recorded E8 failure of run 1, every budget (recon GETs: 2 used of 4, this uses 1; live runs: this is 2 of 3; per-job ≤ 30 per run), and every other edge.
+- **Who decided:** Claude Code, under Aditya's instruction to log a dated amendment when a later result changes an earlier decision. **Aditya has not reviewed it yet.**
 
 ## Change log
 

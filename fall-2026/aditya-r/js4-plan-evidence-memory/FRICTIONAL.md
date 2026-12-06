@@ -47,3 +47,17 @@ Dated entries. **Claude Code's session notes** are labeled as Claude's. They rec
 - *Also:* he accepted Δ2 with a qualification ("not observed in this response"), chose a deterministic digest with zero Claude calls, and adopted P1 as his own prediction.
 - *His check:* he ran §5's command himself. His output matched the prediction (902 = 902, 920 = 920, and the three ids absent on Oct 30). VERDICT.md attributes to him only what that output shows. The 15-id claim stays mine. PLAN §11 adds an exhaustive check as code.
 - *What his wording fixes in my Δ1 draft:* the draft fired `relisted` after "any absence or 404 observation". That includes an Ashby response whose completeness cannot be verified, and a 404 from a different endpoint. Neither is board evidence of an absence. His rule names the board observations it needs. (I first wrote here that Δ1 would have called his three ids `relisted`. That was wrong: memory records absences only for ids it has seen, so they would have been `new_to_watch`. Corrected before commit.)
+
+**7. Building it: tests that were wrong, and one that found a real bug (`67fd5709`)**
+- *Real bug:* I keyed captures by body sha256. A synthetic test with the same jobs on two days collapsed two observations into one ("already ingested"). A real board that does not change between runs would do the same. Captures are now keyed by `capture_id` = sha256(file, observed time, body hash).
+- *My tests were wrong twice:*
+  - the seeded run must exit 3, not 0, because the deliberate 404 board is unavailable (PLAN §7);
+  - a test selected the board-baseline line instead of the Oct 30 → Nov 10 line.
+  Both are corrected and listed in the commit message. The tests-first commit `49d69519` is unchanged in history.
+- *Checked:* 57 tests passed; the mutation check caught M1–M9.
+
+**8. First live run (`20261206T205449Z_live`): my plan read old memory as current**
+- **E8 failed.** The "listed" calibration id `6865698002`, taken from the Nov 10 capture, returned **404**. The live Databricks board made seconds later (845 = 845) does not contain it.
+- **The absent id `7011263002` returned 200** and is back on today's board: a real present → absent → present sequence.
+- *What I did:* followed the plan (R5 skipped) and logged amendment A1 in PLAN §12 before using it.
+- *Unexpected help from the verifier:* a digest built from seeded-only memory now **fails** verification against the folder, because the verifier finds the newer capture on disk. The tests now use a seeded-only root, and a new test keeps that rejection as a property.
