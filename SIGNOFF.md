@@ -33,7 +33,11 @@
       contingent upon an individual's ability to secure and maintain the legal right to work…". The scan's words ("sponsor", "work
       authorization", "authorized to work") don't include "right to work". Its `offices` field also says "Remote - SF Bay Area" while
       its location says "Remote - US"
-  - ⟨ETHAN: still to do: the Tel Aviv posting and the #11 command⟩
+    - the Tel Aviv posting (zoox b237c9f7…) says `"location": "Tel Aviv, IL"` and `"country": "IL"` (hybrid): Israel, which F3 read
+      as Illinois, as C3 found. **Its `descriptionPlain` is empty while `description` holds the text**, and the agent reads only
+      `descriptionPlain`. Counted afterwards: 40 Lever postings on Day 2 (11 Spotify, 29 Zoox) and 41 on Day 1 were filtered without
+      their main description
+  - ⟨ETHAN: still to do: the #11 command⟩
 - **By a test written before Claude's code:**
   - each test commit came before the code it tests:
     - memory (`3f741d3` → `820ddce`; one assertion about the saved-version format was changed with the code)
@@ -63,7 +67,9 @@
 5. **Location on Greenhouse (C3), and omissions beyond the 13 shortlisted postings (C4).** The scan's word list is incomplete: my own
    reading found "the legal right to work" in a posting the scan reported clean. The JS3 claim checker's "list of
    alternatives" bug is still unfixed.
-6. **How independent the span checks are:** after the dry-run fix, C4(a) and C5's span check share the filter's text cleaning.
+6. **The 40 Lever postings whose description the filter never read** (empty `descriptionPlain`). The JS2 parser has the same gap, so
+   JS3's results do too. Not fixed: the parser would change the filter's input after the real runs.
+7. **How independent the span checks are:** after the dry-run fix, C4(a) and C5's span check share the filter's text cleaning.
 
 **Not claiming:**
 - that the plan is right, only that the checker found it runnable

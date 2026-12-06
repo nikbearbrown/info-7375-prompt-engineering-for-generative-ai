@@ -76,6 +76,10 @@ answered 404. The sample was chosen (the JS3 shortlist, then my labels, then dat
 version, and memory holds no bare "live" flag anywhere. Example (one posting's lookup fact):
 `{"kind": "checked", "value": {"status": 404, "outcome": "gone"}, "from": {"url": "https://api.lever.co/v0/postings/zoox/5e03b357-…", "body_sha256": "…"}, "run": "B-2026-12-06", "by": "W-L"}`.
 
+**A limit found by my hand check:** the Lever parser, inherited from JS2, reads only `descriptionPlain`. For 40 Day-2 postings (11
+Spotify, 29 Zoox; 41 on Day 1) that field is empty and the text is only in `description`, so the filter judged them on their bullet
+lists alone. Found while reading the Tel Aviv posting; not fixed.
+
 **A limit:** a posting's title is overwritten by the latest day. Samsara retitled two postings on the same ID ("Data Engineer" became
 "Senior Data Engineer"), and the old title survives only in the Day-1 version.
 

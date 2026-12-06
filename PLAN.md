@@ -366,6 +366,7 @@ Later findings that reopen a decision are logged here with their date. Earlier r
 | 2026-12-06 | C2b finding: 68 of 277 "new" postings are dated before Day 1 | New IDs, old postings (likely reposts). "New" still means "not in memory" (§6), and the report lists the reposts separately | Open: whether to report reposts as new is my call |
 | 2026-12-06 | Limit: a posting's title is overwritten by the latest day | Samsara retitled two postings on the same ID (e.g. "Data Engineer" became "Senior Data Engineer"). The old title survives only in the Day-1 memory version | Reopens §6 (title history) |
 | 2026-12-06 | My hand check: the C4 omission scan missed a work-authorization sentence | Reading Samsara 8141959 myself, I found "the legal right to work", which none of the scan's words match; the scan had reported 0. The code is not changed after the run. This is the omission the plan said only my reading would catch | Reopens C4(b)'s word list |
+| 2026-12-06 | My hand check: 40 Lever postings were filtered without their description | Reading the Tel Aviv posting, I saw `descriptionPlain` empty and the text in `description`. The parser from JS2 reads only `descriptionPlain`: 40 such postings on Day 2 (11 Spotify, 29 Zoox) and 41 on Day 1. Not fixed, because it would change the filter's input after the real runs. It affects JS3's results too | Reopens the Lever parser (JS2) and the filter's input |
 
 ## 13. Build order (before S0 can trust anything)
 
