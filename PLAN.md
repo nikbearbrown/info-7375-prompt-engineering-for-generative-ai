@@ -12,8 +12,8 @@ from whatever produced the claim. It works for the fictional persona Evan Gordon
 
 - **Day 1** is the JS3 snapshot `snapshot/2026-11-25/`, already collected, with a sha256 for every raw file in `manifest.json`.
 - **Day 2** is one fresh snapshot, `snapshot/<day2>/`, collected after this plan is reviewed: the same ten boards, one GET each. It
-  is planned for 2026-12-07, and the folder is named by the date it is actually collected.
-- The two days are **about twelve days apart, not consecutive**. Both are real collections, and nothing in the diff is seeded. The only seeded
+  is collected on 2026-12-06, and the folder is named by that date.
+- The two days are **eleven days apart, not consecutive**. Both are real collections, and nothing in the diff is seeded. The only seeded
   inputs are the premortem (§7) and the injection test (§8), and each is labeled SEEDED where it appears.
 - **Two workers** share one notes file (`memory/notes.json`):
   - **W-G** watches the six Greenhouse boards: samsara, databricks, toast, klaviyo, datadog, and samsara-does-not-exist (the 404).
@@ -229,13 +229,13 @@ Later findings that reopen a decision are logged here with their date. Earlier t
 |---|---|---|---|
 | 2026-11-30 | Two workers by ATS (Greenhouse / Lever), not two scoring schemes | They watch different sources with different shapes; both share one notes file | |
 | 2026-11-30 | Reviewer: a fresh Claude Code session | The fastest independent context; a criticism counts only after I verify it | |
-| 2026-11-30 | Day 2 is a real collection, five days after Day 1 | A real diff, and real postings to have gone since | 2026-12-06: reopened. The collection didn't happen on 2026-11-30, and the deadline moved to 2026-12-08. Day 2 is now planned for 2026-12-07, about twelve days after Day 1, still a real collection. The plan names the folder `snapshot/<day2>/` |
+| 2026-11-30 | Day 2 is a real collection, five days after Day 1 | A real diff, and real postings to have gone since | 2026-12-06: reopened. Day 2 was not collected on 2026-11-30. It is collected on 2026-12-06, eleven days after Day 1, and is still a real collection. The plan names the folder `snapshot/<day2>/` |
 | 2026-11-30 | Liveness: 40 lookups (13 shortlist + up to 27 dropped-off, seed 7375) | Covers everything I'd act on, plus a sample to show list absence vs. gone | |
 | 2026-11-30 | S6 retries are capped at 20 in total, not 2 per lookup | Found while drafting (by Claude): JS2's per-request rule allows 40 + 80 = 120 requests, over the 100 ceiling. The graph had no cycle, but the run couldn't fit (§3, case 3). With the cap, S2 + S6 ≤ 28 + 60 = 88. When the retries run out, the remaining failures are "cannot tell" | |
 | 2026-11-30 | Premortem prediction: a lost update | Two whole-file writers on one notes file is the classic case | |
 | 2026-11-30 | "New" means not in memory; the posting date is the check | Memory is what the agent actually knows; the date fails differently | |
 | 2026-11-30 | Memory holds every seen ID with its source; full facts only for kept / cannot-tell | Enough for the diff, without thousands of unchecked facts | |
 | 2026-12-06 | Two runs: A (S0–S5) and B (S0, S6–S8), each with the JS2 budgets, plus S6's time rule | Found by Claude while re-reading the draft: one run held S2 and S6, whose worst case (88 requests × 15 s ≈ 1,300 s) is three times the 420 s ceiling. The graph had no cycle, but the run couldn't fit (§3, case 3). I kept the ceiling instead of raising it so the plan would fit | |
-| 2026-12-06 | A board missing more than 50% of its Day-1 postings on Day 2 is "needs review", not gone | A partial response must not become hundreds of "gone" postings. Normal turnover over twelve days is well below half | |
+| 2026-12-06 | A board missing more than 50% of its Day-1 postings on Day 2 is "needs review", not gone | A partial response must not become hundreds of "gone" postings. Normal turnover over eleven days is well below half | |
 | 2026-12-06 | The 27 dropped-off lookups go first to postings I labeled in JS3, then to data-related titles | "Fresh is not true" is shown on jobs I judged by hand, not on sales jobs. The cost: a chosen sample gives no site-wide rate, and the plan claims none | |
 | 2026-12-06 | Pay is reported and checked, but nothing relies on it | The filter has no pay rule. The check makes sure a reported number matches the posting | |
