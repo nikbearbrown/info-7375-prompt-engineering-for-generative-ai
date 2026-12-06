@@ -58,7 +58,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
   - All supported does not mean true: 44 of the 45 jobs are from Palantir, and every check uses the employer's own data.
 - **What I checked, changed, or learned:**
   - **What I learned:** I learned that a check passing does not prove every claim is true. It only shows that the claim passed that particular check.
-- **From Claude, accepted / changed / rejected:** *(Varnika)*
+- **From Claude, accepted / changed / rejected:** Accepted.
 - **Trace:** EVIDENCE.md; `runs/2026-12-06T230929Z/checks.json`, `summary-check.json`, `summary-planted-check.json`.
 
 ### 2026-12-06 — Two workers, and how much they disagree
@@ -69,7 +69,7 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
   - 11 of Claude's MATCH replies also mention clearance.
 - **What I checked, changed, or learned:**
   - **What I learned:** I learned that two workers can reach different conclusions from the same information. I still need to understand why they disagree and what evidence supports each answer.
-- **From Claude, accepted / changed / rejected:** *(Varnika)*
+- **From Claude, accepted / changed / rejected:** Accepted.
 - **Trace:** WORKERS.md; `state/notes.json`; `runs/2026-12-06T230929Z/claude/`.
 
 ### 2026-12-06 — Premortem, then the failure tests
@@ -82,5 +82,5 @@ My log of what I tried, what happened, what I checked or changed, and what I acc
 - **What I checked, changed, or learned:**
   - **What I learned:** I predicted that stale writes could lose information and that the version check would prevent this. The tests showed that prediction was correct, but the injection test left an open question: one MATCH result does not prove whether the worker judged the job facts or was influenced by the posting's instruction.
   - **Still unresolved:** T1 and T1m force one order of reads and writes and say nothing about real timing. T2 is one reply.
-- **From Claude, accepted / changed / rejected:** *(Varnika)*
+- **From Claude, accepted / changed / rejected:** Accepted. Keep the T2 caveat that one Claude response cannot establish whether the MATCH verdict was influenced by the injected instruction.
 - **Trace:** `premortem/PREDICTION.md`; WORKERS.md; `premortem/t1/`, `premortem/t1-memory/`, `premortem/t2/`.

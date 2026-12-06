@@ -71,7 +71,7 @@ Left out: caches, credentials (there are none), my real résumé, and the Claude
 
 ## Sign-off — Job-Search Agent 4
 
-*(Draft by Claude Code from the record. Varnika: check it, change it, and sign or withhold it in your own words.)*
+*Drafted by Claude Code from the record; the stale-write bullet is in my wording. I read it and signed it as it stands.*
 
 **Checked**
 - The copies are JS2's and JS3's code, byte for byte: `check_copies` before every run, and `test_a_changed_copy_stops_before_any_request`.
@@ -80,7 +80,7 @@ Left out: caches, credentials (there are none), my real résumé, and the Claude
 - Every claim was checked by separate code, labeled by kind; both planted errors were caught (EVIDENCE.md).
 - Every summary number was recomputed by separate code (S11), and a planted wrong number was refused.
 - Worker B stayed within its budget: `test_the_sixty_call_limit_stops_and_the_rest_are_not_run`, `test_the_fifteen_minute_clock_stops_s9`; the real S9 clock record.
-- Stale writes are refused and merged without losing anything: T1 (notes) and T1m (memory), with a labeled broken writer for comparison, after my premortem.
+- The tested stale-write interleavings are refused and merged without losing the tested updates: T1 (notes) and T1m (memory), with a labeled broken writer for comparison, after my premortem.
 - Text in a posting is data: T2, with one real Claude reply and two stub replies.
 
 **How**
@@ -101,7 +101,7 @@ Left out: caches, credentials (there are none), my real résumé, and the Claude
 - That two workers agreeing is confirmation.
 - That anything was learned or trained.
 
-**Signed or withheld:** *(Varnika)*
+**Signed or withheld:** Signed, Varnika M, 2026-12-06.
 
 ## Driver's seat
 
