@@ -213,3 +213,16 @@ test('E_liveness: absent-from-listing cannot produce gone; a listing URL cannot 
   assert.match(fails(checkEdge('E_liveness', { toCheck: ['4'], liveness: [{ id: '4', status: 'live', http_status: 200, url: listing }], hosts })), /single-posting/);
   passes(checkEdge('E_liveness', { toCheck: ['4'], liveness: [{ id: '4', status: 'unconfirmed', http_status: null, reason: 'absent from listing; single-posting fetch refused', url: posting }], hosts }));
 });
+
+// Fix 4h (review #6, partial): no silent pass on an empty claims list or a missing hash.
+test('E_claims: an empty claims[] for a non-empty shortlist fails; each shortlisted posting needs a claim', () => {
+  assert.match(fails(checkEdge('E_claims', { shortlist: ['1'], claims: [] })), /no claims/);
+  assert.match(fails(checkEdge('E_claims', { shortlist: ['1', '2'], claims: [{ claim_id: 'c1', posting_id: '1', type: 'location', method: 'rule', value: 'Remote' }] })), /2.*no claim/);
+  passes(checkEdge('E_claims', { shortlist: [], claims: [] }));
+});
+
+test('E_raw_listing: a missing recorded sha256 fails instead of skipping the hash check', () => {
+  const gh = rawFile(JSON.stringify({ jobs: [{ id: 101 }] }));
+  assert.match(fails(checkEdge('E_raw_listing', { system: 'greenhouse', path: gh.path })), /sha256/);
+  assert.match(fails(checkEdge('E_raw_listing', { system: 'greenhouse', path: gh.path, sha256: null })), /sha256/);
+});
