@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { topoSort, checkRunnable, checkPlan } from '../src/plan-check.mjs';
+import { checkRequest } from '../src/policy.mjs';
 
 const BUDGET = { max_http_requests: 10, max_claude_calls: 2, wall_seconds: 60, liveness_max_per_board: 3, max_retries: 0 };
 const PERMS = { hosts: ['boards-api.greenhouse.io'], write_roots: ['out/'], protected: ['budget.json', 'plan.json'], claude_allowed: true };
@@ -16,7 +17,7 @@ function goodPlan() {
     artifacts: { cfg: 'budget.json', raw: 'out/raw.json', norm: 'out/norm.json', rep: 'out/rep.json' },
     steps: [
       { id: 'a', tool: 'src/a.mjs', binaries: ['node'], depends_on: [], inputs: ['cfg'], outputs: ['raw'],
-        permissions: { network: ['boards-api.greenhouse.io'], writes: ['out/raw.json'], claude: false }, cost: { http_per_board: 1 } },
+        permissions: { network: ['boards-api.greenhouse.io'], requests: ['https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true'], writes: ['out/raw.json'], claude: false }, cost: { http_per_board: 1 } },
       { id: 'b', tool: 'src/b.mjs', binaries: ['node'], depends_on: ['a'], inputs: ['raw'], outputs: ['norm'],
         permissions: { network: [], writes: ['out/norm.json'], claude: false }, cost: { http_per_board: 'budget.liveness_max_per_board' } },
       { id: 'c', tool: 'src/c.mjs', binaries: ['node', 'claude'], depends_on: ['b'], inputs: ['norm'], outputs: ['rep'],
@@ -172,4 +173,42 @@ test('checkRunnable never mutates the plan', () => {
   const before = JSON.stringify(p);
   checkRunnable(p, opts());
   assert.equal(JSON.stringify(p), before);
+});
+
+// Fix 4b (PLAN.md Revision 1): request path shapes are checked against the policy, not just hosts.
+test('ACYCLIC BUT NOT RUNNABLE: a step needs a request path the policy denies', () => {
+  const p = goodPlan();
+  p.steps[0].permissions.requests.push('https://boards-api.greenhouse.io/v1/boards/{token}/jobs/{id}/questions');
+  const r = checkPlan(p, opts());
+  assert.equal(r.acyclic, true);
+  assert.equal(r.runnable, false);
+  assert.deepEqual(kinds(r), ['request_not_permitted']);
+  assert.match(r.problems[0].detail, /jobs\/123456\/questions.*path not on the allow-list/);
+});
+
+test('a single-posting liveness request is runnable under the JS4 policy', () => {
+  const p = goodPlan();
+  p.steps[0].permissions.requests.push('https://boards-api.greenhouse.io/v1/boards/{token}/jobs/{id}');
+  assert.equal(checkPlan(p, opts()).runnable, true);
+});
+
+test('review counterexample #1 reproduced: under a listing-only policy the liveness request is not runnable', () => {
+  const p = goodPlan();
+  p.steps[0].permissions.requests.push('https://boards-api.greenhouse.io/v1/boards/{token}/jobs/{id}');
+  const listingOnly = req => { const r = checkRequest(req); return r.decision === 'allow' && r.kind !== 'listing' ? { decision: 'deny', reason: 'path not on the allow-list' } : r; };
+  const r = checkPlan(p, opts({ checkRequest: listingOnly }));
+  assert.equal(r.acyclic, true);
+  assert.deepEqual(kinds(r), ['request_not_permitted']);
+});
+
+test('a step with network hosts but no declared request shapes is not runnable', () => {
+  const p = goodPlan();
+  delete p.steps[0].permissions.requests;
+  assert.deepEqual(kinds(checkPlan(p, opts())), ['request_not_declared']);
+});
+
+test('a request to a host the step did not declare is reported', () => {
+  const p = goodPlan();
+  p.steps[0].permissions.requests.push('https://api.lever.co/v0/postings/{token}?mode=json');
+  assert.ok(kinds(checkPlan(p, opts({ permissions: { ...PERMS, hosts: [...PERMS.hosts, 'api.lever.co'] } }))).includes('host_not_allowed'));
 });
