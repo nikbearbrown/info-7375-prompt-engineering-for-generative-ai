@@ -70,7 +70,7 @@ def apply_observation(state, obs):
         d = {"status": b["status"], "baseline": last is None,
              "live_before": sum(1 for p in mine.values()
                                 if p["status"] == "live"),
-             "new": [], "gone_from_live": [], "gone_from_unknown": [],
+             "new": [], "baseline_recorded": [], "gone_from_live": [], "gone_from_unknown": [],
              "to_unknown": [], "from_unknown": [], "reappeared": [],
              "still_live": 0}
         new["boards"][bkey] = {"last_observed_at": obs["observed_at"],
@@ -93,8 +93,8 @@ def apply_observation(state, obs):
                         "board": bkey, "title": p["title"], "status": "live",
                         "first_seen": seen, "last_seen": seen,
                         "gone_since": None}
-                    if last is not None:
-                        d["new"].append(k)
+                    (d["new"] if last is not None
+                     else d["baseline_recorded"]).append(k)
                     continue
                 {"gone": d["reappeared"], "unknown": d["from_unknown"]}.get(
                     old["status"], []).append(k)
@@ -123,12 +123,14 @@ def apply_observation(state, obs):
 
 def equation_problems(diff):
     """PLAN v1 §4, S3 edge: per board, live_after = live_before
-    - gone_from_live - to_unknown + new + reappeared + from_unknown."""
+    - gone_from_live - to_unknown + new + reappeared + from_unknown
+    + baseline_recorded (added 2026-12-06 after logs/js4-01)."""
     bad = []
     for bkey, d in diff["boards"].items():
         want = (d["live_before"] - len(d["gone_from_live"])
                 - len(d["to_unknown"]) + len(d["new"])
-                + len(d["reappeared"]) + len(d["from_unknown"]))
+                + len(d["reappeared"]) + len(d["from_unknown"])
+                + len(d.get("baseline_recorded", [])))
         if want != d["live_after"]:
             bad.append(f"{bkey}: equation gives {want}, diff says "
                        f"live_after {d['live_after']}")

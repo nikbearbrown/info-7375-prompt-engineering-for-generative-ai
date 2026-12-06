@@ -247,3 +247,13 @@ Whether each edge halts or works per item is in §4's last column. In addition:
 - Under S7 → S8, "nothing withdrawn" now has to mean every claim was checked: an empty result must say *why* it is empty.
 
 **Code written before this version (not run on any real data):** `agent/memory.py`, `agent/js4.py` S0–S3, and their tests (`e7edfa5`, `39da73a`, `4bb7b37`). They will be changed to match v1 before the first run. The first run happens only after this file is committed.
+
+### Reopened after the first run (2026-12-06 16:31 ET)
+
+The first day-1 run was **stopped by the S3 edge check**, and nothing was written (`logs/js4-01-day1-stopped-by-equation.md`). The equation above has no term for a board's first observation. On the baseline, postings are recorded but not reported as new, so all 3,117 "came from nowhere".
+
+**Decision:** add `+ baseline_recorded` to the equation. The equation in §4 is now:
+
+`live_after = live_before − gone_from_live − to_unknown + new + reappeared + from_unknown + baseline_recorded`
+
+This was found by running, not by the review. The v1 text above is left as it was.
