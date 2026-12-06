@@ -62,12 +62,22 @@ B1. Which failure do I want to trigger? Pick one:
 - (b) the two-watcher race again, on today's live responses;
 - (c) something else I name.
 
-> 
-
 B2. Before it runs: what exactly do I predict will happen (which writes succeed, which are rejected, which
 revision the file ends at), and what will my design **not** catch?
 
-> 
+**Answered by Ashwin in chat on 2026-12-06**, after the first live run and before any second trigger existed, and
+pasted here unchanged by Claude Code (B1 and B2 together, as he sent them). This is his second version. His first
+version and Claude Code's rubric feedback on it, which named gaps but drafted no wording, are in
+`review/2026-12-06-part-B-first-draft-and-feedback.md`.
+
+> B1. I choose the two-watcher race using the December 6 saved live responses. Start with empty notes at revision 0 in a separate directory labeled SEEDED. Leave my live memory unchanged. This repeats the earlier race mechanism on newer data; it is not a new failure mechanism.
+>
+> B2.
+>
+> 1. With the protected version, I expect one watcher to commit first. The other should receive either stale-write rejection or lock-busy, depending on timing. After rereading and rebasing, it should commit successfully. Neither update should be lost.
+> 2. The protected notes should finish at revision 2 with both boards’ updates. In the deliberately wrong version, with both watchers writing from the same starting snapshot, I predict both writes will report success but the final notes will retain only one board’s update. I do not predict which board wins.
+> 3. I will check the worker logs for starting revisions, commit results, stale-write or lock-busy events, and the rebase. I will compare the final notes with both expected board updates. The protected prediction fails if either update is missing or the final revision is not 2. The wrong-version prediction fails if both updates survive.
+> 4. Even if the protection works, it cannot establish that the postings are accurate. Bad source data, a shared parsing bug or an incorrect claim can still enter a valid update. The two watchers use common code, so they are not independent checks of truth.
 
 ---
 
