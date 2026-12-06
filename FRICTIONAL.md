@@ -1,12 +1,12 @@
 # FRICTIONAL — honest log
 
-> **DRAFT for Ethan to rewrite in his own words.** Claude wrote this from the session record: the prompts are quoted as typed, and the
+> **DRAFT for Ethan to rewrite in his own words.** Claude wrote this from the session record: my requests are paraphrased, and the
 > facts, numbers and commit messages are real. Replace the wording, keep what's true, and remove anything you don't agree with.
 
 ## 1. Starting point and the plan before anything ran
 
 I copied my submitted JS3 agent into a new local repo: the code, the 158 tests, FILTER.md v1.3 and the Nov 25 snapshot, without JS3's
-write-ups. I asked Claude to "start by building the PLAN.md. Build it and ask questions to me for information is needed". It came back
+write-ups. I asked Claude to build PLAN.md first and to ask me for whatever information it needed. It came back
 with four questions, and I chose the recommended option on each:
 - 40 liveness lookups
 - a lost update as my premortem prediction
@@ -15,38 +15,38 @@ with four questions, and I chose the recommended option on each:
 
 ## 2. Decisions I made on the draft
 
-I asked Claude to "suggest what edits i can make for the PLAN.md", and then "Do A change first Then explain 2,3,4,5". Its re-read had
-found gaps:
+I asked Claude what edits I could make to PLAN.md, had it make the date change first, and then had it explain the other four. Its
+re-read had found gaps:
 - **The time budget.** One run held both network steps, and the worst case (88 requests × 15 s) was three times the 420 s limit: no
-  cycles, but not runnable. Before choosing two runs (2a), I asked "is A the best option as per this assignment and its requirements?".
+  cycles, but not runnable. Before choosing two runs (2a), I asked whether that was the best option for this assignment's requirements.
 - **The mass-disappearance threshold:** I chose 50%.
-- **The liveness sample:** "4b with c filling the rest". The dropped-off postings I labeled in JS3 come first, then data titles.
+- **The liveness sample:** 4b, with c filling the rest. The dropped-off postings I labeled in JS3 come first, then data titles.
 - **Pay (5a):** relied on for nothing.
 
 ## 3. The review, and verifying it myself
 
-I didn't know what the review session was and asked "what is the review session?". A fresh Claude Code session reviewed v0.1 and
+I didn't know what the review session was, so I asked. A fresh Claude Code session reviewed v0.1 and
 returned 19 criticisms of the plan. It also read the repo, which the plan said it wouldn't. The biggest:
 - JS2's permission policy blocked the plan's own steps
 - the planted-error check had nothing to check
 - **my 50% threshold was contradicted by my own data:** Samsara lost 46% of its postings in 25 days
 
-I answered "accept the recommended, 11 = 80%, counterexample #11". I asked "What is 4a meaning" and "what deos day 1 and day 2 mean?"
-before approving the permission change.
+I accepted the recommendations, set the threshold to 80%, and chose #11 as the counterexample. Before approving the permission change,
+I asked what option 4a meant and what "Day 1" and "Day 2" meant.
 
 At first my acceptance rested on Claude's checks. Later I went through all 19 myself, one by one, against the files and a copy of v0.1.
 Two questions I asked along the way:
-- **"btw have these claims being checked and confirmed by claude before?"** The answer: Claude had checked only the five claims about
+- **I asked whether Claude had already checked them.** The answer: Claude had checked only the five claims about
   the repo, and had judged the other fourteen by reading. §11 had implied more, so it was corrected to say exactly who checked what.
-- **"What happens if i confirm all ? Will it cause me to lose marks?"** To avoid rubber-stamping, each row in §11 says what I saw.
+- **I asked whether confirming all of them would cost marks.** To avoid rubber-stamping, each row in §11 says what I saw.
 
 I found one slip: the reviewer cited line 34 of the collector, and the refusal is on line 35. I also reran the counterexample's numbers
 in my own terminal: `323 289 147 46 % gone 113 new`.
 
 ## 4. The deadline and GitHub
 
-I first said the deadline was "8 Nov" and then corrected it to Dec 6, 11:59 pm. I asked Claude not to mention any extension in the
-plan, and it removed a line that said the deadline had moved. I also told it "wait , don't commit anything to githbub yet": every commit
+I first gave the wrong deadline and then corrected it to Dec 6, 11:59 pm. I asked Claude not to mention any extension in the
+plan, and it removed a line that said the deadline had moved. I also told it not to commit anything to GitHub yet: every commit
 was local, and the repo has no remote.
 
 ## 5. What the dry runs caught before any real request
@@ -77,8 +77,8 @@ independent than the plan claimed, and that's logged.
 
 - **The lost update (my first prediction).** It came true with the revision rule off. With it on, the stale write was rejected and
   recomputed. A worker killed while holding the lock was reported as a stale lock, not broken.
-- **A worker killed mid-write.** I asked "can i write the premortem and then run something again?", then "give me the best possble
-  premortem". Claude drafted the prediction and I adopted it, and it was committed before the trigger existed. **All 7 points were
+- **A worker killed mid-write.** I asked whether I could still write a premortem and run something again, then asked for the strongest
+  possible version. Claude drafted the prediction and I adopted it, and it was committed before the trigger existed. **All 7 points were
   right,** including the weakness I predicted: a killed write leaves no trace in the log. One thing I didn't predict: the leftover
   temporary file is labeled version 2 but holds different content from the real version 2.
 
@@ -107,16 +107,15 @@ Both findings came from my reading, not from any check. They're logged in PLAN �
   run on the saved Day-2 data, found **28 postings Lever marks remote that F3 doesn't**, 16 of them in the US, including the
   shortlisted Spotify "Backend Engineer - Data Infrastructure" (48; 53 with the remote bonus). A C8 row records that years and skills
   were checked in JS3, not in JS4. Both were labeled as added after the runs.
-- I asked "is it ok for claude to write both the generators and the checks according to the assignment requirements?". The answer
+- I asked whether the assignment allows Claude to write both the generators and the checks. The answer
   became the first line of my §14 independence verdicts.
-- When I asked whether PLAN.md was correct with no extra content, and "why is this included if they was a second run" about the "not
-  yet run" status, Claude:
+- When I asked whether PLAN.md was correct with no extra content, and why it still said "not yet run" after the runs, Claude:
   - labeled the status as before and after the runs
   - fixed a quote in §11 that said "eleven days" where the reviewed plan said "twelve"
   - logged two options the plan describes but the runners never built
 - The reviewer's full reply went into PLAN.md as Appendix A.
-- **I said "Don't include the deadline criticism".** It's gone from every file, and the appendix notes that one item about the course
-  schedule isn't reproduced. When an old commit message still said "20 criticisms", I said "Change this". That rewrote the git history
+- **I asked for the deadline criticism to be left out.** It's gone from every file, and the appendix notes that one item about the course
+  schedule isn't reproduced. When an old commit message still said "20 criticisms", I had it changed. That rewrote the git history
   from that commit on: commit times and contents are unchanged, but the commit IDs are new. The quoted IDs were updated, including one
   string in the premortem's `result.json`, by hand and disclosed.
 
@@ -135,7 +134,7 @@ Both findings came from my reading, not from any check. They're logged in PLAN �
   - the second premortem renamed to just "Premortem"
 - **Rejected:**
   - Claude's advice to skip the "what would surprise me" line. I ran a new premortem instead
-  - Claude's suggested §14 lines for C3b and C8, after I asked "is this really necessary?"
+  - Claude's suggested §14 lines for C3b and C8, after I asked whether they were necessary
   - keeping the schedule criticism in the review
   - leaving the old commit message, and the old ID in `result.json`, as they were
 - **Claude's mistakes that were caught:**
@@ -152,7 +151,7 @@ Both findings came from my reading, not from any check. They're logged in PLAN �
 generator can quietly share its assumptions; "listed on Nov 25" is not "open today"; the two things only my reading caught were things
 no check was looking for.⟩
 
-**Traceability:** the prompts above are from 2026-11-30 and 2026-12-06. `git log --oneline` shows each step in order:
+**Traceability:** the requests above are from 2026-11-30 and 2026-12-06. `git log --oneline` shows each step in order:
 - "PLAN.md v0.1", then "PLAN.md v1: the review (19 criticisms of the plan…)"
 - the "Test first" commits before each "Build" commit
 - the dry-run fixes
