@@ -120,12 +120,34 @@ test('E_claims: claims only about shortlisted postings, known types and methods,
   assert.match(fails(checkEdge('E_claims', { shortlist: ['1', '2'], claims: [claims[0], { ...claims[1], claim_id: 'c1' }] })), /duplicate/);
 });
 
-// ---- E_diff
-test('E_diff: added/removed/kept equal the sets recomputed from listing ids and remembered live ids', () => {
-  const ctx = { listingIds: ['1', '2', '3'], memoryLiveIds: ['2', '3', '4'], diff: { added: ['1'], removed: ['4'], kept: ['2', '3'] } };
+// ---- E_diff (fix 4e, review #3: scoped per board)
+const SP = ['0b1f6c3e-1111-4a2b-9c3d-00000000000a', '0b1f6c3e-1111-4a2b-9c3d-00000000000b'];
+test('E_diff: per board, added/removed/kept equal the sets recomputed from that board\'s listing and remembered live ids', () => {
+  const ctx = {
+    boards: [{ board: 'gh-a', listing_ok: true, listingIds: ['1', '2', '3'], memoryLiveIds: ['2', '3', '4'] }],
+    diff: { boards: { 'gh-a': { added: ['1'], removed: ['4'], kept: ['2', '3'] } }, excluded: [] },
+  };
   passes(checkEdge('E_diff', ctx));
-  assert.match(fails(checkEdge('E_diff', { ...ctx, diff: { added: ['1'], removed: [], kept: ['2', '3'] } })), /removed/);
-  assert.match(fails(checkEdge('E_diff', { ...ctx, diff: { added: ['1', '2'], removed: ['4'], kept: ['3'] } })), /added/);
+  assert.match(fails(checkEdge('E_diff', { ...ctx, diff: { boards: { 'gh-a': { added: ['1'], removed: [], kept: ['2', '3'] } }, excluded: [] } })), /gh-a removed/);
+  assert.match(fails(checkEdge('E_diff', { ...ctx, diff: { boards: { 'gh-a': { added: ['1', '2'], removed: ['4'], kept: ['3'] } }, excluded: [] } })), /gh-a added/);
+});
+
+const failedSpotify = {
+  boards: [
+    { board: 'gh-a', listing_ok: true, listingIds: ['1', '2'], memoryLiveIds: ['2'] },
+    { board: 'lv-spotify', listing_ok: false, listingIds: [], memoryLiveIds: SP },
+  ],
+};
+test('E_diff: a failed Spotify listing with a correct diff (Spotify excluded, nothing removed) passes', () => {
+  passes(checkEdge('E_diff', { ...failedSpotify, diff: { boards: { 'gh-a': { added: ['1'], removed: [], kept: ['2'] } }, excluded: ['lv-spotify'] } }));
+});
+
+test('E_diff: a diff that removes every Spotify id after a failed Spotify listing fails', () => {
+  const bad = { boards: { 'gh-a': { added: ['1'], removed: [], kept: ['2'] }, 'lv-spotify': { added: [], removed: SP, kept: [] } }, excluded: [] };
+  assert.match(fails(checkEdge('E_diff', { ...failedSpotify, diff: bad })), /lv-spotify.*listing failed/);
+  // nor may the failed board's remembered ids be carried as kept (live)
+  const keptAsLive = { boards: { 'gh-a': { added: ['1'], removed: [], kept: ['2'] }, 'lv-spotify': { added: [], removed: [], kept: SP } }, excluded: ['lv-spotify'] };
+  assert.match(fails(checkEdge('E_diff', { ...failedSpotify, diff: keptAsLive })), /lv-spotify/);
 });
 
 // ---- E_liveness

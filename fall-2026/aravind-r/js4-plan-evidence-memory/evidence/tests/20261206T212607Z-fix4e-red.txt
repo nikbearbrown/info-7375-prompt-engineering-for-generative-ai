@@ -1,0 +1,144 @@
+# RED: fix 4e tests (E_diff per board) before the change  (20261206T212607Z, node v20.20.2, at commit 045f62e4)
+# node --test test/edges.test.mjs
+TAP version 13
+# Subtest: canonicalJson sorts keys at every depth; contentHash is its SHA-256
+ok 1 - canonicalJson sorts keys at every depth; contentHash is its SHA-256
+  ---
+  duration_ms: 2.187125
+  ...
+# Subtest: every predicate named in the registry is a function
+ok 2 - every predicate named in the registry is a function
+  ---
+  duration_ms: 0.100291
+  ...
+# Subtest: checkEdge refuses an unknown predicate name instead of passing it
+ok 3 - checkEdge refuses an unknown predicate name instead of passing it
+  ---
+  duration_ms: 0.589458
+  ...
+# Subtest: E_config: budget integers in range, retries 0, every board host allowed
+ok 4 - E_config: budget integers in range, retries 0, every board host allowed
+  ---
+  duration_ms: 0.568333
+  ...
+# Subtest: E_raw_listing: file exists, parses, jobs[] N >= 1, ids match the board format, sha256 matches
+ok 5 - E_raw_listing: file exists, parses, jobs[] N >= 1, ids match the board format, sha256 matches
+  ---
+  duration_ms: 2.196041
+  ...
+# Subtest: E_memory_read: absent memory is a baseline; present memory has version, matching hash, provenance on every posting
+ok 6 - E_memory_read: absent memory is a baseline; present memory has version, matching hash, provenance on every posting
+  ---
+  duration_ms: 0.314708
+  ...
+# Subtest: E_normalized: count = raw count minus skipped null ids, unique ids, https url, provenance tied to the raw file
+ok 7 - E_normalized: count = raw count minus skipped null ids, unique ids, https url, provenance tied to the raw file
+  ---
+  duration_ms: 0.126667
+  ...
+# Subtest: E_scores: one score per posting, valid decisions, shortlist only keeps/cannot_tell and within budget
+ok 8 - E_scores: one score per posting, valid decisions, shortlist only keeps/cannot_tell and within budget
+  ---
+  duration_ms: 0.138875
+  ...
+# Subtest: E_claims: claims only about shortlisted postings, known types and methods, quotes and numbers present
+ok 9 - E_claims: claims only about shortlisted postings, known types and methods, quotes and numbers present
+  ---
+  duration_ms: 0.376541
+  ...
+# Subtest: E_diff: per board, added/removed/kept equal the sets recomputed from that board's listing and remembered live ids
+not ok 10 - E_diff: per board, added/removed/kept equal the sets recomputed from that board's listing and remembered live ids
+  ---
+  duration_ms: 0.712125
+  location: './test/edges.test.mjs:125:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    fails (file:///Users/aravindravi/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/info-7375-prompt-engineering-for-generative-ai/fall-2026/aravind-r/js4-plan-evidence-memory/test/edges.test.mjs:16:29)
+    TestContext.<anonymous> (file:///Users/aravindravi/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/info-7375-prompt-engineering-for-generative-ai/fall-2026/aravind-r/js4-plan-evidence-memory/test/edges.test.mjs:131:16)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: E_diff: a failed Spotify listing with a correct diff (Spotify excluded, nothing removed) passes
+ok 11 - E_diff: a failed Spotify listing with a correct diff (Spotify excluded, nothing removed) passes
+  ---
+  duration_ms: 0.067917
+  ...
+# Subtest: E_diff: a diff that removes every Spotify id after a failed Spotify listing fails
+not ok 12 - E_diff: a diff that removes every Spotify id after a failed Spotify listing fails
+  ---
+  duration_ms: 0.086917
+  location: './test/edges.test.mjs:145:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    fails (file:///Users/aravindravi/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/info-7375-prompt-engineering-for-generative-ai/fall-2026/aravind-r/js4-plan-evidence-memory/test/edges.test.mjs:16:29)
+    TestContext.<anonymous> (file:///Users/aravindravi/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/info-7375-prompt-engineering-for-generative-ai/fall-2026/aravind-r/js4-plan-evidence-memory/test/edges.test.mjs:147:16)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: E_liveness: one record per id to check; gone needs a 404 or absence; live needs a 200; host allowed
+ok 13 - E_liveness: one record per id to check; gone needs a 404 or absence; live needs a 200; host allowed
+  ---
+  duration_ms: 1.155375
+  ...
+# Subtest: E_verdicts: one verdict per claim, named check, supported quotes carry an offset
+ok 14 - E_verdicts: one verdict per claim, named check, supported quotes carry an offset
+  ---
+  duration_ms: 0.131625
+  ...
+# Subtest: E_commit: version went up from the version read, hash valid, written by this run
+ok 15 - E_commit: version went up from the version read, hash valid, written by this run
+  ---
+  duration_ms: 0.189791
+  ...
+# Subtest: E_summary: run id and every count present as a non-negative integer
+ok 16 - E_summary: run id and every count present as a non-negative integer
+  ---
+  duration_ms: 0.141875
+  ...
+# Subtest: E_summary_checked: the summary-vs-trace check passed with no mismatches
+ok 17 - E_summary_checked: the summary-vs-trace check passed with no mismatches
+  ---
+  duration_ms: 0.080542
+  ...
+# Subtest: E_liveness: absent-from-listing cannot produce gone; a listing URL cannot back live or gone
+ok 18 - E_liveness: absent-from-listing cannot produce gone; a listing URL cannot back live or gone
+  ---
+  duration_ms: 0.220375
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 16
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 86.941375
