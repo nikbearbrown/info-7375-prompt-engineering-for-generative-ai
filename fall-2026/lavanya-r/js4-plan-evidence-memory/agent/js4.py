@@ -17,7 +17,7 @@ import re
 import subprocess
 import sys
 
-from agent import corpus, loop, memory, net, providers
+from agent import claude_call, corpus, loop, memory, net, providers
 from agent.policy import Policy, no_approval
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -55,8 +55,13 @@ def js4_budget_mismatches(plan_text, limits):
     return bad
 
 
-def gate(policy, *, live, need_claude=False, git=subprocess.run):
-    """S0. Returns (board_limits, js4_limits) or raises GateRefused."""
+CLEAN_PATHS = ["PLAN.md", "FILTER.md", "agent/", "config/", "score/prompts/"]
+
+
+def gate(policy, *, live, need_claude=False, git=subprocess.run,
+         probe=claude_call.probe):
+    """S0 (PLAN v1 §4). Returns (board_limits, js4_limits, info) or raises
+    GateRefused. info has git HEAD and the probe's raw reply."""
     problems = []
     limits = {k: v for k, v in json.loads(
         policy.read_bytes("config/budgets.json")).items()
@@ -68,24 +73,31 @@ def gate(policy, *, live, need_claude=False, git=subprocess.run):
         if not k.startswith("_")}
     problems += js4_budget_mismatches(
         policy.read_bytes("PLAN.md").decode(), js4)
-    r = git(["git", "status", "--porcelain", "PLAN.md"], cwd=ROOT,
+    r = git(["git", "status", "--porcelain", "--"] + CLEAN_PATHS, cwd=ROOT,
             capture_output=True, text=True)
     if r.returncode != 0 or r.stdout.strip():
-        problems.append("PLAN.md has uncommitted changes (or git failed): "
-                        "the plan must be committed before a run")
-    if live and not (MEM / "seen.json").exists():
+        problems.append("uncommitted changes in " + " ".join(CLEAN_PATHS) +
+                        " (or git failed): the plan and code must be "
+                        "committed before a run")
+    head = git(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+               text=True).stdout.strip()
+    has_memory = (MEM / "seen.json").exists()
+    if live and not has_memory:
         problems.append("live run with no memory/seen.json: run day 1 "
                         "(the replay) first, or nothing can be new or gone")
-    if need_claude:
-        try:
-            v = git(["claude", "--version"], capture_output=True, text=True)
-            if v.returncode != 0:
-                problems.append("claude CLI not usable")
-        except FileNotFoundError:
-            problems.append("claude CLI not installed")
+    if live is False and has_memory:
+        problems.append("replay refused: memory already exists, and a "
+                        "replay of older data would be a stale write")
+    info = {"git_head": head, "probe": None}
+    if need_claude and not problems:
+        ok, raw = probe()
+        info["probe"] = raw
+        if not ok:
+            problems.append("Claude probe call did not return PROBE-OK "
+                            "(claude --version is not evidence of a login)")
     if problems:
         raise GateRefused("; ".join(problems))
-    return limits, js4
+    return limits, js4, info
 
 
 # ---------------- S1 -> S2 edge, S2 -> S3 edge ----------------
@@ -94,6 +106,30 @@ def stamp_to_iso(stamp):
     """'2026-11-24T220432Z' -> '2026-11-24T22:04:32Z'"""
     d = datetime.datetime.strptime(stamp, "%Y-%m-%dT%H%M%SZ")
     return d.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def raw_job_ids(ats, body):
+    """The third, minimal count (PLAN v1 §4 S2->S3): ids straight from the
+    raw JSON, without providers.parse or corpus.load."""
+    data = json.loads(body)
+    jobs = data if ats == "lever" else data["jobs"]
+    return [str(j["id"]) for j in jobs]
+
+
+def corpus_sha_problems(run_dir, sha_file="CORPUS.sha256"):
+    """Seeded day: every replayed raw file must equal the committed hash of
+    the original live run's file (review W4)."""
+    want = {}
+    for line in (ROOT / sha_file).read_text().splitlines():
+        h, name = line.split(None, 1)
+        want[pathlib.Path(name).name] = h
+    bad = []
+    for f in sorted((ROOT / run_dir / "raw").glob("*.body.gz")):
+        got = hashlib.sha256(f.read_bytes()).hexdigest()
+        if want.get(f.name) != got:
+            bad.append(f"{f.name}: sha256 {got[:12]} != {sha_file} "
+                       f"{(want.get(f.name) or 'missing')[:12]}")
+    return bad
 
 
 def edge_checks(run_dir, report, trace, postings):
@@ -124,6 +160,15 @@ def edge_checks(run_dir, report, trace, postings):
         if len(mine) != e.get("jobs"):
             bad.append(f"{bkey}: parsed {len(mine)} postings, trace says "
                        f"{e.get('jobs')}")
+        try:
+            ids = raw_job_ids(b["ats"], body)
+        except (ValueError, KeyError, TypeError) as err:
+            bad.append(f"{bkey}: raw JSON count failed: {err}")
+            ids = None
+        if ids is not None and len(ids) != len(mine):
+            bad.append(f"{bkey}: raw JSON has {len(ids)} jobs, parsed "
+                       f"{len(mine)}")
+        boards[bkey]["raw_ids"] = ids
         boards[bkey]["postings"] = [{"key": p["key"], "title": p["title"]}
                                     for p in mine]
     ok_boards = [f"{b['ats']}/{b['board']}" for b in report["boards"]
@@ -131,6 +176,23 @@ def edge_checks(run_dir, report, trace, postings):
     if sorted(ok_boards) != sorted(report["boards_counted"]):
         bad.append("ok boards differ from report boards_counted")
     return bad, boards
+
+
+def lookup_problems(diff, raw_ids, bstat):
+    """PLAN v1 §4 S3 edge: every new id is in today's raw job list; every
+    gone id is absent from it and its board is ok today."""
+    bad = []
+    for bkey, d in diff["boards"].items():
+        ids = raw_ids.get(bkey, set())
+        for k in d["new"]:
+            if k.rsplit("/", 1)[1] not in ids:
+                bad.append(f"new {k} not in today's raw list")
+        for k in d["gone"]:
+            if bstat[bkey]["status"] != "ok":
+                bad.append(f"gone {k} but board {bkey} not ok")
+            elif k.rsplit("/", 1)[1] in ids:
+                bad.append(f"gone {k} but present in today's raw list")
+    return bad
 
 
 # ---------------- S1 replay manifest ----------------
@@ -158,7 +220,7 @@ def day(*, live, replay=None, policy=None, get=None, stamp=None,
         store=None, out=print):
     policy = policy or Policy(ROOT)
     store = store or mem_store()
-    limits, _ = gate(policy, live=live)
+    limits, _, info = gate(policy, live=live)
     boards = json.loads(policy.read_bytes("config/boards.json"))["boards"]
     if live:
         get, kind, source = get or net.make_get(policy), "live", None
@@ -183,8 +245,25 @@ def day(*, live, replay=None, policy=None, get=None, stamp=None,
                             else pathlib.Path(replay).name.split("-live")[0])
     obs = {"run": run_dir, "kind": kind, "observed_at": observed,
            "boards": bstat}
+    policy.write_bytes(f"{run_dir}/gate.json", (json.dumps(
+        {"git_head": info["git_head"], "kind": kind, "observed_at": observed,
+         "source": source}, indent=1) + "\n").encode())
+    if not live:
+        bad = corpus_sha_problems(run_dir)
+        if bad:
+            out("STOP before memory (PLAN §4 S1->S2, seeded): " +
+                "; ".join(bad))
+            return 1, report, None
+    raw_ids = {b: set(v.pop("raw_ids") or []) for b, v in bstat.items()
+               if "raw_ids" in v}
     cur = store.read()
     new_state, diff = memory.apply_observation(cur, obs)
+    bad = memory.equation_problems(diff) + lookup_problems(diff, raw_ids,
+                                                           bstat)
+    if bad:
+        out("STOP: memory edge check failed, nothing written (PLAN §4 "
+            "S3): " + "; ".join(bad))
+        return 1, report, None
     v = store.write(new_state, base_version=cur["version"])
     diff["new_version"] = v
     dpath = f"memory/diffs/v{cur['version']}-to-v{v}.json"
