@@ -1,10 +1,10 @@
 # PLAN.md — Job-Search Agent 4: one search run, planned before it runs
 
-**Status:** v3, 2026-12-06, revised after the first review (Claude) and my own second review. **No JS4 code exists and no JS4 run has happened yet.**
+**Status:** v4, 2026-12-06, revised after the first review (Claude), my second review, and a read-only check of S2 against JS2's code and traces. **No JS4 code exists and no JS4 run has happened yet.**
 **Who:**
 - Claude Code drafted this file.
 - Decisions P1–P6 are mine (P1–P4 before the review, P5–P6 after it).
-- The first draft is kept unchanged in git (`bc79d54d`) and as [review/PLAN-draft-v1.md](review/PLAN-draft-v1.md). v2 is kept in git (`39ee8469`) and as [review/PLAN-v2.md](review/PLAN-v2.md).
+- The first draft is kept unchanged in git (`bc79d54d`) and as [review/PLAN-draft-v1.md](review/PLAN-draft-v1.md). v2 is kept in git (`39ee8469`) and as [review/PLAN-v2.md](review/PLAN-v2.md); v3 in git (`d6845794`) and as [review/PLAN-v3.md](review/PLAN-v3.md).
 - The review is kept verbatim in [review/](review/), and **Changes** at the end lists what changed and why.
 
 ## 0. What one run does
@@ -47,18 +47,57 @@ It compares what my agent saw on **Day 1 (2026-11-10)** with what it sees on **D
 | Step | What it does | Inputs | Outputs | Permissions |
 |---|---|---|---|---|
 | **S1 load Day 1** | Check and parse the three saved Nov 10 responses | `data/day1/*.body.gz`, copied from `../js2-loop-tools-diff/jobs/raw/2026-11-10T215306Z--*` | Day 1 postings and id sets per board (expected 677, 304, 33) | read `data/` |
-| **S2 fetch Day 2** | One live run of JS2's loop: the 3 boards plus the deliberately missing board | `config/boards.json`, the HTTP budgets | raw bodies (gzip), trace and run record in `runs/<run-id>/` | **network:** GET to `boards-api.greenhouse.io`, `api.lever.co`, `api.ashbyhq.com` on the JS2 allow-listed paths only. **Write:** `runs/<run-id>/` |
-| **S3 parse Day 2** | Parse each usable board | S2 bodies and trace | Day 2 postings and id sets; each posting's text and its text hash | read `runs/` |
+| **S2 fetch Day 2** | One live run of JS2's loop (copied into this folder): the 3 boards plus the deliberately missing board | `config/boards.json`, the HTTP budgets | **JS2's own layout**, because its policy allows writes inside `jobs/` only: raw bodies `jobs/raw/<run-id>--<board>--r<n>.body.gz`, run record `jobs/runs/<run-id>.json`, report `.md`, trace `.trace.jsonl`, and JS2's per-board state `jobs/state/*.json` | **network:** GET to `boards-api.greenhouse.io`, `api.lever.co`, `api.ashbyhq.com` on the JS2 allow-listed paths only. **Write:** `jobs/` only (the JS2 policy) |
+| **S3 parse Day 2** | Parse each usable board | S2's raw bodies, run record and trace in `jobs/` | Day 2 postings and id sets; each posting's text and its text hash | read `jobs/` |
 | **S4 diff** | Compare the days by unique id, per **usable-on-both-days** board | S1 and S3 | `diff.json`: new / gone / still-there ids and counts per included board; **excluded boards with their reason**; duplicate counts | write `runs/<run-id>/` |
 | **S5 write memory** | Write the shared memory of seen postings through the versioned writer (section 6) | memory at the version read, S4 diff | memory at the next version; a history copy of every version | write `state/` through the writer only |
 | **S6 shortlist and claims** | Run filter v1.1 on Day 2. For each shortlisted job, make claims: **live, new, location/remote, sponsorship/authorization, pay**. | Day 2 postings and texts, persona, FILTER v1.1, diff | `shortlist.json` (ids, filter result, text hash); `claims.json` (each claim: value, kind, source pointer) | write `runs/<run-id>/` |
-| **S7 checks** | Check each claim by the method its kind requires (section 5). Includes the planted claim error. | claims, Day 1 and Day 2 bodies, the trace | `checks.json`: supported / not supported / cannot tell, with the evidence | read `runs/`, `data/`; write `runs/<run-id>/` |
+| **S7 checks** | Check each claim by the method its kind requires (section 5). Includes the planted claim error. | claims, Day 1 and Day 2 bodies, the trace | `checks.json`: supported / not supported / cannot tell, with the evidence | read `jobs/`, `data/`, `runs/`; write `runs/<run-id>/` |
 | **S8 Worker A** | Rule-score every shortlisted job; write one note each | `shortlist.json`, posting texts | notes through the notes writer (section 6) | write `state/notes.json` through the writer only |
 | **S9 Worker B** | Claude's judgment of every shortlisted job, within P5. Posting text goes into the prompt as data, between markers. | `shortlist.json`, posting texts | one note each, or a recorded status (`rejected`, `not run: budget`, `not run: no CLI`); every raw reply saved | `claude -p --tools ""` in an empty folder; write notes through the writer, and `runs/<run-id>/claude/` |
 | **S10 write summary** | Write `summary.md` | diff, checks, notes, memory history, Claude replies | `summary.md` | write `runs/<run-id>/` |
 | **S11 check summary** | **Separate code** (not the summary writer) recomputes every number in the summary. It is also run once on a planted copy of the summary (section 5, X7). | `summary.md`, trace, diff, `checks.json`, notes and notes history, memory history, `claude/` replies | `summary-check.json`: every number recomputed, and the verdict **accepted** or **refused** | read; write `runs/<run-id>/` |
 
 **Never:** apply, email, message, log in, POST, contact a host off the allow-list, or write outside this folder.
+
+**JS2's own state, unused.** JS2's loop also keeps its own per-board state (`jobs/state/`) and labels each board `baseline` or `watch`. In this folder that state starts empty, so every board will be called `baseline` on Day 2. **JS4 does not use JS2's state or its `new` counts.** The Day 1 to Day 2 diff is S4's, and the memory is S5's (`state/memory.json`).
+
+### S2 as JS2 actually implements it (checked read-only, 2026-12-06)
+
+S2 reuses `../js2-loop-tools-diff/agent/loop.py` unchanged. What it does, by line:
+
+**A board's status** (`classify`, lines 67–87, and `watch_board`):
+
+| Status | Reason | When | Lines |
+|---|---|---|---|
+| `failed` | `not_found` | HTTP 404 or 410 | 69–70 |
+| `failed` | `forbidden` | HTTP 401 or 403 | 71–72 |
+| `failed` | `transient` | 429 or 5xx (500, 502, 503, 504), or a timeout or connection error (`TRANSIENT_ERRORS`, line 36), after the allowed retries; also when a retry does not fit the budget (`retry_not_affordable`, line 312) | 73–74, 312 |
+| `failed` | `http_4xx` | any other 4xx | 77–78 |
+| `failed` | `http_<code>` | any other status that is not 200 (e.g. 204, 501) | 79–80 |
+| `failed` | `bad_shape` | 200, but not this system's JSON shape | 81–84 |
+| `failed` | `too_large` | over the byte budget (a `FetchError` kind) | `watch_board` |
+| `failed` | `refused_redirect` | a redirect the policy refuses, with no `Location`, back to a URL already requested, or more than 2 | 294 |
+| `failed` | `out_of_budget` | a redirect that the request or seconds budget cannot afford | 297 |
+| `failed` | `refused_repeat` | the same URL already fetched successfully in this run | 270 |
+| `suspect` | `empty` | 200 with zero postings | 85–86 |
+| `skipped_repeat` | — | the same board listed twice in the config; not a failure | 400–405 |
+| `ok` | — | 200 with at least one posting | 87 |
+
+**The run's exit** (`decide_exit`, lines 109–117; the exceptions caught in `run`, lines 420–429):
+
+| Exit | Code | When |
+|---|---:|---|
+| `error` | 1 | the run stopped on: `policy_refused` (the policy refused a URL the loop built, or a state write), `repeat_limit`, `persona_refused`, `state_unreadable`, `unknown_system`, `time_budget_invalid`, or `unexpected` (any other exception, including an unreadable config) |
+| `budget_exhausted` | 3 | before a board was attempted, the boards, requests or seconds budget was spent (lines 409–413, or 220–223); the boards not attempted are listed |
+| `incomplete` | 2 | no stop, and at least one board is `failed` or `suspect` |
+| `finished` | 0 | no stop, and every board is `ok` or `skipped_repeat` |
+
+**What the saved traces show:**
+- JS2's live run `2026-11-10T215306Z`: trace step 11 is a `fetch` of `greenhouse/js2-deliberately-missing-board` with `http_status` 404, step 12 is `classify` → `failed`, `not_found`, and step 13 is `exit` → `incomplete`, code 2. The record shows that board with `counts: null` and `not_attempted: []`.
+- All three saved live runs ended `incomplete`, because of that board. The seeded demonstration runs ended `finished` and `incomplete`.
+- **No saved trace ends in `error` or `budget_exhausted`.** Those two exits are shown only by JS2's tests: `test_request_budget_runs_out_before_every_board`, `test_seconds_budget_runs_out_before_a_board`, `test_board_name_the_policy_refuses_is_an_error`, `test_unreadable_state_file_is_an_error_not_a_fresh_start`, `test_a_real_looking_resume_stops_the_run_before_any_request`.
+- **Consequence for JS4:** with the deliberately missing board in the config, the Day 2 run is expected to end `incomplete`, never `finished`.
 
 ## 4. Dependencies, order, and whether it can run
 
@@ -174,8 +213,9 @@ The memory (`state/memory.json`) and the notes (`state/notes.json`) use the **sa
 | Edge or event | Condition, testable by a stranger | If it fails, the agent… | …and reports |
 |---|---|---|---|
 | **S1 →** S4, S7 | each Day 1 body hash equals JS2's record (`ff2a4167…`, `68278bad…`, `ac2e3421…`), and the posting counts are 677, 304, 33 | **stops** before any network request | "Day 1 is not the data JS2 recorded: <file>, <expected>, <found>" |
-| **S2, board-level** (one board's request) | the trace's status for that board is `failed` (404/410, 401/403, other 4xx, transient after the allowed retries, bad shape, too large, refused redirect) or `suspect` (zero postings) | **goes on.** That board is **not usable**: it is excluded from S4–S9, and its memory is **not** changed. The deliberately missing board always lands here. | "<board>: not checked (<reason>)", or "<board>: empty, cannot tell; memory unchanged", never "no postings" |
-| **S2, run-level** (the whole fetch) | the run is valid only if **all** of these hold: (a) the exit is `finished` or `incomplete`; (b) every board the trace calls `ok` has a stored body that hashes to the trace's `raw_sha256`; (c) at least one of the 3 real boards is usable on Day 2 | **stops** after S2 if any fails: (a) exit `error` (a policy refusal, unreadable state, the persona refused, the repeat limit, an unexpected exception) or `budget_exhausted`; (b) the evidence is corrupt; (c) nothing to compare. | which condition failed: the exit and its reason, the board and its two hashes, or "no real board usable on Day 2" |
+| **S2, board-level** (one board) | the run record's status for that board is `failed` (any reason in the JS2 table in section 3) or `suspect` (`empty`) | **goes on.** That board is **not usable**: it is excluded from S4–S9, and its memory is **not** changed. The deliberately missing board always lands here (`failed`, `not_found`). | "<board>: not checked (<reason>)", or "<board>: empty, cannot tell; memory unchanged", never "no postings" |
+| S2, board-level, then out of budget | a board ended `failed` with `transient` and `retry_not_affordable`, or with `out_of_budget`, and later boards remain | JS2 raises `budget_exhausted` at the next board, so this becomes the run-level row below | as below |
+| **S2, run-level** (the whole fetch) | the run is valid only if **all** of these hold: (a) the exit is `incomplete` or `finished`; (b) every board the record calls `ok` has a stored body that hashes to the trace's `raw_sha256`; (c) at least one of the 3 real boards is `ok` on Day 2. (a) is JS2's exit. (b) and (c) are JS4's own rules, which JS2 does not check. | **stops** after S2 if any fails: (a) exit `error` (any reason in the JS2 table) or `budget_exhausted`; (b) the evidence is corrupt; (c) nothing to compare | (a) the exit, its reason and `error_detail`, and the boards not attempted; (b) the board and its two hashes; (c) "no real board usable on Day 2" |
 | **S3 →** S4 | for each usable board, the parser's posting count equals the checker's posting count (section 2) | goes on **without that board**: it is excluded from S4 and S5 | "<board>: count mismatch <parser> vs <checker>, excluded" |
 | **S4 →** S5, S6 | for each **included** board: new + still-there = Day 2 unique ids, and gone + still-there = Day 1 unique ids; every excluded board is listed with a reason | **stops** before S5, because the memory would be wrong | the board and the four numbers |
 | **S5 →** S10, S11 | the final version = the version last read + 1; the history holds every version in between; every fact has a non-empty `source` naming a run and a body hash | **stops** | the versions, or the facts without a source |
@@ -216,7 +256,18 @@ The prediction comes first. **I write my premortem before either test is trigger
 - version *n+2* holds **both** notes;
 - the refusal is recorded with both version numbers.
 
-**For comparison, a labeled wrong version:** the same order through a writer with the version check **switched off** is expected to **lose Worker A's note** (a lost update).
+**For comparison, a labeled wrong version (the broken writer):** the same interleaving through a writer with the version check **switched off**. Worker B writes its whole stale snapshot back. Concretely, with one earlier note `N0` already in the file:
+
+| # | What happens | The notes file afterwards |
+|---|---|---|
+| 0 | start | `{"version": 1, "notes": [N0]}` |
+| 1 | Worker A reads the **whole file** (version 1) | unchanged |
+| 2 | Worker B reads the **whole file** (version 1) | unchanged |
+| 3 | Worker A writes `[N0, NA]`, naming version 1 → accepted | `{"version": 2, "notes": [N0, NA]}` |
+| 4 | **Broken writer:** Worker B writes its version-1 snapshot plus its own note over the entire file, without any version check | `{"version": 2, "notes": [N0, NB]}`: **Worker A's note `NA` is gone**, and version 2 now names two different files |
+| 4′ | **Correct writer** (the main test above): Worker B's write naming version 1 is refused; it re-reads version 2 and appends | `{"version": 3, "notes": [N0, NA, NB]}` |
+
+**What this test is:** a **controlled interleaving** test. The order of reads and writes is forced by the test, step by step. It shows what each writer does with that one order. It is **not** proof of what happens when the two workers really run at the same time, and it says nothing about timing.
 
 **Evidence saved** in `premortem/t1/`:
 - every version of the notes file;
@@ -287,3 +338,18 @@ They are in v3; see **Changes**.
   5. **Section 8** splits S2 into board-level failures, which exclude the board, and run-level failures, which stop the run, with each condition listed.
 
   The Review section is now section 10. v2 is unchanged in `39ee8469` and in `review/PLAN-v2.md`.
+- **2026-12-06, v3 → v4, after my third review (mine), with a read-only check of JS2:**
+  1. **T1 (section 9):** the broken-writer comparison is now deterministic. Both workers read the whole file at version 1; A writes version 2; B writes its stale snapshot plus its note over the whole file with no version check. The expected file is `{"version": 2, "notes": [N0, NB]}`, which loses A's note. It is described as a controlled interleaving test, not as proof of simultaneous execution. The version-checked merge test is unchanged.
+  2. **S2 checked against JS2** (`agent/loop.py` and the saved traces, read-only; nothing in JS2 was changed). The plan did not match JS2 in four places, now corrected:
+     - (a) S2 writes **JS2's layout** in `jobs/` (raw, runs, state), not `runs/<run-id>/`, because the JS2 policy allows writes in `jobs/` only. S3 and S7 now read `jobs/`.
+     - (b) JS2 has more board-level reasons than v3 listed: `http_<code>`, `out_of_budget`, `refused_repeat`, `retry_not_affordable`. `skipped_repeat` is not a failure.
+     - (c) JS2's `error` exit has more reasons than v3 listed: `unknown_system`, `time_budget_invalid`, `unexpected` (including an unreadable config).
+     - (d) A board-level failure from budget (`retry_not_affordable`, `out_of_budget`) turns into a run-level `budget_exhausted` when boards remain.
+
+     Also stated: JS2's own state and its `baseline` labels are not used by JS4; no saved trace shows `error` or `budget_exhausted` (only JS2's tests do); the Day 2 run is expected to end `incomplete`. Rules (b) and (c) of run-level S2 are JS4's, not JS2's.
+  3. **Agreement checked:**
+     - the graph is unchanged (S2 → S3, S7, S11);
+     - the executable-order table's S2 row (board-level excludes, run-level stops) matches section 8;
+     - every S2 row in section 8 names its report.
+
+  v3 is unchanged in `d6845794` and in `review/PLAN-v3.md`.
