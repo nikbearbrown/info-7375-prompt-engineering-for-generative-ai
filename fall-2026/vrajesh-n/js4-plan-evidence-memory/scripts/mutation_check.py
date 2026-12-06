@@ -36,6 +36,9 @@ MUTATIONS = [
      "elif nums != c[\"value\"]:", "elif False:"),
     ("M12 agent: commit without the hash-bound guard", "earlybird/agent.py",
      "commit_guard(b[\"verdict\"], b[\"summary\"], b[\"candidate\"])", "pass"),
+    ("M13 tools: follow redirects again (security review finding)", "earlybird/tools.py",
+     "raise urllib.error.HTTPError(req.full_url, code, f\"redirect refused (to {newurl})\", headers, fp)",
+     "return super().redirect_request(req, fp, code, msg, headers, newurl)"),
 ]
 
 

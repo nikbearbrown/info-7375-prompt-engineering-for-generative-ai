@@ -12,7 +12,6 @@ import hashlib
 import json
 import threading
 import time
-import urllib.request
 from datetime import date
 from pathlib import Path
 
@@ -20,6 +19,7 @@ from . import Refused, boards as boardmod, gate, liveness, memdiff, plan, summar
 from .policy import Policy
 from .resume import load_resume
 from .store import StaleWrite, Store
+from . import tools as tools_mod
 from .tools import Tools, Trace
 
 MEMORY_SCHEMA = "earlybird-memory/1"
@@ -80,7 +80,7 @@ def run(root, mode, day, label, opener=None, sleep=time.sleep, tamper=None, tamp
                                     ("lookups", max_lookups)) if v is not None}
         budget = gate.Budget(**limits)
         trace = Trace(budget)
-        tools = Tools(policy, budget, trace, day, replay=(mode == "seeded"), opener=opener or urllib.request.urlopen, sleep=sleep)
+        tools = Tools(policy, budget, trace, day, replay=(mode == "seeded"), opener=opener or tools_mod.open_no_redirect, sleep=sleep)
 
         # S0 plan-check
         pc = plan.load_and_check(root)

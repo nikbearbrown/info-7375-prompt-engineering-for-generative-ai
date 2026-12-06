@@ -30,13 +30,27 @@ class Trace:
         return "".join(json.dumps(e, ensure_ascii=False) + "\n" for e in self.events)
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """The allow-list checks the URL we ask for. A redirect would go somewhere nobody checked, so it is an error."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(req.full_url, code, f"redirect refused (to {newurl})", headers, fp)
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
+def open_no_redirect(req, timeout=30):
+    return _OPENER.open(req, timeout=timeout)
+
+
 def same_action_key(url):
     u = urlparse(url)
     return urlunparse((u.scheme, (u.hostname or "").lower(), u.path, "", u.query, ""))
 
 
 class Tools:
-    def __init__(self, policy, budget, trace, day, replay=False, opener=urllib.request.urlopen,
+    def __init__(self, policy, budget, trace, day, replay=False, opener=open_no_redirect,
                  sleep=time.sleep):
         self.policy, self.budget, self.trace, self.day = policy, budget, trace, day
         self.replay, self.opener, self.sleep = replay, opener, sleep
