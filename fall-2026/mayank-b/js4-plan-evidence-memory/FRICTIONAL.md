@@ -21,4 +21,4 @@ Haiku's narration said W-GH "wrote 2 memory versions". 2 is the version number; 
 - **Rejected:** the options I didn't select: the non-★ alternatives in plan decisions D1–D10 and E1–E3, and the unchosen drafts in this file and in SIGNOFF.md.
 
 ### 6. Unresolved
-Notion's liveness check isn't independent: a second fetch of the same list. A planted employer-voice lie passes every check I have. The remote field contradicts the text on 13 Anthropic postings, and I haven't decided which to trust.
+Notion's liveness check isn't independent: a second fetch of the same list. A planted employer-voice lie passes every check I have. The remote field contradicts the text on 13 Anthropic postings. I judged one of the 13 by hand (H4: I trusted the metadata) but not the other 12.
