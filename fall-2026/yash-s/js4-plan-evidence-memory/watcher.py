@@ -29,6 +29,8 @@ import shared_memory as SM
 
 HERE = Path(__file__).resolve().parent
 # PLAN.md v1.1 section 6. Only a dated entry there may change these (tests/test_plan_constants.py).
+# PLAN.md section 10, entry A (2026-12-05): export_control is its own claim type.
+FIELD_CLAIM_TYPES = ("location", "remote", "pay", "sponsorship", "export_control")
 BUDGETS = {"listing_requests_per_worker": 2, "lookups_per_run": 10, "requests_per_run": 14, "seconds_per_worker": 180,
            "request_timeout": 30, "retry_wait": 5, "reserve": 20, "lookup_start_limit": 130, "rereads_after_stale": 1}
 MAX_NOT_LISTED_LOOKUPS, MIN_CONTROLS = 8, 2
@@ -369,7 +371,7 @@ def s9_memory(run, load, memory_dir, entries, raw_name, body, diff, lookups, cla
                 P[lk["key"]]["facts"].append({"type": "conflict", "detail": f"{lk['role']} answered {lk['outcome']}",
                                               "label": label(load, run, lk.get("raw_file"), lk.get("raw_sha256"))})
         for c in claims_out["claims"]:
-            if c["type"] in ("location", "remote", "pay", "sponsorship"):
+            if c["type"] in FIELD_CLAIM_TYPES:
                 P[c["posting_key"]]["facts"].append({"type": "claim", "claim": c["type"], "status": c["status"],
                                                      "quoted_untrusted": {"value": c["value"]}, "evidence": c["evidence"],
                                                      "label": label(load, run, raw_name, raw_sha)})
@@ -401,7 +403,7 @@ def s10_notes(run, load, memory_dir, claims_out, scores, mem_final, body):
             notes.append({"worker": board, "run": run.dir.parent.name, "posting_key": c["posting_key"], "kind": c["type"],
                           "decision": s.get("decision"), "score": s.get("score"), "memory_version": mem_final.get("new_version"),
                           "quoted_untrusted": {"claims": [{"type": x["type"], "value": x["value"]} for x in claims_out["claims"]
-                                                          if x["posting_key"] == c["posting_key"] and x["type"] in ("location", "remote", "pay", "sponsorship")],
+                                                          if x["posting_key"] == c["posting_key"] and x["type"] in FIELD_CLAIM_TYPES],
                                                "flagged_text": flagged},
                           "flags": ["instruction-like text in the posting (stored as data under quoted_untrusted.flagged_text)"] if flagged else []})
         elif c["type"] == "lookup" and c["status"] == "conflict":

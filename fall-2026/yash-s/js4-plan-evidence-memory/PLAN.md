@@ -2,7 +2,7 @@
 
 **Version:** 1.1
 **Date:** 2026-12-05. Version 1.0 was dated 2026-11-30.
-**Status:** revised after the independent review. Not yet run.
+**Status:** revised after the independent review. Day 1 ran on 2026-12-05. **Amended after Day 1 by section 10, entry A (2026-12-05).** Sections 1–9 are unchanged; where entry A differs from them, entry A applies.
 
 **Provenance:**
 - **Version 1.0** is preserved unchanged in commit `9e85a1b3` (sha256 `4c586d2f…`).
@@ -358,3 +358,52 @@ Everything here except the two live runs uses a **copy** of the folders: a tempo
 | 32 | The listed limitations documented in section 9 | C2, C5, C6, C8, C12 |
 
 **Unchanged:** D27. The request count of 14 holds, with zero slack.
+
+### Entry A, 2026-12-05: absence claims and S12's scope, reopened after Day 1 and before Day 2
+
+**Decided by:** me, on 2026-12-05 ("Option A"). **Drafted by:** Claude Code.
+
+**What was found.** S12's check 3 (section 4, edge S7 → S9) checks a claim by its cited evidence. A "not stated" claim cites none, so **381 of Day 1's claims were never checked**. An audit re-searched them with wider rules (`checks/absence_claims_day1.py`, commit `56ad1b8a`) and found **18 wrong**:
+- **14 Anthropic pay claims.** The posting states a range in GBP or EUR (London, Dublin, Paris, Munich). S7's pattern accepted only `$`.
+- **4 OpenAI remote claims.** In 3, a location field says "Remote". In 1, the description says "open to remote (US-East)". S7 read only `isRemote` and `workplaceType`, and both were empty.
+
+It also found **3 OpenAI postings with export-control eligibility wording** ("To comply with U.S. export control laws and regulations, candidates for this role may need to meet certain …"). S7 had called their sponsorship plain "not stated".
+
+**Why the earlier decisions were reopened:**
+- **S7's rules** (section 2, S7, and `review/IMPLEMENTATION-NOTES.md` note 3) were written against USD postings and tested on constructed USD postings with a pay-range block. Day 1's live data showed that they produce false absences. A false "not stated" is worse than "unclear", because it reads like a checked fact.
+- **Section 4 never said what evidence a negative claim needs**, so S12 skipped those claims. The weakest claims were left as the only unchecked ones.
+- **Neither the plan review nor my build tests caught this.** It was found only by reading live data, after Day 1.
+
+**Changes:**
+
+| # | Change | Files |
+|---|---|---|
+| A1 | **Pay** in any explicitly stated currency (a symbol or a code), kept exactly as written, with no conversion. The currency code is cited as a third span. `$` alone is not taken to mean USD, because one Day 1 posting writes a CAD range with `$`. A pay-range block with no currency is "unclear" | `claims.py` |
+| A2 | **OpenAI remote:** `isRemote` and `workplaceType` first. Then the location and secondary-location fields: "Remote" there is "stated", citing that field. A mention only in the description is "unclear", never "remote". A structured "not remote" next to a "Remote" location is "unclear". Anthropic's rule (the location field) is unchanged | `claims.py` |
+| A3 | **Export control** is its own claim type, `export_control`, made only for **eligibility** wording. It is never counted as visa or work-authorization wording. When it is the only such wording, sponsorship is "unclear". Export control as the subject of the job ("applying arms export controls", "export-controlled environments") gets no claim | `claims.py`, `watcher.py` (`FIELD_CLAIM_TYPES`) |
+| A4 | A new claim status, **"unclear"**: the evidence is ambiguous | `claims.py` |
+| A5 | **S12 check 8:** every "not stated" claim is re-searched with S12's own rules, which import nothing from `claims.py`. A field that states the thing is a **contradiction**, reported as a problem that fails the run. Text that only might be about it is listed as **unverified** in `checks.json`. "Holds" means nothing was found; it is not a proof | `s12_checks.py` |
+| A6 | **Tests:** `tests/test_absence_fixes.py` (15 tests) covers the 18, the 3, and controls, all copied unchanged from Day 1 into `tests/fixtures/day1-absence-cases.json`. A planted incorrect "not stated" claim is added to `test_stops_and_s12.py`. `wrong_versions.py` gains WV9–WV13: Day 1's two bugs put back, export control counted as a visa, check 8 switched off, and check 8 calling an ambiguous amount an error | `tests/`, `wrong_versions.py` |
+
+**Results, before Day 2** (`checks/absence-fix-2026-12-05/`):
+- **Tests:** 60, all passing, on Python 3.9.6 and 3.13.5, including the CE1 race tests.
+- **Wrong versions:** 13 of 13 caught.
+- **The new S12 on the unchanged Day 1 files: FAILED, with exactly 17 problems** (14 pay, 3 remote). The 18th, the description-only remote case, is "unverified", because S12 treats description text as ambiguous. 11 Day 1 claims in all are "unverified".
+- **The new S7 on Day 1's raw listings:** 0 contradictions.
+
+**What does not change:**
+- **Day 1's files** (`runs/day1-2026-12-05/`, memory versions 1–3, `checks/day1-2026-12-05/`) stay as committed in `f1a9ab2e`. Their known errors are listed in `checks/day1-2026-12-05-KNOWN-ERRORS.md`, and the 18 wrong claims stay in memory as Day 1 facts.
+- **My FRICTIONAL predictions** are unchanged.
+- **The graph, the budgets, the memory design and the stop rules** are unchanged. No step gains a permission or a request.
+- **Decisions and scores** are unchanged: S8 never reads S7's claims. **Counts** (new, still listed, not listed) are unchanged: S5 does not depend on S7.
+
+**Consequences for Day 2:**
+- Day 2's claims use these rules, and Day 1's used the old ones. Values also differ in form: a USD range now ends in "USD". So claim-level comparisons across the two days are not like for like, but count comparisons are.
+- Day 2's S7 makes claims only for new and reappeared postings. If the 18 Day 1 postings are still listed, they will not get corrected claims.
+
+**Limitations added:**
+- **A-L1:** absence is still not proven. "Holds" means only that S12's wider rules found nothing.
+- **A-L2:** S7's new rules and S12's check 8 were written by the same author (Claude Code), from the same audit. Check 8 is independent in code, not in authorship, and both can miss the same thing, for example a pay range written in words.
+- **A-L3:** placeholder ranges are reported as written: "$1 – $2 USD" (3 Day 1 postings) and "£1 – £1 GBP" (1).
+- **A-L4:** Anthropic remote still reads only the location field. Description mentions ("remote attestation", "remote participants") are S12 "unverified", never claims.
+- **A-L5:** S12's "unverified" list needs a person to read it. It is not resolved automatically.

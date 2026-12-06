@@ -14,9 +14,11 @@ ASHBY = {"jobs": [helpers.ashby_job("abc", html="<p>Report to exec sponsors.</p>
 
 
 class Claims(unittest.TestCase):
-    def test_greenhouse_pay_cites_two_exact_spans(self):
+    def test_greenhouse_pay_cites_exact_spans_and_the_currency_code(self):
+        # Before PLAN section 10 entry A (2026-12-05) this cited only the two "$" amounts.
         pay = next(c for c in C.field_claims("anthropic", "greenhouse", DOC, 0, "raw.json", "s") if c["type"] == "pay")
-        self.assertEqual([i["excerpt"] for i in pay["evidence"]["items"]], ["$150,000", "$200,000"])
+        self.assertEqual([i["excerpt"] for i in pay["evidence"]["items"]], ["$150,000", "$200,000", "USD"])
+        self.assertEqual(pay["value"], "$150,000 – $200,000 USD")
         self.assertEqual(C.check(DOC, "s", pay), "")
 
     def test_a_claim_citing_another_postings_text_is_rejected(self):

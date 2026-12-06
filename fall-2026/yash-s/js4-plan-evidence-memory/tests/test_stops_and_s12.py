@@ -187,6 +187,20 @@ class S12CatchesPlantedDefects(unittest.TestCase):
         rc, out = self.plant_and_check(plant)
         self.assertIn("outside quoted_untrusted", out)
 
+    def test_an_incorrect_not_stated_claim(self):
+        """PLANTED: the constructed posting states a pay range, but its claim is changed to 'not stated'."""
+        def plant(w, mem):
+            p = w / "claims.json"
+            c = json.loads(p.read_text())
+            pay = next(x for x in c["claims"] if x["type"] == "pay" and x["status"] == "stated")
+            pay.update(status="not stated", value="no pay range found in the posting text")
+            pay["evidence"]["items"] = []
+            p.write_text(json.dumps(c))
+        rc, out = self.plant_and_check(plant)
+        self.assertEqual(rc, 1)
+        self.assertIn("pay is claimed 'not stated', but the pay-range block states an amount", out)
+        self.assertEqual(out.count("  - "), 1, out)
+
     def test_a_lookup_outcome_that_contradicts_its_status(self):
         def plant(w, mem):
             p = w / "lookups.json"

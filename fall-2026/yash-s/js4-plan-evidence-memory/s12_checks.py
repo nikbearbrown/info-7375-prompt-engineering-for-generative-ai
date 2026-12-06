@@ -19,6 +19,13 @@ bug in the code that produced a number cannot also hide it here. It recomputes:
      equals the newest snapshot (postings and notes)
   6. notes: no 20-character run of a posting's raw text appears outside quoted_untrusted
   7. two-run diff (with --earlier): per board, postings in one run's raw listing and not the other's
+  8. negative claims (added 2026-12-05, PLAN.md section 10, entry A): every "not stated" claim
+     is searched for again with S12's OWN rules. A field that states the thing (a pay-range
+     block or compensation field with an amount, a location field or isRemote/workplaceType
+     saying Remote, visa or work-authorization wording) is a CONTRADICTION, reported as a
+     problem. Text that only might be about it (a currency amount elsewhere, "remote" in the
+     description, the word "visa", export-control or citizenship wording) is UNVERIFIED, listed
+     in checks.json but not a failure. "Holds" means nothing was found; it is not a proof.
 
 Writes checks/<run-id>/checks.json (create-only) and, unless --no-record, appends one
 "verification" record to memory/write-log.jsonl while holding memory/postings.lock.
@@ -28,6 +35,7 @@ import argparse
 import datetime
 import fcntl
 import hashlib
+import html
 import json
 import os
 import re
@@ -35,6 +43,69 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+# Check 8's own rules. They are written here, separately from the agent's claims.py.
+MONEY = re.compile(r"(?:[A-Z]{1,3})?[$£€¥₹₩]\s?\d[\d,.]*|\b\d[\d,.]*\s?(?:USD|GBP|EUR|CAD|CHF|JPY|SGD|AUD|INR|KRW|SEK|NOK|DKK|PLN|ILS)\b")
+REMOTE = re.compile(r"\bremote\b", re.I)
+VISA_CLEAR = re.compile(r"visa sponsorship|sponsor\w*\W+(?:\w+\W+){0,3}?visas?\b|\bvisas?\W+(?:\w+\W+){0,2}?sponsor|\bH-?1B\b"
+                        r"|green card|work authori[sz]ation|employment authori[sz]ation|authori[sz]ed to work|eligible to work", re.I)
+VISA_MAYBE = re.compile(r"\bvisas?\b|immigration|export[- ]control|\bITAR\b|U\.S\. persons?\b|\bcitizen\w*|permanent resident"
+                        r"|security clearance|right to work|work permit", re.I)
+COMP_FIELDS = ("compensationTierSummary", "scrapeableCompensationSalarySummary", "summaryComponents", "compensationTiers")
+
+
+def plain(s):
+    t = html.unescape(html.unescape(s or ""))
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)).strip()
+
+
+def around(text, m, width=60):
+    return text[max(0, m.start() - width):m.end() + width]
+
+
+def negative_check(job, claim):
+    """Check 8 for one "not stated" claim: ("contradicted" | "unverified" | "holds", reason, excerpt)."""
+    kind = claim["type"]
+    text = plain(job.get("content") or job.get("descriptionHtml") or job.get("descriptionPlain"))
+    if kind == "pay":
+        content = html.unescape(html.unescape(job.get("content") or ""))
+        k = content.find("pay-range")
+        if k >= 0:
+            end = content.find("</div>", k)
+            block = plain(content[k:end if end > k else k + 1500])
+            m = MONEY.search(block)
+            if m:
+                return "contradicted", "the pay-range block states an amount", block[:120]
+        comp = job.get("compensation") or {}
+        for f in COMP_FIELDS:
+            if comp.get(f) not in (None, "", [], {}):
+                return "contradicted", f"compensation.{f} is not empty", json.dumps(comp[f], ensure_ascii=False)[:120]
+        m = MONEY.search(text)
+        if m:
+            return "unverified", "the text has a currency amount that may not be this role's pay", around(text, m)
+        return "holds", "", ""
+    if kind == "remote":
+        if job.get("isRemote") is True or str(job.get("workplaceType") or "").lower() == "remote":
+            return "contradicted", "isRemote or workplaceType says remote", f"isRemote={job.get('isRemote')!r}, workplaceType={job.get('workplaceType')!r}"
+        loc = job.get("location")
+        locs = [loc.get("name") if isinstance(loc, dict) else loc] + [(s or {}).get("location") for s in job.get("secondaryLocations") or []]
+        for v in locs:
+            if isinstance(v, str) and REMOTE.search(v):
+                return "contradicted", "a location field says Remote", v
+        m = REMOTE.search(text) or REMOTE.search(job.get("title") or "")
+        if m:
+            src = text if REMOTE.search(text) else job.get("title") or ""
+            return "unverified", "the title or description mentions 'remote', which may not be about this role", around(src, m)
+        return "holds", "", ""
+    if kind == "sponsorship":
+        m = VISA_CLEAR.search(text)
+        if m:
+            return "contradicted", "the description has visa or work-authorization wording", around(text, m)
+        m = VISA_MAYBE.search(text)
+        if m:
+            return "unverified", "the description has wording that may concern visas or eligibility", around(text, m)
+        return "holds", "", ""
+    return "unverified", f"S12 has no re-search rule for a {kind!r} claim", ""
 
 
 def sha(b):
@@ -104,8 +175,21 @@ def check_worker(wdir, memory_dir, problems, report):
     # 3. claims against the source
     cl = read_json(wdir / "claims.json")
     doc, raw_sha, n_field = json.loads(raw), sha(raw), 0
+    by_id = {str(j.get("id")): j for j in doc["jobs"]}
+    negative = {"checked": 0, "holds": 0, "unverified": [], "contradicted": []}
     for c in cl["claims"]:
         ev = c.get("evidence") or {}
+        if c.get("status") == "not stated":
+            # 8. negative claims, re-searched with S12's own rules
+            negative["checked"] += 1
+            job = by_id.get(c["posting_id"])
+            verdict, reason, excerpt = ("unverified", "the posting is not in the raw listing", "") if job is None else negative_check(job, c)
+            if verdict == "holds":
+                negative["holds"] += 1
+            else:
+                negative[verdict].append({"posting_key": c["posting_key"], "type": c["type"], "reason": reason, "excerpt": excerpt})
+                if verdict == "contradicted":
+                    problems.append(f"{w}: {c['posting_key']} {c['type']} is claimed 'not stated', but {reason}: {excerpt!r}")
         if c["type"] == "not_listed":
             if c["posting_key"] in today:
                 problems.append(f"{w}: {c['posting_key']} is claimed not listed but is in the raw listing")
@@ -161,7 +245,11 @@ def check_worker(wdir, memory_dir, problems, report):
             if outside[i:i + 20] in src and not re.fullmatch(r"[\w:.-]+", outside[i:i + 20]):
                 problems.append(f"{w}: a note for {note['posting_key']} has posting text outside quoted_untrusted: {outside[i:i + 20]!r}")
                 break
+    negative_summary = {"checked": negative["checked"], "holds": negative["holds"], "unverified": len(negative["unverified"]),
+                        "contradicted": len(negative["contradicted"]), "unverified_cases": negative["unverified"],
+                        "contradicted_cases": negative["contradicted"]}
     report[w] = {"status": summary["status"], "recomputed": recomputed, "field_claims_checked": n_field,
+                 "negative_claims": negative_summary,
                  "lookups_checked": len(lk.get("lookups", [])), "postings_version_started": load["postings_version"],
                  "memory_versions_written": [a.get("new_version") for a in read_json(wdir / "memory-write.json")["attempts"] if a.get("accepted")],
                  "notes_versions_written": [a.get("new_version") for a in read_json(wdir / "notes-write.json")["attempts"] if a.get("accepted")]}

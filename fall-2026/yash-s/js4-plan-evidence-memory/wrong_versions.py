@@ -40,6 +40,20 @@ WRONG_VERSIONS = [
     ("WV6", "A 429 is retried immediately", "watcher.py",
      [('            if r["status"] == 429:\n                raise Stop("unavailable", "HTTP 429: not retried")',
        '            if r["status"] == 429:\n                retry = True\n                continue')]),
+    # PLAN.md section 10, entry A (2026-12-05): Day 1's two bugs, put back, and S12's new check 8 broken.
+    ("WV9", "Day 1's pay bug: only \"$\" amounts count, so GBP and EUR ranges become 'not stated'", "claims.py",
+     [('_AMOUNT = r"((?:[A-Z]{1,3})?[$£€¥₹₩]?\\s?\\d[\\d,.]*)"', '_AMOUNT = r"(\\$[\\d,]+(?:\\.\\d+)?)"')]),
+    ("WV10", "Day 1's remote bug: OpenAI's location fields are ignored", "claims.py",
+     [('    loc_hits = [x for x in locs if isinstance(x["excerpt"], str) and REMOTE_RE.search(x["excerpt"])]',
+       '    loc_hits = []')]),
+    ("WV11", "Export-control wording is counted as visa or work-authorization wording", "claims.py",
+     [('r"|work authori[sz]ation|employment authori[sz]ation|authori[sz]ed to work", re.I)',
+       'r"|work authori[sz]ation|employment authori[sz]ation|authori[sz]ed to work|export[- ]control", re.I)')]),
+    ("WV12", "S12's check 8 is switched off, so a planted incorrect 'not stated' claim passes", "s12_checks.py",
+     [('        if c.get("status") == "not stated":', '        if False:')]),
+    ("WV13", "S12's check 8 calls an ambiguous currency amount a contradiction", "s12_checks.py",
+     [('            return "unverified", "the text has a currency amount that may not be this role\'s pay", around(text, m)',
+       '            return "contradicted", "the text has a currency amount", around(text, m)')]),
 ]
 
 # v1.0's lock design, planted into shared_memory.py itself (PLAN v1.1 section 8: the race
