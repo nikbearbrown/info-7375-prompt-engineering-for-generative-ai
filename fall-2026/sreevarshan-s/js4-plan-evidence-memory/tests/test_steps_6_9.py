@@ -34,8 +34,8 @@ def v1(tmp_path):
 
 def test_verification_rows_parse_real_report():
     rows, planted = run_report.verification_rows(run_report.VERIFICATION.read_text())
-    assert len(rows) == 8 and planted == "caught"
-    assert all(r["check_type"] == "cross_check" for r in rows)
+    assert len(rows) == 10 and planted == "caught"
+    assert {r["check_type"] for r in rows} == {"cross_check", "trace_check"}
 
 
 def test_pick_gone_requires_shortlist_membership():
