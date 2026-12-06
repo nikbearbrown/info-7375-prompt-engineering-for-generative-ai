@@ -70,7 +70,7 @@ ____________
 | Review criticisms C4, C7, C8 | not selected at first; **accepted on a second pass** after Claude flagged that C8 would block the run | PLAN.md section 8 |
 | Claude budget 30 → 31 (from C7) | accepted | PLAN.md section 5 |
 | Reopening R1 and R2 | accepted, fix both (my choice of three options) | PLAN.md section 10 |
-| Drafts of the documents | ____________ | git diff after this commit |
+| Drafts of the documents | ____________ | git diff after `4c1c6d1` |
 
 ## 4. Traceability
 
