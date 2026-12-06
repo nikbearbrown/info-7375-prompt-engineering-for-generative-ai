@@ -311,7 +311,7 @@ IDs and in Toast's 299. It is committed as a test and also run once, with the ou
 | 8 | The "42 vs 99" check has no draft to check, and "every number" is undefined | v0.1 §2 and §4 | Accepted | S7 writes `claims.json`; S8 checks by key; S9 renders matched claims only |
 | 9 | Edge conditions accept an empty diff or a short liveness file | v0.1 §4 | Accepted | "Complete" conditions in §4 |
 | 10 | Hashing all of PLAN.md blocks logging a reopened decision between runs | v0.1 §4 | Accepted | Only §2–§10 are hashed |
-| 11 | **The 50% mass-disappearance threshold is contradicted by my own data: Samsara lost 46% in 25 days** | Recomputed from `baseline/2026-10-31/samsara.json` and the Day-1 Samsara file: 323 → 289 postings, 147 gone (46%), 113 new | Accepted | **The counterexample that changed the plan** (below) |
+| 11 | **The 50% mass-disappearance threshold is contradicted by my own data: Samsara lost 46% in 25 days** | Recomputed from `baseline/2026-10-31/samsara.json` and the Day-1 Samsara file: 323 → 289 postings, 147 gone (46%), 113 new. **I ran this myself in my own terminal (2026-12-06) and got the same: `323 289 147 46 % gone 113 new`** | Accepted | **The counterexample that changed the plan** (below) |
 | 12 | "New" has three definitions that disagree; nothing guards against mass appearance; Kraken | v0.1 §4, §6 and GATE.md | Accepted | One definition (§6); baselines; mass appearance flagged |
 | 13 | The "fresh is not true" demonstration can't show memory being wrong, and it states the result in advance | v0.1 §6 | Accepted | The Day-1 version is the claim; the shortlist is looked up too; "not shown" if no case appears |
 | 14 | No step runs the filter on Day 2 | v0.1 §2 | Accepted | S5 filters Day 2; new kept postings join the lookups |

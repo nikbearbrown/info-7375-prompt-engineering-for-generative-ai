@@ -37,7 +37,7 @@
       as Illinois, as C3 found. **Its `descriptionPlain` is empty while `description` holds the text**, and the agent reads only
       `descriptionPlain`. Counted afterwards: 40 Lever postings on Day 2 (11 Spotify, 29 Zoox) and 41 on Day 1 were filtered without
       their main description
-  - ⟨ETHAN: still to do: the #11 command⟩
+  - I ran the check behind the review's counterexample (#11) in my own terminal: `323 289 147 46 % gone 113 new`, the same as Claude's
 - **By a test written before Claude's code:**
   - each test commit came before the code it tests:
     - memory (`3f741d3` → `820ddce`; one assertion about the saved-version format was changed with the code)
