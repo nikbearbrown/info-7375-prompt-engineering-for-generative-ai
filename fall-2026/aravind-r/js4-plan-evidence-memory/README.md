@@ -116,3 +116,5 @@ The claude calls use the local `claude` CLI, logged in. If it is not logged in, 
 | Injection | `test/injection.test.mjs`, `test/fixtures/INJECTION-posting.json`, `evidence/runs/20261206T220931Z-injection-obedient-model-SIMULATED/` |
 | Red and green outputs for every code change | `evidence/tests/` |
 | What Claude contributed | `SOURCES.md` |
+| Sign-off, driver's seat, frictional log (written by Aravind) | `SIGNOFF.md`, `FRICTIONAL.md` |
+| By-hand checks (run by Aravind), with the 404 screenshot | `evidence/manual/` |
