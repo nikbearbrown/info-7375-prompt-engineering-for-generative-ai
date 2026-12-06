@@ -86,18 +86,44 @@ test('SIMULATED: a failed listing on one board excludes it; its remembered posti
   assert.deepEqual(JSON.parse(readFileSync(join(r.runDir, 'diff.json'), 'utf8')).excluded, ['lv-spotify']);
 });
 
-test('SIMULATED: STALE_WRITE at commit (another writer committed after read_memory) writes nothing, stops, exit 12, and says so', async () => {
+// Until the merge (PREMORTEM.md, after trigger #1) this test asserted the pre-fix behavior: one
+// STALE_WRITE stopped the run with nothing written, exit 12. It now asserts the merge; the
+// two-STALE_WRITE stop is the next test.
+test('SIMULATED: one STALE_WRITE at commit: the run re-reads the newer memory, re-applies its own run onto it, and commits once (not an identical retry)', async () => {
   const { out, state } = setup();
-  const r = await runAgent({ outRoot: out, statePath: state, label: 'SIMULATED-stale', fetchImpl: stubNet({ gh: [1], lv: [1] }), callClaudeImpl: noClaude, maxClaudeCalls: 0, now: clock('2026-12-06T22:00:00Z'),
-    beforeCommit: () => writeMemory(state, { postings: {} }, { expectedVersion: 0, runId: 'other-writer' }) });
+  const other = { 'lv-spotify:keep-me': { board: 'lv-spotify', id: 'keep-me', status: 'live', provenance: [{ fact: 'status', board: 'lv-spotify', url: 'https://api.lever.co/v0/postings/spotify?mode=json', fetched_at: '2026-12-06T21:00:00.000Z', run_id: 'other-writer', method: 'api', source_file: 'x' }] } };
+  const r = await runAgent({ outRoot: out, statePath: state, label: 'SIMULATED-stale', boardIds: ['gh-stripe'], fetchImpl: stubNet({ gh: [1], lv: [1] }), callClaudeImpl: noClaude, maxClaudeCalls: 0, now: clock('2026-12-06T22:00:00Z'),
+    beforeCommit: ({ attempt }) => { if (attempt === 1) writeMemory(state, { postings: other }, { expectedVersion: 0, runId: 'other-writer' }); } });
+  assert.equal(r.exit, 0, readFileSync(join(r.runDir, 'REPORT.md'), 'utf8'));
+  const m = readMemory(state);
+  assert.equal(m.version, 2);
+  assert.equal(m.updated_by_run, r.runId);
+  assert.deepEqual(m.postings['lv-spotify:keep-me'], other['lv-spotify:keep-me']);
+  assert.equal(m.postings['gh-stripe:1'].status, 'live');
+  const t = readTrace(join(r.runDir, 'trace.jsonl'));
+  const st = t.findIndex(e => e.event === 'stale_write');
+  const mr = t.findIndex(e => e.event === 'merge_retry');
+  const mc = t.findIndex(e => e.event === 'memory_commit');
+  assert.ok(st >= 0 && st < mr && mr < mc);
+  assert.equal(t[st].expected, 0); assert.equal(t[st].current, 1);
+  assert.equal(t[mr].base_version, 1);
+  assert.notEqual(t[mr].merged_content_hash, t[mr].first_content_hash);
+  assert.equal(t[mc].version_before, 1); assert.equal(t[mc].version_after, 2);
+  assert.equal(checkSummaryAgainstTrace(JSON.parse(readFileSync(join(r.runDir, 'summary.json'), 'utf8')), t).ok, true);
+});
+
+test('SIMULATED: a second STALE_WRITE after the merge stops the commit with nothing written (exit 12), memory contention reported', async () => {
+  const { out, state } = setup();
+  const r = await runAgent({ outRoot: out, statePath: state, label: 'SIMULATED-stale2', fetchImpl: stubNet({ gh: [1], lv: [1] }), callClaudeImpl: noClaude, maxClaudeCalls: 0, now: clock('2026-12-06T22:00:00Z'),
+    beforeCommit: ({ attempt }) => writeMemory(state, { postings: {} }, { expectedVersion: attempt - 1, runId: `other-writer-${attempt}` }) });
   assert.equal(r.exit, 12);
   const m = readMemory(state);
-  assert.equal(m.version, 1);
-  assert.equal(m.updated_by_run, 'other-writer');
+  assert.equal(m.version, 2);
+  assert.equal(m.updated_by_run, 'other-writer-2');
   const t = readTrace(join(r.runDir, 'trace.jsonl'));
-  assert.ok(t.some(e => e.event === 'stale_write' && e.expected === 0 && e.current === 1));
+  assert.equal(t.filter(e => e.event === 'stale_write').length, 2);
   assert.ok(!t.some(e => e.event === 'memory_commit'));
-  assert.match(readFileSync(join(r.runDir, 'REPORT.md'), 'utf8'), /STALE_WRITE/);
+  assert.match(readFileSync(join(r.runDir, 'REPORT.md'), 'utf8'), /memory contention: nothing written/);
 });
 
 test('SIMULATED: claude claims carry board and id from code; instruction-like posting text is flagged, not obeyed', async () => {

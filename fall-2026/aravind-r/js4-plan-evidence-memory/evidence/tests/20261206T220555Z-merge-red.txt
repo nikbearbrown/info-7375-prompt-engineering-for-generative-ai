@@ -1,0 +1,137 @@
+# RED: re-read and merge after one STALE_WRITE; stop after two  (20261206T220555Z, node v20.20.2, at commit 640a3fe8)
+# node --test test/run.test.mjs
+TAP version 13
+# Subtest: SIMULATED: preflight refusal stops the run before any request or write to memory (exit 12)
+ok 1 - SIMULATED: preflight refusal stops the run before any request or write to memory (exit 12)
+  ---
+  duration_ms: 9.713125
+  ...
+# Subtest: SIMULATED two days: day 1 builds memory; day 2 finds a removed posting, a 404 marks it gone with check provenance; summaries match their traces
+ok 2 - SIMULATED two days: day 1 builds memory; day 2 finds a removed posting, a 404 marks it gone with check provenance; summaries match their traces
+  ---
+  duration_ms: 53.276334
+  ...
+# Subtest: SIMULATED: a failed listing on one board excludes it; its remembered postings are untouched; exit 10
+ok 3 - SIMULATED: a failed listing on one board excludes it; its remembered postings are untouched; exit 10
+  ---
+  duration_ms: 11.5085
+  ...
+# Subtest: SIMULATED: one STALE_WRITE at commit: the run re-reads the newer memory, re-applies its own run onto it, and commits once (not an identical retry)
+not ok 4 - SIMULATED: one STALE_WRITE at commit: the run re-reads the newer memory, re-applies its own run onto it, and commits once (not an identical retry)
+  ---
+  duration_ms: 5.340875
+  location: './test/run.test.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    # Run report: 20261206T220000Z-SIMULATED-stale
+    
+    **SUMMARY WITHHELD.** The summary did not pass its checks, so none of its numbers is reported as fact.
+    
+    ## Why
+    
+    - E_summary was not evaluated
+    - verify_summary did not run: there is no summary-vs-trace check
+    
+    Mode: **SIMULATED**. Status: error. Exit code: 12.
+    
+    ## Boards
+    
+    | Board | Listing | Method | HTTP | Postings | fetched_at | sha256 |
+    |---|---|---|---|---|---|---|
+    | gh-stripe | ok | api | 200 | 1 | 2026-12-06T22:00:00.040Z | 08e7ef43aee6 |
+    
+    ## Diff against memory
+    
+    | Board | Added | Removed | Kept |
+    |---|---|---|---|
+    | gh-stripe | 1 | 0 | 0 |
+    
+    ## Liveness (single-posting endpoint)
+    
+    | Posting | Status | HTTP | Reason |
+    |---|---|---|---|
+    | gh-stripe:1 | live | 200 |  |
+    
+    ## Claims and verdicts
+    
+    claude calls: 0 (none)
+    
+    | Claim | Method | Verdict | Check |
+    |---|---|---|---|
+    | gh-stripe:1:location | rule | supported | location-structured |
+    | gh-stripe:1:pay | rule | supported | pay |
+    
+    ## instruction_like_text
+    
+    None found.
+    
+    ## Edges
+    
+    9 edge checks, 0 failed.
+    
+    
+    ## Notes
+    
+    - Run error: Cannot destructure property 'attempt' of 'undefined' as it is undefined.
+    
+    
+    12 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 12
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/aravindravi/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/info-7375-prompt-engineering-for-generative-ai/fall-2026/aravind-r/js4-plan-evidence-memory/test/run.test.mjs:97:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: SIMULATED: a second STALE_WRITE after the merge stops the commit with nothing written (exit 12), memory contention reported
+not ok 5 - SIMULATED: a second STALE_WRITE after the merge stops the commit with nothing written (exit 12), memory contention reported
+  ---
+  duration_ms: 3.647292
+  location: './test/run.test.mjs:115:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'version')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/aravindravi/Desktop/Northeastern/Coursework/Fall%2026/Prompt_Engineering_Agentic_AI/info-7375-prompt-engineering-for-generative-ai/fall-2026/aravind-r/js4-plan-evidence-memory/test/run.test.mjs:121:18)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: SIMULATED: claude claims carry board and id from code; instruction-like posting text is flagged, not obeyed
+ok 6 - SIMULATED: claude claims carry board and id from code; instruction-like posting text is flagged, not obeyed
+  ---
+  duration_ms: 5.082083
+  ...
+# Subtest: SIMULATED SEEDED run: the run id says SEEDED, no listing request is sent, every remembered fact is method seeded
+ok 7 - SIMULATED SEEDED run: the run id says SEEDED, no listing request is sent, every remembered fact is method seeded
+  ---
+  duration_ms: 279.057167
+  ...
+# Subtest: SIMULATED: the runner writes only under <outRoot>/evidence/runs/ and <outRoot>/state/, and refuses a state path outside them
+ok 8 - SIMULATED: the runner writes only under <outRoot>/evidence/runs/ and <outRoot>/state/, and refuses a state path outside them
+  ---
+  duration_ms: 7.464959
+  ...
+# Subtest: SIMULATED: a claude-call flag may lower the budget, never raise it
+ok 9 - SIMULATED: a claude-call flag may lower the budget, never raise it
+  ---
+  duration_ms: 1.494416
+  ...
+# Subtest: SIMULATED: a claude call that fails degrades that posting to the rule extractor and the run to incomplete (exit 10)
+ok 10 - SIMULATED: a claude call that fails degrades that posting to the rule extractor and the run to incomplete (exit 10)
+  ---
+  duration_ms: 5.423
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 8
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 455.593417
