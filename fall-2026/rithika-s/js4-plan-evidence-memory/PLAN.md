@@ -99,3 +99,8 @@ Counterexample that changed the plan: #9. In v1, only facts whose check passed w
 
 ## 7. Change log (later findings that reopen a decision)
 - 2026-12-06, before any run: corrected the #6 verdict wording. The saved probe (15:34) showed fake tool-call text, not the 'Claude Docs' claim, which came from an earlier unsaved probe (~14:25, now added to the evidence file). No decision changed.
+- 2026-12-06, during build, before any run: notes moved from `out/notes/notes.json` to `out/state/notes.json`. `agent/policy.py` allows replacing an existing file only under `out/state/` (Claude Code's stage-1 test shows the `would_overwrite` refusal). I moved the file rather than widen the policy.
+- 2026-12-06, during build, before any run: the seeded check reads `CORPUS.sha256` directly (read-only, that one file), as JS3's `js3/corpus.py` does, because the policy's read areas are `data/`, `config/` and `out/`. Nothing writes it.
+- 2026-12-06, during build, before any run: demo outputs are written to `out/evidence/` through the policy. I copy the ones I submit to `evidence/` by hand.
+- 2026-12-06, during build, before any run: reopened GATE.md section 5 ("Never: run shell commands"). JS4 runs only fixed argument-list subprocesses: `git status --porcelain config/`, `git rev-parse HEAD`, and the locked-down `claude -p` (JS3 already ran `claude -p`). No shell; posting text reaches `claude -p` only through stdin, never as an argument.
+- 2026-12-06, during build, before any run: the new config files (`config/js4_budgets.json`, `config/injection_patterns.json`) are committed before the first real run, because step 0 refuses on uncommitted `config/` changes.
