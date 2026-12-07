@@ -229,7 +229,7 @@ Every item gets an answer here, including the ones that were wrong.
 |---|---|---|
 | **P1** | §7 rule 1 is vacuous and will catch nothing | **reproduced.** `reports/p1-observed.txt`: an orphan step is accepted and placed in the execution order. → A1 |
 | **P2** | the socket guard will not fire and I will not be able to tell | **reproduced, then answered.** The run opened no socket, so the run alone proves nothing. `tests/test_netguard.py` makes the guard refuse a connection five different ways; the run's `network_connections: 0` means something because of those tests and not because of the run |
-| **P3** | the unlocked append will NOT tear, and tearing will need an engineered record shape | **reproduced on the point, wrong on the mechanism.** Attempt 1 (short record, one write, 295 records, two processes): **0 torn.** Attempt 2 (padded to 8192 bytes, one write, well past a 4096-byte page): **0 torn** — P3 said this would tear and it did not. Attempt 3 (short record, payload and newline as two `write` calls): **torn.** So the boundary is not the page size I assumed; it is whether there is a window inside one record. All three attempts are in `evidence/workers-unlocked.txt`, including the two quiet ones |
+| **P3** | the unlocked append will NOT tear, and tearing will need an engineered record shape | **reproduced on the point, wrong on the mechanism, and the race is unreliable.** Attempt 1 (short record, one write, 295 records, two processes): **0 torn in 12 repeats and in every run on the other machine.** Attempt 2 (padded to 8192 bytes, one write, well past a 4096-byte page): **0 torn, ever** — P3 said this would tear and it did not. Attempt 3 (payload and newline as two `write` calls): **3 of 12, one line each time.** So the boundary is not the page size I assumed, it is whether there is a window inside one record — and whether that window opens is not determined by the machine, which is what A7 claimed and A8 measured. §13b |
 | **P4** | the plant-catching check will pass for the wrong reason | **avoided by construction, and then checked.** `planted/server.py` wraps JS3's own result builder instead of copying it, and `tests/test_evidence_checks.py::test_the_plant_is_minimal` asserts that `total` is the only field that ever differs between the two transcripts |
 | **P5** | the stale-write test will exercise the easy direction | **avoided.** `M2` reads the head, writes once successfully, then writes again with the old value. All three assertions: rejected, head unchanged (2 → 2), no line appended (94 → 94). `tests/test_memory_store.py` tests the ahead direction too, separately, so it cannot stand in for the behind direction |
 | **P6** | the two-day diff will be a tautology I present as a finding | **reproduced, and said out loud.** All 8 changes are labelled `rules-changed`, necessarily, because there is one capture and its hashes are identical across both versions. `reports/memory-diff.md` says the label is determined in advance and that the computation is there for the day a second capture exists |
@@ -301,7 +301,86 @@ prevented it is not a test — it is `git add <path>` instead of `git add -A`.
 
 ---
 
-## 13. What I did not do, and what it costs
+## 13. Running it on a second machine broke it in two different ways
+
+Everything above was built and run in one Linux environment. The first thing
+that happened on the second one — the machine that owns this repository,
+also Linux, aarch64, glibc 2.35, Python 3.10 instead of x86_64, glibc 2.39,
+Python 3.13 — was eleven test failures, from two unrelated causes.
+
+### 13a. A diagnostic that destroyed the evidence it was diagnosing
+
+The first command I ran there was `python3 -m plan.runner --shape-only`, and
+it overwrote `evidence/run-log.json` — the committed record of the full run
+— with a log containing no steps and no conditions. Eleven tests read that
+file and all eleven failed.
+
+`--after-signoff` had the same defect: it is a continuation past the gate, so
+its log is a *different* run from the one the folder ships, and it was
+writing over it too.
+
+Three invocation modes now write three files: `evidence/run-log.json` (the
+plain run, which halts at the gate and is the committed record),
+`evidence/shape-log.json`, and `evidence/run-log-after-signoff.json`. `R1`
+reads the last of those, since `R1` only ever runs under that flag.
+
+Nothing in the plan would have caught this. A step may write any path inside
+its write glob, and the runner's own log is not a step output at all —
+`FRICTIONAL.md` §12's open item, met from the other direction.
+
+### 13b. I required a race to happen, and then explained it wrong
+
+The unlocked two-write append tore a record on x86_64 and tore nothing on the
+first run on aarch64. Same code, same 295 records, same corpus.
+
+That was a defect in the plan: `PLAN.md` §6's `W2→R1` edge required
+`unlocked_run_tore_at_least_one_line`, so on the second machine the run
+stopped at `R-PREMORTEM` and `reports/run.md` could never be produced there.
+§6.1 had anticipated the non-reproduction and told me to record it rather
+than loop — and had not noticed that it made everything downstream of `W2`
+conditional on a coin landing a particular way.
+
+**Amendment A7** fixed the condition. It cannot simply be weakened to "the
+report says what happened", which is wrong version P-W2, so it now checks the
+one thing a machine can check about an honest report: the verdict carries
+`TEARING OBSERVED` if and only if some torn count is non-zero, all three
+attempts ran with a count each, and attempts 1 and 2 are clean. A test
+doctors a report — three zeros and a verdict claiming tearing — and asserts
+the condition refuses it.
+
+**Then A7's explanation turned out to be wrong, an hour after I wrote it.**
+A7 said "a race is a property of a machine and a moment" on the strength of
+one run in each of two environments. The next run on the *same* aarch64
+machine tore a record. I had drawn a conclusion about a machine from one run
+on it — the error this entire series is about — inside an amendment about a
+non-reproducing race.
+
+**Amendment A8** measured it instead. `tools/repeat_unlocked.py`, twelve
+repeats, `evidence/unlocked-repeats.txt`:
+
+| attempt | record | `write` calls | tore |
+|---|---|---|---|
+| 1 | ~200 bytes | 1 | 0 of 12 |
+| 2 | 8192 bytes | 1 | 0 of 12 |
+| 3 | ~200 bytes | 2 | **3 of 12**, exactly one line each time |
+
+All four of A8's predictions held, including the one it flagged as least
+certain. And 3 of 12 is a count, not a probability: one machine, one evening,
+nothing controlled.
+
+A7's prediction file is left exactly as written. It is the record of what I
+believed from two runs, and editing it to agree with the measurement would
+destroy the only evidence that I was wrong. A7's *fix* stands and is better
+supported than before — a condition must not require the race whether the
+race is unreliable everywhere or absent on one machine.
+
+What has not been contradicted once, in any run on either machine: a single
+`write(2)` to an `O_APPEND` file does not tear, at 200 bytes or at 8192. That
+is premortem P3's actual prediction.
+
+---
+
+## 14. What I did not do, and what it costs
 
 - **The permission table is not a sandbox.** It is a declaration checked at
   one door, and `W1`/`W2` start subprocesses that walk around it. The real

@@ -11,7 +11,10 @@ from __future__ import annotations
 import json
 import re
 
-LOG = "evidence/run-log.json"
+# R1 only ever runs under --after-signoff, so it reads that invocation's log.
+# evidence/run-log.json is the committed record of the run that halts at the
+# gate and must stay that. FRICTIONAL.md section 14.
+LOG = "evidence/run-log-after-signoff.json"
 
 
 def run(caps, plan, step) -> dict:
@@ -47,7 +50,7 @@ def _markdown(plan, log, matrix, diff, inj, locked, unlocked, stale,
       f"Started {log['started_at']}.")
     w("")
     w("Assembled by step `R1`, the last node in the graph, from")
-    w("`evidence/run-log.json`. The runner rewrites that log after every step,")
+    w("`evidence/run-log-after-signoff.json`. The runner rewrites that log after every step,")
     w("so what follows is the run R1 is part of, up to but not including R1.")
     w(f"It signs commit `{commit}`" if commit else "No commit named.")
     w("")

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_the_plan_shape(plan, run_log):
-    assert plan["plan_version"] == "P-v4"
+    assert plan["plan_version"] == "P-v5"
     assert len(plan["steps"]) == 15
     assert len(plan["edges"]) == 26
     assert len(plan["givens"]) == 8

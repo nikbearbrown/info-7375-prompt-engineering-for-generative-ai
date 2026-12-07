@@ -2,6 +2,7 @@ evidence/workers-unlocked.txt
 two workers, one notes file, NO lock. Premortem P3, triggered on purpose.
 
 the same two workers, no lock, three record shapes
+  platform: Linux-6.8.0-149-generic-aarch64-with-glibc2.35   python: 3.10.12
 
 attempt 1: short record, one write
   record bytes        : about 200
@@ -28,20 +29,20 @@ attempt 3: short record, payload and newline as two writes
   write() per record  : 2
   P3 predicted        : tearing or interleaving: two write() calls per record give the other worker a window between them
   findings written    : 295
-  lines in the file   : 294
-  lines that parse    : 293
-  torn lines          : 1  (first at line 136)
-  records lost        : 1
+  lines in the file   : 293
+  lines that parse    : 291
+  torn lines          : 2  (first at line 260)
+  records lost        : 2
   the first torn line, abridged:
-    {"worker": 0, "pid": 2350, "set": "shard", "posting": "ashby:6310f1b3-1ae2-476c-b4ce-affe530ede26", "total": -  …[100 bytes]…  g": "ashby:971abc99-f20b-43f0-91d6-90bcbfa2c8d9", "total": -6, "scorer": "S-v5", "at": "2026-12-07T00:40:34Z"}
+    {"worker": 0, "pid": 142, "set": "shard", "posting": "lever:819f584f-84a5-485d-8082-3412545f6c8a", "total": 8,  …[96 bytes]…  ng": "lever:813b4b62-429c-42e9-a8f7-59e9412fb287", "total": 8, "scorer": "S-v5", "at": "2026-12-07T00:56:50Z"}
 
 VERDICT
 
+  TEARING OBSERVED.
   P3 reproduced on the point it was about.
-  The short single-write append did not tear (295 of 295 lines parse, 0 torn), which is what P3 predicted: one write(2) to an O_APPEND file is atomic with respect to other appenders on this platform, and "two processes appending without a lock" is widely treated as obviously broken when at this record size it is not.
-  Tearing appeared at attempt(s) [3].
-  P3 was WRONG about attempt 2 (record padded past a page, one write): a single write of 8192 bytes -- well past a 4096-byte page -- did not tear either.
-  So the boundary is not the page size I assumed; what tore was the two-write record, where the other worker gets a window between the payload and the newline.
+  The short single-write append did not tear (295 of 295 lines parse, 0 torn), which is what P3 predicted: one write(2) to an O_APPEND file is atomic with respect to other appenders here, and "two processes appending without a lock" is widely treated as obviously broken when at this record size it is not.
+  P3 was WRONG about attempt 2 (record padded past a page, one write): a single write of 8192 bytes -- well past a 4096-byte page -- did not tear either, so the boundary is not the page size I assumed.
+  Tearing appeared at attempt(s) [3]: the two-write record, where the other worker gets a window between the payload and the newline.
   The prediction was right about the direction and wrong about the mechanism, and the mechanism is the part worth knowing.
 
   The tearing in this file is tearing I engineered. It is not
@@ -53,6 +54,8 @@ VERDICT
 --- json ---
 {
  "what": "the same two workers, no lock, three record shapes",
+ "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35",
+ "python": "3.10.12",
  "attempts": [
   {
    "attempt": 1,
@@ -90,15 +93,16 @@ VERDICT
    "writes_per_record": 2,
    "p3_predicted": "tearing or interleaving: two write() calls per record give the other worker a window between them",
    "findings_written": 295,
-   "lines_in_file": 294,
-   "parsed": 293,
+   "lines_in_file": 293,
+   "parsed": 291,
    "torn_lines": [
-    136
+    260,
+    276
    ],
-   "records_lost": 1,
-   "first_torn_excerpt": "{\"worker\": 0, \"pid\": 2350, \"set\": \"shard\", \"posting\": \"ashby:6310f1b3-1ae2-476c-b4ce-affe530ede26\", \"total\": -  \u2026[100 bytes]\u2026  g\": \"ashby:971abc99-f20b-43f0-91d6-90bcbfa2c8d9\", \"total\": -6, \"scorer\": \"S-v5\", \"at\": \"2026-12-07T00:40:34Z\"}"
+   "records_lost": 2,
+   "first_torn_excerpt": "{\"worker\": 0, \"pid\": 142, \"set\": \"shard\", \"posting\": \"lever:819f584f-84a5-485d-8082-3412545f6c8a\", \"total\": 8,  \u2026[96 bytes]\u2026  ng\": \"lever:813b4b62-429c-42e9-a8f7-59e9412fb287\", \"total\": 8, \"scorer\": \"S-v5\", \"at\": \"2026-12-07T00:56:50Z\"}"
   }
  ],
- "p3_verdict": "P3 reproduced on the point it was about. The short single-write append did not tear (295 of 295 lines parse, 0 torn), which is what P3 predicted: one write(2) to an O_APPEND file is atomic with respect to other appenders on this platform, and \"two processes appending without a lock\" is widely treated as obviously broken when at this record size it is not. Tearing appeared at attempt(s) [3]. P3 was WRONG about attempt 2 (record padded past a page, one write): a single write of 8192 bytes -- well past a 4096-byte page -- did not tear either. So the boundary is not the page size I assumed; what tore was the two-write record, where the other worker gets a window between the payload and the newline. The prediction was right about the direction and wrong about the mechanism, and the mechanism is the part worth knowing.",
+ "p3_verdict": "TEARING OBSERVED. P3 reproduced on the point it was about. The short single-write append did not tear (295 of 295 lines parse, 0 torn), which is what P3 predicted: one write(2) to an O_APPEND file is atomic with respect to other appenders here, and \"two processes appending without a lock\" is widely treated as obviously broken when at this record size it is not. P3 was WRONG about attempt 2 (record padded past a page, one write): a single write of 8192 bytes -- well past a 4096-byte page -- did not tear either, so the boundary is not the page size I assumed. Tearing appeared at attempt(s) [3]: the two-write record, where the other worker gets a window between the payload and the newline. The prediction was right about the direction and wrong about the mechanism, and the mechanism is the part worth knowing.",
  "engineered": true
 }

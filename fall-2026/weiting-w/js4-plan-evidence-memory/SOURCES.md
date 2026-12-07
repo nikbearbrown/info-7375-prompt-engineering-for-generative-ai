@@ -43,7 +43,7 @@ label computable at all rather than merely assertable.
 **What this does not establish.** JS2 recorded no response headers and no
 signature, so nothing in this repository can show that those bytes are what
 the four boards served on 2026-11-11. The chain of custody starts at JS2's
-disk. `PLAN.md` §9.3 and `FRICTIONAL.md` §13.
+disk. `PLAN.md` §9.3 and `FRICTIONAL.md` §14.
 
 **Terms of use.** JS2 read public list endpoints only, with an allow-list,
 and at JS2's rate limits. JS4 re-reads JS2's saved bytes and touches no
@@ -108,11 +108,21 @@ Everything below is new in this folder.
 | `planted/server.py` | JS3's server with one number wrong and nothing else |
 | `workers/worker.py`, `workers/premortem.md` | the worker, and the eight predictions made before it existed |
 | `tools/drive.py`, `evidence_checks.py`, `injection_patterns.py`, `render_with_quarantine.py` | the JSON-RPC client, the four checks, the twelve patterns, the quarantine |
-| `tests/` | 168 tests |
+| `tools/check_commit_boundaries.py`, `tools/repeat_unlocked.py` | the commit-boundary table, and the twelve repeats of the unlocked race |
+| `tests/` | 176 tests |
 
 **Language and toolchain.** Python 3, standard library only, except `pytest`
 for the tests (`requirements-dev.txt`). No HTTP client, no scraping library,
-no model, no SDK. Developed on Python 3.13.18 in a Linux container.
+no model, no SDK.
+
+Built and run in **two** Linux environments, which is where three of the last
+four defects came from (`FRICTIONAL.md` §13):
+
+- x86_64, glibc 2.39, Python 3.13.18 — where everything was written
+- aarch64, glibc 2.35, Python 3.10.12 — the machine that owns this repository
+
+`datetime.UTC` is 3.11+ and had to go; `evidence/workers-unlocked-linux.txt`
+and `evidence/workers-unlocked.txt` are the same step's output in the two.
 
 ---
 

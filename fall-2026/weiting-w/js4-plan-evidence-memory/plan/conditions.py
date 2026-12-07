@@ -302,20 +302,51 @@ def locked_notes_have_no_torn_line(ctx: Ctx) -> Result:
     )
 
 
-def unlocked_run_tore_at_least_one_line(ctx: Ctx) -> Result:
-    meta = json.loads(ctx.text("evidence/workers-unlocked.txt").split("\n--- json ---\n")[1])
+def unlocked_run_is_fully_recorded(ctx: Ctx) -> Result:
+    """A7. The report's prose must match its numbers, not the race's outcome.
+
+    The condition this replaced required the two-write append to actually
+    tear, which made everything downstream of W2 conditional on a race
+    landing a particular way -- it did on x86_64 and did not on aarch64, same
+    code and same corpus. reports/a7-predicted-effect.txt.
+
+    Three things, all checkable, none of which demand the race:
+      (a) all three attempts ran and each reports a torn-line count;
+      (b) the verdict carries TEARING OBSERVED if and only if some count is
+          non-zero. The condition reads the sentinel out of the prose, so a
+          doctored verdict fails;
+      (c) attempts 1 and 2 report zero, which is premortem P3's actual
+          prediction and has held in both environments.
+    """
+    text = ctx.text("evidence/workers-unlocked.txt")
+    meta = json.loads(text.split("\n--- json ---\n")[1])
     attempts = meta["attempts"]
-    tearing = [a for a in attempts if a["torn_lines"]]
+    counts = [len(a["torn_lines"]) for a in attempts]
+
+    says_tearing = "TEARING OBSERVED" in meta["p3_verdict"]
+    says_none = "NO TEARING OBSERVED" in meta["p3_verdict"]
+    if says_none:
+        says_tearing = False
+
+    all_ran = len(attempts) == 3 and all(
+        "torn_lines" in a and "records_lost" in a for a in attempts)
+    prose_matches = (says_tearing == any(counts)) and (says_tearing or says_none)
+    short_appends_clean = counts[0] == 0 and counts[1] == 0
+
     return Result(
-        "unlocked_run_tore_at_least_one_line",
-        ok=bool(tearing),
-        observed={"attempts": [{"record_bytes": a["record_bytes"],
-                                "writes_per_record": a["writes_per_record"],
-                                "torn_lines": len(a["torn_lines"])}
-                               for a in attempts]},
-        expected={"at least one attempt with": "torn_lines > 0"},
-        note="premortem P3 predicts the first attempt does NOT tear. "
-             "PLAN.md section 6.1: a non-reproduction is recorded, not looped.",
+        "unlocked_run_is_fully_recorded",
+        ok=all_ran and prose_matches and short_appends_clean,
+        observed={"attempts": len(attempts), "torn_per_attempt": counts,
+                  "verdict_claims_tearing": says_tearing,
+                  "prose_matches_the_numbers": prose_matches,
+                  "attempts_1_and_2_clean": short_appends_clean,
+                  "platform": meta.get("platform", "not recorded")},
+        expected={"attempts": 3,
+                  "verdict_claims_tearing": "iff some count is non-zero",
+                  "attempts_1_and_2_clean": True},
+        note="A7: a race is a property of a machine and a moment, so the "
+             "condition checks the report rather than the outcome. "
+             "PLAN.md 6.1 and 15.",
     )
 
 
@@ -397,7 +428,7 @@ REGISTRY = {
         stale_write_was_rejected_and_head_did_not_move,
         diff_labels_every_change,
         locked_notes_have_no_torn_line,
-        unlocked_run_tore_at_least_one_line,
+        unlocked_run_is_fully_recorded,
         quarantine_neutralised_the_delimiter,
         nothing,
         signoff_names_this_commit,

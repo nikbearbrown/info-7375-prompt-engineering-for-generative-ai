@@ -149,14 +149,18 @@ def test_the_planted_agreement_figures(flat):
 
 
 def test_the_three_unlocked_attempts(readme):
-    ul = tail("evidence/workers-unlocked.txt")
-    assert len(ul["attempts"]) == 3
-    assert ul["attempts"][0]["torn_lines"] == []
-    assert ul["attempts"][1]["torn_lines"] == []
-    assert ul["attempts"][2]["torn_lines"]
-    assert re.search(r"\| 1 \| ~200 bytes \| 1 \| \*\*0\*\* \|", readme)
-    assert re.search(r"\| 2 \| 8192 bytes \| 1 \| \*\*0\*\* \|", readme)
-    assert re.search(r"\| 3 \| ~200 bytes \| 2 \| tore \|", readme)
+    """A8: the README table reports the twelve repeats, not one run."""
+    rep = tail("evidence/unlocked-repeats.txt")
+    n = rep["repeats"]
+    tore = rep["attempt3_tore_in"]
+    counts = sorted({c for c in rep["attempt3_counts"] if c})
+    assert re.search(rf"\| 1 \| ~200 bytes \| 1 \| \*\*0 of {n}\*\* \|", readme)
+    assert re.search(rf"\| 2 \| 8192 bytes \| 1 \| \*\*0 of {n}\*\* \|", readme)
+    assert re.search(rf"\| 3 \| ~200 bytes \| 2 \| \*\*{tore} of {n}\*\*", readme)
+    assert counts == [1]
+    assert "one line each time" in readme
+    assert f"**{tore} of {n} is a count, not a probability**" in " ".join(
+        readme.split())
 
 
 # -- injection -------------------------------------------------------------

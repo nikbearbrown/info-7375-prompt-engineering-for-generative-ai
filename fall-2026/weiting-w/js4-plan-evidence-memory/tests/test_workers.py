@@ -24,7 +24,20 @@ def locked():
 
 @pytest.fixture(scope="module")
 def unlocked():
+    """This environment's unlocked run."""
     return tail("evidence/workers-unlocked.txt")
+
+
+@pytest.fixture(scope="module")
+def unlocked_other():
+    """The other Linux environment's run, committed verbatim. A7."""
+    return tail("evidence/workers-unlocked-linux.txt")
+
+
+@pytest.fixture(scope="module")
+def repeats():
+    """Twelve repeats of the three shapes on one machine. A8."""
+    return tail("evidence/unlocked-repeats.txt")
 
 
 # -- what the lock buys ----------------------------------------------------
@@ -99,17 +112,115 @@ def test_p3_was_wrong_about_the_padded_record(unlocked):
     assert second["torn_lines"] == []
 
 
-def test_p3_tearing_needed_two_writes_per_record(unlocked):
+def test_p3_tearing_when_it_happens_only_happens_on_the_two_write_record(unlocked):
+    """A7: the race is not reliable, so this asserts where tearing CAN be,
+    not that it is. Attempts 1 and 2 must stay clean; see the next test for
+    the environment where attempt 3 did tear."""
     third = unlocked["attempts"][2]
     assert third["writes_per_record"] == 2
-    assert third["torn_lines"], "nothing tore at all; PLAN.md 6.1 applies"
+    tore = [a["attempt"] for a in unlocked["attempts"] if a["torn_lines"]]
+    assert tore in ([], [3]), tore
 
 
-def test_the_verdict_says_the_tearing_was_engineered(unlocked):
-    assert unlocked["engineered"] is True
-    assert "WRONG" in unlocked["p3_verdict"] or "wrong" in unlocked["p3_verdict"]
+def test_attempt_three_tore_in_the_other_environment(unlocked_other):
+    """A7. The trigger is still evidenced: it fired on x86_64."""
+    attempts = unlocked_other["attempts"]
+    assert [len(a["torn_lines"]) for a in attempts[:2]] == [0, 0]
+    assert attempts[2]["torn_lines"], "the committed Linux run must show the tear"
+    assert attempts[2]["records_lost"] >= 1
+
+
+def test_the_two_write_race_is_not_determined_by_the_machine(repeats):
+    """A8. A7 claimed it was, from one run in each of two environments.
+
+    Both outcomes occur on one machine, so the claim cannot stand. Pinned as
+    a strict inequality rather than at 3 of 12, because 3 of 12 is a count
+    and not a rate -- reports/a8-observed.txt.
+    """
+    n = repeats["repeats"]
+    tore = repeats["attempt3_tore_in"]
+    assert 0 < tore < n, (tore, n)
+
+
+def test_the_one_write_appends_never_tore_in_any_repeat(repeats):
+    """Premortem P3's actual prediction, over 12 repeats x 2 shapes."""
+    assert repeats["attempts_1_2_torn_total"] == 0
+    for row in repeats["rows"]:
+        assert row["attempt1"]["torn"] == 0
+        assert row["attempt2"]["torn"] == 0
+        assert row["attempt1"]["lost"] == 0
+        assert row["attempt2"]["lost"] == 0
+
+
+def test_when_the_race_tears_it_tears_exactly_one_line(repeats):
+    """A8's prediction 3, which A8 flagged as the one it was least sure of."""
+    counts = {c for c in repeats["attempt3_counts"] if c}
+    assert counts == {1}, counts
+
+
+def test_the_repeats_record_the_machine_they_ran_on(repeats):
+    assert repeats["platform"]
+    assert repeats["python"].startswith("3.")
+
+
+def test_three_unlocked_runs_are_committed_unedited(unlocked, unlocked_other,
+                                                    repeats):
+    """A7's artifact, A8's artifact, and the earlier machine's."""
+    assert len(unlocked["attempts"]) == 3
+    assert len(unlocked_other["attempts"]) == 3
+    assert repeats["repeats"] == 12
+    # the earliest one predates A7 and so carries no platform
+    assert "platform" not in unlocked_other
+    assert "platform" in unlocked
+
+
+def test_the_report_verdict_matches_the_numbers(unlocked):
+    """A7's condition, as a test. The prose may not contradict the counts."""
+    counts = [len(a["torn_lines"]) for a in unlocked["attempts"]]
+    verdict = unlocked["p3_verdict"]
+    says_tearing = verdict.startswith("TEARING OBSERVED.")
+    says_none = verdict.startswith("NO TEARING OBSERVED.")
+    assert says_tearing != says_none, verdict[:60]
+    assert says_tearing == any(counts)
+
+
+def test_a_verdict_that_claims_tearing_with_no_torn_lines_is_refused():
+    """The condition has to be able to fail, or it is wrong version P-W2."""
+    import json as _json
+
+    from plan import conditions as condmod
+
+    real = (ROOT / "evidence/workers-unlocked.txt").read_text()
+    head, blob = real.split("\n--- json ---\n")
+    meta = _json.loads(blob)
+    for a in meta["attempts"]:
+        a["torn_lines"] = []
+    meta["p3_verdict"] = "TEARING OBSERVED. and yet nothing tore."
+    doctored = head + "\n--- json ---\n" + _json.dumps(meta)
+
+    class Stub:
+        def read_text(self, rel):
+            return doctored
+        def read_bytes(self, rel):
+            return doctored.encode()
+        def exists(self, rel):
+            return True
+        def read_json(self, rel):
+            raise AssertionError("not needed")
+
+    ctx = condmod.Ctx(plan={}, caps=Stub())
+    r = condmod.unlocked_run_is_fully_recorded(ctx)
+    assert r.ok is False
+    assert r.observed["prose_matches_the_numbers"] is False
+
+
+def test_the_platform_is_recorded_from_a7_onwards(unlocked):
+    assert "Linux" in unlocked["platform"] or unlocked["platform"]
+    assert unlocked["python"].startswith("3.")
 
 
 def test_all_three_attempts_are_recorded_including_the_quiet_ones(unlocked):
     assert len(unlocked["attempts"]) == 3
-    assert sum(1 for a in unlocked["attempts"] if not a["torn_lines"]) == 2
+    for a in unlocked["attempts"]:
+        assert "torn_lines" in a and "records_lost" in a
+        assert a["findings_written"] > 0

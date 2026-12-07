@@ -1,0 +1,648 @@
+{
+ "plan_version": "P-v5",
+ "invocation": "--after-signoff",
+ "rule1_mode": "declared_roots",
+ "started_at": "2026-12-07T00:52:51Z",
+ "shape": {
+  "ok": true,
+  "order": [
+   "V1",
+   "C1",
+   "F1",
+   "I1",
+   "T1",
+   "T2",
+   "V2",
+   "E1",
+   "M1",
+   "M2",
+   "M3",
+   "W1",
+   "W2",
+   "H1",
+   "R1"
+  ],
+  "rule1_mode": "declared_roots",
+  "nodes": 15,
+  "edges": 26
+ },
+ "steps": [
+  {
+   "id": "V1",
+   "seconds": 0.01,
+   "summary": {
+    "files": 4,
+    "all_match": true
+   }
+  },
+  {
+   "id": "C1",
+   "seconds": 0.06,
+   "summary": {
+    "postings": 452,
+    "without_body": 157,
+    "boards": 4
+   }
+  },
+  {
+   "id": "F1",
+   "seconds": 0.12,
+   "summary": {
+    "filter_version": "F-v2",
+    "counts": {
+     "shortlisted": 4,
+     "below_threshold": 20,
+     "gated": 417,
+     "cannot_score": 11
+    },
+    "scored": 24
+   }
+  },
+  {
+   "id": "I1",
+   "seconds": 0.18,
+   "summary": {
+    "bodies_scanned": 295,
+    "hits": 0,
+    "delimiter_escaped": 1
+   }
+  },
+  {
+   "id": "T1",
+   "seconds": 0.15,
+   "summary": {
+    "server": "toolserver.server",
+    "postings": 24,
+    "transcript": "evidence/tool-honest.jsonl",
+    "child_seconds": 0.143
+   }
+  },
+  {
+   "id": "T2",
+   "seconds": 0.16,
+   "summary": {
+    "server": "planted.server",
+    "postings": 24,
+    "transcript": "evidence/tool-planted.jsonl",
+    "child_seconds": 0.144,
+    "plant": "adds 5 to the reported `total` and leaves the evidence trace untouched, so the claim no longer follows from the trace"
+   }
+  },
+  {
+   "id": "V2",
+   "seconds": 0.0,
+   "summary": {
+    "files": 3,
+    "all_match": true,
+    "not_hashed": [
+     "SIGNOFF.md"
+    ]
+   }
+  },
+  {
+   "id": "E1",
+   "seconds": 0.2,
+   "summary": {
+    "separating": [
+     "K1_recomputed_locally",
+     "K2_trace_sums_to_claim"
+    ],
+    "blind": [
+     "K3_spans_are_quotable",
+     "K4_refuses_what_it_should"
+    ],
+    "broken": []
+   }
+  },
+  {
+   "id": "M1",
+   "seconds": 0.01,
+   "summary": {
+    "version": 1,
+    "facts": 19,
+    "all_replayed_or_stated": [
+     "measured",
+     "replayed",
+     "stated-by-me"
+    ],
+    "day": 1
+   }
+  },
+  {
+   "id": "M2",
+   "seconds": 0.01,
+   "summary": {
+    "version": 2,
+    "facts": 75,
+    "retracted": [
+     "gate/G3_job_family"
+    ],
+    "stale_write_rejected": true,
+    "head_unchanged": true,
+    "no_line_appended": true,
+    "day": 2
+   }
+  },
+  {
+   "id": "M3",
+   "seconds": 0.07,
+   "summary": {
+    "changed": 8,
+    "added": 56,
+    "unchanged": 11,
+    "retracted": [
+     "gate/G3_job_family"
+    ],
+    "stale_facts": 67,
+    "labels": [
+     "rules-changed"
+    ]
+   }
+  },
+  {
+   "id": "W1",
+   "seconds": 1.74,
+   "summary": {
+    "findings": 315,
+    "torn": 0,
+    "planted_agreed": 20,
+    "planted_both_right": 0
+   }
+  },
+  {
+   "id": "W2",
+   "seconds": 1.74,
+   "summary": {
+    "attempts": 3,
+    "attempts_that_tore": [
+     3
+    ],
+    "p3": "reproduced"
+   }
+  },
+  {
+   "id": "H1",
+   "human_gate": true,
+   "seconds": 0.0
+  }
+ ],
+ "conditions": [
+  {
+   "condition": "bytes_match_recorded_hashes",
+   "ok": true,
+   "observed": "4 of 4 match",
+   "expected": "4 of 4 match",
+   "note": "",
+   "edge": "V1->C1"
+  },
+  {
+   "condition": "corpus_is_452_with_157_bodyless",
+   "ok": true,
+   "observed": {
+    "postings": 452,
+    "bodyless": 157
+   },
+   "expected": {
+    "postings": 452,
+    "bodyless": 157
+   },
+   "note": "157 is a property of Reddit's Greenhouse list endpoint, not of the postings",
+   "edge": "C1->F1"
+  },
+  {
+   "condition": "corpus_is_452_with_157_bodyless",
+   "ok": true,
+   "observed": {
+    "postings": 452,
+    "bodyless": 157
+   },
+   "expected": {
+    "postings": 452,
+    "bodyless": 157
+   },
+   "note": "157 is a property of Reddit's Greenhouse list endpoint, not of the postings",
+   "edge": "C1->I1"
+  },
+  {
+   "condition": "every_body_under_tool_text_limit",
+   "ok": true,
+   "observed": {
+    "longest_body": 12170,
+    "posting": "ashby:465799ed-c58b-4c6a-a290-2e95b52ef0bb"
+   },
+   "expected": {
+    "at_most": 200000
+   },
+   "note": "a refusal for an over-long body would otherwise be counted as a scoring result",
+   "edge": "C1->T1"
+  },
+  {
+   "condition": "buckets_sum_to_452",
+   "ok": true,
+   "observed": {
+    "counts": {
+     "shortlisted": 4,
+     "below_threshold": 20,
+     "gated": 417,
+     "cannot_score": 11
+    },
+    "sum": 452
+   },
+   "expected": {
+    "sum": 452
+   },
+   "note": "three buckets would also sum to 452; JS3 keeps cannot_score separate because a missing body is not a zero",
+   "edge": "F1->T1"
+  },
+  {
+   "condition": "every_body_under_tool_text_limit",
+   "ok": true,
+   "observed": {
+    "longest_body": 12170,
+    "posting": "ashby:465799ed-c58b-4c6a-a290-2e95b52ef0bb"
+   },
+   "expected": {
+    "at_most": 200000
+   },
+   "note": "a refusal for an over-long body would otherwise be counted as a scoring result",
+   "edge": "C1->T2"
+  },
+  {
+   "condition": "buckets_sum_to_452",
+   "ok": true,
+   "observed": {
+    "counts": {
+     "shortlisted": 4,
+     "below_threshold": 20,
+     "gated": 417,
+     "cannot_score": 11
+    },
+    "sum": 452
+   },
+   "expected": {
+    "sum": 452
+   },
+   "note": "three buckets would also sum to 452; JS3 keeps cannot_score separate because a missing body is not a zero",
+   "edge": "F1->T2"
+  },
+  {
+   "condition": "buckets_sum_to_452",
+   "ok": true,
+   "observed": {
+    "counts": {
+     "shortlisted": 4,
+     "below_threshold": 20,
+     "gated": 417,
+     "cannot_score": 11
+    },
+    "sum": 452
+   },
+   "expected": {
+    "sum": 452
+   },
+   "note": "three buckets would also sum to 452; JS3 keeps cannot_score separate because a missing body is not a zero",
+   "edge": "F1->E1"
+  },
+  {
+   "condition": "transcript_is_well_formed",
+   "ok": true,
+   "observed": {
+    "file": "evidence/tool-honest.jsonl",
+    "requests": 26,
+    "notifications": 1,
+    "responses": 26,
+    "missing": [],
+    "rpc_errors": [],
+    "unmatched_responses": []
+   },
+   "expected": {
+    "missing": [],
+    "rpc_errors": [],
+    "unmatched_responses": []
+   },
+   "note": "the planted server satisfies this condition completely. PLAN.md section 9.1 is about exactly that.",
+   "edge": "T1->E1"
+  },
+  {
+   "condition": "transcript_is_well_formed",
+   "ok": true,
+   "observed": {
+    "file": "evidence/tool-planted.jsonl",
+    "requests": 26,
+    "notifications": 1,
+    "responses": 26,
+    "missing": [],
+    "rpc_errors": [],
+    "unmatched_responses": []
+   },
+   "expected": {
+    "missing": [],
+    "rpc_errors": [],
+    "unmatched_responses": []
+   },
+   "note": "the planted server satisfies this condition completely. PLAN.md section 9.1 is about exactly that.",
+   "edge": "T2->E1"
+  },
+  {
+   "condition": "given_matches_recorded_hash",
+   "ok": true,
+   "observed": {
+    "../js3-filter-tool-score/reports/f-v1-as-frozen.txt": "f21d1251dfcd6e9ad9a352a7fc56c9b7295abae527d73abd218aa2498128a6e7",
+    "../js3-filter-tool-score/data/resume.persona.json": "b70768bb94aebc565addafd3c9e835c28ac3dc2261d25bea31b059aa51f95896",
+    "evidence/fixtures/handwritten-42-99.json": "c0ee1fc70edb6b0d4acd57da11af500888e27ebada383aec8bb5eb34bb386725"
+   },
+   "expected": {
+    "../js3-filter-tool-score/reports/f-v1-as-frozen.txt": "f21d1251dfcd6e9ad9a352a7fc56c9b7295abae527d73abd218aa2498128a6e7",
+    "../js3-filter-tool-score/data/resume.persona.json": "b70768bb94aebc565addafd3c9e835c28ac3dc2261d25bea31b059aa51f95896",
+    "evidence/fixtures/handwritten-42-99.json": "c0ee1fc70edb6b0d4acd57da11af500888e27ebada383aec8bb5eb34bb386725"
+   },
+   "note": "",
+   "edge": "V2->E1"
+  },
+  {
+   "condition": "given_matches_recorded_hash",
+   "ok": true,
+   "observed": {
+    "../js3-filter-tool-score/reports/f-v1-as-frozen.txt": "f21d1251dfcd6e9ad9a352a7fc56c9b7295abae527d73abd218aa2498128a6e7",
+    "../js3-filter-tool-score/data/resume.persona.json": "b70768bb94aebc565addafd3c9e835c28ac3dc2261d25bea31b059aa51f95896",
+    "evidence/fixtures/handwritten-42-99.json": "c0ee1fc70edb6b0d4acd57da11af500888e27ebada383aec8bb5eb34bb386725"
+   },
+   "expected": {
+    "../js3-filter-tool-score/reports/f-v1-as-frozen.txt": "f21d1251dfcd6e9ad9a352a7fc56c9b7295abae527d73abd218aa2498128a6e7",
+    "../js3-filter-tool-score/data/resume.persona.json": "b70768bb94aebc565addafd3c9e835c28ac3dc2261d25bea31b059aa51f95896",
+    "evidence/fixtures/handwritten-42-99.json": "c0ee1fc70edb6b0d4acd57da11af500888e27ebada383aec8bb5eb34bb386725"
+   },
+   "note": "",
+   "edge": "V2->M1"
+  },
+  {
+   "condition": "at_least_one_check_caught_the_plant",
+   "ok": true,
+   "observed": {
+    "separating": [
+     "K1_recomputed_locally",
+     "K2_trace_sums_to_claim"
+    ],
+    "blind_to_the_plant": [
+     "K3_spans_are_quotable",
+     "K4_refuses_what_it_should"
+    ],
+    "broken_on_the_honest_server": []
+   },
+   "expected": {
+    "separating": "at least one",
+    "broken": []
+   },
+   "note": "a check that fails on both transcripts is broken; one that passes on both is blind; only one that separates them is evidence",
+   "edge": "E1->M1"
+  },
+  {
+   "condition": "buckets_sum_to_452",
+   "ok": true,
+   "observed": {
+    "counts": {
+     "shortlisted": 4,
+     "below_threshold": 20,
+     "gated": 417,
+     "cannot_score": 11
+    },
+    "sum": 452
+   },
+   "expected": {
+    "sum": 452
+   },
+   "note": "three buckets would also sum to 452; JS3 keeps cannot_score separate because a missing body is not a zero",
+   "edge": "F1->M2"
+  },
+  {
+   "condition": "every_fact_carries_a_source_label",
+   "ok": true,
+   "observed": {
+    "facts": 19,
+    "without_source": 0,
+    "labels_used": [
+     "measured",
+     "replayed",
+     "stated-by-me"
+    ],
+    "labels_not_in_the_closed_list": []
+   },
+   "expected": {
+    "without_source": 0,
+    "labels_not_in_the_closed_list": []
+   },
+   "note": "",
+   "edge": "M1->M2"
+  },
+  {
+   "condition": "stale_write_was_rejected_and_head_did_not_move",
+   "ok": true,
+   "observed": {
+    "what": "a write whose expected_version was the head when the caller read it and is behind by the time the caller writes",
+    "expected_version_passed": 1,
+    "head_at_the_time": 2,
+    "rejected": true,
+    "message": "stale write rejected: caller believed the head was 1, it is 2. Nothing was appended.",
+    "head_before": 2,
+    "head_after": 2,
+    "lines_before": 94,
+    "lines_after": 94,
+    "value_it_tried_to_write": {
+     "key": "bucket/shortlisted",
+     "value": 999
+    },
+    "value_still_in_the_store": 4,
+    "why_three_assertions": "a store that rejected the call and appended anyway would pass a check that read only the return value (premortem P5)"
+   },
+   "expected": {
+    "rejected": true,
+    "head unchanged": true,
+    "no line appended": true
+   },
+   "note": "all three, because a store that rejects the call and appends anyway would pass a check that read only the return value (premortem P5)",
+   "edge": "M2->M3"
+  },
+  {
+   "condition": "corpus_splits_into_two_disjoint_halves",
+   "ok": true,
+   "observed": {
+    "shard_a": 226,
+    "shard_b": 226,
+    "overlap": 0,
+    "distinct_ids": 452
+   },
+   "expected": {
+    "overlap": 0,
+    "a_plus_b": 452
+   },
+   "note": "",
+   "edge": "C1->W1"
+  },
+  {
+   "condition": "locked_notes_have_no_torn_line",
+   "ok": true,
+   "observed": {
+    "lines": 315,
+    "parsed": 315,
+    "torn_lines": [],
+    "findings_the_workers_say_they_wrote": 315
+   },
+   "expected": {
+    "torn_lines": [],
+    "parsed == findings_written": true
+   },
+   "note": "",
+   "edge": "W1->W2"
+  },
+  {
+   "condition": "nothing",
+   "ok": true,
+   "observed": "no machine condition",
+   "expected": "no machine condition",
+   "note": "PLAN.md section 6: a machine deciding whether the human needs to look is the failure the human gate exists to prevent",
+   "edge": "E1->H1"
+  },
+  {
+   "condition": "nothing",
+   "ok": true,
+   "observed": "no machine condition",
+   "expected": "no machine condition",
+   "note": "PLAN.md section 6: a machine deciding whether the human needs to look is the failure the human gate exists to prevent",
+   "edge": "M3->H1"
+  },
+  {
+   "condition": "nothing",
+   "ok": true,
+   "observed": "no machine condition",
+   "expected": "no machine condition",
+   "note": "PLAN.md section 6: a machine deciding whether the human needs to look is the failure the human gate exists to prevent",
+   "edge": "W2->H1"
+  },
+  {
+   "condition": "nothing",
+   "ok": true,
+   "observed": "no machine condition",
+   "expected": "no machine condition",
+   "note": "PLAN.md section 6: a machine deciding whether the human needs to look is the failure the human gate exists to prevent",
+   "edge": "I1->H1"
+  },
+  {
+   "condition": "diff_labels_every_change",
+   "ok": true,
+   "observed": {
+    "changes": 8,
+    "rules_changed": 8,
+    "source_changed": 0,
+    "unlabelled": []
+   },
+   "expected": {
+    "unlabelled": []
+   },
+   "note": "with one capture in the repository the label is determined in advance; premortem P6",
+   "edge": "M3->R1"
+  },
+  {
+   "condition": "unlocked_run_is_fully_recorded",
+   "ok": true,
+   "observed": {
+    "attempts": 3,
+    "torn_per_attempt": [
+     0,
+     0,
+     1
+    ],
+    "verdict_claims_tearing": true,
+    "prose_matches_the_numbers": true,
+    "attempts_1_and_2_clean": true,
+    "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35"
+   },
+   "expected": {
+    "attempts": 3,
+    "verdict_claims_tearing": "iff some count is non-zero",
+    "attempts_1_and_2_clean": true
+   },
+   "note": "A7: a race is a property of a machine and a moment, so the condition checks the report rather than the outcome. PLAN.md 6.1 and 15.",
+   "edge": "W2->R1"
+  },
+  {
+   "condition": "quarantine_neutralised_the_delimiter",
+   "ok": true,
+   "observed": {
+    "delimiter_occurrences_in_rendered_prompt": 2,
+    "delimiter_occurrences_in_the_synthetic_body": 1,
+    "escaped": 1
+   },
+   "expected": {
+    "delimiter_occurrences_in_rendered_prompt": 2,
+    "escaped": "all of them"
+   },
+   "note": "two occurrences: the open and the close that the renderer itself wrote. Any third one came from the posting.",
+   "edge": "I1->R1"
+  },
+  {
+   "condition": "signoff_names_this_commit",
+   "ok": false,
+   "observed": null,
+   "expected": "a commit hash in SIGNOFF.md",
+   "note": "the runner checks that a commit is named, not that the hash is current -- a human has to sign a specific commit, and only a human knows which one they actually read",
+   "edge": "H1->R1"
+  }
+ ],
+ "stopped": {
+  "code": "R-SIGNOFF",
+  "detail": "edge H1->R1 condition signoff_names_this_commit failed: observed None, expected 'a commit hash in SIGNOFF.md'"
+ },
+ "halted_at_human_gate": false,
+ "budgets": [
+  {
+   "budget": "wall_seconds_total",
+   "limit": 600,
+   "observed": 4.456373835000704,
+   "binding": false
+  },
+  {
+   "budget": "wall_seconds_step",
+   "limit": 180,
+   "observed": 1.74,
+   "binding": false
+  },
+  {
+   "budget": "bytes_read",
+   "limit": 134217728,
+   "observed": 34465006,
+   "binding": false
+  },
+  {
+   "budget": "bytes_written",
+   "limit": 16777216,
+   "observed": 2428941,
+   "binding": false
+  },
+  {
+   "budget": "subprocesses",
+   "limit": 12,
+   "observed": 12,
+   "binding": true
+  },
+  {
+   "budget": "tool_calls",
+   "limit": 200,
+   "observed": 56,
+   "binding": false
+  },
+  {
+   "budget": "network_connections",
+   "limit": 0,
+   "observed": 0,
+   "binding": false
+  },
+  {
+   "budget": "model_calls",
+   "limit": 0,
+   "observed": 0,
+   "binding": false
+  }
+ ],
+ "network_attempts": [],
+ "netguard_installed": true
+}

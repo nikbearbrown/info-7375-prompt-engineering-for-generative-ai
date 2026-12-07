@@ -57,7 +57,7 @@ not rewrite the history to make it look clean.
 ```
 cd fall-2026/weiting-w/js4-plan-evidence-memory
 python3 -m pip install -r requirements-dev.txt
-python3 -m pytest -q                      # 168 tests
+python3 -m pytest -q                      # 176 tests
 
 python3 -m plan.runner --shape-only       # PLAN.md section 7, then stop
 python3 -m plan.runner                    # halts at the human gate, exit 2
@@ -191,20 +191,51 @@ determinism, not correctness. What would buy real independence is a second
 scorer written from the spec by someone who had not seen mine; two processes
 are not a substitute.
 
-**Premortem P3, triggered on purpose, three attempts, all recorded:**
+**Premortem P3, triggered on purpose — three record shapes, twelve repeats:**
 
-| attempt | record | `write` calls | torn |
+| attempt | record | `write` calls per record | tore |
 |---|---|---|---|
-| 1 | ~200 bytes | 1 | **0** |
-| 2 | 8192 bytes | 1 | **0** |
-| 3 | ~200 bytes | 2 | tore |
+| 1 | ~200 bytes | 1 | **0 of 12** |
+| 2 | 8192 bytes | 1 | **0 of 12** |
+| 3 | ~200 bytes | 2 | **3 of 12**, one line each time |
 
-P3 predicted attempt 1 would not tear and it did not. P3 also predicted
-attempt 2 *would* tear, at a record padded well past a 4096-byte page, and it
-did not. So the boundary is not the record size I assumed; it is whether there
-is a window inside one record. The tearing in this folder is tearing I
-engineered, and attempts 1 and 2 are published beside it — reporting attempt 3
-alone would have been the dishonest version.
+P3 predicted attempt 1 would not tear and it did not, in twelve repeats on
+one machine and in every run on another. P3 also predicted attempt 2 *would*
+tear, at a record padded well past a 4096-byte page, and it did not — ever.
+So the boundary is not the record size I assumed; it is whether there is a
+window inside one record.
+
+`evidence/unlocked-repeats.txt`. **3 of 12 is a count, not a probability** —
+one machine, one evening, nothing controlled for scheduler load or core
+count. JS3's rule, carried forward.
+
+### The amendment I got wrong, and the one that fixed it
+
+The first run on the second machine tore nothing on attempt 3, where the
+first machine had torn a record. **A7** concluded from those two runs that the
+race was a property of the machine, and replaced the `W2→R1` edge condition —
+which had required the race to happen, so nothing downstream of `W2` could
+run where it did not — with one that checks the report's verdict claims
+tearing *if and only if* some count is non-zero. A test doctors a report to
+prove that condition can still fail.
+
+Then the next run on the *same* machine tore a record, and A7's explanation
+was wrong: I had drawn a conclusion about a machine from one run on it, inside
+an amendment about a non-reproducing race. **A8** measured it instead — the
+table above — and corrected the claim. A7's prediction file is left exactly as
+written, because it is the record of what I believed from two runs; A7's fix
+stands, and is better supported by an unreliable race than it was by a
+machine-dependent one.
+
+Three runs of `W2` are committed unedited:
+`evidence/workers-unlocked-linux.txt` (x86_64, tore),
+`evidence/workers-unlocked.txt` (aarch64, this run), and the twelve repeats.
+The earliest does not record its platform, because `W2` did not record
+platforms until A7.
+
+The tearing in this folder is tearing I engineered, and the nine quiet
+repeats are published beside the three noisy ones — reporting only the tears
+would have been the dishonest version.
 
 ### 4. Injection — posting text is data
 
@@ -288,11 +319,18 @@ document commits also carried code they should not have:
 | **A4** | the 42/99 fixture verified before use; the workers' notes files declared | writing the steps |
 | **A5** | three budgets were wrong, one was decorative | the first full run |
 | **A6** | a key a later day stops producing is retracted, not carried forward | a test pinning a number I expected |
+| **A7** | the `W2→R1` condition no longer requires a race to reproduce | running the folder in a second Linux environment |
+| **A8** | A7's *explanation* was wrong; the race is not determined by the machine. Measured over 12 repeats | the next run on the same machine, which tore |
 
 Four of A5's five predictions held and one was wrong — `bytes_read` landed
 *below* the range I committed to, in the direction I had not written a clause
 for. `reports/a5-observed.txt`. A6's six predictions all held, including the
 one I had flagged as unverified by hand.
+
+A7 exists because the folder was run on a second machine, which is the only
+way three of the last five defects were going to be found. **A8 exists
+because A7 was wrong**, one hour after it was written, and the thing that
+caught it was running the same command twice.
 
 ## Not claiming
 
@@ -327,7 +365,7 @@ one I had flagged as unverified by hand.
 | `SIGNOFF.md` | the checklist, unsigned |
 | `plan/plan.json` | the plan as data |
 | `reports/` | the matrix, the memory diff, the injection scan, the predicted and observed effects, the commit-boundary table |
-| `evidence/` | hashes, corpus, decisions, both transcripts, the stale write, the workers, the quarantined prompt, the run log |
+| `evidence/` | hashes, corpus, decisions, both tool transcripts, the stale write, both unlocked-worker runs, the quarantined prompt, the sign-off refusals, and one log per invocation mode |
 | `memory/facts.jsonl` | 94 facts in two versions |
 | `notes/` | what the workers wrote, locked and unlocked |
-| `tests/` | 168 tests |
+| `tests/` | 176 tests |

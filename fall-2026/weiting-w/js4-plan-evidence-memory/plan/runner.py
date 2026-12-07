@@ -30,6 +30,15 @@ from plan import netguard, shape
 
 ROOT = capsmod.ROOT
 RUN_LOG = "evidence/run-log.json"
+# --shape-only writes here instead. The first time this folder was run on a
+# second machine, `--shape-only` overwrote the committed log of the full run
+# and invalidated eleven tests that read it. A diagnostic that destroys the
+# evidence it is diagnosing is a bad diagnostic. FRICTIONAL.md section 14.
+SHAPE_LOG = "evidence/shape-log.json"
+# --after-signoff gets its own log too, for the same reason: the committed
+# run-log.json is the record of the run that halts at the gate, and a
+# continuation past the gate must not overwrite it. FRICTIONAL.md section 14.
+AFTER_LOG = "evidence/run-log-after-signoff.json"
 
 HUMAN_GATE_CHECKLIST = """
 HALTED AT HUMAN GATE (step H1)
@@ -112,8 +121,11 @@ def run(plan: dict, *, rule1_mode: str = shape.RULE1_DECLARED,
         after_signoff: bool = False, verbose: bool = True) -> int:
     netguard.install()
 
+    log_rel = AFTER_LOG if after_signoff else RUN_LOG
     log: dict = {
         "plan_version": plan["plan_version"],
+        "invocation": ("--after-signoff" if after_signoff
+                       else "--shape-only" if shape_only else "(plain)"),
         "rule1_mode": rule1_mode,
         "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "shape": None,
@@ -134,7 +146,7 @@ def run(plan: dict, *, rule1_mode: str = shape.RULE1_DECLARED,
     except shape.PlanRefused as exc:
         log["shape"] = {"ok": False, "code": exc.code, "message": exc.message}
         log["stopped"] = {"code": exc.code, "detail": exc.message}
-        _write_log(log, budget)
+        _write_log(log, budget, SHAPE_LOG if shape_only else log_rel)
         say(f"\nPLAN REFUSED  {exc.code}\n  {exc.message}\n")
         say("Nothing ran. PLAN.md section 7 and section 8.")
         return 3
@@ -147,7 +159,7 @@ def run(plan: dict, *, rule1_mode: str = shape.RULE1_DECLARED,
         f"(rule 1 mode: {rule1_mode})")
     say("order: " + " -> ".join(order))
     if shape_only:
-        _write_log(log, budget)
+        _write_log(log, budget, SHAPE_LOG)
         return 0
 
     nodes = {s["id"]: s for s in plan["steps"]}
@@ -181,7 +193,7 @@ def run(plan: dict, *, rule1_mode: str = shape.RULE1_DECLARED,
                     log["halted_at_human_gate"] = True
                     log["stopped"] = {"code": "HALTED AT HUMAN GATE",
                                       "detail": "re-run with --after-signoff"}
-                    _write_log(log, budget)
+                    _write_log(log, budget, log_rel)
                     return 2
                 say("  --after-signoff given; the human has been back.")
                 log["steps"].append({"id": sid, "human_gate": True,
@@ -209,7 +221,7 @@ def run(plan: dict, *, rule1_mode: str = shape.RULE1_DECLARED,
                                  "summary": summary})
             # Written after every step, not only at the end, so that R1 can
             # read the log of the run it is part of.
-            _write_log(log, budget)
+            _write_log(log, budget, log_rel)
             say(f"     {dt:5.2f}s  {json.dumps(summary, default=str)}")
 
             total = time.monotonic() - started
@@ -221,37 +233,37 @@ def run(plan: dict, *, rule1_mode: str = shape.RULE1_DECLARED,
 
     except Stopped as exc:
         log["stopped"] = {"code": exc.code, "detail": exc.detail}
-        _write_log(log, budget)
+        _write_log(log, budget, log_rel)
         say(f"\nSTOPPED  {exc.code}\n  {exc.detail}")
         return 4
     except capsmod.PermissionDenied as exc:
         log["stopped"] = {"code": "R-CAP", "detail": str(exc)}
-        _write_log(log, budget)
+        _write_log(log, budget, log_rel)
         say(f"\nSTOPPED  R-CAP\n  {exc}")
         return 5
     except capsmod.BudgetExceeded as exc:
         log["stopped"] = {"code": "R-BUDGET", "detail": str(exc)}
-        _write_log(log, budget)
+        _write_log(log, budget, log_rel)
         say(f"\nSTOPPED  R-BUDGET\n  {exc}")
         return 6
     except netguard.NetworkAttempt as exc:
         log["stopped"] = {"code": "R-NET", "detail": str(exc)}
-        _write_log(log, budget)
+        _write_log(log, budget, log_rel)
         say(f"\nSTOPPED  R-NET\n  {exc}")
         return 7
 
     log["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     log["wall_seconds_total"] = round(time.monotonic() - started, 2)
-    _write_log(log, budget)
+    _write_log(log, budget, log_rel)
     say(f"\nran to the end in {log['wall_seconds_total']:.1f}s")
     return 0
 
 
-def _write_log(log: dict, budget: capsmod.Budget) -> None:
+def _write_log(log: dict, budget: capsmod.Budget, rel: str = RUN_LOG) -> None:
     log["budgets"] = budget.report()
     log["network_attempts"] = netguard.attempts()
     log["netguard_installed"] = netguard.is_installed()
-    p = ROOT / RUN_LOG
+    p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(log, indent=1, default=str) + "\n")
 

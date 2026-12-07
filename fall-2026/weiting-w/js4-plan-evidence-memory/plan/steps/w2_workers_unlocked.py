@@ -13,6 +13,8 @@ loop until something tears.
 from __future__ import annotations
 
 import json
+import platform
+import sys
 
 from plan.steps.w1_workers_locked import WORKER, pair, read_notes
 
@@ -62,6 +64,10 @@ def run(caps, plan, step) -> dict:
     tore = [r for r in results if r["torn_lines"]]
     report = {
         "what": "the same two workers, no lock, three record shapes",
+        # A7: recorded from now on, because the same code tore a line in one
+        # Linux environment and not in another.
+        "platform": platform.platform(),
+        "python": sys.version.split()[0],
         "attempts": results,
         "p3_verdict": _verdict(results),
         "engineered": bool(tore) and all(r["attempt"] > 1 for r in tore),
@@ -84,41 +90,59 @@ def _excerpt(text: str, torn: list[int], width: int = 220) -> str | None:
 
 
 def _verdict(results: list[dict]) -> str:
+    """A7: the verdict opens with one of two sentinels.
+
+    The W2->R1 condition reads the sentinel out of this prose and compares it
+    to the torn-line counts, so a verdict that claims tearing over three
+    zeros fails the condition. That is the one thing a machine can check
+    about an honest report, and it does not require the race to reproduce --
+    which it does not, reliably: x86_64 tore and aarch64 did not, same code
+    and same corpus. reports/a7-predicted-effect.txt.
+    """
     first = results[0]
     tore = [r["attempt"] for r in results if r["torn_lines"]]
-    if not first["torn_lines"] and tore:
-        wrong = [r for r in results[1:]
-                 if not r["torn_lines"] and "tearing" in r["p3_predicted"]]
-        out = (f"P3 reproduced on the point it was about. The short "
-               f"single-write append did not tear "
-               f"({first['parsed']} of {first['lines_in_file']} lines parse, "
-               f"0 torn), which is what P3 predicted: one write(2) to an "
-               f"O_APPEND file is atomic with respect to other appenders on "
-               f"this platform, and \"two processes appending without a lock\" "
-               f"is widely treated as obviously broken when at this record "
-               f"size it is not. Tearing appeared at attempt(s) {tore}.")
-        if wrong:
-            shapes = ", ".join(f"attempt {r['attempt']} ({r['name']})"
-                               for r in wrong)
-            out += (f" P3 was WRONG about {shapes}: a single write of "
-                    f"{wrong[0]['record_bytes']} bytes -- well past a 4096-byte "
-                    f"page -- did not tear either. So the boundary is not the "
-                    f"page size I assumed; what tore was the two-write record, "
-                    f"where the other worker gets a window between the payload "
-                    f"and the newline. The prediction was right about the "
-                    f"direction and wrong about the mechanism, and the "
-                    f"mechanism is the part worth knowing.")
-        return out
-    if not tore:
-        return ("P3 did not reproduce at all: none of the three attempts tore "
-                "a line. PLAN.md 6.1 says to record that rather than loop, so "
-                "the W2->R1 condition fails and the run stops. The premortem "
-                "was wrong about the second and third shapes too.")
+    sentinel = "TEARING OBSERVED. " if tore else "NO TEARING OBSERVED. "
+    clean = [r for r in results[1:]
+             if not r["torn_lines"] and "tearing" in r["p3_predicted"]]
+
     if first["torn_lines"]:
-        return ("P3 was wrong in the other direction: the short single-write "
-                "append DID tear, so the atomicity I was relying on does not "
-                "hold here. That is worth more than the prediction was.")
-    return "see the attempts table"
+        return sentinel + (
+            "P3 was wrong in the other direction: the short single-write "
+            "append DID tear, so the atomicity I was relying on does not hold "
+            "here. That is worth more than the prediction was.")
+
+    body = (f"The short single-write append did not tear "
+            f"({first['parsed']} of {first['lines_in_file']} lines parse, "
+            f"0 torn), which is what P3 predicted: one write(2) to an "
+            f"O_APPEND file is atomic with respect to other appenders here, "
+            f"and \"two processes appending without a lock\" is widely "
+            f"treated as obviously broken when at this record size it is not.")
+
+    if clean:
+        shapes = ", ".join(f"attempt {r['attempt']} ({r['name']})"
+                           for r in clean)
+        body += (f" P3 was WRONG about {shapes}: a single write of "
+                 f"{clean[0]['record_bytes']} bytes -- well past a 4096-byte "
+                 f"page -- did not tear either, so the boundary is not the "
+                 f"page size I assumed.")
+
+    if tore:
+        return sentinel + (
+            f"P3 reproduced on the point it was about. {body} Tearing "
+            f"appeared at attempt(s) {tore}: the two-write record, where the "
+            f"other worker gets a window between the payload and the "
+            f"newline. The prediction was right about the direction and "
+            f"wrong about the mechanism, and the mechanism is the part worth "
+            f"knowing.")
+
+    return sentinel + (
+        f"None of the three attempts tore a line in this environment. {body} "
+        f"The two-write record did not tear here either, and it did tear in "
+        f"the other environment on record -- see "
+        f"evidence/workers-unlocked-linux.txt, where attempt 3 lost a record. "
+        f"So the race is real and is not reliable, which is why A7 stopped "
+        f"the W2->R1 condition requiring it. PLAN.md 6.1: one attempt per "
+        f"shape, recorded either way, no looping until something tears.")
 
 
 def _render(r: dict) -> str:
@@ -127,6 +151,7 @@ def _render(r: dict) -> str:
          "purpose.",
          "",
          r["what"],
+         f"  platform: {r['platform']}   python: {r['python']}",
          ""]
     for a in r["attempts"]:
         L += [f"attempt {a['attempt']}: {a['name']}",
