@@ -38,24 +38,34 @@ def trial(store_cls, path: Path, a_notes, b_notes) -> dict:
     res = {}
 
     def go(name, payload):
-        res[name] = notes.append(store, name, "premortem", payload,
-                                 after_read=lambda attempt: barrier.wait() if attempt == 1 else None)
+        try:
+            res[name] = notes.append(store, name, "premortem", payload,
+                                     after_read=lambda attempt: barrier.wait() if attempt == 1 else None)
+        except Exception as e:                       # noqa: BLE001  (recorded, not hidden: a crashed writer)
+            res[name] = {"crashed": f"{type(e).__name__}: {e}"[:200], "attempts": []}
     ts = [threading.Thread(target=go, args=("rules", a_notes)), threading.Thread(target=go, args=("claude", b_notes))]
     for t in ts:
         t.start()
     for t in ts:
         t.join()
+    crashed = {w: r["crashed"] for w, r in res.items() if "crashed" in r}
     try:
         v, data = store.read()
     except ValueError:
-        return {"outcome": "corrupt file (unreadable JSON)", "rules_notes": None, "claude_notes": None}
+        return {"outcome": "corrupt file (unreadable JSON)", "rules_notes": None, "claude_notes": None,
+                "writer_crashed": crashed}
     got = {w: sum(1 for n in data.get("notes", []) if n["worker"] == w) for w in ("rules", "claude")}
     full = got["rules"] == len(a_notes) and got["claude"] == len(b_notes)
     rejected = sum(1 for r in res.values() for a in r["attempts"] if a["result"].startswith("rejected"))
-    outcome = "both workers' notes kept" if full else (
-        "lost update: one worker's notes missing" if 0 in got.values() else "partial loss")
+    if full:
+        outcome = "both workers' notes kept"
+    elif 0 in got.values():
+        outcome = ("lost: one writer crashed (loud)" if crashed else
+                   "lost update: one worker's notes silently overwritten (the predicted failure)")
+    else:
+        outcome = "partial loss"
     return {"outcome": outcome, "rules_notes": got["rules"], "claude_notes": got["claude"],
-            "final_version": v, "stale_rejections": rejected}
+            "final_version": v, "stale_rejections": rejected, "writer_crashed": crashed}
 
 
 def main() -> int:
