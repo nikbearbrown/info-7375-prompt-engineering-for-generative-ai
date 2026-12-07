@@ -41,3 +41,9 @@ Evidence:
 * Seeded memory revision 2: `4d25e7bf`.
 * Browser checks and watcher assessment: `73895551`.
 * My test execution: `186f6d1f`, under `evidence/tests-run-by-ashwin-2026-12-06/`.
+
+*Added by Ashwin on 2026-12-06, about 21:55 ET, written in chat and pasted unchanged:*
+
+Claude offered to leave the missed pay-unit error as a documented limit. I chose the fix instead and also requested currency verification. The revised demo caught the invented “per year” and USD-to-CAD changes. The earlier failure stayed in the record.
+
+* Fix: `4ab6c4e2`; rerun with 7 of 7 caught: `68dd17ff`; the 5-of-6 result kept: `6d3703ac`.
