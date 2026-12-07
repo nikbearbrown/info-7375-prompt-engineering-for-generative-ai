@@ -207,6 +207,9 @@ def run(plan: dict, *, rule1_mode: str = shape.RULE1_DECLARED,
             budget.spend("wall_seconds_total", 0, sid)
             log["steps"].append({"id": sid, "seconds": round(dt, 2),
                                  "summary": summary})
+            # Written after every step, not only at the end, so that R1 can
+            # read the log of the run it is part of.
+            _write_log(log, budget)
             say(f"     {dt:5.2f}s  {json.dumps(summary, default=str)}")
 
             total = time.monotonic() - started

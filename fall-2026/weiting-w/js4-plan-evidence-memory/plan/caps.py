@@ -209,9 +209,20 @@ class Caps:
             )
         if self.budget:
             self.budget.spend("subprocesses", 1, self.step)
+        # The child needs JS3 on its import path for the same reason this
+        # process does: `toolserver` lives in the sibling folder and nothing
+        # is copied. js3path.py explains why.
+        import js3path
+
+        env = dict(os.environ)
+        env["PYTHONPATH"] = os.pathsep.join(
+            [str(self.root), str(js3path.JS3_ROOT)]
+            + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else [])
+        )
         return subprocess.Popen(
             [sys.executable, "-m", module, *(args or [])],
             cwd=str(self.root),
+            env=env,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,

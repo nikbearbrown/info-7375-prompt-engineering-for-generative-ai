@@ -170,6 +170,11 @@ def buckets_sum_to_452(ctx: Ctx) -> Result:
 def transcript_is_well_formed(ctx: Ctx) -> Result:
     rel = ctx.args["transcript"]
     rows = [json.loads(l) for l in ctx.lines(rel)]
+    # Rows marked `probe` are deliberate refusals (tools/drive.py PROBES).
+    # They carry errors on purpose, so counting them here would make a
+    # correct server look like a malformed transcript. Check K4 reads only
+    # those rows, so nothing is dropped from the evidence -- it moves.
+    rows = [r for r in rows if not r.get("probe")]
     requests = [r for r in rows if r["kind"] == "request"]
     responses = [r for r in rows if r["kind"] == "response"]
     by_id = {r["id"]: r for r in responses}

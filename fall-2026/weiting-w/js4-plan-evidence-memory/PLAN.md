@@ -661,6 +661,7 @@ premortem, two by the shape check refusing the plan that specified it.
 | **A1** | rule 1 takes its roots from `plan.roots`, not from the graph's zero-indegree nodes | premortem P1, `reports/p1-observed.txt` |
 | **A2** | a third kind of given, `human`, with no hash; §2.4 | `R-NOPRODUCER` on `SIGNOFF.md`, `reports/first-shape-check.txt` |
 | **A3** | `appends` beside `outputs`; rule 3 covers `outputs` only; new refusal `R-APPEND` if an appended file shrinks | `R-COLLISION` on `memory/facts.jsonl`, same file |
+| **A4** | the hand-written 42/99 fixture becomes a `record` given with a hash, verified before it is used; the four notes files the workers write are declared | writing the steps, `reports/a4-predicted-effect.txt` |
 
 **A1 — rule 1 takes its roots from the plan.** The original wording made rule
 1 unfalsifiable. Fixed by declaring `"roots": ["V1", "V2"]` in
@@ -679,6 +680,20 @@ did. `reports/a3-predicted-effect.txt` also records the one place where that
 new check is vacuous — `memory/head.json` is overwritten rather than appended,
 and a growth check cannot catch that — because recording it now is cheaper
 than being caught by it later.
+
+**A4 — a fixture with a hash, and four files the plan did not know about.**
+Two gaps, neither a rule change. `E1` reads the hand-written
+`evidence/fixtures/handwritten-42-99.json`, which no given declared, nothing
+verified, and `E1`'s own read glob `evidence/*` does not even match — the
+segment matcher does not let `*` cross a `/`, so the step would have been
+refused `R-CAP` on its own fixture. And `W1`/`W2` write four notes files that
+`plan.json` never listed, which is precisely the thing rule 3 exists to
+notice and cannot notice about a path it was never told. Fixed both, and
+added the edge `V2→E1` so the fixture's hash is checked *before* `E1` uses it
+rather than merely somewhere in the run. `reports/a4-predicted-effect.txt`
+records the prediction that this reorders execution, and the admission that
+(b) makes the declaration honest without making it enforced: **nothing in
+this folder checks that a step wrote only what it declared.**
 
 ### 15.1 A note on §5's table
 
