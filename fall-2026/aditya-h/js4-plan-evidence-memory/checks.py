@@ -40,7 +40,9 @@ def pay(p, claim):
             "detail": "value's numbers appear in a verbatim quote" if ok else "pay value not supported by the quote/source"}
 
 
-TOPIC_WORDS = {"sponsorship": r"sponsor|visa|work authori[sz]ation|authori[sz]ed to work",
+TOPIC_WORDS = {  # v2 after the live run: bare "sponsor" matched "sponsored labeling" (ads) - a false friend
+    "sponsorship": r"visa|sponsorship|immigration|work authori[sz]ation|authori[sz]ed to work|"
+                   r"sponsor (?:an? |your |the )?(?:visa|h-?1b|employment|candidates?)",
                "pay": r"\$\s?\d|salary|compensation range|base pay",
                "remote": r"remote|hybrid|on-?site|in[- ]office"}
 

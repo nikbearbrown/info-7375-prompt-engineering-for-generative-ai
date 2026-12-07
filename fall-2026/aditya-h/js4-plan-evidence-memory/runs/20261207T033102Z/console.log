@@ -1,0 +1,8 @@
+run 20261207T033102Z: memory v1 -> v3; requests 5, claude calls 7; S10 pass
+  worker A: S7 pass, S8 merged-after-stale [{'attempt': 1, 'expected': 1, 'result': 'stale-rejected', 'found': 2}, {'attempt': 2, 'expected': 2, 'result': 'accepted', 'version': 3}]
+    greenhouse/stripe: ok=True fetched=751 new=40 gone=56 unknown=0 reappeared=0
+    greenhouse/anthropic: ok=True fetched=666 new=82 gone=44 unknown=0 reappeared=0
+  worker B: S7 pass, S8 accepted [{'attempt': 1, 'expected': 1, 'result': 'accepted', 'version': 2}]
+    ashby/openai: ok=True fetched=883 new=69 gone=51 unknown=0 reappeared=0
+    ashby/notion: ok=True fetched=177 new=7 gone=7 unknown=0 reappeared=0
+    lever/palantir: ok=True fetched=302 new=9 gone=6 unknown=0 reappeared=0

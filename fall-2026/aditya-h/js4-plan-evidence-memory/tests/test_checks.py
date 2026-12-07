@@ -51,6 +51,13 @@ class ClaimChecks(unittest.TestCase):
         self.assertEqual(checks.pay(P, good)["status"], "pass")
         self.assertEqual(checks.pay(P, bad)["status"], "fail")
 
+    def test_sponsored_ads_is_not_visa_sponsorship(self):
+        """Added after the live run (2026-12-06): 'sponsored labeling' in an Ads PM posting is a false friend."""
+        q = dict(P, text="Build clear sponsored labeling for ads. You will own ad formats.")
+        self.assertEqual(checks.not_stated(q, "sponsorship")["status"], "pass")
+        q2 = dict(P, text="We do not sponsor H-1B visas for this role.")
+        self.assertEqual(checks.not_stated(q2, "sponsorship")["status"], "fail")
+
     def test_not_stated_is_checked_against_text(self):
         self.assertEqual(checks.not_stated(P, "sponsorship")["status"], "fail")   # text DOES mention sponsorship
         q = dict(P, text="You will own billing.")
