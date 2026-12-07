@@ -152,6 +152,7 @@ Criticism titles are the reviewer's own (R# = its numbering). The checks below w
 ## 9. The counterexample that changed the plan
 
 - **Counterexample:** The source pay range is 120000–150000 USD. S4 checks claims.json correctly, then S5 renders 120000–160000 in report.md. Under v1 the bad rendered value is never checked before approval. This is a paper counterexample from the review, not a test I have already run.
+- **Later exercised on real data** *(pointer added by Claude Code on 2026-12-06; the paper counterexample above is unchanged)*: the planted-error demo run by Ashwin changed the live report's pay line from $174,000 to $184,000 after rendering; S6 caught it (`pay-174000-shown-as-184000: ... caught=True`), and S4 contradicted the same change made in the producer's claim. See `evidence/planted-2026-12-06T18-57-28Z-live-after-unit-currency-fix/console.txt` and EVIDENCE.md.
 - **Found by:** Claude first reviewer, R1 in the preserved 2026-11-30 reply; AI-assisted inspection confirmed the ordering gap.
 - **Before (§2):** “S4 | Verify consequential claims” followed by “S5 | Produce report and proposed update” and then “S6 | Approve and commit memory”.
 - **After (§2–§4):** S5 renders a candidate, new S6 audits its actual displayed facts and proposed memory against source evidence, and S7 commits only an approved proposal bound to a passing audit and report hash. The planted mismatch must fail S6; retain the failed artifact and rerun after an explicit correction.
