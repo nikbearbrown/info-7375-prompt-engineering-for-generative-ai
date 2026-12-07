@@ -188,6 +188,25 @@ A budget that is never approached is not evidence of restraint, so
 `reports/run.md` will print observed against limit for each line, and I will
 say which limits were nowhere near binding.
 
+### 4.1 Who may change a budget (amendment A10)
+
+**I may. The agent may not, and no step may.** Nothing in `plan/` reads a
+budget and writes a different one; the limits are data in `plan/plan.json`
+and the only way they move is a commit.
+
+A budget change follows the amendment protocol in §15 — the document and the
+predicted effect first, then the code — and that is **checkable rather than
+promised**: every commit that changes the `budgets` block of
+`plan/plan.json` must be accompanied by, or preceded by, a
+`reports/a<N>-predicted-effect.txt` that names the budget.
+`tests/test_budgets.py::test_every_budget_change_in_git_has_an_amendment`
+walks the history and asserts it.
+
+There is deliberately no runtime override: no environment variable, no
+command-line flag, no "continue anyway". A run that wants more than the
+budget allows is a run that stops, and the limit moves in a commit I have to
+write a prediction for, or it does not move.
+
 ---
 
 ## 5. The steps
@@ -344,6 +363,42 @@ anything, and they are the reason the list is worth writing down.
 
 ## 9. Review of this plan, before any of it ran
 
+### 9.0 Who reviewed it
+
+**Claude (Opus 5) was the first reviewer, in the session that wrote the
+plan.** Not a classmate and not a TA. I am saying so here because a review by
+the thing that drafted the document is the weakest of the three options the
+assignment allows, and a reader should know which one this is before reading
+§9.1.
+
+What that means in practice: §9.1 and §9.2 are criticisms Claude raised
+against §0–§8, and the plan was changed in response to them. **Each one has
+to be verified by me, by hand, and `SIGNOFF.md` is where I record whether I
+did.** A criticism I have not checked myself is a criticism I am taking on
+faith from the author.
+
+| criticism | where | how I verified it | verified? |
+|---|---|---|---|
+| the edge guarding the evidence matrix is satisfied by the failure case | §9.1 | run `python3 -m plan.runner` and read `T2→E1` in the output: the planted server passes `transcript_is_well_formed` | `SIGNOFF.md` |
+| no edge asserted that any check caught the plant | §9.1 | `reports/evidence-matrix.md`: `K3` and `K4` pass on both transcripts | `SIGNOFF.md` |
+| day 1 declared an input no step produces | §9.2 | `git show --stat` the F-v1 commit in JS3: there is no F-v1 module, only the text record | `SIGNOFF.md` |
+
+The later findings — A1 through A10 — were not found by that review. They were
+found by running the thing, which is the honest account of where the value
+came from: the review caught two problems, and the program caught eight.
+
+### 9.0b What review did not catch
+
+For completeness, because this is the uncomfortable half: the review did not
+notice that §7 rule 1 was unfalsifiable (premortem P1 did), that §7 rule 3
+forbade §10 (the shape check did), that §4's budgets were wrong by a factor
+of three and one of them was decorative (the first run did), or that §10.5's
+"two-day diff" was a diff of two rule versions over one set of bytes (the
+assignment's own wording did, when I re-read it). A review by the author
+finds the problems the author can already see.
+
+### 9.1 and 9.2
+
 I wrote §0–§8, then reviewed them against the artifacts in JS3 that the plan
 depends on, then changed the plan. Both findings below are about the plan as
 drafted, not about code, because no code existed.
@@ -499,6 +554,39 @@ I expect every label in this run to be `rules-changed`. The reason to compute
 the label rather than assert it is that a two-day diff of a memory store
 **looks** like news about the world and in this case is news about me, and the
 only thing that can tell those apart is whether the bytes moved.
+
+### 10.6 The seen-postings state, and two real days (amendment A9)
+
+§10.5's diff is two *rule* versions over one set of bytes, and premortem P6
+is right that it is a tautology. It is a real finding about me and it is not
+a two-day diff, and it cannot produce a posting that is gone, because nothing
+in it observes a board twice.
+
+A9 adds the store the assignment actually asks for: **the seen-postings
+state**, `memory/seen.jsonl` and `memory/seen-head.json`, three keys per
+posting — `seen/<id>/live`, `seen/<id>/title`,
+`seen/<id>/first_published` — with the same version, source-label and
+staleness rules as §10.1–§10.4.
+
+Two real days, no simulation and no seeding:
+
+- **version 1 — 2026-10-31.** JS1's capture of Reddit's Greenhouse board,
+  kept verbatim by JS2 as
+  `../js2-loop-tools-diff/evidence/fixtures/js1-greenhouse-reddit-20261031.json`
+  with its hash recorded in JS2's `evidence/PROVENANCE.md`.
+- **version 2 — 2026-11-11.** JS2's own capture of the same endpoint, eleven
+  days later.
+
+A posting present on day 1 and absent on day 2 is written as
+`seen/<id>/live = false` — A6's retraction, with a real reason this time.
+Deleting the key would lose that I had seen it; leaving it `true` is the
+failure the assignment calls *fresh is not true*, and `S3` names one posting
+where that is exactly what would have happened.
+
+**What 23 disappearances are not.** They are not 23 roles filled. A posting
+can be unpublished, reposted under a new id, or moved between boards, and
+nothing in this repository can tell those apart. `reports/liveness-diff.md`
+says so where the number is.
 
 ---
 
@@ -672,6 +760,8 @@ premortem, two by the shape check refusing the plan that specified it.
 | **A6** | a key a later day stops producing is retracted with `value: None`, not carried forward | a test pinning a number I expected, `reports/a6-predicted-effect.txt` |
 | **A7** | the `W2→R1` condition no longer requires the race to reproduce; it requires the report's prose to match its numbers | running the folder in a second Linux environment, where it did not tear |
 | **A8** | A7's *explanation* was wrong: the race is not determined by the machine. Measured over 12 repeats | the next run on the same machine, which tore |
+| **A9** | the two-day memory becomes two *real* days: the seen-postings state over JS1's 2026-10-31 capture and JS2's 2026-11-11 one | re-reading the assignment, which asks for a posting that is gone |
+| **A10** | §4.1 says who may change a budget, and a test walks git to check the protocol was followed | re-reading the assignment: "budgets and who can change them" |
 
 **A1 — rule 1 takes its roots from the plan.** The original wording made rule
 1 unfalsifiable. Fixed by declaring `"roots": ["V1", "V2"]` in
@@ -767,6 +857,22 @@ than it was, because a condition must not require the race either way.
 `evidence/unlocked-repeats.txt` is what it found;
 `reports/a8-predicted-effect.txt` has what I predicted it would find, and
 `reports/a8-observed.txt` whether that held.
+
+**A9 — two real days.** §10.6. §10.5's diff compares two rule versions over
+one set of bytes; premortem P6 called that a tautology and was right, and it
+cannot produce the thing the assignment asks for — a posting my memory lists
+as live that is gone. I had been showing a *stale observation* and calling it
+the same thing. JS1's capture of the same Reddit board on 2026-10-31 was
+sitting in JS2's fixtures with its hash recorded, eleven days before JS2's
+own capture, and I had not noticed it.
+`reports/a9-predicted-effect.txt`.
+
+**A10 — who may change a budget.** §4.1. The assignment's Step 1 asks for it
+and §4 did not have it. Prose about who may change a budget proves nothing,
+so the two-commit protocol is made checkable: a test walks
+`git log -p -- plan/plan.json` and asserts every commit that moves a budget
+has a predicted-effect file naming that budget.
+`reports/a10-predicted-effect.txt`.
 
 ### 15.1 A note on §5's table
 
