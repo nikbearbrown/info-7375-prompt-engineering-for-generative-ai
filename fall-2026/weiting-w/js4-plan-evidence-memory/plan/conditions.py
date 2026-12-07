@@ -322,6 +322,64 @@ def liveness_diff_names_a_posting_that_is_gone(ctx: Ctx) -> Result:
     )
 
 
+def every_claim_has_a_basis(ctx: Ctx) -> Result:
+    """A11. A claim with no stated basis cannot be checked by anything."""
+    rows = [json.loads(l) for l in ctx.lines("evidence/claims.jsonl")]
+    kinds = set(ctx.plan["constants"]["claim_kinds"])
+    no_basis = [r["posting"] for r in rows if not r.get("basis")]
+    bad_kind = sorted({r["claim"] for r in rows if r["claim"] not in kinds})
+    spans_missing = [r["posting"] for r in rows
+                     if r["basis"] == "body-span" and not r.get("span")]
+    return Result(
+        "every_claim_has_a_basis",
+        ok=not no_basis and not bad_kind and not spans_missing,
+        observed={"claims": len(rows), "without_a_basis": len(no_basis),
+                  "claim_kinds_outside_the_closed_list": bad_kind,
+                  "span_basis_without_a_span": len(spans_missing)},
+        expected={"without_a_basis": 0, "span_basis_without_a_span": 0},
+        note="`insufficient` is a value and needs a basis too: it says which "
+             "place was looked at and found to say nothing",
+    )
+
+
+def summary_covers_every_shortlisted_posting(ctx: Ctx) -> Result:
+    """A11. The summary is what a reader acts on, so it may not drop a row."""
+    summary = ctx.json("evidence/shortlist-summary.json")
+    decisions = ctx.json("evidence/decisions.json")["decisions"]
+    short = {d["identity"] for d in decisions if d["bucket"] == "shortlisted"}
+    covered = {p["posting"] for p in summary["postings"]}
+    kinds = set(ctx.plan["constants"]["claim_kinds"])
+    thin = [p["posting"] for p in summary["postings"]
+            if set(p["claims"]) != kinds]
+    return Result(
+        "summary_covers_every_shortlisted_posting",
+        ok=covered == short and not thin,
+        observed={"shortlisted": len(short), "in_the_summary": len(covered),
+                  "missing": sorted(short - covered),
+                  "rows_missing_a_claim": thin},
+        expected={"in_the_summary": len(short), "missing": [],
+                  "rows_missing_a_claim": []},
+    )
+
+
+def at_least_three_claim_checks_ran_and_one_caught_the_plant(ctx: Ctx) -> Result:
+    """A11. The assignment asks for three; the matrix reports what each did."""
+    m = ctx.json("evidence/claims-matrix.json")
+    return Result(
+        "at_least_three_claim_checks_ran_and_one_caught_the_plant",
+        ok=m["checks_run"] >= 3 and len(m["separating"]) >= 1,
+        observed={"checks_run": m["checks_run"],
+                  "separating": m["separating"],
+                  "plants": [p["kind"] for p in m["plants"]],
+                  "failures_on_the_honest_claims":
+                      {r["check"]: r["honest_failed"] for r in m["checks"]}},
+        expected={"checks_run": ">= 3", "separating": "at least one"},
+        note="a check that fires on the honest claims is a finding about the "
+             "agent; a check that fires only on the planted copy is a finding "
+             "about the check",
+    )
+
+
 # --------------------------------------------------------------------------
 # W1, W2 -- two workers, one file
 # --------------------------------------------------------------------------
@@ -468,6 +526,9 @@ REGISTRY = {
         transcript_is_well_formed,
         at_least_one_check_caught_the_plant,
         every_fact_carries_a_source_label,
+        every_claim_has_a_basis,
+        summary_covers_every_shortlisted_posting,
+        at_least_three_claim_checks_ran_and_one_caught_the_plant,
         day1_board_is_163_postings,
         liveness_diff_names_a_posting_that_is_gone,
         stale_write_was_rejected_and_head_did_not_move,

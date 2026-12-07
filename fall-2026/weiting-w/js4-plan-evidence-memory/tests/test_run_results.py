@@ -14,19 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_the_plan_shape(plan, run_log):
-    assert plan["plan_version"] == "P-v6"
-    assert len(plan["steps"]) == 19
-    assert len(plan["edges"]) == 33
+    assert plan["plan_version"] == "P-v7"
+    assert len(plan["steps"]) == 22
+    assert len(plan["edges"]) == 40
     assert len(plan["givens"]) == 9
     assert run_log["shape"]["ok"] is True
     assert run_log["shape"]["rule1_mode"] == "declared_roots"
 
 
 def test_the_execution_order(run_log):
-    assert run_log["shape"]["order"] == [
-        "V1", "C1", "D1", "F1", "I1", "S1", "S2", "S3", "T1", "T2",
-        "V2", "E1", "M1", "M2", "M3", "W1", "W2", "H1", "R1",
-    ]
+    assert run_log["shape"]["order"] == ["V1", "C1", "D1", "F1", "I1", "S1", "S2", "S3", "T1", "T2", "V2", "E1", "M1", "M2", "M3", "W1", "W2", "X1", "X2", "X3", "H1", "R1"]
 
 
 def test_every_condition_was_evaluated_and_none_failed(run_log, plan):
@@ -34,7 +31,7 @@ def test_every_condition_was_evaluated_and_none_failed(run_log, plan):
     reached. A report claiming 26 conditions were evaluated would be
     claiming the gate had been passed."""
     into_r1 = [e for e in plan["edges"] if e["to"] == "R1"]
-    assert len(into_r1) == 5
+    assert len(into_r1) == 6
     assert len(run_log["conditions"]) == len(plan["edges"]) - len(into_r1)
     assert [c for c in run_log["conditions"] if not c["ok"]] == []
 

@@ -57,7 +57,7 @@ not rewrite the history to make it look clean.
 ```
 cd fall-2026/weiting-w/js4-plan-evidence-memory
 python3 -m pip install -r requirements-dev.txt
-python3 -m pytest -q                      # 190 tests
+python3 -m pytest -q                      # 209 tests
 
 python3 -m plan.runner --shape-only       # PLAN.md section 7, then stop
 python3 -m plan.runner                    # halts at the human gate, exit 2
@@ -70,10 +70,10 @@ point, no model, no SDK.
 ## The plan, as it runs
 
 ```
-V1 -> C1 -> D1 -> F1 -> I1 -> S1 -> S2 -> S3 -> T1 -> T2 -> V2 -> E1 -> M1 -> M2 -> M3 -> W1 -> W2 -> H1 -> R1
+V1 -> C1 -> D1 -> F1 -> I1 -> S1 -> S2 -> S3 -> T1 -> T2 -> V2 -> E1 -> M1 -> M2 -> M3 -> W1 -> W2 -> X1 -> X2 -> X3 -> H1 -> R1
 ```
 
-19 steps, 33 edges, 9 givens, acyclic and executable. The order is a
+22 steps, 40 edges, 9 givens, acyclic and executable. The order is a
 topological sort of the edges — change `plan/plan.json` and the order
 changes, which is how amendment A4 was verified (it predicted the reorder
 before the code moved, and `reports/a4-predicted-effect.txt` names the order
@@ -86,9 +86,9 @@ an external given (`R-NOPRODUCER`), no two steps owning one output
 (`R-COLLISION`), and every edge naming a condition that exists
 (`R-NOCOND`). `PLAN.md` §7.
 
-**28 conditions were evaluated on the committed run and none failed.** Not 33:
-the run halts at `H1`, so the five edges into `R1` are never reached. A report
-claiming 33 would be claiming the gate had been passed.
+**34 conditions were evaluated on the committed run and none failed.** Not 40:
+the run halts at `H1`, so the six edges into `R1` are never reached. A report
+claiming 40 would be claiming the gate had been passed.
 
 ### The frozen plan refused itself, twice
 
@@ -113,9 +113,70 @@ have run to completion and reported four green rows. Fixed by adding
 `at_least_one_check_caught_the_plant`, defined as a check that **passes on the
 honest transcript and fails on the planted one**.
 
-## The four results
+## The results
 
-### 1. The tool evidence matrix — four checks, two columns
+### 1. The evidence matrix over the claims
+
+`reports/claims-matrix.md`. Every claim the agent makes about a posting that I
+would act on, the check that supports it, and **why that check fails
+differently from whatever produced the claim**. 3,164 claims over 452
+postings, 6 checks run.
+
+| claim | the check reads | failed, on honest claims |
+|---|---|---|
+| `still_live` | a **later** capture of the same board | 0 of 140 — and the pass is worthless, below |
+| `is_new` | an **earlier** capture, and `first_published` | **2 of 157** |
+| `location` | the response's other location fields | 0 |
+| `remote_status` | `workplaceType`, from the same response | **140 of 210** |
+| `work_authorization` | the posting bytes, as a substring test | 0 of 452 |
+| `pay` | the character after the figure, and the section | **214 of 214** |
+| `score` | a recomputation, and the trace's own sum | 0 of 24 |
+
+Three of those rows are findings about the agent, not about the checks.
+
+**`remote_status`: 140 of 210.** Ashby ships `isRemote` and `workplaceType`,
+and for 140 postings the first says `true` while the second says `Hybrid`. A
+remote claim built on `isRemote` alone is unsupported for two thirds of the
+postings that have the field. `reports/a11-predicted-effect.txt` also records
+the reading under which those 140 are not a contradiction — `isRemote` may
+mean "has a remote option" — which I cannot settle from the bytes. Either
+way it is not a claim to act on.
+
+**`pay`: 214 of 214.** Not one pay claim survives its check. Ramp's company
+blurb says it automates *"over $275B in annualized spend"*; the generator
+takes the first currency figure in the body, so for **177 postings the pay it
+reports is `$275`** — a payment-volume statistic, truncated before the `B`. A
+check that fires on 100% of a claim's instances has not found edge cases; it
+has found that the claim was never supported. Amendment **A12** fixes the
+generator.
+
+**`still_live`: 0 of 140, and that pass means nothing.** 23 postings are
+listed live by the 2026-10-31 state and absent from the 2026-11-11 response —
+and the check never saw one of them, because claims are emitted for the
+postings in the *current* corpus and the 23 are not in it. The check is
+correct and the claim set it ran over was the one that could not contradict
+it. **A12** fixes that too. This is the same failure as `PLAN.md` §9.1, found
+one layer further out.
+
+And the one that cost the most to admit: **none of the four shortlisted
+postings is on the board I have two captures of.** `still_live` is
+`insufficient` for all four. The liveness check cannot be run on a single
+posting I would actually act on.
+
+**Abstentions are values.** `insufficient` for 434 of 452 work-authorization
+claims and 238 of 452 pay claims. Absence is not denial (JS3's rule E3): 277
+postings with a body say nothing about sponsorship and **none of them says
+no**. Reporting that as "does not sponsor" would be the most consequential
+lie this agent could tell.
+
+**The planted summary.** `evidence/shortlist-summary-planted.json`, which says
+so in its own first field, with one error of each kind the assignment names:
+a **number** (a posting's score claimed as 99 over an untouched trace that
+sums to 8) and a **fact** (a posting called remote whose own trace has no
+`isRemote` at all). `CL6` caught the number, `CL3` caught the fact, and the
+matrix records which check caught which.
+
+### 1b. The evidence matrix over the scorer's arithmetic
 
 `reports/evidence-matrix.md`. JS3's own MCP server, driven over all 24 scored
 postings twice: once honest, once with `planted/server.py`, which wraps JS3's
@@ -325,10 +386,10 @@ visible; it cannot manufacture the human's attention.
 
 | budget | limit | observed |
 |---|---|---|
-| wall clock, whole run | 600 s | under 8 s |
-| wall clock, any step | 180 s | under 3 s |
-| bytes read | 128 MiB | 42.6 MB |
-| bytes written | 16 MiB | 2.9 MB |
+| wall clock, whole run | 600 s | under 12 s |
+| wall clock, any step | 180 s | under 4 s |
+| bytes read | 128 MiB | 52.9 MB |
+| bytes written | 16 MiB | 3.9 MB |
 | subprocesses | **12** | **12** |
 | `tools/call` | 200 | 56 |
 | network connections | 0 | 0 |
@@ -340,7 +401,7 @@ and three of the six numeric budgets turned out to be wrong — including
 because the runner enforced it elsewhere and spent nothing against the table
 line. Amendment A5, `FRICTIONAL.md` §5.
 
-The rest came nowhere near binding, and `bytes_read` is now three times the
+The rest came nowhere near binding, and `bytes_read` is now twice the
 observed figure. A budget that is never approached is not evidence of
 restraint; I left the limit loose rather than tuning it to this run's number,
 because a limit fitted to a result has stopped being a limit.
@@ -417,4 +478,4 @@ caught it was running the same command twice.
 | `memory/facts.jsonl` | 96 facts in two versions: rules, buckets, board counts |
 | `memory/seen.jsonl` | 983 lines: the seen-postings state over two real days |
 | `notes/` | what the workers wrote, locked and unlocked |
-| `tests/` | 190 tests |
+| `tests/` | 209 tests |

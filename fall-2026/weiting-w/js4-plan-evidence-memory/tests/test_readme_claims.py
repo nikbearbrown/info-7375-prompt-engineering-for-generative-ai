@@ -196,6 +196,29 @@ def test_the_injection_figures(flat):
     assert inj["delimiter_in_rendered_prompt"] == 2
 
 
+def test_the_claims_matrix_section(readme, flat):
+    """A11: the rows of the claims matrix, read back out of README.md."""
+    m = json.loads((ROOT / "evidence" / "claims-matrix.json").read_text())
+    ch = {r["check"][:3]: r for r in m["checks"]}
+    assert f"{m['claims_examined']:,} claims over 452" in flat
+    assert f"{m['checks_run']} checks run" in flat
+    assert (f"**{ch['CL3']['honest_failed']} of {ch['CL3']['examined']}**"
+            in flat)
+    assert (f"**{ch['CL5']['honest_failed']} of {ch['CL5']['examined']}**"
+            in flat)
+    assert f"**{ch['CL2']['honest_failed']} of {ch['CL2']['examined']}**" in flat
+    truncated = sum(n for w, n in ch["CL5"]["reasons"].items() if "cut off" in w)
+    assert f"**{truncated} postings the pay it" in flat
+    s = m["claims_summary"]["insufficient_per_claim"]
+    assert f"{s['work_authorization']} of 452 work-authorization" in flat
+    assert f"{s['pay']} of 452 pay claims" in flat
+    plants = {p["kind"]: p for p in m["plants"]}
+    assert f"claimed as {plants['number']['planted']}" in flat
+    assert f"sums to {plants['number']['honest']}" in flat
+    for c in m["separating"]:
+        assert f"`{c[:3]}`" in flat
+
+
 # -- budgets ---------------------------------------------------------------
 
 BUDGET_ROWS = {

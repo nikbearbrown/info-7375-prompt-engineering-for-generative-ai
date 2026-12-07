@@ -31,10 +31,10 @@ attempt 3: short record, payload and newline as two writes
   findings written    : 295
   lines in the file   : 291
   lines that parse    : 287
-  torn lines          : 4  (first at line 64)
+  torn lines          : 4  (first at line 71)
   records lost        : 4
   the first torn line, abridged:
-    {"worker": 0, "pid": 1185, "set": "shard", "posting": "ashby:d2beca4a-7409-404b-8382-761e5db6e917", "total": -  …[100 bytes]…  g": "ashby:e577622f-6657-4e53-8941-b3a774b04448", "total": -6, "scorer": "S-v5", "at": "2026-12-07T02:16:59Z"}
+    {"worker": 0, "pid": 2396, "set": "shard", "posting": "ashby:03e2d4e1-73ad-4f09-a058-2eb9ce34c2bc", "total": 2  …[98 bytes]…  ng": "ashby:cce684de-191d-4a8a-bc42-7ded3ccd47af", "total": 0, "scorer": "S-v5", "at": "2026-12-07T02:29:19Z"}
 
 VERDICT
 
@@ -96,13 +96,13 @@ VERDICT
    "lines_in_file": 291,
    "parsed": 287,
    "torn_lines": [
-    64,
-    108,
-    139,
-    153
+    71,
+    156,
+    220,
+    285
    ],
    "records_lost": 4,
-   "first_torn_excerpt": "{\"worker\": 0, \"pid\": 1185, \"set\": \"shard\", \"posting\": \"ashby:d2beca4a-7409-404b-8382-761e5db6e917\", \"total\": -  \u2026[100 bytes]\u2026  g\": \"ashby:e577622f-6657-4e53-8941-b3a774b04448\", \"total\": -6, \"scorer\": \"S-v5\", \"at\": \"2026-12-07T02:16:59Z\"}"
+   "first_torn_excerpt": "{\"worker\": 0, \"pid\": 2396, \"set\": \"shard\", \"posting\": \"ashby:03e2d4e1-73ad-4f09-a058-2eb9ce34c2bc\", \"total\": 2  \u2026[98 bytes]\u2026  ng\": \"ashby:cce684de-191d-4a8a-bc42-7ded3ccd47af\", \"total\": 0, \"scorer\": \"S-v5\", \"at\": \"2026-12-07T02:29:19Z\"}"
   }
  ],
  "p3_verdict": "TEARING OBSERVED. P3 reproduced on the point it was about. The short single-write append did not tear (295 of 295 lines parse, 0 torn), which is what P3 predicted: one write(2) to an O_APPEND file is atomic with respect to other appenders here, and \"two processes appending without a lock\" is widely treated as obviously broken when at this record size it is not. P3 was WRONG about attempt 2 (record padded past a page, one write): a single write of 8192 bytes -- well past a 4096-byte page -- did not tear either, so the boundary is not the page size I assumed. Tearing appeared at attempt(s) [3]: the two-write record, where the other worker gets a window between the payload and the newline. The prediction was right about the direction and wrong about the mechanism, and the mechanism is the part worth knowing.",

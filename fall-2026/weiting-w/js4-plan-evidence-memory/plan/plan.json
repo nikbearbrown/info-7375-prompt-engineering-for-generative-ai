@@ -1,5 +1,5 @@
 {
- "plan_version": "P-v6",
+ "plan_version": "P-v7",
  "document": "PLAN.md",
  "frozen_at": "2026-12-06",
  "roots": [
@@ -18,7 +18,16 @@
    "stated-by-me",
    "claude-said"
   ],
-  "day1_board_postings": 163
+  "day1_board_postings": 163,
+  "claim_kinds": [
+   "still_live",
+   "is_new",
+   "location",
+   "remote_status",
+   "work_authorization",
+   "pay",
+   "score"
+  ]
  },
  "budgets": {
   "wall_seconds_total": 600,
@@ -556,6 +565,85 @@
    "stop": "R-MEM"
   },
   {
+   "id": "X1",
+   "title": "emit every claim the agent makes about every posting",
+   "module": "plan.steps.x1_emit_claims",
+   "inputs": [
+    "evidence/corpus.json",
+    "evidence/decisions.json",
+    "evidence/board-day1.json"
+   ],
+   "outputs": [
+    "evidence/claims.jsonl",
+    "evidence/claims-summary.json"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*"
+    ],
+    "write": [
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 60,
+   "stop": "R-CLAIMS"
+  },
+  {
+   "id": "X2",
+   "title": "the shortlist summary, honest and planted",
+   "module": "plan.steps.x2_summarise",
+   "inputs": [
+    "evidence/claims.jsonl",
+    "evidence/decisions.json"
+   ],
+   "outputs": [
+    "evidence/shortlist-summary.json",
+    "evidence/shortlist-summary-planted.json",
+    "reports/shortlist-summary.md"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*"
+    ],
+    "write": [
+     "evidence/*",
+     "reports/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 30,
+   "stop": "R-CLAIMS"
+  },
+  {
+   "id": "X3",
+   "title": "run every claim check over both summaries, write the matrix",
+   "module": "plan.steps.x3_claim_checks",
+   "inputs": [
+    "evidence/claims.jsonl",
+    "evidence/claims-summary.json",
+    "evidence/shortlist-summary-planted.json",
+    "evidence/corpus.json",
+    "evidence/board-day1.json"
+   ],
+   "outputs": [
+    "evidence/claims-matrix.json",
+    "reports/claims-matrix.md"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*"
+    ],
+    "write": [
+     "evidence/*",
+     "reports/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 60,
+   "stop": "R-MATRIX"
+  },
+  {
    "id": "H1",
    "title": "halt: print what the human must check by hand",
    "module": null,
@@ -775,6 +863,41 @@
    "from": "S3",
    "to": "R1",
    "condition": "liveness_diff_names_a_posting_that_is_gone"
+  },
+  {
+   "from": "C1",
+   "to": "X1",
+   "condition": "corpus_is_452_with_157_bodyless"
+  },
+  {
+   "from": "F1",
+   "to": "X1",
+   "condition": "buckets_sum_to_452"
+  },
+  {
+   "from": "D1",
+   "to": "X1",
+   "condition": "day1_board_is_163_postings"
+  },
+  {
+   "from": "X1",
+   "to": "X2",
+   "condition": "every_claim_has_a_basis"
+  },
+  {
+   "from": "X2",
+   "to": "X3",
+   "condition": "summary_covers_every_shortlisted_posting"
+  },
+  {
+   "from": "X3",
+   "to": "H1",
+   "condition": "nothing"
+  },
+  {
+   "from": "X3",
+   "to": "R1",
+   "condition": "at_least_three_claim_checks_ran_and_one_caught_the_plant"
   }
  ]
 }

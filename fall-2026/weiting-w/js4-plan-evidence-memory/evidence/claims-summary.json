@@ -1,0 +1,23 @@
+{
+ "step": "X1",
+ "postings": 452,
+ "claims": 3164,
+ "per_claim": {
+  "is_new": 452,
+  "location": 452,
+  "pay": 452,
+  "remote_status": 452,
+  "score": 452,
+  "still_live": 452,
+  "work_authorization": 452
+ },
+ "insufficient_per_claim": {
+  "is_new": 295,
+  "pay": 238,
+  "remote_status": 242,
+  "score": 428,
+  "still_live": 312,
+  "work_authorization": 434
+ },
+ "note": "`insufficient` is a value, not a failure. Absence is not denial (JS3's rule E3): 277 postings say nothing about work authorization and none of them says no."
+}

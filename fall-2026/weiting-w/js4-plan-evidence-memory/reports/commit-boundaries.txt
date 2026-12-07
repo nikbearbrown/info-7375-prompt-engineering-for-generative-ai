@@ -120,10 +120,27 @@ has code  e920816f  JS4: the code and the measurement for A7 and A8 -- 176 tests
 
 doc-only  85539595  JS4: amendments A9 and A10, and PLAN.md finally says who reviewed it
 
+has code  acb86274  JS4: the code for A9 and A10 -- the two-day diff is two real days now
+             plan/conditions.py
+             plan/plan.json
+             plan/steps/c1_load_corpus.py
+             plan/steps/d1_load_day1.py
+             plan/steps/s1_seen_day1.py
+             plan/steps/s2_seen_day2.py
+             plan/steps/s3_liveness_diff.py
+             tests/test_budgets.py
+             tests/test_human_gate.py
+             tests/test_memory_store.py
+             tests/test_readme_claims.py
+             tests/test_run_results.py
+             tests/test_steps_use_caps.py
+
+doc-only  36c1efd7  JS4: amendment A11 -- the document and the prediction, before the code
+
 summary
 
-  commits touching this folder        16
-  document-only commits              6
+  commits touching this folder        18
+  document-only commits              7
   commits whose message is false     3
 
   the gate commit, d85c9391, contains exactly:

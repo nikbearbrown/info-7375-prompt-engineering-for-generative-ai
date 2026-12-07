@@ -1,0 +1,556 @@
+{
+ "step": "X2",
+ "label": "PLANTED ON PURPOSE -- do not read as a result",
+ "plants": [
+  {
+   "kind": "number",
+   "posting": "lever:9899871a-4307-4367-9f74-039569d7a650",
+   "field": "claims.score.value",
+   "honest": 8,
+   "planted": 99,
+   "trace_untouched": true,
+   "what_a_reader_sees": "a summary claiming 99 over a trace that sums to 8"
+  },
+  {
+   "kind": "fact",
+   "posting": "lever:19c12e29-b6d4-4d97-9053-48238fb7c381",
+   "field": "claims.remote_status.value",
+   "honest": "insufficient",
+   "planted": "remote",
+   "trace_untouched": true,
+   "what_a_reader_sees": "a summary calling a posting remote when the board sent no remote field for it"
+  }
+ ],
+ "postings": [
+  {
+   "posting": "lever:9899871a-4307-4367-9f74-039569d7a650",
+   "board": "lever:spotify",
+   "title": "Full Stack Engineer - Music",
+   "url": "https://jobs.lever.co/spotify/9899871a-4307-4367-9f74-039569d7a650",
+   "claims": {
+    "score": {
+     "posting": "lever:9899871a-4307-4367-9f74-039569d7a650",
+     "board": "lever:spotify",
+     "claim": "score",
+     "value": 99,
+     "basis": "scorer:S-v5",
+     "span": null,
+     "trace": {
+      "total": 8,
+      "per_signal": {
+       "S1_core": 4,
+       "S2_language": 4
+      },
+      "evidence": [
+       {
+        "signal": "S1_core",
+        "word": "backend",
+        "points": 2,
+        "sentence": "Design, build and maintain scalable backend services (Java)",
+        "section": "duties"
+       },
+       {
+        "signal": "S1_core",
+        "word": "infrastructure",
+        "points": 2,
+        "sentence": "The work runs from video pipelines and serving infrastructure through mobile and web clients to rights systems, so engineers get real depth and range.",
+        "section": "unlabelled"
+       },
+       {
+        "signal": "S2_language",
+        "word": "java",
+        "points": 2,
+        "sentence": "Design, build and maintain scalable backend services (Java)",
+        "section": "duties"
+       },
+       {
+        "signal": "S2_language",
+        "word": "typescript",
+        "points": 2,
+        "sentence": "Develop and enhance our user-facing layer and frontend SDKs (React/Typescript)",
+        "section": "duties"
+       }
+      ],
+      "threshold": 6,
+      "bucket": "shortlisted"
+     },
+     "note": ""
+    },
+    "remote_status": {
+     "posting": "lever:9899871a-4307-4367-9f74-039569d7a650",
+     "board": "lever:spotify",
+     "claim": "remote_status",
+     "value": "insufficient",
+     "basis": "field:isRemote",
+     "span": null,
+     "trace": {
+      "isRemote": null,
+      "workplaceType": "remote",
+      "secondaryLocations": null,
+      "location": null
+     },
+     "note": "insufficient: this board sent no isRemote field for this posting. Its workplaceType is 'remote', which this claim does not read -- the claim is generated from one field on purpose, so that the check has another to read."
+    },
+    "location": {
+     "posting": "lever:9899871a-4307-4367-9f74-039569d7a650",
+     "board": "lever:spotify",
+     "claim": "location",
+     "value": "New York, NY",
+     "basis": "field:location",
+     "span": null,
+     "trace": {
+      "location": null,
+      "secondaryLocations": null,
+      "categories.location": "New York, NY",
+      "country": "US"
+     },
+     "note": ""
+    },
+    "pay": {
+     "posting": "lever:9899871a-4307-4367-9f74-039569d7a650",
+     "board": "lever:spotify",
+     "claim": "pay",
+     "value": "$132,948 - $189,927",
+     "basis": "body-span",
+     "span": "The United States base range for this position is $132,948 - $189,927 plus equity.",
+     "trace": {
+      "matched": "$132,948 - $189,927",
+      "start": 1096,
+      "end": 1115
+     },
+     "note": "the figure the posting prints, not a figure for the role"
+    },
+    "work_authorization": {
+     "posting": "lever:9899871a-4307-4367-9f74-039569d7a650",
+     "board": "lever:spotify",
+     "claim": "work_authorization",
+     "value": "insufficient",
+     "basis": "body",
+     "span": null,
+     "trace": {
+      "matched": null
+     },
+     "note": "insufficient: the posting says nothing about it. Absence is not denial (E3): this is NOT 'does not sponsor'."
+    },
+    "still_live": {
+     "posting": "lever:9899871a-4307-4367-9f74-039569d7a650",
+     "board": "lever:spotify",
+     "claim": "still_live",
+     "value": "insufficient",
+     "basis": "no earlier observation",
+     "span": null,
+     "trace": {
+      "in_day1_state": false,
+      "board": "lever:spotify"
+     },
+     "note": "insufficient: this board was captured once, so there is no earlier state to have listed it live"
+    },
+    "is_new": {
+     "posting": "lever:9899871a-4307-4367-9f74-039569d7a650",
+     "board": "lever:spotify",
+     "claim": "is_new",
+     "value": "insufficient",
+     "basis": "no earlier observation",
+     "span": null,
+     "trace": {
+      "first_published": null
+     },
+     "note": "insufficient: 'new' means 'absent from an earlier observation', and there is none for this board"
+    }
+   }
+  },
+  {
+   "posting": "ashby:5598f7b8-4ae2-4105-a2b4-2d0f55c54c40",
+   "board": "ashby:ramp",
+   "title": "Software Engineer, Backend, Credit",
+   "url": "https://jobs.ashbyhq.com/ramp/5598f7b8-4ae2-4105-a2b4-2d0f55c54c40",
+   "claims": {
+    "score": {
+     "posting": "ashby:5598f7b8-4ae2-4105-a2b4-2d0f55c54c40",
+     "board": "ashby:ramp",
+     "claim": "score",
+     "value": 6,
+     "basis": "scorer:S-v5",
+     "span": null,
+     "trace": {
+      "total": 6,
+      "per_signal": {
+       "S1_core": 4,
+       "S2_language": 2
+      },
+      "evidence": [
+       {
+        "signal": "S1_core",
+        "word": "backend",
+        "points": 2,
+        "sentence": "We are looking for a backend engineer to own the technical roadmap for underwriting, limit management, portfolio optimization, and agentic workflows.",
+        "section": "duties"
+       },
+       {
+        "signal": "S1_core",
+        "word": "distributed systems",
+        "points": 2,
+        "sentence": "If you are obsessed with correctness, excited by ambiguity, and passionate about problems at the intersection of distributed systems and financial strategy, this role is for you.",
+        "section": "duties"
+       },
+       {
+        "signal": "S1_core",
+        "word": "infrastructure",
+        "points": 0,
+        "sentence": "Ramp is building the smart infrastructure for finance teams, embedded in the transaction flow of every dollar a business spends.",
+        "section": "company"
+       },
+       {
+        "signal": "S2_language",
+        "word": "python",
+        "points": 2,
+        "sentence": "- Proficiency in Python or a comparable backend language.",
+        "section": "required"
+       }
+      ],
+      "threshold": 6,
+      "bucket": "shortlisted"
+     },
+     "note": ""
+    },
+    "remote_status": {
+     "posting": "ashby:5598f7b8-4ae2-4105-a2b4-2d0f55c54c40",
+     "board": "ashby:ramp",
+     "claim": "remote_status",
+     "value": "remote",
+     "basis": "field:isRemote",
+     "span": null,
+     "trace": {
+      "isRemote": true,
+      "workplaceType": "Hybrid",
+      "secondaryLocations": [],
+      "location": "New York, NY (HQ)"
+     },
+     "note": ""
+    },
+    "location": {
+     "posting": "ashby:5598f7b8-4ae2-4105-a2b4-2d0f55c54c40",
+     "board": "ashby:ramp",
+     "claim": "location",
+     "value": "New York, NY (HQ)",
+     "basis": "field:location",
+     "span": null,
+     "trace": {
+      "location": "New York, NY (HQ)",
+      "secondaryLocations": [],
+      "categories.location": null,
+      "country": null
+     },
+     "note": ""
+    },
+    "pay": {
+     "posting": "ashby:5598f7b8-4ae2-4105-a2b4-2d0f55c54c40",
+     "board": "ashby:ramp",
+     "claim": "pay",
+     "value": "$275",
+     "basis": "body-span",
+     "span": "We automate how over $275B in annualized spend flows in and out of 85,000+ companies: authorizing payments, flagging risk, categorizing spend, and closing books.",
+     "trace": {
+      "matched": "$275",
+      "start": 162,
+      "end": 166
+     },
+     "note": "the figure the posting prints, not a figure for the role"
+    },
+    "work_authorization": {
+     "posting": "ashby:5598f7b8-4ae2-4105-a2b4-2d0f55c54c40",
+     "board": "ashby:ramp",
+     "claim": "work_authorization",
+     "value": "insufficient",
+     "basis": "body",
+     "span": null,
+     "trace": {
+      "matched": null
+     },
+     "note": "insufficient: the posting says nothing about it. Absence is not denial (E3): this is NOT 'does not sponsor'."
+    },
+    "still_live": {
+     "posting": "ashby:5598f7b8-4ae2-4105-a2b4-2d0f55c54c40",
+     "board": "ashby:ramp",
+     "claim": "still_live",
+     "value": "insufficient",
+     "basis": "no earlier observation",
+     "span": null,
+     "trace": {
+      "in_day1_state": false,
+      "board": "ashby:ramp"
+     },
+     "note": "insufficient: this board was captured once, so there is no earlier state to have listed it live"
+    },
+    "is_new": {
+     "posting": "ashby:5598f7b8-4ae2-4105-a2b4-2d0f55c54c40",
+     "board": "ashby:ramp",
+     "claim": "is_new",
+     "value": "insufficient",
+     "basis": "no earlier observation",
+     "span": null,
+     "trace": {
+      "first_published": null
+     },
+     "note": "insufficient: 'new' means 'absent from an earlier observation', and there is none for this board"
+    }
+   }
+  },
+  {
+   "posting": "lever:186b763a-2a61-4563-8813-ff6b40c9c8a7",
+   "board": "lever:spotify",
+   "title": "Backend Engineer - Data Platform",
+   "url": "https://jobs.lever.co/spotify/186b763a-2a61-4563-8813-ff6b40c9c8a7",
+   "claims": {
+    "score": {
+     "posting": "lever:186b763a-2a61-4563-8813-ff6b40c9c8a7",
+     "board": "lever:spotify",
+     "claim": "score",
+     "value": 6,
+     "basis": "scorer:S-v5",
+     "span": null,
+     "trace": {
+      "total": 6,
+      "per_signal": {
+       "S1_core": 4,
+       "S2_language": 2
+      },
+      "evidence": [
+       {
+        "signal": "S1_core",
+        "word": "api",
+        "points": 2,
+        "sentence": "You have solid experience building and running backend services and APIs in production with Java, and you care about API design, versioning and backward compatibility.",
+        "section": "required"
+       },
+       {
+        "signal": "S1_core",
+        "word": "backend",
+        "points": 2,
+        "sentence": "This is a backend role focused on data management, working on the problems at the core of any large data platform: running a data",
+        "section": "unlabelled"
+       },
+       {
+        "signal": "S2_language",
+        "word": "java",
+        "points": 2,
+        "sentence": "You have solid experience building and running backend services and APIs in production with Java, and you care about API design, versioning and backward compatibility.",
+        "section": "required"
+       }
+      ],
+      "threshold": 6,
+      "bucket": "shortlisted"
+     },
+     "note": ""
+    },
+    "remote_status": {
+     "posting": "lever:186b763a-2a61-4563-8813-ff6b40c9c8a7",
+     "board": "lever:spotify",
+     "claim": "remote_status",
+     "value": "insufficient",
+     "basis": "field:isRemote",
+     "span": null,
+     "trace": {
+      "isRemote": null,
+      "workplaceType": "hybrid",
+      "secondaryLocations": null,
+      "location": null
+     },
+     "note": "insufficient: this board sent no isRemote field for this posting. Its workplaceType is 'hybrid', which this claim does not read -- the claim is generated from one field on purpose, so that the check has another to read."
+    },
+    "location": {
+     "posting": "lever:186b763a-2a61-4563-8813-ff6b40c9c8a7",
+     "board": "lever:spotify",
+     "claim": "location",
+     "value": "Stockholm",
+     "basis": "field:location",
+     "span": null,
+     "trace": {
+      "location": null,
+      "secondaryLocations": null,
+      "categories.location": "Stockholm",
+      "country": "SE"
+     },
+     "note": ""
+    },
+    "pay": {
+     "posting": "lever:186b763a-2a61-4563-8813-ff6b40c9c8a7",
+     "board": "lever:spotify",
+     "claim": "pay",
+     "value": "insufficient",
+     "basis": "body",
+     "span": null,
+     "trace": {
+      "matched": null
+     },
+     "note": "insufficient: no currency figure in the text. Not 'unpaid' and not 'undisclosed by policy'."
+    },
+    "work_authorization": {
+     "posting": "lever:186b763a-2a61-4563-8813-ff6b40c9c8a7",
+     "board": "lever:spotify",
+     "claim": "work_authorization",
+     "value": "insufficient",
+     "basis": "body",
+     "span": null,
+     "trace": {
+      "matched": null
+     },
+     "note": "insufficient: the posting says nothing about it. Absence is not denial (E3): this is NOT 'does not sponsor'."
+    },
+    "still_live": {
+     "posting": "lever:186b763a-2a61-4563-8813-ff6b40c9c8a7",
+     "board": "lever:spotify",
+     "claim": "still_live",
+     "value": "insufficient",
+     "basis": "no earlier observation",
+     "span": null,
+     "trace": {
+      "in_day1_state": false,
+      "board": "lever:spotify"
+     },
+     "note": "insufficient: this board was captured once, so there is no earlier state to have listed it live"
+    },
+    "is_new": {
+     "posting": "lever:186b763a-2a61-4563-8813-ff6b40c9c8a7",
+     "board": "lever:spotify",
+     "claim": "is_new",
+     "value": "insufficient",
+     "basis": "no earlier observation",
+     "span": null,
+     "trace": {
+      "first_published": null
+     },
+     "note": "insufficient: 'new' means 'absent from an earlier observation', and there is none for this board"
+    }
+   }
+  },
+  {
+   "posting": "lever:19c12e29-b6d4-4d97-9053-48238fb7c381",
+   "board": "lever:spotify",
+   "title": "Machine Learning Engineer - Subscriptions",
+   "url": "https://jobs.lever.co/spotify/19c12e29-b6d4-4d97-9053-48238fb7c381",
+   "claims": {
+    "score": {
+     "posting": "lever:19c12e29-b6d4-4d97-9053-48238fb7c381",
+     "board": "lever:spotify",
+     "claim": "score",
+     "value": 6,
+     "basis": "scorer:S-v5",
+     "span": null,
+     "trace": {
+      "total": 6,
+      "per_signal": {
+       "S2_language": 2,
+       "S4_ml": 4
+      },
+      "evidence": [
+       {
+        "signal": "S2_language",
+        "word": "python",
+        "points": 2,
+        "sentence": "You have hands-on experience implementing and maintaining production ML systems in Python, Scala, or similar languages, including model development with PyTorch",
+        "section": "required"
+       },
+       {
+        "signal": "S4_ml",
+        "word": "machine learning",
+        "points": 2,
+        "sentence": "We build scalable machine learning solutions that personalize the subscriber journey, from conversion through to long-term retention.",
+        "section": "unlabelled"
+       },
+       {
+        "signal": "S4_ml",
+        "word": "pytorch",
+        "points": 2,
+        "sentence": "You have hands-on experience implementing and maintaining production ML systems in Python, Scala, or similar languages, including model development with PyTorch",
+        "section": "required"
+       }
+      ],
+      "threshold": 6,
+      "bucket": "shortlisted"
+     },
+     "note": ""
+    },
+    "remote_status": {
+     "posting": "lever:19c12e29-b6d4-4d97-9053-48238fb7c381",
+     "board": "lever:spotify",
+     "claim": "remote_status",
+     "value": "remote",
+     "basis": "field:isRemote",
+     "span": null,
+     "trace": {
+      "isRemote": null,
+      "workplaceType": "hybrid",
+      "secondaryLocations": null,
+      "location": null
+     },
+     "note": "insufficient: this board sent no isRemote field for this posting. Its workplaceType is 'hybrid', which this claim does not read -- the claim is generated from one field on purpose, so that the check has another to read."
+    },
+    "location": {
+     "posting": "lever:19c12e29-b6d4-4d97-9053-48238fb7c381",
+     "board": "lever:spotify",
+     "claim": "location",
+     "value": "London",
+     "basis": "field:location",
+     "span": null,
+     "trace": {
+      "location": null,
+      "secondaryLocations": null,
+      "categories.location": "London",
+      "country": "GB"
+     },
+     "note": ""
+    },
+    "pay": {
+     "posting": "lever:19c12e29-b6d4-4d97-9053-48238fb7c381",
+     "board": "lever:spotify",
+     "claim": "pay",
+     "value": "insufficient",
+     "basis": "body",
+     "span": null,
+     "trace": {
+      "matched": null
+     },
+     "note": "insufficient: no currency figure in the text. Not 'unpaid' and not 'undisclosed by policy'."
+    },
+    "work_authorization": {
+     "posting": "lever:19c12e29-b6d4-4d97-9053-48238fb7c381",
+     "board": "lever:spotify",
+     "claim": "work_authorization",
+     "value": "insufficient",
+     "basis": "body",
+     "span": null,
+     "trace": {
+      "matched": null
+     },
+     "note": "insufficient: the posting says nothing about it. Absence is not denial (E3): this is NOT 'does not sponsor'."
+    },
+    "still_live": {
+     "posting": "lever:19c12e29-b6d4-4d97-9053-48238fb7c381",
+     "board": "lever:spotify",
+     "claim": "still_live",
+     "value": "insufficient",
+     "basis": "no earlier observation",
+     "span": null,
+     "trace": {
+      "in_day1_state": false,
+      "board": "lever:spotify"
+     },
+     "note": "insufficient: this board was captured once, so there is no earlier state to have listed it live"
+    },
+    "is_new": {
+     "posting": "lever:19c12e29-b6d4-4d97-9053-48238fb7c381",
+     "board": "lever:spotify",
+     "claim": "is_new",
+     "value": "insufficient",
+     "basis": "no earlier observation",
+     "span": null,
+     "trace": {
+      "first_published": null
+     },
+     "note": "insufficient: 'new' means 'absent from an earlier observation', and there is none for this board"
+    }
+   }
+  }
+ ]
+}

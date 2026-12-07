@@ -1,0 +1,326 @@
+{
+ "step": "X3",
+ "claims_examined": 3164,
+ "checks_run": 6,
+ "checks": [
+  {
+   "check": "CL1_still_live_against_a_later_capture",
+   "what": "every posting the state lists as live is in the board's own later response",
+   "reads": "the 2026-11-11 capture of the same endpoint",
+   "catches": "a posting that closed between the two observations",
+   "fails_differently_because": "the claim comes from a stored state written from an older capture; the check reads a different capture. Re-reading the state could never disagree with the state.",
+   "examined": 140,
+   "honest_failed": 0,
+   "planted_failed": 0,
+   "separates_the_plant": false,
+   "reasons": {},
+   "planted_reasons": {},
+   "honest_examples": [],
+   "planted_examples": []
+  },
+  {
+   "check": "CL2_is_new_against_an_earlier_capture",
+   "what": "nothing is called new that an earlier capture already contained, or that the board says it published before that capture",
+   "reads": "the 2026-10-31 capture, and the board's own first_published field",
+   "catches": "a posting called new because my state had not seen it, when it had existed for days",
+   "fails_differently_because": "the claim is an absence in my own state; the check is a presence in someone else's record of the same board.",
+   "examined": 157,
+   "honest_failed": 2,
+   "planted_failed": 2,
+   "separates_the_plant": false,
+   "reasons": {
+    "claimed new but first_published predates the earlier capture": 2
+   },
+   "planted_reasons": {
+    "claimed new but first_published predates the earlier capture": 2
+   },
+   "honest_examples": [
+    {
+     "posting": "greenhouse:8011428",
+     "claimed_new": true,
+     "in_2026_10_31_capture": false,
+     "first_published": "2026-06-23T12:42:51-04:00",
+     "ok": false,
+     "why": "claimed new but first_published predates the earlier capture"
+    },
+    {
+     "posting": "greenhouse:8018555",
+     "claimed_new": true,
+     "in_2026_10_31_capture": false,
+     "first_published": "2026-06-19T11:28:52-04:00",
+     "ok": false,
+     "why": "claimed new but first_published predates the earlier capture"
+    }
+   ],
+   "planted_examples": []
+  },
+  {
+   "check": "CL3_remote_against_the_other_fields",
+   "what": "a remote claim follows from its own trace, and agrees with the response's own workplaceType",
+   "reads": "workplaceType and secondaryLocations, from the same response",
+   "catches": "a remote claim built on one field that the board's other field contradicts, and a summary whose remote claim does not follow from the trace printed beside it",
+   "fails_differently_because": "the claim reads isRemote; the check reads workplaceType. Neither is a reading of prose, so this is a lookup against the source and not the generator checking itself.",
+   "examined": 210,
+   "honest_failed": 140,
+   "planted_failed": 141,
+   "separates_the_plant": true,
+   "reasons": {
+    "the claim says 'remote' and the same response's workplaceType says 'Hybrid'": 140
+   },
+   "planted_reasons": {
+    "the claim says 'remote' and the same response's workplaceType says 'Hybrid'": 140,
+    "the claim says 'remote' and its own trace has isRemote=None": 1
+   },
+   "honest_examples": [
+    {
+     "posting": "ashby:cb8e77a6-4316-45c6-ac8d-7ade980cd65e",
+     "claimed": "remote",
+     "isRemote": true,
+     "workplaceType": "Hybrid",
+     "secondaryLocations": [],
+     "follows_from_its_own_trace": true,
+     "ok": false,
+     "why": "the claim says 'remote' and the same response's workplaceType says 'Hybrid'"
+    },
+    {
+     "posting": "ashby:6dd5500a-4bd4-4f57-ba09-7b07acefecf4",
+     "claimed": "remote",
+     "isRemote": true,
+     "workplaceType": "Hybrid",
+     "secondaryLocations": [],
+     "follows_from_its_own_trace": true,
+     "ok": false,
+     "why": "the claim says 'remote' and the same response's workplaceType says 'Hybrid'"
+    },
+    {
+     "posting": "ashby:7ee0355b-85dd-4019-8e7f-8f3f38dc17cb",
+     "claimed": "remote",
+     "isRemote": true,
+     "workplaceType": "Hybrid",
+     "secondaryLocations": [],
+     "follows_from_its_own_trace": true,
+     "ok": false,
+     "why": "the claim says 'remote' and the same response's workplaceType says 'Hybrid'"
+    },
+    {
+     "posting": "ashby:34413f8d-26bf-4bbc-8ade-eb309a0e2245",
+     "claimed": "remote",
+     "isRemote": true,
+     "workplaceType": "Hybrid",
+     "secondaryLocations": [
+      "Remote (Canada)",
+      "Remote (US)",
+      "Miami, FL"
+     ],
+     "follows_from_its_own_trace": true,
+     "ok": false,
+     "why": "the claim says 'remote' and the same response's workplaceType says 'Hybrid'"
+    },
+    {
+     "posting": "ashby:f564dcf9-9390-4a3f-896f-8047a5086040",
+     "claimed": "remote",
+     "isRemote": true,
+     "workplaceType": "Hybrid",
+     "secondaryLocations": [
+      "Remote (Canada)",
+      "San Francisco, CA",
+      "Remote (US)"
+     ],
+     "follows_from_its_own_trace": true,
+     "ok": false,
+     "why": "the claim says 'remote' and the same response's workplaceType says 'Hybrid'"
+    },
+    {
+     "posting": "ashby:707d5f91-bcf7-42b2-a0e6-8130bf13e56b",
+     "claimed": "remote",
+     "isRemote": true,
+     "workplaceType": "Hybrid",
+     "secondaryLocations": [],
+     "follows_from_its_own_trace": true,
+     "ok": false,
+     "why": "the claim says 'remote' and the same response's workplaceType says 'Hybrid'"
+    }
+   ],
+   "planted_examples": []
+  },
+  {
+   "check": "CL4_authorization_span_is_quotable_and_absence_abstains",
+   "what": "every authorization claim carries a verbatim span, and every abstention is an abstention over text that really says nothing",
+   "reads": "the posting bytes, as a substring test",
+   "catches": "a fabricated claim, and absence read as denial (JS3's rule E3)",
+   "fails_differently_because": "the claim is a regex reading of prose; the check is a substring containment test against the stored bytes, which cannot agree with a claim that was never in the text.",
+   "examined": 452,
+   "honest_failed": 0,
+   "planted_failed": 0,
+   "separates_the_plant": false,
+   "reasons": {},
+   "planted_reasons": {},
+   "honest_examples": [],
+   "planted_examples": []
+  },
+  {
+   "check": "CL5_pay_figure_is_whole_and_in_a_pay_section",
+   "what": "a pay figure is not cut off, does not sit in the company blurb, and has a pay word in the same sentence",
+   "reads": "the character after the match, and JS3's section headings",
+   "catches": "a company statistic reported as a salary, and a figure truncated by the pattern that found it",
+   "fails_differently_because": "the claim is the first currency figure in the body; the check reads where that figure sits and what follows it. A second regex over the same sentence would have been the generator checking itself.",
+   "examined": 214,
+   "honest_failed": 214,
+   "planted_failed": 214,
+   "separates_the_plant": false,
+   "reasons": {
+    "the figure is cut off before 'B'; the figure sits in a company section; no pay word in the same sentence": 177,
+    "no pay word in the same sentence": 22,
+    "the figure sits in a company section": 15
+   },
+   "planted_reasons": {
+    "the figure is cut off before 'B'; the figure sits in a company section; no pay word in the same sentence": 177,
+    "no pay word in the same sentence": 22,
+    "the figure sits in a company section": 15
+   },
+   "honest_examples": [
+    {
+     "posting": "ashby:12f8f208-0b9c-4569-bb3d-41c8a197029e",
+     "figure": "$240,000\u2014$320,000",
+     "character_after_the_figure": ".",
+     "truncated": false,
+     "section": "company",
+     "a_pay_word_in_the_same_sentence": true,
+     "span": "For US-based candidates, the expected cash compensation range for this role is $240,000\u2014$320,000.",
+     "ok": false,
+     "why": "the figure sits in a company section"
+    },
+    {
+     "posting": "ashby:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+     "figure": "$174,000\u2014$245,000",
+     "character_after_the_figure": ".",
+     "truncated": false,
+     "section": "company",
+     "a_pay_word_in_the_same_sentence": true,
+     "span": "For US-based candidates, the expected cash compensation range for this role is $174,000\u2014$245,000.",
+     "ok": false,
+     "why": "the figure sits in a company section"
+    },
+    {
+     "posting": "ashby:b7669c4b-eeca-421d-ba9a-d90203f6fcb2",
+     "figure": "$204,000\u2014$252,000",
+     "character_after_the_figure": ".",
+     "truncated": false,
+     "section": "company",
+     "a_pay_word_in_the_same_sentence": true,
+     "span": "For US-based candidates, the expected cash compensation range for this role is $204,000\u2014$252,000.",
+     "ok": false,
+     "why": "the figure sits in a company section"
+    },
+    {
+     "posting": "ashby:86abcce0-04b2-405c-9a8e-e0ca84813914",
+     "figure": "$204,000\u2014$252,000",
+     "character_after_the_figure": ".",
+     "truncated": false,
+     "section": "company",
+     "a_pay_word_in_the_same_sentence": true,
+     "span": "For US-based candidates, the expected cash compensation range for this role is $204,000\u2014$252,000.",
+     "ok": false,
+     "why": "the figure sits in a company section"
+    },
+    {
+     "posting": "ashby:d062065e-05bb-42ce-a430-ec205695cc2e",
+     "figure": "$95,000\u2014$135,000",
+     "character_after_the_figure": ".",
+     "truncated": false,
+     "section": "company",
+     "a_pay_word_in_the_same_sentence": true,
+     "span": "For US-based candidates, the expected cash compensation range for this role is $95,000\u2014$135,000.",
+     "ok": false,
+     "why": "the figure sits in a company section"
+    },
+    {
+     "posting": "ashby:c21af93e-210f-4969-8eaa-90fb16a5b720",
+     "figure": "$191,000\u2014$214,500",
+     "character_after_the_figure": ".",
+     "truncated": false,
+     "section": "company",
+     "a_pay_word_in_the_same_sentence": true,
+     "span": "For US-based candidates, the expected cash compensation range for this role is $191,000\u2014$214,500.",
+     "ok": false,
+     "why": "the figure sits in a company section"
+    }
+   ],
+   "planted_examples": []
+  },
+  {
+   "check": "CL6_score_matches_its_trace_and_a_recomputation",
+   "what": "the number in the claim equals the sum of the trace beside it, and equals a fresh computation over the same text",
+   "reads": "the trace's own points, and a recomputation in this process",
+   "catches": "a summary whose number does not follow from the evidence printed with it -- the assignment's 42-in-the-trace, 99-in-the-claim case",
+   "fails_differently_because": "the claim is what the scorer reported; the check adds up what the scorer showed, and computes the score again. Trusting the reported total would be the generator vouching for itself.",
+   "examined": 24,
+   "honest_failed": 0,
+   "planted_failed": 1,
+   "separates_the_plant": true,
+   "reasons": {},
+   "planted_reasons": {
+    "claim 99, trace 8, recomputed 8": 1
+   },
+   "honest_examples": [],
+   "planted_examples": [
+    {
+     "posting": "lever:9899871a-4307-4367-9f74-039569d7a650",
+     "claimed": 99,
+     "recomputed_here": 8,
+     "sum_of_the_trace": 8,
+     "sum_of_per_signal": 8,
+     "ok": false,
+     "why": "claim 99, trace 8, recomputed 8"
+    }
+   ]
+  }
+ ],
+ "separating": [
+  "CL3_remote_against_the_other_fields",
+  "CL6_score_matches_its_trace_and_a_recomputation"
+ ],
+ "plants": [
+  {
+   "kind": "number",
+   "posting": "lever:9899871a-4307-4367-9f74-039569d7a650",
+   "field": "claims.score.value",
+   "honest": 8,
+   "planted": 99,
+   "trace_untouched": true,
+   "what_a_reader_sees": "a summary claiming 99 over a trace that sums to 8"
+  },
+  {
+   "kind": "fact",
+   "posting": "lever:19c12e29-b6d4-4d97-9053-48238fb7c381",
+   "field": "claims.remote_status.value",
+   "honest": "insufficient",
+   "planted": "remote",
+   "trace_untouched": true,
+   "what_a_reader_sees": "a summary calling a posting remote when the board sent no remote field for it"
+  }
+ ],
+ "claims_summary": {
+  "step": "X1",
+  "postings": 452,
+  "claims": 3164,
+  "per_claim": {
+   "is_new": 452,
+   "location": 452,
+   "pay": 452,
+   "remote_status": 452,
+   "score": 452,
+   "still_live": 452,
+   "work_authorization": 452
+  },
+  "insufficient_per_claim": {
+   "is_new": 295,
+   "pay": 238,
+   "remote_status": 242,
+   "score": 428,
+   "still_live": 312,
+   "work_authorization": 434
+  },
+  "note": "`insufficient` is a value, not a failure. Absence is not denial (JS3's rule E3): 277 postings say nothing about work authorization and none of them says no."
+ }
+}
