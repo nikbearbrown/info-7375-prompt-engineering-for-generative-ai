@@ -1,0 +1,16 @@
+$ python3 -m js4.memory record greenhouse:toast:8334794 2 --at 2026-11-28T17:01:15Z    # run 2026-11-28T17:51:48Z
+greenhouse:toast:8334794 in v2 (rev 1, written by coordinator-S9b in v2)
+  claims.location            {"cities": [], "quote": "We embrace a hybrid work model that fosters in-person collaborati <- model  observed 2026-11-28T16:57:31Z ingested 2026-11-28T16:57:31Z SEEDED [obs:2026-11-28T16-56-52Z-day1-seeded:G:model:0f57ba7db64f]
+                             verdict: verified (C3 structured ATS fields, checks not recorded)
+  claims.pay                 {"currency": "USD", "max": 213000, "min": 104000, "period": "year", "quote": "Zone A $133, <- model  observed 2026-11-28T16:57:31Z ingested 2026-11-28T16:57:31Z SEEDED [obs:2026-11-28T16-56-52Z-day1-seeded:G:model:0f57ba7db64f]
+                             verdict: verified (C5 numbers recomputed from the source, checks not recorded)
+  claims.sponsorship         {"quote": "", "value": "not_stated"}                         <- model  observed 2026-11-28T16:57:31Z ingested 2026-11-28T16:57:31Z SEEDED [obs:2026-11-28T16-56-52Z-day1-seeded:G:model:0f57ba7db64f]
+                             verdict: verified (C4 quote lookup + lexicon + polarity, checks not recorded)
+  employer_published         "2026-11-03T21:21:50Z"                                       <- board_list 200 observed 2026-11-17T06:16:31Z ingested 2026-11-28T16:57:31Z SEEDED [obs:2026-11-28T16-56-52Z-day1-seeded:G:board_list:f8d336a40e9d]
+  filter                     "keep"                                                       <- computed  observed 2026-11-17T06:16:31Z ingested 2026-11-28T16:57:31Z SEEDED [obs:2026-11-28T16-56-52Z-day1-seeded:G:computed:ca5f5483d959]
+  first_observed             "2026-11-17T06:16:31Z"                                       <- board_list 200 observed 2026-11-17T06:16:31Z ingested 2026-11-28T16:57:31Z SEEDED [obs:2026-11-28T16-56-52Z-day1-seeded:G:board_list:f8d336a40e9d]
+  listed                     true                                                         <- board_list 200 observed 2026-11-17T06:16:31Z ingested 2026-11-28T16:57:31Z SEEDED [obs:2026-11-28T16-56-52Z-day1-seeded:G:board_list:f8d336a40e9d]
+  status                     "listed"                                                     <- board_list 200 observed 2026-11-17T06:16:31Z ingested 2026-11-28T16:57:31Z SEEDED [obs:2026-11-28T16-56-52Z-day1-seeded:G:board_list:f8d336a40e9d]
+  title                      "Software Engineer II, Backend"                              <- board_list 200 observed 2026-11-17T06:16:31Z ingested 2026-11-28T16:57:31Z SEEDED [obs:2026-11-28T16-56-52Z-day1-seeded:G:board_list:f8d336a40e9d]
+  url                        "https://careers.toasttab.com/jobs?gh_jid=8334794"           <- board_list 200 observed 2026-11-17T06:16:31Z ingested 2026-11-28T16:57:31Z SEEDED [obs:2026-11-28T16-56-52Z-day1-seeded:G:board_list:f8d336a40e9d]
+  as a report at 2026-11-28T17:01:15Z shows it: last seen listed 2026-11-17T06:16:31Z (275 h before 2026-11-28T17:01:15Z; older than 72 h, so not shown as current)

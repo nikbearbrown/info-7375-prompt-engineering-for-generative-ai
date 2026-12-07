@@ -1,0 +1,162 @@
+{
+ "base_version": 4,
+ "boards": [
+  {
+   "attempts": 1,
+   "count": 30,
+   "health": "ok",
+   "health_why": "count 30 vs last 30 (100%); still listed 30 (100%)",
+   "http_status": 200,
+   "observed_utc": "2026-11-28T18:34:36Z",
+   "prev_complete": {
+    "count": 30,
+    "observed_utc": "2026-11-28T17:01:15Z",
+    "run": "2026-11-28T17-01-10Z-day2-live",
+    "seeded": false,
+    "sha256": "624a0ca155208d293c51518fd96fd639f8ccdc568cbd5c8ba4412b1563461ac8"
+   },
+   "raw_path": "runs/2026-11-28T18-34-29Z-day3-live/AL/raw/ashby-linear.json.gz",
+   "reason": "",
+   "seeded": false,
+   "sha256": "624a0ca155208d293c51518fd96fd639f8ccdc568cbd5c8ba4412b1563461ac8",
+   "source": "ashby:linear",
+   "status": "ok",
+   "still_listed": 30
+  },
+  {
+   "attempts": 1,
+   "count": 30,
+   "health": "ok",
+   "health_why": "count 30 vs last 30 (100%); still listed 30 (100%)",
+   "http_status": 200,
+   "observed_utc": "2026-11-28T18:34:36Z",
+   "prev_complete": {
+    "count": 30,
+    "observed_utc": "2026-11-28T17:01:15Z",
+    "run": "2026-11-28T17-01-10Z-day2-live",
+    "seeded": false,
+    "sha256": "345eba03062246ebb8f1d332e5a113249da4cb0ec2e585c0f8b88714459eb0d8"
+   },
+   "raw_path": "runs/2026-11-28T18-34-29Z-day3-live/AL/raw/ashby-webflow.json.gz",
+   "reason": "",
+   "seeded": false,
+   "sha256": "345eba03062246ebb8f1d332e5a113249da4cb0ec2e585c0f8b88714459eb0d8",
+   "source": "ashby:webflow",
+   "status": "ok",
+   "still_listed": 30
+  },
+  {
+   "attempts": 1,
+   "count": 98,
+   "health": "ok",
+   "health_why": "count 98 vs last 98 (100%); still listed 98 (100%)",
+   "http_status": 200,
+   "observed_utc": "2026-11-28T18:34:37Z",
+   "prev_complete": {
+    "count": 98,
+    "observed_utc": "2026-11-28T17:01:17Z",
+    "run": "2026-11-28T17-01-10Z-day2-live",
+    "seeded": false,
+    "sha256": "6860a57feab65bcf5d5045249a44c1cb527ee1fb31498e3a2ee694713b867158"
+   },
+   "raw_path": "runs/2026-11-28T18-34-29Z-day3-live/AL/raw/lever-spotify.json.gz",
+   "reason": "",
+   "seeded": false,
+   "sha256": "6860a57feab65bcf5d5045249a44c1cb527ee1fb31498e3a2ee694713b867158",
+   "source": "lever:spotify",
+   "status": "ok",
+   "still_listed": 98
+  }
+ ],
+ "budget": {
+  "limits": {
+   "max_claude_calls": 10,
+   "max_claude_usd": 0.6,
+   "max_lookups_per_board": 12,
+   "max_requests": 20,
+   "max_response_bytes": 10000000,
+   "max_retries_per_source": 1,
+   "max_seconds": 300,
+   "request_timeout_seconds": 30
+  },
+  "used": {
+   "claude_calls": 3,
+   "claude_usd": 0.05956099999999999,
+   "requests": 5,
+   "seconds": 30.43
+  },
+  "watcher": "AL"
+ },
+ "diff": {
+  "ashby:linear": {
+   "first_look": false,
+   "first_observed": 0,
+   "new": 0,
+   "not_listed": 0,
+   "relisted": 0,
+   "still_listed": 30
+  },
+  "ashby:webflow": {
+   "first_look": false,
+   "first_observed": 0,
+   "new": 0,
+   "not_listed": 0,
+   "relisted": 0,
+   "still_listed": 30
+  },
+  "lever:spotify": {
+   "first_look": false,
+   "first_observed": 0,
+   "new": 0,
+   "not_listed": 0,
+   "relisted": 0,
+   "still_listed": 98
+  }
+ },
+ "exit": "done",
+ "finished_utc": "2026-11-28T18:35:05Z",
+ "incomplete": [],
+ "kept": [
+  "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+  "lever:spotify:ced2c220-6b5c-4e74-8e06-37d50985097c",
+  "lever:spotify:9899871a-4307-4367-9f74-039569d7a650"
+ ],
+ "liveness": {
+  "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b": {
+   "id": "0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+   "method": "none",
+   "reason": "ashby: no per-posting endpoint; listed in this run's list",
+   "status": "unknown"
+  },
+  "lever:spotify:9899871a-4307-4367-9f74-039569d7a650": {
+   "attempts": 1,
+   "board": "lever:spotify",
+   "http_status": 200,
+   "id": "9899871a-4307-4367-9f74-039569d7a650",
+   "method": "lookup",
+   "observed_utc": "2026-11-28T18:34:42Z",
+   "sha256": "717e252acfb2c5b79a33053ec59cc74f758225d97eb9d4ad9c1754d1b467f49b",
+   "status": "live",
+   "url": "https://api.lever.co/v0/postings/spotify/9899871a-4307-4367-9f74-039569d7a650?mode=json"
+  },
+  "lever:spotify:ced2c220-6b5c-4e74-8e06-37d50985097c": {
+   "attempts": 1,
+   "board": "lever:spotify",
+   "http_status": 200,
+   "id": "ced2c220-6b5c-4e74-8e06-37d50985097c",
+   "method": "lookup",
+   "observed_utc": "2026-11-28T18:34:41Z",
+   "sha256": "1f4b1df2b3a324f11e51525e09ead6647b74ea2f00cdb689a12fa2c5b8da8188",
+   "status": "live",
+   "url": "https://api.lever.co/v0/postings/spotify/ced2c220-6b5c-4e74-8e06-37d50985097c?mode=json"
+  }
+ },
+ "mode": "live",
+ "run": "2026-11-28T18-34-29Z-day3-live",
+ "started_utc": "2026-11-28T18:34:34Z",
+ "watcher": "AL",
+ "write": {
+  "result": "accepted",
+  "version": 5
+ }
+}

@@ -1,0 +1,54 @@
+$ JS4_CONTENTION=1 PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 ce1_evidence.py --out demo/ce1-race/py3.9
+
+=== scenario-A-v1.0-lock: tests/test_ce1_race.py CE1Race.test_v10_design_loses_an_update
+test_v10_design_loses_an_update (test_ce1_race.CE1Race)
+v1.0's design, kept as a planted wrong version: this must LOSE A's update. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK
+
+=== scenario-B-v1.1-stable-lock: tests/test_ce1_race.py CE1Race.test_stable_lock_rejects_the_stale_write_and_one_rebuild_keeps_both
+test_stable_lock_rejects_the_stale_write_and_one_rebuild_keeps_both (test_ce1_race.CE1Race) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK
+{
+ "scenario-A-v1.0-lock": {
+  "test_passed": true,
+  "accepted_versions_in_order": [
+   1,
+   2,
+   2
+  ],
+  "accepted_writes_with_no_copy_left_on_disk": [
+   {
+    "who": "A",
+    "new_version": 2,
+    "sha256": "b278a4ccc467f54877805331dc48cca2c9f4ab90c355cc2cf42881717c8b4f3c"
+   }
+  ],
+  "rejected_writes": []
+ },
+ "scenario-B-v1.1-stable-lock": {
+  "test_passed": true,
+  "accepted_versions_in_order": [
+   1,
+   2,
+   3
+  ],
+  "accepted_writes_with_no_copy_left_on_disk": [],
+  "rejected_writes": [
+   {
+    "who": "B",
+    "expected": 1,
+    "found": 2,
+    "reason": "stale write: the version changed since this worker read it"
+   }
+  ]
+ }
+}
+exit code: 0

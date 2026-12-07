@@ -1,0 +1,125 @@
+{
+ "label": "TRIGGERED ON PURPOSE (sandbox; REPLAY of saved LIVE captures)",
+ "store": "last-writer-wins-control",
+ "exit_codes": {
+  "base W-GH": 0,
+  "W-GH": 3,
+  "W-AB": 0
+ },
+ "stderr": {},
+ "log": [
+  {
+   "event": "base v1 written (Oct 30 Databricks, REPLAY)",
+   "utc": "2026-12-06T20:58:44Z",
+   "watcher": "harness",
+   "t_ms": 0.0
+  },
+  {
+   "attempt": 1,
+   "event": "W-AB read head",
+   "utc": "2026-12-06T20:58:45Z",
+   "version": 1,
+   "watcher": "W-AB",
+   "t_ms": 52.7
+  },
+  {
+   "event": "W-AB waiting at barrier",
+   "utc": "2026-12-06T20:58:45Z",
+   "watcher": "W-AB",
+   "t_ms": 53.1
+  },
+  {
+   "attempt": 1,
+   "event": "W-GH read head",
+   "utc": "2026-12-06T20:58:45Z",
+   "version": 1,
+   "watcher": "W-GH",
+   "t_ms": 59.7
+  },
+  {
+   "event": "W-GH waiting at barrier",
+   "utc": "2026-12-06T20:58:45Z",
+   "watcher": "W-GH",
+   "t_ms": 60.2
+  },
+  {
+   "event": "both watchers have read the head; releasing W-GH only",
+   "utc": "2026-12-06T20:58:45Z",
+   "watcher": "harness",
+   "t_ms": 65.9
+  },
+  {
+   "event": "W-GH released",
+   "utc": "2026-12-06T20:58:45Z",
+   "watcher": "W-GH",
+   "t_ms": 72.9
+  },
+  {
+   "attempt": 1,
+   "boards_not_fully_observed": [
+    "greenhouse:js2-no-such-board-zzz"
+   ],
+   "budgets_sha256": "958f8ce72c04443d333c149d14b6f4d2ad94a77b5532d4d277441dcb9c36cc82",
+   "event": "W-GH wrote",
+   "events": 312,
+   "transport_failures": [],
+   "utc": "2026-12-06T20:58:45Z",
+   "version": 2,
+   "watcher": "W-GH",
+   "t_ms": 156.9
+  },
+  {
+   "event": "W-GH finished; releasing W-AB",
+   "utc": "2026-12-06T20:58:45Z",
+   "v2_sha256": null,
+   "watcher": "harness",
+   "t_ms": 164.4
+  },
+  {
+   "event": "W-AB released",
+   "utc": "2026-12-06T20:58:45Z",
+   "watcher": "W-AB",
+   "t_ms": 165.5
+  },
+  {
+   "attempt": 1,
+   "boards_not_fully_observed": [],
+   "budgets_sha256": "958f8ce72c04443d333c149d14b6f4d2ad94a77b5532d4d277441dcb9c36cc82",
+   "event": "W-AB wrote",
+   "events": 155,
+   "transport_failures": [],
+   "utc": "2026-12-06T20:58:45Z",
+   "version": 2,
+   "watcher": "W-AB",
+   "t_ms": 204.8
+  },
+  {
+   "event": "W-AB finished",
+   "utc": "2026-12-06T20:58:45Z",
+   "v2_sha256": null,
+   "watcher": "harness",
+   "t_ms": 211.0
+  }
+ ],
+ "rejections": [],
+ "accepted_v2_sha256_before": null,
+ "accepted_v2_sha256_after": null,
+ "final_version": 2,
+ "final_writer": "W-AB",
+ "final_contains_gh_update": false,
+ "final_contains_ab_update": true,
+ "both_intended_observations_survived": false,
+ "notes_total": 173,
+ "notes_by_watcher_attempt": {
+  "W-AB attempt 1": 1,
+  "W-GH attempt 1": 172
+ },
+ "rejected_attempt_notes_accepted": null,
+ "retry_notes_accepted": null,
+ "versions_sha256": {
+  "seen.v0001.W-GH.json": "0bce20e57d91a8074799895e9c8f746d10eb6916b30bd78e9c6e8876377726d5",
+  "seen.v0002.W-AB.json": "0778e3e659a8291d218256121be18eff871f378852ef71543be1a4307d9ac11d",
+  "seen.v0002.W-GH.json": "074f082e4f72e924de346925c18e2138d0f60bb7b2875d2ea4d4ca9f60b70e58",
+  "seen.json": "0778e3e659a8291d218256121be18eff871f378852ef71543be1a4307d9ac11d"
+ }
+}

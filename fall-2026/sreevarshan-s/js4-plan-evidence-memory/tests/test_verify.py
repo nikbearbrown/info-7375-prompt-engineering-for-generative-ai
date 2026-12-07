@@ -31,7 +31,8 @@ def files(tmp_path):
         l = tmp_path / "liveness_results.json"
         l.write_text(json.dumps(results()))
         t = tmp_path / "trace.jsonl"
-        lines = trace if trace is not None else [{"action": "start"},
+        lines = trace if trace is not None else [{"action": "load", "live_postings": 3},
+                                                 {"action": "start"},
                                                  {"action": "write_summary", "run_label": "run_1"}]
         t.write_text("".join(json.dumps(a) + "\n" for a in lines))
         return s, l, t
@@ -44,7 +45,7 @@ def by_claim(report, prefix):
 
 def test_correct_summary_passes_every_check(files):
     report = verify_claims(*files())
-    assert [c["result"] for c in report] == ["pass"] * 4
+    assert [c["result"] for c in report] == ["pass"] * 5
 
 
 def test_planted_error_is_caught(files, tmp_path):
@@ -55,8 +56,10 @@ def test_planted_error_is_caught(files, tmp_path):
     report = verify_claims(tmp_path / "summary_with_error.json", l, t)
     c = by_claim(report, "live_count")
     assert (c["result"], c["expected"], c["actual"]) == ("fail", 3, 13)
-    # the planted error is the only failure
-    assert [x["result"] for x in report].count("fail") == 1
+    # caught twice: by the liveness cross-check and by the trace check; nothing else fails
+    t = by_claim(report, "live_count matches live_postings")
+    assert (t["result"], t["expected"], t["actual"], t["check_type"]) == ("fail", 3, 13, "trace_check")
+    assert [x["result"] for x in report].count("fail") == 2
 
 
 def test_planted_error_caught_without_its_label(files, tmp_path):
@@ -105,18 +108,37 @@ def test_empty_top_5_fails(files):
 
 def test_returns_pass_or_fail_per_check(files):
     report = verify_claims(*files())
-    assert len(report) == 4
+    assert len(report) == 5
     for c in report:
         assert set(c) == {"claim", "expected", "actual", "result", "check_type"}
         assert c["result"] in ("pass", "fail")
 
 
-def test_check_type_is_cross_check_not_self_check(files):
+def test_check_types_are_cross_check_or_trace_check_never_self_check(files):
     bad = good_summary()
     bad["live_count"] = 99
-    for c in verify_claims(*files(bad)):
-        assert c["check_type"] == "cross_check"
-        assert c["check_type"] != "self_check"
+    types = [c["check_type"] for c in verify_claims(*files(bad))]
+    assert types == ["cross_check", "cross_check", "cross_check", "trace_check", "trace_check"]
+    assert "self_check" not in types
+
+
+def test_trace_check_catches_a_claim_the_trace_contradicts(files):
+    """42 in the trace, 99 in the claim: caught even when the claim matches liveness_results.json."""
+    trace = [{"action": "load", "live_postings": 42}, {"action": "write_summary", "run_label": "run_1"}]
+    report = verify_claims(*files(trace=trace))
+    assert by_claim(report, "live_count matches live entries")["result"] == "pass"   # 3 = 3
+    t = by_claim(report, "live_count matches live_postings")
+    assert (t["result"], t["expected"], t["actual"]) == ("fail", 42, 3)
+
+
+def test_trace_check_fails_without_a_load_action(files):
+    trace = [{"action": "write_summary", "run_label": "run_1"}]
+    assert by_claim(verify_claims(*files(trace=trace)), "live_count matches live_postings")["result"] == "fail"
+
+
+def test_real_planted_summary_is_caught_by_the_trace():
+    t = by_claim(verify_claims(v.PLANTED, v.LIVENESS, v.TRACE), "live_count matches live_postings")
+    assert (t["result"], t["expected"], t["actual"]) == ("fail", 35, 45)
 
 
 def test_verify_does_not_reuse_the_generator():
@@ -139,6 +161,7 @@ def test_report_marks_planted_error_caught(files, tmp_path):
     text = write_report(verify_claims(s, l, t), verify_claims(tmp_path / "p.json", l, t), planted_summary,
                         tmp_path / "verification_report.md")
     assert "| planted_error | live_count | 3 | 13 | caught |" in text
+    assert "trace_check: expected 3, got 13" in text
     assert (tmp_path / "verification_report.md").read_text() == text
 
 

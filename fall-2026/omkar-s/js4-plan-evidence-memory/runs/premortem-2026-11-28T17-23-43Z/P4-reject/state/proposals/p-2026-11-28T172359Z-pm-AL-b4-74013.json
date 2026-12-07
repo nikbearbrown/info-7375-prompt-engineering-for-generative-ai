@@ -1,0 +1,54 @@
+{
+ "base_version": 4,
+ "history": [
+  {
+   "status": "pending",
+   "utc": "2026-11-28T17:23:59Z",
+   "why": "stale: read v4, current v5"
+  },
+  {
+   "status": "needs_review",
+   "utc": "2026-11-28T17:23:59Z",
+   "why": "1 key(s) changed since v4: ['board:greenhouse:toast']"
+  },
+  {
+   "status": "rejected",
+   "utc": "2026-11-28T17:23:59Z",
+   "why": "rejected by Omkar (simulated in premortem: a person's command, run by Claude Code): G's own look at its own board wins; AL should never own a Greenhouse board"
+  }
+ ],
+ "id": "p-2026-11-28T172359Z-pm-AL-b4-74013",
+ "reason": "premortem P4",
+ "rejected_at_version": 5,
+ "rejected_utc": "2026-11-28T17:23:59Z",
+ "run": null,
+ "status": "rejected",
+ "upserts": {
+  "board:greenhouse:toast": {
+   "board": "greenhouse:toast",
+   "facts": {
+    "health": {
+     "note": "P4: written by AL",
+     "src": "obs:2026-11-28T17-01-10Z-day2-live:G:board_list:e3f1b1dab813",
+     "value": "ok",
+     "why": "count 298 vs last 331 (90%); still listed 224 (68%)"
+    },
+    "last_complete": {
+     "src": "obs:2026-11-28T17-01-10Z-day2-live:G:board_list:e3f1b1dab813",
+     "value": {
+      "count": 298,
+      "observed_utc": "2026-11-28T17:01:16Z",
+      "run": "2026-11-28T17-01-10Z-day2-live",
+      "seeded": false,
+      "sha256": "18f065f9bdcd4d86c584ee0f9ddcf06d29cdb87bec27882accacde1143f0ec60"
+     }
+    }
+   },
+   "kind": "board",
+   "rev": 2,
+   "written_by": "coordinator-S9b",
+   "written_in_version": 4
+  }
+ },
+ "writer": "pm-AL"
+}

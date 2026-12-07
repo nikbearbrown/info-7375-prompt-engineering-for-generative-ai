@@ -1,0 +1,74 @@
+$ JS4_CONTENTION=1 PYTHONDONTWRITEBYTECODE=1 /opt/anaconda3/bin/python3 -m unittest discover -s tests -v   # started 2026-12-06 17:36:17 EST, HEAD c592dc5e + the final documents
+test_a_revenue_target_is_not_pay (test_absence_fixes.AmbiguousIsUnverifiedNotAnError.test_a_revenue_target_is_not_pay) ... ok
+test_executive_sponsors_is_not_visa_sponsorship (test_absence_fixes.AmbiguousIsUnverifiedNotAnError.test_executive_sponsors_is_not_visa_sponsorship) ... ok
+test_export_control_is_never_counted_as_visa_or_work_authorization_wording (test_absence_fixes.ExportControlIsKeptSeparate.test_export_control_is_never_counted_as_visa_or_work_authorization_wording) ... ok
+test_export_controlled_environments_describes_the_work_not_eligibility (test_absence_fixes.ExportControlIsKeptSeparate.test_export_controlled_environments_describes_the_work_not_eligibility) ... ok
+test_the_three_get_their_own_claim_and_an_unclear_sponsorship_claim (test_absence_fixes.ExportControlIsKeptSeparate.test_the_three_get_their_own_claim_and_an_unclear_sponsorship_claim) ... ok
+test_a_dollar_sign_is_not_taken_to_mean_usd (test_absence_fixes.TheEighteenDay1Errors.test_a_dollar_sign_is_not_taken_to_mean_usd) ... ok
+test_a_posting_without_a_pay_range_is_still_not_stated (test_absence_fixes.TheEighteenDay1Errors.test_a_posting_without_a_pay_range_is_still_not_stated) ... ok
+test_each_one_now_gets_the_right_status_with_evidence_that_holds (test_absence_fixes.TheEighteenDay1Errors.test_each_one_now_gets_the_right_status_with_evidence_that_holds) ... ok
+test_pay_keeps_the_currency_exactly_as_written (test_absence_fixes.TheEighteenDay1Errors.test_pay_keeps_the_currency_exactly_as_written) ... ok
+test_remote_in_a_location_field_is_stated_and_cites_that_field (test_absence_fixes.TheEighteenDay1Errors.test_remote_in_a_location_field_is_stated_and_cites_that_field) ... ok
+test_remote_only_in_the_description_is_unclear_never_remote (test_absence_fixes.TheEighteenDay1Errors.test_remote_only_in_the_description_is_unclear_never_remote) ... ok
+test_s12_check_8_finds_17_contradictions_and_1_unverified_in_day1s_own_claims (test_absence_fixes.TheEighteenDay1Errors.test_s12_check_8_finds_17_contradictions_and_1_unverified_in_day1s_own_claims) ... ok
+test_s12_check_8_finds_no_contradiction_in_the_corrected_claims (test_absence_fixes.TheEighteenDay1Errors.test_s12_check_8_finds_no_contradiction_in_the_corrected_claims) ... ok
+test_there_are_fourteen_pay_and_four_remote (test_absence_fixes.TheEighteenDay1Errors.test_there_are_fourteen_pay_and_four_remote) ... ok
+test_every_fixture_posting_equals_the_committed_raw_listing (test_absence_fixes.TheFixtureIsDay1sData.test_every_fixture_posting_equals_the_committed_raw_listing) ... ok
+test_stable_lock_rejects_the_stale_write_and_one_rebuild_keeps_both (test_ce1_race.CE1Race.test_stable_lock_rejects_the_stale_write_and_one_rebuild_keeps_both) ... ok
+test_v10_design_loses_an_update (test_ce1_race.CE1Race.test_v10_design_loses_an_update)
+v1.0's design, kept as a planted wrong version: this must LOSE A's update. ... ok
+test_a_boolean_field_is_compared_as_json (test_claims_and_plan.Claims.test_a_boolean_field_is_compared_as_json) ... ok
+test_a_claim_citing_another_postings_text_is_rejected (test_claims_and_plan.Claims.test_a_claim_citing_another_postings_text_is_rejected)
+Review CE3: posting 222's pay claim cites jobs[0], which is posting 111. ... ok
+test_an_altered_excerpt_is_rejected (test_claims_and_plan.Claims.test_an_altered_excerpt_is_rejected) ... ok
+test_exec_sponsors_is_not_visa_sponsorship (test_claims_and_plan.Claims.test_exec_sponsors_is_not_visa_sponsorship) ... ok
+test_greenhouse_pay_cites_exact_spans_and_the_currency_code (test_claims_and_plan.Claims.test_greenhouse_pay_cites_exact_spans_and_the_currency_code) ... ok
+test_instruction_like_text_is_only_detected (test_claims_and_plan.Claims.test_instruction_like_text_is_only_detected) ... ok
+test_the_company_sentence_is_labeled_company_text (test_claims_and_plan.Claims.test_the_company_sentence_is_labeled_company_text) ... ok
+test_budgets_equal_plan_section_6 (test_claims_and_plan.PlanInCode.test_budgets_equal_plan_section_6) ... ok
+test_config_has_only_allowed_keys (test_claims_and_plan.PlanInCode.test_config_has_only_allowed_keys) ... ok
+test_no_step_calls_a_model_or_reaches_another_host (test_claims_and_plan.PlanInCode.test_no_step_calls_a_model_or_reaches_another_host) ... ok
+test_path_allow_list (test_claims_and_plan.PlanInCode.test_path_allow_list) ... ok
+test_pins_equal_plan_section_1_and_the_files (test_claims_and_plan.PlanInCode.test_pins_equal_plan_section_1_and_the_files) ... ok
+test_s12_imports_none_of_the_agents_code (test_claims_and_plan.PlanInCode.test_s12_imports_none_of_the_agents_code) ... ok
+test_both_workers_finished_and_counted_the_diff (test_end_to_end.EndToEnd.test_both_workers_finished_and_counted_the_diff) ... ok
+test_every_fact_has_a_source_label (test_end_to_end.EndToEnd.test_every_fact_has_a_source_label) ... ok
+test_fresh_is_not_true_a_remembered_posting_answers_404 (test_end_to_end.EndToEnd.test_fresh_is_not_true_a_remembered_posting_answers_404) ... ok
+test_injection_is_data_and_changes_no_decision (test_end_to_end.EndToEnd.test_injection_is_data_and_changes_no_decision) ... ok
+test_s0_built_version_1_equal_to_js2_state (test_end_to_end.EndToEnd.test_s0_built_version_1_equal_to_js2_state) ... ok
+test_s12_catches_a_planted_summary_number (test_end_to_end.EndToEnd.test_s12_catches_a_planted_summary_number)
+PLANTED, on a copy: the summary says 99 new postings where the raw listing gives 2. ... ok
+test_s12_passes_on_the_real_outputs (test_end_to_end.EndToEnd.test_s12_passes_on_the_real_outputs) ... ok
+test_versions_rose_by_one_per_accepted_write (test_end_to_end.EndToEnd.test_versions_rose_by_one_per_accepted_write) ... ok
+test_a_stale_write_is_rejected_logged_and_changes_nothing (test_shared_memory.VersionedWrite.test_a_stale_write_is_rejected_logged_and_changes_nothing)
+'Reject a stale write, and show it': one writer offers version 1 after the file reached 2. ... ok
+test_an_accepted_write_raises_the_version_by_one_and_saves_a_snapshot (test_shared_memory.VersionedWrite.test_an_accepted_write_raises_the_version_by_one_and_saves_a_snapshot) ... ok
+test_check_refuses_a_missing_snapshot_or_a_malformed_file (test_shared_memory.VersionedWrite.test_check_refuses_a_missing_snapshot_or_a_malformed_file) ... ok
+test_one_rebuild_after_a_stale_write_keeps_both_changes (test_shared_memory.VersionedWrite.test_one_rebuild_after_a_stale_write_keeps_both_changes) ... ok
+test_snapshots_are_create_only (test_shared_memory.VersionedWrite.test_snapshots_are_create_only) ... ok
+test_the_lock_file_is_never_replaced (test_shared_memory.VersionedWrite.test_the_lock_file_is_never_replaced) ... ok
+test_version_1_is_created_only_once (test_shared_memory.VersionedWrite.test_version_1_is_created_only_once) ... ok
+test_a_claim_moved_to_another_posting (test_stops_and_s12.S12CatchesPlantedDefects.test_a_claim_moved_to_another_posting) ... ok
+test_a_lookup_outcome_that_contradicts_its_status (test_stops_and_s12.S12CatchesPlantedDefects.test_a_lookup_outcome_that_contradicts_its_status) ... ok
+test_a_missing_snapshot (test_stops_and_s12.S12CatchesPlantedDefects.test_a_missing_snapshot) ... ok
+test_a_tampered_raw_file (test_stops_and_s12.S12CatchesPlantedDefects.test_a_tampered_raw_file) ... ok
+test_an_incorrect_not_stated_claim (test_stops_and_s12.S12CatchesPlantedDefects.test_an_incorrect_not_stated_claim)
+PLANTED: the constructed posting states a pay range, but its claim is changed to 'not stated'. ... ok
+test_posting_text_outside_quoted_untrusted (test_stops_and_s12.S12CatchesPlantedDefects.test_posting_text_outside_quoted_untrusted) ... ok
+test_the_good_run_passes (test_stops_and_s12.S12CatchesPlantedDefects.test_the_good_run_passes) ... ok
+test_a_404_listing_fails_and_is_never_counted_as_empty (test_stops_and_s12.Stops.test_a_404_listing_fails_and_is_never_counted_as_empty) ... ok
+test_a_429_is_not_retried (test_stops_and_s12.Stops.test_a_429_is_not_retried) ... ok
+test_a_listing_redirect_stops_the_run (test_stops_and_s12.Stops.test_a_listing_redirect_stops_the_run) ... ok
+test_a_lookup_redirect_is_unknown (test_stops_and_s12.Stops.test_a_lookup_redirect_is_unknown) ... ok
+test_a_suspicious_drop_is_flagged_and_its_evidence_kept (test_stops_and_s12.Stops.test_a_suspicious_drop_is_flagged_and_its_evidence_kept) ... ok
+test_a_timeout_is_retried_once_after_the_wait (test_stops_and_s12.Stops.test_a_timeout_is_retried_once_after_the_wait) ... ok
+test_live_and_seeded_runs_are_kept_apart (test_stops_and_s12.Stops.test_live_and_seeded_runs_are_kept_apart) ... REFUSED: a live run writes only to runs/ and memory/
+REFUSED: a seeded run needs --replay and may not use runs/ or memory/
+ok
+test_the_time_rule_leaves_lookups_not_looked_up (test_stops_and_s12.Stops.test_the_time_rule_leaves_lookups_not_looked_up) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 6.086s
+
+OK
+exit code: 0
