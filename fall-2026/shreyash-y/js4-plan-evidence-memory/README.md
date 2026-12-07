@@ -223,7 +223,8 @@ These are discussed in EVIDENCE.md section 5, MEMORY.md section 8 and WATCHERS.m
 
 *Drafted by Claude Code from the files, for Shreyash to sign or withhold. He withheld it on
 2026-11-30 at 19:15 EST, ran his own checks on 2026-12-01 (all six matched the report), and **signed**
-it on 2026-12-06 at 19:18 EST (the last line).*
+it on 2026-12-06 at 19:18 EST. After Day 3 changed two of its lines, he re-signed it at 19:25 (the last
+line).*
 
 ```text
 Checked:      By Shreyash himself:
@@ -276,7 +277,8 @@ Signed or withheld: Signed. Shreyash Yadav, 2026-12-06, 19:18 EST, answering "Si
               my own checks and confirm that the results match the report." Those checks are
               runs 1-16 in evidence/commands-run-by-shreyash-2026-11-30.txt.
               After Day 3 (19:22) the text above changed: Checked gained the Day 3 line, and
-              Not checked now names 2026-12-06. Re-signing that text: pending.
+              Not checked now names 2026-12-06. He re-signed that text at 19:25 EST, answering
+              "Sign it" to Claude Code's question "Sign the updated sign-off?".
 ```
 
 ## Driver's seat

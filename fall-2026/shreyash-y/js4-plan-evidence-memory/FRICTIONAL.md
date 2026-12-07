@@ -34,6 +34,7 @@ I expected two watchers to make the results more reliable. What surprised me was
 - *On 2026-12-06 at 19:18 EST, with his checks done and matching the report, he signed the sign-off ("Sign it").*
 - *On 2026-12-06, before Day 3 ran, he predicted four things about it (committed in `a63b7d5`, 19:22:28 EST).
   Three held. The one that did not: he expected at least one new posting to be kept, and none was.*
+- *At 19:25 EST he re-signed the sign-off after Day 3 changed two of its lines ("Sign it").*
 - *At 19:15 he wrote: "I will run the unit tests, check the planted error and open both Klaviyo links myself."*
 
 ## Part 2 — Claude Code's log
