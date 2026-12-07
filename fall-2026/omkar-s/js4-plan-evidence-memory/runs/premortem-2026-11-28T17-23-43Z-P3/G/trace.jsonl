@@ -1,0 +1,21 @@
+{"detail": "memory version 0, 0 records, 0 without provenance", "edge": "S2->S3", "ok": true, "step": "edge", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"base_version": 0, "records": 0, "step": "S2", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"attempts": 1, "board": "greenhouse:klaviyo", "count": 1, "http": 200, "observed_utc": "2026-11-28T17:23:50Z", "reason": "", "sha256": "b9a84a330ad0a5e0ff57577f04d060b6134882a041a5218785b84de03da5aeb4", "status": "ok", "step": "S3", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"attempts": 1, "board": "greenhouse:hubspotjobs", "count": 0, "http": 200, "observed_utc": "2026-11-28T17:23:50Z", "reason": "HTTP 200 with 0 postings: cannot tell (AB4)", "sha256": "3c17cd094da21b3650f5e310affcc8f17cffd315a516c588972a73588704a791", "status": "empty", "step": "S3", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"attempts": 1, "board": "greenhouse:toast", "count": 0, "http": 200, "observed_utc": "2026-11-28T17:23:50Z", "reason": "HTTP 200 with 0 postings: cannot tell (AB4)", "sha256": "3c17cd094da21b3650f5e310affcc8f17cffd315a516c588972a73588704a791", "status": "empty", "step": "S3", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"attempts": 1, "board": "greenhouse:datadog", "count": 0, "http": 200, "observed_utc": "2026-11-28T17:23:50Z", "reason": "HTTP 200 with 0 postings: cannot tell (AB4)", "sha256": "3c17cd094da21b3650f5e310affcc8f17cffd315a516c588972a73588704a791", "status": "empty", "step": "S3", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"attempts": 1, "board": "greenhouse:webflow", "count": 0, "http": 200, "observed_utc": "2026-11-28T17:23:50Z", "reason": "HTTP 200 with 0 postings: cannot tell (AB4)", "sha256": "3c17cd094da21b3650f5e310affcc8f17cffd315a516c588972a73588704a791", "status": "empty", "step": "S3", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"detail": "greenhouse:klaviyo: http 200, saved bytes hash/count match", "edge": "S3->S3b", "ok": true, "step": "edge", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"detail": "greenhouse:klaviyo: ok: first complete look: 1 postings", "edge": "S3b->S4", "ok": true, "step": "edge", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"detail": "greenhouse:hubspotjobs: suspect: HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)", "edge": "S3b->S4", "ok": false, "step": "edge", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"detail": "greenhouse:toast: suspect: HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)", "edge": "S3b->S4", "ok": false, "step": "edge", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"detail": "greenhouse:datadog: suspect: HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)", "edge": "S3b->S4", "ok": false, "step": "edge", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"detail": "greenhouse:webflow: suspect: HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)", "edge": "S3b->S4", "ok": false, "step": "edge", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"detail": "greenhouse:klaviyo: 1 records for 1 postings; points sum to score: True", "edge": "S4->S5", "ok": true, "step": "edge", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"filter": "1.6", "kept": 1, "records": 1, "step": "S4", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"detail": "greenhouse:klaviyo: new 0 + first observed 1 + relisted 0 + still 0 = 1; not listed 0", "edge": "S5->S6", "ok": true, "step": "edge", "utc": "2026-11-28T17:23:50Z", "watcher": "G"}
+{"board": "greenhouse:klaviyo", "http": 200, "id": "777000111", "reason": "", "status": "live", "step": "S6", "utc": "2026-11-28T17:23:50Z", "watcher": "G", "why_checked": "kept today"}
+{"detail": "greenhouse:klaviyo:777000111: summary valid", "edge": "S7->S8", "ok": true, "step": "edge", "utc": "2026-11-28T17:23:59Z", "watcher": "G"}
+{"detail": "5 claim verdicts, one per claim: True; canary results ['contradicted', 'contradicted']", "edge": "S8->S9", "ok": true, "step": "edge", "utc": "2026-11-28T17:23:59Z", "watcher": "G"}
+{"base_version": 0, "step": "S9", "upserts": 14, "utc": "2026-11-28T17:23:59Z", "watcher": "G"}
+{"result": "accepted", "step": "S9", "utc": "2026-11-28T17:23:59Z", "version": 1, "watcher": "G"}

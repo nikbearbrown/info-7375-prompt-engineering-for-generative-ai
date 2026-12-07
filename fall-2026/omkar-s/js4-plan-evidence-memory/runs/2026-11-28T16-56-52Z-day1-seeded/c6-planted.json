@@ -1,0 +1,87 @@
+{
+ "c6_on_planted": {
+  "basis": "13 declared numbers vs 22 trace counts",
+  "check": "C6 recompute from trace",
+  "claim": "report numbers",
+  "result": "contradicted",
+  "why": "prose number 65 in 'This run checked 65 job boards and collected 1142 postings, all of whi' is not declared and so not checked"
+ },
+ "c6_on_real": {
+  "basis": "13 declared numbers vs 22 trace counts",
+  "check": "C6 recompute from trace",
+  "claim": "report numbers",
+  "result": "verified",
+  "why": ""
+ },
+ "label": "PLANTED (constructed by js4.run.plant): one prose number changed so it differs from the trace; C6 must say contradicted",
+ "planted": {
+  "changed": {
+   "from": 8,
+   "sentence": 0,
+   "to": 65
+  },
+  "narrative": {
+   "numbers_used": [
+    {
+     "label": "boards",
+     "value": 8
+    },
+    {
+     "label": "postings_collected",
+     "value": 1142
+    },
+    {
+     "label": "first_observed",
+     "value": 1142
+    },
+    {
+     "label": "boards_ok",
+     "value": 7
+    },
+    {
+     "label": "boards_suspect",
+     "value": 1
+    },
+    {
+     "label": "claims_checked",
+     "value": 35
+    },
+    {
+     "label": "claims_verified",
+     "value": 16
+    },
+    {
+     "label": "claims_contradicted",
+     "value": 5
+    },
+    {
+     "label": "claims_not_checkable",
+     "value": 14
+    },
+    {
+     "label": "kept",
+     "value": 7
+    },
+    {
+     "label": "writes_accepted",
+     "value": 2
+    },
+    {
+     "label": "writes_rejected_stale",
+     "value": 1
+    },
+    {
+     "label": "memory_version_after",
+     "value": 2
+    }
+   ],
+   "sentences": [
+    "This run checked 65 job boards and collected 1142 postings, all of which were seen for the first time.",
+    "7 boards came back fine, but 1 was flagged as suspect, so its results deserve a bit of caution.",
+    "Of 35 claims checked, 16 were verified, 5 were contradicted, and 14 could not be checked.",
+    "7 postings were kept, and none were marked new, relisted, or confirmed gone.",
+    "2 memory updates were accepted and 1 was rejected as stale, leaving memory at version 2."
+   ]
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "audit_passed": true,
+ "boards": {
+  "greenhouse/hubspotjobs": {
+   "meta_total": 63,
+   "observed_utc": "2026-12-06T18:57:28Z",
+   "source_raw": "raw/list__greenhouse__hubspotjobs__attempt-1.json",
+   "source_sha256": "178d1f745afe592009162aee37430cb42f95891adaa9d980babebcf5a8cbf041",
+   "usable": false,
+   "why": [
+    "count fell from 126 to 63 (more than 20%): anomaly flag; board frozen"
+   ]
+  },
+  "greenhouse/klaviyo": {
+   "meta_total": 131,
+   "observed_utc": "2026-12-06T18:57:28Z",
+   "source_raw": "raw/list__greenhouse__klaviyo__attempt-1.json",
+   "source_sha256": "16e85b9a7b63d315654bfc8d976ba63650b901d1f8ab6c5314ce53fc8866ec12",
+   "usable": true,
+   "why": []
+  }
+ },
+ "exit_code": 1,
+ "finished_utc": "2026-12-07T00:26:42Z",
+ "mode": "seeded",
+ "run_id": "day2-2026-12-06T18-57-28Z-seeded",
+ "status": "partial-awaiting-approval",
+ "summary": [
+  "  greenhouse/klaviyo: usable=True ",
+  "  greenhouse/hubspotjobs: usable=False count fell from 126 to 63 (more than 20%): anomaly flag; board frozen",
+  "  attempts 6/12; audit passed=True (0 failures); run folder /Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/.claude/worktrees/js4-plan-evidence-memory-37d0db/fall-2026/ashwin-t/js4-plan-evidence-memory/seeded-memory-nov9-dec6/runs/day2-2026-12-06T18-57-28Z-seeded"
+ ],
+ "usage": {
+  "by_category": {
+   "collection": {
+    "initial": 2,
+    "retries": 0
+   },
+   "historical": {
+    "initial": 2,
+    "retries": 1
+   },
+   "liveness": {
+    "initial": 1,
+    "retries": 0
+   }
+  },
+  "elapsed_seconds": 1.597,
+  "max_attempts": 12,
+  "total": 6,
+  "wall_seconds": 120.0
+ },
+ "watchers": {
+  "hubspotjobs": {
+   "collected": "complete",
+   "notes": {
+    "from_revision": 2,
+    "rebases": 0,
+    "result": "committed",
+    "revision": 3
+   }
+  },
+  "klaviyo": {
+   "collected": "complete",
+   "notes": {
+    "from_revision": 3,
+    "rebases": 1,
+    "result": "committed",
+    "revision": 4
+   }
+  }
+ }
+}

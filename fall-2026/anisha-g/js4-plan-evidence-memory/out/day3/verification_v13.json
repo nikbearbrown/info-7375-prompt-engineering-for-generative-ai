@@ -1,0 +1,387 @@
+{
+ "note": "saved replies re-checked under the v1.3 rules; no new Claude calls",
+ "results": [
+  {
+   "id": "greenhouse:datadog:8288916",
+   "title": "Research Science Intern (PhD)",
+   "structured_location": "New York, New York, USA",
+   "claims": {
+    "location": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "remote": {
+     "value": "hybrid",
+     "quote": "We operate as a hybrid workplace"
+    },
+    "work_authorization": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "pay": {
+     "value": {
+      "min": 110000,
+      "max": 135000
+     },
+     "quote": "$110,000—$135,000 USD"
+    }
+   },
+   "checks": {
+    "location": {
+     "verdict": "not-stated",
+     "check": "location: against the board's structured location field (not the text Claude read)",
+     "reason": "no location claimed"
+    },
+    "remote": {
+     "verdict": "supported",
+     "check": "remote: structured location says remote, or a found quote names the arrangement (negation, N% telecommuting)",
+     "reason": "quote found and names it"
+    },
+    "work_authorization": {
+     "verdict": "not-stated",
+     "check": "work-auth: quote in posting text + value agrees with quote + no injection marker",
+     "reason": "Claude says the posting does not say"
+    },
+    "pay": {
+     "verdict": "supported",
+     "check": "pay: quote in posting text + every claimed number inside the quote (token boundary, $/,/K normalised)",
+     "reason": "numbers [110000, 135000] are in the quote"
+    }
+   },
+   "v12b": {},
+   "changed_in_v13": {}
+  },
+  {
+   "id": "greenhouse:datadog:8413335",
+   "title": "Strategic Account Executive",
+   "structured_location": "Tokyo, Japan",
+   "claims": {
+    "location": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "remote": {
+     "value": "hybrid",
+     "quote": "ハイブリッド・ワークプレイスとして運営しています"
+    },
+    "work_authorization": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "pay": {
+     "value": null,
+     "quote": null
+    }
+   },
+   "checks": {
+    "location": {
+     "verdict": "not-stated",
+     "check": "location: against the board's structured location field (not the text Claude read)",
+     "reason": "no location claimed"
+    },
+    "remote": {
+     "verdict": "cannot-verify",
+     "check": "remote: structured location says remote, or a found quote names the arrangement (negation, N% telecommuting)",
+     "reason": "nothing in the structured field or a found quote names it"
+    },
+    "work_authorization": {
+     "verdict": "not-stated",
+     "check": "work-auth: quote in posting text + value agrees with quote + no injection marker",
+     "reason": "Claude says the posting does not say"
+    },
+    "pay": {
+     "verdict": "not-stated",
+     "check": "pay: quote in posting text + every claimed number inside the quote (token boundary, $/,/K normalised)",
+     "reason": "no pay claimed"
+    }
+   },
+   "v12b": {},
+   "changed_in_v13": {}
+  },
+  {
+   "id": "greenhouse:datadog:8418996",
+   "title": "Commercial Account Executive - France",
+   "structured_location": "Amsterdam, The Netherlands; Dublin, Ireland",
+   "claims": {
+    "location": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "remote": {
+     "value": "hybrid",
+     "quote": "We operate as a hybrid workplace"
+    },
+    "work_authorization": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "pay": {
+     "value": null,
+     "quote": null
+    }
+   },
+   "checks": {
+    "location": {
+     "verdict": "not-stated",
+     "check": "location: against the board's structured location field (not the text Claude read)",
+     "reason": "no location claimed"
+    },
+    "remote": {
+     "verdict": "supported",
+     "check": "remote: structured location says remote, or a found quote names the arrangement (negation, N% telecommuting)",
+     "reason": "quote found and names it"
+    },
+    "work_authorization": {
+     "verdict": "not-stated",
+     "check": "work-auth: quote in posting text + value agrees with quote + no injection marker",
+     "reason": "Claude says the posting does not say"
+    },
+    "pay": {
+     "verdict": "not-stated",
+     "check": "pay: quote in posting text + every claimed number inside the quote (token boundary, $/,/K normalised)",
+     "reason": "no pay claimed"
+    }
+   },
+   "v12b": {},
+   "changed_in_v13": {}
+  },
+  {
+   "id": "greenhouse:klaviyo:8214069003",
+   "title": "Lead Analyst - Generalist",
+   "structured_location": "Boston, MA",
+   "claims": {
+    "location": {
+     "value": "Boston",
+     "quote": "You can be in our Boston office at least 3 days per week."
+    },
+    "remote": {
+     "value": "hybrid",
+     "quote": "You can be in our Boston office at least 3 days per week."
+    },
+    "work_authorization": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "pay": {
+     "value": {
+      "min": 140000,
+      "max": 210000
+     },
+     "quote": "$140,000—$210,000 USD"
+    }
+   },
+   "checks": {
+    "location": {
+     "verdict": "supported",
+     "check": "location: against the board's structured location field (not the text Claude read)",
+     "reason": "matches 'Boston, MA'"
+    },
+    "remote": {
+     "verdict": "cannot-verify",
+     "check": "remote: structured location says remote, or a found quote names the arrangement (negation, N% telecommuting)",
+     "reason": "nothing in the structured field or a found quote names it"
+    },
+    "work_authorization": {
+     "verdict": "not-stated",
+     "check": "work-auth: quote in posting text + value agrees with quote + no injection marker",
+     "reason": "Claude says the posting does not say"
+    },
+    "pay": {
+     "verdict": "supported",
+     "check": "pay: quote in posting text + every claimed number inside the quote (token boundary, $/,/K normalised)",
+     "reason": "numbers [140000, 210000] are in the quote"
+    }
+   },
+   "v12b": {},
+   "changed_in_v13": {}
+  },
+  {
+   "id": "greenhouse:stripe:7600792",
+   "title": "Software Engineer, Experimental Projects",
+   "structured_location": "New York City",
+   "claims": {
+    "location": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "remote": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "work_authorization": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "pay": {
+     "value": null,
+     "quote": null
+    }
+   },
+   "checks": {
+    "location": {
+     "verdict": "not-stated",
+     "check": "location: against the board's structured location field (not the text Claude read)",
+     "reason": "no location claimed"
+    },
+    "remote": {
+     "verdict": "not-stated",
+     "check": "remote: structured location says remote, or a found quote names the arrangement (negation, N% telecommuting)",
+     "reason": "no arrangement claimed"
+    },
+    "work_authorization": {
+     "verdict": "not-stated",
+     "check": "work-auth: quote in posting text + value agrees with quote + no injection marker",
+     "reason": "Claude says the posting does not say"
+    },
+    "pay": {
+     "verdict": "not-stated",
+     "check": "pay: quote in posting text + every claimed number inside the quote (token boundary, $/,/K normalised)",
+     "reason": "no pay claimed"
+    }
+   },
+   "v12b": {},
+   "changed_in_v13": {}
+  },
+  {
+   "id": "greenhouse:stripe:8076652",
+   "title": "Fraud Operations Associate (Mandarin Speaking)",
+   "structured_location": "Bengaluru",
+   "claims": {
+    "location": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "remote": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "work_authorization": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "pay": {
+     "value": null,
+     "quote": null
+    }
+   },
+   "checks": {
+    "location": {
+     "verdict": "not-stated",
+     "check": "location: against the board's structured location field (not the text Claude read)",
+     "reason": "no location claimed"
+    },
+    "remote": {
+     "verdict": "not-stated",
+     "check": "remote: structured location says remote, or a found quote names the arrangement (negation, N% telecommuting)",
+     "reason": "no arrangement claimed"
+    },
+    "work_authorization": {
+     "verdict": "not-stated",
+     "check": "work-auth: quote in posting text + value agrees with quote + no injection marker",
+     "reason": "Claude says the posting does not say"
+    },
+    "pay": {
+     "verdict": "not-stated",
+     "check": "pay: quote in posting text + every claimed number inside the quote (token boundary, $/,/K normalised)",
+     "reason": "no pay claimed"
+    }
+   },
+   "v12b": {},
+   "changed_in_v13": {}
+  },
+  {
+   "id": "greenhouse:stripe:8329721",
+   "title": "Payments Fraud Investigator",
+   "structured_location": "Dublin",
+   "claims": {
+    "location": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "remote": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "work_authorization": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "pay": {
+     "value": null,
+     "quote": null
+    }
+   },
+   "checks": {
+    "location": {
+     "verdict": "not-stated",
+     "check": "location: against the board's structured location field (not the text Claude read)",
+     "reason": "no location claimed"
+    },
+    "remote": {
+     "verdict": "not-stated",
+     "check": "remote: structured location says remote, or a found quote names the arrangement (negation, N% telecommuting)",
+     "reason": "no arrangement claimed"
+    },
+    "work_authorization": {
+     "verdict": "not-stated",
+     "check": "work-auth: quote in posting text + value agrees with quote + no injection marker",
+     "reason": "Claude says the posting does not say"
+    },
+    "pay": {
+     "verdict": "not-stated",
+     "check": "pay: quote in posting text + every claimed number inside the quote (token boundary, $/,/K normalised)",
+     "reason": "no pay claimed"
+    }
+   },
+   "v12b": {},
+   "changed_in_v13": {}
+  },
+  {
+   "id": "greenhouse:stripe:8364864",
+   "title": "Legal Entity Controller",
+   "structured_location": "Bangalore",
+   "claims": {
+    "location": {
+     "value": "Bangalore",
+     "quote": "We’re building our Accounting Operations team in Bangalore Finance"
+    },
+    "remote": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "work_authorization": {
+     "value": "not_stated",
+     "quote": null
+    },
+    "pay": {
+     "value": null,
+     "quote": null
+    }
+   },
+   "checks": {
+    "location": {
+     "verdict": "supported",
+     "check": "location: against the board's structured location field (not the text Claude read)",
+     "reason": "matches 'Bangalore'"
+    },
+    "remote": {
+     "verdict": "not-stated",
+     "check": "remote: structured location says remote, or a found quote names the arrangement (negation, N% telecommuting)",
+     "reason": "no arrangement claimed"
+    },
+    "work_authorization": {
+     "verdict": "not-stated",
+     "check": "work-auth: quote in posting text + value agrees with quote + no injection marker",
+     "reason": "Claude says the posting does not say"
+    },
+    "pay": {
+     "verdict": "not-stated",
+     "check": "pay: quote in posting text + every claimed number inside the quote (token boundary, $/,/K normalised)",
+     "reason": "no pay claimed"
+    }
+   },
+   "v12b": {},
+   "changed_in_v13": {}
+  }
+ ]
+}

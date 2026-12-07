@@ -1,0 +1,190 @@
+{
+ "cases": [
+  {
+   "case": "count-131-shown-as-99",
+   "caught": true,
+   "changed_from": "greenhouse/klaviyo: 131 observed",
+   "changed_to": "greenhouse/klaviyo: 99 observed",
+   "checker": "S6 audit.run_audit",
+   "failures": [
+    {
+     "line": 7,
+     "recomputed": [
+      131,
+      131,
+      0,
+      0
+     ],
+     "shown": [
+      99,
+      131,
+      0,
+      0
+     ],
+     "why": "displayed counts differ from the raw recount"
+    },
+    {
+     "line": 24,
+     "why": "absence line names a posting that is not in that memory"
+    },
+    {
+     "line": 25,
+     "why": "absence line names a posting that is not in that memory"
+    },
+    {
+     "line": 26,
+     "why": "historical summary shown but no historical check was recorded"
+    }
+   ]
+  },
+  {
+   "case": "pay-174000-shown-as-184000",
+   "caught": true,
+   "changed_from": "$174,000",
+   "changed_to": "$184,000",
+   "checker": "S6 audit.run_audit",
+   "failures": [
+    {
+     "line": 19,
+     "shown": [
+      184000
+     ],
+     "source_amounts": [
+      116000,
+      174000
+     ],
+     "why": "displayed pay amount not in the source's compensation text"
+    },
+    {
+     "line": 24,
+     "why": "absence line names a posting that is not in that memory"
+    },
+    {
+     "line": 25,
+     "why": "absence line names a posting that is not in that memory"
+    },
+    {
+     "line": 26,
+     "why": "historical summary shown but no historical check was recorded"
+    }
+   ]
+  },
+  {
+   "case": "unit-invented-per-year",
+   "caught": true,
+   "changed_from": "USD, unit not stated",
+   "changed_to": "USD, per year",
+   "checker": "S6 audit.run_audit",
+   "failures": [
+    {
+     "line": 24,
+     "why": "absence line names a posting that is not in that memory"
+    },
+    {
+     "line": 25,
+     "why": "absence line names a posting that is not in that memory"
+    },
+    {
+     "line": 26,
+     "why": "historical summary shown but no historical check was recorded"
+    }
+   ]
+  },
+  {
+   "case": "sponsorship-insufficient-upgraded-to-supported",
+   "caught": true,
+   "changed_from": "none found (check: insufficient)",
+   "changed_to": "none found (check: supported)",
+   "checker": "S6 audit.run_audit",
+   "failures": [
+    {
+     "line": 20,
+     "why": "qualifier 'supported' but S4 recorded 'insufficient'"
+    },
+    {
+     "line": 24,
+     "why": "absence line names a posting that is not in that memory"
+    },
+    {
+     "line": 25,
+     "why": "absence line names a posting that is not in that memory"
+    },
+    {
+     "line": 26,
+     "why": "historical summary shown but no historical check was recorded"
+    }
+   ]
+  },
+  {
+   "case": "absence-404-shown-as-200",
+   "caught": true,
+   "changed_from": "7517734003: in the historical memory as remembered-seen, seen 2026-10-31T16:09:43Z; individual recheck HTTP 404 (check: contradicted)",
+   "changed_to": "7517734003: in the historical memory as remembered-seen, seen 2026-10-31T16:09:43Z; individual recheck HTTP 200 (check: supported)",
+   "checker": "S6 audit.run_audit",
+   "failures": [
+    {
+     "line": 24,
+     "why": "absence line names a posting that is not in that memory"
+    },
+    {
+     "line": 25,
+     "why": "absence line names a posting that is not in that memory"
+    },
+    {
+     "line": 26,
+     "why": "historical summary shown but no historical check was recorded"
+    }
+   ]
+  },
+  {
+   "case": "producer-pay-claim-max-184000",
+   "caught": true,
+   "changed_from": {
+    "currency": "USD",
+    "max": 174000,
+    "min": 116000,
+    "unit": null
+   },
+   "changed_to": {
+    "currency": "USD",
+    "max": 184000,
+    "min": 116000,
+    "unit": null
+   },
+   "checker": "S4 checks.check_claim",
+   "control_result": "supported",
+   "evidence": {
+    "claimed_not_in_source": [
+     184000
+    ],
+    "source_comp_amounts": [
+     116000,
+     174000
+    ],
+    "unit_known": false
+   },
+   "result": "contradicted"
+  }
+ ],
+ "control": {
+  "failures": [
+   {
+    "line": 24,
+    "why": "absence line names a posting that is not in that memory"
+   },
+   {
+    "line": 25,
+    "why": "absence line names a posting that is not in that memory"
+   },
+   {
+    "line": 26,
+    "why": "historical summary shown but no historical check was recorded"
+   }
+  ],
+  "passed": false,
+  "what": "unmodified report.md"
+ },
+ "label": "PLANTED-ERROR demo: one fact changed per case, on copies; the run folder is not modified",
+ "run": "runs/2026-12-06T18-57-28Z-live",
+ "utc": "2026-12-07T00:32:53Z"
+}

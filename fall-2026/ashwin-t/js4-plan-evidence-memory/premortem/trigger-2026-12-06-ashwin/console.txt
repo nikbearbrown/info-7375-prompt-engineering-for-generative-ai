@@ -1,0 +1,13 @@
+# SEEDED premortem trigger for MY-DECISIONS Part B. Run by Ashwin himself in the Claude Code desktop app's bash
+# input on 2026-12-06 (worker logs: 19:11:34 UTC), after Part B (765b13d6) and the trigger code (06f5b3e7) were
+# committed. Output copied verbatim (the app showed "->" as "-&gt;"; restored here).
+# Command: cd ".../fall-2026/ashwin-t/js4-plan-evidence-memory" && python3 -m agent4 premortem-trigger-dec6; echo "exit=$?"
+source klaviyo: 131 postings, sha256 16e85b9a7b63…
+source hubspotjobs: 63 postings, sha256 178d1f745afe…
+wrong-version: exit codes [0, 0]; revision 0 -> 1; postings kept {'klaviyo': 0, 'hubspotjobs': 63}; both updates kept: False
+  klaviyo: result (overwrote-without-check)
+  hubspotjobs: result (overwrote-without-check)
+design: exit codes [0, 0]; revision 0 -> 2; postings kept {'klaviyo': 131, 'hubspotjobs': 63}; both updates kept: True
+  klaviyo: notes-committed; result (committed)
+  hubspotjobs: notes-stale-write-rejected; notes-committed; result (committed)
+exit=0
