@@ -37,6 +37,6 @@ Signed: Ashwin Thankachan, December 6, 2026.
 | Memory | Prepare a versioned proposal and enforce approval and stale-write rules. | Decide whether to approve the exact update and its limitations. |
 | Submission | Assemble accurate documentation and matching deliverables. | Review the final claims, authorize publication and own the sign-off. |
 
-**Why deciding which check counts as independent stays mine** *(added by Ashwin on 2026-12-06, about 21:55 ET, after signing; pasted unchanged; see also MY-DECISIONS D2):*
+**Why deciding which check counts as independent stays mine** *(added by Ashwin on 2026-12-06, about 23:10 ET, after signing; pasted unchanged; see also MY-DECISIONS D2):*
 
 Choosing which checks count as independent stays with me because different code can still share the same bad source or assumption. I need to judge what each check actually proves before relying on it.

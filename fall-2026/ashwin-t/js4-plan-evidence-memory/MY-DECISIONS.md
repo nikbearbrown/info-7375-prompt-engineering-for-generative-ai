@@ -36,7 +36,7 @@ would have argued with?
 
 > I accept the proposed changes for R1–R11 because each addresses a specific gap in the report checks, shared notes, locking, evidence, replay order or approval process. R6 still needs implementation and testing. The existing tests were written and run by Claude; I am accepting the design changes here, not claiming I personally performed those tests.
 
-*Added 2026-12-06 (about 21:55 ET), after the live run and after Claude Code's end-to-end check pointed out that A5 asks for at least three criticisms with reasons; written by Ashwin in chat and pasted unchanged. The answer above is kept as committed in `5a97c11d`.*
+*Added 2026-12-06 (about 23:10 ET), after the live run and after Claude Code's end-to-end check pointed out that A5 asks for at least three criticisms with reasons; written by Ashwin in chat and pasted unchanged. The answer above is kept as committed in `5a97c11d`.*
 
 > * R1 — accept: Checking claims before rendering misses errors introduced in the report itself. The final displayed amounts need checking before approval.
 > * R6 — accept: Comparing older responses against newer memory could reverse the meaning of new and missing postings. Seeded observations must run oldest to newest, separately from live memory.
