@@ -1,0 +1,52 @@
+A10 -- the plan says who may change a budget, and git is made to agree
+
+Written before the code for this amendment moved. PLAN.md 15.
+
+recorded 2026-12-07T02:11:17Z
+
+WHY
+  Step 1 of the assignment asks for "budgets and who can change them".
+  PLAN.md section 4 had the budgets and said nothing about who. The omission
+  was not noticed by the review in section 9 -- it was noticed by re-reading
+  the assignment text, which is the second time that has happened today.
+
+  Saying "I may, the agent may not" in prose costs nothing and proves
+  nothing. A5 moved three budgets; the only reason to believe it followed the
+  protocol is that I say so.
+
+THE CHANGE
+  PLAN.md section 4.1: I may change a budget, no step may, there is no
+  runtime override, and a change follows section 15's two-commit protocol.
+
+  And the protocol is made checkable:
+  tests/test_budgets.py::test_every_budget_change_in_git_has_an_amendment
+  walks `git log -p -- plan/plan.json`, finds every commit whose diff touches
+  a line inside the budgets block, and asserts that for each such commit
+  there is a reports/a<N>-predicted-effect.txt in the tree at that commit, or
+  in the commit before it, that names the budget that moved.
+
+PREDICTED EFFECT, exactly
+  1. Exactly one commit in this folder's history has changed a budget value:
+     "JS4: the code for A1, A2, A3" created plan.json's budgets block and
+     "JS4: the code for A6, 159 tests, ..." is where A5's numbers landed --
+     I am not certain which commit carries the budget edit, because A5's code
+     was swept into another commit by `git add -A` (FRICTIONAL.md 12). So I
+     predict the test finds between one and three commits touching budgets,
+     and that every one of them has reports/a5-predicted-effect.txt available
+     at or before it.
+  2. The test passes. If it fails, the failure names a budget change with no
+     prediction behind it, and that is a finding about A5's bookkeeping
+     rather than about the test.
+  3. No behaviour changes. No budget value moves in this amendment.
+
+HOW IT COULD BE WRONG
+  Prediction 1 is hedged because FRICTIONAL.md 12's commit-boundary mess
+  makes it genuinely unclear which commit carries which edit, and I would
+  rather write the hedge than a number I would then have to correct. If the
+  test finds a budget change in the gate commit or the premortem commit,
+  something is wrong with my account of the history and that matters more
+  than this amendment.
+
+PINNED BY
+  tests/test_budgets.py::test_every_budget_change_in_git_has_an_amendment
+  tests/test_budgets.py::test_no_step_can_change_a_budget

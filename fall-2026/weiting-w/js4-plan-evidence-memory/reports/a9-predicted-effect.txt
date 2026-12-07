@@ -1,0 +1,96 @@
+A9 -- the two-day memory becomes two real days
+
+Written before the code for this amendment moved. PLAN.md 15.
+
+recorded 2026-12-07T02:10:00Z
+
+WHY
+  The assignment asks for the seen-postings state to be versioned, for a
+  stale write to be rejected, for a two-day diff, and for one case where
+  "fresh is not true": a posting my memory lists as live that is gone.
+
+  What PLAN.md 10.5 built is a diff of two RULE versions over one set of
+  bytes -- F-v1 replayed against F-v2 run -- and premortem P6 correctly
+  called it a tautology: with one capture the bytes cannot move, so every
+  change is mine. It is an honest finding and it is not a two-day diff. It
+  also cannot produce a posting that is gone, because nothing in it observes
+  the board twice. What I showed instead was a STALE OBSERVATION -- a fact
+  written today about a world seen 26 days ago -- which is a different thing
+  and I had been calling it the same thing.
+
+  There is a second real observation in this repository and I had not noticed
+  it. JS1 captured the same Reddit Greenhouse board on 2026-10-31, and JS2
+  kept that response verbatim as
+  evidence/fixtures/js1-greenhouse-reddit-20261031.json, with its hash
+  recorded in JS2's evidence/PROVENANCE.md. Eleven days before JS2's own
+  capture, same endpoint, same board.
+
+  So the two days can be two real days, with no simulation and no seeding.
+
+THE CHANGE
+  A second store, beside the facts store: memory/seen.jsonl and
+  memory/seen-head.json, holding the seen-postings state for the Reddit
+  board, three keys per posting -- seen/<id>/live, seen/<id>/title,
+  seen/<id>/first_published.
+
+  New given:  ../js2-loop-tools-diff/evidence/fixtures/js1-greenhouse-reddit-20261031.json
+              kind capture, sha256 8871e1bb5de49c07..., observed_at 2026-10-31
+  New steps:  D1 load the 2026-10-31 board
+              S1 write the seen state at version 1 (2026-10-31)
+              S2 write version 2 (2026-11-11), retract what is gone, and
+                 perform one stale write on this store on purpose
+              S3 the liveness diff, and the fresh-is-not-true case
+  New edges with conditions:
+              D1->S1  day1_board_is_163_postings
+              C1->S2  corpus_is_452_with_157_bodyless
+              S1->S2  every_fact_carries_a_source_label (on seen.jsonl)
+              S2->S3  stale_write_was_rejected_and_head_did_not_move (ditto)
+              S3->R1  liveness_diff_names_a_posting_that_is_gone
+              S3->H1  nothing
+
+  A6's retraction machinery is reused and finally has a real reason: a
+  posting that is gone is written as seen/<id>/live = false, which is not the
+  same as deleting the key and not the same as leaving it true.
+
+  PLAN.md 10.5's rules diff STAYS. It is a real finding about me and it is
+  now clearly labelled as not being the two-day diff.
+
+PREDICTED EFFECT, exactly
+  1. D1 loads 163 postings for 2026-10-31. C1 already loads 157 for
+     the Reddit board on 2026-11-11.
+  2. The liveness diff: **23 gone, 17 new, 140 in both**.
+     163 - 23 + 17 = 157 = 157.
+  3. Fresh is not true, with a name: posting 7954598 ("Senior Business Engineer - Ads"),
+     which my memory lists as live from 2026-10-31 and which the board's own
+     response of 2026-11-11 does not contain.
+  4. seen.jsonl: 489 facts at version 1, 494 at version 2
+     (157 x 3 for day 2, plus 23 retractions), 983 lines in all.
+  5. The stale write on the seen store is rejected, the head stays at 2, and
+     seen.jsonl keeps 983 lines.
+  6. In THIS diff the capture hashes DO differ, so M3's source-changed label
+     stops being unreachable. I expect the liveness changes to be labelled
+     source-changed and the rules changes to stay rules-changed. That is the
+     first time both labels appear in one run, and it is what premortem P6
+     said the computation was waiting for.
+  7. The plan goes from 15 steps and 26 edges to 19 steps and 32 edges.
+     The topological order changes; I am not predicting the new order,
+     because I have not computed it, and I would rather say so than write
+     down a guess.
+
+HOW IT COULD BE WRONG
+  Prediction 2 is arithmetic over two files I have already read, so if it is
+  wrong the loader disagrees with my reading of the same JSON. Prediction 6
+  is the one I am least sure of: M3 labels by comparing the capture hashes
+  recorded as facts, and the seen store records a different capture from the
+  facts store, so the comparison may not be reachable from inside M3 at all.
+  If it is not, I will say so rather than claim the label works.
+
+  What this does NOT fix: 23 postings disappearing from a board is
+  not 23 roles being filled. A posting can be unpublished, reposted
+  under a new id, or moved. Nothing in this repository can tell those apart,
+  and the liveness report has to say so.
+
+PINNED BY
+  tests/test_memory_store.py::test_the_seen_store_has_two_real_days
+  tests/test_memory_store.py::test_a_posting_that_is_gone_is_retracted_not_deleted
+  tests/test_run_results.py::test_the_liveness_numbers

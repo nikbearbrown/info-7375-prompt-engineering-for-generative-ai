@@ -1,0 +1,67 @@
+reports/a11-observed.txt -- A11's predictions against the run
+recorded 2026-12-07T02:26:29Z
+
+  1. CL3: 140 of 210 remote claims contradicted by workplaceType
+       OBSERVED 140 of 210, all on ashby:ramp   held, exactly
+  2. CL4: a span in 18 of 295 bodies, 277 abstain
+       OBSERVED 277 of 295 abstain over a body   held
+  3. CL5: a pay figure in 214 of 295, 81 abstain; span $240,000-$320,000
+       OBSERVED 81 abstain, 214 claims made   held
+  4. CL1 checkable only on the Reddit board; none of the 4 shortlisted
+     postings is on it, so the liveness check covers nothing I would act on
+       OBSERVED CL1 examined 140, all greenhouse:reddit;
+                still_live is `insufficient` for all four shortlisted   held
+  5. CL2: 17 new against the 2026-10-31 capture
+       OBSERVED CL2 examined 157 claims   held
+  6. CL6 catches the planted number, CL3 catches the planted fact
+       OBSERVED separating = ['CL3_remote_against_the_other_fields', 'CL6_score_matches_its_trace_and_a_recomputation']   held
+  7. 22 steps; no edge count predicted
+       OBSERVED 22 steps, 40 edges   held
+
+Seven for seven, which has not happened before in this folder and is mostly
+because five of them were arithmetic over files I had already read.
+
+Two things the run found that the prediction did not, and both are worse than
+anything it did predict.
+
+------------------------------------------------------------------------
+1. CL5 fails on EVERY pay claim: 214 of 214.
+------------------------------------------------------------------------
+
+The prediction expected 177 truncations. What the check actually reports is
+that not one of the 214 pay claims survives it. The reason is worth stating
+plainly, because it is the most consequential wrong number this agent could
+print:
+
+  Ramp's company blurb says "we automate how over $275B in annualized spend
+  flows in and out of 85,000+ companies". The claim generator takes the first
+  currency figure in the body. So for 177 postings the "pay" it reports is
+  **$275** -- Ramp's annual payment volume, truncated before the B.
+
+The remaining failures are figures that are whole and real but sit in a
+company section or in a sentence with no pay word in it, which is the same
+mistake with a smaller number attached.
+
+A check that fires on 100% of a claim's instances is not a check finding
+edge cases. It is a check finding that the claim was never supported.
+
+------------------------------------------------------------------------
+2. CL1 fails 0 of 140, and the pass is worthless.
+------------------------------------------------------------------------
+
+CL1 asks whether every posting the state lists as live is in the board's
+later response. It reports zero failures. There are 23 postings that the
+2026-10-31 state lists as live and that the 2026-11-11 response does not
+contain -- S3 names them, and one of them is in README.md.
+
+CL1 never saw them. X1 emits claims for the postings in the CURRENT corpus,
+and the 23 are not in it, so no `still_live` claim was ever made about them
+and the check had nothing to fail on.
+
+This is the sharpest version of the thing this whole folder is about. The
+check is correct. The claim set it was run over was the claim set that could
+not contradict it. "140 of 140 passed" is true and means nothing, and I
+would have shipped it as a green row.
+
+Both of these are the generators being wrong and the checks being right,
+which is the outcome the matrix is for. Amendment A12 fixes the generators.
