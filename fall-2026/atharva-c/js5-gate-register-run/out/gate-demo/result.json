@@ -1,0 +1,145 @@
+{
+  "label": "SEEDED DEMO: simulated clock, simulated approval, simulated recheck; one planted edit",
+  "batch1_fingerprint": "cd0fe110a1ae118b13196c4246155b0b80b871eadb33722086109f4581cafcc9",
+  "planted": "SEEDED DEMO: affirm:8016866003 pay text '$165,000 - $225,000' -> '$125,000 - $150,000' (1 occurrence(s))",
+  "1_unchanged": {
+    "decision": "APPROVED",
+    "batch": 1,
+    "fingerprint": "cd0fe110a1ae118b13196c4246155b0b80b871eadb33722086109f4581cafcc9",
+    "fingerprint_recomputed": "cd0fe110a1ae118b13196c4246155b0b80b871eadb33722086109f4581cafcc9",
+    "changed_items": [],
+    "reasons": [],
+    "simulated": true,
+    "at": "2026-11-30T06:00:00Z",
+    "approval": {
+      "fingerprint": "cd0fe110a1ae118b13196c4246155b0b80b871eadb33722086109f4581cafcc9",
+      "batch": 1,
+      "scope": {
+        "run_id": "run-20261130-044309Z",
+        "boards": [
+          "affirm",
+          "robinhood",
+          "wealthfront"
+        ]
+      },
+      "approver": "atharva",
+      "decision": "approve",
+      "reviewed": [
+        "affirm:7819445003",
+        "affirm:8016866003",
+        "affirm:8032173003",
+        "affirm:8196112003",
+        "robinhood:7263592",
+        "robinhood:8258305",
+        "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e",
+        "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe"
+      ],
+      "at": "2026-11-30T05:10:00Z",
+      "simulated": true,
+      "note": "SIMULATED (gate_demo)"
+    }
+  },
+  "2_one_posting_changed": {
+    "decision": "REFUSED",
+    "batch": 1,
+    "fingerprint": "cd0fe110a1ae118b13196c4246155b0b80b871eadb33722086109f4581cafcc9",
+    "fingerprint_recomputed": "f57ce56d1ea9e18623aa3af145c8caff516a756121ba7f41da8e20b368542687",
+    "changed_items": [
+      "affirm:8016866003"
+    ],
+    "reasons": [
+      {
+        "code": "P2",
+        "decision": "REFUSED",
+        "detail": "recomputed f57ce56d1ea9 != proposal cd0fe110a1ae; items changed since the proposal was built: ['affirm:8016866003']"
+      },
+      {
+        "code": "P9",
+        "decision": "REFUSED",
+        "detail": "affirm:8016866003: live but changed since the proposal (text)"
+      },
+      {
+        "code": "P2",
+        "decision": "REFUSED",
+        "detail": "approval is for cd0fe110a1ae; this batch is cd0fe110a1ae (recomputed f57ce56d1ea9)"
+      }
+    ],
+    "simulated": true,
+    "at": "2026-11-30T06:00:00Z",
+    "approval": {
+      "fingerprint": "cd0fe110a1ae118b13196c4246155b0b80b871eadb33722086109f4581cafcc9",
+      "batch": 1,
+      "scope": {
+        "run_id": "run-20261130-044309Z",
+        "boards": [
+          "affirm",
+          "robinhood",
+          "wealthfront"
+        ]
+      },
+      "approver": "atharva",
+      "decision": "approve",
+      "reviewed": [
+        "affirm:7819445003",
+        "affirm:8016866003",
+        "affirm:8032173003",
+        "affirm:8196112003",
+        "robinhood:7263592",
+        "robinhood:8258305",
+        "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e",
+        "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe"
+      ],
+      "at": "2026-11-30T05:10:00Z",
+      "simulated": true,
+      "note": "SIMULATED (gate_demo)"
+    }
+  },
+  "3_batch1_yes_on_batch2": {
+    "decision": "REFUSED",
+    "batch": 2,
+    "fingerprint": "1d92847ae0f34e32d6dd9cb0a866e9ec31af87035de34fb5e48c46511307601f",
+    "fingerprint_recomputed": "1d92847ae0f34e32d6dd9cb0a866e9ec31af87035de34fb5e48c46511307601f",
+    "changed_items": [],
+    "reasons": [
+      {
+        "code": "P2",
+        "decision": "REFUSED",
+        "detail": "approval is for cd0fe110a1ae; this batch is 1d92847ae0f3 (recomputed 1d92847ae0f3)"
+      },
+      {
+        "code": "P5",
+        "decision": "REFUSED",
+        "detail": "approver did not mark as reviewed: ['affirm:7749755003', 'affirm:8017340003', 'affirm:8040751003', 'affirm:8181183003', 'affirm:8201469003', 'wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e']"
+      }
+    ],
+    "simulated": true,
+    "at": "2026-11-30T06:00:00Z",
+    "approval": {
+      "fingerprint": "cd0fe110a1ae118b13196c4246155b0b80b871eadb33722086109f4581cafcc9",
+      "batch": 1,
+      "scope": {
+        "run_id": "run-20261130-044309Z",
+        "boards": [
+          "affirm",
+          "robinhood",
+          "wealthfront"
+        ]
+      },
+      "approver": "atharva",
+      "decision": "approve",
+      "reviewed": [
+        "affirm:7819445003",
+        "affirm:8016866003",
+        "affirm:8032173003",
+        "affirm:8196112003",
+        "robinhood:7263592",
+        "robinhood:8258305",
+        "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e",
+        "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe"
+      ],
+      "at": "2026-11-30T05:10:00Z",
+      "simulated": true,
+      "note": "SIMULATED (gate_demo)"
+    }
+  }
+}
