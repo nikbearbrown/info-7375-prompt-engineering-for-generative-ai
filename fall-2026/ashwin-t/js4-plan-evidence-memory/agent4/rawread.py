@@ -50,6 +50,38 @@ _AMOUNT = re.compile(r"\$\s?([0-9][0-9,]*(?:\.[0-9]+)?)\s?([kK])?")
 _COMP = re.compile(r"salary|compensation|pay|base|wage|OTE|range", re.I)
 
 
+_SENT_END = re.compile(r"[.!?](?=\s|$)")
+UNIT_WORDS = {"per year": r"annual|annually|per year|/year|a year|yearly|per annum",
+              "per hour": r"per hour|/hour|an hour|hourly|/hr"}
+CURRENCY_WORDS = {"USD": r"\bUSD\b|US\$|U\.S\. dollars?|US dollars?", "CAD": r"\bCAD\b|C\$|CA\$|Canadian dollars?",
+                  "EUR": r"\bEUR\b|€|\beuros?\b", "GBP": r"\bGBP\b|£|\bpounds? sterling\b"}
+
+
+def _value(m) -> int:
+    v = float(m.group(1).rstrip(",").replace(",", ""))
+    return int(round(v * 1000)) if m.group(2) else int(round(v))
+
+
+def pay_clause(text: str, lo: int, hi: int, reach: int = 200):
+    """The checker's own idea of where a pay range sits: the sentence holding "$lo ... $hi" (the two amounts at most
+    40 characters apart, with a compensation word before them), cut at `reach` characters on each side. Units and
+    currencies count only if they appear in this clause, not anywhere in the posting. None if no such range exists."""
+    spans = []
+    for m in _AMOUNT.finditer(text):
+        try:
+            spans.append((m, _value(m)))
+        except ValueError:
+            continue
+    for (m1, v1), (m2, v2) in zip(spans, spans[1:]):
+        if v1 == lo and v2 == hi and m2.start() - m1.end() <= 40 and _COMP.search(text[max(0, m1.start() - 300): m1.start()]):
+            ends_before = [e.end() for e in _SENT_END.finditer(text, 0, m1.start())]
+            start = max([max(0, m1.start() - reach)] + ends_before)
+            after = _SENT_END.search(text, m2.end())
+            end = min(m2.end() + reach, after.end() if after else len(text))
+            return text[start:end]
+    return None
+
+
 def comp_amounts(text: str) -> set:
     """Dollar amounts with a compensation word within 300 characters before them."""
     found = set()

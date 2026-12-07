@@ -23,6 +23,7 @@ REPORT_CASES = [
     ("count-131-shown-as-99", "greenhouse/klaviyo: 131 observed", "greenhouse/klaviyo: 99 observed"),
     ("pay-174000-shown-as-184000", "$174,000", "$184,000"),
     ("unit-invented-per-year", "USD, unit not stated", "USD, per year"),
+    ("currency-usd-shown-as-cad", "$174,000 USD, unit not stated", "$174,000 CAD, unit not stated"),
     ("sponsorship-insufficient-upgraded-to-supported",
      "none found (check: insufficient)", "none found (check: supported)"),
     ("absence-404-shown-as-200", "7517734003: in the historical memory as remembered-seen, seen 2026-10-31T16:09:43Z; "

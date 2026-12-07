@@ -7,7 +7,7 @@ from agent4 import compare
 from agent4.audit import run_audit
 from agent4.checks import check_claim
 from agent4.run import run
-from tests.helpers import HERE, cleanup, make_root, standard_jobs, transport
+from tests.helpers import HERE, cleanup, job, make_root, standard_jobs, transport
 
 
 class Audit(unittest.TestCase):
@@ -115,6 +115,69 @@ class Audit(unittest.TestCase):
         new = next(c for c in claims if c["kind"] == "new")
         base["postings"][new["posting_key"]] = {"board": "klaviyo", "status": "listed"}
         self.assertEqual(check_claim(new, self.rd, base)["result"], "contradicted")
+
+
+SKILLS = "<p>Build backend services in Python with PostgreSQL and Docker.</p>"
+FILLER = "<p>" + "We value curiosity, ownership and clear writing across every team we work with. " * 5 + "</p>"
+BONUS_FAR = (SKILLS + "<p>Our total compensation package may include the company's annual cash bonus plan.</p>"
+             + FILLER + "<p>Base Pay Range For US Locations: $116,000 - $174,000 USD</p><p>This role may require travel.</p>")
+ANNUAL_IN_CLAUSE = SKILLS + "<p>The annual base salary range is $120,000 - $150,000 USD.</p>"
+HOURLY_CAD = SKILLS + "<p>Pay range: $50 - $70 CAD per hour.</p>"
+
+
+class PayClause(unittest.TestCase):
+    """PLAN section 10 (2026-12-06): units and currencies must be stated in the clause around the range."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.root = make_root()
+        k, h = standard_jobs()
+        k = [j for j in k if j["id"] != 8000] + [job(8001, "Software Engineer", BONUS_FAR),
+                                                 job(8002, "Software Engineer", ANNUAL_IN_CLAUSE),
+                                                 job(8003, "Software Engineer", HOURLY_CAD)]
+        assert run(cls.root, mode="seeded", transport=transport(k, h), run_id="u-seeded", sleep=lambda s: None) == 0
+        cls.rd = cls.root / "runs/u-seeded"
+        cls.text = (cls.rd / "report.md").read_text()
+        cls.prop = json.loads((cls.rd / "proposed-memory.json").read_text())
+
+    @classmethod
+    def tearDownClass(cls):
+        cleanup(cls.root)
+
+    def fails(self, old, new):
+        line = next(l for l in self.text.splitlines() if old in l)
+        bad = self.text.replace(line, line.replace(old, new))
+        self.assertNotEqual(bad, self.text)
+        return [x["why"] for x in run_audit(self.rd, bad, self.prop)["failures"]]
+
+    def test_supported_units_and_currencies_pass(self):
+        self.assertTrue(run_audit(self.rd, self.text, self.prop)["passed"])
+        self.assertIn("$116,000–$174,000 USD, unit not stated", self.text)   # "annual" only in the bonus text
+        self.assertIn("$120,000–$150,000 USD, per year", self.text)          # "annual" in the range's own sentence
+        self.assertIn("$50–$70 CAD, per hour", self.text)
+
+    def test_annual_in_a_bonus_paragraph_does_not_support_per_year(self):
+        why = self.fails("$116,000–$174,000 USD, unit not stated", "$116,000–$174,000 USD, per year")
+        self.assertTrue(any("'per year' shown but the source's pay clause" in w for w in why))
+
+    def test_usd_changed_to_cad_fails(self):
+        why = self.fails("$120,000–$150,000 USD, per year", "$120,000–$150,000 CAD, per year")
+        self.assertTrue(any("currency 'CAD' shown" in w for w in why))
+
+    def test_cad_changed_to_usd_and_hour_to_year_fail(self):
+        self.assertTrue(any("currency 'USD' shown" in w for w in self.fails("$50–$70 CAD", "$50–$70 USD")))
+        self.assertTrue(any("'per year' shown" in w for w in self.fails("CAD, per hour", "CAD, per year")))
+
+    def test_pay_clause_is_the_ranges_own_sentence(self):
+        from agent4 import rawread
+        t = rawread.text_of(BONUS_FAR)
+        clause = rawread.pay_clause(t, 116000, 174000)
+        self.assertIn("$116,000 - $174,000 USD", clause)
+        self.assertNotIn("annual", clause)
+        self.assertIsNone(rawread.pay_clause(t, 116000, 999000))                # not a range in the source
+        self.assertIsNone(rawread.pay_clause(rawread.text_of("<p>$1 - $2 in revenue.</p>"), 1, 2))  # no pay word
+        self.assertNotRegex("Europe and the US Locations", rawread.CURRENCY_WORDS["EUR"])
+        self.assertNotRegex("US Locations", rawread.CURRENCY_WORDS["USD"])
 
 
 class Producer(unittest.TestCase):

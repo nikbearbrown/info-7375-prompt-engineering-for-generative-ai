@@ -137,10 +137,21 @@ def _audit_claim(i, claim, body, run_dir, jobs_for, baseline, trace, manifest) -
                         "shown": bad, "source_amounts": sorted(src)})
         if other:
             out.append({"line": i, "why": "unexplained number on the pay line", "shown": other})
-        units = {"per year": r"annual|per year|/year|yearly|per annum", "per hour": r"per hour|/hour|hourly|/hr"}
-        for shown_unit, pat in units.items():
-            if shown_unit in body and not re.search(pat, rawread.text_of(job.get("content") or ""), re.I):
-                out.append({"line": i, "why": f"'{shown_unit}' shown but the source text never says so"})
+        # PLAN section 10 (2026-12-06): a displayed unit or currency must appear in the clause around that range,
+        # not anywhere in the posting ("annual" in a bonus paragraph does not make a salary range per year).
+        text = rawread.text_of(job.get("content") or "")
+        for lo, hi, cur, unit in re.findall(r"\$([\d,]+)–\$([\d,]+) (\w+|currency not stated), (per \w+|unit not stated)", body):
+            clause = rawread.pay_clause(text, int(lo.replace(",", "")), int(hi.replace(",", "")))
+            if clause is None:
+                out.append({"line": i, "why": "displayed pay range not found as a range in the source text",
+                            "shown": [lo, hi]})
+                continue
+            if unit != "unit not stated" and not re.search(rawread.UNIT_WORDS.get(unit, r"(?!)"), clause, re.I):
+                out.append({"line": i, "why": f"'{unit}' shown but the source's pay clause does not say so",
+                            "clause": clause})
+            if cur != "currency not stated" and not re.search(rawread.CURRENCY_WORDS.get(cur, r"(?!)"), clause):
+                out.append({"line": i, "why": f"currency '{cur}' shown but the source's pay clause does not say so",
+                            "clause": clause})
         return out
     if k == "location":
         lits = LIT.findall(body)
