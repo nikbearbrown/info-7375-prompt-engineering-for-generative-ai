@@ -88,14 +88,15 @@
 - **12-06.** Rebased onto the class repo; every commit hash changed, and the hashes in these files were updated. Rebased again later on 12-06, after a classmate's newer commit. Content unchanged both times (`git diff` against the pre-rebase branch is empty); 69/69 tests pass. A fresh clone also passes (`logs/12_fresh_clone.txt`).
 
 ## In my own words (Anisha), not drafted by Claude
-*Every answer in this section is mine: I gave it in chat on 2026-12-04 to Claude Code's questions, and Claude Code typed it in unedited. Claude Code wrote only the bold prompts. The rest of this file was drafted by Claude Code from the commit log.*
+*Every answer in this section is mine: I gave it in chat on 2026-12-04 or 2026-12-06 to Claude Code's questions, and Claude Code typed it in unedited. Claude Code wrote only the bold prompts. The rest of this file was drafted by Claude Code from the commit log.*
 
 - **What I asked for and decided (2026-11-27 to 2026-12-04):** I asked Claude Code to build JS4 carefully, review the implementation, and fix any weaknesses. On November 30, I asked for another audit to make the assignment stronger. I decided to review the results before pushing the final submission and keep the final sign-off under my control. On December 4, I decided to skip Day 4.
 - **2026-12-04, the checks I did myself:** MY_CHECKS.md §1–7, with my answers there. In §7 I predicted 12 check results before running them (committed first, `e062226`) and got 11 of 12 right.
 - **One thing Claude got wrong that I caught or confirmed myself:** noticed that the location checker marked “US” as contradicted even though Austin, Texas, is in the US. This showed me that the checker relies on literal text matching rather than geographical understanding, which can lead to incorrect verdicts.
 - **What I accepted from Claude, what I modified, what I rejected:** I accepted Claude’s code, test results, and verification approach. I changed my row 6 prediction from contradicted to supported because Austin is in the US. I rejected the reviewer’s Python snippet claim and decided not to proceed with the Day 4 run.
 - **What is still unresolved, in my view:** I agree with the listed limitations. The “not stated” claims and non-English quotes still need verification. Four checker rules have not been tested on fresh data, and prompt injection has only been tested through unit tests. The system also cannot detect false information provided by the employer. I would add that the location checker is too literal, as demonstrated by row 6. Day 4 also remains untested because I skipped that run.
-- **Due date:** due date is 6th Dec, it was changed.
+- **Due date:** due date is 6th Dec, it was changed. *(Extended by the professor on Canvas; given by me in chat on 2026-12-06.)*
+- **Dec 4, my own checks (attempt, result, decision):** Dec 4: I reviewed the 12 boundary cases with AI assistance and compared the predictions with the actual results. Row 6 showed that the checker marked “US” as contradicted even though Austin is in the US. I accepted that the checker relies on literal text matching rather than geographical understanding and identified this as an unresolved limitation. *(given by me in chat on 2026-12-06, typed in unedited by Claude Code)*
 
 ## What was learned
 - **"Acyclic is not runnable" was literally true.** The permission layer inherited from JS3 made a whole step impossible, and only running the policy showed it.

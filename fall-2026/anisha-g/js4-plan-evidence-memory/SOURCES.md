@@ -16,6 +16,7 @@ I did not use the Reallocation Engine or Lectern.
 - Greenhouse Job Board API: `boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true` and `/jobs/{id}`.
 - Lever Postings API: `api.lever.co/v0/postings/{slug}?mode=json` and `/{id}`.
 - Only GET. No account, key or login. The agent never applies, emails, messages or logs in.
+- **Terms of use:** I used only the public, documented job-board APIs, GET only, a few dozen requests a day. I did not separately read each site's terms of use. *(I chose this statement in chat on 2026-12-06 from wording Claude Code offered.)*
 
 ## Claude: every call, and what Claude contributed
 **Claude Code (Opus 5.5), in my own session on 2026-11-27 and 2026-11-30, did the build at my request:**

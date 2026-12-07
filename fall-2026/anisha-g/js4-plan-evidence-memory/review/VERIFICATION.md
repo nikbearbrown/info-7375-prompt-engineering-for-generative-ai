@@ -26,3 +26,21 @@ BLOCKED https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8189909 -> path /
 BLOCKED https://api.lever.co/v0/postings/palantir/abc-123?mode=json -> path /v0/postings/palantir/abc-123 refused: not a public job-list endpoint
 ALLOWED https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true
 ```
+
+## My own verdict on each criticism (Anisha, 2026-12-06)
+The brief asks me to verify the reviewer's criticisms myself. Claude Code explained each criticism to me in plain English, and I gave my verdict in chat on 2026-12-06. Claude Code typed my answers in unedited. #5 is the one I re-ran myself.
+
+| # | My verdict | Why (my words) |
+|---|---|---|
+| 5 | Accept | See `../MY_CHECKS.md` §4. I ran the check myself on 2026-12-04. |
+| 1 | Accept | I accept this criticism because a successful response does not guarantee that the job list is complete. An empty or incomplete list could incorrectly mark active jobs as gone. The suspect rule protects existing memory from unreliable data until the board can be checked again. |
+| 2 | Accept | I accept this criticism because replacing a locked file can allow two writers to access different copies at the same time, causing lost updates or inconsistent data. Using a separate, permanent lock file prevents this concurrency problem when all writers follow the same locking protocol. |
+| 3 | Accept | accept this criticism because without a clear merging rule, outdated information could overwrite newer data. Saving changes in a pending file after a second failure also prevents the run's results from being lost.This improves data consistency and prevents unnecessary data loss. |
+| 4 | Accept | I accept this criticism because a test that depends on network timing may pass without actually testing the race condition. Using a barrier coordinates both workers and makes the concurrency test more reliable and reproducible.This reduces the risk of false confidence in the test results |
+| 6 | Accept | I accept this criticism because a network error does not prove that a job is no longer available. Keeping the last known status and recording the failed check separately prevents valid information from being lost and allows the agent to retry later.This preserves existing evidence without treating outdated information as freshly verified. |
+| 7 | Accept | I accept this criticism because finding a quote does not mean it supports the agent’s claim. The checker must understand negation and correctly interpret salary numbers. This prevents incorrect sponsorship conclusions and avoids confusing retirement benefits like 401(k) with salary amounts.This improves verification accuracy, although rule-based checks may still miss more complex wording. |
+| 8 | Accept | I accept this criticism because a malicious posting can contain misleading information or instructions directed at the AI. Simply verifying that a quote exists does not prove the claim is trustworthy. Marking suspicious AI-directed instructions as cannot-verify reduces the risk of accepting manipulated information. |
+| 9 | Accept | I accept this criticism because checking summary counts before memory is updated can produce inaccurate results. Making S11 mandatory and recounting after memory is written ensures that the digest is checked against the final saved data, even when the claim step is skipped. |
+| 10a | Partly reject | Agree, partly reject: the split itself keeps the limit, so no shared counter is needed for board requests. *(chosen from options Claude Code offered)* |
+| 10b–e | not judged separately by me | — |
+| – ("Python snippet") | Reject | agree with rejecting this criticism because the original prompt reportedly contained file names and a diagram, not a Python snippet. This shows that reviewers can also make mistakes, and their feedback should be verified against the original evidence before being accepted. |
