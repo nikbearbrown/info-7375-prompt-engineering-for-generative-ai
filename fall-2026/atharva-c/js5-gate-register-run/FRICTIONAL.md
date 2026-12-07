@@ -1,0 +1,27 @@
+# FRICTIONAL.md — JS5
+
+## In my own words
+
+*(To write myself: dated entries on what I checked, changed, accepted, modified or rejected, and what is still unresolved. Prompts: the branch choice; reviewing batch 1 and how long it took; reading the verify v1.4 diff; each reviewer finding I rejected.)*
+
+## Session record (written by Claude, Opus 5.5, 2026-12-06/07; kept and labeled, not my words)
+
+Each entry: what happened → what was checked or changed → where to see it.
+
+1. **Starting point.** Claude read the JS4 code and saved data before writing anything. It found that `robinhood:8385931` and `robinhood:8355577`, both on my JS4 Nov 30 shortlist, say "restricted to US citizens or lawful permanent residents". JS4's sponsorship pattern never looks for "citizen". → This became the authorization rows of the evaluation set and `agent/screen.py`. → `APPROVAL.md` results.
+2. **Branch.** Claude proposed a new branch with the app's branch prompt. I declined the prompt and asked what to do next. Claude laid out the plan and asked again, and I chose a new `js5-gate-register-run` branch.
+3. **Order.** `APPROVAL.md` was committed in `f223640` before any gate code. The 31 gate tests were committed in `3ef9edf` and failed on import before `d44f6b1` added the code. The first commit message for the tests said "23 tests". Claude counted 31 and amended the message before any later commit.
+4. **A patch that silently did not apply.** The `PAUSE` check for `run.py` sat in the same shell line as a `grep -c` that matched nothing and exited 1, so `&&` skipped the patch. The new test `test_run_refuses_to_start_when_paused` failed, which is how it was found. Claude reapplied it.
+5. **Demo target.** The first demo target, `affirm:8017340003`, was in batch 2, not batch 1. Filter v1.2 ranks the Engineer II postings above Engineer I. Claude changed the target to `affirm:8016866003` and did not change the ranking.
+6. **The live run was WITHHELD.** At 04:54 UTC on Dec 7, a posting that was 404 on Nov 30 (`affirm:8012584003`) was back on the list. JS4's verifier could not recount a relisting by design. Claude committed the run and the refusal as they were (`f7e8c9c`), then tests from the real files (`40d7375`, failing), then the fix (`1b27160`). The fix writes `reverify-v1.4.json` next to the original `verify.json` rather than over it. **Not yet reviewed by me.**
+7. **A gate rule changed after the trigger.** P9 v1.0 ignored rechecks made after expiry, so on the expired Nov 30 list it could not report what had changed. Changed to v1.1 and logged in `APPROVAL.md` (changes after the runs).
+8. **The prediction was wrong.** "At least one of the 14 is gone or changed": all 14 were live and unchanged. Claude recorded it as wrong and explained the biased basis (the November 404s came from postings that had already dropped off the list).
+9. **A misleading label.** The gate printed "SIMULATED APPROVAL ACCEPTED" even on refusals. Claude reworded it to "judged only because of --accept-simulated".
+10. **The orphan claim.** The final-report draft said "every shortlisted job on Dec 7 was live when proposed". The claim graph found no record for it (4 were never checked, and only batch 1 was rechecked). Committed with the orphan (`8305b85`), then removed (`8bd85f6`).
+11. **The link checker passed claims it never parsed.** Three `says:` phrases contained escaped quotes, which the pattern skipped, so those links "passed" with no check. Found when counting notes per file. The checker now fails any note it cannot parse (`tests/test_packet_tools.py::LinkCheck::test_unparsed_says_note_fails_instead_of_passing_silently`).
+12. **Size.** `out/gate-demo/run-edited/` is a 7.5 MB copy of the Nov 30 run with one planted edit. It was kept so the demo can be re-run and inspected, at the cost of repository size.
+
+## Still open
+
+- No real approval yet. The batch 1 window closes at 2026-12-08T04:54:10Z.
+- My review of verify v1.4, my rulings on the audit findings, my decision, and my transfer reflection.

@@ -1,10 +1,4 @@
-84 links in 15 files: 78 ok (40 with a checked claim), 6 failed
-FAIL packet/05-gates.md: [SIGNOFF.md](../SIGNOFF.md): target does not exist
-FAIL packet/07-evidence.md: [SIGNOFF.md](../SIGNOFF.md#how): target does not exist
-FAIL packet/09-audit-note.md: [AUDIT_NOTE.md](../AUDIT_NOTE.md): target does not exist
-FAIL packet/10-transfer-reflection.md: [SIGNOFF.md](../SIGNOFF.md): target does not exist
-FAIL packet/README.md: [AUDIT_NOTE.md](../AUDIT_NOTE.md): target does not exist
-FAIL packet/README.md: [SIGNOFF.md](../SIGNOFF.md): target does not exist
+84 links in 18 files: 84 ok (41 with a checked claim), 0 failed
 ok   packet/01-brief.md: [persona](../examples/persona.example.json): ok, says 1 phrase(s)
 ok   packet/01-brief.md: [JS1 CONTRACT, Refuses](../../js1-contract-and-watch/CONTRACT.md#refuses): ok, says 1 phrase(s)
 ok   packet/01-brief.md: [JS2 GATE, Permission Policy](../../js2-loop-tools-diff/GATE.md#permission-policy): ok, says 1 phrase(s)
@@ -48,6 +42,7 @@ ok   packet/05-gates.md: [screen.py](../agent/screen.py): ok, says 1 phrase(s)
 ok   packet/05-gates.md: [REGISTER.md section 5](../REGISTER.md#5-deferral-stop-and-ask-a-person): ok
 ok   packet/05-gates.md: [APPROVAL.md](../APPROVAL.md#2-the-approval-predicate): ok, says 1 phrase(s)
 ok   packet/05-gates.md: [test_gate.py](../tests/test_gate.py): ok, says 1 phrase(s)
+ok   packet/05-gates.md: [SIGNOFF.md](../SIGNOFF.md): ok
 ok   packet/06-premortem.md: [JS4 PREMORTEM](../../js4-plan-evidence-memory/PREMORTEM.md#the-prediction): ok, says 1 phrase(s)
 ok   packet/06-premortem.md: [CONTROLLED_FAILURE.md](../CONTROLLED_FAILURE.md#judged-against-the-prediction): ok, says 1 phrase(s)
 ok   packet/06-premortem.md: [CONTROLLED_FAILURE.md](../CONTROLLED_FAILURE.md#an-unplanned-failure-on-the-way-and-how-it-was-caught): ok
@@ -61,10 +56,13 @@ ok   packet/07-evidence.md: [report](../out/evalset/report.md): ok, says 1 phras
 ok   packet/07-evidence.md: [Dec 7](../out/run-20261207-045410Z/gate-decisions.jsonl): ok, says 1 phrase(s)
 ok   packet/07-evidence.md: [Nov 30 list](../out/run-20261130-044309Z/gate-decisions.jsonl): ok, says 1 phrase(s)
 ok   packet/07-evidence.md: [test log](../evidence/test-log-2026-12-07.txt): ok, says 1 phrase(s)
+ok   packet/07-evidence.md: [SIGNOFF.md](../SIGNOFF.md#how): ok
 ok   packet/07-evidence.md: [state/history](../state/history): directory exists
 ok   packet/07-evidence.md: [JS4 MEMORY](../../js4-plan-evidence-memory/MEMORY.md#where-every-remembered-fact-came-from): ok
 ok   packet/08-artifact.md: [index](README.md): ok
 ok   packet/08-artifact.md: [CLAIM_GRAPH.md](../CLAIM_GRAPH.md): ok
+ok   packet/09-audit-note.md: [AUDIT_NOTE.md](../AUDIT_NOTE.md): ok, says 1 phrase(s)
+ok   packet/10-transfer-reflection.md: [SIGNOFF.md](../SIGNOFF.md): ok
 ok   packet/10-transfer-reflection.md: [08 · Artifact](08-artifact.md): ok, says 1 phrase(s)
 ok   packet/10-transfer-reflection.md: [APPROVAL.md, evaluation set](../APPROVAL.md#the-evaluation-set-what-i-found-when-i-tried-to-fool-my-agent): ok, says 1 phrase(s)
 ok   packet/10-transfer-reflection.md: [JS4 SIGNOFF](../../js4-plan-evidence-memory/SIGNOFF.md#not-checked): ok, says 1 phrase(s)
@@ -82,4 +80,6 @@ ok   packet/README.md: [Evidence](07-evidence.md): ok
 ok   packet/README.md: [CLAIM_GRAPH.md](../CLAIM_GRAPH.md): ok
 ok   packet/README.md: [Artifact](08-artifact.md): ok
 ok   packet/README.md: [Audit note](09-audit-note.md): ok
+ok   packet/README.md: [AUDIT_NOTE.md](../AUDIT_NOTE.md): ok
 ok   packet/README.md: [Transfer reflection](10-transfer-reflection.md): ok
+ok   packet/README.md: [SIGNOFF.md](../SIGNOFF.md): ok
