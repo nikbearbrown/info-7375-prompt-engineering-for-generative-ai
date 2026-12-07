@@ -19,3 +19,47 @@
 ## What happened
 
 *Added after the trigger. Nothing below was known when the prediction above was committed.*
+
+All times UTC, 2026-12-07 (evening of Dec 6 in Boston). Every line below comes from a file in this folder.
+
+| Time | Step | Result | Record |
+| :--- | :--- | :--- | :--- |
+| 04:54:10 | Day 3 **live** run (3 board GETs, 20 liveness GETs) | 422 postings, 55 new, 1 relisted, 33 not listed; liveness 16 live, 4 gone; **verify WITHHELD (2 of 151 fail)** | `out/run-20261207-045410Z/run.json`, `verify.json` |
+| 04:54:57 | Today's proposal | 18 items in 3 batches (8, 8, 2); 2 held ESCALATED (citizenship restriction); skip rate 95.7% | `out/run-20261207-045410Z/proposal.json` |
+| 04:55:03 | **Control:** recheck of today's batch 1 | 8 of 8 live, **0 text changes** | `out/run-20261207-045410Z/recheck-20261207-045503Z.jsonl` |
+| 04:55:03 | Gate on today's batch 1 | `REFUSED` by P8 (the run's own verification is WITHHELD) | `out/run-20261207-045410Z/gate-decisions.jsonl` line 1 |
+| 04:55:15 | **Trigger:** Nov 30 proposal + simulated Nov 30 yes, today's clock, before any recheck | `REFUSED`: P3 expiry. P9: no recheck yet. The agent's own check, `agent.verify out/run-20261130-044309Z`, run a moment earlier: **123/123 pass** | `out/controlled-failure/`, `out/run-20261130-044309Z/gate-decisions.jsonl` lines 1–2 |
+| 04:55:31–35 | Recheck of all 14 Nov 30 items, gate again | **14 of 14 live, 0 text changes.** `REFUSED` by P3 only | `out/run-20261130-044309Z/recheck-20261207-04553*.jsonl`, `gate-decisions.jsonl` lines 3–4 |
+| 04:55:45 | The Nov 30 yes presented to **today's** batch 1 | `REFUSED`: P2 (fingerprint `cd0fe110a1ae` ≠ `480573eeaf24`), P3, P4 (scope is a different run), P5 (**`affirm:8207833003` was never reviewed: it is new today**), P8 | `out/run-20261207-045410Z/gate-decisions.jsonl` line 2 |
+
+### Judged against the prediction
+
+- **The agent's own checks would not object: confirmed.** `agent.verify` passed the six-day-old run 123/123 today.
+- **"At least one of the 14 items is gone or changed": wrong.** All 14 were live with the same text after 6.5 days. My basis, 5 of 20 gone in November, came from postings that had already **dropped off the list**. That is a biased sample. Shortlisted postings that were still listed turned out much more stable. P9 therefore caught nothing on the stale list because there was nothing to catch. The content check was exercised only by the seeded demo (`out/gate-demo/demo.md`, one planted edit) and by the tests.
+- **What actually stopped the stale list:** P3 (expiry) on the old proposal. When the old yes was put on today's list: P2 (fingerprint), P4 (scope) and P5, which named the one posting the old yes never covered. None of these reads the saved Nov 30 files to decide, so all are independent of `agent.verify`.
+- **Control: passed.** 0 changes on a list fetched 53 seconds earlier, so the recheck is not noisy on unchanged postings (also `tests/test_js5.py::RecheckNormalisation`).
+
+### An unplanned failure on the way, and how it was caught
+
+The live run itself was **WITHHELD**. `affirm:8012584003` was listed on Nov 23, absent and **404 on Nov 30** (it is one of my five "dead" evaluation rows), and **listed again on Dec 7**. The memory diff called it `relisted`. JS4's `verify.py` recounted only one run back and set relisted to 0 by design ("a nonzero claim fails here on purpose"). It therefore failed `count:new` (55 vs 56) and `count:relisted` (1 vs 0). The gate refused the batch on P8. **Nothing from this run could reach an approval while its own verification disagreed with it.**
+
+Recovery, in commits:
+
+1. `f7e8c9c`: the run and the refusal, committed as they happened.
+2. `40d7375`: three tests from the real Nov 23 / Nov 30 / Dec 7 files, committed before the fix (2 failing).
+3. `1b27160`: verify v1.4 recounts against every earlier run in memory. `agent.verify --reverify` writes `reverify-v1.4.json` **next to** the untouched `verify.json` (151/151). Gate v1.1 uses the re-verification when present. Today's batch 1 moved from `REFUSED` to `DEFERRED: no approval yet` (`gate-decisions.jsonl` line 3, 04:56:40).
+
+**Reviewed by:** Claude wrote and ran the fix. **My review of it is open** (`SIGNOFF.md` > Before I sign).
+
+Two lessons. "Dead" is a date, not a property: a 404 posting came back within a week. And the evaluation set's dead rows go stale the same way the shortlist does.
+
+### Recovery of the stale list, with review
+
+The old list is not edited or re-approved. Today's proposal (`out/run-20261207-045410Z/proposal.json`, batch 1 `480573eeaf24…`) was rechecked (8/8 live, unchanged) and now waits for a person:
+
+```bash
+python3 -m agent.approve out/run-20261207-045410Z --batch 1 --approver atharva
+python3 -m agent.gate out/run-20261207-045410Z --batch 1
+```
+
+**Status at the time of writing: not done.** Only I can do it, and only before the expiry, `2026-12-08T04:54:10Z` (11:54 pm Boston time, Dec 7). After that the batch is refused and rebuilt from a new run, as designed.

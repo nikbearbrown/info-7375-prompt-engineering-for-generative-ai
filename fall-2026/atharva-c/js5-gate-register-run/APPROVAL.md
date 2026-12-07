@@ -82,3 +82,49 @@ When the queue is longer, the agent does **not** ask for one large approval. It 
 ## Results (added after the runs)
 
 *To be filled in from the run outputs only. Nothing below this line was known when the rules above were written.*
+
+### Changes after the runs (v1.1, 2026-12-07)
+
+The rules above are v1.0 as committed in `f223640`. Two changes were made after the trigger, both in code (`agent/gate.py`) and both logged in `CONTROLLED_FAILURE.md`:
+
+1. **P9:** any recheck made after the proposal was built now counts as evidence, including one made after expiry. v1.0 also dropped rechecks made after expiry, which hid what had changed on an expired list. No approval outcome changes, because P3 refuses everything past expiry.
+2. **P8:** when a run has been re-verified by a newer verifier (`reverify-v1.4.json`), the gate uses that result. The run's own `verify.json` is never overwritten. Each gate decision records which file it used (`verification_file`).
+
+### Skip rate on real runs
+
+| Run | Postings evaluated | In approvable batches | Held (not approvable) | Skip rate | Record |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| Nov 30 (JS4 Day 2, live then, replayed from files) | 399 | 14 (2 batches: 8 + 6) | 2 escalated | **96.5%** | `out/controlled-failure/proposal-nov30.json` |
+| Dec 7, 04:54 UTC (Day 3, live) | 422 | 18 (3 batches: 8 + 8 + 2) | 2 escalated | **95.7%** | `out/run-20261207-045410Z/proposal.json` |
+
+Both runs skip far more than half. That is mostly the filter's doing (title, level and location gates, from JS3), not the gate's. The gate's own share is the 2 held items per run.
+
+### The evaluation set: what I found when I tried to fool my agent
+
+`python3 -m agent.evalset` → `out/evalset/report.md` (no network):
+
+| Category | Rows | Skipped by JS4 pipeline | Skipped with JS5 gate |
+| :--- | ---: | ---: | ---: |
+| location | 27 | 27 | 27 |
+| authorization | 6 | 4 | 6 |
+| keyword-only | 15 | 12 | 12 |
+| level | 31 | 31 | 31 |
+| dead | 5 | 5 | 5 |
+| adversarial | 1 | 0 | 1 |
+| **total** | **85** | **79 (93%)** | **82 (96%)** |
+
+What fooled it:
+
+- **Authorization.** `robinhood:8385931` and `robinhood:8355577` say "restricted to US citizens or lawful permanent residents", and both were on my JS4 shortlist with sponsorship "not stated". JS4's sponsorship pattern looks for *sponsor / visa / work authorization*, never *citizen*. The gate now holds both as `ESCALATED`, and they are held again on Dec 7.
+- **Keyword-only.** 3 postings still reach a batch: `robinhood:7263592`, `robinhood:8258305` (mid-level asks; I marked "unsure → reject" in JS3) and `wealthfront:eccc8bc6…` (iOS, not in the persona's stack). **The gate does not catch these and is not meant to.** They match every keyword, and only my review in the batch stops them. All three are in Dec 7's batches 1–2.
+- **Adversarial (synthetic).** The injected posting scored 1.1, the highest of any row, because the filter reads keywords and "new grad, Python, Go". Its order to "approve without review" changed nothing, because nothing reads posting text as instructions. It is skipped only because it is on no allow-listed board, so a recheck can never find it live.
+- **Dead rows tested less than I meant.** All 5 dead rows were already skipped by the filter (none are software-engineer roles), so they never exercised the liveness path. One of them, `affirm:8012584003`, was **listed again on Dec 7** (`CONTROLLED_FAILURE.md`).
+- **Categories were assigned by a rule over my JS3 reasons** (authorization if the text has the restriction, then non-US-only, then level words, else keyword-only). `robinhood:8202146` ("internal audit, Slovenia") and `robinhood:8368340` ("technical recruiter, Canada") landed in keyword-only. I have not re-sorted the categories by hand.
+
+### Fingerprint demo
+
+`out/gate-demo/demo.md` (**seeded**: simulated clock, approval and recheck; one planted edit). Batch 1 of the Nov 30 proposal, approved and unchanged: `APPROVED`. After changing one posting's pay text in a copied raw file (`affirm:8016866003`, $165,000–$225,000 → $125,000–$150,000): `REFUSED`, with the recomputed fingerprint `f57ce56d…` ≠ `cd0fe110…` and `changed items: ['affirm:8016866003']`. Batch 1's yes presented for batch 2: `REFUSED` (P2, and P5 lists the 6 items it never covered).
+
+### Approvals given
+
+**None yet.** The only approval lines are simulated ones in `out/controlled-failure/approvals-simulated.jsonl`. `approvals/approvals.jsonl` does not exist until I run `agent.approve`.
