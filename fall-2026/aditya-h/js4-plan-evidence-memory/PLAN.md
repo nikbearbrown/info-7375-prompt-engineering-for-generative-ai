@@ -142,4 +142,10 @@ See PREMORTEM.md, committed in `680f4512` **before any code**: the lost update b
 
 ## 9. Reopened decisions
 
-*(Logged here with a date if a later finding reopens one.)*
+| date | finding | decision reopened | what changed |
+|---|---|---|---|
+| 2026-12-06 22:09 EST | first live run: worker A's double query was refused by the policy (as §4 says), but **worker B then hung at the race barrier** for its whole timeout | §4 "a policy refusal stops the run". As built, it stopped only one worker. | a run-wide `stop` plus breaking the barrier; on a run error, neither worker writes memory (`tests/test_agent.py`, test first). The plan's text was right; the code didn't do it. |
+| 2026-12-06 22:31 EST | the sponsorship `not_stated` check flagged a correct Claude claim: "sponsored labeling" in an Ads PM posting | the evidence matrix: "a lookup fails differently, so trust it" | checks v2 narrows the sponsorship pattern; saved replies re-checked |
+| 2026-12-06 22:33 EST | the injection demo: the `not_stated` lookup was fooled by the injected sentence | §6 / review #10: the suspicious-text rule covered quotes only | checks v3 applies it to the lookup too |
+
+The plan sections above were **not edited** to look as if these were known. They remain as approved in `2e8278c2`.

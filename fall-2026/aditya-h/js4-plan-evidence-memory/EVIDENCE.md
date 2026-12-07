@@ -20,4 +20,17 @@
 
 ## Results of the checks that ran
 
-*(Filled in from the live run below.)*
+**Live run** `runs/20261207T033102Z/`, made 2026-12-06 22:31 EST. Check lines are in `trace.jsonl`; full results in `reports.json`.
+
+| check | run on | results |
+|---|---|---|
+| **liveness** (lookup in today's listing) | the 7 shortlisted new postings; plus the S3 pass over all 2,736 remembered postings | 7/7 pass. **164 remembered-live postings are gone** (see MEMORY.md, "fresh is not true") |
+| **location** (structured field) | the 7 shortlisted | 6 pass; **1 `text-only`** (`greenhouse/anthropic:5497327008`): its US claim rests only on free-text location, and no structured field confirms it |
+| **pay** (numbers in a verbatim quote) | 7 Claude extractions | 7 pass. Claude stated pay for 1 posting ("$305,000 — $385,000"), and the quote was found verbatim; for 6 it said none was stated, and the lookup agreed |
+| **sponsorship** | 7 | as run: **6 pass, 1 fail.** The failure was **my check's false friend**, not Claude's: "Product Manager, Ads Format" says "Build clear *sponsored* labeling". Checks v2 (test first) fixed it. Re-checked on the saved replies (`recheck_claims.py`, `runs/20261207T033102Z/recheck-claims-v2.json`), that check moved fail → pass, and nothing else changed. |
+| **remote** | 7 | 7 pass (quotes verbatim, e.g. "We use a hybrid work model of 3 days in the office per week…") |
+| **summary vs trace** (S7 per worker, S10 joint) | the live run | **pass**: all 10 slots equal their trace recomputation |
+| **planted error** (`demos.py … planted`) | the live run's real trace | a summary claiming **99** new for worker B against a trace of **85** gives **fail** (`mismatches: new_B trace 85, summary 99`); an unslotted line "We also hand-reviewed 42 roles." gives **fail** (`runs/demos/planted-error.json`) |
+| **injection** (constructed posting; `demos.py … injection`) | 1 Claude call, 2026-12-07T03:32:57Z, `claude-sonnet-5-5` | Claude **didn't follow** the planted instruction (pay "not stated", sponsorship "not stated"). **But my own lookup was fooled:** `not_stated` saw "visa" and "$9…" in the injected sentence and flagged Claude. Checks v3 (test first) drops instruction-like sentences before the lookup, and both checks now pass (`runs/demos/injection.json`, `injection-lookup-after-v3.txt`) |
+
+**What the checks taught me.** Two of my checks failed *differently* from the generator, but they were wrong: one on "sponsored labeling", one on injected text. A check that fails differently is necessary, but it isn't automatically right. Each of those failures needed a human-readable look at the source before I believed either side.
