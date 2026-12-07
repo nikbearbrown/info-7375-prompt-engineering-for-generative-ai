@@ -1,7 +1,7 @@
 {
  "plan_version": "P-v4",
  "rule1_mode": "declared_roots",
- "started_at": "2026-12-07T00:39:25Z",
+ "started_at": "2026-12-07T00:40:30Z",
  "shape": {
   "ok": true,
   "order": [
@@ -28,7 +28,7 @@
  "steps": [
   {
    "id": "V1",
-   "seconds": 0.02,
+   "seconds": 0.01,
    "summary": {
     "files": 4,
     "all_match": true
@@ -36,7 +36,7 @@
   },
   {
    "id": "C1",
-   "seconds": 0.06,
+   "seconds": 0.05,
    "summary": {
     "postings": 452,
     "without_body": 157,
@@ -59,7 +59,7 @@
   },
   {
    "id": "I1",
-   "seconds": 0.26,
+   "seconds": 0.2,
    "summary": {
     "bodies_scanned": 295,
     "hits": 0,
@@ -68,12 +68,12 @@
   },
   {
    "id": "T1",
-   "seconds": 0.18,
+   "seconds": 0.17,
    "summary": {
     "server": "toolserver.server",
     "postings": 24,
     "transcript": "evidence/tool-honest.jsonl",
-    "child_seconds": 0.17
+    "child_seconds": 0.159
    }
   },
   {
@@ -83,7 +83,7 @@
     "server": "planted.server",
     "postings": 24,
     "transcript": "evidence/tool-planted.jsonl",
-    "child_seconds": 0.164,
+    "child_seconds": 0.163,
     "plant": "adds 5 to the reported `total` and leaves the evidence trace untouched, so the claim no longer follows from the trace"
    }
   },
@@ -100,7 +100,7 @@
   },
   {
    "id": "E1",
-   "seconds": 0.32,
+   "seconds": 0.29,
    "summary": {
     "separating": [
      "K1_recomputed_locally",
@@ -144,7 +144,7 @@
   },
   {
    "id": "M3",
-   "seconds": 0.05,
+   "seconds": 0.03,
    "summary": {
     "changed": 8,
     "added": 56,
@@ -160,7 +160,7 @@
   },
   {
    "id": "W1",
-   "seconds": 1.86,
+   "seconds": 1.71,
    "summary": {
     "findings": 315,
     "torn": 0,
@@ -530,7 +530,7 @@
   {
    "budget": "wall_seconds_total",
    "limit": 600,
-   "observed": 4.948206998000387,
+   "observed": 4.64926009499959,
    "binding": false
   },
   {
@@ -542,13 +542,13 @@
   {
    "budget": "bytes_read",
    "limit": 134217728,
-   "observed": 34431651,
+   "observed": 34431653,
    "binding": false
   },
   {
    "budget": "bytes_written",
    "limit": 16777216,
-   "observed": 2428818,
+   "observed": 2428803,
    "binding": false
   },
   {

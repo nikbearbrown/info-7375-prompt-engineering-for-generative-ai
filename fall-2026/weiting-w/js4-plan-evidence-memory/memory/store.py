@@ -84,12 +84,16 @@ class Stale:
                 f"{self.fact.value!r} and that value is not current.")
 
 
+# datetime.UTC is 3.11+; timezone.utc works everywhere this has to run.
+_UTC = datetime.timezone.utc
+
+
 def today() -> str:
-    return datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d")
+    return datetime.datetime.now(_UTC).strftime("%Y-%m-%d")
 
 
 def now() -> str:
-    return datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.datetime.now(_UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 class Store:
