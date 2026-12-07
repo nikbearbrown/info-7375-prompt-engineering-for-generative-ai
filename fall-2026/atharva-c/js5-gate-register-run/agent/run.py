@@ -317,6 +317,9 @@ def main(argv=None) -> int:
     ap.add_argument("--replay", help="saved run folder (seed/... = Day 1 seeded)")
     ap.add_argument("--as-of-version", type=int, help="start from this older memory version (stale-write demo)")
     a = ap.parse_args(argv)
+    if (Path.cwd() / "PAUSE").exists():           # JS5: the owner's pause (REGISTER.md > Owners)
+        print("refusing to start: PAUSE file present (remove it to resume; only owners.json can_pause may)")
+        return 7
     r = Run(Path.cwd().resolve(), a.replay, a.as_of_version)
     try:
         meta = r.go()

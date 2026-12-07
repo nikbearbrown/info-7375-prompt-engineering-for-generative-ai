@@ -20,7 +20,9 @@ ALLOWED_SCHEMES = frozenset({"https"})
 
 # Files outside out/ that may be written only with --approve.
 PROTECTED_FILES = ("boards.json", "budget.json", "PLAN.md", "plan.json")
-WRITABLE_DIRS = ("out", "state", "notes")
+# JS5: approved/ added (the gate writes an approved batch there). approvals/ is deliberately NOT
+# writable by agent code: only agent/approve.py, the human's command, writes it.
+WRITABLE_DIRS = ("out", "state", "notes", "approved")
 
 
 class PolicyViolation(Exception):
