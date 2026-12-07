@@ -762,6 +762,7 @@ premortem, two by the shape check refusing the plan that specified it.
 | **A8** | A7's *explanation* was wrong: the race is not determined by the machine. Measured over 12 repeats | the next run on the same machine, which tore |
 | **A9** | the two-day memory becomes two *real* days: the seen-postings state over JS1's 2026-10-31 capture and JS2's 2026-11-11 one | re-reading the assignment, which asks for a posting that is gone |
 | **A10** | §4.1 says who may change a budget, and a test walks git to check the protocol was followed | re-reading the assignment: "budgets and who can change them" |
+| **A11** | the evidence matrix is about the *claims* — still live, new, remote status, work authorization, pay — not only about the scorer's arithmetic | re-reading the assignment, a third time |
 
 **A1 — rule 1 takes its roots from the plan.** The original wording made rule
 1 unfalsifiable. Fixed by declaring `"roots": ["V1", "V2"]` in
@@ -873,6 +874,22 @@ so the two-commit protocol is made checkable: a test walks
 `git log -p -- plan/plan.json` and asserts every commit that moves a budget
 has a predicted-effect file naming that budget.
 `reports/a10-predicted-effect.txt`.
+
+**A11 — the matrix was about the wrong thing.** The assignment names the
+claims it wants covered: still live, new, location or remote status, what the
+employer says about work authorization or sponsorship, pay. What §6 and
+`reports/evidence-matrix.md` cover is the tool server's arithmetic — which is
+*one row* of that matrix, the score row, and I built it as though it were the
+whole thing. The arithmetic matrix stays: it is the only row with a planted
+error caught by a check that separates two transcripts. A11 adds the other
+five rows, a claims layer where every claim carries the basis it came from,
+and a planted *summary* — one wrong number and one wrong fact — because the
+assignment's planted error is "a claim in the agent's summary whose number or
+fact differs from the trace". `reports/a11-predicted-effect.txt`.
+
+That is the third defect found by re-reading the assignment rather than by
+the review or by a test (A9, A10, A11), which is itself worth writing down:
+the thing I was least diligent about checking was the specification.
 
 ### 15.1 A note on §5's table
 
