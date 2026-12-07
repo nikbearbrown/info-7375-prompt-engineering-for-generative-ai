@@ -114,18 +114,26 @@ C2. Pick one posting the report says is gone (an HTTP 404 recheck). Open its URL
 
 For each claim, answer yes or no, and why: does the check fail differently from whatever produced the claim?
 
-| Claim | Check | Independent? | Why, in my words |
-|---|---|---|---|
-| Still live | separate per-job request | | |
-| New | set recomputation from the memory snapshot | | |
-| Location | raw field read without the producer's parser | | |
-| Remote | raw location field | | |
-| Sponsorship wording | quote found in the raw text | | |
-| Pay | amounts found in the raw compensation text | | |
+**Answered by Ashwin in chat on 2026-12-06**, after the live run and the three planted-error demos, and pasted here
+unchanged by Claude Code. Before writing, Ashwin had `EVIDENCE.md` §1 (mechanisms and results, no independence
+judgments). The check for each claim: still live = separate per-job request; new = set recomputation from the memory
+snapshot; location and remote = raw location field read without the producer's parser; sponsorship = quote found in
+the raw text; pay = amounts, unit and currency checked against the range's own sentence in the raw text.
 
-D2. Why does deciding which check counts as independent stay with me and not with Claude?
+**D1.**
 
-> 
+| Claim | Does the check fail differently? | Why |
+|---|---|---|
+| Still live | Yes, within limits. | A separate per-job request checks whether the posting is still listed instead of trusting the earlier collection. Both requests still depend on the same provider, so this does not prove the employer is actively hiring. |
+| New | Yes, for new-to-memory. | Recomputing the difference from the saved memory snapshot can catch the producer marking an existing ID as new. It does not prove when the job was published, and incorrect IDs or an incomplete baseline can affect both. |
+| Location | Yes, for field accuracy. | The checker reads the raw location field without the producer’s parser, so it can catch a normalization or reporting mistake. It cannot establish whether the employer’s location information is accurate. |
+| Remote | Yes for checking the field; no for proving eligibility. | Reading the raw location can catch a report that changes the source wording. “Remote” alone does not establish that Supriya can work from Boston or anywhere in the US. |
+| Sponsorship wording | Yes for quote presence; no for its meaning. | Finding the quote in the raw text can catch an invented quote. It does not establish that the quote supports a sponsorship conclusion. Missing wording stays insufficient. |
+| Pay | Yes, within the checker’s limits. | A separate reader compares the displayed amounts, unit and currency with the source sentence. The final demo caught all seven planted errors. That does not make the check complete: nearby wording can still mislead it, and information in another sentence can cause a false alarm. |
+
+*Question D2: why does deciding which check counts as independent stay with me and not with Claude?*
+
+**D2.** Deciding which check counts as independent stays with me because different code does not automatically mean different failure modes. I need to consider what each check actually establishes, what it shares with the producer and what remains unchecked. Claude can explain the mechanism and run tests, but I am responsible for the evidence I accept and the claims I sign off on.
 
 ## Part E: the two watchers
 
