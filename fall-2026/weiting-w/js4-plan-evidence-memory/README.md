@@ -57,7 +57,7 @@ not rewrite the history to make it look clean.
 ```
 cd fall-2026/weiting-w/js4-plan-evidence-memory
 python3 -m pip install -r requirements-dev.txt
-python3 -m pytest -q                      # 223 tests
+python3 -m pytest -q                      # 225 tests
 
 python3 -m plan.runner --shape-only       # PLAN.md section 7, then stop
 python3 -m plan.runner                    # halts at the human gate, exit 2
@@ -473,7 +473,7 @@ because a limit fitted to a result has stopped being a limit.
 different ways. The run opened no socket, so the run alone proves nothing
 (premortem P2).
 
-## Twelve amendments, all before the gate
+## Thirteen amendments, all before the gate
 
 Each has its predicted effect in `reports/a<N>-predicted-effect.txt`,
 committed before its code moved, and a test that pins it. Three of the six
@@ -494,6 +494,7 @@ document commits also carried code they should not have:
 | **A10** | §4.1 says who may change a budget, and a test walks git to check the protocol was followed | re-reading the assignment: "budgets and who can change them" |
 | **A11** | the matrix is about the *claims*, not only the scorer's arithmetic | re-reading the assignment, a third time |
 | **A12** | the pay and liveness generators were wrong; the checks found them | `reports/a11-observed.txt` |
+| **A13** | two watchers of two *boards*, a second scoring scheme, notes that hold posting text as data | re-reading the assignment, a fourth time |
 
 Four of A5's five predictions held and one was wrong — `bytes_read` landed
 *below* the range I committed to, in the direction I had not written a clause
@@ -501,9 +502,16 @@ for. `reports/a5-observed.txt`. A6's six predictions all held, including the
 one I had flagged as unverified by hand.
 
 A7 exists because the folder was run on a second machine, which is the only
-way three of the last five defects were going to be found. **A8 exists
-because A7 was wrong**, one hour after it was written, and the thing that
-caught it was running the same command twice.
+way those defects were going to be found. **A8 exists because A7 was wrong**,
+one hour after it was written, and the thing that caught it was running the
+same command twice.
+
+**A9, A10, A11, A12 and A13 exist because I re-read the assignment.** Not
+because of the premortem, not because of the review, and not because of a
+test. `FRICTIONAL.md` §14 has the table of what I had built against what was
+asked for. I built an apparatus for proving the plan came before the code,
+and the thing I was least rigorous about was reading what the plan was
+supposed to contain.
 
 ## Not claiming
 
@@ -542,4 +550,4 @@ caught it was running the same command twice.
 | `memory/facts.jsonl` | 96 facts in two versions: rules, buckets, board counts |
 | `memory/seen.jsonl` | 983 lines: the seen-postings state over two real days |
 | `notes/` | what the workers wrote, locked and unlocked |
-| `tests/` | 223 tests |
+| `tests/` | 225 tests |

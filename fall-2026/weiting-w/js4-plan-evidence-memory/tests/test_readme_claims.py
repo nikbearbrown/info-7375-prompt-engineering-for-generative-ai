@@ -301,6 +301,27 @@ def test_the_budget_observations_are_rounded_from_the_real_ones(readme, run_log)
         assert obs[key] < bound, (label, obs[key], bound)
 
 
+def test_the_amendment_table_lists_every_amendment(readme):
+    """One row per reports/a<N>-predicted-effect.txt, and no more."""
+    files = sorted(int(re.search(r"a(\d+)-", p.name).group(1))
+                   for p in (ROOT / "reports").glob("a*-predicted-effect.txt"))
+    assert files == list(range(1, len(files) + 1)), files
+    for n in files:
+        assert re.search(rf"^\| \*\*A{n}\*\* \|", readme, re.M), n
+    assert not re.search(rf"\*\*A{len(files) + 1}\*\*", readme)
+    words = {13: "Thirteen", 12: "Twelve", 11: "Eleven", 10: "Ten"}
+    assert f"## {words[len(files)]} amendments" in readme
+
+
+def test_every_amendment_has_a_prediction_written_before_its_code(readme):
+    for p in sorted((ROOT / "reports").glob("a*-predicted-effect.txt")):
+        text = p.read_text()
+        assert "before the code" in text or "before the measurement" in text, p
+        assert "PREDICTED EFFECT" in text, p
+        assert "HOW IT COULD BE WRONG" in text, p
+        assert "PINNED BY" in text, p
+
+
 # -- the four figures carried over from JS3 -------------------------------
 
 def test_the_js3_heldout_figures_against_js3s_own_artifact(flat):
