@@ -37,6 +37,8 @@
   - the shrink guard was never exercised;
   - a step that feeds the notes to a model wasn't built.
 
+  Both of the last two were addressed at 11:07–11:08 PM (below).
+
 ## Dec 6, 11:05–11:10 PM: "Can we improve js4 in 20 mins anything?"
 
 - **What happened:** Claude picked the two "Not checked" items that could become evidence in the time: the never-fired shrink guard, and a step that feeds the notes to a model.
@@ -44,3 +46,8 @@
 - **The notes fed to a model:** with the injected text included, Claude named the injection and ignored it.
 - **Unresolved:** a subtler injection with a real-looking link.
 
+
+## Dec 6, about 11:12 PM: signed
+
+- **What happened:** Hemanth asked once more whether anything else could be improved. Claude recommended submitting, and listed the remaining gaps: a subtler injection, the 63 unchecked liveness lookups, and zero-change writes. They are in the sign-off's "Not checked".
+- **The sign-off:** Hemanth signed: "Sign it: Hemanth Rayudu, Dec 6, 2026".

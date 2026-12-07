@@ -85,7 +85,9 @@ Not checked:  63 Anthropic postings over the liveness budget (kept "listed when 
 Not claiming: that the two workers are independent judges (same code, same model);
               that a verified claim is true beyond what its check reads (e.g. the first pay range);
               that the day-1 run happened on Nov 20: it is a replay of that day's saved response
-Signed or withheld: ____________
+Signed or withheld: Hemanth Rayudu, Dec 6, 2026
+              (Hemanth's reply in chat: "Sign it: Hemanth Rayudu, Dec 6, 2026"; typed into this
+              file by Claude Code)
 ```
 
 ## Driver's seat
