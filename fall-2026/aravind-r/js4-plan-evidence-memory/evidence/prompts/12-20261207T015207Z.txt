@@ -1,0 +1,33 @@
+# Prompt 12 of 12 sent by Aravind to Claude Code in this session, received 2026-12-07T01:52:07Z (UTC).
+# The text below the line is verbatim. It arrived as one pasted block; the app's wrapper tag around it is not included.
+# ----------------------------------------------------------------
+Answers to your three questions, plus final edits. Then finish.
+
+1. SIGNOFF.md — replace the "Why deciding independence stays mine" paragraph with exactly:
+
+When the agent's liveness check (code Claude Code wrote) reported posting 8172510 gone, I didn't take its 404 on trust: I opened the URL myself in a browser, a different client with different code, and saw the same 404. That check can still be wrong in its own ways, since it covers one posting and a later moment, but it can't share the agent's mistakes, and that's the independence I was after. Claude Code couldn't make that judgment because it wrote both the generator and the checks; an agent grading its own homework has no outside view, and if it misunderstood the requirement, the code and the test share that misunderstanding and agree perfectly.
+
+2. Review prompt (evidence/review/20261206-review-prompt.md): replace my local path with the repo-relative path, and add to the file's header: "Local path replaced with the repo-relative path for privacy; otherwise verbatim."
+
+3. Deadline. Both dates are right at different times:
+   - FRICTIONAL #15, replace with exactly:
+     "15. Timing. The posted due date was Tuesday, Dec 1. It was moved to Sunday, Dec 6, 11:59 pm ET because we had an exam the week before."
+   - evidence/prompts/01 header, add:
+     "Pasted from the revised assignment sheet; the due date was moved from Dec 1 to Dec 6."
+     [If you changed the date yourself, use instead: "I edited the due date in this paste from Dec 1 to the extended deadline, Dec 6; the rest is verbatim."]
+
+4. FRICTIONAL — add before "Accepted / modified / rejected":
+   "16. Next time: separate models by role (e.g. Claude Code for fetching and filtering, a different model for evaluation, a small open-weight model for token-heavy grunt work), so the checker doesn't share the generator's model. Even then, a different model isn't automatically independent if it reads the same text."
+   And add one sentence to FRICTIONAL #14: "Claude Code once ran an unscoped git log that printed classmates' commit subjects; it opened no files and re-ran the command scoped to the JS4 folder."
+
+5. Prompts: commit them. First scan all of evidence/prompts/ for personal data (local paths, emails, phone numbers, real résumé content, real job-search details, real names other than mine and the instructor's). Redact anything found and note it in that file's header. Add to evidence/prompts/README.md: "My side of the Claude Code session only, not full transcripts; scanned for personal data."
+
+6. Verify: no placeholder text anywhere in the JS4 folder (search for "<PASTE", "<YOUR", "TBD" outside posting data). Every edit above applied exactly.
+
+7. Finish:
+   - Run the suite twice (normal PATH; stub + node PATH) and save both outputs.
+   - Commit (no co-authorship trailer). Push to fork. Print the full hash and the fork folder permalink at that hash.
+   - From the repo root, rebuild the zip:
+     git archive --format=zip --prefix=js4-plan-evidence-memory/ -o "../Assignments/JS4/Ravi_Aravind_INFO7375_JS4.zip" HEAD:fall-2026/aravind-r/js4-plan-evidence-memory
+   - Print SHA-256 and size; confirm every blob hash matches the pushed commit.
+   - Confirm the working tree is clean. Stop.

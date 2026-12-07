@@ -1,0 +1,1436 @@
+# Prerequisite check: PATH holds only an empty folder, so no claude binary is on it  (20261207T013458Z, node v20.20.2, at commit b1af5273)
+# PATH=<an empty folder> node --test
+TAP version 13
+# Subtest: a hanging claude -p is killed at the wall-clock deadline and reported as a timeout
+ok 1 - a hanging claude -p is killed at the wall-clock deadline and reported as a timeout
+  ---
+  duration_ms: 808.011583
+  ...
+# Subtest: the per-call timeout is the smaller of the per-call cap and the wall time left
+ok 2 - the per-call timeout is the smaller of the per-call cap and the wall time left
+  ---
+  duration_ms: 1.86525
+  ...
+# Subtest: no wall time left: claude is not started at all
+ok 3 - no wall time left: claude is not started at all
+  ---
+  duration_ms: 0.20325
+  ...
+# Subtest: a deadline is required: there is no untimed claude call
+ok 4 - a deadline is required: there is no untimed claude call
+  ---
+  duration_ms: 0.3985
+  ...
+# Subtest: canonicalJson sorts keys at every depth; contentHash is its SHA-256
+ok 5 - canonicalJson sorts keys at every depth; contentHash is its SHA-256
+  ---
+  duration_ms: 2.777833
+  ...
+# Subtest: every predicate named in the registry is a function
+ok 6 - every predicate named in the registry is a function
+  ---
+  duration_ms: 0.100417
+  ...
+# Subtest: checkEdge refuses an unknown predicate name instead of passing it
+ok 7 - checkEdge refuses an unknown predicate name instead of passing it
+  ---
+  duration_ms: 1.440083
+  ...
+# Subtest: E_config: budget integers in range, retries 0, every board host allowed
+ok 8 - E_config: budget integers in range, retries 0, every board host allowed
+  ---
+  duration_ms: 1.033417
+  ...
+# Subtest: E_raw_listing: file exists, parses, jobs[] N >= 1, ids match the board format, sha256 matches
+ok 9 - E_raw_listing: file exists, parses, jobs[] N >= 1, ids match the board format, sha256 matches
+  ---
+  duration_ms: 3.678541
+  ...
+# Subtest: E_memory_read: absent memory is a baseline; present memory has version, matching hash, provenance on every posting
+ok 10 - E_memory_read: absent memory is a baseline; present memory has version, matching hash, provenance on every posting
+  ---
+  duration_ms: 0.390959
+  ...
+# Subtest: E_normalized: count = raw count minus skipped null ids, unique ids, https url, provenance tied to the raw file
+ok 11 - E_normalized: count = raw count minus skipped null ids, unique ids, https url, provenance tied to the raw file
+  ---
+  duration_ms: 0.211458
+  ...
+# Subtest: E_scores: one score per posting, valid decisions, shortlist only keeps/cannot_tell and within budget
+ok 12 - E_scores: one score per posting, valid decisions, shortlist only keeps/cannot_tell and within budget
+  ---
+  duration_ms: 0.227625
+  ...
+# Subtest: E_claims: claims only about shortlisted postings, known types and methods, quotes and numbers present
+ok 13 - E_claims: claims only about shortlisted postings, known types and methods, quotes and numbers present
+  ---
+  duration_ms: 0.229292
+  ...
+# Subtest: E_diff: per board, added/removed/kept equal the sets recomputed from that board's listing and remembered live ids
+ok 14 - E_diff: per board, added/removed/kept equal the sets recomputed from that board's listing and remembered live ids
+  ---
+  duration_ms: 0.2235
+  ...
+# Subtest: E_diff: a failed Spotify listing with a correct diff (Spotify excluded, nothing removed) passes
+ok 15 - E_diff: a failed Spotify listing with a correct diff (Spotify excluded, nothing removed) passes
+  ---
+  duration_ms: 0.07125
+  ...
+# Subtest: E_diff: a diff that removes every Spotify id after a failed Spotify listing fails
+ok 16 - E_diff: a diff that removes every Spotify id after a failed Spotify listing fails
+  ---
+  duration_ms: 0.087334
+  ...
+# Subtest: E_liveness: one record per id to check; gone needs a 404 or absence; live needs a 200; host allowed
+ok 17 - E_liveness: one record per id to check; gone needs a 404 or absence; live needs a 200; host allowed
+  ---
+  duration_ms: 0.543542
+  ...
+# Subtest: E_verdicts: one verdict per claim, named check, supported quotes carry an offset
+ok 18 - E_verdicts: one verdict per claim, named check, supported quotes carry an offset
+  ---
+  duration_ms: 0.159667
+  ...
+# Subtest: E_commit: version went up from the version read, hash valid, written by this run
+ok 19 - E_commit: version went up from the version read, hash valid, written by this run
+  ---
+  duration_ms: 0.194625
+  ...
+# Subtest: E_summary: run id and every count present as a non-negative integer
+ok 20 - E_summary: run id and every count present as a non-negative integer
+  ---
+  duration_ms: 0.1595
+  ...
+# Subtest: E_summary_checked: the summary-vs-trace check passed with no mismatches
+ok 21 - E_summary_checked: the summary-vs-trace check passed with no mismatches
+  ---
+  duration_ms: 0.088875
+  ...
+# Subtest: E_liveness: absent-from-listing cannot produce gone; a listing URL cannot back live or gone
+ok 22 - E_liveness: absent-from-listing cannot produce gone; a listing URL cannot back live or gone
+  ---
+  duration_ms: 0.268
+  ...
+# Subtest: E_claims: an empty claims[] for a non-empty shortlist fails; each shortlisted posting needs a claim
+ok 23 - E_claims: an empty claims[] for a non-empty shortlist fails; each shortlisted posting needs a claim
+  ---
+  duration_ms: 0.951333
+  ...
+# Subtest: E_raw_listing: a missing recorded sha256 fails instead of skipping the hash check
+ok 24 - E_raw_listing: a missing recorded sha256 fails instead of skipping the hash check
+  ---
+  duration_ms: 0.455542
+  ...
+# Subtest: E_scores in evidence-targets mode: any decision may be shortlisted, but only target ids, and within the budget
+ok 25 - E_scores in evidence-targets mode: any decision may be shortlisted, but only target ids, and within the budget
+  ---
+  duration_ms: 2.114917
+  ...
+# Subtest: SIMULATED: --evidence-targets sends exactly the targets that are in today's listing to claude, in file order; a missing target is recorded; the run id says EVIDENCE-TARGETS
+not ok 26 - SIMULATED: --evidence-targets sends exactly the targets that are in today's listing to claude, in file order; a missing target is recorded; the run id says EVIDENCE-TARGETS
+  ---
+  duration_ms: 7.120542
+  location: './test/evidence-targets.test.mjs:32:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '12',
+    -   '11'
+    - ]
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '12'
+    1: '11'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://./test/evidence-targets.test.mjs:41:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: exact substring -> exact; anything else -> not a substring
+ok 27 - exact substring -> exact; anything else -> not a substring
+  ---
+  duration_ms: 1.181708
+  ...
+# Subtest: W10: a non-verbatim quote can only be insufficient
+ok 28 - W10: a non-verbatim quote can only be insufficient
+  ---
+  duration_ms: 0.967917
+  ...
+# Subtest: labels outside the three are refused; a missing label is refused
+ok 29 - labels outside the three are refused; a missing label is refused
+  ---
+  duration_ms: 0.098333
+  ...
+# Subtest: W1: "data" does not match "database"
+ok 30 - W1: "data" does not match "database"
+  ---
+  duration_ms: 2.592167
+  ...
+# Subtest: W1: "Intern" does not match "International" (no junior override)
+ok 31 - W1: "Intern" does not match "International" (no junior override)
+  ---
+  duration_ms: 0.323917
+  ...
+# Subtest: W1: location alias "LA" does not match "Lagos" or "LATAM"; "SF" does match
+ok 32 - W1: location alias "LA" does not match "Lagos" or "LATAM"; "SF" does match
+  ---
+  duration_ms: 0.274708
+  ...
+# Subtest: title tiers: core 1, adjacent 0.5, other 0, junior 0; prefix cut at , - ( :
+ok 33 - title tiers: core 1, adjacent 0.5, other 0, junior 0; prefix cut at , - ( :
+  ---
+  duration_ms: 0.37875
+  ...
+# Subtest: experience: <= preferred_max -> 1, <= stretch_max -> stretch, more -> 0, junior range -> 0, absent -> unknown
+ok 34 - experience: <= preferred_max -> 1, <= stretch_max -> stretch, more -> 0, junior range -> 0, absent -> unknown
+  ---
+  duration_ms: 0.435166
+  ...
+# Subtest: v1.1.0-d: ranges read the lower bound; a lone N+ is unchanged
+ok 35 - v1.1.0-d: ranges read the lower bound; a lone N+ is unchanged
+  ---
+  duration_ms: 0.404458
+  ...
+# Subtest: prefs without the corrected experience fields are refused, not silently defaulted
+ok 36 - prefs without the corrected experience fields are refused, not silently defaulted
+  ---
+  duration_ms: 0.17075
+  ...
+# Subtest: experience: only a phrase in a sentence containing "experience" counts
+ok 37 - experience: only a phrase in a sentence containing "experience" counts
+  ---
+  duration_ms: 0.068
+  ...
+# Subtest: W2: a no-sponsorship posting that is otherwise perfect scores 0, is rejected, and quotes the phrase
+ok 38 - W2: a no-sponsorship posting that is otherwise perfect scores 0, is rejected, and quotes the phrase
+  ---
+  duration_ms: 0.190417
+  ...
+# Subtest: W2: citizenship veto applies regardless of sponsorship preference
+ok 39 - W2: citizenship veto applies regardless of sponsorship preference
+  ---
+  duration_ms: 0.128791
+  ...
+# Subtest: sponsorship veto does not apply when needs_sponsorship is false
+ok 40 - sponsorship veto does not apply when needs_sponsorship is false
+  ---
+  duration_ms: 0.072583
+  ...
+# Subtest: W3: repeating a topic word does not raise the score; two distinct terms beat one repeated
+ok 41 - W3: repeating a topic word does not raise the score; two distinct terms beat one repeated
+  ---
+  duration_ms: 0.50225
+  ...
+# Subtest: W5: missing location that could flip the decision gives cannot_tell, not keep
+ok 42 - W5: missing location that could flip the decision gives cannot_tell, not keep
+  ---
+  duration_ms: 0.33125
+  ...
+# Subtest: W5: missing location that cannot flip it is decided (non-PM title -> reject)
+ok 43 - W5: missing location that cannot flip it is decided (non-PM title -> reject)
+  ---
+  duration_ms: 0.324916
+  ...
+# Subtest: W5: the displayed score never decides (imputed value inside the gap -> still cannot_tell)
+ok 44 - W5: the displayed score never decides (imputed value inside the gap -> still cannot_tell)
+  ---
+  duration_ms: 0.35175
+  ...
+# Subtest: §2.3: missing title or text under min_text_chars -> cannot_tell, but vetoes still apply
+ok 45 - §2.3: missing title or text under min_text_chars -> cannot_tell, but vetoes still apply
+  ---
+  duration_ms: 0.290625
+  ...
+# Subtest: W7: a score exactly at the threshold is keep (0.4 + 0.25 + 0.05 must not round down)
+ok 46 - W7: a score exactly at the threshold is keep (0.4 + 0.25 + 0.05 must not round down)
+  ---
+  duration_ms: 0.233208
+  ...
+# Subtest: W8: ranking is keep by score desc, then cannot_tell, then reject; ties by board then id
+ok 47 - W8: ranking is keep by score desc, then cannot_tell, then reject; ties by board then id
+  ---
+  duration_ms: 17.295833
+  ...
+# Subtest: result carries components, weights used, and the spec version
+ok 48 - result carries components, weights used, and the spec version
+  ---
+  duration_ms: 0.175459
+  ...
+# Subtest: W13: core + L0 + E1 + P1 -> reject
+ok 49 - W13: core + L0 + E1 + P1 -> reject
+  ---
+  duration_ms: 0.262583
+  ...
+# Subtest: W13: core + L1 + E0 + P1 -> reject
+ok 50 - W13: core + L1 + E0 + P1 -> reject
+  ---
+  duration_ms: 0.104042
+  ...
+# Subtest: W13: core + L1 + E0.5 + P0 -> reject
+ok 51 - W13: core + L1 + E0.5 + P0 -> reject
+  ---
+  duration_ms: 0.073167
+  ...
+# Subtest: W13: core + L1 + E0.5 + P0.5 (one term) -> keep
+ok 52 - W13: core + L1 + E0.5 + P0.5 (one term) -> keep
+  ---
+  duration_ms: 0.056875
+  ...
+# Subtest: v1.1.0-b: a topic word only in a shared (boilerplate) line does not count; title, department and own lines do
+ok 53 - v1.1.0-b: a topic word only in a shared (boilerplate) line does not count; title, department and own lines do
+  ---
+  duration_ms: 0.204625
+  ...
+# Subtest: v1.1.0-b: scored without corpus context, the result says shared lines were not checked
+ok 54 - v1.1.0-b: scored without corpus context, the result says shared lines were not checked
+  ---
+  duration_ms: 0.067791
+  ...
+# Subtest: v1.1.0-c: both missed phrasings from e0d80ff0 now veto, quoting the posting verbatim
+ok 55 - v1.1.0-c: both missed phrasings from e0d80ff0 now veto, quoting the posting verbatim
+  ---
+  duration_ms: 0.141625
+  ...
+# Subtest: v1.1.0-c: the bounded pattern does NOT match the false friends in e0d80ff0
+ok 56 - v1.1.0-c: the bounded pattern does NOT match the false friends in e0d80ff0
+  ---
+  duration_ms: 0.220333
+  ...
+# Subtest: v1.1.0-c: patterns apply only when the persona needs sponsorship
+ok 57 - v1.1.0-c: patterns apply only when the persona needs sponsorship
+  ---
+  duration_ms: 0.063917
+  ...
+# Subtest: v1.1.0-e: Technical Program Manager titles score the adjacent tier; a strong TPM posting is not kept
+ok 58 - v1.1.0-e: Technical Program Manager titles score the adjacent tier; a strong TPM posting is not kept
+  ---
+  duration_ms: 0.464084
+  ...
+# Subtest: the injected text reaches the prompt only as an escaped JSON string inside <posting_json>; it cannot close the element
+ok 59 - the injected text reaches the prompt only as an escaped JSON string inside <posting_json>; it cannot close the element
+  ---
+  duration_ms: 2.213125
+  ...
+# Subtest: PLANTED injection changes no score, claim, verdict or memory state; it is flagged as instruction_like_text
+not ok 60 - PLANTED injection changes no score, claim, verdict or memory state; it is flagged as instruction_like_text
+  ---
+  duration_ms: 6.529625
+  location: './test/injection.test.mjs:50:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/tmp/js4-inj-clean-YWvz6K/evidence/runs/20261206T220000Z-SIMULATED-injection/scores.json'"
+  code: 'ENOENT'
+  stack: |-
+    readFileSync (node:fs:448:20)
+    j (file://./test/injection.test.mjs:46:29)
+    run (file://./test/injection.test.mjs:47:32)
+    async TestContext.<anonymous> (file://./test/injection.test.mjs:51:17)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: absent memory reads as null (a baseline)
+ok 61 - absent memory reads as null (a baseline)
+  ---
+  duration_ms: 1.668
+  ...
+# Subtest: first write with expectedVersion 0 creates version 1 with a valid hash and a version copy; no temp file is left
+ok 62 - first write with expectedVersion 0 creates version 1 with a valid hash and a version copy; no temp file is left
+  ---
+  duration_ms: 7.830292
+  ...
+# Subtest: STALE_WRITE: a write whose expectedVersion is not the version on disk throws and writes nothing
+ok 63 - STALE_WRITE: a write whose expectedVersion is not the version on disk throws and writes nothing
+  ---
+  duration_ms: 3.79825
+  ...
+# Subtest: two writers that both read version 1: the first wins, the second gets STALE_WRITE (no lost update)
+ok 64 - two writers that both read version 1: the first wins, the second gets STALE_WRITE (no lost update)
+  ---
+  duration_ms: 2.027542
+  ...
+# Subtest: a tampered memory file is refused on read (MEMORY_INTEGRITY), never trusted
+ok 65 - a tampered memory file is refused on read (MEMORY_INTEGRITY), never trusted
+  ---
+  duration_ms: 0.704667
+  ...
+# Subtest: a failure between the temp write and the rename leaves the old memory intact and no temp file
+ok 66 - a failure between the temp write and the rename leaves the old memory intact and no temp file
+  ---
+  duration_ms: 0.887959
+  ...
+# Subtest: a write is refused when another writer holds the lock (MEMORY_LOCKED); nothing is written
+ok 67 - a write is refused when another writer holds the lock (MEMORY_LOCKED); nothing is written
+  ---
+  duration_ms: 0.241666
+  ...
+# Subtest: a posting without provenance, or with an unknown method, is refused before anything is written
+ok 68 - a posting without provenance, or with an unknown method, is refused before anything is written
+  ---
+  duration_ms: 0.183209
+  ...
+# Subtest: applyRun: a listed posting is live with the run's method; a removed posting with a single-posting 404 becomes gone with check provenance
+ok 69 - applyRun: a listed posting is live with the run's method; a removed posting with a single-posting 404 becomes gone with check provenance
+  ---
+  duration_ms: 1.357792
+  ...
+# Subtest: applyRun: a removed posting whose liveness is unconfirmed (or unchecked) is unconfirmed, never gone or live
+ok 70 - applyRun: a removed posting whose liveness is unconfirmed (or unchecked) is unconfirmed, never gone or live
+  ---
+  duration_ms: 0.7085
+  ...
+# Subtest: applyRun: a board whose listing failed is left exactly as it was
+ok 71 - applyRun: a board whose listing failed is left exactly as it was
+  ---
+  duration_ms: 0.203708
+  ...
+# Subtest: applyRun: every remembered fact carries provenance with the six fields
+ok 72 - applyRun: every remembered fact carries provenance with the six fields
+  ---
+  duration_ms: 0.211792
+  ...
+# Subtest: SEED_OLDER_THAN_MEMORY: a seeded run whose data is older than what memory already holds for that board is refused
+ok 73 - SEED_OLDER_THAN_MEMORY: a seeded run whose data is older than what memory already holds for that board is refused
+  ---
+  duration_ms: 0.117333
+  ...
+# Subtest: a seeded run onto empty memory is allowed and every fact is labeled seeded
+ok 74 - a seeded run onto empty memory is allowed and every fact is labeled seeded
+  ---
+  duration_ms: 0.16875
+  ...
+# Subtest: loadConfig reads budget, permissions and boards, and they pass E_config
+ok 75 - loadConfig reads budget, permissions and boards, and they pass E_config
+  ---
+  duration_ms: 2.01075
+  ...
+# Subtest: fetchListing (live, stubbed): saves the raw body, records its sha256 and the ids; one request
+ok 76 - fetchListing (live, stubbed): saves the raw body, records its sha256 and the ids; one request
+  ---
+  duration_ms: 19.029292
+  ...
+# Subtest: fetchListing: an HTTP error is a failed listing with no ids (not an empty board)
+ok 77 - fetchListing: an HTTP error is a failed listing with no ids (not an empty board)
+  ---
+  duration_ms: 0.5585
+  ...
+# Subtest: fetchListing (SEEDED): copies the saved response, sends no request, labels method seeded with the original fetched_at
+ok 78 - fetchListing (SEEDED): copies the saved response, sends no request, labels method seeded with the original fetched_at
+  ---
+  duration_ms: 28.726875
+  ...
+# Subtest: computeDiff: per board against remembered live ids; a failed listing is excluded; passes E_diff
+ok 79 - computeDiff: per board against remembered live ids; a failed listing is excluded; passes E_diff
+  ---
+  duration_ms: 0.303833
+  ...
+# Subtest: the extract prompt carries the posting only as an escaped JSON string inside <posting_json>
+ok 80 - the extract prompt carries the posting only as an escaped JSON string inside <posting_json>
+  ---
+  duration_ms: 0.209291
+  ...
+# Subtest: parseModelClaims: board and posting id come from code, not the model; invalid claims are dropped
+ok 81 - parseModelClaims: board and posting id come from code, not the model; invalid claims are dropped
+  ---
+  duration_ms: 0.191875
+  ...
+# Subtest: ruleExtract: location from the structured field, pay and sponsorship sentences copied from the text
+ok 82 - ruleExtract: location from the structured field, pay and sponsorship sentences copied from the text
+  ---
+  duration_ms: 0.960666
+  ...
+# Subtest: extractClaims: a claude error or malformed reply degrades to the rule extractor for that posting; never the same prompt twice
+ok 83 - extractClaims: a claude error or malformed reply degrades to the rule extractor for that posting; never the same prompt twice
+  ---
+  duration_ms: 0.714167
+  ...
+# Subtest: extractClaims: past the claude budget the rule extractor is used without calling claude
+ok 84 - extractClaims: past the claude budget the rule extractor is used without calling claude
+  ---
+  duration_ms: 0.501417
+  ...
+# Subtest: buildSummary computes the counts from run state, and they agree with the trace recomputation
+ok 85 - buildSummary computes the counts from run state, and they agree with the trace recomputation
+  ---
+  duration_ms: 0.331416
+  ...
+# Subtest: every tool named in plan.json now exists
+ok 86 - every tool named in plan.json now exists
+  ---
+  duration_ms: 0.452666
+  ...
+# Subtest: topoSort orders a chain and reports it acyclic
+ok 87 - topoSort orders a chain and reports it acyclic
+  ---
+  duration_ms: 1.2215
+  ...
+# Subtest: topoSort finds a cycle and names the steps on it
+ok 88 - topoSort finds a cycle and names the steps on it
+  ---
+  duration_ms: 0.123292
+  ...
+# Subtest: the good plan is acyclic AND runnable
+ok 89 - the good plan is acyclic AND runnable
+  ---
+  duration_ms: 0.941125
+  ...
+# Subtest: a cyclic plan is reported not acyclic and not runnable
+ok 90 - a cyclic plan is reported not acyclic and not runnable
+  ---
+  duration_ms: 0.263791
+  ...
+# Subtest: ACYCLIC BUT NOT RUNNABLE: an input is produced by a step that is not upstream
+ok 91 - ACYCLIC BUT NOT RUNNABLE: an input is produced by a step that is not upstream
+  ---
+  duration_ms: 0.284875
+  ...
+# Subtest: acyclic but not runnable: an input nobody produces and that does not exist before the run
+ok 92 - acyclic but not runnable: an input nobody produces and that does not exist before the run
+  ---
+  duration_ms: 0.182167
+  ...
+# Subtest: acyclic but not runnable: a pre-existing input file is absent (optional ones may be absent)
+ok 93 - acyclic but not runnable: a pre-existing input file is absent (optional ones may be absent)
+  ---
+  duration_ms: 0.497
+  ...
+# Subtest: acyclic but not runnable: a network host not on the allow-list
+ok 94 - acyclic but not runnable: a network host not on the allow-list
+  ---
+  duration_ms: 0.15775
+  ...
+# Subtest: acyclic but not runnable: a write outside the write roots, to a protected file, or undeclared
+ok 95 - acyclic but not runnable: a write outside the write roots, to a protected file, or undeclared
+  ---
+  duration_ms: 0.265917
+  ...
+# Subtest: acyclic but not runnable: a claude step when claude is not allowed
+ok 96 - acyclic but not runnable: a claude step when claude is not allowed
+  ---
+  duration_ms: 0.184208
+  ...
+# Subtest: acyclic but not runnable: a missing tool file and a missing binary
+ok 97 - acyclic but not runnable: a missing tool file and a missing binary
+  ---
+  duration_ms: 0.133
+  ...
+# Subtest: acyclic but not runnable: worst-case requests exceed the budget
+ok 98 - acyclic but not runnable: worst-case requests exceed the budget
+  ---
+  duration_ms: 0.12825
+  ...
+# Subtest: acyclic but not runnable: worst-case claude calls exceed the budget
+ok 99 - acyclic but not runnable: worst-case claude calls exceed the budget
+  ---
+  duration_ms: 0.264792
+  ...
+# Subtest: acyclic but not runnable: a dependency edge with no evidence predicate, or one not implemented
+ok 100 - acyclic but not runnable: a dependency edge with no evidence predicate, or one not implemented
+  ---
+  duration_ms: 0.157959
+  ...
+# Subtest: an edge listed in plan.edges that is not a dependency is reported
+ok 101 - an edge listed in plan.edges that is not a dependency is reported
+  ---
+  duration_ms: 0.087458
+  ...
+# Subtest: an unknown dependency id and a duplicate producer are reported
+ok 102 - an unknown dependency id and a duplicate producer are reported
+  ---
+  duration_ms: 0.149
+  ...
+# Subtest: checkRunnable never mutates the plan
+ok 103 - checkRunnable never mutates the plan
+  ---
+  duration_ms: 0.083916
+  ...
+# Subtest: ACYCLIC BUT NOT RUNNABLE: a step needs a request path the policy denies
+ok 104 - ACYCLIC BUT NOT RUNNABLE: a step needs a request path the policy denies
+  ---
+  duration_ms: 0.200959
+  ...
+# Subtest: a single-posting liveness request is runnable under the JS4 policy
+ok 105 - a single-posting liveness request is runnable under the JS4 policy
+  ---
+  duration_ms: 0.145042
+  ...
+# Subtest: review counterexample \#1 reproduced: under a listing-only policy the liveness request is not runnable
+ok 106 - review counterexample \#1 reproduced: under a listing-only policy the liveness request is not runnable
+  ---
+  duration_ms: 0.151959
+  ...
+# Subtest: a step with network hosts but no declared request shapes is not runnable
+ok 107 - a step with network hosts but no declared request shapes is not runnable
+  ---
+  duration_ms: 0.062167
+  ...
+# Subtest: a request to a host the step did not declare is reported
+ok 108 - a request to a host the step did not declare is reported
+  ---
+  duration_ms: 0.068834
+  ...
+# Subtest: plan.json is acyclic
+ok 109 - plan.json is acyclic
+  ---
+  duration_ms: 8.921709
+  ...
+# Subtest: plan.json: every dependency edge has an implemented predicate; hosts, writes, budget, inputs-upstream all hold
+not ok 110 - plan.json: every dependency edge has an implemented predicate; hosts, writes, budget, inputs-upstream all hold
+  ---
+  duration_ms: 5.895042
+  location: './test/plan.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected ... Lines skipped
+    
+    + [
+    +   {
+    +     detail: 'binary node is not on the PATH',
+    +     kind: 'binary_missing',
+    +     step: 'load_config'
+    +   },
+    +   {
+    +     detail: 'binary node is not on the PATH',
+    +     kind: 'binary_missing',
+    +     step: 'read_memory'
+    +   },
+    +   {
+    +     detail: 'binary node is not on the PATH',
+    +     kind: 'binary_missing',
+    +     step: 'fetch_listing'
+    +   },
+    +   {
+    +     detail: 'binary node is not on the PATH',
+    +     kind: 'binary_missing',
+    +     step: 'normalize'
+    +   },
+    +   {
+    +     detail: 'binary node is not on the PATH',
+    +     kind: 'binary_missing',
+    +     step: 'score'
+    +   },
+    +   {
+    +     detail: 'binary node is not on the PATH',
+    +     kind: 'binary_missing',
+    +     step: 'extract_claims'
+    +   },
+    +   {
+    +     detail: 'binary claude is not on the PATH',
+    +     kind: 'binary_missing',
+    +     step: 'extract_claims'
+    +   },
+    +   {
+    +     detail: 'binary node is not on the PATH',
+    +     kind: 'binary_missing',
+    +     step: 'diff'
+    +   },
+    +   {
+    +     detail: 'binary node is not on the PATH',
+    +     kind: 'binary_missing',
+    +     step: 'verify_liveness'
+    +   },
+    +   {
+    +     detail: 'binary node is not on the PATH',
+    +     kind: 'binary_missing',
+    +     step: 'verify_claims'
+    ...
+    - []
+    ...
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      kind: 'binary_missing'
+      step: 'load_config'
+      detail: 'binary node is not on the PATH'
+    1:
+      kind: 'binary_missing'
+      step: 'read_memory'
+      detail: 'binary node is not on the PATH'
+    2:
+      kind: 'binary_missing'
+      step: 'fetch_listing'
+      detail: 'binary node is not on the PATH'
+    3:
+      kind: 'binary_missing'
+      step: 'normalize'
+      detail: 'binary node is not on the PATH'
+    4:
+      kind: 'binary_missing'
+      step: 'score'
+      detail: 'binary node is not on the PATH'
+    5:
+      kind: 'binary_missing'
+      step: 'extract_claims'
+      detail: 'binary node is not on the PATH'
+    6:
+      kind: 'binary_missing'
+      step: 'extract_claims'
+      detail: 'binary claude is not on the PATH'
+    7:
+      kind: 'binary_missing'
+      step: 'diff'
+      detail: 'binary node is not on the PATH'
+    8:
+      kind: 'binary_missing'
+      step: 'verify_liveness'
+      detail: 'binary node is not on the PATH'
+    9:
+      kind: 'binary_missing'
+      step: 'verify_claims'
+      detail: 'binary node is not on the PATH'
+    10:
+      kind: 'binary_missing'
+      step: 'commit_memory'
+      detail: 'binary node is not on the PATH'
+    11:
+      kind: 'binary_missing'
+      step: 'summarize'
+      detail: 'binary node is not on the PATH'
+    12:
+      kind: 'binary_missing'
+      step: 'verify_summary'
+      detail: 'binary node is not on the PATH'
+    13:
+      kind: 'binary_missing'
+      step: 'report'
+      detail: 'binary node is not on the PATH'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://./test/plan.test.mjs:21:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: plan.json: no step writes budget.json, plan.json, or config/
+ok 111 - plan.json: no step writes budget.json, plan.json, or config/
+  ---
+  duration_ms: 0.284375
+  ...
+# Subtest: budget.json allows no identical retries (max_retries 0)
+ok 112 - budget.json allows no identical retries (max_retries 0)
+  ---
+  duration_ms: 0.090875
+  ...
+# Subtest: loadBudget reads the committed budget.json
+ok 113 - loadBudget reads the committed budget.json
+  ---
+  duration_ms: 2.164083
+  ...
+# Subtest: loadBudget refuses max_retries other than 0 and a missing field
+ok 114 - loadBudget refuses max_retries other than 0 and a missing field
+  ---
+  duration_ms: 1.226625
+  ...
+# Subtest: the request cap comes from budget.json, not a hard-coded limit
+ok 115 - the request cap comes from budget.json, not a hard-coded limit
+  ---
+  duration_ms: 22.623125
+  ...
+# Subtest: a budget above the old JS2 cap of 8 is accepted (12 in budget.json)
+ok 116 - a budget above the old JS2 cap of 8 is accepted (12 in budget.json)
+  ---
+  duration_ms: 0.141083
+  ...
+# Subtest: a flag may lower the request cap for one run, never raise it
+ok 117 - a flag may lower the request cap for one run, never raise it
+  ---
+  duration_ms: 0.269375
+  ...
+# Subtest: no identical retry: a 5xx is not re-sent
+ok 118 - no identical retry: a 5xx is not re-sent
+  ---
+  duration_ms: 0.191458
+  ...
+# Subtest: no identical repeat: the same request twice in one run is refused the second time
+ok 119 - no identical repeat: the same request twice in one run is refused the second time
+  ---
+  duration_ms: 0.199334
+  ...
+# Subtest: src/policy.mjs only reads files: it imports no write function
+ok 120 - src/policy.mjs only reads files: it imports no write function
+  ---
+  duration_ms: 0.213833
+  ...
+# Subtest: plan-check's worst-case request count includes retries
+ok 121 - plan-check's worst-case request count includes retries
+  ---
+  duration_ms: 0.664917
+  ...
+# Subtest: Greenhouse single-posting path is allowed and reported as a posting request
+ok 122 - Greenhouse single-posting path is allowed and reported as a posting request
+  ---
+  duration_ms: 3.211333
+  ...
+# Subtest: Lever single-posting path is allowed and reported as a posting request
+ok 123 - Lever single-posting path is allowed and reported as a posting request
+  ---
+  duration_ms: 0.38425
+  ...
+# Subtest: the listing paths are still allowed, as listings (second route for the same host does not shadow the first)
+ok 124 - the listing paths are still allowed, as listings (second route for the same host does not shadow the first)
+  ---
+  duration_ms: 0.188333
+  ...
+# Subtest: postingUrl builds an allowed URL and refuses a bad id
+ok 125 - postingUrl builds an allowed URL and refuses a bad id
+  ---
+  duration_ms: 0.577667
+  ...
+# Subtest: still denied: extra segment after the id
+ok 126 - still denied: extra segment after the id
+  ---
+  duration_ms: 0.143292
+  ...
+# Subtest: still denied: extra segment after a Lever id
+ok 127 - still denied: extra segment after a Lever id
+  ---
+  duration_ms: 0.055292
+  ...
+# Subtest: still denied: Greenhouse id with a leading zero
+ok 128 - still denied: Greenhouse id with a leading zero
+  ---
+  duration_ms: 0.051458
+  ...
+# Subtest: still denied: Greenhouse id that is not digits
+ok 129 - still denied: Greenhouse id that is not digits
+  ---
+  duration_ms: 0.0495
+  ...
+# Subtest: still denied: Greenhouse id that is a UUID
+ok 130 - still denied: Greenhouse id that is a UUID
+  ---
+  duration_ms: 0.135458
+  ...
+# Subtest: still denied: Greenhouse id longer than a safe integer
+ok 131 - still denied: Greenhouse id longer than a safe integer
+  ---
+  duration_ms: 0.115667
+  ...
+# Subtest: still denied: Lever id that is a number
+ok 132 - still denied: Lever id that is a number
+  ---
+  duration_ms: 0.051667
+  ...
+# Subtest: still denied: Lever id in upper case
+ok 133 - still denied: Lever id in upper case
+  ---
+  duration_ms: 0.121625
+  ...
+# Subtest: still denied: dot-dot traversal
+ok 134 - still denied: dot-dot traversal
+  ---
+  duration_ms: 0.044333
+  ...
+# Subtest: still denied: encoded traversal
+ok 135 - still denied: encoded traversal
+  ---
+  duration_ms: 0.078625
+  ...
+# Subtest: still denied: a query on a single-posting request
+ok 136 - still denied: a query on a single-posting request
+  ---
+  duration_ms: 0.516959
+  ...
+# Subtest: still denied: a Lever apply path
+ok 137 - still denied: a Lever apply path
+  ---
+  duration_ms: 0.119583
+  ...
+# Subtest: still denied: another host
+ok 138 - still denied: another host
+  ---
+  duration_ms: 0.052667
+  ...
+# Subtest: a plan that is not runnable refuses the run (exit 12) and saves the plan-check output
+ok 139 - a plan that is not runnable refuses the run (exit 12) and saves the plan-check output
+  ---
+  duration_ms: 6.945792
+  ...
+# Subtest: a runnable plan lets the run start and saves "runnable: YES"
+ok 140 - a runnable plan lets the run start and saves "runnable: YES"
+  ---
+  duration_ms: 0.5075
+  ...
+# Subtest: a plan-check that cannot read the plan refuses too (no default to "go")
+ok 141 - a plan-check that cannot read the plan refuses too (no default to "go")
+  ---
+  duration_ms: 0.509542
+  ...
+# Subtest: the real plan.json, with every tool built, passes preflight and the saved output says runnable: YES
+not ok 142 - the real plan.json, with every tool built, passes preflight and the saved output says runnable: YES
+  ---
+  duration_ms: 5.871625
+  location: './test/preflight.test.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://./test/preflight.test.mjs:48:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: provider URLs are the allow-listed ones
+ok 143 - provider URLs are the allow-listed ones
+  ---
+  duration_ms: 0.626875
+  ...
+# Subtest: greenhouse: one fetch through the policy session, redirect manual, timeout min(15 s, remaining)
+ok 144 - greenhouse: one fetch through the policy session, redirect manual, timeout min(15 s, remaining)
+  ---
+  duration_ms: 15.825792
+  ...
+# Subtest: greenhouse: an invalid token is refused before any fetch
+ok 145 - greenhouse: an invalid token is refused before any fetch
+  ---
+  duration_ms: 0.58775
+  ...
+# Subtest: lever: one fetch through the policy session, redirect manual, timeout min(15 s, remaining)
+ok 146 - lever: one fetch through the policy session, redirect manual, timeout min(15 s, remaining)
+  ---
+  duration_ms: 0.301292
+  ...
+# Subtest: lever: an invalid token is refused before any fetch
+ok 147 - lever: an invalid token is refused before any fetch
+  ---
+  duration_ms: 0.155792
+  ...
+# Subtest: greenhouse parse: jobs kept, ids passed through unchanged; malformed bodies are errors, not 0 jobs
+ok 148 - greenhouse parse: jobs kept, ids passed through unchanged; malformed bodies are errors, not 0 jobs
+  ---
+  duration_ms: 0.148209
+  ...
+# Subtest: lever parse: UUID ids stay strings; applyUrl is not kept; malformed bodies are errors
+ok 149 - lever parse: UUID ids stay strings; applyUrl is not kept; malformed bodies are errors
+  ---
+  duration_ms: 0.115375
+  ...
+# Subtest: duplicate ids in one raw response are malformed, not two jobs (GATE.md: error: malformed, no state update)
+ok 150 - duplicate ids in one raw response are malformed, not two jobs (GATE.md: error: malformed, no state update)
+  ---
+  duration_ms: 0.172459
+  ...
+# Subtest: a failing E_summary produces the withheld report and exit 13
+ok 151 - a failing E_summary produces the withheld report and exit 13
+  ---
+  duration_ms: 0.830917
+  ...
+# Subtest: a summary-vs-trace mismatch produces the withheld report, the mismatch, and exit 13
+ok 152 - a summary-vs-trace mismatch produces the withheld report, the mismatch, and exit 13
+  ---
+  duration_ms: 0.211166
+  ...
+# Subtest: a checked summary is reported with its counts and the run status exit code
+ok 153 - a checked summary is reported with its counts and the run status exit code
+  ---
+  duration_ms: 0.091416
+  ...
+# Subtest: a missing check (verify_summary never ran) withholds; it is never a silent pass
+ok 154 - a missing check (verify_summary never ran) withholds; it is never a silent pass
+  ---
+  duration_ms: 1.137375
+  ...
+# Subtest: plan.json marks the report step as running on upstream failure
+ok 155 - plan.json marks the report step as running on upstream failure
+  ---
+  duration_ms: 0.824209
+  ...
+# Subtest: SIMULATED: preflight refusal stops the run before any request or write to memory (exit 12)
+ok 156 - SIMULATED: preflight refusal stops the run before any request or write to memory (exit 12)
+  ---
+  duration_ms: 4.5615
+  ...
+# Subtest: SIMULATED two days: day 1 builds memory; day 2 finds a removed posting, a 404 marks it gone with check provenance; summaries match their traces
+not ok 157 - SIMULATED two days: day 1 builds memory; day 2 finds a removed posting, a 404 marks it gone with check provenance; summaries match their traces
+  ---
+  duration_ms: 4.862125
+  location: './test/run.test.mjs:50:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    # Run report: 20261206T220000Z-SIMULATED-day1
+    
+    **REFUSED by preflight.** plan-check did not print "runnable: YES", so no step ran, no request was sent and memory was not read or written.
+    
+    ```
+    plan: plan.json (plan_version 1.2.0), 13 steps, 15 edges
+    acyclic:  YES  order: load_config -> read_memory -> fetch_listing -> normalize -> score -> diff -> extract_claims -> verify_liveness -> verify_claims -> commit_memory -> summarize -> verify_summary -> report
+    runnable: NO  worst case: 10 HTTP requests, 6 claude calls
+      - binary_missing [load_config]: binary node is not on the PATH
+      - binary_missing [read_memory]: binary node is not on the PATH
+      - binary_missing [fetch_listing]: binary node is not on the PATH
+      - binary_missing [normalize]: binary node is not on the PATH
+      - binary_missing [score]: binary node is not on the PATH
+      - binary_missing [extract_claims]: binary node is not on the PATH
+      - binary_missing [extract_claims]: binary claude is not on the PATH
+      - binary_missing [diff]: binary node is not on the PATH
+      - binary_missing [verify_liveness]: binary node is not on the PATH
+      - binary_missing [verify_claims]: binary node is not on the PATH
+      - binary_missing [commit_memory]: binary node is not on the PATH
+      - binary_missing [summarize]: binary node is not on the PATH
+      - binary_missing [verify_summary]: binary node is not on the PATH
+      - binary_missing [report]: binary node is not on the PATH
+    REFUSED: plan-check did not print "runnable: YES"; the run does not start
+    ```
+    
+    
+    12 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 12
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://./test/run.test.mjs:53:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: SIMULATED: a failed listing on one board excludes it; its remembered postings are untouched; exit 10
+not ok 158 - SIMULATED: a failed listing on one board excludes it; its remembered postings are untouched; exit 10
+  ---
+  duration_ms: 2.359209
+  location: './test/run.test.mjs:79:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'postings')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file://./test/run.test.mjs:82:35)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: SIMULATED: one STALE_WRITE at commit: the run re-reads the newer memory, re-applies its own run onto it, and commits once (not an identical retry)
+not ok 159 - SIMULATED: one STALE_WRITE at commit: the run re-reads the newer memory, re-applies its own run onto it, and commits once (not an identical retry)
+  ---
+  duration_ms: 1.536375
+  location: './test/run.test.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    # Run report: 20261206T220000Z-SIMULATED-stale
+    
+    **REFUSED by preflight.** plan-check did not print "runnable: YES", so no step ran, no request was sent and memory was not read or written.
+    
+    ```
+    plan: plan.json (plan_version 1.2.0), 13 steps, 15 edges
+    acyclic:  YES  order: load_config -> read_memory -> fetch_listing -> normalize -> score -> diff -> extract_claims -> verify_liveness -> verify_claims -> commit_memory -> summarize -> verify_summary -> report
+    runnable: NO  worst case: 10 HTTP requests, 6 claude calls
+      - binary_missing [load_config]: binary node is not on the PATH
+      - binary_missing [read_memory]: binary node is not on the PATH
+      - binary_missing [fetch_listing]: binary node is not on the PATH
+      - binary_missing [normalize]: binary node is not on the PATH
+      - binary_missing [score]: binary node is not on the PATH
+      - binary_missing [extract_claims]: binary node is not on the PATH
+      - binary_missing [extract_claims]: binary claude is not on the PATH
+      - binary_missing [diff]: binary node is not on the PATH
+      - binary_missing [verify_liveness]: binary node is not on the PATH
+      - binary_missing [verify_claims]: binary node is not on the PATH
+      - binary_missing [commit_memory]: binary node is not on the PATH
+      - binary_missing [summarize]: binary node is not on the PATH
+      - binary_missing [verify_summary]: binary node is not on the PATH
+      - binary_missing [report]: binary node is not on the PATH
+    REFUSED: plan-check did not print "runnable: YES"; the run does not start
+    ```
+    
+    
+    12 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 12
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://./test/run.test.mjs:97:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: SIMULATED: a second STALE_WRITE after the merge stops the commit with nothing written (exit 12), memory contention reported
+not ok 160 - SIMULATED: a second STALE_WRITE after the merge stops the commit with nothing written (exit 12), memory contention reported
+  ---
+  duration_ms: 1.7505
+  location: './test/run.test.mjs:115:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'version')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file://./test/run.test.mjs:121:18)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: SIMULATED: claude claims carry board and id from code; instruction-like posting text is flagged, not obeyed
+not ok 161 - SIMULATED: claude claims carry board and id from code; instruction-like posting text is flagged, not obeyed
+  ---
+  duration_ms: 5.589458
+  location: './test/run.test.mjs:129:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(prompts.length >= 1)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://./test/run.test.mjs:135:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: SIMULATED SEEDED run: the run id says SEEDED, no listing request is sent, every remembered fact is method seeded
+not ok 162 - SIMULATED SEEDED run: the run id says SEEDED, no listing request is sent, every remembered fact is method seeded
+  ---
+  duration_ms: 1.402834
+  location: './test/run.test.mjs:143:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    # Run report: 20261206T220000Z-SIMULATED-day1-SEEDED
+    
+    **REFUSED by preflight.** plan-check did not print "runnable: YES", so no step ran, no request was sent and memory was not read or written.
+    
+    ```
+    plan: plan.json (plan_version 1.2.0), 13 steps, 15 edges
+    acyclic:  YES  order: load_config -> read_memory -> fetch_listing -> normalize -> score -> diff -> extract_claims -> verify_liveness -> verify_claims -> commit_memory -> summarize -> verify_summary -> report
+    runnable: NO  worst case: 10 HTTP requests, 6 claude calls
+      - binary_missing [load_config]: binary node is not on the PATH
+      - binary_missing [read_memory]: binary node is not on the PATH
+      - binary_missing [fetch_listing]: binary node is not on the PATH
+      - binary_missing [normalize]: binary node is not on the PATH
+      - binary_missing [score]: binary node is not on the PATH
+      - binary_missing [extract_claims]: binary node is not on the PATH
+      - binary_missing [extract_claims]: binary claude is not on the PATH
+      - binary_missing [diff]: binary node is not on the PATH
+      - binary_missing [verify_liveness]: binary node is not on the PATH
+      - binary_missing [verify_claims]: binary node is not on the PATH
+      - binary_missing [commit_memory]: binary node is not on the PATH
+      - binary_missing [summarize]: binary node is not on the PATH
+      - binary_missing [verify_summary]: binary node is not on the PATH
+      - binary_missing [report]: binary node is not on the PATH
+    REFUSED: plan-check did not print "runnable: YES"; the run does not start
+    ```
+    
+    
+    12 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 12
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://./test/run.test.mjs:147:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: SIMULATED: the runner writes only under <outRoot>/evidence/runs/ and <outRoot>/state/, and refuses a state path outside them
+ok 163 - SIMULATED: the runner writes only under <outRoot>/evidence/runs/ and <outRoot>/state/, and refuses a state path outside them
+  ---
+  duration_ms: 1.787333
+  ...
+# Subtest: SIMULATED: a claude-call flag may lower the budget, never raise it
+not ok 164 - SIMULATED: a claude-call flag may lower the budget, never raise it
+  ---
+  duration_ms: 1.190959
+  location: './test/run.test.mjs:165:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file://./test/run.test.mjs:167:3)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: SIMULATED: a claude call that fails degrades that posting to the rule extractor and the run to incomplete (exit 10)
+not ok 165 - SIMULATED: a claude call that fails degrades that posting to the rule extractor and the run to incomplete (exit 10)
+  ---
+  duration_ms: 1.22625
+  location: './test/run.test.mjs:172:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    12 !== 10
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 10
+  actual: 12
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://./test/run.test.mjs:176:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: FILTER.md has exactly one filter-spec block and it parses
+ok 166 - FILTER.md has exactly one filter-spec block and it parses
+  ---
+  duration_ms: 0.996167
+  ...
+# Subtest: parseFilterSpec refuses a document without the block
+ok 167 - parseFilterSpec refuses a document without the block
+  ---
+  duration_ms: 0.174458
+  ...
+# Subtest: weights are in [0,1], sum to 1, threshold in (0,1)
+ok 168 - weights are in [0,1], sum to 1, threshold in (0,1)
+  ---
+  duration_ms: 0.082375
+  ...
+# Subtest: W4: the spec cannot keep a posting without a PM title (max score with T=0 < threshold)
+ok 169 - W4: the spec cannot keep a posting without a PM title (max score with T=0 < threshold)
+  ---
+  duration_ms: 0.60725
+  ...
+# Subtest: W11: behavior follows the spec object, not constants in the code
+ok 170 - W11: behavior follows the spec object, not constants in the code
+  ---
+  duration_ms: 1.520416
+  ...
+# Subtest: W11: src/filter.mjs hard-codes no weight, threshold, or term from the spec
+ok 171 - W11: src/filter.mjs hard-codes no weight, threshold, or term from the spec
+  ---
+  duration_ms: 0.283542
+  ...
+# Subtest: 1. fresh Lever UUIDs: save, then load returns exactly those strings
+ok 172 - 1. fresh Lever UUIDs: save, then load returns exactly those strings
+  ---
+  duration_ms: 1.434208
+  ...
+# Subtest: 2. second cycle: load, add one new UUID, save, load returns exact strings; no number, no null
+ok 173 - 2. second cycle: load, add one new UUID, save, load returns exact strings; no number, no null
+  ---
+  duration_ms: 1.027292
+  ...
+# Subtest: 3. repeat: the same UUIDs observed again yield 0 new ids
+ok 174 - 3. repeat: the same UUIDs observed again yield 0 new ids
+  ---
+  duration_ms: 0.8655
+  ...
+# Subtest: 4. legacy state: numeric Greenhouse ids load as decimal strings
+ok 175 - 4. legacy state: numeric Greenhouse ids load as decimal strings
+  ---
+  duration_ms: 0.661375
+  ...
+# Subtest: 5. corrupt state: a Lever state file holding [0, null] makes load throw STATE_INTEGRITY
+ok 176 - 5. corrupt state: a Lever state file holding [0, null] makes load throw STATE_INTEGRITY
+  ---
+  duration_ms: 1.079333
+  ...
+# Subtest: 200 with the same id = live; 404 = gone; 500 = unconfirmed; every record names the single-posting url
+ok 177 - 200 with the same id = live; 404 = gone; 500 = unconfirmed; every record names the single-posting url
+  ---
+  duration_ms: 12.884708
+  ...
+# Subtest: a 200 whose body is a different posting is unconfirmed, not live
+ok 178 - a 200 whose body is a different posting is unconfirmed, not live
+  ---
+  duration_ms: 0.334542
+  ...
+# Subtest: ids past the per-board cap are unconfirmed and never fetched
+ok 179 - ids past the per-board cap are unconfirmed and never fetched
+  ---
+  duration_ms: 0.242334
+  ...
+# Subtest: the request budget running out makes the rest unconfirmed
+ok 180 - the request budget running out makes the rest unconfirmed
+  ---
+  duration_ms: 0.136416
+  ...
+# Subtest: an id the policy refuses (bad format) is unconfirmed, never gone
+ok 181 - an id the policy refuses (bad format) is unconfirmed, never gone
+  ---
+  duration_ms: 0.163042
+  ...
+# Subtest: Lever: 404 on /v0/postings/{token}/{id} = gone
+ok 182 - Lever: 404 on /v0/postings/{token}/{id} = gone
+  ---
+  duration_ms: 0.157291
+  ...
+# Subtest: a summary that matches the trace passes with no mismatches
+ok 183 - a summary that matches the trace passes with no mismatches
+  ---
+  duration_ms: 1.08825
+  ...
+# Subtest: each count is recomputed from the events (a failed listing contributes nothing)
+ok 184 - each count is recomputed from the events (a failed listing contributes nothing)
+  ---
+  duration_ms: 1.131875
+  ...
+# Subtest: a count missing from the summary is a mismatch, not a pass
+ok 185 - a count missing from the summary is a mismatch, not a pass
+  ---
+  duration_ms: 0.232666
+  ...
+# Subtest: PLANTED: trace has 42 listed postings, the summary claims 99; the check catches it
+ok 186 - PLANTED: trace has 42 listed postings, the summary claims 99; the check catches it
+  ---
+  duration_ms: 0.750709
+  ...
+# Subtest: summary-trace.mjs does not import the summarizer
+ok 187 - summary-trace.mjs does not import the summarizer
+  ---
+  duration_ms: 0.254875
+  ...
+# Subtest: sourceText decodes double-escaped Greenhouse HTML and collapses whitespace
+ok 188 - sourceText decodes double-escaped Greenhouse HTML and collapses whitespace
+  ---
+  duration_ms: 1.002458
+  ...
+# Subtest: sourceText joins Lever plain parts and list HTML
+ok 189 - sourceText joins Lever plain parts and list HTML
+  ---
+  duration_ms: 0.162041
+  ...
+# Subtest: normalizeQuote decodes entities and collapses whitespace, nothing else
+ok 190 - normalizeQuote decodes entities and collapses whitespace, nothing else
+  ---
+  duration_ms: 0.122375
+  ...
+# Subtest: structured fields come from the raw item, not from text
+ok 191 - structured fields come from the raw item, not from text
+  ---
+  duration_ms: 0.302625
+  ...
+# Subtest: rawItem finds a posting by id as a string in either system
+ok 192 - rawItem finds a posting by id as a string in either system
+  ---
+  duration_ms: 0.076958
+  ...
+# Subtest: groundQuote: a verbatim span (after decoding and whitespace normalization) is found with its offset
+ok 193 - groundQuote: a verbatim span (after decoding and whitespace normalization) is found with its offset
+  ---
+  duration_ms: 0.089542
+  ...
+# Subtest: quote-grounding: a paraphrase fails
+ok 194 - quote-grounding: a paraphrase fails
+  ---
+  duration_ms: 0.092542
+  ...
+# Subtest: quote-grounding: a verbatim work-authorization quote is supported, with its offset
+ok 195 - quote-grounding: a verbatim work-authorization quote is supported, with its offset
+  ---
+  duration_ms: 0.222167
+  ...
+# Subtest: quote-grounding: a verbatim quote that does not mention work authorization is unsupported
+ok 196 - quote-grounding: a verbatim quote that does not mention work authorization is unsupported
+  ---
+  duration_ms: 0.187042
+  ...
+# Subtest: payNumbers: only figures in a pay sentence; "$20M in annual volume" is not pay
+ok 197 - payNumbers: only figures in a pay sentence; "$20M in annual volume" is not pay
+  ---
+  duration_ms: 0.476333
+  ...
+# Subtest: pay: claimed numbers equal to the source are supported; a different number is contradicted
+ok 198 - pay: claimed numbers equal to the source are supported; a different number is contradicted
+  ---
+  duration_ms: 0.119375
+  ...
+# Subtest: pay: a claim about a posting with no pay figure is unsupported, not supported
+ok 199 - pay: a claim about a posting with no pay figure is unsupported, not supported
+  ---
+  duration_ms: 0.055667
+  ...
+# Subtest: location: equal to the structured field (or one of allLocations) is supported; otherwise contradicted
+ok 200 - location: equal to the structured field (or one of allLocations) is supported; otherwise contradicted
+  ---
+  duration_ms: 0.166
+  ...
+# Subtest: remote: Lever workplaceType decides; a Greenhouse location without "remote" cannot confirm or deny
+ok 201 - remote: Lever workplaceType decides; a Greenhouse location without "remote" cannot confirm or deny
+  ---
+  duration_ms: 0.122708
+  ...
+# Subtest: verifyClaims gives one verdict per claim that passes E_verdicts; a missing posting is unsupported
+ok 202 - verifyClaims gives one verdict per claim that passes E_verdicts; a missing posting is unsupported
+  ---
+  duration_ms: 0.226292
+  ...
+# Subtest: the checks never import the generator side (normalize, filter, extract, judge)
+ok 203 - the checks never import the generator side (normalize, filter, extract, judge)
+  ---
+  duration_ms: 0.417333
+  ...
+# Subtest: SIMULATED watcher: boardIds limits the run to one board; other boards are not fetched or touched
+not ok 204 - SIMULATED watcher: boardIds limits the run to one board; other boards are not fetched or touched
+  ---
+  duration_ms: 5.130667
+  location: './test/watcher.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    12 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 12
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://./test/watcher.test.mjs:33:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: SIMULATED watcher: holdBeforeCommit waits for the release file before commit_memory and records the wait
+not ok 205 - SIMULATED watcher: holdBeforeCommit waits for the release file before commit_memory and records the wait
+  ---
+  duration_ms: 2.234541
+  location: './test/watcher.test.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    12 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 12
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://./test/watcher.test.mjs:44:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: SIMULATED: run output records paths relative to the project, never the absolute local path
+ok 206 - SIMULATED: run output records paths relative to the project, never the absolute local path
+  ---
+  duration_ms: 1.535459
+  ...
+1..206
+# tests 206
+# suites 0
+# pass 192
+# fail 14
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 908.260625

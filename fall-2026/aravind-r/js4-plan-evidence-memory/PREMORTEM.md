@@ -146,3 +146,7 @@ If this prediction holds, it is a finding about the design, not a pass.
 - The trigger #2 result holds only because its watchers' boards were disjoint.
 
 **Not fixed.** A fix would need per-fact precedence, for example that a newer check or fetch time wins, or that a `gone` from a 404 is never reset by an older listing. Or it would need a refusal to merge when the boards overlap. Neither is built.
+
+### Note, 2026-12-06 (after an external audit)
+
+The trigger #1 result above says the earlier committed runs (day 1, day 2, the stale-write demo) still contain the absolute local path in their `plan-check.txt`. Commit `960c5dd5` later redacted those paths, along with the same path in other committed evidence files: 25 files in all. Git history still has the originals. The sentence above is left as written.

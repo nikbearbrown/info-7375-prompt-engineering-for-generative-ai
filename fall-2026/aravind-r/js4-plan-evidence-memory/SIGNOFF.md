@@ -16,7 +16,7 @@
 ## How
 - By hand (2026-12-06): I verified review counterexamples #1–#3 against policy.mjs, plan-check.mjs (host check at line 112, per the erratum), edges.mjs and PLAN.md. I opened boards-api.greenhouse.io/v1/boards/stripe/jobs/8172510 in a browser at about 17:33 ET and got {"status":404,"error":"Job not found"}. My first screenshot was deleted; the saved screenshot of the same page was taken at 17:38 ET (evidence/manual/20261206-1738ET-gh-stripe-8172510-404.png). I grepped the day-3b quoted sentence: it is in that run's raw/gh-stripe.json, i.e. in the source, not only in the model's output. I listed state/versions: v1–v7 with no gaps, matching the run history. The one stale-write rejection on state/memory.json (trigger #1, watcher B) produced no version; trigger #2's stale write was followed by a merge that produced v5. I read trigger #1's INTERLEAVE.md: B started first, A exited 0 at 22:04:35.449Z, B exited 12 with STALE_WRITE 60 ms later.
 - By a test I wrote before reading Claude's code: none. Claude Code wrote every test, before its own implementation, with red outputs saved. I did not write them.
-- By recomputation: summary-vs-trace and E_diff recompute from saved raw responses. That is Claude-written code recomputing, not me.
+- By recomputation (2026-12-06): I ran a Python recount of the day-2 diff, independent of the agent's code (command supplied by a Claude audit chat). Output: gh-stripe added 183 removed 209 kept 567; lv-spotify added 49 removed 24 kept 61. It matches DIFF.md. summary-vs-trace and E_diff also recompute, but that is Claude-written code.
 - With Claude's help: all code, tests, runs and evidence files; the plan review (a fresh Claude subagent)
 
 ## Not checked
@@ -28,6 +28,8 @@
 6. Location claims only show the model copied the field it was shown.
 7. Day 2: 225 removed postings beyond the 4-per-board cap are unconfirmed, not checked.
 8. Review #9 (no runtime guard on protected files) and #10 (a failed E_commit leaves written memory).
+9. Review #6 remainder: nullIdSkipped is self-reported; E_verdicts never re-verifies the quote offset.
+10. Later runs never re-check postings left unconfirmed (applyRun only revisits live).
 
 ## Not claiming
 - That any posting's sponsorship status is known. The agent reports what employer text says, when it says anything.
@@ -46,4 +48,4 @@ Signed: Aravind Ravi, 2026-12-06
 | Draft predictions and the premortem | Approve them before anything is triggered, and hold the commit order | A prediction only counts if it's committed before the result |
 | Report what a check can't see (e.g. location copy) | Decide which checks count as independent of the generator | See below |
 
-Why deciding independence stays mine: Claude Code wrote both the generator and the checks, in the same session. It flagged the location check as copying the same field, but whether a check is independent enough to rely on is a judgment about what I'm willing to sign. If the system that produced a claim also certifies its own verifier, it has graded itself.
+When the agent's liveness check (code Claude Code wrote) reported posting 8172510 gone, I didn't take its 404 on trust: I opened the URL myself in a browser, a different client with different code, and saw the same 404. That check can still be wrong in its own ways, since it covers one posting and a later moment, but it can't share the agent's mistakes, and that's the independence I was after. Claude Code couldn't make that judgment because it wrote both the generator and the checks; an agent grading its own homework has no outside view, and if it misunderstood the requirement, the code and the test share that misunderstanding and agree perfectly.

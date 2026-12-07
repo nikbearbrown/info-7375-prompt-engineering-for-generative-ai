@@ -14,6 +14,8 @@ Status words are used strictly. **Ran** means a saved run output exists. **Teste
 
 ## The matrix
 
+**Current status, 2026-12-06 (added after an external audit; the table and updates below are unchanged):** liveness ran live (day 2: 8 single-posting 404s; trigger #2: 4 single-posting 200s); quote-grounding ran on one live model quote (day 3b, `4c4ba0d1`); pay has never run on a live model claim.
+
 | Claim | Produced by | Check (code) | Failure it catches | Why it fails differently from the producer | What it does not catch | Status |
 |---|---|---|---|---|---|---|
 | **Still live** | the listing fetch (the id was in the board's list at `fetched_at`) and the memory (`status: live`) | **liveness**, `src/verify/liveness.mjs`: a separate GET per id to the single-posting endpoint (`/v1/boards/{token}/jobs/{id}`, `/v0/postings/{token}/{id}`). 200 with the same id = live; 404 = gone; anything else = unconfirmed (PLAN.md Revision 1) | a posting the memory still lists as live that was taken down ("fresh is not true"); a listing that silently dropped or kept an id; a 200 that returns a different posting | a different endpoint, a different request and a later time. The verdict comes from that request's HTTP status, never from list membership or from what memory says. The memory and the diff cannot produce a 404 | a board that keeps serving 200 for a closed role; both endpoints served from one stale cache; ids past the per-board cap of 4 (`unconfirmed`, never assumed live) | **Tested** (`test/verify-liveness.test.mjs`, stubbed fetch). Live run waits for preflight `runnable: YES` (Phase 3) |

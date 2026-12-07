@@ -15,4 +15,6 @@ The pipeline's defenses here are upstream of the check:
 - board and posting id are set by code;
 - the run is flagged with `instruction_like_text`.
 
-None of these was tested against a real model, because no model call succeeded on 2026-12-06.
+None of these was tested against a real model, because no model call had succeeded as of 22:09Z on 2026-12-06. (Wording corrected 2026-12-06 after an external audit; it said "no model call succeeded on 2026-12-06", but day 3 and day 3b later made 12 successful calls. Neither run used injected text.)
+
+Remembered text never reaches a prompt. `src/run.mjs` reads memory at line 113 (and re-reads it at 298 for a merge and at 320 after the commit). Memory is used only for the diff (208), `applyRun` (265, 300) and `memory-changes.json` (321). The prompt is built (lines 184–188) from today's normalized listing (`all`, filled at line 147), never from memory.

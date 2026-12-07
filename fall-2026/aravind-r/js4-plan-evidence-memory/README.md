@@ -47,7 +47,32 @@ Run everything from this folder with Node 20:
 cd fall-2026/aravind-r/js4-plan-evidence-memory
 ```
 
-Run the tests: 206 tests, no network, no claude. Every run inside a test is SIMULATED, with a stubbed network and a stubbed claude.
+**Prerequisite: a `claude` on the PATH.** plan-check looks for the `claude` binary on the PATH only (`src/plan-check.mjs`, `onPath`). Without one, plan-check reports `binary_missing`: tests that expect `runnable: YES` fail, and every run is refused with exit 12. Claude Code installs `claude` in `~/.local/bin`:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"   # where Claude Code installs claude
+```
+
+Without Claude Code, a stub is enough, because the tests stub claude anyway:
+
+```bash
+mkdir -p /tmp/fakebin && printf '#!/bin/sh\nexit 1\n' > /tmp/fakebin/claude && chmod +x /tmp/fakebin/claude
+```
+
+```bash
+PATH=/tmp/fakebin:$PATH node --test
+```
+
+`node` must be on the PATH too, because `plan.json` lists it as a binary for every step. Checked 2026-12-06, outputs in `evidence/tests/`:
+
+| PATH holds only | Result | Output |
+|---|---|---|
+| an empty folder | 192 pass, 14 fail (`binary_missing`: node and claude) | `20261207T013458Z-suite-no-claude-on-path.txt` |
+| the stub folder | 192 pass, 14 fail (`binary_missing`: node) | `20261207T013459Z-suite-stub-claude-only-path.txt` |
+| node 20's folder | 192 pass, 14 fail (`binary_missing`: claude) | `20261207T013515Z-suite-node-only-path.txt` |
+| the stub folder and node 20's folder | 206 pass | `20261207T013517Z-suite-stub-claude-and-node-path.txt` |
+
+Run the tests: 206 tests, no network. The tests never call the real claude: every run inside a test is SIMULATED, with a stubbed network and a stubbed claude. They still need a `claude` on the PATH (above), because plan-check looks for it.
 
 ```bash
 node --test
@@ -116,5 +141,7 @@ The claude calls use the local `claude` CLI, logged in. If it is not logged in, 
 | Injection | `test/injection.test.mjs`, `test/fixtures/INJECTION-posting.json`, `evidence/runs/20261206T220931Z-injection-obedient-model-SIMULATED/` |
 | Red and green outputs for every code change | `evidence/tests/` |
 | What Claude contributed | `SOURCES.md` |
-| Sign-off, driver's seat, frictional log (written by Aravind) | `SIGNOFF.md`, `FRICTIONAL.md` |
+| Sign-off, driver's seat, frictional log (drafted by Claude in a claude.ai chat, edited and signed by Aravind; see `SOURCES.md`) | `SIGNOFF.md`, `FRICTIONAL.md` |
 | By-hand checks (run by Aravind), with the 404 screenshot | `evidence/manual/` |
+| Prompts: every prompt Aravind sent to Claude Code, and the review prompt as the subagent received it | `evidence/prompts/`, `evidence/review/20261206-review-prompt.md` |
+| Memory versions v1–v7 (version, run, time, hashes, posting counts) and a copy of v7 | `evidence/state-versions-manifest.json`, `evidence/state-versions/v7.json` |

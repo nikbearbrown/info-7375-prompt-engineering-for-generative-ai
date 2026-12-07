@@ -211,3 +211,22 @@ Still open from the review: #6 (the rest), #7, #8, #9, #10, as listed in §7.
 - **The mode is for one run (day 3b), labeled in its run id.** It is not the default.
 
 **This reopens the step-5 shortlist decision.** Choosing what to extract by persona fit means the claim checks are exercised only by chance. Whether the default shortlist should also guarantee some posting with pay or work-authorization text is not decided here.
+
+### Note, 2026-12-06 (after an external audit): where the ROUTES.find observation came from
+
+In my verification of #1 (§7, quoted above and left unchanged), the sentence about line 71 ("ROUTES.find by host, which returns only the first route for a host") was not my own finding. It came from Claude, in a claude.ai chat, reading the grep output I pasted. I confirmed it at `src/policy.mjs:71` in the reviewed commit `de620223`.
+
+### Status, 2026-12-06 (after an external audit)
+
+- **#7** (the STALE_WRITE retry trusts unverified state): closed by the merge, `c70f79ad`. It re-reads memory through the integrity check before merging.
+- **#8** (seeded runs write the shared memory): closed by the seed guard in `src/memory.mjs`, `f562cc9c` (16:37:49 ET), before the day-1 SEEDED run (`e2558d04`, 16:47:22 ET).
+- **Still open:** the rest of #6 (`nullIdSkipped` is self-reported; `E_verdicts` never re-verifies the quote offset), #9 and #10.
+- **plan-check** has printed `runnable: YES` since `9dd626d9`, 2026-12-06 16:42:08 ET (21:42:08Z).
+
+### Revision 4, 2026-12-06: the STALE_WRITE merge row in §4 is refuted for overlapping boards
+
+**Finding.** Premortem trigger #3 (`fc9a5ff7`, SIMULATED) refutes the §4 row that says a STALE_WRITE is handled by re-reading, merging and one more compare-and-swap. Two watchers on the same board: B re-applied its older listing onto A's newer memory and reset a posting A had found `gone` (single-posting 404) back to `live`. Both exited 0, and nothing reported the conflict. B's merged content hash equalled its first attempt's, so on an overlapping board the merge is in effect an identical retry, and A's update is lost.
+
+**What changes.** The merge row holds only for watchers whose boards are disjoint (trigger #2, `f458a054`). For overlapping boards there is no safe merge in this plan.
+
+**Not fixed.** A fix would need per-fact precedence (for example, a `gone` from a 404 is never reset by an older listing) or a refusal to merge when the boards overlap. Neither is built.

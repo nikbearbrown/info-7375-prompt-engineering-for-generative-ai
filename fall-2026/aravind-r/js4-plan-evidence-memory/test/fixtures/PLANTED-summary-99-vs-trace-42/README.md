@@ -1,6 +1,6 @@
 # PLANTED fixture: "42 in the trace, 99 in the claim"
 
-Written by hand on 2026-12-06. It is not a run: no request was sent and no agent step produced it.
+Written by Claude Code on 2026-12-06, from the 42/99 error the assignment specified (relabeled 2026-12-06: an earlier label said "written by hand", which was wrong). It is not a run: no request was sent and no agent step produced it.
 
 - `trace.jsonl`: one `listing` event for `gh-stripe` with 42 posting ids (synthetic, 7000001–7000042).
 - `summary.json`: the same run's summary, with `counts.listed` set to **99**. Every other count matches the trace (0).
