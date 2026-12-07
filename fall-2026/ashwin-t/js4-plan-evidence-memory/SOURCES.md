@@ -33,7 +33,7 @@ The persona Supriya Sharma is fictional. No real résumé is used.
 
 | File | Written by |
 |---|---|
-| `PLAN.md` v1 and v2 | The header records: "At my request, AI assistance drafted v1 and this v2 revision." v1 was committed as saved by Ashwin (`7c658a5b`); v2 was accepted by Ashwin on 2026-11-30 (his acceptance is quoted in the header, `eda60a46`). **AUTHOR OF PLAN v1/v2 DRAFT: TO CONFIRM WITH ASHWIN** (which AI tool drafted them is not recorded). The §10 rows were written by Claude Code; each says whose decision it records |
+| `PLAN.md` v1 and v2 | **Ashwin's plan.** He asked for it, chose its scope, accepted v2 and its R1–R11 dispositions on 2026-11-30 (his acceptance is quoted in the header, `eda60a46`), and wrote his own plan decisions A1–A7 in `MY-DECISIONS.md` Part A before the live run (`5a97c11d`). The header Ashwin saved also records: "At my request, AI assistance drafted v1 and this v2 revision"; v1 was committed as saved by him (`7c658a5b`). Which AI tool drafted that text is not recorded, and Ashwin confirmed on 2026-12-06 that the plan is his. The §10 rows were written by Claude Code; each says whose decision it records |
 | `review/2026-11-30-claude-first-review/` | prompt written by Claude Code; reply from Claude (`claude-opus-5-5`, headless through Claude Code CLI 2.1.285, no tools), 2026-11-30 20:14:18Z–20:15:40Z, saved unedited |
 | `review/2026-12-06-context-for-part-A.md`, `review/2026-12-06-part-B-first-draft-and-feedback.md` | Claude Code (factual context and feedback; no drafted answers). The Part B file quotes Ashwin's first draft verbatim |
 | `MY-DECISIONS.md` | questions by Claude Code; **every answer in Parts A–E by Ashwin**, typed in chat and pasted unchanged by Claude Code |
