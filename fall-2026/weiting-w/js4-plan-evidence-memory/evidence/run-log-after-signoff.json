@@ -2,7 +2,7 @@
  "plan_version": "P-v7",
  "invocation": "--after-signoff",
  "rule1_mode": "declared_roots",
- "started_at": "2026-12-07T02:43:10Z",
+ "started_at": "2026-12-07T04:22:14Z",
  "shape": {
   "ok": true,
   "order": [
@@ -44,7 +44,7 @@
   },
   {
    "id": "C1",
-   "seconds": 0.06,
+   "seconds": 0.04,
    "summary": {
     "postings": 452,
     "without_body": 157,
@@ -62,7 +62,7 @@
   },
   {
    "id": "F1",
-   "seconds": 0.13,
+   "seconds": 0.11,
    "summary": {
     "filter_version": "F-v2",
     "counts": {
@@ -76,7 +76,7 @@
   },
   {
    "id": "I1",
-   "seconds": 0.15,
+   "seconds": 0.16,
    "summary": {
     "bodies_scanned": 295,
     "hits": 0,
@@ -120,22 +120,22 @@
   },
   {
    "id": "T1",
-   "seconds": 0.17,
+   "seconds": 0.15,
    "summary": {
     "server": "toolserver.server",
     "postings": 24,
     "transcript": "evidence/tool-honest.jsonl",
-    "child_seconds": 0.159
+    "child_seconds": 0.146
    }
   },
   {
    "id": "T2",
-   "seconds": 0.17,
+   "seconds": 0.15,
    "summary": {
     "server": "planted.server",
     "postings": 24,
     "transcript": "evidence/tool-planted.jsonl",
-    "child_seconds": 0.154,
+    "child_seconds": 0.145,
     "plant": "adds 5 to the reported `total` and leaves the evidence trace untouched, so the claim no longer follows from the trace"
    }
   },
@@ -152,7 +152,7 @@
   },
   {
    "id": "E1",
-   "seconds": 0.22,
+   "seconds": 0.19,
    "summary": {
     "separating": [
      "K1_recomputed_locally",
@@ -181,7 +181,7 @@
   },
   {
    "id": "M2",
-   "seconds": 0.01,
+   "seconds": 0.0,
    "summary": {
     "version": 2,
     "facts": 76,
@@ -196,7 +196,7 @@
   },
   {
    "id": "M3",
-   "seconds": 0.05,
+   "seconds": 0.03,
    "summary": {
     "changed": 8,
     "added": 56,
@@ -212,7 +212,7 @@
   },
   {
    "id": "W1",
-   "seconds": 3.55,
+   "seconds": 3.13,
    "summary": {
     "findings": 302,
     "torn": 0,
@@ -234,13 +234,11 @@
   },
   {
    "id": "W2",
-   "seconds": 1.83,
+   "seconds": 1.54,
    "summary": {
     "attempts": 3,
-    "attempts_that_tore": [
-     3
-    ],
-    "p3": "reproduced"
+    "attempts_that_tore": [],
+    "p3": "did not reproduce"
    }
   },
   {
@@ -262,7 +260,7 @@
   },
   {
    "id": "X2",
-   "seconds": 0.02,
+   "seconds": 0.01,
    "summary": {
     "shortlisted": 4,
     "plants": [
@@ -273,7 +271,7 @@
   },
   {
    "id": "X3",
-   "seconds": 0.59,
+   "seconds": 0.55,
    "summary": {
     "checks_run": 6,
     "separating": [
@@ -294,6 +292,15 @@
    "id": "H1",
    "human_gate": true,
    "seconds": 0.0
+  },
+  {
+   "id": "R1",
+   "seconds": 0.0,
+   "summary": {
+    "conditions": 28,
+    "steps_run": 20,
+    "signs_commit": "97c2eae3"
+   }
   }
  ],
  "conditions": [
@@ -840,12 +847,12 @@
     "torn_per_attempt": [
      0,
      0,
-     5
+     0
     ],
-    "verdict_claims_tearing": true,
+    "verdict_claims_tearing": false,
     "prose_matches_the_numbers": true,
     "attempts_1_and_2_clean": true,
-    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39"
+    "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O"
    },
    "expected": {
     "attempts": 3,
@@ -872,41 +879,83 @@
   },
   {
    "condition": "signoff_names_this_commit",
-   "ok": false,
-   "observed": null,
+   "ok": true,
+   "observed": "97c2eae3",
    "expected": "a commit hash in SIGNOFF.md",
    "note": "the runner checks that a commit is named, not that the hash is current -- a human has to sign a specific commit, and only a human knows which one they actually read",
    "edge": "H1->R1"
+  },
+  {
+   "condition": "liveness_diff_names_a_posting_that_is_gone",
+   "ok": true,
+   "observed": {
+    "gone": 23,
+    "new": 17,
+    "in_both": 140,
+    "named_case": "7954598"
+   },
+   "expected": {
+    "gone": "> 0",
+    "named_case": "an id, a title and two dates"
+   },
+   "note": "a count of disappearances is not a count of roles filled; reports/liveness-diff.md says so where the number is",
+   "edge": "S3->R1"
+  },
+  {
+   "condition": "at_least_three_claim_checks_ran_and_one_caught_the_plant",
+   "ok": true,
+   "observed": {
+    "checks_run": 6,
+    "separating": [
+     "CL3_remote_against_the_other_fields",
+     "CL6_score_matches_its_trace_and_a_recomputation"
+    ],
+    "plants": [
+     "number",
+     "fact"
+    ],
+    "failures_on_the_honest_claims": {
+     "CL1_still_live_against_a_later_capture": 23,
+     "CL2_is_new_against_an_earlier_capture": 2,
+     "CL3_remote_against_the_other_fields": 140,
+     "CL4_authorization_span_is_quotable_and_absence_abstains": 0,
+     "CL5_pay_figure_is_whole_and_cued": 0,
+     "CL6_score_matches_its_trace_and_a_recomputation": 0
+    }
+   },
+   "expected": {
+    "checks_run": ">= 3",
+    "separating": "at least one"
+   },
+   "note": "a check that fires on the honest claims is a finding about the agent; a check that fires only on the planted copy is a finding about the check",
+   "edge": "X3->R1"
   }
  ],
- "stopped": {
-  "code": "R-SIGNOFF",
-  "detail": "edge H1->R1 condition signoff_names_this_commit failed: observed None, expected 'a commit hash in SIGNOFF.md'"
- },
+ "stopped": null,
  "halted_at_human_gate": false,
  "budgets": [
   {
    "budget": "wall_seconds_total",
    "limit": 600,
-   "observed": 7.231267667998964,
+   "observed": 6.328611043631099,
    "binding": false
   },
   {
    "budget": "wall_seconds_step",
    "limit": 180,
-   "observed": 3.55,
+   "observed": 3.13,
    "binding": false
   },
   {
    "budget": "bytes_read",
    "limit": 134217728,
-   "observed": 53529616,
+   "observed": 53619513,
    "binding": false
   },
   {
    "budget": "bytes_written",
    "limit": 16777216,
-   "observed": 3982726,
+   "observed": 3992543,
    "binding": false
   },
   {
@@ -935,5 +984,7 @@
   }
  ],
  "network_attempts": [],
- "netguard_installed": true
+ "netguard_installed": true,
+ "finished_at": "2026-12-07T04:22:20Z",
+ "wall_seconds_total": 6.41
 }

@@ -68,13 +68,23 @@ def _markdown(plan, log, matrix, diff, inj, locked, unlocked, stale,
         w(f"Near the limit: {', '.join('`' + b + '`' for b in binding)}.")
     else:
         w("**No budget came near binding.** A budget that is never approached")
-        w("is not evidence of restraint, so: these limits stopped nothing, and")
-        w("the only ones that would have mattered on a bad day are")
-        w("`wall_seconds_step` and `tool_calls`. `network_connections: 0` and")
-        w("`model_calls: 0` are structural -- there is no code in this folder")
-        w("that could spend them -- and the socket guard is only evidence")
-        w("because `tests/test_netguard.py` makes it refuse something")
-        w("(premortem P2).")
+        w("is not evidence of restraint: these limits stopped nothing, and the")
+        w("only ones that would have mattered on a bad day are")
+        w("`wall_seconds_step` and `tool_calls`.")
+    w("")
+    # This paragraph used to live in the `else` above, so it printed only when
+    # no budget was binding -- which meant the report's most important
+    # sentence about its own zeros disappeared the first time a budget
+    # actually bound. A note that is conditional on something unrelated to it
+    # is a note that will be missing when it matters.
+    w("**Why the two zeros mean anything.** `network_connections: 0` and")
+    w("`model_calls: 0` are structural: there is no code in this folder that")
+    w("could spend them, so a correct guard and a broken one produce the same")
+    w("row. The zero is evidence only because `tests/test_netguard.py` makes")
+    w("the socket guard refuse a connection five different ways, and")
+    w("`tests/test_injection.py::test_nothing_in_this_folder_sends_a_prompt`")
+    w("asserts no module imports an HTTP client or a model SDK. Premortem P2")
+    w("is about exactly this, and the run alone proves nothing.")
     w("")
 
     w("## Every edge condition, and what it observed")

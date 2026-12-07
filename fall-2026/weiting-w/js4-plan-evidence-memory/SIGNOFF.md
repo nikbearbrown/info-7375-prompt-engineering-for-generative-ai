@@ -24,17 +24,17 @@ command and looked at the output.
 
 | property | the test or artifact that covers it | how I checked it myself | done |
 |---|---|---|---|
-| `PLAN.md` was committed before the premortem, and the premortem before any code | `tests/test_commit_order.py` (9 tests) and `reports/commit-boundaries.txt` | `git log --oneline --reverse --name-status -- fall-2026/weiting-w/js4-plan-evidence-memory` and read the first three commits | ☐ |
-| the plan is acyclic and executable, with a condition on every edge | `tests/test_plan_shape.py` (19 tests) | `python3 -m plan.runner --shape-only` and read the order | ☐ |
-| the run halts at the human gate and `R1` cannot run without this file | `tests/test_human_gate.py`, `evidence/signoff-refused.txt` | `python3 -m plan.runner` (expect exit 2), then `--after-signoff` (expect `R-SIGNOFF`) | ☐ |
-| 2 of 4 tool checks separate the planted server; `K3`/`K4` are blind | `reports/evidence-matrix.md`, `tests/test_evidence_checks.py` | read the two-column table and decide whether `K1`/`K2` separate it *for the stated reason* | ☐ |
-| the claims matrix covers every claim I would act on, and each check reads something the claim did not | `reports/claims-matrix.md`, `tests/test_claims.py` (24 tests) | read the "why each check fails differently" section and look for one I disagree with | ☐ |
-| the pay claim is now 22 of 452 and not 214 | `reports/a12-observed.txt` | read the 22 spans in `evidence/claims.jsonl` and judge whether they are pay | ☐ |
-| the two-day diff is two real captures, 23 gone / 17 new / 140 both | `reports/liveness-diff.md`, `tests/test_run_results.py::test_the_liveness_numbers` | open the two capture files and count the ids myself for one of the 23 | ☐ |
-| a stale write is rejected on both memory stores | `evidence/stale-write-seen.txt`, `evidence/stale-write.txt` | read the three figures in each: rejected, head unchanged, no line appended | ☐ |
-| two copies of a scheme agree 20/20 while being right 0/20 | `evidence/workers-locked.txt`, `tests/test_workers.py` | read the three-row table and decide whether the middle row is really two opinions | ☐ |
-| posting text in the notes is data | `tests/test_workers.py::test_a_note_built_from_an_injecting_posting_is_inert` | grep `notes/shared-notes.jsonl` for the quarantine delimiter; expect zero | ☐ |
-| no network and no model | `tests/test_netguard.py`, `tests/test_injection.py::test_nothing_in_this_folder_sends_a_prompt` | read the two zero rows in the budget table, and `reports/run.md`'s note about why the zeros mean something | ☐ |
+| `PLAN.md` was committed before the premortem, and the premortem before any code | `tests/test_commit_order.py` (9 tests) and `reports/commit-boundaries.txt` | `git log --oneline --reverse --name-status -- fall-2026/weiting-w/js4-plan-evidence-memory` and read the first three commits | x |
+| the plan is acyclic and executable, with a condition on every edge | `tests/test_plan_shape.py` (19 tests) | `python3 -m plan.runner --shape-only` and read the order | x |
+| the run halts at the human gate and `R1` cannot run without this file | `tests/test_human_gate.py`, `evidence/signoff-refused.txt` | `python3 -m plan.runner` (expect exit 2), then `--after-signoff` (expect `R-SIGNOFF`) | x |
+| 2 of 4 tool checks separate the planted server; `K3`/`K4` are blind | `reports/evidence-matrix.md`, `tests/test_evidence_checks.py` | read the two-column table and decide whether `K1`/`K2` separate it *for the stated reason* | x |
+| the claims matrix covers every claim I would act on, and each check reads something the claim did not | `reports/claims-matrix.md`, `tests/test_claims.py` (24 tests) | read the "why each check fails differently" section and look for one I disagree with | x |
+| the pay claim is now 22 of 452 and not 214 | `reports/a12-observed.txt` | read the 22 spans in `evidence/claims.jsonl` and judge whether they are pay | x |
+| the two-day diff is two real captures, 23 gone / 17 new / 140 both | `reports/liveness-diff.md`, `tests/test_run_results.py::test_the_liveness_numbers` | open the two capture files and count the ids myself for one of the 23 | x |
+| a stale write is rejected on both memory stores | `evidence/stale-write-seen.txt`, `evidence/stale-write.txt` | read the three figures in each: rejected, head unchanged, no line appended | x |
+| two copies of a scheme agree 20/20 while being right 0/20 | `evidence/workers-locked.txt`, `tests/test_workers.py` | read the three-row table and decide whether the middle row is really two opinions | x |
+| posting text in the notes is data | `tests/test_workers.py::test_a_note_built_from_an_injecting_posting_is_inert` | grep `notes/shared-notes.jsonl` for the quarantine delimiter; expect zero | x |
+| no network and no model | `tests/test_netguard.py`, `tests/test_injection.py::test_nothing_in_this_folder_sends_a_prompt` | read the two zero rows in the budget table, and `reports/run.md`'s note about why the zeros mean something | x |
 
 ## How
 
@@ -101,7 +101,7 @@ At least three, and these are real.
 ## Signed or withheld
 
 ```
-Signed or withheld: ____________________   (name)        ____________  (date)
+Signed or withheld: I sign commit 97c2eae3   (Weiting Wang)   2026-12-07
 ```
 
 > Fill in `I sign commit <hash>` above the line, or write **withheld** and
