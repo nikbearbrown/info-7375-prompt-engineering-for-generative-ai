@@ -48,9 +48,10 @@ The checks are useful, but Claude wrote the code and the tests, so both could mi
 `evidence/commands-run-by-shreyash-2026-11-30.txt`):*
 - *Between 18:13 and 19:13 EST he ran `python3 -m unittest -v tests.test_js4_plan` (12 OK): his check
   of review finding F1.*
+- *On 2026-11-30 at 19:15 EST he wrote: "I will run the unit tests, check the planted error and open both Klaviyo links myself."*
 - *On 2026-12-01 he ran `sed -n 43,45p jsagent/loop.py` (read at 20:41:36 EST): his check of review finding F2.
   His first three commands that day failed, because the shell started in `~/Github`, not in this folder.*
-- *Read at 20:42:58 EST, he ran the planted-pay check: FAILED CHECK, as it should. The same command was meant to
+- *On 2026-12-01, read at 20:42:58 EST, he ran the planted-pay check: FAILED CHECK, as it should. The same command was meant to
   show the test suite's result line, but Claude Code's command hid it (zsh sent the tests' printed
   output into the pipe too).*
 - *Read at 20:44:29 EST, with a corrected command, he ran the whole suite: 274 tests, OK (1 expected failure).*
@@ -65,7 +66,9 @@ The checks are useful, but Claude wrote the code and the tests, so both could mi
 - *At 19:27–19:28 EST he re-ran five checks on the final code (commit `40ecc5c`): all 274 tests, check-plan, notes
   verify with the Day 2 → Day 3 diff, check-report on Day 3, and the planted-pay copy. All five gave the expected
   result (runs 17–22). He chose to add them to the record ("Add them, rebuild").*
-- *At 19:15 he wrote: "I will run the unit tests, check the planted error and open both Klaviyo links myself."*
+- *On 2026-12-06, read at 20:02:55 EST, in a scratch copy, he changed one saved 2026-11-25 file and ran
+  `check-plan --seeded`. It refused, which is his check of review finding F8 (run 23).*
+- *At 20:52 EST, after running the whole suite on commit ee31775 (run 24), he signed the changed sign-off again ("Sign it").*
 
 ## Part 2 — Claude Code's log
 

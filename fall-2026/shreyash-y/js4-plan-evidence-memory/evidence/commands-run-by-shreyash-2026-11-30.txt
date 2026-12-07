@@ -205,3 +205,10 @@ $ T=$(mktemp -d) && cp -R ~/"Project Shrey/info7375/course-js4/fall-2026/shreyas
 # to "[ ]" in a copy of the folder, P0 refuses a SEEDED run, because the file no longer matches the sha256 the
 # original trace recorded. That is review finding F8's fix working (PLAN.md section 4, item 2). The real folder
 # was not touched.
+
+## Run 24 (2026-12-06 20:52:09 EST, when Claude Code read it): the full suite, on commit ee31775 (the code being submitted)
+
+$ cd ~/"Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory" && git log --oneline -1 && python3 -m unittest discover -s tests -t . 2>&1 | grep -E "^(Ran|OK|FAILED)"
+ee317751 (HEAD -> shreyash-y/js4-plan-evidence-memory) JS4-CP31: Shreyash's four Frictional entries, five independence calls and corrected v2.2 reason, word for word
+Ran 274 tests in 26.656s
+OK (expected failures=1)

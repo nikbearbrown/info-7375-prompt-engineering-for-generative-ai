@@ -61,7 +61,7 @@ Run every command from this folder.
 
 | Rubric item | Where | Check it |
 |---|---|---|
-| **The plan**: written before the run, acyclic *and* executable, evidence on every edge, stop and refusal paths, budgets and their owner, a counterexample from review | [PLAN.md](PLAN.md) (v2.1); v1 frozen in `plan/PLAN-v1.md`; the review in `plan/`; the approval in `plan/APPROVED.json` | `git log --reverse --format='%h %ad %s' --date=iso -- PLAN.md js4/` shows PLAN v1 (`ef600c7`) and v2 (`91e1255`) before any `js4/` code. `python3 -m js4 check-plan` checks the plan. `python3 -m unittest tests.test_js4_plan` includes the counterexample F1 run on the frozen v1. |
+| **The plan**: written before the run, acyclic *and* executable, evidence on every edge, stop and refusal paths, budgets and their owner, a counterexample from review | [PLAN.md](PLAN.md) (v2.2); v1 frozen in `plan/PLAN-v1.md`; the review in `plan/`; the approval in `plan/APPROVED.json` | `git log --reverse --format='%h %ad %s' --date=iso -- PLAN.md js4/` shows PLAN v1 (`ef600c7`) and v2 (`91e1255`) before any `js4/` code. `python3 -m js4 check-plan` checks the plan. `python3 -m unittest tests.test_js4_plan` includes the counterexample F1 run on the frozen v1. |
 | **Tool evidence matrix**: every claim, checks that fail differently, three or more run, one planted error | [EVIDENCE.md](EVIDENCE.md) | `python3 -m js4 check-report runs/20261130-day1-SEEDED --report-json evidence/planted/20261130-day1-SEEDED/report-json-planted.json --report-md evidence/planted/20261130-day1-SEEDED/report-json-planted.md` exits 1 ("the report says 99, the saved files give 178"). A pay number planted inside a claim: `python3 -m js4 check-report runs/20261130-day2-LIVE --report-json runs/planted/20261130-day2-LIVE/report-pay-planted.json --report-md runs/planted/20261130-day2-LIVE/report-pay-planted.md` exits 1 |
 | **Memory**: versioned, a stale write rejected, a two-day diff, fresh-is-not-true, sources labeled | [MEMORY.md](MEMORY.md); `runs/memory/` | `python3 -m js4 notes verify`, then `python3 -m js4 notes diff 2 4` |
 | **Two workers and the premortem**: independence, a failure predicted then triggered, injection treated as data | [WATCHERS.md](WATCHERS.md) | `python3 -m unittest tests.test_js4_store` (T1–T3 as real two-process races) and `python3 -m unittest tests.test_js4_pipeline` |
@@ -188,7 +188,9 @@ python3 -m js4 run
   folder (`fall-2026/shreyash-y/js3-filter-tool-score` at `4e40a2b0`).
 - **`runs/`:**
   - `20261125T220655Z/`: JS3's live run, the Day 1 source.
-  - `20261130-day1-SEEDED/` and `20261130-day2-LIVE/`.
+  - `20261130-day1-SEEDED/`, `20261130-day2-LIVE/` and `20261206-day3-LIVE/`: Day 1 (SEEDED), Day 2 and
+    Day 3 (LIVE).
+  - `planted/`: the PLANTED copies of reports, for the planted-error checks.
   - `memory/`: the real notes.
   - `premortem-*` and `injection-*`: scratch copies and their runs.
 - **`seed/`:** the replay map for the 2026-11-25 bytes, and the PLANTED injection fixture.
@@ -239,7 +241,8 @@ Checked:      By Shreyash himself:
                 recorded" (run 23).
               - The planted error: he ran check-report on the planted copy of Day 2's report, and it
                 failed: "says [99000.0, 222000.0], the check recomputed [148000.0, 222000.0]" (run 5).
-              - The whole suite: he ran it, and got 274 tests, OK, with 1 expected failure (run 8).
+              - The whole suite: he ran it, and got 274 tests, OK, with 1 expected failure (run 8; and
+                run 24 on commit ee31775, the code being submitted, after the flaky-test fix).
               - Fresh is not true: he asked the endpoint of greenhouse:klaviyo:7985568003 (Head of Sales,
                 ANZ) himself on 2026-12-01 and got 404, as the agent had on 2026-11-30 (run 11).
               - One kept posting's claims: he asked greenhouse:klaviyo:7696724003 himself on 2026-12-01
@@ -284,8 +287,9 @@ Signed or withheld: Signed. Shreyash Yadav, 2026-12-06, 19:18 EST, answering "Si
               After Day 3 (19:22) the text above changed: Checked gained the Day 3 line, and
               Not checked now names 2026-12-06. He re-signed that text at 19:25 EST, answering
               "Sign it" to Claude Code's question "Sign the updated sign-off?".
-              On 2026-12-06 one line of Checked changed again ("not yet re-run by Shreyash" was
-              out of date after runs 8-10 and 17). Re-signing that text: pending.
+              On 2026-12-06 the text changed again: the Checked heading's "not yet re-run" was out
+              of date, F8 and run 24 were added, and How names F8. He re-signed it at 20:52 EST,
+              after running the whole suite himself on commit ee31775 (run 24), answering "Sign it".
 ```
 
 ## Driver's seat
