@@ -170,6 +170,10 @@ catch together?
 Add dated entries to `FRICTIONAL.md` in my own words: what I tried, what surprised me, what I accepted, changed
 or rejected from Claude, and what is still unresolved. Link commits or files.
 
+**Done 2026-12-06:** my entry "December 6, 2026 — Checks, failures and changes" is in `FRICTIONAL.md`.
+
 ## Part G: sign-off
 
 Filled in `SIGNOFF.md` last, after I run the tests myself.
+
+**Done 2026-12-06:** `SIGNOFF.md`, after my own test run (`evidence/tests-run-by-ashwin-2026-12-06/`).

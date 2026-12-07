@@ -41,7 +41,7 @@ The persona Supriya Sharma is fictional. No real résumé is used.
 | Hand checks (MY-DECISIONS Part C) | Ashwin, in his own browser; Claude Code did not open those pages |
 | `EVIDENCE.md`, `TWO-DAY-DIFF.md`, `NOTE.md`, `approval-history.md`, `approval-note.md`, `cross-check-2026-12-06.md`, `console.txt` headers, `seeded-memory-nov9-dec6/README.md`, `README.md`, this file | Claude Code |
 | `PREMORTEM.md` | Claude Code (disclosed in the file); the prediction it details is PLAN v2 §5, accepted by Ashwin. Ashwin's own premortem is MY-DECISIONS Part B |
-| `FRICTIONAL.md` | the 2026-11-30 entry was drafted with AI assistance (labeled in the file); entries added after it are Ashwin's own |
+| `FRICTIONAL.md` | the 2026-11-30 entry was drafted with AI assistance (labeled in the file); the December 6, 2026 entry was written by Ashwin in chat and pasted unchanged |
 | `SIGNOFF.md` | Ashwin |
 
 ## Codex
