@@ -65,3 +65,45 @@ class WorkerFailure(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class S7IndependentRecount(unittest.TestCase):
+    """Added after the final TA check: exercise the agent's S7 recount path, not only recount.board_counts."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.mem = pathlib.Path(self.tmp.name) / "state.json"
+        self.orig = (agent.MEM, agent.collect)
+        agent.MEM = self.mem
+        memory.write_cas(self.mem, {"postings": {f"lever/palantir:{i}": {
+            "status": "live", "first_seen": "x", "last_seen": "x", "last_checked_run": "d1", "seeded": True,
+            "reappeared": False, "source": {"run": "d1", "file": "f", "sha256": "s"}} for i in (1, 2)}, "notes": []}, 0)
+        self.run_dir = pathlib.Path(self.tmp.name) / "run"
+
+    def tearDown(self):
+        agent.MEM, agent.collect = self.orig
+        self.tmp.cleanup()
+
+    def go(self, raw_ids):
+        import json as _j
+        raw = self.run_dir / "raw" / "lever__palantir.json"
+        raw.parent.mkdir(parents=True, exist_ok=True)
+        raw.write_text(_j.dumps([{"id": i, "text": "Data Scientist"} for i in raw_ids]))
+
+        def fake_collect(board, run_dir, policy, budget, trace, worker, t0):
+            return {"posts": [post(i, board) for i in (1, 3)], "raw": "raw/lever__palantir.json", "sha": "s"}, None
+        agent.collect = fake_collect
+        snap = memory.load(self.mem)
+        return agent.worker("B", ["lever/palantir"], snap, self.run_dir, "r", agent.Budget(),
+                            agent.Trace(self.run_dir / "trace.jsonl"), False)
+
+    def test_recount_agrees_and_memory_is_written(self):
+        r = self.go([1, 3])
+        self.assertEqual(r["s7"]["status"], "pass")
+        self.assertEqual(memory.load(self.mem)["version"], 2)
+
+    def test_recount_disagreement_fails_s7_and_blocks_the_write(self):
+        r = self.go([1, 2, 3, 4])   # the saved raw file disagrees with what the diff was given
+        self.assertEqual(r["s7"]["status"], "fail")
+        self.assertEqual(r["s8"]["outcome"], "not written: S7 failed")
+        self.assertEqual(memory.load(self.mem)["version"], 1)

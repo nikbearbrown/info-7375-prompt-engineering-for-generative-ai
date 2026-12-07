@@ -30,5 +30,6 @@
 - **Changed after measuring:**
   - the sponsorship lookup (v2), because of the "sponsored labeling" false friend;
   - the not-stated lookup (v3), because of injected text;
-  - the agent's stop logic, after live run 1 hung.
+  - the agent's stop logic, after live run 1 hung;
+  - after the TA review: checks v4 (the location field for remote; negated sponsor), and `recount.py` as an independent recount, also wired into S7.
 - **Rejected:** none of the review's points.

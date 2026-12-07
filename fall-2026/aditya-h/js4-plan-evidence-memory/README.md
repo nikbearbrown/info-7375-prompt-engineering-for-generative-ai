@@ -51,7 +51,7 @@ python3 recheck_claims.py runs/20261207T033102Z
 ```
 
 What each one does:
-- **The tests:** 32 tests, offline. Run them from this folder; the imports depend on the working directory.
+- **The tests:** 34 tests, offline. Run them from this folder; the imports depend on the working directory.
 - **`premortem_trigger.py`:** the lost-update trigger, run on *copies* of memory. The naive write loses A's change; the compare-and-swap write rejects the stale write and keeps both.
 - **`demos.py … planted`:** 99 against a trace of 85 gives FAIL.
 - **`demos.py … fresh`:** the 164 postings remembered as live that are gone.

@@ -32,10 +32,10 @@ for w, r in reports.items():
             else:
                 new = checks.quote_in_source(p, c["quote"])
             rows.append({"worker": w, "posting_id": e["posting_id"], "claim": field, "value": c["value"],
-                         "as_run": old.get((e["posting_id"], field)), "checks_v2": new["status"],
+                         "as_run": old.get((e["posting_id"], field)), "checks_current": new["status"],
                          "detail": new.get("detail")})
 (run / "recheck-claims-v2.json").write_text(json.dumps(rows, indent=1))
-changed = [r for r in rows if r["as_run"] != r["checks_v2"]]
+changed = [r for r in rows if r["as_run"] != r["checks_current"]]
 print(f"{len(rows)} claim checks re-run on saved replies; changed: {len(changed)}")
 for r in changed:
     print("  ", r)
