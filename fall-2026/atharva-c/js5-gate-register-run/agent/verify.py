@@ -173,7 +173,17 @@ def raw_text(board, ats, job):
     return rows[0]["text"]
 
 
-def recount(run_dir: Path, ok_today: list[str], prev_raw_dir, prev_ok: list[str], liveness_rows) -> dict:
+def earlier_ids(earlier) -> set[str]:
+    """uids listed in any run before the previous one. earlier: [(raw_dir, ok_boards)]."""
+    ids = set()
+    for d, ok in earlier or ():
+        rb = raw_boards(Path(d))
+        ids |= {f"{b}:{i}" for b in ok for i in rb.get(b, {}).get("jobs", {})}
+    return ids
+
+
+def recount(run_dir: Path, ok_today: list[str], prev_raw_dir, prev_ok: list[str], liveness_rows,
+            earlier=()) -> dict:
     today = raw_boards(run_dir)
     rc = {}
     for b in ok_today:
@@ -182,19 +192,22 @@ def recount(run_dir: Path, ok_today: list[str], prev_raw_dir, prev_ok: list[str]
     t_ids = {f"{b}:{i}" for b in ok_today for i in today[b]["jobs"]}
     prev = raw_boards(Path(prev_raw_dir)) if prev_raw_dir else {}
     p_ids = {f"{b}:{i}" for b in prev_ok for i in prev.get(b, {}).get("jobs", {})}
-    rc["new"] = len(t_ids - p_ids)
+    e_ids = earlier_ids(earlier) - p_ids      # v1.4 (JS5): seen before the previous run, not in it
+    rc["new"] = len(t_ids - p_ids - e_ids)
     rc["not_listed"] = len({u for u in p_ids - t_ids if u.split(":", 1)[0] in ok_today})
     rc["unobserved"] = len({u for u in p_ids if u.split(":", 1)[0] not in ok_today})
-    rc["relisted"] = 0   # only possible with 2+ earlier runs; a nonzero claim fails here on purpose
+    # v1.4 (JS5, 2026-12-07): v1.3 set this to 0 ("only possible with 2+ earlier runs; a nonzero claim
+    # fails here on purpose"). Day 3 was the first run with 2 earlier runs and a real relisting.
+    rc["relisted"] = len(t_ids & e_ids)
     rc["liveness:live"] = sum(1 for r in liveness_rows if r["http"] == 200 and r["result"] == "live")
     rc["liveness:gone"] = sum(1 for r in liveness_rows if r["http"] == 404)
     rc["liveness:unknown"] = len(liveness_rows) - rc["liveness:live"] - rc["liveness:gone"]
-    return rc, t_ids, p_ids, today
+    return rc, t_ids, p_ids | e_ids, today
 
 
 def verify(run_dir: Path, claims, liveness_rows, prev_raw_dir, prev_ok, ok_today, root: Path,
-           strict_pay: bool = False):
-    rc, t_ids, p_ids, today = recount(run_dir, ok_today, prev_raw_dir, prev_ok, liveness_rows)
+           strict_pay: bool = False, earlier=()):
+    rc, t_ids, p_ids, today = recount(run_dir, ok_today, prev_raw_dir, prev_ok, liveness_rows, earlier)
     rows = []
     for c in claims:
         ev = c.get("evidence") or {}
@@ -258,6 +271,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m agent.verify")
     ap.add_argument("run_dir")
     ap.add_argument("--plant", action="append", default=[], help="claim_id=value, planted error (labeled)")
+    ap.add_argument("--reverify", action="store_true",
+                    help="v1.4: recount new/relisted against every earlier run in memory; writes reverify-v1.4.json "
+                         "next to (never over) the run's own verify.json")
     ap.add_argument("--strict-pay", action="store_true",
                     help="v1.3: also require every pay claim to list every $ range in the source")
     args = ap.parse_args(argv)
@@ -271,13 +287,23 @@ def main(argv=None) -> int:
     for spec in args.plant:
         claims, what = plant(claims, spec)
         planted.append(what)
+    earlier = []
+    if args.reverify:
+        hist = root / "state" / "history" / f"seen-v{meta['base_version']:04d}.json"
+        runs = json.loads(hist.read_text())["data"].get("runs", []) if meta.get("base_version") else []
+        earlier = [(r["raw_dir"], r["ok_boards"]) for r in runs if r["raw_dir"] != meta["prev_raw_dir"]]
     rows, rc = verify(rd, claims, lv, meta["prev_raw_dir"], meta["prev_ok"], meta["ok_boards"], root,
-                      strict_pay=args.strict_pay)
+                      strict_pay=args.strict_pay, earlier=earlier)
     fails = [r for r in rows if r["result"] == "fail"]
     status = "verified" if not fails else "WITHHELD"
     print(f"{rd}{' (--strict-pay)' if args.strict_pay else ''}: {len(rows)} claims, {len(rows) - len(fails)} pass, {len(fails)} fail -> summary {status}")
     for r in fails:
         print(f"  FAIL {r['id']}: claim {r['value']!r}, re-derived {r['rederived']!r} ({r['why']})")
+    if args.reverify and not planted:
+        (rd / "reverify-v1.4.json").write_text(json.dumps(
+            {"label": "re-verification with verify v1.4 (relisted recount); the run's own verify.json is unchanged",
+             "earlier_runs": earlier, "status": status, "recount": rc, "rows": rows}, indent=2) + "\n")
+        print(f"  -> {rd}/reverify-v1.4.json (earlier runs: {[e[0] for e in earlier]})")
     if planted:
         tag = "planted-" + "-".join(re.sub(r"[^A-Za-z0-9]+", "_", p["claim"]) for p in planted)
         out = rd / tag

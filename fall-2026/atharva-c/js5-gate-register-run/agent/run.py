@@ -191,8 +191,9 @@ class Run:
         prev_raw = prev["raw_dir"] if prev else None
         prev_ok = prev["ok_boards"] if prev else []
         meta = {"run_id": run_id, "prev_raw_dir": prev_raw, "prev_ok": prev_ok, "ok_boards": diff["ok_boards"]}
+        earlier = [(str(root / x["raw_dir"]), x["ok_boards"]) for x in (mem.get("runs") or [])[:-1]]  # JS5 v1.4
         vrows, rc = V.verify(root / self.out, claims, rows, prev_raw and str(root / prev_raw), prev_ok,
-                             diff["ok_boards"], root)
+                             diff["ok_boards"], root, earlier=earlier)
         status = "verified" if all(r["result"] == "pass" for r in vrows) else "WITHHELD"
         self.w("verify.json", json.dumps({"status": status, "recount": rc, "rows": vrows}, indent=2,
                                          ensure_ascii=False) + "\n")

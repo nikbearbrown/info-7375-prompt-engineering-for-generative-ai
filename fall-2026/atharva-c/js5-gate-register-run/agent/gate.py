@@ -145,6 +145,16 @@ def latest_recheck(run_dir: Path):
     return list(best.values())
 
 
+def verification(run: Path) -> tuple[str, str]:
+    """(status, file). v1.1: a re-verification by a newer verifier (reverify-v1.4.json) is used when present;
+    the run's own verify.json is never overwritten, so both stay on file."""
+    for name in ("reverify-v1.4.json", "verify.json"):
+        f = run / name
+        if f.exists():
+            return json.loads(f.read_text())["status"], str(f)
+    return "missing", ""
+
+
 def find_approval(approvals: list[dict], prop: dict, batch_no: int, fingerprint: str | None = None):
     """The approval to judge: one for this exact fingerprint if any, else the latest for this run and batch
     (so an old yes presented for a changed batch is judged, and refused, rather than silently ignored)."""
@@ -185,10 +195,11 @@ def main(argv=None) -> int:
     ctx = {"now": a.now or PR.now_iso(), "owners": json.loads(Path("owners.json").read_text()),
            "revoked": {r["fingerprint"] for r in read_jsonl(Path("approvals/revocations.jsonl"))},
            "paused": (root / "PAUSE").exists(),
-           "verify_status": json.loads((run / "verify.json").read_text())["status"],
+           "verify_status": verification(run)[0],
            "persona": persona, "accept_simulated": a.accept_simulated,
            "rebuild": lambda uids: PR.rebuild_items(run, uids), "recheck": latest_recheck(run)}
     res = decide(prop, a.batch, approval, ctx)
+    res["verification_file"] = verification(run)[1]
     res["clock_overridden"] = bool(a.now)
     res["accept_simulated_flag"] = a.accept_simulated
     log = run / "gate-decisions.jsonl"
