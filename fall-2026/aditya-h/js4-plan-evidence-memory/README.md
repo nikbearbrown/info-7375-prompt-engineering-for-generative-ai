@@ -87,7 +87,7 @@ What each one does:
 
 ## Sign-off — Job-Search Agent 4
 
-*Drafted by Claude Code on 2026-12-06 for Aditya to edit, then sign or withhold.*
+*Drafted by Claude Code on 2026-12-06; reviewed and signed by Aditya in chat on 2026-12-06.*
 
 **Checked**
 - **Stale writes are rejected; no update is lost:**
@@ -134,7 +134,7 @@ What each one does:
 - That the review was by a human. It was Claude as first reviewer, with my verification and decisions.
 - That the agent applies, emails, messages or logs in. It never does.
 
-**Signed or withheld:** ____________ (name, date)
+**Signed or withheld:** Signed: Aditya Hasija, 2026-12-06 (given in chat as "Signed, push approved")
 
 ## Driver's seat
 
