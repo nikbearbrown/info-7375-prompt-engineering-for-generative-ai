@@ -42,7 +42,7 @@
 ## Not checked
 
 1. **Who typed the approval.** `agent.approve` records whatever `--approver` says. Nothing authenticates it.
-2. **The attention budget.** "8 items ≈ 40 minutes" is an estimate. I have not timed a real review.
+2. **The attention budget.** One real review of 8 items took about 25 minutes, by my estimate, not a stopwatch. One sitting is not a measurement of what 8 items costs in general.
 3. **Batches 2 and 3 of Dec 7** were never rechecked (10 of 18 items). 4 of the 18 have no liveness result at all.
 4. **What the gate trusts for P8.** I reviewed the verify v1.4 fix and accepted it with a reservation. The gate trusts `reverify-v1.4.json` by its file name, with no check of which verifier wrote it or whether it matches the run (no provenance, no run hash).
 5. **Personal names in posting text.** I scanned for email addresses only (none found).
@@ -63,7 +63,7 @@
 ## Before I sign (my to-do)
 
 - [ ] Run `python3 -m unittest discover -s tests -t .`, `python3 -m agent.claimgraph` and `python3 -m agent.linkcheck` myself.
-- [ ] Review batch 1 of Dec 7 for real (open each of the 8 postings) and run `python3 -m agent.approve out/run-20261207-045410Z --batch 1 --approver atharva` **before 2026-12-08 04:54 UTC** (11:54 pm Boston, Dec 7), then `python3 -m agent.gate out/run-20261207-045410Z --batch 1`. Time myself.
+- [x] Review batch 1 of Dec 7 for real (open each of the 8 postings) and run `python3 -m agent.approve out/run-20261207-045410Z --batch 1 --approver atharva` **before 2026-12-08 04:54 UTC** (11:54 pm Boston, Dec 7), then `python3 -m agent.gate out/run-20261207-045410Z --batch 1`. Time myself.
 - [x] Read the verify v1.4 diff and accept or reject it (2026-12-07: accepted with reservation).
 - [ ] Rule on each reviewer finding in `AUDIT_NOTE.md` (column "My ruling").
 - [ ] Make the decision and write the transfer reflection in my own words (`packet/10-transfer-reflection.md`).

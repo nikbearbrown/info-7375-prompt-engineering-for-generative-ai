@@ -2,6 +2,8 @@
 
 ## In my own words
 
+**2026-12-07, batch 1 review.** Opened all 8 postings and approved. About 25 minutes (estimated); nothing differed from what the agent showed.
+
 **2026-12-07, verify v1.4 fix (`1b27160`).** My ruling: accept with reservation — the cross-run recount logic is right, keeps the original WITHHELD verify.json intact, and passed 151/151 on real data, though P8 trusting reverify-v1.4.json by filename without provenance or run-hash verification remains a known limit.
 
 *(To write myself: dated entries on what I checked, changed, accepted, modified or rejected, and what is still unresolved. Prompts: the branch choice; reviewing batch 1 and how long it took; reading the verify v1.4 diff; each reviewer finding I rejected.)*
@@ -27,5 +29,5 @@ Each entry: what happened → what was checked or changed → where to see it.
 
 ## Still open
 
-- Batch 1 approved by me on 2026-12-07 (gate `APPROVED` 05:57:41 UTC). Batches 2 and 3 not reviewed. Review time not yet written down.
+- Batch 1 approved by me on 2026-12-07 (gate `APPROVED` 05:57:41 UTC). Batches 2 and 3 not reviewed.
 - My review of verify v1.4, my rulings on the audit findings, my decision, and my transfer reflection.
