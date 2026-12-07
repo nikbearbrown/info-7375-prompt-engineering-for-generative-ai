@@ -15,4 +15,22 @@ Every claim the agent makes about a posting that Siddi would rely on, and the ch
 
 ## The checks that ran
 
-*(Filled in from the run's own output below.)*
+Run `2026-12-07T01-38-45Z`. Every row is in [evidence/CHECK-RESULTS.md](evidence/CHECK-RESULTS.md), generated from the run's files by `tools/matrix_results.py`. In total: **24 claim checks** (15 pass, 6 FAIL, 3 not applicable), **9 summary-number checks** (all pass), and **9 planted-error checks** (one FAIL, the planted one).
+
+| Check | Ran on | Result |
+|---|---|---|
+| **Live (source lookup)** | the 2 new postings the rules kept; memory's 12-posting Nov 26 shortlist | The 2 new postings: **live** (list + HTTP 200). Memory's 12: 6 live, **3 gone (404): memory's claim FAILED**, 3 Notion **unknown: FAILED**, because a "live" claim needs a lookup and Ashby has none. |
+| **New (recount)** | the 2 new postings | both pass: in today's raw list and absent from frozen memory v1 |
+| **Location (structured field)** | Claude's extraction for the 2 postings | 8346831 "New York, NY" = field `New York, NY`: pass. 8430938: text states none, so not applicable. |
+| **Remote (structured fields)** | Claude's extraction | 8346831 "hybrid": **not applicable**, because Greenhouse has no structured remote field. This is a real hole: the claim cannot be checked against the source. |
+| **Sponsorship (exact lookup)** | Claude's extraction for the 2 postings; the planted posting | The 2 postings: "not stated", and the text has no sponsorship words: pass. The planted posting: "does not offer", and its quote is verbatim in the text and contains "sponsor" and "right to work": pass ([evidence/injection/…/checks.json](evidence/injection/)). |
+| **Pay (exact lookup)** | Claude's extraction for the 2 postings | both "not stated", and the text has no money amounts: pass. The quote mode (numbers inside a verbatim quote) ran only in the tests. |
+| **Summary vs recount** | every number in the report | 9 of 9 equal |
+| **Planted error** ("42 in the trace, 99 in the claim") | the same summary with `new_postings` changed to **99** | **caught**: `summary.new_postings` FAIL, summary says 99, recount says 79. Had it not been caught, the run would have stopped before writing memory (S8). |
+
+**The 6 FAILs are the checks working, not the agent breaking.**
+- All 6 are memory's own claim, "this posting is live", inherited from the Nov 26 list.
+- 3 are refuted by the source (404).
+- 3 cannot be confirmed, because Ashby offers no per-posting lookup and Siddi's rule needs one.
+
+**What the checks do not cover:** the checks above confirm that words and numbers exist in the source. They do not decide what the words mean. "Unable to sponsor" and "we sponsor" both contain "sponsor", so the *value* of a sponsorship claim is still the model's reading. The quote check only rules out invented or paraphrased quotes.

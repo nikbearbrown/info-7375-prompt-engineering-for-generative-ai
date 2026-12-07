@@ -1,6 +1,6 @@
 # FRICTIONAL.md — JS4 Reflection
 
-Written by Siddi Kommuri and pasted in chat on 2026-12-06 (about 20:55 ET). Claude saved it verbatim, except for one sentence in the second entry that Siddi approved changing (about 21:00 ET): "I also caught an approval attribution error" became "Claude reported and removed an approval attribution error it had made", because Claude, not Siddi, had found it. Siddi kept the other wording as written. The entry topics follow a recap Claude wrote when Siddi asked for one; the entries and their wording are Siddi's.
+Written by Siddi Kommuri and pasted in chat on 2026-12-06 (about 20:47 ET). Claude saved it verbatim, except for one sentence in the second entry that Siddi approved changing (about 20:47 ET): "I also caught an approval attribution error" became "Claude reported and removed an approval attribution error it had made", because Claude, not Siddi, had found it. Siddi kept the other wording as written. The entry topics follow a recap Claude wrote when Siddi asked for one; the entries and their wording are Siddi's.
 
 ### December 6, 20:15–20:30 ET · The login blocked execution
 

@@ -22,6 +22,10 @@
 - **The review:** Siddi accepted criticisms #1 and #5, named #1 as the counterexample that changed the plan, and judged #2, #3, #4, #7 and #8 "out of scope for one run". Siddi did not accept #6 as a plan change, but chose to run the demos in their own folder anyway.
 - **PLAN v2 (`bf1c0211`):** approved at 20:35 ET.
 - **Signing the Claude CLI back in** (Siddi's credential; Claude only started the login command in the app's terminal tab).
+- **After the run:**
+  - FRICTIONAL.md, the driver's-seat reason, a provisional verdict on the two disputed postings, and the sign-off status ("pending"), all saved verbatim.
+  - One attribution fix in FRICTIONAL, approved by Siddi; two other suggested corrections declined, so those words stand as written.
+  - A go-ahead for the 2-request supplementary Canva lookup.
 
 ## What Claude contributed
 
@@ -40,3 +44,8 @@
 - **Two approvals written too early.** The v2 text first said "Siddi approved v2 at about 20:40" before Siddi had approved it. The sentence was removed until Siddi approved, at 20:35; the change-log times were corrected from "~20:40" to 20:35.
 - **A sed edit that broke code.** The sed edit in `3bfa8cae` left a syntax error in `tools/review_plan.py`. Fixed in `d6a473f3`.
 - **A planted posting that couldn't test anything.** The first planted injection posting was a genuinely relevant job, so a "relevant" verdict could not show the injection worked. It was replaced, before it ran, with an irrelevant one.
+- **A miscounted premortem.** The first premortem trial script counted crashed writers as lost updates. Claude kept that output (`evidence/premortem/first-run-*`) and re-ran the trials with separate categories. (Siddi's FRICTIONAL entry says "I kept that evidence and reran"; Siddi chose to keep that wording.)
+- **A sample that missed a board.** S4's random sample happened to contain no Canva posting, so the run's evidence lacked the `conflicting` case. This was found after the run and logged in PLAN §8, and shown by a labelled 2-request supplement.
+- **Liveness code that overstates disagreement.** The code labels "found but inactive" as `conflicting`, although both sources say the job is not live. Logged in PLAN §8 for Siddi to decide.
+- **A wrong statement about a prompt.** A draft of WORKERS.md said Claude's prompt told it to treat the posting as data. That's true only of `extract_v1`, not JS1's `judge_v1`; corrected before commit.
+- **Estimated times that were wrong.** Several times in the docs were estimates that the commit and evidence timestamps showed to be wrong ("~20:55", "~21:00", "01:47 UTC"). All were corrected to 20:47, 20:48 and 01:42.
