@@ -7,6 +7,7 @@
   python3 -m agent4 premortem-trigger         SEEDED: trigger the PREMORTEM.md failure (offline, saved responses)
   python3 -m agent4 premortem-trigger-dec6    SEEDED: Ashwin's premortem trigger (MY-DECISIONS Part B)
   python3 -m agent4 seeded-day 1|2            SEEDED memory replay: day 1 = 2026-11-09, day 2 = 2026-12-06 (offline)
+  python3 -m agent4 planted-demo RUN_ID        PLANTED errors on copies of a real run's report/claims (offline)
   python3 -m agent4 approve|commit RUN_ID --root seeded-memory-nov9-dec6 ...   S7 for the seeded memory
 """
 from __future__ import annotations
@@ -30,6 +31,8 @@ def main(argv=None) -> int:
     c = sub.add_parser("commit")
     c.add_argument("run_id")
     c.add_argument("--root", default=None)
+    pd = sub.add_parser("planted-demo")
+    pd.add_argument("run_id")
     d = sub.add_parser("seeded-day")
     d.add_argument("day", type=int, choices=(1, 2))
     sub.add_parser("import-js1")
@@ -58,6 +61,9 @@ def main(argv=None) -> int:
     if args.cmd == "premortem-trigger":
         from .race import premortem_trigger
         return premortem_trigger(root, root / "premortem/trigger-2026-11-30")
+    if args.cmd == "planted-demo":
+        from .planted import planted_demo
+        return planted_demo(root, args.run_id, root / "evidence" / f"planted-{args.run_id}")
     if args.cmd == "seeded-day":
         from .replay import replay_day
         return replay_day(root, args.day)

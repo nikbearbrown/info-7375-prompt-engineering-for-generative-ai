@@ -27,6 +27,22 @@ class Audit(unittest.TestCase):
     def audit(self, text):
         return run_audit(self.rd, text, self.prop)
 
+    def test_planted_demo_plumbing_on_fixture_run(self):
+        from unittest import mock
+        from agent4 import planted
+        cases = [("count", "greenhouse/klaviyo: 11 observed", "greenhouse/klaviyo: 99 observed"),
+                 ("pay", "$150,000", "$160,000")]
+        out = self.root / "evidence/planted-p-seeded"
+        before = (self.rd / "report.md").read_bytes()
+        with mock.patch.object(planted, "REPORT_CASES", cases):
+            self.assertEqual(planted.planted_demo(self.root, "p-seeded", out), 0)
+            self.assertEqual(planted.planted_demo(self.root, "p-seeded", out), 2)   # never overwrites
+        res = json.loads((out / "planted-results.json").read_text())
+        self.assertTrue(res["control"]["passed"])
+        self.assertEqual([c["caught"] for c in res["cases"]], [True, True, True])
+        self.assertEqual(res["cases"][-1]["result"], "contradicted")
+        self.assertEqual((self.rd / "report.md").read_bytes(), before)              # run folder untouched
+
     def test_real_render_passes(self):
         self.assertTrue(self.audit(self.text)["passed"])
         self.assertIn("$120,000–$150,000 USD, per year", self.text)
