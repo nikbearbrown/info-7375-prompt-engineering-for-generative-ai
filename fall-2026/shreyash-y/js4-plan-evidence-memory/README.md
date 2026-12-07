@@ -212,12 +212,14 @@ These are discussed in EVIDENCE.md section 5, MEMORY.md section 8 and WATCHERS.m
   them.
 - **The producers, the checks and most tests share one author.** The only independent reader is
   Shreyash.
-- **Day 3** (a second live day) has not been run. Shreyash decides whether it is run.
+- **Day 3** was not run. On 2026-12-06 Shreyash chose to run it with his predictions first, but the
+  deadline was the same day, and no predictions were written.
 
 ## Sign-off — Job-Search Agent 4
 
-*Drafted by Claude Code from the files, for Shreyash to sign or withhold. **Withheld** by him at
-19:15 EST (the last line).*
+*Drafted by Claude Code from the files, for Shreyash to sign or withhold. He withheld it on
+2026-11-30 at 19:15 EST, ran his own checks on 2026-12-01 (all six matched the report), and **signed**
+it on 2026-12-06 at 19:18 EST (the last line).*
 
 ```text
 Checked:      By Shreyash himself:
@@ -262,8 +264,11 @@ Not checked:  - Whether a job is open: the lookups show what each board served, 
               - Day 3, and any day other than 2026-11-25 (replayed) and 2026-11-30.
 Not claiming: That the agent finds good jobs; that the two watchers are two opinions; that a
               board's 200 means a job is open; that the checks are independent of their author.
-Signed or withheld: Withheld. Shreyash Yadav, 2026-11-30, 19:15 EST:
-              "I am withholding my final sign-off until I finish my own checks and confirm that the results match the report."
+Signed or withheld: Signed. Shreyash Yadav, 2026-12-06, 19:18 EST, answering "Sign it" to
+              Claude Code's question "Sign the sign-off now, or keep it withheld?". On 2026-11-30
+              at 19:15 EST he had withheld it: "I am withholding my final sign-off until I finish
+              my own checks and confirm that the results match the report." Those checks are
+              runs 1-16 in evidence/commands-run-by-shreyash-2026-11-30.txt.
 ```
 
 ## Driver's seat
