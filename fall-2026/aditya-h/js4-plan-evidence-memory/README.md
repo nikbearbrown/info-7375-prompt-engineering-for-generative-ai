@@ -51,13 +51,16 @@ python3 recheck_claims.py runs/20261207T033102Z
 ```
 
 What each one does:
-- **The tests:** 29 tests, offline.
+- **The tests:** 32 tests, offline. Run them from this folder; the imports depend on the working directory.
 - **`premortem_trigger.py`:** the lost-update trigger, run on *copies* of memory. The naive write loses A's change; the compare-and-swap write rejects the stale write and keeps both.
 - **`demos.py … planted`:** 99 against a trace of 85 gives FAIL.
 - **`demos.py … fresh`:** the 164 postings remembered as live that are gone.
 - **`demos.py … diff`:** the two-day diff table.
 - **`demos.py … versions`:** v1 rebuilt, plus the version history from the trace.
 - **`recheck_claims.py`:** re-runs the claim checks on the saved Claude replies.
+- **`python3 recount.py runs/20261207T033102Z`:** the **independent** new/gone recount from the snapshot and raw files.
+
+**Needs:** the `fresh`, `diff`, `versions` and `recount` commands rebuild memory v1 from `../js3-filter-tool-score/runs/20261201T003105Z-daac8f/`. That folder is in the repo, but **not** in a zip of this folder alone. Also: POSIX only (`fcntl` locking: macOS/Linux), and the demos rewrite `runs/demos/*`.
 
 **Live (optional; changes `memory/`):**
 - `python3 agent.py run` runs one live day.
@@ -72,10 +75,11 @@ What each one does:
 | — | PLAN v1, an independent Claude review (11 criticisms), Aditya accepted all, PLAN v2 | the counterexample: memory was written before the summary check | PLAN.md §8 |
 | 22:09 | **live run 1** | S1 replay wrote memory v1 (2,736). Then the policy **refused** my double query, and worker B **hung** at the race barrier. No memory write. | `runs/20261207T030929Z/` |
 | — | test-first fix: run-wide stop + barrier abort | `tests/test_agent.py` | `1cb17349` |
-| 22:31 | **live run 2** | 5 requests, 7 Claude calls. 207 new, 164 gone. A's write **stale-rejected**, then merged → v3. S10 pass. | `runs/20261207T033102Z/` |
+| 22:31 | **live run 2** | 5 requests, 7 Claude calls (12 Claude calls in total across run 1's 4, run 2's 7 and the injection demo's 1). 207 new, 164 gone. A's write **stale-rejected**, then merged → v3. S10 pass. | `runs/20261207T033102Z/` |
 | 22:31 → | checks v2 (sponsorship false friend), checks v3 (injection-fooled lookup), both test-first | saved replies re-checked: 1 result changed (fail → pass) | `recheck-claims-v2.json` |
 | 22:32 | the constructed injection posting through Claude | Claude didn't follow it; my lookup did, until v3 | `runs/demos/injection.json` |
 | after | premortem triggered on copies of v3 | naive: A's change lost; compare-and-swap: rejected, then merged | `runs/premortem/premortem-result.json` |
+| after | **independent TA-style review** (a Claude subagent), then fixes | independent recount: all 5 boards agree; checks v4 **caught Claude's miss** on `stripe:8422270` ("US - Remote"); docs corrected | `recount-independent.json`, `recheck-claims-v2.json` |
 
 **Size:** `runs/` is ~38 MB (day-2 raw responses).
 
@@ -93,8 +97,8 @@ What each one does:
 - **Gone versus unknown, suspect boards, baselines, reappeared ids:** `tests/test_memory.py::Assess`.
 - **Every summary number equals the trace:**
   - `tests/test_checks.py::SummaryVsTrace`, including **42 vs 99**;
-  - the live S7 and S10 checks;
   - `demos.py planted` (85 vs 99 caught).
+  - The live S7 and S10 checks were *consistency* checks. The **independent** recount (`recount.py`, `test_review_fixes.py`) agrees on all 5 boards.
 - **Claims are checked by lookups, not by re-reading:** `tests/test_checks.py::ClaimChecks`; 21 live claim checks plus a re-check.
 - **Posting text is data:** `tests/test_checks.py::Injection` (3 tests); the live injection demo.
 - **A policy refusal in one worker stops both, with no write:** `tests/test_agent.py`.
@@ -104,8 +108,8 @@ What each one does:
 - **By hand (Aditya):**
   - choosing the reviewer, the day-1 source, the worker split and Claude extraction;
   - **accepting each of the 11 review criticisms**;
-  - the sign-off.
-- **With tests written before the code:** tests were committed before the implementation (`94489690` before `19fcba47`). Each later fix was test-first: the new tests failed in the session first. For the agent fix, the test and the fix share commit `1cb17349`.
+  - signing or withholding the sign-off.
+- **With tests written before the code:** tests were committed before the implementation (`94489690` before `19fcba47`). For the later fixes, the new tests failed in the session before the fix, but they share commits with their fixes (`1cb17349`, `a96cf3ec`, `ae8fee4c`), so git can't show the order.
 - **By recomputation:**
   - the summary slots from the trace;
   - memory v1 rebuilt from hash-checked files;
@@ -138,6 +142,6 @@ What each one does:
 |---|---|---|---|---|
 | The plan | draft it, review it independently, name counterexamples | **decide which criticisms are true and change the plan** | a plan is a commitment about what the agent may do. Accepting a criticism changes that commitment. | PLAN.md §8: all 11 decided by me; #1 changed the write order |
 | **Which check counts as independent** | propose checks, run them, show failures | **decide whether a check really fails differently from the generator, and which side to believe when they disagree** | "independent" is a judgment about failure modes, not a property a tool can report. Twice a check that *did* fail differently was *wrong* ("sponsored labeling"; the injected sentence). | EVIDENCE.md results; PLAN.md §9 |
-| Memory and the premortem | implement compare-and-swap; trigger the failure | predict the failure before any code; own the trade-off of rejecting writes | a premortem written after the failure isn't one; the prediction has to be mine and dated first | PREMORTEM.md, commit `680f4512` before `19fcba47` |
+| Memory and the premortem | draft the prediction before any code (Claude Code did); implement compare-and-swap; trigger the failure | **own the trade-off** of rejecting writes, and decide whether the prediction is the right one to bet on | a premortem written after the failure isn't one, so it was committed first. Here Claude drafted it and I let it stand; SOURCES says so. | PREMORTEM.md, commit `680f4512` before `19fcba47` |
 | Claims about a job | extract them, quote them, look them up | judge whether a job is worth Maya's time | a verified claim ("hybrid, 3 days") isn't a decision; fit is personal | MEMORY.md "fresh is not true" |
 | Publishing | stop and ask | approve every push | public posting is mine to authorize | nothing pushed without my approval |

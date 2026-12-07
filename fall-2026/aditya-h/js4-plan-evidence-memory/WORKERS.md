@@ -27,7 +27,7 @@ So the two workers give **throughput and fault isolation**, not a second opinion
 
 - **The predicted failure happened** with the naive write, and both workers reported success.
 - **My design rejected the stale write and kept both updates.**
-- **It also happened live, not only in the trigger script:** in the real day-2 run, worker A's first write was rejected as stale (`expected 1, found 2`), and its merge produced v3 (MEMORY.md).
+- **It also happened in the live day-2 run:** worker A's first write was rejected as stale (`expected 1, found 2`), and its merge produced v3 (MEMORY.md). **Caveat (TA review):** that live race was *arranged*. Both workers share one S0 snapshot and wait at a barrier before S8, so a stale write was certain. It shows the mechanism under real data, not a race that arose by chance.
 
 ### A second failure I did *not* predict
 

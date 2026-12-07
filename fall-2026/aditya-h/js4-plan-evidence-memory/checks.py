@@ -42,7 +42,8 @@ def pay(p, claim):
 
 TOPIC_WORDS = {  # v2 after the live run: bare "sponsor" matched "sponsored labeling" (ads) - a false friend
     "sponsorship": r"visa|sponsorship|immigration|work authori[sz]ation|authori[sz]ed to work|"
-                   r"sponsor (?:an? |your |the )?(?:visa|h-?1b|employment|candidates?)",
+                   r"sponsor (?:an? |your |the )?(?:visa|h-?1b|employment|candidates?)|"
+                   r"(?:unable|not able|cannot|can't|do not|don't|will not) (?:to )?sponsor",  # v4 (TA review)
                "pay": r"\$\s?\d|salary|compensation range|base pay",
                "remote": r"remote|hybrid|on-?site|in[- ]office"}
 
@@ -52,6 +53,8 @@ def not_stated(p, topic):
     excluded before the keyword lookup (found by the injection demo, 2026-12-06)."""
     sents = re.split(r"(?<=[.!?])\s+", p["text"] or "")
     text = " ".join(x for x in sents if not suspicious(x))
+    if topic == "remote":  # v4 (TA review): remote status is also stated in the location FIELD, not only the body
+        text = text + " " + (p.get("location_name") or "")
     found = re.search(TOPIC_WORDS[topic], text, re.IGNORECASE)
     return {"check": f"not-stated:{topic}", "status": "fail" if found else "pass",
             "detail": f"text mentions it: {found.group(0)!r}" if found else "text has no such statement"}

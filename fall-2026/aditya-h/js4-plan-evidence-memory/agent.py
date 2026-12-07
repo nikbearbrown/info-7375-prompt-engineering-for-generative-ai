@@ -225,6 +225,22 @@ def _worker(name, boards, snapshot, run_dir, run_id, budget, trace, use_claude, 
         claimed = {**claimed, f"new_{name}": 99}
     recomputed = slots_from_trace(trace.lines(), name)
     s7 = checks.summary_vs_trace(checks.render_summary(claimed), recomputed)
+    # Independent recount (added after the TA review): new/gone recomputed from the S0 snapshot + the saved
+    # raw file by recount.py, which shares no code with diff.assess. The trace check above is consistency only.
+    import recount
+    for board, got in todays.items():
+        b = report["boards"][board]
+        try:
+            rc = recount.board_counts(board, snapshot, run_dir / got["raw"])
+        except (OSError, ValueError, KeyError) as e:  # a missing/unreadable saved file fails the check, never passes it
+            s7 = {**s7, "status": "fail", "mismatches": s7["mismatches"] + [{"board": board, "recount_error": str(e)}]}
+            continue
+        if b["suspect"]:
+            continue
+        ok = (rc["new"], rc["gone"]) == (b["new"], b["gone"]) and not (set(b["new_ids"]) & set(snapshot["postings"]))
+        trace("S7-independent-recount", name, board=board, new=rc["new"], gone=rc["gone"], agree=ok)
+        if not ok:
+            s7 = {**s7, "status": "fail", "mismatches": s7["mismatches"] + [{"board": board, "recount": rc, "report": b}]}
     trace("S7-summary-vs-trace", name, status=s7["status"], mismatches=s7["mismatches"], unslotted=s7["unslotted"])
     report["s7"] = s7
     if barrier:

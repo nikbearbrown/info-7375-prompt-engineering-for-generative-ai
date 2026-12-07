@@ -12,7 +12,7 @@ The history comes from `runs/20261207T033102Z/trace.jsonl`, also in `runs/demos/
 |---|---|---|
 | v1 | **S1 replay**, 2026-12-06 22:09 EST | 2,736 postings from the saved Nov 30 collection; every hash matched PLAN §1a; all `seeded: true` |
 | v2 | **worker B**, 22:31 | Ashby + Lever: 85 new, 64 gone |
-| — | **worker A's first write, rejected:** `{"expected": 1, "found": 2, "result": "stale-rejected"}` | the two workers' S8 writes really raced (both had read v1) |
+| — | **worker A's first write, rejected:** `{"expected": 1, "found": 2, "result": "stale-rejected"}` | both had read v1; the barrier before S8 makes the two writes race on purpose |
 | v3 | **worker A** after merging, 22:31 | Greenhouse: 122 new, 100 gone, written on top of B's v2. **Final: 2,943 postings, both workers' changes and notes present** |
 
 The committed `memory/state.json` is v3. v1 can be rebuilt exactly: `demos.py … versions` replays it into a scratch file and checks it has 2,736 postings.
