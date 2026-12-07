@@ -25,7 +25,7 @@ label stops being free. Today it is free and the report says so.
 
 ## What changed
 
-7 keys changed, 56 appeared, 12 are identical.
+8 keys changed, 56 appeared, 11 are identical.
 
 | key | day 1 | day 2 | label |
 |---|---|---|---|
@@ -33,6 +33,7 @@ label stops being free. Today it is free and the report says so.
 | `bucket/cannot_score` | 9 | 11 | rules-changed |
 | `bucket/gated` | 443 | 417 | rules-changed |
 | `bucket/shortlisted` | 0 | 4 | rules-changed |
+| `gate/G3_job_family` | 26 | None | rules-changed |
 | `rule/filter_version` | F-v1 | F-v2 | rules-changed |
 | `rule/scorer_version` | S-v1 | S-v5 | rules-changed |
 | `scored/count` | 0 | 24 | rules-changed |
@@ -47,9 +48,24 @@ in the world.
 - `board/…` — 8
 - `posting/…` — 48
 
+## Keys day 2 retracted
+
+A key that a later day stops producing does not disappear by
+itself: `latest()` would carry its last value forward forever and
+report it as current. Day 2 writes an explicit retraction instead,
+with `value: None` -- not a zero, because a gate that does not
+exist did not stop nobody.
+
+| key | day 1 said | why it is gone |
+|---|---|---|
+| `gate/G3_job_family` | 26 | retracted: F-v2 does not produce this key. Not a zero -- see PLAN.md 15, A6. |
+
+This was found by a test asserting a number I expected to see, not
+by the premortem and not by an edge condition. PLAN.md 15, A6.
+
 ## Fresh is not true
 
-68 of the 75 facts in day 2 are **stale by
+67 of the 75 facts in day 2 are **stale by
 their own declaration**: written today, about a world observed on
 2026-11-11. `store.current()` returns `Stale` for every one of them,
 and there is no accessor that would hand a caller the bare value
@@ -71,7 +87,7 @@ instead (PLAN.md 10.4, wrong version P-W4).
 | `bucket/shortlisted` | 4 | 2026-11-11 | 2026-12-07 | 26d | 7d |
 | `corpus/total` | 452 | 2026-11-11 | 2026-12-07 | 26d | 7d |
 | `corpus/with_body` | 295 | 2026-11-11 | 2026-12-07 | 26d | 7d |
-| … | | | | | (54 more in `evidence/memory-diff.json`) |
+| … | | | | | (53 more in `evidence/memory-diff.json`) |
 
 The freshest fact in the store is as old as the oldest: they were
 all written in the same second, and they all describe bytes saved

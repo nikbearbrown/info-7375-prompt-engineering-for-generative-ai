@@ -29,8 +29,13 @@ def test_the_execution_order(run_log):
     ]
 
 
-def test_every_condition_was_evaluated_and_none_failed(run_log):
-    assert len(run_log["conditions"]) == 25     # 26 edges, minus H1->R1
+def test_every_condition_was_evaluated_and_none_failed(run_log, plan):
+    """22, not 26: the run halts at H1, so the four edges into R1 are never
+    reached. A report claiming 26 conditions were evaluated would be
+    claiming the gate had been passed."""
+    into_r1 = [e for e in plan["edges"] if e["to"] == "R1"]
+    assert len(into_r1) == 4
+    assert len(run_log["conditions"]) == len(plan["edges"]) - len(into_r1) == 22
     assert [c for c in run_log["conditions"] if not c["ok"]] == []
 
 
@@ -59,21 +64,28 @@ def test_the_matrix_numbers(matrix):
 def test_the_memory_numbers(diff):
     assert diff["day1_version"] == 1 and diff["day2_version"] == 2
     assert diff["bytes_moved"] is False
-    assert len(diff["changes"]) == 7
+    assert len(diff["changes"]) == 8        # 7 values, plus A6's retraction
     assert {c["label"] for c in diff["changes"]} == {"rules-changed"}
     assert len(diff["added"]) == 56
-    assert len(diff["unchanged"]) == 12
-    assert len(diff["stale"]) == 68
+    assert len(diff["unchanged"]) == 11
+    assert len(diff["stale"]) == 67
 
 
-def test_the_stale_ages_are_all_the_same_twenty_five_days(diff):
+def test_every_stale_fact_has_the_same_age_and_it_is_the_run_date(diff):
+    """PLAN.md 10.4 says 25 days because that is what it was when I wrote it.
+    The age is a property of when the step ran, so the test computes it."""
+    import datetime
     ages = {r["age_days"] for r in diff["stale"]}
-    assert ages == {25}, ages
+    assert len(ages) == 1, ages
+    as_of = datetime.date.fromisoformat(diff["as_of"])
+    expected = (as_of - datetime.date(2026, 11, 11)).days
+    assert ages == {expected}
+    assert expected >= 25
 
 
 def test_the_bucket_keys_that_moved(diff):
     moved = {c["key"] for c in diff["changes"]}
-    assert moved == {
+    assert moved == {"gate/G3_job_family",
         "bucket/shortlisted", "bucket/below_threshold", "bucket/gated",
         "bucket/cannot_score", "scored/count",
         "rule/filter_version", "rule/scorer_version",
@@ -81,10 +93,18 @@ def test_the_bucket_keys_that_moved(diff):
 
 
 def test_the_gate_that_disappeared_between_the_two_days(diff):
-    """F-v1 had G3_job_family=26; A1 removed that gate, so day 2 has no key
-    for it. It is in `removed`, not in `changes`."""
-    removed = {r["key"] for r in diff["removed"]}
-    assert "gate/G3_job_family" in removed
+    """A6. F-v1 had G3_job_family=26; JS3's A1 replaced that gate, so F-v2
+    produces no such key.
+
+    Before A6 this key sat in `unchanged` with the value 26 -- current by the
+    store's rules and false of both days. It is now an explicit retraction.
+    """
+    retracted = {r["key"] for r in diff["retracted"]}
+    assert retracted == {"gate/G3_job_family"}
+    assert "gate/G3_job_family" not in set(diff["unchanged"])
+    row = next(c for c in diff["changes"] if c["key"] == "gate/G3_job_family")
+    assert row["day1"] == 26 and row["day2"] is None
+    assert row["label"] == "rules-changed"
 
 
 def test_the_worker_numbers():

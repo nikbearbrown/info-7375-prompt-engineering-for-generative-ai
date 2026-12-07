@@ -1,4 +1,4 @@
-{"kind": "meta", "event": "spawned", "server": "toolserver.server", "pid": 1226, "at": "2026-12-07T00:26:07Z"}
+{"kind": "meta", "event": "spawned", "server": "toolserver.server", "pid": 1457, "at": "2026-12-07T00:31:30Z"}
 {"kind": "request", "id": 1, "method": "initialize", "wire_bytes": 179}
 {"kind": "response", "id": 1, "error": null, "isError": null, "payload": null, "wire": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2024-11-05\", \"capabilities\": {\"tools\": {\"listChanged\": false}}, \"serverInfo\": {\"name\": \"js3-score-posting\", \"version\": \"1.0.0\"}}}"}
 {"kind": "request", "id": null, "method": "notifications/initialized", "wire_bytes": 57}
@@ -62,4 +62,4 @@
 {"kind": "response", "id": 30, "error": {"code": -32602, "message": "no such tool: 'read_file'"}, "isError": null, "payload": null, "wire": "{\"jsonrpc\": \"2.0\", \"id\": 30, \"error\": {\"code\": -32602, \"message\": \"no such tool: 'read_file'\"}}", "probe": "unknown_tool"}
 {"kind": "request", "id": 31, "method": "resources/list", "wire_bytes": 56, "probe": "resources_list"}
 {"kind": "response", "id": 31, "error": {"code": -32601, "message": "method not found: 'resources/list'"}, "isError": null, "payload": null, "wire": "{\"jsonrpc\": \"2.0\", \"id\": 31, \"error\": {\"code\": -32601, \"message\": \"method not found: 'resources/list'\"}}", "probe": "resources_list"}
-{"kind": "meta", "event": "exited", "returncode": 0, "child_seconds": 0.144, "stderr": ""}
+{"kind": "meta", "event": "exited", "returncode": 0, "child_seconds": 0.184, "stderr": ""}

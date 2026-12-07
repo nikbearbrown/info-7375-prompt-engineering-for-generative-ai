@@ -1,0 +1,19 @@
+reports/a6-observed.txt -- A6's predictions against the run
+recorded 2026-12-07T00:30:00Z
+
+  1. M2 writes one more fact, 74 -> 75            OBSERVED 75            held
+  2. retracted == ["gate/G3_job_family"]          OBSERVED ['gate/G3_job_family']  held
+  3. changes 7->8, unchanged 12->11, added 56     OBSERVED 8, 11, 56        held
+  4. the retraction is labelled rules-changed     OBSERVED rules-changed   held
+  5. memory-diff.json gains `retracted`, 1 entry  OBSERVED 1                held
+  6. no condition fails                           OBSERVED none failed     held
+
+All six held, including prediction 2, which was the one I had not verified by
+hand and said so.
+
+One thing the prediction did not mention and the run changed: the count of
+stale facts went from 68 to 67. The retraction fact carries no
+`max_age_days`, so `current()` does not call it stale -- which is right, in
+that a key that has stopped existing is not going to start existing again,
+but it is a consequence I did not predict and would not have noticed if the
+count had not moved.

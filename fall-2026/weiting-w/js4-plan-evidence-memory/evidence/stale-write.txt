@@ -7,7 +7,7 @@ a write whose expected_version was the head when the caller read it and is behin
   head at the time        : 2
   rejected                : True
   head before / after     : 2 / 2
-  log lines before / after: 93 / 93
+  log lines before / after: 94 / 94
 
 the store's answer, verbatim:
 
@@ -26,8 +26,8 @@ a store that rejected the call and appended anyway would pass a check that read 
  "message": "stale write rejected: caller believed the head was 1, it is 2. Nothing was appended.",
  "head_before": 2,
  "head_after": 2,
- "lines_before": 93,
- "lines_after": 93,
+ "lines_before": 94,
+ "lines_after": 94,
  "value_it_tried_to_write": {
   "key": "bucket/shortlisted",
   "value": 999

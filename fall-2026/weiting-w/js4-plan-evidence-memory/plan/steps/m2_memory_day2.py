@@ -72,6 +72,19 @@ def run(caps, plan, step) -> dict:
         add(f"posting/{d['identity']}/bucket", d["bucket"], "derived",
             max_age_days=MAX_AGE)
 
+    # ---- A6: retract every key day 1 had and day 2 does not produce ------
+    # `latest()` carries a key forward forever, so a gate that stopped
+    # existing would keep reporting its old count as current. None is the
+    # right value and not a zero: a gate that does not exist did not stop
+    # nobody, it is not a gate. (JS3's wrong version W1, same reasoning.)
+    day1_keys = {f.key for f in store.all()}
+    day2_keys = {f["key"] for f in facts}
+    retracted = sorted(day1_keys - day2_keys)
+    for key in retracted:
+        add(key, None, "derived",
+            note="retracted: F-v2 does not produce this key. Not a zero -- "
+                 "see PLAN.md 15, A6.")
+
     # ---- the honest write ------------------------------------------------
     head_before_everything = store.head()
     version = store.write(facts, expected_version=head_before_everything)
@@ -112,6 +125,7 @@ def run(caps, plan, step) -> dict:
     }
     caps.write_text("evidence/stale-write.txt", _render(report))
     return {"version": version, "facts": len(facts),
+            "retracted": retracted,
             "stale_write_rejected": rejected,
             "head_unchanged": head_before == head_after,
             "no_line_appended": lines_before == lines_after,

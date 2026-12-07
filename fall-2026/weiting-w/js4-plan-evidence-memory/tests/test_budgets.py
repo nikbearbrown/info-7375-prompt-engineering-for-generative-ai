@@ -56,3 +56,18 @@ def test_tool_calls_is_two_servers_worth(run_log):
     """
     b = next(b for b in run_log["budgets"] if b["budget"] == "tool_calls")
     assert b["observed"] == 56 == 2 * (24 + 4)
+
+
+def test_p7_the_step_duration_covers_the_subprocess_lifetime(run_log):
+    """Premortem P7: a Popen the step does not wait for would make the two
+    tool-server steps come in under budget while actually taking longer.
+
+    tools/drive.py waits for the child in __exit__, inside the step, so the
+    measured step duration must be at least the child's own lifetime.
+    """
+    for sid in ("T1", "T2"):
+        step = next(s for s in run_log["steps"] if s["id"] == sid)
+        child = step["summary"]["child_seconds"]
+        assert step["seconds"] >= child, (sid, step["seconds"], child)
+        assert step["seconds"] - child < 0.5, \
+            "the step is doing much more than the child; check what"

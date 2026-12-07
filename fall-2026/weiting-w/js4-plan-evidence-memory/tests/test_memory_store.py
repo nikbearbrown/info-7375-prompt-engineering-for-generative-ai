@@ -142,6 +142,48 @@ def test_there_is_no_accessor_that_returns_a_bare_value():
                               "write"]
 
 
+# -- A6: retraction -------------------------------------------------------
+
+def test_a_retracted_key_is_not_carried_forward():
+    s = fresh()
+    s.write([dict(OK, key="gate/G3", value=26, source="replayed")], 0)
+    assert s.latest()["gate/G3"].value == 26
+    s.write([dict(OK, key="gate/G3", value=None, source="derived",
+                  note="retracted")], 1)
+    assert s.latest()["gate/G3"].value is None
+
+
+def test_a_retraction_is_none_and_not_zero():
+    """JS3's wrong version W1, in the memory store."""
+    s = fresh()
+    s.write([dict(OK, key="gate/G3", value=26, source="replayed")], 0)
+    s.write([dict(OK, key="gate/G3", value=None, source="derived")], 1)
+    f = s.latest()["gate/G3"]
+    assert f.value is None
+    assert f.value != 0
+
+
+def test_without_a_retraction_the_store_would_still_answer():
+    """The defect A6 fixed, kept as a test so it cannot come back quietly."""
+    s = fresh()
+    s.write([dict(OK, key="gate/G3", value=26, source="replayed")], 0)
+    s.write([dict(OK, key="bucket/gated", value=417, source="derived")], 1)
+    day2 = s.latest(upto=2)
+    assert day2["gate/G3"].value == 26, (
+        "latest() carries a key forward; that is the behaviour, and A6 is "
+        "about M2 writing a retraction rather than about changing it here")
+    assert day2["gate/G3"].version == 1
+
+
+def test_the_real_log_retracts_exactly_one_key():
+    caps = capsmod.reader("test")
+    s = Store(caps, run="test")
+    v2 = [f for f in s.all() if f.version == 2]
+    nulls = [f for f in v2 if f.value is None]
+    assert [f.key for f in nulls] == ["gate/G3_job_family"]
+    assert "retracted" in nulls[0].note
+
+
 # -- the real log, as this run left it ------------------------------------
 
 def test_the_real_log_has_two_versions_and_every_fact_has_a_source():

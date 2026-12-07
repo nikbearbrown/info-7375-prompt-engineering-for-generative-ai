@@ -49,13 +49,22 @@ def run(caps, plan, step) -> dict:
 
     h1, h2 = hashes(day1), hashes(day2)
 
-    changes, added, removed, same = [], [], [], []
+    changes, added, removed, same, retracted = [], [], [], [], []
     for key in sorted(set(day1) | set(day2)):
         a, b = day1.get(key), day2.get(key)
         if a is None:
             added.append({"key": key, "value": b.value, "source": b.source})
         elif b is None:
             removed.append({"key": key, "value": a.value})
+        elif b.value is None and a.value is not None:
+            # A6: day 2 said explicitly that this key no longer applies.
+            lbl, why = label_change(a, b, h1, h2)
+            retracted.append({"key": key, "day1": a.value,
+                              "day1_source": a.source, "label": lbl,
+                              "note": b.note})
+            changes.append({"key": key, "day1": a.value, "day2": None,
+                            "day1_source": a.source, "day2_source": b.source,
+                            "label": lbl, "why": why, "retraction": True})
         elif a.value != b.value:
             lbl, why = label_change(a, b, h1, h2)
             changes.append({"key": key, "day1": a.value, "day2": b.value,
@@ -65,9 +74,11 @@ def run(caps, plan, step) -> dict:
             same.append(key)
 
     # ---- the stale table -------------------------------------------------
+    from memory.store import today
+    as_of = today()
     stale_rows = []
     for key, f in sorted(day2.items()):
-        got = store.current(key)
+        got = store.current(key, as_of=as_of)
         if isinstance(got, Stale):
             stale_rows.append({"key": key, "value": f.value,
                                "source": f.source,
@@ -83,7 +94,13 @@ def run(caps, plan, step) -> dict:
         "bytes_moved": h1 != h2,
         "changes": changes,
         "added": added, "removed": removed, "unchanged": same,
+        "retracted": retracted,
         "stale": stale_rows,
+        "as_of": as_of,
+        "as_of_note": "the ages below are computed from the UTC date at the "
+                      "moment the step ran. PLAN.md 10.4 says 25 days because "
+                      "that is what it was when I wrote it; the artifact says "
+                      "what it was when it ran.",
         "premortem_p6": "with one capture in this repository the bytes cannot "
                         "move, so every label is rules-changed by "
                         "construction, not by discovery",
@@ -91,7 +108,8 @@ def run(caps, plan, step) -> dict:
     caps.write_json("evidence/memory-diff.json", diff)
     caps.write_text("reports/memory-diff.md", _markdown(diff, day2))
     return {"changed": len(changes), "added": len(added),
-            "unchanged": len(same), "stale_facts": len(stale_rows),
+            "unchanged": len(same), "retracted": [r["key"] for r in retracted],
+            "stale_facts": len(stale_rows),
             "labels": sorted({c["label"] for c in changes})}
 
 
@@ -146,6 +164,23 @@ def _markdown(d: dict, day2: dict) -> str:
             kinds[a["key"].split("/")[0]] = kinds.get(a["key"].split("/")[0], 0) + 1
         for k, n in sorted(kinds.items()):
             w(f"- `{k}/…` — {n}")
+        w("")
+    if d["retracted"]:
+        w("## Keys day 2 retracted")
+        w("")
+        w("A key that a later day stops producing does not disappear by")
+        w("itself: `latest()` would carry its last value forward forever and")
+        w("report it as current. Day 2 writes an explicit retraction instead,")
+        w("with `value: None` -- not a zero, because a gate that does not")
+        w("exist did not stop nobody.")
+        w("")
+        w("| key | day 1 said | why it is gone |")
+        w("|---|---|---|")
+        for r in d["retracted"]:
+            w(f"| `{r['key']}` | {r['day1']} | {r['note']} |")
+        w("")
+        w("This was found by a test asserting a number I expected to see, not")
+        w("by the premortem and not by an edge condition. PLAN.md 15, A6.")
         w("")
     w("## Fresh is not true")
     w("")

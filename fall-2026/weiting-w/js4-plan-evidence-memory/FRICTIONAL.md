@@ -1,0 +1,278 @@
+# FRICTIONAL.md — what went wrong, and the eight premortem verdicts
+
+Weiting W. · JS4 · Job-Search Agent 4: The Plan, the Evidence, and the Memory
+
+Everything here happened. The order is roughly the order it happened in, and
+the numbers come from the committed artifacts rather than from memory.
+
+---
+
+## 0. Carried forward and still unfixed: JS2's commit references do not exist
+
+JS2's `README` told a reader to run `git show --stat ce94b1f` and five
+similar commands. None of those commits are in this repository; the JS2
+folder arrived as a single commit because its history was built in a
+container-local clone that was never pushed. JS3's `FRICTIONAL.md` §0 has the
+whole account.
+
+It is still not fixed, for the reason JS3 gave: editing a graded submission
+after the deadline is worse than leaving a true record of the failure. What
+changed instead is the process — JS3 built its commits in the real clone, and
+JS4 did the same, so
+
+```
+git log --oneline --name-status -- fall-2026/weiting-w/js4-plan-evidence-memory
+```
+
+is a command a reader can actually run.
+
+---
+
+## 1. I transcribed a SHA-256 by eye and got one hex digit wrong
+
+Before `PLAN.md` was committed, §2.1's table of capture hashes was written by
+reading `sha256sum` output and typing it out. The Lever/Spotify row came out
+as `…8c3ec9f000454ea0…` where the real bytes hash to `…8c3ec9f000464ea0…`:
+`454` for `464`, one digit, in the middle of 64.
+
+Caught by a script that recomputed all four and diffed them against the
+table, run before the gate commit. It would also have been caught by step
+`V1` on the first run — `R-BYTES`, the whole run refused — which is the
+better outcome but a slower one.
+
+The lesson is the same one JS3's `tool-evaluation.md` taught when three
+counted-by-eye figures were wrong: **a number I typed is a number I have not
+checked.** JS4 generates every hash, count and table figure from the
+artifacts.
+
+---
+
+## 2. The frozen plan refused itself, twice, for reasons the premortem missed
+
+`reports/first-shape-check.txt`. The first thing `plan/shape.py` did was
+refuse `plan/plan.json`.
+
+**`R-NOPRODUCER` on `SIGNOFF.md`.** Rule 2 recognised two kinds of input:
+produced by an upstream step, or an external given with a hash recorded in
+advance. `SIGNOFF.md` is written by a human after the run, so it is neither,
+and its hash cannot exist when the plan is frozen. The driver's seat is §13's
+headline and rule 2 made it unrepresentable. → **A2**.
+
+**`R-COLLISION` on `memory/facts.jsonl`.** Rule 3 forbids two steps declaring
+one output; §10's memory store is an append-only log that `M1` and `M2` both
+write by design. §7 rule 3 and §10 contradict each other, and I wrote them
+about an hour apart in the same document. → **A3**.
+
+Neither is a bug in the checker. Both are the plan being wrong, found by the
+first program that read it — which is the only argument for making the plan
+data instead of prose that I can actually demonstrate.
+
+---
+
+## 3. A JSON-RPC notification counted as a missing response
+
+First full run, stopped at `R-MATRIX`:
+
+```
+[FAIL] T1->E1  transcript_is_well_formed
+       requests: 27, responses: 26, missing: [None]
+```
+
+`notifications/initialized` has no `id` and expects no reply. The condition
+counted it as a request whose response never came and stopped the run.
+
+A real catch of a defect in the condition rather than in the server. The fix
+excludes id-less rows and reports `notifications` as its own count, so the
+transcript's shape is still fully accounted for.
+
+---
+
+## 4. `pipeline.summary()` has no `corpus` key, and `M2` assumed it did
+
+`KeyError: 'corpus'` in `M2`. JS3's `audit/summary.json` has a `corpus`
+block, and I read that file rather than the function that produces it: the
+block was added by JS3's CLI, not by `jobfilter.pipeline.summary()`. `F1` now
+builds it from `C1`'s output.
+
+Worth recording because the mistake was reading an artifact and assuming it
+described a function.
+
+---
+
+## 5. Three of the six budgets were wrong, and one was decorative
+
+`R-BUDGET` in `W1`: `subprocesses: 5 > 4`. → **A5**, and
+`reports/a5-predicted-effect.txt`.
+
+- `subprocesses = 4` was reasoned as "honest server, planted server, two
+  workers". §11 has `W1` run the pair twice and premortem P3 has `W2` make
+  three attempts: twelve.
+- `bytes_read = 32 MiB` was sized from the size of the corpus. The program
+  reads the corpus about twenty times. At the moment the run stopped — step
+  13 of 15 — it stood at **98.7%** of the limit and would have blown one step
+  later. Both numbers were the same mistake, and fixing them one at a time
+  would have hidden that.
+- `wall_seconds_total` reported **0 for the entire run**, because the runner
+  enforced it with a separate elapsed check and spent nothing against the
+  table line. A budget line that always reads 0 looks like restraint and is
+  an artefact.
+
+The subprocess budget biting is the only time in four assignments that a
+limit I wrote down has stopped my own run. §4 says a budget that is never
+approached is not evidence of restraint; this is what the other kind looks
+like.
+
+---
+
+## 6. A5's third prediction was wrong, and in a direction I had not written a clause for
+
+`reports/a5-observed.txt`. A5 predicted `bytes_read` would land between 38 MB
+and 60 MB, and added "if it lands above 60 MB, my model of which conditions
+re-read the corpus is wrong". It landed at **34.5 MB**, below the range.
+
+The over-estimate came from assuming every remaining condition touched the
+corpus. `W1`'s and `W2`'s conditions read the notes files instead. Four of
+A5's five predictions held; this one did not, and the failure mode was the
+one I had not thought to describe.
+
+The limit is now about four times the observed figure, which by §4's own
+standard makes it a loose budget. I left it loose rather than tightening it
+to fit this run: a limit tuned to the number a run happened to produce has
+stopped being a limit.
+
+---
+
+## 7. The scanner that checks the steps failed on its own documentation
+
+`tests/test_steps_use_caps.py` began as a line-by-line grep for the four
+patterns `PLAN.md` §3 names. It failed — on `plan/steps/r1_report.py`, which
+writes the sentence *"two of the steps start subprocesses that are outside
+that door"*, and on `w1_workers_locked.py`, which writes *"two worker
+subprocesses appending to one file"*. The grep matched the word in a report's
+prose and called it a filesystem access.
+
+Premortem P8 predicted this test would have **false negatives**. It had false
+**positives**, and P8's remedy — widen the pattern list — would have made
+them worse. The test now parses the modules with `ast` and looks at call
+nodes. It also has a negative control, `tests/fixtures/leaky_step.py`, which
+bypasses `Caps` on purpose, because a scanner that has only ever returned
+clean has not been tested.
+
+---
+
+## 8. The memory store answered a question it had no business answering
+
+`reports/a6-predicted-effect.txt`. Found by a test I wrote to pin a number I
+expected to see, not by the premortem and not by an edge condition.
+
+F-v1 had a gate `G3_job_family` that stopped 26 postings. JS3's amendment A1
+replaced it, so F-v2 produces no such key. I expected the two-day diff to
+list the key as removed. It listed it as **unchanged, value 26** — because
+`latest()` carries the newest value for every key forward and the store had
+no way to say "this key no longer applies".
+
+So day 2's snapshot stated a gate count that was current by the store's own
+rules and false of both days. §10.4 handles a value that is true of an old
+world; `max_age_days` cannot catch a value that is true of **no** world,
+because it measures the age of an observation and not whether the thing
+observed still exists. Wrong version P-W4 said "a memory store that always
+answers" and this is the version of it I had not thought of. → **A6**.
+
+The day-1 fact is not deleted. Version 1 really did say 26.
+
+---
+
+## 9. `PLAN.md` §10.4 says 25 days; the artifacts say 26
+
+§10.4 was written on 2026-12-06 and says every measured fact is "written
+today, observed 25 days ago". The run that produced the committed artifacts
+crossed midnight UTC, so `evidence/memory-diff.json` carries `as_of:
+2026-12-07` and every stale fact's age is **26**.
+
+Nothing is wrong except the sentence. The number was a property of when I
+wrote the plan, not of the plan, and I had written it as though it were
+fixed. `M3` now records its `as_of` date in the artifact and says that the
+ages are computed at run time, and
+`tests/test_run_results.py::test_every_stale_fact_has_the_same_age_and_it_is_the_run_date`
+computes the expected age rather than asserting a constant.
+
+A small thing that is exactly the subject of §10.4.
+
+---
+
+## 9b. README.md stated a wall-clock time to one decimal place
+
+`tests/test_readme_claims.py` reads every number back out of `README.md` and
+compares it to the artifact it came from. It immediately failed on the budget
+table: the README said the run took `4.4 s` and the next run took `4.5 s`.
+
+The test was right and the README was wrong, in a small way that is the same
+shape as everything else in this file. A wall-clock reading is not
+reproducible to one decimal, and writing it that way claims a precision the
+number does not have — the kind of claim that makes a reader trust the next
+figure a little more than they should. The README states a bound now (`under
+5 s`) and the test asserts the observed figure is under it. The byte counts
+are stated to one decimal with a tolerance, because they drift by a few
+kilobytes depending on how the unlocked race landed.
+
+Worth the paragraph because the mechanism caught it in the first minute of
+existing, which is the argument for having it.
+
+---
+
+## 10. The eight premortem verdicts
+
+`workers/premortem.md`, committed before any code in this folder existed.
+Every item gets an answer here, including the ones that were wrong.
+
+| item | prediction | verdict |
+|---|---|---|
+| **P1** | §7 rule 1 is vacuous and will catch nothing | **reproduced.** `reports/p1-observed.txt`: an orphan step is accepted and placed in the execution order. → A1 |
+| **P2** | the socket guard will not fire and I will not be able to tell | **reproduced, then answered.** The run opened no socket, so the run alone proves nothing. `tests/test_netguard.py` makes the guard refuse a connection five different ways; the run's `network_connections: 0` means something because of those tests and not because of the run |
+| **P3** | the unlocked append will NOT tear, and tearing will need an engineered record shape | **reproduced on the point, wrong on the mechanism.** Attempt 1 (short record, one write, 295 records, two processes): **0 torn.** Attempt 2 (padded to 8192 bytes, one write, well past a 4096-byte page): **0 torn** — P3 said this would tear and it did not. Attempt 3 (short record, payload and newline as two `write` calls): **torn.** So the boundary is not the page size I assumed; it is whether there is a window inside one record. All three attempts are in `evidence/workers-unlocked.txt`, including the two quiet ones |
+| **P4** | the plant-catching check will pass for the wrong reason | **avoided by construction, and then checked.** `planted/server.py` wraps JS3's own result builder instead of copying it, and `tests/test_evidence_checks.py::test_the_plant_is_minimal` asserts that `total` is the only field that ever differs between the two transcripts |
+| **P5** | the stale-write test will exercise the easy direction | **avoided.** `M2` reads the head, writes once successfully, then writes again with the old value. All three assertions: rejected, head unchanged (2 → 2), no line appended (94 → 94). `tests/test_memory_store.py` tests the ahead direction too, separately, so it cannot stand in for the behind direction |
+| **P6** | the two-day diff will be a tautology I present as a finding | **reproduced, and said out loud.** All 8 changes are labelled `rules-changed`, necessarily, because there is one capture and its hashes are identical across both versions. `reports/memory-diff.md` says the label is determined in advance and that the computation is there for the day a second capture exists |
+| **P7** | the per-step budget will measure the wrong interval | **did not reproduce.** `tools/drive.py` waits for the child inside the step, so the measured step duration covers the child's lifetime. Pinned: `tests/test_budgets.py::test_p7_the_step_duration_covers_the_subprocess_lifetime` |
+| **P8** | the "no bare file access" test will have false negatives | **did not reproduce as predicted.** No step bypasses `Caps`; both a narrow and a wide pattern list come back clean on real accesses. What the test did have was false **positives** — §7 above. P8 was right that the first version of the test could not be trusted and wrong about why |
+
+Three reproduced, one reproduced partly and was wrong about the mechanism,
+two were avoided by building the thing differently, two did not reproduce.
+Nothing was deleted, and the one item that needed a plan change got one.
+
+---
+
+## 11. What I did not do, and what it costs
+
+- **The permission table is not a sandbox.** It is a declaration checked at
+  one door, and `W1`/`W2` start subprocesses that walk around it. The real
+  fix is a subprocess per step with its own mount namespace; I did not build
+  it. §3 says so where the table is, and
+  `tests/test_steps_use_caps.py::test_a_subprocess_is_outside_this_door_and_the_test_says_so`
+  asserts the gap exists rather than letting a reader assume it does not.
+- **Nothing checks that a step wrote only what it declared.** A4 made the
+  declarations honest; it did not make them enforced. A step could write any
+  path inside its write glob and no artifact would notice. This is the next
+  thing I would build.
+- **`--after-signoff` is a flag.** Nothing can verify a person typed it, and
+  nothing checks that the commit named in `SIGNOFF.md` is the commit the
+  person read. The gate makes the human's absence visible; it cannot
+  manufacture the human's attention. `evidence/signoff-refused.txt` ends on
+  this.
+- **Two workers are not two opinions.** Same code, same bytes, same rules,
+  same author. In the planted run they agreed with each other on **20 of 20**
+  control postings and were right about **0**. No arrangement of the same
+  code fixes that; a second scorer written from the spec by someone else
+  would.
+- **The chain of custody starts at JS2's disk.** JS2 recorded no response
+  headers and no signature, so nothing here can establish that those bytes
+  are what the four boards served on 2026-11-11. `V1` proves the bytes have
+  not changed since; that is a different claim.
+- **The filter underneath is barely distinguishable from "no".** JS3
+  measured it on held-out labels I wrote blind: the filter agrees with 21 of
+  21, and **a filter that rejects every posting without reading it agrees
+  with 20 of 21**. On the training half the filter is worse, 18 against 19.
+  Only 3 of 42 decided labels were `yes`. JS4 puts a plan, an evidence matrix
+  and a versioned memory around that filter, and none of it makes the filter
+  better. It makes the filter's behaviour legible, which is a different and
+  smaller thing.

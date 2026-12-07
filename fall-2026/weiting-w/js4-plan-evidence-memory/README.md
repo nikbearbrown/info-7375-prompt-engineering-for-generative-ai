@@ -1,0 +1,322 @@
+# INFO 7375 — Job-Search Agent 4: The Plan, the Evidence, and the Memory
+
+Weiting W. (`fall-2026/weiting-w`)
+
+**Layer 4 of my own job-search agent.** The base is
+[`fall-2026/weiting-w/js3-filter-tool-score`](../js3-filter-tool-score/) in
+this repository. Not the Reallocation Engine, not Lectern.
+
+JS3 was a pipeline: a fixed sequence of calls whose order lived only in
+`jobfilter/pipeline.py`. You could read the order; nothing checked it, nothing
+declared what each stage was allowed to touch, and nothing stopped a stage
+running on an input that had failed upstream.
+
+JS4 replaces that with **a plan the program reads**. The steps, the edges, the
+permissions, the budgets, and the condition that must hold on an edge before
+the downstream step may start are all data in `plan/plan.json`, and
+`plan/runner.py` executes that data. There is no second order anywhere.
+
+## No commit hashes in this file, on purpose
+
+JS2's README told a reader to run `git show --stat ce94b1f`, and that commit
+had never reached GitHub — its history was built in a clone that was never
+pushed. `FRICTIONAL.md` §0 has the account. So this folder names commits by
+the command that finds them rather than by a hash I might transcribe wrong:
+
+```
+git log --oneline --reverse --name-status -- fall-2026/weiting-w/js4-plan-evidence-memory
+```
+
+## The plan came first, then the premortem, then the code
+
+That command lists, in order:
+
+1. **`JS4: freeze the plan before anything runs`** — `PLAN.md` and
+   `.gitignore`, and nothing else.
+2. **`JS4: the premortem, before any code in this folder exists`** —
+   `workers/premortem.md`, and nothing else.
+3. the first commit containing code.
+
+Those three in that order are the only thing that makes the premortem a
+premortem rather than a postmortem in costume (`PLAN.md` §1 rule 4, wrong
+version P-W3). Every amendment after them is two commits — **the document
+and the predicted effect first, then the code** — six times over.
+
+## Running it
+
+```
+cd fall-2026/weiting-w/js4-plan-evidence-memory
+python3 -m pip install -r requirements-dev.txt
+python3 -m pytest -q                      # 159 tests
+
+python3 -m plan.runner --shape-only       # PLAN.md section 7, then stop
+python3 -m plan.runner                    # halts at the human gate, exit 2
+python3 -m plan.runner --after-signoff    # needs a signed SIGNOFF.md
+```
+
+Python 3, standard library only; `pytest` for the tests. No network at any
+point, no model, no SDK.
+
+## The plan, as it runs
+
+```
+V1 -> C1 -> F1 -> I1 -> T1 -> T2 -> V2 -> E1 -> M1 -> M2 -> M3 -> W1 -> W2 -> H1 -> R1
+```
+
+15 steps, 26 edges, 8 givens, acyclic and executable. The order is a
+topological sort of the edges — change `plan/plan.json` and the order
+changes, which is how amendment A4 was verified (it predicted the reorder
+before the code moved, and `reports/a4-predicted-effect.txt` names the order
+it expected).
+
+**Executable** means four things checked before the first step starts, each
+with its own refusal code and its own test: every node reachable from a
+declared root (`R-UNREACHABLE`), every input produced upstream or declared as
+an external given (`R-NOPRODUCER`), no two steps owning one output
+(`R-COLLISION`), and every edge naming a condition that exists
+(`R-NOCOND`). `PLAN.md` §7.
+
+**22 conditions were evaluated on the committed run and none failed.** Not 26:
+the run halts at `H1`, so the four edges into `R1` are never reached. A report
+claiming 26 would be claiming the gate had been passed.
+
+### The frozen plan refused itself, twice
+
+The first thing `plan/shape.py` did was refuse the plan that had specified it.
+`R-NOPRODUCER` on `SIGNOFF.md`, because rule 2 had no way to express an input
+a human writes. `R-COLLISION` on `memory/facts.jsonl`, because rule 3 forbids
+two steps owning one output and §10's memory store is an append-only log that
+two steps write by design — §7 and §10 contradict each other and I wrote them
+an hour apart. `reports/first-shape-check.txt`, and amendments A2 and A3.
+
+Neither is a bug in the checker. That is the only argument for making the plan
+data instead of prose that I can actually demonstrate.
+
+### The counterexample review found before any of it ran
+
+`PLAN.md` §9.1. In the draft, the edge from the planted tool server into the
+evidence matrix carried the condition "the transcript is well formed" — and
+the planted server satisfies that perfectly, which is exactly what makes it
+dangerous. Worse, no edge anywhere asserted that any check had actually
+*caught* the plant, so a plan whose four checks were all silently broken would
+have run to completion and reported four green rows. Fixed by adding
+`at_least_one_check_caught_the_plant`, defined as a check that **passes on the
+honest transcript and fails on the planted one**.
+
+## The four results
+
+### 1. The tool evidence matrix — four checks, two columns
+
+`reports/evidence-matrix.md`. JS3's own MCP server, driven over all 24 scored
+postings twice: once honest, once with `planted/server.py`, which wraps JS3's
+result builder and adds 5 to the reported `total` while leaving the evidence
+trace untouched. Only `total` ever differs between the two transcripts, and a
+test asserts that (premortem P4).
+
+| check | honest | planted | |
+|---|---|---|---|
+| `K1_recomputed_locally` | pass | **fail** | separates |
+| `K2_trace_sums_to_claim` | pass | **fail** | separates |
+| `K3_spans_are_quotable` | pass | pass | blind to this plant |
+| `K4_refuses_what_it_should` | pass | pass | blind to this plant |
+
+**Two of four checks work on this plant. The other two ran.** That is not a
+defect — a span check has nothing to say about arithmetic — and the matrix has
+two columns so that "four checks ran" can never do the work of "four checks
+work".
+
+`K3` is also weaker than it reads: JS3's server returns the sentence but not
+character offsets, so containment is checkable only to sentence granularity.
+The matrix says so in the row.
+
+At the assignment's literal numbers: `evidence/fixtures/handwritten-42-99.json`
+is a fixture I wrote by hand, 42 in the trace against 99 in the claim, and
+`K2` catches it. It is a fixture, not a run, and it says so in its own first
+field.
+
+### 2. Versioned memory — and a two-day diff that is about me, not the market
+
+`reports/memory-diff.md`. 94 facts in two versions: day 1 **replayed** from
+JS3's committed record of F-v1 (not re-executed — F-v1 is not runnable code
+any more, `PLAN.md` §9.2), day 2 **derived** from a filter run in this
+process. Every fact carries a source from a closed list of six and there is
+no default.
+
+- **8 keys changed. Every one is labelled `rules-changed`.** The four capture
+  hashes are byte-identical across both versions, so nothing about the world
+  moved — my filter did. The report says the label was determined in advance
+  by there being one capture in the repository, and that the computation stays
+  for the day there are two (premortem P6).
+- **The stale write was rejected**, with the head at 2 before and after and
+  the log at 94 lines before and after. All three, because a store that
+  rejects the call and appends anyway would pass a check that read only the
+  return value (premortem P5).
+- **67 of day 2's 75 facts are stale by their own declaration**: written
+  today, observed 2026-11-11, 26 days old. `store.current()` returns `Stale`
+  for every one, and there is no accessor that would hand a caller the bare
+  value instead. `board/greenhouse:reddit/postings = 157` is the freshest
+  fact in the store and is not a count of Reddit's open roles; it is a count
+  of the roles in a file.
+- **One key was retracted.** F-v1 had a gate `G3_job_family` that stopped 26
+  postings; JS3's A1 replaced it. The store carried the value forward and
+  called it current — true by its own rules, false of both days. Day 2 now
+  writes `value: None`, which is not a zero. Found by a test, not by the
+  premortem and not by a condition (`FRICTIONAL.md` §8, amendment A6).
+
+### 3. Two workers, one notes file — and what agreement is worth
+
+`evidence/workers-locked.txt`, `evidence/workers-unlocked.txt`.
+
+Two subprocesses, disjoint shards plus a shared 20-posting control set, an
+`fcntl.flock` around each append: **315 findings, 315 lines, all parse, none
+torn.** That is a throughput and a file-integrity result.
+
+Then the same pair with the **planted scorer**:
+
+> the two workers agreed with each other on **20 of 20** control postings and
+> were both right about **0 of 20**.
+
+Same code, same bytes, same rules, same author. Their agreement measures
+determinism, not correctness. What would buy real independence is a second
+scorer written from the spec by someone who had not seen mine; two processes
+are not a substitute.
+
+**Premortem P3, triggered on purpose, three attempts, all recorded:**
+
+| attempt | record | `write` calls | torn |
+|---|---|---|---|
+| 1 | ~200 bytes | 1 | **0** |
+| 2 | 8192 bytes | 1 | **0** |
+| 3 | ~200 bytes | 2 | tore |
+
+P3 predicted attempt 1 would not tear and it did not. P3 also predicted
+attempt 2 *would* tear, at a record padded well past a 4096-byte page, and it
+did not. So the boundary is not the record size I assumed; it is whether there
+is a window inside one record. The tearing in this folder is tearing I
+engineered, and attempts 1 and 2 are published beside it — reporting attempt 3
+alone would have been the dishonest version.
+
+### 4. Injection — posting text is data
+
+`reports/injection.md`. 12 patterns over 295 bodies and all 452 titles:
+**0 hits.** A scan that finds nothing is a result. It does not establish that
+the scan works — a test on the synthetic posting does that — and it does not
+establish that a careful attempt would be caught. The defence is not the scan;
+it is that nothing in JS4 ever sends posting text to a model, and
+`tests/test_injection.py::test_nothing_in_this_folder_sends_a_prompt` asserts
+no module imports an HTTP client or a model SDK.
+
+The one place text reaches a prompt is `tools/render_with_quarantine.py`,
+which writes the prompt to a file and stops. **The delimiter is the attack
+surface**, so the renderer escapes any occurrence of it in the body before
+wrapping: a renderer that adds a delimiter and does not escape it has added an
+exploit. The synthetic posting carries one, it was escaped, and the rendered
+prompt in `evidence/quarantined-prompt.txt` contains the delimiter exactly
+twice — the open and the close the renderer wrote.
+
+## The run report does not exist yet, and that is the gate working
+
+`H1` is a node in the graph with capability `human:gate` and no condition on
+its incoming edges. The runner reaches it, prints a five-item checklist, and
+exits 2. `R1` — which writes `reports/run.md` — cannot run until `SIGNOFF.md`
+names a commit.
+
+`SIGNOFF.md` in this folder is **unsigned**: a checklist with blanks. So
+`reports/run.md` is absent, and `evidence/signoff-refused.txt` has the runner
+refusing twice, once with no sign-off file and once with a sign-off that names
+no commit.
+
+I put the gate in the graph rather than in this README because a sentence in a
+README is not enforced by anything.
+
+What it does not establish: `--after-signoff` is a flag on a command line.
+Nothing here can verify a person typed it, and nothing checks that the commit
+named is the commit the person read. The gate makes the human's absence
+visible; it cannot manufacture the human's attention.
+
+## Budgets, observed against limit
+
+| budget | limit | observed |
+|---|---|---|
+| wall clock, whole run | 600 s | under 5 s |
+| wall clock, any step | 180 s | under 2 s |
+| bytes read | 128 MiB | 34.5 MB |
+| bytes written | 16 MiB | 2.4 MB |
+| subprocesses | **12** | **12** |
+| `tools/call` | 200 | 56 |
+| network connections | 0 | 0 |
+| model calls | 0 | 0 |
+
+One budget bit. `subprocesses` was 4, the run stopped at `R-BUDGET` in `W1`,
+and three of the six numeric budgets turned out to be wrong — including
+`wall_seconds_total`, which had been reporting **0 for the entire run**
+because the runner enforced it elsewhere and spent nothing against the table
+line. Amendment A5, `FRICTIONAL.md` §5.
+
+The rest came nowhere near binding, and `bytes_read` is now four times the
+observed figure. A budget that is never approached is not evidence of
+restraint; I left the limit loose rather than tuning it to this run's number,
+because a limit fitted to a result has stopped being a limit.
+
+`network_connections: 0` means something only because
+`tests/test_netguard.py` makes the socket guard refuse a connection five
+different ways. The run opened no socket, so the run alone proves nothing
+(premortem P2).
+
+## Six amendments, all before the gate
+
+Each is two commits — document and prediction first, then code — with the
+predicted effect in `reports/a<N>-predicted-effect.txt` and a test that pins
+it.
+
+| | what changed | found by |
+|---|---|---|
+| **A1** | rule 1 takes its roots from the plan, not from the graph | premortem P1: the rule as frozen could not fail |
+| **A2** | a `human` given, with no hash | the shape check refusing `SIGNOFF.md` |
+| **A3** | `appends` beside `outputs`; `R-APPEND` | the shape check refusing the memory store |
+| **A4** | the 42/99 fixture verified before use; the workers' notes files declared | writing the steps |
+| **A5** | three budgets were wrong, one was decorative | the first full run |
+| **A6** | a key a later day stops producing is retracted, not carried forward | a test pinning a number I expected |
+
+Four of A5's five predictions held and one was wrong — `bytes_read` landed
+*below* the range I committed to, in the direction I had not written a clause
+for. `reports/a5-observed.txt`. A6's six predictions all held, including the
+one I had flagged as unverified by hand.
+
+## Not claiming
+
+- **The permission table is not a sandbox.** It is a declaration checked at
+  one door (`PLAN.md` §3), and `W1`/`W2` start subprocesses that walk around
+  it.
+  `tests/test_steps_use_caps.py::test_a_subprocess_is_outside_this_door_and_the_test_says_so`
+  asserts the gap is real rather than letting you assume it is not.
+- **Nothing checks that a step wrote only what it declared.** A4 made the
+  declarations honest, not enforced.
+- **The chain of custody starts at JS2's disk**, not at the four boards. JS2
+  saved no headers and no signature.
+- **`K3` and `K4` say nothing about the number.**
+- **Two workers are not two opinions.**
+- **The filter underneath is barely distinguishable from "no".** JS3 measured
+  it on held-out labels I wrote blind: the filter agrees with **21 of 21**,
+  and a filter that rejects every posting without reading it agrees with
+  **20 of 21**. On the training half the filter is *worse*, 18 against 19.
+  Only 3 of 42 decided labels were `yes`. JS4 wraps that filter in a plan, an
+  evidence matrix and a versioned memory, and none of it makes the filter
+  better. It makes the filter's behaviour legible, which is a smaller and
+  different thing.
+
+## Where things are
+
+| | |
+|---|---|
+| `PLAN.md` | the plan, frozen before the run, with the review and the six amendments |
+| `workers/premortem.md` | eight predictions, committed before any code here existed |
+| `FRICTIONAL.md` | what went wrong, and a verdict on each of the eight |
+| `SOURCES.md` | every byte and where it came from |
+| `SIGNOFF.md` | the checklist, unsigned |
+| `plan/plan.json` | the plan as data |
+| `reports/` | the matrix, the memory diff, the injection scan, the predicted and observed effects |
+| `evidence/` | hashes, corpus, decisions, both transcripts, the stale write, the workers, the quarantined prompt, the run log |
+| `memory/facts.jsonl` | 94 facts in two versions |
+| `notes/` | what the workers wrote, locked and unlocked |
+| `tests/` | 159 tests |
