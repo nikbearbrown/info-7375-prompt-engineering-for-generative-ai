@@ -7,8 +7,11 @@ the checker writes into `checks.json` (code by Claude Code).
 
 Runs referred to:
 - **Live run** `runs/2026-12-06T18-57-28Z-live/`, triggered by Ashwin, exit 0, audit passed, approved by Ashwin.
-- **Planted-error demo** `evidence/planted-2026-12-06T18-57-28Z-live/`, run by Ashwin; an earlier invalid attempt is
-  kept in `evidence/planted-2026-12-06T18-57-28Z-live-attempt-1-INVALID/` with `NOTE.md`.
+- **Planted-error demos**, all run by Ashwin on the live run, all kept unchanged:
+  1. `evidence/planted-2026-12-06T18-57-28Z-live-attempt-1-INVALID/`: invalid (Claude Code's demo bug, `NOTE.md`);
+  2. `evidence/planted-2026-12-06T18-57-28Z-live/`: corrected demo, **5 of 6 caught** (unit miss);
+  3. `evidence/planted-2026-12-06T18-57-28Z-live-after-unit-currency-fix/`: after the S6 fix in `4ab6c4e2`,
+     **7 of 7 caught**, control passed.
 - **SEEDED replay** `seeded-memory-nov9-dec6/`, run by Claude Code, approved by Ashwin (both days).
 
 ## 1. The matrix
@@ -26,8 +29,8 @@ producer modules; `tests/test_checks.py::test_checker_does_not_import_the_produc
 | **Remote** | "remote" in the location field | S4 recomputes from the raw location field | same field, separate code | a remote flag invented or lost by the producer | remote wording in the description is not checked | no → **supported** |
 | **Sponsorship / work-authorization wording** | regex over the producer's normalized text; up to 3 sentences | S4 searches the checker's own HTML-to-text (`html.parser`) for the wording; quotes must appear in the source | different text extraction | a quote the producer invented or altered; wording the producer missed | what the wording means for Supriya (human review); "none found" is unknown, not "no sponsorship" | none found → **insufficient** (stays unknown) |
 | **Pay amounts** | `compare.pay_ranges`: a range regex with nearby pay words | S4: every claimed amount must be among the checker's own money tokens (`rawread.comp_amounts`); S6: every displayed `$` amount must be in the source | different money pattern and text extraction | a number misread, rounded or swapped by the producer, or changed after S4 | which location or level each range is for | $116,000–$174,000 → **supported** |
-| **Pay currency** | the range regex's currency group | **not checked** by S4 or S6 | — | — | a wrong currency label would pass | "USD" shown; unverified by any check |
-| **Pay unit** ("per year" / "per hour" / "unit not stated") | words within a window around the range | S6 only: fails a displayed unit if the **whole posting text** has no matching word | whole-text search, not a window | a unit invented where the posting has no such word at all | a unit invented when the word appears elsewhere in the text (**this missed a planted error**, §3) | "unit not stated" shown |
+| **Pay currency** | the range regex's currency group | S6 (since `4ab6c4e2`): the displayed code must be stated in the range's own clause (`rawread.pay_clause`: the sentence holding both amounts, at most 200 characters each side) | the checker's own range finder and clause rule; the producer uses a regex group right after the amounts | a currency label changed or invented (USD shown as CAD) | an understated currency ("currency not stated" when the source says USD); a bare "$" is not resolved to a currency | "USD" shown; the live run's own audit predates this rule. Under the new rule the unmodified live report passes (demo 3 control) |
+| **Pay unit** ("per year" / "per hour" / "unit not stated") | words within 250 characters before and 80 after the range | S6 (since `4ab6c4e2`): the displayed unit must be stated in the same clause. Before the fix, S6 searched the whole posting | sentence-based clause, not the producer's character window | a unit invented where the range's own sentence has no unit word, even if the word appears elsewhere (the bonus paragraph's "annual") | a unit stated in a neighbouring sentence makes S6 fail a true "per year" (a false alarm, which stops the run with exit 4); a unit word in the same sentence about something else would pass; an understated unit is not flagged | "unit not stated" shown |
 | **Remembered but not seen** (fresh is not true) | ids in memory (or the historical JS1 memory) missing from today's list | S4 per-job GET for at most 2 missing ids; 404 = contradicted (no longer listed), no response = insufficient | different request and endpoint | a remembered posting presented as current | one 404 at one endpoint at one time; a posting could be re-listed | historical klaviyo 7517734003 and 7554273003: **404 → contradicted**. Of 156 remembered ids, 67 were not in the list; 65 were not rechecked |
 | **The rendered report as a whole** | S5 `render.py` from claims and checks | S6 audit of the report **text** after rendering: header, tags, every claim shown once, numbers recomputed from raw/trace/memory, qualifiers equal to S4's results, observation times | reads the output text, not the renderer's inputs | a fact changed between S4 and the report (R1 counterexample) | anything S4 itself got wrong (S6 trusts S4's qualifiers) | 8 of 8 claims displayed, **0 failures** |
 
@@ -48,9 +51,13 @@ Total: 6 HTTP attempts of 12, 2.2 s.
 
 ## 3. Planted errors (the "42 in the trace, 99 in the claim" case)
 
-`python3 -m agent4 planted-demo 2026-12-06T18-57-28Z-live`, run by Ashwin on 2026-12-06 after the fix in `f3d98534`.
 Each case changes one fact in a **copy**; the run folder is not modified. A case counts as caught only if the checker
-reports a failure on the changed line that the unmodified control does not have.
+reports a failure on the changed line that the unmodified control does not have. Three demos ran, all by Ashwin on
+2026-12-06; all three folders are kept as they were produced.
+
+### Demo 2: before the unit/currency fix
+
+`python3 -m agent4 planted-demo 2026-12-06T18-57-28Z-live`, after the demo fix in `f3d98534`.
 
 | Case (labeled PLANTED) | Changed | Checker | Caught | Checker's reason |
 |---|---|---|---|---|
@@ -63,6 +70,25 @@ reports a failure on the changed line that the unmodified control does not have.
 | producer claim | pay claim max 174000 → 184000 before rendering | S4 | **yes** | control supported, planted contradicted |
 
 **Result: 5 of 6 caught.** The miss is real and is reported as it happened (`console.txt`, `planted-results.json`).
+Ashwin then decided to fix the unit check and add a currency check (PLAN §10, 2026-12-06).
+
+### Demo 3: after the fix (`4ab6c4e2`)
+
+`python3 -m agent4 planted-demo 2026-12-06T18-57-28Z-live --label after-unit-currency-fix`
+
+| Case (labeled PLANTED) | Changed | Checker | Caught | Checker's reason |
+|---|---|---|---|---|
+| control | nothing | S6 | passed (as it should) | — |
+| count | "131 observed" → "99 observed" | S6 | **yes** | displayed counts differ from the raw recount |
+| pay | $174,000 → $184,000 | S6 | **yes** | amount not in the source's compensation text; range not found as a range in the source |
+| unit | "unit not stated" → "per year" | S6 | **yes** | 'per year' shown but the source's pay clause does not say so |
+| currency | "$174,000 USD" → "$174,000 CAD" | S6 | **yes** | currency 'CAD' shown but the source's pay clause does not say so |
+| qualifier | sponsorship "insufficient" → "supported" | S6 | **yes** | qualifier 'supported' but S4 recorded 'insufficient' |
+| absence | 7517734003 "HTTP 404 (contradicted)" → "HTTP 200 (supported)" | S6 | **yes** | absence line differs from memory/trace; qualifier differs from the recheck |
+| producer claim | pay claim max → 184000 | S4 | **yes** | control supported, planted contradicted |
+
+**Result: 7 of 7 caught, control passed, exit 0.** Tests for both gaps, with cases that must pass and cases that must
+fail, are `PayClause` in `tests/test_checks.py`.
 
 **The first attempt was invalid** (Claude Code's bug, not the agent's): the demo audited without the historical JS1
 memory that the run uses, so the control failed and two "catches" were false. See
@@ -70,9 +96,12 @@ memory that the run uses, so the control failed and two "catches" were false. Se
 
 ## 4. Known gaps (not checked, or checked too loosely)
 
-- **Pay unit:** S6's unit rule searches the whole posting, so an invented "per year" passes when "annual" appears
-  anywhere (§3). The producer's own window rule did not show a unit here.
-- **Pay currency:** no check compares the displayed currency with the source.
+- **Pay unit and currency (after the fix):** the clause rule is a heuristic. A unit or currency stated in the next
+  sentence causes a false alarm (the run stops at S6 rather than passing a wrong claim); a unit word inside the same
+  sentence but about something else still passes; understatements ("unit not stated", "currency not stated" when the
+  source states one) are not flagged; a bare "$" is not resolved to USD or CAD.
+- **The live run's own S6 audit** ran with the old unit rule and no currency rule. The new rules were applied to the
+  same report only as the demo 3 control (passed); the run was not repeated.
 - **Which pay range applies** to which location or level: not checked.
 - **Sponsorship meaning:** never checked; wording only.
 - **Liveness coverage:** 2 postings per run; all other "listed" statements are list observations only.
