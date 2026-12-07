@@ -36,3 +36,17 @@
 
 - Two writers on two machines, or a crash in the middle of a write. The write is atomic (write to a temp file, then rename), but no crash is tested.
 - A clock that goes backwards. Versions are counters, not timestamps.
+
+---
+
+## Afterwards: what happened when we triggered them (added Dec 6, 2026, after the runs; the predictions above are unedited)
+
+**Prediction 1 came true.**
+- With the version check off, worker B's write silently replaced worker A's. **103 of 103** new Anthropic entries were lost, and both writes claimed "version 3".
+- With the check on, B's write was rejected as stale and merged, and all 103 survived in version 4.
+
+**Prediction 2 (posting text acting as an instruction) did not come true, in this one test.**
+- The text stayed in `untrusted_text`, and the decision came from FILTER.md.
+- Claude, given the text as data, reported sponsorship as "not stated".
+
+Details: `MEMORY-AND-WORKERS.md` sections 5–6.

@@ -46,7 +46,7 @@ def cmd_plant(a):
 
 
 def cmd_premortem(a):
-    day2 = Path(a.run_dir)
+    day2 = Path(a.run_dir) if Path(a.run_dir).is_absolute() else ROOT / a.run_dir
     base = json.loads((day2 / "notes-before.json").read_text())
     stamp = dt.datetime.now().strftime("%Y-%m-%dT%H%M%S")
     results = {}
@@ -89,7 +89,7 @@ def cmd_inject(a):
 
 
 def cmd_diff(a):
-    day2 = Path(a.run_dir)
+    day2 = Path(a.run_dir) if Path(a.run_dir).is_absolute() else ROOT / a.run_dir
     before = json.loads((day2 / "notes-before.json").read_text())["entries"]
     after = json.loads((ROOT / "memory" / "notes.json").read_text())["entries"]
     rows = {"new": sorted(set(after) - set(before)),
