@@ -1,0 +1,69 @@
+{
+ "plan_version": "P-v1",
+ "rule1_mode": "zero_indegree",
+ "started_at": "2026-12-07T00:03:53Z",
+ "shape": {
+  "ok": false,
+  "code": "R-NOPRODUCER",
+  "message": "step R1 declares input SIGNOFF.md, which no step produces and PLAN.md section 2 does not list as an external given"
+ },
+ "steps": [],
+ "conditions": [],
+ "stopped": {
+  "code": "R-NOPRODUCER",
+  "detail": "step R1 declares input SIGNOFF.md, which no step produces and PLAN.md section 2 does not list as an external given"
+ },
+ "halted_at_human_gate": false,
+ "budgets": [
+  {
+   "budget": "wall_seconds_total",
+   "limit": 600,
+   "observed": 0,
+   "binding": false
+  },
+  {
+   "budget": "wall_seconds_step",
+   "limit": 180,
+   "observed": 0,
+   "binding": false
+  },
+  {
+   "budget": "bytes_read",
+   "limit": 33554432,
+   "observed": 0,
+   "binding": false
+  },
+  {
+   "budget": "bytes_written",
+   "limit": 16777216,
+   "observed": 0,
+   "binding": false
+  },
+  {
+   "budget": "subprocesses",
+   "limit": 4,
+   "observed": 0,
+   "binding": false
+  },
+  {
+   "budget": "tool_calls",
+   "limit": 200,
+   "observed": 0,
+   "binding": false
+  },
+  {
+   "budget": "network_connections",
+   "limit": 0,
+   "observed": 0,
+   "binding": false
+  },
+  {
+   "budget": "model_calls",
+   "limit": 0,
+   "observed": 0,
+   "binding": false
+  }
+ ],
+ "network_attempts": [],
+ "netguard_installed": true
+}
