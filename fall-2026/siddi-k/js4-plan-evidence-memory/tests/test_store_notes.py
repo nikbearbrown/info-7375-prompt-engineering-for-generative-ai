@@ -66,12 +66,17 @@ class NotesTests(unittest.TestCase):
         rejected = [a for r in res.values() for a in r["attempts"] if a["result"].startswith("rejected")]
         self.assertEqual(len(rejected), 1, "exactly one write was stale, and it was redone after a fresh read")
 
-    def test_naive_store_loses_an_update(self):
-        """Demonstration of the predicted failure: without the version check, one worker's note is lost."""
+    def test_naive_store_loses_data(self):
+        """Demonstration of the predicted failure. Without the version check one worker's note is lost; and, found
+        on 2026-12-06 when this test first failed intermittently, without the lock the two writers sometimes
+        interleave on the same temp file and leave the notes unreadable. Either way, data is lost."""
         s = notes.NaiveStore(fresh("naive") / "notes.json")
         self.two_workers_same_read(s)
-        _, data = s.read()
-        self.assertEqual(len(data["notes"]), 1)
+        try:
+            _, data = s.read()
+        except ValueError:
+            return                                   # corrupted file: the worse outcome
+        self.assertEqual(len(data["notes"]), 1)      # lost update: the predicted outcome
 
     def test_note_fields_are_fixed(self):
         with self.assertRaises(notes.BadNote):
