@@ -1,0 +1,37 @@
+== 1. Build P3, 2026-12-07T22:45:01Z
+created proposals/proposal-constructed-1.md (sha256 58d4e3bd5c4b2779dfc9e83f21f45fb80aefe6da253f9b5c9b7d38df46291f8a)
+-- ids in order:
+constructed-p3-01 constructed-p3-02 constructed-p3-03 constructed-p3-04 constructed-p3-05 constructed-p3-06 constructed-p3-07 constructed-p3-08 constructed-p3-09 constructed-p3-10 constructed-p3-11 constructed-p3-12 
+58d4e3bd5c4b2779dfc9e83f21f45fb80aefe6da253f9b5c9b7d38df46291f8a  proposals/proposal-constructed-1.md
+== 3. Split, 2026-12-07T22:47:17Z
+created proposals/proposal-constructed-1-part1.md (sha256 8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9)
+created proposals/proposal-constructed-1-part2.md (sha256 1de9ca9611dcb9f9de1b3fe94158cf50eba64f2ad7c8167ad7f8582b88766779)
+-- proposals/proposal-constructed-1-part1.md:
+constructed-p3-01 constructed-p3-02 constructed-p3-03 constructed-p3-04 constructed-p3-05 constructed-p3-06 constructed-p3-07 constructed-p3-08 constructed-p3-09 constructed-p3-10 
+8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9  proposals/proposal-constructed-1-part1.md
+-- proposals/proposal-constructed-1-part2.md:
+constructed-p3-11 constructed-p3-12 
+1de9ca9611dcb9f9de1b3fe94158cf50eba64f2ad7c8167ad7f8582b88766779  proposals/proposal-constructed-1-part2.md
+== 4. Review of part 1 starts: 2026-12-07T22:47:23Z
+== 2. Approve P3 whole (redone): the line appended
+2026-12-07T22:56:26Z	deferred	proposal-constructed-1.md	58d4e3bd5c4b2779dfc9e83f21f45fb80aefe6da253f9b5c9b7d38df46291f8a		Prasad Shinde	constructed		{"failed": {}, "over budget": {"cap": 10, "count": 12, "inside the first ten (F8 order)": ["ashby:notion \"constructed-p3-01\"", "ashby:notion \"constructed-p3-02\"", "greenhouse:stripe \"constructed-p3-03\"", "greenhouse:stripe \"constructed-p3-04\"", "greenhouse:stripe \"constructed-p3-05\"", "greenhouse:stripe \"constructed-p3-06\"", "greenhouse:stripe \"constructed-p3-07\"", "greenhouse:stripe \"constructed-p3-08\"", "greenhouse:stripe \"constructed-p3-09\"", "greenhouse:stripe \"constructed-p3-10\""], "outside the first ten": ["greenhouse:stripe \"constructed-p3-11\"", "greenhouse:stripe \"constructed-p3-12\""]}}
+== 4. Review of part 1 starts (second timing): 2026-12-07T22:58:48Z
+== 4. Review of part 1 ends: 2026-12-07T23:04:15Z
+-- the line appended:
+2026-12-07T22:59:43Z	approved	proposal-constructed-1-part1.md	8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9		Prasad Shinde	constructed		{"readings": [{"posting": "ashby:notion \"constructed-p3-01\"", "field": "Pay", "quote": "For roles based in San Francisco or New York City, the estimated base salary range for this role is $191,000 - $225,000 per year.", "reading": "The posting states [ 191,000 - 225,000 per year. that is the employer's figure for this role, stated in the posting; nothing in it turns on a fact about Alex, and I take it as stated."}]}
+-- approved copies:
+8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9.md
+== 5. Check part 1, 2026-12-07T23:04:39Z
+       2
+the approval counts: every row passes (2026-12-07T22:59:43Z, 8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9)
+       2
+== 6. Refuse part 2 (first line, fields mis-entered): the line appended
+2026-12-07T23:06:24Z	refused	proposal-constructed-1-part2.md	1de9ca9611dcb9f9de1b3fe94158cf50eba64f2ad7c8167ad7f8582b88766779		Prasad Shinde			{"reason": "Posting -12 states that the role requires work authorization without sponsorship. Whether Alex can work without sponsorship is a fact the persona does not hold, so nobody can answer for Alex; I refuse this part rather than approve on a fact nobody can supply.", "posting": "Posting -12 states that the role requires work authorization without sponsorship. Whether Alex can work without sponsorship is a fact the persona does not hold, so nobody can answer for Alex; I refuse this part rather than approve on a fact nobody can supply."}
+-- part 1's approved line, control characters shown:
+2026-12-07T22:59:43Z	approved	proposal-constructed-1-part1.md	8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9		Prasad Shinde	constructed		{"readings": [{"posting": "ashby:notion \"constructed-p3-01\"", "field": "Pay", "quote": "For roles based in San Francisco or New York City, the estimated base salary range for this role is $191,000 - $225,000 per year.", "reading": "The posting states [ 191,000 - 
+== 6. Refuse part 2 (second line, fields filled): the line appended
+2026-12-07T23:14:01Z	refused	proposal-constructed-1-part2.md	1de9ca9611dcb9f9de1b3fe94158cf50eba64f2ad7c8167ad7f8582b88766779		Prasad Shinde			{"reason": "The work-authorization line turns on a fact the persona does not hold, so nobody can answer for Alex. This line restates the refusal of the line before it with its fields filled.", "posting": "greenhouse:stripe \"constructed-p3-12\"", "quote": "Candidates must be authorized to work in the United States; we are unable to sponsor visas for this role.", "persona fact": "whether Alex may work in the United States without sponsorship"}
+-- notes, 2026-12-07T23:14:31Z:
+   step 2's first attempt took a pasted command as the typed confirmation: mismatch, nothing recorded (the command's B2 behavior); step 3 then ran before step 2's deferral; step 4's first timing (from 22:47:23Z) was abandoned at the fingerprint prompt with Ctrl-C, nothing recorded; both redone above.
+   step 4's review ran from 22:58:48Z to the approval at 22:59:43Z (55 s); the 'ends' line at 23:04:15Z was logged later. The pay reading holds a stray character, recorded as typed.
+   step 6's first refused line took the reason at the posting prompt and left the quote and fact blank; the second refused line restates it with the fields filled. Both stand: approvals.tsv is append-only.
