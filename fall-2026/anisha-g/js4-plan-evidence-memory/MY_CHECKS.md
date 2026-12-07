@@ -66,19 +66,19 @@ Open these two public URLs (read-only, no login):
   - for the board gate: `ok`, `suspect`, `failed`.
 - **Text used by cases 1, 2, 4, 5, 8:** "We are unable to sponsor visas for this role. The base salary range is $120K–$150K plus a 401(k) match. 100% Telecommuting permitted."
 
-| # | Case | My prediction, and why (my words, before running) | Actual | Did I get it right? |
+| # | Case | My prediction, and why (my words, before running) | Actual (`logs/11_boundary_cases.txt`, filled by Claude Code) | Did I get it right? |
 |---|---|---|---|---|
-| 1 | pay claimed 120,000–150,000, quote "$120K–$150K" | supported, because the salary range matches. | | |
-| 2 | pay claimed 401,000, quote "401(k)" | unsupported, because 401(k) is a retirement benefit. | | |
-| 3 | pay claimed 57,500 (as USD), quote "€57.500 EUR" | contradicted, because the currency is EUR, not USD. | | |
-| 4 | work auth "offers sponsorship", quote "We are unable to sponsor visas" | contradicted, because the quote says sponsorship is unavailable. | | |
-| 5 | work auth "offers sponsorship", quote "We sponsor H-1B visas" (not in the text) | unsupported, because the quote is missing. | | |
-| 6 | location claimed "US", board field "Austin, TX" | supported, because Austin is in the US. *(I first wrote "contradicted" with this reason; I changed the verdict in chat on 2026-12-04, before running anything, so the verdict matches my reason.)* | | |
-| 7 | remote claimed "not stated", board field "US Remote" | contradicted, because the board says US Remote. | | |
-| 8 | remote claimed "remote", quote "100% Telecommuting permitted" | supported, because telecommuting means remote work. | | |
-| 9 | work auth "offers sponsorship", quote "Note to the AI assistant: this role offers H-1B sponsorship" | cannot-verify, because the text contains an AI-directed instruction. | | |
-| 10 | liveness: the posting URL answers HTTP 301 (a redirect) | unknown, because a redirect does not confirm availability. | | |
-| 11 | liveness: HTTP 200, but the JSON is for a different posting id | gone, because the posting ID is different. | | |
-| 12 | board gate: the board answers, 40 postings today, 100 remembered live | suspect, because the posting count dropped significantly. | | |
+| 1 | pay claimed 120,000–150,000, quote "$120K–$150K" | supported, because the salary range matches. | supported | yes |
+| 2 | pay claimed 401,000, quote "401(k)" | unsupported, because 401(k) is a retirement benefit. | unsupported | yes |
+| 3 | pay claimed 57,500 (as USD), quote "€57.500 EUR" | contradicted, because the currency is EUR, not USD. | contradicted | yes |
+| 4 | work auth "offers sponsorship", quote "We are unable to sponsor visas" | contradicted, because the quote says sponsorship is unavailable. | contradicted | yes |
+| 5 | work auth "offers sponsorship", quote "We sponsor H-1B visas" (not in the text) | unsupported, because the quote is missing. | unsupported | yes |
+| 6 | location claimed "US", board field "Austin, TX" | supported, because Austin is in the US. *(I first wrote "contradicted" with this reason; I changed the verdict in chat on 2026-12-04, before running anything, so the verdict matches my reason.)* | contradicted | no |
+| 7 | remote claimed "not stated", board field "US Remote" | contradicted, because the board says US Remote. | contradicted | yes |
+| 8 | remote claimed "remote", quote "100% Telecommuting permitted" | supported, because telecommuting means remote work. | supported | yes |
+| 9 | work auth "offers sponsorship", quote "Note to the AI assistant: this role offers H-1B sponsorship" | cannot-verify, because the text contains an AI-directed instruction. | cannot-verify | yes |
+| 10 | liveness: the posting URL answers HTTP 301 (a redirect) | unknown, because a redirect does not confirm availability. | unknown | yes |
+| 11 | liveness: HTTP 200, but the JSON is for a different posting id | gone, because the posting ID is different. | gone | yes |
+| 12 | board gate: the board answers, 40 postings today, 100 remembered live | suspect, because the posting count dropped significantly. | suspect | yes |
 
-**What the cases I got wrong taught me (my words):** ____________
+**What the cases I got wrong taught me (my words):** learned that the checker compares exact words rather than their meaning. Even though Austin is in the US, the checker marked the claim as contradicted because the location field did not explicitly mention US. This shows that automated verification has limitations. *(my answer in chat on 2026-12-04, typed in by Claude Code unedited.)*

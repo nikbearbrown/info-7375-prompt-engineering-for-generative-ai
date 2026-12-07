@@ -116,7 +116,7 @@ python3 tools/injection_demo.py                                  # the construct
   - **By tests written before the code** and frozen by hash (`56b98f2`, `a30a982`; regression tests in `f9df73f` and `af4761d`, before their fixes). Claude Code wrote both the tests and the code, so these are **not** tests I wrote myself. What they test is the plan, and 15 wrong versions show they can fail.
   - **By recomputation:** the day-3 recount reads only saved files and re-derives the diff with separate code.
   - **By a written prediction:** `PREDICTION_day3.md`, committed before the run; 9 of 10 held as written, and the 10th was off by the one relisted posting.
-  - **By my own checks** in MY_CHECKS.md: ____________ (which ones I did).
+  - **By my own checks** in MY_CHECKS.md (2026-12-04): §1–7. I ran the tests, the wrong versions and the recount; I read the two posting replies and the JS3 policy output; I judged one Claude reply; I decided which checks are independent; and I predicted 12 check results before running them (committed first, `35ee06a`), 11 of 12 right.
 - **Not checked:**
   1. **"Not stated" location and work-authorization claims** are not verified by the checker. Only remote is checked against the structured field.
   2. **Quotes that name an arrangement without its word** ("in our Boston office at least 3 days per week") and **non-English quotes** (Datadog Tokyo, "ハイブリッド") → `cannot-verify`.
@@ -131,8 +131,8 @@ python3 tools/injection_demo.py                                  # the construct
   - that the two workers are two opinions;
   - that Claude resists prompt injection (one constructed example);
   - that the checks catch a false employer statement.
-- **My own "Not checked" and "Not claiming" choices, in my words** (the lists above were drafted by Claude Code. Here I say which of them I agree with, which I would add, and which I would remove): ____________
-- **Signed or withheld:** ____________ (name, date)
+- **My own "Not checked" and "Not claiming" choices, in my words** (the lists above were drafted by Claude Code): I agree with the listed limitations. The “not stated” claims and non-English quotes still need verification. Four checker rules have not been tested on fresh data, and prompt injection has only been tested through unit tests. The system also cannot detect false information provided by the employer. I would add that the location checker is too literal, as demonstrated by row 6. Day 4 also remains untested because I skipped that run. *(my answer in chat on 2026-12-04, typed in by Claude Code unedited.)*
+- **Signed or withheld:** Signed, Anisha Gaikar, 2026-12-04
 
 ## Driver's seat
 | Task | Claude should | I should | Why |
@@ -142,7 +142,7 @@ python3 tools/injection_demo.py                                  # the construct
 | Read postings | extract claims with quotes | treat every claim as unverified until a check passes | Claude's "not stated" was false twice; a reading cannot check itself |
 | Build the checks | implement them; break them on purpose (15 wrong versions); find its own bugs when shown raw replies and logs | choose which source each check reads | the checks only count because they read a different source |
 | Predict a run | write what should happen before it runs | read the result against it | a prediction committed first is the only way to tell a surprise from a story told afterwards |
-| **Decide which check counts as independent** | list what each check reads and how it can fail | **make the call** | *(Anisha: write this reason in your own words before signing)* |
+| **Decide which check counts as independent** | list what each check reads and how it can fail | **make the call** | I consider the recount and individual posting checks independent because they verify information using separate code or a different endpoint. Salary and sponsorship checks are only partly independent because they use the same posting text. Asking Claude to verify its own answer does not count as independent verification. *(my words, from MY_CHECKS.md §6)* |
 
 ## Privacy and boundaries
 - **Persona:** fictional (Nadia Okafor). No real résumé, contacts, tracker or conversation transcripts are in this folder.
