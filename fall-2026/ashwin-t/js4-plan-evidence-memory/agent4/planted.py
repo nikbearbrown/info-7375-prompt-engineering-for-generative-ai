@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 
 from .audit import run_audit
-from .canon import utc_now, write_json
+from .canon import doc_hash, utc_now, write_json
 from .checks import check_claim
 
 REPORT_CASES = [
@@ -40,9 +40,16 @@ def planted_demo(project: Path, run_id: str, out: Path) -> int:
     out.mkdir(parents=True)
     text = (run_dir / "report.md").read_text()
     proposal = json.loads((run_dir / "proposed-memory.json").read_text())
+    manifest = json.loads((run_dir / "manifest.json").read_text())
+    hist = None
+    if manifest.get("historical"):   # the audit needs the same historical memory the run used (run.py passes it)
+        hist = json.loads((project / manifest["historical"]["path"]).read_text())
+        if doc_hash(hist) != manifest["historical"]["doc_hash"]:
+            raise SystemExit("historical memory changed since the run; refusing to audit against a different memory")
     results = {"label": "PLANTED-ERROR demo: one fact changed per case, on copies; the run folder is not modified",
                "utc": utc_now(), "run": f"runs/{run_id}", "cases": []}
-    control = run_audit(run_dir, text, proposal)
+    control = run_audit(run_dir, text, proposal, hist)
+    base = {(f["line"], f["why"]) for f in control["failures"]}
     results["control"] = {"what": "unmodified report.md", "passed": control["passed"], "failures": control["failures"]}
     print(f"control (unmodified report): audit passed={control['passed']}")
     for name, old, new in REPORT_CASES:
@@ -50,11 +57,15 @@ def planted_demo(project: Path, run_id: str, out: Path) -> int:
             raise SystemExit(f"case {name}: expected the text exactly once in report.md")
         bad = text.replace(old, new)
         (out / f"PLANTED-{name}.md").write_text(bad)
-        res = run_audit(run_dir, bad, proposal)
-        results["cases"].append({"case": name, "checker": "S6 audit.run_audit", "changed_from": old, "changed_to": new,
-                                 "caught": not res["passed"], "failures": res["failures"]})
-        print(f"{name}: audit passed={res['passed']}; caught={not res['passed']}; "
-              f"{len(res['failures'])} failure(s): {res['failures'][0]['why'] if res['failures'] else '-'}")
+        res = run_audit(run_dir, bad, proposal, hist)
+        line = text[:text.index(old)].count("\n") + 1
+        new_f = [f for f in res["failures"] if (f["line"], f["why"]) not in base]
+        caught = any(f["line"] == line for f in new_f)   # a failure the control lacks, on the changed line
+        results["cases"].append({"case": name, "checker": "S6 audit.run_audit", "changed_line": line,
+                                 "changed_from": old, "changed_to": new, "caught": caught,
+                                 "new_failures": new_f, "all_failures": res["failures"]})
+        print(f"{name}: line {line}; audit passed={res['passed']}; caught={caught}; "
+              f"{'; '.join(f['why'] for f in new_f) or 'no new failure'}")
     claims = json.loads((run_dir / "claims.json").read_text())
     baseline = json.loads((run_dir / "baseline-memory.json").read_text())
     pay = next(c for c in claims if c["kind"] == "pay")

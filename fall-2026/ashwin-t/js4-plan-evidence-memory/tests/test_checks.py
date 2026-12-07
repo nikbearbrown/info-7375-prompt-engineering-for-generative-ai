@@ -43,6 +43,31 @@ class Audit(unittest.TestCase):
         self.assertEqual(res["cases"][-1]["result"], "contradicted")
         self.assertEqual((self.rd / "report.md").read_bytes(), before)              # run folder untouched
 
+    def test_planted_demo_uses_the_runs_historical_memory_and_needs_a_new_failure(self):
+        import shutil
+        from unittest import mock
+        from agent4 import planted
+        root = make_root()
+        try:
+            hist = root / "historical/js1-klaviyo-2026-10-31"
+            hist.mkdir(parents=True)
+            shutil.copy(HERE / "historical/js1-klaviyo-2026-10-31/memory.json", hist / "memory.json")
+            k, h = standard_jobs()
+            self.assertEqual(run(root, mode="seeded", transport=transport(k, h), run_id="h-seeded",
+                                 sleep=lambda s: None), 0)
+            text = (root / "runs/h-seeded/report.md").read_text()
+            self.assertIn("[hist-summary]", text)
+            cases = [("count", "greenhouse/klaviyo: 11 observed", "greenhouse/klaviyo: 99 observed"),
+                     ("harmless", "# Run report: Job-Search Agent", "# Run report: Job-Search Agent (copy)")]
+            with mock.patch.object(planted, "REPORT_CASES", cases):
+                code = planted.planted_demo(root, "h-seeded", root / "evidence/x")
+            res = json.loads((root / "evidence/x/planted-results.json").read_text())
+            self.assertTrue(res["control"]["passed"])                         # attempt-1 bug: this was False
+            self.assertEqual([c["caught"] for c in res["cases"]], [True, False, True])
+            self.assertEqual(code, 1)                                         # an uncaught case is not hidden
+        finally:
+            cleanup(root)
+
     def test_real_render_passes(self):
         self.assertTrue(self.audit(self.text)["passed"])
         self.assertIn("$120,000–$150,000 USD, per year", self.text)
