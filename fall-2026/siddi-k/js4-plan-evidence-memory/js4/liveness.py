@@ -58,6 +58,9 @@ def verdict(on_list: bool | None, found: str | None) -> tuple[str, str | None]:
         return "live", None
     if not on_list and found == "not_found":
         return "gone", None
+    if not on_list and found == "found_inactive":
+        # PLAN v3 (Siddi, 2026-12-06 ~20:53 ET): the source's own lookup explicitly says inactive -> gone
+        return "gone", "not on the list, and the source's lookup explicitly says inactive (PLAN v3)"
     return "conflicting", f"board list says {'listed' if on_list else 'not listed'}, lookup says {found}"
 
 

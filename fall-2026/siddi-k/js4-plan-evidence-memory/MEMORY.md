@@ -61,7 +61,9 @@ So **3 of the 12 postings memory still held as its shortlist are gone.** A repor
 
 **The opposite trap, from the supplementary lookup** ([evidence/canva-supplement/](evidence/canva-supplement/), separate from the run, memory unchanged):
 - Canva `6000000001395091` is gone from Canva's board list, yet its own API still says `active: true`.
-- A lookup alone would have called it live. Under the list-AND-lookup rule it is `conflicting`, not live.
+- A lookup alone would have called it live. Under the list-AND-lookup rule it is `conflicting`, not live. It stays `conflicting` under v3, because the sources really disagree.
+- Canva `6000000001574061` is gone from the list, and its API says `active: false`. v2 labelled it `conflicting`. Siddi then decided (PLAN v3) that an explicit "inactive" from the source plus absence from the list counts as `gone`. Re-evaluated from the saved response, with no new request, it is **gone** (`liveness-v3.jsonl`).
+- **Siddi's reading of the six failed checks** ([labels/ADJUDICATION.md](labels/ADJUDICATION.md)): "Three Stripe postings are confirmed gone because the source returned 404. Three Notion postings are unknown because Ashby does not provide the required per-posting lookup. I would not combine unknown with gone."
 
 ## Where every remembered fact came from
 

@@ -1,6 +1,6 @@
 # PLAN.md — Job-Search Agent 4: one watch run, planned before it runs
 
-**Plan version: v2** (v1 = commit `c0e8aaf9`; what changed and why is in §8, the review in §9) · Persona: fictional "Jordan Lee" (from JS1) · Filter: JS3 FILTER.md v1.1
+**Plan version: v3** (v1 = commit `c0e8aaf9`; v2 = `bf1c0211`, **the version the run used**; v3 = one liveness rule decided by Siddi after the run, §6 and §8; what changed and why is in §8, the review in §9) · Persona: fictional "Jordan Lee" (from JS1) · Filter: JS3 FILTER.md v1.1
 
 > **Who wrote this.** Claude drafted it on 2026-12-06 at Siddi's choice ("Claude drafts, I edit"). It builds on Siddi's JS1–JS3 decisions and Siddi's four choices on 2026-12-06:
 > - Claude drafts this plan;
@@ -112,6 +112,7 @@ graph LR
   - A posting is `live` only if today's board list has it **and** the per-posting source lookup agrees.
   - On the board list but the lookup says gone, or the reverse: `conflicting`.
   - In neither: `gone`. *(v2)* "Neither" requires the **complete** board list, from a board whose status is `ok`, **and** a lookup that answered "not found". A failed or partial list, a lookup error or timeout, or no lookup at all gives `unknown`.
+  - *(v3, Siddi, 2026-12-06 ~20:53 ET, after the run)* Absent from the complete list **and** the source's own lookup explicitly says the posting is inactive (SmartRecruiters `active: false`) also gives `gone`. On the list but inactive stays `conflicting`, because a listing alone is not enough to establish live.
   - *(v2)* A board is `ok` only if every page was fetched, and, where the board reports a total (SmartRecruiters `totalFound`), the count equals it.
   - Memory never upgrades "seen on Nov 26" into "live today".
 
@@ -146,6 +147,7 @@ Decisions reopened by later findings are logged here with the date and reason. E
 | 2026-12-06 20:35 ET | Demos (the premortem's naive writer and the planted injection posting) run in their own folder | Siddi's choice after review #6: a code-level safeguard. Siddi did not accept #6 as a plan change. |
 | 2026-12-06 20:48 ET | **Later finding, after the run (plan text not changed):** v2's S4 sample can miss a whole board | Priority (3) drew 29 of the 82 not-listed postings by seed 7377, and by chance all 29 were Stripe. So the two not-listed Canva postings, the only board where a list/lookup conflict had been seen, were never looked up. Siddi approved a separate 2-request **supplementary** lookup, labelled as outside the run, with memory unchanged: `evidence/canva-supplement/`. A fix would be one sampled posting per board before the rest. Not made. |
 | 2026-12-06 20:48 ET | **Later finding that reopens §6's rule (not yet decided):** SmartRecruiters has a third state | For Canva `6000000001574061`, the list says not listed and the lookup returns 200 with `active: false`. Both sources say "not live", but v2 calls a posting `gone` only when the lookup answers "not found". The code therefore labelled it `conflicting`, which overstates the disagreement. Siddi decides whether "found but inactive" should count as not found. |
+| 2026-12-06 ~20:53 ET | **v3, the earlier decision reopened by the finding above:** "found but inactive" and not listed counts as `gone` (§6) | **Siddi's decision** (verbatim in `labels/ADJUDICATION.md`): "Count as gone, provided the source's own lookup explicitly confirms that the posting is inactive. A posting appearing in a listing is not enough to establish that it is live." The day-2 run used v2 and never met this state, so its results don't change. The supplement's two saved responses were re-evaluated under v3 with no new requests (`evidence/canva-supplement/…/liveness-v3.jsonl`). |
 
 ## 9. Review
 

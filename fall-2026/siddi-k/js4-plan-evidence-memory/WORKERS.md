@@ -27,6 +27,15 @@ The notes went from version 0 to 2, one accepted write per worker. Rules wrote v
 
 **Siddi's provisional verdict on the two postings** (verbatim in [labels/SIDDI.md](labels/SIDDI.md)): "I would not declare either posting relevant or irrelevant from the titles alone … the correct next step is to inspect each full posting against the written criteria and record the evidence for the decision."
 
+**Siddi's adjudication, after reading both postings in full** (verbatim in [labels/ADJUDICATION.md](labels/ADJUDICATION.md), about 20:53 ET; the workers' outputs are unchanged):
+
+| Posting | Rules | Claude | **Siddi** | Siddi's reason (excerpt) |
+|---|---|---|---|---|
+| Stripe 8430938, Analytics Engineer | keep | not relevant | **not relevant** | "The posting explicitly requires 5+ years … Claude's rejection is better supported by the actual posting." |
+| Stripe 8346831, Data Scientist, FX Quantitative Research | keep | not relevant | **not relevant** | "the posting also requires hands-on experience at a financial institution with direct exposure to FX, rates, or market risk. Jordan's stated background does not establish that experience." |
+
+On these two postings, Siddi sided with Claude both times. The rules' two keeps both trace to the years rule: one miss of a requirement stated without the word "experience", and one lower bound within the cap. In the second case Siddi also cited a requirement the rules don't model at all (finance-industry experience). That is two postings, not a rate.
+
 > **Claude's factual note** (Siddi's text above is unchanged). The "Analytics Engineer" that worker A kept is Stripe **8430938**, a **new** posting, not in memory v1. The Analytics Engineer Siddi labelled relevant in JS3 is Stripe **8415333**, which is now **gone** (MEMORY.md). They share a title but are different jobs.
 
 ## The premortem: predicted, then triggered

@@ -58,6 +58,8 @@ class LivenessRule(unittest.TestCase):
         self.assertEqual(liveness.verdict(True, None)[0], "unknown")                # Ashby: no lookup
         self.assertEqual(liveness.verdict(False, "error")[0], "unknown")            # v2: never 'gone'
         self.assertEqual(liveness.verdict(None, "not_found")[0], "unknown")         # incomplete list
+        self.assertEqual(liveness.verdict(False, "found_inactive")[0], "gone")      # v3: Siddi, 2026-12-06
+        self.assertEqual(liveness.verdict(True, "found_inactive")[0], "conflicting")  # a listing alone is not enough
 
 
 class DiffRefusal(unittest.TestCase):

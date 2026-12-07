@@ -44,6 +44,7 @@ python tools/matrix_results.py 2026-12-07T01-38-45Z   # evidence/CHECK-RESULTS.m
 | 20:42–20:43 | Premortem trials (naive: 3 silent lost updates, 6 crashes, 11 corrupt; versioned: 20/20). Stale write rejected. Planted injection ignored. | `1dbae928` |
 | ~20:47 | Siddi's FRICTIONAL, driver's-seat reason, provisional verdict and sign-off status, saved verbatim | `8f60c723` |
 | 20:48 | **Supplementary** Canva lookup (2 requests, outside the run): both removed Canva postings come back `conflicting`; one reveals a third state the plan didn't foresee | PLAN §8; `evidence/canva-supplement/` |
+| ~20:53 | **Siddi's adjudication** after reading the evidence: both disputed postings not relevant (siding with Claude); the six failed checks are 3 gone and 3 unknown, "I would not combine unknown with gone"; "found but inactive" counts as gone, which becomes **PLAN v3** and is re-evaluated from saved responses | `labels/ADJUDICATION.md`; PLAN §6, §8 |
 
 ## Deliverables
 
@@ -59,7 +60,9 @@ python tools/matrix_results.py 2026-12-07T01-38-45Z   # evidence/CHECK-RESULTS.m
 
 ## Sign-off — Job-Search Agent 4
 
-> **Siddi's status, verbatim** ([labels/SIDDI.md](labels/SIDDI.md)), written about 20:47 ET: "I have not yet independently reviewed the six failed claim checks or adjudicated the two worker disagreements. **Status: Pending my final review and approval.** No push authorization is granted by this sign-off draft." Everything below is Claude's draft for Siddi to accept or change.
+> **Siddi's status, verbatim** ([labels/SIDDI.md](labels/SIDDI.md)), written about 20:47 ET: "I have not yet independently reviewed the six failed claim checks or adjudicated the two worker disagreements. **Status: Pending my final review and approval.** No push authorization is granted by this sign-off draft."
+>
+> Since then (about 20:53 ET), Siddi reviewed the six failed checks and adjudicated both disagreements ([labels/ADJUDICATION.md](labels/ADJUDICATION.md)). Signing or withholding is still Siddi's decision. Everything below is Claude's draft, updated for that review, for Siddi to accept or change.
 
 ```text
 Sign-off — Job-Search Agent 4
@@ -71,16 +74,21 @@ Checked:      the revision rule: a stale write is rejected and changes nothing
               liveness by source lookup under my rule (checks/liveness.jsonl; tests/test_checks_diff.py);
               the two-day diff's edge conditions (diff.json edge_checks, all true);
               the injection planted in a posting treated as data (tools/injection.py).
-How:          by hand: my PLAN decisions (budgets, the liveness rule), my verdict on each review criticism.
-              by recomputation: every summary number recounted from raw files.
+How:          by hand: my PLAN decisions (budgets, the liveness rule and its v3 change), my verdict on
+              each review criticism, my review of the six failed checks, and my adjudication of the two
+              disputed postings from their full text (both not relevant; labels/ADJUDICATION.md).
+              by recomputation: every summary number recounted from raw files; the supplement's saved
+              responses re-evaluated under v3.
               with Claude's help: all code, tests, demos, the claim extraction and the review were Claude's;
               none was written by me before reading Claude's code.
-Not checked:  1. Which of the two disputed postings (8430938, 8346831) is actually worth Jordan's time.
+Not checked:  1. The 77 new postings both workers rejected: I did not read them, so a miss they share
+                 would not show up as a disagreement.
               2. Liveness for any Notion posting (Ashby has no per-posting lookup).
               3. The five review criticisms I judged out of scope (#2, #3, #4, #7, #8), e.g. a Claude
                  outage mid-run, or a stale write during S9 of a real run.
               4. The sponsorship and pay checks' quote mode on a real posting that states them.
-              5. Whether "found but inactive" (Canva 6000000001574061) should count as gone.
+              5. A full run under PLAN v3: the run used v2; v3 was applied only to the 2 saved
+                 supplementary responses.
 Not claiming: that the two workers are independent (same text, same goals);
               that the injection could never work (one wording, one model, one day);
               that memory's "live" is true beyond the moment of the lookup.
