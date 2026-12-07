@@ -93,3 +93,19 @@ def test_no_decision_reads_untrusted_text():                            # premor
     for f in (root / "js4").glob("*.py"):
         src = f.read_text()
         assert src.count("untrusted_text") <= 1, f.name           # written once (run.py), never read
+
+
+def test_shrink_guard_stops_a_board_that_suddenly_shrinks(tmp_path):     # PLAN.md v2, R5
+    import gzip
+    from js3 import filterdoc
+    from js4 import run as runmod
+    snap = tmp_path / "snap"; (snap / "raw").mkdir(parents=True)
+    jobs = [{"id": i, "title": "AI Engineer", "location": {"name": "Boston"}, "content": "Python",
+             "absolute_url": f"https://x/{i}"} for i in range(3)]
+    (snap / "raw" / "greenhouse-anthropic.json.gz").write_bytes(gzip.compress(json.dumps({"jobs": jobs}).encode()))
+    base = {"version": 1, "entries": {f"greenhouse:anthropic:{i}": {"board": "greenhouse:anthropic", "status": "listed"}
+                                      for i in range(100, 160)}}
+    out = runmod.work("A", ["greenhouse:anthropic"], base, "replay", str(snap), tmp_path / "run",
+                      runmod.Trace(tmp_path / "run" / "trace.jsonl"), filterdoc.load(), [])
+    r = out["boards"]["greenhouse:anthropic"]
+    assert r["status"] == "unverified" and out["changes"] == {}          # stopped; nothing to write for it

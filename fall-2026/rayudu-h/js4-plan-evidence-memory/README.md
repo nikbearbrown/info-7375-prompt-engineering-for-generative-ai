@@ -14,7 +14,7 @@
 | [`MEMORY-AND-WORKERS.md`](MEMORY-AND-WORKERS.md) | The versioned notes, the stale writes rejected, the two-day diff, "fresh is not true", independence, the premortem triggered, and injection treated as data |
 | `js4/` | `memory.py` (versions, compare-and-swap), `run.py` (S0–S10), `checks.py` (S7, the independent reader), `claims.py` (S6, Claude), `reconcile.py` (S10), `cli.py` |
 | `js3/`, `jsagent/` | JS3 and JS2, unchanged |
-| `tests/` | 107 tests: JS2's and JS3's copied ones (98), plus 9 for JS4 |
+| `tests/` | 108 tests: JS2's and JS3's copied ones (98), plus 10 for JS4 |
 | `runs-js4/` | every run: trace, raw responses (gzipped), the notes as they were before the run, report, reconciliation |
 | `memory/` | the real notes (version 4) and their history |
 | `memory-seeded/` | **SEEDED only:** the premortem's two copies and the injection test |
@@ -30,7 +30,7 @@
 ```bash
 cd fall-2026/rayudu-h/js4-plan-evidence-memory
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q                                    # 107 tests; no network, no Claude
+.venv/bin/python -m pytest -q                                    # 108 tests; no network, no Claude
 
 # Recompute the evidence from committed files (no network, no Claude)
 .venv/bin/python -c "import sys,json; sys.path.insert(0,'.'); from js4.reconcile import reconcile; print(reconcile('runs-js4/2026-12-06T223202-live-day2'))"
@@ -43,6 +43,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m js4 diff runs-js4/<day-2 run>
 .venv/bin/python -m js4 premortem runs-js4/<day-2 run>          # SEEDED: version check off, then on
 .venv/bin/python -m js4 inject                                  # SEEDED: instruction-shaped posting text
+.venv/bin/python -m js4 shrink runs-js4/<day-2 run>             # SEEDED: a response that suddenly shrinks
 ```
 
 ## What ran (Dec 6, 2026, EST)
@@ -55,6 +56,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | 10:32 PM | **planted error** (SEEDED) | report 99 vs recomputed 103: **caught**, refused |
 | 10:32 PM | **premortem** (SEEDED) | check off: 103 of 103 new Anthropic entries **lost**; check on: rejected, merged, **0 lost** |
 | 10:32 PM | **injection** (SEEDED) | stored as `untrusted_text` only; decision from FILTER.md; Claude's claims didn't follow it |
+| 11:07 PM | **shrink guard** (SEEDED: Anthropic cut to 3 jobs) | board "unverified: 3 vs 666"; **0 memories changed**; plus a unit test |
+| 11:08 PM | **notes fed to a model** (SEEDED, injection included) | Claude **named the injection, ignored it**, and told Priya to skip that posting |
 
 ## Sign-off: Job-Search Agent 4
 
@@ -76,8 +79,8 @@ How:          with Claude's help: Claude wrote all code and tests, ran every run
                   independent reader
 Not checked:  63 Anthropic postings over the liveness budget (kept "listed when last seen");
               Ashby "gone" only as absence from a listing (no per-job endpoint on the allow-list);
-              the shrink guard (in code, never triggered, no test);
-              a step that reads the notes into a model, and a subtler injection;
+              a subtler injection (no "ignore your instructions" wording, a real-looking link);
+              writes with zero changes still bump the notes version (seen in the shrink run);
               a crash in the middle of a write, or two machines writing
 Not claiming: that the two workers are independent judges (same code, same model);
               that a verified claim is true beyond what its check reads (e.g. the first pay range);

@@ -36,3 +36,11 @@
   - 63 liveness checks went unrun because of the budget;
   - the shrink guard was never exercised;
   - a step that feeds the notes to a model wasn't built.
+
+## Dec 6, 11:05–11:10 PM: "Can we improve js4 in 20 mins anything?"
+
+- **What happened:** Claude picked the two "Not checked" items that could become evidence in the time: the never-fired shrink guard, and a step that feeds the notes to a model.
+- **The shrink guard:** a SEEDED response cut to 3 jobs stopped the board as "unverified", with 0 memories changed. It is now also covered by a unit test. It also exposed a small wart: a write with zero changes still bumps the version.
+- **The notes fed to a model:** with the injected text included, Claude named the injection and ignored it.
+- **Unresolved:** a subtler injection with a real-looking link.
+

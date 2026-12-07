@@ -116,5 +116,33 @@ def main(argv=None):
     m = sub.add_parser("premortem"); m.add_argument("run_dir"); m.set_defaults(fn=cmd_premortem)
     i = sub.add_parser("inject"); i.set_defaults(fn=cmd_inject)
     d = sub.add_parser("diff"); d.add_argument("run_dir"); d.set_defaults(fn=cmd_diff)
+    sh = sub.add_parser("shrink"); sh.add_argument("run_dir"); sh.set_defaults(fn=lambda a: cmd_shrink(a))
     a = ap.parse_args(argv)
     return a.fn(a)
+
+
+def cmd_shrink(a):
+    """SEEDED: the day-2 Anthropic response cut to its first 3 jobs, replayed against a copy of the real notes."""
+    import gzip
+    stamp = dt.datetime.now().strftime("%Y-%m-%dT%H%M%S")
+    day2 = ROOT / a.run_dir
+    snap = ROOT / "evals" / "seeded-shrink" / f"{stamp}-live"
+    (snap / "raw").mkdir(parents=True)
+    raw = json.loads(gzip.decompress((day2 / "raw" / "greenhouse-anthropic.json.gz").read_bytes()))
+    raw["jobs"] = raw["jobs"][:3]
+    (snap / "raw" / "greenhouse-anthropic.json.gz").write_bytes(gzip.compress(json.dumps(raw).encode(), mtime=0))
+    (snap / "README.md").write_text("SEEDED: the Dec 6 live Anthropic response truncated to 3 jobs, to trigger the shrink guard.\n")
+    d = ROOT / "memory-seeded" / f"shrink-{stamp}"
+    d.mkdir(parents=True)
+    shutil.copy(ROOT / "memory" / "notes.json", d / "notes.json")
+    before = (d / "notes.json").read_bytes()
+    out = runmod.run("replay", str(snap.relative_to(ROOT)), memory_dir=d, label="SEEDED-shrink-guard", claude_budget=0)
+    notes = json.loads((d / "notes.json").read_text())
+    res = {"run": out["run_dir"].name, "anthropic": out["report"]["boards"]["greenhouse:anthropic"],
+           "anthropic_entries_changed": sum(1 for k, e in notes["entries"].items()
+                                            if e["board"] == "greenhouse:anthropic"
+                                            and e != json.loads(before)["entries"].get(k)),
+           "notes_version": [json.loads(before)["version"], notes["version"]]}
+    (d / "result.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps(res, indent=1))
+    return 0

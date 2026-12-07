@@ -39,4 +39,7 @@ The claims (S6) come from Claude: `claude -p`, `claude-sonnet-5-5`, one fresh ca
 - **The location check knows only the structured field.** "Remote within the US" written in the text but not in the field would read as "other".
 - **The pay regex reads the first range in the text.** A posting with two ranges (two levels or two cities) is checked against the first.
 - **Ashby "gone" is only "absent from a listing".** No per-job endpoint on the allow-list could confirm it.
-- **The shrink guard (PLAN.md v2 R5) never fired** in these runs. It's in the code, but no test covers it.
+- **The shrink guard (PLAN.md v2 R5)** never fired in the real runs. It was then triggered on purpose (SEEDED, 11:07 PM): the day-2 Anthropic response cut to 3 jobs, replayed against a copy of the real notes (`runs-js4/2026-12-06T230757-replay-SEEDED-shrink-guard`).
+  - Result: board **"unverified: 3 postings vs 666 in the notes"**, and **0 of the Anthropic memories changed**.
+  - A unit test now covers it (`test_shrink_guard_stops_a_board_that_suddenly_shrinks`).
+  - **Side finding:** both workers still wrote a new notes version with zero changes (4 → 6). The version moved though nothing changed. That's harmless, but it's noise in the history.
