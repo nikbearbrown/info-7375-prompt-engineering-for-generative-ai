@@ -1,10 +1,10 @@
 # PLAN — Job-Search Agent 4
 
 Riya Kapadnis · INFO 7375 · **v1.1, 2026-11-30, written before any JS4 code or run** · v1.2 amendment after Day 1 (§11).
-v1.0 (commit `d4947cb`) was written from my four design choices (start point and boards, two-day design, two
+v1.0 (commit `74fa275`) was written from my four design choices (start point and boards, two-day design, two
 workers, premortem failure), picked in chat on 2026-11-30. Claude Code wrote the wording. v1.0 was then reviewed (§8),
 and v1.1 is v1.0 plus the review changes logged in §9. To see the plan as it was before review:
-`git show d4947cb:fall-2026/riya-k/js4-plan-evidence-memory/PLAN.md`.
+`git show 74fa275:fall-2026/riya-k/js4-plan-evidence-memory/PLAN.md`.
 
 **Started from:** my JS3 agent (`../js3-filter-tool-score/`, final commit `671d983`), which builds on JS2
 (`../js2-loop-tools-diff/`, `6a800a2`). Reused: the JS2 board adapters and permission policy, the JS3 filter v1.1 and
@@ -223,7 +223,7 @@ as rare. This counterexample showed it runs every time.
 
 | Version | Date | What changed and why |
 |---|---|---|
-| v1.0 | 2026-11-30 | first version, from my four choices, before any code or run (`d4947cb`) |
+| v1.0 | 2026-11-30 | first version, from my four choices, before any code or run (`74fa275`) |
 | v1.1 | 2026-11-30 | review changes #1–#21 (§9); budgets confirmed by me. Still before any code or run |
 | v1.2 | 2026-11-30 (after Day 1) | **two later findings reopened earlier decisions** (§11): the lookup sample (§5) and the sponsorship phrase rule (EVIDENCE.md). Day 0 and Day 1 ran under v1.1 and are not re-run or edited |
 

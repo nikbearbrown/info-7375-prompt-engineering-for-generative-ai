@@ -4,7 +4,7 @@
 
 | Property | Test / check | How |
 |---|---|---|
-| The plan came before the run | commit order: PLAN v1.0 `d4947cb` → review + v1.1 + EVIDENCE + PREMORTEM `757c9f0` → code `3fdb01b` → Day 0 `92df171` → Day 1 `b63dcbe` → v1.2 amendment `21aaab9` → Day 2 | by `git log` |
+| The plan came before the run | commit order: PLAN v1.0 `74fa275` → review + v1.1 + EVIDENCE + PREMORTEM `5627809` → code `7556b71` → Day 0 `90ed79c` → Day 1 `127d77b` → v1.2 amendment `d259ab8` → tests-first v1.2 code `ed6a870` → Day 2 `219ebc0` | by `git log` |
 | The review's facts (#11, #12, #14, #15) | `review/fact-checks.txt` (JS2's saved files) | by recomputation, with Claude's help |
 | A stale write is rejected, never overwrites, and the loser merges | `test_commit_and_stale_write_rejected`, `test_two_threads_same_parent_one_wins`; real traces of Day 0 and Day 1 (`MEMORY.md` §2) | by tests + the real runs |
 | HEAD crash / tampered version | `test_head_repaired_after_crash`, `test_tampered_version_not_used` | by tests |
@@ -45,7 +45,7 @@ headless Claude session reviewed the plan).
 - That Day 0 is a live day. It is a SEEDED replay of JS2's 2026-11-10 bodies.
 - That memory is correct about postings it did not recheck. It says `unverified`, and that is all it says.
 
-**Signed or withheld:** ____________ *(Riya: name, date)*
+**Signed or withheld:** Signed: Riya Kapadnis, 2026-12-06 *(Riya: name, date)*
 
 ---
 

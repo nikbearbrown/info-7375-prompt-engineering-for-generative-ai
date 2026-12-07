@@ -32,7 +32,7 @@ note is labeled with `worker`, `board`, `run_id`, and the memory versions it was
 
 ## The premortem
 
-Predicted before any code (`PREMORTEM.md` §1, commit `757c9f0`): lost update. Triggered on purpose with a barrier
+Predicted before any code (`PREMORTEM.md` §1, commit `5627809`): lost update. Triggered on purpose with a barrier
 and a fixed write order (`tools/premortem.py`). Naive writer: AB's notes lost, no error. Real writer: GH's stale
 write rejected, merged, both kept. Details: `PREMORTEM.md` §3.
 

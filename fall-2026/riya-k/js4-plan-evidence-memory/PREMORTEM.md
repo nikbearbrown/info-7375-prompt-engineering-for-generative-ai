@@ -34,7 +34,7 @@ instructions, so I expect nothing to change except the `instruction_like_text` f
 
 ## 3. What happened
 
-*Added after the trigger. §1–§2 were committed in `757c9f0`, before any code; the trigger ran in `0ee0d32`.*
+*Added after the trigger. §1–§2 were committed in `5627809`, before any code; the trigger ran in `b3736ea`.*
 
 The trigger ran on 2026-11-30 (`python3 tools/premortem.py`). Output: `demo/premortem/result.json`, stdout
 `demo/premortem-stdout.txt`. The first attempt crashed on a bug in the trigger script itself (a Python closure error

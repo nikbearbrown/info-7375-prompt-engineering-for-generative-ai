@@ -10,7 +10,7 @@ the fictional persona **Arya Sahni**. No Lectern or Reallocation Engine code. Wh
 
 | The brief asks for | Here |
 |---|---|
-| PLAN.md before the run: steps with inputs/outputs/permissions, an acyclic graph + "is it executable", evidence on every edge, stops and refusals, budgets and who changes them | `PLAN.md` §1–§7. v1.0 `d4947cb` and v1.1 `757c9f0`, both **before any code or run** |
+| PLAN.md before the run: steps with inputs/outputs/permissions, an acyclic graph + "is it executable", evidence on every edge, stops and refusals, budgets and who changes them | `PLAN.md` §1–§7. v1.0 `74fa275` and v1.1 `5627809`, both **before any code or run** |
 | The review (who, verified), one counterexample that changed the plan | `PLAN.md` §8–§9; raw review `review/claude-review-1.json`; fact checks `review/fact-checks.txt`. Counterexample: review #1 |
 | A later finding reopening a decision, logged, not edited in | `PLAN.md` §11 (A1, A2), `FINDINGS.md` F1, F2 |
 | Tool evidence matrix; ≥3 checks run; one catching a planted error | `EVIDENCE.md` (§1–§2 before the checks; §3 results). All 7 checks ran; 3 planted errors all caught (`runs/runs/20261130T200933Z-day1-live/PLANTED-*`) |
