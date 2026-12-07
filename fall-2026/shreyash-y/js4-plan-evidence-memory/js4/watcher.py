@@ -7,6 +7,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import os
 import pathlib
 import sys
 import time
@@ -265,7 +266,9 @@ class Watcher:
         if not self.barrier:
             return
         d = pathlib.Path(self.barrier)
-        mark = d / f"ready-{self.wid}-{time.monotonic_ns()}"
+        # One name per process: two copies of a watcher (premortem T3) must not share a barrier file
+        # (fixed 2026-12-06 after an independent grading run found the T3 test failing intermittently).
+        mark = d / f"ready-{self.wid}-{os.getpid()}-{time.monotonic_ns()}"
         self.files.write(mark, str(self.n).encode())
         start = time.monotonic()
         while len(list(d.glob("ready-*"))) < self.barrier_count:

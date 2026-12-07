@@ -51,7 +51,7 @@ python3 -m js4 notes verify && python3 -m js4 notes diff 2 4 | head -25
 python3 -m js4 check-report runs/20261130-day2-LIVE && python3 -m js4 check-report runs/20261130-day2-LIVE --report-json runs/planted/20261130-day2-LIVE/report-pay-planted.json --report-md runs/planted/20261130-day2-LIVE/report-pay-planted.md
 ```
 
-The first command should print 274 tests, OK. The second should print the five versions and the
+The first command should print 274 tests, OK. The second should print the seven versions and the
 two-day diff. The third should pass on the real report, then print FAILED CHECK on the planted copy.
 To see what Alex would get, read `runs/20261130-day2-LIVE/report.md`.
 
@@ -165,8 +165,8 @@ python3 -m js4 run
 | 18:09 | **Planted copies of Day 2's report** (fetched 181 → 99; a pay claim's $148,000 → $99,000) | all three caught | `evidence/planted-day2-check-report-output.txt` |
 | Dec 1 | **Shreyash's own checks** (16 runs) | F1, F2, the planted pay, all 274 tests, and both Klaviyo endpoints all matched the report | `evidence/commands-run-by-shreyash-2026-11-30.txt` |
 | Dec 6, 19:22:28 | **Shreyash's four Day 3 predictions**, committed before the run | — | `evidence/day3-predictions-by-shreyash-2026-12-06.md` (`a63b7d5`) |
-| Dec 6, 19:27–19:28 | **Shreyash re-ran five checks on the final code** (commit `40ecc5c`): the suite, check-plan, notes verify and the diff, check-report on Day 3, the planted pay | all as expected: 274 OK; plan ok; 7 versions OK; Day 3 passed; the planted copy failed | `evidence/commands-run-by-shreyash-2026-11-30.txt`, runs 17–22 |
 | Dec 6, 19:22:35–19:22:50 | **Day 3, LIVE** | `incomplete`, as always (the 404 test board, the empty whoop). It raced without the barrier: one stale write, and both updates kept. 15 more fresh-is-not-true; the same 5 kept postings. Three of his four predictions held | `runs/20261206-day3-LIVE/`, `evidence/day3-edges-and-checks.txt`, `evidence/diff-day2-v0004-day3-v0006.md` |
+| Dec 6, 19:27–19:28 | **Shreyash re-ran five checks on the final code** (commit `40ecc5c`): the suite, check-plan, notes verify and the diff, check-report on Day 3, the planted pay | all as expected: 274 OK; plan ok; 7 versions OK; Day 3 passed; the planted copy failed | `evidence/commands-run-by-shreyash-2026-11-30.txt`, runs 17–22 |
 
 ## Folder map
 
@@ -244,7 +244,8 @@ Checked:      By Shreyash himself:
                 verified (run 15).
               - Day 3, predicted: four predictions committed before the run; three held, and one did
                 not (no new posting was kept): evidence/day3-predictions-by-shreyash-2026-12-06.md.
-              By Claude Code's tests and checks, not yet re-run by Shreyash:
+              By Claude Code's tests and checks (the suite among them, which he also ran himself,
+              runs 8-10 and 17):
               - The plan is acyclic and runnable in LIVE and SEEDED, and the review's counterexample F1
                 fails on the frozen v1: tests/test_js4_plan.py (written before js4/plan.py,
                 evidence/js4-tests-before-code-2026-11-30.txt).
@@ -280,6 +281,8 @@ Signed or withheld: Signed. Shreyash Yadav, 2026-12-06, 19:18 EST, answering "Si
               After Day 3 (19:22) the text above changed: Checked gained the Day 3 line, and
               Not checked now names 2026-12-06. He re-signed that text at 19:25 EST, answering
               "Sign it" to Claude Code's question "Sign the updated sign-off?".
+              On 2026-12-06 one line of Checked changed again ("not yet re-run by Shreyash" was
+              out of date after runs 8-10 and 17). Re-signing that text: pending.
 ```
 
 ## Driver's seat

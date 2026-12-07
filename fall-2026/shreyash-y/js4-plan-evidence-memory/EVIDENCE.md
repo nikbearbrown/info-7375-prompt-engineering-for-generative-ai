@@ -47,7 +47,7 @@ All numbers are from `runs/20261130-day1-SEEDED/` (Day 1, SEEDED from the 2026-1
   - location: 4 verified, Linear failed (false friend 4);
   - sponsorship and pay: 5 of 5 verified.
 - **Lookups:** 19 in all. A made 12 (8 answered 404, 4 answered 200) and B made 7 (all 404).
-- **Fresh is not true:** 15 more.
+- **Fresh is not true:** 15 more 404s. 14 of them the notes had as `listed`, and one as `not-listed`.
 - **Checks:** check-report passed, and 16 of 16 edges hold (`evidence/day3-edges-and-checks.txt`).
 
 **A second reader, a day later.** On 2026-12-01 Shreyash asked two of these endpoints himself, with

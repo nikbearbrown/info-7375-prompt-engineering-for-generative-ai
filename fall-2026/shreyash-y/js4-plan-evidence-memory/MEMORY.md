@@ -162,8 +162,13 @@ On 2026-12-01, Shreyash asked the first posting's endpoint himself, with `curl` 
 answered `404` (`evidence/commands-run-by-shreyash-2026-11-30.txt`, run 11). That is a second request,
 by a different person a day later. It still asks the same source, the employer's board.
 
-**Day 3 added 15 more** (`runs/20261206-day3-LIVE/report.md`). These are postings that notes v0004
-still listed and that answered 404 on 2026-12-06. None of them was a kept posting.
+**Day 3 added 15 more postings that answered 404 on 2026-12-06** (`runs/20261206-day3-LIVE/report.md`).
+- 14 of them were `listed` in notes v0004.
+- The 15th is the Palantir posting that v0004 held as `not-listed` (one miss).
+
+So, strictly, 14 are fresh-is-not-true. The report's heading, "the notes said listed", covers all 15,
+although its line for that posting says "not-listed" (found by the grading run of 2026-12-06). None of
+the 15 was a kept posting.
 
 The notes' "listed" was a correct record of 2026-11-25 and a false statement about 2026-11-30. A
 watcher reading its own note back counts as zero confirmations, so nothing here was ever reported as

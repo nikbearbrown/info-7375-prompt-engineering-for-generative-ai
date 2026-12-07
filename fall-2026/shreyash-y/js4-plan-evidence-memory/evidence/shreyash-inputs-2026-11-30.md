@@ -20,7 +20,7 @@ is clear which words are Shreyash's.
 | 12 | 2026-12-01, read at 20:47:20 EST | he ran a command himself (run 15; runs 12 and 14 used Claude Code's broken one-liner) | the live Klaviyo posting 7696724003: "Senior Software Engineer - Growth", "$148,000  —  $222,000" | his own check of a still-listed claim and a pay claim from the Day 2 report |
 | 13 | 2026-12-01, about 20:42 | dialog: "Push the branch to your fork and open the PR now?" (Claude Code's question) | "Not yet" | nothing pushed then |
 | 14 | 2026-12-01, about 20:47 | typed in the chat | "deadline is shifted we have time" | the README's due line, later |
-| 15 | 2026-12-06, 19:13 | dialog: "Run Day 3 live, with your predictions written first?" | "Yes, predictions first"; no predictions followed, and Day 3 was not run | README known limitations |
+| 15 | 2026-12-06, 19:13 | dialog: "Run Day 3 live, with your predictions written first?" | "Yes, predictions first"; no predictions followed, and Day 3 was not run *(that evening's state; later he gave the predictions in a dialog, row 19, and Day 3 ran)* | README known limitations |
 | 16 | 2026-12-06, 19:14 | typed in the chat | "deadline is todaty" (as typed) | README due line (`fb49ab1`) |
 | 17 | 2026-12-06, about 19:17 | dialog: "Push the branch to your fork and open the PR now?" | "Push and open PR" | pushed `fb49ab1`; PR 74 |
 | 18 | 2026-12-06, 19:18 | dialog: "Sign the sign-off now, or keep it withheld?" | "Sign it" | the sign-off in README.md |

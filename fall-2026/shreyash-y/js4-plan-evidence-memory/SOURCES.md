@@ -32,8 +32,9 @@
 - The public job-list APIs of Greenhouse (`oscar`, `klaviyo`), Lever (`palantir`, `whoop`, and the
   nonexistent `oscarhealth-doesnotexist`) and Ashby (`linear`). They were read live on 2026-11-25 by
   JS3's run and on 2026-11-30 by Day 2.
-- The single-posting endpoints of Greenhouse and Lever were read on 2026-11-30: 18 lookups, of which
-  17 answered and 1 timed out after 10 s.
+- The single-posting endpoints of Greenhouse and Lever were read:
+  - on 2026-11-30: 18 lookups, of which 17 answered and 1 timed out after 10 s;
+  - on 2026-12-06 (Day 3): 19 lookups, all answered (12 by A, 7 by B).
 - All requests were GET requests to three allow-listed hosts, with no login. The agent never applies,
   emails, messages or logs in.
 - One **PLANTED** posting, written for the injection test (`seed/planted-injection/`, `js4/injection.py`),

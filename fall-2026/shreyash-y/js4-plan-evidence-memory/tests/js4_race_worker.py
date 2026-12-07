@@ -7,6 +7,7 @@ It reads the newest notes version, waits at a file barrier until all n writers h
 through the store's commit (P8, then P8b after a stale write). It prints one JSON line. A writer
 that waits more than 30 seconds stops with exit 3 ("defer"), so a missing partner cannot hang it."""
 import json
+import os
 import pathlib
 import sys
 import time
@@ -31,7 +32,9 @@ def main(argv):
     cls = js4_wrong_versions.LastWriterWins if impl == "wv1" else store.Store
     s = cls(runs / "memory", runs_root=runs)
     base, _, sha = s.newest()
-    me = f"{watcher}-{time.monotonic_ns()}"
+    # The process id keeps two copies of one watcher (T3) from naming their barrier files alike: macOS's
+    # monotonic clock ticks coarsely, and two equal names left one file and a 30 s wait (fixed 2026-12-06).
+    me = f"{watcher}-{os.getpid()}-{time.monotonic_ns()}"
     (barrier / f"ready-{me}").write_text(str(base))
     start = time.monotonic()
     while len(list(barrier.glob("ready-*"))) < n:
