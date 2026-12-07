@@ -1,0 +1,109 @@
+test_loc_catches_wrong_field (test_js4.TestChecks.test_loc_catches_wrong_field) ... ok
+test_new_against_disk_version (test_js4.TestChecks.test_new_against_disk_version) ... ok
+test_pay_pass_and_planted_fail (test_js4.TestChecks.test_pay_pass_and_planted_fail) ... ok
+test_quote_pass_and_planted_fail (test_js4.TestChecks.test_quote_pass_and_planted_fail) ... ok
+test_injection_flagged_not_obeyed (test_js4.TestClaims.test_injection_flagged_not_obeyed) ... ok
+test_location_states (test_js4.TestClaims.test_location_states) ... ok
+test_new_labels (test_js4.TestClaims.test_new_labels) ... ok
+test_pay_parse (test_js4.TestClaims.test_pay_parse) ... ok
+test_sponsorship_false_friend_known (test_js4.TestClaims.test_sponsorship_false_friend_known) ... ok
+test_sponsorship_rules (test_js4.TestClaims.test_sponsorship_rules) ... ok
+test_allow_list (test_js4.TestPolicy.test_allow_list) ... ok
+test_write_outside_refused (test_js4.TestPolicy.test_write_outside_refused) ... ok
+test_4xx_not_retried_and_memory_unchanged (test_js4.TestRun.test_4xx_not_retried_and_memory_unchanged) ... Exception in thread AB:
+Traceback (most recent call last):
+  File "/Users/riyakapadnis/Documents/INFO7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/riya-k/js4-plan-evidence-memory/js4/run.py", line 345, in _commit
+    n, sha = store.commit(doc, parent, f"{self.wname}@{self.ctx['run_id']}",
+             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          extra={"day_label": self.ctx["day_label"], "run_id": self.ctx["run_id"]})
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riyakapadnis/Documents/INFO7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/riya-k/js4-plan-evidence-memory/js4/vstore.py", line 114, in commit
+    raise StaleWrite(self.name, parent, found) from None
+js4.vstore.StaleWrite: stale write to memory: based on v0, but v1 already exists
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/Users/riyakapadnis/Documents/INFO7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/riya-k/js4-plan-evidence-memory/js4/run.py", line 196, in run
+    self.write_memory()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/Users/riyakapadnis/Documents/INFO7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/riya-k/js4-plan-evidence-memory/js4/run.py", line 374, in write_memory
+    self.outcome["memory"] = self._commit(self.ctx["mem_store"], self.ctx["mem_v_read"], build, "memory")
+                             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riyakapadnis/Documents/INFO7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/riya-k/js4-plan-evidence-memory/js4/run.py", line 356, in _commit
+    base_doc, parent, _, _ = store.read_head()  # a NEW input: the other worker's version
+                             ~~~~~~~~~~~~~~~^^
+  File "/Users/riyakapadnis/Documents/INFO7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/riya-k/js4-plan-evidence-memory/js4/vstore.py", line 102, in read_head
+    self._write_head(newest_ok[1], newest_ok[2])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/riyakapadnis/Documents/INFO7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/riya-k/js4-plan-evidence-memory/js4/vstore.py", line 134, in _write_head
+    os.replace(tmp, head_p)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/1p/7w5125fs48n4wcwcfpgjs9w00000gn/T/tmpedzbdw2d/memory/.HEAD.65182.1.tmp' -> '/var/folders/1p/7w5125fs48n4wcwcfpgjs9w00000gn/T/tmpedzbdw2d/memory/HEAD'
+ok
+test_config_cannot_set_budget (test_js4.TestRun.test_config_cannot_set_budget) ... ok
+test_planted_summary_number_withholds_report (test_js4.TestRun.test_planted_summary_number_withholds_report) ... ok
+test_seeded_label_required (test_js4.TestRun.test_seeded_label_required) ... ok
+test_transient_lookup_is_not_gone (test_js4.TestRun.test_transient_lookup_is_not_gone) ... ok
+test_two_days_stale_path_gone_and_ctrace (test_js4.TestRun.test_two_days_stale_path_gone_and_ctrace) ... ok
+test_commit_and_stale_write_rejected (test_js4.TestVStore.test_commit_and_stale_write_rejected) ... ok
+test_head_repaired_after_crash (test_js4.TestVStore.test_head_repaired_after_crash) ... ok
+test_init_twice_refused (test_js4.TestVStore.test_init_twice_refused) ... ok
+test_naive_writer_loses_update (test_js4.TestVStore.test_naive_writer_loses_update) ... ok
+test_tampered_version_not_used (test_js4.TestVStore.test_tampered_version_not_used) ... ok
+test_two_threads_same_parent_one_wins (test_js4.TestVStore.test_two_threads_same_parent_one_wins) ... ok
+test_fill_when_short (test_v12.TestA1Sample.test_fill_when_short) ... ERROR
+test_three_gone_two_new (test_v12.TestA1Sample.test_three_gone_two_new) ... ERROR
+test_clearance_is_not_visa_sponsorship (test_v12.TestA2Sponsorship.test_clearance_is_not_visa_sponsorship) ... FAIL
+test_v11_cases_unchanged (test_v12.TestA2Sponsorship.test_v11_cases_unchanged) ... ok
+test_without_employer_sponsorship_is_no (test_v12.TestA2Sponsorship.test_without_employer_sponsorship_is_no) ... FAIL
+
+======================================================================
+ERROR: test_fill_when_short (test_v12.TestA1Sample.test_fill_when_short)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/riyakapadnis/Documents/INFO7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/riya-k/js4-plan-evidence-memory/tests/test_v12.py", line 27, in test_fill_when_short
+    self.assertEqual(R.lookup_sample(["0"], ["a", "b", "c", "d", "e"]), ["0", "a", "b", "c", "d"])
+                     ^^^^^^^^^^^^^^^
+AttributeError: module 'js4.run' has no attribute 'lookup_sample'
+
+======================================================================
+ERROR: test_three_gone_two_new (test_v12.TestA1Sample.test_three_gone_two_new)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/riyakapadnis/Documents/INFO7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/riya-k/js4-plan-evidence-memory/tests/test_v12.py", line 24, in test_three_gone_two_new
+    self.assertEqual(R.lookup_sample([str(i) for i in range(10)], ["a", "b", "c"]), ["0", "1", "2", "a", "b"])
+                     ^^^^^^^^^^^^^^^
+AttributeError: module 'js4.run' has no attribute 'lookup_sample'
+
+======================================================================
+FAIL: test_clearance_is_not_visa_sponsorship (test_v12.TestA2Sponsorship.test_clearance_is_not_visa_sponsorship)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/riyakapadnis/Documents/INFO7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/riya-k/js4-plan-evidence-memory/tests/test_v12.py", line 15, in test_clearance_is_not_visa_sponsorship
+    self.assertEqual(C.sponsorship(t)[0], "mentions")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'says_sponsorship' != 'mentions'
+- says_sponsorship
++ mentions
+
+
+======================================================================
+FAIL: test_without_employer_sponsorship_is_no (test_v12.TestA2Sponsorship.test_without_employer_sponsorship_is_no)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/riyakapadnis/Documents/INFO7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/riya-k/js4-plan-evidence-memory/tests/test_v12.py", line 11, in test_without_employer_sponsorship_is_no
+    self.assertEqual(C.sponsorship(t)[0], "says_no_sponsorship")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'mentions' != 'says_no_sponsorship'
+- mentions
++ says_no_sponsorship
+
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.128s
+
+FAILED (failures=2, errors=2)
