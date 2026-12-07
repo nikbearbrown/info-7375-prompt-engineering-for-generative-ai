@@ -663,6 +663,7 @@ premortem, two by the shape check refusing the plan that specified it.
 | **A3** | `appends` beside `outputs`; rule 3 covers `outputs` only; new refusal `R-APPEND` if an appended file shrinks | `R-COLLISION` on `memory/facts.jsonl`, same file |
 | **A4** | the hand-written 42/99 fixture becomes a `record` given with a hash, verified before it is used; the four notes files the workers write are declared | writing the steps, `reports/a4-predicted-effect.txt` |
 | **A5** | three of §4's budgets were wrong: `subprocesses` 4→12, `bytes_read` 32→128 MiB, and `wall_seconds_total` was being reported as 0 | the first full run, `R-BUDGET` in `W1` |
+| **A6** | a key a later day stops producing is retracted with `value: None`, not carried forward | a test pinning a number I expected, `reports/a6-predicted-effect.txt` |
 
 **A1 — rule 1 takes its roots from the plan.** The original wording made rule
 1 unfalsifiable. Fixed by declaring `"roots": ["V1", "V2"]` in
@@ -710,6 +711,21 @@ updated; `reports/a5-predicted-effect.txt` has the reasoning and the range I
 was willing to commit to for `bytes_read` before running it. Nothing is
 cached: a `Caps` that memoised the corpus would make `bytes_read` small and
 meaningless.
+
+**A6 — the store answered a question it had no business answering.** Found
+by a test, not by the premortem and not by a condition. F-v1 had a gate
+`G3_job_family` that stopped 26 postings; JS3's amendment A1 replaced it, so
+F-v2 has no such gate. `latest()` carries the newest value for every key
+forward, so day 2's snapshot stated `gate/G3_job_family = 26` — current by
+the store's rules, and false of both days. §10.4 handles a value that is true
+of an old world; this was a value that is true of no world, and
+`max_age_days` cannot catch it because it measures the age of an observation
+and not whether the thing observed still exists. P-W4 said "a memory store
+that always answers" and I built the version of it I had not thought of. Day
+2 now writes an explicit retraction, `value: None` — not a zero, for JS3's
+W1 reason — and `M3` reports retractions in their own section. The day-1 fact
+is not deleted: version 1 really did say 26, and a store that edited its own
+history to look consistent would be worse than one that carries a stale key.
 
 ### 15.1 A note on §5's table
 

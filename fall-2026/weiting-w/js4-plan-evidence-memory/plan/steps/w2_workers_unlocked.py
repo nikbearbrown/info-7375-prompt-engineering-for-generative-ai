@@ -87,13 +87,28 @@ def _verdict(results: list[dict]) -> str:
     first = results[0]
     tore = [r["attempt"] for r in results if r["torn_lines"]]
     if not first["torn_lines"] and tore:
-        return (f"P3 reproduced. The short single-write append did not tear "
-                f"({first['parsed']} of {first['lines_in_file']} lines parse, "
-                f"0 torn), which is what P3 predicted. Tearing appeared at "
-                f"attempt(s) {tore}, at record shapes I had to engineer. "
-                f"\"Two processes appending without a lock\" is widely treated "
-                f"as obviously broken, and at this record size on this "
-                f"platform it is not.")
+        wrong = [r for r in results[1:]
+                 if not r["torn_lines"] and "tearing" in r["p3_predicted"]]
+        out = (f"P3 reproduced on the point it was about. The short "
+               f"single-write append did not tear "
+               f"({first['parsed']} of {first['lines_in_file']} lines parse, "
+               f"0 torn), which is what P3 predicted: one write(2) to an "
+               f"O_APPEND file is atomic with respect to other appenders on "
+               f"this platform, and \"two processes appending without a lock\" "
+               f"is widely treated as obviously broken when at this record "
+               f"size it is not. Tearing appeared at attempt(s) {tore}.")
+        if wrong:
+            shapes = ", ".join(f"attempt {r['attempt']} ({r['name']})"
+                               for r in wrong)
+            out += (f" P3 was WRONG about {shapes}: a single write of "
+                    f"{wrong[0]['record_bytes']} bytes -- well past a 4096-byte "
+                    f"page -- did not tear either. So the boundary is not the "
+                    f"page size I assumed; what tore was the two-write record, "
+                    f"where the other worker gets a window between the payload "
+                    f"and the newline. The prediction was right about the "
+                    f"direction and wrong about the mechanism, and the "
+                    f"mechanism is the part worth knowing.")
+        return out
     if not tore:
         return ("P3 did not reproduce at all: none of the three attempts tore "
                 "a line. PLAN.md 6.1 says to record that rather than loop, so "

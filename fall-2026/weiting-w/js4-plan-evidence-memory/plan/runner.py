@@ -204,7 +204,7 @@ def run(plan: dict, *, rule1_mode: str = shape.RULE1_DECLARED,
                               f"step {sid} declares these as appends and they "
                               f"got shorter: {shrunk}")
             budget.record_peak("wall_seconds_step", dt, sid)
-            budget.spend("wall_seconds_total", 0, sid)
+            budget.spend("wall_seconds_total", dt, sid)
             log["steps"].append({"id": sid, "seconds": round(dt, 2),
                                  "summary": summary})
             # Written after every step, not only at the end, so that R1 can

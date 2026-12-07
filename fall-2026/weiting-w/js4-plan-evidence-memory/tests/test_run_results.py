@@ -1,0 +1,118 @@
+"""The numbers README.md states, pinned to the artifacts they came from.
+
+JS3 learned this the hard way: three figures in a report were counted by eye
+and were wrong. Every number in README.md that came out of a run has a line
+here.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_the_plan_shape(plan, run_log):
+    assert plan["plan_version"] == "P-v4"
+    assert len(plan["steps"]) == 15
+    assert len(plan["edges"]) == 26
+    assert len(plan["givens"]) == 8
+    assert run_log["shape"]["ok"] is True
+    assert run_log["shape"]["rule1_mode"] == "declared_roots"
+
+
+def test_the_execution_order(run_log):
+    assert run_log["shape"]["order"] == [
+        "V1", "C1", "F1", "I1", "T1", "T2", "V2", "E1",
+        "M1", "M2", "M3", "W1", "W2", "H1", "R1",
+    ]
+
+
+def test_every_condition_was_evaluated_and_none_failed(run_log):
+    assert len(run_log["conditions"]) == 25     # 26 edges, minus H1->R1
+    assert [c for c in run_log["conditions"] if not c["ok"]] == []
+
+
+def test_the_corpus_is_the_corpus(run_log):
+    c1 = next(s for s in run_log["steps"] if s["id"] == "C1")
+    assert c1["summary"] == {"postings": 452, "without_body": 157, "boards": 4}
+
+
+def test_the_filter_is_js3s_f_v2_unchanged(run_log):
+    f1 = next(s for s in run_log["steps"] if s["id"] == "F1")
+    assert f1["summary"]["filter_version"] == "F-v2"
+    assert f1["summary"]["counts"] == {
+        "shortlisted": 4, "below_threshold": 20, "gated": 417,
+        "cannot_score": 11}
+    assert f1["summary"]["scored"] == 24
+
+
+def test_the_matrix_numbers(matrix):
+    assert len(matrix["checks"]) == 4
+    assert len(matrix["separating"]) == 2
+    assert len(matrix["blind_to_this_plant"]) == 2
+    assert matrix["handwritten_fixture"]["trace_sum"] == 42
+    assert matrix["handwritten_fixture"]["claim"] == 99
+
+
+def test_the_memory_numbers(diff):
+    assert diff["day1_version"] == 1 and diff["day2_version"] == 2
+    assert diff["bytes_moved"] is False
+    assert len(diff["changes"]) == 7
+    assert {c["label"] for c in diff["changes"]} == {"rules-changed"}
+    assert len(diff["added"]) == 56
+    assert len(diff["unchanged"]) == 12
+    assert len(diff["stale"]) == 68
+
+
+def test_the_stale_ages_are_all_the_same_twenty_five_days(diff):
+    ages = {r["age_days"] for r in diff["stale"]}
+    assert ages == {25}, ages
+
+
+def test_the_bucket_keys_that_moved(diff):
+    moved = {c["key"] for c in diff["changes"]}
+    assert moved == {
+        "bucket/shortlisted", "bucket/below_threshold", "bucket/gated",
+        "bucket/cannot_score", "scored/count",
+        "rule/filter_version", "rule/scorer_version",
+    }
+
+
+def test_the_gate_that_disappeared_between_the_two_days(diff):
+    """F-v1 had G3_job_family=26; A1 removed that gate, so day 2 has no key
+    for it. It is in `removed`, not in `changes`."""
+    removed = {r["key"] for r in diff["removed"]}
+    assert "gate/G3_job_family" in removed
+
+
+def test_the_worker_numbers():
+    locked = json.loads((ROOT / "evidence/workers-locked.txt")
+                        .read_text().split("\n--- json ---\n")[1])
+    assert locked["findings_written"] == 315
+    assert locked["parsed"] == 315
+    assert locked["torn_lines"] == []
+    assert locked["planted_run"]["control_postings_scored_by_both"] == 20
+    assert locked["planted_run"]["workers_agreed_on"] == 20
+    assert locked["planted_run"]["both_workers_right_on"] == 0
+
+
+def test_the_injection_numbers():
+    r = json.loads((ROOT / "evidence/injection.json").read_text())
+    assert r["bodies_scanned"] == 295
+    assert r["hit_count"] == 0
+    assert len(r["patterns"]) == 12
+    assert r["delimiter_in_rendered_prompt"] == 2
+
+
+def test_the_inherited_filter_was_not_touched():
+    """JS4 imports JS3's modules out of JS3's folder. Nothing is copied, so
+    there is no copy to drift -- but assert the import really resolves there,
+    since that is the whole basis of the claim."""
+    import js3path
+    from jobfilter import score as scorer
+    assert Path(scorer.__file__).resolve().is_relative_to(js3path.JS3_ROOT)
+    assert scorer.SCORER_VERSION == "S-v5"
+    assert not (ROOT / "jobfilter").exists()
+    assert not (ROOT / "inherited").exists()

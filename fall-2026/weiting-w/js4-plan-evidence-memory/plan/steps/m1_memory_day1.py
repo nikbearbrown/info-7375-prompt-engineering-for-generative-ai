@@ -92,8 +92,15 @@ def run(caps, plan, step) -> dict:
             note="measured from today's bytes; reports/f-v1-as-frozen.txt "
                  "contains no hashes of its own")
 
-    head = store.head()
-    version = store.write(facts, expected_version=head)
+    # M1 declares memory/facts.jsonl as an exclusive output (A3), so M1 owns
+    # it and starts it empty. Without this, a second run would append a third
+    # and fourth version and M3's "two-day diff" would quietly become a diff
+    # of versions 1 and 4.
+    caps.write_text("memory/facts.jsonl", "")
+    caps.write_json("memory/head.json", {"version": 0, "written_at": None,
+                                         "run": "M1-reset",
+                                         "facts_in_this_version": 0})
+    version = store.write(facts, expected_version=0)
     return {"version": version, "facts": len(facts),
             "all_replayed_or_stated": sorted({f["source"] for f in facts}),
             "day": 1}

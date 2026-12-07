@@ -359,6 +359,16 @@ def nothing(ctx: Ctx) -> Result:
 
 
 def signoff_names_this_commit(ctx: Ctx) -> Result:
+    # The absence of the human's file is an observation, not an unreadable
+    # artifact, so this is the one condition that handles a missing file
+    # instead of letting the read raise. Without it, forgetting to sign would
+    # be a traceback rather than R-SIGNOFF.
+    if not ctx.caps.exists("SIGNOFF.md"):
+        return Result("signoff_names_this_commit", ok=False,
+                      observed="SIGNOFF.md does not exist",
+                      expected="a commit hash in SIGNOFF.md",
+                      note="PLAN.md 13.3: R1 cannot run until a human has "
+                           "signed a specific commit")
     text = ctx.text("SIGNOFF.md")
     m = re.search(r"\bcommit\s+`?([0-9a-f]{7,40})`?", text)
     return Result(
