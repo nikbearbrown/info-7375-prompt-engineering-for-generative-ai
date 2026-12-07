@@ -27,6 +27,7 @@ def board(jobs, total=None) -> bytes:
 
 
 def make_root() -> Path:
+    (HERE / "tests" / "tmp").mkdir(exist_ok=True)   # ignored by git, so a fresh clone or the zip lacks it
     root = Path(tempfile.mkdtemp(prefix="js4-test-", dir=str(HERE / "tests" / "tmp")))
     shutil.copytree(HERE / "config", root / "config")
     shutil.copy(HERE / "FILTER.md", root / "FILTER.md")
