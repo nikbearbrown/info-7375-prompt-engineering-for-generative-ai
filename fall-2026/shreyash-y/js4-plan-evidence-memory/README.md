@@ -262,8 +262,8 @@ Checked:      By Shreyash himself:
               - Injection: the PLANTED posting changed nothing but itself (evidence/injection/).
 How:          Claude Code wrote the code and the tests; the store, plan and decoder tests were
               committed before the code they test. The counts are recomputations by check-report from
-              the saved bytes. Shreyash checked review findings F1 (by running the plan tests) and F2 (by
-              reading the trace code) himself. He also ran the planted-pay check and the whole suite
+              the saved bytes. Shreyash checked review findings F1 (by running the plan tests), F2 (by
+              reading the trace code) and F8 (by editing a saved file in a scratch copy) himself. He also ran the planted-pay check and the whole suite
               himself. He asked both Klaviyo endpoints himself, with curl, on 2026-12-01.
 Not checked:  - Whether a job is open: the lookups show what each board served, not whether the
                 employer is hiring; Ashby postings have no second check.
@@ -293,9 +293,17 @@ Signed or withheld: Signed. Shreyash Yadav, 2026-12-06, 19:18 EST, answering "Si
 | Part | Claude should | Shreyash should | Where the split shows |
 |---|---|---|---|
 | The plan | turn his decisions into steps, edges and conditions; run a fresh review; check each criticism against the code | make the six decisions; decide which criticisms hold; approve or reject each version | PLAN.md section 0; the review decisions; `plan/APPROVED.json` |
-| The checks | write a check for every claim that reads something other than the producer does; run it; plant an error and show it is caught | decide which checks count as independent, and what each pass is allowed to claim | EVIDENCE.md; the "establishes" column |
+| The checks | write a check for every claim that reads something other than the producer does; run it; plant an error and show it is caught | decide which checks count as independent, and what each pass is allowed to claim | **his five independence calls, below**; EVIDENCE.md's "establishes" column |
 | The memory | build the store so the race cannot lose an update; trigger the failure on purpose | predict how it would fail (his premortem); decide what happens when a write is withdrawn (R3) | WATCHERS.md section 3 |
 | Whether a posting reaches Alex | rank it, quote it, and say "not verified" or "not checked" plainly | decide | the report's VERIFIED / NOT VERIFIED lines |
+
+**Which checks I count as independent, claim by claim** (*Shreyash's words, pasted at 20:13 EST on 2026-12-06*):
+
+- **Still listed:** Independent check: It checks the posting's own endpoint again instead of trusting the earlier list, but it still depends on the same employer's system.
+- **New:** Partly independent: It counts the posting IDs again using separate code and saved memory, but both checks depend on the same source data.
+- **Location:** Partly independent: It reads the whole posting using different rules, but it can still misunderstand what the employer means.
+- **Sponsorship:** Partly independent: It checks more fields and keywords, but finding no sponsorship information does not mean the employer provides sponsorship.
+- **Pay:** Partly independent: It reads and calculates the salary again using separate code, but both checks use the same posting.
 
 **Why deciding which check counts as independent stays mine** (*Shreyash's words, pasted into the
 session at 19:15 EST on 2026-11-30*):

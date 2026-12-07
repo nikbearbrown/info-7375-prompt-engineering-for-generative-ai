@@ -22,6 +22,10 @@ is never a check here: no language model runs in the agent at all.
 | **Pay** | JS3's pay sentence (`js3/claims.PAY_RE`) and the producer's number reading | the sentence must be in the decoded posting; every dollar amount re-read from it by separate code; minimum ≤ maximum | a number changed between sentence and claim (99 for 142); a misread "k"; a range assembled from two sentences | separate code re-reads the saved bytes | **the posting states this range in this sentence** — not what Alex would be paid. |
 | **The run's counts** (fetched, new, not listed, gone, returned, lookups), the fresh-is-not-true list, and every claim's result and wording | the watchers and `js4/report.py` | P10 `js4/check_report.py` recounts from the raw bytes (`jsagent/check.py`), `lookups.jsonl` and the notes files. It also re-reads, in both `report.json` and `report.md`: the board table, the exit, each claim's result and line, each pay claim's numbers against the check's recomputation, each "still listed" time against its lookup, and the lookup counts and fresh list. | a summary number that differs from the trace: the planted "178 in the trace, 99 in the claim", and a pay number changed in a claim | it reads only saved files, imports nothing from the report's code, and reads the Markdown separately from the JSON (review F5) | **the report says what the saved files say.** Until the review fix of 18:10 it covered only the board table, the exit and the result words (section 4) |
 
+**Which of these checks count as independent is Shreyash's call.** He made it claim by claim, in his
+own words, on 2026-12-06 (README.md, "Driver's seat"). He counts the still-listed check as independent
+and the other four as partly independent, and says why for each.
+
 ## 2. What ran, and what the checks found
 
 All numbers are from `runs/20261130-day1-SEEDED/` (Day 1, SEEDED from the 2026-11-25 bytes) and

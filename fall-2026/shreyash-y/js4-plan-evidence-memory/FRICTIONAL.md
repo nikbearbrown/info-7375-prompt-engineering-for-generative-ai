@@ -17,6 +17,33 @@ Both batches were written from the session, the commit log and the run files. Th
 
 I expected two watchers to make the results more reliable. What surprised me was that both could make the same mistake even when checking different boards. I accepted the idea of splitting the boards but rejected treating their agreement as independent proof. What is still unresolved is how to make the second check truly independent.
 
+*Four entries written by Shreyash on 2026-12-06 and pasted at 20:13 EST, word for word. The headings are
+his. The "When" and "Links" lines in brackets were added by Claude Code from the record.*
+
+**Entry 1 — Two watchers**
+*[When: the watcher decisions on 2026-11-30, from 15:16 to 17:05; his reasoning at 19:15. Links:
+WATCHERS.md section 2; `evidence/shreyash-inputs-2026-11-30.md`, rows 1, 4 and 6.]*
+
+I thought having two watchers would make the results more reliable. I learned that even if they check different boards, they can still make the same mistake because they use the same code. I accepted splitting the boards but did not accept their agreement as independent proof.
+
+**Entry 2 — Checking the results myself**
+*[When: 2026-12-01 (runs 1–16) and 2026-12-06 (runs 17–23). Links:
+`evidence/commands-run-by-shreyash-2026-11-30.txt`; commits `f31232b` to `44923b9`.]*
+
+I did not want to trust the results just because Claude said the tests passed. I ran all 274 tests myself, checked the planted salary error and opened both Klaviyo endpoints. The results matched the report. I learned that checking the original source is better than just trusting the agent's summary.
+
+**Entry 3 — Day 3 predictions**
+*[When: 2026-12-06. The predictions were committed at 19:22:28 EST (`a63b7d5`), before Day 3 ran (`3621c73`).
+Links: `evidence/day3-predictions-by-shreyash-2026-12-06.md`; `runs/20261206-day3-LIVE/report.md`.]*
+
+Before Day 3, I made four predictions. Three were correct, but I was wrong about at least one new posting passing the filter. There were 30 new postings, and none passed. I learned that finding more jobs does not mean finding more suitable jobs.
+
+**Entry 4 — What is still unresolved**
+*[Links: EVIDENCE.md section 5, "Where the checks and the producers still share a failure"; README.md,
+"Not checked".]*
+
+The checks are useful, but Claude wrote the code and the tests, so both could miss the same problem. I trust the agent to collect and filter postings, but I would still check important details myself. Making the verification more independent is something I still need to work on.
+
 *His own checks, recorded by Claude Code as they happen (outputs in
 `evidence/commands-run-by-shreyash-2026-11-30.txt`):*
 - *Between 18:13 and 19:13 EST he ran `python3 -m unittest -v tests.test_js4_plan` (12 OK): his check

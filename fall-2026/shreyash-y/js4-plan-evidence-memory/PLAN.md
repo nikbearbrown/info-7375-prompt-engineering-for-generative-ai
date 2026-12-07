@@ -25,6 +25,11 @@ any JS4 code or run.
   *Claude Code's note:* the plan's executable part (Appendix A and the budget table) did not change,
   so `plan/APPROVED.json` still matches. The code that runs the watchers did change in `469f417`, the
   review fixes, and v2.2's text records those changes.
+
+  **His corrected reason**, given on 2026-12-06 at 20:13 EST. A grading run had pointed out that the
+  reason above conflicts with the note. The first reason stays above as given. His words:
+
+  > I approve PLAN v2.2 because it records the problems found during the later review and the fixes made to the code. The code changed to follow the original plan, but the approved step order and budgets stayed the same. I accept these changes because they make the checks stronger without giving the agent extra permissions.
 - **What ran before he approved v2.1:** the three check changes logged in v2.1 were made after smoke
   run 1 and were already in the code when Day 1 and Day 2 ran.
 
