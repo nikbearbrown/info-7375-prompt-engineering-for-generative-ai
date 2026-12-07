@@ -1,5 +1,5 @@
-# Day 3 result, point by point against `PREDICTION_day3.md` (committed `3d43b24`, before the run)
-**Run:** `python3 -m js4.run --run day3`, live, 2026-11-30 15:21 ET (`logs/run_day3.txt`, commit `b009688`). Claims: `python3 -m js4.claims_run --run day3`, 15:22:50–15:23:32 ET. Written by Claude Code; the "read by hand" checks below were done by Claude Code. My own checks are in `MY_CHECKS.md`.
+# Day 3 result, point by point against `PREDICTION_day3.md` (committed `48a0dc0`, before the run)
+**Run:** `python3 -m js4.run --run day3`, live, 2026-11-30 15:21 ET (`logs/run_day3.txt`, commit `61d78fc`). Claims: `python3 -m js4.claims_run --run day3`, 15:22:50–15:23:32 ET. Written by Claude Code; the "read by hand" checks below were done by Claude Code. My own checks are in `MY_CHECKS.md`.
 
 | # | Prediction | What happened | Held? |
 |---|---|---|---|

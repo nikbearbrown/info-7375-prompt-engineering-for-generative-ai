@@ -1,10 +1,12 @@
 # Job-Search Agent 4: The Plan, the Evidence, and the Memory
 **Anisha Gaikar · INFO 7375 · `fall-2026/anisha-g/js4-plan-evidence-memory/`**
 
+**GitHub folder:** https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/tree/main/fall-2026/anisha-g/js4-plan-evidence-memory · **The final commit** is the one named in Canvas.
+
 **Who did what:**
 - **Claude Code (Opus 5.5)** wrote the plan text, the code, the tests and these documents in my session, and ran every command, at my request (SOURCES.md).
 - **"Claude Code"** in these files means Claude Code. **"I"** means me: my decisions (FRICTIONAL.md) and my own checks (MY_CHECKS.md).
-- PLAN.md §1–11 and the 2026-11-27 write-ups use "I" for the whole build. That is noted in PLAN §12.8, and those texts are left as written.
+- PLAN.md §1–11, PREMORTEM.md and the 2026-11-27 write-ups were written by Claude Code, and they use "I" for the whole build. That is noted in PLAN §12.8. Those texts are left as written, because PREMORTEM.md and PLAN v1.0 had to be committed before the runs and must not be edited afterwards.
 
 ## What I started from
 - **My own JS3 agent** (`../js3-filter-tool-score/`):
@@ -46,31 +48,31 @@ python3 tools/injection_demo.py                                  # the construct
 ## What ran (ET, from `git log`)
 | Commit | When | What |
 |---|---|---|
-| `3351568` | 11-27 21:13 | **PLAN.md v1.0 + PREMORTEM.md + budgets.json, alone, before any code, review or run** |
-| `20b8e72` | 11-27 21:16 | Claude's review (raw; run 21:13:30), its verification by Claude Code, PLAN v1.1 (§10). Counterexample: S5 was not executable |
-| `1f7fefb` | 11-27 21:18 | Tests from PLAN v1.1, **before any code**. `logs/00`: all 4 test modules fail to import, because there is no code yet. Frozen |
-| `daee2b1` | 11-27 21:20 | The code (`logs/03`: 42/42); 2 wrong versions caught (`logs/02`) |
-| `6d71f02` | 11-27 21:21 | Day 1: memory v1 seeded; the planted-digest and injection fixtures committed **before** the live run |
-| `cfa63cc` | 11-27 21:22 | **Day-2 live run:** 5/5 boards, 22 new, 23 missing → 23 × 404, StaleWrite live, planted error caught, memory v2 |
-| `8b7ab02` | 11-27 21:22 | PLAN v1.2 (§11): a later finding reopens S6→S7, logged before acting |
-| `e9c4df5` | 11-27 21:23 | 8 real Claude claims ($0.12); 3 checker bugs found by reading the replies; regression tests first (`logs/04`) |
-| `b5b6c3f` | 11-27 21:26 | The fix (`logs/05`: 46/46); saved replies re-checked; absence scan |
-| `191efe2` | 11-27 21:27 | Premortem naive trigger (lost update + corrupted file); stale write on `seen.json`; injection test |
-| `cb1cfa8` | 11-27 21:29 | **Correction:** the first real-writer premortem run had no saved data; re-run under the same conditions as the naive one |
-| `472f125` | 11-27 21:31 | The first write-ups |
-| `a906fd1` | 11-30 15:17 | **PLAN v1.3 (§12), alone, before any change that day:** an audit reopened five decisions |
-| `fb703ca` | 11-30 15:18 | v1.3 tests **before the code** (`logs/06`: 21/21 fail), frozen |
-| `593e57d` | 11-30 15:20 | v1.3 code: S11 recount **from saved files**, edge check, three stops, checker rules; **15/15 wrong versions caught** (`logs/07`); day 2 re-counted from files |
-| `3d43b24` | 11-30 15:21 | **Day-3 prediction, alone, before the run** (`PREDICTION_day3.md`) |
-| `b009688` | 11-30 15:22 | **Day-3 live run:** 17 new, 30 newly missing → 30 × 404 (7 on Lever), memory v3. **Surprise: a "gone" posting came back.** A label bug was found |
-| `43597d0` | 11-30 15:22 | Regression test for the label bug, before the fix (`logs/09`) |
-| `e0650ff` | 11-30 15:22 | The fix (`logs/10`: 69/69) |
-| `6fd3a9c` | 11-30 15:24 | Day-3 claims ($0.18) and `RESULT_day3.md` (P1–P10 against the prediction) |
-| `17e2c5c` | 12-04 11:12 | Empty templates for my own words, committed blank first |
-| `af77eb3` | 12-04 11:41 | Day 4 dropped (my decision) |
-| `e23a629` | 12-04 11:50 | **My 12 boundary-case predictions, alone, before running them** |
-| `1e90c6e` | 12-06 | Results (11 of 12 right, `logs/11`); my answers typed in; signed |
-| *(final)* | | Commit hashes updated after the rebase onto the class repo. The final hash goes in Canvas |
+| `fee657c` | 11-27 21:13 | **PLAN.md v1.0 + PREMORTEM.md + budgets.json, alone, before any code, review or run** |
+| `a76bf30` | 11-27 21:16 | Claude's review (raw; run 21:13:30), its verification by Claude Code, PLAN v1.1 (§10). Counterexample: S5 was not executable |
+| `45167f2` | 11-27 21:18 | Tests from PLAN v1.1, **before any code**. `logs/00`: all 4 test modules fail to import, because there is no code yet. Frozen |
+| `50e935d` | 11-27 21:20 | The code (`logs/03`: 42/42); 2 wrong versions caught (`logs/02`) |
+| `446cc53` | 11-27 21:21 | Day 1: memory v1 seeded; the planted-digest and injection fixtures committed **before** the live run |
+| `a4803b9` | 11-27 21:22 | **Day-2 live run:** 5/5 boards, 22 new, 23 missing → 23 × 404, StaleWrite live, planted error caught, memory v2 |
+| `b001e03` | 11-27 21:22 | PLAN v1.2 (§11): a later finding reopens S6→S7, logged before acting |
+| `ec209ac` | 11-27 21:23 | 8 real Claude claims ($0.12); 3 checker bugs found by reading the replies; regression tests first (`logs/04`) |
+| `9f9bec3` | 11-27 21:26 | The fix (`logs/05`: 46/46); saved replies re-checked; absence scan |
+| `681cb9c` | 11-27 21:27 | Premortem naive trigger (lost update + corrupted file); stale write on `seen.json`; injection test |
+| `98640b7` | 11-27 21:29 | **Correction:** the first real-writer premortem run had no saved data; re-run under the same conditions as the naive one |
+| `f3ad0af` | 11-27 21:31 | The first write-ups |
+| `07594d0` | 11-30 15:17 | **PLAN v1.3 (§12), alone, before any change that day:** an audit reopened five decisions |
+| `ae2eff0` | 11-30 15:18 | v1.3 tests **before the code** (`logs/06`: 21/21 fail), frozen |
+| `f7d1032` | 11-30 15:20 | v1.3 code: S11 recount **from saved files**, edge check, three stops, checker rules; **15/15 wrong versions caught** (`logs/07`); day 2 re-counted from files |
+| `48a0dc0` | 11-30 15:21 | **Day-3 prediction, alone, before the run** (`PREDICTION_day3.md`) |
+| `61d78fc` | 11-30 15:22 | **Day-3 live run:** 17 new, 30 newly missing → 30 × 404 (7 on Lever), memory v3. **Surprise: a "gone" posting came back.** A label bug was found |
+| `fd216b8` | 11-30 15:22 | Regression test for the label bug, before the fix (`logs/09`) |
+| `99f4727` | 11-30 15:22 | The fix (`logs/10`: 69/69) |
+| `ad08e6a` | 11-30 15:24 | Day-3 claims ($0.18) and `RESULT_day3.md` (P1–P10 against the prediction) |
+| `0caa5d0` | 12-04 11:12 | Empty templates for my own words, committed blank first |
+| `bdcd391` | 12-04 11:41 | Day 4 dropped (my decision) |
+| `e062226` | 12-04 11:50 | **My 12 boundary-case predictions, alone, before running them** |
+| `d968302` | 12-06 | Results (11 of 12 right, `logs/11`); my answers typed in; signed |
+| *(final)* | 12-06 | Label fixes, a fresh-clone check (`logs/12_fresh_clone.txt`) and commit hashes updated after rebasing onto the class repo. Its hash is the one in Canvas |
 
 ## Where each requirement is
 | Requirement | File |
@@ -117,10 +119,10 @@ python3 tools/injection_demo.py                                  # the construct
   - **The naive writer loses a note; the real writer keeps both and logs a StaleWrite:** `tests/test_workers_notes.py`; `logs/premortem_naive_writer.txt`, `logs/premortem_real_writer.txt`.
   - **Injected text stored as data and no protected file changed:** `tests/test_workers_notes.py`; `logs/injection_demo.txt`.
 - **How:**
-  - **By tests written before the code** and frozen by hash (`1f7fefb`, `fb703ca`; regression tests in `e9c4df5` and `43597d0`, before their fixes). Claude Code wrote both the tests and the code, so these are **not** tests I wrote myself. What they test is the plan, and 15 wrong versions show they can fail.
+  - **By tests written before the code** and frozen by hash (`45167f2`, `ae2eff0`; regression tests in `ec209ac` and `fd216b8`, before their fixes). Claude Code wrote both the tests and the code, so these are **not** tests I wrote myself. What they test is the plan, and 15 wrong versions show they can fail.
   - **By recomputation:** the day-3 recount reads only saved files and re-derives the diff with separate code.
   - **By a written prediction:** `PREDICTION_day3.md`, committed before the run; 9 of 10 held as written, and the 10th was off by the one relisted posting.
-  - **By my own checks** in MY_CHECKS.md (2026-12-04): §1–7. I ran the tests, the wrong versions and the recount; I read the two posting replies and the JS3 policy output; I judged one Claude reply; I decided which checks are independent; and I predicted 12 check results before running them (committed first, `e23a629`), 11 of 12 right.
+  - **By my own checks** in MY_CHECKS.md (2026-12-04): §1–7. I ran the tests, the wrong versions and the recount; I read the two posting replies and the JS3 policy output; I judged one Claude reply; I decided which checks are independent; and I predicted 12 check results before running them (committed first, `e062226`), 11 of 12 right.
 - **Not checked:**
   1. **"Not stated" location and work-authorization claims** are not verified by the checker. Only remote is checked against the structured field.
   2. **Quotes that name an arrangement without its word** ("in our Boston office at least 3 days per week") and **non-English quotes** (Datadog Tokyo, "ハイブリッド") → `cannot-verify`.
@@ -136,7 +138,7 @@ python3 tools/injection_demo.py                                  # the construct
   - that Claude resists prompt injection (one constructed example);
   - that the checks catch a false employer statement.
 - **My own "Not checked" and "Not claiming" choices, in my words** (the lists above were drafted by Claude Code): I agree with the listed limitations. The “not stated” claims and non-English quotes still need verification. Four checker rules have not been tested on fresh data, and prompt injection has only been tested through unit tests. The system also cannot detect false information provided by the employer. I would add that the location checker is too literal, as demonstrated by row 6. Day 4 also remains untested because I skipped that run. *(my answer in chat on 2026-12-04, typed in by Claude Code unedited.)*
-- **Signed or withheld:** Signed, Anisha Gaikar, 2026-12-04
+- **Signed or withheld:** Signed, Anisha Gaikar, 2026-12-04 *(I gave my signature in chat on 2026-12-04, and Claude Code typed it in. It was committed on 2026-12-06 with my other answers.)*
 
 ## Driver's seat
 | Task | Claude should | I should | Why |

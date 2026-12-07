@@ -1,5 +1,9 @@
 # My own checks (Anisha), done by hand before signing
-Claude Code built and ran everything else (SOURCES.md). This file is the part I did myself. Claude Code wrote the steps and the "expect" lines; **every "What I saw" line is mine, typed by me.** A blank means I did not do that check.
+Claude Code built and ran everything else (SOURCES.md). This file is the part I did myself. Claude Code wrote the steps and the "expect" lines.
+- **§1, §2, §5, §6 and my §7 predictions:** typed by me.
+- **§3, §4, the §7 row-6 change and the §7 lesson:** given by me in chat on 2026-12-04 and typed in unedited by Claude Code. Each is labelled where it appears.
+- **In §3 and §4:** Claude Code fetched the pages or ran the script at my request, and I read the output.
+- **The §7 "Actual" column:** filled by Claude Code from `logs/11_boundary_cases.txt`.
 
 **Date and time I did these checks:** December 4, 2026
 
@@ -22,7 +26,7 @@ python3 tools/recount_files.py day3
   - the planted `new = 99` reported against a recount of 17.
 - **What I saw:** There were no real digest mismatches. The recount successfully detected the planted incorrect value of 99 instead of the actual value of 17.
 
-## 3. "Fresh is not true", in my own browser
+## 3. "Fresh is not true": the two posting URLs, fetched by Claude Code at my request, read by me
 Open these two public URLs (read-only, no login):
 1. https://boards-api.greenhouse.io/v1/boards/datadog/jobs/7439152
    - Memory said live on 2026-11-25. It returned 404 on 2026-11-27.
