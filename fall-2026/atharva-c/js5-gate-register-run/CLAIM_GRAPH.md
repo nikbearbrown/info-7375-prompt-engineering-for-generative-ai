@@ -18,8 +18,9 @@ graph LR
   C5 --> F1["out/run-20261207-045410Z/proposal.json"]
   C5 --> F1["out/run-20261207-045410Z/proposal.json"]
   C5 --> F1["out/run-20261207-045410Z/proposal.json"]
-  C15["C15: (no registry entry)"]
-  style C15 fill:#f99
+  C15["C15: 14 of 18 live in the run, 4 not checked"]
+  C15 --> F1["out/run-20261207-045410Z/proposal.json"]
+  C15 --> F1["out/run-20261207-045410Z/proposal.json"]
   C6["C6: Dec 7 run first WITHHELD"]
   C6 --> F4["out/run-20261207-045410Z/verify.json"]
   C7["C7: Nov 30 404 posting relisted Dec 7"]
@@ -63,7 +64,7 @@ graph LR
 | **C3** Dec 7 skip rate 95.7% | supported | `out/run-20261207-045410Z/proposal.json:skip.skip_rate = 0.9573 (claimed 0.9573)` |
 | **C4** Nov 30 skip rate 96.5% | supported | `out/controlled-failure/proposal-nov30.json:skip.skip_rate = 0.9649 (claimed 0.9649)` |
 | **C5** Two citizenship-restricted postings held ESCALATED on Dec 7 | supported | `out/run-20261207-045410Z/proposal.json:held.0.decision = 'ESCALATED' (claimed 'ESCALATED')`<br>`out/run-20261207-045410Z/proposal.json:held.1.decision = 'ESCALATED' (claimed 'ESCALATED')`<br>`out/run-20261207-045410Z/proposal.json contains 'restricted to US citizens or lawful permanent residents'` |
-| **C15** (no registry entry) | UNSUPPORTED | no record supports this claim |
+| **C15** 14 of 18 live in the run, 4 not checked | supported | `out/run-20261207-045410Z/proposal.json:items: 14 with {'live': 'live'} (claimed 14)`<br>`out/run-20261207-045410Z/proposal.json:items: 4 with {'live': 'not checked'} (claimed 4)` |
 | **C6** Dec 7 run first WITHHELD | supported | `out/run-20261207-045410Z/verify.json:status = 'WITHHELD' (claimed 'WITHHELD')` |
 | **C7** Nov 30 404 posting relisted Dec 7 | supported | `out/run-20261207-045410Z/diff.json:relisted.0 = 'affirm:8012584003' (claimed 'affirm:8012584003')`<br>`out/run-20261130-044309Z/liveness.jsonl: 1 rows with {'uid': 'affirm:8012584003', 'result': 'gone'} (claimed 1)` |
 | **C8** Re-verified 151/151 with v1.4 | supported | `out/run-20261207-045410Z/reverify-v1.4.json:status = 'verified' (claimed 'verified')` |
@@ -77,3 +78,7 @@ graph LR
 | **C17** Screen tested on the real Robinhood wording | supported | `tests/test_gate.py::test_citizenship_restriction_escalates_when_authorization_not_stated exists`<br>`tests/test_gate.py contains 'Position Restriction: This position is restricted to US citi'` |
 | **C18** 102 tests passed on 2026-12-07 | supported | `evidence/test-log-2026-12-07.txt contains 'Ran 102 tests'`<br>`evidence/test-log-2026-12-07.txt contains '\nOK'` |
 | **C19** No real approval given yet | supported | `approvals/approvals.jsonl absent` |
+
+## Orphan claims removed
+
+- "Every shortlisted job on Dec 7 was live when proposed" (C15, draft `8305b85`): no record supports it. The run's liveness check covers 16 remembered postings plus a sample of dropped ones, so new postings get none, and the 4 new items in the proposal are 'not checked'. The recheck covered batch 1 only (8 of 18). Replaced by the narrower claim the records do support.

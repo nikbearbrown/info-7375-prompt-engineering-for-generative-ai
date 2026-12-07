@@ -4,7 +4,7 @@
 
 ## What the agent produced
 
-On the live run of 2026-12-07 04:54 UTC, the agent read 422 postings from three boards [C1]. It proposed 18 of them in three review batches of at most 8 [C2], a skip rate of 95.7% [C3]. On the Nov 30 data the same rules skip 96.5% [C4]. Two Robinhood Government Products postings were held as ESCALATED: they are restricted to US citizens or lawful permanent residents, and the persona's authorization is not stated [C5]. Every shortlisted job on Dec 7 was live when proposed [C15].
+On the live run of 2026-12-07 04:54 UTC, the agent read 422 postings from three boards [C1]. It proposed 18 of them in three review batches of at most 8 [C2], a skip rate of 95.7% [C3]. On the Nov 30 data the same rules skip 96.5% [C4]. Two Robinhood Government Products postings were held as ESCALATED: they are restricted to US citizens or lawful permanent residents, and the persona's authorization is not stated [C5]. Of the 18, 14 had a live result in the run's own liveness check and 4 were new and not yet checked [C15].
 
 ## What checked it
 

@@ -107,10 +107,32 @@
   },
   {
     "id": "C15",
-    "claim": "(no registry entry)",
-    "status": "UNSUPPORTED",
-    "evidence": [],
-    "why": "no record supports this claim"
+    "claim": "14 of 18 live in the run, 4 not checked",
+    "status": "supported",
+    "evidence": [
+      {
+        "type": "json_count",
+        "file": "out/run-20261207-045410Z/proposal.json",
+        "path": "items",
+        "where": {
+          "live": "live"
+        },
+        "count": 14,
+        "ok": true,
+        "detail": "out/run-20261207-045410Z/proposal.json:items: 14 with {'live': 'live'} (claimed 14)"
+      },
+      {
+        "type": "json_count",
+        "file": "out/run-20261207-045410Z/proposal.json",
+        "path": "items",
+        "where": {
+          "live": "not checked"
+        },
+        "count": 4,
+        "ok": true,
+        "detail": "out/run-20261207-045410Z/proposal.json:items: 4 with {'live': 'not checked'} (claimed 4)"
+      }
+    ]
   },
   {
     "id": "C6",

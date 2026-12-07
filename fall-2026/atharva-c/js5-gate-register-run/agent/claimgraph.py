@@ -9,6 +9,7 @@ and a check that is re-run here against that record:
 
     {"type": "json",     "file": f, "path": "a.b.0.c", "equals": v}
     {"type": "jsonl",    "file": f, "where": {"k": v}, "count": n}      # rows matching all of where
+    {"type": "json_count", "file": f, "path": "items", "where": {...}, "count": n}   # same, in a JSON list
     {"type": "contains", "file": f, "text": s}
     {"type": "absent",   "file": f}
     {"type": "test",     "file": f, "name": "test_x"}                   # the test exists (pass/fail is in the test log)
@@ -45,6 +46,10 @@ def check(ev: dict) -> tuple[bool, str]:
     if t == "json":
         got = get_path(json.loads(f.read_text()), ev["path"])
         return got == ev["equals"], f"{f}:{ev['path']} = {got!r} (claimed {ev['equals']!r})"
+    if t == "json_count":
+        rows = get_path(json.loads(f.read_text()), ev["path"])
+        n = sum(all(r.get(k) == v for k, v in ev["where"].items()) for r in rows)
+        return n == ev["count"], f"{f}:{ev['path']}: {n} with {ev['where']} (claimed {ev['count']})"
     if t == "jsonl":
         rows = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
         n = sum(all(r.get(k) == v for k, v in ev["where"].items()) for r in rows)
