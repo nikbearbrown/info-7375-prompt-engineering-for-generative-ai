@@ -31,7 +31,7 @@ Planted copies are labeled `PLANTED` in their file names. They never replace the
 
 ## 3. Results
 
-*Added after the runs. §1–§2 above are as committed in `5627809`, before the checks were coded.*
+*Added after the runs. §1–§2 above are as committed in `8df025e`, before the checks were coded.*
 
 **All seven checks ran** on Day 0 (SEEDED), Day 1 (live) and Day 2 (live, under PLAN v1.2). Counts are per claim, from `runs/runs/<run>/report.md`,
 recounted by C-TRACE from the files.

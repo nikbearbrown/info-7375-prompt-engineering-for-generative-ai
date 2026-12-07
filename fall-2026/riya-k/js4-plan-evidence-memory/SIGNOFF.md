@@ -4,7 +4,7 @@
 
 | Property | Test / check | How |
 |---|---|---|
-| The plan came before the run | commit order: PLAN v1.0 `74fa275` → review + v1.1 + EVIDENCE + PREMORTEM `5627809` → code `7556b71` → Day 0 `90ed79c` → Day 1 `127d77b` → v1.2 amendment `d259ab8` → tests-first v1.2 code `ed6a870` → Day 2 `219ebc0` | by `git log` |
+| The plan came before the run | commit order: PLAN v1.0 `ef544c2` → review + v1.1 + EVIDENCE + PREMORTEM `8df025e` → code `918637d` → Day 0 `052a1f7` → Day 1 `c3c5184` → v1.2 amendment `17be97d` → tests-first v1.2 code `bc990df` → Day 2 `e962ff7` | by `git log` |
 | The review's facts (#11, #12, #14, #15) | `review/fact-checks.txt` (JS2's saved files) | by recomputation, with Claude's help |
 | A stale write is rejected, never overwrites, and the loser merges | `test_commit_and_stale_write_rejected`, `test_two_threads_same_parent_one_wins`; real traces of Day 0 and Day 1 (`MEMORY.md` §2) | by tests + the real runs |
 | HEAD crash / tampered version | `test_head_repaired_after_crash`, `test_tampered_version_not_used` | by tests |
