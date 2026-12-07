@@ -619,6 +619,13 @@ got a fraction of this by evaluating a tool server someone else wrote
 (`evidence/transcripts/other-server-filesystem.txt`). JS4 does not have it,
 and two processes are not a substitute.
 
+→ **Amended by A13.** The paragraph above is still true and was still only an
+argument. A13 runs the control set three ways and turns it into a number:
+two copies of one scheme agree 20 of 20, two different schemes agree 14 of
+20, and two copies of a *planted* scheme agree 20 of 20 while being right
+about 0. Those three rows together are what "agreement is not corroboration"
+looks like when it is measured instead of asserted.
+
 ---
 
 ## 12. Injection: posting text is data
@@ -764,6 +771,7 @@ premortem, two by the shape check refusing the plan that specified it.
 | **A10** | §4.1 says who may change a budget, and a test walks git to check the protocol was followed | re-reading the assignment: "budgets and who can change them" |
 | **A11** | the evidence matrix is about the *claims* — still live, new, remote status, work authorization, pay — not only about the scorer's arithmetic | re-reading the assignment, a third time |
 | **A12** | the pay and liveness claim generators were wrong; the checks found them, so the generators move | `reports/a11-observed.txt` |
+| **A13** | two watchers of two *boards*, a second scoring scheme, and notes that hold posting text as data | re-reading the assignment, a fourth time |
 
 **A1 — rule 1 takes its roots from the plan.** The original wording made rule
 1 unfalsifiable. Fixed by declaring `"roots": ["V1", "V2"]` in
@@ -908,6 +916,19 @@ disagree — so a claim there would rest on one field with nothing to check it
 against in 82 of 85 cases, and a check that can only fire on 3 of 85 is close
 enough to unfalsifiable to be P-W2. `reports/a12-predicted-effect.txt` says
 that is the part of A12 I am least sure is right.
+
+**A13 — two watchers, two boards, two schemes.** The assignment asks for
+"two watchers (two boards, or two scoring schemes)" and, if the notes take
+posting text, for a demonstration that it is treated as data. `W1` was two
+workers over two halves of one corpus with one scheme, and the notes held no
+posting text at all. §11's independence argument was an argument; A13 makes
+it a measurement: on a shared 20-posting control set, two copies of one
+scheme agree **20 of 20**, and two different schemes agree **14 of 20**. The
+six disagreements are the only rows in this folder where two workers told me
+something one could not have. Notes now carry the posting's own evidence
+sentence, escaped so the quarantine delimiter cannot appear inside one, and
+the `subprocesses` budget moves 12 → 14 — which §4.1's test will look for a
+prediction naming. `reports/a13-predicted-effect.txt`.
 
 ### 15.1 A note on §5's table
 

@@ -1,0 +1,83 @@
+A13 -- two watchers of two boards, two scoring schemes, and notes that hold
+       posting text
+
+Written before the code for this amendment moved. PLAN.md 15.
+
+recorded 2026-12-07T02:36:15Z
+
+WHY
+  The assignment asks for "two watchers (two boards, or two scoring schemes)
+  that write to the same notes", and for this, if the notes take posting
+  text: "show that it is treated as data, never as instructions".
+
+  What W1 runs is two workers over two halves of one corpus with one scoring
+  scheme, and the notes hold no posting text at all. The independence
+  discussion in PLAN.md 11 is right and it is an argument; what it is missing
+  is the comparison that would make it a measurement.
+
+THE CHANGE
+
+  (a) Two watchers, two boards. Worker 0 watches ashby:ramp (177 postings
+      with a body), worker 1 watches lever:spotify (85). They append to one
+      notes file.
+
+  (b) A shared control set of 20 ashby:linear postings, scored by BOTH, so
+      that agreement between them is a thing that can be measured at all.
+      A third board, so the control does not overlap either watcher.
+
+  (c) Two scoring schemes. `--scheme s-v5` is JS3's scorer. `--scheme
+      unweighted` is the same scorer with JS3's amendment A4 undone: it sums
+      each hit's points BEFORE the section weight, which is a real variant
+      JS3 measured and rejected. W1 runs the control set three ways:
+
+        same scheme, both workers      -- two copies
+        different schemes              -- two opinions
+        same scheme, both planted      -- two copies of a wrong one
+
+  (d) Every note carries the posting's own evidence sentence, which is the
+      first time posting text enters the notes file. It goes in through
+      tools/render_with_quarantine.escape(), so the quarantine delimiter
+      cannot appear inside a note, and the record is JSON-encoded, so a
+      newline or a quote in a posting cannot end a line early. Nothing in
+      this folder reads a note as anything but data; the tests assert both
+      halves.
+
+PREDICTED EFFECT, exactly
+  1. W1's notes file holds **302** findings: 177 from ramp, 85 from spotify,
+     and 20 each from the two workers over the control set. 0 torn.
+  2. Same scheme, both workers, on the 20 control postings:
+     **20 of 20 agree, 20 of 20 right.**
+  3. Different schemes on the same 20: **14 of 20 agree, 6 disagree.**
+     The 6 are postings where JS3's section weighting changes the total --
+     for example a Senior/Staff Product Engineer that S-v5 scores -4 and the
+     unweighted variant scores 0.
+     That is the whole independence argument as a number: agreement falls
+     from 20 to 14 the moment the two workers stop being copies of each
+     other, and the 6 disagreements are the only rows in the whole exercise
+     where two workers told me something I could not have got from one.
+  4. Same scheme, both planted: **20 of 20 agree, 0 of 20 right** --
+     unchanged from A11, and the point of keeping it.
+  5. Every note line parses. The delimiter appears **0** times inside any
+     note. A synthetic note built from a posting that contains both an
+     injection attempt and the delimiter still parses and is still inert.
+  6. The `subprocesses` budget must move from 12 to **14**: W1 now runs three
+     pairs and W2 runs three, plus the two tool servers. 3x2 + 3x2 + 2 = 14.
+     This is a budget change, so PLAN.md 4.1 applies and this file is the
+     prediction that names it --
+     tests/test_budgets.py::test_every_budget_change_in_git_has_an_amendment
+     will look for exactly that.
+  7. No new steps and no new edges.
+
+HOW IT COULD BE WRONG
+  Prediction 3's 14 came from a throwaway script using the same definition of
+  the unweighted scheme that the worker will use. If the worker disagrees, one
+  of them is wrong and it is not the script that ships.
+
+  Prediction 2 is the uncomfortable one to have to predict: I am predicting
+  that two copies of the same code agree perfectly, which is not a finding.
+  It is the control.
+
+PINNED BY
+  tests/test_workers.py::test_two_watchers_two_boards
+  tests/test_workers.py::test_two_schemes_agree_less_than_two_copies
+  tests/test_workers.py::test_a_note_holds_posting_text_as_data
