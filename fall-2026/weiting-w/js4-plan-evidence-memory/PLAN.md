@@ -772,6 +772,7 @@ premortem, two by the shape check refusing the plan that specified it.
 | **A11** | the evidence matrix is about the *claims* — still live, new, remote status, work authorization, pay — not only about the scorer's arithmetic | re-reading the assignment, a third time |
 | **A12** | the pay and liveness claim generators were wrong; the checks found them, so the generators move | `reports/a11-observed.txt` |
 | **A13** | two watchers of two *boards*, a second scoring scheme, and notes that hold posting text as data | re-reading the assignment, a fourth time |
+| **A14** | a third environment, and a test I had pinned to one machine's accident | running the folder on the macOS host that owns the repository |
 
 **A1 — rule 1 takes its roots from the plan.** The original wording made rule
 1 unfalsifiable. Fixed by declaring `"roots": ["V1", "V2"]` in
@@ -929,6 +930,26 @@ something one could not have. Notes now carry the posting's own evidence
 sentence, escaped so the quarantine delimiter cannot appear inside one, and
 the `subprocesses` budget moves 12 → 14 — which §4.1's test will look for a
 prediction naming. `reports/a13-predicted-effect.txt`.
+
+**A14 — a third environment, and a test pinned to an accident.** The folder
+was run on the macOS host that owns the repository, and the two-write race
+tore in **7 of 12** repeats there against **3 of 12** on aarch64 Linux — and
+lost two lines in some repeats where aarch64 had always lost exactly one. A8's
+conclusion (the race is not determined by the machine) stands and is better
+supported; what A8 did not say is that the *rate* differs by environment.
+
+The test I wrote to pin A8 asserted the torn-line count was exactly 1, which
+was never A8's prediction — A8 said 1 to 10 — and was a property of twelve
+repeats on one host. The first machine that behaved differently broke it.
+That is A7's mistake again, in a test instead of a sentence.
+
+Both measurements are kept, named by environment, and
+`tools/repeat_unlocked.py` now writes a platform-stamped copy so the next
+environment cannot overwrite the last — which is how the aarch64 file nearly
+went: the macOS run overwrote it and it came back out of git.
+`reports/a14-predicted-effect.txt`, which also records that for this one
+amendment the measurement came *before* the prediction, because it was run on
+a machine this session cannot drive.
 
 ### 15.1 A note on §5's table
 
