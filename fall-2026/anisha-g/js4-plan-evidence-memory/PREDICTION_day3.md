@@ -1,5 +1,5 @@
 # Prediction for the day-3 live run (PLAN v1.3 §12.7), committed alone BEFORE the run
-**Written 2026-11-30 by Claude Code at my request, from the state of this folder at commit `faa3f93`. Nothing below has been run yet.**
+**Written 2026-11-30 by Claude Code at my request, from the state of this folder at commit `593e57d`. Nothing below has been run yet.**
 
 ## What the run starts from
 - **Memory:** `state/seen.json` v2 (written 2026-11-27 21:22 ET), 1,756 postings:

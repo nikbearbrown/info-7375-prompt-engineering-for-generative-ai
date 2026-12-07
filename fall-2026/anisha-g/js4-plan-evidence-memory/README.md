@@ -46,27 +46,31 @@ python3 tools/injection_demo.py                                  # the construct
 ## What ran (ET, from `git log`)
 | Commit | When | What |
 |---|---|---|
-| `509b48e` | 11-27 21:13 | **PLAN.md v1.0 + PREMORTEM.md + budgets.json, alone, before any code, review or run** |
-| `62b53a1` | 11-27 21:16 | Claude's review (raw; run 21:13:30), its verification by Claude Code, PLAN v1.1 (§10). Counterexample: S5 was not executable |
-| `56b98f2` | 11-27 21:18 | Tests from PLAN v1.1, **before any code**. `logs/00`: all 4 test modules fail to import, because there is no code yet. Frozen |
-| `3753f53` | 11-27 21:20 | The code (`logs/03`: 42/42); 2 wrong versions caught (`logs/02`) |
-| `6bda432` | 11-27 21:21 | Day 1: memory v1 seeded; the planted-digest and injection fixtures committed **before** the live run |
-| `62b76da` | 11-27 21:22 | **Day-2 live run:** 5/5 boards, 22 new, 23 missing → 23 × 404, StaleWrite live, planted error caught, memory v2 |
-| `04fb3e2` | 11-27 21:22 | PLAN v1.2 (§11): a later finding reopens S6→S7, logged before acting |
-| `f9df73f` | 11-27 21:23 | 8 real Claude claims ($0.12); 3 checker bugs found by reading the replies; regression tests first (`logs/04`) |
-| `9cb3703` | 11-27 21:26 | The fix (`logs/05`: 46/46); saved replies re-checked; absence scan |
-| `2dcfe92` | 11-27 21:27 | Premortem naive trigger (lost update + corrupted file); stale write on `seen.json`; injection test |
-| `8131a3b` | 11-27 21:29 | **Correction:** the first real-writer premortem run had no saved data; re-run under the same conditions as the naive one |
-| `e74fe82` | 11-27 21:31 | The first write-ups |
-| `a3284c8` | 11-30 15:17 | **PLAN v1.3 (§12), alone, before any change that day:** an audit reopened five decisions |
-| `a30a982` | 11-30 15:18 | v1.3 tests **before the code** (`logs/06`: 21/21 fail), frozen |
-| `faa3f93` | 11-30 15:20 | v1.3 code: S11 recount **from saved files**, edge check, three stops, checker rules; **15/15 wrong versions caught** (`logs/07`); day 2 re-counted from files |
-| `4b30c35` | 11-30 15:21 | **Day-3 prediction, alone, before the run** (`PREDICTION_day3.md`) |
-| `1591e88` | 11-30 15:22 | **Day-3 live run:** 17 new, 30 newly missing → 30 × 404 (7 on Lever), memory v3. **Surprise: a "gone" posting came back.** A label bug was found |
-| `af4761d` | 11-30 15:22 | Regression test for the label bug, before the fix (`logs/09`) |
-| `aa23d44` | 11-30 15:22 | The fix (`logs/10`: 69/69) |
-| `861350a` | 11-30 15:24 | Day-3 claims ($0.18) and `RESULT_day3.md` (P1–P10 against the prediction) |
-| *(final)* | | These write-ups. The final hash goes in Canvas |
+| `3351568` | 11-27 21:13 | **PLAN.md v1.0 + PREMORTEM.md + budgets.json, alone, before any code, review or run** |
+| `20b8e72` | 11-27 21:16 | Claude's review (raw; run 21:13:30), its verification by Claude Code, PLAN v1.1 (§10). Counterexample: S5 was not executable |
+| `1f7fefb` | 11-27 21:18 | Tests from PLAN v1.1, **before any code**. `logs/00`: all 4 test modules fail to import, because there is no code yet. Frozen |
+| `daee2b1` | 11-27 21:20 | The code (`logs/03`: 42/42); 2 wrong versions caught (`logs/02`) |
+| `6d71f02` | 11-27 21:21 | Day 1: memory v1 seeded; the planted-digest and injection fixtures committed **before** the live run |
+| `cfa63cc` | 11-27 21:22 | **Day-2 live run:** 5/5 boards, 22 new, 23 missing → 23 × 404, StaleWrite live, planted error caught, memory v2 |
+| `8b7ab02` | 11-27 21:22 | PLAN v1.2 (§11): a later finding reopens S6→S7, logged before acting |
+| `e9c4df5` | 11-27 21:23 | 8 real Claude claims ($0.12); 3 checker bugs found by reading the replies; regression tests first (`logs/04`) |
+| `b5b6c3f` | 11-27 21:26 | The fix (`logs/05`: 46/46); saved replies re-checked; absence scan |
+| `191efe2` | 11-27 21:27 | Premortem naive trigger (lost update + corrupted file); stale write on `seen.json`; injection test |
+| `cb1cfa8` | 11-27 21:29 | **Correction:** the first real-writer premortem run had no saved data; re-run under the same conditions as the naive one |
+| `472f125` | 11-27 21:31 | The first write-ups |
+| `a906fd1` | 11-30 15:17 | **PLAN v1.3 (§12), alone, before any change that day:** an audit reopened five decisions |
+| `fb703ca` | 11-30 15:18 | v1.3 tests **before the code** (`logs/06`: 21/21 fail), frozen |
+| `593e57d` | 11-30 15:20 | v1.3 code: S11 recount **from saved files**, edge check, three stops, checker rules; **15/15 wrong versions caught** (`logs/07`); day 2 re-counted from files |
+| `3d43b24` | 11-30 15:21 | **Day-3 prediction, alone, before the run** (`PREDICTION_day3.md`) |
+| `b009688` | 11-30 15:22 | **Day-3 live run:** 17 new, 30 newly missing → 30 × 404 (7 on Lever), memory v3. **Surprise: a "gone" posting came back.** A label bug was found |
+| `43597d0` | 11-30 15:22 | Regression test for the label bug, before the fix (`logs/09`) |
+| `e0650ff` | 11-30 15:22 | The fix (`logs/10`: 69/69) |
+| `6fd3a9c` | 11-30 15:24 | Day-3 claims ($0.18) and `RESULT_day3.md` (P1–P10 against the prediction) |
+| `17e2c5c` | 12-04 11:12 | Empty templates for my own words, committed blank first |
+| `af77eb3` | 12-04 11:41 | Day 4 dropped (my decision) |
+| `e23a629` | 12-04 11:50 | **My 12 boundary-case predictions, alone, before running them** |
+| `1e90c6e` | 12-06 | Results (11 of 12 right, `logs/11`); my answers typed in; signed |
+| *(final)* | | Commit hashes updated after the rebase onto the class repo. The final hash goes in Canvas |
 
 ## Where each requirement is
 | Requirement | File |
@@ -113,10 +117,10 @@ python3 tools/injection_demo.py                                  # the construct
   - **The naive writer loses a note; the real writer keeps both and logs a StaleWrite:** `tests/test_workers_notes.py`; `logs/premortem_naive_writer.txt`, `logs/premortem_real_writer.txt`.
   - **Injected text stored as data and no protected file changed:** `tests/test_workers_notes.py`; `logs/injection_demo.txt`.
 - **How:**
-  - **By tests written before the code** and frozen by hash (`56b98f2`, `a30a982`; regression tests in `f9df73f` and `af4761d`, before their fixes). Claude Code wrote both the tests and the code, so these are **not** tests I wrote myself. What they test is the plan, and 15 wrong versions show they can fail.
+  - **By tests written before the code** and frozen by hash (`1f7fefb`, `fb703ca`; regression tests in `e9c4df5` and `43597d0`, before their fixes). Claude Code wrote both the tests and the code, so these are **not** tests I wrote myself. What they test is the plan, and 15 wrong versions show they can fail.
   - **By recomputation:** the day-3 recount reads only saved files and re-derives the diff with separate code.
   - **By a written prediction:** `PREDICTION_day3.md`, committed before the run; 9 of 10 held as written, and the 10th was off by the one relisted posting.
-  - **By my own checks** in MY_CHECKS.md (2026-12-04): §1–7. I ran the tests, the wrong versions and the recount; I read the two posting replies and the JS3 policy output; I judged one Claude reply; I decided which checks are independent; and I predicted 12 check results before running them (committed first, `35ee06a`), 11 of 12 right.
+  - **By my own checks** in MY_CHECKS.md (2026-12-04): §1–7. I ran the tests, the wrong versions and the recount; I read the two posting replies and the JS3 policy output; I judged one Claude reply; I decided which checks are independent; and I predicted 12 check results before running them (committed first, `e23a629`), 11 of 12 right.
 - **Not checked:**
   1. **"Not stated" location and work-authorization claims** are not verified by the checker. Only remote is checked against the structured field.
   2. **Quotes that name an arrangement without its word** ("in our Boston office at least 3 days per week") and **non-English quotes** (Datadog Tokyo, "ハイブリッド") → `cannot-verify`.

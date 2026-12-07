@@ -110,9 +110,9 @@ graph LR
 - digest counts (recount from the trace), including one **planted error**: a digest whose count differs from the trace (the "42 in the trace, 99 in the claim" case).
 
 ## 9. Change log
-- v1.0 (2026-11-27 21:13, commit `509b48e`): written before code and before review.
+- v1.0 (2026-11-27 21:13, commit `3351568`): written before code and before review.
 - v1.1 (2026-11-27): changes from Claude's review, each verified first (`review/VERIFICATION.md`). They are in §10 below and **override** §1–8 where they differ; §1–8 are left as written.
-- v1.2 (2026-11-27 21:22, commit `04fb3e2`, after the day-2 run): a later finding reopened S6 → S7. See §11.
+- v1.2 (2026-11-27 21:22, commit `8b7ab02`, after the day-2 run): a later finding reopened S6 → S7. See §11.
 - v1.3 (2026-11-30, before any code change that day): an audit reopened five decisions and added three steps. See §12.
 
 ## 10. v1.1: changes from the review (before any code or run)
@@ -184,7 +184,7 @@ The reviewer, and how each point was checked: `review/VERIFICATION.md`.
 S1 → S1b → S2 → S3 (workers A ∥ B) → S4 → S5 → S6 → S7 → S8 → S9 → S11 → S10
 
 ## 11. v1.2: a later finding reopened S6 → S7 (logged after the day-2 run, before acting on it)
-- **The finding:** the day-2 run (commit `62b76da`, `logs/run_day2.txt`) found 22 new postings. Filter v1.2 kept **0** of them, so S7 and S8 were skipped exactly as §2.3 said. The run was correct. But it means the location, remote, work-authorization and pay checks never ran on a real posting: the plan let the claim checks go untested whenever the filter keeps nothing, which in JS3 was most of the time (v1.2 kept 5 of 1,734).
+- **The finding:** the day-2 run (commit `cfa63cc`, `logs/run_day2.txt`) found 22 new postings. Filter v1.2 kept **0** of them, so S7 and S8 were skipped exactly as §2.3 said. The run was correct. But it means the location, remote, work-authorization and pay checks never ran on a real posting: the plan let the claim checks go untested whenever the filter keeps nothing, which in JS3 was most of the time (v1.2 kept 5 of 1,734).
 - **What I decided wrong in v1.0:** I tied "which postings get claims checked" to "which postings Nadia should see". They are different questions. The checks need real text to run on, whatever the filter says.
 - **The change:**
   - S7 also runs on the **top 8 new postings by filter score** (ties by id), even when they are rejected. They are labelled `not shortlisted` in the output.
