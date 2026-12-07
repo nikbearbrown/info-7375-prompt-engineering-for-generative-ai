@@ -82,7 +82,13 @@ version and Claude Code's rubric feedback on it, which named gaps but drafted no
 B3. After the trigger (`premortem/trigger-2026-12-06-ashwin/`, run by me, commit `6f5f5ee0`): for each
 prediction in B2, did it hold or not, and what did the design do and not do? Point to the file or log line.
 
-> 
+**Answered by Ashwin in chat on 2026-12-06**, after the trigger, and pasted here unchanged by Claude Code. Claude
+Code then checked each factual statement against the trigger files and found no mismatch.
+
+> 1. The protected-write prediction held. Klaviyo committed revision 1. HubSpot was rejected as stale, reread the notes, rebased once and committed revision 2. The worker logs under `premortem/trigger-2026-12-06-ashwin/design/` record that sequence. No lock-busy event occurred, so this run demonstrated the stale-write path only.
+> 2. Both final-state predictions held. The protected `design/shared/notes.json` ended at revision 2 with 131 Klaviyo postings and 63 HubSpot postings. The deliberately wrong `wrong-version/shared/notes.json` ended at revision 1 with only HubSpot’s 63 postings. Both wrong-version workers reported success, but Klaviyo’s update was lost.
+> 3. Neither failure condition occurred for the protected version. Both updates survived and the final revision was 2. The wrong-version logs show both workers overwriting from revision 0 to 1, which explains why successful exit codes alone were not enough.
+> 4. The design prevented a lost update in this seeded race. It did not prove that the posting data or claims were correct, that the watchers were independent, or that every possible race is handled. This run did not exercise lock-busy or crash recovery. The evidence supports the shared-notes revision protection for this scenario; it does not establish current job availability.
 
 ---
 
