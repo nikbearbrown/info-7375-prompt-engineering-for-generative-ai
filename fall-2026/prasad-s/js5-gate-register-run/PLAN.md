@@ -2,7 +2,7 @@
 
 **Author:** Prasad Shinde
 **Written:** 2026-11-25, before any JS4 run
-**Version:** v2.3 — 2026-12-05: amendment A2 (§8), for JS5's approval gate; where §0–§7 and §8 disagree, §8 holds, and A2 holds over A1 where they overlap. Before A2: v2.2 — 2026-11-29 (A1); before A1: v2.1 — 2026-11-26
+**Version:** v2.4 — 2026-12-07: amendment A3 (§8), the controlled-failure run's form; v2.3 — 2026-12-05: amendment A2 (§8), for JS5's approval gate; where §0–§7 and §8 disagree, §8 holds, and A2 holds over A1 where they overlap. Before A2: v2.2 — 2026-11-29 (A1); before A1: v2.1 — 2026-11-26
 **Started from:** JS3 at fbfebef8 (fall-2026/prasad-s/js3-filter-tool-score/). JS4 builds on my own JS1–JS3 code. The instructor's Lectern is reference only, cited in SOURCES.md, no code copied — the same rule I set in JS2. One pattern comes from my own Reallocation Engine Mode Build: its liveness check used fake-id controls, and S5's per-posting lookup adopts that control (R3) — the pattern only, no code copied. No state comes from the JS3 folder: it has no state/ directory (R2).
 **Written against:** FILTER.md v2.1 (2026-11-20), SEAL.md v1.7 (2026-11-20), CONTRACT.md v0.12 (2026-11-20), and GATE.md v0.3 (amended 2026-11-07), all as they stand at fbfebef8; and the 2026-11-17 snapshot bodies in ~/js3-snap-runner/evidence/, checked 10 of 10 against js3-filter-tool-score/snapshots/SHA256SUMS_2026-11-17T195339Z.txt on 2026-11-25. The document versions were checked on 2026-11-26 with the version greps and the two git log commands recorded in review/verify_2026-11-26.txt: `git log -1 --format=%H` gives 38a9a84d (this plan's v1 commit) and `git log -1 --format=%H -- fall-2026/prasad-s/js3-filter-tool-score` gives fbfebef8. v1's header named FILTER v1, SEAL v1.3, and CONTRACT v0.8; those were the versions this work was planned against in chat, not the versions at fbfebef8 (R5).
 
@@ -143,6 +143,7 @@ Not review findings: two problems v1 already handled before the review. (1) The 
 - **v2.1 — 2026-11-26.** Corrects one sentence in §6's "How I verified". v2 said I had read the R10 and R11 changes as a word diff against my draft before committing; that diff never ran, because I had not saved the draft first, so the sentence was untrue when v2 was committed (c6b349f8). The corrected sentence says what I did instead: after the commit, I read the whole v1-to-v2 word diff. Nothing else in the plan changed. The correction text was drafted by Claude (Claude.ai) in the review chat, at my request.
 - **v2.2 — 2026-11-29.** Amendment A1 (§8), the plan's first after the runs: S6 now runs after S7 and appends only for a run whose state write was accepted, each entry naming the state version it rests on; a new edge S7 → S6, a §3 condition for it, and §4's stale-write row now covers notes.md. Evidence: the premortem trigger (JS4-CP17b; PREMORTEM.md v1.2 §6). §0–§7 are otherwise unchanged and still read as v2.1 wrote them; where they disagree with §8, §8 holds. Drafted by Claude (Claude.ai) in the review chat at my request; the decision, option (i) of two, is mine.
 - **v2.3 — 2026-12-05.** Amendment A2 (§8), for JS5: a proposal step, S9, after S7 and only on an accepted write, and the runs JS5 adds, each planned here before it runs (APPROVAL.md v2.1, G10 and G16). §0–§8 are otherwise unchanged. Drafted by Claude (Claude.ai) in the review chat at my request; the decisions are mine.
+- **v2.4 — 2026-12-07.** Amendment A3 (§8): the controlled-failure run's form, added before it runs, as A2 item 5 requires. Drafted by Claude (Claude.ai) in the review chat at my request; the decision is mine.
 
 ## 8. Amendments after the runs
 
@@ -182,5 +183,15 @@ The decision is mine: option (i) of two. Option (ii), keeping the order and appe
 6. **Budgets (§5).** Unchanged for agent runs. The harness's budgets are GATE.md's to set, in a separate dated amendment.
 
 **What this does not change.** The standing constraint holds: no JS5 run opens, labels or counts the final project's sealed set. Proposals the proposal tool builds (P1, P3 and split parts) are not runs and are not listed here; CONTRACT.md v0.19 item 4 governs them.
+
+Drafted by Claude (Claude.ai) in the review chat at my request; the decision is mine.
+
+### A3 — 2026-12-07: the controlled-failure run's form
+
+**Why.** A2 item 5 planned the controlled-failure run for 2026-12-07 and left its form to its prediction, committed first, and to its own dated line here, before it runs.
+
+**What it is.** In a throwaway copy made with git archive at the commit that records this amendment, part 1's approved copy (proposals/approved/8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9.md) is deleted, as a bad cleanup or a failed sync would. The approval command's check is the independent check. The recovery restores the copy from git and verifies its SHA-256 against its name; the review checks again and compares every file with the commit. Its expected results are in tests/expected/supervised_run_2026-12-07.md v1.1 §8. It runs no agent step, fetches nothing, and changes nothing in this folder.
+
+**What this does not change.** A1, A2 and the standing constraint stand.
 
 Drafted by Claude (Claude.ai) in the review chat at my request; the decision is mine.

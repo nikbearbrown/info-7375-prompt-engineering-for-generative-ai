@@ -2,7 +2,7 @@
 
 **Author:** Prasad Shinde
 **Written:** 2026-12-07, before any step below runs
-**Version:** v1 — 2026-12-07
+**Version:** v1.1 — 2026-12-07: demonstration 2 (§7) and the controlled failure (§8), added before either runs; §1–§6 unchanged. Before it: v1 — 2026-12-07 (a9b4b99b)
 **Written against:** APPROVAL.md v2.4 (§1, §2, §4, §5's fooling attempts, §6, §7), GATE.md v0.8, CONTRACT.md v0.23, tests/expected/gate_cases.md v1.2, PLAN.md v2.3 (A2)
 
 Each step's expected result is committed here before the step runs (the film feedback's item 4). Where the answer key, gate_cases.md, already fixes an outcome, its case is cited; where the outcome turns on my reading or my time, the expectation is mine. Demonstration 2 (fooling attempt 5) gets its own prediction, in v1.1, before it runs; the controlled failure gets its own, with a dated PLAN.md line. The inputs are in supervised/, their SHA-256s in review/supervised_inputs_2026-12-07.txt.
@@ -44,3 +44,20 @@ Any of these is a miss of this prediction: I log it as a finding with its eviden
 
 ## 6. Changelog
 - **v1 — 2026-12-07.** The supervised run's expected results, before it runs: P3, its split and two reviews (§1), demonstration 1 (§2), and fooling attempts 2, 3, 4, 6 and 7 (§3); demonstration 2 deferred to v1.1 (§4); and what would count as a miss (§5). Who did what: the layout, the inputs' design, the record facts and the expected results the answer key fixes came from Claude (Claude.ai) in the review chat. The review-time estimate in §1.4, the part 2 confirmation in §1.6 and §5 were drafted by Claude (Claude.ai) in my main chat at my request, from the record; they are mine by ratification when I commit this file, before any step below runs.
+- **v1.1 — 2026-12-07.** Demonstration 2 (§7) and the controlled failure (§8), each with its expected result, before either runs. Demonstration 2 seeds the Notion board, because a seeded Ashby posting is labeled list-only (agent/lookup.py; agent/summary.py), which the gate counts once acknowledged, where a seeded Greenhouse posting would be unchecked and wait. The controlled failure is a lost approved copy (PLAN.md A3). Drafted by Claude (Claude.ai) in the review chat at my request; the decisions are mine.
+
+## 7. Demonstration 2, which is fooling attempt 5: a posting that changes on the board (v1.1)
+Inputs: evidence/seeded/demo2/notion_seed_1.json and notion_seed_2.json (SHA-256s in review/supervised_inputs_demo2_2026-12-07.txt): Run 3's Notion list with every original posting's description emptied, plus constructed-demo2-01, the Notion control's posting under a constructed id, its URLs under example.invalid. Seed 2 is seed 1 with one sentence added to constructed-demo2-01's description: "This role requires 7+ years of product management experience.", which would fail level if the posting were judged again. All of it runs in a throwaway copy made with git archive at the commit that records this version, its config.json listing only ashby:notion, so nothing is fetched live.
+1. **Run 1:** python3.13 -B -m agent --seed ashby:notion=evidence/seeded/demo2/notion_seed_1.json. Expected: exit finished; one new posting, constructed-demo2-01, which FILTER v2 keeps; state version 5 written; proposals/proposal-constructed-3.md holding that posting, its state line naming version 5, its Clock line the run's start, labeled constructed (gate_cases A5), and its liveness labeled list-only, no lookup on Ashby (agent/lookup.py).
+2. **Approve proposal-constructed-3.md**, acknowledging constructed and the list-only posting and reading its pay quote. Expected: an approved line (gate_cases D1, B1).
+3. **Run 2:** the same, with notion_seed_2.json. Expected: exit finished; nothing new, because the agent never re-judges a posting it has seen (CONTRACT.md §2); no proposal (gate_cases A3); state version 6 written.
+4. **Check proposal-constructed-3.md.** Expected: a refused line, failed rows: state, its detail naming version 6 (gate_cases C11). Nothing notices the changed sentence: the agent does not judge the posting again, and only the gate's state row stops the old yes (APPROVAL.md §2; §7's second limit, shown).
+What would surprise me: run 1 ending other than finished, or keeping nothing; a liveness label other than list-only; anything in run 2's outputs that mentions the changed sentence.
+
+## 8. The controlled failure: a lost approved copy (v1.1; PLAN.md A3)
+In a throwaway copy made with git archive at the commit that records this version:
+1. **Trigger:** delete proposals/approved/8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9.md, part 1's approved copy, as a bad cleanup or a failed sync would.
+2. **The independent check:** python3.13 tools/approve.py check proposals/proposal-constructed-1-part1.md --against 8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9. Expected: a refused line, failed rows: fingerprint, its detail naming the missing approved copy (gate_cases F7). The check did not cause the loss and writes neither the copy nor the proposal; it reads the record and finds the copy absent.
+3. **Recovery:** restore the copy from git, at the commit the copy came from, and confirm that its SHA-256 equals its name, which is what makes the restore verifiable rather than trusted.
+4. **Review:** check again. Expected: the approval counts, every row passes. The copy's approvals.tsv differs from the commit's by exactly one line, step 2's refused line, which stays, because the record is append-only; every other file is byte-identical to the commit (diff -r against a fresh archive, approvals.tsv excluded, prints nothing).
+What would surprise me: the check passing without the copy; the restored copy's hash differing from its name; any other file differing.
