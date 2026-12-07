@@ -234,6 +234,9 @@ Checked:      By Shreyash himself:
                 run 1). The test is Claude Code's.
               - Review finding F2: he printed jsagent/loop.py lines 43-45, where every trace line is
                 stamped with datetime.now() (same file, run 2).
+              - Review finding F8: in a scratch copy he changed one saved 2026-11-25 file, and
+                check-plan --seeded refused it: "does not match the sha256 the original trace
+                recorded" (run 23).
               - The planted error: he ran check-report on the planted copy of Day 2's report, and it
                 failed: "says [99000.0, 222000.0], the check recomputed [148000.0, 222000.0]" (run 5).
               - The whole suite: he ran it, and got 274 tests, OK, with 1 expected failure (run 8).

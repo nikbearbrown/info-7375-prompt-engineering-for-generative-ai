@@ -194,3 +194,14 @@ FAILED CHECK: 1 findings
   report.json greenhouse:klaviyo:7696724003 pay: says [99000.0, 222000.0], the check recomputed [148000.0, 222000.0]
 
 ## Run 22: Final-commit check (40ecc5c), read at 2026-12-06 19:28:38 EST: the planted-pay check again, the same FAILED CHECK finding
+
+## Run 23 (2026-12-06 20:02:55 EST, when Claude Code read it): review finding F8, checked by Shreyash, in a scratch copy
+
+$ T=$(mktemp -d) && cp -R ~/"Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory" "$T/p" && printf '[ ]' > "$T/p/runs/20261125T220655Z/raw/lever-whoop-attempt1.json" && cd "$T/p" && python3 -m js4 check-plan --seeded seed/replay-map-20261125.json | grep -E '"ok"|does not match'
+  "https://api.lever.co/v0/postings/whoop?mode=json: ../runs/20261125T220655Z/raw/lever-whoop-attempt1.json does not match the sha256 the original trace recorded"
+ "ok": false,
+
+# What run 23 shows (Claude Code's reading of his output): with one saved 2026-11-25 file changed from "[]"
+# to "[ ]" in a copy of the folder, P0 refuses a SEEDED run, because the file no longer matches the sha256 the
+# original trace recorded. That is review finding F8's fix working (PLAN.md section 4, item 2). The real folder
+# was not touched.

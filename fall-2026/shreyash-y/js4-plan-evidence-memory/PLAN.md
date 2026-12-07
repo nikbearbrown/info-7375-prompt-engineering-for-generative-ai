@@ -533,9 +533,12 @@ It did not see `js3/filtering.py`.
   two of the findings himself (`evidence/commands-run-by-shreyash-2026-11-30.txt`):
   - **F1:** on 2026-11-30, between 18:13 and 19:13 EST, he ran the plan tests, which include the
     counterexample on the frozen v1.
+  - **F8:** on 2026-12-06 (read at 20:02:55), in a scratch copy, he changed one saved 2026-11-25 file and ran
+    `check-plan --seeded`. It refused: `"ok": false`, "does not match the sha256 the original trace recorded"
+    (run 23).
   - **F2:** on 2026-12-01 (read at 20:41:36 EST), he printed `jsagent/loop.py` lines 43–45.
 
-The other ten were checked by Claude Code only, and FRICTIONAL.md says so.
+The other nine were checked by Claude Code only, and FRICTIONAL.md says so.
 
 | Finding (the reviewer's words, shortened) | Holds? How it was checked | What changed in v2 |
 |---|---|---|
