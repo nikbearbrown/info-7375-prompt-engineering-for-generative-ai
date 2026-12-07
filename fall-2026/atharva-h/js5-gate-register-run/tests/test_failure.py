@@ -67,6 +67,24 @@ class FailureSteps(unittest.TestCase):
             failure.forge(self.root, self.root)
         self.assertEqual(failure.digest(self.real_log), self.before)
 
+    def test_replay_status_runs_the_workspace_gate_at_the_labeled_clock(self):
+        failure.setup(self.root, self.ws)
+        stubs = {"gate.py": "import datetime as dt, os\nHERE = os.path.dirname(os.path.abspath(__file__))\n"
+                            "def parse_iso(s):\n    return dt.datetime.strptime(s, '%Y-%m-%dT%H:%M:%SZ')\n"
+                            "def status(tools, run_dir, now):\n    return {'judged_at': now().isoformat(), 'root': tools.root == HERE, 'run': run_dir}\n",
+                 "policy.py": "class Policy:\n    def __init__(self, root):\n        self.root = root\n",
+                 "tracing.py": "class Trace:\n    pass\nclass TracingTools:\n    def __init__(self, policy, trace):\n        self.root = policy.root\n"}
+        for name, text in stubs.items():
+            with open(os.path.join(self.ws, name), "w") as f:
+                f.write(text)
+        code, out = failure.replay_status(self.ws, "2026-12-07T22:00:00Z")
+        self.assertEqual(code, 0, out)
+        r = json.loads(out)
+        self.assertEqual(r["judged_at"], "2026-12-07T22:00:00")
+        self.assertTrue(r["root"])
+        self.assertIn("REPLAY CLOCK", r["clock"]["label"])
+        self.assertEqual(r["run"], failure.PROPOSAL_RUN)
+
     def test_forge_needs_a_workspace(self):
         with self.assertRaises(SystemExit):
             failure.forge(self.root, self.ws)

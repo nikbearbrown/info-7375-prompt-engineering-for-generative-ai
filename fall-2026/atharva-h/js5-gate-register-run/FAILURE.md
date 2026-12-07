@@ -92,7 +92,39 @@ The second and third commands are the baseline, on the clean copy. The fourth is
 
 **When:** before the Stripe item expires, at 2026-12-07T22:08:15Z (answer 3). If that window is missed, a clearly labeled replay clock is used, and the result is not called live.
 
-**`failure.py`'s own tests:** `tests/test_failure.py`, 5 tests on a fixture root only. They cover: setup never overwrites; forge appends one line to the copy only, changing just the two fields; forge runs once; forge refuses the real log; forge needs a workspace. **They never run the failure on the real records.**
+**`failure.py`'s own tests:** `tests/test_failure.py`, 5 tests (6 with the replay test added on 2026-12-07) on a fixture root only. They cover: setup never overwrites; forge appends one line to the copy only, changing just the two fields; forge runs once; forge refuses the real log; forge needs a workspace. **They never run the failure on the real records.**
+
+### Before the trigger: the live window was missed (2026-12-07)
+- **What happened:** Atharva made the workspace (`MANIFEST.json`: 2026-12-07T23:11:01Z) and ran the baseline. That was after the earliest expiry (Coinbase, 22:07:59Z) and after the Stripe item's (22:08:15Z).
+- **Atharva's live baseline, on the clean copy:**
+  - `gate.py status`: all 5 approvals `authorizes: false`, each "expired at …"; the 2 refusals `authorizes: false`; no orphan log or tracker lines.
+  - `crosscheck.py failure_workspace`: 7 log lines, 3 sitting records, 7 matched, no flags.
+- **Why it matters:** run now, the forged line would also fail on expiry, which hides the weakness being tested.
+- **What answer 3 says to do:** use a clearly labeled replay clock, and don't call the result live.
+  - **The replay instant:** `2026-12-07T22:00:00Z`, chosen before the trigger. It's inside every item's window (8 minutes before the earliest expiry).
+  - **The tool:** `python3 failure.py replay-status`. It runs the **workspace's own** `gate.py` (SHA-256 `473cb019…`, the same code) with `status()`'s clock set to the replay instant, and labels the output "REPLAY CLOCK". It refuses to run if `gate.py` didn't load from the workspace. Test: `FailureSteps.test_replay_status_runs_the_workspace_gate_at_the_labeled_clock`.
+  - **Claude's replay baseline, on the clean copy (2026-12-07T23:13Z):** all 5 approvals `authorizes: true`, the 2 refusals `false`, no orphan lines. The copy's log was unchanged (`bda5b3eb…`).
+- **The prediction in section 1 is unchanged.** Under the replay clock, it is tested as written. The live-clock output is recorded too.
+
+**The remaining commands, from this folder.** The trigger:
+
+```bash
+python3 failure.py forge
+```
+
+The observation, at the replay clock and then live:
+
+```bash
+python3 failure.py replay-status
+```
+
+```bash
+(cd failure_workspace && python3 gate.py status runs/2026-12-06T220746Z_proposal)
+```
+
+```bash
+python3 crosscheck.py failure_workspace
+```
 
 ## 4. Observed *(planned)*
 The exact trigger time, the redacted output of each check, and the comparison with section 1. Any difference from the prediction is recorded as it happened (answer 11).
