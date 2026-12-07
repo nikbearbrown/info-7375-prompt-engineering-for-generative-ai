@@ -20,7 +20,7 @@
 |---|---|---|
 | **PLAN.md** | chose the reviewer (Claude as first reviewer), the day-1 source, the worker split and Claude extraction; **accepted the 11 review criticisms** | drafted v1; ran an independent reviewer subagent; checked its factual claims (id types, file hashes); wrote v2 and the reopened-decisions log |
 | PREMORTEM.md | let the drafted prediction stand (no edits) | **drafted the prediction** and committed it before any code |
-| code and tests | — | wrote everything; tests before the implementation; each fix test-first |
+| code and tests | — | wrote everything; tests committed before the implementation; for later fixes the new tests failed in the session first (they share commits with the fixes) |
 | live runs, demos, re-checks | — | ran them |
 | write-ups | reviews them, writes FRICTIONAL Part 2, signs or withholds | drafted them |
 
