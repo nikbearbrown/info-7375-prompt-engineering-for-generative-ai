@@ -1,6 +1,6 @@
 """The CHECKER's own reading of the saved raw bytes (S4 and S6).
 
-It must not import greenhouse.py, compare.py, textnorm.py or filter.py (tests/test_independence.py checks
+It must not import greenhouse.py, compare.py, textnorm.py or filter.py (tests/test_checks.py checks
 this). Text is extracted with html.parser instead of the producer's regex tag stripper, money with its own
 token pattern instead of the producer's range pattern, and ids straight from the JSON. Shared failure modes
 that remain: both read the same bytes from the same source, so a wrong employer statement passes both.
