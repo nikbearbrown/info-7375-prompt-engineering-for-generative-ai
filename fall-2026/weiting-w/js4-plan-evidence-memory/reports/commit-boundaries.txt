@@ -5,11 +5,11 @@ PLAN.md 15: every amendment is two commits, the document and the
 predicted effect first, then the code. FRICTIONAL.md 12 is what
 happened to that rule.
 
-doc-only  25bcd510  JS4: freeze the plan before anything runs
+doc-only  d85c9391  JS4: freeze the plan before anything runs
 
-doc-only  fe48d120  JS4: the premortem, before any code in this folder exists
+doc-only  a8e17dbe  JS4: the premortem, before any code in this folder exists
 
-has code  d7ef3e77  JS4: the runner, and the frozen plan refusing itself twice
+has code  6f659437  JS4: the runner, and the frozen plan refusing itself twice
              js3path.py
              memory/__init__.py
              plan/__init__.py
@@ -24,14 +24,14 @@ has code  d7ef3e77  JS4: the runner, and the frozen plan refusing itself twice
              tools/__init__.py
              workers/__init__.py
 
-doc-only  238f8489  JS4: amendments A1, A2, A3 -- the document and the prediction, before the code
+doc-only  ef171b63  JS4: amendments A1, A2, A3 -- the document and the prediction, before the code
 
-has code  1db173a7  JS4: the code for A1, A2, A3 -- plan P-v2, and the shape check now accepts
+has code  d1625c0e  JS4: the code for A1, A2, A3 -- plan P-v2, and the shape check now accepts
              plan/plan.json
              plan/runner.py
              plan/shape.py
 
-has code  ea910fee  JS4: amendment A4 -- the document and the prediction, before the code
+has code  e51364a0  JS4: amendment A4 -- the document and the prediction, before the code
           ^^ this commit's message says "No code in this commit" and that is FALSE
              memory/store.py
              plan/caps.py
@@ -59,15 +59,15 @@ has code  ea910fee  JS4: amendment A4 -- the document and the prediction, before
              tools/render_with_quarantine.py
              workers/worker.py
 
-has code  96dce28e  JS4: the code for A4 -- plan P-v3, and the predicted reorder happens
+has code  83875df3  JS4: the code for A4 -- plan P-v3, and the predicted reorder happens
              plan/plan.json
 
-has code  ecdb001b  JS4: amendment A5 -- the document and the prediction, before the code
+has code  221c92cc  JS4: amendment A5 -- the document and the prediction, before the code
           ^^ this commit's message says "No code in this commit" and that is FALSE
              plan/conditions.py
              plan/steps/f1_run_filter.py
 
-has code  c1f21503  JS4: amendment A6 -- the document and the prediction, before the code
+has code  79ba8db3  JS4: amendment A6 -- the document and the prediction, before the code
           ^^ this commit's message says "No code in this commit" and that is FALSE
              plan/conditions.py
              plan/plan.json
@@ -88,7 +88,7 @@ has code  c1f21503  JS4: amendment A6 -- the document and the prediction, before
              tests/test_steps_use_caps.py
              tests/test_workers.py
 
-has code  54b375e4  JS4: the code for A6, 159 tests, and the run halting at the human gate
+has code  335bf3e0  JS4: the code for A6, 159 tests, and the run halting at the human gate
              plan/steps/m2_memory_day2.py
              plan/steps/m3_memory_diff.py
              tests/test_budgets.py
@@ -96,23 +96,36 @@ has code  54b375e4  JS4: the code for A6, 159 tests, and the run halting at the 
              tests/test_readme_claims.py
              tests/test_run_results.py
 
-has code  91b7ff52  JS4: README, SOURCES, FRICTIONAL, SIGNOFF -- and the protocol failure they had to record
+has code  9da23f1d  JS4: README, SOURCES, FRICTIONAL, SIGNOFF -- and the protocol failure they had to record
              tests/test_commit_order.py
              tools/check_commit_boundaries.py
 
-has code  ebf8a33b  JS4: use timezone.utc, so the folder runs on Python 3.10 as well as 3.13
+has code  d3fe511f  JS4: use timezone.utc, so the folder runs on Python 3.10 as well as 3.13
              memory/store.py
 
-doc-only  b2ea70b7  JS4: amendment A7 -- the document and the prediction, before the code
+doc-only  9c330102  JS4: amendment A7 -- the document and the prediction, before the code
 
-doc-only  92dd3a17  JS4: amendment A8 -- the document and the prediction, before the measurement
+doc-only  e270f7a4  JS4: amendment A8 -- the document and the prediction, before the measurement
+
+has code  e920816f  JS4: the code and the measurement for A7 and A8 -- 176 tests
+             plan/conditions.py
+             plan/plan.json
+             plan/runner.py
+             plan/steps/r1_report.py
+             plan/steps/w2_workers_unlocked.py
+             tests/test_readme_claims.py
+             tests/test_run_results.py
+             tests/test_workers.py
+             tools/repeat_unlocked.py
+
+doc-only  85539595  JS4: amendments A9 and A10, and PLAN.md finally says who reviewed it
 
 summary
 
-  commits touching this folder        14
-  document-only commits              5
+  commits touching this folder        16
+  document-only commits              6
   commits whose message is false     3
 
-  the gate commit, 25bcd510, contains exactly:
+  the gate commit, d85c9391, contains exactly:
     .gitignore, PLAN.md
 

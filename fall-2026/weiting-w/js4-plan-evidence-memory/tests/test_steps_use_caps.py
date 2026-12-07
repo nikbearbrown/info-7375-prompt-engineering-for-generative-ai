@@ -95,12 +95,13 @@ def test_no_step_touches_the_filesystem_outside_caps():
     assert not bad, bad
 
 
-def test_all_fourteen_step_modules_are_scanned(plan):
+def test_every_step_module_is_scanned(plan):
     scanned = set(_step_sources())
     modules = {s["module"].rsplit(".", 1)[-1] + ".py"
                for s in plan["steps"] if s.get("module")}
     assert modules <= scanned, modules - scanned
-    assert len(modules) == 14
+    # one module per step, except H1 which has none
+    assert len(modules) == len(plan["steps"]) - 1
 
 
 def test_the_scanner_catches_a_step_that_bypasses_caps():

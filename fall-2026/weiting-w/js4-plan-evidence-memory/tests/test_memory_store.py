@@ -203,3 +203,109 @@ def test_day_one_facts_are_replayed_not_measured():
     buckets = [f for f in day1 if f.key.startswith("bucket/")]
     assert buckets and all(f.source == "replayed" for f in buckets), \
         "PLAN.md 2.2: day 1 is a replay of a record, not an execution"
+
+
+# -- A9: the seen-postings state, over two real days ----------------------
+
+def _seen():
+    caps = capsmod.reader("test")
+    return Store(caps, facts="memory/seen.jsonl", head="memory/seen-head.json",
+                 run="test")
+
+
+def test_the_seen_store_has_two_real_days():
+    import pytest
+    s = _seen()
+    facts = s.all()
+    if not facts:
+        pytest.skip("run the plan first")
+    assert {f.version for f in facts} == {1, 2}
+    by_version = {}
+    for f in facts:
+        by_version.setdefault(f.version, set()).add(f.observed_at)
+    assert by_version[1] == {"2026-10-31"}
+    assert by_version[2] == {"2026-11-11"}
+
+
+def test_the_seen_store_labels_a_title_as_the_employers_own_words():
+    """`stated-by-source`, not `measured`: a title is a claim the board makes."""
+    s = _seen()
+    titles = [f for f in s.all() if f.key.endswith("/title")]
+    assert titles
+    assert {f.source for f in titles} == {"stated-by-source"}
+    live = [f for f in s.all() if f.key.endswith("/live")]
+    assert {f.source for f in live} == {"measured"}
+
+
+def test_a_posting_that_is_gone_is_retracted_not_deleted():
+    """A9 + A6. The key stays, with False, and version 1's True stays too."""
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    d = json.loads((root / "evidence" / "liveness-diff.json").read_text())
+    s = _seen()
+    latest = s.latest()
+    for pid in d["gone_ids"]:
+        key = f"seen/{pid}/live"
+        assert key in latest, key
+        assert latest[key].value is False
+        assert latest[key].version == 2
+    v1 = s.latest(upto=1)
+    for pid in d["gone_ids"]:
+        assert v1[f"seen/{pid}/live"].value is True
+
+
+def test_the_retraction_is_false_and_not_a_missing_key():
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    d = json.loads((root / "evidence" / "liveness-diff.json").read_text())
+    s = _seen()
+    gone = set(d["gone_ids"])
+    keys = {f.key for f in s.all()}
+    assert all(f"seen/{p}/live" in keys for p in gone)
+    # and the titles from day 1 are still there, so "I saw this once" survives
+    assert all(f"seen/{p}/title" in keys for p in gone)
+
+
+def test_the_stale_write_on_the_seen_store_was_rejected():
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    r = json.loads((root / "evidence" / "stale-write-seen.txt")
+                   .read_text().split("\n--- json ---\n")[1])
+    assert r["rejected"] is True
+    assert r["head_before"] == r["head_after"] == 2
+    assert r["lines_before"] == r["lines_after"]
+    assert r["value_it_tried_to_write"] is True
+    assert r["value_still_in_the_store"] is False, \
+        "a stale writer must not be able to mark a closed posting live again"
+
+
+def test_fresh_is_not_true_is_a_named_posting_with_both_dates():
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    d = json.loads((root / "evidence" / "liveness-diff.json").read_text())
+    c = d["fresh_is_not_true"]
+    assert c["id"] in set(d["gone_ids"])
+    assert c["title"]
+    assert c["memory_says_live_as_of"] == "2026-10-31"
+    assert c["what_version_1_held"] is True
+    assert c["what_version_2_holds"] is False
+    assert "2026-11-11" in c["absent_from"]
+
+
+def test_the_store_distinguishes_wrong_from_old():
+    """Two different failures, and max_age_days catches only one of them."""
+    import json
+    from pathlib import Path
+
+    from memory.store import Stale
+    root = Path(__file__).resolve().parents[1]
+    d = json.loads((root / "evidence" / "liveness-diff.json").read_text())
+    s = _seen()
+    got = s.current(f"seen/{d['fresh_is_not_true']['id']}/live")
+    assert isinstance(got, Stale)
+    assert got.fact.value is False      # wrong-ness was fixed by the retraction
+    assert got.age_days > got.max_age_days   # old-ness is a separate verdict

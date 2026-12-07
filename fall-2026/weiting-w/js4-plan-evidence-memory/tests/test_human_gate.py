@@ -35,8 +35,13 @@ def test_h1_is_a_node_in_the_graph_with_no_module(plan):
 
 def test_every_edge_into_h1_is_deliberately_unguarded(plan):
     into = [e for e in plan["edges"] if e["to"] == "H1"]
-    assert len(into) == 4
-    assert all(e["condition"] == "nothing" for e in into)
+    assert len(into) >= 4
+    assert all(e["condition"] == "nothing" for e in into), \
+        "a machine deciding whether the human needs to look is the failure " \
+        "the gate exists to prevent"
+    # every step that produces something a human must read feeds the gate
+    feeders = {e["from"] for e in into}
+    assert {"E1", "M3", "S3", "W2", "I1"} <= feeders, feeders
 
 
 def test_h1_is_the_second_to_last_step(plan):

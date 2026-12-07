@@ -14,17 +14,56 @@ import js3path  # noqa: F401
 from jobfilter import corpus as js3corpus
 
 
+# A9/A11: a declared, per-provider whitelist of the structured fields the
+# board itself ships. The claims matrix needs them, because a check on a
+# claim read out of the prose has to come from somewhere other than the
+# prose. The whole `raw` record is not carried: it would triple
+# evidence/corpus.json and most of it is not a claim I would rely on.
+CAPTURE_SET = "js2-2026-11-11"
+
+STRUCTURED = {
+    "greenhouse": ("first_published", "updated_at", "requisition_id"),
+    "ashby": ("isRemote", "workplaceType", "isListed", "publishedAt",
+              "employmentType", "location", "secondaryLocations"),
+    "lever": ("workplaceType", "country", "createdAt", "categories"),
+}
+
+
+def structured(posting) -> dict:
+    """The board's own structured fields, as the board sent them."""
+    out = {}
+    for name in STRUCTURED.get(posting.provider, ()):
+        if name not in posting.raw:
+            continue
+        value = posting.raw[name]
+        if name == "secondaryLocations" and isinstance(value, list):
+            value = [x.get("location") for x in value if isinstance(x, dict)]
+        if name == "categories" and isinstance(value, dict):
+            value = {k: value.get(k) for k in
+                     ("location", "allLocations", "commitment", "department")}
+        out[name] = value
+    return out
+
+
 def run(caps, plan, step) -> dict:
+    # A9: there are two capture sets now. C1 loads JS2's 2026-11-11 set and
+    # nothing else; D1 loads JS1's 2026-10-31 capture. The runner caught this
+    # as R-CAP on the first run after A9, because C1 was iterating every
+    # `capture` given and the new one lives in a directory C1 cannot read.
     paths = []
     for given in plan["givens"]:
-        if given["kind"] == "capture":
+        if given["kind"] == "capture" and given.get("set") == CAPTURE_SET:
             paths.append(caps.read_path(given["path"]))
             caps.budget.spend("bytes_read", given["bytes"], step["id"])
+    if len(paths) != 4:
+        raise RuntimeError(f"expected 4 captures in set {CAPTURE_SET}, "
+                           f"found {len(paths)}")
 
     raw_dir = paths[0].parent
     postings = js3corpus.load(raw_dir)
 
     rows = [{
+        "fields": structured(p),
         "id": p.identity,
         "board": p.board,
         "provider": p.provider,

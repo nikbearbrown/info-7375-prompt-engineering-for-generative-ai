@@ -14,18 +14,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_the_plan_shape(plan, run_log):
-    assert plan["plan_version"] == "P-v5"
-    assert len(plan["steps"]) == 15
-    assert len(plan["edges"]) == 26
-    assert len(plan["givens"]) == 8
+    assert plan["plan_version"] == "P-v6"
+    assert len(plan["steps"]) == 19
+    assert len(plan["edges"]) == 33
+    assert len(plan["givens"]) == 9
     assert run_log["shape"]["ok"] is True
     assert run_log["shape"]["rule1_mode"] == "declared_roots"
 
 
 def test_the_execution_order(run_log):
     assert run_log["shape"]["order"] == [
-        "V1", "C1", "F1", "I1", "T1", "T2", "V2", "E1",
-        "M1", "M2", "M3", "W1", "W2", "H1", "R1",
+        "V1", "C1", "D1", "F1", "I1", "S1", "S2", "S3", "T1", "T2",
+        "V2", "E1", "M1", "M2", "M3", "W1", "W2", "H1", "R1",
     ]
 
 
@@ -34,8 +34,8 @@ def test_every_condition_was_evaluated_and_none_failed(run_log, plan):
     reached. A report claiming 26 conditions were evaluated would be
     claiming the gate had been passed."""
     into_r1 = [e for e in plan["edges"] if e["to"] == "R1"]
-    assert len(into_r1) == 4
-    assert len(run_log["conditions"]) == len(plan["edges"]) - len(into_r1) == 22
+    assert len(into_r1) == 5
+    assert len(run_log["conditions"]) == len(plan["edges"]) - len(into_r1)
     assert [c for c in run_log["conditions"] if not c["ok"]] == []
 
 
@@ -67,7 +67,7 @@ def test_the_memory_numbers(diff):
     assert len(diff["changes"]) == 8        # 7 values, plus A6's retraction
     assert {c["label"] for c in diff["changes"]} == {"rules-changed"}
     assert len(diff["added"]) == 56
-    assert len(diff["unchanged"]) == 11
+    assert len(diff["unchanged"]) == 12   # A9 added a fifth capture hash
     assert len(diff["stale"]) == 67
 
 
@@ -136,3 +136,32 @@ def test_the_inherited_filter_was_not_touched():
     assert scorer.SCORER_VERSION == "S-v5"
     assert not (ROOT / "jobfilter").exists()
     assert not (ROOT / "inherited").exists()
+
+
+def test_the_liveness_numbers():
+    """A9. Two real captures, eleven days apart."""
+    d = json.loads((ROOT / "evidence" / "liveness-diff.json").read_text())
+    assert d["day1"]["observed_at"] == "2026-10-31"
+    assert d["day2"]["observed_at"] == "2026-11-11"
+    assert d["day1"]["live"] == 163
+    assert d["day2"]["live"] == 157
+    assert (d["gone"], d["new"], d["in_both"]) == (23, 17, 140)
+    assert d["day1"]["live"] - d["gone"] + d["new"] == d["day2"]["live"]
+    assert len(d["gone_ids"]) == 23 and len(d["new_ids"]) == 17
+
+
+def test_the_two_capture_sets_are_separate_and_both_verified(plan, run_log):
+    sets = {g.get("set") for g in plan["givens"] if g["kind"] == "capture"}
+    assert sets == {"js2-2026-11-11", "js1-2026-10-31"}
+    v1 = next(s for s in run_log["steps"] if s["id"] == "V1")
+    assert v1["summary"] == {"files": 5, "all_match": True}
+
+
+def test_v1_is_ordered_before_d1_reads_the_fixture(plan):
+    """The edge A9's prediction forgot, which is A4's mistake again."""
+    from plan import conditions as condmod
+    from plan import shape
+    order = shape.check(plan, condmod.REGISTRY)
+    assert order.index("V1") < order.index("D1")
+    assert {"from": "V1", "to": "D1",
+            "condition": "bytes_match_recorded_hashes"} in plan["edges"]

@@ -57,7 +57,7 @@ not rewrite the history to make it look clean.
 ```
 cd fall-2026/weiting-w/js4-plan-evidence-memory
 python3 -m pip install -r requirements-dev.txt
-python3 -m pytest -q                      # 176 tests
+python3 -m pytest -q                      # 190 tests
 
 python3 -m plan.runner --shape-only       # PLAN.md section 7, then stop
 python3 -m plan.runner                    # halts at the human gate, exit 2
@@ -70,10 +70,10 @@ point, no model, no SDK.
 ## The plan, as it runs
 
 ```
-V1 -> C1 -> F1 -> I1 -> T1 -> T2 -> V2 -> E1 -> M1 -> M2 -> M3 -> W1 -> W2 -> H1 -> R1
+V1 -> C1 -> D1 -> F1 -> I1 -> S1 -> S2 -> S3 -> T1 -> T2 -> V2 -> E1 -> M1 -> M2 -> M3 -> W1 -> W2 -> H1 -> R1
 ```
 
-15 steps, 26 edges, 8 givens, acyclic and executable. The order is a
+19 steps, 33 edges, 9 givens, acyclic and executable. The order is a
 topological sort of the edges — change `plan/plan.json` and the order
 changes, which is how amendment A4 was verified (it predicted the reorder
 before the code moved, and `reports/a4-predicted-effect.txt` names the order
@@ -86,9 +86,9 @@ an external given (`R-NOPRODUCER`), no two steps owning one output
 (`R-COLLISION`), and every edge naming a condition that exists
 (`R-NOCOND`). `PLAN.md` §7.
 
-**22 conditions were evaluated on the committed run and none failed.** Not 26:
-the run halts at `H1`, so the four edges into `R1` are never reached. A report
-claiming 26 would be claiming the gate had been passed.
+**28 conditions were evaluated on the committed run and none failed.** Not 33:
+the run halts at `H1`, so the five edges into `R1` are never reached. A report
+claiming 33 would be claiming the gate had been passed.
 
 ### The frozen plan refused itself, twice
 
@@ -144,34 +144,80 @@ is a fixture I wrote by hand, 42 in the trace against 99 in the claim, and
 `K2` catches it. It is a fixture, not a run, and it says so in its own first
 field.
 
-### 2. Versioned memory — and a two-day diff that is about me, not the market
+### 2. Two memories, and only one of them is about the world
 
-`reports/memory-diff.md`. 94 facts in two versions: day 1 **replayed** from
-JS3's committed record of F-v1 (not re-executed — F-v1 is not runnable code
-any more, `PLAN.md` §9.2), day 2 **derived** from a filter run in this
-process. Every fact carries a source from a closed list of six and there is
-no default.
+There are two versioned stores, and keeping them apart is the point.
 
-- **8 keys changed. Every one is labelled `rules-changed`.** The four capture
-  hashes are byte-identical across both versions, so nothing about the world
-  moved — my filter did. The report says the label was determined in advance
-  by there being one capture in the repository, and that the computation stays
-  for the day there are two (premortem P6).
-- **The stale write was rejected**, with the head at 2 before and after and
-  the log at 94 lines before and after. All three, because a store that
-  rejects the call and appends anyway would pass a check that read only the
-  return value (premortem P5).
-- **67 of day 2's 75 facts are stale by their own declaration**: written
-  today, observed 2026-11-11, 26 days old. `store.current()` returns `Stale`
-  for every one, and there is no accessor that would hand a caller the bare
-  value instead. `board/greenhouse:reddit/postings = 157` is the freshest
-  fact in the store and is not a count of Reddit's open roles; it is a count
-  of the roles in a file.
-- **One key was retracted.** F-v1 had a gate `G3_job_family` that stopped 26
-  postings; JS3's A1 replaced it. The store carried the value forward and
-  called it current — true by its own rules, false of both days. Day 2 now
-  writes `value: None`, which is not a zero. Found by a test, not by the
-  premortem and not by a condition (`FRICTIONAL.md` §8, amendment A6).
+**The seen-postings state — two real days.** `reports/liveness-diff.md`.
+Reddit's Greenhouse board, the same endpoint, eleven days apart, both real
+responses with hashes checked before the run reads them:
+
+| | version | observed | live postings |
+|---|---|---|---|
+| day 1 | 1 | **2026-10-31** | 163 |
+| day 2 | 2 | **2026-11-11** | 157 |
+
+**23 gone, 17 new, 140 in both.** `163 - 23 + 17 = 157`.
+
+Day 1 is JS1's capture, kept verbatim by JS2 as a fixture with its hash in
+JS2's `PROVENANCE.md`; day 2 is JS2's own capture. No simulation and no
+seeding — the two days are two days.
+
+**Fresh is not true, with a name.** Posting `7954598`, *Senior Business
+Engineer - Ads*. Version 1 holds `live = true`, observed 2026-10-31, written
+minutes ago. Version 2 holds `live = false`, because the board's own later
+response does not contain it. Without the retraction, `latest()` would still
+answer `true`, and a shortlist built from it would send me at a posting that
+is not there.
+
+The 23 are **retracted, not deleted**: `seen/<id>/live = false`, with the
+reason. Deleting the key would lose that I had seen the posting, and `false`
+is neither a missing value nor a zero.
+
+Asked for that key today the store returns a `Stale` wrapper, 26 days past
+its `max_age_days`. So it separates two different failures — the value was
+*wrong* (the posting had closed) and the observation is *old* — and a store
+that tracked only age would have called the wrong value fresh for the eleven
+days in between.
+
+**What 23 disappearances are not:** 23 roles filled. A posting can be
+unpublished, reposted under a new id, or moved. Nothing here can tell those
+apart, and the report says so where the number is.
+
+**The facts store — one set of bytes, two sets of rules.** 96 facts in two
+versions: day 1 **replayed** from JS3's committed record of F-v1, day 2
+**derived** from a filter run in this process. 8 keys changed and every label
+is `rules-changed`, because the four capture hashes behind them are
+byte-identical. **That is not a two-day diff, and the report says so.** It is
+a true statement about me, and premortem P6 predicted I would present a
+tautology as a finding — which I did, until re-reading the assignment made it
+obvious that a diff of two rule versions cannot contain a posting that is
+gone. Amendment **A9** is that correction; `reports/memory-diff.md` keeps the
+rules diff with the label it deserves.
+
+One key in the facts store was retracted for the same reason as the 23: F-v1
+had a gate `G3_job_family` that stopped 26 postings, JS3's A1 replaced it, and
+the store was carrying 26 forward as current — true by its own rules, false
+of both days (**A6**).
+
+**The stale write, rejected on both stores.** The seen state is the shared
+memory the assignment is about, so the rejection is shown there as well as on
+the facts store. A second writer holding a head that was current when it read
+it tries to mark posting `7954598` live again:
+
+```
+head 2 -> 2,   log 983 -> 983 lines,   value still false
+```
+
+All three checked, because a store that rejects the call and appends anyway
+would pass a check that read only the return value (premortem P5).
+
+**Every fact carries a source** from a closed list of six, with no default:
+`measured` for what the capture bytes say, `stated-by-source` for the
+employer's own words — a different claim — `replayed` for a record of a run
+that cannot be re-executed, then `derived`, `stated-by-me`, `claude-said`.
+67 of day 2's 76 facts in the facts store are stale by their own declaration:
+written today, observed 2026-11-11.
 
 ### 3. Two workers, one notes file — and what agreement is worth
 
@@ -279,10 +325,10 @@ visible; it cannot manufacture the human's attention.
 
 | budget | limit | observed |
 |---|---|---|
-| wall clock, whole run | 600 s | under 5 s |
-| wall clock, any step | 180 s | under 2 s |
-| bytes read | 128 MiB | 34.5 MB |
-| bytes written | 16 MiB | 2.4 MB |
+| wall clock, whole run | 600 s | under 8 s |
+| wall clock, any step | 180 s | under 3 s |
+| bytes read | 128 MiB | 42.6 MB |
+| bytes written | 16 MiB | 2.9 MB |
 | subprocesses | **12** | **12** |
 | `tools/call` | 200 | 56 |
 | network connections | 0 | 0 |
@@ -294,7 +340,7 @@ and three of the six numeric budgets turned out to be wrong — including
 because the runner enforced it elsewhere and spent nothing against the table
 line. Amendment A5, `FRICTIONAL.md` §5.
 
-The rest came nowhere near binding, and `bytes_read` is now four times the
+The rest came nowhere near binding, and `bytes_read` is now three times the
 observed figure. A budget that is never approached is not evidence of
 restraint; I left the limit loose rather than tuning it to this run's number,
 because a limit fitted to a result has stopped being a limit.
@@ -304,7 +350,7 @@ because a limit fitted to a result has stopped being a limit.
 different ways. The run opened no socket, so the run alone proves nothing
 (premortem P2).
 
-## Six amendments, all before the gate
+## Ten amendments, all before the gate
 
 Each has its predicted effect in `reports/a<N>-predicted-effect.txt`,
 committed before its code moved, and a test that pins it. Three of the six
@@ -321,6 +367,8 @@ document commits also carried code they should not have:
 | **A6** | a key a later day stops producing is retracted, not carried forward | a test pinning a number I expected |
 | **A7** | the `W2→R1` condition no longer requires a race to reproduce | running the folder in a second Linux environment |
 | **A8** | A7's *explanation* was wrong; the race is not determined by the machine. Measured over 12 repeats | the next run on the same machine, which tore |
+| **A9** | the two-day memory becomes two *real* days: the seen-postings state over 2026-10-31 and 2026-11-11 | re-reading the assignment, which asks for a posting that is gone |
+| **A10** | §4.1 says who may change a budget, and a test walks git to check the protocol was followed | re-reading the assignment: "budgets and who can change them" |
 
 Four of A5's five predictions held and one was wrong — `bytes_read` landed
 *below* the range I committed to, in the direction I had not written a clause
@@ -364,8 +412,9 @@ caught it was running the same command twice.
 | `SOURCES.md` | every byte and where it came from |
 | `SIGNOFF.md` | the checklist, unsigned |
 | `plan/plan.json` | the plan as data |
-| `reports/` | the matrix, the memory diff, the injection scan, the predicted and observed effects, the commit-boundary table |
+| `reports/` | the evidence matrix, the liveness diff, the rules diff, the injection scan, the predicted and observed effects, the commit-boundary table |
 | `evidence/` | hashes, corpus, decisions, both tool transcripts, the stale write, both unlocked-worker runs, the quarantined prompt, the sign-off refusals, and one log per invocation mode |
-| `memory/facts.jsonl` | 94 facts in two versions |
+| `memory/facts.jsonl` | 96 facts in two versions: rules, buckets, board counts |
+| `memory/seen.jsonl` | 983 lines: the seen-postings state over two real days |
 | `notes/` | what the workers wrote, locked and unlocked |
-| `tests/` | 176 tests |
+| `tests/` | 190 tests |

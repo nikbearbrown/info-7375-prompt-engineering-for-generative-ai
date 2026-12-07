@@ -1,5 +1,5 @@
 {
- "plan_version": "P-v5",
+ "plan_version": "P-v6",
  "document": "PLAN.md",
  "frozen_at": "2026-12-06",
  "roots": [
@@ -17,7 +17,8 @@
    "stated-by-source",
    "stated-by-me",
    "claude-said"
-  ]
+  ],
+  "day1_board_postings": 163
  },
  "budgets": {
   "wall_seconds_total": 600,
@@ -35,28 +36,36 @@
    "kind": "capture",
    "sha256": "f9e53e5f788db378e247d4ff7f0844b63c4cb070de21dd5b3ca2ba2abb607615",
    "bytes": 279785,
-   "why": "JS2's capture of 2026-11-11T00:18Z"
+   "why": "JS2's capture of 2026-11-11T00:18Z",
+   "set": "js2-2026-11-11",
+   "observed_at": "2026-11-11"
   },
   {
    "path": "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-ashby-linear.json",
    "kind": "capture",
    "sha256": "ac2e34215a8b41df85b357494c444e8df2505cc8d762cfd6951d7f9bd2e3d35a",
    "bytes": 467923,
-   "why": "JS2's capture of 2026-11-11T00:18Z"
+   "why": "JS2's capture of 2026-11-11T00:18Z",
+   "set": "js2-2026-11-11",
+   "observed_at": "2026-11-11"
   },
   {
    "path": "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-ashby-ramp.json",
    "kind": "capture",
    "sha256": "f35232d7d376223a043da726cb878931965773d6ed50f1097944b82d432ddcf5",
    "bytes": 2979308,
-   "why": "JS2's capture of 2026-11-11T00:18Z"
+   "why": "JS2's capture of 2026-11-11T00:18Z",
+   "set": "js2-2026-11-11",
+   "observed_at": "2026-11-11"
   },
   {
    "path": "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-lever-spotify.json",
    "kind": "capture",
    "sha256": "8303a53fde8c3ec9f000464ea0b04326d0ac50bf7f9a4f687db95418f52035de",
    "bytes": 813069,
-   "why": "JS2's capture of 2026-11-11T00:18Z"
+   "why": "JS2's capture of 2026-11-11T00:18Z",
+   "set": "js2-2026-11-11",
+   "observed_at": "2026-11-11"
   },
   {
    "path": "../js3-filter-tool-score/reports/f-v1-as-frozen.txt",
@@ -84,6 +93,15 @@
    "sha256": "c0ee1fc70edb6b0d4acd57da11af500888e27ebada383aec8bb5eb34bb386725",
    "bytes": 1140,
    "why": "hand-written fixture at the assignment's literal numbers (42 in the trace, 99 in the claim). PLAN.md 15, A4."
+  },
+  {
+   "path": "../js2-loop-tools-diff/evidence/fixtures/js1-greenhouse-reddit-20261031.json",
+   "kind": "capture",
+   "sha256": "8871e1bb5de49c071f3b661a7d59e5fc879b29c187dd0a90409521aa479b86d5",
+   "bytes": 290888,
+   "why": "JS1's capture of Reddit's Greenhouse board on 2026-10-31, kept verbatim by JS2. Day 1 of the seen-postings state. PLAN.md 10.6.",
+   "set": "js1-2026-10-31",
+   "observed_at": "2026-10-31"
   }
  ],
  "steps": [
@@ -95,14 +113,16 @@
     "../js2-loop-tools-diff/evidence/raw/20261111T001811Z-greenhouse-reddit.json",
     "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-ashby-linear.json",
     "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-ashby-ramp.json",
-    "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-lever-spotify.json"
+    "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-lever-spotify.json",
+    "../js2-loop-tools-diff/evidence/fixtures/js1-greenhouse-reddit-20261031.json"
    ],
    "outputs": [
     "evidence/bytes-verified.json"
    ],
    "permissions": {
     "read": [
-     "../js2-loop-tools-diff/evidence/raw/*"
+     "../js2-loop-tools-diff/evidence/raw/*",
+     "../js2-loop-tools-diff/evidence/fixtures/*"
     ],
     "write": [
      "evidence/*"
@@ -433,6 +453,109 @@
    "stop": "R-INJECT"
   },
   {
+   "id": "D1",
+   "title": "load JS1's 2026-10-31 capture of the Reddit board",
+   "module": "plan.steps.d1_load_day1",
+   "inputs": [
+    "../js2-loop-tools-diff/evidence/fixtures/js1-greenhouse-reddit-20261031.json"
+   ],
+   "outputs": [
+    "evidence/board-day1.json"
+   ],
+   "permissions": {
+    "read": [
+     "../js2-loop-tools-diff/evidence/fixtures/*"
+    ],
+    "write": [
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 20,
+   "stop": "R-CORPUS"
+  },
+  {
+   "id": "S1",
+   "title": "write the seen-postings state at version 1 (2026-10-31)",
+   "module": "plan.steps.s1_seen_day1",
+   "inputs": [
+    "evidence/board-day1.json"
+   ],
+   "outputs": [
+    "memory/seen.jsonl",
+    "memory/seen-head.json"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*",
+     "memory/*"
+    ],
+    "write": [
+     "memory/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 20,
+   "stop": "R-MEM"
+  },
+  {
+   "id": "S2",
+   "title": "version 2 (2026-11-11), retract what is gone, one stale write",
+   "module": "plan.steps.s2_seen_day2",
+   "inputs": [
+    "evidence/board-day1.json",
+    "evidence/corpus.json",
+    "memory/seen.jsonl",
+    "memory/seen-head.json"
+   ],
+   "outputs": [
+    "evidence/stale-write-seen.txt"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*",
+     "memory/*"
+    ],
+    "write": [
+     "memory/*",
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 20,
+   "stop": "R-MEM",
+   "appends": [
+    "memory/seen.jsonl",
+    "memory/seen-head.json"
+   ]
+  },
+  {
+   "id": "S3",
+   "title": "the liveness diff, and fresh-is-not-true by name",
+   "module": "plan.steps.s3_liveness_diff",
+   "inputs": [
+    "memory/seen.jsonl",
+    "evidence/board-day1.json"
+   ],
+   "outputs": [
+    "reports/liveness-diff.md",
+    "evidence/liveness-diff.json"
+   ],
+   "permissions": {
+    "read": [
+     "memory/*",
+     "evidence/*"
+    ],
+    "write": [
+     "reports/*",
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 20,
+   "stop": "R-MEM"
+  },
+  {
    "id": "H1",
    "title": "halt: print what the human must check by hand",
    "module": null,
@@ -611,6 +734,47 @@
    "from": "V2",
    "to": "E1",
    "condition": "given_matches_recorded_hash"
+  },
+  {
+   "from": "V1",
+   "to": "D1",
+   "condition": "bytes_match_recorded_hashes"
+  },
+  {
+   "from": "D1",
+   "to": "S1",
+   "condition": "day1_board_is_163_postings"
+  },
+  {
+   "from": "S1",
+   "to": "S2",
+   "condition": "every_fact_carries_a_source_label",
+   "args": {
+    "facts": "memory/seen.jsonl"
+   }
+  },
+  {
+   "from": "C1",
+   "to": "S2",
+   "condition": "corpus_is_452_with_157_bodyless"
+  },
+  {
+   "from": "S2",
+   "to": "S3",
+   "condition": "stale_write_was_rejected_and_head_did_not_move",
+   "args": {
+    "report": "evidence/stale-write-seen.txt"
+   }
+  },
+  {
+   "from": "S3",
+   "to": "H1",
+   "condition": "nothing"
+  },
+  {
+   "from": "S3",
+   "to": "R1",
+   "condition": "liveness_diff_names_a_posting_that_is_gone"
   }
  ]
 }

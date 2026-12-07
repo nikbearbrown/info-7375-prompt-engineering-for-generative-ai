@@ -99,24 +99,32 @@ def test_the_fact_count(flat):
 
 
 def test_the_changed_key_count(flat, diff):
-    assert f"**{len(diff['changes'])} keys changed." in flat
+    n = len(diff["changes"])
+    assert f"{n} keys changed and every label is `rules-changed`" in flat
     assert {c["label"] for c in diff["changes"]} == {"rules-changed"}
+    assert "That is not a two-day diff" in flat
 
 
 def test_the_stale_counts_and_age(flat, diff):
-    day2_facts = [json.loads(l) for l in
-                  (ROOT / "memory/facts.jsonl").read_text().splitlines() if l.strip()]
-    v2_keys = {f["key"] for f in day2_facts}
+    facts = [json.loads(l) for l in
+             (ROOT / "memory/facts.jsonl").read_text().splitlines() if l.strip()]
+    v2_keys = {f["key"] for f in facts if f["version"] == 2}
     age = next(iter({r["age_days"] for r in diff["stale"]}))
-    assert f"**{len(diff['stale'])} of day 2's {len(v2_keys)} facts are stale" in flat
-    assert f"{age} days old" in flat
+    assert (f"{len(diff['stale'])} of day 2's {len(v2_keys)} facts in the "
+            f"facts store are stale") in flat
+    assert f"{age} days past its `max_age_days`" in flat
 
 
 def test_the_stale_write_figures(flat):
-    st = tail("evidence/stale-write.txt")
-    assert st["rejected"] is True
-    assert (f"the head at {st['head_before']} before and after and the log at "
-            f"{st['lines_before']} lines before and after") in flat
+    """A9: both stores reject it, and the README quotes the seen store."""
+    facts_store = tail("evidence/stale-write.txt")
+    seen_store = tail("evidence/stale-write-seen.txt")
+    assert facts_store["rejected"] is True
+    assert seen_store["rejected"] is True
+    assert (f"head {seen_store['head_before']} -> {seen_store['head_after']}, "
+            f"log {seen_store['lines_before']} -> {seen_store['lines_after']} "
+            f"lines, value still false") in flat
+    assert "rejected on both stores" in flat
 
 
 def test_the_retracted_gate_figure(flat, diff):
@@ -125,12 +133,26 @@ def test_the_retracted_gate_figure(flat, diff):
     assert f"a gate `G3_job_family` that stopped {r['day1']} postings" in flat
 
 
-def test_the_reddit_board_count(flat):
-    facts = [json.loads(l) for l in
-             (ROOT / "memory/facts.jsonl").read_text().splitlines() if l.strip()]
-    v = next(f["value"] for f in facts
-             if f["key"] == "board/greenhouse:reddit/postings")
-    assert f"`board/greenhouse:reddit/postings = {v}`" in flat
+def test_the_liveness_figures_in_the_readme(flat):
+    """A9: the two-day diff the assignment asks for."""
+    d = json.loads((ROOT / "evidence" / "liveness-diff.json").read_text())
+    assert (f"**{d['gone']} gone, {d['new']} new, {d['in_both']} in both.**"
+            in flat)
+    assert d["arithmetic"].replace(" ", "") in flat.replace(" ", "")
+    assert f"| day 1 | 1 | **{d['day1']['observed_at']}** | {d['day1']['live']} |" in flat
+    assert f"| day 2 | 2 | **{d['day2']['observed_at']}** | {d['day2']['live']} |" in flat
+    c = d["fresh_is_not_true"]
+    assert f"`{c['id']}`" in flat and c["title"] in flat
+    assert "23 roles filled" in flat
+
+
+def test_the_two_stores_are_both_named(flat):
+    seen = len([l for l in (ROOT / "memory/seen.jsonl").read_text().splitlines()
+                if l.strip()])
+    facts = len([l for l in (ROOT / "memory/facts.jsonl").read_text().splitlines()
+                 if l.strip()])
+    assert f"{facts} facts in two versions" in flat
+    assert f"{seen} lines" in flat
 
 
 # -- workers ---------------------------------------------------------------

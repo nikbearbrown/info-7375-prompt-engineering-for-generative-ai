@@ -13,6 +13,7 @@ identical across both versions:
 20261111T001812Z-ashby-linear.json           ac2e34215a8b41df...
 20261111T001812Z-ashby-ramp.json             f35232d7d376223a...
 20261111T001812Z-lever-spotify.json          8303a53fde8c3ec9...
+js1-greenhouse-reddit-20261031.json          8871e1bb5de49c07...
 ```
 
 So every change below is a change in my rules. That is not a finding.
@@ -25,7 +26,7 @@ label stops being free. Today it is free and the report says so.
 
 ## What changed
 
-8 keys changed, 56 appeared, 11 are identical.
+8 keys changed, 56 appeared, 12 are identical.
 
 | key | day 1 | day 2 | label |
 |---|---|---|---|
@@ -65,7 +66,7 @@ by the premortem and not by an edge condition. PLAN.md 15, A6.
 
 ## Fresh is not true
 
-67 of the 75 facts in day 2 are **stale by
+67 of the 76 facts in day 2 are **stale by
 their own declaration**: written today, about a world observed on
 2026-11-11. `store.current()` returns `Stale` for every one of them,
 and there is no accessor that would hand a caller the bare value

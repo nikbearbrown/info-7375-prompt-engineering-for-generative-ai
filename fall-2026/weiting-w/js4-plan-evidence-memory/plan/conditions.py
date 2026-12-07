@@ -230,15 +230,19 @@ def at_least_one_check_caught_the_plant(ctx: Ctx) -> Result:
 # --------------------------------------------------------------------------
 
 def every_fact_carries_a_source_label(ctx: Ctx) -> Result:
+    # A9: parameterised, because there are two stores now -- the facts store
+    # and the seen-postings store -- and they obey the same rules.
+    rel = ctx.args.get("facts", "memory/facts.jsonl")
     allowed = set(ctx.plan["constants"]["source_labels"])
-    facts = [json.loads(l) for l in ctx.lines("memory/facts.jsonl")]
+    facts = [json.loads(l) for l in ctx.lines(rel)]
     missing = [f["key"] for f in facts if not f.get("source")]
     unknown = sorted({f.get("source") for f in facts
                       if f.get("source") and f["source"] not in allowed})
     return Result(
         "every_fact_carries_a_source_label",
         ok=not missing and not unknown,
-        observed={"facts": len(facts), "without_source": len(missing),
+        observed={"store": rel, "facts": len(facts),
+                  "without_source": len(missing),
                   "labels_used": sorted({f["source"] for f in facts if f.get("source")}),
                   "labels_not_in_the_closed_list": unknown},
         expected={"without_source": 0, "labels_not_in_the_closed_list": []},
@@ -246,7 +250,9 @@ def every_fact_carries_a_source_label(ctx: Ctx) -> Result:
 
 
 def stale_write_was_rejected_and_head_did_not_move(ctx: Ctx) -> Result:
-    report = json.loads(ctx.text("evidence/stale-write.txt").split("\n--- json ---\n")[1])
+    # A9: parameterised for the same reason.
+    rel = ctx.args.get("report", "evidence/stale-write.txt")
+    report = json.loads(ctx.text(rel).split("\n--- json ---\n")[1])
     ok = (report["rejected"] is True
           and report["head_before"] == report["head_after"]
           and report["lines_before"] == report["lines_after"])
@@ -276,6 +282,43 @@ def diff_labels_every_change(ctx: Ctx) -> Result:
         expected={"unlabelled": []},
         note="with one capture in the repository the label is determined in "
              "advance; premortem P6",
+    )
+
+
+def day1_board_is_163_postings(ctx: Ctx) -> Result:
+    """A9. JS1's capture of Reddit's Greenhouse board, 2026-10-31."""
+    board = ctx.json("evidence/board-day1.json")
+    expected = ctx.plan["constants"]["day1_board_postings"]
+    return Result(
+        "day1_board_is_163_postings",
+        ok=len(board["postings"]) == expected,
+        observed={"postings": len(board["postings"]),
+                  "observed_at": board["observed_at"],
+                  "board": board["board"]},
+        expected={"postings": expected, "observed_at": "2026-10-31"},
+        note="the second real observation in this repository, and the only "
+             "reason the two-day diff is about the world rather than about my "
+             "rules",
+    )
+
+
+def liveness_diff_names_a_posting_that_is_gone(ctx: Ctx) -> Result:
+    """A9. Fresh is not true, with an id, a title and both captures behind it."""
+    d = ctx.json("evidence/liveness-diff.json")
+    case = d.get("fresh_is_not_true")
+    ok = bool(case
+              and case.get("id")
+              and case.get("memory_says_live_as_of")
+              and case.get("absent_from")
+              and case.get("title"))
+    return Result(
+        "liveness_diff_names_a_posting_that_is_gone",
+        ok=ok and d["gone"] > 0,
+        observed={"gone": d["gone"], "new": d["new"], "in_both": d["in_both"],
+                  "named_case": (case or {}).get("id")},
+        expected={"gone": "> 0", "named_case": "an id, a title and two dates"},
+        note="a count of disappearances is not a count of roles filled; "
+             "reports/liveness-diff.md says so where the number is",
     )
 
 
@@ -425,6 +468,8 @@ REGISTRY = {
         transcript_is_well_formed,
         at_least_one_check_caught_the_plant,
         every_fact_carries_a_source_label,
+        day1_board_is_163_postings,
+        liveness_diff_names_a_posting_that_is_gone,
         stale_write_was_rejected_and_head_did_not_move,
         diff_labels_every_change,
         locked_notes_have_no_torn_line,
