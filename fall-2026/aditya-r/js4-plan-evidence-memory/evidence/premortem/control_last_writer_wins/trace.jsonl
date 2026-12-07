@@ -1,0 +1,12 @@
+{"event": "base v1 written (Oct 30 Databricks, REPLAY)", "monotonic_ns": 332561112139666, "utc": "2026-12-06T20:58:44Z", "watcher": "harness"}
+{"attempt": 1, "event": "W-AB read head", "monotonic_ns": 332561164820875, "utc": "2026-12-06T20:58:45Z", "version": 1, "watcher": "W-AB"}
+{"event": "W-AB waiting at barrier", "monotonic_ns": 332561165282000, "utc": "2026-12-06T20:58:45Z", "watcher": "W-AB"}
+{"attempt": 1, "event": "W-GH read head", "monotonic_ns": 332561171867291, "utc": "2026-12-06T20:58:45Z", "version": 1, "watcher": "W-GH"}
+{"event": "W-GH waiting at barrier", "monotonic_ns": 332561172378625, "utc": "2026-12-06T20:58:45Z", "watcher": "W-GH"}
+{"event": "both watchers have read the head; releasing W-GH only", "monotonic_ns": 332561178030125, "utc": "2026-12-06T20:58:45Z", "watcher": "harness"}
+{"event": "W-GH released", "monotonic_ns": 332561184999791, "utc": "2026-12-06T20:58:45Z", "watcher": "W-GH"}
+{"attempt": 1, "boards_not_fully_observed": ["greenhouse:js2-no-such-board-zzz"], "budgets_sha256": "958f8ce72c04443d333c149d14b6f4d2ad94a77b5532d4d277441dcb9c36cc82", "event": "W-GH wrote", "events": 312, "monotonic_ns": 332561269064583, "transport_failures": [], "utc": "2026-12-06T20:58:45Z", "version": 2, "watcher": "W-GH"}
+{"event": "W-GH finished; releasing W-AB", "monotonic_ns": 332561276547625, "utc": "2026-12-06T20:58:45Z", "v2_sha256": null, "watcher": "harness"}
+{"event": "W-AB released", "monotonic_ns": 332561277648666, "utc": "2026-12-06T20:58:45Z", "watcher": "W-AB"}
+{"attempt": 1, "boards_not_fully_observed": [], "budgets_sha256": "958f8ce72c04443d333c149d14b6f4d2ad94a77b5532d4d277441dcb9c36cc82", "event": "W-AB wrote", "events": 155, "monotonic_ns": 332561316936625, "transport_failures": [], "utc": "2026-12-06T20:58:45Z", "version": 2, "watcher": "W-AB"}
+{"event": "W-AB finished", "monotonic_ns": 332561323183875, "utc": "2026-12-06T20:58:45Z", "v2_sha256": null, "watcher": "harness"}

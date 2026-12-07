@@ -1,0 +1,105 @@
+{
+ "run": "day2-2026-12-06",
+ "checked_at": "2026-12-06T06:05:55Z",
+ "result": "passed",
+ "problems": [],
+ "workers": {
+  "anthropic": {
+   "status": "finished",
+   "recomputed": {
+    "postings": 667,
+    "new": 0,
+    "reappeared": 0,
+    "still_listed": 667,
+    "not_listed": 0,
+    "listed_in_memory": 667
+   },
+   "field_claims_checked": 0,
+   "negative_claims": {
+    "checked": 0,
+    "holds": 0,
+    "unverified": 0,
+    "contradicted": 0,
+    "unverified_cases": [],
+    "contradicted_cases": []
+   },
+   "lookups_checked": 2,
+   "postings_version_started": 3,
+   "memory_versions_written": [
+    5
+   ],
+   "notes_versions_written": [
+    5
+   ]
+  },
+  "openai": {
+   "status": "finished",
+   "recomputed": {
+    "postings": 884,
+    "new": 0,
+    "reappeared": 0,
+    "still_listed": 884,
+    "not_listed": 0,
+    "listed_in_memory": 884
+   },
+   "field_claims_checked": 0,
+   "negative_claims": {
+    "checked": 0,
+    "holds": 0,
+    "unverified": 0,
+    "contradicted": 0,
+    "unverified_cases": [],
+    "contradicted_cases": []
+   },
+   "lookups_checked": 0,
+   "postings_version_started": 3,
+   "memory_versions_written": [
+    4
+   ],
+   "notes_versions_written": [
+    4
+   ]
+  }
+ },
+ "memory_chain": {
+  "postings": {
+   "versions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "rejected_writes": 2
+  },
+  "notes": {
+   "versions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "rejected_writes": 2
+  }
+ },
+ "two_run_diff": {
+  "anthropic": {
+   "earlier": "day1-2026-12-05",
+   "earlier_count": 667,
+   "now_count": 667,
+   "only_now": 0,
+   "only_earlier": 0,
+   "in_both": 667
+  },
+  "openai": {
+   "earlier": "day1-2026-12-05",
+   "earlier_count": 884,
+   "now_count": 884,
+   "only_now": 0,
+   "only_earlier": 0,
+   "in_both": 884
+  }
+ },
+ "imports": "none of the agent's code"
+}

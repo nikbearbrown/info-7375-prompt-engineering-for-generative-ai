@@ -1,0 +1,27 @@
+# step V check on the LIVE day-2 run run-20261204T175113Z-77684b (preserved copy, identical to out/; see evidence/runs/live-day2/MANIFEST.json) - 2026-12-04T17:52:33Z
+$ .venv/bin/python checks/stripe_liveness.py evidence/runs/live-day2/run-20261204T175113Z-77684b
+listing outcome: accepted | listing observed_at: 2026-12-04T17:51:13.541801Z
+posting_id  A(listing)  B(status)  B(verdict)  claimed   lookup observed_at           result
+5601879     absent      404        gone        gone      2026-12-04T17:51:13.963776Z  agree
+6717520     absent      404        gone        gone      2026-12-04T17:51:14.083250Z  agree
+7337544     absent      404        gone        gone      2026-12-04T17:51:14.181454Z  agree
+7554002     absent      404        gone        gone      2026-12-04T17:51:14.294176Z  agree
+7663023     absent      404        gone        gone      2026-12-04T17:51:14.399862Z  agree
+7882492     absent      404        gone        gone      2026-12-04T17:51:14.489455Z  agree
+7913700     absent      404        gone        gone      2026-12-04T17:51:14.586061Z  agree
+7961101     absent      404        gone        gone      2026-12-04T17:51:14.714458Z  agree
+7962437     absent      404        gone        gone      2026-12-04T17:51:14.813681Z  agree
+7978915     absent      404        gone        gone      2026-12-04T17:51:14.911075Z  agree
+7994330     absent      404        gone        gone      2026-12-04T17:51:15.018629Z  agree
+7997555     absent      404        gone        gone      2026-12-04T17:51:15.116748Z  agree
+8007692     absent      404        gone        gone      2026-12-04T17:51:15.219607Z  agree
+8023524     absent      404        gone        gone      2026-12-04T17:51:15.311194Z  agree
+8031833     absent      404        gone        gone      2026-12-04T17:51:15.418270Z  agree
+8049722     absent      404        gone        gone      2026-12-04T17:51:15.548826Z  agree
+8069506     absent      404        gone        gone      2026-12-04T17:51:15.646916Z  agree
+8076108     absent      404        gone        gone      2026-12-04T17:51:15.755336Z  agree
+8079783     absent      404        gone        gone      2026-12-04T17:51:15.855254Z  agree
+8090126     absent      404        gone        gone      2026-12-04T17:51:15.955681Z  agree
+looked up: 20; claimed gone with A absent and B 404: 20
+RESULT: PASS
+exit 0

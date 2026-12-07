@@ -19,9 +19,13 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from urllib.parse import urlparse
 
-HOME = Path(__file__).resolve().parents[2]
-FILTER_RESULTS = HOME / "eng_job_3" / "output" / "filter_results.json"
-RAW_DIR = HOME / "eng_job 2" / "output" / "raw"
+# Inputs are read from the bundled copies in inputs/ (built by js4/bundle_inputs.py from the
+# JS2/JS3 originals, which are listed with their sha256 in inputs/MANIFEST.json). The project
+# therefore runs from a clean extraction without the sibling eng_job_3 / "eng_job 2" folders.
+REPO = Path(__file__).resolve().parents[1]
+INPUTS = REPO / "inputs"
+FILTER_RESULTS = INPUTS / "js3" / "filter_results_passed.json"
+RAW_DIR = INPUTS / "js2_raw"
 
 # company -> (ats, raw file). Explicit, so the demo files in RAW_DIR are never picked up.
 SOURCES: dict[str, tuple[str, Path]] = {

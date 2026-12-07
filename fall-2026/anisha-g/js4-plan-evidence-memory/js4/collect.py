@@ -1,0 +1,58 @@
+"""COPIED from my JS3 js3/collect.py (2026-11-25) for JS4; changes for JS4 are marked "JS4:".
+Collector (FILTER.md section 3). One pass over boards.json, at most 5 boards (my JS2 budget). A failed board is
+reported as failed, never as 0 postings. Writes data/corpus.jsonl.gz and data/collection_summary.json.
+Run:  python3 -m js3.collect"""
+import gzip, hashlib, json, sys, time
+from pathlib import Path
+from js4.policy import Policy
+from js4.textio import html_to_text
+
+MAX_BOARDS = 5
+URLS = {"greenhouse": "https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true",
+        "lever": "https://api.lever.co/v0/postings/{slug}?mode=json"}
+
+def parse_board(ats, slug, body):
+    data = json.loads(body)
+    out = []
+    if ats == "greenhouse":
+        if not isinstance(data, dict) or not isinstance(data.get("jobs"), list): raise ValueError("no 'jobs' list")
+        for j in data["jobs"]:
+            loc = (j.get("location") or {}).get("name") if isinstance(j.get("location"), dict) else None
+            out.append({"id": f"greenhouse:{slug}:{j['id']}", "title": (j.get("title") or "").strip(), "location": loc or None,
+                        "url": j.get("absolute_url"), "text": html_to_text(j.get("content") or "")})
+    elif ats == "lever":
+        if not isinstance(data, list): raise ValueError("Lever response is not a list")
+        for j in data:
+            parts = [j.get("descriptionPlain") or ""]
+            for l in j.get("lists") or []:
+                parts += [l.get("text") or "", html_to_text(l.get("content") or "")]
+            parts.append(j.get("additionalPlain") or "")
+            loc = (j.get("categories") or {}).get("location")
+            out.append({"id": f"lever:{slug}:{j['id']}", "title": (j.get("text") or "").strip(), "location": loc or None,
+                        "url": j.get("hostedUrl"), "text": "\n".join(p.strip() for p in parts if p and p.strip())})
+    else:
+        raise ValueError(f"unknown ATS {ats}")
+    return out
+
+def collect(boards, fetch, timeout=30):
+    postings, summary = [], {}
+    for i, b in enumerate(boards):
+        key = f"{b.get('ats')}:{b.get('slug')}"
+        if i >= MAX_BOARDS:
+            summary[key] = {"status": "not-reached", "n": None, "error": f"over the {MAX_BOARDS}-board budget"}; continue
+        url = URLS.get(b.get("ats"), "").format(slug=b.get("slug"))
+        rec = {"url": url, "status": "failed", "n": None, "error": "", "http": None, "bytes": None, "sha256": None}
+        summary[key] = rec
+        try:
+            r = fetch(url, timeout)
+            rec.update(http=r.status, bytes=len(r.body), sha256=hashlib.sha256(r.body).hexdigest())
+            if r.status != 200: rec["error"] = f"HTTP {r.status}"; continue
+            ps = parse_board(b["ats"], b["slug"], r.body)
+            data = json.loads(r.body)                                                   # JS4: raw item count (PLAN v1.1 10.2)
+            raw_n = len(data.get("jobs", [])) if isinstance(data, dict) else len(data)
+            rec.update(status="ok", n=len(ps), raw_items=raw_n); postings += ps
+        except Exception as e:
+            rec["error"] = f"{type(e).__name__}: {e}"
+    return postings, summary
+
+# JS4: the JS3 main() is not copied; js4/workers.py and js4/run.py call collect().

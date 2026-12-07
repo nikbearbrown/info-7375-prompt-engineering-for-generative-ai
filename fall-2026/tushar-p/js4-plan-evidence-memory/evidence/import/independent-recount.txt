@@ -1,0 +1,20 @@
+# independent recount (checks/import_recount.py imports nothing from agent/) - 2026-12-04T17:43:51Z
+$ .venv/bin/python checks/import_recount.py ../js3-filter-tool-score/evidence/runs/live-text-1 out --expect 777,170,32
+source run: run-20261122T042828Z-07c6f0
+board               source_unique  memory_postings  same_id_set
+greenhouse/stripe             777              777  yes
+ashby/notion                  170              170  yes
+ashby/linear                   32               32  yes
+total                         979              979
+expected counts [777, 170, 32]: match
+memory version 1; v1 snapshot equals memory.json: True
+sha256 ok  004b9199201e67a0be917766c6ebf8bd77f56ebbc68f96f32b61c62168f7ffc1  ../js3-filter-tool-score/evidence/runs/live-text-1/summary.json
+sha256 ok  2575e318f56cec83400a32ecf7bf255c42c4d96e60ada6216fdcb5849c258320  ../js3-filter-tool-score/evidence/runs/live-text-1/trace.jsonl
+sha256 ok  38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed  ../js3-filter-tool-score/evidence/runs/live-text-1/pre-run-state.json
+sha256 ok  78a087fe628c25c24c7be9cfdf37f684dfd8c4f0e9b78564e4e67c2c3f6d3bca  ../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw
+sha256 ok  17b10f5c326f329473b75cff44af282f1feebf4a076b991fbf1c9cca6f597c49  ../js3-filter-tool-score/evidence/runs/live-text-1/raw/ashby/notion/attempt-1.raw
+sha256 ok  524afb88861691052c5918efaf370df9b48f14b41ba76b99bef637cfbc227c4c  ../js3-filter-tool-score/evidence/runs/live-text-1/raw/ashby/linear/attempt-1.raw
+observation times in memory: ['2026-11-22T04:28:28Z']; import time: 2026-12-04T17:43:44.268004Z
+label: 'imported from JS3 run-20261122T042828Z'; source label: import:JS3; run ID: run-20261122T042828Z-07c6f0
+RESULT: PASS
+exit 0

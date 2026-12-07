@@ -48,11 +48,13 @@ Score distribution: {'60': 26, '100': 9}. 9 postings share the cut-off score, so
 | summary.json | live_count matches live entries in liveness_results.json | pass | cross_check |
 | summary.json | every top_5_by_score posting is live in liveness_results.json (same board, id, title) | pass | cross_check |
 | summary.json | gone_count matches gone entries in liveness_results.json | pass | cross_check |
-| summary.json | trace.jsonl records the actions, including write_summary for this run_label | pass | cross_check |
+| summary.json | trace.jsonl records the actions, including write_summary for this run_label | pass | trace_check |
+| summary.json | live_count matches live_postings recorded in trace.jsonl | pass | trace_check |
 | summary_with_error.json | live_count matches live entries in liveness_results.json | fail | cross_check |
 | summary_with_error.json | every top_5_by_score posting is live in liveness_results.json (same board, id, title) | pass | cross_check |
 | summary_with_error.json | gone_count matches gone entries in liveness_results.json | pass | cross_check |
-| summary_with_error.json | trace.jsonl records the actions, including write_summary for this run_label | pass | cross_check |
+| summary_with_error.json | trace.jsonl records the actions, including write_summary for this run_label | pass | trace_check |
+| summary_with_error.json | live_count matches live_postings recorded in trace.jsonl | fail | trace_check |
 
 Planted error (live_count + 10 in summary_with_error.json): **caught**.
 

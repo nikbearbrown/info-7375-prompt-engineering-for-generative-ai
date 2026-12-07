@@ -1,0 +1,63 @@
+{
+ "version": 1,
+ "notes": {
+  "ashby/notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0": {
+   "A": [
+    {
+     "key": "ashby/notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0",
+     "worker": "A",
+     "run": "premortem",
+     "memory_version": 2,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 1",
+     "quote": "agents",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/1fcff8ac-eb85-47f9-9206-62937dcb1f3b": {
+   "A": [
+    {
+     "key": "ashby/openai/1fcff8ac-eb85-47f9-9206-62937dcb1f3b",
+     "worker": "A",
+     "run": "premortem",
+     "memory_version": 2,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "keep",
+     "reason": "score 6",
+     "quote": "AWS, LLM, Software Engineer, inference",
+     "source": {
+      "score": 6,
+      "rejected_by": []
+     }
+    }
+   ]
+  },
+  "ashby/openai/35a63caa-1dc7-4c27-adad-2a9f2ea44142": {
+   "A": [
+    {
+     "key": "ashby/openai/35a63caa-1dc7-4c27-adad-2a9f2ea44142",
+     "worker": "A",
+     "run": "premortem",
+     "memory_version": 2,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 1",
+     "quote": "agents",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

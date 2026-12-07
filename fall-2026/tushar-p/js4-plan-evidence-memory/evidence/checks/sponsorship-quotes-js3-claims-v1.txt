@@ -1,0 +1,25 @@
+OFFLINE check on saved JS3 evidence (read-only); not a JS4 run
+$ .venv/bin/python checks/sponsorship_quotes.py ../js3-filter-tool-score/evidence/claims/claims-v1.jsonl ../js3-filter-tool-score/evidence/claims/raw
+exit 0
+sponsorship claims: 17 in 17 posting records
+locator          posting_id                             claim date (sent_at)        JS3 label      quote check  request file
+line 1 claim 3   6042172                                2026-11-23T23:33:15-05:00   insufficient   no quote     -
+line 2 claim 3   7476555                                2026-11-23T23:33:23-05:00   insufficient   no quote     -
+line 3 claim 3   7292520                                2026-11-23T23:33:32-05:00   insufficient   no quote     -
+line 4 claim 3   8131144                                2026-11-23T23:33:39-05:00   insufficient   no quote     -
+line 5 claim 3   8243617                                2026-11-23T23:33:46-05:00   insufficient   no quote     -
+line 6 claim 3   8212508                                2026-11-23T23:33:52-05:00   insufficient   no quote     -
+line 7 claim 4   8128744                                2026-11-23T23:34:00-05:00   insufficient   no quote     -
+line 8 claim 3   7235875                                2026-11-23T23:34:10-05:00   insufficient   no quote     -
+line 9 claim 4   85947779-6b87-466a-98bc-30a640448c28   2026-11-23T23:34:13-05:00   insufficient   no quote     -
+line 10 claim 3  297b4ece-765f-4eea-b1b8-46057cb6501f   2026-11-23T23:34:17-05:00   insufficient   no quote     -
+line 11 claim 3  e3d8dc06-da05-4e9d-a143-2e9c51fa3d51   2026-11-23T23:34:20-05:00   insufficient   no quote     -
+line 12 claim 3  ca74504a-9b91-4ce3-b0df-97919b46e749   2026-11-23T23:34:24-05:00   insufficient   no quote     -
+line 13 claim 3  e32799d2-8ef8-4803-8189-c72514afa816   2026-11-23T23:34:27-05:00   insufficient   no quote     -
+line 14 claim 3  d82a0b31-59b8-4699-ae8d-6fb3fe47518c   2026-11-23T23:34:31-05:00   insufficient   no quote     -
+line 15 claim 3  8c0bf773-e536-45c9-9a6c-8ee478148cc8   2026-11-23T23:34:35-05:00   insufficient   no quote     -
+line 16 claim 4  06c2599d-4dd5-4f97-843f-7194b546f042   2026-11-23T23:34:38-05:00   insufficient   no quote     -
+line 17 claim 3  0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f   2026-11-23T23:34:42-05:00   insufficient   no quote     -
+non-empty quotes: 0; found and attributed: 0; empty quotes: 17
+note: a found quote is not entailment and not current employer policy; labels are not upgraded
+RESULT: NOTHING TO CHECK - every sponsorship claim has an empty quote, so no quote was verified

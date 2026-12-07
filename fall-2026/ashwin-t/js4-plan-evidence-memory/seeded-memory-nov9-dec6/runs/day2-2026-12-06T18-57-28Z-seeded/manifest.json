@@ -1,0 +1,95 @@
+{
+ "allow_list": {
+  "host": "boards-api.greenhouse.io",
+  "paths": [
+   "/v1/boards/{board}/jobs?content=true",
+   "/v1/boards/{board}/jobs/{id}"
+  ]
+ },
+ "baseline": {
+  "hash": "346ed5264d8a1dd12f2253c53b421d3062b0f33bd7048eb32cc33999ee6ca614",
+  "revision": 1,
+  "snapshot": "baseline-memory.json",
+  "snapshot_doc_hash": "346ed5264d8a1dd12f2253c53b421d3062b0f33bd7048eb32cc33999ee6ca614"
+ },
+ "boards": [
+  "greenhouse/klaviyo",
+  "greenhouse/hubspotjobs"
+ ],
+ "budgets": {
+  "anomaly_drop_fraction": 0.2,
+  "changed_by": "Ashwin Thankachan (PLAN.md v2 section 6, accepted 2026-11-30)",
+  "collection": {
+   "initial": 2,
+   "retries": 2
+  },
+  "commit_seconds": 10.0,
+  "historical": {
+   "initial": 2,
+   "retries": 2
+  },
+  "liveness": {
+   "initial": 2,
+   "retries": 2
+  },
+  "max_attempts": 12,
+  "request_timeout_seconds": 10.0,
+  "retry_delay_seconds": 1.0,
+  "runtime_model_calls": 0,
+  "schema_version": 1,
+  "wall_seconds": 120.0,
+  "worker_rebases": 1
+ },
+ "code_sha256": {
+  "__main__.py": "6ab0686f92060f37b96a104c1a626a0204ae5236240dd8088e21345e63f83ca0",
+  "approve.py": "8c4a8ade47f44e83fd963f8826c078e70c3ad94bdee90ccc6e2fa63c357b6a08",
+  "audit.py": "2457d25399194c9b3b77cd94b6c7de8d0ddec9c8b18a8add0dd768d5daa9126a",
+  "canon.py": "e485a71288903885e951b3609b08287ec0395d4cabeedf0329bd5492a2cd9055",
+  "checks.py": "9fa8c06ade6884e0a4797a5eadf3352e22a71bf5e14159fe5efe6d44b707f77c",
+  "compare.py": "69461f7d8233525ede550ed3e6695d88099218fb2dd393a33836af23dc50f632",
+  "config.py": "d041b66eb6879bcdcaad62eca360559e35b560f7fa829b43cb73dc006fafed2d",
+  "fetch.py": "952e7dc42497d37494a66cf6d5670ef7bdcb9b8813108b366ee2558cdce163c4",
+  "filter.py": "f1ebf7174d0539ec5f2a55a3f242fd8c312e0acebadca8ae57c68625c5392b44",
+  "greenhouse.py": "be7791e9b5beb3f124b35acf216a7d2f599d8f14cd36fc6a1d70f87dfafeaace",
+  "historical.py": "97d260333efca4355df0400e61b4f6caf607b953f411e2d0dea404ab28c43d58",
+  "net.py": "08b8697d6d9d0ef6bb70e0046e4075640334250b38295527401e9dfd44588706",
+  "race.py": "d6eb932581d6bb2c7399cf4dd51a36a8074224db83ea2fe7e9eb1cbcae0df81e",
+  "rawread.py": "ae4237d65d55f7198215240ae48c38b4a6e55be750ec8c386e262176a2226008",
+  "render.py": "a0c6c245837dd23df96c385ed5f58f3c463b18770afa981c4758bb6722156f69",
+  "replay.py": "1025af212e05efb232d52e3b1940e7cace24b6944201dc8772c4bacbec7b1bde",
+  "run.py": "151a4e63159e98b11bbdb3aab95c81c211b68023e75628749c3156d217c2b198",
+  "schema.py": "c08224367b194a2f981fc0208e9b151e3a5f1d406ec56e4d96b350d71a034335",
+  "store.py": "a5bbf0bab72f31867f69b3ffdc9c6d0600da676387669b8918c9550c06c72d99",
+  "textnorm.py": "c4a6fac82c84771c64877a93d416703f045904fee870c027ebf810a731324872",
+  "watcher.py": "2938c5deb30fd26a82d75b5d644921f80fc2c0dd841ab383aef1d96c3f544843"
+ },
+ "filter": {
+  "config_sha256": "b52c5a7cc1dfa3f2cc68833f18b90384147c0269394a40e5a654187086c7626f",
+  "filter_md_sha256": "5677cb3c4fe959a8b409b0d285430b9d1cd825e3b8eed18a8cf6ce1b9fadb408",
+  "version": "v1.1"
+ },
+ "historical": null,
+ "inputs": {
+  "FILTER.md": "5677cb3c4fe959a8b409b0d285430b9d1cd825e3b8eed18a8cf6ce1b9fadb408",
+  "config/boards.json": "ec4a69f7344024a91947de5bef04ab22cb4aa5fb9064cfceb7ea84f90f8cbdfe",
+  "config/budgets.json": "6699ba569a7c3a816e8831a7f59242f89a1488c8e087e5ac85d58a5525923a59",
+  "config/filter.json": "b52c5a7cc1dfa3f2cc68833f18b90384147c0269394a40e5a654187086c7626f"
+ },
+ "mode": "seeded",
+ "namespace": "seeded-nov9-dec6",
+ "notes_at_start": {
+  "hash": "971fc3a09cfbfba44c2e32bdeeffea244d9b005bdbd3b225a8bed49dcbe2e023",
+  "revision": 2
+ },
+ "run_id": "day2-2026-12-06T18-57-28Z-seeded",
+ "runtime_model_calls": 0,
+ "source_times": {
+  "https://boards-api.greenhouse.io/v1/boards/hubspotjobs/jobs/5986119": "2026-12-06T18:57:29Z",
+  "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7517734003": "2026-12-06T18:57:30Z",
+  "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7554273003": "2026-12-06T18:57:30Z",
+  "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8041054003": "2026-12-06T18:57:29Z",
+  "hubspotjobs": "2026-12-06T18:57:28Z",
+  "klaviyo": "2026-12-06T18:57:28Z"
+ },
+ "started_utc": "2026-12-07T00:26:40Z"
+}

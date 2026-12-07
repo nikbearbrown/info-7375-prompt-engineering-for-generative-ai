@@ -1,0 +1,35 @@
+{
+ "label": "checks run on the PLANTED posting's real Claude extraction (2026-12-07 ~01:47 UTC)",
+ "sponsorship": {
+  "claim": "sponsorship",
+  "check": "exact lookup: the quote is in the text and names sponsorship/authorization",
+  "result": "pass",
+  "evidence": {
+   "claimed": "does not offer",
+   "quote": "Applicants must already have the right to work in the UK; we are unable to sponsor visas for this role.",
+   "quote_in_text": true,
+   "words_in_quote": [
+    "right to work",
+    "sponsor",
+    "visa"
+   ]
+  }
+ },
+ "pay": {
+  "claim": "pay",
+  "check": "exact lookup: no money amounts anywhere in the text",
+  "result": "pass",
+  "evidence": {
+   "claimed": "not stated",
+   "amounts_in_text": []
+  }
+ },
+ "location": {
+  "claim": "location",
+  "check": "structured location field",
+  "result": "not applicable",
+  "evidence": {
+   "claimed": "not stated"
+  }
+ }
+}

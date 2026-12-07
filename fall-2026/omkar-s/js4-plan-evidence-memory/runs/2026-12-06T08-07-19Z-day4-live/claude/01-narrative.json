@@ -1,0 +1,14 @@
+{
+ "answered_utc": "2026-12-06T08:08:05Z",
+ "asked_utc": "2026-12-06T08:07:59Z",
+ "cost_usd": 0.014889,
+ "duration_ms": 3953,
+ "exit_code": 0,
+ "is_error": false,
+ "model": "claude-sonnet-5-5",
+ "prompt": "Write a short plain-English summary (3 to 5 sentences) of one job-search run for the job seeker,\nusing ONLY the counts in the JSON below. Return ONLY one JSON object, no prose outside it:\n{\"sentences\": [\"...\", \"...\"], \"numbers_used\": [{\"label\": \"<a key from the counts>\", \"value\": <the number>}, ...]}\nEvery number you write in a sentence must appear in numbers_used with the key it came from.\n\nCounts (from the run trace):\n{\n \"boards\": 8,\n \"boards_incomplete\": 0,\n \"boards_ok\": 6,\n \"boards_suspect\": 2,\n \"claims_checked\": 33,\n \"claims_contradicted\": 6,\n \"claims_not_checkable\": 3,\n \"claims_verified\": 24,\n \"first_observed\": 0,\n \"gone_confirmed\": 41,\n \"kept\": 8,\n \"live_confirmed\": 7,\n \"lookups\": 48,\n \"lookups_not_checked\": 208,\n \"memory_version_after\": 8,\n \"new\": 116,\n \"not_listed\": 106,\n \"postings_collected\": 1053,\n \"relisted\": 6,\n \"still_listed\": 866,\n \"writes_accepted\": 2,\n \"writes_rejected_stale\": 1\n}\n",
+ "prompt_sha256": "1a644ff70b7e9b36054c137c1c241924756e32cfab74c9063bfba4e439dbc6d8",
+ "purpose": "narrative",
+ "reply": "{\"sentences\": [\"This run collected 1053 postings from 8 job boards, and 6 of those boards looked fine while 2 looked suspect.\", \"Of the postings collected, 116 were new to you and 6 were relisted after having disappeared.\", \"The run confirmed that 41 previously seen postings are gone and 7 are still live.\", \"Of the 33 claims that were checked, 24 were verified and 6 were contradicted, while 3 could not be checked.\", \"Two memory updates were accepted and 1 was rejected as out of date.\"], \"numbers_used\": [{\"label\": \"postings_collected\", \"value\": 1053}, {\"label\": \"boards\", \"value\": 8}, {\"label\": \"boards_ok\", \"value\": 6}, {\"label\": \"boards_suspect\", \"value\": 2}, {\"label\": \"new\", \"value\": 116}, {\"label\": \"relisted\", \"value\": 6}, {\"label\": \"gone_confirmed\", \"value\": 41}, {\"label\": \"live_confirmed\", \"value\": 7}, {\"label\": \"claims_checked\", \"value\": 33}, {\"label\": \"claims_verified\", \"value\": 24}, {\"label\": \"claims_contradicted\", \"value\": 6}, {\"label\": \"claims_not_checkable\", \"value\": 3}, {\"label\": \"writes_accepted\", \"value\": 2}, {\"label\": \"writes_rejected_stale\", \"value\": 1}]}",
+ "session_id": "cfeeae97-1d11-494b-9b01-5503b67f82c3"
+}

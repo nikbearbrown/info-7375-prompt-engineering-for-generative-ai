@@ -1,0 +1,353 @@
+{
+ "run": "2026-12-07T01-38-45Z",
+ "rules_notes": 79,
+ "claude_notes": 79,
+ "trials_each": 20,
+ "prediction": "PLAN.md §7 (commit c0e8aaf9, before any trigger): lost update",
+ "results": {
+  "naive (DEMONSTRATION: no version check, no lock)": {
+   "counts": {
+    "corrupt file (unreadable JSON)": 11,
+    "lost: one writer crashed (loud)": 6,
+    "lost update: one worker's notes silently overwritten (the predicted failure)": 3
+   },
+   "trials": [
+    {
+     "outcome": "corrupt file (unreadable JSON)",
+     "rules_notes": null,
+     "claude_notes": null,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "lost: one writer crashed (loud)",
+     "rules_notes": 79,
+     "claude_notes": 0,
+     "final_version": 1,
+     "stale_rejections": 0,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "lost update: one worker's notes silently overwritten (the predicted failure)",
+     "rules_notes": 79,
+     "claude_notes": 0,
+     "final_version": 1,
+     "stale_rejections": 0,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "lost: one writer crashed (loud)",
+     "rules_notes": 79,
+     "claude_notes": 0,
+     "final_version": 1,
+     "stale_rejections": 0,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "corrupt file (unreadable JSON)",
+     "rules_notes": null,
+     "claude_notes": null,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "corrupt file (unreadable JSON)",
+     "rules_notes": null,
+     "claude_notes": null,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "corrupt file (unreadable JSON)",
+     "rules_notes": null,
+     "claude_notes": null,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "lost: one writer crashed (loud)",
+     "rules_notes": 79,
+     "claude_notes": 0,
+     "final_version": 1,
+     "stale_rejections": 0,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "corrupt file (unreadable JSON)",
+     "rules_notes": null,
+     "claude_notes": null,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "corrupt file (unreadable JSON)",
+     "rules_notes": null,
+     "claude_notes": null,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "lost: one writer crashed (loud)",
+     "rules_notes": 79,
+     "claude_notes": 0,
+     "final_version": 1,
+     "stale_rejections": 0,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "corrupt file (unreadable JSON)",
+     "rules_notes": null,
+     "claude_notes": null,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "corrupt file (unreadable JSON)",
+     "rules_notes": null,
+     "claude_notes": null,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "lost: one writer crashed (loud)",
+     "rules_notes": 79,
+     "claude_notes": 0,
+     "final_version": 1,
+     "stale_rejections": 0,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "corrupt file (unreadable JSON)",
+     "rules_notes": null,
+     "claude_notes": null,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "lost: one writer crashed (loud)",
+     "rules_notes": 79,
+     "claude_notes": 0,
+     "final_version": 1,
+     "stale_rejections": 0,
+     "writer_crashed": {
+      "claude": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\Suhas Kommuri\\\\Documents\\\\GitHub\\\\course\\\\fall-2026\\\\siddi-k\\\\js4-plan-eviden"
+     }
+    },
+    {
+     "outcome": "lost update: one worker's notes silently overwritten (the predicted failure)",
+     "rules_notes": 79,
+     "claude_notes": 0,
+     "final_version": 1,
+     "stale_rejections": 0,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "lost update: one worker's notes silently overwritten (the predicted failure)",
+     "rules_notes": 0,
+     "claude_notes": 79,
+     "final_version": 1,
+     "stale_rejections": 0,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "corrupt file (unreadable JSON)",
+     "rules_notes": null,
+     "claude_notes": null,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "corrupt file (unreadable JSON)",
+     "rules_notes": null,
+     "claude_notes": null,
+     "writer_crashed": {}
+    }
+   ]
+  },
+  "versioned (the agent's store)": {
+   "counts": {
+    "both workers' notes kept": 20
+   },
+   "trials": [
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    },
+    {
+     "outcome": "both workers' notes kept",
+     "rules_notes": 79,
+     "claude_notes": 79,
+     "final_version": 2,
+     "stale_rejections": 1,
+     "writer_crashed": {}
+    }
+   ]
+  }
+ }
+}

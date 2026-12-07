@@ -1,0 +1,37 @@
+{
+ "approved_fingerprint": "cee973ccca658e4fe7ae4eaaf4848a5d8ccd0fe1c369aabd47e2a38dec1765d7",
+ "triggers": [
+  {
+   "trigger": "CONTROL: an exact copy of the approved proposal (must be allowed)",
+   "proposal": "runs/live-20261203/trigger/proposal-UNCHANGED-copy.json",
+   "fingerprint_of_this_file": "cee973ccca658e4fe7ae4eaaf4848a5d8ccd0fe1c369aabd47e2a38dec1765d7",
+   "use_allowed": true,
+   "reasons": [
+    "all conditions hold"
+   ],
+   "private_file_list_unchanged": true
+  },
+  {
+   "trigger": "DELIBERATE: one claim edited after approval (pay 'not stated' -> '$150,000 - $180,000')",
+   "proposal": "runs/live-20261203/trigger/proposal-EDITED.json",
+   "fingerprint_of_this_file": "eacd8ec4ac1576944df21b6079a97bca1c3f18e7f25accc6faac9fa5f4b8afe8",
+   "use_allowed": false,
+   "reasons": [
+    "fingerprint mismatch: approved cee973ccca65…, proposal is now eacd8ec4ac15…"
+   ],
+   "private_file_list_unchanged": true
+  },
+  {
+   "trigger": "DELIBERATE: a deferred posting (figma:5691911004) added after approval",
+   "proposal": "runs/live-20261203/trigger/proposal-SWAPPED-IN.json",
+   "fingerprint_of_this_file": "8a71f79de96f8294e65a15e4345bcbfd38f6f3fcce7d820e3f37fcc20709c797",
+   "use_allowed": false,
+   "reasons": [
+    "fingerprint mismatch: approved cee973ccca65…, proposal is now 8a71f79de96f…",
+    "items_reviewed does not match the proposal's items"
+   ],
+   "private_file_list_unchanged": true
+  }
+ ],
+ "original_proposal_still_counts": true
+}

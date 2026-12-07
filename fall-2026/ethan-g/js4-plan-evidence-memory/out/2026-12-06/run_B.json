@@ -1,0 +1,222 @@
+{
+ "run": "B-2026-12-06",
+ "steps": {
+  "S0": "runnable: yes",
+  "S6": {
+   "chosen": 31,
+   "by_group": {
+    "day1_shortlist": 13,
+    "day2_newly_kept": 0,
+    "dropped_labeled": 9,
+    "dropped_data_title": 9
+   }
+  },
+  "S6G": {
+   "gone": 12,
+   "live": 5
+  },
+  "S6L": {
+   "gone": 7,
+   "live": 7
+  },
+  "S7": {
+   "claims": 421
+  },
+  "S8": {
+   "gate_ok": true,
+   "statuses": {
+    "disputed": 1,
+    "matched": 420
+   }
+  },
+  "S9": "report written"
+ },
+ "edges": {
+  "S1->S4": {
+   "ok": true,
+   "detail": {
+    "files_checked": 10,
+    "failures": []
+   }
+  },
+  "S3->S5": {
+   "ok": true,
+   "detail": {
+    "files_checked": 10,
+    "failures": []
+   }
+  },
+  "S2->S3": {
+   "ok": true,
+   "detail": {
+    "rows": 10,
+    "requests": 10,
+    "max_requests": 30
+   }
+  },
+  "S4->S5": {
+   "ok": true,
+   "detail": {
+    "samsara": {
+     "raw": 289,
+     "memory": 289,
+     "equal": true
+    },
+    "databricks": {
+     "raw": 889,
+     "memory": 889,
+     "equal": true
+    },
+    "toast": {
+     "raw": 299,
+     "memory": 299,
+     "equal": true
+    },
+    "klaviyo": {
+     "raw": 120,
+     "memory": 120,
+     "equal": true
+    },
+    "datadog": {
+     "raw": 388,
+     "memory": 388,
+     "equal": true
+    },
+    "palantir": {
+     "raw": 305,
+     "memory": 305,
+     "equal": true
+    },
+    "spotify": {
+     "raw": 92,
+     "memory": 92,
+     "equal": true
+    },
+    "zoox": {
+     "raw": 247,
+     "memory": 247,
+     "equal": true
+    },
+    "kraken": {
+     "raw": 0,
+     "memory": 0,
+     "equal": true
+    },
+    "samsara-does-not-exist": {
+     "raw": 0,
+     "memory": 0,
+     "equal": true
+    }
+   }
+  },
+  "S5->S6": {
+   "ok": true,
+   "detail": {
+    "samsara": {
+     "outcome": "observed",
+     "new": 35,
+     "expected_new": 35,
+     "dropped_off": 33,
+     "expected_dropped_off": 33,
+     "equal": true
+    },
+    "databricks": {
+     "outcome": "observed",
+     "new": 70,
+     "expected_new": 70,
+     "dropped_off": 113,
+     "expected_dropped_off": 113,
+     "equal": true
+    },
+    "toast": {
+     "outcome": "observed",
+     "new": 59,
+     "expected_new": 59,
+     "dropped_off": 64,
+     "expected_dropped_off": 64,
+     "equal": true
+    },
+    "klaviyo": {
+     "outcome": "observed",
+     "new": 18,
+     "expected_new": 18,
+     "dropped_off": 7,
+     "expected_dropped_off": 7,
+     "equal": true
+    },
+    "datadog": {
+     "outcome": "observed",
+     "new": 43,
+     "expected_new": 43,
+     "dropped_off": 39,
+     "expected_dropped_off": 39,
+     "equal": true
+    },
+    "samsara-does-not-exist": {
+     "outcome": "not observed",
+     "new": 0,
+     "expected_new": 0,
+     "dropped_off": 0,
+     "expected_dropped_off": 0,
+     "equal": true
+    },
+    "palantir": {
+     "outcome": "observed",
+     "new": 10,
+     "expected_new": 10,
+     "dropped_off": 13,
+     "expected_dropped_off": 13,
+     "equal": true
+    },
+    "spotify": {
+     "outcome": "observed",
+     "new": 28,
+     "expected_new": 28,
+     "dropped_off": 10,
+     "expected_dropped_off": 10,
+     "equal": true
+    },
+    "zoox": {
+     "outcome": "observed",
+     "new": 14,
+     "expected_new": 14,
+     "dropped_off": 14,
+     "expected_dropped_off": 14,
+     "equal": true
+    },
+    "kraken": {
+     "outcome": "not observed",
+     "new": 0,
+     "expected_new": 0,
+     "dropped_off": 0,
+     "expected_dropped_off": 0,
+     "equal": true
+    }
+   }
+  },
+  "S6->S7": {
+   "ok": true,
+   "detail": {
+    "selected": 31,
+    "lines": 31
+   }
+  },
+  "S7->S8": {
+   "ok": true,
+   "detail": {
+    "claims": 421,
+    "without_source": []
+   }
+  }
+ },
+ "started": "2026-12-06T05:23:24-05:00",
+ "requests_S6": 31,
+ "retries_left": 20,
+ "memory_unsourced": {
+  "unsourced": [],
+  "count": 0
+ },
+ "status": "finished",
+ "finished": "2026-12-06T05:24:02-05:00",
+ "seconds": 38.7
+}

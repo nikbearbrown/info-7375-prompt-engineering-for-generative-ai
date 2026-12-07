@@ -1,0 +1,4514 @@
+{
+ "watcher": "gh",
+ "run_id": "2026-11-30T00-53-02Z",
+ "steps": [
+  "W1",
+  "W2",
+  "W3",
+  "W4",
+  "W5",
+  "W6",
+  "W7"
+ ],
+ "source_kind": "seeded_replay",
+ "result": {
+  "watcher": "gh",
+  "base_version": 3,
+  "result": "accepted",
+  "version": 5,
+  "sha256": "7d3876a1b05e677165ecb13603b19919e3fb9d6290b1271911d8dfc6ad273901",
+  "stale_writes_rejected": 1
+ },
+ "counts": {
+  "fetched_total": 911,
+  "boards_complete": 2,
+  "boards_incomplete": 0,
+  "new": 0,
+  "relisted": 0,
+  "still_listed": 911,
+  "gone_confirmed": 0,
+  "kept_new": 0,
+  "checks_failed": 0,
+  "stale_writes_rejected": 1
+ },
+ "budget": {
+  "requests": 17,
+  "per_job_checks": 15,
+  "stopped": [
+   "max_per_job_checks"
+  ],
+  "unchecked_missing": 170
+ },
+ "boards": [
+  {
+   "kind": "seeded_replay",
+   "board": "greenhouse/stripe",
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true&pay_transparency=true",
+   "status": 200,
+   "sha256": "23288aae4d52ddac076132694e1e21ffc2c1564ae8a3c6bf8990402edbcfb1a2",
+   "fetched_at": "2026-11-30T00:53:02+00:00",
+   "complete": true,
+   "path": "data/js4/premortem/2026-11-30T00-53-02Z/days/2026-11-30/2026-11-30T00-53-02Z/gh/raw/greenhouse-stripe.json",
+   "jobs": 771,
+   "why_incomplete": null
+  },
+  {
+   "kind": "seeded_replay",
+   "board": "greenhouse/figma",
+   "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=true&pay_transparency=true",
+   "status": 200,
+   "sha256": "1a74eea98b7beee41de0452479976897cf6c32c5533d016dd9b3351eb9ac63f3",
+   "fetched_at": "2026-11-30T00:53:02+00:00",
+   "complete": true,
+   "path": "data/js4/premortem/2026-11-30T00-53-02Z/days/2026-11-30/2026-11-30T00-53-02Z/gh/raw/greenhouse-figma.json",
+   "jobs": 140,
+   "why_incomplete": null
+  }
+ ],
+ "requests": [
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true&pay_transparency=true",
+   "status": 200,
+   "error": null,
+   "attempt": 1,
+   "bytes": 6093211,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=true&pay_transparency=true",
+   "status": 200,
+   "error": null,
+   "attempt": 1,
+   "bytes": 1788810,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7955056",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7961101",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7961609",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7964568",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7975698",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7978915",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7983456",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7986004",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7993151",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7994330",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7997555",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8007692",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8014898",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8022703",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8026689",
+   "status": null,
+   "error": "replay: no saved response",
+   "attempt": 1,
+   "bytes": 0,
+   "at": "2026-11-30T00:53:02+00:00"
+  }
+ ],
+ "k2_new": {},
+ "claims": {
+  "greenhouse/stripe/8144196": [
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Python, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "… environment Proficiency in at least two of: Ruby, Node.js, Python, or Next.js Familiarity with cloud infrastructure (AWS, GCP…",
+    "note": "résumé $.skills.languages[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Next.js, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…t Proficiency in at least two of: Ruby, Node.js, Python, or Next.js Familiarity with cloud infrastructure (AWS, GCP) including …",
+    "note": "résumé $.skills.frontend[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Node.js, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…unctional environment Proficiency in at least two of: Ruby, Node.js, Python, or Next.js Familiarity with cloud infrastructure (…",
+    "note": "résumé $.skills.backend[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…, Python, or Next.js Familiarity with cloud infrastructure (AWS, GCP) including deployment, monitoring, and basic DevOps Ex…",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for GCP, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…hon, or Next.js Familiarity with cloud infrastructure (AWS, GCP) including deployment, monitoring, and basic DevOps Experie…",
+    "note": "résumé $.skills.cloud_devops[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "Chicago",
+    "note": "The location has US signal(s) 'Chicago' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "4+ years of experience as an engineer shipping production systems",
+    "note": "highest stated minimum: 4 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a role Kiran targets.",
+    "label": "insufficient",
+    "field": "$.title",
+    "quote": "AI Engineer",
+    "note": "only the generic word 'engineer': I cannot tell which kind of engineering",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "Chicago",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/6176758": [
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for GraphQL, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…nd practical knowledge in cloud-based services (e.g., gRPC, GraphQL, Docker and Kubernetes, cloud services such as AWS, etc.)",
+    "note": "résumé $.skills.backend[4]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…RPC, GraphQL, Docker and Kubernetes, cloud services such as AWS, etc.)",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Docker, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…cal knowledge in cloud-based services (e.g., gRPC, GraphQL, Docker and Kubernetes, cloud services such as AWS, etc.)",
+    "note": "résumé $.skills.cloud_devops[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Kubernetes, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ge in cloud-based services (e.g., gRPC, GraphQL, Docker and Kubernetes, cloud services such as AWS, etc.)",
+    "note": "résumé $.skills.cloud_devops[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "US",
+    "note": "The location has US signal(s) 'US' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "2–12+ years of industry software engineering experience (does not inclu…",
+    "note": "highest stated minimum: 2 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a role Kiran targets.",
+    "label": "insufficient",
+    "field": "$.title",
+    "quote": "Backend/API Engineer, Money as a Service",
+    "note": "only the generic word 'engineer': I cannot tell which kind of engineering",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "US",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/6042172": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Backend Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Backend Engineer, Core Technology",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Java, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "… write high-quality code (in programming languages like Go, Java, C/C++ etc.) 2–12+ years of professional hands-on software …",
+    "note": "résumé $.skills.languages[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Elasticsearch, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…chnologies like Trino/Presto, Apache Pinot, Hive Metastore, ElasticSearch etc. The systems we own support all of the data serving nee…",
+    "note": "résumé $.skills.data[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "US-Remote, Chicago, Seattle, San Francisco",
+    "note": "The location has US signal(s) 'US', 'Chicago', 'Seattle', 'San Francisco' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "2–12+ years of professional hands-on software development experience, a…",
+    "note": "highest stated minimum: 2 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "US-Remote, Chicago, Seattle, San Francisco",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/7292520": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Backend Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Backend Engineer, Developer & End-user Experience Platform",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for GraphQL, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…nd practical knowledge in cloud-based services (e.g., gRPC, GraphQL, Docker and Kubernetes, cloud services such as AWS, etc.)",
+    "note": "résumé $.skills.backend[4]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…RPC, GraphQL, Docker and Kubernetes, cloud services such as AWS, etc.)",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Docker, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…cal knowledge in cloud-based services (e.g., gRPC, GraphQL, Docker and Kubernetes, cloud services such as AWS, etc.)",
+    "note": "résumé $.skills.cloud_devops[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Kubernetes, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ge in cloud-based services (e.g., gRPC, GraphQL, Docker and Kubernetes, cloud services such as AWS, etc.)",
+    "note": "résumé $.skills.cloud_devops[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "2–12+ years of industry software engineering experience (does not inclu…",
+    "note": "highest stated minimum: 2 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "insufficient",
+    "field": "$.location.name",
+    "quote": "Toronto Canada, San Francisco, Remote in US, Remote in Canada",
+    "note": "I cannot tell: The location has US signal(s) 'San Francisco', 'US' and non-US signal(s) 'Toronto', 'Canada', 'Canada', so it is not established as US-only.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "Toronto Canada, San Francisco, Remote in US, Remote in Canada",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/7476555": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Backend Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Backend Engineer, Developer & End-user Experience Platform",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for GraphQL, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…nd practical knowledge in cloud-based services (e.g., gRPC, GraphQL, Docker and Kubernetes, cloud services such as AWS, etc.)",
+    "note": "résumé $.skills.backend[4]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…RPC, GraphQL, Docker and Kubernetes, cloud services such as AWS, etc.)",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Docker, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…cal knowledge in cloud-based services (e.g., gRPC, GraphQL, Docker and Kubernetes, cloud services such as AWS, etc.)",
+    "note": "résumé $.skills.cloud_devops[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Kubernetes, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ge in cloud-based services (e.g., gRPC, GraphQL, Docker and Kubernetes, cloud services such as AWS, etc.)",
+    "note": "résumé $.skills.cloud_devops[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "2–12+ years of industry software engineering experience (does not inclu…",
+    "note": "highest stated minimum: 2 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "insufficient",
+    "field": "$.location.name",
+    "quote": "SEA, SF, NY, Toronto",
+    "note": "I cannot tell: The location has US signal(s) 'SEA', 'SF', ', NY' and non-US signal(s) 'Toronto', so it is not established as US-only.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "SEA, SF, NY, Toronto",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/7230452": [
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "contradicted",
+    "field": "$.content",
+    "quote": "5+ years of professional, hands-on full-stack development experience…",
+    "note": "highest stated minimum: 5 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for TypeScript, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…prove and innovate on Privy’s core product using tools like TypeScript , React , and Next.js , and own end-to-end development Driv…",
+    "note": "résumé $.skills.languages[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for JavaScript, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…on full-stack development experience with languages such as JavaScript, TypeScript, React, Python, Go, or Java Excel at rapid prot…",
+    "note": "résumé $.skills.languages[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Java, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…uages such as JavaScript, TypeScript, React, Python, Go, or Java Excel at rapid prototyping while maintaining appropriate qu…",
+    "note": "résumé $.skills.languages[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Python, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ience with languages such as JavaScript, TypeScript, React, Python, Go, or Java Excel at rapid prototyping while maintaining a…",
+    "note": "résumé $.skills.languages[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for React, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…the start. In practice, we use boring technology like Node, React, and AWS so we can focus our engineering energy entirely on…",
+    "note": "résumé $.skills.frontend[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Next.js, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…vy’s core product using tools like TypeScript , React , and Next.js , and own end-to-end development Drive product deployments,…",
+    "note": "résumé $.skills.frontend[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…In practice, we use boring technology like Node, React, and AWS so we can focus our engineering energy entirely on pushing …",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "New York Privy HQ",
+    "note": "The location has US signal(s) 'New York' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a role Kiran targets.",
+    "label": "insufficient",
+    "field": "$.title",
+    "quote": "Forward Deployed Engineer, Privy",
+    "note": "only the generic word 'engineer': I cannot tell which kind of engineering",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "New York Privy HQ",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/8142764": [
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "contradicted",
+    "field": "$.content",
+    "quote": "6+ years of professional software-engineering experience.",
+    "note": "highest stated minimum: 6 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Full-Stack Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Full Stack Engineer, Bridge",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for SQL, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…d backend systems. Strong experience with backend services, SQL databases, and API design. Experience building polished, ma…",
+    "note": "résumé $.skills.languages[4]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "San Francisco, NYC",
+    "note": "The location has US signal(s) 'San Francisco', 'NYC' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "San Francisco, NYC",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/8234357": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Full-Stack Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Full Stack Engineer, Revenue",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for TypeScript, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "… with an emphasis on modern frontend technologies (HTML/CSS/TypeScript/React) and building delightful user interfaces",
+    "note": "résumé $.skills.languages[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for React, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…phasis on modern frontend technologies (HTML/CSS/TypeScript/React) and building delightful user interfaces",
+    "note": "résumé $.skills.frontend[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for HTML, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…perience, with an emphasis on modern frontend technologies (HTML/CSS/TypeScript/React) and building delightful user interfac…",
+    "note": "résumé $.skills.frontend[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for CSS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…nce, with an emphasis on modern frontend technologies (HTML/CSS/TypeScript/React) and building delightful user interfaces",
+    "note": "résumé $.skills.frontend[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "2-5+ years of industry software engineering experience (does not inclu…",
+    "note": "highest stated minimum: 2 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "insufficient",
+    "field": "$.location.name",
+    "quote": "N/A",
+    "note": "I cannot tell: The location has no US or non-US signal, and no §6.4 rescue phrase appears in the description.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "N/A",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/8039548": [
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "contradicted",
+    "field": "$.content",
+    "quote": "5+ years of industry software engineering experience",
+    "note": "highest stated minimum: 5 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Full-Stack Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Full Stack Engineer, Support Experience (Greater China Support)",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for React, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…l-stack engineering experience, with front-end proficiency; React and Ruby are our primary technologies Superb communication …",
+    "note": "résumé $.skills.frontend[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for GraphQL, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…nd practical knowledge of cloud-based services (e.g., gRPC, GraphQL, Docker/Kubernetes, AWS, etc.)",
+    "note": "résumé $.skills.backend[4]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…oud-based services (e.g., gRPC, GraphQL, Docker/Kubernetes, AWS, etc.)",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Docker, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…cal knowledge of cloud-based services (e.g., gRPC, GraphQL, Docker/Kubernetes, AWS, etc.)",
+    "note": "résumé $.skills.cloud_devops[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Kubernetes, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…wledge of cloud-based services (e.g., gRPC, GraphQL, Docker/Kubernetes, AWS, etc.)",
+    "note": "résumé $.skills.cloud_devops[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "US",
+    "note": "The location has US signal(s) 'US' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "US",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/8421434": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ucture within major public cloud environments, specifically AWS, Azure, or GCP; Cloud-native networking, compute instances …",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for GCP, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ajor public cloud environments, specifically AWS, Azure, or GCP; Cloud-native networking, compute instances including EC2, …",
+    "note": "résumé $.skills.cloud_devops[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Kubernetes, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…op the core services that power microservice architectures; Kubernetes and containerization technologies to manage large-scale ser…",
+    "note": "résumé $.skills.cloud_devops[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "South San Francisco, CA",
+    "note": "The location has US signal(s) 'South San Francisco', ', CA' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ter Science, Software Engineering, or a related field, plus 2 years of experience in Software development.",
+    "note": "highest stated minimum: 2 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "South San Francisco, CA",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/8421452": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Java, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…lowing: Writing code in programming languages including GO, Java and C/C++; Writing well factored algorithm and using data s…",
+    "note": "résumé $.skills.languages[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Python, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…th AWS, Kubernetes, and infrastructure-as-code (Terraform); Python; and Databases including Postgres and AWS Aurora. Salary: $…",
+    "note": "résumé $.skills.languages[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ted systems; Experience in infrastructure on one or more of AWS, Azure, or GCP; Working with AWS, Kubernetes, and infrastru…",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for GCP, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…perience in infrastructure on one or more of AWS, Azure, or GCP; Working with AWS, Kubernetes, and infrastructure-as-code (…",
+    "note": "résumé $.skills.cloud_devops[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Kubernetes, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ure on one or more of AWS, Azure, or GCP; Working with AWS, Kubernetes, and infrastructure-as-code (Terraform); Python; and Databa…",
+    "note": "résumé $.skills.cloud_devops[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "South San Francisco, CA ",
+    "note": "The location has US signal(s) 'South San Francisco', ', CA' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…omputer Engineering, Data Science, or a related field, plus 4 years of experience in Software Development.",
+    "note": "highest stated minimum: 4 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "South San Francisco, CA ",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/8421091": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer, Backend",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for JavaScript, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ce in each of the following: Coding skills in Java, Python, JavaScript, and related languages for building high-performance servic…",
+    "note": "résumé $.skills.languages[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Java, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…rs of experience in each of the following: Coding skills in Java, Python, JavaScript, and related languages for building hig…",
+    "note": "résumé $.skills.languages[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Python, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…experience in each of the following: Coding skills in Java, Python, JavaScript, and related languages for building high-perfor…",
+    "note": "résumé $.skills.languages[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ervices; Building and using cloud based services, including AWS and distributed queues; Managed streaming solutions includi…",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "Seattle, WA",
+    "note": "The location has US signal(s) 'Seattle', ', WA' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no number of years in a sentence about experience",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "Seattle, WA",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states base pay $206,086-$235,200.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "$206,086 - $235,200",
+    "note": "first range",
+    "value": [
+     206086.0,
+     235200.0
+    ],
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/8421387": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer, Backend ",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Java, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…following: Building large-scale software solutions in Ruby, Java, Scala, or Python, and using various testing tools and fram…",
+    "note": "résumé $.skills.languages[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Python, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ing large-scale software solutions in Ruby, Java, Scala, or Python, and using various testing tools and frameworks, including …",
+    "note": "résumé $.skills.languages[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for MongoDB, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…t, JUnit, or Pytest; Working with NoSQL databases including MongoDB, Cassandra, DynamoDB, Redis, or Elasticsearch; API design a…",
+    "note": "résumé $.skills.data[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Redis, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ith NoSQL databases including MongoDB, Cassandra, DynamoDB, Redis, or Elasticsearch; API design and data modeling for scalabl…",
+    "note": "résumé $.skills.data[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Elasticsearch, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…databases including MongoDB, Cassandra, DynamoDB, Redis, or Elasticsearch; API design and data modeling for scalable software systems…",
+    "note": "résumé $.skills.data[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Prometheus, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "… (Logscale and Splunk), and metrics dashboards (Grafana and Prometheus). Salary Range: $165,131 - $235,200/yr This salary range re…",
+    "note": "résumé $.skills.observability[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Grafana, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…, log search (Logscale and Splunk), and metrics dashboards (Grafana and Prometheus). Salary Range: $165,131 - $235,200/yr This …",
+    "note": "résumé $.skills.observability[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "South San Francisco, CA",
+    "note": "The location has US signal(s) 'South San Francisco', ', CA' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no number of years in a sentence about experience",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "South San Francisco, CA",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states base pay $165,131-$235,200.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "$165,131 - $235,200",
+    "note": "first range",
+    "value": [
+     165131.0,
+     235200.0
+    ],
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/7277110": [
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "contradicted",
+    "field": "$.content",
+    "quote": "…or Staff), but at a minimum we're looking for somebody with 5+ years of experience.",
+    "note": "highest stated minimum: 5 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer, Bridge",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for SQL, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…s of experience. • Experience building backend systems with SQL databases. Experience with frameworks such as Rails, Django…",
+    "note": "résumé $.skills.languages[4]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "San Francisco, NY, Seattle",
+    "note": "The location has US signal(s) 'San Francisco', ', NY', 'Seattle' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "San Francisco, NY, Seattle",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/7230670": [
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "contradicted",
+    "field": "$.content",
+    "quote": "8+ years of professional experience writing high-quality, production…",
+    "note": "highest stated minimum: 8 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer, Data Orchestration",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Java, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…k, SQL, Kafka, Flink, Hive MetaStore, Trino, Pinot, Python, Java, Scala, S3, and Iceberg. What you'll do As a Software Engin…",
+    "note": "résumé $.skills.languages[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Python, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ow, Spark, SQL, Kafka, Flink, Hive MetaStore, Trino, Pinot, Python, Java, Scala, S3, and Iceberg. What you'll do As a Software…",
+    "note": "résumé $.skills.languages[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for SQL, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…es on a wide range of tech stacks including Airflow, Spark, SQL, Kafka, Flink, Hive MetaStore, Trino, Pinot, Python, Java, …",
+    "note": "résumé $.skills.languages[4]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Kafka, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "… a wide range of tech stacks including Airflow, Spark, SQL, Kafka, Flink, Hive MetaStore, Trino, Pinot, Python, Java, Scala, …",
+    "note": "résumé $.skills.messaging[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "insufficient",
+    "field": "$.location.name",
+    "quote": "N/A",
+    "note": "I cannot tell: The location has no US or non-US signal, and no §6.4 rescue phrase appears in the description.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "N/A",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/8421000": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer, Full Stack Atlas",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Prometheus, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…menting production monitoring, logging, tracing, including: Prometheus, Grafana and set SLOs/SLIs. Salary: $156,800 - $235,200 Thi…",
+    "note": "résumé $.skills.observability[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Grafana, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…uction monitoring, logging, tracing, including: Prometheus, Grafana and set SLOs/SLIs. Salary: $156,800 - $235,200 This salary …",
+    "note": "résumé $.skills.observability[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "South San Francisco, CA",
+    "note": "The location has US signal(s) 'South San Francisco', ', CA' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no number of years in a sentence about experience",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "South San Francisco, CA",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states base pay $156,800-$235,200.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "$156,800 - $235,200",
+    "note": "first range",
+    "value": [
+     156800.0,
+     235200.0
+    ],
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/8197135": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer, High Availability and Disaster Recovery",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Java, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…loy solutions using multiple technologies, including: Ruby, Java, Mongo, Postgres, and other necessary tools as required. In…",
+    "note": "résumé $.skills.languages[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for SQL, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ons; Designing and building Temporal workflows; Using Trino SQL for data analysis and visualization; and Designing fault-to…",
+    "note": "résumé $.skills.languages[4]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "Seattle, WA",
+    "note": "The location has US signal(s) 'Seattle', ', WA' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no number of years in a sentence about experience",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "Seattle, WA",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states base pay $206,086-$285,600.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "$206,086 - $285,600",
+    "note": "first range",
+    "value": [
+     206086.0,
+     285600.0
+    ],
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/8128744": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer, New Grad",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for JavaScript, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…h side projects or classwork. We work mostly in Java, Ruby, JavaScript, Scala, and Go. We believe new programming languages can be…",
+    "note": "résumé $.skills.languages[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Java, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ither through side projects or classwork. We work mostly in Java, Ruby, JavaScript, Scala, and Go. We believe new programmin…",
+    "note": "résumé $.skills.languages[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "San Francisco, Seattle, New York",
+    "note": "The location has US signal(s) 'San Francisco', 'Seattle', 'New York' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no number of years in a sentence about experience",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "San Francisco, Seattle, New York",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/7235875": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer, Privy",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for React, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…the start. In practice, we use boring technology like Node, React, and AWS so we can focus our engineering energy entirely on…",
+    "note": "résumé $.skills.frontend[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…In practice, we use boring technology like Node, React, and AWS so we can focus our engineering energy entirely on pushing …",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "NYC-Privy",
+    "note": "The location has US signal(s) 'NYC' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no number of years in a sentence about experience",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "NYC-Privy",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/8421367": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer, Reporting Platform",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Java, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ears of experience in each of the following: Programming in Java, Ruby, Scala or Spark; Data platforms, including: Data ware…",
+    "note": "résumé $.skills.languages[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Elasticsearch, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…e. Integrate different data stores including: Trino, Pinot, ElasticSearch and transformation layers including: Airflow, that back rep…",
+    "note": "résumé $.skills.data[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "New York, NY",
+    "note": "The location has US signal(s) 'New York', ', NY' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no number of years in a sentence about experience",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "New York, NY",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states base pay $190,400-$285,600.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "$190,400 - $285,600",
+    "note": "first range",
+    "value": [
+     190400.0,
+     285600.0
+    ],
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/8127182": [
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "contradicted",
+    "field": "$.content",
+    "quote": "5–12+ years of experience in backend or platform software development",
+    "note": "highest stated minimum: 5 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer, Revenue and Financial Automation",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Java, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "… write high-quality code (in programming languages like Go, Java, C/C++, etc.) Hands-on experience contributing to or buildi…",
+    "note": "résumé $.skills.languages[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "San Francisco, New York City, Seattle, Chicago, US-Remote",
+    "note": "The location has US signal(s) 'San Francisco', 'New York City', 'Seattle', 'Chicago', 'US' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "San Francisco, New York City, Seattle, Chicago, US-Remote",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/7396679": [
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "contradicted",
+    "field": "$.content",
+    "quote": "5+ years of professional software development experience.",
+    "note": "highest stated minimum: 5 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer, Secrets Infrastructure",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Java, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…eliable and developer-friendly—we maintain libraries in Go, Java, Ruby, and Python. As a small team responsible for critical…",
+    "note": "résumé $.skills.languages[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Python, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…loper-friendly—we maintain libraries in Go, Java, Ruby, and Python. As a small team responsible for critical systems, engineer…",
+    "note": "résumé $.skills.languages[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for C#, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…e in other similar system programming languages (C++, Rust, C#, etc) as a potential alternative. 3+ years of infrastructur…",
+    "note": "résumé $.skills.languages[5]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ot just as a user) Experience operating complex services on AWS Experience in fully remote work environments",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Kubernetes, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…cret management integrations for various compute platforms (Kubernetes, EC2, developer workstations) Work on reliability improveme…",
+    "note": "résumé $.skills.cloud_devops[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "insufficient",
+    "field": "$.location.name",
+    "quote": "na",
+    "note": "I cannot tell: The location has no US or non-US signal, and no §6.4 rescue phrase appears in the description.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "na",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/stripe/7982720": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer, Secure Devices",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…forms including Windows and Android Experience working with AWS cloud services",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "New York, New York ",
+    "note": "The location has US signal(s) 'New York', 'New York' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "4+ years of software engineering experience writing Go, Swift or Obj…",
+    "note": "highest stated minimum: 4 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/stripe at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:6d25a0c1cb0122fa",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "New York, New York ",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states a base pay range.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no dollar range in the text",
+    "value": null,
+    "check": {
+     "name": "K5",
+     "result": "cannot_check",
+     "detail": "no structured pay field"
+    }
+   }
+  ],
+  "greenhouse/figma/6158162004": [
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for TypeScript, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…connects design artifacts to production code Proficiency in TypeScript/JavaScript or Python, including demonstrated fluency with a…",
+    "note": "résumé $.skills.languages[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for JavaScript, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…sign artifacts to production code Proficiency in TypeScript/JavaScript or Python, including demonstrated fluency with agentic codi…",
+    "note": "résumé $.skills.languages[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Python, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "… to production code Proficiency in TypeScript/JavaScript or Python, including demonstrated fluency with agentic coding tools (…",
+    "note": "résumé $.skills.languages[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "The location has US signal(s) 'San Francisco', ', CA', 'New York', ', NY', 'United States' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a role Kiran targets.",
+    "label": "insufficient",
+    "field": "$.title",
+    "quote": "Forward Deployed Engineer",
+    "note": "only the generic word 'engineer': I cannot tell which kind of engineering",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no number of years in a sentence about experience",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/figma at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:c664b34fadedfdf8",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states base pay $153,000-$376,000.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "$153,000 — $376,000",
+    "note": "first range",
+    "value": [
+     153000.0,
+     376000.0
+    ],
+    "check": {
+     "name": "K5",
+     "result": "pass",
+     "detail": "matches structured 153,000-376,000 USD"
+    }
+   }
+  ],
+  "greenhouse/figma/5691886004": [
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "contradicted",
+    "field": "$.content",
+    "quote": "5+ years of Software Engineering experience, especially in backend o…",
+    "note": "highest stated minimum: 5 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer - AI Platforms",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for TypeScript, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…arch infrastructure, or developer platforms. Proficiency in TypeScript, Python, or Ruby. Strong system design skills and a track r…",
+    "note": "résumé $.skills.languages[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Python, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ructure, or developer platforms. Proficiency in TypeScript, Python, or Ruby. Strong system design skills and a track record of…",
+    "note": "résumé $.skills.languages[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "The location has US signal(s) 'San Francisco', ', CA', 'New York', ', NY', 'United States' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/figma at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:c664b34fadedfdf8",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states base pay $153,000-$376,000.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "$153,000 — $376,000",
+    "note": "first range",
+    "value": [
+     153000.0,
+     376000.0
+    ],
+    "check": {
+     "name": "K5",
+     "result": "pass",
+     "detail": "matches structured 153,000-376,000 USD"
+    }
+   }
+  ],
+  "greenhouse/figma/6242561004": [
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "contradicted",
+    "field": "$.content",
+    "quote": "Bring 5+ years of professional software engineering experience, including …",
+    "note": "highest stated minimum: 5 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer - Application Platform",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ery Work with cloud and infrastructure technologies such as AWS, Kubernetes, Terraform, or workflow systems like Temporal I…",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Kubernetes, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ork with cloud and infrastructure technologies such as AWS, Kubernetes, Terraform, or workflow systems like Temporal Improve devel…",
+    "note": "résumé $.skills.cloud_devops[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "The location has US signal(s) 'San Francisco', ', CA', 'New York', ', NY', 'United States' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/figma at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:c664b34fadedfdf8",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states base pay $235,000-$376,000.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "$235,000 — $376,000",
+    "note": "first range",
+    "value": [
+     235000.0,
+     376000.0
+    ],
+    "check": {
+     "name": "K5",
+     "result": "pass",
+     "detail": "matches structured 235,000-376,000 USD"
+    }
+   }
+  ],
+  "greenhouse/figma/5552530004": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer - C++",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for TypeScript, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "… fast, reliable UX in the browser using C++/WebAssembly and TypeScript Extend our core C++ engine and multiplayer protocols to sup…",
+    "note": "résumé $.skills.languages[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for JavaScript, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…, and building out the communications layer between C++ and Javascript. Your contributions will help push the boundaries of what's…",
+    "note": "résumé $.skills.languages[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Python, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…o our frontend such as TypeScript, C++, React, Go, Rust, or Python Experience working with web-based applications, browser per…",
+    "note": "résumé $.skills.languages[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for React, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…languages relevant to our frontend such as TypeScript, C++, React, Go, Rust, or Python Experience working with web-based appl…",
+    "note": "résumé $.skills.frontend[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "The location has US signal(s) 'San Francisco', ', CA', 'New York', ', NY', 'United States' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "4+ years of professional Software Engineering experience shipping us…",
+    "note": "highest stated minimum: 4 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/figma at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:c664b34fadedfdf8",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states base pay $153,000-$376,000.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "$153,000 — $376,000",
+    "note": "first range",
+    "value": [
+     153000.0,
+     376000.0
+    ],
+    "check": {
+     "name": "K5",
+     "result": "pass",
+     "detail": "matches structured 153,000-376,000 USD"
+    }
+   }
+  ],
+  "greenhouse/figma/5551686004": [
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "contradicted",
+    "field": "$.content",
+    "quote": "5+ years of backend or infrastructure engineering experience, includ…",
+    "note": "highest stated minimum: 5 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer - Data Infrastructure",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Python, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ou also have: Familiarity with our stack, including Golang, Python, SQL, frameworks such as dbt, and technologies like Spark, …",
+    "note": "résumé $.skills.languages[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for SQL, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…have: Familiarity with our stack, including Golang, Python, SQL, frameworks such as dbt, and technologies like Spark, Kafka…",
+    "note": "résumé $.skills.languages[4]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Kafka, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…treaming data processing technologies such as Spark, Flink, Kafka, or Airflow/Dagster Proven track record of impact-driven pr…",
+    "note": "résumé $.skills.messaging[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "The location has US signal(s) 'San Francisco', ', CA', 'New York', ', NY', 'United States' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/figma at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:c664b34fadedfdf8",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states base pay $153,000-$376,000.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "$153,000 — $376,000",
+    "note": "first range",
+    "value": [
+     153000.0,
+     376000.0
+    ],
+    "check": {
+     "name": "K5",
+     "result": "pass",
+     "detail": "matches structured 153,000-376,000 USD"
+    }
+   }
+  ],
+  "greenhouse/figma/5790627004": [
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "contradicted",
+    "field": "$.content",
+    "quote": "5+ years of engineering experience, including 4+ years on Infrastruc…",
+    "note": "highest stated minimum: 5 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer - Developer Experience",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for TypeScript, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "… as Code, and strong coding skills in languages such as Go, TypeScript, Python, or Ruby Proven technical leadership, with a track …",
+    "note": "résumé $.skills.languages[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Python, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…d strong coding skills in languages such as Go, TypeScript, Python, or Ruby Proven technical leadership, with a track record o…",
+    "note": "résumé $.skills.languages[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…neers Architect and implement large-scale infrastructure on AWS that powers our entire build pipeline to ensure reliability…",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "The location has US signal(s) 'San Francisco', ', CA', 'New York', ', NY', 'United States' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/figma at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:c664b34fadedfdf8",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states base pay $185,000-$376,000.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "$185,000 — $376,000",
+    "note": "first range",
+    "value": [
+     185000.0,
+     376000.0
+    ],
+    "check": {
+     "name": "K5",
+     "result": "pass",
+     "detail": "matches structured 185,000-376,000 USD"
+    }
+   }
+  ],
+  "greenhouse/figma/5552549004": [
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "contradicted",
+    "field": "$.content",
+    "quote": "5+ years of Software Engineering experience, specifically in backend…",
+    "note": "highest stated minimum: 5 years",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer - Distributed Systems",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for TypeScript, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ontainer orchestration Proficiency in languages such as Go, TypeScript, Python, Rust, or Ruby Strong system design skills and a tr…",
+    "note": "résumé $.skills.languages[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Python, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…hestration Proficiency in languages such as Go, TypeScript, Python, Rust, or Ruby Strong system design skills and a track reco…",
+    "note": "résumé $.skills.languages[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Redis, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…have: Experience scaling storage platforms (e.g., Postgres, Redis, S3, DynamoDB) or operating streaming systems like Kafka Ba…",
+    "note": "résumé $.skills.data[2]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Kafka, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…s, Redis, S3, DynamoDB) or operating streaming systems like Kafka Background in traffic management, DDoS mitigation, or servi…",
+    "note": "résumé $.skills.messaging[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for AWS, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…tual convergence Experience with cloud-native environments (AWS, GCP, or Azure), infrastructure-as-code, and container orch…",
+    "note": "résumé $.skills.cloud_devops[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for GCP, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…convergence Experience with cloud-native environments (AWS, GCP, or Azure), infrastructure-as-code, and container orchestra…",
+    "note": "résumé $.skills.cloud_devops[1]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "The location has US signal(s) 'San Francisco', ', CA', 'New York', ', NY', 'United States' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/figma at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:c664b34fadedfdf8",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states base pay $153,000-$376,000.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "$153,000 — $376,000",
+    "note": "first range",
+    "value": [
+     153000.0,
+     376000.0
+    ],
+    "check": {
+     "name": "K5",
+     "result": "pass",
+     "detail": "matches structured 153,000-376,000 USD"
+    }
+   }
+  ],
+  "greenhouse/figma/5691911004": [
+   {
+    "claim_id": "C1",
+    "statement": "The job is a Software Engineer role, one Kiran targets.",
+    "label": "supported",
+    "field": "$.title",
+    "quote": "Software Engineer - Full Stack",
+    "note": "R1 role phrase in the title",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for TypeScript, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…ong proficiency in modern front-end frameworks (e.g., React/TypeScript) and back-end technologies (e.g., Ruby, Python, Go, C++, Po…",
+    "note": "résumé $.skills.languages[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for Python, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…., React/TypeScript) and back-end technologies (e.g., Ruby, Python, Go, C++, PostgreSQL) A product mindset, with the ability t…",
+    "note": "résumé $.skills.languages[3]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for React, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…on Strong proficiency in modern front-end frameworks (e.g., React/TypeScript) and back-end technologies (e.g., Ruby, Python, …",
+    "note": "résumé $.skills.frontend[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C2",
+    "statement": "The posting asks for PostgreSQL, which Kiran has.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "…pt) and back-end technologies (e.g., Ruby, Python, Go, C++, PostgreSQL) A product mindset, with the ability to translate user need…",
+    "note": "résumé $.skills.data[0]",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C3",
+    "statement": "The job is in the United States.",
+    "label": "supported",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "The location has US signal(s) 'San Francisco', ', CA', 'New York', ', NY', 'United States' and no non-US one.",
+    "check": {
+     "name": "K4",
+     "result": "pass",
+     "detail": "every fragment found in the saved source text"
+    }
+   },
+   {
+    "claim_id": "C4",
+    "statement": "Kiran's experience (4 years) meets the posting's stated minimum.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: no number of years in a sentence about experience",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "C5",
+    "statement": "The posting's terms do not rule out a candidate on F-1/OPT who will need sponsorship.",
+    "label": "insufficient",
+    "field": null,
+    "quote": null,
+    "note": "I cannot tell: the text says nothing about sponsorship, citizenship or clearance",
+    "check": {
+     "name": "K4",
+     "result": "cannot_check",
+     "detail": "no quote to check"
+    }
+   },
+   {
+    "claim_id": "L1",
+    "statement": "Listed on greenhouse/figma at 2026-11-30T00:53:02+00:00.",
+    "label": "supported",
+    "field": "$list",
+    "quote": null,
+    "note": "gh:c664b34fadedfdf8",
+    "check": {
+     "name": "K1",
+     "result": "cannot_check",
+     "detail": "not checked: budget"
+    }
+   },
+   {
+    "claim_id": "R1",
+    "statement": "The job is listed as remote.",
+    "label": "contradicted",
+    "field": "$.location.name",
+    "quote": "San Francisco, CA • New York, NY • United States",
+    "note": "",
+    "check": {
+     "name": "K3",
+     "result": "cannot_check",
+     "detail": "no structured remote field"
+    }
+   },
+   {
+    "claim_id": "P1",
+    "statement": "The posting states base pay $153,000-$376,000.",
+    "label": "supported",
+    "field": "$.content",
+    "quote": "$153,000 — $376,000",
+    "note": "first range",
+    "value": [
+     153000.0,
+     376000.0
+    ],
+    "check": {
+     "name": "K5",
+     "result": "pass",
+     "detail": "matches structured 153,000-376,000 USD"
+    }
+   }
+  ]
+ }
+}

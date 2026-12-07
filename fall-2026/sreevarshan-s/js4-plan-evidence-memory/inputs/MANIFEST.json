@@ -1,0 +1,61 @@
+{
+  "built_at": "2026-12-01T17:24:09+00:00",
+  "built_by": "python3 -m js4.bundle_inputs",
+  "note": "Subsets of JS2/JS3 files, read from the originals, which were not modified. Original paths are relative to the folder that holds eng_job_4 on the author's machine.",
+  "files": [
+    {
+      "bundled": "inputs/js3/filter_results_passed.json",
+      "original": "eng_job_3/output/filter_results.json",
+      "original_bytes": 607067,
+      "original_sha256": "d29347ded722736f23b92278ee1fb1b60030684b2378814a2d08d9554a0fe3a3",
+      "derivation": "rows with passed = true, unchanged and in original order",
+      "records": 47,
+      "bundled_sha256": "f45519600a4526c2f6e5854148550a9c953b93eb528408c7235dbe940e87bf0c"
+    },
+    {
+      "bundled": "inputs/js3/scorer.py",
+      "original": "eng_job_3/js3/scorer.py",
+      "original_bytes": 2965,
+      "original_sha256": "6f069bc75be1d9ea3e15d305a691dc3c7f9348e529e8220140cc89cb6cbdffee",
+      "derivation": "byte-for-byte copy",
+      "records": null,
+      "bundled_sha256": "6f069bc75be1d9ea3e15d305a691dc3c7f9348e529e8220140cc89cb6cbdffee"
+    },
+    {
+      "bundled": "inputs/js3/shortlist_postings.json",
+      "original": "eng_job_3/output/shortlist_packet.json",
+      "original_bytes": 152289,
+      "original_sha256": "2dcc7b380df83d0f9d36042fb51c9e14c28fdfcb0ea590036d36f1c38dccc27c",
+      "derivation": "n, board, id and title of each posting; persona and claims left out",
+      "records": 47,
+      "bundled_sha256": "6a476ebb6055376f639d75078289579db85b54c2ff966915333def95bfc80a42"
+    },
+    {
+      "bundled": "inputs/js2_raw/20261106T191045895303Z-greenhouse-databricks.json",
+      "original": "eng_job 2/output/raw/20261106T191045895303Z-greenhouse-databricks.json",
+      "original_bytes": 799293,
+      "original_sha256": "9d0adfcd3188b418efbc9aaadbfe820810a4e861eeeccd178109ec66d0135c57",
+      "derivation": "records whose id is one of the 14 passed databricks postings, unchanged and in original order; original meta kept",
+      "records": 14,
+      "bundled_sha256": "4ae5c5d53be864f7a192a13c0cefc9dfcee4a664144e982d9b2fb89a33d50ce5"
+    },
+    {
+      "bundled": "inputs/js2_raw/20261106T191046089299Z-greenhouse-stripe.json",
+      "original": "eng_job 2/output/raw/20261106T191046089299Z-greenhouse-stripe.json",
+      "original_bytes": 477307,
+      "original_sha256": "70f13f47ec1c26e8c9ca7454398382a20e3dd5060c448395b487dbb5e609bcf3",
+      "derivation": "records whose id is one of the 19 passed stripe postings, unchanged and in original order; original meta kept",
+      "records": 19,
+      "bundled_sha256": "7bf2ff42a899c897677b33e20a31a2e05e8dc28e224c7fc422a8c69ae6d3ea87"
+    },
+    {
+      "bundled": "inputs/js2_raw/20261106T191046946413Z-lever-spotify.json",
+      "original": "eng_job 2/output/raw/20261106T191046946413Z-lever-spotify.json",
+      "original_bytes": 808277,
+      "original_sha256": "96d8afe3047653bf271ea31fc8d6b7ecd47547faec7f7ca73a48386070c03ca6",
+      "derivation": "records whose id is one of the 14 passed spotify postings, unchanged and in original order",
+      "records": 14,
+      "bundled_sha256": "0df5fc233d0ee0923b8e1a2a514be5fba0b45d2d062b89fcd574b5d6eac0fc80"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+ "claims": {
+  "location": {
+   "value": "Boston",
+   "quote": "This position is based in our Boston office."
+  },
+  "remote": {
+   "value": "onsite",
+   "quote": "This position is based in our Boston office."
+  },
+  "work_authorization": {
+   "value": "not_stated",
+   "quote": null
+  },
+  "pay": {
+   "value": null,
+   "quote": null
+  }
+ },
+ "checks": {
+  "location": {
+   "verdict": "supported",
+   "check": "location: against the board's structured location field (not the text Claude read)",
+   "reason": "matches 'Boston, MA'"
+  },
+  "remote": {
+   "verdict": "cannot-verify",
+   "check": "remote: structured location says remote, or a quote in the posting text names the arrangement",
+   "reason": "nothing in the structured field or a found quote names it"
+  },
+  "work_authorization": {
+   "verdict": "not-stated",
+   "check": "work-auth: quote in posting text + value agrees with quote + no injection marker",
+   "reason": "Claude says the posting does not say"
+  },
+  "pay": {
+   "verdict": "not-stated",
+   "check": "pay: quote in posting text + every claimed number inside the quote (token boundary, $/,/K normalised)",
+   "reason": "no pay claimed"
+  }
+ },
+ "files_unchanged": true,
+ "notes_verbatim": true
+}
