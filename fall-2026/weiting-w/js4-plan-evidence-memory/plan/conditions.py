@@ -175,7 +175,14 @@ def transcript_is_well_formed(ctx: Ctx) -> Result:
     # correct server look like a malformed transcript. Check K4 reads only
     # those rows, so nothing is dropped from the evidence -- it moves.
     rows = [r for r in rows if not r.get("probe")]
-    requests = [r for r in rows if r["kind"] == "request"]
+    # A JSON-RPC notification has no id and expects no reply. The first run
+    # of this condition counted `notifications/initialized` as a request
+    # whose response was missing, and stopped the run -- a real catch, of a
+    # defect in the condition rather than in the server.
+    notifications = [r for r in rows
+                     if r["kind"] == "request" and r["id"] is None]
+    requests = [r for r in rows
+                if r["kind"] == "request" and r["id"] is not None]
     responses = [r for r in rows if r["kind"] == "response"]
     by_id = {r["id"]: r for r in responses}
     missing = [r["id"] for r in requests if r["id"] not in by_id]
@@ -186,6 +193,7 @@ def transcript_is_well_formed(ctx: Ctx) -> Result:
         "transcript_is_well_formed",
         ok=ok,
         observed={"file": rel, "requests": len(requests),
+                  "notifications": len(notifications),
                   "responses": len(responses), "missing": missing,
                   "rpc_errors": errors, "unmatched_responses": extra},
         expected={"missing": [], "rpc_errors": [], "unmatched_responses": []},

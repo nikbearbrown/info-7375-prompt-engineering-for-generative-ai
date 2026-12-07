@@ -175,11 +175,11 @@ that exceeds one.
 
 | budget | limit | why this number |
 |---|---|---|
-| wall clock, whole run | 600 s | JS3's full test suite plus filter run took well under a minute; 600 s is ten times the slack and still short enough that a hang fails rather than hides |
+| wall clock, whole run | 600 s | JS3's full test suite plus filter run took well under a minute; 600 s is ten times the slack and still short enough that a hang fails rather than hides. **A5** fixed the runner so this line reports the run's own total instead of 0 |
 | wall clock, any one step | 180 s | the two tool-server steps are the slowest and talk to 24 postings each |
-| bytes read, whole run | 32 MiB | the corpus is 4.54 MB; 32 MiB leaves room for the memory log and the notes file and nothing else |
+| bytes read, whole run | 128 MiB | **A5.** Sized from the number of reads, not the size of the data: 15 steps and 26 conditions, several of which re-read a 1.9 MB corpus, is of order 80 MB. Nothing is cached on purpose |
 | bytes written, whole run | 16 MiB | `evidence/` plus `memory/` plus `notes/` |
-| subprocesses | 4 | honest server, planted server, two workers |
+| subprocesses | 12 | **A5.** Enumerated, with no margin: honest server, planted server, two workers twice over in `W1` (§11's independence demonstration needs the planted scorer run too), and two workers for each of `W2`'s three attempts. A thirteenth is a bug, not a busy day |
 | tool calls (JSON-RPC `tools/call`) | 200 | 24 scored postings × 2 servers = 48 expected; 200 catches a retry loop |
 | network connections | 0 | §3 |
 | model calls | 0 | §3 |
@@ -662,6 +662,7 @@ premortem, two by the shape check refusing the plan that specified it.
 | **A2** | a third kind of given, `human`, with no hash; §2.4 | `R-NOPRODUCER` on `SIGNOFF.md`, `reports/first-shape-check.txt` |
 | **A3** | `appends` beside `outputs`; rule 3 covers `outputs` only; new refusal `R-APPEND` if an appended file shrinks | `R-COLLISION` on `memory/facts.jsonl`, same file |
 | **A4** | the hand-written 42/99 fixture becomes a `record` given with a hash, verified before it is used; the four notes files the workers write are declared | writing the steps, `reports/a4-predicted-effect.txt` |
+| **A5** | three of §4's budgets were wrong: `subprocesses` 4→12, `bytes_read` 32→128 MiB, and `wall_seconds_total` was being reported as 0 | the first full run, `R-BUDGET` in `W1` |
 
 **A1 — rule 1 takes its roots from the plan.** The original wording made rule
 1 unfalsifiable. Fixed by declaring `"roots": ["V1", "V2"]` in
@@ -694,6 +695,21 @@ rather than merely somewhere in the run. `reports/a4-predicted-effect.txt`
 records the prediction that this reorders execution, and the admission that
 (b) makes the declaration honest without making it enforced: **nothing in
 this folder checks that a step wrote only what it declared.**
+
+**A5 — three budgets were wrong, and one of them was decorative.** The first
+full run stopped at `R-BUDGET` in `W1`: `subprocesses` was set to 4 on the
+reasoning "honest server, planted server, two workers", but §11 has `W1` run
+the pair twice and premortem P3 has `W2` make three attempts — twelve, not
+four. `bytes_read` was sized from the size of the corpus and the program
+reads the corpus about twenty times; it stood at 98.7% of its limit at step
+13 of 15 and would have blown one step later. And `wall_seconds_total`
+reported 0 for the whole run, because the runner enforced it with a separate
+elapsed check and spent nothing against the line in the table — a budget line
+that always reads 0 looks like restraint and is an artefact. §4's table is
+updated; `reports/a5-predicted-effect.txt` has the reasoning and the range I
+was willing to commit to for `bytes_read` before running it. Nothing is
+cached: a `Caps` that memoised the corpus would make `bytes_read` small and
+meaningless.
 
 ### 15.1 A note on §5's table
 

@@ -1,0 +1,73 @@
+A5 -- three budgets in PLAN.md section 4 were wrong, and the run proved it
+
+Written before the code for this amendment moved. PLAN.md section 15.
+
+recorded 2026-12-07T00:20:21Z
+
+WHY
+  Section 4 says a budget that is never approached is not evidence of
+  restraint. Three of them were not merely unapproached; they were wrong.
+
+  (1) subprocesses = 4, justified as "honest server, planted server, two
+      workers". But section 11 requires W1 to run the worker pair TWICE --
+      once with the honest scorer and once with the planted one, which is
+      the whole independence demonstration -- and premortem P3 requires W2
+      to make three attempts. 2 + 4 + 6 = 12, not 4. The run stopped at
+      R-BUDGET in W1 with subprocesses 5 > 4, which is the budget working
+      and the number being wrong.
+
+  (2) bytes_read = 32 MiB, justified as "the corpus is 4.54 MB; 32 MiB
+      leaves room for the memory log and the notes file and nothing else".
+      That counted the data once. The program reads it many times: every
+      step that needs a posting body re-reads evidence/corpus.json
+      (1,899,518 bytes), and so does every edge condition that inspects the
+      corpus. At the moment the run stopped -- step 13 of 15, with W1, W2
+      and R1 still to come -- bytes_read was 33,123,685, which is
+      98.7% of the limit. It
+      would have blown within one step of the subprocess stop, and I would
+      have fixed two budgets in sequence without noticing they were the same
+      mistake: sizing a budget from the size of the data instead of from the
+      number of reads.
+
+  (3) wall_seconds_total reported 0 for the entire run. The runner spent
+      zero against it on every step and enforced the limit with a separate
+      elapsed-time check, so the line in the budget table was decorative. A
+      budget line that always reads 0 is worse than no line: it looks like
+      evidence of restraint and is an artefact.
+
+THE CHANGE
+  subprocesses:       4 -> 12, enumerated rather than slackened. The plan
+                      knows exactly which twelve; a thirteenth is a bug, not
+                      a busy day, so there is no margin on this one.
+  bytes_read:         32 MiB -> 128 MiB, sized from reads and not from data:
+                      15 steps and 26 conditions, several of which read a
+                      1.9 MB corpus, is of order 80 MB.
+  wall_seconds_total: unchanged at 600 s; the runner now spends each step's
+                      measured duration against it, so the reported figure
+                      is the run's own total.
+
+  Deliberately NOT changed: nothing is cached. A Caps that memoised
+  evidence/corpus.json would make bytes_read small and meaningless, and the
+  budget is supposed to measure what the program does.
+
+PREDICTED EFFECT, exactly
+  1. The run reaches the human gate. Exit 2, HALTED AT HUMAN GATE.
+  2. subprocesses ends at exactly 12.
+  3. bytes_read ends between 38 MB and 60 MB. I cannot give a single number
+     without running it, because it depends on how many of the remaining
+     conditions re-read the corpus, and I am not going to pretend otherwise.
+     It must be under 128 MiB or this amendment is wrong too.
+  4. wall_seconds_total becomes non-zero and is within 1 s of the sum of the
+     per-step seconds in the same report. (So far those sum to
+     1.03 s.)
+  5. No other budget moves: tool_calls stays at 56,
+     network_connections at 0, model_calls at 0.
+
+HOW IT COULD BE WRONG
+  If bytes_read lands above 60 MB, my model of which conditions re-read the
+  corpus is wrong, and the interesting question is which one I missed rather
+  than whether to raise the limit again.
+
+PINNED BY
+  tests/test_budgets.py::test_the_twelve_subprocesses_are_enumerated
+  tests/test_budgets.py::test_wall_seconds_total_is_the_sum_of_the_steps

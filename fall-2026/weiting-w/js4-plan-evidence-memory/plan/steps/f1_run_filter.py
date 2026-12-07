@@ -37,6 +37,22 @@ def run(caps, plan, step) -> dict:
 
     caps.write_json("evidence/decisions.json",
                     {"step": "F1", "decisions": [d.as_dict() for d in decisions]})
+    # jobfilter.pipeline.summary() reports the buckets; JS3's CLI was what
+    # added the corpus block to audit/summary.json, so F1 adds it here from
+    # C1's output rather than letting the key go missing and be defaulted
+    # downstream.
+    boards: dict[str, dict] = {}
+    for r in corpus["postings"]:
+        b = boards.setdefault(r["board"], {"postings": 0, "with_body": 0})
+        b["postings"] += 1
+        if r["body"]:
+            b["with_body"] += 1
+    summary["corpus"] = {
+        "total": corpus["counts"]["total"],
+        "with_body": corpus["counts"]["with_body"],
+        "without_body": corpus["counts"]["without_body"],
+        "boards": boards,
+    }
     caps.write_json("evidence/summary.json", summary | {"step": "F1"})
     return {"filter_version": summary["filter_version"],
             "counts": summary["counts"], "scored": summary["scored"]}

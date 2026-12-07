@@ -1,0 +1,34 @@
+{
+ "step": "V2",
+ "files": [
+  {
+   "path": "../js3-filter-tool-score/reports/f-v1-as-frozen.txt",
+   "sha256": "f21d1251dfcd6e9ad9a352a7fc56c9b7295abae527d73abd218aa2498128a6e7",
+   "bytes": 4580,
+   "recorded_sha256": "f21d1251dfcd6e9ad9a352a7fc56c9b7295abae527d73abd218aa2498128a6e7",
+   "matches": true,
+   "why": "day 1 of memory: a recorded result, replayed. PLAN.md 2.2"
+  },
+  {
+   "path": "../js3-filter-tool-score/data/resume.persona.json",
+   "sha256": "b70768bb94aebc565addafd3c9e835c28ac3dc2261d25bea31b059aa51f95896",
+   "bytes": 1173,
+   "recorded_sha256": "b70768bb94aebc565addafd3c9e835c28ac3dc2261d25bea31b059aa51f95896",
+   "matches": true,
+   "why": "the fictional persona. PLAN.md 2.3"
+  },
+  {
+   "path": "evidence/fixtures/handwritten-42-99.json",
+   "sha256": "c0ee1fc70edb6b0d4acd57da11af500888e27ebada383aec8bb5eb34bb386725",
+   "bytes": 1140,
+   "recorded_sha256": "c0ee1fc70edb6b0d4acd57da11af500888e27ebada383aec8bb5eb34bb386725",
+   "matches": true,
+   "why": "hand-written fixture at the assignment's literal numbers (42 in the trace, 99 in the claim). PLAN.md 15, A4."
+  }
+ ],
+ "all_match": true,
+ "not_hashed": [
+  "SIGNOFF.md"
+ ],
+ "why_not_hashed": "kind `human`: written after the run, so no hash could have been recorded in advance (PLAN.md 2.4)"
+}
