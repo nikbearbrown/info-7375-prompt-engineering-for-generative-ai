@@ -33,11 +33,11 @@ RUN_LOG = "evidence/run-log.json"
 # --shape-only writes here instead. The first time this folder was run on a
 # second machine, `--shape-only` overwrote the committed log of the full run
 # and invalidated eleven tests that read it. A diagnostic that destroys the
-# evidence it is diagnosing is a bad diagnostic. FRICTIONAL.md section 14.
+# evidence it is diagnosing is a bad diagnostic. FRICTIONAL.md section 13a.
 SHAPE_LOG = "evidence/shape-log.json"
 # --after-signoff gets its own log too, for the same reason: the committed
 # run-log.json is the record of the run that halts at the gate, and a
-# continuation past the gate must not overwrite it. FRICTIONAL.md section 14.
+# continuation past the gate must not overwrite it. FRICTIONAL.md section 13a.
 AFTER_LOG = "evidence/run-log-after-signoff.json"
 
 HUMAN_GATE_CHECKLIST = """

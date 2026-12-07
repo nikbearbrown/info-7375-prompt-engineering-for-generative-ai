@@ -29,12 +29,12 @@ attempt 3: short record, payload and newline as two writes
   write() per record  : 2
   P3 predicted        : tearing or interleaving: two write() calls per record give the other worker a window between them
   findings written    : 295
-  lines in the file   : 290
-  lines that parse    : 285
-  torn lines          : 5  (first at line 36)
-  records lost        : 5
+  lines in the file   : 291
+  lines that parse    : 287
+  torn lines          : 4  (first at line 112)
+  records lost        : 4
   the first torn line, abridged:
-    {"worker": 1, "pid": 4785, "set": "shard", "board": "ashby:ramp", "posting": "ashby:34413f8d-26bf-4bbc-8ade-eb  …[355 bytes]…  ars of experience building and leading successful, high-performing sales teams", "at": "2026-12-07T02:37:39Z"}
+    {"worker": 1, "pid": 5407, "set": "shard", "board": "ashby:ramp", "posting": "ashby:d238a056-3a1f-4dcc-99de-fa  …[469 bytes]…  isk management, commercial lending, credit operations, or a related risk role.", "at": "2026-12-07T02:41:00Z"}
 
 VERDICT
 
@@ -93,17 +93,16 @@ VERDICT
    "writes_per_record": 2,
    "p3_predicted": "tearing or interleaving: two write() calls per record give the other worker a window between them",
    "findings_written": 295,
-   "lines_in_file": 290,
-   "parsed": 285,
+   "lines_in_file": 291,
+   "parsed": 287,
    "torn_lines": [
-    36,
-    76,
-    173,
-    226,
-    260
+    112,
+    171,
+    184,
+    213
    ],
-   "records_lost": 5,
-   "first_torn_excerpt": "{\"worker\": 1, \"pid\": 4785, \"set\": \"shard\", \"board\": \"ashby:ramp\", \"posting\": \"ashby:34413f8d-26bf-4bbc-8ade-eb  \u2026[355 bytes]\u2026  ars of experience building and leading successful, high-performing sales teams\", \"at\": \"2026-12-07T02:37:39Z\"}"
+   "records_lost": 4,
+   "first_torn_excerpt": "{\"worker\": 1, \"pid\": 5407, \"set\": \"shard\", \"board\": \"ashby:ramp\", \"posting\": \"ashby:d238a056-3a1f-4dcc-99de-fa  \u2026[469 bytes]\u2026  isk management, commercial lending, credit operations, or a related risk role.\", \"at\": \"2026-12-07T02:41:00Z\"}"
   }
  ],
  "p3_verdict": "TEARING OBSERVED. P3 reproduced on the point it was about. The short single-write append did not tear (295 of 295 lines parse, 0 torn), which is what P3 predicted: one write(2) to an O_APPEND file is atomic with respect to other appenders here, and \"two processes appending without a lock\" is widely treated as obviously broken when at this record size it is not. P3 was WRONG about attempt 2 (record padded past a page, one write): a single write of 8192 bytes -- well past a 4096-byte page -- did not tear either, so the boundary is not the page size I assumed. Tearing appeared at attempt(s) [3]: the two-write record, where the other worker gets a window between the payload and the newline. The prediction was right about the direction and wrong about the mechanism, and the mechanism is the part worth knowing.",

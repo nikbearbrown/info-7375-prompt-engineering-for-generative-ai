@@ -1,15 +1,19 @@
 {
- "plan_version": "P-v5",
+ "plan_version": "P-v7",
  "invocation": "--after-signoff",
  "rule1_mode": "declared_roots",
- "started_at": "2026-12-07T00:52:51Z",
+ "started_at": "2026-12-07T02:40:54Z",
  "shape": {
   "ok": true,
   "order": [
    "V1",
    "C1",
+   "D1",
    "F1",
    "I1",
+   "S1",
+   "S2",
+   "S3",
    "T1",
    "T2",
    "V2",
@@ -19,25 +23,28 @@
    "M3",
    "W1",
    "W2",
+   "X1",
+   "X2",
+   "X3",
    "H1",
    "R1"
   ],
   "rule1_mode": "declared_roots",
-  "nodes": 15,
-  "edges": 26
+  "nodes": 22,
+  "edges": 40
  },
  "steps": [
   {
    "id": "V1",
    "seconds": 0.01,
    "summary": {
-    "files": 4,
+    "files": 5,
     "all_match": true
    }
   },
   {
    "id": "C1",
-   "seconds": 0.06,
+   "seconds": 0.05,
    "summary": {
     "postings": 452,
     "without_body": 157,
@@ -45,8 +52,17 @@
    }
   },
   {
+   "id": "D1",
+   "seconds": 0.0,
+   "summary": {
+    "postings": 163,
+    "observed_at": "2026-10-31",
+    "board_reported_total": 163
+   }
+  },
+  {
    "id": "F1",
-   "seconds": 0.12,
+   "seconds": 0.14,
    "summary": {
     "filter_version": "F-v2",
     "counts": {
@@ -68,23 +84,58 @@
    }
   },
   {
+   "id": "S1",
+   "seconds": 0.01,
+   "summary": {
+    "version": 1,
+    "postings": 163,
+    "facts": 489,
+    "observed_at": "2026-10-31",
+    "store": "memory/seen.jsonl"
+   }
+  },
+  {
+   "id": "S2",
+   "seconds": 0.02,
+   "summary": {
+    "version": 2,
+    "live": 157,
+    "retracted": 23,
+    "facts": 494,
+    "new_keys": 51,
+    "stale_write_rejected": true,
+    "head_unchanged": true,
+    "no_line_appended": true
+   }
+  },
+  {
+   "id": "S3",
+   "seconds": 0.02,
+   "summary": {
+    "gone": 23,
+    "new": 17,
+    "in_both": 140,
+    "named_case": "7954598"
+   }
+  },
+  {
    "id": "T1",
-   "seconds": 0.15,
+   "seconds": 0.18,
    "summary": {
     "server": "toolserver.server",
     "postings": 24,
     "transcript": "evidence/tool-honest.jsonl",
-    "child_seconds": 0.143
+    "child_seconds": 0.169
    }
   },
   {
    "id": "T2",
-   "seconds": 0.16,
+   "seconds": 0.2,
    "summary": {
     "server": "planted.server",
     "postings": 24,
     "transcript": "evidence/tool-planted.jsonl",
-    "child_seconds": 0.144,
+    "child_seconds": 0.191,
     "plant": "adds 5 to the reported `total` and leaves the evidence trace untouched, so the claim no longer follows from the trace"
    }
   },
@@ -101,7 +152,7 @@
   },
   {
    "id": "E1",
-   "seconds": 0.2,
+   "seconds": 0.22,
    "summary": {
     "separating": [
      "K1_recomputed_locally",
@@ -116,10 +167,10 @@
   },
   {
    "id": "M1",
-   "seconds": 0.01,
+   "seconds": 0.0,
    "summary": {
     "version": 1,
-    "facts": 19,
+    "facts": 20,
     "all_replayed_or_stated": [
      "measured",
      "replayed",
@@ -133,7 +184,7 @@
    "seconds": 0.01,
    "summary": {
     "version": 2,
-    "facts": 75,
+    "facts": 76,
     "retracted": [
      "gate/G3_job_family"
     ],
@@ -145,11 +196,11 @@
   },
   {
    "id": "M3",
-   "seconds": 0.07,
+   "seconds": 0.04,
    "summary": {
     "changed": 8,
     "added": 56,
-    "unchanged": 11,
+    "unchanged": 12,
     "retracted": [
      "gate/G3_job_family"
     ],
@@ -161,23 +212,82 @@
   },
   {
    "id": "W1",
-   "seconds": 1.74,
+   "seconds": 3.58,
    "summary": {
-    "findings": 315,
+    "findings": 302,
     "torn": 0,
+    "beats": {
+     "0": [
+      "ashby:ramp"
+     ],
+     "1": [
+      "lever:spotify"
+     ]
+    },
+    "same_scheme_agreed": 20,
+    "two_schemes_agreed": 14,
     "planted_agreed": 20,
-    "planted_both_right": 0
+    "planted_both_right": 0,
+    "notes_with_posting_text": 282,
+    "delimiters_inside_a_note": 0
    }
   },
   {
    "id": "W2",
-   "seconds": 1.74,
+   "seconds": 1.65,
    "summary": {
     "attempts": 3,
     "attempts_that_tore": [
      3
     ],
     "p3": "reproduced"
+   }
+  },
+  {
+   "id": "X1",
+   "seconds": 0.21,
+   "summary": {
+    "postings": 452,
+    "gone_postings_also_claimed": 23,
+    "claims": 3210,
+    "insufficient": {
+     "is_new": 295,
+     "pay": 430,
+     "remote_status": 242,
+     "score": 428,
+     "still_live": 312,
+     "work_authorization": 434
+    }
+   }
+  },
+  {
+   "id": "X2",
+   "seconds": 0.02,
+   "summary": {
+    "shortlisted": 4,
+    "plants": [
+     "number",
+     "fact"
+    ]
+   }
+  },
+  {
+   "id": "X3",
+   "seconds": 0.59,
+   "summary": {
+    "checks_run": 6,
+    "separating": [
+     "CL3_remote_against_the_other_fields",
+     "CL6_score_matches_its_trace_and_a_recomputation"
+    ],
+    "failures_on_the_honest_claims": {
+     "CL1_still_live_against_a_later_capture": 23,
+     "CL2_is_new_against_an_earlier_capture": 2,
+     "CL3_remote_against_the_other_fields": 140,
+     "CL4_authorization_span_is_quotable_and_absence_abstains": 0,
+     "CL5_pay_figure_is_whole_and_cued": 0,
+     "CL6_score_matches_its_trace_and_a_recomputation": 0
+    }
    }
   },
   {
@@ -190,10 +300,18 @@
   {
    "condition": "bytes_match_recorded_hashes",
    "ok": true,
-   "observed": "4 of 4 match",
-   "expected": "4 of 4 match",
+   "observed": "5 of 5 match",
+   "expected": "5 of 5 match",
    "note": "",
    "edge": "V1->C1"
+  },
+  {
+   "condition": "bytes_match_recorded_hashes",
+   "ok": true,
+   "observed": "5 of 5 match",
+   "expected": "5 of 5 match",
+   "note": "",
+   "edge": "V1->D1"
   },
   {
    "condition": "corpus_is_452_with_157_bodyless",
@@ -222,6 +340,82 @@
    },
    "note": "157 is a property of Reddit's Greenhouse list endpoint, not of the postings",
    "edge": "C1->I1"
+  },
+  {
+   "condition": "day1_board_is_163_postings",
+   "ok": true,
+   "observed": {
+    "postings": 163,
+    "observed_at": "2026-10-31",
+    "board": "greenhouse:reddit"
+   },
+   "expected": {
+    "postings": 163,
+    "observed_at": "2026-10-31"
+   },
+   "note": "the second real observation in this repository, and the only reason the two-day diff is about the world rather than about my rules",
+   "edge": "D1->S1"
+  },
+  {
+   "condition": "every_fact_carries_a_source_label",
+   "ok": true,
+   "observed": {
+    "store": "memory/seen.jsonl",
+    "facts": 489,
+    "without_source": 0,
+    "labels_used": [
+     "measured",
+     "stated-by-source"
+    ],
+    "labels_not_in_the_closed_list": []
+   },
+   "expected": {
+    "without_source": 0,
+    "labels_not_in_the_closed_list": []
+   },
+   "note": "",
+   "edge": "S1->S2"
+  },
+  {
+   "condition": "corpus_is_452_with_157_bodyless",
+   "ok": true,
+   "observed": {
+    "postings": 452,
+    "bodyless": 157
+   },
+   "expected": {
+    "postings": 452,
+    "bodyless": 157
+   },
+   "note": "157 is a property of Reddit's Greenhouse list endpoint, not of the postings",
+   "edge": "C1->S2"
+  },
+  {
+   "condition": "stale_write_was_rejected_and_head_did_not_move",
+   "ok": true,
+   "observed": {
+    "what": "a second writer on the seen-postings state, holding a version that was the head when it read it and is behind by the time it writes. The value it tries to write would mark a closed posting live again.",
+    "store": "memory/seen.jsonl",
+    "posting_it_tried_to_revive": "7954598",
+    "expected_version_passed": 1,
+    "head_at_the_time": 2,
+    "rejected": true,
+    "message": "stale write rejected: caller believed the head was 1, it is 2. Nothing was appended.",
+    "head_before": 2,
+    "head_after": 2,
+    "lines_before": 983,
+    "lines_after": 983,
+    "value_it_tried_to_write": true,
+    "value_still_in_the_store": false,
+    "why_three_assertions": "a store that rejected the call and appended anyway would pass a check that read only the return value (premortem P5)"
+   },
+   "expected": {
+    "rejected": true,
+    "head unchanged": true,
+    "no line appended": true
+   },
+   "note": "all three, because a store that rejects the call and appends anyway would pass a check that read only the return value (premortem P5)",
+   "edge": "S2->S3"
   },
   {
    "condition": "every_body_under_tool_text_limit",
@@ -418,7 +612,8 @@
    "condition": "every_fact_carries_a_source_label",
    "ok": true,
    "observed": {
-    "facts": 19,
+    "store": "memory/facts.jsonl",
+    "facts": 20,
     "without_source": 0,
     "labels_used": [
      "measured",
@@ -445,8 +640,8 @@
     "message": "stale write rejected: caller believed the head was 1, it is 2. Nothing was appended.",
     "head_before": 2,
     "head_after": 2,
-    "lines_before": 94,
-    "lines_after": 94,
+    "lines_before": 96,
+    "lines_after": 96,
     "value_it_tried_to_write": {
      "key": "bucket/shortlisted",
      "value": 999
@@ -482,10 +677,10 @@
    "condition": "locked_notes_have_no_torn_line",
    "ok": true,
    "observed": {
-    "lines": 315,
-    "parsed": 315,
+    "lines": 302,
+    "parsed": 302,
     "torn_lines": [],
-    "findings_the_workers_say_they_wrote": 315
+    "findings_the_workers_say_they_wrote": 302
    },
    "expected": {
     "torn_lines": [],
@@ -493,6 +688,86 @@
    },
    "note": "",
    "edge": "W1->W2"
+  },
+  {
+   "condition": "corpus_is_452_with_157_bodyless",
+   "ok": true,
+   "observed": {
+    "postings": 452,
+    "bodyless": 157
+   },
+   "expected": {
+    "postings": 452,
+    "bodyless": 157
+   },
+   "note": "157 is a property of Reddit's Greenhouse list endpoint, not of the postings",
+   "edge": "C1->X1"
+  },
+  {
+   "condition": "buckets_sum_to_452",
+   "ok": true,
+   "observed": {
+    "counts": {
+     "shortlisted": 4,
+     "below_threshold": 20,
+     "gated": 417,
+     "cannot_score": 11
+    },
+    "sum": 452
+   },
+   "expected": {
+    "sum": 452
+   },
+   "note": "three buckets would also sum to 452; JS3 keeps cannot_score separate because a missing body is not a zero",
+   "edge": "F1->X1"
+  },
+  {
+   "condition": "day1_board_is_163_postings",
+   "ok": true,
+   "observed": {
+    "postings": 163,
+    "observed_at": "2026-10-31",
+    "board": "greenhouse:reddit"
+   },
+   "expected": {
+    "postings": 163,
+    "observed_at": "2026-10-31"
+   },
+   "note": "the second real observation in this repository, and the only reason the two-day diff is about the world rather than about my rules",
+   "edge": "D1->X1"
+  },
+  {
+   "condition": "every_claim_has_a_basis",
+   "ok": true,
+   "observed": {
+    "claims": 3210,
+    "without_a_basis": 0,
+    "claim_kinds_outside_the_closed_list": [],
+    "span_basis_without_a_span": 0
+   },
+   "expected": {
+    "without_a_basis": 0,
+    "span_basis_without_a_span": 0
+   },
+   "note": "`insufficient` is a value and needs a basis too: it says which place was looked at and found to say nothing",
+   "edge": "X1->X2"
+  },
+  {
+   "condition": "summary_covers_every_shortlisted_posting",
+   "ok": true,
+   "observed": {
+    "shortlisted": 4,
+    "in_the_summary": 4,
+    "missing": [],
+    "rows_missing_a_claim": []
+   },
+   "expected": {
+    "in_the_summary": 4,
+    "missing": [],
+    "rows_missing_a_claim": []
+   },
+   "note": "",
+   "edge": "X2->X3"
   },
   {
    "condition": "nothing",
@@ -527,6 +802,22 @@
    "edge": "I1->H1"
   },
   {
+   "condition": "nothing",
+   "ok": true,
+   "observed": "no machine condition",
+   "expected": "no machine condition",
+   "note": "PLAN.md section 6: a machine deciding whether the human needs to look is the failure the human gate exists to prevent",
+   "edge": "S3->H1"
+  },
+  {
+   "condition": "nothing",
+   "ok": true,
+   "observed": "no machine condition",
+   "expected": "no machine condition",
+   "note": "PLAN.md section 6: a machine deciding whether the human needs to look is the failure the human gate exists to prevent",
+   "edge": "X3->H1"
+  },
+  {
    "condition": "diff_labels_every_change",
    "ok": true,
    "observed": {
@@ -549,12 +840,12 @@
     "torn_per_attempt": [
      0,
      0,
-     1
+     4
     ],
     "verdict_claims_tearing": true,
     "prose_matches_the_numbers": true,
     "attempts_1_and_2_clean": true,
-    "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35"
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39"
    },
    "expected": {
     "attempts": 3,
@@ -597,31 +888,31 @@
   {
    "budget": "wall_seconds_total",
    "limit": 600,
-   "observed": 4.456373835000704,
+   "observed": 7.100738453000304,
    "binding": false
   },
   {
    "budget": "wall_seconds_step",
    "limit": 180,
-   "observed": 1.74,
+   "observed": 3.58,
    "binding": false
   },
   {
    "budget": "bytes_read",
    "limit": 134217728,
-   "observed": 34465006,
+   "observed": 53529605,
    "binding": false
   },
   {
    "budget": "bytes_written",
    "limit": 16777216,
-   "observed": 2428941,
+   "observed": 3982715,
    "binding": false
   },
   {
    "budget": "subprocesses",
-   "limit": 12,
-   "observed": 12,
+   "limit": 14,
+   "observed": 14,
    "binding": true
   },
   {

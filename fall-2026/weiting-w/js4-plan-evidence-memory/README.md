@@ -417,10 +417,24 @@ its incoming edges. The runner reaches it, prints a five-item checklist, and
 exits 2. `R1` — which writes `reports/run.md` — cannot run until `SIGNOFF.md`
 names a commit.
 
-`SIGNOFF.md` in this folder is **unsigned**: a checklist with blanks. So
-`reports/run.md` is absent, and `evidence/signoff-refused.txt` has the runner
-refusing twice, once with no sign-off file and once with a sign-off that names
-no commit.
+`SIGNOFF.md` in this folder is **unsigned**. It follows the assignment's
+template — *Checked*, *How*, *Not checked*, *Not claiming*, *Signed or
+withheld* — and adds the driver's-seat table. The *Checked* column that only
+a human can fill in is empty, the *Not checked* list has six real entries,
+and the signature line is blank. So `reports/run.md` is absent, and
+`evidence/signoff-refused.txt` has the runner refusing twice: once with no
+sign-off file, once with a sign-off that names no commit.
+
+Two things `SIGNOFF.md` says that are worth reading before the rest of this
+file. **"By a test I wrote before reading Claude's code": none** — every test
+here was written by the model they test, and `FRICTIONAL.md` §15 is the
+ledger of what I accepted, modified and rejected out of that. And the last
+row of the driver's-seat table, **deciding which check counts as
+independent**, is the one judgement that does not move: `CL3` reads
+`workplaceType` to check a claim built on `isRemote`, both from the same
+response written by the same employer through the same ATS — independent of
+the generator, not independent of the source, and nothing in the bytes
+settles which of those matters.
 
 I put the gate in the graph rather than in this README because a sentence in a
 README is not enforced by anything.
@@ -519,9 +533,9 @@ caught it was running the same command twice.
 |---|---|
 | `PLAN.md` | the plan, frozen before the run, with the review and the six amendments |
 | `workers/premortem.md` | eight predictions, committed before any code here existed |
-| `FRICTIONAL.md` | what went wrong, and a verdict on each of the eight |
+| `FRICTIONAL.md` | what went wrong: seventeen sections, a verdict on each of the eight premortem items, the ledger of what I accepted and rejected from Claude, and the traceability table |
+| `SIGNOFF.md` | the assignment's template, a *Not checked* list of six, and the driver's seat — unsigned |
 | `SOURCES.md` | every byte and where it came from |
-| `SIGNOFF.md` | the checklist, unsigned |
 | `plan/plan.json` | the plan as data |
 | `reports/` | the evidence matrix, the liveness diff, the rules diff, the injection scan, the predicted and observed effects, the commit-boundary table |
 | `evidence/` | hashes, corpus, decisions, both tool transcripts, the stale write, both unlocked-worker runs, the quarantined prompt, the sign-off refusals, and one log per invocation mode |

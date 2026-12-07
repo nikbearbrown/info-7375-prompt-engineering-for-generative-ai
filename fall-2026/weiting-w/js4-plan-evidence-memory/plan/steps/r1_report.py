@@ -13,7 +13,7 @@ import re
 
 # R1 only ever runs under --after-signoff, so it reads that invocation's log.
 # evidence/run-log.json is the committed record of the run that halts at the
-# gate and must stay that. FRICTIONAL.md section 14.
+# gate and must stay that. FRICTIONAL.md section 13a.
 LOG = "evidence/run-log-after-signoff.json"
 
 

@@ -380,7 +380,121 @@ is premortem P3's actual prediction.
 
 ---
 
-## 14. What I did not do, and what it costs
+## 14. Five defects found by re-reading the assignment, and what that says
+
+A9, A10, A11, A12 and A13 all came from re-reading the assignment text, not
+from the premortem, not from the review, and not from a test. The sequence is
+uncomfortable enough to be worth stating in one place:
+
+| what I had built | what the assignment asked for |
+|---|---|
+| a diff of two **rule** versions over one set of bytes | a two-day diff, and *"a posting your memory lists as live that is gone"* |
+| budgets | *"budgets **and who can change them**"* |
+| four checks on the scorer's arithmetic | an evidence matrix over *"still live, new, location or remote status, what the employer says about work authorization or sponsorship, pay"* |
+| a pay claim that took the first currency figure in the body | a check that *"fails differently from the thing that produced the claim"* — mine did, and it failed on all 214 |
+| two workers over two halves of one corpus | *"two watchers (two boards, or two scoring schemes)"*, and posting text in the notes shown to be data |
+
+Every one of those was in the specification the whole time. I built an
+elaborate apparatus for proving that the plan came before the code, and the
+thing I was least rigorous about was reading what the plan was supposed to
+contain. `PLAN.md` §9.0b says a review by the author finds the problems the
+author can already see; this is the same failure with the assignment standing
+in for the reviewer.
+
+The one consolation is that the apparatus worked once the gap was found: each
+of the five went through the two-commit protocol with a prediction first, and
+between them they produced the two findings I would most want a reader to
+see — the `$275B`-read-as-`$275` pay claim, and the liveness check that
+passed 140 of 140 because the 23 failing cases were never submitted to it.
+
+---
+
+## 15. What I accepted, modified and rejected from Claude
+
+Everything in this folder was written in one session with Claude (Opus 5).
+Treating that as a footnote would misrepresent it, so here is the ledger.
+Commits are named by subject, because this folder names no hashes
+(`README.md` says why).
+
+### Accepted, as proposed
+
+- **The gate-first structure**: `PLAN.md` committed alone, then the
+  premortem, then code. Carried from JS1–JS3 and proposed again here; I took
+  it unchanged, and `tests/test_commit_order.py` is why I can show it.
+- **Typed claims with a mandatory basis**, and `insufficient` as a value
+  rather than a failure. This is the single idea that made the claims matrix
+  possible, and it is JS3's abstention rule applied one layer out.
+- **Two columns in every matrix** — honest and planted — rather than one.
+  §9.1 is the argument and I did not need convincing.
+- **The three memory-store rules**: a mandatory source label from a closed
+  list, a rejected stale write, and no accessor that returns a bare value.
+- **The retraction** (`value: None`, not a deleted key, not a zero).
+
+### Modified
+
+- **The premortem's remedy for P8 was wrong and I did not take it.** P8
+  predicted the "no bare file access" test would have false negatives and
+  proposed widening the pattern list. It had false *positives* — it matched
+  the word `subprocesses` in a report's prose — and widening would have made
+  that worse. Replaced with an `ast` walk and a negative control. §7.
+- **The pay check's "not in a company section" rule was dropped after
+  measuring it.** It rejected Linear's own compensation sentence, because
+  JS3's heading classifier calls that part of a Linear body `company`. It
+  cost 15 legitimate claims and caught nothing the cue rule did not. §A12.
+- **A7's explanation was replaced by a measurement.** A7 said the unlocked
+  race was a property of the machine, from one run in each of two
+  environments. A8 ran it twelve times and it is 3 of 12 on one machine.
+  §13b.
+- **`reports/a10-observed.txt` originally named a commit hash**, which is
+  exactly what JS2 got wrong. Rewritten to name the commit by subject.
+
+### Rejected
+
+- **Wiring the seen store into `M3`'s labelling so that `source-changed`
+  would appear.** A9's prediction 6 failed, and the obvious repair was to
+  make the two stores share a hash so the label could fire. That would have
+  been building machinery so that a sentence could be true;
+  `reports/a9-observed.txt` says so in those words and the label stays
+  unreachable.
+- **Emitting a remote-status claim for `lever:spotify`.** The field is there
+  and a claim would have been easy. Measured first: of 85 postings the body
+  mentions a workplace word for 3, and for 1 of those 3 it disagrees with the
+  field. A check that can fire on 3 of 85 is close enough to unfalsifiable to
+  be wrong version P-W2, so the claim keeps abstaining. A12 records that this
+  is the call I am least sure of.
+- **Rewriting history to clean up the three commit messages that say "No code
+  in this commit" and contain some.** Nothing had been pushed and a rebase
+  was available. §12 says why not.
+- **Tightening `bytes_read` to fit the observed figure.** It is now about
+  twice what the run uses, which by §4's own standard makes it a loose
+  budget. A limit fitted to a result has stopped being a limit.
+- **Reporting attempt 3 of the unlocked race without attempts 1 and 2.** The
+  tearing is tearing I engineered and the nine quiet repeats are published
+  beside the three noisy ones.
+
+### What I could not check about Claude's work
+
+Most of it. 223 tests, all written by the thing they test. `SIGNOFF.md`'s
+*Not checked* section is the honest size of that gap, and the *driver's seat*
+table is where the division of labour is written down rather than assumed.
+
+---
+
+## 16. Traceability
+
+| | where |
+|---|---|
+| **commits** | `git log --oneline --reverse --name-status -- fall-2026/weiting-w/js4-plan-evidence-memory`, and `reports/commit-boundaries.txt` for which ones are document-only. No hashes appear in this folder's documents, for the reason in `README.md` |
+| **the plan, and every change to it** | `PLAN.md`, with §15's thirteen amendments. Each one is `reports/a<N>-predicted-effect.txt` (the prediction, before the code) and, for seven of them, `reports/a<N>-observed.txt` (what happened) |
+| **tests** | `tests/`, 223 of them. Every amendment's prediction names the tests that pin it, in its own `PINNED BY` section |
+| **the prompts** | the only prompt this folder contains is the one it renders and does not send: `evidence/quarantined-prompt.txt`, from `tools/render_with_quarantine.py`. **Nothing in JS4 calls a model** — `tests/test_injection.py::test_nothing_in_this_folder_sends_a_prompt` asserts no module imports an HTTP client or a model SDK — so there are no model responses to show, and `evidence/claude-responses/` does not exist here as it did in JS3 |
+| **the conversation** | not in this repository. The privacy rule keeps transcripts on my machine. What Claude contributed is §15; what each commit contains is its own message and its `Co-Authored-By` line |
+| **every run** | `evidence/run-log.json` (the run that halts at the gate), `evidence/shape-log.json`, `evidence/run-log-after-signoff.json`. One per invocation mode, after §13a |
+| **every number in `README.md`** | `tests/test_readme_claims.py` reads each one back out of the prose and compares it to the artifact it came from, including the four carried over from JS3, which it checks against JS3's own committed files |
+
+---
+
+## 17. What I did not do, and what it costs
 
 - **The permission table is not a sandbox.** It is a declaration checked at
   one door, and `W1`/`W2` start subprocesses that walk around it. The real

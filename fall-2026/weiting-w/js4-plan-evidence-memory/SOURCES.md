@@ -43,7 +43,7 @@ label computable at all rather than merely assertable.
 **What this does not establish.** JS2 recorded no response headers and no
 signature, so nothing in this repository can show that those bytes are what
 the four boards served on 2026-11-11. The chain of custody starts at JS2's
-disk. `PLAN.md` §9.3 and `FRICTIONAL.md` §14.
+disk. `PLAN.md` §9.3 and `FRICTIONAL.md` §17.
 
 **Terms of use.** JS2 read public list endpoints only, with an allow-list,
 and at JS2's rate limits. JS4 re-reads JS2's saved bytes and touches no
@@ -179,10 +179,26 @@ asserts that no module imports an HTTP client or a model SDK.
 
 ---
 
-## 8. Authorship
+## 8. Authorship, and what Claude contributed
 
-Written by Weiting W. in one working session with Claude (Opus 5). Every
-commit carries a `Co-Authored-By` line naming the model and a link to the
-session. `SIGNOFF.md` says which parts of the result a human has checked by
-hand, and — while it names no commit — that the human has not yet finished
-doing so.
+**Everything in this folder was written in one session with Claude (Opus 5).**
+Every commit carries a `Co-Authored-By` line naming the model and a link to
+the session. The assignment asks me to name what Claude contributed, and the
+honest answer is: the plan, the runner, the capability and budget doors, both
+memory stores, the claims layer, the ten checks, the planted server, the
+worker, every report, all 223 tests — and the first review of `PLAN.md`
+(§9.0), which is the weakest of the three reviewers the assignment allows.
+
+What is mine: the decisions. `FRICTIONAL.md` §15 is the ledger of what I
+accepted as proposed, what I modified, and what I rejected — including four
+things Claude proposed that I did not take, and the one thing I would most
+want a reader to notice, which is that I refused to wire two memory stores
+together so that a label in a report could become true.
+
+`SIGNOFF.md` is where that division is written down rather than assumed: a
+*Checked* table whose right-hand column only I can fill in, six real *Not
+checked* items, a *Not claiming* list, and a driver's-seat table whose last
+row — deciding which check counts as independent — explains why that one
+cannot be delegated.
+
+The folder is unsigned as it stands.
