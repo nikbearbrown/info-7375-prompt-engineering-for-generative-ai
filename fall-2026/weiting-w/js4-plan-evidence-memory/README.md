@@ -57,7 +57,7 @@ not rewrite the history to make it look clean.
 ```
 cd fall-2026/weiting-w/js4-plan-evidence-memory
 python3 -m pip install -r requirements-dev.txt
-python3 -m pytest -q                      # 215 tests
+python3 -m pytest -q                      # 223 tests
 
 python3 -m plan.runner --shape-only       # PLAN.md section 7, then stop
 python3 -m plan.runner                    # halts at the human gate, exit 2
@@ -297,23 +297,54 @@ that cannot be re-executed, then `derived`, `stated-by-me`, `claude-said`.
 67 of day 2's 76 facts in the facts store are stale by their own declaration:
 written today, observed 2026-11-11.
 
-### 3. Two workers, one notes file — and what agreement is worth
+### 3. Two watchers, one notes file — and what agreement is worth
 
-`evidence/workers-locked.txt`, `evidence/workers-unlocked.txt`.
+`evidence/workers-locked.txt`. Two worker subprocesses, **two different
+boards**, one notes file, an `fcntl.flock` around each append:
 
-Two subprocesses, disjoint shards plus a shared 20-posting control set, an
-`fcntl.flock` around each append: **315 findings, 315 lines, all parse, none
-torn.** That is a throughput and a file-integrity result.
+- worker 0 watches `ashby:ramp` — 177 postings
+- worker 1 watches `lever:spotify` — 85
+- both score a shared 20-posting control set from a **third** board,
+  `ashby:linear`, so that agreement between them is measurable at all
 
-Then the same pair with the **planted scorer**:
+**302 findings, 302 lines, all parse, none torn.** That is a throughput and a
+file-integrity result and nothing more.
 
-> the two workers agreed with each other on **20 of 20** control postings and
-> were both right about **0 of 20**.
+Then the control set, three ways:
 
-Same code, same bytes, same rules, same author. Their agreement measures
-determinism, not correctness. What would buy real independence is a second
-scorer written from the spec by someone who had not seen mine; two processes
-are not a substitute.
+| | agree | both right |
+|---|---|---|
+| two copies of one scheme | **20 of 20** | 20 |
+| **two different schemes** | **14 of 20** | 14 |
+| two copies of a *planted* scheme | **20 of 20** | **0** |
+
+Read down the first column: 20, 14, 20. Down the second: 20, 14, 0.
+**Agreement and correctness move independently.** Two copies of one scheme
+agree perfectly whether the scheme is right or wrong — same code, same bytes,
+same rules, same author — so their agreement measures determinism. The only
+row where agreement carried information is the middle one, where the two
+workers were not copies: the second scheme is JS3's amendment A4 undone, a
+variant JS3 measured and rejected.
+
+All 6 disagreements are postings where undoing the section weighting raises
+the total, and in all 6 the unweighted worker is the wrong one. So two
+opinions did not split the difference — one was right, and the disagreement is
+what said there was something to look at. **That is the whole practical value
+of two workers here: 6 rows out of 302.**
+
+What would buy real independence: a second scorer written from the spec by
+someone who had not seen mine, over bytes captured on a different day.
+
+**Posting text in the notes, as data.** 282 of the 302 notes carry a sentence
+from the posting that produced the finding — the first time posting text
+enters the shared file. It goes in through the quarantine renderer's escape,
+so the delimiter appears **0** times inside any note, and each record is
+JSON-encoded, so a newline or a quote in a posting cannot end a line early.
+A test builds a note from a synthetic body carrying both an injection attempt
+and the delimiter and asserts the line still parses and the text is inert;
+another asserts that no module which touches `notes/` contains `eval`, `exec`
+or a subprocess call. A note is read, parsed and counted, and there is
+nowhere in this folder for one to be an instruction.
 
 **Premortem P3, triggered on purpose — three record shapes, twelve repeats:**
 
@@ -405,14 +436,14 @@ visible; it cannot manufacture the human's attention.
 |---|---|---|
 | wall clock, whole run | 600 s | under 12 s |
 | wall clock, any step | 180 s | under 4 s |
-| bytes read | 128 MiB | 52.9 MB |
-| bytes written | 16 MiB | 3.9 MB |
-| subprocesses | **12** | **12** |
+| bytes read | 128 MiB | 53.5 MB |
+| bytes written | 16 MiB | 4.0 MB |
+| subprocesses | **14** | **14** |
 | `tools/call` | 200 | 56 |
 | network connections | 0 | 0 |
 | model calls | 0 | 0 |
 
-One budget bit. `subprocesses` was 4, the run stopped at `R-BUDGET` in `W1`,
+One budget bit. `subprocesses` was 4 (and is 14 now, after A13), the run stopped at `R-BUDGET` in `W1`,
 and three of the six numeric budgets turned out to be wrong — including
 `wall_seconds_total`, which had been reporting **0 for the entire run**
 because the runner enforced it elsewhere and spent nothing against the table
@@ -497,4 +528,4 @@ caught it was running the same command twice.
 | `memory/facts.jsonl` | 96 facts in two versions: rules, buckets, board counts |
 | `memory/seen.jsonl` | 983 lines: the seen-postings state over two real days |
 | `notes/` | what the workers wrote, locked and unlocked |
-| `tests/` | 215 tests |
+| `tests/` | 223 tests |

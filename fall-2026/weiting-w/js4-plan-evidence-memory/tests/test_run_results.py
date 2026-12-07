@@ -107,8 +107,8 @@ def test_the_gate_that_disappeared_between_the_two_days(diff):
 def test_the_worker_numbers():
     locked = json.loads((ROOT / "evidence/workers-locked.txt")
                         .read_text().split("\n--- json ---\n")[1])
-    assert locked["findings_written"] == 315
-    assert locked["parsed"] == 315
+    assert locked["findings_written"] == 302   # A13: 177 + 85 + 2x20
+    assert locked["parsed"] == 302
     assert locked["torn_lines"] == []
     assert locked["planted_run"]["control_postings_scored_by_both"] == 20
     assert locked["planted_run"]["workers_agreed_on"] == 20

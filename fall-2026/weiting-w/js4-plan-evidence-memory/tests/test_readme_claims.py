@@ -161,13 +161,35 @@ def test_the_locked_worker_figures(flat):
     lk = tail("evidence/workers-locked.txt")
     assert (f"**{lk['findings_written']} findings, {lk['parsed']} lines, "
             f"all parse, none torn.**") in flat
+    assert f"worker 0 watches `{lk['beats']['0'][0]}`" in flat
+    assert f"worker 1 watches `{lk['beats']['1'][0]}`" in flat
 
 
-def test_the_planted_agreement_figures(flat):
-    p = tail("evidence/workers-locked.txt")["planted_run"]
-    n = p["control_postings_scored_by_both"]
-    assert f"**{p['workers_agreed_on']} of {n}** control postings" in flat
-    assert f"**{p['both_workers_right_on']} of {n}**" in flat
+def test_the_three_agreement_rows(flat):
+    """A13: two copies, two schemes, two planted copies."""
+    d = tail("evidence/workers-locked.txt")
+    same, two, planted = (d["honest_run"], d["two_schemes_run"],
+                          d["planted_run"])
+    n = same["control_postings_scored_by_both"]
+    assert (f"| two copies of one scheme | **{same['workers_agreed_on']} of "
+            f"{n}** | {same['both_workers_right_on']} |") in flat
+    assert (f"| **two different schemes** | "
+            f"**{two['workers_agreed_on']} of {n}** | "
+            f"{two['both_workers_right_on']} |") in flat
+    assert (f"| two copies of a *planted* scheme | "
+            f"**{planted['workers_agreed_on']} of {n}** | "
+            f"**{planted['both_workers_right_on']}** |") in flat
+    disagreed = n - two["workers_agreed_on"]
+    assert f"All {disagreed} disagreements" in flat
+    assert f"{disagreed} rows out of {d['parsed']}" in flat
+
+
+def test_the_notes_hold_posting_text_as_data(flat):
+    d = tail("evidence/workers-locked.txt")
+    assert (f"{d['notes_with_posting_text']} of the {d['parsed']} notes carry "
+            f"a sentence") in flat
+    assert (f"delimiter appears **{d['quarantine_delimiters_inside_a_note']}** "
+            f"times inside any note") in flat
 
 
 def test_the_three_unlocked_attempts(readme):

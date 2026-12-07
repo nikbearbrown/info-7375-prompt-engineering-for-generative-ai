@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 
-def test_the_twelve_subprocesses_are_enumerated(plan, run_log):
-    """A5: 2 servers + 2x2 workers in W1 + 3x2 workers in W2."""
-    assert plan["budgets"]["subprocesses"] == 12
+def test_the_fourteen_subprocesses_are_enumerated(plan, run_log):
+    """A5, raised by A13: 2 servers + 3x2 in W1 + 3x2 in W2."""
+    assert plan["budgets"]["subprocesses"] == 14
     observed = next(b for b in run_log["budgets"]
                     if b["budget"] == "subprocesses")
-    assert observed["observed"] == 12
-    assert observed["limit"] == 12
+    assert observed["observed"] == 14
+    assert observed["limit"] == 14
     assert observed["binding"] is True, "no margin, by design"
 
 

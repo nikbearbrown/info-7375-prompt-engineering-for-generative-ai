@@ -179,7 +179,7 @@ that exceeds one.
 | wall clock, any one step | 180 s | the two tool-server steps are the slowest and talk to 24 postings each |
 | bytes read, whole run | 128 MiB | **A5.** Sized from the number of reads, not the size of the data: 15 steps and 26 conditions, several of which re-read a 1.9 MB corpus, is of order 80 MB. Nothing is cached on purpose |
 | bytes written, whole run | 16 MiB | `evidence/` plus `memory/` plus `notes/` |
-| subprocesses | 12 | **A5.** Enumerated, with no margin: honest server, planted server, two workers twice over in `W1` (§11's independence demonstration needs the planted scorer run too), and two workers for each of `W2`'s three attempts. A thirteenth is a bug, not a busy day |
+| subprocesses | 14 | **A5**, raised by **A13.** Enumerated, with no margin: honest server, planted server, two workers for each of `W1`'s three control runs (one scheme, two schemes, planted) and each of `W2`'s three attempts. 2 + 6 + 6 = 14. A fifteenth is a bug, not a busy day |
 | tool calls (JSON-RPC `tools/call`) | 200 | 24 scored postings × 2 servers = 48 expected; 200 catches a retry loop |
 | network connections | 0 | §3 |
 | model calls | 0 | §3 |

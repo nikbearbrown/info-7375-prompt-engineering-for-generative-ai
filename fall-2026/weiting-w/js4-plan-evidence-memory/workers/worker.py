@@ -33,6 +33,36 @@ from jobfilter import score as scorer  # noqa: E402
 CORPUS = "evidence/corpus.json"
 
 
+def total_for(result, scheme: str) -> int:
+    """A13. Two scoring schemes, one of them JS3's and one JS3 rejected.
+
+    `unweighted` sums each hit's points BEFORE JS3's amendment A4 applied the
+    section weight. It is a real variant that JS3 measured and did not keep,
+    not a scheme invented to make two workers disagree.
+    """
+    if scheme == "s-v5":
+        return result.total
+    return sum((h.raw_points if h.raw_points is not None else h.points)
+               for h in result.hits)
+
+
+def evidence_sentence(result, scheme: str) -> str:
+    """The posting's own words, which is what makes the note checkable.
+
+    A13(d): this is the first time posting text enters the notes file. It
+    goes through the quarantine renderer's escape, so the delimiter cannot
+    appear inside a note, and the record is JSON-encoded, so a newline or a
+    quote in a posting cannot end the line early. Nothing in this folder
+    reads a note as anything other than data.
+    """
+    from tools.render_with_quarantine import escape
+    if not result.hits:
+        return ""
+    best = max(result.hits, key=lambda h: abs(h.points))
+    safe, _ = escape(best.sentence)
+    return safe[:240]
+
+
 def plant(total: int) -> int:
     """The same plant the tool server carries, in the scorer this time.
 
@@ -47,6 +77,12 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--shard", type=int, required=True)
     ap.add_argument("--of", type=int, required=True)
+    ap.add_argument("--board", default=None,
+                    help="A13: watch this board instead of taking a shard")
+    ap.add_argument("--control-board", default=None,
+                    help="A13: the shared control set comes from this board")
+    ap.add_argument("--scheme", default="s-v5", choices=("s-v5", "unweighted"),
+                    help="A13: `unweighted` undoes JS3's A4 section weighting")
     ap.add_argument("--notes", required=True)
     ap.add_argument("--lock", action="store_true")
     ap.add_argument("--control", type=int, default=0)
@@ -64,9 +100,20 @@ def main(argv=None) -> int:
     if args.limit:
         with_body = with_body[:args.limit]
 
-    control = with_body[:args.control]
-    rest = with_body[args.control:]
-    mine = [p for n, p in enumerate(rest) if n % args.of == args.shard]
+    # A13: either watch a board, or take a shard of everything. W1 watches
+    # boards; W2 still takes shards, because its subject is the race and not
+    # the coverage.
+    if args.control_board:
+        control = [p for p in with_body
+                   if p["board"] == args.control_board][:args.control]
+    else:
+        control = with_body[:args.control]
+    control_ids = {p["id"] for p in control}
+    rest = [p for p in with_body if p["id"] not in control_ids]
+    if args.board:
+        mine = [p for p in rest if p["board"] == args.board]
+    else:
+        mine = [p for n, p in enumerate(rest) if n % args.of == args.shard]
     work = [("control", p) for p in control] + [("shard", p) for p in mine]
 
     fd = os.open(args.notes, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
@@ -74,16 +121,19 @@ def main(argv=None) -> int:
     try:
         for which, p in work:
             s = scorer.score(p["body"])
-            total = s.total
+            total = total_for(s, args.scheme)
             if args.plant:
                 total = plant(total)
             record = {
                 "worker": args.shard,
                 "pid": os.getpid(),
                 "set": which,
+                "board": p["board"],
                 "posting": p["id"],
                 "total": total,
+                "scheme": args.scheme,
                 "scorer": scorer.SCORER_VERSION + ("+plant" if args.plant else ""),
+                "evidence": evidence_sentence(s, args.scheme),
                 "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             }
             line = json.dumps(record, ensure_ascii=False)

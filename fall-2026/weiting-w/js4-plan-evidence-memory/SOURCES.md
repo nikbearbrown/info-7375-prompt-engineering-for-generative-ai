@@ -109,7 +109,7 @@ Everything below is new in this folder.
 | `workers/worker.py`, `workers/premortem.md` | the worker, and the eight predictions made before it existed |
 | `tools/drive.py`, `evidence_checks.py`, `injection_patterns.py`, `render_with_quarantine.py` | the JSON-RPC client, the four checks, the twelve patterns, the quarantine |
 | `tools/check_commit_boundaries.py`, `tools/repeat_unlocked.py` | the commit-boundary table, and the twelve repeats of the unlocked race |
-| `tests/` | 215 tests |
+| `tests/` | 223 tests |
 
 **Language and toolchain.** Python 3, standard library only, except `pytest`
 for the tests (`requirements-dev.txt`). No HTTP client, no scraping library,
