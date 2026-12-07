@@ -63,3 +63,8 @@ python3 -m agent.gate out/run-20261207-045410Z --batch 1
 ```
 
 **Status at the time of writing: not done.** Only I can do it, and only before the expiry, `2026-12-08T04:54:10Z` (11:54 pm Boston time, Dec 7). After that the batch is refused and rebuilt from a new run, as designed.
+
+### Corrections after the review (2026-12-07, reviewer findings 2 and 3)
+
+- **The check I predicted on could not have fired as committed.** P9 in gate v1.0 (`d44f6b1`) kept only rechecks made before expiry, so it would have thrown away any recheck of an already-expired list. The v1.1 change was committed in `f7e8c9c`, the **same commit** as the trigger outputs. The rows at 04:55:31/35 (`gate-decisions.jsonl` lines 3–4) were decided by v1.1. So the planned trigger was judged by a rule changed mid-run, and the prediction's "independent check" was never able to judge the stale list as written. That P9 found nothing does not show that P9 works on stale lists. It shows only that v1.1 found nothing to report. Gate decisions record their version from v1.2 on (`gate_version`).
+- **"Built, verified and fingerprinted six days ago" was not true of the file used.** The prediction describes the Nov 30 shortlist. The proposal file used in the trigger (`out/controlled-failure/proposal-nov30.json`) was **built on Dec 7** from the saved Nov 30 run, with a **simulated** creation time of Nov 30 05:00 UTC. It is now labeled in `out/controlled-failure/LABEL.md`, and `agent.propose --created-at` now writes such a label into the file. The Nov 30 run itself, and its 123/123 verification, are real.

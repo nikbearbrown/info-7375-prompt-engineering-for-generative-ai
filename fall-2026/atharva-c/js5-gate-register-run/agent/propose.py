@@ -120,6 +120,10 @@ def build(run_dir: Path, persona: dict, skills, boards_file: Path, created_at: s
     return assemble(scope, created_at, expires_at, items, held, budget, evaluated=len(postings))
 
 
+def PR_now() -> str:
+    return now_iso()
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m agent.propose")
     ap.add_argument("run")
@@ -127,8 +131,13 @@ def main(argv=None) -> int:
     ap.add_argument("--created-at", help="override the creation time (seeded demos only)")
     ap.add_argument("--out", help="where to write (default out/<run>/proposal.json)")
     a = ap.parse_args(argv)
+    if (Path.cwd() / "PAUSE").exists():
+        raise SystemExit("refusing: PAUSE file present")
     persona = json.loads(Path(a.persona).read_text())
     p = build(Path(a.run), persona, persona["skills"], Path("boards.json"), a.created_at)
+    if a.created_at:      # reviewer finding 3: an overridden creation time is a simulation and says so
+        p["label"] = (f"SIMULATED creation time: built at {PR_now()} with --created-at {a.created_at}; "
+                      "fingerprints computed at build time")
     dest = Path(a.out or Path(a.run) / "proposal.json")
     from agent.policy import Policy, guarded_write
     guarded_write(Policy(Path.cwd()), dest, json.dumps(p, indent=2, ensure_ascii=False) + "\n")

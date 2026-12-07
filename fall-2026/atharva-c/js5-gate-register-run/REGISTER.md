@@ -23,7 +23,7 @@
 
 - **Who decides what the agent may do:** me (Atharva). The allow-list (`agent/policy.py`), the boards (`boards.json`), the budgets (`budget.json`), the plan (`plan.json`) and the approvers (`owners.json`) are changed only by a committed edit I make or accept. `boards.json`, `budget.json` and `plan.json` are protected files the agent cannot write without `--approve`.
 - **Who may approve a shortlist:** people listed in `owners.json` → `approvers`. Today only `atharva`. Claude may not (`APPROVAL.md` section 2).
-- **Who can pause it:** `owners.json` → `can_pause`, today only me. Pausing means creating a file named `PAUSE` in this folder: `agent.run` refuses to start (exit 7) and the gate refuses every batch (P7). Tests: `tests/test_js5.py::Boundaries::test_run_refuses_to_start_when_paused`, `tests/test_gate.py::Gate::test_revoked_and_paused`. **Honest limit:** anyone with write access to this folder can create or delete `PAUSE`. The rule says who *may*; nothing checks who *did*.
+- **Who can pause it:** `owners.json` → `can_pause`, today only me. Pausing means creating a file named `PAUSE` in this folder: `agent.run` refuses to start (exit 7), `agent.propose` and `agent.recheck` refuse, `agent.gate --recheck` skips its network step, and the gate refuses every batch (P7). (Before reviewer finding 5 the recheck still ran while paused; fixed in gate v1.2.) Tests: `tests/test_js5.py::Boundaries::test_run_refuses_to_start_when_paused`, `tests/test_gate.py::Gate::test_revoked_and_paused`. **Honest limit:** anyone with write access to this folder can create or delete `PAUSE`. The rule says who *may*; nothing checks who *did*.
 - **Who can stop a single yes:** the approver, with `python3 -m agent.approve --revoke <fingerprint>`.
 
 ## 3. Never
@@ -39,7 +39,7 @@ The agent never:
 7. **Decides someone's eligibility to work.** It escalates instead (section 5).
 8. **Follows instructions found in posting text** (`tests/test_gate.py::Screen::test_injection_text_is_not_an_instruction`, the synthetic posting in the evaluation set).
 
-Code enforces 1–4, 6 and 8. Rules 5 and 7 are enforced by design and stated limits, not by a check that could catch a violation.
+Code enforces 1–4 and 8. Rule 6 is only **partly** enforced (reviewer finding 6): the agent's Policy cannot write `approvals/`, but `agent/approve.py` is an ordinary script that any process with a shell, Claude included, could run and feed the fingerprint prefix. Agent code may write `approved/`, and the gate trusts a re-verification file by its name. "Claude may not approve" is a rule I keep, not a lock. Rules 5 and 7 are enforced by design and stated limits, not by a check that could catch a violation.
 
 ## 4. People
 

@@ -28,10 +28,11 @@
           "equals": 18
         },
         {
-          "type": "json",
+          "type": "json_count",
           "file": "out/run-20261207-045410Z/proposal.json",
-          "path": "batches.2.n",
-          "equals": 3
+          "path": "batches",
+          "where": {},
+          "count": 3
         }
       ]
     },
@@ -170,6 +171,11 @@
       "claim": "Nov 30 list refused on expiry",
       "evidence": [
         {
+          "type": "contains",
+          "file": "out/run-20261130-044309Z/gate-decisions.jsonl",
+          "text": "is at or past expiry 2026-12-01T04:43:09Z"
+        },
+        {
           "type": "jsonl",
           "file": "out/run-20261130-044309Z/gate-decisions.jsonl",
           "where": {
@@ -252,12 +258,12 @@
       ]
     },
     "C18": {
-      "claim": "102 tests passed on 2026-12-07",
+      "claim": "108 tests passed on 2026-12-07",
       "evidence": [
         {
           "type": "contains",
           "file": "evidence/test-log-2026-12-07.txt",
-          "text": "Ran 102 tests"
+          "text": "Ran 108 tests"
         },
         {
           "type": "contains",

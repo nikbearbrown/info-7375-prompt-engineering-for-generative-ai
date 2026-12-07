@@ -58,6 +58,15 @@ def decide(prop: dict, batch_no: int, approval: dict | None, ctx: dict) -> dict:
                   "the proposal's stored fingerprint does not match its own items (proposal file edited)")
         why("P2", "REFUSED", f"recomputed {fp_now[:12]} != proposal {b['fingerprint'][:12]}; {detail}")
 
+    # P2 (v1.2, after reviewer finding 1): the items a person reads are the proposal's stored copy;
+    # it must equal the rebuild from raw, field by field, or a doctored copy could ride on a true fingerprint.
+    stored = {i["uid"]: i for i in prop["items"]}
+    for u in uids:
+        if u in rebuilt and stored.get(u) != rebuilt[u][0]:
+            fields = sorted(k for k in set(rebuilt[u][0]) | set(stored.get(u) or {})
+                            if (stored.get(u) or {}).get(k) != rebuilt[u][0].get(k))
+            why("P2", "REFUSED", f"{u}: the proposal's stored item differs from the raw files ({', '.join(fields)})")
+
     # P10 who may hold the job, screened again on the raw text
     for u in uids:
         if u in rebuilt:
@@ -123,7 +132,8 @@ def decide(prop: dict, batch_no: int, approval: dict | None, ctx: dict) -> dict:
     decision = max((r["decision"] for r in reasons), key=RANK.get, default="APPROVED")
     return {"decision": decision, "batch": batch_no, "fingerprint": b["fingerprint"], "fingerprint_recomputed": fp_now,
             "changed_items": changed if fp_now != b["fingerprint"] else [], "reasons": reasons,
-            "simulated": simulated, "at": now, "approval": approval}
+            "simulated": simulated, "at": now, "approval": approval, "gate_version": "v1.2",
+            "items_from_raw": items_now}
 
 
 # ---- files -------------------------------------------------------------------
@@ -183,7 +193,9 @@ def main(argv=None) -> int:
     root, run = Path.cwd().resolve(), Path(a.run)
     pol = Policy(root)
     prop = json.loads(Path(a.proposal or run / "proposal.json").read_text())
-    if a.recheck:
+    if a.recheck and (root / "PAUSE").exists():
+        print("PAUSE file present: no recheck (no network while paused)")
+    elif a.recheck:
         from agent import recheck as RC
         RC.main([str(run), "--batch", str(a.batch)] + (["--proposal", a.proposal] if a.proposal else []))
     approvals = read_jsonl(Path(a.approval_file))
@@ -211,8 +223,7 @@ def main(argv=None) -> int:
     for r in res["reasons"]:
         print(f"  {r['code']:>3} {r['decision']:<9} {r['detail']}")
     if res["decision"] == "APPROVED":
-        b = prop["batches"][a.batch - 1]
-        items = [i for i in prop["items"] if i["uid"] in b["uids"]]
+        items = res["items_from_raw"]          # v1.2: what was rebuilt from raw, never the proposal's copy
         dest = Path("approved") / f"{res['fingerprint']}.json"
         guarded_write(pol, dest, json.dumps({"decision": res, "items": items}, indent=2, ensure_ascii=False) + "\n")
         print(f"  -> {dest} (the agent does nothing further; applying is mine to do by hand)")

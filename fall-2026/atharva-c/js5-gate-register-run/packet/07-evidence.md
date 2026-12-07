@@ -4,5 +4,5 @@
 - **Claims in the final report** each trace to a record, re-checked by `agent.claimgraph` ([CLAIM_GRAPH.md](../CLAIM_GRAPH.md) <!-- says: "Orphan claims removed" -->).
 - **The evaluation set** ([report](../out/evalset/report.md) <!-- says: "**79 (93%)**" -->).
 - **Gate decisions,** one line per decision, with every reason ([Dec 7](../out/run-20261207-045410Z/gate-decisions.jsonl) <!-- says: "affirm:8207833003" -->, [Nov 30 list](../out/run-20261130-044309Z/gate-decisions.jsonl) <!-- says: "is at or past expiry" -->).
-- **Tests:** 102 pass ([test log](../evidence/test-log-2026-12-07.txt) <!-- says: "Ran 102 tests" -->). Which tests came before their code is in [SIGNOFF.md](../SIGNOFF.md#how).
+- **Tests:** 108 pass ([test log](../evidence/test-log-2026-12-07.txt) <!-- says: "Ran 108 tests" -->). Which tests came before their code is in [SIGNOFF.md](../SIGNOFF.md#how).
 - **Memory:** version 3 written by the Dec 7 run ([state/history](../state/history)). Every fact is labeled with its source ([JS4 MEMORY](../../js4-plan-evidence-memory/MEMORY.md#where-every-remembered-fact-came-from)).

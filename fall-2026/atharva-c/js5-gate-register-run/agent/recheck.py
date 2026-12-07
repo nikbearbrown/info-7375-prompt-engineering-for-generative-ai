@@ -67,6 +67,8 @@ def main(argv=None) -> int:
     ap.add_argument("--batch", type=int, default=1)
     ap.add_argument("--proposal")
     a = ap.parse_args(argv)
+    if (Path.cwd() / "PAUSE").exists():
+        raise SystemExit("refusing: PAUSE file present (no network while paused)")
     run = Path(a.run)
     prop = json.loads(Path(a.proposal or run / "proposal.json").read_text())
     uids = prop["batches"][a.batch - 1]["uids"]

@@ -15,6 +15,7 @@ Batch 1 fingerprint: `cd0fe110a1ae118b13196c4246155b0b80b871eadb33722086109f4581
 **REFUSED** — recomputed fingerprint `f57ce56d1ea9e186…`; changed items: ['affirm:8016866003']
 
 - P2 REFUSED: recomputed f57ce56d1ea9 != proposal cd0fe110a1ae; items changed since the proposal was built: ['affirm:8016866003']
+- P2 REFUSED: affirm:8016866003: the proposal's stored item differs from the raw files (pay, text_sha256)
 - P9 REFUSED: affirm:8016866003: live but changed since the proposal (text)
 - P2 REFUSED: approval is for cd0fe110a1ae; this batch is cd0fe110a1ae (recomputed f57ce56d1ea9)
 

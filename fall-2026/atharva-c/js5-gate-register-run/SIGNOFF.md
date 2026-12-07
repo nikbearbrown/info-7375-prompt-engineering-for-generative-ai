@@ -7,7 +7,7 @@
 | Property | Test / evidence |
 | :--- | :--- |
 | A yes binds to one exact batch: any changed item changes the fingerprint and is named | `tests/test_gate.py::Fingerprint` (3), `::Gate::test_changed_posting_under_old_approval_is_refused_and_named`; seeded demo `out/gate-demo/demo.md` |
-| The gate recomputes the fingerprint itself (an edited proposal file is caught) | `::Gate::test_tampered_proposal_file_is_refused` |
+| The gate recomputes the fingerprint and the items themselves (an edited proposal file is caught) | `::Gate::test_tampered_proposal_file_is_refused`, `::Gate::test_edited_item_details_in_the_proposal_are_refused` (added after reviewer finding 1, test before fix) |
 | Expiry, scope, approver, full review, decision, revocation, pause, verification (P1–P8) | `::Gate::test_expired`, `test_approval_given_before_the_proposal_existed`, `test_scope_mismatch`, `test_unlisted_approver`, `test_not_every_item_reviewed`, `test_batch_over_budget`, `test_rejection_is_a_no`, `test_revoked_and_paused`, `test_unverified_run` |
 | Refuse / defer / escalate, and their order | `::Gate::test_no_approval_is_deferred`, `test_recheck_unknown_is_deferred_gone_is_refused`, `test_escalated_item_smuggled_into_a_batch`, `test_refused_beats_escalated_and_lists_both` |
 | Simulated approvals count only in demo mode | `::Gate::test_simulated_approval_counts_only_in_demo_mode` |
@@ -19,7 +19,7 @@
 | Evaluation-set numbers (79 → 82 of 85) | `tests/test_js5.py::EvalSet` |
 | Every claim in the final report has a record | `python3 -m agent.claimgraph` (19/19); `tests/test_packet_tools.py::ClaimGraph` |
 | Every packet link exists, and its says-note is true | `python3 -m agent.linkcheck`; `tests/test_packet_tools.py::LinkCheck` |
-| Everything from JS4 still holds | the 62 JS4 tests, unchanged, in the same run: 107 tests in all |
+| Everything from JS4 still holds | the 62 JS4 tests, unchanged, in the same run: 108 tests in all (`evidence/test-log-2026-12-07.txt`) |
 
 ## How
 
@@ -50,6 +50,7 @@
 7. **Fields the parser does not read** (Lever `allLocations` and `workplaceType`, the application form). A change there changes no hash, so the recheck cannot see it.
 8. **Whether "live" means the application is open** (carried over from JS4).
 9. **The evaluation-set categories** were assigned by a rule over my JS3 reasons, not re-sorted by hand. Its dead rows never reached the liveness path.
+10. **The persona at decision time.** `agent.gate --persona` takes any file, and persona authorization is not in the fingerprint. A different persona file silently clears an escalation (reviewer finding 4, not fixed).
 
 ## Not claiming
 

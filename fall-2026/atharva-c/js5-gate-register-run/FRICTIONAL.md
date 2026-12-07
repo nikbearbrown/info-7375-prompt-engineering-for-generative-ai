@@ -21,6 +21,8 @@ Each entry: what happened → what was checked or changed → where to see it.
 11. **The link checker passed claims it never parsed.** Three `says:` phrases contained escaped quotes, which the pattern skipped, so those links "passed" with no check. Found when counting notes per file. The checker now fails any note it cannot parse (`tests/test_packet_tools.py::LinkCheck::test_unparsed_says_note_fails_instead_of_passing_silently`).
 12. **Size.** `out/gate-demo/run-edited/` is a 7.5 MB copy of the Nov 30 run with one planted edit. It was kept so the demo can be re-run and inspected, at the cost of repository size.
 
+13. **The review found a real hole.** A fresh Claude subagent showed that the gate never compared the proposal's stored items with the raw rebuild. A doctored URL or pay figure could ride on a true fingerprint into `approved/`. Test first (`3d3ae25`), then gate v1.2. It also found that pause did not stop the recheck's GETs (fixed), that the backdated proposal was unlabeled (labeled), and that P9 changed in the same commit as the trigger (admitted in `CONTROLLED_FAILURE.md`). Finding 4 (persona not bound) was left unfixed on purpose. All nine are in `AUDIT_NOTE.md`, awaiting my rulings.
+
 ## Still open
 
 - No real approval yet. The batch 1 window closes at 2026-12-08T04:54:10Z.

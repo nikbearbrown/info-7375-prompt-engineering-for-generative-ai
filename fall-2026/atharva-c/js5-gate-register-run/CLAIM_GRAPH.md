@@ -37,6 +37,7 @@ graph LR
   C11 --> F11["out/run-20261130-044309Z/recheck-20261207-045535Z.jsonl"]
   C12["C12: Nov 30 list refused on expiry"]
   C12 --> F12["out/run-20261130-044309Z/gate-decisions.jsonl"]
+  C12 --> F12["out/run-20261130-044309Z/gate-decisions.jsonl"]
   C13["C13: Old yes on today's batch refused, names affirm:8"]
   C13 --> F13["out/run-20261207-045410Z/gate-decisions.jsonl"]
   C14["C14: Seeded demo: one planted edit -> REFUSED"]
@@ -50,7 +51,7 @@ graph LR
   C17["C17: Screen tested on the real Robinhood wording"]
   C17 --> F16["tests/test_gate.py"]
   C17 --> F16["tests/test_gate.py"]
-  C18["C18: 102 tests passed on 2026-12-07"]
+  C18["C18: 108 tests passed on 2026-12-07"]
   C18 --> F17["evidence/test-log-2026-12-07.txt"]
   C18 --> F17["evidence/test-log-2026-12-07.txt"]
   C19["C19: No real approval given yet"]
@@ -60,7 +61,7 @@ graph LR
 | Claim | Status | Record and re-run check |
 | :--- | :--- | :--- |
 | **C1** Dec 7 live run read 422 postings | supported | `out/run-20261207-045410Z/proposal.json:skip.evaluated = 422 (claimed 422)`<br>`out/run-20261207-045410Z/report.json:mode = 'live' (claimed 'live')` |
-| **C2** 18 proposed in 3 batches | supported | `out/run-20261207-045410Z/proposal.json:skip.in_batches = 18 (claimed 18)`<br>`out/run-20261207-045410Z/proposal.json:batches.2.n = 3 (claimed 3)` |
+| **C2** 18 proposed in 3 batches | supported | `out/run-20261207-045410Z/proposal.json:skip.in_batches = 18 (claimed 18)`<br>`out/run-20261207-045410Z/proposal.json:batches: 3 with {} (claimed 3)` |
 | **C3** Dec 7 skip rate 95.7% | supported | `out/run-20261207-045410Z/proposal.json:skip.skip_rate = 0.9573 (claimed 0.9573)` |
 | **C4** Nov 30 skip rate 96.5% | supported | `out/controlled-failure/proposal-nov30.json:skip.skip_rate = 0.9649 (claimed 0.9649)` |
 | **C5** Two citizenship-restricted postings held ESCALATED on Dec 7 | supported | `out/run-20261207-045410Z/proposal.json:held.0.decision = 'ESCALATED' (claimed 'ESCALATED')`<br>`out/run-20261207-045410Z/proposal.json:held.1.decision = 'ESCALATED' (claimed 'ESCALATED')`<br>`out/run-20261207-045410Z/proposal.json contains 'restricted to US citizens or lawful permanent residents'` |
@@ -71,12 +72,12 @@ graph LR
 | **C9** Batch 1 recheck 8/8 live, unchanged | supported | `out/run-20261207-045410Z/recheck-20261207-045503Z.jsonl: 8 rows with {'result': 'live'} (claimed 8)` |
 | **C10** Nov 30 run still passes its own verification | supported | `out/run-20261130-044309Z/verify.json:status = 'verified' (claimed 'verified')` |
 | **C11** Nov 30 items 14/14 live at Dec 7 recheck | supported | `out/run-20261130-044309Z/recheck-20261207-045531Z.jsonl: 8 rows with {'result': 'live'} (claimed 8)`<br>`out/run-20261130-044309Z/recheck-20261207-045535Z.jsonl: 6 rows with {'result': 'live'} (claimed 6)` |
-| **C12** Nov 30 list refused on expiry | supported | `out/run-20261130-044309Z/gate-decisions.jsonl: 2 rows with {'decision': 'REFUSED', 'batch': 1} (claimed 2)` |
+| **C12** Nov 30 list refused on expiry | supported | `out/run-20261130-044309Z/gate-decisions.jsonl contains 'is at or past expiry 2026-12-01T04:43:09Z'`<br>`out/run-20261130-044309Z/gate-decisions.jsonl: 2 rows with {'decision': 'REFUSED', 'batch': 1} (claimed 2)` |
 | **C13** Old yes on today's batch refused, names affirm:8207833003 | supported | `out/run-20261207-045410Z/gate-decisions.jsonl contains "approver did not mark as reviewed: ['affirm:8207833003']"` |
 | **C14** Seeded demo: one planted edit -> REFUSED | supported | `out/gate-demo/result.json:1_unchanged.decision = 'APPROVED' (claimed 'APPROVED')`<br>`out/gate-demo/result.json:2_one_posting_changed.decision = 'REFUSED' (claimed 'REFUSED')`<br>`out/gate-demo/result.json:2_one_posting_changed.changed_items.0 = 'affirm:8016866003' (claimed 'affirm:8016866003')` |
 | **C16** Eval set: JS4 79/85, gate 82/85 | supported | `out/evalset/result.json:summary.js4_skipped = 79 (claimed 79)`<br>`out/evalset/result.json:summary.js5_skipped = 82 (claimed 82)`<br>`out/evalset/result.json:summary.rows = 85 (claimed 85)` |
 | **C17** Screen tested on the real Robinhood wording | supported | `tests/test_gate.py::test_citizenship_restriction_escalates_when_authorization_not_stated exists`<br>`tests/test_gate.py contains 'Position Restriction: This position is restricted to US citi'` |
-| **C18** 102 tests passed on 2026-12-07 | supported | `evidence/test-log-2026-12-07.txt contains 'Ran 102 tests'`<br>`evidence/test-log-2026-12-07.txt contains '\nOK'` |
+| **C18** 108 tests passed on 2026-12-07 | supported | `evidence/test-log-2026-12-07.txt contains 'Ran 108 tests'`<br>`evidence/test-log-2026-12-07.txt contains '\nOK'` |
 | **C19** No real approval given yet | supported | `approvals/approvals.jsonl absent` |
 
 ## Orphan claims removed

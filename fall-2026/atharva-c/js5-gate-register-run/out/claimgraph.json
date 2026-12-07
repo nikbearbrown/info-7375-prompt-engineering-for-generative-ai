@@ -36,12 +36,13 @@
         "detail": "out/run-20261207-045410Z/proposal.json:skip.in_batches = 18 (claimed 18)"
       },
       {
-        "type": "json",
+        "type": "json_count",
         "file": "out/run-20261207-045410Z/proposal.json",
-        "path": "batches.2.n",
-        "equals": 3,
+        "path": "batches",
+        "where": {},
+        "count": 3,
         "ok": true,
-        "detail": "out/run-20261207-045410Z/proposal.json:batches.2.n = 3 (claimed 3)"
+        "detail": "out/run-20261207-045410Z/proposal.json:batches: 3 with {} (claimed 3)"
       }
     ]
   },
@@ -255,6 +256,13 @@
     "status": "supported",
     "evidence": [
       {
+        "type": "contains",
+        "file": "out/run-20261130-044309Z/gate-decisions.jsonl",
+        "text": "is at or past expiry 2026-12-01T04:43:09Z",
+        "ok": true,
+        "detail": "out/run-20261130-044309Z/gate-decisions.jsonl contains 'is at or past expiry 2026-12-01T04:43:09Z'"
+      },
+      {
         "type": "jsonl",
         "file": "out/run-20261130-044309Z/gate-decisions.jsonl",
         "where": {
@@ -366,15 +374,15 @@
   },
   {
     "id": "C18",
-    "claim": "102 tests passed on 2026-12-07",
+    "claim": "108 tests passed on 2026-12-07",
     "status": "supported",
     "evidence": [
       {
         "type": "contains",
         "file": "evidence/test-log-2026-12-07.txt",
-        "text": "Ran 102 tests",
+        "text": "Ran 108 tests",
         "ok": true,
-        "detail": "evidence/test-log-2026-12-07.txt contains 'Ran 102 tests'"
+        "detail": "evidence/test-log-2026-12-07.txt contains 'Ran 108 tests'"
       },
       {
         "type": "contains",

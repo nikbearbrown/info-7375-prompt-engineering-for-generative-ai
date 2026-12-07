@@ -61,7 +61,13 @@ def main(argv=None) -> int:
     run = Path(a.run)
     prop = json.loads(Path(a.proposal or run / "proposal.json").read_text())
     b = prop["batches"][a.batch - 1]
-    items = {i["uid"]: i for i in prop["items"]}
+    from agent.propose import rebuild_items
+    raw = rebuild_items(run, b["uids"])
+    items = {u: raw[u][0] for u in raw}           # v1.2: show what the raw files say
+    stored = {i["uid"]: i for i in prop["items"]}
+    differ = [u for u in b["uids"] if stored.get(u) != items.get(u)]
+    if differ:
+        raise SystemExit(f"the proposal's copy of {differ} differs from the raw files; rebuild the proposal")
     print(f"Proposal {prop['scope']['run_id']} batch {b['n']} of {len(prop['batches'])}: {len(b['uids'])} items")
     print(f"Scope: boards {prop['scope']['boards']}, captured {prop['scope']['captured_at']}, expires {prop['expires_at']}")
     print(f"Fingerprint: {b['fingerprint']}\n")
