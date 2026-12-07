@@ -77,11 +77,11 @@ class CompareAndSwap(unittest.TestCase):
     def test_naive_write_loses_an_update(self):
         """The premortem's failure, reproduced deterministically: both read v1, both write blindly."""
         base = memory.load(self.path)
-        a = {"boards": ["x/a"], "postings": {"x/a:1": rec()}, "notes": []}
-        b = {"boards": ["x/b"], "postings": {"x/b:1": rec()}, "notes": []}
+        a = {"boards": ["lever/a"], "postings": {"lever/a:1": rec()}, "notes": []}
+        b = {"boards": ["lever/b"], "postings": {"lever/b:1": rec()}, "notes": []}
         memory.write_naive(self.path, memory.apply(base, a))
         memory.write_naive(self.path, memory.apply(base, b))
-        self.assertEqual(set(memory.load(self.path)["postings"]), {"x/b:1"})  # A's update is gone
+        self.assertEqual(set(memory.load(self.path)["postings"]), {"lever/b:1"})  # A's update is gone
 
     def test_keys_must_be_board_namespaced_strings(self):
         s = memory.load(self.path)
