@@ -106,3 +106,13 @@ memory that the run uses, so the control failed and two "catches" were false. Se
 - **Sponsorship meaning:** never checked; wording only.
 - **Liveness coverage:** 2 postings per run; all other "listed" statements are list observations only.
 - **Shared source:** every check reads the same employer's data; a wrong employer statement passes all of them.
+- **Found by Ashwin's hand checks** (`MY-DECISIONS.md` Part C, his browser, 2026-12-07 01:03 UTC; Claude Code did not
+  open these pages):
+  - The klaviyo 8041054003 application form asks about work authorization and immigration sponsorship, but the agent
+    reads only the posting's `content` field from the API, so it reported "none found". The sponsorship check covers
+    the description text, not the whole application page.
+  - hubspotjobs 5986119 passed the per-job API recheck (HTTP 200 at 18:57 UTC), but its public careers page showed
+    "Not found" when Ashwin opened it about six hours later. "Listed at the API endpoint" does not mean the public job
+    page works.
+  - His title, location and pay readings for klaviyo 8041054003 matched the report, and the base-pay unit is not
+    stated on the page; the 7517734003 API URL still returned 404.

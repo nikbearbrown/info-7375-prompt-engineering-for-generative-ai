@@ -99,14 +99,31 @@ Code then checked each factual statement against the trigger files and found no 
 C1. Pick two shortlisted postings from the run's `report.md`. For each one, open its job page in a browser and
 compare the pay and location with the report. Write what I found.
 
-| Posting key | What the report says | What the employer page says | Match? |
-|---|---|---|---|
-| | | | |
-| | | | |
-
 C2. Pick one posting the report says is gone (an HTTP 404 recheck). Open its URL. What did I see?
 
-> 
+**Answered by Ashwin in chat on 2026-12-06** (C1 and C2 together, from his own browser checks at the time he states),
+pasted here unchanged by Claude Code. Claude Code gave him only the run's saved values and the URLs from the raw data
+beforehand; it did not open these pages and cannot verify what he saw.
+
+> Date/time checked: December 6, 2026, 8:03 p.m. EST (December 7, 2026, 01:03 UTC).
+> C1. Two posting checks
+> Only one posting passed the shortlist filter. I checked that posting and a non-shortlisted HubSpot posting as a comparison.
+> Klaviyo 8041054003 — shortlisted
+> The posting and embedded application form loaded.
+>
+> * Title: Software Engineer, Conversational Products & Agent Workflows.
+> * Location: Boston, MA. The application asks about coming into the Boston office five times per week.
+> * Pay: $116,000–$174,000 USD, labeled “Base Pay Range For US Locations.” No Boston-specific range is separately stated. The posting does not explicitly say annual or per year for base pay. “Annual” refers to the cash bonus plan; “years” refers to required experience.
+> * Sponsorship: The application form asks whether the applicant currently has legal work authorization and needs immigration sponsorship now or in the future. Its footnote includes F-1 Form I-983 and F-1 I-20 endorsements in its definition of sponsorship. These questions do not establish whether Klaviyo offers sponsorship for this role.
+>
+> The title, location and pay match the saved report. The base-pay unit remains unstated. The agent reported no sponsorship wording found, but the application form contains related questions. That shows a coverage limit: the saved result does not describe all wording on the full application page.
+> HubSpot 5986119 — non-shortlisted comparison
+> The URL loaded a HubSpot error page saying “Not found” and “The page you are looking for does not exist.”
+> I could not confirm the title, location, pay or sponsorship wording from that page. The saved individual API recheck returned HTTP 200, but my browser check showed an unavailable job page. These are different endpoints and observations. The API result alone does not establish that the public job page is usable.
+> C2. Remembered posting now absent — Klaviyo 7517734003
+> The API URL displayed:
+> `{"status":404,"error":"Job not found"}`
+> This agrees with the saved 404 recheck. It establishes that the checked endpoint did not return the posting at that time. It does not explain why the posting disappeared or prove that the position was filled.
 
 ---
 
@@ -140,7 +157,13 @@ the raw text; pay = amounts, unit and currency checked against the range's own s
 E1. Are my two watchers independent? Same code, different boards: what does that make them, and what can't they
 catch together?
 
-> 
+**Answered by Ashwin in chat on 2026-12-06**, pasted here unchanged by Claude Code.
+
+> The two watchers are not independent checks of truth. They collect different boards, but both use the same collection code, Greenhouse parser and provider API. Neither checks the other’s data, so a shared parser bug or provider problem could affect both.
+>
+> They run as threads during normal collection and separate processes in the race. That changes how they execute, not whether their evidence is independent.
+>
+> In the protected race, both updates survived at revision 2 after HubSpot’s stale write was rejected and rebased. In the wrong version, both workers reported success but Klaviyo’s update was lost. This demonstrates the update protection for that scenario; it does not prove the posting information is accurate.
 
 ## Part F: Frictional
 
