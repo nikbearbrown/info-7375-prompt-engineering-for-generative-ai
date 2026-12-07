@@ -24,7 +24,9 @@ def load_run(run_dir, policy):
 
 
 def latest_run(policy):
-    runs = sorted(p for p in config.RUNS_DIR.iterdir() if p.is_dir() and p.name[:8].isdigit() and "WRONG" not in p.name)
+    # JS4 fix (2026-12-06): JS4 runs share runs/; a JS3 watch run is the one with a trace.jsonl
+    runs = sorted(p for p in config.RUNS_DIR.iterdir() if p.is_dir() and p.name[:8].isdigit() and "WRONG" not in p.name
+                  and (p / "trace.jsonl").exists())
     if not runs:
         raise FileNotFoundError("no watch run under runs/: run `python3 -m agent watch` first")
     return policy.check_read(runs[-1])
