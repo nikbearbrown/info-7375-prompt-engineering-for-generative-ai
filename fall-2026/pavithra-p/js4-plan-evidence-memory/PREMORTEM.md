@@ -45,3 +45,11 @@ What ran: the script copied memory versions 1 to 3 into `runs/20261205T231947Z-p
 My prediction held: all five conditions passed. Full output: `runs/20261205T231947Z-premortem/premortem-result.md`. The real `memory/` was not touched.
 
 What this does not show: a power cut (section 3), and what happens to the leftover temporary file over many crashes. Nothing deletes it; it only takes disk space.
+
+## 5. What the trigger did not test
+
+Added 2026-12-06, after the trigger. Sections 1 to 3 are unchanged.
+
+* Only one watcher was killed, on a copy of memory, with no second watcher running. The case where one watcher is killed while the other is recovering from a stale write was not triggered.
+* The path where a watcher's second write also fails, and it saves its changes as `pending-<watcher>.json`, was not triggered, live or in a test.
+* Claude Code offered the three failure options and wrote the five conditions from the plan. The choice of failure and the prediction are mine.

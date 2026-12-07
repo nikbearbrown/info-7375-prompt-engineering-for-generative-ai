@@ -82,7 +82,7 @@ Memory v1 said `greenhouse:pinterest:6894747` (Sr. Machine Learning Engineer, Ap
 
 Run `20261207T015823Z`: Sunday 2026-12-06 at 20:58 ET (2026-12-07 01:58:23 to 01:58:32 UTC), 26 hours 40 minutes after Day 1. Live network, both watchers. Status: finished, 1 expected failure. Full diff: `runs/diffs/diff-v3-v5.md`, made by `python3 -m agent4 diff 3 5`.
 
-The boards did not change. Each board's Day 2 list has the same sha256 as its Day 1 list:
+No change was seen in the boards: each board's Day 2 list has the same sha256 as its Day 1 list.
 
 | Board | Day 1 jobs | Day 2 jobs | sha256 of the list on both days (first 12) |
 |---|---:|---:|---|
@@ -92,12 +92,12 @@ The boards did not change. Each board's Day 2 list has the same sha256 as its Da
 | ashby:ramp | 185 | 185 | `717f9d78e326` |
 | lever:no-such-board | failed (expected) | failed (expected) | |
 
-This was not expected, so it was checked for a cache: the agent has no cache (every list is a new GET, saved under `evidence/raw/20261207T015823Z-*`), and a separate curl fetch of the Pinterest and Ramp lists, made outside the agent at 01:59:20 UTC, gave the same two hashes. Greenhouse's response header said "Miss from cloudfront", so that copy came from Greenhouse's server. Over this weekend these four boards posted and removed nothing.
+This was not expected, so it was checked for a cache: the agent has no cache (every list is a new GET, saved under `evidence/raw/20261207T015823Z-*`), and a separate curl fetch of the Pinterest and Ramp lists, made outside the agent at 01:59:20 UTC, gave the same two hashes. Greenhouse's response header said "Miss from cloudfront", so that copy came from Greenhouse's server. Ramp's answer came through Cloudflare's cache, 73 seconds old, so it too was fetched at about the time of the run, not on Day 1. The curl check covered 2 of the 4 boards; for Figma and Spotify the evidence is the agent's own Day 2 fetch. The hashes and headers are saved in `evidence/curl-check-2026-12-07.txt`. No change was observed between the Day 1 and Day 2 snapshots of the four boards. Two snapshots cannot show that nothing was posted and removed in between.
 
 What changed in memory anyway:
 
 * Cannot tell to gone: 16. These are Day 1 postings that were missing past watcher A's lookup budget. On Day 2 watcher A spent 4 lookups on its shortlisted postings (C1) and 16 on these; all 16 answered 404.
-* Still cannot tell: 19. The budget of 20 was reached again (stop R5).
+* Still cannot tell: 19 (17 Figma, 2 Pinterest). The budget of 20 was reached again (stop R5). Watcher A looks up Pinterest first, so Figma's missing postings were not looked up on either day.
 * New: 0. Listed to gone: 0. Not listed: the same 13 Ramp postings. Dropped from memory: 0.
 * Claims added or re-asked: 0 (EVIDENCE.md section 6).
 

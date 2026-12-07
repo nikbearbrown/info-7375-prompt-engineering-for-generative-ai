@@ -13,7 +13,7 @@
 | [The Reallocation Engine](https://github.com/nikbearbrown/the-reallocation-engine) `search/examples/aarav-patel/`, commit `d08afdd` | the fictional persona (renamed Rohan Mehta in JS1) | course repository |
 | Python 3.13 standard library | all code and tests | PSF licence |
 | Claude Code (2.1.337 on 2026-12-06), model `claude-opus-5-5` | the build (below), and `claude -p` for steps S6 and S9 | my NEU Claude Code access |
-| ChatGPT | Reviewer 2 of PLAN.md v1.0 and its re-check (`review/`) | my own account |
+| ChatGPT | Reviewer 2 of PLAN.md v1.0 and its re-check (`review/`); a strict review of the finished folder on 2026-12-06 | my own account |
 | curl, run outside the agent on 2026-12-07 01:59 UTC | the check that Day 2's unchanged board lists were not a cache (MEMORY-RESULTS.md section 5) | public endpoints |
 
 To see the expected depth, Claude Code read the summaries of three classmates' JS4 folders in the course repository (`smit-p`, `prasad-s`, `pavan-m`). No text or code was taken from them.
@@ -25,7 +25,8 @@ To see the expected depth, Claude Code read the summaries of three classmates' J
 * Moved the run dates when the assignment was postponed (PLAN.md section 9, A1).
 * Decided to keep prompt `claims-v1` for Day 2 after 2 of 8 Day 1 answers were rejected as fenced (A3), so Day 2 tests the reviewed plan.
 * Approved every commit before it was made.
-* My decision on a check result (EVIDENCE.md section 5), the sign-off checks and signature, the driver's seat line, and the reflection lines in FRICTIONAL.md, in my own words.
+* Checked two results by hand in my browser on 2026-12-06 (screenshots in `evidence/hand-checks/`).
+* My decision on a check result (EVIDENCE.md section 5), the sign-off checks and signature, the driver's seat line, and the reflection lines in FRICTIONAL.md, in my own words. Two phrases come from corrections Claude Code suggested ("left the travel requirement out of its one-word answer", "Claude's 'not stated' pay answer"), which I adopted.
 
 ## What Claude contributed
 
@@ -34,7 +35,8 @@ Claude Code (Opus 5.5) in this session:
 * ran the one probe of the public APIs before the plan (`probes/probe-2026-11-30.txt`);
 * wrote all the new code in `agent4/` and `scripts/`, `plan.json`, the broken plan fixture, and all 63 JS4 tests;
 * ran the Day 1 and Day 2 runs, the premortem trigger, the injection demo and the diffs, and recorded the results;
-* found and reported: the 2 fenced answers (A3), the false-alarm flags (A4), the unchanged boards on Day 2 (checked with curl), and the 6 JS3 tests that broke after the Day 1 run (fixed in `agent/collection.py`).
+* found and reported: the 2 fenced answers (A3), the false-alarm flags (A4), the unchanged boards on Day 2 (checked with curl), and the 6 JS3 tests that broke after the Day 1 run (fixed in `agent/collection.py`);
+* after a strict TA-style review of the finished folder by a fresh Claude agent on 2026-12-06: fixed C3-loc (A6) and wrote `scripts/recheck_c3_location.py`, corrected the docs it found wrong or overstated, saved the plan-check and curl outputs in `evidence/`, and cropped my two screenshots to the address bar and the page.
 
 Reviewer 1 was a fresh Claude agent with none of my conversation (`review/review-1-claude-2026-11-30.md`).
 

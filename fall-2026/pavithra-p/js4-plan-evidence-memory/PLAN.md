@@ -236,3 +236,15 @@ This reopens the R6 decision to report a fenced answer and never repair it. Deci
 Finding, from the Day 1 run `20261205T231819Z`: the pattern list in stop R9 flagged 4 real postings, and all 4 were false alarms. Spotify's "Who You Are" heading matches "you are", and Ramp's "Referral Instructions ... If you are being referred" matches "instructions" and "you are". No real posting on Day 1 tried to give instructions.
 
 Decision for Day 2: no change. A flag only adds a note to memory; it does not change a fact, a check result or a prompt, and no model call reads the notes. So the cost is noise in the notes, not a wrong result. The flags are not counted as evidence of an attack; the injection test is the SIMULATED posting in `runs/20261205T231957Z-injection/`. Proposed for after JS4, not done here: drop "you are" and "instructions" from the list (and "assistant", which a job title would match), and keep "ignore", "disregard" and "system prompt".
+
+### A5, 2026-12-06: sentences written before the code existed
+
+Two sentences in v1.1 (committed 2026-11-30, `0cbad1d`) are in the present tense: section 2 says "a test checks that this drawing and `plan.json` list the same edges", and section 3 says "A test gives S0 a broken copy, `tests/fixtures/plan-broken.json`". On 2026-11-30 neither those tests nor `plan.json` existed. They were written in the build (`e2f2551`, 2026-12-05) and are now `tests/test_js4_plan.py`. Read those sentences as what the plan required, not as something that had run. They are not rewritten.
+
+### A6, 2026-12-06: the location check was too loose
+
+Finding, from a strict review after the Day 2 run: C3-loc gave "supported" when any one place word of Claude's location was in the source, so "San Diego, CA" was supported against "San Francisco, CA". What changed: every place word must now be in the source location (a one-word US state name also matches its two-letter code), with three cases added to `tests/test_js4_checks.py`. The Day 1 and Day 2 results were made with the old rule and are kept as they ran. Re-running the new rule on all 12 saved location claims changed 0 results (`evidence/c3-loc-recheck.txt`, `scripts/recheck_c3_location.py`).
+
+### A7, 2026-12-06: what the 976 s worst case covers
+
+A review of the finished folder (ChatGPT) pointed out that section 2 item 3 says a slow step "can cut the run short but never run past it". The 976 s sum bounds the configured request and Claude timeouts only. It leaves out the time spent parsing, writing files and starting processes, and a request can overrun its own timeout slightly. The hard limit is the orchestrator: it kills a watcher still running at its deadline plus `kill_grace_seconds` (60 s), 1060 s in all (`agent4/orchestrate.py`). The real runs took 24 and 42 s per watcher on Day 1, and 5 and 3 s on Day 2. Section 2 is not rewritten.

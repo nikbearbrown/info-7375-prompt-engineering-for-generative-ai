@@ -62,6 +62,10 @@ class C3RemoteAndLocation(unittest.TestCase):
         self.assertEqual(checks.c3_location({"value": "Toronto, Canada", "quote": ""}, "Toronto, CA")["result"], CT)
         self.assertEqual(checks.c3_location({"value": "Los Angeles, California", "quote": ""}, "Los Angeles, CA, US")["result"], S)
         self.assertEqual(checks.c3_location({"value": "Berlin", "quote": ""}, "Los Angeles, CA, US")["result"], U)
+        # Found by review on 2026-12-06: one shared word ("San", "New") must not be enough
+        self.assertEqual(checks.c3_location({"value": "San Diego, CA", "quote": ""}, "San Francisco, CA • New York, NY • United States")["result"], U)
+        self.assertEqual(checks.c3_location({"value": "Seattle, WA; New York, NY", "quote": ""}, "New York, NY (HQ) (USA)")["result"], U)
+        self.assertEqual(checks.c3_location({"value": "San Francisco, CA; New York, NY", "quote": ""}, "San Francisco, CA • New York, NY • United States")["result"], S)
 
 
 class C4Sponsorship(unittest.TestCase):

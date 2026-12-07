@@ -102,6 +102,23 @@ def c3_remote(claim, field_value, fields_read, disagreement):
 US_STATES_CA = re.compile(r"\bCA\b")
 
 
+# One-word US state names, so "California" matches a source that writes "CA" (the CA/Canada trap is handled first)
+STATE_CODES = {"alabama": "AL", "alaska": "AK", "arizona": "AZ", "arkansas": "AR", "california": "CA", "colorado": "CO",
+               "connecticut": "CT", "delaware": "DE", "florida": "FL", "georgia": "GA", "hawaii": "HI", "idaho": "ID",
+               "illinois": "IL", "indiana": "IN", "iowa": "IA", "kansas": "KS", "kentucky": "KY", "louisiana": "LA",
+               "maine": "ME", "maryland": "MD", "massachusetts": "MA", "michigan": "MI", "minnesota": "MN",
+               "mississippi": "MS", "missouri": "MO", "montana": "MT", "nebraska": "NE", "nevada": "NV", "ohio": "OH",
+               "oklahoma": "OK", "oregon": "OR", "pennsylvania": "PA", "tennessee": "TN", "texas": "TX", "utah": "UT",
+               "vermont": "VT", "virginia": "VA", "washington": "WA", "wisconsin": "WI", "wyoming": "WY"}
+
+
+def _place_in(word, location_field):
+    if norm(word) in norm(location_field):
+        return True
+    code = STATE_CODES.get(word.lower())
+    return bool(code and re.search(rf"\b{code}\b", location_field))
+
+
 def c3_location(claim, location_field):
     value = claim["value"] if isinstance(claim.get("value"), str) else ""
     if value == "not stated":
@@ -116,12 +133,13 @@ def c3_location(claim, location_field):
             return result("C3-loc", CANNOT_TELL, f"the source says only 'CA' ({location_field!r}), which can mean California or Canada")
     place_words = [w for w in re.findall(r"[A-Za-z][A-Za-z.'-]+", value) if len(w) > 2 and w.lower() not in
                    {"the", "and", "office", "based", "role", "this", "position", "headquarters", "hybrid", "remote", "usa", "united", "states"}]
-    hits = [w for w in place_words if norm(w) in norm(location_field)]
-    if place_words and hits:
-        return result("C3-loc", SUPPORTED, f"{', '.join(hits)} is in the source location {location_field!r}")
     if not place_words:
         return result("C3-loc", CANNOT_TELL, f"Claude's location {value!r} names no place to compare")
-    return result("C3-loc", UNSUPPORTED, f"none of {', '.join(place_words)} is in the source location {location_field!r}")
+    # Every place word must be in the source (fixed 2026-12-06: one shared word such as "San" was enough before)
+    missed = [w for w in place_words if not _place_in(w, location_field)]
+    if not missed:
+        return result("C3-loc", SUPPORTED, f"{', '.join(place_words)} is in the source location {location_field!r}")
+    return result("C3-loc", UNSUPPORTED, f"{', '.join(missed)} is not in the source location {location_field!r}")
 
 
 # ---------- C4: sponsorship and work authorization ----------

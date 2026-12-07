@@ -23,6 +23,8 @@ Started from: my JS3 agent at commit `3ba9255` (`fall-2026/pavithra-p/js3-filter
 | `PREMORTEM.md` | The premortem (commit `e6e3c53`, before the build) and what happened when I triggered it |
 | `SIGNOFF.md` | The sign-off and the driver's seat |
 | `SOURCES.md`, `FRICTIONAL.md` | What Claude and others contributed; my honest log |
+| `evidence/` | Every raw response (`raw/`), my two checks by hand (`hand-checks/`), the curl check, the plan check output, the C3-loc re-check |
+| `agent/`, `FILTER.md`, `filters/`, `serve.py`, `data/`, `prompts/judge-v1.txt`, `prompts/justify-v1.txt` | From JS3: the filter and the fictional persona that JS4 uses, and the JS3 tool server, kept so the 159 JS3 tests still run |
 
 ## Commands
 
@@ -48,7 +50,7 @@ python3 -m agent4 plancheck
 python3 -m agent4 plancheck --plan tests/fixtures/plan-broken.json
 ```
 
-Step S0 on its own. The second one must fail: the broken plan has no cycle, but S5 needs a host that is not on the allow-list.
+Step S0 on its own. The second one must fail: the broken plan has no cycle, but S5 needs a host that is not on the allow-list. The output of both, run on 2026-12-06, is in `evidence/plancheck-2026-12-06.txt`.
 
 ```bash
 python3 -m agent4 run
@@ -64,7 +66,7 @@ python3 -m agent4 diff 1 3
 python3 -m agent4 diff 3 5
 ```
 
-The memory diff between two versions, written to `runs/diffs/`: Day 0 to Day 1, and Day 1 to Day 2.
+The memory diff between two versions, written to `runs/diffs/`: Day 0 to Day 1, and Day 1 to Day 2. Running it again rewrites that file with a new "Made by" date.
 
 ```bash
 python3 scripts/trigger_premortem.py --replay runs/<day 1 run id>
@@ -75,6 +77,12 @@ python3 scripts/injection_demo.py
 ```
 
 The premortem failure, TRIGGERED ON PURPOSE on a copy of memory, and the injection demo with a SIMULATED posting and one real Claude call.
+
+```bash
+python3 scripts/recheck_c3_location.py
+```
+
+Re-runs the location check C3-loc, as fixed on 2026-12-06, on the 12 location claims saved by Day 1 and Day 2. Offline; writes `evidence/c3-loc-recheck.txt`.
 
 ## What ran
 
