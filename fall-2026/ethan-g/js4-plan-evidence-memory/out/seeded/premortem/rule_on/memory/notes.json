@@ -1,0 +1,793 @@
+{
+ "doc": {
+  "boards": {
+   "databricks": {
+    "days": {
+     "2026-11-25": {
+      "count": 889,
+      "fetched_at": "2026-11-25T01:14:44-05:00",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__databricks.json.gz",
+       "sha256": "c1ab2bf5f94bfa6423c375215c1086007646d69ec6cb55175ab2772546307b6d"
+      },
+      "outcome": "observed"
+     },
+     "premortem": {
+      "by": "W-G",
+      "count": 0,
+      "fetched_at": null,
+      "from": {
+       "seeded": "premortem trigger"
+      },
+      "outcome": "observed"
+     }
+    },
+    "provider": "greenhouse",
+    "worker": "W-G"
+   },
+   "datadog": {
+    "days": {
+     "2026-11-25": {
+      "count": 388,
+      "fetched_at": "2026-11-25T01:14:49-05:00",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__datadog.json.gz",
+       "sha256": "5c5965116f3cd316f21309ac10e2505822c3809fcf0bb36bce671e3616d49ffd"
+      },
+      "outcome": "observed"
+     },
+     "premortem": {
+      "by": "W-G",
+      "count": 0,
+      "fetched_at": null,
+      "from": {
+       "seeded": "premortem trigger"
+      },
+      "outcome": "observed"
+     }
+    },
+    "provider": "greenhouse",
+    "worker": "W-G"
+   },
+   "klaviyo": {
+    "days": {
+     "2026-11-25": {
+      "count": 120,
+      "fetched_at": "2026-11-25T01:14:47-05:00",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__klaviyo.json.gz",
+       "sha256": "8aa60db4e5d1c24ddfe07aaa55e17b9e4217fdad938ddcb93ed2b77610778f11"
+      },
+      "outcome": "observed"
+     },
+     "premortem": {
+      "by": "W-G",
+      "count": 0,
+      "fetched_at": null,
+      "from": {
+       "seeded": "premortem trigger"
+      },
+      "outcome": "observed"
+     }
+    },
+    "provider": "greenhouse",
+    "worker": "W-G"
+   },
+   "kraken": {
+    "days": {
+     "2026-11-25": {
+      "count": 0,
+      "fetched_at": "2026-11-25T01:15:08-05:00",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/lever__kraken.json.gz",
+       "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "outcome": "0 postings, needs review"
+     },
+     "premortem": {
+      "by": "W-L",
+      "count": 0,
+      "fetched_at": null,
+      "from": {
+       "seeded": "premortem trigger"
+      },
+      "outcome": "observed"
+     }
+    },
+    "provider": "lever",
+    "worker": "W-L"
+   },
+   "palantir": {
+    "days": {
+     "2026-11-25": {
+      "count": 305,
+      "fetched_at": "2026-11-25T01:14:50-05:00",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/lever__palantir.json.gz",
+       "sha256": "c6fd3b3e9246a72b2ca348c347392090b7f270de7867b4d09c3e2dc388b2b4cf"
+      },
+      "outcome": "observed"
+     },
+     "premortem": {
+      "by": "W-L",
+      "count": 0,
+      "fetched_at": null,
+      "from": {
+       "seeded": "premortem trigger"
+      },
+      "outcome": "observed"
+     }
+    },
+    "provider": "lever",
+    "worker": "W-L"
+   },
+   "samsara": {
+    "days": {
+     "2026-11-25": {
+      "count": 289,
+      "fetched_at": "2026-11-25T01:14:44-05:00",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__samsara.json.gz",
+       "sha256": "6f378795198b331c4c023b52c2e1af27d223f5aae6c3a2b7ff4575b0d66d9caf"
+      },
+      "outcome": "observed"
+     },
+     "premortem": {
+      "by": "W-G",
+      "count": 0,
+      "fetched_at": null,
+      "from": {
+       "seeded": "premortem trigger"
+      },
+      "outcome": "observed"
+     }
+    },
+    "provider": "greenhouse",
+    "worker": "W-G"
+   },
+   "samsara-does-not-exist": {
+    "days": {
+     "2026-11-25": {
+      "count": 0,
+      "fetched_at": "2026-11-25T01:15:09-05:00",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__samsara-does-not-exist.json.gz",
+       "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe"
+      },
+      "outcome": "not observed"
+     },
+     "premortem": {
+      "by": "W-G",
+      "count": 0,
+      "fetched_at": null,
+      "from": {
+       "seeded": "premortem trigger"
+      },
+      "outcome": "observed"
+     }
+    },
+    "provider": "greenhouse",
+    "worker": "W-G"
+   },
+   "spotify": {
+    "days": {
+     "2026-11-25": {
+      "count": 92,
+      "fetched_at": "2026-11-25T01:15:03-05:00",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/lever__spotify.json.gz",
+       "sha256": "0a2697604f4329381d04d2350e81db965ce9563b7f74794f202f77e0191000e9"
+      },
+      "outcome": "observed"
+     },
+     "premortem": {
+      "by": "W-L",
+      "count": 0,
+      "fetched_at": null,
+      "from": {
+       "seeded": "premortem trigger"
+      },
+      "outcome": "observed"
+     }
+    },
+    "provider": "lever",
+    "worker": "W-L"
+   },
+   "toast": {
+    "days": {
+     "2026-11-25": {
+      "count": 299,
+      "fetched_at": "2026-11-25T01:14:46-05:00",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__toast.json.gz",
+       "sha256": "01f46d9e692de2dc02dd43328837856ddb635d11fc77a2a3e13d5da714329c51"
+      },
+      "outcome": "observed"
+     },
+     "premortem": {
+      "by": "W-G",
+      "count": 0,
+      "fetched_at": null,
+      "from": {
+       "seeded": "premortem trigger"
+      },
+      "outcome": "observed"
+     }
+    },
+    "provider": "greenhouse",
+    "worker": "W-G"
+   },
+   "zoox": {
+    "days": {
+     "2026-11-25": {
+      "count": 247,
+      "fetched_at": "2026-11-25T01:15:06-05:00",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/lever__zoox.json.gz",
+       "sha256": "e5fef2845fb1e7ca8b4913f0f770026947f8f4c9849ff24d143d804ad34fcb42"
+      },
+      "outcome": "observed"
+     },
+     "premortem": {
+      "by": "W-L",
+      "count": 0,
+      "fetched_at": null,
+      "from": {
+       "seeded": "premortem trigger"
+      },
+      "outcome": "observed"
+     }
+    },
+    "provider": "lever",
+    "worker": "W-L"
+   }
+  },
+  "postings": {
+   "greenhouse:databricks:4513122002": {
+    "board": "databricks",
+    "facts": {
+     "f3": {
+      "at": "2026-11-25T01:14:44-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__databricks.json.gz",
+       "sha256": "c1ab2bf5f94bfa6423c375215c1086007646d69ec6cb55175ab2772546307b6d"
+      },
+      "kind": "derived",
+      "run": "A-2026-12-06",
+      "value": {
+       "result": "pass",
+       "why": "a US location (us)"
+      }
+     },
+     "location": {
+      "at": "2026-11-25T01:14:44-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__databricks.json.gz",
+       "sha256": "c1ab2bf5f94bfa6423c375215c1086007646d69ec6cb55175ab2772546307b6d"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "San Francisco, California"
+     },
+     "offices": {
+      "at": "2026-11-25T01:14:44-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__databricks.json.gz",
+       "sha256": "c1ab2bf5f94bfa6423c375215c1086007646d69ec6cb55175ab2772546307b6d"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": [
+       "San Francisco, California"
+      ]
+     },
+     "pay": {
+      "at": "2026-11-25T01:14:44-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__databricks.json.gz",
+       "sha256": "c1ab2bf5f94bfa6423c375215c1086007646d69ec6cb55175ab2772546307b6d"
+      },
+      "kind": "derived",
+      "run": "A-2026-12-06",
+      "value": {
+       "high": 225000,
+       "low": 166000,
+       "span": "Local Pay Range $166,000 \u2014 $225,000 USD About Databricks Databricks is the Data and AI company."
+      }
+     },
+     "sponsorship": {
+      "at": "2026-11-25T01:14:44-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__databricks.json.gz",
+       "sha256": "c1ab2bf5f94bfa6423c375215c1086007646d69ec6cb55175ab2772546307b6d"
+      },
+      "kind": "derived",
+      "run": "A-2026-12-06",
+      "value": {
+       "result": "silent",
+       "span": ""
+      }
+     }
+    },
+    "filter": {
+     "2026-11-25": {
+      "at": "2026-11-25T01:14:44-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__databricks.json.gz",
+       "rule": "FILTER.md v1.3",
+       "sha256": "c1ab2bf5f94bfa6423c375215c1086007646d69ec6cb55175ab2772546307b6d"
+      },
+      "kind": "derived",
+      "run": "A-2026-12-06",
+      "value": {
+       "bucket": "kept",
+       "score": 40,
+       "version": "FILTER.md v1.3"
+      }
+     }
+    },
+    "id": "4513122002",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:44-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__databricks.json.gz",
+       "sha256": "c1ab2bf5f94bfa6423c375215c1086007646d69ec6cb55175ab2772546307b6d"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Senior Software Engineer - Distributed Data Systems"
+   },
+   "greenhouse:databricks:4799387002": {
+    "board": "databricks",
+    "id": "4799387002",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:44-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__databricks.json.gz",
+       "sha256": "c1ab2bf5f94bfa6423c375215c1086007646d69ec6cb55175ab2772546307b6d"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Senior Software Engineer - Backend"
+   },
+   "greenhouse:databricks:5048461002": {
+    "board": "databricks",
+    "id": "5048461002",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:44-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__databricks.json.gz",
+       "sha256": "c1ab2bf5f94bfa6423c375215c1086007646d69ec6cb55175ab2772546307b6d"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Senior Software Engineer - Database Engine Internals"
+   },
+   "greenhouse:datadog:1497543": {
+    "board": "datadog",
+    "id": "1497543",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:49-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__datadog.json.gz",
+       "sha256": "5c5965116f3cd316f21309ac10e2505822c3809fcf0bb36bce671e3616d49ffd"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Commercial Account Executive - Boston"
+   },
+   "greenhouse:datadog:1694375": {
+    "board": "datadog",
+    "id": "1694375",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:49-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__datadog.json.gz",
+       "sha256": "5c5965116f3cd316f21309ac10e2505822c3809fcf0bb36bce671e3616d49ffd"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Commercial Account Executive"
+   },
+   "greenhouse:datadog:3851927": {
+    "board": "datadog",
+    "id": "3851927",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:49-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__datadog.json.gz",
+       "sha256": "5c5965116f3cd316f21309ac10e2505822c3809fcf0bb36bce671e3616d49ffd"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Senior Software Engineer - Distributed Systems"
+   },
+   "greenhouse:klaviyo:7559750003": {
+    "board": "klaviyo",
+    "id": "7559750003",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:47-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__klaviyo.json.gz",
+       "sha256": "8aa60db4e5d1c24ddfe07aaa55e17b9e4217fdad938ddcb93ed2b77610778f11"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Principal Engineer, Core Infrastructure"
+   },
+   "greenhouse:klaviyo:7577984003": {
+    "board": "klaviyo",
+    "id": "7577984003",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:47-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__klaviyo.json.gz",
+       "sha256": "8aa60db4e5d1c24ddfe07aaa55e17b9e4217fdad938ddcb93ed2b77610778f11"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Commercial Account Executive"
+   },
+   "greenhouse:klaviyo:7577985003": {
+    "board": "klaviyo",
+    "id": "7577985003",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:47-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__klaviyo.json.gz",
+       "sha256": "8aa60db4e5d1c24ddfe07aaa55e17b9e4217fdad938ddcb93ed2b77610778f11"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Commercial Account Executive"
+   },
+   "greenhouse:samsara:7266287": {
+    "board": "samsara",
+    "id": "7266287",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:44-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__samsara.json.gz",
+       "sha256": "6f378795198b331c4c023b52c2e1af27d223f5aae6c3a2b7ff4575b0d66d9caf"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Staff Software Engineer - Platform and Infrastructure"
+   },
+   "greenhouse:samsara:7266397": {
+    "board": "samsara",
+    "id": "7266397",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:44-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__samsara.json.gz",
+       "sha256": "6f378795198b331c4c023b52c2e1af27d223f5aae6c3a2b7ff4575b0d66d9caf"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Senior Manager, Revenue Accounting"
+   },
+   "greenhouse:samsara:7311741": {
+    "board": "samsara",
+    "id": "7311741",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:44-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__samsara.json.gz",
+       "sha256": "6f378795198b331c4c023b52c2e1af27d223f5aae6c3a2b7ff4575b0d66d9caf"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Associate Sales Engineer, SE Desk - Northeast"
+   },
+   "greenhouse:toast:7371232": {
+    "board": "toast",
+    "id": "7371232",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:46-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__toast.json.gz",
+       "sha256": "01f46d9e692de2dc02dd43328837856ddb635d11fc77a2a3e13d5da714329c51"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Territory Account Executive - Brisbane"
+   },
+   "greenhouse:toast:7455101": {
+    "board": "toast",
+    "id": "7455101",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:46-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__toast.json.gz",
+       "sha256": "01f46d9e692de2dc02dd43328837856ddb635d11fc77a2a3e13d5da714329c51"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Senior Software Engineer - BE"
+   },
+   "greenhouse:toast:7473217": {
+    "board": "toast",
+    "id": "7473217",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:46-05:00",
+      "by": "W-G",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/greenhouse__toast.json.gz",
+       "sha256": "01f46d9e692de2dc02dd43328837856ddb635d11fc77a2a3e13d5da714329c51"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "greenhouse",
+    "title": "Territory Account Executive, Retail - Montgomery, AL"
+   },
+   "lever:palantir:00c2c97b-8514-4617-9883-e53e486b6dcd": {
+    "board": "palantir",
+    "id": "00c2c97b-8514-4617-9883-e53e486b6dcd",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:50-05:00",
+      "by": "W-L",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/lever__palantir.json.gz",
+       "sha256": "c6fd3b3e9246a72b2ca348c347392090b7f270de7867b4d09c3e2dc388b2b4cf"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "lever",
+    "title": "Forward Deployed Enablement Engineer - Customer Success"
+   },
+   "lever:palantir:0492e9c4-9ba9-4da0-896f-75be5151bae9": {
+    "board": "palantir",
+    "id": "0492e9c4-9ba9-4da0-896f-75be5151bae9",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:50-05:00",
+      "by": "W-L",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/lever__palantir.json.gz",
+       "sha256": "c6fd3b3e9246a72b2ca348c347392090b7f270de7867b4d09c3e2dc388b2b4cf"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "lever",
+    "title": "Physical Security Manager"
+   },
+   "lever:palantir:09846827-b931-4a9f-bd64-c3bb8860187b": {
+    "board": "palantir",
+    "id": "09846827-b931-4a9f-bd64-c3bb8860187b",
+    "listed": [
+     {
+      "at": "2026-11-25T01:14:50-05:00",
+      "by": "W-L",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/lever__palantir.json.gz",
+       "sha256": "c6fd3b3e9246a72b2ca348c347392090b7f270de7867b4d09c3e2dc388b2b4cf"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "lever",
+    "title": "Privacy and Civil Liberties Software Engineer, Internship"
+   },
+   "lever:spotify:01b41b49-7d43-4933-9ba7-06ebe0a2a749": {
+    "board": "spotify",
+    "id": "01b41b49-7d43-4933-9ba7-06ebe0a2a749",
+    "listed": [
+     {
+      "at": "2026-11-25T01:15:03-05:00",
+      "by": "W-L",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/lever__spotify.json.gz",
+       "sha256": "0a2697604f4329381d04d2350e81db965ce9563b7f74794f202f77e0191000e9"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "lever",
+    "title": "Head of Measurement & Advertising Effectiveness"
+   },
+   "lever:spotify:080868dd-fc8c-4648-b6ab-6780d8ca3d63": {
+    "board": "spotify",
+    "id": "080868dd-fc8c-4648-b6ab-6780d8ca3d63",
+    "listed": [
+     {
+      "at": "2026-11-25T01:15:03-05:00",
+      "by": "W-L",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/lever__spotify.json.gz",
+       "sha256": "0a2697604f4329381d04d2350e81db965ce9563b7f74794f202f77e0191000e9"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "lever",
+    "title": "Principal Product Manager - Audio and Media Playback"
+   },
+   "lever:spotify:0eebb462-b5a2-4e3a-b830-d8ef7505b014": {
+    "board": "spotify",
+    "id": "0eebb462-b5a2-4e3a-b830-d8ef7505b014",
+    "listed": [
+     {
+      "at": "2026-11-25T01:15:03-05:00",
+      "by": "W-L",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/lever__spotify.json.gz",
+       "sha256": "0a2697604f4329381d04d2350e81db965ce9563b7f74794f202f77e0191000e9"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "lever",
+    "title": "Research Scientist - Generative Audio"
+   },
+   "lever:zoox:000392a0-3844-47c4-b580-d56d9a97620c": {
+    "board": "zoox",
+    "id": "000392a0-3844-47c4-b580-d56d9a97620c",
+    "listed": [
+     {
+      "at": "2026-11-25T01:15:06-05:00",
+      "by": "W-L",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/lever__zoox.json.gz",
+       "sha256": "e5fef2845fb1e7ca8b4913f0f770026947f8f4c9849ff24d143d804ad34fcb42"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "lever",
+    "title": "Engineering Manager, Performance Optimization"
+   },
+   "lever:zoox:008c7252-edd0-4e72-a79b-0dc021f212d5": {
+    "board": "zoox",
+    "id": "008c7252-edd0-4e72-a79b-0dc021f212d5",
+    "listed": [
+     {
+      "at": "2026-11-25T01:15:06-05:00",
+      "by": "W-L",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/lever__zoox.json.gz",
+       "sha256": "e5fef2845fb1e7ca8b4913f0f770026947f8f4c9849ff24d143d804ad34fcb42"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "lever",
+    "title": "Human Resources Generalist"
+   },
+   "lever:zoox:00bede24-f74d-4447-ace1-48638965382e": {
+    "board": "zoox",
+    "id": "00bede24-f74d-4447-ace1-48638965382e",
+    "listed": [
+     {
+      "at": "2026-11-25T01:15:06-05:00",
+      "by": "W-L",
+      "from": {
+       "file": "snapshot/2026-11-25/raw/lever__zoox.json.gz",
+       "sha256": "e5fef2845fb1e7ca8b4913f0f770026947f8f4c9849ff24d143d804ad34fcb42"
+      },
+      "kind": "observed",
+      "run": "A-2026-12-06",
+      "value": "2026-11-25"
+     }
+    ],
+    "provider": "lever",
+    "title": "Senior / Staff Software Engineer - Motion Planning"
+   }
+  },
+  "schema": "js4-notes-1"
+ },
+ "version": 3
+}

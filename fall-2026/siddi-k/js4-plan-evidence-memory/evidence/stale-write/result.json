@@ -1,0 +1,16 @@
+{
+ "store_version_before": 2,
+ "stale_writer_expected_version": 1,
+ "outcome": "rejected: stale write by stale-replay-of-day-1 (demonstration): expected version 1, store is at 2",
+ "memory_sha256_before": "2cbca3d5db745eca04481ec80af474d2adf656dde001bcd5605f1a805c23a0bc",
+ "memory_sha256_after": "2cbca3d5db745eca04481ec80af474d2adf656dde001bcd5605f1a805c23a0bc",
+ "unchanged": true,
+ "rejection_log": "state/memory.rejections.jsonl",
+ "last_rejection": {
+  "at": "2026-12-07T01:42:10.222+00:00",
+  "writer": "stale-replay-of-day-1 (demonstration)",
+  "expected_version": 1,
+  "store_version": 2,
+  "result": "rejected: stale write"
+ }
+}

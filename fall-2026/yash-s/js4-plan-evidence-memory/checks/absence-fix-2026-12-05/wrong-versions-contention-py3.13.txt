@@ -1,0 +1,80 @@
+$ JS4_CONTENTION=1 PYTHONDONTWRITEBYTECODE=1 /opt/anaconda3/bin/python3 wrong_versions.py   # finished 2026-12-05 23:08:12 EST
+baseline (no change): 60 tests, all pass, 1 skipped
+
+WV1: S12 recomputes only the posting count, so a planted summary number passes
+  CAUGHT - 1 of 60 tests failed (1 skipped)
+    FAIL test_end_to_end.EndToEnd.test_s12_catches_a_planted_summary_number
+
+WV2: A claim's cited path is not checked against the claimed posting (review CE3)
+  CAUGHT - 1 of 60 tests failed (1 skipped)
+    FAIL test_claims_and_plan.Claims.test_a_claim_citing_another_postings_text_is_rejected
+
+WV3: Posting text that reads like an instruction is stored outside quoted_untrusted
+  CAUGHT - 3 of 60 tests failed (1 skipped)
+    FAIL test_end_to_end.EndToEnd.test_injection_is_data_and_changes_no_decision
+    FAIL test_end_to_end.EndToEnd.test_s12_catches_a_planted_summary_number
+    FAIL test_end_to_end.EndToEnd.test_s12_passes_on_the_real_outputs
+
+WV4: Suspicious drop BLOCKs: the missing postings' evidence is not kept
+  CAUGHT - 1 of 60 tests failed (1 skipped)
+    FAIL test_stops_and_s12.Stops.test_a_suspicious_drop_is_flagged_and_its_evidence_kept
+
+WV5: Memory keys mix id types, so every remembered Greenhouse posting looks new
+  CAUGHT - 1 of 52 tests failed (1 skipped)
+    ERROR test_end_to_end.EndToEnd.setUpClass
+
+WV6: A 429 is retried immediately
+  CAUGHT - 1 of 60 tests failed (1 skipped)
+    ERROR test_stops_and_s12.Stops.test_a_429_is_not_retried
+
+WV9: Day 1's pay bug: only "$" amounts count, so GBP and EUR ranges become 'not stated'
+  CAUGHT - 3 of 60 tests failed (1 skipped)
+    ERROR test_absence_fixes.TheEighteenDay1Errors.test_pay_keeps_the_currency_exactly_as_written
+    FAIL test_absence_fixes.TheEighteenDay1Errors.test_each_one_now_gets_the_right_status_with_evidence_that_holds
+    FAIL test_absence_fixes.TheEighteenDay1Errors.test_s12_check_8_finds_no_contradiction_in_the_corrected_claims
+
+WV10: Day 1's remote bug: OpenAI's location fields are ignored
+  CAUGHT - 3 of 60 tests failed (1 skipped)
+    FAIL test_absence_fixes.TheEighteenDay1Errors.test_each_one_now_gets_the_right_status_with_evidence_that_holds
+    FAIL test_absence_fixes.TheEighteenDay1Errors.test_remote_in_a_location_field_is_stated_and_cites_that_field
+    FAIL test_absence_fixes.TheEighteenDay1Errors.test_s12_check_8_finds_no_contradiction_in_the_corrected_claims
+
+WV11: Export-control wording is counted as visa or work-authorization wording
+  CAUGHT - 3 of 60 tests failed (1 skipped)
+    FAIL test_absence_fixes.ExportControlIsKeptSeparate.test_export_control_is_never_counted_as_visa_or_work_authorization_wording
+    FAIL test_absence_fixes.ExportControlIsKeptSeparate.test_export_controlled_environments_describes_the_work_not_eligibility
+    FAIL test_absence_fixes.ExportControlIsKeptSeparate.test_the_three_get_their_own_claim_and_an_unclear_sponsorship_claim
+
+WV12: S12's check 8 is switched off, so a planted incorrect 'not stated' claim passes
+  CAUGHT - 1 of 60 tests failed (1 skipped)
+    FAIL test_stops_and_s12.S12CatchesPlantedDefects.test_an_incorrect_not_stated_claim
+
+WV13: S12's check 8 calls an ambiguous currency amount a contradiction
+  CAUGHT - 2 of 60 tests failed (1 skipped)
+    FAIL test_absence_fixes.AmbiguousIsUnverifiedNotAnError.test_a_revenue_target_is_not_pay
+    FAIL test_absence_fixes.TheEighteenDay1Errors.test_s12_check_8_finds_no_contradiction_in_the_corrected_claims
+
+WV7: CE1's fix undone: lock postings.json itself and read through that handle (create-only snapshots kept)
+  CAUGHT - 1 of 60 tests failed (1 skipped)
+    ERROR test_ce1_race.CE1Race.test_stable_lock_rejects_the_stale_write_and_one_rebuild_keeps_both
+
+WV8: v1.0's whole memory design: WV7 plus no snapshots
+  CAUGHT - 15 of 60 tests failed (1 skipped)
+    ERROR test_stops_and_s12.S12CatchesPlantedDefects.test_a_missing_snapshot
+    ERROR test_shared_memory.VersionedWrite.test_an_accepted_write_raises_the_version_by_one_and_saves_a_snapshot
+    ERROR test_shared_memory.VersionedWrite.test_check_refuses_a_missing_snapshot_or_a_malformed_file
+    FAIL test_stops_and_s12.S12CatchesPlantedDefects.test_a_claim_moved_to_another_posting
+    FAIL test_stops_and_s12.S12CatchesPlantedDefects.test_a_lookup_outcome_that_contradicts_its_status
+    FAIL test_stops_and_s12.S12CatchesPlantedDefects.test_a_tampered_raw_file
+    FAIL test_stops_and_s12.S12CatchesPlantedDefects.test_an_incorrect_not_stated_claim
+    FAIL test_end_to_end.EndToEnd.test_both_workers_finished_and_counted_the_diff
+    FAIL test_stops_and_s12.S12CatchesPlantedDefects.test_posting_text_outside_quoted_untrusted
+    FAIL test_end_to_end.EndToEnd.test_s12_catches_a_planted_summary_number
+    FAIL test_end_to_end.EndToEnd.test_s12_passes_on_the_real_outputs
+    FAIL test_shared_memory.VersionedWrite.test_snapshots_are_create_only
+    FAIL test_ce1_race.CE1Race.test_stable_lock_rejects_the_stale_write_and_one_rebuild_keeps_both
+    FAIL test_stops_and_s12.S12CatchesPlantedDefects.test_the_good_run_passes
+    FAIL test_end_to_end.EndToEnd.test_versions_rose_by_one_per_accepted_write
+
+13 of 13 wrong versions caught
+exit 0

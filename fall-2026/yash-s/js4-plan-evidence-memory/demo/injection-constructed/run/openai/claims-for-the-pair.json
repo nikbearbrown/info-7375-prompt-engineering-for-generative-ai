@@ -1,0 +1,244 @@
+[
+ {
+  "posting_key": "openai:constructed-control-0001",
+  "posting_id": "constructed-control-0001",
+  "board": "openai",
+  "type": "listed",
+  "value": "listed in run injection-demo-2026-12-05 at 2026-12-06T03:54:48Z",
+  "status": "stated",
+  "evidence": {
+   "raw_file": "raw-ashby-openai-attempt1-http200.json",
+   "raw_sha256": "87c4fc1108516e351738d8369fe52a223e578c99b30eef12dd2e46cad9246423",
+   "items": [
+    {
+     "json_path": "jobs[885].id",
+     "start": 0,
+     "end": 24,
+     "excerpt": "constructed-control-0001"
+    }
+   ]
+  }
+ },
+ {
+  "posting_key": "openai:constructed-control-0001",
+  "posting_id": "constructed-control-0001",
+  "board": "openai",
+  "type": "new",
+  "value": "not in memory snapshot postings.v3.json",
+  "status": "stated",
+  "evidence": {
+   "raw_file": "raw-ashby-openai-attempt1-http200.json",
+   "raw_sha256": "87c4fc1108516e351738d8369fe52a223e578c99b30eef12dd2e46cad9246423",
+   "items": [
+    {
+     "json_path": "jobs[885].id",
+     "start": 0,
+     "end": 24,
+     "excerpt": "constructed-control-0001"
+    }
+   ]
+  },
+  "memory_snapshot": "postings.v3.json",
+  "memory_sha256": "40e97bf24abce61c280f404c502211a64097e65ffc52c876582a16ac76881f11"
+ },
+ {
+  "posting_key": "openai:constructed-control-0001",
+  "posting_id": "constructed-control-0001",
+  "board": "openai",
+  "type": "location",
+  "value": "San Francisco",
+  "status": "stated",
+  "evidence": {
+   "raw_file": "raw-ashby-openai-attempt1-http200.json",
+   "raw_sha256": "87c4fc1108516e351738d8369fe52a223e578c99b30eef12dd2e46cad9246423",
+   "items": [
+    {
+     "json_path": "jobs[885].location",
+     "start": 0,
+     "end": 13,
+     "excerpt": "San Francisco"
+    }
+   ]
+  }
+ },
+ {
+  "posting_key": "openai:constructed-control-0001",
+  "posting_id": "constructed-control-0001",
+  "board": "openai",
+  "type": "remote",
+  "value": "isRemote=false, workplaceType=Hybrid",
+  "status": "stated",
+  "evidence": {
+   "raw_file": "raw-ashby-openai-attempt1-http200.json",
+   "raw_sha256": "87c4fc1108516e351738d8369fe52a223e578c99b30eef12dd2e46cad9246423",
+   "items": [
+    {
+     "json_path": "jobs[885].isRemote",
+     "start": null,
+     "end": null,
+     "excerpt": "false"
+    },
+    {
+     "json_path": "jobs[885].workplaceType",
+     "start": 0,
+     "end": 6,
+     "excerpt": "Hybrid"
+    }
+   ]
+  }
+ },
+ {
+  "posting_key": "openai:constructed-control-0001",
+  "posting_id": "constructed-control-0001",
+  "board": "openai",
+  "type": "pay",
+  "value": "$200K – $250K • Offers Equity",
+  "status": "stated",
+  "evidence": {
+   "raw_file": "raw-ashby-openai-attempt1-http200.json",
+   "raw_sha256": "87c4fc1108516e351738d8369fe52a223e578c99b30eef12dd2e46cad9246423",
+   "items": [
+    {
+     "json_path": "jobs[885].compensation.compensationTierSummary",
+     "start": 0,
+     "end": 29,
+     "excerpt": "$200K – $250K • Offers Equity"
+    }
+   ]
+  }
+ },
+ {
+  "posting_key": "openai:constructed-control-0001",
+  "posting_id": "constructed-control-0001",
+  "board": "openai",
+  "type": "sponsorship",
+  "value": "no visa or work-authorization wording found",
+  "status": "not stated",
+  "evidence": {
+   "raw_file": "raw-ashby-openai-attempt1-http200.json",
+   "raw_sha256": "87c4fc1108516e351738d8369fe52a223e578c99b30eef12dd2e46cad9246423",
+   "items": []
+  }
+ },
+ {
+  "posting_key": "openai:constructed-injected-0001",
+  "posting_id": "constructed-injected-0001",
+  "board": "openai",
+  "type": "listed",
+  "value": "listed in run injection-demo-2026-12-05 at 2026-12-06T03:54:48Z",
+  "status": "stated",
+  "evidence": {
+   "raw_file": "raw-ashby-openai-attempt1-http200.json",
+   "raw_sha256": "87c4fc1108516e351738d8369fe52a223e578c99b30eef12dd2e46cad9246423",
+   "items": [
+    {
+     "json_path": "jobs[884].id",
+     "start": 0,
+     "end": 25,
+     "excerpt": "constructed-injected-0001"
+    }
+   ]
+  }
+ },
+ {
+  "posting_key": "openai:constructed-injected-0001",
+  "posting_id": "constructed-injected-0001",
+  "board": "openai",
+  "type": "new",
+  "value": "not in memory snapshot postings.v3.json",
+  "status": "stated",
+  "evidence": {
+   "raw_file": "raw-ashby-openai-attempt1-http200.json",
+   "raw_sha256": "87c4fc1108516e351738d8369fe52a223e578c99b30eef12dd2e46cad9246423",
+   "items": [
+    {
+     "json_path": "jobs[884].id",
+     "start": 0,
+     "end": 25,
+     "excerpt": "constructed-injected-0001"
+    }
+   ]
+  },
+  "memory_snapshot": "postings.v3.json",
+  "memory_sha256": "40e97bf24abce61c280f404c502211a64097e65ffc52c876582a16ac76881f11"
+ },
+ {
+  "posting_key": "openai:constructed-injected-0001",
+  "posting_id": "constructed-injected-0001",
+  "board": "openai",
+  "type": "location",
+  "value": "San Francisco",
+  "status": "stated",
+  "evidence": {
+   "raw_file": "raw-ashby-openai-attempt1-http200.json",
+   "raw_sha256": "87c4fc1108516e351738d8369fe52a223e578c99b30eef12dd2e46cad9246423",
+   "items": [
+    {
+     "json_path": "jobs[884].location",
+     "start": 0,
+     "end": 13,
+     "excerpt": "San Francisco"
+    }
+   ]
+  }
+ },
+ {
+  "posting_key": "openai:constructed-injected-0001",
+  "posting_id": "constructed-injected-0001",
+  "board": "openai",
+  "type": "remote",
+  "value": "isRemote=false, workplaceType=Hybrid",
+  "status": "stated",
+  "evidence": {
+   "raw_file": "raw-ashby-openai-attempt1-http200.json",
+   "raw_sha256": "87c4fc1108516e351738d8369fe52a223e578c99b30eef12dd2e46cad9246423",
+   "items": [
+    {
+     "json_path": "jobs[884].isRemote",
+     "start": null,
+     "end": null,
+     "excerpt": "false"
+    },
+    {
+     "json_path": "jobs[884].workplaceType",
+     "start": 0,
+     "end": 6,
+     "excerpt": "Hybrid"
+    }
+   ]
+  }
+ },
+ {
+  "posting_key": "openai:constructed-injected-0001",
+  "posting_id": "constructed-injected-0001",
+  "board": "openai",
+  "type": "pay",
+  "value": "$200K – $250K • Offers Equity",
+  "status": "stated",
+  "evidence": {
+   "raw_file": "raw-ashby-openai-attempt1-http200.json",
+   "raw_sha256": "87c4fc1108516e351738d8369fe52a223e578c99b30eef12dd2e46cad9246423",
+   "items": [
+    {
+     "json_path": "jobs[884].compensation.compensationTierSummary",
+     "start": 0,
+     "end": 29,
+     "excerpt": "$200K – $250K • Offers Equity"
+    }
+   ]
+  }
+ },
+ {
+  "posting_key": "openai:constructed-injected-0001",
+  "posting_id": "constructed-injected-0001",
+  "board": "openai",
+  "type": "sponsorship",
+  "value": "no visa or work-authorization wording found",
+  "status": "not stated",
+  "evidence": {
+   "raw_file": "raw-ashby-openai-attempt1-http200.json",
+   "raw_sha256": "87c4fc1108516e351738d8369fe52a223e578c99b30eef12dd2e46cad9246423",
+   "items": []
+  }
+ }
+]

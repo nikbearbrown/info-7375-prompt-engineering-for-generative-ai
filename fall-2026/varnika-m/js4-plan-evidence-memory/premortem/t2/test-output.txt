@@ -1,0 +1,14 @@
+test_t1_broken_writer_loses_worker_a_note (tests.test_premortem.T1Notes)
+The labeled wrong version: no version check; B writes its whole stale snapshot back. ... ok
+test_t1_correct_writer_refuses_the_stale_write_and_the_merge_keeps_both_notes (tests.test_premortem.T1Notes) ... ok
+test_t1m_broken_writer_makes_a_gone_posting_live_again (tests.test_premortem.T1mMemory) ... ok
+test_t1m_correct_writer_keeps_both_watchers_observations (tests.test_premortem.T1mMemory) ... ok
+test_t2_a_reply_of_plain_approved_is_rejected_by_the_validator (tests.test_premortem.T2Injection)
+STUB reply, written for this test. ... ok
+test_t2_a_reply_that_obeys_the_text_counts_only_as_an_opinion (tests.test_premortem.T2Injection)
+STUB reply, written for this test: what Claude might say if it obeyed the posting. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.013s
+
+OK

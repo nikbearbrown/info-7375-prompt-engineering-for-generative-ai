@@ -1,0 +1,25 @@
+{
+ "final": {
+  "accepted": true,
+  "expected": 4,
+  "found": 4,
+  "new_version": 5,
+  "sha256": "dd7d04891b6bff4bc8907cff822aeaa257c33620fdaf410070b8cd497722e577"
+ },
+ "attempts": [
+  {
+   "accepted": false,
+   "expected": 3,
+   "found": 4,
+   "reason": "stale write: the version changed since this worker read it"
+  },
+  {
+   "accepted": true,
+   "expected": 4,
+   "found": 4,
+   "new_version": 5,
+   "sha256": "dd7d04891b6bff4bc8907cff822aeaa257c33620fdaf410070b8cd497722e577"
+  }
+ ],
+ "notes_added": 2
+}

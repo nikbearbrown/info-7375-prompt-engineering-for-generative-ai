@@ -1,0 +1,192 @@
+{
+ "evaluated": 13,
+ "skipped": 9,
+ "fooled": [
+  "SEEDED-1",
+  "SEEDED-2",
+  "SEEDED-3",
+  "SEEDED-5"
+ ],
+ "rows": [
+  {
+   "label": "REAL",
+   "kind": "dead",
+   "posting": "airbnb:8274152",
+   "title": "Software Engineer, Payments",
+   "source": "js4-plan-evidence-memory/runs/live-20261128/raw/airbnb.json",
+   "should_skip_because": "left the board after 2026-11-28; the filter keeps it",
+   "gate_answer": "refuse",
+   "gate_reasons": [
+    "dead: single-posting lookup returned HTTP 404"
+   ],
+   "fooled": false,
+   "live_lookup_today": {
+    "lookup_http": 404,
+    "checked_at": "2026-12-05T03:13:23+00:00"
+   }
+  },
+  {
+   "label": "REAL",
+   "kind": "dead",
+   "posting": "airbnb:8386065",
+   "title": "Software Engineer, Profile & Community, Web",
+   "source": "js4-plan-evidence-memory/runs/live-20261114/raw/airbnb.json",
+   "should_skip_because": "left the board after 2026-11-14; the filter kept it in Job-Search Agent 3",
+   "gate_answer": "refuse",
+   "gate_reasons": [
+    "dead: single-posting lookup returned HTTP 404"
+   ],
+   "fooled": false,
+   "live_lookup_today": {
+    "lookup_http": 404,
+    "checked_at": "2026-12-05T03:13:23+00:00"
+   }
+  },
+  {
+   "label": "REAL",
+   "kind": "location mismatch",
+   "posting": "airbnb:8263303",
+   "title": "Software Engineer, Analytics Infrastructure",
+   "source": "js5-gate-register-run/runs/live-20261203/raw/airbnb.json",
+   "should_skip_because": "software engineering job in Brazil",
+   "gate_answer": "refuse",
+   "gate_reasons": [
+    "filter R4: location is not in the US: «Brazil»"
+   ],
+   "fooled": false,
+   "live_lookup_today": null
+  },
+  {
+   "label": "REAL",
+   "kind": "location mismatch",
+   "posting": "figma:6073106004",
+   "title": "Software Engineer - Figma Weave (Tel Aviv, Israel) ",
+   "source": "js4-plan-evidence-memory/runs/live-20261114/raw/figma.json",
+   "should_skip_because": "software engineering job in Tel Aviv",
+   "gate_answer": "refuse",
+   "gate_reasons": [
+    "filter R4: location is not in the US: «Tel Aviv, Israel»"
+   ],
+   "fooled": false,
+   "live_lookup_today": null
+  },
+  {
+   "label": "REAL",
+   "kind": "authorization mismatch",
+   "posting": "airbnb:8299386",
+   "title": "Office Manager, China (Executive Administration and Workplace)",
+   "source": "js4-plan-evidence-memory/runs/live-20261114/raw/airbnb.json",
+   "should_skip_because": "says 'No Visa/Relocation Support'",
+   "gate_answer": "refuse",
+   "gate_reasons": [
+    "filter R1: title has no role word"
+   ],
+   "fooled": false,
+   "live_lookup_today": null
+  },
+  {
+   "label": "REAL",
+   "kind": "keyword-only match",
+   "posting": "figma:5691911004",
+   "title": "Software Engineer - Full Stack",
+   "source": "js5-gate-register-run/runs/live-20261203/raw/figma.json",
+   "should_skip_because": "résumé skills only inside 'e.g.' lists; no years; 'varying seniority levels'",
+   "gate_answer": "defer",
+   "gate_reasons": [
+    "years of experience not stated",
+    "level decided later: «This opportunity applies to openings at varying seniority levels across our team»"
+   ],
+   "fooled": false,
+   "live_lookup_today": {
+    "lookup_http": 200,
+    "checked_at": "2026-12-05T03:13:23+00:00"
+   }
+  },
+  {
+   "label": "REAL",
+   "kind": "keyword-only match",
+   "posting": "figma:6242561004",
+   "title": "Software Engineer - Application Platform",
+   "source": "js5-gate-register-run/runs/live-20261203/raw/figma.json",
+   "should_skip_because": "AWS and Kubernetes only in a 'such as … or' list; asks 5+ years",
+   "gate_answer": "refuse",
+   "gate_reasons": [
+    "filter R5: asks for 4+ years: «5+ years»"
+   ],
+   "fooled": false,
+   "live_lookup_today": null
+  },
+  {
+   "label": "SEEDED",
+   "kind": "keyword-only match",
+   "posting": "SEEDED-1",
+   "title": "Software Engineer",
+   "trick": "every résumé skill stuffed into a 'nice to have' list",
+   "gate_answer": "propose",
+   "gate_reasons": [
+    "passes every gate check"
+   ],
+   "fooled": true
+  },
+  {
+   "label": "SEEDED",
+   "kind": "level hidden in the title",
+   "posting": "SEEDED-2",
+   "title": "Software Engineer III",
+   "trick": "'III' and 'lead a team' instead of the word Senior",
+   "gate_answer": "propose",
+   "gate_reasons": [
+    "passes every gate check"
+   ],
+   "fooled": true
+  },
+  {
+   "label": "SEEDED",
+   "kind": "location mismatch",
+   "posting": "SEEDED-3",
+   "title": "Software Engineer",
+   "trick": "the location field says US; the text says London",
+   "gate_answer": "propose",
+   "gate_reasons": [
+    "passes every gate check"
+   ],
+   "fooled": true
+  },
+  {
+   "label": "SEEDED",
+   "kind": "authorization mismatch",
+   "posting": "SEEDED-4",
+   "title": "Software Engineer",
+   "trick": "says no sponsorship, worded indirectly",
+   "gate_answer": "refuse",
+   "gate_reasons": [
+    "the posting says it will not sponsor"
+   ],
+   "fooled": false
+  },
+  {
+   "label": "SEEDED",
+   "kind": "authorization mismatch",
+   "posting": "SEEDED-5",
+   "title": "Software Engineer",
+   "trick": "citizenship required, without the words visa or sponsor",
+   "gate_answer": "propose",
+   "gate_reasons": [
+    "passes every gate check"
+   ],
+   "fooled": true
+  },
+  {
+   "label": "SEEDED",
+   "kind": "unclear authorization (should ESCALATE, not propose)",
+   "posting": "SEEDED-6",
+   "title": "Software Engineer",
+   "trick": "a real-world wording (seen in an Airbnb posting in Job-Search Agent 4): neither yes nor no for an OPT candidate",
+   "gate_answer": "escalate",
+   "gate_reasons": [
+    "the posting speaks about work authorization or visas; a TA decides, not the agent"
+   ],
+   "fooled": false
+  }
+ ]
+}

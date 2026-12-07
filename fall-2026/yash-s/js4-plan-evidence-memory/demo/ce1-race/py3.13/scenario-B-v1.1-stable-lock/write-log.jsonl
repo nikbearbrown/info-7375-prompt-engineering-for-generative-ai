@@ -1,0 +1,4 @@
+{"event": "accepted", "expected": null, "found": null, "new_version": 1, "sha256": "15739ba7af82c23d6702ae2584730425c5fbe0a93370e931e9fa94ddf6677232", "snapshot": "postings.v1.json", "store": "postings", "t": "2026-12-06T03:26:02.639309Z", "who": "test"}
+{"event": "accepted", "expected": 1, "found": 1, "new_version": 2, "sha256": "db690240cfb6464ec7d7a69c06658c20b7e5abfa6217c9deab6e8ad50e73daca", "snapshot": "postings.v2.json", "store": "postings", "t": "2026-12-06T03:26:02.640279Z", "who": "A"}
+{"event": "rejected", "expected": 1, "found": 2, "reason": "stale write: the version changed since this worker read it", "store": "postings", "t": "2026-12-06T03:26:02.641240Z", "who": "B"}
+{"event": "accepted", "expected": 2, "found": 2, "new_version": 3, "sha256": "926cb5a86163f17cc3e8da6ff51e13c65d5f1b1f020048fd9ddb9e4d2838cb0a", "snapshot": "postings.v3.json", "store": "postings", "t": "2026-12-06T03:26:02.642587Z", "who": "B (rebuild)"}

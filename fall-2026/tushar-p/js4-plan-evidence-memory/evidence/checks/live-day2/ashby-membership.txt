@@ -1,0 +1,6 @@
+# step V check on the LIVE day-2 run run-20261204T175113Z-77684b (preserved copy, identical to out/; see evidence/runs/live-day2/MANIFEST.json) - 2026-12-04T17:52:33Z
+$ .venv/bin/python checks/ashby_membership.py evidence/runs/live-day2/run-20261204T175113Z-77684b evidence/runs/live-day2/memory/v3.json
+ashby/linear: listing accepted; {'present_live': 31, 'absent_unknown': 2, 'untouched': 0}
+ashby/notion: listing accepted; {'present_live': 175, 'absent_unknown': 11, 'untouched': 0}
+RESULT: PASS
+exit 0

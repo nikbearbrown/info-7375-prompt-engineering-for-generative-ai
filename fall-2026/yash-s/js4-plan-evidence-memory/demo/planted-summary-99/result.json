@@ -1,0 +1,37 @@
+{
+ "label": "PLANTED",
+ "started": {
+  "utc": "2026-12-06T03:54:36Z",
+  "et": "2026-12-05 22:54:36 EST"
+ },
+ "ended": {
+  "utc": "2026-12-06T03:54:38Z",
+  "et": "2026-12-05 22:54:38 EST"
+ },
+ "python": "3.13.5",
+ "as_expected": true,
+ "real_day1_files_unchanged": true,
+ "planted": {
+  "file": "runs/day1-2026-12-05/anthropic/summary.json",
+  "field": "counts.new",
+  "day1_value": 155,
+  "planted_value": 99
+ },
+ "trace_S5_new": 155,
+ "files_changed_in_copy": [
+  "runs/day1-2026-12-05/anthropic/summary.json"
+ ],
+ "s12_unchanged_copy": {
+  "exit": 0,
+  "result": "passed",
+  "problems": []
+ },
+ "s12_planted_copy": {
+  "exit": 1,
+  "result": "failed",
+  "problems": [
+   "anthropic: summary.counts.new = 99, recomputed 155 from the raw listing and postings.v1.json"
+  ]
+ },
+ "expected_problem_text": "summary.counts.new = 99, recomputed 155"
+}

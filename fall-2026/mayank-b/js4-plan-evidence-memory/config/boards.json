@@ -1,0 +1,20 @@
+{
+  "_source": "PLAN.md §0-§1 (v0.2): the JS2/JS3 boards, split into two watchers, plus JS2's deliberate bad board (expected HTTP 404 = an error, never 0 postings).",
+  "plan": [
+    {"watcher": "W-GH", "ats": "greenhouse", "slug": "anthropic", "content": true},
+    {"watcher": "W-GH", "ats": "greenhouse", "slug": "hubspotjobs", "content": true},
+    {"watcher": "W-GH", "ats": "greenhouse", "slug": "mayank-js2-no-such-board", "content": true, "note": "DELIBERATE FAILURE kept from JS2"},
+    {"watcher": "W-AS", "ats": "ashby", "slug": "notion"}
+  ],
+  "claims_sample": {
+    "W-GH": {"greenhouse/anthropic": 15, "greenhouse/hubspotjobs": 5},
+    "W-AS": {"ashby/notion": 10},
+    "kept_only_boards": {"greenhouse/anthropic": true}
+  },
+  "seeds": {"controls": 20261130, "claims": 7375},
+  "replay": {
+    "dir": "../js3-filter-tool-score/runs/2026-11-26T02-20-27Z-content",
+    "observed_at": "2026-11-26T02:20:27Z",
+    "observed_at_source": "the JS3 run id (its trace has no wall-clock field); 21:20 on 2026-11-25 US Eastern"
+  }
+}

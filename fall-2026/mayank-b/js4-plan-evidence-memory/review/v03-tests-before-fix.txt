@@ -1,0 +1,59 @@
+2026-11-30T10:41:10Z
+test_currency_after_the_number (test_checker_v03.V03Pay) ... FAIL
+test_european_thousands_separator (test_checker_v03.V03Pay) ... FAIL
+test_us_formats_unchanged (test_checker_v03.V03Pay) ... ok
+test_fellows_posting_with_both_sentences_is_mixed_for_a_human (test_checker_v03.V03Sponsorship) ... FAIL
+test_not_currently_able_to_sponsor_reads_does_not_sponsor (test_checker_v03.V03Sponsorship) ... FAIL
+test_the_boilerplate_still_reads_case_by_case (test_checker_v03.V03Sponsorship) ... ok
+
+======================================================================
+FAIL: test_currency_after_the_number (test_checker_v03.V03Pay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/js4-plan-evidence-memory/tests/test_checker_v03.py", line 32, in test_currency_after_the_number
+    self.assertIn(4615, [a["amount"] for a in readings.money_amounts(STIPEND)])
+AssertionError: 4615 not found in []
+
+======================================================================
+FAIL: test_european_thousands_separator (test_checker_v03.V03Pay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/js4-plan-evidence-memory/tests/test_checker_v03.py", line 36, in test_european_thousands_separator
+    self.assertEqual([a["amount"] for a in readings.money_amounts(DACH)][:2], [110896, 129724])
+AssertionError: Lists differ: [110.896, 129.724] != [110896, 129724]
+
+First differing element 0:
+110.896
+110896
+
+- [110.896, 129.724]
+?     -        -
+
++ [110896, 129724]
+
+======================================================================
+FAIL: test_fellows_posting_with_both_sentences_is_mixed_for_a_human (test_checker_v03.V03Sponsorship)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/js4-plan-evidence-memory/tests/test_checker_v03.py", line 27, in test_fellows_posting_with_both_sentences_is_mixed_for_a_human
+    self.assertEqual(r["verdict"], "unverifiable")
+AssertionError: 'contradicted' != 'unverifiable'
+- contradicted
++ unverifiable
+
+
+======================================================================
+FAIL: test_not_currently_able_to_sponsor_reads_does_not_sponsor (test_checker_v03.V03Sponsorship)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/js4-plan-evidence-memory/tests/test_checker_v03.py", line 20, in test_not_currently_able_to_sponsor_reads_does_not_sponsor
+    self.assertEqual(readings.sponsorship(FELLOWS, RULES)["value"], "does-not-sponsor")
+AssertionError: 'none' != 'does-not-sponsor'
+- none
++ does-not-sponsor
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (failures=4)

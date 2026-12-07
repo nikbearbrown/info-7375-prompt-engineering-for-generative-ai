@@ -1,0 +1,26 @@
+Decisions E1-E3, in the Claude Code chat on 2026-11-30. Copied verbatim from the session log; the times are
+the log's UTC timestamps, with US Eastern in brackets. Claude Code asked, and Mayank answered.
+
+--- Claude Code, 2026-11-30T10:33:23Z (05:33 ET): the decision part of the message ---
+**2. Three decisions from what the runs found**
+- **E1. The checker was wrong several times.** On day 1, the 4 pay contradictions and the 1 sponsorship contradiction were the checker's mistakes: the regex can't read "4,615 USD" or "€110.896", and the rules miss "not currently able to sponsor". This finding reopens a plan decision.
+  - ★ My suggestion: one change, logged in PLAN §10 as v0.3 (pay regex plus one sponsorship phrase), with your re-approval. Then I recheck the *saved* claims from both days offline, with no new Claude calls, and report before and after.
+  - Or: leave it, and just report it.
+- **E2. The source contradicts itself on remote** (Anthropic metadata "On-Site" vs text "hybrid policy", 13 cases).
+  - ★ Report only: the checker can't know who's right, and one change at a time.
+  - Or: make the check read the text too.
+- **E3. Day 3.**
+  - ★ You run `python3 -I js4.py day --label day3-live --mode live` yourself on Dec 1. It takes about 1 minute and gives a fully live two-day diff, run by you.
+  - Or: skip it. Day 1 replay plus day 2 live already meets the brief.
+
+--- Mayank, 2026-11-30T10:40:24Z (05:40 ET) ---
+E1-E3 all ★, hand-check answers coming next
+
+--- Recorded by Claude Code ---
+Read as: E1 = make the v0.3 change and re-approve it; E2 = report only; E3 = Mayank runs day 3 on 2026-12-01.
+The re-approval covers the four S0 files as they stand after the change (PLAN.md with the §10 entry,
+config/claim-rules.json 0.2). The hashes are in config/plan-approval.json. The v0.2 approval is kept in
+config/plan-approval-v0.2.json.
+Re-recorded at 2026-11-30T10:45:58Z by Claude Code: the only edits to the four files after Mayank's 10:40:24Z message are
+the v0.3 change itself and the factual "Result" paragraph in PLAN §10 (counts from runs/recheck-v0.3/report.json).
+No budget, step, edge or rule beyond the E1 change was altered.

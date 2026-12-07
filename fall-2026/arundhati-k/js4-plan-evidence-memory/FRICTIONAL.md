@@ -43,6 +43,21 @@ I modified the plan based on the review rather than accepting every suggestion a
 
 The sponsorship checks improved coverage, but 40 of the 50 claims that an employer mentioned sponsorship were incorrect. This remains an unresolved reliability issue: keyword-based checks can identify relevant language, but they do not necessarily establish what an employer's sponsorship policy actually is.
 
+### Checking the sponsorship-mention defect myself
+
+*Typed by me in chat 2026-12-01, copied unedited.*  
+**Pointer:** the 50 'mentions' quotes in `out/day-2026-11-30/claims.json`; C-MENTIONS results in `out/silent-check-2026-11-30/mentions.json` (run 11b)
+
+I investigated some of the incorrect sponsorship-mention claims by opening the original job postings. One example used "executive sponsorship" to describe building relationships with senior business decision-makers, not visa sponsorship. This helped me understand why matching keywords alone can produce incorrect results
+
+**Postings I opened:** `stripe:8319488`, https://stripe.com/jobs/search?gh_jid=8319488 (typed by me in chat 2026-12-01, copied unedited):
+
+Yes, I opened it. The listing is still available on Stripe's careers website; it has not been taken down. Account Executive- Enterprise Grower
+
+I found the phrase "builds executive sponsorship" in the Who you are section. In context, it refers to building support and relationships with senior executives to grow existing customer accounts. It is not about immigration sponsorship.
+
+**My decision on the fix (`a8a1133f`), typed by me in chat 2026-12-01, copied unedited:** accept the improvement with limitations. It correctly avoids flagging this business use of "sponsorship," but the two missed cases you tested show that it can still overlook genuine work-authorization requirements. I would document those limitations rather than describe the fix as complete.
+
 ### Planning gate commit
 
 After completing the review response, counterexample, and premortem predictions, I committed PLAN.md and PREMORTEM.md together as `e399cdc9`. This keeps the planning and prediction evidence ahead of the implementation and real test results.

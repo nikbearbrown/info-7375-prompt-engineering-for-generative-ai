@@ -1,0 +1,99 @@
+{
+ "base_version": 4,
+ "history": [
+  {
+   "status": "pending",
+   "utc": "2026-11-28T17:23:45Z",
+   "why": "stale: read v4, current v5"
+  },
+  {
+   "status": "rebased",
+   "utc": "2026-11-28T17:23:46Z",
+   "why": "applied as v6 (keys disjoint)"
+  }
+ ],
+ "id": "p-2026-11-28T172345Z-pm-AL-b4-73850",
+ "reason": "premortem P1",
+ "rejected_at_version": 5,
+ "rejected_utc": "2026-11-28T17:23:45Z",
+ "run": null,
+ "status": "rebased",
+ "upserts": {
+  "board:ashby:linear": {
+   "board": "ashby:linear",
+   "facts": {
+    "health": {
+     "note": "P1: written by AL",
+     "src": "obs:2026-11-28T17-01-10Z-day2-live:AL:board_list:b02b29205635",
+     "value": "ok",
+     "why": "count 30 vs last 33 (91%); still listed 30 (91%)"
+    },
+    "last_complete": {
+     "src": "obs:2026-11-28T17-01-10Z-day2-live:AL:board_list:b02b29205635",
+     "value": {
+      "count": 30,
+      "observed_utc": "2026-11-28T17:01:15Z",
+      "run": "2026-11-28T17-01-10Z-day2-live",
+      "seeded": false,
+      "sha256": "624a0ca155208d293c51518fd96fd639f8ccdc568cbd5c8ba4412b1563461ac8"
+     }
+    }
+   },
+   "kind": "board",
+   "rev": 2,
+   "written_by": "watcher-AL",
+   "written_in_version": 3
+  },
+  "board:ashby:webflow": {
+   "board": "ashby:webflow",
+   "facts": {
+    "health": {
+     "note": "P1: written by AL",
+     "src": "obs:2026-11-28T17-01-10Z-day2-live:AL:board_list:d27a67276eb3",
+     "value": "ok",
+     "why": "count 30 vs last 28 (107%); still listed 26 (93%)"
+    },
+    "last_complete": {
+     "src": "obs:2026-11-28T17-01-10Z-day2-live:AL:board_list:d27a67276eb3",
+     "value": {
+      "count": 30,
+      "observed_utc": "2026-11-28T17:01:15Z",
+      "run": "2026-11-28T17-01-10Z-day2-live",
+      "seeded": false,
+      "sha256": "345eba03062246ebb8f1d332e5a113249da4cb0ec2e585c0f8b88714459eb0d8"
+     }
+    }
+   },
+   "kind": "board",
+   "rev": 2,
+   "written_by": "watcher-AL",
+   "written_in_version": 3
+  },
+  "board:lever:spotify": {
+   "board": "lever:spotify",
+   "facts": {
+    "health": {
+     "note": "P1: written by AL",
+     "src": "obs:2026-11-28T17-01-10Z-day2-live:AL:board_list:6ed5d492246e",
+     "value": "ok",
+     "why": "count 98 vs last 88 (111%); still listed 73 (83%)"
+    },
+    "last_complete": {
+     "src": "obs:2026-11-28T17-01-10Z-day2-live:AL:board_list:6ed5d492246e",
+     "value": {
+      "count": 98,
+      "observed_utc": "2026-11-28T17:01:17Z",
+      "run": "2026-11-28T17-01-10Z-day2-live",
+      "seeded": false,
+      "sha256": "6860a57feab65bcf5d5045249a44c1cb527ee1fb31498e3a2ee694713b867158"
+     }
+    }
+   },
+   "kind": "board",
+   "rev": 2,
+   "written_by": "watcher-AL",
+   "written_in_version": 3
+  }
+ },
+ "writer": "pm-AL"
+}

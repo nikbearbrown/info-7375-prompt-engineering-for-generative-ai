@@ -1,0 +1,11 @@
+{"t": 0.092, "step": "S1", "event": "loaded", "postings_version": 3, "notes_version": 3, "baseline": "verified by S12"}
+{"t": 0.093, "step": "S2", "event": "request", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true", "attempt": 1, "requests_used": 1}
+{"t": 0.107, "step": "S2", "event": "observation", "attempt": 1, "http_status": 200, "bytes": 8714360, "sha256": "10433d7464c9645a249de9bad33216fbe6ca007b5e4cb10ea867b13cfc4eb46e", "raw_file": "raw-greenhouse-anthropic-attempt1-http200.json"}
+{"t": 0.137, "step": "S3", "event": "parsed", "count": 669}
+{"t": 0.164, "step": "S4", "event": "recounted", "count": 669}
+{"t": 0.184, "step": "S5", "event": "diffed", "new": 2, "reappeared": 0, "still_listed": 667, "not_listed": 0, "listed_in_memory": 667, "suspicious": false}
+{"t": 0.186, "step": "S6", "event": "skipped", "reason": "seeded run: no lookups are made"}
+{"t": 0.212, "step": "S7", "event": "claims", "kept": 12, "dropped": 0}
+{"t": 0.236, "step": "S8", "event": "scored", "count": 2, "filter_version": "1.2"}
+{"t": 0.342, "step": "S9", "event": "memory write", "attempts": [[true, 3, 3]]}
+{"t": 0.375, "step": "S10", "event": "notes write", "attempts": [[true, 3, 3]], "notes": 2}

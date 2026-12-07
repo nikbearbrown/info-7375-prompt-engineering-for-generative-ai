@@ -1,0 +1,735 @@
+{
+  "label": "LIVE evidence: memory v1 (import of JS3 2026-11-22 observation) vs the 2026-12-04 live run",
+  "count_v1_live_and_lookup_404": 20,
+  "all_ids": [
+    5601879,
+    6717520,
+    7337544,
+    7554002,
+    7663023,
+    7882492,
+    7913700,
+    7961101,
+    7962437,
+    7978915,
+    7994330,
+    7997555,
+    8007692,
+    8023524,
+    8031833,
+    8049722,
+    8069506,
+    8076108,
+    8079783,
+    8090126
+  ],
+  "shown": [
+    {
+      "key": "greenhouse/stripe/5601879",
+      "listing_check_A": {
+        "absent_from_2026-12-04_listing": true,
+        "listing_file": "run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw"
+      },
+      "lookup_check_B": {
+        "meta_file": "run-20261204T175113Z-77684b/lookups/greenhouse/stripe/5601879/attempt-1.meta.json",
+        "meta": {
+          "label": "live",
+          "target": "lookup 5601879",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/5601879",
+          "attempt": 1,
+          "run_attempt": 4,
+          "observed_at": "2026-12-04T17:51:13.963776Z",
+          "kind": "response",
+          "status": 404,
+          "error": null,
+          "redirect_location": null,
+          "raw_path": "runs/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/5601879/attempt-1.raw",
+          "body_bytes": 38
+        },
+        "body_file": "run-20261204T175113Z-77684b/lookups/greenhouse/stripe/5601879/attempt-1.raw",
+        "body": "{\"status\":404,\"error\":\"Job not found\"}"
+      },
+      "v1_record": {
+        "board": "stripe",
+        "facts": {
+          "absolute_url": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "https://stripe.com/jobs/search?gh_jid=5601879"
+          },
+          "location": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": {
+              "name": "N/A"
+            }
+          },
+          "offices": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": [
+              {
+                "child_ids": [
+                  89623,
+                  249942,
+                  249943,
+                  230657,
+                  433358,
+                  61413,
+                  80440,
+                  344486,
+                  83778,
+                  61414,
+                  83767,
+                  83768,
+                  83776,
+                  83769,
+                  83770,
+                  83771,
+                  83772,
+                  83773,
+                  83774,
+                  89624,
+                  83789,
+                  83775,
+                  83777,
+                  83779,
+                  83780,
+                  83820,
+                  83781,
+                  83782,
+                  83783,
+                  83784,
+                  83785,
+                  83786,
+                  83787,
+                  83821,
+                  83788,
+                  83790,
+                  83791,
+                  83792,
+                  83793,
+                  83794,
+                  83854,
+                  83861,
+                  83795,
+                  83796,
+                  83797,
+                  83831,
+                  83798,
+                  83799,
+                  83856,
+                  83800,
+                  83801,
+                  83819,
+                  83802,
+                  83850,
+                  83803,
+                  83804,
+                  83805,
+                  83806,
+                  83807,
+                  83808,
+                  83809,
+                  83810,
+                  83811,
+                  83812,
+                  83813,
+                  83815,
+                  83817,
+                  83822,
+                  83824,
+                  83846,
+                  83825,
+                  83829,
+                  83830,
+                  65238,
+                  83834,
+                  83849,
+                  83859,
+                  83835,
+                  83836,
+                  83837,
+                  83839,
+                  83840,
+                  83841,
+                  83842,
+                  83843,
+                  83844,
+                  83847,
+                  83848,
+                  83851,
+                  83852,
+                  83853,
+                  83855,
+                  83857,
+                  83858,
+                  83860,
+                  83862,
+                  83814,
+                  83818,
+                  83823,
+                  83826,
+                  83827,
+                  83828,
+                  83832,
+                  83833,
+                  83816,
+                  85342,
+                  83838,
+                  83845,
+                  223073,
+                  265365,
+                  16654
+                ],
+                "id": 65234,
+                "location": null,
+                "name": "US",
+                "parent_id": 673
+              }
+            ]
+          },
+          "title": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "Data Scientist"
+          }
+        },
+        "first_seen": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "2026-11-22T04:28:28Z"
+        },
+        "history": [],
+        "last_seen": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "2026-11-22T04:28:28Z"
+        },
+        "posting_id": 5601879,
+        "provider": "greenhouse",
+        "status": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "note": "listed at that time; not a current observation",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "live"
+        }
+      },
+      "v3_record": {
+        "board": "stripe",
+        "facts": {
+          "absolute_url": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "https://stripe.com/jobs/search?gh_jid=5601879"
+          },
+          "location": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": {
+              "name": "N/A"
+            }
+          },
+          "offices": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": [
+              {
+                "child_ids": [
+                  89623,
+                  249942,
+                  249943,
+                  230657,
+                  433358,
+                  61413,
+                  80440,
+                  344486,
+                  83778,
+                  61414,
+                  83767,
+                  83768,
+                  83776,
+                  83769,
+                  83770,
+                  83771,
+                  83772,
+                  83773,
+                  83774,
+                  89624,
+                  83789,
+                  83775,
+                  83777,
+                  83779,
+                  83780,
+                  83820,
+                  83781,
+                  83782,
+                  83783,
+                  83784,
+                  83785,
+                  83786,
+                  83787,
+                  83821,
+                  83788,
+                  83790,
+                  83791,
+                  83792,
+                  83793,
+                  83794,
+                  83854,
+                  83861,
+                  83795,
+                  83796,
+                  83797,
+                  83831,
+                  83798,
+                  83799,
+                  83856,
+                  83800,
+                  83801,
+                  83819,
+                  83802,
+                  83850,
+                  83803,
+                  83804,
+                  83805,
+                  83806,
+                  83807,
+                  83808,
+                  83809,
+                  83810,
+                  83811,
+                  83812,
+                  83813,
+                  83815,
+                  83817,
+                  83822,
+                  83824,
+                  83846,
+                  83825,
+                  83829,
+                  83830,
+                  65238,
+                  83834,
+                  83849,
+                  83859,
+                  83835,
+                  83836,
+                  83837,
+                  83839,
+                  83840,
+                  83841,
+                  83842,
+                  83843,
+                  83844,
+                  83847,
+                  83848,
+                  83851,
+                  83852,
+                  83853,
+                  83855,
+                  83857,
+                  83858,
+                  83860,
+                  83862,
+                  83814,
+                  83818,
+                  83823,
+                  83826,
+                  83827,
+                  83828,
+                  83832,
+                  83833,
+                  83816,
+                  85342,
+                  83838,
+                  83845,
+                  223073,
+                  265365,
+                  16654
+                ],
+                "id": 65234,
+                "location": null,
+                "name": "US",
+                "parent_id": 673
+              }
+            ]
+          },
+          "title": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "Data Scientist"
+          }
+        },
+        "first_seen": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "2026-11-22T04:28:28Z"
+        },
+        "history": [
+          {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "field": "status",
+            "note": "listed at that time; not a current observation",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "live"
+          }
+        ],
+        "last_seen": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "2026-11-22T04:28:28Z"
+        },
+        "posting_id": 5601879,
+        "provider": "greenhouse",
+        "status": {
+          "evidence": "runs/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/5601879/attempt-1.meta.json",
+          "note": "HTTP 404 from the single-job lookup",
+          "observed_at": "2026-12-04T17:51:13.963776Z",
+          "source": "lookup:run-20261204T175113Z-77684b",
+          "value": "gone"
+        }
+      }
+    },
+    {
+      "key": "greenhouse/stripe/6717520",
+      "listing_check_A": {
+        "absent_from_2026-12-04_listing": true,
+        "listing_file": "run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw"
+      },
+      "lookup_check_B": {
+        "meta_file": "run-20261204T175113Z-77684b/lookups/greenhouse/stripe/6717520/attempt-1.meta.json",
+        "meta": {
+          "label": "live",
+          "target": "lookup 6717520",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/6717520",
+          "attempt": 1,
+          "run_attempt": 5,
+          "observed_at": "2026-12-04T17:51:14.083250Z",
+          "kind": "response",
+          "status": 404,
+          "error": null,
+          "redirect_location": null,
+          "raw_path": "runs/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/6717520/attempt-1.raw",
+          "body_bytes": 38
+        },
+        "body_file": "run-20261204T175113Z-77684b/lookups/greenhouse/stripe/6717520/attempt-1.raw",
+        "body": "{\"status\":404,\"error\":\"Job not found\"}"
+      },
+      "v1_record": {
+        "board": "stripe",
+        "facts": {
+          "absolute_url": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "https://stripe.com/jobs/search?gh_jid=6717520"
+          },
+          "location": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": {
+              "name": "Dublin, Ireland"
+            }
+          },
+          "offices": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": [
+              {
+                "child_ids": [
+                  80459,
+                  80460
+                ],
+                "id": 87011,
+                "location": null,
+                "name": "Ireland Locations",
+                "parent_id": 17446
+              }
+            ]
+          },
+          "title": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "Software Engineer, Payments and Risk"
+          }
+        },
+        "first_seen": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "2026-11-22T04:28:28Z"
+        },
+        "history": [],
+        "last_seen": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "2026-11-22T04:28:28Z"
+        },
+        "posting_id": 6717520,
+        "provider": "greenhouse",
+        "status": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "note": "listed at that time; not a current observation",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "live"
+        }
+      },
+      "v3_record": {
+        "board": "stripe",
+        "facts": {
+          "absolute_url": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "https://stripe.com/jobs/search?gh_jid=6717520"
+          },
+          "location": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": {
+              "name": "Dublin, Ireland"
+            }
+          },
+          "offices": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": [
+              {
+                "child_ids": [
+                  80459,
+                  80460
+                ],
+                "id": 87011,
+                "location": null,
+                "name": "Ireland Locations",
+                "parent_id": 17446
+              }
+            ]
+          },
+          "title": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "Software Engineer, Payments and Risk"
+          }
+        },
+        "first_seen": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "2026-11-22T04:28:28Z"
+        },
+        "history": [
+          {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "field": "status",
+            "note": "listed at that time; not a current observation",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "live"
+          }
+        ],
+        "last_seen": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "2026-11-22T04:28:28Z"
+        },
+        "posting_id": 6717520,
+        "provider": "greenhouse",
+        "status": {
+          "evidence": "runs/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/6717520/attempt-1.meta.json",
+          "note": "HTTP 404 from the single-job lookup",
+          "observed_at": "2026-12-04T17:51:14.083250Z",
+          "source": "lookup:run-20261204T175113Z-77684b",
+          "value": "gone"
+        }
+      }
+    },
+    {
+      "key": "greenhouse/stripe/7337544",
+      "listing_check_A": {
+        "absent_from_2026-12-04_listing": true,
+        "listing_file": "run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw"
+      },
+      "lookup_check_B": {
+        "meta_file": "run-20261204T175113Z-77684b/lookups/greenhouse/stripe/7337544/attempt-1.meta.json",
+        "meta": {
+          "label": "live",
+          "target": "lookup 7337544",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7337544",
+          "attempt": 1,
+          "run_attempt": 6,
+          "observed_at": "2026-12-04T17:51:14.181454Z",
+          "kind": "response",
+          "status": 404,
+          "error": null,
+          "redirect_location": null,
+          "raw_path": "runs/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/7337544/attempt-1.raw",
+          "body_bytes": 38
+        },
+        "body_file": "run-20261204T175113Z-77684b/lookups/greenhouse/stripe/7337544/attempt-1.raw",
+        "body": "{\"status\":404,\"error\":\"Job not found\"}"
+      },
+      "v1_record": {
+        "board": "stripe",
+        "facts": {
+          "absolute_url": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "https://stripe.com/jobs/search?gh_jid=7337544"
+          },
+          "location": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": {
+              "name": "Dublin "
+            }
+          },
+          "offices": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": [
+              {
+                "child_ids": [
+                  80459,
+                  80460
+                ],
+                "id": 87011,
+                "location": null,
+                "name": "Ireland Locations",
+                "parent_id": 17446
+              }
+            ]
+          },
+          "title": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "Manager, Sales Development"
+          }
+        },
+        "first_seen": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "2026-11-22T04:28:28Z"
+        },
+        "history": [],
+        "last_seen": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "2026-11-22T04:28:28Z"
+        },
+        "posting_id": 7337544,
+        "provider": "greenhouse",
+        "status": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "note": "listed at that time; not a current observation",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "live"
+        }
+      },
+      "v3_record": {
+        "board": "stripe",
+        "facts": {
+          "absolute_url": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "https://stripe.com/jobs/search?gh_jid=7337544"
+          },
+          "location": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": {
+              "name": "Dublin "
+            }
+          },
+          "offices": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": [
+              {
+                "child_ids": [
+                  80459,
+                  80460
+                ],
+                "id": 87011,
+                "location": null,
+                "name": "Ireland Locations",
+                "parent_id": 17446
+              }
+            ]
+          },
+          "title": {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "Manager, Sales Development"
+          }
+        },
+        "first_seen": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "2026-11-22T04:28:28Z"
+        },
+        "history": [
+          {
+            "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+            "field": "status",
+            "note": "listed at that time; not a current observation",
+            "observed_at": "2026-11-22T04:28:28Z",
+            "source": "import:JS3",
+            "value": "live"
+          }
+        ],
+        "last_seen": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "2026-11-22T04:28:28Z"
+        },
+        "posting_id": 7337544,
+        "provider": "greenhouse",
+        "status": {
+          "evidence": "runs/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/7337544/attempt-1.meta.json",
+          "note": "HTTP 404 from the single-job lookup",
+          "observed_at": "2026-12-04T17:51:14.181454Z",
+          "source": "lookup:run-20261204T175113Z-77684b",
+          "value": "gone"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+== who / when / python
+2026-12-06T07:27:21Z
+Python 3.9.6
+HEAD 06ed2b5e52d3bfbcd5b0ce0f7c6ea5f6d6a11cb7 2026-12-05 14:54:54 -0500
+
+== 1. offline tests
+Ran 56 tests in 0.731s
+
+OK
+
+== 2. the plan: acyclic, and runnable (probe skipped: offline)
+order S0 S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11
+failures []
+
+== 3. S0 gate: the approved files unchanged since approval
+{'ok': True, 'approved_by': 'Mayank Bhadrasen', 'date': '2026-11-30', 'how': "PLAN v0.3 (§10 change 1): in the Claude Code chat at 2026-11-30T10:40:24Z (05:40 ET), Mayank wrote 'E1-E3 all ★' (E1 = make the v0.3 change and re-approve). Recorded by Claude Code at 2026-11-30T10:45:58Z after the §10 result paragraph was added; verbatim in notes/approval-chat-2026-11-30-E1.txt. The v0.2 approval is kept in config/plan-approval-v0.2.json"}
+
+== 4. edges on runs/2026-11-30T10-26-58Z-day1-replay
+pass False
+  S0->S1 False
+  S1->S2 True
+  W-GH S2->S3 True
+  W-GH S3->S4 True
+  W-GH S4->S5 True
+  W-GH S5->S8 True
+  W-GH S6->S7 True
+  W-GH S7->S8 True
+  W-GH S8->S9 True
+  W-AS S2->S3 True
+  W-AS S3->S4 True
+  W-AS S4->S5 True
+  W-AS S5->S8 True
+  W-AS S6->S7 True
+  W-AS S7->S8 True
+  W-AS S8->S9 True
+  S10->S11 True
+== 5. summary check on runs/2026-11-30T10-26-58Z-day1-replay (recomputed from the files)
+pass True failed []
+
+== 4. edges on runs/2026-11-30T10-28-55Z-day2-live-p1
+pass False
+  S0->S1 False
+  S1->S2 True
+  W-GH S2->S3 True
+  W-GH S3->S4 True
+  W-GH S4->S5 True
+  W-GH S5->S8 True
+  W-GH S6->S7 True
+  W-GH S7->S8 True
+  W-GH S8->S9 True
+  W-AS S2->S3 True
+  W-AS S3->S4 True
+  W-AS S4->S5 True
+  W-AS S5->S8 True
+  W-AS S6->S7 True
+  W-AS S7->S8 True
+  W-AS S8->S9 True
+  S10->S11 True
+== 5. summary check on runs/2026-11-30T10-28-55Z-day2-live-p1 (recomputed from the files)
+pass True failed []
+
+== 6. the PLANTED summary (632 -> 699) must FAIL
+{
+ "summary": "runs/planted/summary-PLANTED-632-to-699.md",
+ "pass": false,
+ "failed": [
+  {
+   "where": "summary.md",
+   "key": "greenhouse/anthropic.postings",
+   "claimed": 699,
+   "recomputed": 632,
+   "pass": false
+  }
+ ]
+}
+exit 1 (1 = caught)
+
+== 7. two-day memory diff v2 -> v4
+  ashby/notion new [] gone ['2b587e66-deac-421a-a824-9415ba78b5a7 (list-recheck)']
+  greenhouse/anthropic new [] gone ['5397751008 (detail-get)', '5415822008 (detail-get)', '5446414008 (detail-get)']
+  greenhouse/hubspotjobs new ['greenhouse/hubspotjobs/8043166'] gone ['5990448 (detail-get)', '6649361 (detail-get)']
+
+== 8. stale-write rejections
+{"at": "2026-11-30T10:27:45.329479Z", "store": "memory", "writer": "W-GH", "run": "2026-11-30T10-26-58Z-day1-replay", "expected": 0, "found": 1, "result": "rejected: stale write", "note": "attempt 1"}
+{"at": "2026-11-30T10:30:02.394649Z", "store": "memory", "writer": "W-AS", "run": "2026-11-30T10-28-55Z-day2-live-p1", "expected": 2, "found": 3, "result": "rejected: stale write", "note": "attempt 1"}
+
+== 9. P1 sandbox outcome
+  wrong-version-last-writer-wins final boards ['ashby/notion']
+  design-expected-version final boards ['ashby/notion', 'greenhouse/anthropic', 'greenhouse/hubspotjobs']
+
+== 10. memory chain: each version's sha256_of_parent matches the parent file
+ v1 parent v0 by W-AS: ok
+ v2 parent v1 by W-GH: ok
+ v3 parent v2 by W-GH: ok
+ v4 parent v3 by W-AS: ok

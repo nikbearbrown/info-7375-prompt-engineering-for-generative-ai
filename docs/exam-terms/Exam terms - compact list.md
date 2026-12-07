@@ -409,6 +409,16 @@ Some validation belongs; these are the core ones. The rest of the validation ter
 | **structurally complete, operationally hollow** | 14 | A register can have every field filled while no named person has accepted responsibility, no affected person was consulted, and no threshold triggers… | *spread* |
 | **output is cheap, verification is not** | 15 | Claude can draft a whole packet or graph in minutes, but confirming each claim in it still takes human time. | *spread* |
 
+# Part D: terms the instructor added that the chapters do not use (3)
+
+Professor Bear, 2026-11-30: *"Knowing what Claude MD and Agents MD should be part of the exam,"* and that the file *"should be fairly thin, but then that can look at other MD files like a Design MD, a Figma MD, a Unreal MD, any skill, to give it more detail on how to look at a particular task."* The chapters do not discuss these files; the source is Claude Code's memory documentation (read 2026-11-30) and item 43 of the [exam cheat sheet](https://github.com/nikbearbrown/interview-bank/blob/main/info-7375-prompt-engineering-for-generative-ai/CHEAT-SHEET.md).
+
+| Term | In plain words | Flag |
+|---|---|---|
+| **Instruction file** | Standing text that the program around the model loads into the context at the start of every session: how to work in this project, what never to do, and which check to run. Context, a request, not a gate. Keep it thin, and point to other Markdown files or skills for the detail of one kind of task. | *not in the book* |
+| **CLAUDE.md** | The instruction file Claude Code reads at the start of every session. Keep it thin (the vendor suggests under 200 lines); it can point to other files such as a DESIGN.md, or to skills, for task detail. | *not in the book* |
+| **AGENTS.md** | A tool-neutral instruction file that other coding agents read. Claude Code reads it when there is no CLAUDE.md, or a one-line CLAUDE.md can import it. | *not in the book* |
+
 # Supporting and light terms, by name
 
 Not core. Listed for completeness; the definitions are in the full inventory.

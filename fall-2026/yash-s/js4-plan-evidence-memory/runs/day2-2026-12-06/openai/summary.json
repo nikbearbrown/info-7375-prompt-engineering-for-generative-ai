@@ -1,0 +1,69 @@
+{
+ "run": "day2-2026-12-06",
+ "worker": "openai",
+ "mode": "live",
+ "status": "finished",
+ "reason": null,
+ "steps_done": [
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5",
+  "S6",
+  "S7",
+  "S8",
+  "S9",
+  "S10"
+ ],
+ "elapsed_s": 3.151,
+ "requests_used": 1,
+ "budgets": {
+  "listing_requests_per_worker": 2,
+  "lookups_per_run": 10,
+  "requests_per_run": 14,
+  "seconds_per_worker": 180,
+  "request_timeout": 30,
+  "retry_wait": 5,
+  "reserve": 20,
+  "lookup_start_limit": 130,
+  "rereads_after_stale": 1
+ },
+ "counts": {
+  "new": 0,
+  "reappeared": 0,
+  "still_listed": 884,
+  "not_listed": 0,
+  "listed_in_memory": 884,
+  "postings": 884
+ },
+ "counts_from": {
+  "postings": "parsed.json",
+  "new/reappeared/still_listed/not_listed": "diff.json"
+ },
+ "suspicious_drop": false,
+ "lookups": {
+  "listed (lookup)": 0,
+  "gone (lookup)": 0,
+  "unknown": 0,
+  "not looked up": 0
+ },
+ "conflicts": 0,
+ "claims_kept": 0,
+ "claims_dropped": 0,
+ "memory_write": {
+  "accepted": true,
+  "expected": 3,
+  "found": 3,
+  "new_version": 4,
+  "sha256": "241d4f3397906abde473a82e8697292cafc7370d2878fe726cc748ca3c924191"
+ },
+ "notes_write": {
+  "accepted": true,
+  "expected": 3,
+  "found": 3,
+  "new_version": 4,
+  "sha256": "4dd5b1d319a9930c0b1acbef4d6efb1fd836aeec978db01ed93682b902e052ee"
+ },
+ "verified": "not by this worker: see S12's checks.json"
+}

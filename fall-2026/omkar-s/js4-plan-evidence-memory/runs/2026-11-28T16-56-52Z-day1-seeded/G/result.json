@@ -1,0 +1,161 @@
+{
+ "base_version": 0,
+ "boards": [
+  {
+   "attempts": 0,
+   "count": 141,
+   "health": "ok",
+   "health_why": "first complete look: 141 postings",
+   "http_status": 200,
+   "observed_utc": "2026-11-17T06:16:31Z",
+   "prev_complete": null,
+   "raw_path": "runs/2026-11-28T16-56-52Z-day1-seeded/G/raw/greenhouse-klaviyo.json.gz",
+   "reason": "",
+   "seeded": true,
+   "sha256": "1a7bd6464b156517c9767f4e67ff62ceb956c7c6f48d89b927fc68f1716984c3",
+   "source": "greenhouse:klaviyo",
+   "status": "ok",
+   "still_listed": 0
+  },
+  {
+   "attempts": 0,
+   "count": 139,
+   "health": "ok",
+   "health_why": "first complete look: 139 postings",
+   "http_status": 200,
+   "observed_utc": "2026-11-17T06:16:31Z",
+   "prev_complete": null,
+   "raw_path": "runs/2026-11-28T16-56-52Z-day1-seeded/G/raw/greenhouse-hubspotjobs.json.gz",
+   "reason": "",
+   "seeded": true,
+   "sha256": "2a49b4699f3754945d4f180f0e7a139e96cc953dcc03f41e70ee18cc3d409254",
+   "source": "greenhouse:hubspotjobs",
+   "status": "ok",
+   "still_listed": 0
+  },
+  {
+   "attempts": 0,
+   "count": 331,
+   "health": "ok",
+   "health_why": "first complete look: 331 postings",
+   "http_status": 200,
+   "observed_utc": "2026-11-17T06:16:31Z",
+   "prev_complete": null,
+   "raw_path": "runs/2026-11-28T16-56-52Z-day1-seeded/G/raw/greenhouse-toast.json.gz",
+   "reason": "",
+   "seeded": true,
+   "sha256": "708b2a7de91a1c6d04f28088479c13c0daf4145308fc171ff19c675e853b4f95",
+   "source": "greenhouse:toast",
+   "status": "ok",
+   "still_listed": 0
+  },
+  {
+   "attempts": 0,
+   "count": 382,
+   "health": "ok",
+   "health_why": "first complete look: 382 postings",
+   "http_status": 200,
+   "observed_utc": "2026-11-17T06:16:31Z",
+   "prev_complete": null,
+   "raw_path": "runs/2026-11-28T16-56-52Z-day1-seeded/G/raw/greenhouse-datadog.json.gz",
+   "reason": "",
+   "seeded": true,
+   "sha256": "8f86c3d38ce1385ee8d4aac1ebe5dd038af9697fc78f39f57f6ffbd4197e0db7",
+   "source": "greenhouse:datadog",
+   "status": "ok",
+   "still_listed": 0
+  },
+  {
+   "attempts": 0,
+   "count": 0,
+   "health": "suspect",
+   "health_why": "HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)",
+   "http_status": 200,
+   "observed_utc": "2026-11-17T06:16:31Z",
+   "prev_complete": null,
+   "raw_path": "runs/2026-11-28T16-56-52Z-day1-seeded/G/raw/greenhouse-webflow.json.gz",
+   "reason": "HTTP 200 with 0 postings: cannot tell (AB4)",
+   "seeded": true,
+   "sha256": "09aefc0c2d96e9c065aab057f04eaa352d63f19114f01783cfa12c890427f7f8",
+   "source": "greenhouse:webflow",
+   "status": "empty",
+   "still_listed": 0
+  }
+ ],
+ "budget": {
+  "limits": {
+   "max_claude_calls": 10,
+   "max_claude_usd": 0.6,
+   "max_lookups_per_board": 12,
+   "max_requests": 70,
+   "max_response_bytes": 10000000,
+   "max_retries_per_source": 1,
+   "max_seconds": 300,
+   "request_timeout_seconds": 30
+  },
+  "used": {
+   "claude_calls": 5,
+   "claude_usd": 0.11831599999999999,
+   "requests": 0,
+   "seconds": 34.65
+  },
+  "watcher": "G"
+ },
+ "diff": {
+  "greenhouse:datadog": {
+   "first_look": true,
+   "first_observed": 382,
+   "new": 0,
+   "not_listed": 0,
+   "relisted": 0,
+   "still_listed": 0
+  },
+  "greenhouse:hubspotjobs": {
+   "first_look": true,
+   "first_observed": 139,
+   "new": 0,
+   "not_listed": 0,
+   "relisted": 0,
+   "still_listed": 0
+  },
+  "greenhouse:klaviyo": {
+   "first_look": true,
+   "first_observed": 141,
+   "new": 0,
+   "not_listed": 0,
+   "relisted": 0,
+   "still_listed": 0
+  },
+  "greenhouse:toast": {
+   "first_look": true,
+   "first_observed": 331,
+   "new": 0,
+   "not_listed": 0,
+   "relisted": 0,
+   "still_listed": 0
+  }
+ },
+ "exit": "stale",
+ "finished_utc": "2026-11-28T16:57:31Z",
+ "incomplete": [
+  "greenhouse:webflow suspect: HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)"
+ ],
+ "kept": [
+  "greenhouse:klaviyo:8041054003",
+  "greenhouse:klaviyo:8199437003",
+  "greenhouse:klaviyo:7792539003",
+  "greenhouse:klaviyo:7855793003",
+  "greenhouse:toast:8334794"
+ ],
+ "liveness": {},
+ "mode": "seeded",
+ "run": "2026-11-28T16-56-52Z-day1-seeded",
+ "started_utc": "2026-11-28T16:56:57Z",
+ "watcher": "G",
+ "write": {
+  "base": 0,
+  "current": 1,
+  "proposal": "p-2026-11-28T165731Z-watcher-G-b0-65614",
+  "result": "rejected_stale"
+ }
+}

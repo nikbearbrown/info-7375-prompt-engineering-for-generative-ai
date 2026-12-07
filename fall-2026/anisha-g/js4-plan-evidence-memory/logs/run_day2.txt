@@ -1,0 +1,15 @@
+[S1] 2026-11-27T21:21:57-05:00 budgets {'_note': 'PLAN.md section 7. Only Anisha changes these numbers, with a line in PLAN.md section 9. The agent reads this file and never writes it.', 'board_list_requests_per_run': 5, 'liveness_gets_per_run': 40, 'claude_calls_per_run': 8, 'claude_max_cost_usd_per_run': 1.0, 'request_timeout_s': 30}
+[S1b] per-posting URLs allowed by policy: True (ok)
+[S2] memory version 1, 1734 postings, sha256 a118b3c09bde
+[S3] starting workers A (Greenhouse) and B (Lever)
+[S3] greenhouse:klaviyo     ok     http=200 n=124 raw_items=124 remembered_live=124 -> ok
+[S3] greenhouse:datadog     ok     http=200 n=390 raw_items=390 remembered_live=390 -> ok
+[S3] greenhouse:stripe      ok     http=200 n=771 raw_items=771 remembered_live=772 -> ok
+[S3] greenhouse:lyft        ok     http=200 n=143 raw_items=143 remembered_live=143 -> ok
+[S3] lever:palantir         ok     http=200 n=305 raw_items=305 remembered_live=305 -> ok
+[S4] new 22, still_listed 1711, missing_from_list 23, not_compared 0
+[S5] checked 28 (missing 23, control 5): {('missing_from_list', 'gone'): 23, ('control: still listed', 'live'): 5}; missing but unchecked (budget) 0
+[S6] filter v1.2 on 22 new postings: kept 0
+[S7] 0 shortlisted: S7 and S8 skipped (PLAN 2.3)
+[S9] memory written: version 1 -> 2 (attempt 1)
+[S11] digest recount mismatches: []; planted digest: [{'field': 'new', 'claimed': 99, 'recount': 22}]

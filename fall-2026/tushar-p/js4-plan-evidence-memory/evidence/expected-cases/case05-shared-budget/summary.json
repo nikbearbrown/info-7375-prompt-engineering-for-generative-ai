@@ -1,0 +1,156 @@
+{
+  "run_id": "run-synthetic-budget",
+  "mode": "offline-synthetic (SYNTHETIC)",
+  "scope": "JS4 memory begins with the import of JS3 run-20261122T042828Z. 'new' means new to JS4 memory since that imported baseline, not newly published and not unseen in JS1/JS2. first_seen is the first observation inside JS4 memory.",
+  "started_at": "2026-12-04T00:00:00.000000Z",
+  "exit": "budget-exhausted",
+  "exit_code": 4,
+  "error": null,
+  "limits": {
+    "max_http_attempts": 30,
+    "max_lookup_targets": 20,
+    "run_seconds": 120,
+    "network_stop_seconds": 115,
+    "attempt_cap_seconds": 10,
+    "retry_wait_seconds": 1,
+    "max_retries_per_target": 1,
+    "memory_conflict_reruns": 1
+  },
+  "attempts_used": 30,
+  "budget_limit_hit": "attempts",
+  "elapsed_s": 0.021,
+  "threads_unfinished": [],
+  "pre_run_memory": {
+    "version": 1,
+    "sha256": "baf0ca1dd281ddc6db6636db66ca05f84fdf96ee942b7e28a7a56321e04dc1bb",
+    "path": "runs/run-synthetic-budget/pre-run-memory.json",
+    "frozen_at": "2026-12-04T00:00:00.000000Z"
+  },
+  "memory": {
+    "final_version": 3,
+    "commits": 2,
+    "rejected_writes": 1,
+    "workers": {
+      "greenhouse": "committed",
+      "ashby": "committed"
+    }
+  },
+  "boards": [
+    {
+      "board": "greenhouse/stripe",
+      "worker": "greenhouse",
+      "listing_outcome": "anomalous",
+      "listing_reasons": [
+        "zero unique IDs"
+      ],
+      "raw_path": "runs/run-synthetic-budget/raw/greenhouse/stripe/attempt-1.raw",
+      "unique_ids": 0,
+      "jobs_in_response": 0,
+      "exact_duplicates_removed": 0,
+      "conflicting_ids": 0,
+      "declared_total": 0,
+      "total_check": "match",
+      "baseline_count": 25,
+      "diff_available": false,
+      "new": null,
+      "still_present": null,
+      "reappeared": null,
+      "absent": null,
+      "confirmed_gone": 0,
+      "lookup_live": 0,
+      "unresolved": null,
+      "previously_gone_absent": null,
+      "changed": null,
+      "new_ids": null,
+      "lookups": {
+        "candidates": 25,
+        "selected": 20,
+        "not_selected_cap": 5,
+        "checked": 13,
+        "unchecked": 7,
+        "unchecked_ids": [
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120
+        ],
+        "results": {
+          "101": "unknown",
+          "102": "unknown",
+          "103": "unknown",
+          "104": "unknown",
+          "105": "unknown",
+          "106": "unknown",
+          "107": "unknown",
+          "108": "unknown",
+          "109": "unknown",
+          "110": "unknown",
+          "111": "unknown",
+          "112": "unknown",
+          "113": "unknown"
+        }
+      }
+    },
+    {
+      "board": "ashby/notion",
+      "worker": "ashby",
+      "listing_outcome": "failed",
+      "listing_reasons": [
+        "HTTP status 503, not 200"
+      ],
+      "raw_path": null,
+      "unique_ids": null,
+      "jobs_in_response": null,
+      "exact_duplicates_removed": null,
+      "conflicting_ids": 0,
+      "declared_total": null,
+      "total_check": "not applicable",
+      "baseline_count": 1,
+      "diff_available": false,
+      "new": null,
+      "still_present": null,
+      "reappeared": null,
+      "absent": null,
+      "confirmed_gone": 0,
+      "lookup_live": 0,
+      "unresolved": null,
+      "previously_gone_absent": null,
+      "changed": null,
+      "new_ids": null,
+      "lookups": null
+    },
+    {
+      "board": "ashby/linear",
+      "worker": "ashby",
+      "listing_outcome": "failed",
+      "listing_reasons": [
+        "HTTP status 503, not 200"
+      ],
+      "raw_path": null,
+      "unique_ids": null,
+      "jobs_in_response": null,
+      "exact_duplicates_removed": null,
+      "conflicting_ids": 0,
+      "declared_total": null,
+      "total_check": "not applicable",
+      "baseline_count": 1,
+      "diff_available": false,
+      "new": null,
+      "still_present": null,
+      "reappeared": null,
+      "absent": null,
+      "confirmed_gone": 0,
+      "lookup_live": 0,
+      "unresolved": null,
+      "previously_gone_absent": null,
+      "changed": null,
+      "new_ids": null,
+      "lookups": null
+    }
+  ],
+  "trace": "runs/run-synthetic-budget/trace.jsonl",
+  "diff": "runs/run-synthetic-budget/diff.json"
+}
