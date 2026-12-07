@@ -2,6 +2,8 @@
 
 ## In my own words
 
+**2026-12-07, verify v1.4 fix (`1b27160`).** My ruling: accept with reservation — the cross-run recount logic is right, keeps the original WITHHELD verify.json intact, and passed 151/151 on real data, though P8 trusting reverify-v1.4.json by filename without provenance or run-hash verification remains a known limit.
+
 *(To write myself: dated entries on what I checked, changed, accepted, modified or rejected, and what is still unresolved. Prompts: the branch choice; reviewing batch 1 and how long it took; reading the verify v1.4 diff; each reviewer finding I rejected.)*
 
 ## Session record (written by Claude, Opus 5.5, 2026-12-06/07; kept and labeled, not my words)

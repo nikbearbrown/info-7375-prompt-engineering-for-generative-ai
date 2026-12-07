@@ -34,7 +34,7 @@
 | :--- | :--- | :--- |
 | Permission policy, budgets | code (`agent/policy.py`, `budget.json`) | cleared: 3 board GETs, 20 liveness, 8 + 14 recheck GETs, all allow-listed |
 | Plan check | code (`agent.plan_check`) | cleared |
-| Claim verification | code (`agent/verify.py`) | **WITHHELD** first. Cleared only by v1.4, which Claude wrote. **I have not reviewed it** |
+| Claim verification | code (`agent/verify.py`) | **WITHHELD** first. Cleared by v1.4, which Claude wrote; **I read the diff (`1b27160`) on 2026-12-07 and accepted it with a reservation** (see "Not checked" #4) |
 | Screen for who may hold the job | code (`agent/screen.py`) | 2 held ESCALATED. **Not cleared: needs a person who knows the applicant's authorization** |
 | Human approval (P1–P10) | **me, through `agent.approve`** | **batch 1 cleared** (`APPROVED` 05:57:41 UTC, after I opened all 8 postings). Batches 2 and 3 not reviewed |
 | Audit | a Claude subagent (`review/`) | rulings on its findings are mine (`AUDIT_NOTE.md`) |
@@ -44,7 +44,7 @@
 1. **Who typed the approval.** `agent.approve` records whatever `--approver` says. Nothing authenticates it.
 2. **The attention budget.** "8 items ≈ 40 minutes" is an estimate. I have not timed a real review.
 3. **Batches 2 and 3 of Dec 7** were never rechecked (10 of 18 items). 4 of the 18 have no liveness result at all.
-4. **The verify v1.4 fix** was written and run by Claude. I have not reviewed the diff (`git show 1b27160 -- agent/verify.py`).
+4. **What the gate trusts for P8.** I reviewed the verify v1.4 fix and accepted it with a reservation. The gate trusts `reverify-v1.4.json` by its file name, with no check of which verifier wrote it or whether it matches the run (no provenance, no run hash).
 5. **Personal names in posting text.** I scanned for email addresses only (none found).
 6. **The boards' terms of use.** I use the public APIs as published, read-only and within budget. I have not read each company's or each ATS's terms in full.
 7. **Fields the parser does not read** (Lever `allLocations` and `workplaceType`, the application form). A change there changes no hash, so the recheck cannot see it.
@@ -64,7 +64,7 @@
 
 - [ ] Run `python3 -m unittest discover -s tests -t .`, `python3 -m agent.claimgraph` and `python3 -m agent.linkcheck` myself.
 - [ ] Review batch 1 of Dec 7 for real (open each of the 8 postings) and run `python3 -m agent.approve out/run-20261207-045410Z --batch 1 --approver atharva` **before 2026-12-08 04:54 UTC** (11:54 pm Boston, Dec 7), then `python3 -m agent.gate out/run-20261207-045410Z --batch 1`. Time myself.
-- [ ] Read the verify v1.4 diff and accept or reject it.
+- [x] Read the verify v1.4 diff and accept or reject it (2026-12-07: accepted with reservation).
 - [ ] Rule on each reviewer finding in `AUDIT_NOTE.md` (column "My ruling").
 - [ ] Make the decision and write the transfer reflection in my own words (`packet/10-transfer-reflection.md`).
 - [ ] Write my own entries in `FRICTIONAL.md`.

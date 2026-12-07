@@ -49,7 +49,7 @@ Recovery, in commits:
 2. `40d7375`: three tests from the real Nov 23 / Nov 30 / Dec 7 files, committed before the fix (2 failing).
 3. `1b27160`: verify v1.4 recounts against every earlier run in memory. `agent.verify --reverify` writes `reverify-v1.4.json` **next to** the untouched `verify.json` (151/151). Gate v1.1 uses the re-verification when present. Today's batch 1 moved from `REFUSED` to `DEFERRED: no approval yet` (`gate-decisions.jsonl` line 3, 04:56:40).
 
-**Reviewed by:** Claude wrote and ran the fix. **My review of it is open** (`SIGNOFF.md` > Before I sign).
+**Reviewed by:** Claude wrote and ran the fix. I read the diff on 2026-12-07 and **accepted it with a reservation**: P8 trusts `reverify-v1.4.json` by file name, without provenance or a run-hash check (`SIGNOFF.md` > Not checked #4).
 
 Two lessons. "Dead" is a date, not a property: a 404 posting came back within a week. And the evaluation set's dead rows go stale the same way the shortlist does.
 
