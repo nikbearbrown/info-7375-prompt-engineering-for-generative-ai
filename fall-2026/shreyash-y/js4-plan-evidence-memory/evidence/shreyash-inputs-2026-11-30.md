@@ -24,3 +24,4 @@ is clear which words are Shreyash's.
 | 16 | 2026-12-06, 19:14 | typed in the chat | "deadline is todaty" (as typed) | README due line (`fb49ab1`) |
 | 17 | 2026-12-06, about 19:17 | dialog: "Push the branch to your fork and open the PR now?" | "Push and open PR" | pushed `fb49ab1`; PR 74 |
 | 18 | 2026-12-06, 19:18 | dialog: "Sign the sign-off now, or keep it withheld?" | "Sign it" | the sign-off in README.md |
+| 19 | 2026-12-06, read at 19:22:28 | dialog of four Day 3 prediction questions (Claude Code's words and options) | "All 5"; "Gone"; "Yes, at least one"; "Yes, one stale write" (no reasons in the notes) | `evidence/day3-predictions-by-shreyash-2026-12-06.md`, committed before Day 3 ran |
