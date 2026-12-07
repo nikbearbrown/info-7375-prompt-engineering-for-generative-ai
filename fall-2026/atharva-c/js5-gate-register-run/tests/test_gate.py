@@ -162,6 +162,17 @@ class Gate(unittest.TestCase):
         self.assertEqual(res["decision"], "REFUSED")
         self.assertIn("P2", codes(res))
 
+    def test_edited_item_details_in_the_proposal_are_refused(self):
+        # Reviewer finding 1 (2026-12-07): the items a person reads are the proposal's copy; edit one,
+        # keep every fingerprint, and the gate must still refuse.
+        p, items, texts = world()
+        a = approval(p)
+        p2 = copy.deepcopy(p)
+        p2["items"][0]["url"] = "https://evil.example/apply"
+        res = G.decide(p2, 1, a, ctx(p2, items, texts))
+        self.assertEqual(res["decision"], "REFUSED")
+        self.assertIn("P2", codes(res))
+
     def test_expired(self):
         p, items, texts = world()
         res = G.decide(p, 1, approval(p), ctx(p, items, texts, now="2026-12-07T12:00:01Z"))
