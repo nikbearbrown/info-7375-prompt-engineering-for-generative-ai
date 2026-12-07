@@ -35,6 +35,9 @@ I expected two watchers to make the results more reliable. What surprised me was
 - *On 2026-12-06, before Day 3 ran, he predicted four things about it (committed in `a63b7d5`, 19:22:28 EST).
   Three held. The one that did not: he expected at least one new posting to be kept, and none was.*
 - *At 19:25 EST he re-signed the sign-off after Day 3 changed two of its lines ("Sign it").*
+- *At 19:27–19:28 EST he re-ran five checks on the final code (commit `40ecc5c`): all 274 tests, check-plan, notes
+  verify with the Day 2 → Day 3 diff, check-report on Day 3, and the planted-pay copy. All five gave the expected
+  result (runs 17–22). He chose to add them to the record ("Add them, rebuild").*
 - *At 19:15 he wrote: "I will run the unit tests, check the planted error and open both Klaviyo links myself."*
 
 ## Part 2 — Claude Code's log

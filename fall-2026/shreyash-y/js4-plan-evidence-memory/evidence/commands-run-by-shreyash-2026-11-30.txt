@@ -158,3 +158,39 @@ $148,000  —  $222,000
 
 Senior Software Engineer - Growth
 $148,000  —  $222,000
+
+# On 2026-12-06 Shreyash re-ran five checks, from the folder at commit 40ecc5c (the final code). Claude Code noted
+# each one as it arrived, kept the notes outside the repo until he chose to add them, then copied them here unchanged
+# (runs 17-22). The commit that adds them changes only text and evidence, not code.
+
+## Run 17: Final-commit check (40ecc5c), read at 2026-12-06 19:27:33 EST
+$ cd ~/"Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory" && python3 -m unittest discover -s tests -t . 2>&1 | grep -E "^(Ran|OK|FAILED)"
+Ran 274 tests in 25.149s
+OK (expected failures=1)
+
+## Run 18: Final-commit check (40ecc5c), read at 2026-12-06 19:27:48 EST
+$ cd ~/"Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory" && python3 -m js4 check-plan | grep -E '"ok"|"acyclic"'
+ "acyclic": true,
+ "ok": true,
+
+## Run 19: Final-commit check (40ecc5c), read at 2026-12-06 19:27:59 EST
+$ cd ~/"Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory" && python3 -m js4 notes verify && python3 -m js4 notes diff 4 6 | head -12
+7 versions in runs/memory: chain and labels OK
+# Notes diff v0004 -> v0006
+- v0005: writer A, run 20261206-day3-LIVE, mode LIVE, written_at 2026-12-07T00:22:40+00:00, parent v0004, 328 facts changed
+- v0006: writer B, run 20261206-day3-LIVE, mode LIVE, written_at 2026-12-07T00:22:50+00:00, parent v0005, 344 facts changed
+
+## klaviyo: board ok -> ok; postings 129 -> 138; added 9; status changed 3
+  (then three klaviyo postings listed -> gone, each with "its own endpoint answered 404" and its lookup URL and time,
+   and the first two of the nine added postings; the full diff is evidence/diff-day2-v0004-day3-v0006.md)
+
+## Run 20: Final-commit check (40ecc5c), read at 2026-12-06 19:28:09 EST
+$ cd ~/"Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory" && python3 -m js4 check-report runs/20261206-day3-LIVE
+check-report passed: 0 findings
+
+## Run 21: Final-commit check (40ecc5c), read at 2026-12-06 19:28:21 EST
+$ cd ~/"Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory" && python3 -m js4 check-report runs/20261130-day2-LIVE --report-json runs/planted/20261130-day2-LIVE/report-pay-planted.json --report-md runs/planted/20261130-day2-LIVE/report-pay-planted.md
+FAILED CHECK: 1 findings
+  report.json greenhouse:klaviyo:7696724003 pay: says [99000.0, 222000.0], the check recomputed [148000.0, 222000.0]
+
+## Run 22: Final-commit check (40ecc5c), read at 2026-12-06 19:28:38 EST: the planted-pay check again, the same FAILED CHECK finding

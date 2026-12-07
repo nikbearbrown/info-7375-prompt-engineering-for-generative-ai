@@ -165,6 +165,7 @@ python3 -m js4 run
 | 18:09 | **Planted copies of Day 2's report** (fetched 181 → 99; a pay claim's $148,000 → $99,000) | all three caught | `evidence/planted-day2-check-report-output.txt` |
 | Dec 1 | **Shreyash's own checks** (16 runs) | F1, F2, the planted pay, all 274 tests, and both Klaviyo endpoints all matched the report | `evidence/commands-run-by-shreyash-2026-11-30.txt` |
 | Dec 6, 19:22:28 | **Shreyash's four Day 3 predictions**, committed before the run | — | `evidence/day3-predictions-by-shreyash-2026-12-06.md` (`a63b7d5`) |
+| Dec 6, 19:27–19:28 | **Shreyash re-ran five checks on the final code** (commit `40ecc5c`): the suite, check-plan, notes verify and the diff, check-report on Day 3, the planted pay | all as expected: 274 OK; plan ok; 7 versions OK; Day 3 passed; the planted copy failed | `evidence/commands-run-by-shreyash-2026-11-30.txt`, runs 17–22 |
 | Dec 6, 19:22:35–19:22:50 | **Day 3, LIVE** | `incomplete`, as always (the 404 test board, the empty whoop). It raced without the barrier: one stale write, and both updates kept. 15 more fresh-is-not-true; the same 5 kept postings. Three of his four predictions held | `runs/20261206-day3-LIVE/`, `evidence/day3-edges-and-checks.txt`, `evidence/diff-day2-v0004-day3-v0006.md` |
 
 ## Folder map

@@ -26,3 +26,4 @@ is clear which words are Shreyash's.
 | 18 | 2026-12-06, 19:18 | dialog: "Sign the sign-off now, or keep it withheld?" | "Sign it" | the sign-off in README.md |
 | 19 | 2026-12-06, read at 19:22:28 | dialog of four Day 3 prediction questions (Claude Code's words and options) | "All 5"; "Gone"; "Yes, at least one"; "Yes, one stale write" (no reasons in the notes) | `evidence/day3-predictions-by-shreyash-2026-12-06.md`, committed before Day 3 ran |
 | 20 | 2026-12-06, 19:25 | dialog: "Sign the updated sign-off?" (Claude Code's question, after Day 3 changed two of its lines) | "Sign it" | the sign-off in README.md |
+| 21 | 2026-12-06, 19:27–19:28 | he ran commands himself on the final code, commit 40ecc5c (runs 17–22) | the full suite (274 OK); check-plan (acyclic, ok); notes verify and the Day 2 → Day 3 diff (7 versions OK); check-report on Day 3 (passed); the planted-pay copy (FAILED CHECK), twice | his own checks of the final commit; then "Add them, rebuild" |
