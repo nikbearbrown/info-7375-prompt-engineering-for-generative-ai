@@ -1,6 +1,6 @@
 # FRICTIONAL: Job-Search Agent 4
 
-Process record for Ashwin Thankachan. Claude Code set up the original entry prompts on 2026-11-29. The dated entry below was drafted with AI assistance from the actual conversation and file inspection; personal learning and endorsement are not inferred.
+Process record for Ashwin Thankachan. Claude Code set up the original entry prompts on 2026-11-29. The 2026-11-30 notes under the entry prompts below were drafted with AI assistance from the actual conversation and file inspection; personal learning and endorsement are not inferred. The December 6 entry is Ashwin's own, pasted unchanged.
 
 Entry prompts, from `prerequisites/frictional.md`. Use the ones that fit:
 

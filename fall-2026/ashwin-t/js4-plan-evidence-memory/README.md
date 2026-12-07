@@ -28,6 +28,20 @@ Run every command from this folder:
 cd "fall-2026/ashwin-t/js4-plan-evidence-memory"
 ```
 
+From the Canvas zip, the same folder is `js4-plan-evidence-memory/` after unzipping.
+
+**Rerunning saved demos.** The commands refuse to overwrite saved evidence: `premortem-trigger`,
+`premortem-trigger-dec6`, `injection-demo` and `planted-demo` (without a new `--label`) exit 2 when their output
+folder exists, and `seeded-day 1|2` exit 1 because their run folders exist. To rerun one, work in a copy of this
+folder and, in the copy, delete that output folder first (`seeded-memory-nov9-dec6/` for the seeded days); for
+`planted-demo`, pass a new `--label` instead. Claude Code checked this on 2026-12-06 in a scratch copy: after
+deleting the saved folders, `seeded-day 1`, `premortem-trigger` and `injection-demo` each exited 0 (injection:
+9 of 9 hold). Commands that read my earlier assignments need the
+sibling folders `../js1-contract-and-watch/` and `../js2-loop-tools-diff/` from the GitHub repository:
+`import-js1` and `premortem-trigger` (JS1 Oct 31 data), `premortem-trigger` and `seeded-day 1` (JS2 Nov 9 data). The
+zip holds this folder only, so those commands do not run from the zip alone; their saved outputs are included.
+`python3 -m unittest` runs from the zip alone.
+
 | Command | What it does | Exit codes |
 |---|---|---|
 | `python3 -m agent4 run` | S1–S6, **LIVE**: two list GETs plus at most 2 liveness and 2 absence rechecks (12 attempts, 120 s budget). Writes `runs/<UTC>-live/` with raw responses, trace, claims, checks, `report.md` and `proposed-memory.json` | 0 awaiting approval (complete, audit passed) · 1 partial: a board failed or was frozen; if one board is usable the run still offers an approvable proposal that keeps the failed board unchanged (MY-DECISIONS A7), otherwise nothing to approve · 3 run-fatal (invalid config, state or notes) · 4 final audit failed (nothing approvable) |
@@ -40,7 +54,7 @@ cd "fall-2026/ashwin-t/js4-plan-evidence-memory"
 | `python3 -m agent4 approve\|commit RUN_ID --root seeded-memory-nov9-dec6 ...` | S7 for the seeded memory only | same as above |
 | `python3 -m agent4 injection-demo` | **SEEDED**: a planted injection payload in a copy of the real klaviyo 8041054003 posting runs through S1–S6; 9 checks that it stays data | 0 all hold · 1 otherwise · 2 refuses to overwrite |
 | `python3 -m agent4 planted-demo RUN_ID [--label L]` | **PLANTED** errors on copies of a real run's report and claims; the run folder is not modified (offline) | 0 control passed and every case caught · 1 otherwise · 2 refuses to overwrite |
-| `python3 -m unittest -v` | The test suite (offline, fixtures only) | 41 tests, OK on 3.9.6 and 3.12.15 (run by Claude Code on 2026-12-06 after `6a673011`) |
+| `python3 -m unittest -v` | The test suite (offline, fixtures only) | 41 tests, OK on 3.9.6 and 3.12.15 (run by Claude Code on 2026-12-06 at `88045cd2`; output in `evidence/tests-run-by-claude-code-2026-12-06/`) |
 
 Ashwin's own test run: 2026-12-06 at `73895551`, 40 tests, OK, exit 0 (`evidence/tests-run-by-ashwin-2026-12-06/`); his sign-off is `SIGNOFF.md`. The 41st test (`InjectionDemoPlumbing`) was added afterwards, in `6a673011`.
 
