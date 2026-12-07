@@ -100,11 +100,14 @@ class Budget:
             return True
 
 
+def board_url(board):
+    a, slug = board.split("/")
+    return ats.url(a, slug)  # the copied JS3 collector already asks Greenhouse for ?content=true
+
+
 def collect(board, run_dir, policy, budget, trace, worker, t0):
     a, slug = board.split("/")
-    url = ats.url(a, slug)
-    if a == "greenhouse":
-        url += "?content=true"
+    url = board_url(board)
     d = policy.request("GET", url)
     trace("S2-plan", worker, board=board, url=url, decision="allow" if d.allowed else "deny", reason=d.reason)
     if not d.allowed:
@@ -143,7 +146,22 @@ def collect(board, run_dir, policy, budget, trace, worker, t0):
 
 
 # ---------------- one worker: S2-S8 ----------------
-def worker(name, boards, snapshot, run_dir, run_id, budget, trace, use_claude, barrier=None, plant_error=False):
+def worker(name, boards, snapshot, run_dir, run_id, budget, trace, use_claude, barrier=None, plant_error=False,
+           stop=None):
+    """Runs S2-S8 for this worker's boards. Any exception (e.g. a policy refusal) sets the run-wide `stop`
+    and breaks the barrier, so the other worker neither hangs nor writes (PLAN §4: refusal stops the run)."""
+    try:
+        return _worker(name, boards, snapshot, run_dir, run_id, budget, trace, use_claude, barrier, plant_error, stop)
+    except BaseException as e:
+        if stop is not None:
+            stop.set()
+        if barrier is not None:
+            barrier.abort()
+        trace("run-error", name, error=f"{type(e).__name__}: {e}")
+        raise
+
+
+def _worker(name, boards, snapshot, run_dir, run_id, budget, trace, use_claude, barrier, plant_error, stop):
     policy = Policy(HERE)
     t0 = time.monotonic()
     changes = {"boards": boards, "postings": {}, "notes": []}
@@ -210,7 +228,14 @@ def worker(name, boards, snapshot, run_dir, run_id, budget, trace, use_claude, b
     trace("S7-summary-vs-trace", name, status=s7["status"], mismatches=s7["mismatches"], unslotted=s7["unslotted"])
     report["s7"] = s7
     if barrier:
-        barrier.wait()  # both workers reach S8 together: their compare-and-swap writes really race
+        try:
+            barrier.wait()  # both workers reach S8 together: their compare-and-swap writes really race
+        except threading.BrokenBarrierError:
+            pass
+    if stop is not None and stop.is_set():
+        report["s8"] = {"outcome": "not written: run stopped (another worker hit a run error)"}
+        trace("S8-write", name, outcome=report["s8"]["outcome"])
+        return report
     if s7["status"] != "pass":
         report["s8"] = {"outcome": "not written: S7 failed"}
         trace("S8-write", name, outcome="not written: S7 failed")
@@ -247,9 +272,10 @@ def run(use_claude=True, race=True, plant=None):
     trace("S0-load", version=snapshot["version"], postings=len(snapshot["postings"]))
     budget = Budget()
     barrier = threading.Barrier(2, timeout=1200) if race else None
+    stop = threading.Event()
     with cf.ThreadPoolExecutor(2) as ex:
-        futs = {w: ex.submit(worker, w, b, snapshot, run_dir, stamp, budget, trace, use_claude, barrier, plant == w)
-                for w, b in WORKERS.items()}
+        futs = {w: ex.submit(worker, w, b, snapshot, run_dir, stamp, budget, trace, use_claude, barrier, plant == w,
+                             stop) for w, b in WORKERS.items()}
         reports = {w: f.result() for w, f in futs.items()}
     # S9 joint summary from named slots; S10 final check against the trace
     slots = {}
