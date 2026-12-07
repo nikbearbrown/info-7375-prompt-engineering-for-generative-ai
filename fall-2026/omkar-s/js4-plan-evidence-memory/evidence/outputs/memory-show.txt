@@ -1,0 +1,7 @@
+$ python3 -m js4.memory show    # run 2026-11-28T17:51:47Z
+version 4 (parent 3), written 2026-11-28T17:01:59Z by coordinator-S9b
+  1438 records; posting status counts: {'gone': 53, 'listed': 1106, 'live': 7, 'not_listed_unverified': 159}
+  v1: by watcher-AL         2026-11-28T16:57:07Z  parent v0  {'listed': 149}  (seeded run 2026-11-28T16-56-52Z-day1-seeded: 160 records from 3 boards)
+  v2: by coordinator-S9b    2026-11-28T16:57:32Z  parent v1  {'listed': 1142}  (rebase of p-2026-11-28T165731Z-watcher-G-b0-65614: 0 of 1012 keys changed between v0 and v1)
+  v3: by watcher-AL         2026-11-28T17:01:38Z  parent v2  {'gone': 10, 'listed': 1149, 'live': 2, 'not_listed_unverified': 10}  (live run 2026-11-28T17-01-10Z-day2-live: 202 records from 3 boards)
+  v4: by coordinator-S9b    2026-11-28T17:01:59Z  parent v3  {'gone': 53, 'listed': 1106, 'live': 7, 'not_listed_unverified': 159}  (rebase of p-2026-11-28T170159Z-watcher-G-b2-66164: 0 of 1214 keys changed between v2 and v3)

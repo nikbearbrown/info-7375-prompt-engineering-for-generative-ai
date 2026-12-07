@@ -1,0 +1,146 @@
+{
+ "base_version": 0,
+ "boards": [
+  {
+   "attempts": 1,
+   "count": 1,
+   "health": "ok",
+   "health_why": "first complete look: 1 postings",
+   "http_status": 200,
+   "observed_utc": "2026-11-28T17:23:50Z",
+   "prev_complete": null,
+   "raw_path": "runs/premortem-2026-11-28T17-23-43Z-P3/G/raw/greenhouse-klaviyo.json.gz",
+   "reason": "",
+   "seeded": false,
+   "sha256": "b9a84a330ad0a5e0ff57577f04d060b6134882a041a5218785b84de03da5aeb4",
+   "source": "greenhouse:klaviyo",
+   "status": "ok",
+   "still_listed": 0
+  },
+  {
+   "attempts": 1,
+   "count": 0,
+   "health": "suspect",
+   "health_why": "HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)",
+   "http_status": 200,
+   "observed_utc": "2026-11-28T17:23:50Z",
+   "prev_complete": null,
+   "raw_path": "runs/premortem-2026-11-28T17-23-43Z-P3/G/raw/greenhouse-hubspotjobs.json.gz",
+   "reason": "HTTP 200 with 0 postings: cannot tell (AB4)",
+   "seeded": false,
+   "sha256": "3c17cd094da21b3650f5e310affcc8f17cffd315a516c588972a73588704a791",
+   "source": "greenhouse:hubspotjobs",
+   "status": "empty",
+   "still_listed": 0
+  },
+  {
+   "attempts": 1,
+   "count": 0,
+   "health": "suspect",
+   "health_why": "HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)",
+   "http_status": 200,
+   "observed_utc": "2026-11-28T17:23:50Z",
+   "prev_complete": null,
+   "raw_path": "runs/premortem-2026-11-28T17-23-43Z-P3/G/raw/greenhouse-toast.json.gz",
+   "reason": "HTTP 200 with 0 postings: cannot tell (AB4)",
+   "seeded": false,
+   "sha256": "3c17cd094da21b3650f5e310affcc8f17cffd315a516c588972a73588704a791",
+   "source": "greenhouse:toast",
+   "status": "empty",
+   "still_listed": 0
+  },
+  {
+   "attempts": 1,
+   "count": 0,
+   "health": "suspect",
+   "health_why": "HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)",
+   "http_status": 200,
+   "observed_utc": "2026-11-28T17:23:50Z",
+   "prev_complete": null,
+   "raw_path": "runs/premortem-2026-11-28T17-23-43Z-P3/G/raw/greenhouse-datadog.json.gz",
+   "reason": "HTTP 200 with 0 postings: cannot tell (AB4)",
+   "seeded": false,
+   "sha256": "3c17cd094da21b3650f5e310affcc8f17cffd315a516c588972a73588704a791",
+   "source": "greenhouse:datadog",
+   "status": "empty",
+   "still_listed": 0
+  },
+  {
+   "attempts": 1,
+   "count": 0,
+   "health": "suspect",
+   "health_why": "HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)",
+   "http_status": 200,
+   "observed_utc": "2026-11-28T17:23:50Z",
+   "prev_complete": null,
+   "raw_path": "runs/premortem-2026-11-28T17-23-43Z-P3/G/raw/greenhouse-webflow.json.gz",
+   "reason": "HTTP 200 with 0 postings: cannot tell (AB4)",
+   "seeded": false,
+   "sha256": "3c17cd094da21b3650f5e310affcc8f17cffd315a516c588972a73588704a791",
+   "source": "greenhouse:webflow",
+   "status": "empty",
+   "still_listed": 0
+  }
+ ],
+ "budget": {
+  "limits": {
+   "max_claude_calls": 10,
+   "max_claude_usd": 0.6,
+   "max_lookups_per_board": 12,
+   "max_requests": 70,
+   "max_response_bytes": 10000000,
+   "max_retries_per_source": 1,
+   "max_seconds": 300,
+   "request_timeout_seconds": 30
+  },
+  "used": {
+   "claude_calls": 1,
+   "claude_usd": 0.017724,
+   "requests": 6,
+   "seconds": 8.73
+  },
+  "watcher": "G"
+ },
+ "diff": {
+  "greenhouse:klaviyo": {
+   "first_look": true,
+   "first_observed": 1,
+   "new": 0,
+   "not_listed": 0,
+   "relisted": 0,
+   "still_listed": 0
+  }
+ },
+ "exit": "incomplete",
+ "finished_utc": "2026-11-28T17:23:59Z",
+ "incomplete": [
+  "greenhouse:hubspotjobs suspect: HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)",
+  "greenhouse:toast suspect: HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)",
+  "greenhouse:datadog suspect: HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)",
+  "greenhouse:webflow suspect: HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)"
+ ],
+ "kept": [
+  "greenhouse:klaviyo:777000111"
+ ],
+ "liveness": {
+  "greenhouse:klaviyo:777000111": {
+   "attempts": 1,
+   "board": "greenhouse:klaviyo",
+   "http_status": 200,
+   "id": "777000111",
+   "method": "lookup",
+   "observed_utc": "2026-11-28T17:23:50Z",
+   "sha256": "61762e663668599c9c1ed2d5d3957e989bf7f5a47947e0732ce9611d1a337080",
+   "status": "live",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/777000111?pay_transparency=true"
+  }
+ },
+ "mode": "live",
+ "run": "premortem-2026-11-28T17-23-43Z-P3",
+ "started_utc": "2026-11-28T17:23:50Z",
+ "watcher": "G",
+ "write": {
+  "result": "accepted",
+  "version": 1
+ }
+}

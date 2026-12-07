@@ -1,0 +1,29 @@
+# Re-check of `2026-11-28T16-56-52Z-day1-seeded` with checks v3
+
+Recomputed by `python3 -m js4.recheck` from this run's saved Claude replies (dates below) and saved board bytes. No network, no new Claude call. The run's `checks.jsonl` and the memory it wrote were **not** changed.
+
+21 claim checks recomputed; **6 changed**.
+
+| posting | check | claim | as run | now | why now | employer disagrees with itself |
+|---|---|---|---|---|---|---|
+| `greenhouse:klaviyo:8041054003` | C3 structured ATS fields | location [] / not_stated | verified | **verified** | every city and the workplace agree |  |
+| `greenhouse:klaviyo:8041054003` | C4 quote lookup + lexicon + polarity | sponsorship=not_stated | contradicted | **verified** ⟵ changed | none of 17 sponsorship terms appears (a lexicon can miss phrasing) |  |
+| `greenhouse:klaviyo:8041054003` | C5 numbers recomputed from the source | pay 116000-174000 year | verified | **verified** | every number found |  |
+| `greenhouse:klaviyo:8199437003` | C3 structured ATS fields | location ['Boston'] / onsite | verified | **not_checkable** ⟵ changed | the board gives no workplace field and the location 'Boston, MA / Boston, Massachusetts, United States' does not say remote, so 'onsite' cannot be checked against a structured fiel |  |
+| `greenhouse:klaviyo:8199437003` | C4 quote lookup + lexicon + polarity | sponsorship=not_stated | contradicted | **verified** ⟵ changed | none of 17 sponsorship terms appears (a lexicon can miss phrasing) |  |
+| `greenhouse:klaviyo:8199437003` | C5 numbers recomputed from the source | pay 116000-174000 year | verified | **verified** | every number found |  |
+| `greenhouse:klaviyo:7792539003` | C3 structured ATS fields | location [] / remote | contradicted | **contradicted** | 'remote' but the structured location 'Boston, MA / Boston, Massachusetts, United States' does not say remote (and this board has no workplace field) | yes |
+| `greenhouse:klaviyo:7792539003` | C4 quote lookup + lexicon + polarity | sponsorship=not_stated | contradicted | **verified** ⟵ changed | none of 17 sponsorship terms appears (a lexicon can miss phrasing) |  |
+| `greenhouse:klaviyo:7792539003` | C5 numbers recomputed from the source | pay 116000-174000 year | verified | **verified** | every number found |  |
+| `greenhouse:klaviyo:7855793003` | C3 structured ATS fields | location [] / not_stated | verified | **verified** | every city and the workplace agree |  |
+| `greenhouse:klaviyo:7855793003` | C4 quote lookup + lexicon + polarity | sponsorship=not_stated | contradicted | **verified** ⟵ changed | none of 17 sponsorship terms appears (a lexicon can miss phrasing) |  |
+| `greenhouse:klaviyo:7855793003` | C5 numbers recomputed from the source | pay 116000-174000 year | verified | **verified** | every number found |  |
+| `greenhouse:toast:8334794` | C3 structured ATS fields | location [] / hybrid | verified | **contradicted** ⟵ changed | workplace 'hybrid' but the structured field says 'remote' | yes |
+| `greenhouse:toast:8334794` | C4 quote lookup + lexicon + polarity | sponsorship=not_stated | verified | **verified** | none of 17 sponsorship terms appears (a lexicon can miss phrasing) |  |
+| `greenhouse:toast:8334794` | C5 numbers recomputed from the source | pay 104000-213000 year | verified | **verified** | every number found |  |
+| `ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b` | C3 structured ATS fields | location [] / remote | verified | **verified** | every city and the workplace agree |  |
+| `ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b` | C4 quote lookup + lexicon + polarity | sponsorship=not_stated | verified | **verified** | none of 17 sponsorship terms appears (a lexicon can miss phrasing) |  |
+| `ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b` | C5 numbers recomputed from the source | pay 174000-245000 year | verified | **verified** | every number found |  |
+| `lever:spotify:9899871a-4307-4367-9f74-039569d7a650` | C3 structured ATS fields | location [] / remote | verified | **verified** | every city and the workplace agree |  |
+| `lever:spotify:9899871a-4307-4367-9f74-039569d7a650` | C4 quote lookup + lexicon + polarity | sponsorship=not_stated | verified | **verified** | none of 17 sponsorship terms appears (a lexicon can miss phrasing) |  |
+| `lever:spotify:9899871a-4307-4367-9f74-039569d7a650` | C5 numbers recomputed from the source | pay 132948-189927 year | verified | **verified** | every number found |  |
