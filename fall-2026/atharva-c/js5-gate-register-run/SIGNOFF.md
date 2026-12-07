@@ -36,7 +36,7 @@
 | Plan check | code (`agent.plan_check`) | cleared |
 | Claim verification | code (`agent/verify.py`) | **WITHHELD** first. Cleared only by v1.4, which Claude wrote. **I have not reviewed it** |
 | Screen for who may hold the job | code (`agent/screen.py`) | 2 held ESCALATED. **Not cleared: needs a person who knows the applicant's authorization** |
-| Human approval (P1–P10) | **me, through `agent.approve`** | **not cleared: no approval given** |
+| Human approval (P1–P10) | **me, through `agent.approve`** | **batch 1 cleared** (`APPROVED` 05:57:41 UTC, after I opened all 8 postings). Batches 2 and 3 not reviewed |
 | Audit | a Claude subagent (`review/`) | rulings on its findings are mine (`AUDIT_NOTE.md`) |
 
 ## Not checked
@@ -56,7 +56,7 @@
 
 - That the shortlist fits me or Sam. 3 postings I rejected by hand still reach a batch.
 - That anyone is eligible for any job. Eligibility is escalated, never decided.
-- That the gate has worked with a real approval. Every approval so far is simulated and labeled.
+- That one real approval tests the gate broadly. It has seen one real yes (batch 1, Dec 7). Every other approval is simulated and labeled.
 - That 14 of 14 postings surviving 6.5 days says anything about other boards or other weeks.
 - That the reviewer was independent of the author in any way except a fresh context: both are Claude.
 

@@ -62,7 +62,7 @@ python3 -m agent.approve out/run-20261207-045410Z --batch 1 --approver atharva
 python3 -m agent.gate out/run-20261207-045410Z --batch 1
 ```
 
-**Status at the time of writing: not done.** Only I can do it, and only before the expiry, `2026-12-08T04:54:10Z` (11:54 pm Boston time, Dec 7). After that the batch is refused and rebuilt from a new run, as designed.
+**Status: done.** On 2026-12-07 I opened all 8 postings and approved the batch with `agent.approve` (05:56:59 UTC, 8 of 8 reviewed). The gate decided `APPROVED` at 05:57:41 UTC and wrote `approved/480573eeaf24….json`. The approved file holds the items as rebuilt from the raw files. The agent did nothing further; applying, if I choose to, is mine to do by hand.
 
 ### Corrections after the review (2026-12-07, reviewer findings 2 and 3)
 

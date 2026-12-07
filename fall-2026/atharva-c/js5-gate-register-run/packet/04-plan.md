@@ -9,6 +9,6 @@ One run is JS4's plan, S0–S9, unchanged ([JS4 PLAN, Steps](../../js4-plan-evid
 | H1 review | Read every item, type the fingerprint, approve or reject | → `approvals/approvals.jsonl` | **me** ([approve.py](../agent/approve.py)) |
 | S12 gate | Recompute the fingerprint from raw; check P1–P10 | → `gate-decisions.jsonl`, `approved/` | agent ([gate.py](../agent/gate.py)) |
 
-**Order on 2026-12-07 (as run):** S0–S9 live at 04:54:10 UTC, then S10, then S11 + S12 for batch 1. H1 has not happened yet ([CONTROLLED_FAILURE.md](../CONTROLLED_FAILURE.md#recovery-of-the-stale-list-with-review) <!-- says: "Status at the time of writing: not done." -->).
+**Order on 2026-12-07 (as run):** S0–S9 live at 04:54:10 UTC, then S10, then S11 + S12 for batch 1. H1 at 05:56:59 UTC: I approved batch 1, 8 of 8 reviewed. S12 again at 05:57:41: `APPROVED` ([CONTROLLED_FAILURE.md](../CONTROLLED_FAILURE.md#recovery-of-the-stale-list-with-review) <!-- says: "Status: done." -->).
 
 **Changes made during the run** (logged, not hidden): verify v1.4 and gate v1.1 ([APPROVAL.md, changes after the runs](../APPROVAL.md#changes-after-the-runs-v11-2026-12-07)).

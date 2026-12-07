@@ -25,5 +25,5 @@ Each entry: what happened → what was checked or changed → where to see it.
 
 ## Still open
 
-- No real approval yet. The batch 1 window closes at 2026-12-08T04:54:10Z.
+- Batch 1 approved by me on 2026-12-07 (gate `APPROVED` 05:57:41 UTC). Batches 2 and 3 not reviewed. Review time not yet written down.
 - My review of verify v1.4, my rulings on the audit findings, my decision, and my transfer reflection.

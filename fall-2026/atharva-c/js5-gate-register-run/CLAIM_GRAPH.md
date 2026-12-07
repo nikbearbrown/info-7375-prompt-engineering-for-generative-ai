@@ -54,8 +54,10 @@ graph LR
   C18["C18: 108 tests passed on 2026-12-07"]
   C18 --> F17["evidence/test-log-2026-12-07.txt"]
   C18 --> F17["evidence/test-log-2026-12-07.txt"]
-  C19["C19: No real approval given yet"]
+  C19["C19: Batch 1 approved by me; gate APPROVED"]
   C19 --> F18["approvals/approvals.jsonl"]
+  C19 --> F13["out/run-20261207-045410Z/gate-decisions.jsonl"]
+  C19 --> F19["approved/480573eeaf24e53f2b7f2ebe9c25fb41a2ac470a486ef7edd2428f6332ab8c66.json"]
 ```
 
 | Claim | Status | Record and re-run check |
@@ -78,7 +80,7 @@ graph LR
 | **C16** Eval set: JS4 79/85, gate 82/85 | supported | `out/evalset/result.json:summary.js4_skipped = 79 (claimed 79)`<br>`out/evalset/result.json:summary.js5_skipped = 82 (claimed 82)`<br>`out/evalset/result.json:summary.rows = 85 (claimed 85)` |
 | **C17** Screen tested on the real Robinhood wording | supported | `tests/test_gate.py::test_citizenship_restriction_escalates_when_authorization_not_stated exists`<br>`tests/test_gate.py contains 'Position Restriction: This position is restricted to US citi'` |
 | **C18** 108 tests passed on 2026-12-07 | supported | `evidence/test-log-2026-12-07.txt contains 'Ran 108 tests'`<br>`evidence/test-log-2026-12-07.txt contains '\nOK'` |
-| **C19** No real approval given yet | supported | `approvals/approvals.jsonl absent` |
+| **C19** Batch 1 approved by me; gate APPROVED | supported | `approvals/approvals.jsonl: 1 rows with {'fingerprint': '480573eeaf24e53f2b7f2ebe9c25fb41a2ac470a486ef7edd2428f6332ab8c66', 'approver': 'atharva', 'decision': 'approve', 'simulated': False} (claimed 1)`<br>`out/run-20261207-045410Z/gate-decisions.jsonl: 1 rows with {'decision': 'APPROVED', 'fingerprint': '480573eeaf24e53f2b7f2ebe9c25fb41a2ac470a486ef7edd2428f6332ab8c66'} (claimed 1)`<br>`approved/480573eeaf24e53f2b7f2ebe9c25fb41a2ac470a486ef7edd2428f6332ab8c66.json contains '"decision": "APPROVED"'` |
 
 ## Orphan claims removed
 

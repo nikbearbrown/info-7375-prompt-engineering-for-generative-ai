@@ -395,14 +395,39 @@
   },
   {
     "id": "C19",
-    "claim": "No real approval given yet",
+    "claim": "Batch 1 approved by me; gate APPROVED",
     "status": "supported",
     "evidence": [
       {
-        "type": "absent",
+        "type": "jsonl",
         "file": "approvals/approvals.jsonl",
+        "where": {
+          "fingerprint": "480573eeaf24e53f2b7f2ebe9c25fb41a2ac470a486ef7edd2428f6332ab8c66",
+          "approver": "atharva",
+          "decision": "approve",
+          "simulated": false
+        },
+        "count": 1,
         "ok": true,
-        "detail": "approvals/approvals.jsonl absent"
+        "detail": "approvals/approvals.jsonl: 1 rows with {'fingerprint': '480573eeaf24e53f2b7f2ebe9c25fb41a2ac470a486ef7edd2428f6332ab8c66', 'approver': 'atharva', 'decision': 'approve', 'simulated': False} (claimed 1)"
+      },
+      {
+        "type": "jsonl",
+        "file": "out/run-20261207-045410Z/gate-decisions.jsonl",
+        "where": {
+          "decision": "APPROVED",
+          "fingerprint": "480573eeaf24e53f2b7f2ebe9c25fb41a2ac470a486ef7edd2428f6332ab8c66"
+        },
+        "count": 1,
+        "ok": true,
+        "detail": "out/run-20261207-045410Z/gate-decisions.jsonl: 1 rows with {'decision': 'APPROVED', 'fingerprint': '480573eeaf24e53f2b7f2ebe9c25fb41a2ac470a486ef7edd2428f6332ab8c66'} (claimed 1)"
+      },
+      {
+        "type": "contains",
+        "file": "approved/480573eeaf24e53f2b7f2ebe9c25fb41a2ac470a486ef7edd2428f6332ab8c66.json",
+        "text": "\"decision\": \"APPROVED\"",
+        "ok": true,
+        "detail": "approved/480573eeaf24e53f2b7f2ebe9c25fb41a2ac470a486ef7edd2428f6332ab8c66.json contains '\"decision\": \"APPROVED\"'"
       }
     ]
   }
