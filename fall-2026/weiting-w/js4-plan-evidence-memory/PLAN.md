@@ -260,6 +260,12 @@ in `FRICTIONAL.md` that premortem item P3 did not reproduce and under what
 conditions I tried. I will not loop the step until it tears and then report
 the tearing as a finding. One attempt, recorded either way.
 
+→ **Amended by A7.** This is what happened, in a second Linux environment,
+and the consequence was that nothing downstream of `W2` could run there. The
+condition now checks that the report's prose matches its numbers rather than
+that the race occurred. The paragraph above still governs how `W2` behaves:
+one attempt per shape, recorded either way.
+
 ---
 
 ## 7. Acyclic, and executable
@@ -664,6 +670,7 @@ premortem, two by the shape check refusing the plan that specified it.
 | **A4** | the hand-written 42/99 fixture becomes a `record` given with a hash, verified before it is used; the four notes files the workers write are declared | writing the steps, `reports/a4-predicted-effect.txt` |
 | **A5** | three of §4's budgets were wrong: `subprocesses` 4→12, `bytes_read` 32→128 MiB, and `wall_seconds_total` was being reported as 0 | the first full run, `R-BUDGET` in `W1` |
 | **A6** | a key a later day stops producing is retracted with `value: None`, not carried forward | a test pinning a number I expected, `reports/a6-predicted-effect.txt` |
+| **A7** | the `W2→R1` condition no longer requires the race to reproduce; it requires the report's prose to match its numbers | running the folder in a second Linux environment, where it did not tear |
 
 **A1 — rule 1 takes its roots from the plan.** The original wording made rule
 1 unfalsifiable. Fixed by declaring `"roots": ["V1", "V2"]` in
@@ -726,6 +733,24 @@ that always answers" and I built the version of it I had not thought of. Day
 W1 reason — and `M3` reports retractions in their own section. The day-1 fact
 is not deleted: version 1 really did say 26, and a store that edited its own
 history to look consistent would be worse than one that carries a stale key.
+
+**A7 — an edge condition may not require a race to reproduce.** §6.1 said
+that if `W2` ran and nothing tore, the condition would fail, the run would
+stop, and I would record the non-reproduction rather than loop. That is what
+happened the first time the folder ran in a second Linux environment — and
+§6.1 had not noticed that it made everything downstream of `W2` conditional
+on a coin landing a particular way. Same code, same corpus, same record
+count; x86_64 tore a line on the two-write attempt and aarch64 did not.
+
+Weakening the condition to "the report says what happened" would have made it
+unfalsifiable, which is P-W2. So it checks something else that a machine can
+actually check about an honest report: **the verdict claims tearing if and
+only if some count is non-zero**, all three attempts ran with a count each,
+and attempts 1 and 2 report zero — P3's real prediction, which has held in
+both environments. `reports/a7-predicted-effect.txt`.
+
+§6.1 stands otherwise: one attempt per shape, recorded either way, no
+looping until something tears.
 
 ### 15.1 A note on §5's table
 
