@@ -1,0 +1,135 @@
+{
+  "run_id": "seeded-20261130-044216Z-of-run-20261123-185425Z",
+  "prev_raw_dir": null,
+  "prev_ok": [],
+  "ok_boards": [
+    "affirm",
+    "robinhood",
+    "wealthfront"
+  ],
+  "exit": "finished",
+  "log": [
+    {
+      "step": "S0 load",
+      "at": "04:42:16",
+      "boards": 3
+    },
+    {
+      "edge": "S0->S1,S2,S5,S6 config",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S1 recall",
+      "at": "04:42:16",
+      "base_version": 0,
+      "stored_version": 0,
+      "remembered": 0,
+      "as_of": null
+    },
+    {
+      "edge": "S1->S4,S5,S7,S8,S9 memory",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S2 collect",
+      "at": "04:42:16",
+      "exit": "finished",
+      "used": {
+        "boards": 3,
+        "requests": 3,
+        "seconds": 0.0
+      }
+    },
+    {
+      "edge": "S2->S3,S4,S7,S8 raw/report/trace",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S3 parse",
+      "at": "04:42:16",
+      "postings": 400
+    },
+    {
+      "edge": "S3->S4,S6,S7,S9 postings",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S4 diff",
+      "at": "04:42:16",
+      "new": 400,
+      "relisted": 0,
+      "still_listed": 0,
+      "not_listed": 0,
+      "unobserved": 0
+    },
+    {
+      "edge": "S4->S5,S7,S9 diff",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S5 liveness",
+      "at": "04:42:16",
+      "skipped": "seeded"
+    },
+    {
+      "edge": "S5->S7,S8,S9 liveness",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S6 workers",
+      "at": "04:42:16",
+      "A": {
+        "version": 1,
+        "rejected": 0,
+        "count": 400
+      },
+      "B": {
+        "version": 2,
+        "rejected": 0,
+        "count": 400
+      },
+      "notes_version": 2
+    },
+    {
+      "edge": "S6->S7,S9 notes",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S7 claims",
+      "at": "04:42:16",
+      "claims": 116
+    },
+    {
+      "edge": "S7->S8 claims",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S8 verify",
+      "at": "04:42:16",
+      "status": "verified",
+      "fails": 0
+    },
+    {
+      "edge": "S8->S9 verdict",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "step": "S9 commit",
+      "at": "04:42:16",
+      "version": 1
+    }
+  ],
+  "summary": "verified",
+  "seeded": true,
+  "captured_at": "2026-11-23T18:54:25Z",
+  "base_version": 0
+}

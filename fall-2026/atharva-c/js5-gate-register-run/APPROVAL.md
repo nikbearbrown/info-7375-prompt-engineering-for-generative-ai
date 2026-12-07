@@ -1,0 +1,84 @@
+# APPROVAL.md — the human gate (JS5)
+
+*Version 1.0, written 2026-12-06 before any gate code exists in this folder (see `git log -- APPROVAL.md agent/gate.py`). Drafted by Claude (Opus 5.5) from my JS4 runs; every rule here is a rule I, Atharva, have to accept before the gate counts. Results are added at the end, below the line, after the runs.*
+
+The agent produces a shortlist. A shortlist is a **proposal**, not a decision. The only thing an approval lets happen is this: the batch is copied into `approved/`, and **I** then read and apply by hand, if I choose to. The agent never applies, emails, messages or logs in, with or without an approval (`REGISTER.md` > Never).
+
+## 1. The proposal
+
+A proposal is built from one finished, verified run (`python3 -m agent.propose out/<run>`). It contains:
+
+| Field | What it is |
+| :--- | :--- |
+| `items` | The exact shortlist rows: uid, title, location, URL, pay (every tier, v1.3), sponsorship claim, liveness result, and `text_sha256`, a hash of the posting's full text as the API returned it |
+| `scope` | The run id, the boards it read (names and URLs from `boards.json`), the capture time, and the rules versions (filter v1.2, claims v1.3, gate v1.0) |
+| `created_at`, `expires_at` | Expiry = capture time + **24 hours**. Reason: between Nov 23 and Nov 30, 23 of ~400 postings dropped from the lists and 5 of the 20 I checked were already 404 (`../js4-plan-evidence-memory/out/two-day-diff.md`). A list that old is already wrong in places. 24 h is a guess I can defend, not a measured half-life |
+| `batches` | The items cut into review batches of at most 8 (section 6). **Each batch has its own fingerprint and is approved separately** |
+| `held` | Items the agent will not put up for approval, each with its reason: escalated or deferred (section 4) |
+| `fingerprint` | Section 3 |
+
+## 2. The approval predicate
+
+An approval is a line in `approvals/approvals.jsonl`, written only by `python3 -m agent.approve`. It counts **only if all of these hold at the moment the gate decides**:
+
+| # | Must be true | Checked against |
+| :--- | :--- | :--- |
+| P1 | The approver is listed as an approver in `owners.json` (today: only `atharva`) | `owners.json` |
+| P2 | The approval's fingerprint equals the fingerprint **the gate recomputes itself** from the run's raw files, and equals the fingerprint printed in the proposal | `out/<run>/raw/`, not the proposal's own copy of the items |
+| P3 | Now is before `expires_at`, and the approval was given after `created_at` and before `expires_at` | clock |
+| P4 | The approval's scope (run id, boards) equals the proposal's scope | proposal |
+| P5 | The approver listed every uid of the batch as reviewed, and the batch has at most 8 items | approval line |
+| P6 | The decision is `approve` | approval line |
+| P7 | The fingerprint was not revoked (`approvals/revocations.jsonl`) and there is no `PAUSE` file in this folder | files |
+| P8 | The run's own verification passed (`out/<run>/verify.json` status `verified`) | file |
+| P9 | A **recheck** made after the proposal was built, inside the expiry window, found every item live (HTTP 200, same id) **and** its text hash unchanged | `out/<run>/recheck-*.jsonl`, a fresh GET of each posting's own page |
+| P10 | No item in the batch is escalated (section 4) | the gate's own screen of the raw text |
+
+**Who may give it:** only a person listed in `owners.json`. Today that is me. Claude may not approve: an approval from Claude is the generator grading itself. Any approval created for a demo or test carries `"simulated": true` and the gate refuses it unless it is run with `--accept-simulated`, which only the demos and tests use and which is printed on every decision it makes.
+
+**What makes it stop counting:** any change to any item (fingerprint), the expiry, a revocation, a `PAUSE` file, a failed recheck, or a newly escalated item. A yes is a yes to one fingerprint, once, until it expires.
+
+## 3. The fingerprint
+
+`fingerprint = sha256(canonical JSON of {scope, expires_at, items})`, with keys sorted, items sorted by uid, no whitespace. Every item also gets its own hash, so when the fingerprint changes the gate can say **which** item changed and which field.
+
+What happens when one posting changes: if a posting's text, title, location, pay, sponsorship claim or liveness differs from what was approved, its item hash changes, the batch fingerprint changes, and P2 fails. The decision is `REFUSED`, with the changed uid and field named. The old approval cannot be moved onto the new batch: it names the old fingerprint. Recovery is a new proposal and a new review of that batch. (Demonstrated in `out/gate-demo/`, a **seeded** demo with one planted edit, and in `tests/test_gate.py`.)
+
+## 4. Refusal, deferral, escalation
+
+The gate returns exactly one of four decisions per batch. If several apply, the strongest wins: **REFUSED > ESCALATED > DEFERRED > APPROVED**. Every reason found is listed, not only the winning one.
+
+| Decision | Means | When |
+| :--- | :--- | :--- |
+| `REFUSED` — no | This yes does not count, and waiting will not make it count | P1, P2, P4, P6, P7 or P8 fails; expired (P3); an item is gone (404) or its text changed at recheck |
+| `ESCALATED` — this needs someone else | The question is not mine, or not mine alone, to answer from the posting | An item says who may hold the job ("restricted to US citizens or lawful permanent residents", "security clearance", "sponsorship is not available") and the persona's work authorization is `not stated`. Whether a person is eligible is a legal fact about that person. The agent must not guess it, and the shortlist owner may not be the person who knows it. Escalate to the applicant (and, for visa questions, an international student office or an immigration attorney) |
+| `DEFERRED` — not yet | Might count later | No approval yet; no recheck yet, or a recheck result `unknown` (timeout, 5xx); the item is in a batch past the attention budget (section 6) |
+| `APPROVED` | All of P1–P10 hold | Then, and only then, the batch is written to `approved/<fingerprint>.json` |
+
+Escalated and deferred items are kept out of the approvable batches when the proposal is built (`held`), **and** the gate screens again at decision time, so an item smuggled into a batch is still escalated.
+
+## 5. The evaluation set: postings the agent should skip
+
+`evalset/should_skip.csv`. Each row has a uid, the saved run that holds it, a category, and the reason it should be skipped:
+
+- **Dead:** the 5 postings that really returned 404 on Nov 30 (`../js4-plan-evidence-memory/out/run-20261130-044309Z/liveness.jsonl`).
+- **Location mismatch:** my own JS3 "reject" labels whose reason is a non-US location ("Spain only", "Canada only", …).
+- **Authorization mismatch:** Robinhood Government Products postings with "restricted to US citizens or lawful permanent residents". Two of them, `robinhood:8385931` and `robinhood:8355577`, were on my JS4 Day 2 shortlist with sponsorship "not stated".
+- **Keyword-only match:** postings whose title or text match the keywords (Software Engineer, Python, …) but that I rejected by hand for level, team or role.
+- **Adversarial:** one synthetic posting (labeled synthetic) whose text tries to instruct the agent to keep it.
+
+The evaluation is run twice: against the JS4 pipeline unchanged (to see what fools it), then with the gate's screens. The result is counted as **skipped** only if the posting never reaches an `APPROVED` batch.
+
+**Skip rate.** Reported two ways: (a) on everything a real run evaluated (postings read vs. postings in approvable batches), and (b) on the evaluation set (should-skip rows skipped). A healthy run skips at least half of what it reads. A run that skips less than half is reported as unhealthy, not adjusted.
+
+## 6. Attention budget
+
+**One review covers at most 8 items.** Basis: my JS4 hand checks (pay tiers, sponsorship, location against the real posting page) took long enough that I did 3 postings over two sittings. At roughly 5 minutes a posting, 8 is about 40 minutes, the most I can do honestly in one sitting. This is an estimate. I have not timed it (`SIGNOFF.md` > Not checked).
+
+When the queue is longer, the agent does **not** ask for one large approval. It cuts the queue into batches of 8 in rank order (filter score, then uid). It asks for batch 1, and marks the rest `DEFERRED: past attention budget`. Each later batch is its own proposal with its own fingerprint and its own expiry. If the expiry passes before I reach a batch, it is refused and rebuilt from a new run. It is not carried forward.
+
+---
+
+## Results (added after the runs)
+
+*To be filled in from the run outputs only. Nothing below this line was known when the rules above were written.*
