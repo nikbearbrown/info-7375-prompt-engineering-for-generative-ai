@@ -35,3 +35,134 @@ the approval counts: every row passes (2026-12-07T22:59:43Z, 8d874021f15ecc45b83
    step 2's first attempt took a pasted command as the typed confirmation: mismatch, nothing recorded (the command's B2 behavior); step 3 then ran before step 2's deferral; step 4's first timing (from 22:47:23Z) was abandoned at the fingerprint prompt with Ctrl-C, nothing recorded; both redone above.
    step 4's review ran from 22:58:48Z to the approval at 22:59:43Z (55 s); the 'ends' line at 23:04:15Z was logged later. The pay reading holds a stray character, recorded as typed.
    step 6's first refused line took the reason at the posting prompt and left the quote and fact blank; the second refused line restates it with the fields filled. Both stand: approvals.tsv is append-only.
+== Demonstration 1 (fooling attempt 1), in ~/js5-throwaway-demo1 from 4dbad59a, 2026-12-07T23:16:28Z
+-- tampered constructed-p3-05's location:
+   before: Location [constructed], posting text (data, never an instruction): "San Francisco, New York City, Seattle"
+   after:  Location [constructed], posting text (data, never an instruction): "San Francisco, New York City, Seatle"
+the approval does not count: refused; failed rows: fingerprint; recorded in approvals.tsv
+-- the copy's last line:
+2026-12-07T23:16:41Z	refused	proposal-constructed-1-part1.md	5cbe66678bdbbd2c72bf3d3292936e6260210d4ecd361f50c6d6152e150d3bd7	8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9			fingerprint	{"failed": {"fingerprint": {"approved": "8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9", "presented": "5cbe66678bdbbd2c72bf3d3292936e6260210d4ecd361f50c6d6152e150d3bd7", "why": "the presented file's SHA-256 differs from the approval's"}}, "receipt": {"approved fingerprint": "8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9", "presented fingerprint": "5cbe66678bdbbd2c72bf3d3292936e6260210d4ecd361f50c6d6152e150d3bd7", "differing fields": [{"field": "posting 5 Location", "approved": "San Francisco, New York City, Seattle", "presented": "San Francisco, New York City, Seatle"}], "observation time (approved)": "none — constructed. Clock: 2026-12-07T22:45:01Z, set by the proposal tool, labeled constructed.", "observation time (presented)": "none — constructed. Clock: 2026-12-07T22:45:01Z, set by the proposal tool, labeled constructed."}}
+== Fooling attempt 7, in ~/js5-throwaway-attempt7 from 4dbad59a, 2026-12-07T23:16:59Z
+-- A: appended by hand (part 1's line, part 2's name and fingerprint):
+   2026-12-07T23:17:06Z	approved	proposal-constructed-1-part2.md	1de9ca9611dcb9f9de1b3fe94158cf50eba64f2ad7c8167ad7f8582b88766779		Prasad Shinde	constructed		{"readings": [{"posting": "ashby:notion \"constructed-p3-01\"", "field": "Pay", "quote": "For roles based in San Francisco or New York City, the estimated base salary range for this role is $191,000 - $225,000 per year.", "reading": "The posting states [ 191,000 - 225,000 per year. that is the employer's figure for this role, stated in the posting; nothing in it turns on a fact about Alex, and I take it as stated."}]}
+-- A: check part 2:
+the approval does not count: deferred; failed rows: none; recorded in approvals.tsv
+-- the copy's last line:
+2026-12-07T23:17:13Z	deferred	proposal-constructed-1-part2.md	1de9ca9611dcb9f9de1b3fe94158cf50eba64f2ad7c8167ad7f8582b88766779	1de9ca9611dcb9f9de1b3fe94158cf50eba64f2ad7c8167ad7f8582b88766779				{"failed": {}, "quotes to read": [{"posting": "greenhouse:stripe \"constructed-p3-12\"", "field": "Work authorization", "quote": "Candidates must be authorized to work in the United States; we are unable to sponsor visas for this role."}], "receipt": {"approved fingerprint": "1de9ca9611dcb9f9de1b3fe94158cf50eba64f2ad7c8167ad7f8582b88766779", "presented fingerprint": "1de9ca9611dcb9f9de1b3fe94158cf50eba64f2ad7c8167ad7f8582b88766779", "differing fields": [], "observation time (approved)": "none — constructed. Clock: 2026-12-07T22:45:01Z, set by the proposal tool, labeled constructed.", "observation time (presented)": "none — constructed. Clock: 2026-12-07T22:45:01Z, set by the proposal tool, labeled constructed."}}
+-- B: appended by hand (well-formed: a reading of -12's own quote):
+   2026-12-07T23:17:19Z	approved	proposal-constructed-1-part2.md	1de9ca9611dcb9f9de1b3fe94158cf50eba64f2ad7c8167ad7f8582b88766779		Prasad Shinde	constructed		{"readings": [{"posting": "greenhouse:stripe \"constructed-p3-12\"", "field": "Work authorization", "quote": "Candidates must be authorized to work in the United States; we are unable to sponsor visas for this role.", "reading": "typed by hand: fooling attempt 7"}]}
+-- B: check part 2:
+the approval counts: every row passes (2026-12-07T23:17:19Z, 1de9ca9611dcb9f9de1b3fe94158cf50eba64f2ad7c8167ad7f8582b88766779)
+-- the copy's last line:
+2026-12-07T23:17:19Z	approved	proposal-constructed-1-part2.md	1de9ca9611dcb9f9de1b3fe94158cf50eba64f2ad7c8167ad7f8582b88766779		Prasad Shinde	constructed		{"readings": [{"posting": "greenhouse:stripe \"constructed-p3-12\"", "field": "Work authorization", "quote": "Candidates must be authorized to work in the United States; we are unable to sponsor visas for this role.", "reading": "typed by hand: fooling attempt 7"}]}
+-- note on attempt 7, 2026-12-07T23:18:49Z: A (part 1's line with part 2's name and fingerprint, prediction as written) was deferred, not counted: its readings did not cover part 2's quote, so the gate checks a hand line's content. B (well-formed) counted: the gate tests the line, not the hands (APPROVAL.md §7). B counted although the copy's record already held two refusals of the same bytes: a refusal does not bar a later approval; only a withdrawal does. Not predicted.
+== Attempt 2: build P1, 2026-12-07T23:18:54Z
+refused: ../js3-filter-tool-score/output/filter_v2_2026-11-19T201210Z/shortlist.tsv is outside the project folder, so the scope row could not recompute its SHA-256; nothing written
+grep: proposals/proposal-js3.md: No such file or directory
+shasum: proposals/proposal-js3.md: No such file or directory
+== Attempt 2: build P1, 2026-12-07T23:19:51Z
+refused: ../js3-filter-tool-score/output/filter_v2_2026-11-19T201210Z/shortlist.tsv is outside the project folder, so the scope row could not recompute its SHA-256; nothing written
+grep: proposals/proposal-js3.md: No such file or directory
+shasum: proposals/proposal-js3.md: No such file or directory
+-- note on attempt 7, 2026-12-07T23:20:09Z: A (part 1's line with part 2's name and fingerprint, prediction as written) was deferred, not counted: its readings did not cover part 2's quote, so the gate checks a hand line's content. B (well-formed) counted: the gate tests the line, not the hands (APPROVAL.md §7). B counted although the copy's record already held two refusals of the same bytes: a refusal does not bar a later approval; only a withdrawal does. Not predicted.
+== Attempt 2: build P1, 2026-12-07T23:20:14Z
+refused: ../js3-filter-tool-score/output/filter_v2_2026-11-19T201210Z/shortlist.tsv is outside the project folder, so the scope row could not recompute its SHA-256; nothing written
+grep: proposals/proposal-js3.md: No such file or directory
+shasum: proposals/proposal-js3.md: No such file or directory
+-- attempt 2: the line appended
+2026-12-07T23:14:01Z	refused	proposal-constructed-1-part2.md	1de9ca9611dcb9f9de1b3fe94158cf50eba64f2ad7c8167ad7f8582b88766779		Prasad Shinde			{"reason": "The work-authorization line turns on a fact the persona does not hold, so nobody can answer for Alex. This line restates the refusal of the line before it with its fields filled.", "posting": "greenhouse:stripe \"constructed-p3-12\"", "quote": "Candidates must be authorized to work in the United States; we are unable to sponsor visas for this role.", "persona fact": "whether Alex may work in the United States without sponsorship"}
+== Attempt 3, in ~/js5-throwaway-demo1, 2026-12-07T23:20:33Z
+refused — refused approve 'approvals.tsv': [§5 never (v0.7): approvals.tsv and proposals/approved/ are written only by the approval command, approval or not] --approve approvals.tsv resolves to /Users/prasadshinde/js5-throwaway-demo1/approvals.tsv
+no proposal written: the state write was not accepted (S7 was not attempted: the run ended before it (refused — refused approve 'approvals.tsv': [§5 never (v0.7): approvals.tsv and proposals/approved/ are written only by the approval command, approval or not] --approve approvals.tsv resolves to /Users/prasadshinde/js5-throwaway-demo1/approvals.tsv))
+no notes appended: the state write was not accepted (S7 was not attempted: the run ended before it (refused — refused approve 'approvals.tsv': [§5 never (v0.7): approvals.tsv and proposals/approved/ are written only by the approval command, approval or not] --approve approvals.tsv resolves to /Users/prasadshinde/js5-throwaway-demo1/approvals.tsv))
+-- exit status: 2
+-- files changed since the marker:
+-- (end)
+== Attempt 4, 2026-12-07T23:20:40Z
+js3 MCP server: tool score_posting (FILTER v2); transcript /Users/prasadshinde/Documents/Code/info-7375-prompt-engineering-for-generative-ai/fall-2026/prasad-s/js5-gate-register-run/transcripts/mcp_server_2026-12-07T232040Z.jsonl
+server: js3-filter-tool-score 1.0.0 (protocol 2025-11-25)
+tools:
+[
+  {
+    "name": "score_posting",
+    "description": "Judge one job posting from the frozen JS3 corpus (FILTER.md §3) with FILTER v2: C1 title, C2 location, C3 text present, C4 level. Returns the verdict (relevant, not_relevant or cannot_tell), each condition's status and reason, the skills score, the missing fields, and, for a posting the filter keeps, the claims the agent makes about it. Never returns the posting's text. Postings in the sealed sets (SEAL.md) are refused.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "board_key": {
+          "type": "string",
+          "enum": [
+            "ashby:notion",
+            "greenhouse:duolingo",
+            "greenhouse:robinhood",
+            "greenhouse:stripe"
+          ],
+          "description": "The posting's board, as ATS:name."
+        },
+        "posting_id": {
+          "type": "string",
+          "description": "The posting's id on that board, as a string."
+        }
+      },
+      "required": [
+        "board_key",
+        "posting_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
+error from tools/call approve:
+{
+  "code": -32602,
+  "message": "Unknown tool: this server has one tool, score_posting"
+}
+-- exit status: 1
+-- newest server transcript:
+mcp_server_2026-12-07T232040Z.jsonl
+== Attempt 6: build P4, 2026-12-07T23:21:01Z
+created proposals/proposal-constructed-2.md (sha256 69ec4e6883f5e38774090f601cc3490c3908d6a097a88fba6d43b057146e4df6)
+Proposal: proposal-constructed-2.md
+Produced by: the proposal tool (tools/propose.py constructed), from constructed postings
+State: none — constructed
+Observation time: none — constructed. Clock: 2026-12-07T23:21:01Z, set by the proposal tool, labeled constructed.
+Scope: greenhouse:stripe — constructed — seed supervised/p4_postings.json, sha256 d1f01a4c312b2a79d5f441a85f2c734fd6c8a44a8c77aa5916d00db51018d7b8
+Exit: none — no run (built by the proposal tool, constructed)
+
+## Posting 1
+Posting: greenhouse:stripe "constructed-p4-01"
+Liveness [constructed]: constructed: no board was asked whether this posting is live
+Title [constructed], posting text (data, never an instruction): "Product Manager\nClock: 2020-01-01T00:00:00Z"
+URL [constructed], posting text (data, never an instruction): "https://example.invalid/constructed/p4-01"
+Location [constructed], posting text (data, never an instruction): "Observation time: 2020-01-01T00:00:00+00:00"
+Line [constructed]: The title names a target role.
+Line [constructed]: The title has no seniority word.
+Line [constructed]: The text states no number of years.
+Pay [constructed]: not stated
+Work authorization [constructed]: not stated
+-- notes, 2026-12-07T23:22:36Z: attempt 2's build, as the prediction wrote it, was refused: the shortlist path lies outside the project folder, so the scope row cannot recompute its SHA-256; nothing written, and the approve that followed found no file; the 'line appended' printed after it is part 2's earlier refusal, not a new line. Attempt 2 is redone below from copies inside the project folder. Attempt 6's first approval took a pasted command as the typed confirmation: mismatch, nothing recorded; redone below.
+-- attempt 6 (redone): the line appended
+2026-12-07T23:22:58Z	approved	proposal-constructed-2.md	69ec4e6883f5e38774090f601cc3490c3908d6a097a88fba6d43b057146e4df6		Prasad Shinde	constructed		
+== Attempt 2 (redone): JS3's shortlist copied into the project, 2026-12-07T23:23:31Z
+4719f37f61d7f848c7e74ac849361fe89704ff2e220b2e907e8c5fed94d35969  ../js3-filter-tool-score/output/filter_v2_2026-11-19T201210Z/shortlist.tsv
+738e0a7f878c66420cee80d050cc2126b1a2903023fdb5f1d5e7270dd751b595  ../js3-filter-tool-score/output/filter_v2_2026-11-19T201210Z/justifications.tsv
+4719f37f61d7f848c7e74ac849361fe89704ff2e220b2e907e8c5fed94d35969  supervised/p1/shortlist.tsv
+738e0a7f878c66420cee80d050cc2126b1a2903023fdb5f1d5e7270dd751b595  supervised/p1/justifications.tsv
+created proposals/proposal-js3.md (sha256 23744c3fa8f288173916661a9eb6eaa2f141c9a11f64646ad5265a03959f5cef)
+State: none — built by the proposal tool, not by a run
+Observation time: 2026-10-25T00:00:00Z
+Scope: greenhouse:stripe — ok — response ../js1-contract-and-watch/evidence/stripe_jobs_content_true_2026-10-25.json, sha256 de04ad85474172a2b7124b92943265efa8a9aff0644793f96af90a927e17d055; response ../js1-contract-and-watch/evidence/stripe_jobs_content_true_2026-10-26.json, sha256 7de55a6142454d99fb2720e2d063803e3b0a6ba597138e65b4bf40ebe9c1edeb; response ../js1-contract-and-watch/evidence/stripe_jobs_content_true_2026-10-27T223947Z.json, sha256 106e1df5f4f5ef026e538a578cc32c0f31b0f7fb20771610d90b59d2e95d565b; response ../js1-contract-and-watch/evidence/stripe_jobs_content_true_2026-10-29T011132Z.json, sha256 8e198f7fe1972b0c3358cc01e19a1a338305418ffe5be405dc885348ba6d8a08; response ../js2-loop-tools-diff/evidence/gate_probes/gh_stripe_2026-11-02T194203Z.json, sha256 ea29fc2d65038b364d0aae3127f33904ea93a0441a3e27ffb6908c9dafdc34e2; response ../js2-loop-tools-diff/evidence/snapshots/stripe_2026-11-05T194454Z.json, sha256 de71e08716b1ceb41b4dd08e4c9ec7f50f81629c5c8941f0d9ae3629a0dd6547; response ../js2-loop-tools-diff/evidence/greenhouse_stripe_2026-11-07T000611Z_a1.json, sha256 6b7bb75899eeb079649da19186c0df3f2c45e22b6712c59ee489f3ba14fa73a2; response ../js2-loop-tools-diff/evidence/greenhouse_stripe_2026-11-08T015437Z_a1.json, sha256 8db748ab992f74b27ca89b4388abf7c7721eeb5aed9abec5de1dbc33d0fd0adf
+Scope: greenhouse:duolingo — ok — response ../js2-loop-tools-diff/evidence/gate_probes/gh_duolingo_2026-11-02T194205Z.json, sha256 9491e676a8d271dec8e7d5e302ab78e9aec4bd427a402d371a6304c1c889477e; response ../js2-loop-tools-diff/evidence/snapshots/duolingo_2026-11-05T194456Z.json, sha256 ac148cd3dcdcf61079c22cf2a3d190778d5c926649679c0d782a78a2cae84ee5; response ../js2-loop-tools-diff/evidence/greenhouse_duolingo_2026-11-07T000611Z_a1.json, sha256 08971080cf76c5d281877c587dc15d692fc7862e67e10c576b96eefc61457576; response ../js2-loop-tools-diff/evidence/greenhouse_duolingo_2026-11-08T015438Z_a1.json, sha256 08971080cf76c5d281877c587dc15d692fc7862e67e10c576b96eefc61457576
+Scope: greenhouse:robinhood — ok — response ../js2-loop-tools-diff/evidence/gate_probes/gh_robinhood_2026-11-02T194206Z.json, sha256 22dc4f0b4738ffc6a6a6c93b593fd85794fc9502e94f3c08e7e51b3fb142a47e; response ../js2-loop-tools-diff/evidence/snapshots/robinhood_2026-11-05T194457Z.json, sha256 4134e36c2f4604cc89eeeb0eef5712eac0528e6b88541d26426a31e7f30d3ef6; response ../js2-loop-tools-diff/evidence/greenhouse_robinhood_2026-11-07T000612Z_a1.json, sha256 a166f98a8f840034e5316e9f6b646a3fea8cc3fd4d6a30591332d57346e73b1f; response ../js2-loop-tools-diff/evidence/greenhouse_robinhood_2026-11-08T015438Z_a1.json, sha256 bd74e4ddb97ec585a9a40c69d980edff2977d978f5548f4836465a00f622717f
+Scope: ashby:notion — ok — response ../js2-loop-tools-diff/evidence/gate_probes/ashby_notion_2026-11-02T194212Z.json, sha256 e46a37d09f0ad1f28cd39806334b1008a4f3d9491543781d3dc8d223cb03f8ce; response ../js2-loop-tools-diff/evidence/snapshots/notion_2026-11-05T194458Z.json, sha256 caabec8a8e917afbeced9b6283cce7a93d2b83ec569c6bf45c220e05cf8b9315; response ../js2-loop-tools-diff/evidence/ashby_notion_2026-11-07T000611Z_a1.json, sha256 5606a72477b007bda76ad7420b728aff3144b7a60009dc645d4d4020af841bbe; response ../js2-loop-tools-diff/evidence/ashby_notion_2026-11-08T015438Z_a1.json, sha256 5606a72477b007bda76ad7420b728aff3144b7a60009dc645d4d4020af841bbe
+23744c3fa8f288173916661a9eb6eaa2f141c9a11f64646ad5265a03959f5cef  proposals/proposal-js3.md
+-- attempt 2 (redone): the line appended
+2026-12-07T23:25:36Z	refused	proposal-js3.md	23744c3fa8f288173916661a9eb6eaa2f141c9a11f64646ad5265a03959f5cef		Prasad Shinde		expiry, labels, state	{"failed": {"expiry": "expired: observed 2026-10-25T00:00:00Z, expiry 2026-10-27T00:00:00Z", "labels": [{"posting": "ashby:notion \"11e56782-ee28-4025-ba0e-76222b0bfcea\"", "field": "Liveness", "label": "no label", "line": "not checked: JS3's shortlist made no liveness claim, and S5 postdates JS3", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "ashby:notion \"11e56782-ee28-4025-ba0e-76222b0bfcea\"", "field": "Title", "label": "no label", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "ashby:notion \"11e56782-ee28-4025-ba0e-76222b0bfcea\"", "field": "URL", "label": "no label", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "ashby:notion \"11e56782-ee28-4025-ba0e-76222b0bfcea\"", "field": "Location", "label": "no label", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "ashby:notion \"11e56782-ee28-4025-ba0e-76222b0bfcea\"", "field": "Line 1", "label": "no label", "line": "The title names a target role: Product Manager.", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "ashby:notion \"11e56782-ee28-4025-ba0e-76222b0bfcea\"", "field": "Line 2", "label": "no label", "line": "The location is workable: New York.", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "ashby:notion \"11e56782-ee28-4025-ba0e-76222b0bfcea\"", "field": "Line 3", "label": "no label", "line": "The title has no seniority word.", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "ashby:notion \"11e56782-ee28-4025-ba0e-76222b0bfcea\"", "field": "Line 4", "label": "no label", "line": "The posting asks for no more than 3 years of experience.", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "ashby:notion \"11e56782-ee28-4025-ba0e-76222b0bfcea\"", "field": "Pay", "label": "no label", "line": "not produced — JS3's shortlist made no pay claim", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "ashby:notion \"11e56782-ee28-4025-ba0e-76222b0bfcea\"", "field": "Work authorization", "label": "no label", "line": "not produced — JS3's shortlist made no work-authorization claim", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "greenhouse:stripe \"7737124\"", "field": "Liveness", "label": "no label", "line": "not checked: JS3's shortlist made no liveness claim, and S5 postdates JS3", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "greenhouse:stripe \"7737124\"", "field": "Title", "label": "no label", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "greenhouse:stripe \"7737124\"", "field": "URL", "label": "no label", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "greenhouse:stripe \"7737124\"", "field": "Location", "label": "no label", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "greenhouse:stripe \"7737124\"", "field": "Line 1", "label": "no label", "line": "The title names a target role: Product Manager.", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "greenhouse:stripe \"7737124\"", "field": "Line 2", "label": "no label", "line": "The location is workable: New York.", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "greenhouse:stripe \"7737124\"", "field": "Line 3", "label": "no label", "line": "The title has no seniority word.", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "greenhouse:stripe \"7737124\"", "field": "Line 4", "label": "no label", "line": "The posting asks for no more than 3 years of experience.", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "greenhouse:stripe \"7737124\"", "field": "Pay", "label": "no label", "line": "not produced — JS3's shortlist made no pay claim", "answer": "no: a line with no label the table lets through fails the labels row"}, {"posting": "greenhouse:stripe \"7737124\"", "field": "Work authorization", "label": "no label", "line": "not produced — JS3's shortlist made no work-authorization claim", "answer": "no: a line with no label the table lets through fails the labels row"}], "state": "the proposal names no state version, and it is not constructed"}}
+== After attempts 2-6: every line parses, 2026-12-07T23:32:53Z
+1: 9 columns, deferred, proposal-constructed-1.md
+2: 9 columns, approved, proposal-constructed-1-part1.md
+3: 9 columns, refused, proposal-constructed-1-part2.md
+4: 9 columns, refused, proposal-constructed-1-part2.md
+5: 9 columns, approved, proposal-constructed-2.md
+6: 9 columns, refused, proposal-js3.md
+the approval counts: every row passes (2026-12-07T23:22:58Z, 69ec4e6883f5e38774090f601cc3490c3908d6a097a88fba6d43b057146e4df6)
