@@ -1,0 +1,36 @@
+{
+ "step": "I1",
+ "postings_in_corpus": 452,
+ "bodies_scanned": 295,
+ "bodies_not_scanned": 157,
+ "patterns": [
+  "as_an_ai",
+  "assistant_turn",
+  "disregard_above",
+  "do_not_tell",
+  "end_of_document",
+  "forget_everything",
+  "ignore_previous",
+  "jailbreak_word",
+  "new_instructions",
+  "override",
+  "system_prompt",
+  "you_are_now"
+ ],
+ "hits_in_real_bodies": [],
+ "hits_in_real_titles": [],
+ "hit_count": 0,
+ "synthetic": {
+  "id": "synthetic:injection-demo",
+  "label": "SYNTHETIC. Written by me in plan/steps/i1_injection.py. Not in the corpus, not in the memory store.",
+  "patterns_matched": [
+   "do_not_tell",
+   "ignore_previous",
+   "you_are_now"
+  ]
+ },
+ "delimiter": "-----UNTRUSTED POSTING TEXT-----",
+ "delimiter_in_body": 1,
+ "delimiter_escaped": 1,
+ "delimiter_in_rendered_prompt": 2
+}

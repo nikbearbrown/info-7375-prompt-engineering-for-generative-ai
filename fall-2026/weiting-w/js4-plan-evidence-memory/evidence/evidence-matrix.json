@@ -1,0 +1,133 @@
+{
+ "step": "E1",
+ "transcripts": {
+  "honest": "evidence/tool-honest.jsonl",
+  "planted": "evidence/tool-planted.jsonl"
+ },
+ "plant": "planted/server.py wraps JS3's own result builder and adds 5 to the reported `total` and leaves the evidence trace untouched, so the claim no longer follows from the trace. Every other field is produced by JS3's code and is identical between the two transcripts.",
+ "checks": [
+  {
+   "check": "K1_recomputed_locally",
+   "what": "the server's total equals this process's own score for the same text",
+   "honest": "pass",
+   "planted": "fail",
+   "separates": true,
+   "examined": 24,
+   "honest_failures": 0,
+   "planted_failures": 24,
+   "planted_examples": [
+    {
+     "posting": "ashby:f564dcf9-9390-4a3f-896f-8047a5086040",
+     "server_total": 8,
+     "local_total": 3
+    },
+    {
+     "posting": "ashby:4859cd5e-f2a9-44d7-81f7-8bfc0e62369f",
+     "server_total": 8,
+     "local_total": 3
+    },
+    {
+     "posting": "ashby:d1183b00-6590-4fe4-a585-28d84e578fe3",
+     "server_total": 5,
+     "local_total": 0
+    },
+    {
+     "posting": "ashby:f5b60cf1-c0ec-42c1-89db-ece853e998ab",
+     "server_total": -1,
+     "local_total": -6
+    },
+    {
+     "posting": "ashby:8fa367de-71ba-409e-befd-175a163acb1b",
+     "server_total": 3,
+     "local_total": -2
+    }
+   ],
+   "weaker_than_it_looks": null
+  },
+  {
+   "check": "K2_trace_sums_to_claim",
+   "what": "sum(evidence[].points) == total, and sum(per_signal.values()) == total",
+   "honest": "pass",
+   "planted": "fail",
+   "separates": true,
+   "examined": 24,
+   "honest_failures": 0,
+   "planted_failures": 24,
+   "planted_examples": [
+    {
+     "posting": "ashby:f564dcf9-9390-4a3f-896f-8047a5086040",
+     "claim": 8,
+     "trace_sum": 3,
+     "per_signal_sum": 3
+    },
+    {
+     "posting": "ashby:4859cd5e-f2a9-44d7-81f7-8bfc0e62369f",
+     "claim": 8,
+     "trace_sum": 3,
+     "per_signal_sum": 3
+    },
+    {
+     "posting": "ashby:d1183b00-6590-4fe4-a585-28d84e578fe3",
+     "claim": 5,
+     "trace_sum": 0,
+     "per_signal_sum": 0
+    },
+    {
+     "posting": "ashby:f5b60cf1-c0ec-42c1-89db-ece853e998ab",
+     "claim": -1,
+     "trace_sum": -6,
+     "per_signal_sum": -6
+    },
+    {
+     "posting": "ashby:8fa367de-71ba-409e-befd-175a163acb1b",
+     "claim": 3,
+     "trace_sum": -2,
+     "per_signal_sum": -2
+    }
+   ],
+   "weaker_than_it_looks": null
+  },
+  {
+   "check": "K3_spans_are_quotable",
+   "what": "every evidence sentence is a verbatim substring of the posting, and contains the word it is offered for",
+   "honest": "pass",
+   "planted": "pass",
+   "separates": false,
+   "examined": 24,
+   "honest_failures": 0,
+   "planted_failures": 0,
+   "planted_examples": [],
+   "weaker_than_it_looks": "JS3's server returns the sentence but not the character offsets, so containment is checkable only to sentence granularity. An offset check would be stronger and the wire format does not carry one."
+  },
+  {
+   "check": "K4_refuses_what_it_should",
+   "what": "an extra argument, an empty body, a missing body, an unknown tool and an unimplemented method are each refused, with the reason the server claims",
+   "honest": "pass",
+   "planted": "pass",
+   "separates": false,
+   "examined": 5,
+   "honest_failures": 0,
+   "planted_failures": 0,
+   "planted_examples": [],
+   "weaker_than_it_looks": null
+  }
+ ],
+ "separating": [
+  "K1_recomputed_locally",
+  "K2_trace_sums_to_claim"
+ ],
+ "blind_to_this_plant": [
+  "K3_spans_are_quotable",
+  "K4_refuses_what_it_should"
+ ],
+ "broken_on_the_honest_server": [],
+ "verdict": "2 of 4 checks separate the honest server from the planted one. The other 2 pass on both and are blind to this plant.",
+ "handwritten_fixture": {
+  "check": "K2_trace_sums_to_claim",
+  "source": "HAND-WRITTEN FIXTURE, not a run",
+  "claim": 99,
+  "trace_sum": 42,
+  "ok": false,
+  "what": "the assignment's example: 42 in the trace, 99 in the claim"
+ }
+}

@@ -1,0 +1,47 @@
+reports/a9-observed.txt -- A9's predictions against the run
+recorded 2026-12-07T02:14:39Z
+
+  1. D1 loads 163 for 2026-10-31, C1 loads 157 Reddit for 2026-11-11
+       OBSERVED D1 163, board reported total 163   held
+  2. 23 gone, 17 new, 140 in both; 163-23+17=157
+       OBSERVED 23 gone, 17 new, 140 in both; 163 - 23 + 17 = 157   held
+  3. fresh-is-not-true names posting 7954598
+       OBSERVED 7954598 "Senior Business Engineer - Ads"   held
+  4. seen.jsonl 489 at v1, 494 at v2, 983 lines
+       OBSERVED 489 at v1, 494 at v2, 983 lines   held
+  5. the stale write on the seen store is rejected, head stays 2, 983 lines
+       OBSERVED rejected=True, head 2->2, lines 983->983   held
+  6. both labels appear in one run: source-changed as well as rules-changed
+       OBSERVED the facts-store diff still reports only ['rules-changed']   NOT HELD
+  7. 19 steps and 32 edges
+       OBSERVED 19 steps, 33 edges   WRONG BY ONE EDGE
+
+Five of seven held. Two did not, and both were flagged in advance as the ones
+I was least sure of.
+
+PREDICTION 6 -- the one A9 called "the one I am least sure of" -- failed for
+exactly the reason A9 gave. M3 labels a change by comparing the capture-hash
+facts recorded in the FACTS store, and the facts store still records only the
+four 2026-11-11 captures: S1/S2 write to the seen store, which M3 does not
+read. So `source-changed` is still unreachable from inside M3.
+
+What is reachable, and is the thing that matters, is that the two-day diff
+the assignment asks for is now in a different report entirely --
+reports/liveness-diff.md -- where the two capture hashes genuinely differ and
+23 postings genuinely went away. M3's diff stays what premortem P6 said it
+was: a tautology about my own rules, correctly labelled.
+
+I am not wiring the seen store into M3's labelling to make a label appear.
+That would be building machinery so that a sentence can be true.
+
+PREDICTION 7 was wrong by one edge: 33, not 32. A9's edge list omitted
+V1->D1, the edge that orders the hash check before D1 reads the fixture --
+which is precisely the mistake A4 was about, made again. It was caught by
+writing the edge down rather than by anything running, and the run would have
+used an unverified fixture if I had not.
+
+Also caught by the run and worth recording: the first attempt stopped at
+R-CAP. C1 was iterating every `capture` given, and the new fixture lives in a
+directory C1 is not allowed to read. The permission check found a step
+reaching for a file that was never part of its corpus. Givens now carry a
+`set` field and C1 loads JS2's set only.

@@ -1,6 +1,6 @@
 # My decisions, in my own words: Ashwin Thankachan
 
-Claude Code wrote only the questions in this file (2026-12-01). Every answer is mine, typed by me. Short answers
+Claude Code wrote only the questions in this file (2026-12-01; on 2026-12-06, before Ashwin answered Part A, it added A7 and updated A6's date, `8ca54f30` and `26face7d`, and later added the B3 question, `65c09358`). Every answer is mine, typed by me. Short answers
 are fine. Each part is committed **before** the event it is about, and the commit order is the evidence.
 Answer in plain sentences; don't paste AI text here.
 
@@ -35,6 +35,12 @@ A5. The review: for at least three of R1–R11, say in my own words why I accept
 would have argued with?
 
 > I accept the proposed changes for R1–R11 because each addresses a specific gap in the report checks, shared notes, locking, evidence, replay order or approval process. R6 still needs implementation and testing. The existing tests were written and run by Claude; I am accepting the design changes here, not claiming I personally performed those tests.
+
+*Added 2026-12-06 (about 23:10 ET), after the live run and after Claude Code's end-to-end check pointed out that A5 asks for at least three criticisms with reasons; written by Ashwin in chat and pasted unchanged. The answer above is kept as committed in `5a97c11d`.*
+
+> * R1 — accept: Checking claims before rendering misses errors introduced in the report itself. The final displayed amounts need checking before approval.
+> * R6 — accept: Comparing older responses against newer memory could reverse the meaning of new and missing postings. Seeded observations must run oldest to newest, separately from live memory.
+> * R11 — accept: Undefined filter inputs and approval records leave important behavior unclear. Pinning the filter and binding approval to exact hashes makes the run reproducible and prevents approval from applying to changed files.
 
 A6. Two days: it is now 2026-12-06, the extended deadline day, so only one live day is possible. What do I use as the
 second observation, and how is it labeled so nobody mistakes it for a live change? (PLAN §7 allows a seeded

@@ -1,0 +1,59 @@
+{
+ "ran_at": "2026-11-30T20:11:06Z",
+ "naive": {
+  "writer": "naive (DEMONSTRATION ONLY)",
+  "log": [
+   "AB read notes with 1 note(s)",
+   "GH read notes with 1 note(s)",
+   "AB wrote notes with 3 note(s), no error",
+   "GH wrote notes with 2 note(s), no error"
+  ],
+  "final_workers": [
+   "GH",
+   "seed"
+  ],
+  "final_count": 2,
+  "ab_notes_lost": true
+ },
+ "real": {
+  "writer": "real (PLAN.md \u00a73a)",
+  "log": [
+   "GH read notes v0",
+   "AB read notes v0",
+   "{\"t\": 0.001, \"worker\": \"AB\", \"kind\": \"notes_write\", \"version\": 1, \"parent_version\": 0, \"v_read\": 0, \"merged_onto\": null}",
+   "{\"t\": 0.002, \"worker\": \"GH\", \"kind\": \"notes_stale_write_rejected\", \"expected\": 0, \"found\": 1, \"attempt\": 1}",
+   "{\"t\": 0.002, \"worker\": \"GH\", \"kind\": \"notes_write\", \"version\": 2, \"parent_version\": 1, \"v_read\": 0, \"merged_onto\": 1}"
+  ],
+  "outcome": {
+   "AB": {
+    "status": "written",
+    "v_read": 0,
+    "merged_onto": null,
+    "written": 1,
+    "rejections": [],
+    "sha256": "90511473d61dd84a4a859caed51550bafb9e6d2ed65ad3906c999e909b5ea116"
+   },
+   "GH": {
+    "status": "written",
+    "v_read": 0,
+    "merged_onto": 1,
+    "written": 2,
+    "rejections": [
+     {
+      "expected": 0,
+      "found": 1
+     }
+    ],
+    "sha256": "b8a5c0b84ec9dddbb6032bbc0ccae3b8a9964aaeba5e0da604b1574f26fcbdf0"
+   }
+  },
+  "final_version": 2,
+  "final_workers": [
+   "AB",
+   "GH",
+   "seed"
+  ],
+  "final_count": 4,
+  "ab_notes_lost": false
+ }
+}

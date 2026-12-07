@@ -1,6 +1,6 @@
 # FRICTIONAL: Job-Search Agent 4
 
-Process record for Ashwin Thankachan. Claude Code set up the original entry prompts on 2026-11-29. The dated entry below was drafted with AI assistance from the actual conversation and file inspection; personal learning and endorsement are not inferred.
+Process record for Ashwin Thankachan. Claude Code set up the original entry prompts on 2026-11-29. The 2026-11-30 notes under the entry prompts below were drafted with AI assistance from the actual conversation and file inspection; personal learning and endorsement are not inferred. The December 6 entry is Ashwin's own, pasted unchanged.
 
 Entry prompts, from `prerequisites/frictional.md`. Use the ones that fit:
 
@@ -41,3 +41,9 @@ Evidence:
 * Seeded memory revision 2: `4d25e7bf`.
 * Browser checks and watcher assessment: `73895551`.
 * My test execution: `186f6d1f`, under `evidence/tests-run-by-ashwin-2026-12-06/`.
+
+*Added by Ashwin on 2026-12-06, about 23:10 ET, written in chat and pasted unchanged:*
+
+Claude offered to leave the missed pay-unit error as a documented limit. I chose the fix instead and also requested currency verification. The revised demo caught the invented “per year” and USD-to-CAD changes. The earlier failure stayed in the record.
+
+* Fix: `4ab6c4e2`; rerun with 7 of 7 caught: `68dd17ff`; the 5-of-6 result kept: `6d3703ac`.
