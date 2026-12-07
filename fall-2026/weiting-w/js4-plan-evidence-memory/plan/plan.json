@@ -1,7 +1,11 @@
 {
- "plan_version": "P-v1",
+ "plan_version": "P-v2",
  "document": "PLAN.md",
  "frozen_at": "2026-12-06",
+ "roots": [
+  "V1",
+  "V2"
+ ],
  "constants": {
   "tool_max_text": 200000,
   "threshold": 6,
@@ -67,6 +71,12 @@
    "sha256": "b70768bb94aebc565addafd3c9e835c28ac3dc2261d25bea31b059aa51f95896",
    "bytes": 1173,
    "why": "the fictional persona. PLAN.md 2.3"
+  },
+  {
+   "path": "SIGNOFF.md",
+   "kind": "human",
+   "bytes": null,
+   "why": "written by a human after the run. PLAN.md 2.4; no sha256, deliberately."
   }
  ],
  "steps": [
@@ -283,8 +293,6 @@
     "memory/head.json"
    ],
    "outputs": [
-    "memory/facts.jsonl",
-    "memory/head.json",
     "evidence/stale-write.txt"
    ],
    "permissions": {
@@ -299,7 +307,11 @@
     "spawn": []
    },
    "budget_seconds": 20,
-   "stop": "R-MEM"
+   "stop": "R-MEM",
+   "appends": [
+    "memory/facts.jsonl",
+    "memory/head.json"
+   ]
   },
   {
    "id": "M3",

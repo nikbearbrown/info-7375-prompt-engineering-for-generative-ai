@@ -98,7 +98,17 @@ class Stopped(Exception):
 
 # --------------------------------------------------------------------------
 
-def run(plan: dict, *, rule1_mode: str, shape_only: bool = False,
+def append_sizes(step: dict) -> dict[str, int]:
+    """A3: the byte length of every path this step appends to, right now."""
+    sizes = {}
+    for rel in step.get("appends", []):
+        path = ROOT / capsmod.norm(rel)
+        sizes[rel] = path.stat().st_size if path.exists() else 0
+    return sizes
+
+
+def run(plan: dict, *, rule1_mode: str = shape.RULE1_DECLARED,
+        shape_only: bool = False,
         after_signoff: bool = False, verbose: bool = True) -> int:
     netguard.install()
 
@@ -182,9 +192,17 @@ def run(plan: dict, *, rule1_mode: str, shape_only: bool = False,
             say(f"\n{sid}  {step['title']}")
             module = importlib.import_module(step["module"])
             caps = caps_for(step, budget)
+            before = append_sizes(step)
             t0 = time.monotonic()
             summary = module.run(caps, plan, step) or {}
             dt = time.monotonic() - t0
+            after = append_sizes(step)
+            shrunk = {rel: (before[rel], after[rel])
+                      for rel in before if after[rel] < before[rel]}
+            if shrunk:
+                raise Stopped("R-APPEND",
+                              f"step {sid} declares these as appends and they "
+                              f"got shorter: {shrunk}")
             budget.record_peak("wall_seconds_step", dt, sid)
             budget.spend("wall_seconds_total", 0, sid)
             log["steps"].append({"id": sid, "seconds": round(dt, 2),
@@ -241,7 +259,7 @@ def main(argv=None) -> int:
                     help="run PLAN.md section 7 and stop")
     ap.add_argument("--after-signoff", action="store_true",
                     help="continue past the human gate; SIGNOFF.md must exist")
-    ap.add_argument("--rule1", default=shape.RULE1_FROZEN,
+    ap.add_argument("--rule1", default=shape.RULE1_DECLARED,
                     choices=[shape.RULE1_FROZEN, shape.RULE1_DECLARED],
                     help="which reading of PLAN.md section 7 rule 1 to apply")
     ap.add_argument("--plan", default="plan/plan.json")

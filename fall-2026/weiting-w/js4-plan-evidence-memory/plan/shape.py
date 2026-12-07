@@ -127,10 +127,13 @@ def rule1_reachable(plan, nodes, edges, mode: str) -> None:
 
 def rule2_inputs_have_a_producer(plan, nodes, edges) -> None:
     """Every declared input is produced upstream, or is an external given."""
+    # A2: a `human` given is a producer of last resort and carries no hash.
+    # A3: a step that appends to a path is a producer of it, like one that
+    # owns it outright.
     givens = {capsmod.norm(g["path"]) for g in plan.get("givens", [])}
     produced: dict[str, set[str]] = defaultdict(set)
     for step in nodes.values():
-        for path in step.get("outputs", []):
+        for path in step.get("outputs", []) + step.get("appends", []):
             produced[capsmod.norm(path)].add(step["id"])
 
     pred: dict[str, list[str]] = defaultdict(list)
@@ -169,7 +172,13 @@ def rule2_inputs_have_a_producer(plan, nodes, edges) -> None:
 
 
 def rule3_no_output_collision(plan, nodes) -> None:
-    """No two steps declare the same output. PLAN.md section 7 rule 3, as frozen."""
+    """No two steps declare the same *exclusive* output.
+
+    A3: `appends` is deliberately not checked here. Rule 3 exists so that an
+    exclusive artifact has exactly one owner; an append-only log has no owner
+    by design, which is why rule 3 as frozen forbade PLAN.md section 10. What
+    holds `appends` to its promise instead is the runner's R-APPEND check.
+    """
     owner: dict[str, str] = {}
     for sid, step in nodes.items():
         for raw in step.get("outputs", []):
@@ -199,7 +208,12 @@ def rule4_conditions_exist(plan, edges, registry) -> None:
             )
 
 
-def check(plan: dict, registry: dict, *, rule1_mode: str = RULE1_FROZEN) -> list[str]:
+def human_givens(plan: dict) -> list[dict]:
+    """A2: givens a human writes. They have no sha256 and are not verified."""
+    return [g for g in plan.get("givens", []) if g.get("kind") == "human"]
+
+
+def check(plan: dict, registry: dict, *, rule1_mode: str = RULE1_DECLARED) -> list[str]:
     """All of PLAN.md section 7. Returns the topological order, or refuses."""
     nodes = nodes_of(plan)
     edges = edges_of(plan, nodes)
@@ -208,4 +222,13 @@ def check(plan: dict, registry: dict, *, rule1_mode: str = RULE1_FROZEN) -> list
     rule2_inputs_have_a_producer(plan, nodes, edges)
     rule3_no_output_collision(plan, nodes)
     rule4_conditions_exist(plan, edges, registry)
+    for g in human_givens(plan):
+        if g.get("sha256"):
+            raise PlanRefused(
+                "R-BADGIVEN",
+                f"given {g['path']} is of kind `human` and carries a sha256. "
+                f"PLAN.md section 2.4: there is nothing to compare it against "
+                f"until a human has written it, so a hash here would have been "
+                f"recorded after the fact.",
+            )
     return order
