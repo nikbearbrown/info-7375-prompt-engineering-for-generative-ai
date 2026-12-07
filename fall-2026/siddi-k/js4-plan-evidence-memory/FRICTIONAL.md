@@ -1,6 +1,6 @@
 # FRICTIONAL.md — JS4 Reflection
 
-Written by Siddi Kommuri and pasted in chat on 2026-12-06 (about 20:55 ET). Claude saved it verbatim. The entry topics follow a recap Claude wrote when Siddi asked for one; the entries and their wording are Siddi's.
+Written by Siddi Kommuri and pasted in chat on 2026-12-06 (about 20:55 ET). Claude saved it verbatim, except for one sentence in the second entry that Siddi approved changing (about 21:00 ET): "I also caught an approval attribution error" became "Claude reported and removed an approval attribution error it had made", because Claude, not Siddi, had found it. Siddi kept the other wording as written. The entry topics follow a recap Claude wrote when Siddi asked for one; the entries and their wording are Siddi's.
 
 ### December 6, 20:15–20:30 ET · The login blocked execution
 
@@ -8,7 +8,7 @@ I expected the plan to run because its dependency graph had no cycles. Instead, 
 
 ### December 6 · Reviewing the eight criticisms
 
-I asked for a fresh Claude session to review PLAN.md. All eight criticisms held up when checked against the plan, but I accepted only two (#1 and #5). I rejected five because they were outside the scope of one run, and rejected the proposed plan change for #6 while still allowing its demonstrations in a separate folder. I did not treat every valid criticism as a required change. The important distinction was whether the criticism exposed a problem that this experiment needed to solve. The counterexample in #1 changed the plan because the original liveness check selected postings before either worker had selected any. I also caught an approval attribution error: "Siddi approved v2" was written before approval and had to be removed. I approved v2 at 20:35. **Evidence:** PLAN.md §9; `bf1c0211`.
+I asked for a fresh Claude session to review PLAN.md. All eight criticisms held up when checked against the plan, but I accepted only two (#1 and #5). I rejected five because they were outside the scope of one run, and rejected the proposed plan change for #6 while still allowing its demonstrations in a separate folder. I did not treat every valid criticism as a required change. The important distinction was whether the criticism exposed a problem that this experiment needed to solve. The counterexample in #1 changed the plan because the original liveness check selected postings before either worker had selected any. Claude reported and removed an approval attribution error it had made: "Siddi approved v2" was written before approval and had to be removed. I approved v2 at 20:35. **Evidence:** PLAN.md §9; `bf1c0211`.
 
 ### December 6 · The live day-2 run
 
