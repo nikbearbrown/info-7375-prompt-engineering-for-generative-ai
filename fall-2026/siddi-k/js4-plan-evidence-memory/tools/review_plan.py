@@ -34,7 +34,8 @@ def main() -> int:
         print(f"review failed: {why}\n{stdout[:400]!r}")
         return 1
     policy.write_bytes(f"{out}/review.md", (result + "\n").encode("utf-8"))
-    print(result)
+    sys.stdout.buffer.write(result.encode("utf-8") + b"
+")
     print(f"\nwrote {out}/")
     return 0
 
