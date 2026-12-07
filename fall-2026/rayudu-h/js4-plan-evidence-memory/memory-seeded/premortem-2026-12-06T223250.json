@@ -1,0 +1,42 @@
+{
+ "off": {
+  "run": "2026-12-06T223250-replay-SEEDED-premortem-check-off",
+  "writes": {
+   "A": {
+    "status": "written WITHOUT version check",
+    "version_after": 3
+   },
+   "B": {
+    "status": "written WITHOUT version check",
+    "version_after": 3
+   }
+  },
+  "anthropic_entries_after": 634,
+  "anthropic_entries_before": 634,
+  "anthropic_new_found_by_worker_A": 103,
+  "anthropic_new_entries_kept": 0,
+  "final_version": 3
+ },
+ "on": {
+  "run": "2026-12-06T223252-replay-SEEDED-premortem-check-on",
+  "writes": {
+   "A": {
+    "status": "written",
+    "version_after": 3
+   },
+   "B": {
+    "status": "written after merge",
+    "rejected": {
+     "base": 2,
+     "current": 3
+    },
+    "version_after": 4
+   }
+  },
+  "anthropic_entries_after": 737,
+  "anthropic_entries_before": 634,
+  "anthropic_new_found_by_worker_A": 103,
+  "anthropic_new_entries_kept": 103,
+  "final_version": 4
+ }
+}

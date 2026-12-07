@@ -1,0 +1,286 @@
+[
+ {
+  "checks": {
+   "listed": {
+    "check": "C1",
+    "method": "board list",
+    "reason": "in a board list that passed S2; Ashby has no per-posting URL, so the list is the only source",
+    "result": "supported"
+   },
+   "location": {
+    "check": "C3-loc",
+    "reason": "New, York is in the source location 'New York, NY (HQ) (USA)'",
+    "result": "supported"
+   },
+   "pay": {
+    "check": "C5",
+    "reason": "Claude said not stated, but the board's compensation.summaryComponents states pay",
+    "result": "unsupported",
+    "structured": [
+     {
+      "currency": "USD",
+      "field": "compensation.summaryComponents",
+      "max": 330000,
+      "min": 189000,
+      "period": "year"
+     }
+    ]
+   },
+   "remote": {
+    "check": "C3",
+    "fields": "workplaceType 'Hybrid', isRemote True",
+    "reason": "the source's fields disagree: workplaceType says hybrid but isRemote is true",
+    "result": "cannot tell"
+   },
+   "sponsorship": {
+    "check": "C4",
+    "false_friends": [],
+    "reason": "the fixed phrase lists read the text as not stated",
+    "result": "supported",
+    "sentence": "",
+    "text_says": "not stated"
+   },
+   "work_authorization": {
+    "check": "C4-auth",
+    "reason": "the text has no work-authorization phrase",
+    "result": "supported"
+   }
+  },
+  "claims": {
+   "asked_at": "2026-12-05T23:18:40Z",
+   "envelope": "claude/ashby_ramp_b614563f-3ce6-4dca-b5ba-0e5a6c8bda27.envelope.json",
+   "fields": {
+    "location": {
+     "check": "C3-loc",
+     "method": "Claude claim (2026-12-05T23:18:40Z), checked by C3-loc",
+     "quote": "Location: New York, NY (HQ) (USA)",
+     "reason": "New, York is in the source location 'New York, NY (HQ) (USA)'",
+     "result": "supported",
+     "value": "New York, NY (HQ) (USA)"
+    },
+    "pay": {
+     "check": "C5",
+     "method": "Claude claim (2026-12-05T23:18:40Z), checked by C5",
+     "quote": "",
+     "reason": "Claude said not stated, but the board's compensation.summaryComponents states pay",
+     "result": "unsupported",
+     "value": "not stated"
+    },
+    "remote": {
+     "check": "C3",
+     "method": "Claude claim (2026-12-05T23:18:40Z), checked by C3",
+     "quote": "",
+     "reason": "the source's fields disagree: workplaceType says hybrid but isRemote is true",
+     "result": "cannot tell",
+     "value": "not stated"
+    },
+    "sponsorship": {
+     "check": "C4",
+     "method": "Claude claim (2026-12-05T23:18:40Z), checked by C4",
+     "quote": "",
+     "reason": "the fixed phrase lists read the text as not stated",
+     "result": "supported",
+     "value": "not stated"
+    },
+    "work_authorization": {
+     "check": "C4-auth",
+     "method": "Claude claim (2026-12-05T23:18:40Z), checked by C4-auth",
+     "quote": "",
+     "reason": "the text has no work-authorization phrase",
+     "result": "supported",
+     "value": "not stated"
+    }
+   },
+   "prompt_sha256": "e888f782068fd673925ead8fb849844ba8444ffdba31d51d950e7368eacb0b1d",
+   "result": "asked"
+  },
+  "posting": "ashby:ramp:b614563f-3ce6-4dca-b5ba-0e5a6c8bda27",
+  "score": 7,
+  "source_fields": {
+   "pay": [
+    {
+     "currency": "USD",
+     "field": "compensation.summaryComponents",
+     "max": 330000,
+     "min": 189000,
+     "period": "year"
+    }
+   ],
+   "workplace": "workplaceType 'Hybrid', isRemote True"
+  },
+  "title": "Software Engineer, Forward Deployed, AI Solutions",
+  "url": "https://jobs.ashbyhq.com/ramp/b614563f-3ce6-4dca-b5ba-0e5a6c8bda27"
+ },
+ {
+  "checks": {
+   "listed": {
+    "check": "C1",
+    "method": "board list",
+    "reason": "in a board list that passed S2; Ashby has no per-posting URL, so the list is the only source",
+    "result": "supported"
+   }
+  },
+  "claims": {
+   "asked_at": "2026-12-05T23:18:46Z",
+   "envelope": "claude/ashby_ramp_4859cd5e-f2a9-44d7-81f7-8bfc0e62369f.envelope.json",
+   "fields": {},
+   "prompt_sha256": "299eec9db95e64d985bda58169e9a696d5f3255eb0760e3f62b3bcd50b7d85b8",
+   "reason": "invalid reply: the answer is wrapped in a code fence, not JSON only",
+   "result": "failed"
+  },
+  "posting": "ashby:ramp:4859cd5e-f2a9-44d7-81f7-8bfc0e62369f",
+  "score": 6,
+  "source_fields": {
+   "pay": [
+    {
+     "currency": "USD",
+     "field": "compensation.summaryComponents",
+     "max": 330000,
+     "min": 189000,
+     "period": "year"
+    }
+   ],
+   "workplace": "workplaceType 'Hybrid', isRemote True"
+  },
+  "title": "Software Engineer, iOS",
+  "url": "https://jobs.ashbyhq.com/ramp/4859cd5e-f2a9-44d7-81f7-8bfc0e62369f"
+ },
+ {
+  "checks": {
+   "listed": {
+    "check": "C1",
+    "method": "board list",
+    "reason": "in a board list that passed S2; Ashby has no per-posting URL, so the list is the only source",
+    "result": "supported"
+   },
+   "location": {
+    "check": "C3-loc",
+    "reason": "New, York, Canada, San, Francisco is in the source location 'New York, NY (HQ); Remote (Canada); San Francisco, CA; Remote (US) (USA)'",
+    "result": "supported"
+   },
+   "pay": {
+    "check": "C5",
+    "reason": "Claude said not stated, but the board's compensation.summaryComponents states pay",
+    "result": "unsupported",
+    "structured": [
+     {
+      "currency": "USD",
+      "field": "compensation.summaryComponents",
+      "max": 330000,
+      "min": 189000,
+      "period": "year"
+     }
+    ]
+   },
+   "remote": {
+    "check": "C3",
+    "fields": "workplaceType 'Hybrid', isRemote True",
+    "reason": "the source's fields disagree: workplaceType says hybrid but isRemote is true",
+    "result": "cannot tell"
+   },
+   "sponsorship": {
+    "check": "C4",
+    "false_friends": [],
+    "reason": "the fixed phrase lists read the text as not stated",
+    "result": "supported",
+    "sentence": "",
+    "text_says": "not stated"
+   },
+   "work_authorization": {
+    "check": "C4-auth",
+    "reason": "the text has no work-authorization phrase",
+    "result": "supported"
+   }
+  },
+  "claims": {
+   "asked_at": "2026-12-05T23:18:51Z",
+   "envelope": "claude/ashby_ramp_f564dcf9-9390-4a3f-896f-8047a5086040.envelope.json",
+   "fields": {
+    "location": {
+     "check": "C3-loc",
+     "method": "Claude claim (2026-12-05T23:18:51Z), checked by C3-loc",
+     "quote": "Location: New York, NY (HQ); Remote (Canada); San Francisco, CA; Remote (US) (USA)",
+     "reason": "New, York, Canada, San, Francisco is in the source location 'New York, NY (HQ); Remote (Canada); San Francisco, CA; Remote (US) (USA)'",
+     "result": "supported",
+     "value": "New York, NY (HQ); Remote (Canada); San Francisco, CA; Remote (US) (USA)"
+    },
+    "pay": {
+     "check": "C5",
+     "method": "Claude claim (2026-12-05T23:18:51Z), checked by C5",
+     "quote": "",
+     "reason": "Claude said not stated, but the board's compensation.summaryComponents states pay",
+     "result": "unsupported",
+     "value": "not stated"
+    },
+    "remote": {
+     "check": "C3",
+     "method": "Claude claim (2026-12-05T23:18:51Z), checked by C3",
+     "quote": "Remote (US) (USA)",
+     "reason": "the source's fields disagree: workplaceType says hybrid but isRemote is true",
+     "result": "cannot tell",
+     "value": "remote"
+    },
+    "sponsorship": {
+     "check": "C4",
+     "method": "Claude claim (2026-12-05T23:18:51Z), checked by C4",
+     "quote": "",
+     "reason": "the fixed phrase lists read the text as not stated",
+     "result": "supported",
+     "value": "not stated"
+    },
+    "work_authorization": {
+     "check": "C4-auth",
+     "method": "Claude claim (2026-12-05T23:18:51Z), checked by C4-auth",
+     "quote": "",
+     "reason": "the text has no work-authorization phrase",
+     "result": "supported",
+     "value": "not stated"
+    }
+   },
+   "prompt_sha256": "7a0fccf0a0edb595578b2f5c64daeed8c027c09489e856d00ec0d6a6b356eca3",
+   "result": "asked"
+  },
+  "posting": "ashby:ramp:f564dcf9-9390-4a3f-896f-8047a5086040",
+  "score": 6,
+  "source_fields": {
+   "pay": [
+    {
+     "currency": "USD",
+     "field": "compensation.summaryComponents",
+     "max": 330000,
+     "min": 189000,
+     "period": "year"
+    }
+   ],
+   "workplace": "workplaceType 'Hybrid', isRemote True"
+  },
+  "title": "Software Engineer, Android",
+  "url": "https://jobs.ashbyhq.com/ramp/f564dcf9-9390-4a3f-896f-8047a5086040"
+ },
+ {
+  "checks": {
+   "listed": {
+    "check": "C1",
+    "method": "board list",
+    "reason": "in a board list that passed S2; Ashby has no per-posting URL, so the list is the only source",
+    "result": "supported"
+   }
+  },
+  "claims": {
+   "asked_at": "2026-12-05T23:18:56Z",
+   "envelope": "claude/lever_spotify_ced2c220-6b5c-4e74-8e06-37d50985097c.envelope.json",
+   "fields": {},
+   "prompt_sha256": "5b730fb8873c008e1aa677f88b0512e7a9b9e5fe3e56703ff80bb38c7db420e0",
+   "reason": "invalid reply: the answer is wrapped in a code fence, not JSON only",
+   "result": "failed"
+  },
+  "posting": "lever:spotify:ced2c220-6b5c-4e74-8e06-37d50985097c",
+  "score": 6,
+  "source_fields": {
+   "pay": [],
+   "workplace": "workplaceType 'remote'"
+  },
+  "title": "Backend Engineer - Data Infrastructure",
+  "url": "https://jobs.lever.co/spotify/ced2c220-6b5c-4e74-8e06-37d50985097c"
+ }
+]

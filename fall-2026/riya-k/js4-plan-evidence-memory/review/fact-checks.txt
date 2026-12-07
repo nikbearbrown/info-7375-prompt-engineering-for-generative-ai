@@ -1,0 +1,25 @@
+# Fact checks of review findings 11, 12, 14, 15 against JS2's saved files
+# run by Claude Code in Riya's session, 2026-11-30T20:02Z
+
+$ cat js2-loop-tools-diff/runs/raw/ashby-notarealco-js2-20261110T194501Z-live-day2-a1.json
+Not Found
+$ grep notarealco js2 day-2 report
+| ashby:notarealco-js2 | failed | 404 | 1 | null |  | HTTP 404 (4xx: not retried) |
+- `ashby:notarealco-js2`: failed: HTTP 404 (4xx: not retried)
+$ ls js2 raw (day 2)
+ashby-notarealco-js2-20261110T194501Z-live-day2-a1.json
+ashby-notion-20261110T194501Z-live-day2-a1.json
+ashby-openai-20261110T194501Z-live-day2-a1.json
+greenhouse-anthropic-20261110T194501Z-live-day2-a1.json
+greenhouse-databricks-20261110T194501Z-live-day2-a1.json
+smartrecruiters-hubspot-20261110T194501Z-live-day2-a1.json
+$ postings / with content / has compensation field
+greenhouse-databricks 914 914 False
+greenhouse-anthropic 677 677 False
+ashby-openai 830 830 False
+ashby-notion 155 155 False
+$ grep URL builders in js3/ats.py
+39:    return f"https://boards-api.greenhouse.io/v1/boards/{_q(board)}/jobs?content=true"
+54:    return f"https://api.ashbyhq.com/posting-api/job-board/{_q(board)}"
+$ grep sha256 in js2 trace
+0
