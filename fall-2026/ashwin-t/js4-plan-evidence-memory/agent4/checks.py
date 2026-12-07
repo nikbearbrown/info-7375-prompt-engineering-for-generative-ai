@@ -105,11 +105,15 @@ def liveness_sample(claims: list, compared: dict) -> list:
 
 def per_job(coord, board: str, job_id: str, category: str) -> dict:
     """A separate request and a separate parse: does the source list this id right now?"""
-    res = coord.get(job_url(board, job_id), category, f"job__greenhouse__{board}__{job_id}__{category}")
+    url = job_url(board, job_id)
+    res = coord.get(url, category, f"job__greenhouse__{board}__{job_id}__{category}")
+    original = getattr(coord, "source_times", {}).get(url) if res["outcome"] == "http" else None
     out = {"board": board, "id": job_id, "url": res["url"], "category": category, "outcome": res["outcome"],
-           "checked_utc": utc_now(),
+           "checked_utc": original or utc_now(),
            "http_status": res.get("status"), "raw": res.get("raw"), "response_sha256": res.get("sha256"),
            "retried": res.get("retried")}
+    if original:  # SEEDED replay (PLAN section 7): original response time above, replay execution time here
+        out["replayed_utc"] = utc_now()
     if res["outcome"] != "http":
         out.update(result="insufficient", why=f"no response ({res.get('failure') or res.get('why')})")
     elif res["status"] == 200:
