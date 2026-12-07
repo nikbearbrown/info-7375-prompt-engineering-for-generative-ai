@@ -43,7 +43,10 @@ class Replay(unittest.TestCase):
         sroot = self.root / replay.SEEDED_ROOT
         self.assertEqual(replay.replay_day(self.root, 1, sleep=lambda s: None), 0)
         d1 = "day1-2026-11-09T20-21-52Z-seeded"
-        self.assertIn("SEEDED", (sroot / "runs" / d1 / "report.md").read_text())
+        r1 = (sroot / "runs" / d1 / "report.md").read_text()
+        self.assertIn("SEEDED", r1)
+        self.assertNotIn("HTTP None", r1)                                  # no saved per-job response on day 1
+        self.assertIn("the individual recheck got no response (check: insufficient)", r1)
         approve(sroot, d1, "Test Student", "fixture approval")
         self.assertEqual(commit(sroot, d1, memory_store(sroot)), 0)
         self.assertEqual(replay.replay_day(self.root, 2, sleep=lambda s: None), 0)

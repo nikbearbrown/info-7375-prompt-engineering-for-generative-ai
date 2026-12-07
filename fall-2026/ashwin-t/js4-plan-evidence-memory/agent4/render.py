@@ -60,7 +60,10 @@ def report(manifest: dict, compared: dict, claims: list, checks: dict, absence: 
             tag = f"- [{c['claim_id']}]"
             if c["kind"] == "listed":
                 lv = checks[c["claim_id"]].get("liveness")
-                if lv:
+                if lv and lv["http_status"] is None:
+                    L.append(f"{tag} Still listed: observed in the board list; the individual recheck got no response "
+                             f"(check: {r})")
+                elif lv:
                     L.append(f"{tag} Still listed: individually rechecked, HTTP {lv['http_status']} (check: {r})")
                 else:
                     L.append(f"{tag} Still listed: observed in the board list, not individually rechecked (check: {r})")
