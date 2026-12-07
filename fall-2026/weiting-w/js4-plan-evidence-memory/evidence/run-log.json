@@ -2,7 +2,7 @@
  "plan_version": "P-v7",
  "invocation": "(plain)",
  "rule1_mode": "declared_roots",
- "started_at": "2026-12-07T02:43:02Z",
+ "started_at": "2026-12-07T02:44:25Z",
  "shape": {
   "ok": true,
   "order": [
@@ -36,7 +36,7 @@
  "steps": [
   {
    "id": "V1",
-   "seconds": 0.01,
+   "seconds": 0.02,
    "summary": {
     "files": 5,
     "all_match": true
@@ -44,7 +44,7 @@
   },
   {
    "id": "C1",
-   "seconds": 0.05,
+   "seconds": 0.06,
    "summary": {
     "postings": 452,
     "without_body": 157,
@@ -53,7 +53,7 @@
   },
   {
    "id": "D1",
-   "seconds": 0.0,
+   "seconds": 0.01,
    "summary": {
     "postings": 163,
     "observed_at": "2026-10-31",
@@ -62,7 +62,7 @@
   },
   {
    "id": "F1",
-   "seconds": 0.11,
+   "seconds": 0.12,
    "summary": {
     "filter_version": "F-v2",
     "counts": {
@@ -76,7 +76,7 @@
   },
   {
    "id": "I1",
-   "seconds": 0.19,
+   "seconds": 0.18,
    "summary": {
     "bodies_scanned": 295,
     "hits": 0,
@@ -120,22 +120,22 @@
   },
   {
    "id": "T1",
-   "seconds": 0.19,
+   "seconds": 0.14,
    "summary": {
     "server": "toolserver.server",
     "postings": 24,
     "transcript": "evidence/tool-honest.jsonl",
-    "child_seconds": 0.176
+    "child_seconds": 0.134
    }
   },
   {
    "id": "T2",
-   "seconds": 0.2,
+   "seconds": 0.16,
    "summary": {
     "server": "planted.server",
     "postings": 24,
     "transcript": "evidence/tool-planted.jsonl",
-    "child_seconds": 0.19,
+    "child_seconds": 0.144,
     "plant": "adds 5 to the reported `total` and leaves the evidence trace untouched, so the claim no longer follows from the trace"
    }
   },
@@ -152,7 +152,7 @@
   },
   {
    "id": "E1",
-   "seconds": 0.28,
+   "seconds": 0.2,
    "summary": {
     "separating": [
      "K1_recomputed_locally",
@@ -167,7 +167,7 @@
   },
   {
    "id": "M1",
-   "seconds": 0.0,
+   "seconds": 0.01,
    "summary": {
     "version": 1,
     "facts": 20,
@@ -196,7 +196,7 @@
   },
   {
    "id": "M3",
-   "seconds": 0.03,
+   "seconds": 0.07,
    "summary": {
     "changed": 8,
     "added": 56,
@@ -212,7 +212,7 @@
   },
   {
    "id": "W1",
-   "seconds": 3.82,
+   "seconds": 3.52,
    "summary": {
     "findings": 302,
     "torn": 0,
@@ -234,18 +234,16 @@
   },
   {
    "id": "W2",
-   "seconds": 1.73,
+   "seconds": 1.79,
    "summary": {
     "attempts": 3,
-    "attempts_that_tore": [
-     3
-    ],
-    "p3": "reproduced"
+    "attempts_that_tore": [],
+    "p3": "did not reproduce"
    }
   },
   {
    "id": "X1",
-   "seconds": 0.23,
+   "seconds": 0.29,
    "summary": {
     "postings": 452,
     "gone_postings_also_claimed": 23,
@@ -273,7 +271,7 @@
   },
   {
    "id": "X3",
-   "seconds": 0.58,
+   "seconds": 0.64,
    "summary": {
     "checks_run": 6,
     "separating": [
@@ -822,25 +820,25 @@
   {
    "budget": "wall_seconds_total",
    "limit": 600,
-   "observed": 7.506112085999575,
+   "observed": 7.309424459994261,
    "binding": false
   },
   {
    "budget": "wall_seconds_step",
    "limit": 180,
-   "observed": 3.82,
+   "observed": 3.52,
    "binding": false
   },
   {
    "budget": "bytes_read",
    "limit": 134217728,
-   "observed": 53485164,
+   "observed": 53482774,
    "binding": false
   },
   {
    "budget": "bytes_written",
    "limit": 16777216,
-   "observed": 3982739,
+   "observed": 3982228,
    "binding": false
   },
   {
