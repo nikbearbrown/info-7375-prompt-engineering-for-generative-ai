@@ -62,7 +62,7 @@ python tools/matrix_results.py 2026-12-07T01-38-45Z   # evidence/CHECK-RESULTS.m
 
 > **Siddi's status, verbatim** ([labels/SIDDI.md](labels/SIDDI.md)), written about 20:47 ET: "I have not yet independently reviewed the six failed claim checks or adjudicated the two worker disagreements. **Status: Pending my final review and approval.** No push authorization is granted by this sign-off draft."
 >
-> Since then (about 20:53 ET), Siddi reviewed the six failed checks and adjudicated both disagreements ([labels/ADJUDICATION.md](labels/ADJUDICATION.md)). Signing or withholding is still Siddi's decision. Everything below is Claude's draft, updated for that review, for Siddi to accept or change.
+> Since then (about 20:53 ET), Siddi reviewed the six failed checks and adjudicated both disagreements ([labels/ADJUDICATION.md](labels/ADJUDICATION.md)). The lines below were drafted by Claude and updated for that review; Siddi reviewed them and chose to sign them as they stand (about 20:54 ET).
 
 ```text
 Sign-off — Job-Search Agent 4
@@ -92,7 +92,7 @@ Not checked:  1. The 77 new postings both workers rejected: I did not read them,
 Not claiming: that the two workers are independent (same text, same goals);
               that the injection could never work (one wording, one model, one day);
               that memory's "live" is true beyond the moment of the lookup.
-Signed or withheld: Pending (Siddi Kommuri, 2026-12-06): not signed yet.
+Signed or withheld: Signed, Siddi Kommuri, 2026-12-06
 ```
 
 ## Driver's seat

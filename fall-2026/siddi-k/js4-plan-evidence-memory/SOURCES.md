@@ -26,6 +26,8 @@
   - FRICTIONAL.md, the driver's-seat reason, a provisional verdict on the two disputed postings, and the sign-off status ("pending"), all saved verbatim.
   - One attribution fix in FRICTIONAL, approved by Siddi; two other suggested corrections declined, so those words stand as written.
   - A go-ahead for the 2-request supplementary Canva lookup.
+  - The adjudication of the two disputed postings and the review of the six failed checks, saved verbatim (`labels/ADJUDICATION.md`); the "found but inactive counts as gone" rule (PLAN v3).
+  - Signing the README sign-off as drafted (Claude's lines, updated for Siddi's review).
 
 ## What Claude contributed
 
