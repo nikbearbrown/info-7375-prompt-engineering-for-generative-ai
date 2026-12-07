@@ -25,7 +25,18 @@
 
 ## Part 2 — My reflections (Aditya)
 
-*To be written by Aditya, in Aditya's own words:*
-- *What surprised me:*
-- *Which review criticism I found most convincing, and why:*
-- *What I would do differently:*
+*Written by Aditya and pasted into chat on 2026-12-06; transcribed verbatim with no edits.*
+
+One thing I realized through this assignment is how easy it is to assume that an AI agent is reliable just because it has multiple checks in place.
+
+Of the 11 issues raised by the reviewer, I would probably have missed the memory writing issue myself. I would have been satisfied knowing there was a verification step, without questioning whether it was happening at the right time. This made me appreciate the value of having an independent reviewer before even starting to code.
+
+What surprised me was Claude being right while my checker was wrong, especially in the sponsorship and prompt injection tests. I went into this assignment assuming that deterministic checks would be more reliable than AI, but clearly, that depends on how well those checks are designed.
+
+The idea of "fresh isn't true" personally resonated with me. As someone currently looking for a full-time job, I know how frustrating it is to come across job postings that are no longer active. Seeing 164 outdated postings in the agent's memory made me question how much I would trust a similar tool in my own job search.
+
+Claude did most of the work in terms of planning, coding and documentation. My role was more about making decisions, setting up the review process and evaluating the feedback.
+
+If I were to do this again, I would spend more time questioning the checks themselves rather than just the AI outputs. I would also consider more realistic failure scenarios, such as a worker timing out, which we hadn't anticipated.
+
+My biggest takeaway is that building an AI agent is relatively easy today, but building one that I would personally trust is a completely different challenge.
