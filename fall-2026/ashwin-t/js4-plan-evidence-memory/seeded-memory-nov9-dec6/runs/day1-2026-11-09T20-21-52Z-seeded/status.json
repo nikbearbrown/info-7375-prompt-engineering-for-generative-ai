@@ -1,0 +1,71 @@
+{
+ "audit_passed": true,
+ "boards": {
+  "greenhouse/hubspotjobs": {
+   "meta_total": 126,
+   "observed_utc": "2026-11-09T20:21:52Z",
+   "source_raw": "raw/list__greenhouse__hubspotjobs__attempt-1.json",
+   "source_sha256": "2fd017a3782c98082bc33e6b9732232458f1b6181b81fecb0c64a16dd06b21db",
+   "usable": true,
+   "why": []
+  },
+  "greenhouse/klaviyo": {
+   "meta_total": 151,
+   "observed_utc": "2026-11-09T20:21:52Z",
+   "source_raw": "raw/list__greenhouse__klaviyo__attempt-1.json",
+   "source_sha256": "47d4b625b927280a31f37b2487e6c9825e3811b901e9c829d2637ba08aa12484",
+   "usable": true,
+   "why": []
+  }
+ },
+ "exit_code": 0,
+ "finished_utc": "2026-12-07T00:25:19Z",
+ "mode": "seeded",
+ "run_id": "day1-2026-11-09T20-21-52Z-seeded",
+ "status": "awaiting-approval",
+ "summary": [
+  "  greenhouse/klaviyo: usable=True ",
+  "  greenhouse/hubspotjobs: usable=True ",
+  "  attempts 6/12; audit passed=True (0 failures); run folder /Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/.claude/worktrees/js4-plan-evidence-memory-37d0db/fall-2026/ashwin-t/js4-plan-evidence-memory/seeded-memory-nov9-dec6/runs/day1-2026-11-09T20-21-52Z-seeded"
+ ],
+ "usage": {
+  "by_category": {
+   "collection": {
+    "initial": 2,
+    "retries": 0
+   },
+   "historical": {
+    "initial": 0,
+    "retries": 0
+   },
+   "liveness": {
+    "initial": 2,
+    "retries": 2
+   }
+  },
+  "elapsed_seconds": 2.878,
+  "max_attempts": 12,
+  "total": 6,
+  "wall_seconds": 120.0
+ },
+ "watchers": {
+  "hubspotjobs": {
+   "collected": "complete",
+   "notes": {
+    "from_revision": 0,
+    "rebases": 0,
+    "result": "committed",
+    "revision": 1
+   }
+  },
+  "klaviyo": {
+   "collected": "complete",
+   "notes": {
+    "from_revision": 1,
+    "rebases": 1,
+    "result": "committed",
+    "revision": 2
+   }
+  }
+ }
+}
