@@ -89,7 +89,7 @@
       "secondaryLocations": null,
       "location": null
      },
-     "note": "insufficient: this board sent no isRemote field for this posting. Its workplaceType is 'remote', which this claim does not read -- the claim is generated from one field on purpose, so that the check has another to read."
+     "note": "insufficient: this board sent no isRemote field for this posting. Its workplaceType is 'remote', and this claim deliberately does not read it: it is the only workplace field this board ships, so a claim built on it would have nothing to be checked against. Measured (A12): of 85 postings on this board the body mentions a workplace word for 3, and for 1 of those 3 the body and the field disagree."
     },
     "location": {
      "posting": "lever:9899871a-4307-4367-9f74-039569d7a650",
@@ -110,15 +110,19 @@
      "posting": "lever:9899871a-4307-4367-9f74-039569d7a650",
      "board": "lever:spotify",
      "claim": "pay",
-     "value": "$132,948 - $189,927",
-     "basis": "body-span",
-     "span": "The United States base range for this position is $132,948 - $189,927 plus equity.",
+     "value": "insufficient",
+     "basis": "body",
+     "span": null,
      "trace": {
-      "matched": "$132,948 - $189,927",
-      "start": 1096,
-      "end": 1115
+      "matched": null,
+      "figures_rejected": [
+       {
+        "figure": "$132,948 - $189,927",
+        "why": "no pay word in the same sentence"
+       }
+      ]
      },
-     "note": "the figure the posting prints, not a figure for the role"
+     "note": "insufficient: 1 currency figure(s) in the text and none of them survives the pay tests (A12). Not 'unpaid' and not 'undisclosed by policy'."
     },
     "work_authorization": {
      "posting": "lever:9899871a-4307-4367-9f74-039569d7a650",
@@ -247,15 +251,31 @@
      "posting": "ashby:5598f7b8-4ae2-4105-a2b4-2d0f55c54c40",
      "board": "ashby:ramp",
      "claim": "pay",
-     "value": "$275",
-     "basis": "body-span",
-     "span": "We automate how over $275B in annualized spend flows in and out of 85,000+ companies: authorizing payments, flagging risk, categorizing spend, and closing books.",
+     "value": "insufficient",
+     "basis": "body",
+     "span": null,
      "trace": {
-      "matched": "$275",
-      "start": 162,
-      "end": 166
+      "matched": null,
+      "figures_rejected": [
+       {
+        "figure": "$275",
+        "why": "cut off before 'B'"
+       },
+       {
+        "figure": "$100",
+        "why": "a floor, not a figure: followed by '+'"
+       },
+       {
+        "figure": "$10,000",
+        "why": "no pay word in the same sentence"
+       },
+       {
+        "figure": "$4,000",
+        "why": "no pay word in the same sentence"
+       }
+      ]
      },
-     "note": "the figure the posting prints, not a figure for the role"
+     "note": "insufficient: 4 currency figure(s) in the text and none of them survives the pay tests (A12). Not 'unpaid' and not 'undisclosed by policy'."
     },
     "work_authorization": {
      "posting": "ashby:5598f7b8-4ae2-4105-a2b4-2d0f55c54c40",
@@ -356,7 +376,7 @@
       "secondaryLocations": null,
       "location": null
      },
-     "note": "insufficient: this board sent no isRemote field for this posting. Its workplaceType is 'hybrid', which this claim does not read -- the claim is generated from one field on purpose, so that the check has another to read."
+     "note": "insufficient: this board sent no isRemote field for this posting. Its workplaceType is 'hybrid', and this claim deliberately does not read it: it is the only workplace field this board ships, so a claim built on it would have nothing to be checked against. Measured (A12): of 85 postings on this board the body mentions a workplace word for 3, and for 1 of those 3 the body and the field disagree."
     },
     "location": {
      "posting": "lever:186b763a-2a61-4563-8813-ff6b40c9c8a7",
@@ -381,7 +401,8 @@
      "basis": "body",
      "span": null,
      "trace": {
-      "matched": null
+      "matched": null,
+      "figures_rejected": []
      },
      "note": "insufficient: no currency figure in the text. Not 'unpaid' and not 'undisclosed by policy'."
     },
@@ -484,7 +505,7 @@
       "secondaryLocations": null,
       "location": null
      },
-     "note": "insufficient: this board sent no isRemote field for this posting. Its workplaceType is 'hybrid', which this claim does not read -- the claim is generated from one field on purpose, so that the check has another to read."
+     "note": "insufficient: this board sent no isRemote field for this posting. Its workplaceType is 'hybrid', and this claim deliberately does not read it: it is the only workplace field this board ships, so a claim built on it would have nothing to be checked against. Measured (A12): of 85 postings on this board the body mentions a workplace word for 3, and for 1 of those 3 the body and the field disagree."
     },
     "location": {
      "posting": "lever:19c12e29-b6d4-4d97-9053-48238fb7c381",
@@ -509,7 +530,8 @@
      "basis": "body",
      "span": null,
      "trace": {
-      "matched": null
+      "matched": null,
+      "figures_rejected": []
      },
      "note": "insufficient: no currency figure in the text. Not 'unpaid' and not 'undisclosed by policy'."
     },

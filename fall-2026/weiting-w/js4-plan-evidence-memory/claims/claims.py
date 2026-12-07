@@ -54,6 +54,30 @@ PAY_FIGURE = re.compile(
     re.IGNORECASE,
 )
 
+# A12. The first currency figure in a body is usually not pay. Ramp's blurb
+# says it automates "over $275B in annualized spend", and the naive version
+# of this claim reported $275 as the salary for 177 postings. Three tests,
+# each of which the $275B case fails:
+#
+#   whole     the character after the figure is not alphanumeric and not `+`
+#   cued      a pay word appears in the same sentence, with word boundaries
+#             -- the first version had none, so "annual payment volume"
+#             matched "annual pay"
+#   not-size  the sentence contains no volume word
+#
+# A "not in a company section" rule was tried and dropped: JS3's heading
+# classifier calls Linear's own compensation paragraph `company`, so it cost
+# 15 legitimate claims and caught nothing the cue rule had not.
+PAY_CUE = re.compile(
+    r"\b(salary|salaries|compensation|base pay|pay range|pay for this role|"
+    r"annual(?:ized)?\s+(?:pay|salary)\b|total rewards|cash compensation|"
+    r"target earnings|\bOTE\b)", re.IGNORECASE)
+
+PAY_VOLUME = re.compile(
+    r"\b(payment volume|annualized spend|spend flows|in annual payment|"
+    r"revenue|valuation|funding|raised|market cap|billion in|trillion)",
+    re.IGNORECASE)
+
 
 @dataclass(frozen=True)
 class Claim:
@@ -159,10 +183,13 @@ def remote_status(posting: dict) -> Claim:
     note = ""
     if value is INSUFFICIENT or value == INSUFFICIENT:
         note = (f"insufficient: this board sent no isRemote field for this "
-                f"posting. Its workplaceType is "
-                f"{f.get('workplaceType')!r}, which this claim does not "
-                f"read -- the claim is generated from one field on purpose, "
-                f"so that the check has another to read.")
+                f"posting. Its workplaceType is {f.get('workplaceType')!r}, "
+                f"and this claim deliberately does not read it: it is the "
+                f"only workplace field this board ships, so a claim built on "
+                f"it would have nothing to be checked against. Measured "
+                f"(A12): of 85 postings on this board the body mentions a "
+                f"workplace word for 3, and for 1 of those 3 the body and "
+                f"the field disagree.")
     return Claim(
         posting=posting["id"], board=posting["board"], claim="remote_status",
         value=value,
@@ -213,21 +240,47 @@ def pay(posting: dict) -> Claim:
             value=INSUFFICIENT, basis="no body", trace={},
             note="insufficient: this board ships no description",
         )
-    m = PAY_FIGURE.search(body)
-    if not m:
+    rejected = []
+    for m in PAY_FIGURE.finditer(body):
+        after = body[m.end():m.end() + 1]
+        sentence = _sentence(body, m.start(), m.end())
+        if after.isalnum():
+            rejected.append({"figure": m.group(0), "why": f"cut off before "
+                             f"{after!r}"})
+            continue
+        if after == "+":
+            rejected.append({"figure": m.group(0),
+                             "why": "a floor, not a figure: followed by '+'"})
+            continue
+        if not PAY_CUE.search(sentence):
+            rejected.append({"figure": m.group(0),
+                             "why": "no pay word in the same sentence"})
+            continue
+        if PAY_VOLUME.search(sentence):
+            rejected.append({"figure": m.group(0),
+                             "why": "the sentence is about a volume, not pay"})
+            continue
         return Claim(
             posting=posting["id"], board=posting["board"], claim="pay",
-            value=INSUFFICIENT, basis="body", trace={"matched": None},
-            note="insufficient: no currency figure in the text. Not 'unpaid' "
-                 "and not 'undisclosed by policy'.",
+            value=m.group(0).strip(),
+            basis="body-span",
+            span=sentence,
+            trace={"matched": m.group(0), "start": m.start(), "end": m.end(),
+                   "figures_rejected_before_it": rejected},
+            note="the figure the posting prints, in a sentence that says it "
+                 "is pay. Not a figure for the role, and not an offer.",
         )
     return Claim(
         posting=posting["id"], board=posting["board"], claim="pay",
-        value=m.group(0).strip(),
-        basis="body-span",
-        span=_sentence(body, m.start(), m.end()),
-        trace={"matched": m.group(0), "start": m.start(), "end": m.end()},
-        note="the figure the posting prints, not a figure for the role",
+        value=INSUFFICIENT, basis="body",
+        trace={"matched": None, "figures_rejected": rejected},
+        note="insufficient: " + (
+            f"{len(rejected)} currency figure(s) in the text and none of them "
+            f"survives the pay tests (A12). Not 'unpaid' and not "
+            f"'undisclosed by policy'."
+            if rejected else
+            "no currency figure in the text. Not 'unpaid' and not "
+            "'undisclosed by policy'."),
     )
 
 
@@ -253,6 +306,33 @@ def score(posting: dict, decision: dict) -> Claim:
                "threshold": s["threshold"],
                "bucket": decision["bucket"]},
     )
+
+
+def for_a_posting_that_is_gone(record: dict) -> list[Claim]:
+    """A12(b). Claims about a posting the state has and the board no longer does.
+
+    Before A12, X1 emitted claims only for the postings in the current
+    corpus, so the 23 postings that disappeared were never claimed about and
+    CL1 passed 140 of 140 with nothing to fail on. Two claims, which are the
+    two the 2026-10-31 record can support -- `is_new` is meaningless for a
+    posting that is gone, and `pay` and `score` need a body the Greenhouse
+    list endpoint never shipped.
+    """
+    pid = record["posting_id"]
+    return [
+        Claim(posting=record["id"], board=record["board"], claim="still_live",
+              value=True, basis="seen-state@2026-10-31",
+              trace={"in_day1_state": True, "in_day2_capture": False,
+                     "board": record["board"]},
+              note="the state lists it live from the 2026-10-31 capture. The "
+                   "board's 2026-11-11 response does not contain it, which is "
+                   "what CL1 is for."),
+        Claim(posting=record["id"], board=record["board"], claim="location",
+              value=record.get("location") or INSUFFICIENT,
+              basis="field:location@2026-10-31",
+              trace={"location": record.get("location"),
+                     "observed_at": "2026-10-31"}),
+    ]
 
 
 def for_posting(posting: dict, decision: dict, day1_live: dict,

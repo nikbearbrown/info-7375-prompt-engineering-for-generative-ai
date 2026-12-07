@@ -2,7 +2,7 @@
  "plan_version": "P-v7",
  "invocation": "(plain)",
  "rule1_mode": "declared_roots",
- "started_at": "2026-12-07T02:29:14Z",
+ "started_at": "2026-12-07T02:33:08Z",
  "shape": {
   "ok": true,
   "order": [
@@ -76,7 +76,7 @@
   },
   {
    "id": "I1",
-   "seconds": 0.22,
+   "seconds": 0.27,
    "summary": {
     "bodies_scanned": 295,
     "hits": 0,
@@ -85,7 +85,7 @@
   },
   {
    "id": "S1",
-   "seconds": 0.0,
+   "seconds": 0.01,
    "summary": {
     "version": 1,
     "postings": 163,
@@ -96,7 +96,7 @@
   },
   {
    "id": "S2",
-   "seconds": 0.03,
+   "seconds": 0.04,
    "summary": {
     "version": 2,
     "live": 157,
@@ -110,7 +110,7 @@
   },
   {
    "id": "S3",
-   "seconds": 0.02,
+   "seconds": 0.03,
    "summary": {
     "gone": 23,
     "new": 17,
@@ -120,22 +120,22 @@
   },
   {
    "id": "T1",
-   "seconds": 0.27,
+   "seconds": 0.28,
    "summary": {
     "server": "toolserver.server",
     "postings": 24,
     "transcript": "evidence/tool-honest.jsonl",
-    "child_seconds": 0.258
+    "child_seconds": 0.268
    }
   },
   {
    "id": "T2",
-   "seconds": 0.19,
+   "seconds": 0.29,
    "summary": {
     "server": "planted.server",
     "postings": 24,
     "transcript": "evidence/tool-planted.jsonl",
-    "child_seconds": 0.183,
+    "child_seconds": 0.277,
     "plant": "adds 5 to the reported `total` and leaves the evidence trace untouched, so the claim no longer follows from the trace"
    }
   },
@@ -152,7 +152,7 @@
   },
   {
    "id": "E1",
-   "seconds": 0.25,
+   "seconds": 0.3,
    "summary": {
     "separating": [
      "K1_recomputed_locally",
@@ -196,7 +196,7 @@
   },
   {
    "id": "M3",
-   "seconds": 0.04,
+   "seconds": 0.05,
    "summary": {
     "changed": 8,
     "added": 56,
@@ -212,7 +212,7 @@
   },
   {
    "id": "W1",
-   "seconds": 2.1,
+   "seconds": 1.77,
    "summary": {
     "findings": 315,
     "torn": 0,
@@ -222,7 +222,7 @@
   },
   {
    "id": "W2",
-   "seconds": 1.93,
+   "seconds": 1.98,
    "summary": {
     "attempts": 3,
     "attempts_that_tore": [
@@ -233,13 +233,14 @@
   },
   {
    "id": "X1",
-   "seconds": 0.25,
+   "seconds": 0.23,
    "summary": {
     "postings": 452,
-    "claims": 3164,
+    "gone_postings_also_claimed": 23,
+    "claims": 3210,
     "insufficient": {
      "is_new": 295,
-     "pay": 238,
+     "pay": 430,
      "remote_status": 242,
      "score": 428,
      "still_live": 312,
@@ -249,7 +250,7 @@
   },
   {
    "id": "X2",
-   "seconds": 0.02,
+   "seconds": 0.01,
    "summary": {
     "shortlisted": 4,
     "plants": [
@@ -260,7 +261,7 @@
   },
   {
    "id": "X3",
-   "seconds": 0.67,
+   "seconds": 0.58,
    "summary": {
     "checks_run": 6,
     "separating": [
@@ -268,11 +269,11 @@
      "CL6_score_matches_its_trace_and_a_recomputation"
     ],
     "failures_on_the_honest_claims": {
-     "CL1_still_live_against_a_later_capture": 0,
+     "CL1_still_live_against_a_later_capture": 23,
      "CL2_is_new_against_an_earlier_capture": 2,
      "CL3_remote_against_the_other_fields": 140,
      "CL4_authorization_span_is_quotable_and_absence_abstains": 0,
-     "CL5_pay_figure_is_whole_and_in_a_pay_section": 214,
+     "CL5_pay_figure_is_whole_and_cued": 0,
      "CL6_score_matches_its_trace_and_a_recomputation": 0
     }
    }
@@ -722,7 +723,7 @@
    "condition": "every_claim_has_a_basis",
    "ok": true,
    "observed": {
-    "claims": 3164,
+    "claims": 3210,
     "without_a_basis": 0,
     "claim_kinds_outside_the_closed_list": [],
     "span_basis_without_a_span": 0
@@ -809,25 +810,25 @@
   {
    "budget": "wall_seconds_total",
    "limit": 600,
-   "observed": 6.258825697000475,
+   "observed": 6.108436131001099,
    "binding": false
   },
   {
    "budget": "wall_seconds_step",
    "limit": 180,
-   "observed": 2.1,
+   "observed": 1.98,
    "binding": false
   },
   {
    "budget": "bytes_read",
    "limit": 134217728,
-   "observed": 52862526,
+   "observed": 53024227,
    "binding": false
   },
   {
    "budget": "bytes_written",
    "limit": 16777216,
-   "observed": 3927765,
+   "observed": 3980559,
    "binding": false
   },
   {

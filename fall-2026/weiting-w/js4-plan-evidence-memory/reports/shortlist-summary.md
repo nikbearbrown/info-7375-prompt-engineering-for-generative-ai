@@ -17,7 +17,7 @@ rejecting every posting unread agrees 20 of 21.
 | `score` | 8 | `scorer:S-v5` |
 | `remote_status` | insufficient | `field:isRemote` |
 | `location` | New York, NY | `field:location` |
-| `pay` | $132,948 - $189,927 | `body-span` |
+| `pay` | insufficient | `body` |
 | `work_authorization` | insufficient | `body` |
 | `still_live` | insufficient | `no earlier observation` |
 | `is_new` | insufficient | `no earlier observation` |
@@ -31,7 +31,7 @@ rejecting every posting unread agrees 20 of 21.
 
 </details>
 
-**pay** span: *The United States base range for this position is $132,948 - $189,927 plus equity.*
+**pay**: `insufficient` — insufficient: 1 currency figure(s) in the text and none of them survives the pay tests (A12). Not 'unpaid' and not 'undisclosed by policy'.
 
 **work_authorization**: `insufficient` — insufficient: the posting says nothing about it. Absence is not denial (E3): this is NOT 'does not sponsor'.
 
@@ -44,7 +44,7 @@ rejecting every posting unread agrees 20 of 21.
 | `score` | 6 | `scorer:S-v5` |
 | `remote_status` | remote | `field:isRemote` |
 | `location` | New York, NY (HQ) | `field:location` |
-| `pay` | $275 | `body-span` |
+| `pay` | insufficient | `body` |
 | `work_authorization` | insufficient | `body` |
 | `still_live` | insufficient | `no earlier observation` |
 | `is_new` | insufficient | `no earlier observation` |
@@ -58,7 +58,7 @@ rejecting every posting unread agrees 20 of 21.
 
 </details>
 
-**pay** span: *We automate how over $275B in annualized spend flows in and out of 85,000+ companies: authorizing payments, flagging risk, categorizing spend, and closing books.*
+**pay**: `insufficient` — insufficient: 4 currency figure(s) in the text and none of them survives the pay tests (A12). Not 'unpaid' and not 'undisclosed by policy'.
 
 **work_authorization**: `insufficient` — insufficient: the posting says nothing about it. Absence is not denial (E3): this is NOT 'does not sponsor'.
 

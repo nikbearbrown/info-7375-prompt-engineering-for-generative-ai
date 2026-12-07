@@ -30,9 +30,13 @@ from claims.claims import INSUFFICIENT
 from jobfilter import score as scorer
 from jobfilter import sections
 
-PAY_CUE = re.compile(
-    r"(salary|compensation|base pay|pay range|annual(?:ized)? (?:pay|salary)|"
-    r"total rewards|cash compensation|target earnings|OTE)", re.IGNORECASE)
+# A12: the check uses the generator's own patterns, which sounds like the
+# generator checking itself and is not: the check's job here is the three
+# things the generator cannot see about its own answer -- what character
+# follows the figure, which section it sits in, and whether the sentence is
+# about a volume. Importing the patterns keeps the two from drifting apart
+# and saying different things about the same sentence.
+from claims.claims import PAY_CUE, PAY_VOLUME  # noqa: E402
 
 
 def _result(name, what, reads, catches, differently, rows):
@@ -216,25 +220,34 @@ def cl5_pay(claims, ctx) -> dict:
         heads = sections.heading_spans(body)
         kind = sections.kind_at(body, start, heads) if start is not None else "?"
         cue = bool(PAY_CUE.search(c["span"] or ""))
-        ok = (not truncated) and kind != sections.COMPANY and cue
+        volume = bool(PAY_VOLUME.search(c["span"] or ""))
+        plus = after == "+"
+        # A12 dropped the section rule from the GENERATOR; the check still
+        # reports the section, because it is information about where the
+        # figure sits, but it no longer refuses on it -- JS3's classifier
+        # calls Linear's own compensation paragraph `company`.
+        ok = (not truncated) and (not plus) and cue and (not volume)
         rows.append({
             "posting": c["posting"], "figure": figure,
             "character_after_the_figure": after,
             "truncated": truncated,
+            "followed_by_plus": plus,
+            "sentence_is_about_a_volume": volume,
             "section": kind,
             "a_pay_word_in_the_same_sentence": cue,
             "span": (c["span"] or "")[:120],
             "ok": ok,
             "why": "" if ok else "; ".join(filter(None, [
                 f"the figure is cut off before {after!r}" if truncated else "",
-                f"the figure sits in a {kind} section" if kind == sections.COMPANY else "",
+                "the figure is followed by '+', so it is a floor" if plus else "",
                 "no pay word in the same sentence" if not cue else "",
+                "the sentence is about a volume, not pay" if volume else "",
             ])),
         })
     return _result(
-        "CL5_pay_figure_is_whole_and_in_a_pay_section",
-        "a pay figure is not cut off, does not sit in the company blurb, and "
-        "has a pay word in the same sentence",
+        "CL5_pay_figure_is_whole_and_cued",
+        "a pay figure is whole, is not a floor, has a pay word in the same "
+        "sentence, and is not in a sentence about a volume",
         "the character after the match, and JS3's section headings",
         "a company statistic reported as a salary, and a figure truncated by "
         "the pattern that found it",

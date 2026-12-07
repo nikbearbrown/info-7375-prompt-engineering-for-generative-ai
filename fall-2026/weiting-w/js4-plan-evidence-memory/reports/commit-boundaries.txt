@@ -137,10 +137,25 @@ has code  acb86274  JS4: the code for A9 and A10 -- the two-day diff is two real
 
 doc-only  36c1efd7  JS4: amendment A11 -- the document and the prediction, before the code
 
+has code  53875bbe  JS4: the code for A11 -- the matrix over the claims, and three findings in it
+             claims/__init__.py
+             claims/claims.py
+             plan/conditions.py
+             plan/plan.json
+             plan/steps/x1_emit_claims.py
+             plan/steps/x2_summarise.py
+             plan/steps/x3_claim_checks.py
+             tests/test_claims.py
+             tests/test_readme_claims.py
+             tests/test_run_results.py
+             tools/claim_checks.py
+
+doc-only  ab3cde8c  JS4: amendment A12 -- the document and the prediction, before the code
+
 summary
 
-  commits touching this folder        18
-  document-only commits              7
+  commits touching this folder        20
+  document-only commits              8
   commits whose message is false     3
 
   the gate commit, d85c9391, contains exactly:

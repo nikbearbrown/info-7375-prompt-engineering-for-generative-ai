@@ -57,7 +57,7 @@ not rewrite the history to make it look clean.
 ```
 cd fall-2026/weiting-w/js4-plan-evidence-memory
 python3 -m pip install -r requirements-dev.txt
-python3 -m pytest -q                      # 209 tests
+python3 -m pytest -q                      # 215 tests
 
 python3 -m plan.runner --shape-only       # PLAN.md section 7, then stop
 python3 -m plan.runner                    # halts at the human gate, exit 2
@@ -119,17 +119,17 @@ honest transcript and fails on the planted one**.
 
 `reports/claims-matrix.md`. Every claim the agent makes about a posting that I
 would act on, the check that supports it, and **why that check fails
-differently from whatever produced the claim**. 3,164 claims over 452
+differently from whatever produced the claim**. 3,210 claims over 452
 postings, 6 checks run.
 
 | claim | the check reads | failed, on honest claims |
 |---|---|---|
-| `still_live` | a **later** capture of the same board | 0 of 140 — and the pass is worthless, below |
+| `still_live` | a **later** capture of the same board | **23 of 163** |
 | `is_new` | an **earlier** capture, and `first_published` | **2 of 157** |
 | `location` | the response's other location fields | 0 |
 | `remote_status` | `workplaceType`, from the same response | **140 of 210** |
 | `work_authorization` | the posting bytes, as a substring test | 0 of 452 |
-| `pay` | the character after the figure, and the section | **214 of 214** |
+| `pay` | the character after the figure, and the sentence | 0 of 22 — after **A12**; it was 214 of 214 |
 | `score` | a recomputation, and the trace's own sum | 0 of 24 |
 
 Three of those rows are findings about the agent, not about the checks.
@@ -142,21 +142,38 @@ the reading under which those 140 are not a contradiction — `isRemote` may
 mean "has a remote option" — which I cannot settle from the bytes. Either
 way it is not a claim to act on.
 
-**`pay`: 214 of 214.** Not one pay claim survives its check. Ramp's company
-blurb says it automates *"over $275B in annualized spend"*; the generator
-takes the first currency figure in the body, so for **177 postings the pay it
-reports is `$275`** — a payment-volume statistic, truncated before the `B`. A
-check that fires on 100% of a claim's instances has not found edge cases; it
-has found that the claim was never supported. Amendment **A12** fixes the
-generator.
+**`pay`: it was 214 of 214.** Not one pay claim survived its check. Ramp's
+company blurb says it automates *"over $275B in annualized spend"*; the
+generator took the first currency figure in the body, so for **177 postings
+the pay it reported was `$275`** — a payment-volume statistic, truncated
+before the `B`. A check that fires on 100% of a claim's instances has not
+found edge cases; it has found that the claim was never supported.
 
-**`still_live`: 0 of 140, and that pass means nothing.** 23 postings are
-listed live by the 2026-10-31 state and absent from the 2026-11-11 response —
-and the check never saw one of them, because claims are emitted for the
-postings in the *current* corpus and the 23 are not in it. The check is
-correct and the claim set it ran over was the one that could not contradict
-it. **A12** fixes that too. This is the same failure as `PLAN.md` §9.1, found
-one layer further out.
+Amendment **A12** replaced the generator: a figure must be whole, must not be
+a floor, must have a pay word in the same sentence, and must not be in a
+sentence about a volume. **22 claims where there were 214**, all from one
+sentence shape that two boards print — *"the expected cash compensation range
+for this role is $240,000—$320,000"* — and the check now rejects none of
+them. 430 of 452 pay claims are `insufficient`.
+
+**`still_live`: it was 0 of 140, and that pass meant nothing.** 23 postings
+are listed live by the 2026-10-31 state and absent from the 2026-11-11
+response — and the check never saw one of them, because claims were emitted
+for the postings in the *current* corpus and the 23 are not in it. The check
+was correct and the claim set it ran over was the one that could not
+contradict it. This is the same failure as `PLAN.md` §9.1, found one layer
+further out, and I would have shipped it as a green row.
+
+**A12** emits claims for the postings the state has and the board no longer
+does, so CL1 examines **163** and fails **23** — the same 23
+`reports/liveness-diff.md` names.
+
+**And what the shortlist can say after all that: less.** All four shortlisted
+postings now report `pay: insufficient` and `still_live: insufficient`. Before
+A12 all four had a pay figure, and every one of them was among the 214 the
+check rejected. The agent abstains on both of the things I would most want to
+know before spending an afternoon on an application. It is more honest than it
+was and it is less useful, and those are the same change.
 
 And the one that cost the most to admit: **none of the four shortlisted
 postings is on the board I have two captures of.** `still_live` is
@@ -164,7 +181,7 @@ postings is on the board I have two captures of.** `still_live` is
 posting I would actually act on.
 
 **Abstentions are values.** `insufficient` for 434 of 452 work-authorization
-claims and 238 of 452 pay claims. Absence is not denial (JS3's rule E3): 277
+claims and 430 of 452 pay claims. Absence is not denial (JS3's rule E3): 277
 postings with a body say nothing about sponsorship and **none of them says
 no**. Reporting that as "does not sponsor" would be the most consequential
 lie this agent could tell.
@@ -411,7 +428,7 @@ because a limit fitted to a result has stopped being a limit.
 different ways. The run opened no socket, so the run alone proves nothing
 (premortem P2).
 
-## Ten amendments, all before the gate
+## Twelve amendments, all before the gate
 
 Each has its predicted effect in `reports/a<N>-predicted-effect.txt`,
 committed before its code moved, and a test that pins it. Three of the six
@@ -430,6 +447,8 @@ document commits also carried code they should not have:
 | **A8** | A7's *explanation* was wrong; the race is not determined by the machine. Measured over 12 repeats | the next run on the same machine, which tore |
 | **A9** | the two-day memory becomes two *real* days: the seen-postings state over 2026-10-31 and 2026-11-11 | re-reading the assignment, which asks for a posting that is gone |
 | **A10** | §4.1 says who may change a budget, and a test walks git to check the protocol was followed | re-reading the assignment: "budgets and who can change them" |
+| **A11** | the matrix is about the *claims*, not only the scorer's arithmetic | re-reading the assignment, a third time |
+| **A12** | the pay and liveness generators were wrong; the checks found them | `reports/a11-observed.txt` |
 
 Four of A5's five predictions held and one was wrong — `bytes_read` landed
 *below* the range I committed to, in the direction I had not written a clause
@@ -478,4 +497,4 @@ caught it was running the same command twice.
 | `memory/facts.jsonl` | 96 facts in two versions: rules, buckets, board counts |
 | `memory/seen.jsonl` | 983 lines: the seen-postings state over two real days |
 | `notes/` | what the workers wrote, locked and unlocked |
-| `tests/` | 209 tests |
+| `tests/` | 215 tests |

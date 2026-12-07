@@ -74,19 +74,11 @@ def test_insufficient_is_a_value_and_carries_a_reason(claims):
     assert not missing, missing[:2]
 
 
-def test_the_lever_board_abstains_on_remote_while_saying_hybrid(claims):
-    """Found by the note requirement: the generator reads the wrong field.
-
-    Lever ships `workplaceType` and no `isRemote`, so 85 postings abstain
-    while the board does say something. The abstention is honest -- it names
-    the field it did not read -- and the generator is still wrong. A12.
-    """
+def test_the_lever_board_ships_a_field_the_claim_does_not_read(claims):
     rows = [c for c in claims
             if c["claim"] == "remote_status" and c["board"] == "lever:spotify"]
     assert rows
-    assert all(c["value"] == INSUFFICIENT for c in rows)
     assert all(c["trace"]["workplaceType"] for c in rows)
-    assert all("does not read" in c["note"] for c in rows)
 
 
 def test_authorization_abstains_unless_a_span_is_quotable(claims):
@@ -127,21 +119,81 @@ def test_the_remote_contradiction_count(check):
                for f in r["honest_examples"])
 
 
-def test_the_pay_check_fires_on_every_pay_claim(check):
-    """A11's observed finding 1. Pinned until A12 fixes the generator."""
+def test_the_pay_claim_survives_its_own_check(check, claims):
+    """A12. The naive generator made 214 claims and the check rejected all
+    214. The strict one makes 22 and the check rejects none."""
     r = check["CL5"]
-    assert r["examined"] == r["honest_failed"] == 214
-    reasons = r["reasons"]
-    assert sum(reasons.values()) == 214
-    assert any("cut off" in w for w in reasons), reasons
-    truncated = sum(n for w, n in reasons.items() if "cut off" in w)
-    assert truncated >= 170, (
-        "the $275B-read-as-$275 case is the bulk of it")
+    assert r["examined"] == 22
+    assert r["honest_failed"] == 0
+    assert r["reasons"] == {}
+    made = [c for c in claims
+            if c["claim"] == "pay" and c["value"] != INSUFFICIENT]
+    assert len(made) == 22
+    from collections import Counter
+    assert Counter(c["board"] for c in made) == {"ashby:linear": 15,
+                                                 "ashby:ramp": 7}
+
+
+def test_the_275B_case_is_rejected_by_name(claims):
+    """The figure that made 177 postings report $275 as a salary."""
+    ramp = [c for c in claims if c["claim"] == "pay"
+            and c["board"] == "ashby:ramp" and c["value"] == INSUFFICIENT]
+    assert ramp
+    rejected = [r for c in ramp for r in c["trace"]["figures_rejected"]]
+    assert any(r["figure"].startswith("$275") and "cut off before 'B'" in r["why"]
+               for r in rejected), rejected[:4]
+
+
+def test_pay_abstains_for_most_of_the_corpus_and_says_why(claims):
+    abstained = [c for c in claims
+                 if c["claim"] == "pay" and c["value"] == INSUFFICIENT]
+    assert len(abstained) == 430
+    # two shapes of abstention, and both have to say which it is
+    no_body = [c for c in abstained if c["basis"] == "no body"]
+    looked = [c for c in abstained if c["basis"] == "body"]
+    assert len(no_body) == 157 and len(looked) == 273
+    assert all("no description" in c["note"] for c in no_body)
+    assert all("Not 'unpaid'" in c["note"] for c in looked)
+
+
+def test_the_liveness_check_now_sees_the_postings_that_went(check, claims):
+    """A12(b). Before it, CL1 passed 140 of 140 with nothing to fail on."""
+    r = check["CL1"]
+    assert r["examined"] == 163
+    assert r["honest_failed"] == 23
+    gone_claims = [c for c in claims if c["claim"] == "still_live"
+                   and c["trace"].get("in_day2_capture") is False]
+    assert len(gone_claims) == 23
+    assert all(c["value"] is True for c in gone_claims)
+
+
+def test_the_liveness_failures_are_the_23_the_diff_names(check):
+    import json as _json
+    d = _json.loads((ROOT / "evidence" / "liveness-diff.json").read_text())
+    failed = {f["posting"].split(":", 1)[1] for f in check["CL1"]["honest_examples"]}
+    assert failed <= set(d["gone_ids"])
+
+
+def test_lever_abstains_on_remote_and_the_note_says_why(claims):
+    """A12(c): a decision, not an omission. The note carries the measurement."""
+    rows = [c for c in claims
+            if c["claim"] == "remote_status" and c["board"] == "lever:spotify"]
+    assert len(rows) == 85
+    assert all(c["value"] == INSUFFICIENT for c in rows)
+    assert all("nothing to be checked against" in c["note"] for c in rows)
+    assert all("3" in c["note"] and "85" in c["note"] for c in rows)
+
+
+def test_the_shortlist_abstains_on_pay_and_on_liveness(summary):
+    """A12's observed finding: more honest, less useful, same change."""
+    for p in summary["postings"]:
+        assert p["claims"]["pay"]["value"] == INSUFFICIENT
+        assert p["claims"]["still_live"]["value"] == INSUFFICIENT
 
 
 def test_the_liveness_check_examined_only_the_board_with_two_captures(check):
     r = check["CL1"]
-    assert r["examined"] == 140
+    assert r["examined"] == 163     # A12(b): 140 current + 23 gone
     assert all(f["posting"].startswith("greenhouse:") for f in r["honest_examples"])
 
 

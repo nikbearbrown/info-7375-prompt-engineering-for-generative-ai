@@ -196,7 +196,7 @@ def test_the_injection_figures(flat):
     assert inj["delimiter_in_rendered_prompt"] == 2
 
 
-def test_the_claims_matrix_section(readme, flat):
+def test_the_claims_matrix_section(readme, flat):  # noqa: C901
     """A11: the rows of the claims matrix, read back out of README.md."""
     m = json.loads((ROOT / "evidence" / "claims-matrix.json").read_text())
     ch = {r["check"][:3]: r for r in m["checks"]}
@@ -204,11 +204,15 @@ def test_the_claims_matrix_section(readme, flat):
     assert f"{m['checks_run']} checks run" in flat
     assert (f"**{ch['CL3']['honest_failed']} of {ch['CL3']['examined']}**"
             in flat)
-    assert (f"**{ch['CL5']['honest_failed']} of {ch['CL5']['examined']}**"
-            in flat)
+    # A12 moved this row from "214 of 214" to "0 of 22", so the README
+    # states both the current figure and the one it replaced.
+    assert (f"{ch['CL5']['honest_failed']} of {ch['CL5']['examined']} — after "
+            f"**A12**; it was 214 of 214") in flat
+    assert f"**{ch['CL5']['examined']} claims where there were 214**" in flat
     assert f"**{ch['CL2']['honest_failed']} of {ch['CL2']['examined']}**" in flat
-    truncated = sum(n for w, n in ch["CL5"]["reasons"].items() if "cut off" in w)
-    assert f"**{truncated} postings the pay it" in flat
+    assert "**177 postings\nthe pay it reported was `$275`**" in readme
+    assert f"CL1 examines **{ch['CL1']['examined']}** and fails " \
+           f"**{ch['CL1']['honest_failed']}**" in flat
     s = m["claims_summary"]["insufficient_per_claim"]
     assert f"{s['work_authorization']} of 452 work-authorization" in flat
     assert f"{s['pay']} of 452 pay claims" in flat
