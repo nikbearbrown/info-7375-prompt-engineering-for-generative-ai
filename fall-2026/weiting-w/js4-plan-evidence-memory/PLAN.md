@@ -671,6 +671,7 @@ premortem, two by the shape check refusing the plan that specified it.
 | **A5** | three of §4's budgets were wrong: `subprocesses` 4→12, `bytes_read` 32→128 MiB, and `wall_seconds_total` was being reported as 0 | the first full run, `R-BUDGET` in `W1` |
 | **A6** | a key a later day stops producing is retracted with `value: None`, not carried forward | a test pinning a number I expected, `reports/a6-predicted-effect.txt` |
 | **A7** | the `W2→R1` condition no longer requires the race to reproduce; it requires the report's prose to match its numbers | running the folder in a second Linux environment, where it did not tear |
+| **A8** | A7's *explanation* was wrong: the race is not determined by the machine. Measured over 12 repeats | the next run on the same machine, which tore |
 
 **A1 — rule 1 takes its roots from the plan.** The original wording made rule
 1 unfalsifiable. Fixed by declaring `"roots": ["V1", "V2"]` in
@@ -751,6 +752,21 @@ both environments. `reports/a7-predicted-effect.txt`.
 
 §6.1 stands otherwise: one attempt per shape, recorded either way, no
 looping until something tears.
+
+**A8 — A7's explanation was wrong, and A7 is an hour old.** A7 said "a race
+is a property of a machine and a moment" and tabulated one run in each of two
+Linux environments. The next run on the *same* machine tore a record, so the
+difference was never between the machines. A7 drew a conclusion about a
+machine from one run on it — the error this series is about — while writing
+an amendment about a non-reproducing race.
+
+A7's prediction file is left exactly as written: it is the record of what I
+believed before the second run. A7's *fix* stands and is better supported
+than it was, because a condition must not require the race either way.
+`tools/repeat_unlocked.py` runs `W2`'s three attempts twelve times and
+`evidence/unlocked-repeats.txt` is what it found;
+`reports/a8-predicted-effect.txt` has what I predicted it would find, and
+`reports/a8-observed.txt` whether that held.
 
 ### 15.1 A note on §5's table
 
