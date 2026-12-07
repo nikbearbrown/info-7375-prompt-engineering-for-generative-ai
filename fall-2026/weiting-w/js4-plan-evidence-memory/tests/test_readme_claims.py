@@ -192,19 +192,25 @@ def test_the_notes_hold_posting_text_as_data(flat):
             f"times inside any note") in flat
 
 
-def test_the_three_unlocked_attempts(readme):
-    """A8: the README table reports the twelve repeats, not one run."""
-    rep = tail("evidence/unlocked-repeats.txt")
-    n = rep["repeats"]
-    tore = rep["attempt3_tore_in"]
-    counts = sorted({c for c in rep["attempt3_counts"] if c})
-    assert re.search(rf"\| 1 \| ~200 bytes \| 1 \| \*\*0 of {n}\*\* \|", readme)
-    assert re.search(rf"\| 2 \| 8192 bytes \| 1 \| \*\*0 of {n}\*\* \|", readme)
-    assert re.search(rf"\| 3 \| ~200 bytes \| 2 \| \*\*{tore} of {n}\*\*", readme)
-    assert counts == [1]
-    assert "one line each time" in readme
-    assert f"**{tore} of {n} is a count, not a probability**" in " ".join(
-        readme.split())
+def test_the_three_unlocked_attempts(readme, flat):
+    """A14: the README table has a column per environment, not one run."""
+    def env(name):
+        p = ROOT / "evidence" / f"unlocked-repeats-{name}.txt"
+        return json.loads(p.read_text().split("\n--- json ---\n")[1])
+    a, m = env("aarch64"), env("macos")
+    n = a["repeats"]
+    assert n == m["repeats"] == 12
+    assert re.search(rf"\| 1 \| ~200 bytes \| 1 \| \*\*0 of {n}\*\* \| "
+                     rf"\*\*0 of {n}\*\* \|", readme)
+    assert re.search(rf"\| 2 \| 8192 bytes \| 1 \| \*\*0 of {n}\*\* \| "
+                     rf"\*\*0 of {n}\*\* \|", readme)
+    assert re.search(rf"\| 3 \| ~200 bytes \| 2 \| "
+                     rf"\*\*{a['attempt3_tore_in']} of {n}\*\* \| "
+                     rf"\*\*{m['attempt3_tore_in']} of {n}\*\* \|", readme)
+    assert (f"**{a['attempt3_tore_in']} of {n} and "
+            f"{m['attempt3_tore_in']} of {n} are counts, not probabilities**"
+            in flat)
+    assert "0 of 48\nopportunities" in readme or "0 of 48 opportunities" in flat
 
 
 # -- injection -------------------------------------------------------------
@@ -309,7 +315,8 @@ def test_the_amendment_table_lists_every_amendment(readme):
     for n in files:
         assert re.search(rf"^\| \*\*A{n}\*\* \|", readme, re.M), n
     assert not re.search(rf"\*\*A{len(files) + 1}\*\*", readme)
-    words = {13: "Thirteen", 12: "Twelve", 11: "Eleven", 10: "Ten"}
+    words = {15: "Fifteen", 14: "Fourteen", 13: "Thirteen", 12: "Twelve",
+             11: "Eleven", 10: "Ten"}
     assert f"## {words[len(files)]} amendments" in readme
 
 

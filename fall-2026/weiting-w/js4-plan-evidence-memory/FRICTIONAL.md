@@ -378,6 +378,36 @@ What has not been contradicted once, in any run on either machine: a single
 `write(2)` to an `O_APPEND` file does not tear, at 200 bytes or at 8192. That
 is premortem P3's actual prediction.
 
+### 13c. A third environment, and the same mistake one level down
+
+The folder was then run on the macOS host that owns the repository — the
+third environment, and the first one this session cannot drive.
+
+| | attempt 1 | attempt 2 | attempt 3 |
+|---|---|---|---|
+| x86_64 Linux 6.18, glibc 2.39, py3.13 | 0 | 0 | tore (1 run) |
+| aarch64 Linux 6.8, glibc 2.35, py3.10 | 0 of 12 | 0 of 12 | **3 of 12**, always 1 line |
+| macOS 15.6.1 arm64, py3.14 | 0 of 12 | 0 of 12 | **7 of 12**, 1 or 2 lines |
+
+A8's conclusion stands and is better supported: the machine does not decide
+whether the two-write race tears. What A8 did not say is that the machine
+moves the **rate**, and more than doubles it here.
+
+**And I had made A7's mistake again, one level down.** A8 predicted "1 to 10
+lines". The test I wrote to pin A8 asserted the set of non-zero counts was
+exactly `{1}` — a number from twelve repeats on one host, written down as a
+property of the race. macOS broke it on the first run. A7 did this in a
+sentence from two runs; this was a test from twelve, which is worse, because
+twelve feels like enough and is not when all twelve come from one place.
+
+**Third instance of the same shape.** `tools/repeat_unlocked.py` wrote to one
+path, so the macOS run overwrote the aarch64 measurement and I recovered it
+with `git show HEAD:…`. That is after `--shape-only` and `--after-signoff`
+both overwrote the run log (§13a). A diagnostic that destroys the evidence it
+is diagnosing, three times, and I did not generalise after the first two.
+Both measurements are now named for their environment and the tool writes a
+platform-stamped copy.
+
 ---
 
 ## 14. Five defects found by re-reading the assignment, and what that says

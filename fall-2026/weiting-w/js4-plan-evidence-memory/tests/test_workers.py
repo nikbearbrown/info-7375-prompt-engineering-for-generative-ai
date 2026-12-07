@@ -40,6 +40,18 @@ def repeats():
     return tail("evidence/unlocked-repeats.txt")
 
 
+@pytest.fixture(scope="module")
+def repeats_by_environment():
+    """A14. Three environments, two of them measured twelve times each."""
+    out = {}
+    for name in ("aarch64", "macos"):
+        p = ROOT / "evidence" / f"unlocked-repeats-{name}.txt"
+        if p.exists():
+            out[name] = json.loads(
+                p.read_text().split("\n--- json ---\n")[1])
+    return out
+
+
 # -- what the lock buys ----------------------------------------------------
 
 def test_the_locked_run_tore_nothing(locked):
@@ -152,10 +164,47 @@ def test_the_one_write_appends_never_tore_in_any_repeat(repeats):
         assert row["attempt2"]["lost"] == 0
 
 
-def test_when_the_race_tears_it_tears_exactly_one_line(repeats):
-    """A8's prediction 3, which A8 flagged as the one it was least sure of."""
+def test_when_the_race_tears_it_loses_a_few_lines(repeats):
+    """A8's prediction 3: 1 to 10 lines, not a particular number.
+
+    A14. The first version of this test asserted the set of non-zero counts
+    was exactly {1}, which was never A8's prediction -- it was a property of
+    the twelve repeats in front of me, and the first machine that behaved
+    differently broke it. macOS loses two lines in some repeats.
+    """
     counts = {c for c in repeats["attempt3_counts"] if c}
-    assert counts == {1}, counts
+    assert counts, "nothing tore at all in this measurement"
+    assert all(1 <= c <= 10 for c in counts), counts
+
+
+def test_the_two_environments_disagree_on_the_rate(repeats_by_environment):
+    """A14's finding. A8 said the machine does not decide the OUTCOME; three
+    environments say the machine does move the RATE."""
+    if len(repeats_by_environment) < 2:
+        pytest.skip("only one environment's measurement is present")
+    rates = {k: (v["attempt3_tore_in"], v["repeats"])
+             for k, v in repeats_by_environment.items()}
+    assert rates["aarch64"] == (3, 12)
+    assert rates["macos"] == (7, 12)
+    assert rates["aarch64"][0] != rates["macos"][0]
+    # and the counts differ too: aarch64 always lost exactly one line
+    assert {c for c in repeats_by_environment["aarch64"]["attempt3_counts"] if c} == {1}
+    assert {c for c in repeats_by_environment["macos"]["attempt3_counts"] if c} == {1, 2}
+
+
+def test_the_single_write_append_never_tore_anywhere(repeats_by_environment):
+    """P3's actual prediction, over every opportunity in every environment."""
+    total = 0
+    for env in repeats_by_environment.values():
+        assert env["attempts_1_2_torn_total"] == 0, env["platform"]
+        total += 2 * env["repeats"]
+    assert total >= 48, total
+
+
+def test_both_environments_record_what_they_ran_on(repeats_by_environment):
+    assert "aarch64" in repeats_by_environment["aarch64"]["platform"]
+    assert "macOS" in repeats_by_environment["macos"]["platform"]
+    assert repeats_by_environment["macos"]["python"].startswith("3.14")
 
 
 def test_the_repeats_record_the_machine_they_ran_on(repeats):

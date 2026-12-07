@@ -109,7 +109,7 @@ Everything below is new in this folder.
 | `workers/worker.py`, `workers/premortem.md` | the worker, and the eight predictions made before it existed |
 | `tools/drive.py`, `evidence_checks.py`, `injection_patterns.py`, `render_with_quarantine.py` | the JSON-RPC client, the four checks, the twelve patterns, the quarantine |
 | `tools/check_commit_boundaries.py`, `tools/repeat_unlocked.py` | the commit-boundary table, and the twelve repeats of the unlocked race |
-| `tests/` | 225 tests |
+| `tests/` | 228 tests |
 
 **Language and toolchain.** Python 3, standard library only, except `pytest`
 for the tests (`requirements-dev.txt`). No HTTP client, no scraping library,
@@ -186,7 +186,7 @@ Every commit carries a `Co-Authored-By` line naming the model and a link to
 the session. The assignment asks me to name what Claude contributed, and the
 honest answer is: the plan, the runner, the capability and budget doors, both
 memory stores, the claims layer, the ten checks, the planted server, the
-worker, every report, all 225 tests — and the first review of `PLAN.md`
+worker, every report, all 228 tests — and the first review of `PLAN.md`
 (§9.0), which is the weakest of the three reviewers the assignment allows.
 
 What is mine: the decisions. `FRICTIONAL.md` §15 is the ledger of what I

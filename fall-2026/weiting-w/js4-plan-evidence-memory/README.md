@@ -57,7 +57,7 @@ not rewrite the history to make it look clean.
 ```
 cd fall-2026/weiting-w/js4-plan-evidence-memory
 python3 -m pip install -r requirements-dev.txt
-python3 -m pytest -q                      # 225 tests
+python3 -m pytest -q                      # 228 tests
 
 python3 -m plan.runner --shape-only       # PLAN.md section 7, then stop
 python3 -m plan.runner                    # halts at the human gate, exit 2
@@ -346,23 +346,32 @@ another asserts that no module which touches `notes/` contains `eval`, `exec`
 or a subprocess call. A note is read, parsed and counted, and there is
 nowhere in this folder for one to be an instruction.
 
-**Premortem P3, triggered on purpose — three record shapes, twelve repeats:**
+**Premortem P3, triggered on purpose — three record shapes, three
+environments:**
 
-| attempt | record | `write` calls per record | tore |
-|---|---|---|---|
-| 1 | ~200 bytes | 1 | **0 of 12** |
-| 2 | 8192 bytes | 1 | **0 of 12** |
-| 3 | ~200 bytes | 2 | **3 of 12**, one line each time |
+| attempt | record | `write` calls per record | aarch64 Linux | macOS 15.6 |
+|---|---|---|---|---|
+| 1 | ~200 bytes | 1 | **0 of 12** | **0 of 12** |
+| 2 | 8192 bytes | 1 | **0 of 12** | **0 of 12** |
+| 3 | ~200 bytes | 2 | **3 of 12** | **7 of 12** |
 
-P3 predicted attempt 1 would not tear and it did not, in twelve repeats on
-one machine and in every run on another. P3 also predicted attempt 2 *would*
-tear, at a record padded well past a 4096-byte page, and it did not — ever.
-So the boundary is not the record size I assumed; it is whether there is a
-window inside one record.
+P3 predicted attempt 1 would not tear and it did not — **0 of 48
+opportunities** across three environments, two architectures and two kernels.
+P3 also predicted attempt 2 *would* tear, at a record padded well past a
+4096-byte page, and it did not, anywhere. So the boundary is not the record
+size I assumed; it is whether there is a window inside one record, and that
+is the one claim here I would make without a hedge.
 
-`evidence/unlocked-repeats.txt`. **3 of 12 is a count, not a probability** —
-one machine, one evening, nothing controlled for scheduler load or core
-count. JS3's rule, carried forward.
+The two-write race is where it gets interesting. It tore **3 of 12** on
+aarch64 Linux and **7 of 12** on macOS, and on macOS some repeats lose
+*two* lines where aarch64 lost exactly one, every time, for twelve repeats.
+So the machine does not decide the outcome (**A8**) and it does move the rate
+(**A14**).
+
+**3 of 12 and 7 of 12 are counts, not probabilities** — one evening
+each, nothing controlled for load or core count. JS3's rule, carried forward.
+`evidence/unlocked-repeats-aarch64.txt` and
+`evidence/unlocked-repeats-macos.txt`, neither edited.
 
 ### The amendment I got wrong, and the one that fixed it
 
@@ -377,7 +386,10 @@ prove that condition can still fail.
 Then the next run on the *same* machine tore a record, and A7's explanation
 was wrong: I had drawn a conclusion about a machine from one run on it, inside
 an amendment about a non-reproducing race. **A8** measured it instead — the
-table above — and corrected the claim. A7's prediction file is left exactly as
+table above — and corrected the claim. Then **A14** found I had made the same
+mistake one level down, in the *test* written to pin A8: it asserted the torn
+count was exactly 1, which was never A8's prediction and was a property of
+twelve repeats on one host. macOS broke it on the first try. A7's prediction file is left exactly as
 written, because it is the record of what I believed from two runs; A7's fix
 stands, and is better supported by an unreliable race than it was by a
 machine-dependent one.
@@ -473,7 +485,7 @@ because a limit fitted to a result has stopped being a limit.
 different ways. The run opened no socket, so the run alone proves nothing
 (premortem P2).
 
-## Thirteen amendments, all before the gate
+## Fourteen amendments, all before the gate
 
 Each has its predicted effect in `reports/a<N>-predicted-effect.txt`,
 committed before its code moved, and a test that pins it. Three of the six
@@ -495,6 +507,7 @@ document commits also carried code they should not have:
 | **A11** | the matrix is about the *claims*, not only the scorer's arithmetic | re-reading the assignment, a third time |
 | **A12** | the pay and liveness generators were wrong; the checks found them | `reports/a11-observed.txt` |
 | **A13** | two watchers of two *boards*, a second scoring scheme, notes that hold posting text as data | re-reading the assignment, a fourth time |
+| **A14** | a third environment; and a test I had pinned to one machine's accident | running it on the macOS host that owns this repository |
 
 Four of A5's five predictions held and one was wrong — `bytes_read` landed
 *below* the range I committed to, in the direction I had not written a clause
@@ -550,4 +563,4 @@ supposed to contain.
 | `memory/facts.jsonl` | 96 facts in two versions: rules, buckets, board counts |
 | `memory/seen.jsonl` | 983 lines: the seen-postings state over two real days |
 | `notes/` | what the workers wrote, locked and unlocked |
-| `tests/` | 225 tests |
+| `tests/` | 228 tests |

@@ -82,6 +82,12 @@ def main(argv=None) -> int:
     torn12 = [r[f"attempt{i}"]["torn"] for r in rows for i in (1, 2)]
     text = _render(n, rows, torn3, torn12)
     (ROOT / "evidence" / "unlocked-repeats.txt").write_text(text)
+    # A14: and a copy named for the environment, so the next machine cannot
+    # overwrite the last one's measurement. The aarch64 file nearly went that
+    # way and had to come back out of git.
+    stamp = ("macos" if platform.system() == "Darwin"
+             else f"{platform.system().lower()}-{platform.machine()}")
+    (ROOT / "evidence" / f"unlocked-repeats-{stamp}.txt").write_text(text)
     print()
     print(text[text.index("summary"):])
     return 0
