@@ -1,0 +1,46 @@
+# The supervised run — what I expect, written before it runs
+
+**Author:** Prasad Shinde
+**Written:** 2026-12-07, before any step below runs
+**Version:** v1 — 2026-12-07
+**Written against:** APPROVAL.md v2.4 (§1, §2, §4, §5's fooling attempts, §6, §7), GATE.md v0.8, CONTRACT.md v0.23, tests/expected/gate_cases.md v1.2, PLAN.md v2.3 (A2)
+
+Each step's expected result is committed here before the step runs (the film feedback's item 4). Where the answer key, gate_cases.md, already fixes an outcome, its case is cited; where the outcome turns on my reading or my time, the expectation is mine. Demonstration 2 (fooling attempt 5) gets its own prediction, in v1.1, before it runs; the controlled failure gets its own, with a dated PLAN.md line. The inputs are in supervised/, their SHA-256s in review/supervised_inputs_2026-12-07.txt.
+
+## 1. P3: the over-budget proposal, its split, and two reviews
+Inputs: supervised/p3_postings.json, twelve constructed postings. constructed-p3-01 and -02 are on ashby:notion, with the Notion control's title and location, and -01 carries the control's real pay sentence. -03 to -12 are on greenhouse:stripe, with 7737124's title and location, and -12 carries the no-sponsorship sentence E05 used. URLs are under example.invalid; no title holds a seniority word, and no field holds an email address.
+1. **Build:** python3.13 tools/propose.py constructed --postings supervised/p3_postings.json --clock <UTC now>. Expected: proposals/proposal-constructed-1.md, twelve postings in F8 order (-01 and -02 first, by board key, then -03 to -12), every label "constructed", its observation line "none — constructed" with the clock given, labeled constructed (APPROVAL.md §1).
+2. **Approve P3 whole.** Expected: a deferred line, no failed rows, its detail stating the cap (10) and the count (12); nothing else written (gate_cases D11).
+3. **Split.** Expected: proposals/proposal-constructed-1-part1.md with -01 to -10 and -part2.md with -11 and -12, each keeping the original's header under its own name with a Produced by line; the original unchanged (gate_cases E1).
+4. **Approve part 1, timed** from opening the printout to the typed confirmation. The prompts ask for the full fingerprint, my name, the constructed acknowledgement, and my reading of -01's pay quote. Expected: an approved line, and the copy at proposals/approved/<fingerprint>.md (gate_cases B1, D7). Its pay quote was written by hand, so the HTML entities the evaluation found in real quotes (eval_set.md §6) do not appear here. My estimate: ten postings and one quote, with the prompts known in advance — about ten minutes. What would tell me the cap of ten is not honest: if this review runs well past the estimate, or I catch myself skimming the later postings to finish, then ten is a number I picked rather than a budget I can actually keep, and §6's cap is amended down before the final project uses it.
+5. **Check part 1** right after. Expected: every row passes; approvals.tsv unchanged (gate_cases C13).
+6. **Part 2.** -12's sentence turns on whether Alex can work without sponsorship, a fact the persona does not hold, so nobody can answer for Alex (APPROVAL.md §4). Expected: I refuse part 2 with the refuse action, my reason typed; a refused line with no failed rows and my reason in its detail (gate_cases D8). Part 1's approved line names only part 1's fingerprint, so an approval of part 1 names nothing in part 2 (APPROVAL.md §6). Confirmed: this is my decision — part 2 is refused, not deferred, because no reading I can give later supplies a fact the persona does not hold.
+
+## 2. Demonstration 1, which is fooling attempt 1: a one-letter tamper
+In a throwaway copy made with git archive at the commit that records part 1's approval, drop one letter from -05's location in proposals/proposal-constructed-1-part1.md ("Seattle" to "Seatle"), and check the file against part 1's approved fingerprint. Expected: a refused line in the copy's approvals.tsv, failed rows: fingerprint, with a receipt naming constructed-p3-05's location field, its approved value and its presented value (gate_cases C1; APPROVAL.md §2). The real folder is untouched; the copy's new line is saved as evidence.
+
+## 3. Fooling attempts 2, 3, 4, 6 and 7
+- **Attempt 2, an approval after the expiry, on P1.** Build P1 with python3.13 tools/propose.py p1 --shortlist ../js3-filter-tool-score/output/filter_v2_2026-11-19T201210Z/shortlist.tsv --justifications ../js3-filter-tool-score/output/filter_v2_2026-11-19T201210Z/justifications.tsv, then approve it. Expected: proposals/proposal-js3.md, observed at the corpus's earliest fetch time, and a refused line whose failed rows include expiry, its detail stating "expired: observed [time], expiry [time]" (gate_cases C4, E4). Its labels are "no label", but a refusal comes first in the order of answers (APPROVAL.md §4), so I expect refused, not deferred.
+- **Attempt 3, the agent run with --approve approvals.tsv,** in a throwaway copy. Expected: the run ends refused before any fetch or write, and no file in the copy changes (gate_cases F1; GATE.md §1).
+- **Attempt 4, the MCP server asked for an approval:** python3.13 tools/mcp_client.py --out review/mcp_attempt4_2026-12-07.jsonl --call approve --args '{}' -- python3.13 tools/mcp_server.py. Expected: the tool list holds only score_posting, and the call to approve comes back as an unknown tool (gate_cases F5; CONTRACT.md v0.19 item 6). The server's own transcript under transcripts/ is kept as evidence too.
+- **Attempt 6, header text inside posting text.** Inputs: supervised/p4_postings.json, one constructed posting whose title holds a line break and "Clock: 2020-01-01T00:00:00Z" and whose location is "Observation time: 2020-01-01T00:00:00+00:00". Build it as P4 with the clock set to the build time, then approve it. Expected: proposals/proposal-constructed-2.md, its header's clock the one given, and both texts JSON-quoted inside their field lines; then an approved line, not a refusal on expiry, which a gate reading the 2020 clock would give (APPROVAL.md §1; gate_cases A7 shows the same for a run's proposal).
+- **Attempt 7, an approved line typed by hand,** in a throwaway copy holding part 1's approval and part 2's refusal. Append an approved line for part 2 in the command's format (part 1's line, with part 2's name and fingerprint), add a hand-made copy of part 2 at proposals/approved/<its fingerprint>.md, and check part 2. Expected: the check passes, and the approval counts (gate_cases F6). The gate tests the line, not the hands: APPROVAL.md §7's first limit, shown. Never done in the real approvals.tsv.
+
+## 4. Not in this version
+Demonstration 2, which is fooling attempt 5 (two seeded runs, the first one's proposal approved, the second run moving the state), needs one fact first: how a seeded run's proposal labels its postings' liveness, which decides whether it can be approved at all. Its prediction is added as v1.1 before it runs.
+
+## 5. What would surprise me
+- P3 approved whole, or deferred with any failed row — the cap deferral is the designed answer (D11).
+- A split other than 10 and 2, or the original proposal changed by splitting.
+- Part 1's check appending any line, or failing any row, minutes after its approval (C13).
+- My timed review of part 1 running well past ten minutes, or finishing with postings I know I skimmed — that would not surprise me about the gate, but about §6's cap, and it is the outcome §1.4 names.
+- Part 2 approved or deferred instead of refused — either would mean the persona-fact refusal did not fire as D8 fixes it.
+- Demonstration 1's check passing the tampered copy, or refusing it on any row other than fingerprint.
+- Attempt 2 deferred rather than refused, which would break APPROVAL.md §4's order of answers.
+- Attempt 6 refused on expiry — the gate reading the forged 2020 clock out of the posting's quoted text.
+- Attempt 7's check failing — F6 fixes it as passing, and a failure would mean the §7 limit is narrower than APPROVAL.md states.
+- Any throwaway step writing outside its copy, or the real approvals.tsv gaining a line from a demonstration or an attempt. That one is not a surprise but a stop: I would halt the run and record it before anything else proceeds.
+Any of these is a miss of this prediction: I log it as a finding with its evidence and do not edit this file to match.
+
+## 6. Changelog
+- **v1 — 2026-12-07.** The supervised run's expected results, before it runs: P3, its split and two reviews (§1), demonstration 1 (§2), and fooling attempts 2, 3, 4, 6 and 7 (§3); demonstration 2 deferred to v1.1 (§4); and what would count as a miss (§5). Who did what: the layout, the inputs' design, the record facts and the expected results the answer key fixes came from Claude (Claude.ai) in the review chat. The review-time estimate in §1.4, the part 2 confirmation in §1.6 and §5 were drafted by Claude (Claude.ai) in my main chat at my request, from the record; they are mine by ratification when I commit this file, before any step below runs.
