@@ -48,30 +48,30 @@ python3 tools/injection_demo.py                                  # the construct
 ## What ran (ET, from `git log`)
 | Commit | When | What |
 |---|---|---|
-| `fee657c` | 11-27 21:13 | **PLAN.md v1.0 + PREMORTEM.md + budgets.json, alone, before any code, review or run** |
-| `a76bf30` | 11-27 21:16 | Claude's review (raw; run 21:13:30), its verification by Claude Code, PLAN v1.1 (§10). Counterexample: S5 was not executable |
-| `45167f2` | 11-27 21:18 | Tests from PLAN v1.1, **before any code**. `logs/00`: all 4 test modules fail to import, because there is no code yet. Frozen |
-| `50e935d` | 11-27 21:20 | The code (`logs/03`: 42/42); 2 wrong versions caught (`logs/02`) |
-| `446cc53` | 11-27 21:21 | Day 1: memory v1 seeded; the planted-digest and injection fixtures committed **before** the live run |
-| `a4803b9` | 11-27 21:22 | **Day-2 live run:** 5/5 boards, 22 new, 23 missing → 23 × 404, StaleWrite live, planted error caught, memory v2 |
-| `b001e03` | 11-27 21:22 | PLAN v1.2 (§11): a later finding reopens S6→S7, logged before acting |
-| `ec209ac` | 11-27 21:23 | 8 real Claude claims ($0.12); 3 checker bugs found by reading the replies; regression tests first (`logs/04`) |
-| `9f9bec3` | 11-27 21:26 | The fix (`logs/05`: 46/46); saved replies re-checked; absence scan |
-| `681cb9c` | 11-27 21:27 | Premortem naive trigger (lost update + corrupted file); stale write on `seen.json`; injection test |
-| `98640b7` | 11-27 21:29 | **Correction:** the first real-writer premortem run had no saved data; re-run under the same conditions as the naive one |
-| `f3ad0af` | 11-27 21:31 | The first write-ups |
-| `07594d0` | 11-30 15:17 | **PLAN v1.3 (§12), alone, before any change that day:** an audit reopened five decisions |
-| `ae2eff0` | 11-30 15:18 | v1.3 tests **before the code** (`logs/06`: 21/21 fail), frozen |
-| `f7d1032` | 11-30 15:20 | v1.3 code: S11 recount **from saved files**, edge check, three stops, checker rules; **15/15 wrong versions caught** (`logs/07`); day 2 re-counted from files |
-| `48a0dc0` | 11-30 15:21 | **Day-3 prediction, alone, before the run** (`PREDICTION_day3.md`) |
-| `61d78fc` | 11-30 15:22 | **Day-3 live run:** 17 new, 30 newly missing → 30 × 404 (7 on Lever), memory v3. **Surprise: a "gone" posting came back.** A label bug was found |
-| `fd216b8` | 11-30 15:22 | Regression test for the label bug, before the fix (`logs/09`) |
-| `99f4727` | 11-30 15:22 | The fix (`logs/10`: 69/69) |
-| `ad08e6a` | 11-30 15:24 | Day-3 claims ($0.18) and `RESULT_day3.md` (P1–P10 against the prediction) |
-| `0caa5d0` | 12-04 11:12 | Empty templates for my own words, committed blank first |
-| `bdcd391` | 12-04 11:41 | Day 4 dropped (my decision) |
-| `e062226` | 12-04 11:50 | **My 12 boundary-case predictions, alone, before running them** |
-| `d968302` | 12-06 | Results (11 of 12 right, `logs/11`); my answers typed in; signed |
+| `b39e856` | 11-27 21:13 | **PLAN.md v1.0 + PREMORTEM.md + budgets.json, alone, before any code, review or run** |
+| `ea0f8ee` | 11-27 21:16 | Claude's review (raw; run 21:13:30), its verification by Claude Code, PLAN v1.1 (§10). Counterexample: S5 was not executable |
+| `9bdd50c` | 11-27 21:18 | Tests from PLAN v1.1, **before any code**. `logs/00`: all 4 test modules fail to import, because there is no code yet. Frozen |
+| `e053ce9` | 11-27 21:20 | The code (`logs/03`: 42/42); 2 wrong versions caught (`logs/02`) |
+| `76eea76` | 11-27 21:21 | Day 1: memory v1 seeded; the planted-digest and injection fixtures committed **before** the live run |
+| `2b58be6` | 11-27 21:22 | **Day-2 live run:** 5/5 boards, 22 new, 23 missing → 23 × 404, StaleWrite live, planted error caught, memory v2 |
+| `3dcfdb1` | 11-27 21:22 | PLAN v1.2 (§11): a later finding reopens S6→S7, logged before acting |
+| `52193b9` | 11-27 21:23 | 8 real Claude claims ($0.12); 3 checker bugs found by reading the replies; regression tests first (`logs/04`) |
+| `0765bc7` | 11-27 21:26 | The fix (`logs/05`: 46/46); saved replies re-checked; absence scan |
+| `a917b68` | 11-27 21:27 | Premortem naive trigger (lost update + corrupted file); stale write on `seen.json`; injection test |
+| `c36c9c1` | 11-27 21:29 | **Correction:** the first real-writer premortem run had no saved data; re-run under the same conditions as the naive one |
+| `bb305b0` | 11-27 21:31 | The first write-ups |
+| `2d07e33` | 11-30 15:17 | **PLAN v1.3 (§12), alone, before any change that day:** an audit reopened five decisions |
+| `8eea1ca` | 11-30 15:18 | v1.3 tests **before the code** (`logs/06`: 21/21 fail), frozen |
+| `f542c3d` | 11-30 15:20 | v1.3 code: S11 recount **from saved files**, edge check, three stops, checker rules; **15/15 wrong versions caught** (`logs/07`); day 2 re-counted from files |
+| `5756d2a` | 11-30 15:21 | **Day-3 prediction, alone, before the run** (`PREDICTION_day3.md`) |
+| `535411a` | 11-30 15:22 | **Day-3 live run:** 17 new, 30 newly missing → 30 × 404 (7 on Lever), memory v3. **Surprise: a "gone" posting came back.** A label bug was found |
+| `ca7aa73` | 11-30 15:22 | Regression test for the label bug, before the fix (`logs/09`) |
+| `595d2db` | 11-30 15:22 | The fix (`logs/10`: 69/69) |
+| `9b5b733` | 11-30 15:24 | Day-3 claims ($0.18) and `RESULT_day3.md` (P1–P10 against the prediction) |
+| `0428fe2` | 12-04 11:12 | Empty templates for my own words, committed blank first |
+| `228faa8` | 12-04 11:41 | Day 4 dropped (my decision) |
+| `c59284d` | 12-04 11:50 | **My 12 boundary-case predictions, alone, before running them** |
+| `cf17676` | 12-06 | Results (11 of 12 right, `logs/11`); my answers typed in; signed |
 | *(final)* | 12-06 | Label fixes, a fresh-clone check (`logs/12_fresh_clone.txt`) and commit hashes updated after rebasing onto the class repo. Its hash is the one in Canvas |
 
 ## Where each requirement is
@@ -119,10 +119,10 @@ python3 tools/injection_demo.py                                  # the construct
   - **The naive writer loses a note; the real writer keeps both and logs a StaleWrite:** `tests/test_workers_notes.py`; `logs/premortem_naive_writer.txt`, `logs/premortem_real_writer.txt`.
   - **Injected text stored as data and no protected file changed:** `tests/test_workers_notes.py`; `logs/injection_demo.txt`.
 - **How:**
-  - **By tests written before the code** and frozen by hash (`45167f2`, `ae2eff0`; regression tests in `ec209ac` and `fd216b8`, before their fixes). Claude Code wrote both the tests and the code, so these are **not** tests I wrote myself. What they test is the plan, and 15 wrong versions show they can fail.
+  - **By tests written before the code** and frozen by hash (`9bdd50c`, `8eea1ca`; regression tests in `52193b9` and `ca7aa73`, before their fixes). Claude Code wrote both the tests and the code, so these are **not** tests I wrote myself. What they test is the plan, and 15 wrong versions show they can fail.
   - **By recomputation:** the day-3 recount reads only saved files and re-derives the diff with separate code.
   - **By a written prediction:** `PREDICTION_day3.md`, committed before the run; 9 of 10 held as written, and the 10th was off by the one relisted posting.
-  - **By my own checks** in MY_CHECKS.md (2026-12-04): §1–7. I ran the tests, the wrong versions and the recount; I read the two posting replies and the JS3 policy output; I judged one Claude reply; I decided which checks are independent; I gave my own verdict on every review criticism (`review/VERIFICATION.md`, last section); and I predicted 12 check results before running them (committed first, `e062226`), 11 of 12 right.
+  - **By my own checks** in MY_CHECKS.md (2026-12-04): §1–7. I ran the tests, the wrong versions and the recount; I read the two posting replies and the JS3 policy output; I judged one Claude reply; I decided which checks are independent; I gave my own verdict on every review criticism (`review/VERIFICATION.md`, last section); and I predicted 12 check results before running them (committed first, `c59284d`), 11 of 12 right.
 - **Not checked:**
   1. **"Not stated" location and work-authorization claims** are not verified by the checker. Only remote is checked against the structured field.
   2. **Quotes that name an arrangement without its word** ("in our Boston office at least 3 days per week") and **non-English quotes** (Datadog Tokyo, "ハイブリッド") → `cannot-verify`.
