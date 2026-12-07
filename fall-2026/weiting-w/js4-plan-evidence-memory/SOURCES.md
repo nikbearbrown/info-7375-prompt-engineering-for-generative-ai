@@ -43,7 +43,7 @@ label computable at all rather than merely assertable.
 **What this does not establish.** JS2 recorded no response headers and no
 signature, so nothing in this repository can show that those bytes are what
 the four boards served on 2026-11-11. The chain of custody starts at JS2's
-disk. `PLAN.md` §9.3 and `FRICTIONAL.md` §11.
+disk. `PLAN.md` §9.3 and `FRICTIONAL.md` §13.
 
 **Terms of use.** JS2 read public list endpoints only, with an allow-list,
 and at JS2's rate limits. JS4 re-reads JS2's saved bytes and touches no
@@ -108,7 +108,7 @@ Everything below is new in this folder.
 | `planted/server.py` | JS3's server with one number wrong and nothing else |
 | `workers/worker.py`, `workers/premortem.md` | the worker, and the eight predictions made before it existed |
 | `tools/drive.py`, `evidence_checks.py`, `injection_patterns.py`, `render_with_quarantine.py` | the JSON-RPC client, the four checks, the twelve patterns, the quarantine |
-| `tests/` | 159 tests |
+| `tests/` | 168 tests |
 
 **Language and toolchain.** Python 3, standard library only, except `pytest`
 for the tests (`requirements-dev.txt`). No HTTP client, no scraping library,

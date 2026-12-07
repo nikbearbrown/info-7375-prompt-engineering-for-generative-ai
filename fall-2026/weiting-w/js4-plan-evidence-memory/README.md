@@ -39,15 +39,25 @@ That command lists, in order:
 
 Those three in that order are the only thing that makes the premortem a
 premortem rather than a postmortem in costume (`PLAN.md` §1 rule 4, wrong
-version P-W3). Every amendment after them is two commits — **the document
-and the predicted effect first, then the code** — six times over.
+version P-W3). `tests/test_commit_order.py` asserts it against git rather
+than leaving it to this paragraph.
+
+**The amendment protocol was followed in the work and broken in the
+bookkeeping.** `PLAN.md` §15 says each amendment is two commits, the document
+and the predicted effect first and then the code. Each prediction *was*
+written and committed before its code moved — but three of the six document
+commits were staged with `git add -A` and swept unrelated code in with them,
+and their messages say "No code in this commit", which is false.
+`reports/commit-boundaries.txt` is the table, generated from
+`git show --name-only`; `FRICTIONAL.md` §12 says what it means and why I did
+not rewrite the history to make it look clean.
 
 ## Running it
 
 ```
 cd fall-2026/weiting-w/js4-plan-evidence-memory
 python3 -m pip install -r requirements-dev.txt
-python3 -m pytest -q                      # 159 tests
+python3 -m pytest -q                      # 168 tests
 
 python3 -m plan.runner --shape-only       # PLAN.md section 7, then stop
 python3 -m plan.runner                    # halts at the human gate, exit 2
@@ -265,9 +275,10 @@ different ways. The run opened no socket, so the run alone proves nothing
 
 ## Six amendments, all before the gate
 
-Each is two commits — document and prediction first, then code — with the
-predicted effect in `reports/a<N>-predicted-effect.txt` and a test that pins
-it.
+Each has its predicted effect in `reports/a<N>-predicted-effect.txt`,
+committed before its code moved, and a test that pins it. Three of the six
+document commits also carried code they should not have:
+`reports/commit-boundaries.txt`.
 
 | | what changed | found by |
 |---|---|---|
@@ -315,8 +326,8 @@ one I had flagged as unverified by hand.
 | `SOURCES.md` | every byte and where it came from |
 | `SIGNOFF.md` | the checklist, unsigned |
 | `plan/plan.json` | the plan as data |
-| `reports/` | the matrix, the memory diff, the injection scan, the predicted and observed effects |
+| `reports/` | the matrix, the memory diff, the injection scan, the predicted and observed effects, the commit-boundary table |
 | `evidence/` | hashes, corpus, decisions, both transcripts, the stale write, the workers, the quarantined prompt, the run log |
 | `memory/facts.jsonl` | 94 facts in two versions |
 | `notes/` | what the workers wrote, locked and unlocked |
-| `tests/` | 159 tests |
+| `tests/` | 168 tests |

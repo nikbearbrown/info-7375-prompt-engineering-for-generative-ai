@@ -28,12 +28,12 @@ attempt 3: short record, payload and newline as two writes
   write() per record  : 2
   P3 predicted        : tearing or interleaving: two write() calls per record give the other worker a window between them
   findings written    : 295
-  lines in the file   : 290
-  lines that parse    : 285
-  torn lines          : 5  (first at line 19)
-  records lost        : 5
+  lines in the file   : 292
+  lines that parse    : 289
+  torn lines          : 3  (first at line 159)
+  records lost        : 3
   the first torn line, abridged:
-    {"worker": 1, "pid": 1468, "set": "shard", "posting": "ashby:1aa6f672-5917-49aa-b015-70ebff901923", "total": -  …[100 bytes]…  g": "ashby:eac7f181-d658-4943-9430-51bae2bcd110", "total": -6, "scorer": "S-v5", "at": "2026-12-07T00:31:33Z"}
+    {"worker": 1, "pid": 2010, "set": "shard", "posting": "ashby:baa94095-c976-46d0-8d18-25a951950714", "total": 0  …[99 bytes]…  g": "ashby:85063603-e470-497d-b1e8-c05b664353e9", "total": -6, "scorer": "S-v5", "at": "2026-12-07T00:39:30Z"}
 
 VERDICT
 
@@ -90,17 +90,15 @@ VERDICT
    "writes_per_record": 2,
    "p3_predicted": "tearing or interleaving: two write() calls per record give the other worker a window between them",
    "findings_written": 295,
-   "lines_in_file": 290,
-   "parsed": 285,
+   "lines_in_file": 292,
+   "parsed": 289,
    "torn_lines": [
-    19,
-    22,
-    81,
-    165,
-    251
+    159,
+    185,
+    214
    ],
-   "records_lost": 5,
-   "first_torn_excerpt": "{\"worker\": 1, \"pid\": 1468, \"set\": \"shard\", \"posting\": \"ashby:1aa6f672-5917-49aa-b015-70ebff901923\", \"total\": -  \u2026[100 bytes]\u2026  g\": \"ashby:eac7f181-d658-4943-9430-51bae2bcd110\", \"total\": -6, \"scorer\": \"S-v5\", \"at\": \"2026-12-07T00:31:33Z\"}"
+   "records_lost": 3,
+   "first_torn_excerpt": "{\"worker\": 1, \"pid\": 2010, \"set\": \"shard\", \"posting\": \"ashby:baa94095-c976-46d0-8d18-25a951950714\", \"total\": 0  \u2026[99 bytes]\u2026  g\": \"ashby:85063603-e470-497d-b1e8-c05b664353e9\", \"total\": -6, \"scorer\": \"S-v5\", \"at\": \"2026-12-07T00:39:30Z\"}"
   }
  ],
  "p3_verdict": "P3 reproduced on the point it was about. The short single-write append did not tear (295 of 295 lines parse, 0 torn), which is what P3 predicted: one write(2) to an O_APPEND file is atomic with respect to other appenders on this platform, and \"two processes appending without a lock\" is widely treated as obviously broken when at this record size it is not. Tearing appeared at attempt(s) [3]. P3 was WRONG about attempt 2 (record padded past a page, one write): a single write of 8192 bytes -- well past a 4096-byte page -- did not tear either. So the boundary is not the page size I assumed; what tore was the two-write record, where the other worker gets a window between the payload and the newline. The prediction was right about the direction and wrong about the mechanism, and the mechanism is the part worth knowing.",

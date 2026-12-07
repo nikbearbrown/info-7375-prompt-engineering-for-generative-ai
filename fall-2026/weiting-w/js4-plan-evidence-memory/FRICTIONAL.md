@@ -30,7 +30,7 @@ is a command a reader can actually run.
 
 ## 1. I transcribed a SHA-256 by eye and got one hex digit wrong
 
-Before `PLAN.md` was committed, §2.1's table of capture hashes was written by
+Before `PLAN.md` was committed, `PLAN.md` §2.1's table of capture hashes was written by
 reading `sha256sum` output and typing it out. The Lever/Spotify row came out
 as `…8c3ec9f000454ea0…` where the real bytes hash to `…8c3ec9f000464ea0…`:
 `454` for `464`, one digit, in the middle of 64.
@@ -55,12 +55,12 @@ refuse `plan/plan.json`.
 **`R-NOPRODUCER` on `SIGNOFF.md`.** Rule 2 recognised two kinds of input:
 produced by an upstream step, or an external given with a hash recorded in
 advance. `SIGNOFF.md` is written by a human after the run, so it is neither,
-and its hash cannot exist when the plan is frozen. The driver's seat is §13's
+and its hash cannot exist when the plan is frozen. The driver's seat is `PLAN.md` §13's
 headline and rule 2 made it unrepresentable. → **A2**.
 
 **`R-COLLISION` on `memory/facts.jsonl`.** Rule 3 forbids two steps declaring
-one output; §10's memory store is an append-only log that `M1` and `M2` both
-write by design. §7 rule 3 and §10 contradict each other, and I wrote them
+one output; `PLAN.md` §10's memory store is an append-only log that `M1` and `M2` both
+write by design. `PLAN.md` §7 rule 3 and §10 contradict each other, and I wrote them
 about an hour apart in the same document. → **A3**.
 
 Neither is a bug in the checker. Both are the plan being wrong, found by the
@@ -105,7 +105,7 @@ described a function.
 `reports/a5-predicted-effect.txt`.
 
 - `subprocesses = 4` was reasoned as "honest server, planted server, two
-  workers". §11 has `W1` run the pair twice and premortem P3 has `W2` make
+  workers". `PLAN.md` §11 has `W1` run the pair twice and premortem P3 has `W2` make
   three attempts: twelve.
 - `bytes_read = 32 MiB` was sized from the size of the corpus. The program
   reads the corpus about twenty times. At the moment the run stopped — step
@@ -118,7 +118,7 @@ described a function.
   an artefact.
 
 The subprocess budget biting is the only time in four assignments that a
-limit I wrote down has stopped my own run. §4 says a budget that is never
+limit I wrote down has stopped my own run. `PLAN.md` §4 says a budget that is never
 approached is not evidence of restraint; this is what the other kind looks
 like.
 
@@ -135,7 +135,7 @@ corpus. `W1`'s and `W2`'s conditions read the notes files instead. Four of
 A5's five predictions held; this one did not, and the failure mode was the
 one I had not thought to describe.
 
-The limit is now about four times the observed figure, which by §4's own
+The limit is now about four times the observed figure, which by `PLAN.md` §4's own
 standard makes it a loose budget. I left it loose rather than tightening it
 to fit this run: a limit tuned to the number a run happened to produce has
 stopped being a limit.
@@ -172,7 +172,7 @@ list the key as removed. It listed it as **unchanged, value 26** — because
 no way to say "this key no longer applies".
 
 So day 2's snapshot stated a gate count that was current by the store's own
-rules and false of both days. §10.4 handles a value that is true of an old
+rules and false of both days. `PLAN.md` §10.4 handles a value that is true of an old
 world; `max_age_days` cannot catch a value that is true of **no** world,
 because it measures the age of an observation and not whether the thing
 observed still exists. Wrong version P-W4 said "a memory store that always
@@ -200,7 +200,7 @@ A small thing that is exactly the subject of §10.4.
 
 ---
 
-## 9b. README.md stated a wall-clock time to one decimal place
+## 10. README.md stated a wall-clock time to one decimal place
 
 `tests/test_readme_claims.py` reads every number back out of `README.md` and
 compares it to the artifact it came from. It immediately failed on the budget
@@ -220,7 +220,7 @@ existing, which is the argument for having it.
 
 ---
 
-## 10. The eight premortem verdicts
+## 11. The eight premortem verdicts
 
 `workers/premortem.md`, committed before any code in this folder existed.
 Every item gets an answer here, including the ones that were wrong.
@@ -242,7 +242,66 @@ Nothing was deleted, and the one item that needed a plan change got one.
 
 ---
 
-## 11. What I did not do, and what it costs
+## 12. I broke the amendment protocol's bookkeeping three times with `git add -A`
+
+The spine of this series is that a rule change is two commits: the document
+and the predicted effect first, then the code. JS1, JS2 and JS3 all rest on
+it, and `PLAN.md` §15 restates it.
+
+In the work, it held. Every one of A1–A6's predictions was written and
+committed before the corresponding code moved, and
+`tests/test_commit_order.py::test_the_predicted_effect_file_is_committed_before_its_code`
+checks that against git.
+
+In the bookkeeping, it did not. I staged three of the six amendment document
+commits with `git add -A`, which swept in whatever code happened to be in the
+working tree. Worse, I had written **"No code in this commit"** in each of
+those three messages, so three commit messages in this repository assert
+something false.
+
+`reports/commit-boundaries.txt`, generated by
+`tools/check_commit_boundaries.py` from `git show --name-only`:
+
+| commit | should contain | actually carried |
+|---|---|---|
+| `JS4: amendment A4 — the document and the prediction` | `PLAN.md`, `a4-predicted-effect.txt` | **25 code files**: the whole step layer, `memory/store.py`, `planted/server.py`, `workers/worker.py`, four `tools/` modules |
+| `JS4: amendment A5 — the document and the prediction` | `PLAN.md`, `a5-predicted-effect.txt` | `plan/conditions.py`, `plan/steps/f1_run_filter.py` — two bug fixes authored earlier |
+| `JS4: amendment A6 — the document and the prediction` | `PLAN.md`, `a6-predicted-effect.txt` | A5's own code (`plan/plan.json`, `plan/runner.py`) and thirteen test files |
+
+What is unaffected, and is the claim the folder actually rests on: the two
+gate commits are clean. `git show --stat` on the first lists `PLAN.md` and
+`.gitignore` and nothing else; the second lists `workers/premortem.md` and
+nothing else. A1–A3's shared document commit is clean too.
+
+### Why I did not rewrite the history
+
+Nothing had been pushed, so a rebase was available and would have produced a
+folder whose `git log` matched the protocol exactly. I did not do it, for
+two reasons.
+
+The first is that the authoring order was already right and the commit
+boundaries were not, so a rewrite would have been cosmetic — it would have
+changed how the record *looks* without changing what happened. The second is
+the one that decided it: JS2's dead commit references were left unfixed
+because editing a submission to hide a failure is worse than the failure
+(§0), and that reasoning does not stop applying just because this one is not
+graded yet.
+
+So the correction is a generated table, a test that pins the count at exactly
+three in both directions, and this section. `tools/check_commit_boundaries.py`
+exits non-zero while any commit message in this folder claims to contain no
+code and contains some.
+
+### What it cost
+
+A reader who takes those three commit messages at face value is being told
+something untrue by this repository. The table and the test are the repair;
+they are not as good as having done it right, and the thing that would have
+prevented it is not a test — it is `git add <path>` instead of `git add -A`.
+
+---
+
+## 13. What I did not do, and what it costs
 
 - **The permission table is not a sandbox.** It is a declaration checked at
   one door, and `W1`/`W2` start subprocesses that walk around it. The real
