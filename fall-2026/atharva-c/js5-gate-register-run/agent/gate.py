@@ -74,7 +74,9 @@ def decide(prop: dict, batch_no: int, approval: dict | None, ctx: dict) -> dict:
     if rows is None:
         why("P9", "DEFERRED", "no recheck on file: run `agent.gate --recheck` first")
     else:
-        valid = {r["uid"]: r for r in rows if created <= r["at"] < expires}
+        # v1.1 (2026-12-07, after the trigger): any recheck made after the proposal counts as evidence.
+        # Past expiry P3 refuses anyway; v1.0 also dropped rows made after expiry, which hid what changed.
+        valid = {r["uid"]: r for r in rows if created <= r["at"]}
         for u in uids:
             r = valid.get(u)
             if r is None:
@@ -131,8 +133,16 @@ def read_jsonl(path: Path) -> list[dict]:
 
 
 def latest_recheck(run_dir: Path):
+    """Every recheck on file for this run, latest row per uid (batches are rechecked separately)."""
     files = sorted(run_dir.glob("recheck-*.jsonl"))
-    return read_jsonl(files[-1]) if files else None
+    if not files:
+        return None
+    best = {}
+    for f in files:
+        for r in read_jsonl(f):
+            if r["uid"] not in best or r["at"] >= best[r["uid"]]["at"]:
+                best[r["uid"]] = r
+    return list(best.values())
 
 
 def find_approval(approvals: list[dict], prop: dict, batch_no: int, fingerprint: str | None = None):
@@ -184,7 +194,7 @@ def main(argv=None) -> int:
     log = run / "gate-decisions.jsonl"
     prior = log.read_text() if log.exists() else ""
     guarded_write(pol, log, prior + json.dumps(res, ensure_ascii=False) + "\n")
-    tag = " [SIMULATED APPROVAL ACCEPTED: --accept-simulated]" if res["simulated"] else ""
+    tag = " [SIMULATED APPROVAL, judged only because of --accept-simulated]" if res["simulated"] else ""
     tag += f" [CLOCK OVERRIDDEN: {a.now}]" if a.now else ""
     print(f"batch {a.batch} [{res['fingerprint'][:12]}]: {res['decision']}{tag}")
     for r in res["reasons"]:
