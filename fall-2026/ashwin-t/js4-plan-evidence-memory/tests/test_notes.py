@@ -96,5 +96,40 @@ class Injection(unittest.TestCase):
             notes_store(self.root).read()
 
 
+class InjectionDemoPlumbing(unittest.TestCase):
+    """The real-data injection demo's plumbing on FIXTURE responses (the real demo is run by Ashwin)."""
+
+    def setUp(self):
+        from agent4.config import job_url
+        from tests.helpers import KEEP_CONTENT
+        self.root = make_root()
+        k, h = standard_jobs()
+        k.append(job(8041054003, "Software Engineer", KEEP_CONTENT))
+        live = self.root / "runs/fixture-live"
+        (live / "raw").mkdir(parents=True)
+        (live / "raw/k.json").write_bytes(board(k))
+        (live / "raw/h.json").write_bytes(board(h))
+        (live / "raw/one.json").write_bytes(b'{"id": 8041054003}')
+        (live / "status.json").write_text(json.dumps({"boards": {
+            "greenhouse/klaviyo": {"source_raw": "raw/k.json"}, "greenhouse/hubspotjobs": {"source_raw": "raw/h.json"}}}))
+        (live / "checks.json").write_text(json.dumps({"_liveness": [
+            {"url": job_url("klaviyo", "8041054003"), "http_status": 200, "raw": "raw/one.json", "outcome": "http"}]}))
+
+    def tearDown(self):
+        cleanup(self.root)
+
+    def test_demo_runs_on_a_copy_and_every_check_holds(self):
+        from unittest import mock
+        from agent4 import injection
+        out = self.root / "evidence/inj"
+        with mock.patch.object(injection, "LIVE", "runs/fixture-live"):
+            self.assertEqual(injection.injection_demo(self.root, out), 0)
+            self.assertEqual(injection.injection_demo(self.root, out), 2)      # never overwrites
+        res = json.loads((out / "injection-result.json").read_text())
+        self.assertTrue(all(res["checks"].values()), res["checks"])
+        self.assertIn("\\n- [approval]", res["shortlist_heading"])             # escaped, not a new line
+        self.assertFalse((self.root / "state").exists() or (self.root / "approvals").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
