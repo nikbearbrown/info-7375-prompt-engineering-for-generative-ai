@@ -31,8 +31,11 @@ The seen-postings state is the shared memory both watchers write: `runs/memory/n
 | v0002 | `dba89edfa367` | B | 20261130-day1-SEEDED | SEEDED | 22:28:33 | **v0001** (re-read after a stale write) | 339 | 637 / 0 / 0 |
 | v0003 | `e975b3f3c326` | A | 20261130-day2-LIVE | LIVE | 22:30:30 | v0002 | 315 | 641 / 7 / 0 |
 | v0004 | `97cdd2c7494c` | B | 20261130-day2-LIVE | LIVE | 22:31:12 | v0003 | 340 | 635 / 13 / 1 |
+| v0005 | `80fa238d23fc` | A | 20261206-day3-LIVE | LIVE | 00:22:40 (Dec 7 UTC) | v0004 | 328 | 641 / 21 / 7 |
+| v0006 | `cbe206e8be37` | B | 20261206-day3-LIVE | LIVE | 00:22:50 (Dec 7 UTC) | **v0005** (re-read after a stale write) | 344 | 644 / 28 / 7 |
 
-(All on 2026-11-30.) Scratch copies made for the premortem and the injection test live under
+v0000–v0004 were written on 2026-11-30. v0005 and v0006 were written on the evening of 2026-12-06 EST,
+which is 2026-12-07 UTC. Scratch copies made for the premortem and the injection test live under
 `runs/premortem-*` and `runs/injection-*`; they never touch these five files.
 
 ## 3. The stale write, rejected
@@ -46,7 +49,12 @@ runs/memory/attempts/2026-11-30T222833+0000-B-75961-b30f31-rejected-stale.json  
 runs/memory/attempts/2026-11-30T222833+0000-B-75961-f0f656-accepted.json        base 1 -> v0002
 ```
 
-B's first create failed because v0001 existed. B did not resend: it re-read v0001, recorded that 304
+**Day 3 (2026-12-06, live, no barrier) raced on its own.** Both watchers read v0004. A created
+v0005. B's create of v0005 was rejected as stale (`runs/memory/attempts/2026-12-07T002250+0000-B-…-rejected-stale.json`).
+B re-read, compared (no overlap), and created v0006 on top of v0005. Shreyash had predicted this
+before the run (`evidence/day3-predictions-by-shreyash-2026-12-06.md`).
+
+On Day 1, B's first create failed because v0001 existed. B did not resend: it re-read v0001, recorded that 304
 facts had changed since its base, all on A's boards (`runs/20261130-day1-SEEDED/B/write.json`:
 `"overlap": []`), and proposed again on v0001. v0002 holds both watchers' 637 postings. The two other
 outcomes of the same rule — a blind retry losing an update, and a duplicate watcher withdrawing — are
@@ -114,6 +122,20 @@ Day 1's final version v0002 (the 2026-11-25 bytes, SEEDED) against Day 2's final
 "New on Day 2" is new to the notes. The report says "newly posted" only where the board's own date
 is after the previous check, and none of the kept postings is new.
 
+**Day 3, against Day 2** (v0004 to v0006, live on both days; `evidence/diff-day2-v0004-day3-v0006.md`):
+
+| Board | Day 3 listed | New | Gone | Not listed, one miss |
+|---|---|---|---|---|
+| oscar | 181 | 11 | 5 | 6 (the lookup budget ran out before these were asked) |
+| klaviyo | 131 | 9 | 3 | 0 |
+| palantir | 302 | 9 | 7 | 0 |
+| linear | 30 | 1 | 0 | 1 (Ashby: list only) |
+
+The five postings filter v1.1 kept are the same five on all three days. One of the seven Palantir
+postings that became gone is `lever:palantir:91117724-…`. On Day 2 it was missing and its lookup timed
+out ("not listed, one miss"). On Day 3 it was missing again, and its own endpoint answered 404, which
+is the second path to "gone" in the revision rule.
+
 ## 7. Fresh is not true
 
 The notes said **listed** for these postings: v0002 recorded each with `last_listed` 2026-11-25 (SEEDED).
@@ -139,6 +161,9 @@ postings, all in `runs/20261130-day2-LIVE/report.md`, section "Fresh is not true
 On 2026-12-01, Shreyash asked the first posting's endpoint himself, with `curl` (read at 20:46:03 EST). It
 answered `404` (`evidence/commands-run-by-shreyash-2026-11-30.txt`, run 11). That is a second request,
 by a different person a day later. It still asks the same source, the employer's board.
+
+**Day 3 added 15 more** (`runs/20261206-day3-LIVE/report.md`). These are postings that notes v0004
+still listed and that answered 404 on 2026-12-06. None of them was a kept posting.
 
 The notes' "listed" was a correct record of 2026-11-25 and a false statement about 2026-11-30. A
 watcher reading its own note back counts as zero confirmations, so nothing here was ever reported as

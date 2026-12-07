@@ -26,8 +26,10 @@ Details are in SOURCES.md.
 **What happened, in brief** (Claude Code's summary; every number is in the files named below):
 - **The plan:** PLAN.md was written and reviewed before anything ran. A fresh Claude session found 12
   problems; one of them was that the seeded day could never write its notes.
-- **Two days, one notes file:** two watchers wrote to the same notes on two days. Day 1 replayed the
-  responses saved on 2026-11-25; Day 2 was live on 2026-11-30.
+- **Three days, one notes file:** two watchers wrote to the same notes on three days. Day 1 replayed
+  the responses saved on 2026-11-25. Day 2 was live on 2026-11-30, and Day 3 was live on 2026-12-06.
+- **Day 3, predicted:** before Day 3, Shreyash made four predictions. Three held. The fourth was that a
+  new posting would be kept; none was.
 - **The forced race:** Shreyash predicted that one watcher would overwrite the other. When the race
   was forced, the store rejected the stale write and kept both updates.
 - **Fresh is not true:** on Day 2, 13 postings that the notes still listed answered 404 on their own
@@ -161,6 +163,9 @@ python3 -m js4 run
 | 17:41–18:02 | **An independent review** of commit `ee1ce0b`, by a Claude Code helper agent grading as a strict TA | 15 findings, among them: revision rule 3 not enforced; a lost update invisible afterwards; check-report covering less than claimed; a location hole | `evidence/ta-review-2026-11-30.md` |
 | 18:03–18:10 | **The fixes, test-first**, and a read-only recheck of both days | 12 of 14 new tests failed first, then all passed; no Day 1 or Day 2 claim result changed; all 32 edges held. The T2 notes now fail `notes verify` | `evidence/review-fix-tests-*`, `evidence/recheck-after-review-fixes-2026-11-30.txt` |
 | 18:09 | **Planted copies of Day 2's report** (fetched 181 → 99; a pay claim's $148,000 → $99,000) | all three caught | `evidence/planted-day2-check-report-output.txt` |
+| Dec 1 | **Shreyash's own checks** (16 runs) | F1, F2, the planted pay, all 274 tests, and both Klaviyo endpoints all matched the report | `evidence/commands-run-by-shreyash-2026-11-30.txt` |
+| Dec 6, 19:22:28 | **Shreyash's four Day 3 predictions**, committed before the run | — | `evidence/day3-predictions-by-shreyash-2026-12-06.md` (`a63b7d5`) |
+| Dec 6, 19:22:35–19:22:50 | **Day 3, LIVE** | `incomplete`, as always (the 404 test board, the empty whoop). It raced without the barrier: one stale write, and both updates kept. 15 more fresh-is-not-true; the same 5 kept postings. Three of his four predictions held | `runs/20261206-day3-LIVE/`, `evidence/day3-edges-and-checks.txt`, `evidence/diff-day2-v0004-day3-v0006.md` |
 
 ## Folder map
 
@@ -212,8 +217,7 @@ These are discussed in EVIDENCE.md section 5, MEMORY.md section 8 and WATCHERS.m
   them.
 - **The producers, the checks and most tests share one author.** The only independent reader is
   Shreyash.
-- **Day 3** was not run. On 2026-12-06 Shreyash chose to run it with his predictions first, but the
-  deadline was the same day, and no predictions were written.
+- **Only three days.** Day 1 replayed 2026-11-25; Days 2 and 3 were live (2026-11-30, 2026-12-06).
 
 ## Sign-off — Job-Search Agent 4
 
@@ -236,6 +240,8 @@ Checked:      By Shreyash himself:
               - One kept posting's claims: he asked greenhouse:klaviyo:7696724003 himself on 2026-12-01
                 and got its title and "$148,000 — $222,000", the pay the Day 2 report states as
                 verified (run 15).
+              - Day 3, predicted: four predictions committed before the run; three held, and one did
+                not (no new posting was kept): evidence/day3-predictions-by-shreyash-2026-12-06.md.
               By Claude Code's tests and checks, not yet re-run by Shreyash:
               - The plan is acyclic and runnable in LIVE and SEEDED, and the review's counterexample F1
                 fails on the frozen v1: tests/test_js4_plan.py (written before js4/plan.py,
@@ -261,7 +267,7 @@ Not checked:  - Whether a job is open: the lookups show what each board served, 
               - os.link's atomicity on a network file system or across machines.
               - Whether a quote supports its claim beyond the rules coded (e.g. the sponsorship
                 sentences are found, not understood).
-              - Day 3, and any day other than 2026-11-25 (replayed) and 2026-11-30.
+              - Any day other than 2026-11-25 (replayed), 2026-11-30 and 2026-12-06.
 Not claiming: That the agent finds good jobs; that the two watchers are two opinions; that a
               board's 200 means a job is open; that the checks are independent of their author.
 Signed or withheld: Signed. Shreyash Yadav, 2026-12-06, 19:18 EST, answering "Sign it" to
@@ -269,6 +275,8 @@ Signed or withheld: Signed. Shreyash Yadav, 2026-12-06, 19:18 EST, answering "Si
               at 19:15 EST he had withheld it: "I am withholding my final sign-off until I finish
               my own checks and confirm that the results match the report." Those checks are
               runs 1-16 in evidence/commands-run-by-shreyash-2026-11-30.txt.
+              After Day 3 (19:22) the text above changed: Checked gained the Day 3 line, and
+              Not checked now names 2026-12-06. Re-signing that text: pending.
 ```
 
 ## Driver's seat

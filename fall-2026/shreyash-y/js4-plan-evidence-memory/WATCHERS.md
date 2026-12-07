@@ -54,8 +54,13 @@ Three triggers, in the order they ran (all 2026-11-30):
 | **T2, the same race against WV1** (SEEDED) | the deliberately wrong store, which catches the stale write and writes again at the fresh version without comparing; a scratch copy of v0000 | **The lost update happened:** v0002 kept B's 335 postings and **lost all 302 of A's**. E9, the check after the write, caught it ("parent_version 1, expected 0") and **halted the run** (exit `error`). At the time, `notes verify` afterwards found no problem. The review of `ee1ce0b` showed why: nothing compared a version with its parent, and E9's catch depended on a field the wrong store happened to leave out. Both are fixed: `notes verify` now reports 304 undeclared changes in that v0002 | `evidence/premortem-T2-T3-output.txt`, `evidence/recheck-after-review-fixes-2026-11-30.txt`, `runs/premortem-T2-*` |
 | **T3, watcher A started twice at once** (a duplicate run, SEEDED) | two runs of watcher A on a scratch copy of Day 1's notes, same barrier | **The second write was refused:** one copy wrote v0003; the other was stale, re-read, found 304 of its own facts changed (overlap) and **withdrew** (R3) — nothing it proposed was written | `evidence/premortem-T2-T3-output.txt`, `runs/premortem-T3-*` |
 
-A Day-2 note: without the barrier, the live run did not race. B read the notes after A had written
-(P1 runs after collecting, a review fix). The race is possible, not guaranteed; T1 forces it.
+**Without the barrier, the two live days differed.**
+- **Day 2:** the run did not race. B read the notes after A had written (P1 runs after collecting, a
+  review fix).
+- **Day 3 (2026-12-06):** the run raced. Both watchers read v0004, B's write was rejected as stale, and
+  B re-read and wrote v0006 with both updates. Shreyash had predicted this before the run.
+
+So the race is possible but not guaranteed. T1 is the only way to force it.
 
 **The premortem table, with what happened** (Chapter 12's form):
 

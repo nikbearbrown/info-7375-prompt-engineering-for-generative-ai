@@ -39,6 +39,17 @@ All numbers are from `runs/20261130-day1-SEEDED/` (Day 1, SEEDED from the 2026-1
 | **Edge conditions E2–E9** | 16 of 16 hold (8 per watcher) | 16 of 16 hold | `evidence/day1-edges-and-checks.txt`, `evidence/day2-edges-and-checks.txt` |
 | **Recheck after the review fixes** (read-only, 18:09) | 16 of 16 edges hold under the stricter E5, E7, E9; no claim result changes; check-report passes | the same | `evidence/recheck-after-review-fixes-2026-11-30.txt` |
 
+**Day 3 (LIVE, 2026-12-06):**
+- **The kept postings and their claims:** the same five postings were kept, with the same claim
+  results:
+  - still listed: 4 verified (the Klaviyo four, 200s at 00:22 UTC on Dec 7), Linear list only;
+  - new: 5 verified as already in the notes;
+  - location: 4 verified, Linear failed (false friend 4);
+  - sponsorship and pay: 5 of 5 verified.
+- **Lookups:** 19 in all. A made 12 (8 answered 404, 4 answered 200) and B made 7 (all 404).
+- **Fresh is not true:** 15 more.
+- **Checks:** check-report passed, and 16 of 16 edges hold (`evidence/day3-edges-and-checks.txt`).
+
 **A second reader, a day later.** On 2026-12-01 Shreyash asked two of these endpoints himself, with
 `curl` (`evidence/commands-run-by-shreyash-2026-11-30.txt`, runs 11 and 15):
 - **Head of Sales, ANZ** (gone on Day 2) answered `404`.
