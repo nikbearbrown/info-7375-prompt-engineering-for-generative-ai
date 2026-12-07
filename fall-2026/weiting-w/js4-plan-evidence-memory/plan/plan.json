@@ -1,5 +1,5 @@
 {
- "plan_version": "P-v2",
+ "plan_version": "P-v3",
  "document": "PLAN.md",
  "frozen_at": "2026-12-06",
  "roots": [
@@ -77,6 +77,13 @@
    "kind": "human",
    "bytes": null,
    "why": "written by a human after the run. PLAN.md 2.4; no sha256, deliberately."
+  },
+  {
+   "path": "evidence/fixtures/handwritten-42-99.json",
+   "kind": "record",
+   "sha256": "c0ee1fc70edb6b0d4acd57da11af500888e27ebada383aec8bb5eb34bb386725",
+   "bytes": 1140,
+   "why": "hand-written fixture at the assignment's literal numbers (42 in the trace, 99 in the claim). PLAN.md 15, A4."
   }
  ],
  "steps": [
@@ -111,7 +118,8 @@
    "module": "plan.steps.v2_verify_given",
    "inputs": [
     "../js3-filter-tool-score/reports/f-v1-as-frozen.txt",
-    "../js3-filter-tool-score/data/resume.persona.json"
+    "../js3-filter-tool-score/data/resume.persona.json",
+    "evidence/fixtures/handwritten-42-99.json"
    ],
    "outputs": [
     "evidence/given-verified.json"
@@ -119,7 +127,8 @@
    "permissions": {
     "read": [
      "../js3-filter-tool-score/reports/*",
-     "../js3-filter-tool-score/data/*"
+     "../js3-filter-tool-score/data/*",
+     "evidence/fixtures/*"
     ],
     "write": [
      "evidence/*"
@@ -236,7 +245,8 @@
    "inputs": [
     "evidence/tool-honest.jsonl",
     "evidence/tool-planted.jsonl",
-    "evidence/corpus.json"
+    "evidence/corpus.json",
+    "evidence/fixtures/handwritten-42-99.json"
    ],
    "outputs": [
     "evidence/evidence-matrix.json",
@@ -244,7 +254,8 @@
    ],
    "permissions": {
     "read": [
-     "evidence/*"
+     "evidence/*",
+     "evidence/fixtures/*"
     ],
     "write": [
      "evidence/*",
@@ -348,7 +359,8 @@
    ],
    "outputs": [
     "notes/shared-notes.jsonl",
-    "evidence/workers-locked.txt"
+    "evidence/workers-locked.txt",
+    "notes/shared-notes-planted.jsonl"
    ],
    "permissions": {
     "read": [
@@ -374,7 +386,10 @@
     "evidence/corpus.json"
    ],
    "outputs": [
-    "evidence/workers-unlocked.txt"
+    "evidence/workers-unlocked.txt",
+    "notes/unlocked-1-short.jsonl",
+    "notes/unlocked-2-padded.jsonl",
+    "notes/unlocked-3-split.jsonl"
    ],
    "permissions": {
     "read": [
@@ -591,6 +606,11 @@
    "from": "H1",
    "to": "R1",
    "condition": "signoff_names_this_commit"
+  },
+  {
+   "from": "V2",
+   "to": "E1",
+   "condition": "given_matches_recorded_hash"
   }
  ]
 }
