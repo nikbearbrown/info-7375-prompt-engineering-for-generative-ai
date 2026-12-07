@@ -1,0 +1,50 @@
+A3 -- an append-only output is declared as an append, not as an output
+
+Written before the code for this amendment moved. PLAN.md section 15: the
+document and the predicted effect first, then the code, then the prediction
+pinned as a test.
+
+recorded 2026-12-07T00:06:23Z
+plan as it stands: 15 steps, 25 edges, 6 givens
+
+WHY: reports/first-shape-check.txt, refusal 2. Rule 3 forbids two steps
+declaring one output; PLAN.md section 10 is an append-only log that M1 and M2
+both write. The two sections contradict each other and I wrote them an hour
+apart.
+
+THE CHANGE
+  A step may declare `appends` as well as `outputs`.
+  Rule 3 covers `outputs` only: an exclusive output has one owner.
+  Rule 2 counts both as producers.
+  New runtime check in the runner: for every path a step appends, the file's
+  byte length after the step must be >= its length before. A shrunken append
+  is R-APPEND. Without that, `appends` would be a way to opt out of rule 3
+  and nothing would hold the opt-out to the promise that bought it.
+
+PREDICTED EFFECT, exactly
+  1. R-COLLISION stops firing.
+  2. M1 keeps memory/facts.jsonl and memory/head.json in `outputs`;
+     M2 declares both in `appends` and keeps evidence/stale-write.txt in
+     `outputs`.
+  3. The order is unchanged:
+       V1 -> C1 -> F1 -> I1 -> T1 -> T2 -> E1 -> V2 -> M1 -> M2 -> M3 -> W1 -> W2 -> H1 -> R1
+  4. With A1 and A2 also in, `python3 -m plan.runner --shape-only` exits 0.
+  5. memory/head.json is NOT an append-only file -- it is overwritten on
+     every successful write. Declaring it in `appends` would therefore be a
+     lie that the new R-APPEND check would catch on the first run, since its
+     length can shrink when the version integer loses a digit... which it
+     cannot, versions only grow. So the check would NOT catch it, and I am
+     recording that here rather than discovering it later: head.json goes in
+     `appends` for rule-3 reasons and the growth check is vacuous for it.
+
+HOW IT COULD BE WRONG
+  Prediction 5 is the uncomfortable one. If `appends` is read as "append-only"
+  and head.json is overwritten, then the declaration is wrong even though no
+  check fires. The honest alternative is a third kind -- `shared_outputs` --
+  and I am choosing not to add it, because two kinds already cover the rule-3
+  problem and a third would be vocabulary without a check behind it.
+
+PINNED BY
+  tests/test_plan_shape.py::test_a3_appends_do_not_collide
+  tests/test_plan_shape.py::test_a3_outputs_still_collide
+  tests/test_plan_shape.py::test_a3_shrinking_append_is_refused

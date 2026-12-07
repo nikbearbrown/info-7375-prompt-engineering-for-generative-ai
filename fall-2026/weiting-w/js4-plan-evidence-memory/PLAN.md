@@ -113,6 +113,19 @@ This is the second thing review caught; §9.2 has it.
 required. No real résumé, no contacts, no tracker, no transcripts in this
 repository.
 
+### 2.4 `SIGNOFF.md` — a given with no hash (amendment A2)
+
+Added after the shape check refused the frozen plan. `R1` reads `SIGNOFF.md`;
+no step produces it, because a human writes it; and its hash cannot be
+recorded here, because it does not exist when the plan is frozen.
+
+So `plan/plan.json` declares it as a given of kind `human`, **with no
+`sha256`**, and `V1`/`V2` do not verify it. That is a deliberate hole in
+§2's chain of custody, and the only thing guarding it is the `H1→R1`
+condition `signoff_names_this_commit`, evaluated when the file is used rather
+than when the plan is frozen. `reports/a2-predicted-effect.txt` says what I
+am giving up by opening it.
+
 ---
 
 ## 3. Capabilities — the whole vocabulary, and how weak the check is
@@ -263,12 +276,23 @@ deliberate cycle and asserts it refuses.
 1. **Every node is reachable** from a root (a node with no incoming edges).
    An unreachable node is a step I wrote and forgot to wire up, which is worse
    than a missing step because the plan looks complete.
+   → **Amended by A1.** As worded above this rule cannot fail: in a DAG the
+   forgotten unwired step has no incoming edges and is therefore itself a
+   root. Roots are now declared in `plan/plan.json`. `reports/p1-observed.txt`
+   is the orphan step being accepted by the original wording.
 2. **Every declared input is produced by an upstream step, or is listed in
    §2 as an external given with a recorded hash.** An input with no producer
    is `R-NOPRODUCER`. This check is what caught §9.2.
+   → **Amended by A2.** As worded, the one artifact only a human can
+   produce — `SIGNOFF.md` — is undeclarable, because its hash cannot be
+   recorded before it exists. §2.4 adds a third kind of given.
 3. **Every declared output is written by the step that declares it**, and no
    two steps declare the same output path. Two steps writing one path is
    `R-COLLISION`.
+   → **Amended by A3.** As worded this rule forbids §10: the memory store is
+   an append-only log that `M1` and `M2` both write by design. Rule 3 now
+   covers exclusive `outputs`; a shared append-only path is declared in
+   `appends`.
 4. **Every edge names a predicate that exists** in `plan/conditions.py`. A
    condition named in the plan and missing from the code is `R-NOCOND` — not a
    silent pass, which is how an unchecked edge gets to look checked.
@@ -629,7 +653,41 @@ Each amendment is two commits: **this document and the predicted effect
 first**, then the code. The predicted effect is computed before the code moves
 and saved to `reports/<id>-predicted-effect.txt`, then pinned as a test.
 
-None yet. This is the plan as frozen.
+All three below were found before any step of the plan had run — one by the
+premortem, two by the shape check refusing the plan that specified it.
+
+| id | what changed | found by |
+|---|---|---|
+| **A1** | rule 1 takes its roots from `plan.roots`, not from the graph's zero-indegree nodes | premortem P1, `reports/p1-observed.txt` |
+| **A2** | a third kind of given, `human`, with no hash; §2.4 | `R-NOPRODUCER` on `SIGNOFF.md`, `reports/first-shape-check.txt` |
+| **A3** | `appends` beside `outputs`; rule 3 covers `outputs` only; new refusal `R-APPEND` if an appended file shrinks | `R-COLLISION` on `memory/facts.jsonl`, same file |
+
+**A1 — rule 1 takes its roots from the plan.** The original wording made rule
+1 unfalsifiable. Fixed by declaring `"roots": ["V1", "V2"]` in
+`plan/plan.json` and requiring every node to be reachable from a *declared*
+root. Predicted effect, including the claim that the execution order does not
+change: `reports/a1-predicted-effect.txt`.
+
+**A2 — the plan can express an input a human writes.** §2.4. The cost is a
+given with no hash, stated where the given is.
+
+**A3 — an append-only output is an `append`, not an `output`.** Rule 3's
+purpose is that an exclusive artifact has one owner; an append-only log has no
+owner by design. `appends` is not a free pass: the runner now checks that a
+path a step appends to did not shrink across that step, and `R-APPEND` if it
+did. `reports/a3-predicted-effect.txt` also records the one place where that
+new check is vacuous — `memory/head.json` is overwritten rather than appended,
+and a growth check cannot catch that — because recording it now is cheaper
+than being caught by it later.
+
+### 15.1 A note on §5's table
+
+§5 lists each step's principal outputs. `plan/plan.json` is what the runner
+reads and carries every declared path, including the machine-readable twin
+written beside each report (`evidence/memory-diff.json` next to
+`reports/memory-diff.md`, `evidence/injection.json` next to
+`reports/injection.md`). Where the two differ, the JSON is the authority and
+the table is the summary.
 
 ---
 
