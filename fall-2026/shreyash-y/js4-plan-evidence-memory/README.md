@@ -1,7 +1,7 @@
 # Job-Search Agent 4: The Plan, the Evidence, and the Memory
 
 **Student:** Shreyash Yadav (`shreyash-y`) · INFO 7375 Prompt Engineering & Agentic AI, Fall 2026 · Professor Nik Bear Brown
-**Assignment:** JS4, Chapters 10–12. Due 2026-12-01. Built 2026-11-30.
+**Assignment:** JS4, Chapters 10–12. Due 2026-12-01; moved to 2026-12-06 (Shreyash, in the session on 2026-12-06). Built 2026-11-30, checked by Shreyash 2026-12-01.
 
 **Starting point:** Shreyash's own JS3 agent (`fall-2026/shreyash-y/js3-filter-tool-score` at
 `4e40a2b0`), copied unchanged in `137aa4b`. The instructor's Lectern was read, and its
