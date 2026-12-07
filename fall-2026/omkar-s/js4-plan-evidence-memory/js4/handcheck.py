@@ -1,4 +1,4 @@
-"""A BLIND hand check of the checker, for Omkar: the only check in this folder that is not Claude.
+"""A BLIND hand check of the checker, done by Omkar: the only check in this folder that is not Claude.
 
     python3 -m js4.handcheck cards     # -> runs/handcheck/cards.md + omkar-verdicts.csv (blank)
     python3 -m js4.handcheck report    # after Omkar fills the CSV -> runs/handcheck/RESULTS.md

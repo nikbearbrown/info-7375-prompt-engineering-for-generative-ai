@@ -1,6 +1,6 @@
 # TIMELINE — order of work (shell clock, UTC)
 
-Nothing is committed until Omkar says so (as in JS3), so commit times cannot show the order. This file does: each row was appended at the time shown, with the sha256 of the frozen files and the list of files present in the folder at that moment.
+Nothing was committed until Omkar said "push" on 2026-12-06 (as in JS3), so commit times cannot show the order. This file does: each row was appended at the time shown, with the sha256 of the frozen files and the list of files present in the folder at that moment.
 
 | UTC (date -u) | Event | sha256 (first 16) | Files in folder at that moment |
 |---|---|---|---|

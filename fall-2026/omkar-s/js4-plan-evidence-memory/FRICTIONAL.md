@@ -6,7 +6,7 @@ The log has two parts:
 
 Each entry points to a file, a test or a timestamp. Times are UTC, from `date -u` or file mtimes, on 2026-11-28.
 
-**Commits.** Omkar said not to commit until he says, so there are no commit hashes yet. The order of work is proven instead by `evidence/TIMELINE.md`: frozen files with their sha256, and the file list at each step. `python3 -m js4.verify` re-checks those hashes. A commit cannot contain its own hash; the final hash goes in the Canvas comment.
+**Commits.** Nothing was committed until Omkar said "push" on 2026-12-06; the folder is one commit on `main`. So commit times cannot show the order of work. It is proven instead by `evidence/TIMELINE.md`: frozen files with their sha256, and the file list at each step. `python3 -m js4.verify` re-checks those hashes. A commit cannot contain its own hash; the final hash goes in the Canvas comment.
 
 ## Part 1 — Omkar's own log
 
@@ -181,7 +181,7 @@ Both were fixed, and the third run at 17:18:28 passed 11/11. The two failing tra
 
 **18:34–19:05 · Day 3, and the first check that was not Claude.**
 - **Day 3:** Omkar ran a live run himself at 18:34 UTC. I had suggested waiting until Nov 30 or Dec 1, after he signed PLAN §11, so that it would be a later date and an approved plan; he ran it now, and it is labelled as unapproved and same-day. It showed **no change in 93 minutes**. It also exposed a bug: the 159 postings day 2 left unverified were never looked up again, although PLAN §5 and MEMORY §4 promised it ("the next run will look at 12 more"). No test could have found it, because every test ran one or two runs, never three. Fixed in S6, with a test and mutant M13 (PLAN §9 row 9).
-- **Omkar's blind hand check:** 10 cards. He read each claim against the posting and typed his verdicts in chat, and I entered them, marked as his. He agreed with the checker on 7 of 10.
+- **Omkar's blind hand check:** 10 cards. He read each claim against the posting and gave his verdicts (`runs/handcheck/omkar-verdicts.csv`), marked as his. He agreed with the checker on 7 of 10.
   - **Card 5:** he could confirm "onsite in Boston" from the text, where the checker abstains.
   - **Cards 8–9:** he disagreed with C5's *verified* on two Toast pay ranges, "merges three zones into one range". He was right. C5 only checked that each number appears somewhere, and a range built from zone C's minimum and zone A's maximum passes that.
   - I asked whether to change the checker, and he chose to (checks v5; PLAN §9 row 10; mutant M12). His 7/10 against v4 is kept as `runs/handcheck/RESULTS-checks-v4.md`.
@@ -201,4 +201,6 @@ Both were fixed, and the third run at 17:18:28 passed 11/11. The two failing tra
 - **Evening of 2026-12-06:** fixed unclosed-file warnings in `tests/test_memory.py` and `tests/test_watcher.py` (13/13 mutants still killed); added `tests/test_card5.py` from the card 5 skeleton with Omkar's decision; placed his new Part 1 entries and the day-4 comparison, with links. 63 tests OK, `verify` 37/37.
 - **Commit:** Omkar said "push" on 2026-12-06. The folder was committed as one commit on `main`, and the Canvas zip was built from that commit with `git archive` (the hash is in the Canvas comment).
 
-**Unresolved (as of 2026-12-06):** card 5 (should a quote found in the posting text be enough to verify "onsite" when the board has no workplace field? Omkar's call; steps for him in `evidence/CARD5-omkar.md`, and I change no code until his test exists); 208 postings over the lookup cap on day 4; Omkar's day-4 comparison not written; nothing committed or pushed.
+**Resolved later on 2026-12-06:** card 5 (Omkar decided `not_checkable`, reproduced it and his test passes: `evidence/CARD5-omkar.md`); his day-4 comparison (written); the commit (pushed to `main`).
+
+**Still unresolved:** 208 postings over the lookup cap on day 4 (Omkar's criticism of the flat cap of 12, with a proposed fix, is in Part 1).

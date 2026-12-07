@@ -9,7 +9,7 @@ My JS3 agent filters and scores postings, and offers its work as a tool. JS4 mak
 
 Two watchers, as two OS processes, write that one memory (`WORKERS.md`). The failures I predicted for it were triggered on purpose (`PREMORTEM.md` → `PREMORTEM-RESULTS.md`).
 
-> **Status (2026-11-29).** Claude Code built, ran and documented everything here on 2026-11-28, in the order shown in `evidence/TIMELINE.md`. **Omkar's parts are done:** his own test run (2026-11-28), day 3 (LIVE), his blind hand check, his check of the review (PLAN.md §10), the plan approval (§11, 2026-11-29 23:41 EST, after the runs), the sign-off, the driver's-seat "why" column, and FRICTIONAL Part 1. Every such passage is marked **[Omkar]** or sits in a column or section that is his. Nothing is committed: Omkar said not to commit or submit until he says so.
+> **Status (2026-12-06).** Claude Code built, ran and documented everything here on 2026-11-28, in the order shown in `evidence/TIMELINE.md`. **Omkar's parts are done:** his own test run (2026-11-28), day 3 (LIVE), his blind hand check, his check of the review (PLAN.md §10), the plan approval (§11, 2026-11-29 23:41 EST, after the runs), the sign-off, the driver's-seat "why" column, FRICTIONAL Part 1, the day-4 comparison (`evidence/PREDICTIONS-day4-omkar.md`) and card 5 (`evidence/CARD5-omkar.md`). Every such passage is marked **[Omkar]** or sits in a column or section that is his. Committed and pushed to `main` on 2026-12-06, when Omkar said "push".
 
 **Who "I" is.** In every document here, "I" and "my" mean **Claude Code**, the author, unless a passage is marked **[Omkar]**.
 
@@ -143,9 +143,9 @@ All on **2026-11-28**, by **Claude Code**, from this folder. Times are UTC, from
 | 4 | At least one Claude claim contradicted by the source check | **Held as written, but misleading.** Of day 2's 6 contradictions, at most 2 are Claude misreadings (Toast 8386144 "hybrid" from company boilerplate; arguably Spotify ced2c220 "hybrid"). The rest were checker errors (C5 regex, C3 multi-option, C2's Lever clock) or the employer disagreeing with itself (Klaviyo 7792539003) |
 | 5 | No board suspect on day 2 | **Failed as written**: `greenhouse:webflow` was suspect (200 with 0 postings) on both days. It is empty on purpose since JS3, and the prediction should have excluded it. None of the 7 real boards was suspect (lowest still-listed ratio: Toast 68%) |
 
-## The blind hand check (for Omkar)
+## The blind hand check (Omkar's)
 
-**Omkar: do this before you read EVIDENCE.md §4, the REPORTs or `recheck-*.md`. They discuss some of these claims' verdicts, and reading them first makes the check less blind.** `python3 -m js4.handcheck cards` built `runs/handcheck/cards.md`: 24 cards, one day-2 claim each, with the posting context and the employer's form fields and **no checker verdict**. Omkar fills `runs/handcheck/omkar-verdicts.csv` by hand. Then `python3 -m js4.handcheck report` compares his answers with the checker (`runs/handcheck/RESULTS.md`). It is the only check in this folder that is not Claude. **[Omkar: not done yet.]**
+**Rule for a blind check: do it before reading EVIDENCE.md §4, the REPORTs or `recheck-*.md`. They discuss some of these claims' verdicts, and reading them first makes the check less blind.** `python3 -m js4.handcheck cards` built `runs/handcheck/cards.md`: 24 cards, one day-2 claim each, with the posting context and the employer's form fields and **no checker verdict**. Omkar fills `runs/handcheck/omkar-verdicts.csv` by hand. Then `python3 -m js4.handcheck report` compares his answers with the checker (`runs/handcheck/RESULTS.md`). It is the only check in this folder that is not Claude. **[Omkar: not done yet.]**
 
 ## Sign-off — Job-Search Agent 4
 
