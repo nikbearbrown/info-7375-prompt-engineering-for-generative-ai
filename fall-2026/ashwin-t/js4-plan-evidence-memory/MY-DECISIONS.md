@@ -1,6 +1,6 @@
 # My decisions, in my own words: Ashwin Thankachan
 
-Claude Code wrote only the questions in this file (2026-12-01). Every answer is mine, typed by me. Short answers
+Claude Code wrote only the questions in this file (2026-12-01; on 2026-12-06, before Ashwin answered Part A, it added A7 and updated A6's date, `8ca54f30` and `26face7d`, and later added the B3 question, `65c09358`). Every answer is mine, typed by me. Short answers
 are fine. Each part is committed **before** the event it is about, and the commit order is the evidence.
 Answer in plain sentences; don't paste AI text here.
 

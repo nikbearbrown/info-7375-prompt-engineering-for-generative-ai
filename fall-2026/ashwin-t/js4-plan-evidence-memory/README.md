@@ -1,6 +1,6 @@
 # Job-Search Agent 4: the plan, the evidence, and the memory
 
-**Student:** Ashwin Thankachan · INFO 7375, Fall 2026 · Assignment JS4 (deadline extended to 2026-12-06 23:59 ET)
+**Student:** Ashwin Thankachan · INFO 7375, Fall 2026 · Assignment JS4 (the brief's due date is Tuesday 2026-12-01; the deadline was extended to 2026-12-06 23:59 ET, as Ashwin stated in the Claude Code session on 2026-12-06)
 
 **Started from:** my own earlier assignments, which stay unchanged:
 
@@ -79,6 +79,7 @@ All times UTC. Seeded and planted runs are labeled as such in their own files.
 | 2026-12-07 01:03 | Hand checks in a browser | Ashwin | see MY-DECISIONS Part C | `MY-DECISIONS.md` |
 | 2026-12-07 ~01:10 | Full test suite, `python3 -m unittest -v` | Ashwin | 40 tests, OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-06/` |
 | 2026-12-07 ~01:45 | **SEEDED** injection demo on the real Dec 6 responses | Ashwin | 9 of 9 checks held, exit 0 | `evidence/injection-2026-12-06/`, `EVIDENCE.md` §3b |
+| 2026-12-07 02:34 | Full test suite on Python 3.9.6 and 3.12.15, at `88045cd2` | Claude Code | 41 tests, OK, exit 0 on both | `evidence/tests-run-by-claude-code-2026-12-06/` |
 
 ## Rubric map
 
