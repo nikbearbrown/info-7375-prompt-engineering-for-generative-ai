@@ -763,6 +763,7 @@ premortem, two by the shape check refusing the plan that specified it.
 | **A9** | the two-day memory becomes two *real* days: the seen-postings state over JS1's 2026-10-31 capture and JS2's 2026-11-11 one | re-reading the assignment, which asks for a posting that is gone |
 | **A10** | §4.1 says who may change a budget, and a test walks git to check the protocol was followed | re-reading the assignment: "budgets and who can change them" |
 | **A11** | the evidence matrix is about the *claims* — still live, new, remote status, work authorization, pay — not only about the scorer's arithmetic | re-reading the assignment, a third time |
+| **A12** | the pay and liveness claim generators were wrong; the checks found them, so the generators move | `reports/a11-observed.txt` |
 
 **A1 — rule 1 takes its roots from the plan.** The original wording made rule
 1 unfalsifiable. Fixed by declaring `"roots": ["V1", "V2"]` in
@@ -890,6 +891,23 @@ fact differs from the trace". `reports/a11-predicted-effect.txt`.
 That is the third defect found by re-reading the assignment rather than by
 the review or by a test (A9, A10, A11), which is itself worth writing down:
 the thing I was least diligent about checking was the specification.
+
+**A12 — the checks found the generators wrong, so the generators move.** Two
+of A11's checks fired on the agent's own claims rather than on the planted
+copy, which is the outcome a matrix is for. The pay generator took the first
+currency figure in a body, so for 177 postings it reported `$275` — Ramp's
+"$275B in annualized spend", truncated before the B — and the strict version
+makes 22 claims where the naive one made 214. The liveness check passed 140
+of 140 while never seeing the 23 postings that had gone, because claims were
+emitted for the current corpus only.
+
+And one thing A12 deliberately does **not** change: `remote_status` keeps
+abstaining on `lever:spotify`. Measured first — of 85 postings the body
+mentions a workplace word for 3, and for 1 of those 3 the body and the field
+disagree — so a claim there would rest on one field with nothing to check it
+against in 82 of 85 cases, and a check that can only fire on 3 of 85 is close
+enough to unfalsifiable to be P-W2. `reports/a12-predicted-effect.txt` says
+that is the part of A12 I am least sure is right.
 
 ### 15.1 A note on §5's table
 
