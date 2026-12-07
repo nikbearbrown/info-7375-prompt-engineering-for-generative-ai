@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 ALLOWED_HOSTS = frozenset({"boards-api.greenhouse.io", "api.ashbyhq.com", "api.smartrecruiters.com"})
-WRITE_ROOTS = ("data/collections", "state", "notes", "runs", "evidence")
+WRITE_ROOTS = ("data/collections", "state", "notes", "runs", "evidence", "demo")   # demo/: Siddi's choice after review #6
 SECRET_NAMES = frozenset({".env", ".credentials.json", "credentials.json", "id_rsa", ".netrc", ".git-credentials"})
 # JS3's saved collection is day 1; it is read, never written.
 READ_ALSO = (ROOT.parent / "js3-filter-tool-score" / "data" / "collections",)
