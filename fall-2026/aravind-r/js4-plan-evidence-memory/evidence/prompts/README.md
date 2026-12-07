@@ -4,13 +4,13 @@ Every prompt Aravind sent to Claude Code in the JS4 session, in order, one file 
 
 My side of the Claude Code session only, not full transcripts; scanned for personal data.
 
-The scan (2026-12-06) looked for local paths, email addresses, phone numbers, résumé content, real job-search details and real names. It found nothing to redact. The names are Aravind's, the instructor's ("Professor Bear", and the `nikbearbrown` links in the assignment sheet) and the fictional persona Maya Sehgal. The only paths are `~/.local/bin/claude`, with no user name. Prompts 11 and 12 quote placeholder markers such as `<PASTE YOUR 3 SENTENCES>` and a bracketed alternative; they are kept verbatim as sent, and the committed files they refer to contain the final text.
+The scan (2026-12-06) looked for local paths, email addresses, phone numbers, résumé content, real job-search details and real names. It found nothing to redact. The names are Aravind's, the instructor's ("Professor Bear", and the `nikbearbrown` links in the assignment text) and the fictional persona Maya Sehgal. The only paths are `~/.local/bin/claude`, with no user name. Prompts 11 and 12 quote placeholder markers such as `<PASTE YOUR 3 SENTENCES>` and a bracketed alternative; they are kept verbatim as sent, and the committed files they refer to contain the final text.
 
 Per `SOURCES.md`, Claude in a claude.ai chat drafted these prompts and Aravind sent them.
 
 | File | Received (UTC) | What it asked for |
 |---|---|---|
-| `01-20261206T204946Z.txt` | 2026-12-06 20:49:46 | the assignment sheet, the hard rules, and Phases 1–5 |
+| `01-20261206T204946Z.txt` | 2026-12-06 20:49:46 | the assignment text (its due date edited by Aravind from Dec 1 to the extended deadline, Dec 6), the hard rules, and Phases 1–5 |
 | `02-20261206T210404Z.txt` | 21:04:04 | the plan-review prompt, passed to a fresh subagent (`evidence/review/20261206-review-prompt.md`) |
 | `03-20261206T212030Z.txt` | 21:20:30 | review accepted: the fixes, the preflight gate, Phases 2–3 |
 | `04-20261206T220224Z.txt` | 22:02:24 | premortem approved, with the trigger order |
@@ -22,5 +22,7 @@ Per `SOURCES.md`, Claude in a claude.ai chat drafted these prompts and Aravind s
 | `10-20261206T231920Z.txt` | 23:19:20 | push to the fork; delete the branch pushed to the course repo by mistake |
 | `11-20261207T013227Z.txt` | 2026-12-07 01:32:27 (20:32 ET on Dec 6) | corrections after an external audit |
 | `12-20261207T015207Z.txt` | 2026-12-07 01:52:07 (20:52 ET on Dec 6) | the final edits and the finish |
+| `13-20261207T015504Z.txt` | 01:55:04 | a small fix (the SIGNOFF label, the prompt-01 header); interrupted and replaced by prompt 14 |
+| `14-20261207T015543Z.txt` | 01:55:43 | the prompt-01 header and the SIGNOFF label; finish |
 
 The only answer Aravind gave outside these messages was a choice in a question card: the branch base, `origin/main`.
