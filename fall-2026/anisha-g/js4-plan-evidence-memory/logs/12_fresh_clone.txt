@@ -1,0 +1,19 @@
+# 2026-12-06 20:41 ET: fresh clone of the repo at commit df70c0c5 (git clone --depth 1), then from this folder:
+$ python3 -m unittest discover -s tests -t .
+Ran 69 tests in 0.047s
+
+OK
+$ shasum -a 256 -c tests*.frozen.sha256
+tests/__init__.py: OK
+tests/test_memory.py: OK
+tests/test_policy_liveness.py: OK
+tests/test_verify.py: OK
+tests/test_workers_notes.py: OK
+tests/test_regression_day3.py: OK
+tests/test_regression_day2.py: OK
+tests/test_v13.py: OK
+$ python3 tools/recount_files.py day3
+real digest mismatches: []
+planted digest ({'new': 99}) mismatches: [{'what': 'digest.new', 'claimed': 99, 'recount': 17}]
+$ python3 tools/run_wrong_versions.py
+15 of 15 wrong versions caught by the suite
