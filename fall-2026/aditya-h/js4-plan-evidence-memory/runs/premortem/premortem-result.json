@@ -1,0 +1,68 @@
+{
+ "base_version": 3,
+ "keys": {
+  "A": "greenhouse/stripe:5416444",
+  "B": "ashby/openai:00207abc-49b7-465c-a219-f7c1140f8047"
+ },
+ "naive": {
+  "events": [
+   {
+    "worker": "A",
+    "outcome": "written (no check)"
+   },
+   {
+    "worker": "B",
+    "outcome": "written (no check)"
+   }
+  ],
+  "final_version": 4,
+  "A_change_present": false,
+  "B_change_present": true,
+  "notes_workers": [
+   "B"
+  ]
+ },
+ "cas": {
+  "events": [
+   {
+    "worker": "A",
+    "outcome": "accepted",
+    "version": 4,
+    "events": [
+     {
+      "attempt": 1,
+      "expected": 3,
+      "result": "accepted",
+      "version": 4
+     }
+    ]
+   },
+   {
+    "worker": "B",
+    "outcome": "merged-after-stale",
+    "version": 5,
+    "events": [
+     {
+      "attempt": 1,
+      "expected": 3,
+      "result": "stale-rejected",
+      "found": 4
+     },
+     {
+      "attempt": 2,
+      "expected": 4,
+      "result": "accepted",
+      "version": 5
+     }
+    ]
+   }
+  ],
+  "final_version": 5,
+  "A_change_present": true,
+  "B_change_present": true,
+  "notes_workers": [
+   "A",
+   "B"
+  ]
+ }
+}

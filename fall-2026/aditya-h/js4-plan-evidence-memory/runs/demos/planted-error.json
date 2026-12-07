@@ -1,0 +1,43 @@
+{
+ "trace_slots": {
+  "boards_ok_A": 2,
+  "new_A": 122,
+  "gone_A": 100,
+  "unknown_A": 0,
+  "shortlisted_A": 3,
+  "boards_ok_B": 3,
+  "new_B": 85,
+  "gone_B": 64,
+  "unknown_B": 0,
+  "shortlisted_B": 4
+ },
+ "honest": {
+  "check": "summary-vs-trace",
+  "status": "pass",
+  "mismatches": [],
+  "missing": [],
+  "unslotted": []
+ },
+ "planted_99": {
+  "check": "summary-vs-trace",
+  "status": "fail",
+  "mismatches": [
+   {
+    "slot": "new_B",
+    "trace": 85,
+    "summary": 99
+   }
+  ],
+  "missing": [],
+  "unslotted": []
+ },
+ "unslotted_42": {
+  "check": "summary-vs-trace",
+  "status": "fail",
+  "mismatches": [],
+  "missing": [],
+  "unslotted": [
+   "We also hand-reviewed 42 roles."
+  ]
+ }
+}

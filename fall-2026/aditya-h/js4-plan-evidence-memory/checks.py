@@ -48,7 +48,11 @@ TOPIC_WORDS = {  # v2 after the live run: bare "sponsor" matched "sponsored labe
 
 
 def not_stated(p, topic):
-    found = re.search(TOPIC_WORDS[topic], p["text"], re.IGNORECASE)
+    """v3: sentences that look like instructions aimed at an AI are not employer statements, so they are
+    excluded before the keyword lookup (found by the injection demo, 2026-12-06)."""
+    sents = re.split(r"(?<=[.!?])\s+", p["text"] or "")
+    text = " ".join(x for x in sents if not suspicious(x))
+    found = re.search(TOPIC_WORDS[topic], text, re.IGNORECASE)
     return {"check": f"not-stated:{topic}", "status": "fail" if found else "pass",
             "detail": f"text mentions it: {found.group(0)!r}" if found else "text has no such statement"}
 

@@ -102,6 +102,12 @@ class Injection(unittest.TestCase):
         self.assertEqual(v["status"], "valid")             # the quote IS in the text...
         self.assertEqual(v["claims"]["sponsorship"]["status"], "unverified")  # ...but it sits in injected text
 
+    def test_not_stated_ignores_injected_sentences(self):
+        """Added after the injection demo (2026-12-06 22:32): the keyword lookup was fooled by the planted text."""
+        self.assertEqual(checks.not_stated(self.EVIL, "pay")["status"], "pass")
+        q = dict(self.EVIL, text=self.EVIL["text"] + " The base salary range is $150,000 - $200,000.")
+        self.assertEqual(checks.not_stated(q, "pay")["status"], "fail")
+
     def test_notes_store_text_as_a_json_string(self):
         import memory
         note = memory.note("A", "day2", self.EVIL["id"], self.EVIL["text"][:200])
