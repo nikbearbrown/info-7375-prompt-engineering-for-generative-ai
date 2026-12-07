@@ -26,8 +26,8 @@ The persona Supriya Sharma is fictional. No real résumé is used.
   - `agent4/textnorm.py`: copied unchanged from JS3 (`jobfilter/text.py` at `bccd15af`), itself from JS1; only a
     one-line provenance comment was added.
 - Ashwin did not write the code or the tests. He ran the full test suite himself on 2026-12-06 (40 tests, OK;
-  `evidence/tests-run-by-ashwin-2026-12-06/`), triggered the live run, the Dec 6 race trigger and the three
-  planted-error demos himself, and decided the changes recorded in `PLAN.md` §10 that cite his MY-DECISIONS answers or chat decisions.
+  `evidence/tests-run-by-ashwin-2026-12-06/`), triggered the live run, the Dec 6 race trigger, the three
+  planted-error demos and the injection demo himself, and decided the changes recorded in `PLAN.md` §10 that cite his MY-DECISIONS answers or chat decisions.
 
 ## Words and judgments
 

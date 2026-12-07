@@ -38,10 +38,11 @@ cd "fall-2026/ashwin-t/js4-plan-evidence-memory"
 | `python3 -m agent4 premortem-trigger-dec6` | **SEEDED**: Ashwin's race trigger for MY-DECISIONS Part B (offline, saved Dec 6 responses, empty notes) | 0 · 2 refuses to overwrite |
 | `python3 -m agent4 seeded-day 1` / `seeded-day 2` | **SEEDED** two-day memory replay in `seeded-memory-nov9-dec6/`: day 1 = saved 2026-11-09 responses, day 2 = saved 2026-12-06 responses (offline) | same as `run` |
 | `python3 -m agent4 approve\|commit RUN_ID --root seeded-memory-nov9-dec6 ...` | S7 for the seeded memory only | same as above |
+| `python3 -m agent4 injection-demo` | **SEEDED**: a planted injection payload in a copy of the real klaviyo 8041054003 posting runs through S1–S6; 9 checks that it stays data | 0 all hold · 1 otherwise · 2 refuses to overwrite |
 | `python3 -m agent4 planted-demo RUN_ID [--label L]` | **PLANTED** errors on copies of a real run's report and claims; the run folder is not modified (offline) | 0 control passed and every case caught · 1 otherwise · 2 refuses to overwrite |
-| `python3 -m unittest -v` | The test suite (offline, fixtures only) | 40 tests, OK on 3.9.6 and 3.12.15 (run by Claude Code on 2026-12-06) |
+| `python3 -m unittest -v` | The test suite (offline, fixtures only) | 41 tests, OK on 3.9.6 and 3.12.15 (run by Claude Code on 2026-12-06 after `6a673011`) |
 
-Ashwin's own test run: 2026-12-06, 40 tests, OK, exit 0 (`evidence/tests-run-by-ashwin-2026-12-06/`); his sign-off is `SIGNOFF.md`.
+Ashwin's own test run: 2026-12-06 at `73895551`, 40 tests, OK, exit 0 (`evidence/tests-run-by-ashwin-2026-12-06/`); his sign-off is `SIGNOFF.md`. The 41st test (`InjectionDemoPlumbing`) was added afterwards, in `6a673011`.
 
 ## What ran
 
@@ -63,6 +64,7 @@ All times UTC. Seeded and planted runs are labeled as such in their own files.
 | 2026-12-07 00:56:12 | **PLANTED** demo after the unit/currency fix | Ashwin | **7 of 7 caught**, control passed | `evidence/planted-2026-12-06T18-57-28Z-live-after-unit-currency-fix/` |
 | 2026-12-07 01:03 | Hand checks in a browser | Ashwin | see MY-DECISIONS Part C | `MY-DECISIONS.md` |
 | 2026-12-07 ~01:10 | Full test suite, `python3 -m unittest -v` | Ashwin | 40 tests, OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-06/` |
+| 2026-12-07 ~01:45 | **SEEDED** injection demo on the real Dec 6 responses | Ashwin | 9 of 9 checks held, exit 0 | `evidence/injection-2026-12-06/`, `EVIDENCE.md` §3b |
 
 ## Rubric map
 
@@ -71,7 +73,7 @@ All times UTC. Seeded and planted runs are labeled as such in their own files.
 | **Plan (14):** written before the run, acyclic order, evidence on every edge, stop and refusal paths, counterexample | `PLAN.md` (v1 `7c658a5b`, review `6d03cc3b`, v2 `eda60a46`, §9 counterexample, §10 reopened decisions); `MY-DECISIONS.md` Part A (`5a97c11d`, before the live run `d33368ee`); `review/` |
 | **Evidence matrix (14):** every claim covered, checks that fail differently, ≥3 run, one catching a planted error | `EVIDENCE.md`; `runs/2026-12-06T18-57-28Z-live/checks.json`, `final-audit.json`; `evidence/` (three demos); `MY-DECISIONS.md` Part D (independence judgments) |
 | **Memory (14):** versioned, stale write rejected, two-day diff, fresh-is-not-true, sources labeled | `state/memory.json` + events log; `seeded-memory-nov9-dec6/TWO-DAY-DIFF.md`; stale write: `premortem/trigger-2026-12-06-ashwin/design/`, `tests/test_run.py::test_second_proposal_from_same_revision_is_rejected`; fresh-is-not-true: live report "Remembered but not seen", seeded day 2 |
-| **Two workers + premortem (12):** independence, failure predicted then triggered, injection as data | `MY-DECISIONS.md` Parts B (`765b13d6`), B3 (`07d4d93a`) and E; trigger `06f5b3e7` → output `6f5f5ee0`; `PREMORTEM.md` (earlier, by Claude Code); injection as data: `tests/test_notes.py` class `Injection` |
+| **Two workers + premortem (12):** independence, failure predicted then triggered, injection as data | `MY-DECISIONS.md` Parts B (`765b13d6`), B3 (`07d4d93a`) and E; trigger `06f5b3e7` → output `6f5f5ee0`; `PREMORTEM.md` (earlier, by Claude Code); injection as data: `evidence/injection-2026-12-06/` (real responses, planted payload, 9 of 9) and `tests/test_notes.py` classes `Injection`, `InjectionDemoPlumbing` |
 | **Sign-off (6):** real "Not checked" entries, driver's seat | `SIGNOFF.md` (Ashwin) |
 | **Frictional (10)** | `FRICTIONAL.md` |
 
@@ -100,8 +102,9 @@ All times UTC. Seeded and planted runs are labeled as such in their own files.
 | `agent4/historical.py` | the evidence-only historical memory built from JS1's klaviyo ids |
 | `agent4/race.py` | **SEEDED** race triggers (two OS processes) |
 | `agent4/replay.py` | **SEEDED** two-day memory replay |
+| `agent4/injection.py` | **SEEDED** injection demo on a copy of real responses |
 | `agent4/planted.py` | **PLANTED**-error demo on copies of a real run |
-| `tests/` | 40 offline tests (`test_store`, `test_notes`, `test_run`, `test_checks`, `test_replay`) |
+| `tests/` | 41 offline tests (`test_store`, `test_notes`, `test_run`, `test_checks`, `test_replay`) |
 | `config/` | `boards.json`, `budgets.json`, `filter.json` (JS3 v1.1, byte copy) |
 | `FILTER.md` | JS3's FILTER.md, byte copy under a JS4 header |
 | `historical/js1-klaviyo-2026-10-31/` | JS1's 156 klaviyo ids (byte copy) and the labeled "remembered-seen" memory |
@@ -111,7 +114,7 @@ All times UTC. Seeded and planted runs are labeled as such in their own files.
 | `approvals/` | approval records for the live memory |
 | `seeded-memory-nov9-dec6/` | **SEEDED** separate root: its own runs, state, notes, approvals, `TWO-DAY-DIFF.md` |
 | `premortem/` | the two **SEEDED** race triggers |
-| `evidence/` | the three **PLANTED** demos and Ashwin's own test run |
+| `evidence/` | the three **PLANTED** demos, the **SEEDED** injection demo and Ashwin's own test run |
 | `review/` | the Claude review of v1, and context Claude Code gave before Parts A and B |
 | `PLAN.md` | the plan, review dispositions, counterexample, reopened decisions |
 | `MY-DECISIONS.md` | Ashwin's own answers, Parts A–G |
