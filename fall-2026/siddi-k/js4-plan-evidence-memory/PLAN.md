@@ -140,10 +140,10 @@ Decisions reopened by later findings are logged here with the date and reason. E
 |---|---|---|
 | 2026-12-06 | v1 drafted by Claude; settled and approved by Siddi | — |
 | 2026-12-06 20:30 ET | §2 executability condition 1 became true | Siddi signed the Claude CLI in again through the app's terminal tab. Claude verified it with a real call that returned "OK", and `auth status` now shows logged in until 2027-01-03. |
-| 2026-12-06 ~20:40 ET | **v2, review #1 (accepted):** S4 moved after S5 and S6; the selected set defined; S4 → S7 requires a liveness record for every "live" claim | v1's S4 had to pick "chosen postings" before any worker had chosen. That's the reviewer's counterexample (§9), and Siddi names it as the one that changed the plan. |
-| 2026-12-06 ~20:40 ET | **v2, review #5 (accepted):** an `unknown` verdict; `gone` only with a complete list and a lookup that says not found; board `ok` defined | v1 let a failed lookup or a partial list read as removal |
-| 2026-12-06 ~20:40 ET | Run order S1 before S0 (no plan text changed for review #2) | It was already a valid order of v1's graph, since neither step has inputs. Siddi did not accept #2 as a plan change ("out of scope for one run"). |
-| 2026-12-06 ~20:40 ET | Demos (the premortem's naive writer and the planted injection posting) run in their own folder | Siddi's choice after review #6: a code-level safeguard. Siddi did not accept #6 as a plan change. |
+| 2026-12-06 20:35 ET | **v2, review #1 (accepted):** S4 moved after S5 and S6; the selected set defined; S4 → S7 requires a liveness record for every "live" claim | v1's S4 had to pick "chosen postings" before any worker had chosen. That's the reviewer's counterexample (§9), and Siddi names it as the one that changed the plan. |
+| 2026-12-06 20:35 ET | **v2, review #5 (accepted):** an `unknown` verdict; `gone` only with a complete list and a lookup that says not found; board `ok` defined | v1 let a failed lookup or a partial list read as removal |
+| 2026-12-06 20:35 ET | Run order S1 before S0 (no plan text changed for review #2) | It was already a valid order of v1's graph, since neither step has inputs. Siddi did not accept #2 as a plan change ("out of scope for one run"). |
+| 2026-12-06 20:35 ET | Demos (the premortem's naive writer and the planted injection posting) run in their own folder | Siddi's choice after review #6: a code-level safeguard. Siddi did not accept #6 as a plan change. |
 
 ## 9. Review
 

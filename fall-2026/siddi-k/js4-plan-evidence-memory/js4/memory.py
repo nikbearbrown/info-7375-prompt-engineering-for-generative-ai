@@ -56,7 +56,8 @@ def diff(memory: dict, base_version: int, summary: dict, postings: list[dict]) -
                                     "remembered_undecided": sorted(k for k, v in mine.items() if v["status"] in ON_BOARD)}
             continue
         today = {key(p) for p in postings if p["board"] == board}
-        on_board = {k for k, v in mine.items() if v["status"] in ON_BOARD}
+        # "on the board" as memory last knew it: an explicit on_list flag (written from v2 on), else the v1 status
+        on_board = {k for k, v in mine.items() if v.get("on_list", v["status"] in ON_BOARD)}
         new = today - set(mine)
         still = today & on_board
         back = today & (set(mine) - on_board)

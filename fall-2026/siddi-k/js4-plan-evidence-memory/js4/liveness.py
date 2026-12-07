@@ -45,31 +45,37 @@ def interpret(system: str, status: int, body: bytes) -> str:
     return "found"
 
 
-def verdict(on_list: bool, found: str | None) -> str:
+def verdict(on_list: bool | None, found: str | None) -> tuple[str, str | None]:
+    """PLAN v2 §6: (verdict, reason). on_list is None when the board's list was not complete (board not `ok`)."""
     if found is None:
-        return "cannot_tell_no_lookup"
+        return "unknown", "no per-posting lookup exists for this board"
     if found == "error":
-        return "cannot_tell_lookup_error"
+        return "unknown", "the lookup failed or returned an unexpected status"
+    if on_list is None:
+        return "unknown", "today's board list is not complete, so 'on the list' cannot be decided"
     yes = found == "found"
     if on_list and yes:
-        return "live"
-    if not on_list and not yes:
-        return "gone"
-    return "conflicting"
+        return "live", None
+    if not on_list and found == "not_found":
+        return "gone", None
+    return "conflicting", f"board list says {'listed' if on_list else 'not listed'}, lookup says {found}"
 
 
-def check(postings: list[dict], on_list: set[str], run_dir, budget: Budget, fetch=http.fetch) -> list[dict]:
+def check(postings: list[dict], on_list: dict[str, bool | None], run_dir, budget: Budget,
+          fetch=http.fetch) -> list[dict]:
+    """on_list[key]: True/False from a complete board list, None if that board's list was not complete."""
     out = []
     for p in postings:
         key = f"{p['board']}:{p['id']}"
         url = lookup_url(p["system"], p["board"], p["id"])
-        rec = {"key": key, "title": p["title"], "on_today_list": key in on_list, "url": url,
+        listed = on_list.get(key)
+        rec = {"key": key, "title": p["title"], "on_today_list": listed, "url": url,
                "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         if url is None:
-            rec.update(lookup=None, verdict=verdict(key in on_list, None),
-                       note="Ashby has no per-posting API; only the board list speaks")
+            v, why = verdict(listed, None)
+            rec.update(lookup=None, verdict=v, reason=why)
         elif not budget.take():
-            rec.update(lookup=None, verdict="not_checked_budget", note="request budget exhausted (PLAN §5)")
+            rec.update(lookup=None, verdict="unknown", reason="request budget exhausted (PLAN §5)")
         else:
             try:
                 status, body = fetch(url, 20.0)
@@ -79,7 +85,8 @@ def check(postings: list[dict], on_list: set[str], run_dir, budget: Budget, fetc
             raw = run_dir / "raw" / f"liveness-{p['board']}-{p['id']}.json"
             policy.write_bytes(raw, body)
             found = interpret(p["system"], status, body) if status is not None else "error"
+            v, why = verdict(listed, found)
             rec.update(http_status=status, lookup=found, raw=raw.relative_to(policy.ROOT).as_posix(),
-                       raw_sha256=hashlib.sha256(body).hexdigest(), verdict=verdict(key in on_list, found))
+                       raw_sha256=hashlib.sha256(body).hexdigest(), verdict=v, reason=why)
         out.append(rec)
     return out
