@@ -468,6 +468,58 @@ class Section10Tests(GateTestBase):
                 self.assertEqual(result["checks"][check]["result"], expected)
 
 
+# --- Section 10 items 5-7 (commit b9a94ed8) ---------------------------------
+
+class Section10Items5To7Tests(GateTestBase):
+
+    def test_s10_5_g2_terms_match_whole_words_only(self):
+        cases = {
+            "Jerusalem, Israel": "REFUSE",     # "usa" inside a word
+            "Hybrid; REMOTE (US)": "pass",
+            "Remoteville, Ontario": "REFUSE",  # "remote" inside a word
+            "Canada; United States": "ESCALATE",
+        }
+        for location, expected in cases.items():
+            with self.subTest(location=location):
+                job = constructed_job(9000000300, location=location)
+                result = gate_mod("proposal").prescreen(
+                    normalize(job), {9000000300}, GATE_CFG)
+                self.assertEqual(result["checks"]["G2"]["result"], expected)
+
+    def test_s10_6_empty_reason_in_hand_written_file_fails_predicate_6(self):
+        built, path = self.real()
+        decisions = {str(pid): {"decision": "refuse", "reason": "not a fit"}
+                     for pid in DEC6_IN_BUDGET}
+        decisions[str(US_NOT_BOSTON_ID)] = {"decision": "escalate",
+                                            "reason": ""}
+        record = {"fingerprint": built["fingerprint"],
+                  "approver": "rithika-s",
+                  "approved_at": "2026-12-08T12:00:00Z",
+                  "decisions": decisions,
+                  "reviewed_ids": DEC6_IN_BUDGET}
+        approval_path = self.root / "hand-written-approval.json"
+        approval_path.write_text(json.dumps(record, indent=2),
+                                 encoding="utf-8")
+        approval = json.loads(approval_path.read_text("utf-8"))
+        result = self.check(approval, path)
+        self.assertFalse(result["counts"])
+        self.assertEqual(result["outcome"], "REFUSED")
+        self.assertEqual(failed_numbers(result), [6])
+
+    def test_s10_7_check_at_exactly_expires_at_fails_predicate_3(self):
+        gate = gate_mod("gate")
+        built, path = self.real()
+        approval = self.refuse_all_in_budget(built)
+        expires = datetime.strptime(
+            built["expires_at"], "%Y-%m-%dT%H:%M:%SZ").replace(
+                tzinfo=timezone.utc)
+        self.assertEqual(expires - NOW, timedelta(hours=48))
+        result = gate.check_approval(approval, path, OWNERS_CFG, self.root,
+                                     expires)
+        self.assertFalse(result["counts"])
+        self.assertEqual(failed_numbers(result), [3])
+
+
 # --- T12: independence of the verifier ---------------------------------------
 
 class VerifierIndependenceTests(unittest.TestCase):
