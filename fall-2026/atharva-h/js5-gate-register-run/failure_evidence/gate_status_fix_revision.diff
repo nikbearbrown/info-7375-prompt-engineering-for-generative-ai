@@ -1,0 +1,48 @@
+--- gate.py (sha256 a6f1a7a3…, first fix)
++++ gate.py (sha256 6ec881c7…, revised fix)
+@@ -565,13 +565,16 @@
+ 
+ 
+ def support_problems(tools, entry, tracker_hashes):
+-    """FAILURE.md recovery: an approve line authorizes in status() only if the gate's own records support it.
+-    A sitting writes the tracker line in the same process as the approval, and its sitting.json lists the
+-    decision, so an approve line missing either is not authority (APPROVAL.md s2: a hand-edited log is not
+-    authority). This compares local files; it cannot show who typed them."""
++    """FAILURE.md recovery: an approve line authorizes in status() only if the gate's own local records agree
++    with it. These are consistency checks between local files: they are evidence that the files match each
++    other, not proof of who wrote them (APPROVAL.md s8.1).
++    - The tracker line: a sitting writes it in the same process as the approval, holding the SHA-256 of the
++      exact approval line. A matching hash shows the two files agree; anyone able to edit both can make it match.
++    - The sitting record: the line's sitting id must name a record whose own sitting id, proposal run, and
++      proposal fingerprint equal the line's, and which holds exactly one decision for this posting: approve."""
+     why = []
+     if sha256(canonical(entry)) not in tracker_hashes:
+-        why.append("no tracker line written by the gate for this approval")
++        why.append("no tracker line whose approval hash matches this line")
+     sitting = entry.get("sitting")
+     if not isinstance(sitting, str) or not SITTING_ID.fullmatch(sitting):
+         why.append("the line names no valid sitting")
+@@ -581,15 +584,20 @@
+     except FileNotFoundError:
+         why.append(f"no sitting record for {sitting}")
+         return why
+-    if not any(d.get("key") == entry["key"] and d.get("decision") == "approve" for d in record.get("decisions", [])):
+-        why.append(f"the sitting record {sitting} does not show this approval")
++    for field, line_field in (("sitting", "sitting"), ("proposal_run", "run_id"), ("proposal_fingerprint", "proposal_fingerprint")):
++        if record.get(field) != entry.get(line_field):
++            why.append(f"the sitting record's {field} does not match the line's {line_field}")
++    found = [d.get("decision") for d in record.get("decisions", []) if d.get("key") == entry["key"]]
++    if found != ["approve"]:
++        why.append(f"the sitting record {sitting} holds {found or 'no decision'} for this posting, not exactly one approve")
+     return why
+ 
+ 
+ def status(tools, run_dir, now=utc_now):
+     """Read-only. Which recorded approvals still authorize action, and which tracker lines have no matching
+     gate-written approval (a hand-edited log is not authority). Since the controlled failure (FAILURE.md),
+-    an approve line also needs its gate-written tracker line and its sitting record to authorize here."""
++    an approve line authorizes here only if a tracker line's hash matches it and its sitting record agrees
++    with it: evidence that the local files are consistent, not proof of who wrote them."""
+     proposal = json.loads(tools.read_text(f"{run_dir}/proposal.json"))
+     verify_integrity(proposal)
+     items = {i["key"]: i for i in proposal["items"]}

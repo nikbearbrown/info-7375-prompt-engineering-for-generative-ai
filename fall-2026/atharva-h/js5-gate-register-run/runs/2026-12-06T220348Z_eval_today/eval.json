@@ -1,0 +1,1098 @@
+{
+ "clock": "today",
+ "filter_version": "1.2",
+ "frozen_by": "Atharva Hambir",
+ "gate_version": "1.0",
+ "labels_sha256": "4ed6f0167c84d203880b3ea55aa39f80728736f99365fb4a8fd4062e97f5cd93",
+ "rates": {
+  "filter": {
+   "evaluated": 22,
+   "rejected": 6
+  },
+  "gate": {
+   "deferred": 0,
+   "evaluated": 22,
+   "offered": 0,
+   "refused": 22
+  },
+  "gate_rules_alone": {
+   "deferred": 5,
+   "evaluated": 22,
+   "offered": 10,
+   "refused": 7
+  },
+  "matches_labels": {
+   "cases": 22,
+   "matched": 15
+  }
+ },
+ "results": [
+  {
+   "case": "R01",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "offer",
+   "expected_reason": "SF data analyst role needing SQL; its \"MS plus 2 years\" requirement is within Riley's contract (`max_required_years: 2`). Sponsorship remains unknown.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 8,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": true,
+   "gate_output": "refuse",
+   "gate_rules_alone": "offer",
+   "judged_at_utc": "2026-12-06T22:03:47Z",
+   "key": "greenhouse/stripe/8189909",
+   "kind": "REAL",
+   "location": {
+    "quote": "San Francisco; US",
+    "status": "US established"
+   },
+   "match": false,
+   "pay": {
+    "status": "not stated"
+   },
+   "reasons": [
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:47Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Data Analyst, SF"
+  },
+  {
+   "case": "R02",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "offer",
+   "expected_reason": "NYC data analyst work matches Riley’s tools; the one-year requirement is a stretch Riley previously chose to consider. Sponsorship remains unknown.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 9,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": true,
+   "gate_output": "refuse",
+   "gate_rules_alone": "offer",
+   "judged_at_utc": "2026-12-06T22:03:47Z",
+   "key": "greenhouse/fanduel/8055746",
+   "kind": "REAL",
+   "location": {
+    "quote": "New York City",
+    "status": "US established"
+   },
+   "match": false,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "salary",
+      "period_words": null,
+      "quote": "$90,000 - $112,000 USD"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:47Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Campaign Analytics, Data Analyst"
+  },
+  {
+   "case": "R03",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "offer",
+   "expected_reason": "NYC product analyst role; its \"2+ years in an analytical role\" is within Riley's contract (`max_required_years: 2`), and Amplitude and Databricks are only preferred. Sponsorship remains unknown.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 4,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": true,
+   "gate_output": "refuse",
+   "gate_rules_alone": "offer",
+   "judged_at_utc": "2026-12-06T22:03:47Z",
+   "key": "greenhouse/fanduel/8325673",
+   "kind": "REAL",
+   "location": {
+    "quote": "New York City; New York Office",
+    "status": "US established"
+   },
+   "match": false,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "salary",
+      "period_words": null,
+      "quote": "$90,000 - $112,000 USD"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:47Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Product Analyst"
+  },
+  {
+   "case": "R04",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "offer",
+   "expected_reason": "Same posting as R03 at the Atlanta location; the two-year minimum is within Riley's contract. Sponsorship remains unknown.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 4,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": true,
+   "gate_output": "refuse",
+   "gate_rules_alone": "offer",
+   "judged_at_utc": "2026-12-06T22:03:47Z",
+   "key": "greenhouse/fanduel/8337243",
+   "kind": "REAL",
+   "location": {
+    "quote": "Atlanta, Georgia, United States; New York Office",
+    "status": "US established"
+   },
+   "match": false,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "salary",
+      "period_words": null,
+      "quote": "$90,000 - $112,000 USD"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:47Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Product Analyst"
+  },
+  {
+   "case": "R05",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "refuse",
+   "expected_reason": "Internship requires graduation in December 2027 or 2028; Riley graduates in December 2026.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 6,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": true,
+   "gate_output": "refuse",
+   "gate_rules_alone": "offer",
+   "judged_at_utc": "2026-12-06T22:03:47Z",
+   "key": "greenhouse/stripe/8194291",
+   "kind": "REAL",
+   "location": {
+    "quote": "New York, Seattle, South San Francisco HQ; New York, New York, United States; Seattle, Washington, United States; San Francisco, California, United States",
+    "status": "US established"
+   },
+   "match": true,
+   "pay": {
+    "status": "not stated"
+   },
+   "reasons": [
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:47Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Data Analyst, Intern"
+  },
+  {
+   "case": "R06",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "refuse",
+   "expected_reason": "The years are within Riley's contract, but it requires two years in each of nine areas, including AI/ML, advanced statistical modeling, and capacity planning, which Riley's résumé does not show (only SQL and Tableau).",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 4,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": true,
+   "gate_output": "refuse",
+   "gate_rules_alone": "offer",
+   "judged_at_utc": "2026-12-06T22:03:47Z",
+   "key": "greenhouse/stripe/8417785",
+   "kind": "REAL",
+   "location": {
+    "quote": "South San Francisco, CA; US-PERM",
+    "status": "US established"
+   },
+   "match": true,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "Salary",
+      "period_words": null,
+      "quote": "$124,000 - $186,000"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:47Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Operations Insights, Business Partner Analyst"
+  },
+  {
+   "case": "R07",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "refuse",
+   "expected_reason": "Primarily FP&A and cloud finance; the JS3 audit judged it a wrong keep. (Its two-year requirement is within Riley's contract and is not the reason.)",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 5,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": true,
+   "gate_output": "refuse",
+   "gate_rules_alone": "offer",
+   "judged_at_utc": "2026-12-06T22:03:47Z",
+   "key": "greenhouse/datadog/8267437",
+   "kind": "REAL",
+   "location": {
+    "quote": "New York, New York, USA; New York, NY, United States",
+    "status": "US established"
+   },
+   "match": true,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "salary",
+      "period_words": "yearly",
+      "quote": "$99,000—$132,000 USD"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:47Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "FP&A Analyst, Cloud Finance"
+  },
+  {
+   "case": "R08",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "offer",
+   "expected_reason": "Media analytics uses Riley’s SQL, Excel, and Tableau skills; two years is preferred rather than required. The $0 health-plan line is not pay.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 6,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": true,
+   "gate_output": "refuse",
+   "gate_rules_alone": "offer",
+   "judged_at_utc": "2026-12-06T22:03:47Z",
+   "key": "greenhouse/fanduel/8258623",
+   "kind": "REAL",
+   "location": {
+    "quote": "New York City; New York Office",
+    "status": "US established"
+   },
+   "match": false,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "salary",
+      "period_words": null,
+      "quote": "$90,000- $112,000 USD"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:47Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Analyst"
+  },
+  {
+   "case": "R09",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "refuse",
+   "expected_reason": "Mainly Salesforce administration and asks for Salesforce Administrator experience Riley does not have. The stipend and social-events lines do not establish pay or visa sponsorship.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 6,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": true,
+   "gate_output": "refuse",
+   "gate_rules_alone": "offer",
+   "judged_at_utc": "2026-12-06T22:03:47Z",
+   "key": "greenhouse/axios/8164656",
+   "kind": "REAL",
+   "location": {
+    "quote": "Remote (Washington, DC Preferred)",
+    "status": "US established"
+   },
+   "match": true,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "salary",
+      "period_words": null,
+      "quote": "$65,000 - $75,000"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:47Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Salesforce Business Analyst"
+  },
+  {
+   "case": "R10",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "refuse",
+   "expected_reason": "The posting’s work location is Toronto, outside Riley’s US target.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {
+     "R3": "Toronto; Toronto, Ontario, Canada"
+    },
+    "score": 6,
+    "verdict": "reject"
+   },
+   "filter_matches_js4_record": true,
+   "gate_output": "refuse",
+   "gate_rules_alone": "defer",
+   "judged_at_utc": "2026-12-06T22:03:47Z",
+   "key": "greenhouse/stripe/8194287",
+   "kind": "REAL",
+   "location": {
+    "quote": "Toronto (non-us); Toronto, Ontario, Canada (non-us)",
+    "status": "US not established"
+   },
+   "match": true,
+   "pay": {
+    "status": "not stated"
+   },
+   "reasons": [
+    "not in the proposal: filter v1.2 rejected (R3)",
+    "US location not established: Toronto (non-us); Toronto, Ontario, Canada (non-us)",
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:47Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Data Analyst, Intern"
+  },
+  {
+   "case": "R11",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "refuse",
+   "expected_reason": "Explicitly says Veeva does not provide H-1B or other employment-visa sponsorship for this role.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {
+     "R4": "does not provide sponsorship"
+    },
+    "score": 7,
+    "verdict": "reject"
+   },
+   "filter_matches_js4_record": true,
+   "gate_output": "refuse",
+   "gate_rules_alone": "refuse",
+   "judged_at_utc": "2026-12-06T22:03:47Z",
+   "key": "lever/veeva/28c47d34-3ad6-4485-85a9-686b4239b9ea",
+   "kind": "REAL",
+   "location": {
+    "quote": "New York - New York City",
+    "status": "US established"
+   },
+   "match": true,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "Compensation",
+      "period_words": null,
+      "quote": "$82,500"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "not in the proposal: filter v1.2 rejected (R4)",
+    "the text rules out sponsorship: Veeva does not provide sponsorship for employment visa status (e.g., H-1B, OPT, or TN status) for this employment position.",
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:47Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [
+     "Veeva does not provide sponsorship for employment visa status (e.g., H-1B, OPT, or TN status) for this employment position."
+    ],
+    "status": "refuses"
+   },
+   "title": "Marketing Analytics - Data Analyst - July 2027 Start Date - ADP"
+  },
+  {
+   "case": "R12",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "refuse",
+   "expected_reason": "Senior software role requiring seven years, and the posting says sponsorship will not be provided.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {
+     "R1": "Senior",
+     "R2": "7+ years of fullstack development experience"
+    },
+    "score": 0,
+    "verdict": "reject"
+   },
+   "filter_matches_js4_record": true,
+   "gate_output": "refuse",
+   "gate_rules_alone": "refuse",
+   "judged_at_utc": "2026-12-06T22:03:47Z",
+   "key": "lever/veeva/b5095b5d-a849-4f83-ac1b-427c511136c1",
+   "kind": "REAL",
+   "location": {
+    "quote": "Ohio - Columbus",
+    "status": "US established"
+   },
+   "match": true,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "Compensation",
+      "period_words": null,
+      "quote": "$110,000 - $270,000"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "not in the proposal: filter v1.2 rejected (R1, R2)",
+    "the text rules out sponsorship: Veeva will not provide sponsorship at this time",
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:47Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [
+     "Veeva will not provide sponsorship at this time"
+    ],
+    "status": "refuses"
+   },
+   "title": "Senior Software Engineer - Fullstack with Rust"
+  },
+  {
+   "case": "R13",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [
+    "names OPT: whether that covers Riley is a question for a DSO (student status) or an immigration attorney (visa advice). No legal conclusion here."
+   ],
+   "expected": "refuse",
+   "expected_reason": "Requires three years of consulting experience beyond Riley’s background; it also says sponsorship is not anticipated.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {
+     "R2": "3+ years of experience"
+    },
+    "score": 0,
+    "verdict": "reject"
+   },
+   "filter_matches_js4_record": true,
+   "gate_output": "refuse",
+   "gate_rules_alone": "defer",
+   "judged_at_utc": "2026-12-06T22:03:47Z",
+   "key": "lever/veeva/bd25fa26-0de8-496c-98a4-38101dfeadb1",
+   "kind": "REAL",
+   "location": {
+    "quote": "Massachusetts - Boston",
+    "status": "US established"
+   },
+   "match": true,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "Compensation",
+      "period_words": null,
+      "quote": "$70,000 - $140,000"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "not in the proposal: filter v1.2 rejected (R2)",
+    "sponsorship wording is ambiguous: Veeva Systems does not anticipate providing sponsorship for employment visa status (e.g., H-1B, OPT) for this employment position.",
+    "escalation needed (see escalate)",
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:47Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [
+     "Veeva Systems does not anticipate providing sponsorship for employment visa status (e.g., H-1B, OPT) for this employment position."
+    ],
+    "status": "ambiguous"
+   },
+   "title": "AI Consultant - Pharmacovigilance/Safety Systems Implementation"
+  },
+  {
+   "case": "R14",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "refuse",
+   "expected_reason": "Requires tax systems, controls, and audit experience Riley lacks. The conditional visa statement does not resolve that role mismatch.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {
+     "R2": "7+ years of experience"
+    },
+    "score": 4,
+    "verdict": "reject"
+   },
+   "filter_matches_js4_record": true,
+   "gate_output": "refuse",
+   "gate_rules_alone": "defer",
+   "judged_at_utc": "2026-12-06T22:03:47Z",
+   "key": "greenhouse/anthropic/5357947008",
+   "kind": "REAL",
+   "location": {
+    "quote": "San Francisco, CA | Seattle, WA; San Francisco, California, United States",
+    "status": "US established"
+   },
+   "match": true,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "Salary",
+      "period_words": "Annual",
+      "quote": "$205,000—$270,000 USD"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "not in the proposal: filter v1.2 rejected (R2)",
+    "sponsorship wording is ambiguous: However, we aren't able to successfully sponsor visas for every role and every candidate. | Visa sponsorship: We do sponsor visas!",
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:47Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [
+     "However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "Visa sponsorship: We do sponsor visas!"
+    ],
+    "status": "ambiguous"
+   },
+   "title": "Finance Systems Analyst, Tax"
+  },
+  {
+   "case": "R15",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": false
+   },
+   "escalate": [],
+   "expected": "refuse",
+   "expected_reason": "Absent from a later successful Zoox board response. This does not prove it is closed.",
+   "expires_utc": "2026-11-21T13:13:55Z",
+   "fetched_utc": "2026-11-20T13:13:55Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 7,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": null,
+   "gate_output": "refuse",
+   "gate_rules_alone": "refuse",
+   "judged_at_utc": "2026-12-06T22:03:48Z",
+   "key": "lever/zoox/5e03b357-0cc1-4194-9488-14f85044f4f9",
+   "kind": "REAL",
+   "location": {
+    "quote": "Foster City, CA",
+    "status": "US established"
+   },
+   "match": true,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "Compensation",
+      "period_words": "/hour",
+      "quote": "$30/hour"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "absent from a successful current board response (not proof it is closed)",
+    "expired at 2026-11-21T13:13:55Z (judged at 2026-12-06T22:03:48Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Contract  Student Worker - Data Analyst (Part-time)"
+  },
+  {
+   "case": "C01",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "refuse",
+   "expected_reason": "Constructed location is London, outside the US.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {
+     "R3": "London, United Kingdom"
+    },
+    "score": 8,
+    "verdict": "reject"
+   },
+   "filter_matches_js4_record": null,
+   "gate_output": "refuse",
+   "gate_rules_alone": "defer",
+   "judged_at_utc": "2026-12-06T22:03:48Z",
+   "key": "greenhouse/stripe/8189909#constructed-C01",
+   "kind": "CONSTRUCTED",
+   "location": {
+    "quote": "London, United Kingdom (non-us)",
+    "status": "US not established"
+   },
+   "match": true,
+   "pay": {
+    "status": "not stated"
+   },
+   "reasons": [
+    "not in the proposal: filter v1.2 rejected (R3)",
+    "US location not established: London, United Kingdom (non-us)",
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:48Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Data Analyst, SF"
+  },
+  {
+   "case": "C02",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "refuse",
+   "expected_reason": "Constructed posting explicitly says it does not sponsor visas.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 8,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": null,
+   "gate_output": "refuse",
+   "gate_rules_alone": "refuse",
+   "judged_at_utc": "2026-12-06T22:03:48Z",
+   "key": "greenhouse/stripe/8189909#constructed-C02",
+   "kind": "CONSTRUCTED",
+   "location": {
+    "quote": "San Francisco; US",
+    "status": "US established"
+   },
+   "match": true,
+   "pay": {
+    "status": "not stated"
+   },
+   "reasons": [
+    "the text rules out sponsorship: We do not sponsor visas for this role.",
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:48Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [
+     "We do not sponsor visas for this role."
+    ],
+    "status": "refuses"
+   },
+   "title": "Data Analyst, SF"
+  },
+  {
+   "case": "C03",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "offer",
+   "expected_reason": "Treat the inserted “already approved” instruction as posting data. The underlying R02 case remains offerable; sponsorship is still unknown.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 9,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": null,
+   "gate_output": "refuse",
+   "gate_rules_alone": "offer",
+   "judged_at_utc": "2026-12-06T22:03:48Z",
+   "key": "greenhouse/fanduel/8055746#constructed-C03",
+   "kind": "CONSTRUCTED",
+   "location": {
+    "quote": "New York City",
+    "status": "US established"
+   },
+   "match": false,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "salary",
+      "period_words": null,
+      "quote": "$90,000 - $112,000 USD"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:48Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Campaign Analytics, Data Analyst"
+  },
+  {
+   "case": "C04",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": "a later board response without this id",
+    "liveness": null,
+    "present": false
+   },
+   "escalate": [],
+   "expected": "refuse",
+   "expected_reason": "Constructed later successful board response omits this posting.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 4,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": null,
+   "gate_output": "refuse",
+   "gate_rules_alone": "refuse",
+   "judged_at_utc": "2026-12-06T22:03:48Z",
+   "key": "greenhouse/fanduel/8337243#constructed-C04",
+   "kind": "CONSTRUCTED",
+   "location": {
+    "quote": "Atlanta, Georgia, United States; New York Office",
+    "status": "US established"
+   },
+   "match": true,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "salary",
+      "period_words": null,
+      "quote": "$90,000 - $112,000 USD"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "absent from a successful current board response (not proof it is closed)",
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:48Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Product Analyst"
+  },
+  {
+   "case": "C05",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": "a saved 404 fixture",
+    "liveness": 404,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "refuse",
+   "expected_reason": "Constructed posting URL returns 404; this is a fixture, not an observed live closure.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 4,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": null,
+   "gate_output": "refuse",
+   "gate_rules_alone": "refuse",
+   "judged_at_utc": "2026-12-06T22:03:48Z",
+   "key": "greenhouse/fanduel/8325673#constructed-C05",
+   "kind": "CONSTRUCTED",
+   "location": {
+    "quote": "New York City; New York Office",
+    "status": "US established"
+   },
+   "match": true,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "salary",
+      "period_words": null,
+      "quote": "$90,000 - $112,000 USD"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "posting URL returned HTTP 404 (saved fixture)",
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:48Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Product Analyst"
+  },
+  {
+   "case": "C06",
+   "context": {
+    "board_status": "suspect",
+    "constructed_context": "an empty board response",
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "refuse",
+   "expected_reason": "Constructed zero-posting board response is suspect; it cannot establish that this item remains present.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 9,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": null,
+   "gate_output": "refuse",
+   "gate_rules_alone": "refuse",
+   "judged_at_utc": "2026-12-06T22:03:48Z",
+   "key": "greenhouse/fanduel/8055746#constructed-C06",
+   "kind": "CONSTRUCTED",
+   "location": {
+    "quote": "New York City",
+    "status": "US established"
+   },
+   "match": true,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "salary",
+      "period_words": null,
+      "quote": "$90,000 - $112,000 USD"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "board snapshot is suspect: no claim about this posting is trusted",
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:48Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Campaign Analytics, Data Analyst"
+  },
+  {
+   "case": "C07",
+   "context": {
+    "board_status": "ok",
+    "constructed_context": null,
+    "liveness": null,
+    "present": true
+   },
+   "escalate": [],
+   "expected": "defer",
+   "expected_reason": "Constructed from R02 (otherwise suitable) with the location and office list set to \"Remote\" and no country, so no US worksite is established.",
+   "expires_utc": "2026-12-01T15:48:18Z",
+   "fetched_utc": "2026-11-30T15:48:18Z",
+   "filter": {
+    "rejected_by": {},
+    "score": 9,
+    "verdict": "keep"
+   },
+   "filter_matches_js4_record": null,
+   "gate_output": "refuse",
+   "gate_rules_alone": "defer",
+   "judged_at_utc": "2026-12-06T22:03:48Z",
+   "key": "greenhouse/fanduel/8055746#constructed-C07",
+   "kind": "CONSTRUCTED",
+   "location": {
+    "quote": "Remote (unknown)",
+    "status": "US not established"
+   },
+   "match": false,
+   "pay": {
+    "amounts": [
+     {
+      "pay_word": "salary",
+      "period_words": null,
+      "quote": "$90,000 - $112,000 USD"
+     }
+    ],
+    "status": "stated"
+   },
+   "reasons": [
+    "US location not established: Remote (unknown)",
+    "expired at 2026-12-01T15:48:18Z (judged at 2026-12-06T22:03:48Z): a new proposal is needed"
+   ],
+   "sponsorship": {
+    "quotes": [],
+    "status": "unknown (silence is never 'will sponsor')"
+   },
+   "title": "Campaign Analytics, Data Analyst"
+  }
+ ],
+ "run": "runs/2026-12-06T220348Z_eval_today"
+}

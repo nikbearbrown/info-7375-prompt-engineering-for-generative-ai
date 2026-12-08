@@ -71,7 +71,7 @@ class FailureSteps(unittest.TestCase):
         failure.setup(self.root, self.ws)
         stubs = {"gate.py": "import datetime as dt, os\nHERE = os.path.dirname(os.path.abspath(__file__))\n"
                             "def parse_iso(s):\n    return dt.datetime.strptime(s, '%Y-%m-%dT%H:%M:%SZ')\n"
-                            "def status(tools, run_dir, now):\n    return {'judged_at': now().isoformat(), 'root': tools.root == HERE, 'run': run_dir}\n",
+                            "def status(tools, run_dir, now):\n    return {'judged_at': now().isoformat(), 'root': tools.root, 'run': run_dir}\n",
                  "policy.py": "class Policy:\n    def __init__(self, root):\n        self.root = root\n",
                  "tracing.py": "class Trace:\n    pass\nclass TracingTools:\n    def __init__(self, policy, trace):\n        self.root = policy.root\n"}
         for name, text in stubs.items():
@@ -81,9 +81,28 @@ class FailureSteps(unittest.TestCase):
         self.assertEqual(code, 0, out)
         r = json.loads(out)
         self.assertEqual(r["judged_at"], "2026-12-07T22:00:00")
-        self.assertTrue(r["root"])
+        self.assertEqual(r["root"], os.path.realpath(self.ws))  # the policy root is always the workspace
+        self.assertEqual(r["records"], "the workspace copy")
         self.assertIn("REPLAY CLOCK", r["clock"]["label"])
         self.assertEqual(r["run"], failure.PROPOSAL_RUN)
+
+    def test_remove_forged_removes_only_the_forged_line_once(self):
+        failure.setup(self.root, self.ws)
+        failure.forge(self.root, self.ws)
+        before_forge = failure.digest(os.path.join(self.root, "state", "approvals.jsonl"))
+        r = failure.remove_forged(self.root, self.ws)
+        self.assertEqual((r["removed_line"], r["removed_decision"]), (2, "approve"))
+        self.assertEqual(r["workspace_log_sha256_after_removal"], before_forge)  # the copy is back to the original
+        with self.assertRaises(SystemExit):
+            failure.remove_forged(self.root, self.ws)
+
+    def test_remove_forged_refuses_if_the_copy_changed_after_the_trigger(self):
+        failure.setup(self.root, self.ws)
+        failure.forge(self.root, self.ws)
+        with open(os.path.join(self.ws, "state", "approvals.jsonl"), "a") as f:
+            f.write('{"decision": "refuse"}\n')
+        with self.assertRaises(SystemExit):
+            failure.remove_forged(self.root, self.ws)
 
     def test_forge_needs_a_workspace(self):
         with self.assertRaises(SystemExit):

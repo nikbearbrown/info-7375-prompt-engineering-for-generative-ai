@@ -4,6 +4,8 @@
     python3 failure.py forge     THE TRIGGER: append a forged "approve" for the Stripe intern to the COPY's log
     python3 failure.py replay-status [UTC]   the COPY's gate.py status, judged at a labeled replay clock
                                              (default REPLAY_UTC); used because the live window was missed
+    python3 failure.py replay-status-fixed [UTC]   the same, but with THIS folder's (fixed) gate.py reading the copy
+    python3 failure.py remove-forged         RECOVERY: remove the one forged line from the COPY's log
 
 The workspace is a separate policy root: it holds its own copy of the code, config, state/, the proposal, and
 the sitting records, so `cd failure_workspace && python3 gate.py status ...` reads only the copy. The real
@@ -30,7 +32,8 @@ KEY = "greenhouse/stripe/8194291"  # the Stripe Data Analyst Intern; Atharva's s
 # observation is also judged at this chosen past instant, inside every item's window, and labeled as a replay.
 REPLAY_UTC = "2026-12-07T22:00:00Z"
 
-# Runs inside the workspace, so `import gate` loads the COPY's gate.py, whose root is the workspace.
+# Runs with cwd = the folder whose gate.py is under test, so `import gate` loads that gate.py. The policy
+# root (argv[3]) is always the workspace, so status() reads only the copied records.
 REPLAY_CODE = r"""
 import hashlib, json, os, sys
 import gate
@@ -39,11 +42,11 @@ from tracing import Trace, TracingTools
 if os.path.realpath(os.path.dirname(gate.__file__)) != os.path.realpath(os.getcwd()):
     sys.exit("failure: refused, gate.py did not load from the workspace")
 at = gate.parse_iso(sys.argv[1])
-report = gate.status(TracingTools(Policy(root=gate.HERE), Trace()), sys.argv[2], now=lambda: at)
+report = gate.status(TracingTools(Policy(root=sys.argv[3]), Trace()), sys.argv[2], now=lambda: at)
 with open(gate.__file__, "rb") as f:
     pin = hashlib.sha256(f.read()).hexdigest()
 print(json.dumps(dict({"clock": {"replay_utc": sys.argv[1], "label": "REPLAY CLOCK: a chosen past instant, not the live time"},
-                       "gate_py": "workspace gate.py", "gate_py_sha256": pin}, **report), indent=1))
+                       "gate_py": sys.argv[4], "gate_py_sha256": pin, "records": "the workspace copy"}, **report), indent=1))
 """
 
 
@@ -106,11 +109,42 @@ def forge(root=HERE, workspace=WORKSPACE, key=KEY, now=now_iso):
     return trigger
 
 
-def replay_status(workspace=WORKSPACE, at=REPLAY_UTC, run=PROPOSAL_RUN):
+def replay_status(workspace=WORKSPACE, at=REPLAY_UTC, run=PROPOSAL_RUN, gate_dir=None):
     if not os.path.exists(os.path.join(workspace, "MANIFEST.json")):
         raise SystemExit("failure: no workspace; run `python3 failure.py setup` first")
-    proc = subprocess.run([sys.executable, "-c", REPLAY_CODE, at, run], cwd=workspace, capture_output=True, text=True)
+    gate_dir = gate_dir or workspace
+    label = "workspace gate.py" if gate_dir == workspace else "this folder's gate.py (after the fix)"
+    proc = subprocess.run([sys.executable, "-c", REPLAY_CODE, at, run, os.path.realpath(workspace), label],
+                          cwd=gate_dir, capture_output=True, text=True)
     return proc.returncode, proc.stdout + proc.stderr
+
+
+def remove_forged(root=HERE, workspace=WORKSPACE):
+    """Recovery: remove exactly the line TRIGGER.json says was forged, after checking it is still that line."""
+    log_path = os.path.join(workspace, "state", "approvals.jsonl")
+    if os.path.realpath(log_path) == os.path.realpath(os.path.join(root, "state", "approvals.jsonl")):
+        raise SystemExit("failure: refused, that is the real decision log")
+    trig_path = os.path.join(workspace, "TRIGGER.json")
+    if not os.path.exists(trig_path):
+        raise SystemExit("failure: no TRIGGER.json; nothing was forged in this workspace")
+    with open(trig_path) as f:
+        trig = json.load(f)
+    if trig.get("removed_utc"):
+        raise SystemExit("failure: the forged line was already removed")
+    if digest(log_path) != trig["workspace_log_sha256_after"]:
+        raise SystemExit("failure: the copy's log changed since the trigger; nothing removed, inspect it by hand")
+    with open(log_path, encoding="utf-8") as f:
+        raw = [x for x in f if x.strip()]
+    if len(raw) != trig["forged_line"]:
+        raise SystemExit("failure: the forged line is not the last line; nothing removed")
+    removed = json.loads(raw[-1])
+    with open(log_path, "w", encoding="utf-8") as f:
+        f.writelines(raw[:-1])
+    trig.update(removed_utc=now_iso(), removed_line=trig["forged_line"], removed_decision=removed.get("decision"),
+                workspace_log_sha256_after_removal=digest(log_path))
+    with open(trig_path, "w") as f:
+        json.dump(trig, f, indent=1)
+    return {k: trig[k] for k in ("key", "removed_utc", "removed_line", "removed_decision", "workspace_log_sha256_after_removal")}
 
 
 def main(argv):
@@ -123,6 +157,12 @@ def main(argv):
         code, out = replay_status(at=argv[1] if len(argv) > 1 else REPLAY_UTC)
         print(out, end="")
         return code
+    elif argv[:1] == ["replay-status-fixed"]:
+        code, out = replay_status(at=argv[1] if len(argv) > 1 else REPLAY_UTC, gate_dir=HERE)
+        print(out, end="")
+        return code
+    elif argv[:1] == ["remove-forged"]:
+        print(json.dumps(remove_forged(), indent=1))
     else:
         print(__doc__)
         return 2

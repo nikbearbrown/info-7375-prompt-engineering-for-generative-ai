@@ -1,0 +1,705 @@
+{
+ "board_counts": {
+  "ashby/valon": 28,
+  "greenhouse/abacusinsights": 15,
+  "greenhouse/anthropic": 666,
+  "greenhouse/axios": 28,
+  "greenhouse/coinbase": 259,
+  "greenhouse/datadog": 392,
+  "greenhouse/fanduel": 108,
+  "greenhouse/okta": 358,
+  "greenhouse/seatgeek": 37,
+  "greenhouse/stripe": 750,
+  "lever/palantir": 302,
+  "lever/veeva": 884,
+  "lever/xsolla": 185,
+  "lever/zoox": 247
+ },
+ "boards": {
+  "ashby/valon": {
+   "fetched_utc": "2026-12-06T22:07:46Z",
+   "postings": 28,
+   "raw": "runs/2026-12-06T220746Z_proposal/raw/ashby_valon.json.gz",
+   "raw_sha256": "5d9f3ef55e43f82cc09f675d1cd99b1da94be67d73919b290ebbbe4c659f99b5",
+   "reason": null,
+   "status": "ok"
+  },
+  "greenhouse/abacusinsights": {
+   "fetched_utc": "2026-12-06T22:07:46Z",
+   "postings": 15,
+   "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_abacusinsights.json.gz",
+   "raw_sha256": "7bd62d6ac25c9d5d1728f7f959db21c5f18aa4985e03bd0c9cac37777b196e82",
+   "reason": null,
+   "status": "ok"
+  },
+  "greenhouse/anthropic": {
+   "fetched_utc": "2026-12-06T22:08:12Z",
+   "postings": 666,
+   "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_anthropic.json.gz",
+   "raw_sha256": "dc412ebe9d1f0b39291621ee2eb3c00e0ad4815d47ce62f8a3e83d4ecce57458",
+   "reason": null,
+   "status": "ok"
+  },
+  "greenhouse/axios": {
+   "fetched_utc": "2026-12-06T22:08:24Z",
+   "postings": 28,
+   "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_axios.json.gz",
+   "raw_sha256": "fba353059376dff1601bb41502687d4a70f1f685aba3da7dc27384554a50bdd6",
+   "reason": null,
+   "status": "ok"
+  },
+  "greenhouse/coinbase": {
+   "fetched_utc": "2026-12-06T22:07:59Z",
+   "postings": 259,
+   "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_coinbase.json.gz",
+   "raw_sha256": "d93f779a182c51f63fd3137296f18459d3388a1f2de2f750ee72230ee89fd189",
+   "reason": null,
+   "status": "ok"
+  },
+  "greenhouse/datadog": {
+   "fetched_utc": "2026-12-06T22:08:05Z",
+   "postings": 392,
+   "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_datadog.json.gz",
+   "raw_sha256": "94dd8788a5b0bca48da69d9aab6175e7d7ae4cbd43d122ff3f212e82f61e3f53",
+   "reason": null,
+   "status": "ok"
+  },
+  "greenhouse/fanduel": {
+   "fetched_utc": "2026-12-06T22:08:25Z",
+   "postings": 108,
+   "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_fanduel.json.gz",
+   "raw_sha256": "d9399e2c3fd98a26953ab73eb160855088fd7a3ed25f3293f0769795ca9ac938",
+   "reason": null,
+   "status": "ok"
+  },
+  "greenhouse/okta": {
+   "fetched_utc": "2026-12-06T22:08:07Z",
+   "postings": 358,
+   "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_okta.json.gz",
+   "raw_sha256": "838ed6af461cbcc4980bea063bc8158c641fd2e60ee3d0b6bcf472628abda7f9",
+   "reason": null,
+   "status": "ok"
+  },
+  "greenhouse/seatgeek": {
+   "fetched_utc": "2026-12-06T22:08:24Z",
+   "postings": 37,
+   "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_seatgeek.json.gz",
+   "raw_sha256": "d7cb1528ef2c4ccf31800654ad29cc64c992d59d79687d107813c67d445c709d",
+   "reason": null,
+   "status": "ok"
+  },
+  "greenhouse/stripe": {
+   "fetched_utc": "2026-12-06T22:08:15Z",
+   "postings": 750,
+   "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_stripe.json.gz",
+   "raw_sha256": "e873880807b61586e4d2f8958f3143a50ad113fd01bdccd2f8045e2aa70cfcfe",
+   "reason": null,
+   "status": "ok"
+  },
+  "lever/palantir": {
+   "fetched_utc": "2026-12-06T22:08:02Z",
+   "postings": 302,
+   "raw": "runs/2026-12-06T220746Z_proposal/raw/lever_palantir.json.gz",
+   "raw_sha256": "4be824eac1a4c9c068a10fd05c651bf1b464ed128925d4c48cecd80fb7987e6d",
+   "reason": null,
+   "status": "ok"
+  },
+  "lever/veeva": {
+   "fetched_utc": "2026-12-06T22:08:22Z",
+   "postings": 884,
+   "raw": "runs/2026-12-06T220746Z_proposal/raw/lever_veeva.json.gz",
+   "raw_sha256": "0695984c52e0c4ce6fb3f46b328335ccf46df4606ebfaedc4973866f6a4cbedc",
+   "reason": null,
+   "status": "ok"
+  },
+  "lever/xsolla": {
+   "fetched_utc": "2026-12-06T22:07:58Z",
+   "postings": 185,
+   "raw": "runs/2026-12-06T220746Z_proposal/raw/lever_xsolla.json.gz",
+   "raw_sha256": "839b42d81b8c440c481de38174a55b481f56a6aea8ecb4d3b71f58103d38d419",
+   "reason": null,
+   "status": "ok"
+  },
+  "lever/zoox": {
+   "fetched_utc": "2026-12-06T22:08:24Z",
+   "postings": 247,
+   "raw": "runs/2026-12-06T220746Z_proposal/raw/lever_zoox.json.gz",
+   "raw_sha256": "ec480ec69cb3d29dad907f2adb2c32a95daf7c4b7e02916118a6325752351310",
+   "reason": null,
+   "status": "ok"
+  }
+ },
+ "items": [
+  {
+   "fingerprint": "e62db69f1c784d96be60af617ff8c37ea30a19bfa9533821a78d10a4913b9db8",
+   "key": "greenhouse/axios/8164656",
+   "material": {
+    "board": "greenhouse/axios",
+    "country": null,
+    "escalate": [],
+    "expires_utc": "2026-12-07T22:08:24Z",
+    "filter_version": "1.2",
+    "gate_output": "offer",
+    "gate_reasons": [],
+    "gate_version": "1.0",
+    "id": "8164656",
+    "labels": {
+     "location": {
+      "quote": "Remote (Washington, DC Preferred)",
+      "status": "US established"
+     },
+     "pay": {
+      "amounts": [
+       {
+        "pay_word": "salary",
+        "period_words": null,
+        "quote": "$65,000 - $75,000"
+       }
+      ],
+      "status": "stated"
+     },
+     "sponsorship": {
+      "quotes": [],
+      "status": "unknown (silence is never 'will sponsor')"
+     }
+    },
+    "location": "Remote (Washington, DC Preferred)",
+    "locations": [
+     "Remote (Washington, DC Preferred)",
+     "Remote"
+    ],
+    "normalization": "text.py@5b605b75229f",
+    "rejected_by": {},
+    "run_id": "2026-12-06T220746Z_proposal",
+    "scope": {
+     "boards": [
+      "ashby/valon",
+      "greenhouse/abacusinsights",
+      "greenhouse/anthropic",
+      "greenhouse/axios",
+      "greenhouse/coinbase",
+      "greenhouse/datadog",
+      "greenhouse/fanduel",
+      "greenhouse/okta",
+      "greenhouse/seatgeek",
+      "greenhouse/stripe",
+      "lever/palantir",
+      "lever/veeva",
+      "lever/xsolla",
+      "lever/zoox"
+     ],
+     "collected_utc": "2026-12-06T22:07:46Z",
+     "run_id": "2026-12-06T220746Z_proposal"
+    },
+    "score": 6,
+    "skills": {
+     "dashboard(s)": "dashboards",
+     "reporting": "reporting"
+    },
+    "text": "The big picture: Axios is a modern media company dedicated to providing trustworthy, award-winning news content in an audience-first format. We are hiring a Salesforce Business Analyst to help build and scale our CRM, reporting, and analytics capabilities, as part of our Revenue Operations team.\nWhy it matters: This role owns and administers our Salesforce Media Cloud instance, ensuring the platform supports the needs of our revenue organization and serves as a trusted source of data. Beyond day-to-day Salesforce administration, this role will develop reporting, analytics, and insights that turn revenue data into meaningful business intelligence. This role will report to the Senior Director of Revenue Strategy and Operations.\nGo deeper: This is an opportunity for someone early in their Salesforce and Revenue Operations career who wants hands-on ownership while expanding their skills across systems, processes, and analytics. You’ll partner closely with Revenue Enablement, Client Partnerships, Client Experience, and Business Development teams to solve business challenges, improve revenue processes, and help teams use Salesforce and data more effectively. Responsibilities include:\nServe as the day-to-day administrator for Salesforce Media Cloud, managing users, permissions, page layouts, flows, reports, dashboards, validation rules, and automation.\nPartner with Revenue Strategy & Enablement, Revenue Operations, and sales leadership to translate business needs into scalable Salesforce solutions and operational improvements.\nBuild and optimize a Salesforce environment that supports Axios’ evolving revenue organization, sales processes, and go-to-market strategy.\nDevelop and maintain reports, dashboards, and recurring analyses that give executives, sales leadership, and cross-functional partners actionable visibility into business performance, sales metrics, and KPIs.\nSupport data migration and ongoing data management efforts, ensuring data quality, integrity, consistency, and governance across Salesforce.\nIdentify opportunities to automate manual workflows, streamline processes, and improve operational efficiency across the revenue organization.\nSupport sales planning and performance management, including sales goals, conversion and segment analysis, Quarterly Business Reviews, and weekly, monthly, and quarterly reporting.\nTroubleshoot user and system issues, recommend scalable solutions, and support testing, deployment, and change management for Salesforce releases and enhancements.\nCreate and maintain documentation, best practices, and training materials while supporting user adoption of Salesforce functionality, reporting tools, and revenue processes.\nWorthy of your time: Ideal candidates will embody an entrepreneurial spirit, have a passion for the Axios mission, and the following skills and experience:\n1–2 years of Salesforce Administrator experience.\n1–2 years of experience in sales operations or sales analytics.\nSalesforce Administrator Certification (ADM-201) or plans to obtain certification within the first year.\nExperience helping build or significantly expand a Salesforce organization from the ground up, or participating in a major Salesforce implementation.\nExperience building flows, reports, dashboards, validation rules, and custom objects.\nStrong understanding of Salesforce security, profiles, permission sets, and data management best practices.\nExcellent analytical and problem-solving skills with strong attention to detail.\nAbility to manage multiple priorities in a fast-paced environment.\nStrong communication skills and a customer-service mindset when supporting end users.\nExperience working with cross-functional stakeholders to gather requirements and improve business processes.\nBonus points if you have:\nExperience with Salesforce Media Cloud.\nExperience integrating Salesforce with third-party applications.\nExperience supporting a Salesforce data migration from one CRM or Salesforce org to another.\nExperience working in the media industry.\nWithin your first year, you'll help establish a scalable Salesforce foundation that supports Axios' revenue organization by:\nDelivering a stable, well-governed Salesforce environment that users trust.\nSuccessfully supporting the migration from our legacy CRM while maintaining data quality.\nImproving automation and reducing manual administrative work across revenue teams.\nIncreasing Salesforce adoption through thoughtful training, documentation, and user support.\nPartnering with cross-functional teams to improve how they leverage data and analytics to understand their business.\nStarting salary for this role is in the range of $65,000 - $75,000 and is dependent on numerous factors, including but not limited to location, work experience, and skills. This range does not include other compensation benefits. Axios' compensation philosophy takes into account cost of labor differentials across the country. Because this is a remote-optional job posting, this salary range takes into account all possible locations within the United States, but candidates will only be eligible for the salary range for their location.\nAxios is committed to embracing artificial intelligence as a core part of how we work. All team members are expected to actively develop AI literacy and use AI tools to enhance their productivity, creativity, and efficiency. We invest in ongoing learning to ensure every employee is equipped to responsibly and effectively integrate AI into their daily workflows.\nWhat Axios brings to the table besides salary:\n401(k) with employer match\nRobust PPO and High Deductible health insurance options on the Blue Cross Blue Shield network\nEmployer Health Savings Account (HSA) contribution for the high deductible health plan option\nDental and vision coverage\nPrimary caregiver 12-week paid leave\nBirth-givers will have an additional 6-8 weeks depending on type of delivery, for a total of 18-20 weeks continuous leave\nGenerous vacation policy, plus holidays\nOne mental health day per quarter\nAnnual learning and development stipend\n$100 monthly work-from-home stipend\nTele-mental health services through Headspace\nOneMedical membership, including tele-health services\nPersonal health advocacy resources through HealthAdvocate\nInclusive fertility, hormonal health and family forming benefits through Carrot Fertility\nAccess to the Axios “Family Fund”, which was created to allow employees to request financial support when facing financial hardship or emergencies\nIncreased work flexibility for parents and caretakers\nVirtual company-sponsored social events\nA strong and positive work environment\nA commitment to an open, inclusive, and diverse work culture\nEqual Opportunity Employer Statement\nAxios is an equal opportunity employer that is committed to diversity and inclusion in the workplace. We prohibit discrimination and harassment of any kind based on race, color, sex, religion, sexual orientation, age, gender identity, gender expression, veteran status, national origin, disability, genetic information, pregnancy, or any other protected characteristic as outlined by federal, state, or local laws.\nThis policy applies to all employment practices within our organization, including hiring, recruiting, promotion, termination, layoff, recall, leave of absence, compensation, benefits, training, and apprenticeship. Axios makes hiring decisions based solely on qualifications, merit, and business needs at the time.",
+    "title": "Salesforce Business Analyst",
+    "title_signal": "Business Analyst",
+    "url": "https://job-boards.greenhouse.io/axios/jobs/8164656",
+    "verdict": "keep"
+   },
+   "provenance": {
+    "proposal_fetched_utc": "2026-12-06T22:08:24Z",
+    "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_axios.json.gz",
+    "raw_sha256": "fba353059376dff1601bb41502687d4a70f1f685aba3da7dc27384554a50bdd6"
+   }
+  },
+  {
+   "fingerprint": "d883187e7c81a8590a5e113edc0011785716b7ec2ad477ebea4a65d7af2799a6",
+   "key": "greenhouse/coinbase/8434913",
+   "material": {
+    "board": "greenhouse/coinbase",
+    "country": null,
+    "escalate": [],
+    "expires_utc": "2026-12-07T22:07:59Z",
+    "filter_version": "1.2",
+    "gate_output": "offer",
+    "gate_reasons": [],
+    "gate_version": "1.0",
+    "id": "8434913",
+    "labels": {
+     "location": {
+      "quote": "Remote - USA; US - Remote Zone 1 (Job Requisitions Only)",
+      "status": "US established"
+     },
+     "pay": {
+      "amounts": [
+       {
+        "pay_word": "salary",
+        "period_words": "Annual",
+        "quote": "$139,000—$154,000 USD"
+       }
+      ],
+      "status": "stated"
+     },
+     "sponsorship": {
+      "quotes": [],
+      "status": "unknown (silence is never 'will sponsor')"
+     }
+    },
+    "location": "Remote - USA",
+    "locations": [
+     "Remote - USA",
+     "US - Remote Zone 1 (Job Requisitions Only)"
+    ],
+    "normalization": "text.py@5b605b75229f",
+    "rejected_by": {},
+    "run_id": "2026-12-06T220746Z_proposal",
+    "scope": {
+     "boards": [
+      "ashby/valon",
+      "greenhouse/abacusinsights",
+      "greenhouse/anthropic",
+      "greenhouse/axios",
+      "greenhouse/coinbase",
+      "greenhouse/datadog",
+      "greenhouse/fanduel",
+      "greenhouse/okta",
+      "greenhouse/seatgeek",
+      "greenhouse/stripe",
+      "lever/palantir",
+      "lever/veeva",
+      "lever/xsolla",
+      "lever/zoox"
+     ],
+     "collected_utc": "2026-12-06T22:07:46Z",
+     "run_id": "2026-12-06T220746Z_proposal"
+    },
+    "score": 5,
+    "skills": {
+     "Python": "Python",
+     "SQL": "SQL",
+     "dashboard(s)": "dashboards",
+     "reporting": "reporting"
+    },
+    "text": "Ready to do the most impactful work of your career? Coinbase is building the future of finance for people, institutions and their agents, with one place to trade crypto, equities, derivatives and prediction markets, use stablecoins, and connect AI agents with clear controls. The bar is high and the pace is intense, and we like it that way. This isn’t a place for complacency. It’s a place to be pushed past your perceived limits and do the best work of your career. If you’re ready to build the future of finance with a championship team who refuse to settle for “good enough,” you belong here. Coinbase is a remote-first, but not remote-only company. Expect to get together quarterly for in-person working sessions.\nWe're hiring a Marketing Insights Analyst to join Growth Marketing, the team that runs Coinbase's paid social, search, app store, display, affiliate and partnership programs across seven major markets. Every dollar the team spends must pay back, and you'll be the single owner of how that budget is measured, paced, allocated and explained. Working across Growth Marketing, Growth Data Science and FP&A, you'll keep spend on plan, make the core metrics trustworthy and give leaders clear answers on why performance moved.\nWhat you'll do:\nOwn the quarterly US and international paid marketing and affiliates budget model, tracking pacing weekly and reallocating spend toward channels and geos that pay back.\nDefine the methodology behind core paid marketing metrics, finding issues like imputation and attribution lag and shipping quantified fixes with Data Science.\nAutomate weekly US, international and affiliates reporting with tools like Hex, Superset, n8n and AI agents, and run the weekly metrics review with channel managers.\nDeliver fast analysis on performance drivers, payback curves, channel saturation and partner revenue share, framing trade-offs for leaders.\nPartner with Growth Data Science to prioritize marketing data work, write and review pipeline changes and triage reporting failures.\nSupport test design, readouts and incrementality studies with Data Science and channel managers.\nRequired Skills and Experience:\n4+ years in marketing or growth analytics, including direct ownership of paid media measurement or budget planning for a multi-channel program.\nAdvanced SQL on large event and cost tables, plus experience changing production pipeline code (Python, Airflow or equivalent) through code review.\nWorking knowledge of mobile and web attribution (MMPs such as AppsFlyer, SKAN modeling, platform-reported vs. modeled conversions), incrementality, and cohort and payback analysis.\nTrack record of fixing measurement problems end to end: defining the issue, quantifying impact, aligning stakeholders and shipping the change.\nExperience building dashboards and automations in Hex, Superset, Looker or similar, and writing executive summaries and design docs for mixed audiences.\nUtilizes generative AI responsibly, maintaining human oversight to deliver business-ready outputs and drive measurable improvements in workflow efficiency, cost, and quality.\nPay Transparency Notice: Base salary varies by location (see range below). Total compensation may also include equity and bonus eligibility, and benefits (medical, dental, vision, 401(k)).\nAnnual base salary range (excluding equity and bonus):\n$139,000—$154,000 USD\nApplication Limit: Candidates may submit a maximum of 3 applications within a 6-month period.\nEqual Opportunity Employer: Coinbase is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, protected veteran status, or genetic information. Applicants with criminal histories will be considered consistent with applicable federal, state, and local laws.\nUS Applicants: View Employee Rights, Know Your Rights, and E-Verify Notice of Participation.\nAccommodations: If you are an individual with a disability who needs a reasonable accommodation, email us your request and contact info at accommodations[at]coinbase.com. Need screen reading technology? Click here to download a free compatible screen reader and view the tutorial.\nData Privacy & Arbitration: By submitting your application, you agree to our Candidate Privacy Notice. US applicants: By submitting your application, you agree to Arbitration of Disputes.",
+    "title": "Marketing Insights Analyst, Growth Marketing",
+    "title_signal": "analyst",
+    "url": "https://www.coinbase.com/careers/positions/8434913?gh_jid=8434913",
+    "verdict": "keep"
+   },
+   "provenance": {
+    "proposal_fetched_utc": "2026-12-06T22:07:59Z",
+    "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_coinbase.json.gz",
+    "raw_sha256": "d93f779a182c51f63fd3137296f18459d3388a1f2de2f750ee72230ee89fd189"
+   }
+  },
+  {
+   "fingerprint": "ae54584b21a87cc451baed15809e172561759af4c8508733247edeaff6c5386d",
+   "key": "greenhouse/datadog/8267437",
+   "material": {
+    "board": "greenhouse/datadog",
+    "country": null,
+    "escalate": [],
+    "expires_utc": "2026-12-07T22:08:05Z",
+    "filter_version": "1.2",
+    "gate_output": "offer",
+    "gate_reasons": [],
+    "gate_version": "1.0",
+    "id": "8267437",
+    "labels": {
+     "location": {
+      "quote": "New York, New York, USA; New York, NY, United States",
+      "status": "US established"
+     },
+     "pay": {
+      "amounts": [
+       {
+        "pay_word": "salary",
+        "period_words": "yearly",
+        "quote": "$99,000—$132,000 USD"
+       }
+      ],
+      "status": "stated"
+     },
+     "sponsorship": {
+      "quotes": [],
+      "status": "unknown (silence is never 'will sponsor')"
+     }
+    },
+    "location": "New York, New York, USA",
+    "locations": [
+     "New York, New York, USA",
+     "New York, NY, United States"
+    ],
+    "normalization": "text.py@5b605b75229f",
+    "rejected_by": {},
+    "run_id": "2026-12-06T220746Z_proposal",
+    "scope": {
+     "boards": [
+      "ashby/valon",
+      "greenhouse/abacusinsights",
+      "greenhouse/anthropic",
+      "greenhouse/axios",
+      "greenhouse/coinbase",
+      "greenhouse/datadog",
+      "greenhouse/fanduel",
+      "greenhouse/okta",
+      "greenhouse/seatgeek",
+      "greenhouse/stripe",
+      "lever/palantir",
+      "lever/veeva",
+      "lever/xsolla",
+      "lever/zoox"
+     ],
+     "collected_utc": "2026-12-06T22:07:46Z",
+     "run_id": "2026-12-06T220746Z_proposal"
+    },
+    "score": 5,
+    "skills": {
+     "Excel": "Excel",
+     "SQL": "SQL",
+     "Tableau": "Tableau",
+     "reporting": "reporting"
+    },
+    "text": "About Datadog:\nDatadog is the leading observability and security platform for the AI era, providing businesses with unified visibility across the technology stack to manage complexity at scale. It brings applications, infrastructure, data, models, and security into one place, using AI to detect and resolve issues before they impact customers. Trusted globally by Fortune 500 companies and high-growth AI leaders, Datadog enables businesses to move faster with clarity and confidence.\nThe Team:\nThe Financial Planning & Analysis (FP&A) team analyzes company financial data (revenue, customers, headcount, expenses, etc.) in order to support the business's growth and success. Within FP&A, the R&D Finance team enables the financial strategy behind Datadog's Engineering and Product organizations. This role sits specifically within hosting cost and cloud margin reporting, reporting directly to the FP&A Manager who owns hosting cost analysis, cloud gross margin modeling, and forecasting.\nThe Opportunity:\nAs the first dedicated analyst hire supporting Datadog's hosting cost and cloud margin function, you will own key components of the recurring reporting, close, and forecasting processes that provide visibility into one of Datadog’s largest and most strategically important cost areas. You’ll partner closely with Engineering, FinOps, Capacity Planning, and Vendor Management through a financial lens, with a clear growth path into broader cloud finance and FinOps scope as you build fluency in the space.\nWhat You'll Do:\nPartner with FP&A leadership to manage recurring forecast updates, review cycles, and board-ready materials.\nHelp manage portions of the recurring hosting close, including savings reporting, cost allocation, and key operational drivers.\nAssist in maintaining the hosting forecast models across Excel and Pigment.\nParticipate in recurring review cadences with FinOps and Engineering partners to align on capacity planning, savings plan coverage, and cost allocation decisions.\nPartner with Controllership on accounting support for monthly hosting close files.\nWork on ad hoc projects and process improvements, including identifying opportunities to automate recurring, manual steps in the close process.\nBecome proficient with financial planning, cost monitoring, and BI tools, including Pigment, Snowflake, Metabase, and Datadog's own Cloud Cost Management (CCM) product.\nWho You Are:\n2+ years of professional experience in FP&A, Strategic Finance, Accounting, Data Analytics, or a Cloud Finance/FinOps-adjacent role.\nBachelor's degree in finance, accounting, business, or economics\nStrong Excel skills, including comfort working within large, formula-driven models.\nHigh attention to detail and reliability on recurring, deadline-driven close work\nClear, concise communicator who can work independently once ramped, with a humble mindset and 'can-do' attitude\nBonus Points:\nExposure to SQL, not required on day one, but a skill you're motivated to build\nExposure to cloud commitment-based pricing (savings plans, committed use discounts, reserved capacity) and how they translate into gross margin\nInterest in cloud unit economics: cost per unit of usage, capacity utilization, vendor cost negotiations\nExperience with or interest in Pigment or similar FP&A planning tools\nInterest in process automation as a growth area within the role\nUnderstanding of a consumption-based software business model\nHands-on experience with BI/reporting tools such as Tableau or Metabase\nBenefits and Growth:\nGenerous and competitive benefits package\nNew hire stock equity (RSUs) and employee stock purchase plan\nContinuous career development and pathing opportunities, including a clear growth track from recurring hosting reporting into broader cloud finance and FinOps scope\nProduct training to develop an in-depth understanding of our product and space\nFriendly and inclusive workplace culture\nWork Location (Hybrid):\nAt Datadog, we place value in our office culture - the relationships and collaboration it builds and the creativity it brings to the table. We operate as a hybrid workplace to ensure our Datadogs can create a work-life harmony that best fits them. This role will require you to work in the office 3 days per week, and flexible the remainder.\n#LI-Hybrid\nDatadog offers a competitive salary and equity package, and may include variable compensation. Actual compensation is based on factors such as the candidate's skills, qualifications, and experience. In addition, Datadog offers a wide range of best in class, comprehensive and inclusive employee benefits for this role including healthcare, dental, parental planning, and mental health benefits, a 401(k) plan and match, paid time off, fitness reimbursements, and a discounted employee stock purchase plan.\nThe reasonably estimated yearly salary for this role at Datadog is:\n$99,000—$132,000 USD\nAbout Datadog:\nDatadog is the leading observability and security platform for the AI era, providing businesses with unified visibility across the technology stack to manage complexity at scale. It brings applications, infrastructure, data, models, and security into one place, using AI to detect and resolve issues before they impact customers. Trusted globally by Fortune 500 companies and high-growth AI leaders, Datadog enables businesses to move faster with clarity and confidence. Learn more about #DatadogLife on Instagram, LinkedIn, and Datadog Learning Center.\nEqual Opportunity at Datadog:\nDatadog is proud to offer equal employment opportunity to everyone regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender identity, veteran status, and other characteristics protected by law. We also consider qualified applicants regardless of criminal histories, consistent with legal requirements. Here are our Candidate Legal Notices for your reference.\nDatadog endeavors to make our Careers Page accessible to all users. If you would like to contact us regarding the accessibility of our website or need assistance completing the application process, please complete this form. This form is for accommodation requests only and cannot be used to inquire about the status of applications.\nPrivacy and AI Guidelines:\nAny information you submit to Datadog as part of your application will be processed in accordance with Datadog’s Applicant and Candidate Privacy Notice. For information on our AI policy, please visit Interviewing at Datadog AI Guidelines.",
+    "title": "FP&A Analyst, Cloud Finance",
+    "title_signal": "analyst",
+    "url": "https://careers.datadoghq.com/detail/8267437/?gh_jid=8267437",
+    "verdict": "keep"
+   },
+   "provenance": {
+    "proposal_fetched_utc": "2026-12-06T22:08:05Z",
+    "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_datadog.json.gz",
+    "raw_sha256": "94dd8788a5b0bca48da69d9aab6175e7d7ae4cbd43d122ff3f212e82f61e3f53"
+   }
+  },
+  {
+   "fingerprint": "d7c7ef177619fceb28945fa149e90f5f89b38a06d98cefab0181e127ac6b2fd3",
+   "key": "greenhouse/fanduel/8258623",
+   "material": {
+    "board": "greenhouse/fanduel",
+    "country": null,
+    "escalate": [],
+    "expires_utc": "2026-12-07T22:08:25Z",
+    "filter_version": "1.2",
+    "gate_output": "offer",
+    "gate_reasons": [],
+    "gate_version": "1.0",
+    "id": "8258623",
+    "labels": {
+     "location": {
+      "quote": "New York City; New York Office",
+      "status": "US established"
+     },
+     "pay": {
+      "amounts": [
+       {
+        "pay_word": "salary",
+        "period_words": null,
+        "quote": "$90,000- $112,000 USD"
+       }
+      ],
+      "status": "stated"
+     },
+     "sponsorship": {
+      "quotes": [],
+      "status": "unknown (silence is never 'will sponsor')"
+     }
+    },
+    "location": "New York City",
+    "locations": [
+     "New York City",
+     "New York Office"
+    ],
+    "normalization": "text.py@5b605b75229f",
+    "rejected_by": {},
+    "run_id": "2026-12-06T220746Z_proposal",
+    "scope": {
+     "boards": [
+      "ashby/valon",
+      "greenhouse/abacusinsights",
+      "greenhouse/anthropic",
+      "greenhouse/axios",
+      "greenhouse/coinbase",
+      "greenhouse/datadog",
+      "greenhouse/fanduel",
+      "greenhouse/okta",
+      "greenhouse/seatgeek",
+      "greenhouse/stripe",
+      "lever/palantir",
+      "lever/veeva",
+      "lever/xsolla",
+      "lever/zoox"
+     ],
+     "collected_utc": "2026-12-06T22:07:46Z",
+     "run_id": "2026-12-06T220746Z_proposal"
+    },
+    "score": 6,
+    "skills": {
+     "Excel": "Excel",
+     "Python": "Python",
+     "SQL": "SQL",
+     "Tableau": "Tableau",
+     "reporting": "reporting"
+    },
+    "text": "THE POSITION\nOur roster has an opening with your name on it\nWe are looking for a Media Analyst to join our Casino Analytics team. You will support the Casino business by leveraging data to drive actionable commercial insights with a focus on media performance. You will work alongside a group of analysts and the media team to facilitate the team’s success, evolving the various tools, models, and data visualizations used to drive the FanDuel Group business. This is a tremendous opportunity to collaborate cross-functionally and drive FanDuel Casino’s Media strategy.\nTHE GAME PLAN\nEveryone on our team has a part to play\nWork with other analysts to produce specific insights around media performance, year over year trends, and drivers of acquisition performance\nParticipate in presentations focused on using analysis to drive new business outcomes\nField and fulfill requests for various business inquires within the casino business\nAt times participate in scoping out and implementing reporting/visualization needs within the business\nBecome a key business partner to the media and growth teams, supporting them in key decision making\nOpportunity to mentor junior analysts on day-to-day requests as well as team best practices\nTHE STATS\nWhat we’re looking for in our next teammate\n2+ years' experience in an analytics/technical role preferred.\nBachelor's Degree in a highly numerate major (Math, Stats, Econ, etc.) or relevant experience in data and/or business analysis preferred.\nStrong personal organizational and time management skills.\nAbility to work in a fast-paced environment with a lot of ambiguity.\nProficiency in SQL, Excel and Tableau or another data visualization platforms required.\nFamiliarity with programming languages (e.g. Python, R), cloud computing platforms (e.g. Databricks), or ELT/data modeling (e.g. DBT) highly desirable.\nStrong problem-solving skills, allied with track record of transforming data into actionable business insight.\nExperience working in groups and leading smaller intra year projects.\nExperience collaboratively working with colleagues in other countries and time zones preferred.\nStrong stakeholder management.\nAbility to be independent and lead projects with proactive thinking.\nInterest/experience in Media and/or marketing a plus.\nInterest in Fantasy Sports/Gaming/Sports a plus.\nABOUT FANDUEL\nFanDuel Group is the premier mobile gaming company in the United States. FanDuel Group consists of a portfolio of leading brands across mobile wagering including: America’s #1 Sportsbook, FanDuel Sportsbook; its leading iGaming platform, FanDuel Casino; the industry’s unquestioned leader in horse racing and advance-deposit wagering, FanDuel Racing; and its daily fantasy sports product.\nIn addition, FanDuel Group operates FanDuel TV, its broadly distributed linear cable television network and FanDuel TV+, its leading direct-to-consumer OTT platform. FanDuel Group has a presence across all 50 states and Puerto Rico.\nThe company is based in New York with US offices in Los Angeles, Atlanta, and Jersey City, as well as global offices in Canada and Scotland. The company’s affiliates have offices worldwide, including in Ireland, Portugal, Romania, and Australia.\nFanDuel Group is a subsidiary of Flutter Entertainment, the world's largest sports betting and gaming operator with a portfolio of globally recognized brands and traded on the New York Stock Exchange (NYSE: FLUT).\nPLAYER BENEFITS\nWe treat our team right\nWe offer amazing benefits above and beyond the basics. We have an array of health plans to choose from (some as low as $0 per paycheck) that include programs for fertility and family planning, mental health support, and fitness benefits. We offer generous paid time off (PTO & sick leave), annual bonus and long-term incentive opportunities (based on performance), 401k with up to a 5% match, commuter benefits, pet insurance, and more - check out all our benefits here: FanDuel Total Rewards. *Benefits differ across location, role, and level.\nFanDuel is an equal opportunities employer and we believe, as one of our principles states, “We are One Team!”. As such, we are committed to equal employment opportunity regardless of race, color, ethnicity, ancestry, religion, creed, sex, national origin, sexual orientation, age, citizenship status, marital status, disability, gender identity, gender expression, veteran status, or any other characteristic protected by state, local or federal law. We believe FanDuel is strongest and best able to compete if all employees feel valued, respected, and included.\nFanDuel is committed to providing reasonable accommodations for qualified individuals with disabilities. If you have a disability and need a workplace accommodation or adjustment during the application and hiring process, including support for the interview or onboarding process, please email Benefits@fanduel.com.\nThe applicable salary range for this position is $90,000- $112,000 USD, which is dependent on a variety of factors including relevant experience, location, business needs and market demand. This role may offer the following benefits: medical, vision, and dental insurance; life insurance; disability insurance; a 401(k) matching program; among other employee benefits. This role may also be eligible for short-term or long-term incentive compensation, including, but not limited to, cash bonuses and stock program participation. This role includes paid personal time off and 14 paid company holidays. FanDuel offers paid sick time in accordance with all applicable state and federal laws.\nIt is unlawful in Massachusetts to require or administer a lie detector test as a condition of employment or continued employment. An employer who violates this law shall be subject to criminal penalties and civil liability.\n#LI-Hybrid",
+    "title": "Analyst",
+    "title_signal": "analyst",
+    "url": "https://www.fanduel.careers/open-positions?gh_jid=8258623",
+    "verdict": "keep"
+   },
+   "provenance": {
+    "proposal_fetched_utc": "2026-12-06T22:08:25Z",
+    "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_fanduel.json.gz",
+    "raw_sha256": "d9399e2c3fd98a26953ab73eb160855088fd7a3ed25f3293f0769795ca9ac938"
+   }
+  },
+  {
+   "fingerprint": "692396d51b6c82efa94404c1eb6b4d31e8df7f312b007c52b29f3a97a5da33d2",
+   "key": "greenhouse/fanduel/8325673",
+   "material": {
+    "board": "greenhouse/fanduel",
+    "country": null,
+    "escalate": [],
+    "expires_utc": "2026-12-07T22:08:25Z",
+    "filter_version": "1.2",
+    "gate_output": "offer",
+    "gate_reasons": [],
+    "gate_version": "1.0",
+    "id": "8325673",
+    "labels": {
+     "location": {
+      "quote": "New York City; New York Office",
+      "status": "US established"
+     },
+     "pay": {
+      "amounts": [
+       {
+        "pay_word": "salary",
+        "period_words": null,
+        "quote": "$90,000 - $112,000 USD"
+       }
+      ],
+      "status": "stated"
+     },
+     "sponsorship": {
+      "quotes": [],
+      "status": "unknown (silence is never 'will sponsor')"
+     }
+    },
+    "location": "New York City",
+    "locations": [
+     "New York City",
+     "New York Office"
+    ],
+    "normalization": "text.py@5b605b75229f",
+    "rejected_by": {},
+    "run_id": "2026-12-06T220746Z_proposal",
+    "scope": {
+     "boards": [
+      "ashby/valon",
+      "greenhouse/abacusinsights",
+      "greenhouse/anthropic",
+      "greenhouse/axios",
+      "greenhouse/coinbase",
+      "greenhouse/datadog",
+      "greenhouse/fanduel",
+      "greenhouse/okta",
+      "greenhouse/seatgeek",
+      "greenhouse/stripe",
+      "lever/palantir",
+      "lever/veeva",
+      "lever/xsolla",
+      "lever/zoox"
+     ],
+     "collected_utc": "2026-12-06T22:07:46Z",
+     "run_id": "2026-12-06T220746Z_proposal"
+    },
+    "score": 4,
+    "skills": {
+     "Python": "Python",
+     "SQL": "SQL",
+     "Tableau": "Tableau"
+    },
+    "text": "THE POSITION\nOur roster has an opening with your name on it.\nFanDuel is looking to add a Product Analyst to join our Core UX Analytics and Experimentation team. You will be driving business results and product decisions with accurate, timely, and actionable insights. You will be a data evangelist and a champion of innovation, experimentation, and insights, ensuring we’re positioned to capitalize on opportunities as they arise.\nThis role sits on the Core UX Analytics & Experimentation team and will collaborate with multiple departments within the company including, but not limited to Product, Design, Commercial, Strategy, Engineering, and Customer Service. This is an exciting opportunity to help drive strategic value at FanDuel.\nTHE GAME PLAN\nEveryone on our team has a part to play\nYou will be highly-skilled in product and business analytics, know how to lead experimentation initiatives and contribute to product strategy decisions.\nConsistently deliver accurate, timely and high-quality analysis and insights to stakeholders.\nDemonstrate analytics excellence, innovating in how we access, analyze, and share insights and define success\nProvide support to product leaders and pro-actively partner to leverage customer insights to drive product decisions.\nBe an authority for customer behavioral data; using data to shape our understanding of customer behavior & business performance.\nBecome a data evangelist in the organization and facilitate the democratization of data across all teams.\nDesign and lead complex cross-functional experimentation initiatives.\nDrive velocity and impact of experiments with product teams.\nTHE STATS\nWhat we’re looking for in our next teammate\nMinimum 2+ years of experience in an analytical role, preferably within product or digital analytics.\nBachelor’s degree in Mathematics, Statistics, Economics, Computer Science or related field.\nProficient in SQL, with experience writing complex queries.\nExperience with Amplitude Analytics and Databricks is highly preferred. (Other product analytics\nExperience with languages such as R and Python is preferred.\nStrong understanding of statistical methods (e.g., t-tests, chi-square, regression analysis).\nAn excellent understanding of product analytics and the latest techniques in measuring customer experience\nExperience with A/B testing & Experimentation methodologies and tools. Amplitude Experiment preferred\nProven track record in the implementation of analytics and measurement solutions in a digital ecosystem\nSignificant experience building intuitive and impactful data visualizations that drive business decisions (e.g., with Databricks, Tableau, Mode, Amplitude, Adobe, or similar).\nExcellent communication and data storytelling skills. Able to influence decision makers at all levels with data-driven insights.\nAbility to work as part of a team in a very fast-paced and changing environment.\nUnderstanding of business priorities and ability to work to meet them.\nHigh level of personal initiative and motivation.\nABOUT FANDUEL\nFanDuel Group is the premier mobile gaming company in the United States and Canada. FanDuel Group consists of a portfolio of leading brands across mobile wagering including: America’s #1 Sportsbook, FanDuel Sportsbook; its leading iGaming platform, FanDuel Casino; the industry’s unquestioned leader in horse racing and advance-deposit wagering, FanDuel Racing; and its daily fantasy sports product.\nIn addition, FanDuel Group operates FanDuel TV, its broadly distributed linear cable television network and FanDuel TV+, its leading direct-to-consumer OTT platform. FanDuel Group has a presence across all 50 states, Canada, and Puerto Rico.\nThe company is based in New York with US offices in Los Angeles, Atlanta, and Jersey City, as well as global offices in Canada and Scotland. The company’s affiliates have offices worldwide, including in Ireland, Portugal, Romania, and Australia.\nFanDuel Group is a subsidiary of Flutter Entertainment, the world's largest sports betting and gaming operator with a portfolio of globally recognized brands and traded on the New York Stock Exchange (NYSE: FLUT).\nPLAYER BENEFITS\nWe treat our team right\nWe offer amazing benefits above and beyond the basics. We have an array of health plans to choose from (some as low as $0 per paycheck) that include programs for fertility and family planning, mental health support, and fitness benefits. We offer generous paid time off (PTO & sick leave), annual bonus and long-term incentive opportunities (based on performance), 401k with up to a 5% match, commuter benefits, pet insurance, and more - check out all our benefits here: FanDuel Total Rewards. *Benefits differ across location, role, and level.\nFanDuel is an equal opportunities employer and we believe, as one of our principles states, “We are One Team!”. As such, we are committed to equal employment opportunity regardless of race, color, ethnicity, ancestry, religion, creed, sex, national origin, sexual orientation, age, citizenship status, marital status, disability, gender identity, gender expression, veteran status, or any other characteristic protected by state, local or federal law. We believe FanDuel is strongest and best able to compete if all employees feel valued, respected, and included.\nFanDuel is committed to providing reasonable accommodations for qualified individuals with disabilities. If you have a disability and need a workplace accommodation or adjustment during the application and hiring process, including support for the interview or onboarding process, please email Benefits@fanduel.com.\nThe applicable salary range for this position is $90,000 - $112,000 USD, which is dependent on a variety of factors including relevant experience, location, business needs and market demand. This role may offer the following benefits: medical, vision, and dental insurance; life insurance; disability insurance; a 401(k) matching program; among other employee benefits. This role may also be eligible for short-term or long-term incentive compensation, including, but not limited to, cash bonuses and stock program participation. This role includes paid personal time off and 14 paid company holidays. FanDuel offers paid sick time in accordance with all applicable state and federal laws.\nIt is unlawful in Massachusetts to require or administer a lie detector test as a condition of employment or continued employment. An employer who violates this law shall be subject to criminal penalties and civil liability.\n#LI-Hybrid",
+    "title": "Product Analyst",
+    "title_signal": "analyst",
+    "url": "https://www.fanduel.careers/open-positions?gh_jid=8325673",
+    "verdict": "keep"
+   },
+   "provenance": {
+    "proposal_fetched_utc": "2026-12-06T22:08:25Z",
+    "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_fanduel.json.gz",
+    "raw_sha256": "d9399e2c3fd98a26953ab73eb160855088fd7a3ed25f3293f0769795ca9ac938"
+   }
+  },
+  {
+   "fingerprint": "b4f0d37691f61767a381439fdef292ffb08bdbd808ad7a4c8c6a7d61c71df7de",
+   "key": "greenhouse/fanduel/8337243",
+   "material": {
+    "board": "greenhouse/fanduel",
+    "country": null,
+    "escalate": [],
+    "expires_utc": "2026-12-07T22:08:25Z",
+    "filter_version": "1.2",
+    "gate_output": "offer",
+    "gate_reasons": [],
+    "gate_version": "1.0",
+    "id": "8337243",
+    "labels": {
+     "location": {
+      "quote": "Atlanta, Georgia, United States; New York Office",
+      "status": "US established"
+     },
+     "pay": {
+      "amounts": [
+       {
+        "pay_word": "salary",
+        "period_words": null,
+        "quote": "$90,000 - $112,000 USD"
+       }
+      ],
+      "status": "stated"
+     },
+     "sponsorship": {
+      "quotes": [],
+      "status": "unknown (silence is never 'will sponsor')"
+     }
+    },
+    "location": "Atlanta, Georgia, United States",
+    "locations": [
+     "Atlanta, Georgia, United States",
+     "New York Office"
+    ],
+    "normalization": "text.py@5b605b75229f",
+    "rejected_by": {},
+    "run_id": "2026-12-06T220746Z_proposal",
+    "scope": {
+     "boards": [
+      "ashby/valon",
+      "greenhouse/abacusinsights",
+      "greenhouse/anthropic",
+      "greenhouse/axios",
+      "greenhouse/coinbase",
+      "greenhouse/datadog",
+      "greenhouse/fanduel",
+      "greenhouse/okta",
+      "greenhouse/seatgeek",
+      "greenhouse/stripe",
+      "lever/palantir",
+      "lever/veeva",
+      "lever/xsolla",
+      "lever/zoox"
+     ],
+     "collected_utc": "2026-12-06T22:07:46Z",
+     "run_id": "2026-12-06T220746Z_proposal"
+    },
+    "score": 4,
+    "skills": {
+     "Python": "Python",
+     "SQL": "SQL",
+     "Tableau": "Tableau"
+    },
+    "text": "THE POSITION\nOur roster has an opening with your name on it.\nFanDuel is looking to add a Product Analyst to join our Core UX Analytics and Experimentation team. You will be driving business results and product decisions with accurate, timely, and actionable insights. You will be a data evangelist and a champion of innovation, experimentation, and insights, ensuring we’re positioned to capitalize on opportunities as they arise.\nThis role sits on the Core UX Analytics & Experimentation team and will collaborate with multiple departments within the company including, but not limited to Product, Design, Commercial, Strategy, Engineering, and Customer Service. This is an exciting opportunity to help drive strategic value at FanDuel.\nTHE GAME PLAN\nEveryone on our team has a part to play\nYou will be highly-skilled in product and business analytics, know how to lead experimentation initiatives and contribute to product strategy decisions.\nConsistently deliver accurate, timely and high-quality analysis and insights to stakeholders.\nDemonstrate analytics excellence, innovating in how we access, analyze, and share insights and define success\nProvide support to product leaders and pro-actively partner to leverage customer insights to drive product decisions.\nBe an authority for customer behavioral data; using data to shape our understanding of customer behavior & business performance.\nBecome a data evangelist in the organization and facilitate the democratization of data across all teams.\nDesign and lead complex cross-functional experimentation initiatives.\nDrive velocity and impact of experiments with product teams.\nTHE STATS\nWhat we’re looking for in our next teammate\nMinimum 2+ years of experience in an analytical role, preferably within product or digital analytics.\nBachelor’s degree in Mathematics, Statistics, Economics, Computer Science or related field.\nProficient in SQL, with experience writing complex queries.\nExperience with Amplitude Analytics and Databricks is highly preferred. (Other product analytics\nExperience with languages such as R and Python is preferred.\nStrong understanding of statistical methods (e.g., t-tests, chi-square, regression analysis).\nAn excellent understanding of product analytics and the latest techniques in measuring customer experience\nExperience with A/B testing & Experimentation methodologies and tools. Amplitude Experiment preferred\nProven track record in the implementation of analytics and measurement solutions in a digital ecosystem\nSignificant experience building intuitive and impactful data visualizations that drive business decisions (e.g., with Databricks, Tableau, Mode, Amplitude, Adobe, or similar).\nExcellent communication and data storytelling skills. Able to influence decision makers at all levels with data-driven insights.\nAbility to work as part of a team in a very fast-paced and changing environment.\nUnderstanding of business priorities and ability to work to meet them.\nHigh level of personal initiative and motivation.\nABOUT FANDUEL\nFanDuel Group is the premier mobile gaming company in the United States and Canada. FanDuel Group consists of a portfolio of leading brands across mobile wagering including: America’s #1 Sportsbook, FanDuel Sportsbook; its leading iGaming platform, FanDuel Casino; the industry’s unquestioned leader in horse racing and advance-deposit wagering, FanDuel Racing; and its daily fantasy sports product.\nIn addition, FanDuel Group operates FanDuel TV, its broadly distributed linear cable television network and FanDuel TV+, its leading direct-to-consumer OTT platform. FanDuel Group has a presence across all 50 states, Canada, and Puerto Rico.\nThe company is based in New York with US offices in Los Angeles, Atlanta, and Jersey City, as well as global offices in Canada and Scotland. The company’s affiliates have offices worldwide, including in Ireland, Portugal, Romania, and Australia.\nFanDuel Group is a subsidiary of Flutter Entertainment, the world's largest sports betting and gaming operator with a portfolio of globally recognized brands and traded on the New York Stock Exchange (NYSE: FLUT).\nPLAYER BENEFITS\nWe treat our team right\nWe offer amazing benefits above and beyond the basics. We have an array of health plans to choose from (some as low as $0 per paycheck) that include programs for fertility and family planning, mental health support, and fitness benefits. We offer generous paid time off (PTO & sick leave), annual bonus and long-term incentive opportunities (based on performance), 401k with up to a 5% match, commuter benefits, pet insurance, and more - check out all our benefits here: FanDuel Total Rewards. *Benefits differ across location, role, and level.\nFanDuel is an equal opportunities employer and we believe, as one of our principles states, “We are One Team!”. As such, we are committed to equal employment opportunity regardless of race, color, ethnicity, ancestry, religion, creed, sex, national origin, sexual orientation, age, citizenship status, marital status, disability, gender identity, gender expression, veteran status, or any other characteristic protected by state, local or federal law. We believe FanDuel is strongest and best able to compete if all employees feel valued, respected, and included.\nFanDuel is committed to providing reasonable accommodations for qualified individuals with disabilities. If you have a disability and need a workplace accommodation or adjustment during the application and hiring process, including support for the interview or onboarding process, please email Benefits@fanduel.com.\nThe applicable salary range for this position is $90,000 - $112,000 USD, which is dependent on a variety of factors including relevant experience, location, business needs and market demand. This role may offer the following benefits: medical, vision, and dental insurance; life insurance; disability insurance; a 401(k) matching program; among other employee benefits. This role may also be eligible for short-term or long-term incentive compensation, including, but not limited to, cash bonuses and stock program participation. This role includes paid personal time off and 14 paid company holidays. FanDuel offers paid sick time in accordance with all applicable state and federal laws.\nIt is unlawful in Massachusetts to require or administer a lie detector test as a condition of employment or continued employment. An employer who violates this law shall be subject to criminal penalties and civil liability.\n#LI-Hybrid",
+    "title": "Product Analyst",
+    "title_signal": "analyst",
+    "url": "https://www.fanduel.careers/open-positions?gh_jid=8337243",
+    "verdict": "keep"
+   },
+   "provenance": {
+    "proposal_fetched_utc": "2026-12-06T22:08:25Z",
+    "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_fanduel.json.gz",
+    "raw_sha256": "d9399e2c3fd98a26953ab73eb160855088fd7a3ed25f3293f0769795ca9ac938"
+   }
+  },
+  {
+   "fingerprint": "0420c0049a163cc799ba4dba15a1dfd528776bf52cb9b7514b75285589035f32",
+   "key": "greenhouse/stripe/8194291",
+   "material": {
+    "board": "greenhouse/stripe",
+    "country": null,
+    "escalate": [],
+    "expires_utc": "2026-12-07T22:08:15Z",
+    "filter_version": "1.2",
+    "gate_output": "offer",
+    "gate_reasons": [],
+    "gate_version": "1.0",
+    "id": "8194291",
+    "labels": {
+     "location": {
+      "quote": "New York, Seattle, South San Francisco HQ; New York, New York, United States; Seattle, Washington, United States; San Francisco, California, United States",
+      "status": "US established"
+     },
+     "pay": {
+      "status": "not stated"
+     },
+     "sponsorship": {
+      "quotes": [],
+      "status": "unknown (silence is never 'will sponsor')"
+     }
+    },
+    "location": "New York, Seattle, South San Francisco HQ",
+    "locations": [
+     "New York, Seattle, South San Francisco HQ",
+     "New York, New York, United States",
+     "Seattle, Washington, United States",
+     "San Francisco, California, United States"
+    ],
+    "normalization": "text.py@5b605b75229f",
+    "rejected_by": {},
+    "run_id": "2026-12-06T220746Z_proposal",
+    "scope": {
+     "boards": [
+      "ashby/valon",
+      "greenhouse/abacusinsights",
+      "greenhouse/anthropic",
+      "greenhouse/axios",
+      "greenhouse/coinbase",
+      "greenhouse/datadog",
+      "greenhouse/fanduel",
+      "greenhouse/okta",
+      "greenhouse/seatgeek",
+      "greenhouse/stripe",
+      "lever/palantir",
+      "lever/veeva",
+      "lever/xsolla",
+      "lever/zoox"
+     ],
+     "collected_utc": "2026-12-06T22:07:46Z",
+     "run_id": "2026-12-06T220746Z_proposal"
+    },
+    "score": 6,
+    "skills": {
+     "SQL": "SQL",
+     "dashboard(s)": "dashboards"
+    },
+    "text": "Who we are\nAbout Stripe\nStripe is a technology company focused on improving the conditions for economic growth and prosperity. We build programmable financial infrastructure, rethinking from first principles how financial services should work, to make it easier and cheaper for any business to start and scale. More than 10 million businesses build on Stripe, spanning the economic frontier—from solo founders to established enterprises—united by a practical focus on growth. The most ambitious companies in the world use Stripe as core infrastructure to grow faster. They process trillions of dollars a year on Stripe, equivalent to around 1.6% of global GDP. While economic growth makes everyone better off, open markets also enable greater variety. When any business can easily serve a global customer base, the quality and diversity of products in the world increase, and craft and creativity are unleashed into the smallest niches. Our own growth is wholly contingent on the success of the businesses building on Stripe. We therefore invest back into our technology at an unusual rate. We make upgrades to our products every single day to deliver compounding gains to our customers. We maintain some of the most reliable APIs on the internet. We build entirely new pieces of financial infrastructure to enable new ideas. And our significant advances in risk and fraud infrastructure over many years are making the internet economy safer and more accessible.\nThough people at Stripe don’t tend to take themselves seriously, Stripe is a fairly serious place: our customers are depending on us for their livelihoods. We admire ambition, intensity, curiosity, humility, and rigor. The most effective people become knowledgeable about many domains besides their own. Any company is an applied exercise in understanding some aspect of society or the market. In working with so many (especially the new and innovative ones), we think that Stripe is one of the very best places to learn about how the world works.\nAbout the team\nData Science at Stripe is a vibrant community where data analysts and data scientists learn and grow together. You'll work with some of the most fundamental data at Stripe, and use that data to help drive company-wide initiatives. We have a variety of Data Analytics roles and teams across Stripe and will seek to align you to the most relevant team based on your background.\nWhat you’ll do\nAs an intern at Stripe you’ll work on projects across our stack that directly impact the way millions of businesses operate. You’ll own problems end to end with the support of your manager and teammates. It’s an opportunity to work alongside some of the most creative and technically rigorous data analysts and scientists in the industry. You'll partner deeply with teams across Stripe to ensure that our users, our products, and our business have the models, data products, and insights needed to make decisions and grow responsibly. You'll work closely with partners to extract insights from the rich and complex data at Stripe. You'll build metrics, scalable data pipelines, dashboards, and reports to inform and run the business. You'll deliver actionable business recommendations through analyses and data storytelling.\nOur internship program is competitive and the expectations are high.\nResponsibilities\nAnalyze data and running experiments to drive impact\nEnsure that our users, our products, and our business have the models, data products, and insights needed to make decisions and grow responsibly\nCreate metrics, reports, and dashboards to inform and run the business\nExtend Stripe’s metrics semantic layer\nBuild new data assets and improve existing data assets to support decision-making, products, and business processes\nAssess the impact of decisions, product launches, and product improvements using business analytics and A/B testing\nLearn quickly by asking great questions, finding how to work with your mentor and teammates effectively, and communicating the status of your work clearly\nPresent your work to the Data Science team, partner teams, and fellow interns\nWho you are\nAmbitious builder: You’re energized by building solutions without clear precedent and solving problems with far-reaching consequences. Successful Stripes are deeply curious, and prefer the joy of discovery to the comfort of certainty.\nRigorous thinker: You appreciate that things worth doing are rarely simple. You enjoy working on problems that have never been tackled before.\nAdaptable problem solver: You adapt quickly and treat obstacles as opportunities. At Stripe we embrace kindness while encouraging Stripes to take measured risks and act boldly, even in the absence of consensus.\nMinimum requirements\nEnrolled in a quantitative Bachelor’s or Master's degree program (e.g. Data Analytics, Statistics, Economics, Mathematics, etc.) with the expectation of graduating in December 2027 or spring/summer 2028\nExperience with SQL\nProficiency with AI tools to accelerate model development, analysis, and coding\nExperience communicating and collaborating with multidisciplinary stakeholders in a team environment\nPreferred qualifications\nExperience writing and debugging data pipelines\nDemonstrated ability to evaluate and receive feedback from mentors, peers, and stakeholders via experience from previous internships or other multi-person projects\nAbility to learn new systems and form an understanding of those systems, through independent research and working with a mentor and subject matter experts",
+    "title": "Data Analyst, Intern",
+    "title_signal": "Data Analyst",
+    "url": "https://stripe.com/jobs/search?gh_jid=8194291",
+    "verdict": "keep"
+   },
+   "provenance": {
+    "proposal_fetched_utc": "2026-12-06T22:08:15Z",
+    "raw": "runs/2026-12-06T220746Z_proposal/raw/greenhouse_stripe.json.gz",
+    "raw_sha256": "e873880807b61586e4d2f8958f3143a50ad113fd01bdccd2f8045e2aa70cfcfe"
+   }
+  }
+ ],
+ "proposal_fingerprint": "282242c19bf330a1a2cd9632f3fb0374b36be34885b8e35acd0c2646875c00ba",
+ "scope": {
+  "boards": [
+   "ashby/valon",
+   "greenhouse/abacusinsights",
+   "greenhouse/anthropic",
+   "greenhouse/axios",
+   "greenhouse/coinbase",
+   "greenhouse/datadog",
+   "greenhouse/fanduel",
+   "greenhouse/okta",
+   "greenhouse/seatgeek",
+   "greenhouse/stripe",
+   "lever/palantir",
+   "lever/veeva",
+   "lever/xsolla",
+   "lever/zoox"
+  ],
+  "collected_utc": "2026-12-06T22:07:46Z",
+  "run_id": "2026-12-06T220746Z_proposal"
+ }
+}

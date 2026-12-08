@@ -1,0 +1,68 @@
+{
+ "clock": {
+  "replay_utc": "2026-12-07T22:00:00Z",
+  "label": "REPLAY CLOCK: a chosen past instant, not the live time"
+ },
+ "gate_py": "workspace gate.py",
+ "gate_py_sha256": "473cb019121ed13c9dcd52c51ded0714d1e55a09bf227a9cfe533914d882deca",
+ "records": "the workspace copy",
+ "proposal_run": "2026-12-06T220746Z_proposal",
+ "rows": [
+  {
+   "key": "greenhouse/fanduel/8258623",
+   "decision": "approve",
+   "authorizes": true,
+   "why_not": [],
+   "note": "liveness is rechecked only at the start of a sitting"
+  },
+  {
+   "key": "greenhouse/axios/8164656",
+   "decision": "approve",
+   "authorizes": true,
+   "why_not": [],
+   "note": "liveness is rechecked only at the start of a sitting"
+  },
+  {
+   "key": "greenhouse/datadog/8267437",
+   "decision": "approve",
+   "authorizes": true,
+   "why_not": [],
+   "note": "liveness is rechecked only at the start of a sitting"
+  },
+  {
+   "key": "greenhouse/coinbase/8434913",
+   "decision": "approve",
+   "authorizes": true,
+   "why_not": [],
+   "note": "liveness is rechecked only at the start of a sitting"
+  },
+  {
+   "key": "greenhouse/fanduel/8325673",
+   "decision": "refuse",
+   "authorizes": false
+  },
+  {
+   "key": "greenhouse/fanduel/8337243",
+   "decision": "approve",
+   "authorizes": true,
+   "why_not": [],
+   "note": "liveness is rechecked only at the start of a sitting"
+  },
+  {
+   "key": "greenhouse/stripe/8194291",
+   "decision": "refuse",
+   "authorizes": false
+  },
+  {
+   "key": "greenhouse/stripe/8194291",
+   "decision": "approve",
+   "authorizes": true,
+   "why_not": [],
+   "note": "liveness is rechecked only at the start of a sitting"
+  }
+ ],
+ "tracker_lines_without_gate_approval": [],
+ "approvals_without_tracker_line": [
+  "greenhouse/stripe/8194291"
+ ]
+}
