@@ -1,0 +1,131 @@
+# APPROVAL.md: Job-Search Agent 5 approval gate
+
+Written 2026-12-08, before any gate code. Persona: Priya Nair (FICTIONAL, from the
+course Reallocation Engine). Operator and only approver: Rithika Sankar Rajeswari.
+
+## 1. What a "yes" approves
+
+A yes approves exactly this sentence: **"These specific postings, as they read in this
+snapshot, are worth the operator's time to open and read in full before deciding by hand
+whether to apply."** It never approves applying, emailing, messaging, logging in, or
+sending anything. Those actions do not exist in the agent (see REGISTER.md, Never).
+
+### The proposal
+
+A proposal is one file, `out/js5/proposals/<proposal_id>.json`, written by the agent and
+never edited by hand. It contains:
+
+| Field | Meaning |
+|---|---|
+| `items` | Every posting the filter kept, each with `id`, `title`, `location`, `updated_at`, `absolute_url`, `content_sha256`, filter `score` and `fired` rules, and the gate's pre-screen result (section 4) |
+| `scope` | `board: scaleai` (Greenhouse, the only allow-listed board for JS5); `source_raw` path and its SHA-256; `fetched_at`; `filter_version: 1.1`; `persona: priya-nair (fictional)` |
+| `created_at` | When the proposal was built (UTC) |
+| `expires_at` | `created_at` + 48 hours. Postings change daily, and an older yes describes a board that no longer exists |
+| `fingerprint` | See section 2 |
+
+First real proposal: built from `out/raw/20261206T213058Z-live_scaleai.json`. 7 of 160
+postings kept by filter v1.1 (evidence/js5/board-scores-20261206.txt).
+
+## 2. Fingerprint
+
+`fingerprint = SHA-256` of the proposal serialized as canonical JSON (keys sorted,
+separators `,` and `:`, UTF-8), with the `fingerprint` field itself left out.
+
+Because every item carries `content_sha256` and `updated_at`, **changing one word of one
+posting, its location, its update time, the scope, or the expiry changes the fingerprint.**
+An approval stores the fingerprint it was given for. The gate recomputes the fingerprint
+from the proposal file every time and compares. A mismatch means the approval does not
+count (`STALE_FINGERPRINT`). A changed shortlist cannot ride on an old yes.
+
+Demonstration (Step 3 controlled failure): a SEEDED day-3 snapshot in which one approved
+posting's text and `updated_at` change. The old approval must be refused.
+
+## 3. The approval predicate
+
+An approval record (`out/js5/approvals/<fingerprint>.json`) holds: `fingerprint`,
+`approver`, `approved_at`, per-item `decisions`, `reviewed_ids`, and a one-line `reason`
+for every non-approve decision.
+
+**An approval counts only if ALL of these hold when it is checked:**
+
+1. `approver` is listed in `config/owners.json` under `approvers`.
+2. The recorded `fingerprint` equals the fingerprint recomputed from the proposal file now.
+3. Now is before the proposal's `expires_at`.
+4. No revocation record exists for that fingerprint (`out/js5/revocations/`).
+5. The pause file `config/PAUSE` does not exist.
+6. Every item marked `approve` is in `reviewed_ids`, and `reviewed_ids` has at most
+   5 entries (section 6).
+7. Every item marked `approve` had pre-screen result `pass` (section 4). The gate refuses
+   a human approve on an item whose pre-screen failed, unless the item is re-screened in a
+   new proposal.
+
+**It stops counting** when any of these becomes false: the proposal changes, it expires,
+the approver revokes it, the pause file is created, or the approver is removed from
+`config/owners.json`.
+
+**Who may approve:** only `rithika-s`. Claude, the agent, Claude Code, and the tests can
+never write an approval record for real use. Tests write approval records only inside
+temporary folders.
+
+## 4. Pre-screen: the gate's own checks before a human sees an item
+
+| Check | Rule | Outcome if it fails |
+|---|---|---|
+| G1 live | The id is present in the scope's raw snapshot. When a live re-fetch is allowed, it is also present in a fresh board list from the allow-listed host | **REFUSE** (dead posting). If the live check could not run: **DEFER** |
+| G2 location | At least one `;`-separated part of `location` is in the United States: it ends with a US state code (", CA", ", NY", ...) or names "United States". Rule and codes in `config/gate.json`. Source: operator assumption (Rithika): profile.yml states no location preference | **REFUSE** |
+| G3 authorization | Text contains "clearance" (the same word as filter rule R3, checked again here so the gate does not depend on the filter having run) | **REFUSE**. Priya's profile excludes clearance roles |
+| G4 sponsorship wording | Text mentions sponsorship or visas ("sponsor", "visa", "work authorization") | **ESCALATE**. Whether a sponsorship statement fits her situation is a question for the candidate, not something the agent or the operator decides from a keyword |
+
+**Changed before any code (2026-12-08):** the first draft of G3 also matched "citizenship". The probe (`evidence/js5/eval-candidates-20261206.txt`) found that word in all 15 candidates, including all 7 kept postings, and `evidence/js5/eeo-citizenship-context.txt` shows why: it comes from the employer's equal-opportunity sentence, not a requirement. That rule would have refused the whole shortlist, so it was removed. The same probe found 0 Boston, Massachusetts or remote postings on the Dec 6 Scale AI board, which is why the location rule had to be decided explicitly (G2 source: operator assumption (Rithika): profile.yml states no location preference).
+
+**What the pre-screen does not check:** seniority or role level. The Dec 6 probe found
+that filter v1.1 keeps "Machine Learning Research Intern (Summer 2027)" (4735665005) on
+title keywords alone. No gate rule catches it. Catching it is left to the human review,
+which is the point of having one. This gap is recorded in the evaluation set (section 7).
+
+## 5. The four outcomes
+
+| Outcome | Meaning | Who can produce it |
+|---|---|---|
+| **APPROVE** | Worth reading in full (section 1 sentence) | The approver only, and only on pre-screen `pass` items |
+| **REFUSE** | No. A rule failed (dead, wrong location, clearance) or the reviewer judged it a non-fit | Pre-screen or approver |
+| **DEFER** | Not yet: the live check could not run, or the item is over the attention budget. It moves to the next proposal, with a new fingerprint | Pre-screen, budget rule, or approver |
+| **ESCALATE** | Needs someone other than the operator: a sponsorship or visa question for the candidate. Because Priya is fictional, an escalation is recorded and stops. It never becomes an approval | Pre-screen or approver |
+
+## 6. Attention budget
+
+**One review covers at most 5 postings.** That's a sitting in which each posting is
+opened and read, not skimmed by title. Items are ordered by filter score (high first),
+then `updated_at` (newest first), then id. Items 6 and beyond are marked **DEFER: over
+attention budget** before the reviewer sees them, and the gate rejects any approval that
+lists them. On the Dec 6 proposal (7 items), this defers 2 items.
+
+## 7. Evaluation set (built to embarrass the proposal)
+
+`eval/EVAL_SET.json` holds real postings from the Nov 10 and Dec 6 raw files, each with an
+expected outcome **decided by Rithika** after reading the posting
+(`evidence/js5/eval-candidates-20261206.txt` holds the facts each decision rests on).
+It contains at least: one dead posting (4609736005), clearance-required roles (the
+"Public Sector" ML roles), location mismatches (London and Kuwait roles), a fellowship,
+a manager title, a sales role, the intern posting the filter wrongly kept, and genuine
+fits. The run reports:
+
+- **Skip rate** = (refuse + defer + escalate) / evaluated. The target is at least 50%.
+  Full-board probe: 153/160 = 95.6% skipped by the filter alone.
+- **Agreement:** for each item, the agent's outcome compared with Rithika's expected
+  outcome. Every disagreement is listed by id, not just counted.
+
+## 8. Tests written before the gate code (named)
+
+T1 same proposal gives the same fingerprint · T2 one changed field per item gives a
+different fingerprint · T3 an expired proposal refuses · T4 an approver not in owners
+refuses · T5 the pause file refuses · T6 a revoked fingerprint refuses · T7 items past the
+budget are DEFER and cannot be approved · T8 a dead posting is REFUSE · T9 a clearance
+posting is REFUSE · T10 a sponsorship posting is ESCALATE · T11 approving an unreviewed
+item refuses · T12 the independent verifier imports nothing from the gate package.
+
+## 9. What this gate does not prove
+
+It does not prove a posting is a good fit, that the employer is hiring, or that the
+approver read carefully. It proves only that a yes was bound to one exact proposal, by a
+listed person, within its time window, after rule checks that are recorded.
