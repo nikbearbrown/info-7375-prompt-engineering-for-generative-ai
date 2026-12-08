@@ -147,3 +147,9 @@ committed before any gate code.
    match exactly, uppercase, as ", XX" at the end of a `;`-separated location part.
 4. **G3 and G4 text.** Both search the title plus the body text, with HTML tags removed, entities
    unescaped, and everything lowercased, the same fields filter rule R3 checks.
+5. **G2 word boundaries.** `us_names` and `pass_location_terms` match as whole words
+   (case-insensitive, word boundaries on both sides), so "USA" does not match inside
+   "Jerusalem" and "Remote" does not match inside a longer word.
+6. **Reasons.** Predicate 6 also requires a non-empty reason for every refuse, defer and
+   escalate decision. The CLI checks this too, but the gate does not rely on the CLI.
+7. **Expiry boundary.** "Before expires_at" is strict: a check at exactly 48 h refuses.
