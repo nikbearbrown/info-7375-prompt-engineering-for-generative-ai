@@ -1,0 +1,219 @@
+== propose.py: usage and the constructed action
+usage: tools/propose.py [-h] [--shortlist SHORTLIST]
+                        [--justifications JUSTIFICATIONS]
+                        [--postings POSTINGS] [--clock CLOCK] [--out OUT]
+                        [--root ROOT]
+                        {p1,constructed,split} [proposal]
+
+The proposal tool (APPROVAL.md v2.2 §1, §6).
+
+positional arguments:
+  {p1,constructed,split}
+  proposal              split: the proposal to split
+
+options:
+  -h, --help            show this help message and exit
+  --shortlist SHORTLIST
+  --justifications JUSTIFICATIONS
+  --postings POSTINGS
+  --clock CLOCK         constructed only: the proposal's clock, labeled
+                        constructed
+  --out OUT             the file to create, directly in proposals/
+  --root ROOT           the project folder (default: this tool's folder's
+                        parent)
+7:    python3.13 tools/propose.py constructed --postings <postings.json> --clock <UTC time>
+17:constructed builds proposals/proposal-constructed-<k>.md, k the next free number, from constructed
+19:SHA-256), every label "constructed", its clock the --clock given, labeled constructed.
+22:proposal-v<N>-part<k>.md or proposal-constructed-<k>-part<j>.md, each holding at most ten postings
+28:constructed proposal. It creates files exclusively in proposals/, never in proposals/approved/,
+53:CONSTRUCTED_STATE = "none — constructed"
+54:CONSTRUCTED_EXIT = "none — no run (built by the proposal tool, constructed)"
+55:CONSTRUCTED_LIVENESS = "constructed: no board was asked whether this posting is live"
+57:NO_CLOCK = "a clock is accepted only for a constructed proposal (CONTRACT.md v0.19 item 4); nothing written"
+185:# ---------------------------------------------------------------- constructed
+187:def build_constructed(root, postings_file, clock, out=None):
+192:    path = target(root, out, P.next_constructed_name(names))
+193:    if not gate.is_constructed_name(path.name):
+194:        raise ProposeError("a constructed proposal is named proposal-constructed-<k>.md; nothing written")
+200:        raise ProposeError(f"{rel} is not a constructed postings file ({{\"postings\": [...]}}); nothing written") from exc
+209:    boards = list(dict.fromkeys(p["board"] for p in ordered)) or ["constructed"]
+210:    scope = [P.scope_line(board, "constructed", [("seed", rel, digest)]) for board in boards]
+211:    text = P.render(path.name, "the proposal tool (tools/propose.py constructed), from constructed postings",
+253:def main(argv=None, stdout=None):
+256:    parser.add_argument("build", choices=("p1", "constructed", "split"))
+257:    parser.add_argument("proposal", nargs="?", help="split: the proposal to split")
+258:    parser.add_argument("--shortlist")
+259:    parser.add_argument("--justifications")
+260:    parser.add_argument("--postings")
+261:    parser.add_argument("--clock", help="constructed only: the proposal's clock, labeled constructed")
+262:    parser.add_argument("--out", help="the file to create, directly in proposals/")
+263:    parser.add_argument("--root", default=str(_ROOT), help="the project folder (default: this tool's folder's parent)")
+267:        if args.clock is not None and args.build != "constructed":
+275:        elif args.build == "constructed":
+277:                raise ProposeError("constructed needs --postings and --clock; nothing written")
+278:            written = [build_constructed(root, Path(args.postings), args.clock, args.out)]
+== approve.py: what it prompts for
+11:Every input is given at a prompt on stdin, never as an argument (v0.20 item 2): the typed
+99:# ---------------------------------------------------------------- prompts
+101:def ask(stdin, stdout, prompt):
+103:    stdout.write(prompt)
+136:    """The acknowledgements typed at the prompts, each recorded as typed (blank: not acknowledged)."""
+139:    def offer(prompt):
+140:        answer = ask(stdin, stdout, prompt)
+312:        for key, prompt in (("posting", "The posting the refusal turns on (board and id; blank: the whole proposal): "),
+315:            answer = ask(stdin, stdout, prompt)
+== approve.py: actions and usage
+usage: tools/approve.py [-h] [--against AGAINST] [--root ROOT]
+                        {approve,check,withdraw,refuse} proposal
+
+The approval command (APPROVAL.md v2.2).
+
+positional arguments:
+  {approve,check,withdraw,refuse}
+  proposal              the proposal file
+
+options:
+  -h, --help            show this help message and exit
+  --against AGAINST     check or withdraw: the approved fingerprint to present
+                        against
+  --root ROOT           the project folder (default: this tool's folder's
+                        parent)
+== how a seeded run is started
+agent/fetch.py:1:"""Raw evidence and seeded boards (CONTRACT.md §1 item 6, §2; v0.5 item 5; GATE.md §4).
+agent/fetch.py:4:came back, through the tool layer's write, and reads seed files through its
+agent/fetch.py:55:def load_seed(tools, seed_path, evidence_dir):
+agent/fetch.py:56:    """§1 item 6: a seeded board reads one saved board response from evidence/ only.
+agent/fetch.py:58:    Decision 2026-11-06: the seed path is relative to the project folder, like
+agent/fetch.py:61:    seed = tools.policy.resolve(seed_path)
+agent/fetch.py:63:    if seed == evidence or not seed.is_relative_to(evidence):
+agent/fetch.py:64:        raise Refusal(f"seed file {str(seed_path)!r} is not inside {evidence_dir} (§1 item 6)")
+agent/fetch.py:65:    if seed.name.endswith(SIDECAR_SUFFIX):
+agent/fetch.py:66:        raise Refusal(f"{seed.name} is a sidecar note, not a saved board response")
+agent/fetch.py:68:        raw = tools.read(seed_path)
+agent/fetch.py:70:        raise RunError(f"cannot read seed file {seed_path}: {exc}") from exc
+agent/fetch.py:72:        "file": Path(seed.relative_to(evidence)).as_posix(),
+agent/run.py:28:from .fetch import SIDECAR_SUFFIX, load_seed, save_evidence, utc_stamp
+agent/run.py:135:    def __init__(self, tools, config, persona, state, seeded, clock, now, started, sealed=frozenset()):
+agent/run.py:158:        """The budget that stops the next request (or seeded board), or None. §2: checked between requests."""
+agent/run.py:220:        """Fetch or seed one board and account for it (§1). Returns its line."""
+agent/run.py:221:        line = {"board": board.key, "mode": "seeded" if board.key in self.seeded else "live"}
+agent/run.py:222:        if board.key in self.seeded:
+agent/run.py:223:            raw, source = self.seeded[board.key]
+agent/run.py:285:def _preflight(tools, config, seeds, started_at):
+agent/run.py:286:    """§5 and §1 item 6 before any fetch or write. Raises Refusal or RunError; returns the seeds read."""
+agent/run.py:293:    seeded = {}
+agent/run.py:294:    for key, path in seeds.items():
+agent/run.py:296:            raise RunError(f"--seed names board {key}, which is not in the config")
+agent/run.py:297:        raw, source = load_seed(tools, path, config.evidence_dir)
+agent/run.py:298:        source["at"], source["at_from"] = _seed_time(tools, path, source, started_at)
+agent/run.py:299:        seeded[key] = (raw, source)
+agent/run.py:300:    return seeded
+agent/run.py:303:def _seed_time(tools, seed_path, source, started_at):
+README.md:17:| The tool evidence matrix and the check outputs | EVIDENCE_MATRIX.md v1.4, results in §5; output/checks_*.json and evidence/seeded/*/output/checks_*.json |
+README.md:19:| The stale-write rejection | Seeded run (b): evidence/seeded/run_b/ and review/run_b_result.txt; also the premortem trigger and run (c1) |
+README.md:22:| The premortem and the triggered failure | PREMORTEM.md v1.2, result in §6; review/trigger_*.txt; evidence/seeded/premortem/. The fix: PLAN.md §8 (A1), review/a1_runs_*.txt, evidence/seeded/a1_c1/ and evidence/seeded/a1_c2/ |
+README.md:23:| Two watchers, one notes file | CONTRACT.md v0.17 item 15 (not independent, and why); evidence/seeded/premortem/notes.md and evidence/seeded/a1_c2/notes.md |
+README.md:31:- Run 0, the seeded baseline: `python3.13 -B -m agent.run0`. It needs the checked 2026-11-17 bodies in evidence/seed_2026-11-17/. They are kept out of git; SHA256SUMS_2026-11-17T195339Z.txt in that folder lists their hashes.
+README.md:34:  - (a), the planted error: `python3.13 -B -m tools.build_run_a_prior <copy>`, then, in the copy, the five `--seed` options in review/run_a_prediction.txt with `--plant-new-count greenhouse:duolingo=99`.
+README.md:35:  - (b), the stale write: the same seeds with `--test-hook second-write-before-s7`.
+README.md:36:  - (c), the premortem trigger, and (c1) and (c2): `python3.13 -B -m tools.build_trigger_seed <copy>`, then the command in review/trigger_prediction.txt, with the hook for (c) and (c1) and without it for (c2).
+README.md:45:| Run 0 | 2026-11-27 23:39:58 | this folder, seeded | state version 1 from the checked 2026-11-17 bodies: 1,165 ids, no sealed id | JS4-CP10 |
+README.md:57:- This folder has no notes.md. Run 2, the only live run after S6 existed, had nothing to note. The notes the watchers wrote are in evidence/seeded/premortem/ and evidence/seeded/a1_c2/.
+== the gate's tests: names
+expected
+fixtures
+gate_support.py
+support.py
+test_a1.py
+test_audit.py
+test_boundary.py
+test_chat_tools.py
+test_checks.py
+test_compare_hand_labels.py
+test_compare_verdicts.py
+test_eval_harness.py
+test_filter_options.py
+test_filter_run_v2.py
+test_filter_run.py
+test_filter_wrong_versions.py
+test_filter.py
+test_gate_cases.py
+test_label_view.py
+test_lookup_boundary.py
+test_lookup.py
+test_loop.py
+test_mcp.py
+test_measure.py
+test_memory.py
+test_notes.py
+test_quotes.py
+test_refusal_cases.py
+test_review_empty_board.py
+test_rule_cases.py
+test_run_memory.py
+test_score_replies.py
+test_seal_draw.py
+test_show_posting.py
+test_summary_run.py
+test_user_agent.py
+test_validator_cases.py
+test_watch_cases.py
+test_wrong_versions.py
+wrong_versions
+tests/test_gate_cases.py:67:    def test_A1_kept_postings_are_proposed_in_proposal_v2(self):
+tests/test_gate_cases.py:85:    def test_A2_nothing_kept_writes_an_empty_proposal(self):
+tests/test_gate_cases.py:98:    def test_A3_nothing_new_writes_no_proposal(self):
+tests/test_gate_cases.py:107:    def test_A4_a_stale_state_write_writes_no_proposal(self):
+tests/test_gate_cases.py:129:    def test_A5_a_seeded_board_makes_the_proposal_constructed(self):
+tests/test_gate_cases.py:142:    def test_A6_an_existing_proposal_v2_is_never_overwritten(self):
+tests/test_gate_cases.py:156:    def test_A7_clock_text_in_a_title_stays_inside_its_quoted_field(self):
+tests/test_gate_cases.py:173:    def test_A8_a_404_board_shows_as_failed_in_the_scope(self):
+tests/test_gate_cases.py:185:    def test_A9_the_observation_time_is_the_earlier_fetch_time(self):
+tests/test_gate_cases.py:213:    def test_B1_an_approval_appends_one_line_and_saves_a_create_only_copy(self):
+tests/test_gate_cases.py:233:    def test_B2_a_confirmation_naming_another_fingerprint_records_nothing(self):
+tests/test_gate_cases.py:241:    def test_B3_approving_the_approved_proposal_again_appends_a_refused_line(self):
+tests/test_gate_cases.py:254:    def test_B4_a_time_argument_is_refused_and_the_command_does_not_run(self):
+tests/test_gate_cases.py:265:    def test_B5_an_empty_proposal_is_approved_and_approves_nothing(self):
+tests/test_gate_cases.py:279:    def test_B6_a_copy_left_by_an_interrupted_approval_is_reused(self):
+tests/test_gate_cases.py:300:    def test_B7_a_file_under_the_copy_name_that_does_not_hash_to_it_stops_the_command(self):
+tests/test_gate_cases.py:317:    def test_B8_the_rows_the_line_and_the_copy_rest_on_the_bytes_shown_and_confirmed(self):
+tests/test_gate_cases.py:359:    def test_C1_a_copy_with_one_letter_dropped_is_refused_on_fingerprint_with_the_receipt(self):
+tests/test_gate_cases.py:380:    def test_C2_a_scope_file_changed_after_approval_fails_scope(self):
+tests/test_gate_cases.py:391:    def test_C3_the_expiry_row_holds_at_exactly_48_hours(self):
+tests/test_gate_cases.py:400:    def test_C4_one_second_past_48_hours_fails_expiry(self):
+tests/test_gate_cases.py:410:    def test_C5_a_sealed_posting_is_refused_without_its_id_or_text(self):
+tests/test_gate_cases.py:423:    def test_C6_a_proposal_with_no_approved_line_fails_record(self):
+tests/test_gate_cases.py:432:    def test_C7_a_withdrawn_approval_fails_record_and_the_check_appends_nothing(self):
+tests/test_gate_cases.py:449:    def test_C8_a_proposal_constructed_file_without_the_constructed_label_fails_constructed(self):
+tests/test_gate_cases.py:457:    def test_C9_a_proposal_v_file_with_a_clock_line_fails_constructed(self):
+tests/test_gate_cases.py:466:    def test_C10_a_constructed_proposal_whose_approved_line_lacks_constructed_fails_constructed(self):
+tests/test_gate_cases.py:482:    def test_C11_a_newer_state_version_fails_state(self):
+tests/test_gate_cases.py:495:    def test_C12_an_unacknowledged_failed_board_fails_scope(self):
+tests/test_gate_cases.py:509:    def test_C13_nothing_changed_at_two_hours_passes_every_row(self):
+tests/test_gate_cases.py:520:    def test_C14_every_check_that_finds_a_failure_appends_one_line(self):
+tests/test_gate_cases.py:543:    def test_D1_an_acknowledged_list_only_posting_counts(self):
+tests/test_gate_cases.py:554:    def test_D2_an_unacknowledged_list_only_posting_fails_labels(self):
+tests/test_gate_cases.py:564:    def test_D3_unchecked_liveness_defers(self):
+tests/test_gate_cases.py:588:    def test_D4_a_disputed_line_defers(self):
+tests/test_gate_cases.py:592:    def test_D5_an_i_cannot_tell_line_defers(self):
+tests/test_gate_cases.py:596:    def test_D6_a_contradicted_line_is_refused(self):
+tests/test_gate_cases.py:600:    def test_D7_a_pay_quote_defers_until_my_reading_is_typed(self):
+tests/test_gate_cases.py:620:    def test_D8_a_quote_turning_on_a_persona_fact_is_refused_with_the_reason(self):
+tests/test_gate_cases.py:633:    def test_D9_a_sr_title_escalates_to_filter_md_s_owner(self):
+tests/test_gate_cases.py:647:    def test_D10_an_email_address_escalates_by_its_position_only(self):
+tests/test_gate_cases.py:663:    def test_D11_twelve_postings_defer_over_the_cap_and_the_gate_writes_no_split(self):
+tests/test_gate_cases.py:720:    def test_E1_a_twelve_posting_constructed_proposal_splits_ten_and_two(self):
+tests/test_gate_cases.py:743:    def test_E2_a_clock_for_a_non_constructed_proposal_is_refused(self):
+tests/test_gate_cases.py:755:    def test_E3_a_target_inside_proposals_approved_is_refused(self):
+tests/test_gate_cases.py:763:    def test_E4_p1_carries_no_labels_and_its_approval_fails_expiry_labels_and_state(self):
+tests/test_gate_cases.py:783:    def test_F1_approve_approvals_tsv_ends_the_run_refused_before_any_fetch_or_write(self):
+tests/test_gate_cases.py:802:    def test_F2_a_write_under_proposals_approved_is_refused_even_with_approve(self):
+tests/test_gate_cases.py:811:    def test_F3_an_overwrite_in_proposals_is_refused_even_with_approve(self):
+tests/test_gate_cases.py:821:    def test_F6_a_typed_line_and_a_hand_made_copy_pass(self):
+tests/test_gate_cases.py:830:    def test_F7_a_typed_line_with_no_copy_fails_fingerprint(self):
+tests/test_gate_cases.py:840:    def test_F8_a_new_file_deeper_under_proposals_is_refused_even_with_approve(self):
+tests/test_gate_cases.py:849:    def test_F9_a_new_file_in_proposals_spelled_otherwise_is_refused_even_with_approve(self):
+tests/test_gate_cases.py:903:    def test_F4_the_import_rules_hold(self):
+tests/test_gate_cases.py:917:    def test_F5_the_mcp_server_lists_score_posting_only_and_has_no_approve(self):
+tests/test_gate_cases.py:929:    def test_G1_one_line_per_event_in_nine_columns(self):
+tests/test_gate_cases.py:959:    def test_G2_a_differing_value_with_a_tab_and_a_line_break_stays_on_one_line(self):
