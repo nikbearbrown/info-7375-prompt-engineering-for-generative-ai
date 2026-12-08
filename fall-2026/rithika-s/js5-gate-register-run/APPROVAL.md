@@ -131,3 +131,19 @@ item refuses · T12 the independent verifier imports nothing from the gate packa
 It does not prove a posting is a good fit, that the employer is hiring, or that the
 approver read carefully. It proves only that a yes was bound to one exact proposal, by a
 listed person, within its time window, after rule checks that are recorded.
+
+## 10. Interpretations fixed before code (2026-12-08)
+
+Claude Code asked four questions before writing tests; these answers were decided by Rithika and
+committed before any gate code.
+
+1. **Budget and predicate 6.** Predicate 6 means: `reviewed_ids` is a subset of the in-budget items
+   (the first 5 in section 6 order), and every item marked `approve` is in `reviewed_ids`. An
+   approval that reviews or approves an over-budget item fails predicate 6, even if `reviewed_ids`
+   has 5 or fewer entries.
+2. **What "lists" means in section 6.** An over-budget item may appear in an approval only with
+   decision DEFER. Any other decision on it, or its presence in `reviewed_ids`, fails predicate 6.
+3. **G2 matching.** `pass_location_terms` and `us_names` match case-insensitively. US state codes
+   match exactly, uppercase, as ", XX" at the end of a `;`-separated location part.
+4. **G3 and G4 text.** Both search the title plus the body text, with HTML tags removed, entities
+   unescaped, and everything lowercased, the same fields filter rule R3 checks.
