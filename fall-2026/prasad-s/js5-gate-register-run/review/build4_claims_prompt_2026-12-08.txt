@@ -1,0 +1,43 @@
+JS5 build 4: the claims checker. Build and test only. Rules, as in builds 1-3: work only in
+this folder; standard library only; no git writes; no network, ever; no .md edits; do not
+create CLAIMS.md or packet/ in this folder (tests use temporary folders); if a case cannot be
+met exactly as written, stop and ask me instead of choosing.
+
+Read first, in this order:
+- CONTRACT.md, the v0.24 section at the end (the checker: items 1-7)
+- tests/expected/claims_cases.md v1 (K1-K19: the expected behavior, one test each)
+- ../../../assignments/assignment-js5-the-gate-the-register-and-the-supervised-run.md,
+  Step 3 items 2 and 3, for what the checker is for
+
+Build:
+1. tools/check_claims.py, run as python3.13 tools/check_claims.py [--root ROOT], --root
+   defaulting to this folder.
+   - Claims (v0.24 items 2-3): read the table under "## Claims" in CLAIMS.md, rows starting
+     "| C" plus a number, seven columns: Claim, Stated in, Stated as, Record, Record says,
+     Status, Note. A cell's \| is read as |. A row it cannot read stops it before any check,
+     naming the row, exit status 2 (K16). Status is supported, unsupported or removed.
+     Matching: substring after collapsing each run of whitespace to one space on both sides;
+     nothing else (K8). A row whose verdict differs from its written Status fails; so does a
+     supported or unsupported row whose Stated as text is not in its Stated in file (K2, K5,
+     K6, K7). A removed row passes when its Stated as text is absent from its Stated in file
+     and its Record holds its Record says text (K4).
+   - Links (item 4): every Markdown link [text](target) in packet/*.md, README.md and
+     CLAIMS.md, outside fenced code (K15). Relative targets resolve against the linking
+     file's folder and must exist (K10, K11). A #section must match a heading in the
+     target, slugged as item 4 says (K12, K13); a link that is only #section checks its own
+     file. http, https and mailto links are listed as external, never fetched (K14).
+   - It writes nothing and makes no network request (K17). It prints one line per claim and
+     per link to stdout. Exit status 0 when everything matches, 1 otherwise (K18), 2 on an
+     unreadable row (K16).
+   - It imports nothing from agent/ or tools/, and the agent never imports it (K19).
+2. agent/__init__.py and the other version strings that name CONTRACT.md's version: bring
+   them to v0.24 (GATE.md stays v0.8). Update the one existing version-pin test to match;
+   change no other existing test.
+3. tests/test_check_claims.py: one test per case, named test_K<n>_..., each in a temporary
+   folder with constructed fixtures; no test touches the network.
+
+When done, run python3.13 -B -m unittest discover -s tests and report:
+(a) every file created or changed; (b) the test count and result; (c) your decisions,
+numbered, where the documents left a choice; (d) anything in CONTRACT.md v0.24 or the
+cases you found ambiguous, the slug rule especially; (e) the exact command I should run on
+the real CLAIMS.md once I've written it. Commit nothing.

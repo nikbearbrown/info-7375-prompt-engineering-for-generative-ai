@@ -1,0 +1,102 @@
+Build 4 is done: the full suite passes, 691 tests, OK (672 before, plus the 19 new ones). Nothing is committed. The checker never ran on a real CLAIMS.md, and I created no CLAIMS.md and no packet/ in the folder.
+
+(a) Files
+
+Created
+
+tools/check_claims.py
+tests/test_check_claims.py: test_K1_ through test_K19_, one per case.
+
+Changed
+
+agent/__init__.py: the docstring, CONTRACT_VERSION = "v0.24", and DOCUMENTS["CONTRACT.md"] = "v0.24". GATE.md stays v0.8.
+agent/__main__.py: the description's version string.
+agent/run.py: the docstring's range, now v0.16-v0.24.
+tests/test_summary_run.py: the one version-pin test now expects v0.24 / v0.8, and its docstring records the old pin. No other existing test changed.
+(b) Tests
+
+python3.13 -B -m unittest discover -s tests ran 691 tests, OK.
+
+One test-fixture fix. My first K9 fixture left the cell's outer pipes unescaped, so they split the row into columns. That was the fixture's mistake, not the checker's.
+One read of a real file. I ran the checker's link functions on the real README.md, read-only, to see how its links would fare. It has no Markdown links today.
+(c) Decisions
+How a claim's verdict is worked out (from the files, never from the Status cell):
+removed: the Stated as text is absent and the record holds the Record says text;
+supported: the text is stated and the record holds;
+unsupported: anything else. That includes "absent, and the record doesn't hold", which then fails as "not in … as written".
+A missing or unreadable Stated in file fails the row whatever its Status. That includes removed, where "absent from a file that doesn't exist" would otherwise pass a mistyped path.
+Exit 2 covers every stop before the checks, not only a row with a missing column. It also stops on:
+CLAIMS.md missing;
+no ## Claims heading, or two of them;
+no claim rows;
+a row that doesn't end in an unescaped |;
+a Claim cell that isn't C plus a number;
+an empty Stated in, Stated as or Record cell;
+an empty Record says when the Record isn't —;
+a Status other than the three words;
+a claim listed twice.
+Where the table is:
+It runs from the line that is exactly ## Claims to the next level-1 or level-2 heading.
+Rows inside fenced code are skipped.
+The header row | Claim | isn't read, because its C isn't followed by a digit.
+Cell reading: only \| is unescaped; other backslashes stay as written. Each row must end with a |.
+Whitespace means Python's \s, so tabs, newlines and non-breaking spaces all collapse to one space.
+Paths in Stated in and Record are used as written, relative to --root, and may point outside it. Backticks or link syntax in those cells would be read as part of the path.
+Encoding: files are read as UTF-8. A record that can't be decoded counts as missing, so the claim is unsupported.
+What counts as a link:
+[text](target) with an optional title, <…> targets, and one level of nested brackets or parentheses.
+Images (![alt](src)) are checked like links.
+Inline code spans and escaped \[ are excluded as well as fenced code. Indented code blocks are not excluded.
+Reference-style links and <https://…> autolinks aren't read.
+How targets are checked:
+Targets are percent-decoded, so %20 works.
+An absolute path, a scheme other than http, https or mailto, or an empty target fails.
+A folder as a target is ok when it has no #section.
+External links never fail the run.
+Spelling: existence is checked name by name, exactly as each name is spelled on disk. So PLAN.md for plan.md fails here, as it would on GitHub, even though this Mac's disk ignores case. .. is handled lexically, as GitHub does.
+Sections:
+A #section is compared exactly, letter case included, with the target's slugs.
+A section on a target that isn't a .md file fails.
+Slugs come from ATX (#) headings only, outside fenced code, with closing #s removed.
+The heading is rendered first (a link or image gives its text, an HTML tag is dropped), then item 4's rule is applied literally, with Unicode letters and digits kept.
+Repeated headings are numbered the way github-slugger does, which also steps past a slug that's already taken.
+Output:
+One line per claim, then one per link (packet/*.md by name, then README.md, then CLAIMS.md), each with its file and line number.
+A note line when packet/ has no .md file or README.md is missing; neither fails the run.
+A final summary line.
+On exit 2, only the stop line is printed.
+Version strings I left at v0.22:
+agent/limits.py's "v0.22 item 5";
+tools/eval_harness.py's item citations, its REPORT_FORMAT, and its report's "documents" entry.
+
+These cite the section that defines the harness and its report format. Changing them would change what a rerun of the harness writes. I changed only the three files CONTRACT v0.23 item 6 lists.
+
+How the tests guard against network and writes:
+socket.socket and socket.create_connection fail every test if called.
+K17 also checks the checker's imports and finds no socket, ssl, http or urllib.request. It does use urllib.parse.unquote, which is a pure string function.
+K19 reuses module_imports and reach from test_gate_cases.
+K11 adds a wrong-case link alongside the missing one.
+(d) Ambiguities
+The slug rule differs from what GitHub actually does:
+Underscores. Item 4 removes _; GitHub keeps it. So ## tools/check_claims.py slugs to toolscheckclaimspy here and toolscheck_claimspy on GitHub. A link copied from GitHub fails here. Worse, a link written to the checker's slug passes here but is broken on GitHub. I followed item 4. Matching GitHub is a one-character change, but it's your call, since the rule is written in the CONTRACT.
+Source or rendered text. Item 4 doesn't say. Applied to the source, ## The [gate](GATE.md) gives the-gategatemd; GitHub gives the-gate. I applied the rule to the rendered text.
+"Letters" and "digits". I read these as Unicode, as GitHub does. Decomposed accents (a letter followed by a separate accent mark) are removed here and kept by GitHub.
+Setext headings (text underlined with === or ---) are headings on GitHub. I read only # headings, so a link to a setext heading fails.
+Letter case in #Section. I compare exactly, so a link with an uppercase section fails here.
+Colliding slugs. Item 4 says only "-1, -2 in order". It doesn't cover a repeated heading's numbered slug colliding with a real heading (for example, a heading literally named "changelog-1"). I followed github-slugger.
+Line anchors. Item 4 says a section must be a heading "in the target, a Markdown file". So a GitHub line anchor such as tools/eval_harness.py#L120 fails. If the packet links to lines of code, those links fail.
+Gaps in item 3. It doesn't cover a missing Stated in file (decision 2), or "text absent and the record doesn't hold it" (decision 1).
+"Absent from the report" in K4. I read "the report" as the Stated in file.
+K6 names no verdict. Mine comes out as removed or unsupported, depending on the record. So a line can read "C6: removed, written supported: FAIL: the claim is not in … as written", which may read oddly.
+"One line per claim and per link" doesn't say whether other lines are allowed. I add note lines and a summary.
+"Outside fenced code" doesn't mention inline code spans or indented code blocks. I excluded spans and kept indented blocks.
+Other link forms. Item 4 says nothing about absolute paths or other schemes; I fail both. It also doesn't say whether a link "exists" on a case-insensitive disk; I check spelling.
+Item 6 gives exit 2 only for an unreadable row. I also use it for a missing CLAIMS.md or a missing or doubled heading (decision 3).
+A missing packet/ or README.md isn't covered. I print a note and don't fail the run.
+(e) The real run
+
+From this folder, saving the report with tee as item 5 says. In zsh, ${pipestatus[1]} is the checker's own exit status, not tee's:
+
+cd /Users/prasadshinde/Documents/Code/info-7375-prompt-engineering-for-generative-ai/fall-2026/prasad-s/js5-gate-register-run && python3.13 -B tools/check_claims.py | tee review/claims_check_2026-12-08.txt; echo "exit status: ${pipestatus[1]}"
+
+--root defaults to this folder. Change the date in the file name if you run it on another day.
