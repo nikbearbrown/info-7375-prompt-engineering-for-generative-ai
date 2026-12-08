@@ -153,3 +153,13 @@ committed before any gate code.
 6. **Reasons.** Predicate 6 also requires a non-empty reason for every refuse, defer and
    escalate decision. The CLI checks this too, but the gate does not rely on the CLI.
 7. **Expiry boundary.** "Before expires_at" is strict: a check at exactly 48 h refuses.
+8. **Reasons are stripped.** A reason that is empty after removing whitespace counts as
+   missing and fails predicate 6.
+9. **Malformed decisions.** A decision value other than approve, refuse, defer or escalate,
+   or any decision on an id that is not in the proposal, fails predicate 6.
+10. **What the CLI counts as reviewed.** `js5.approve` records ids given approve, refuse or
+    escalate as `reviewed_ids`. A defer means "not read this sitting" and is not reviewed.
+11. **Evaluation runs the whole pipeline.** `tools/run_eval.py` applies filter v1.1 first
+    (a filter rejection is REFUSE, stage "filter"), then the pre-screen G1-G4 (stage
+    "prescreen"). The first run, which skipped the filter, is kept as
+    `evidence/js5/eval-run-*-prescreen-only.txt`.
