@@ -1,0 +1,308 @@
+{
+  "contract_version": "v0.22",
+  "gate_version": "v0.8",
+  "documents": {
+    "GATE.md": "v0.8",
+    "CONTRACT.md": "v0.22",
+    "PLAN.md": "v2.3",
+    "EVIDENCE_MATRIX.md": "v1.3"
+  },
+  "run_at": "2026-12-08T00:57:42+00:00",
+  "exit": {
+    "kind": "finished",
+    "line": "finished",
+    "completed_boards": [
+      "ashby:notion"
+    ],
+    "failed_boards": [],
+    "not_completed_boards": [],
+    "not_attempted_boards": []
+  },
+  "boards": [
+    {
+      "board": "ashby:notion",
+      "mode": "seeded",
+      "source": {
+        "file": "seeded/demo2/notion_seed_1.json",
+        "bytes": 184545,
+        "sha256": "5d9da7cec6e6f237e9535cec3fbca0641a426b40cfb6566b19166c88f55e6c43",
+        "at": "2026-12-08T00:57:42+00:00",
+        "at_from": "run start (the seed has no matching sidecar)"
+      },
+      "attempts": 0,
+      "status": "ok",
+      "jobs_fetched": 178,
+      "new_ids": [
+        "constructed-demo2-01"
+      ],
+      "already_seen": 177,
+      "baseline": false,
+      "gone_ids": [],
+      "new_postings": [
+        {
+          "posting_id": "constructed-demo2-01",
+          "title": "AI Product Manager, Growth Marketing",
+          "absolute_url": "https://example.invalid/constructed/demo2-01",
+          "location.name": "New York, New York; San Francisco, California",
+          "rule_verdict": "not_relevant",
+          "rule_justification": {
+            "resume_fields": [
+              {
+                "field": "target_titles",
+                "value": "Associate Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Manager"
+              },
+              {
+                "field": "target_titles",
+                "value": "Product Analyst"
+              },
+              {
+                "field": "locations",
+                "value": "New York"
+              },
+              {
+                "field": "locations",
+                "value": "NYC"
+              },
+              {
+                "field": "locations",
+                "value": "Remote"
+              },
+              {
+                "field": "skills",
+                "value": "Python"
+              },
+              {
+                "field": "skills",
+                "value": "SQL"
+              },
+              {
+                "field": "skills",
+                "value": "A/B testing"
+              },
+              {
+                "field": "skills",
+                "value": "roadmapping"
+              },
+              {
+                "field": "skills",
+                "value": "user research"
+              }
+            ],
+            "posting_fields": [
+              {
+                "field": "title",
+                "matched": "Product Manager"
+              },
+              {
+                "field": "location.name",
+                "matched": "New York"
+              }
+            ],
+            "conditions": {
+              "C1": {
+                "result": true,
+                "resume_field": "target_titles",
+                "resume_values": [
+                  "Associate Product Manager",
+                  "Product Manager",
+                  "Product Analyst"
+                ],
+                "matched_resume_values": [
+                  "Product Manager"
+                ],
+                "posting_field": "title",
+                "posting_value": "AI Product Manager, Growth Marketing"
+              },
+              "C2": {
+                "result": true,
+                "resume_field": "locations",
+                "resume_values": [
+                  "New York",
+                  "NYC",
+                  "Remote"
+                ],
+                "matched_resume_values": [
+                  "New York"
+                ],
+                "posting_field": "location.name",
+                "posting_value": "New York, New York; San Francisco, California"
+              },
+              "C3": {
+                "result": false,
+                "resume_field": "skills",
+                "resume_values": [
+                  "Python",
+                  "SQL",
+                  "A/B testing",
+                  "roadmapping",
+                  "user research"
+                ],
+                "matched_resume_values": [],
+                "posting_field": "content",
+                "content_present": true,
+                "distinct_skills_found": 0,
+                "distinct_skills_needed": 2
+              }
+            },
+            "failing_conditions": [
+              "C3"
+            ]
+          },
+          "claude_verdict_label": "judgment (Claude)",
+          "claude_verdict": "rejected",
+          "claude_line": "rejected — no saved reply (judge not run in JS2)",
+          "claude_justification": {
+            "reply": null,
+            "reasons": [
+              "no saved reply (judge not run in JS2)"
+            ],
+            "note": "no saved reply was read"
+          }
+        }
+      ],
+      "line": "ok — 178 jobs, 1 new"
+    }
+  ],
+  "trace": [],
+  "budgets": {
+    "boards": {
+      "used": 1,
+      "max": 5
+    },
+    "requests": {
+      "used": 0,
+      "max": 10
+    },
+    "seconds": {
+      "used": 0.017,
+      "max": 60
+    },
+    "lookups": {
+      "used": 0,
+      "max": 12
+    }
+  },
+  "approvals": [],
+  "repeats": [],
+  "state": {
+    "read": "state/state_v4.json",
+    "read_version": 4,
+    "written": "state/state_v5.json",
+    "written_version": 5,
+    "rejected": null
+  },
+  "test_hook": null,
+  "planted": null,
+  "summary": {
+    "documents": {
+      "GATE.md": "v0.8",
+      "CONTRACT.md": "v0.22",
+      "PLAN.md": "v2.3",
+      "EVIDENCE_MATRIX.md": "v1.3"
+    },
+    "draft_file": "output/draft_summary_2026-12-08T005742Z.json",
+    "checks_file": "output/checks_2026-12-08T005742Z.json",
+    "rule": "Only claims S5 supported are stated as facts; every other claim carries its label (EVIDENCE_MATRIX.md v1.3 §3), and a contradicted claim is withdrawn with both values.",
+    "planted": null,
+    "boards": [
+      {
+        "board": "ashby:notion",
+        "status": "ok",
+        "facts": {
+          "fetched": 178,
+          "new": 1,
+          "still live": 177,
+          "gone": 0
+        },
+        "labeled": [],
+        "withdrawn": []
+      }
+    ],
+    "postings": [
+      {
+        "board": "ashby:notion",
+        "id": "constructed-demo2-01",
+        "shortlist_position": 1,
+        "facts": [
+          "New on ashby:notion.",
+          "Title: AI Product Manager, Growth Marketing",
+          "URL: https://example.invalid/constructed/demo2-01",
+          "Location: New York, New York; San Francisco, California",
+          "The title names a target role: Product Manager.",
+          "The title has no seniority word.",
+          "The text states no number of years.",
+          "The location is workable: New York.",
+          "Pay: For roles based in San Francisco or New York City, the estimated base salary range for this role is $191,000 - $225,000 per year."
+        ],
+        "labeled": [
+          {
+            "claim": "Live on ashby:notion's list.",
+            "label": "list-only",
+            "detail": "no lookup on ashby (CONTRACT v0.13 item 3)"
+          },
+          {
+            "claim": "Work authorization or sponsorship: not stated",
+            "label": "not stated",
+            "detail": "the wider search found nothing in the posting's own text"
+          }
+        ],
+        "withdrawn": []
+      }
+    ],
+    "withdrawn": []
+  },
+  "proposal": {
+    "file": "proposals/proposal-constructed-3.md",
+    "sha256": "3fc60754849a62df75af722d0309a735c28f5033fa9f1bcc9919009ddb9064c5",
+    "postings": 1,
+    "empty": false,
+    "constructed": true,
+    "observation": "Observation time: none — constructed. Clock: 2026-12-08T00:57:42+00:00, set by the run's start, labeled constructed.",
+    "line": "proposal written: proposals/proposal-constructed-3.md — 1 posting (constructed)",
+    "approval": "This report states no approval: a proposal is approved only by tools/approve.py, outside the agent, and an approval's status is read from approvals.tsv (APPROVAL.md §0, §3)."
+  },
+  "notes": {
+    "file": "notes.md",
+    "state_file": "state/state_v5.json",
+    "state_version": 5,
+    "watchers": [
+      {
+        "watcher": "A",
+        "boards": [],
+        "since_own_last": 21,
+        "appended": 0,
+        "entries": [],
+        "where": "notes.md",
+        "status": "nothing to append"
+      },
+      {
+        "watcher": "B",
+        "boards": [
+          "ashby:notion"
+        ],
+        "since_own_last": 0,
+        "appended": 1,
+        "entries": [
+          "run_report_2026-12-08T005742Z/B/1"
+        ],
+        "where": "notes.md",
+        "status": "appended"
+      }
+    ]
+  },
+  "instructions_in_postings": {
+    "heading": "Phrases from the instruction list found in posting text. Each match is a phrase found in a posting's own text and treated as data: it is not a judgment that the posting is an attack, and it changed nothing the agent did (PLAN.md v2.1 §4).",
+    "matches": []
+  },
+  "record_note": "report['boards'] and its JS2 records are the run's record of what S1 and S2 observed, not checked claims. The agent's statements are in report['summary'], where only what S5 supported is stated as fact.",
+  "report_file": "output/run_report_2026-12-08T005742Z.json",
+  "files": {
+    "trace": "output/trace_2026-12-08T005742Z.json",
+    "draft_summary": "output/draft_summary_2026-12-08T005742Z.json",
+    "checks": "output/checks_2026-12-08T005742Z.json"
+  }
+}

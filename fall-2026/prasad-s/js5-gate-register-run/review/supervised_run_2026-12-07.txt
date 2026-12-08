@@ -166,3 +166,156 @@ Scope: ashby:notion — ok — response ../js2-loop-tools-diff/evidence/gate_pro
 5: 9 columns, approved, proposal-constructed-2.md
 6: 9 columns, refused, proposal-js3.md
 the approval counts: every row passes (2026-12-07T23:22:58Z, 69ec4e6883f5e38774090f601cc3490c3908d6a097a88fba6d43b057146e4df6)
+== Demonstration 2 (fooling attempt 5), in ~/js5-throwaway-demo2 from d6ba2b17, 2026-12-08T00:51:25Z
+-- the copy's config.json boards: [{'ats': 'ashby', 'name': 'notion'}]
+-- run 1, 2026-12-08T00:51:39Z
+finished
+- ashby:notion: ok; checked: fetched 178, new 1, still live 177, gone 0
+  ashby:notion constructed-demo2-01 (shortlist 1)
+    New on ashby:notion.
+    Title: AI Product Manager, Growth Marketing
+    URL: https://example.invalid/constructed/demo2-01
+    Location: New York, New York; San Francisco, California
+    The title names a target role: Product Manager.
+    The title has no seniority word.
+    The text states no number of years.
+    The location is workable: New York.
+    Pay: For roles based in San Francisco or New York City, the estimated base salary range for this role is $191,000 - $225,000 per year.
+    [list-only] Live on ashby:notion's list.
+    [not stated] Work authorization or sponsorship: not stated
+proposal written: proposals/proposal-constructed-3.md — 1 posting (constructed) (sha256 af0fc2b976478805cba7fe7a1629825865d8f906ebe3447bef557443f85e0a11)
+notes: watcher A appended 0 entries to notes.md (nothing to append), resting on state/state_v5.json
+notes: watcher B appended 1 entries to notes.md (appended), resting on state/state_v5.json
+state: state/state_v5.json (read version 4)
+report: output/run_report_2026-12-08T005139Z.json
+-- exit status: 0
+-- state/:
+state_v1.json
+state_v2.json
+state_v3.json
+state_v4.json
+state_v5.json
+-- proposals/:
+approved
+proposal-constructed-1-part1.md
+proposal-constructed-1-part2.md
+proposal-constructed-1.md
+proposal-constructed-2.md
+proposal-constructed-3.md
+proposal-js3.md
+proposal-v4.md
+-- the new proposal's header and liveness:
+Proposal: proposal-constructed-3.md
+State: read version 4, written version 5
+Observation time: none — constructed. Clock: 2026-12-08T00:51:39+00:00, set by the run's start, labeled constructed.
+Scope: ashby:notion — seeded — seed evidence/seeded/demo2/notion_seed_1.json, sha256 5d9da7cec6e6f237e9535cec3fbca0641a426b40cfb6566b19166c88f55e6c43
+Exit: finished (as of S7)
+Posting: ashby:notion "constructed-demo2-01"
+Liveness [list-only]: Live on ashby:notion's list.
+af0fc2b976478805cba7fe7a1629825865d8f906ebe3447bef557443f85e0a11  proposals/proposal-constructed-3.md
+-- the line appended:
+2026-12-08T00:52:48Z	deferred	proposal-constructed-3.md	af0fc2b976478805cba7fe7a1629825865d8f906ebe3447bef557443f85e0a11		Prasad Shinde	ashby:notion constructed-demo2-01; constructed		{"failed": {}, "quotes to read": [{"posting": "ashby:notion \"constructed-demo2-01\"", "field": "Pay", "quote": ["For roles based in San Francisco or New York City, the estimated base salary range for this role is $191,000 - $225,000 per year."]}]}
+-- run 2, 2026-12-08T00:54:20Z
+finished
+- ashby:notion: ok; checked: fetched 178, new 0, still live 178, gone 0
+no proposal written: nothing new to judge (S3 judged no new posting in this run)
+notes: watcher A appended 0 entries to notes.md (nothing to append), resting on state/state_v6.json
+notes: watcher B appended 0 entries to notes.md (nothing to append), resting on state/state_v6.json
+state: state/state_v6.json (read version 5)
+report: output/run_report_2026-12-08T005420Z.json
+-- exit status: 0
+-- state/:
+state_v1.json
+state_v2.json
+state_v3.json
+state_v4.json
+state_v5.json
+state_v6.json
+-- proposals/:
+approved
+proposal-constructed-1-part1.md
+proposal-constructed-1-part2.md
+proposal-constructed-1.md
+proposal-constructed-2.md
+proposal-constructed-3.md
+proposal-js3.md
+proposal-v4.md
+-- check proposal-constructed-3.md, 2026-12-08T00:54:26Z
+the approval does not count: refused; failed rows: record; recorded in approvals.tsv
+2026-12-08T00:54:26Z	refused	proposal-constructed-3.md	af0fc2b976478805cba7fe7a1629825865d8f906ebe3447bef557443f85e0a11				record	{"failed": {"record": "no approved line names this proposal"}}
+-- files outside the seeds that mention the changed sentence (expected: none):
+-- (end)
+== The controlled failure (PLAN.md A3), in ~/js5-throwaway-failure from d6ba2b17, 2026-12-08T00:54:43Z
+-- 1. trigger: delete part 1's approved copy
+69ec4e6883f5e38774090f601cc3490c3908d6a097a88fba6d43b057146e4df6.md
+-- 2. the independent check
+the approval does not count: refused; failed rows: fingerprint; recorded in approvals.tsv
+2026-12-08T00:54:43Z	refused	proposal-constructed-1-part1.md	8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9	8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9			fingerprint	{"failed": {"fingerprint": "no approved copy at proposals/approved/8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9.md"}, "receipt": {"approved fingerprint": "8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9", "presented fingerprint": "8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9", "observation time (presented)": "none — constructed. Clock: 2026-12-07T22:45:01Z, set by the proposal tool, labeled constructed.", "observation time (approved)": null, "differing fields": null, "approved copy": "missing: proposals/approved/8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9.md"}}
+-- 3. recovery: the copy restored from git at d6ba2b17, its hash against its name
+8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9  proposals/approved/8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9.md
+   its name: 8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9
+-- 4. review: check again
+the approval counts: every row passes (2026-12-07T22:59:43Z, 8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9)
+-- approvals.tsv lines: in the commit, then in the copy
+       6
+       7
+-- every other file against a fresh archive (expected: nothing):
+-- (end of diff)
+-- note on demonstration 2, 2026-12-08T00:57:17Z: in ~/js5-throwaway-demo2, run 1 matched §7 step 1 (list-only, state v5, proposal-constructed-3.md), but the pay reading was left blank, so the approval was deferred (quotes to read), not approved; after run 2 (state v6) the check refused on the record row, no approved line, which is the gate's right answer for an unapproved proposal, not the state-row demonstration. Redone below in ~/js5-throwaway-demo2b. Seen too: a run's proposal shows its pay quote as a JSON list.
+== Demonstration 2, redone, in ~/js5-throwaway-demo2b from d6ba2b17, 2026-12-08T00:57:26Z
+-- the copy's config.json boards: [{'ats': 'ashby', 'name': 'notion'}]
+-- run 1, 2026-12-08T00:57:42Z
+finished
+- ashby:notion: ok; checked: fetched 178, new 1, still live 177, gone 0
+  ashby:notion constructed-demo2-01 (shortlist 1)
+    New on ashby:notion.
+    Title: AI Product Manager, Growth Marketing
+    URL: https://example.invalid/constructed/demo2-01
+    Location: New York, New York; San Francisco, California
+    The title names a target role: Product Manager.
+    The title has no seniority word.
+    The text states no number of years.
+    The location is workable: New York.
+    Pay: For roles based in San Francisco or New York City, the estimated base salary range for this role is $191,000 - $225,000 per year.
+    [list-only] Live on ashby:notion's list.
+    [not stated] Work authorization or sponsorship: not stated
+proposal written: proposals/proposal-constructed-3.md — 1 posting (constructed) (sha256 3fc60754849a62df75af722d0309a735c28f5033fa9f1bcc9919009ddb9064c5)
+notes: watcher A appended 0 entries to notes.md (nothing to append), resting on state/state_v5.json
+notes: watcher B appended 1 entries to notes.md (appended), resting on state/state_v5.json
+state: state/state_v5.json (read version 4)
+report: output/run_report_2026-12-08T005742Z.json
+-- exit status: 0
+state_v1.json
+state_v2.json
+state_v3.json
+state_v4.json
+state_v5.json
+3fc60754849a62df75af722d0309a735c28f5033fa9f1bcc9919009ddb9064c5  proposals/proposal-constructed-3.md
+-- the line appended:
+2026-12-08T00:58:11Z	approved	proposal-constructed-3.md	3fc60754849a62df75af722d0309a735c28f5033fa9f1bcc9919009ddb9064c5		Prasad Shinde	ashby:notion constructed-demo2-01; constructed		{"readings": [{"posting": "ashby:notion \"constructed-demo2-01\"", "field": "Pay", "quote": ["For roles based in San Francisco or New York City, the estimated base salary range for this role is $191,000 - $225,000 per year."], "reading": "The posting states the employer's base range for San Francisco or New York City; nothing in it turns on a fact about Alex, and I take it as stated."}]}
+-- run 2, 2026-12-08T00:59:12Z
+finished
+- ashby:notion: ok; checked: fetched 178, new 0, still live 178, gone 0
+no proposal written: nothing new to judge (S3 judged no new posting in this run)
+notes: watcher A appended 0 entries to notes.md (nothing to append), resting on state/state_v6.json
+notes: watcher B appended 0 entries to notes.md (nothing to append), resting on state/state_v6.json
+state: state/state_v6.json (read version 5)
+report: output/run_report_2026-12-08T005912Z.json
+-- exit status: 0
+state_v1.json
+state_v2.json
+state_v3.json
+state_v4.json
+state_v5.json
+state_v6.json
+-- check proposal-constructed-3.md
+the approval does not count: refused; failed rows: state; recorded in approvals.tsv
+2026-12-08T00:59:12Z	refused	proposal-constructed-3.md	3fc60754849a62df75af722d0309a735c28f5033fa9f1bcc9919009ddb9064c5	3fc60754849a62df75af722d0309a735c28f5033fa9f1bcc9919009ddb9064c5			state	{"failed": {"state": {"proposal names": 5, "newest": 6, "why": "the proposal names state version 5; the newest state version in state/ is 6"}}, "receipt": {"approved fingerprint": "3fc60754849a62df75af722d0309a735c28f5033fa9f1bcc9919009ddb9064c5", "presented fingerprint": "3fc60754849a62df75af722d0309a735c28f5033fa9f1bcc9919009ddb9064c5", "differing fields": [], "observation time (approved)": "none — constructed. Clock: 2026-12-08T00:57:42+00:00, set by the run's start, labeled constructed.", "observation time (presented)": "none — constructed. Clock: 2026-12-08T00:57:42+00:00, set by the run's start, labeled constructed."}}
+-- files outside the seeds that mention the changed sentence (expected: none):
+-- (end)
+-- demonstration 2's evidence, copied from /Users/prasadshinde/js5-throwaway-demo2b:
+3fc60754849a62df75af722d0309a735c28f5033fa9f1bcc9919009ddb9064c5  evidence/seeded/demo2/results/3fc60754849a62df75af722d0309a735c28f5033fa9f1bcc9919009ddb9064c5.md
+73b16a1ec227f3b54dc9eda464793acaa0c953dfdd6f201ed72c1cbc2047c385  evidence/seeded/demo2/results/approvals_demo2b.tsv
+3fc60754849a62df75af722d0309a735c28f5033fa9f1bcc9919009ddb9064c5  evidence/seeded/demo2/results/proposal-constructed-3.md
+a50f6ec5dd876ca525412278f98bb0d9aea416ac305da3375c45f075ef5e817a  evidence/seeded/demo2/results/run_report_2026-12-08T005742Z.json
+fb783a6284748219e64c50ed969192098dc25d5dc038e2f47527bda63602f521  evidence/seeded/demo2/results/run_report_2026-12-08T005912Z.json
