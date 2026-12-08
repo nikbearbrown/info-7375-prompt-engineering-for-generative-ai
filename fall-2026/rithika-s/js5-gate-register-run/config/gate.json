@@ -1,7 +1,7 @@
 {
   "_comment": "JS5 gate pre-screen policy. Written with APPROVAL.md before gate code. Change only by commit.",
-  "location_mode": "us",
-  "location_source": "operator assumption (Rithika): profile.yml states no location preference",
+  "location_mode": "profile_boston_remote_escalate_other_us",
+  "location_source": "data/profile.example.yml lines 28-29 (current_location: Boston, MA; open_to_remote: true)",
   "us_state_codes": [
     "AL",
     "AK",
@@ -59,10 +59,6 @@
     "United States",
     "USA"
   ],
-  "boston_terms": [
-    "Boston, MA",
-    "Remote"
-  ],
   "g3_refuse_terms": [
     "clearance"
   ],
@@ -72,5 +68,18 @@
     "work authorization"
   ],
   "attention_budget": 5,
-  "expiry_hours": 48
+  "expiry_hours": 48,
+  "pass_location_terms": [
+    "Boston, MA",
+    "Remote"
+  ],
+  "g4_refuse_terms": [
+    "unable to sponsor",
+    "not able to sponsor",
+    "cannot sponsor",
+    "will not sponsor",
+    "no sponsorship",
+    "without sponsorship"
+  ],
+  "sponsorship_source": "data/profile.example.yml line 11 (needs_sponsorship: true)"
 }
