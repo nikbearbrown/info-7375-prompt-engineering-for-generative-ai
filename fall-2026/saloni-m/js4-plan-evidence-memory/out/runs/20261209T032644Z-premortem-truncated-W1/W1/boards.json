@@ -1,0 +1,28 @@
+[
+ {
+  "watcher": "W1",
+  "key": "greenhouse:anthropic",
+  "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",
+  "seen": false,
+  "http_status": 200,
+  "raw_file": "out/runs/20261209T032644Z-premortem-truncated-W1/W1/snapshot/raw/greenhouse-anthropic.json.gz",
+  "raw_sha256": "bb17096514d5a71f23bc75bc6f57168a697aafba608f0cfff2ba2e0b358efdc8",
+  "raw_bytes": 882191,
+  "dropped": 0,
+  "status": "incomplete: meta.total=681 but 68 jobs in the body",
+  "postings_in_body": 68
+ },
+ {
+  "watcher": "W1",
+  "key": "greenhouse:figma",
+  "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=true",
+  "seen": false,
+  "http_status": 200,
+  "raw_file": "out/runs/20261209T032644Z-premortem-truncated-W1/W1/snapshot/raw/greenhouse-figma.json.gz",
+  "raw_sha256": "436df0bf2642b66b14f1ebb5ed7a3df4127fd5e323976d8946947de3583f215f",
+  "raw_bytes": 122108,
+  "dropped": 0,
+  "status": "incomplete: meta.total=142 but 14 jobs in the body",
+  "postings_in_body": 14
+ }
+]

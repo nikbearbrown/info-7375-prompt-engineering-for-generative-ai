@@ -1,0 +1,64 @@
+{
+ "run": "20261209T032620Z-premortem-fetch-fail",
+ "watcher": "W2",
+ "system": "ashby",
+ "boards": [
+  "openai"
+ ],
+ "mode": "live",
+ "simulated_fetch_failure": true,
+ "simulated_truncated_list": false,
+ "started_utc": "2026-12-09T03:26:20+00:00",
+ "edges": {
+  "S1/S2->S3": {
+   "boards_seen": [],
+   "boards_not_seen": [
+    "ashby:openai"
+   ],
+   "raw_sha256_recomputed_matches": []
+  },
+  "S3->S5": {
+   "kept": 0,
+   "filter_version": "1.0",
+   "all_kept_in_snapshot": true
+  },
+  "S4->S5,S8": {
+   "version_read": 4,
+   "sha256_read": "6e2e554f3f88f9b3246fd6da21a43c249220d1cbb6779dadead03173f3c5a89d"
+  },
+  "S5->S6": {
+   "records": 52,
+   "unique_uids": 52,
+   "every_record_has_url_status_time": true
+  },
+  "S6->S7": {
+   "replies": 0,
+   "parsed": 0,
+   "not_read_budget": 0
+  },
+  "S7->S8": {
+   "claims_labelled": 0,
+   "all_have_label_and_check": true
+  },
+  "S8->S9": {
+   "write_attempts": [
+    {
+     "expected": 4,
+     "result": "wrote v5"
+    }
+   ],
+   "notes_appended": 1
+  }
+ },
+ "memory_counts": [
+  {
+   "board": "ashby:openai",
+   "seen": false,
+   "new": 0,
+   "still_listed": 0,
+   "gone": 0,
+   "not_judged": 976
+  }
+ ],
+ "finished_utc": "2026-12-09T03:26:20+00:00"
+}

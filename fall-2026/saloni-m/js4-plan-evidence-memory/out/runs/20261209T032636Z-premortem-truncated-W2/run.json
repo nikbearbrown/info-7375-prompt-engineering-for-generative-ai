@@ -1,0 +1,30 @@
+{
+ "run_id": "20261209T032636Z-premortem-truncated-W2",
+ "label": "premortem-truncated-W2",
+ "started_utc": "2026-12-09T03:26:36+00:00",
+ "state_version_at_start": 6,
+ "mode": "live; W2 board lists SIMULATED truncated to 10%",
+ "claims_per_watcher": 0,
+ "budgets": {
+  "_comment": "PLAN.md section 6. Only Saloni changes these, in a commit. The agent reads them and refuses to write here (policy: writes only inside out/).",
+  "board_gets_per_run": 3,
+  "liveness_gets_per_run": 40,
+  "claude_calls_per_run": 12,
+  "claims_calls_per_watcher": 5,
+  "wall_seconds_per_run": 900
+ },
+ "watchers": {
+  "W1": {
+   "exit": 0,
+   "stdout": "{\n \"write_attempts\": [\n  {\n   \"expected\": 7,\n   \"result\": \"wrote v8\"\n  }\n ],\n \"notes_appended\": 2\n}\n",
+   "stderr": ""
+  },
+  "W2": {
+   "exit": 0,
+   "stdout": "{\n \"write_attempts\": [\n  {\n   \"expected\": 6,\n   \"result\": \"wrote v7\"\n  }\n ],\n \"notes_appended\": 1\n}\n",
+   "stderr": ""
+  }
+ },
+ "state_version_at_end": 8,
+ "finished_utc": "2026-12-09T03:26:44+00:00"
+}
