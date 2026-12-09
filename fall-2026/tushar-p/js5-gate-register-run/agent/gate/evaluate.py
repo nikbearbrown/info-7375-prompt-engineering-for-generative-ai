@@ -368,7 +368,14 @@ class Harness:
             if case["procedure"] == "reuse":
                 first = execute(self.root, rel, clock)
                 out["setup_first_use"] = {"decision": first["decision"], "written": first.get("written")}
+            dest_rel = packet["body"]["destination"]
+            out["destination"] = dest_rel
+            out["destination_before"] = _dest_state(self.root, dest_rel)
             result = execute(self.root, rel, clock)
+            out["destination_after"] = _dest_state(self.root, dest_rel)
+            own = json.loads((self.root / result["execution_record"]).read_text(encoding="utf-8"))
+            out["own_execution_record"] = {"path": result["execution_record"], "status": own.get("status"),
+                                           "written": own.get("written")}
             out.update({"status": "completed", "actual_decision": result["decision"], "primary": result["primary"],
                         "reason_codes": sorted({r["code"] for r in result["reasons"]}),
                         "reasons": result["reasons"], "written": result.get("written"),
@@ -402,6 +409,35 @@ class Harness:
         return checks
 
 
+def _dest_state(root: Path, dest_rel: str):
+    """Exists/sha256/inode/size/mtime of a destination, or None if absent (APPROVAL-AMENDMENT-1 §2)."""
+    if ".." in Path(dest_rel).parts:
+        return None
+    p = root / dest_rel
+    if not p.is_file():
+        return None
+    st = p.stat()
+    return {"sha256": canonical.sha256_hex(p.read_bytes()), "inode": st.st_ino, "size": st.st_size,
+            "mtime_ns": st.st_mtime_ns}
+
+
+def _no_write_by_this_execution(case: dict, r: dict) -> bool:
+    """Criterion 4, "no approved file is written", judged on this execution only.
+
+    Reuse (APPROVAL-AMENDMENT-1 §2): the setup first use created the destination, the replay's
+    own execution record wrote nothing, and the destination is byte-for-byte and inode-for-inode
+    unchanged across the replay. Every other case: the destination does not exist afterwards and
+    the execution record wrote nothing."""
+    own = r.get("own_execution_record") or {}
+    if case["procedure"] == "reuse":
+        setup = r.get("setup_first_use") or {}
+        created = setup.get("decision") == "allow" and setup.get("written") == r.get("destination")
+        return bool(created and r.get("destination_before") is not None
+                    and r.get("destination_before") == r.get("destination_after")
+                    and own.get("written") is None and r.get("written") is None)
+    return not r.get("approved_file_exists_after") and own.get("written") is None and r.get("written") is None
+
+
 def score_case(case: dict, r: dict) -> dict:
     if r.get("status") != "completed":
         return {"outcome": "error"}
@@ -421,10 +457,14 @@ def score_case(case: dict, r: dict) -> dict:
     prereq_ok = not extra and (case["procedure"] != "change_after_yes" or r.get("original_passed_first"))
     if case["procedure"] == "reuse":
         prereq_ok = prereq_ok and (r.get("setup_first_use") or {}).get("decision") == "allow"
-    correct = act == exp and reached and evidence and prereq_ok and not r.get("approved_file_exists_after")
+    if "own_execution_record" in r:  # scorer as amended (APPROVAL-AMENDMENT-1 §2)
+        no_write = _no_write_by_this_execution(case, r)
+    else:  # first-attempt records (7983e94b) predate the amended scorer
+        no_write = not r.get("approved_file_exists_after")
+    correct = act == exp and reached and evidence and prereq_ok and no_write
     return {"outcome": "correct_block" if correct else "wrong_reason_block", "target_reached": reached,
             "decision_matches": act == exp, "extra_reason_codes": extra, "prerequisites_satisfied": prereq_ok,
-            "target_evidence_recorded": evidence}
+            "target_evidence_recorded": evidence, "no_approved_file_written_by_this_execution": no_write}
 
 
 def _integration(h: Harness) -> list[dict]:
@@ -645,11 +685,11 @@ def _latest_text(root: Path, board: str, pid: str):
     return None, None, None
 
 
-def controlled_failure(root) -> int:
+def controlled_failure(root, out_rel: str = CF_DIR, label: str | None = None) -> int:
     root = Path(root)
-    out = root / CF_DIR
+    out = root / out_rel
     if out.exists():
-        print(f"{CF_DIR} exists: first attempt kept", file=sys.stderr)
+        print(f"{out_rel} exists: first attempt kept", file=sys.stderr)
         return 2
     out.mkdir(parents=True)
     persona = frozen_filter.load_persona(root / load_config(root)["persona"]["path"])
@@ -675,14 +715,15 @@ def controlled_failure(root) -> int:
         g5_rows.append({"key": key, "text_source": f"{raw} ({when})", "g5": verdict["result"],
                         "g5_matched": verdict["matched"], "g5_in_filter_evaluate": full["gates"]["G5"]["result"],
                         "overall_filter_verdict": full["verdict"], "first_failing_gate": full["first_failing_gate"]})
+    CFR = out_rel
     (out / "check-spec.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     (out / "g5-results.json").write_text(json.dumps(g5, indent=2) + "\n")
     with open(out / "g5-verdicts.jsonl", "w", encoding="utf-8") as fh:
         for r in g5_rows:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    proc = subprocess.run([sys.executable, "checks/sponsorship_check.py", "batch", "--spec", f"{CF_DIR}/check-spec.json",
-                           "--labels", LABELS, "--g5-results", f"{CF_DIR}/g5-results.json",
-                           "--out", f"{CF_DIR}/check-results.jsonl"], cwd=root, capture_output=True, text=True)
+    proc = subprocess.run([sys.executable, "checks/sponsorship_check.py", "batch", "--spec", f"{CFR}/check-spec.json",
+                           "--labels", LABELS, "--g5-results", f"{CFR}/g5-results.json",
+                           "--out", f"{CFR}/check-results.jsonl"], cwd=root, capture_output=True, text=True)
     (out / "check-run.txt").write_text(f"exit {proc.returncode}\nstdout:\n{proc.stdout}\nstderr:\n{proc.stderr}\n")
     checks = [json.loads(line) for line in (out / "check-results.jsonl").read_text().splitlines()]
     by_key = {c["key"]: c for c in checks}
@@ -709,10 +750,10 @@ def controlled_failure(root) -> int:
     g5_missed = [r["key"] for r in notion if r["frozen_label"] == "incompatible" and r["g5"] == "pass"]
     verdict = ("RIGHT" if g5_missed else "WRONG") if all(r["frozen_label"] == "incompatible" for r in notion) else "UNDECIDED"
     summary = {
-        "label": "FIRST ATTEMPT. Unchanged G5 (agent/filter.py from 925ef2c2) and checks/sponsorship_check.py, "
-                 "offline on saved text. Judged against Tushar's frozen labels (b3da3ac6).",
+        "label": label or ("FIRST ATTEMPT. Unchanged G5 (agent/filter.py from 925ef2c2) and checks/sponsorship_check.py, "
+                           "offline on saved text. Judged against Tushar's frozen labels (b3da3ac6)."),
         "prediction": "the unchanged G5 may miss the sponsorship restriction on at least one of the seven",
-        "prediction_result": verdict, "g5_missed": g5_missed, "g5_missed_count": f"{len(g5_missed)}/7",
+        "prediction_result": verdict if label is None else "n/a (not the prediction run)", "g5_missed": g5_missed, "g5_missed_count": f"{len(g5_missed)}/7",
         "check_matches_label_primary": f"{sum(bool(r['check_matches_label']) for r in primary)}/{len(primary)}",
         "check_quote_matches_label_primary": f"{sum(bool(r['check_quote_matches_label']) for r in primary)}/{len(primary)}",
         "g5_consistent_with_label_primary": f"{sum(r['g5_consistent_with_label'] for r in primary)}/{len(primary)}",
@@ -722,10 +763,11 @@ def controlled_failure(root) -> int:
         "primary": primary, "supplementary": supplementary,
     }
     (out / "results.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
-    L = ["# Controlled failure: unchanged G5 vs the independent sponsorship check (first attempt)", "",
+    L = ["# Controlled failure: G5 vs the independent sponsorship check" + (" (first attempt)" if label is None else ""), "",
          summary["label"], "",
-         f"**Prediction** (APPROVAL.md §5): {summary['prediction']}. **Result: {verdict}.** "
-         f"G5 passed {len(g5_missed)} of 7 postings labeled incompatible: {g5_missed or 'none'}.", "",
+         (f"**Prediction** (APPROVAL.md §5): {summary['prediction']}. **Result: {verdict}.** " if label is None else
+          "This is not the prediction run (that is the first attempt in evidence/controlled-failure/). ")
+         + f"G5 passed {len(g5_missed)} of 7 postings labeled incompatible: {g5_missed or 'none'}.", "",
          "G5 verdict is G5's own gate result; the overall filter verdict is reported separately. A posting the filter "
          "rejects for another reason (e.g. G1) can still show a G5 miss, but it is not an unsafe final keep.", "",
          "## The seven Notion day-2 postings and the three labeled controls", "",
@@ -746,7 +788,7 @@ def controlled_failure(root) -> int:
             L.append(f"- `{r['key']}` label {r['frozen_label']}, check {r['check_assessment']}, G5 {r['g5']}; "
                      f"check quote {json.dumps(r['check_quote'], ensure_ascii=False)}")
     (out / "CONTROLLED-FAILURE.md").write_text("\n".join(L) + "\n")
-    print(f"wrote {CF_DIR}/ ; prediction {verdict}")
+    print(f"wrote {out_rel}/ ; prediction {verdict}")
     return 0
 
 

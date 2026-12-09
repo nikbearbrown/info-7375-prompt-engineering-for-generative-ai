@@ -363,12 +363,40 @@ def check_g4_rules(text: str, rules, blocks=None, kinds=None) -> dict:
     return _gate(UNKNOWN, matched, "no stated minimum years" if not ignored else "only preferred minimums stated")
 
 
+# APPROVAL-AMENDMENT-1 §1 (2026-12-08): G5 also fails an explicit requirement that the applicant
+# be able to work without employer sponsorship, matched in context: requirement wording and
+# work-authorization wording and "without ... sponsorship" inside one sentence, in either order.
+# A bare "sponsorship" never fails G5. "U.S."/"U.S.A." are read as "US" for this match only, so
+# the abbreviation's periods do not end the sentence. Example the rule was written for (the
+# seven Notion day-2 postings): "This position requires authorization to work in the United
+# States without employer sponsorship now or in the future."
+_G5_REQ = r"\b(?:requires?|required|requirement|must|need(?:s)?\s+to)\b"
+_G5_AUTH = (r"\b(?:authori[sz]ation\s+to\s+work|authori[sz]ed\s+to\s+work|(?:legally\s+)?(?:able|eligible|permitted)"
+            r"\s+to\s+work|right\s+to\s+work|work(?:ing)?\s+authori[sz]ation)\b")
+_G5_WITHOUT = (r"\bwithout\s+(?:the\s+need\s+for\s+|any\s+)?(?:(?:current\s+or\s+future|future)\s+)?"
+               r"(?:(?:employer|company|visa|immigration)\s+)?(?:visa\s+)?sponsorship\b")
+_G5_GAP = r"[^.!?]{0,200}?"
+G5_CONTEXT = re.compile(
+    _G5_REQ + _G5_GAP + _G5_AUTH + _G5_GAP + _G5_WITHOUT        # requires ... authorization to work ... without sponsorship
+    + r"|" + _G5_AUTH + _G5_GAP + _G5_WITHOUT + _G5_GAP + r"\b(?:is|are)\s+required\b",  # ... is required
+    re.IGNORECASE)
+_G5_US_ABBREVIATION = re.compile(r"\bU\.S\.(?:A\.)?")
+
+
+def g5_requirement_matches(text: str) -> list[str]:
+    probe = _G5_US_ABBREVIATION.sub("US", text)
+    return [m.group(0) for m in G5_CONTEXT.finditer(probe)]
+
+
 def check_g5(text, needs_sponsorship: bool) -> dict:
     if not needs_sponsorship:
         return _gate(PASS, [], "not applicable: needs_sponsorship is false")
     phrases = _found(text, G5_PHRASES)
     if phrases:
         return _gate(FAIL, phrases, "the posting states it will not sponsor")
+    required = g5_requirement_matches(text)
+    if required:
+        return _gate(FAIL, required, "the posting requires work authorization without employer sponsorship")
     return _gate(PASS, [], "no stated refusal to sponsor")
 
 

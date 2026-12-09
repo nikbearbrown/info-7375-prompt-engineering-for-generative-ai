@@ -33,7 +33,7 @@ choices for Tushar to review, not his decisions.
    eligibility gate here: it is reported and compared with the independent check. APPROVAL.md §4 does not
    say how an eligibility failure is decided. **Choice:** a G1/G2/G4 fail or score below 2 → refuse
    (`eligibility_fail`); an unknown gate → defer (`eligibility_unknown`).
-3. **Location conflict.** The gate reimplements the outcomes of JS4's `checks/location_check.py` (925ef2c2).
+3. **Location conflict.** *(The Stripe "no US office" exception below is superseded by APPROVAL-AMENDMENT-1 §4; see "Recovery" below.)* The gate reimplements the outcomes of JS4's `checks/location_check.py` (925ef2c2).
    Greenhouse: `offices[].name` contains `US`. Ashby: `addressCountry`. `DISAGREE` and `UNRESOLVED-CONFLICT`
    escalate (`location_conflict`). **Choice:** when the fields conflict, a G3 fail is not also counted as an
    eligibility refuse, because the G3 result is contested. Otherwise "a US office tag does not settle a
@@ -161,3 +161,70 @@ choices for Tushar to review, not his decisions.
     control reads as `ambiguous` (label: valid-sponsorship).
   - The check reads "BIN sponsorship models … (Visa, Mastercard …)" in Stripe 8177513 as `ambiguous` (label:
     unknown/silent).
+
+## Recovery under APPROVAL-AMENDMENT-1.md (a95cb2c1), 2026-12-08
+
+Implementation choices made for the amendment, where it is silent. First attempt: build `c9697578…6aa0` at
+`7983e94b`. Recovery build: `e1b5834dd1ce5d5216bb934d9290709cf3e26d3ddfc2fd9fe5f4336f4fc46ed9`. Results:
+`evidence/recovery/`.
+
+R1. **G5 (agent/filter.py).** G5 checks the original phrase list first, unchanged. It then fails a posting when
+    one sentence contains all three of: requirement wording (`requires`, `required`, `requirement`, `must`,
+    `need(s) to`), work-authorization wording (`authorization to work`, `authorized to work`, `able/eligible/
+    permitted to work`, `right to work`, `work authorization`), and `without [the need for | any] [current or
+    future] [employer|company|visa|immigration] [visa] sponsorship`. The parts may also appear in the order
+    "authorization … without … sponsorship … is/are required".
+    - "One sentence" means no `.`, `!` or `?` between the parts, with gaps of at most 200 characters.
+    - For this match only, `U.S.` / `U.S.A.` are read as `US`.
+    - A bare "sponsorship" never fails G5. The matched span is returned as G5's `matched`.
+    - The amendment says "keep G5 and the independent check separate". G5 is written as one regex over the
+      text; the check works sentence by sentence and does not import G5 (test).
+
+R2. **Check sentence splitting.** After `U.S.` / `U.S.A.`, the sentence continues when the next word starts with
+    a lowercase letter or a digit, and splits when it starts with an uppercase letter. So "in the U.S. Our
+    offices" still splits. `check_version` is now `js5-sponsorship-check/2`.
+
+R3. **Payment-network context in the check.** A sentence is in payment-network context if it mentions card
+    networks or schemes, payment networks, Mastercard, American Express/Amex, Discover, issuing/issuer,
+    acquiring, interchange, `BIN` (uppercase), or sponsor banks.
+    - In such a sentence, card-program sponsorship (`BIN/bank/issuing/issuer/card/program/principal/network
+      sponsorship`, `sponsor bank`) and the capitalized brand `Visa` are masked before the sentence is judged.
+    - The rest of that sentence and every other sentence are still judged, and the quote stays the original
+      sentence. Tests: 8177513 is silent; a posting with both BIN/Visa wording and a real restriction is
+      incompatible with the restriction quoted.
+
+R4. **Location (amendment §4).** For Greenhouse, when G3 passes, no office is `US`, and at least one office name
+    names another country → `UNRESOLVED-CONFLICT` (escalate `location_conflict`; both fields shown).
+    - Offices that only name another country and G3 fail → agree.
+    - Missing, empty or uninformative office names → unresolved. That covers "Remote", "Global" and two-letter
+      prefixes like `IN-Bengaluru`, since IN/CA/… are also US state codes. Uninformative offices next to a
+      non-US one do not block the conflict.
+    - "Names another country" is a fixed list of country names in `agent/gate/location.py`.
+    - Ashby is unchanged.
+
+R5. **Scorer (amendment §2).** The harness records the destination (sha256, inode, size, mtime) just before and
+    just after the scored execution, and reads that execution's own record.
+    - Reuse cases: correct only if the setup first use wrote the destination, the destination is identical
+      across the replay, and the replay's own record wrote nothing.
+    - Other cases: no file afterwards and nothing written by the record.
+    - First-attempt records (which lack these fields) keep the old rule; the first attempt was not rescored.
+
+R6. **`controlled_failure()`** takes an output folder and a label. The defaults are unchanged; the recovery run
+    writes to `evidence/recovery/sponsorship/` and does not restate the prediction verdict.
+
+R7. **Recovery runner** (`agent/gate/recovery.py`).
+    - It runs the C21 scorer rerun first. "Clean workspace" = `out/synthetic-test/` absent at start; the runner
+      refuses otherwise. The first attempt's ignored outputs were moved, not deleted, to
+      `out/archive/first-attempt-7983e94b-synthetic-test/`.
+    - §3 and §4 cases and the Notion gate rows are single-posting synthetic packets on the T0 clocks.
+    - The natural gone cases use config resolution: the latest text is day 1 because they are absent on day 2,
+      and the real JS4 404 status records are used.
+    - The missing-office regression fixture (day-2 8128744 with `offices` removed) is in
+      `evidence/recovery/fixtures/`, so the frozen `evaluation/fixtures/INDEX.json` is unchanged.
+
+R8. **Known runner defect, recorded and not re-attempted.** The optional 24-case rerun reused case IDs already run
+    in the same recovery run. C09, C10 and C21 errored with `FileExistsError`: the create-once approval record
+    correctly refused to overwrite.
+
+R9. With G5 fixed, a G5 fail plus a check `incompatible` count as agreement, so C09/C10 no longer carry the
+    escalate companion `sponsorship_g5_disagreement`.

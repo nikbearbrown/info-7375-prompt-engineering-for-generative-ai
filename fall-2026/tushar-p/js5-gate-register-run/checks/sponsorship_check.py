@@ -35,7 +35,7 @@ if __package__ in (None, ""):
 
 from agent.postings import normalize_ashby, normalize_greenhouse  # noqa: E402  (normalizer, not the filter)
 
-CHECK_VERSION = "js5-sponsorship-check/1"
+CHECK_VERSION = "js5-sponsorship-check/2"  # /2: APPROVAL-AMENDMENT-1 §1 fixes
 SILENCE_LABEL = "Sponsorship unknown—verify manually before applying."
 INCOMPATIBLE, VALID, AMBIGUOUS, SILENT, UNREADABLE = (
     "incompatible", "valid-sponsorship", "ambiguous", "unknown/silent", "unreadable")
@@ -68,12 +68,33 @@ _POSITIVE = (
     re.compile(r"\bwe\s+(?:will\s+|can\s+)?sponsor\b", _I),
 )
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+# APPROVAL-AMENDMENT-1 §1: "U.S." / "U.S.A." inside a sentence does not end it. A break after
+# the abbreviation is kept only when the next word starts with an uppercase letter.
+_US_ABBREVIATION_END = re.compile(r"\bU\.S\.(?:A\.)?$")
+# APPROVAL-AMENDMENT-1 §1: payment-network wording is business context, not immigration
+# sponsorship. In a sentence with payment-network context, card-program sponsorship ("BIN
+# sponsorship", "sponsor bank") and the card brand "Visa" are masked before the sentence is
+# judged; every other word of the sentence, and every other sentence, is still judged.
+_PAYMENT_CONTEXT = re.compile(r"\b(?:card\s+networks?|card\s+schemes?|payment\s+networks?|Mastercard|American\s+Express"
+                              r"|Amex|Discover|issuing|issuer|acquir\w*|interchange|(?-i:BIN)s?|sponsor\s+banks?)\b", _I)
+_PAYMENT_SPONSOR = re.compile(r"\b(?:(?-i:BIN)|bank|issuing|issuer|card|program|principal|network)\s+"
+                              r"sponsor(?:s|ed|ing|ship|ships)?\b|\bsponsor(?:ing)?\s+banks?\b", _I)
+_CARD_BRAND_VISA = re.compile(r"\bVisa\b")  # capitalized brand only
+
+
+def payment_masked(sentence: str) -> str:
+    """The sentence with payment-network sponsorship and the Visa card brand blanked out,
+    if the sentence is in payment-network context; otherwise unchanged."""
+    if not _PAYMENT_CONTEXT.search(sentence):
+        return sentence
+    return _CARD_BRAND_VISA.sub(" ", _PAYMENT_SPONSOR.sub(" ", sentence))
 
 
 def is_relevant(sentence: str) -> bool:
     """Is this sentence about the applicant's immigration or work-authorization status?
     Bare "sponsor" (an executive sponsor, sponsor banks) and bare "Visa" (the card network)
-    are business context, not applicant sponsorship."""
+    are business context, not applicant sponsorship. Payment-network wording is masked first."""
+    sentence = payment_masked(sentence)
     if _AUTHZ.search(sentence) or _EMPLOYER_SPONSORSHIP.search(sentence) or _IMMIGRATION_STATUS.search(sentence):
         return True
     if _SPONSOR.search(sentence) and (_VISA_CONTEXT.search(sentence) or _NEG_PROVIDE.search(sentence)
@@ -84,6 +105,7 @@ def is_relevant(sentence: str) -> bool:
 
 def classify_sentence(sentence: str) -> tuple[str, str]:
     """(class, why) for one relevant sentence. class: negative | positive | ambiguous."""
+    sentence = payment_masked(sentence)
     negative = bool(_NEG_WITHOUT.search(sentence) or _NEG_PROVIDE.search(sentence) or _NO_SPONSORSHIP.search(sentence))
     hedged = bool(_HEDGE.search(sentence))
     if negative and _NOT_REQUIRE.search(sentence):
@@ -104,21 +126,32 @@ def classify_sentence(sentence: str) -> tuple[str, str]:
     return "ambiguous", "sponsorship/immigration wording whose meaning for this applicant is unclear"
 
 
+def split_block(block: str) -> list[tuple[int, str]]:
+    """(offset in block, sentence): split after '.', '!' or '?' followed by whitespace, except
+    after "U.S."/"U.S.A." when the next word does not start with an uppercase letter."""
+    out, start = [], 0
+    for m in _SENTENCE_END.finditer(block):
+        following = block[m.end():m.end() + 1]
+        if _US_ABBREVIATION_END.search(block[:m.start()]) and following and not following.isupper():
+            continue
+        if block[start:m.start()]:
+            out.append((start, block[start:m.start()]))
+        start = m.end()
+    if block[start:]:
+        out.append((start, block[start:]))
+    return out
+
+
 def split_sentences(text: str, blocks=None) -> list[tuple[int, str]]:
     """(offset in text, sentence). Blocks are the normalizer's source blocks; joined by single
-    spaces they give `text`. Each block is split after '.', '!' or '?' followed by space."""
+    spaces they give `text`. Each block is split by split_block()."""
     units = blocks if blocks else [text]
     out, cursor = [], 0
     for block in units:
         start = text.find(block, cursor)
         if start < 0:  # should not happen for normalizer output; fall back to searching
             start = text.find(block)
-        pos = 0
-        for piece in _SENTENCE_END.split(block):
-            if not piece:
-                continue
-            local = block.find(piece, pos)
-            pos = local + len(piece)
+        for local, piece in split_block(block):
             out.append(((start if start >= 0 else 0) + local, piece))
         if start >= 0:
             cursor = start + len(block)
