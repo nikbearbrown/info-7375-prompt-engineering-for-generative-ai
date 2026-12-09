@@ -19,7 +19,7 @@ SPONSOR_TERMS = ("sponsor", "sponsorship", "visa", "work authorization", "author
 NEGATIONS = ("not able to sponsor", "unable to sponsor", "will not sponsor", "do not sponsor", "does not sponsor",
              "cannot sponsor", "can't sponsor", "not sponsor", "no sponsorship", "without sponsorship",
              "not provide sponsorship", "not offer sponsorship")
-REMOTE_TERMS = ("remote", "hybrid", "in-office", "in office", "on-site", "onsite", "in person")
+REMOTE_TERMS = ("remote", "hybrid", "in-office", "in office", "on-site", "onsite", "in person", "office")  # C10
 NOT_STATED = ("not stated", "not mentioned", "unknown", "none", "")
 
 
@@ -95,7 +95,7 @@ def check_claim(c, posting):
         return "insufficient", "flagged-span", "the quote is instruction-like text from the posting"
     text = posting.get("text") or ""
     low = norm(text)
-    stated = norm(value) not in NOT_STATED
+    stated = norm(value) not in NOT_STATED and not norm(value).startswith("not stated")
     if kind == "pay":
         src = _money(text)
         if not stated:
@@ -118,11 +118,23 @@ def check_claim(c, posting):
             return "supported", "location-field", f"shares {sorted(cw & fw)} with field {posting.get('location')!r}"
         return "contradicted", "location-field", f"no word in common with field {posting.get('location')!r}"
     if kind == "remote":
-        rf = posting.get("remote_field")
-        says_remote = "remote" in norm(value) and "not remote" not in norm(value)
-        if isinstance(rf, bool):
-            ok = says_remote == rf
-            return ("supported" if ok else "contradicted"), "remote-field", f"API isRemote={rf}"
+        # C9 (later finding, 2026-12-09): Ashby's isRemote was True on postings whose own workplaceType
+        # is "Hybrid" and whose text says "3 days in the office". The check uses workplaceType instead.
+        wt = posting.get("workplace_type")
+        if isinstance(wt, str) and wt:
+            v = norm(value)
+            claim = "hybrid" if "hybrid" in v else "remote" if "remote" in v else \
+                    "onsite" if any(t in v for t in ("in-office", "in office", "on-site", "onsite")) else None
+            field = {"hybrid": "hybrid", "remote": "remote", "onsite": "onsite"}.get(norm(wt).replace("-", ""))
+            if field is not None and not stated:
+                hit = [t for t in REMOTE_TERMS if t in low]
+                if hit:
+                    return "contradicted", "workplace-type-field", f"claim says not stated; text mentions {hit}"
+                return ("insufficient", "workplace-type-field",
+                        f"true of the text (it is silent), but API workplaceType={wt}, which Claude was not shown")
+            if claim is None or field is None:
+                return "insufficient", "workplace-type-field", f"cannot compare claim {value!r} with field {wt!r}"
+            return ("supported" if claim == field else "contradicted"), "workplace-type-field", f"API workplaceType={wt}"
         if not stated:
             hit = [t for t in REMOTE_TERMS if t in low]
             return (("contradicted", "remote-terms-in-source", f"source mentions {hit}") if hit else

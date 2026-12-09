@@ -64,7 +64,8 @@ def parse_ashby(board, data):
             "uid": f"ashby:{board}:{j['id']}", "system": "ashby", "board": board, "id": str(j["id"]),
             "title": j["title"], "location": j.get("location"), "department": j.get("department"),
             "text": (text or "").strip(), "url": j.get("jobUrl"), "updated_at": j.get("publishedAt"),
-            "remote_field": j.get("isRemote"),
+            "remote_field": j.get("isRemote"),  # kept for the record; NOT used (C9: contradicts workplaceType)
+            "workplace_type": j.get("workplaceType"),
         })
     return out, dropped
 

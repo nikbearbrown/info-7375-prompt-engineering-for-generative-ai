@@ -1,0 +1,148 @@
+{
+ "checked": 20,
+ "ok": 20,
+ "mismatch": 0,
+ "unverifiable": 0,
+ "rows": [
+  {
+   "metric": "W1.greenhouse:anthropic.postings",
+   "value": 681,
+   "sentence": "W1 scanned 681 Anthropic postings and 142 Figma postings on Greenhouse and kept 31, while W2 scanned 881 OpenAI postings on Ashby and kept 52.",
+   "trace": 681,
+   "result": "ok"
+  },
+  {
+   "metric": "W1.greenhouse:figma.postings",
+   "value": 142,
+   "sentence": "W1 scanned 681 Anthropic postings and 142 Figma postings on Greenhouse and kept 31, while W2 scanned 881 OpenAI postings on Ashby and kept 52.",
+   "trace": 142,
+   "result": "ok"
+  },
+  {
+   "metric": "W1.kept",
+   "value": 31,
+   "sentence": "W1 scanned 681 Anthropic postings and 142 Figma postings on Greenhouse and kept 31, while W2 scanned 881 OpenAI postings on Ashby and kept 52.",
+   "trace": 31,
+   "result": "ok"
+  },
+  {
+   "metric": "W2.ashby:openai.postings",
+   "value": 881,
+   "sentence": "W1 scanned 681 Anthropic postings and 142 Figma postings on Greenhouse and kept 31, while W2 scanned 881 OpenAI postings on Ashby and kept 52.",
+   "trace": 881,
+   "result": "ok"
+  },
+  {
+   "metric": "W2.kept",
+   "value": 52,
+   "sentence": "W1 scanned 681 Anthropic postings and 142 Figma postings on Greenhouse and kept 31, while W2 scanned 881 OpenAI postings on Ashby and kept 52.",
+   "trace": 52,
+   "result": "ok"
+  },
+  {
+   "metric": "W2.claims.contradicted",
+   "value": 4,
+   "sentence": "Claim checks look worse in W2, with 4 contradicted claims versus 0 in W1, and 11 supported claims in W2 versus 15 in W1.",
+   "trace": 4,
+   "result": "ok"
+  },
+  {
+   "metric": "W1.claims.contradicted",
+   "value": 0,
+   "sentence": "Claim checks look worse in W2, with 4 contradicted claims versus 0 in W1, and 11 supported claims in W2 versus 15 in W1.",
+   "trace": 0,
+   "result": "ok"
+  },
+  {
+   "metric": "W2.claims.supported",
+   "value": 11,
+   "sentence": "Claim checks look worse in W2, with 4 contradicted claims versus 0 in W1, and 11 supported claims in W2 versus 15 in W1.",
+   "trace": 11,
+   "result": "ok"
+  },
+  {
+   "metric": "W1.claims.supported",
+   "value": 15,
+   "sentence": "Claim checks look worse in W2, with 4 contradicted claims versus 0 in W1, and 11 supported claims in W2 versus 15 in W1.",
+   "trace": 15,
+   "result": "ok"
+  },
+  {
+   "metric": "W1.liveness.gone",
+   "value": 2,
+   "sentence": "Liveness checks found 2 gone postings in W1 and 8 in W2, though the live counts of 31 and 52 match the kept counts exactly.",
+   "trace": 2,
+   "result": "ok"
+  },
+  {
+   "metric": "W2.liveness.gone",
+   "value": 8,
+   "sentence": "Liveness checks found 2 gone postings in W1 and 8 in W2, though the live counts of 31 and 52 match the kept counts exactly.",
+   "trace": 8,
+   "result": "ok"
+  },
+  {
+   "metric": "W1.liveness.live",
+   "value": 31,
+   "sentence": "Liveness checks found 2 gone postings in W1 and 8 in W2, though the live counts of 31 and 52 match the kept counts exactly.",
+   "trace": 31,
+   "result": "ok"
+  },
+  {
+   "metric": "W2.liveness.live",
+   "value": 52,
+   "sentence": "Liveness checks found 2 gone postings in W1 and 8 in W2, though the live counts of 31 and 52 match the kept counts exactly.",
+   "trace": 52,
+   "result": "ok"
+  },
+  {
+   "metric": "state.version_at_start",
+   "value": 2,
+   "sentence": "Shared state went from version 2 to version 4 with 1 stale write rejected, and the diff shows 245 added, 192 now gone and 0 came back, with 1896 postings remembered.",
+   "trace": 2,
+   "result": "ok"
+  },
+  {
+   "metric": "state.version_at_end",
+   "value": 4,
+   "sentence": "Shared state went from version 2 to version 4 with 1 stale write rejected, and the diff shows 245 added, 192 now gone and 0 came back, with 1896 postings remembered.",
+   "trace": 4,
+   "result": "ok"
+  },
+  {
+   "metric": "stale_writes_rejected",
+   "value": 1,
+   "sentence": "Shared state went from version 2 to version 4 with 1 stale write rejected, and the diff shows 245 added, 192 now gone and 0 came back, with 1896 postings remembered.",
+   "trace": 1,
+   "result": "ok"
+  },
+  {
+   "metric": "diff.added",
+   "value": 245,
+   "sentence": "Shared state went from version 2 to version 4 with 1 stale write rejected, and the diff shows 245 added, 192 now gone and 0 came back, with 1896 postings remembered.",
+   "trace": 245,
+   "result": "ok"
+  },
+  {
+   "metric": "diff.now_gone",
+   "value": 192,
+   "sentence": "Shared state went from version 2 to version 4 with 1 stale write rejected, and the diff shows 245 added, 192 now gone and 0 came back, with 1896 postings remembered.",
+   "trace": 192,
+   "result": "ok"
+  },
+  {
+   "metric": "diff.came_back",
+   "value": 0,
+   "sentence": "Shared state went from version 2 to version 4 with 1 stale write rejected, and the diff shows 245 added, 192 now gone and 0 came back, with 1896 postings remembered.",
+   "trace": 0,
+   "result": "ok"
+  },
+  {
+   "metric": "state.postings_remembered",
+   "value": 1896,
+   "sentence": "Shared state went from version 2 to version 4 with 1 stale write rejected, and the diff shows 245 added, 192 now gone and 0 came back, with 1896 postings remembered.",
+   "trace": 1896,
+   "result": "ok"
+  }
+ ]
+}

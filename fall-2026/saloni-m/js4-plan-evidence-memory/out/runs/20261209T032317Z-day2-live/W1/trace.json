@@ -1,0 +1,82 @@
+{
+ "run": "20261209T032317Z-day2-live",
+ "watcher": "W1",
+ "system": "greenhouse",
+ "boards": [
+  "anthropic",
+  "figma"
+ ],
+ "mode": "live",
+ "simulated_fetch_failure": false,
+ "simulated_truncated_list": false,
+ "started_utc": "2026-12-09T03:23:18+00:00",
+ "edges": {
+  "S1/S2->S3": {
+   "boards_seen": [
+    "greenhouse:anthropic",
+    "greenhouse:figma"
+   ],
+   "boards_not_seen": [],
+   "raw_sha256_recomputed_matches": [
+    true,
+    true
+   ]
+  },
+  "S3->S5": {
+   "kept": 31,
+   "filter_version": "1.0",
+   "all_kept_in_snapshot": true
+  },
+  "S4->S5,S8": {
+   "version_read": 2,
+   "sha256_read": "6606ed55503f94e4c9671a37a03831eec68aa72738a7d607c552e47560d17ad5"
+  },
+  "S5->S6": {
+   "records": 33,
+   "unique_uids": 33,
+   "every_record_has_url_status_time": true
+  },
+  "S6->S7": {
+   "replies": 5,
+   "parsed": 5,
+   "not_read_budget": 26
+  },
+  "S7->S8": {
+   "claims_labelled": 20,
+   "all_have_label_and_check": true
+  },
+  "S8->S9": {
+   "write_attempts": [
+    {
+     "expected": 2,
+     "found": 3,
+     "result": "REJECTED (stale)"
+    },
+    {
+     "expected": 3,
+     "result": "wrote v4 after re-read and re-apply"
+    }
+   ],
+   "notes_appended": 7
+  }
+ },
+ "memory_counts": [
+  {
+   "board": "greenhouse:anthropic",
+   "seen": true,
+   "new": 126,
+   "still_listed": 555,
+   "gone": 79,
+   "not_judged": 0
+  },
+  {
+   "board": "greenhouse:figma",
+   "seen": true,
+   "new": 19,
+   "still_listed": 123,
+   "gone": 18,
+   "not_judged": 0
+  }
+ ],
+ "finished_utc": "2026-12-09T03:23:54+00:00"
+}

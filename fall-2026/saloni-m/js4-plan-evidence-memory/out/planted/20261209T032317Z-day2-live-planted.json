@@ -1,0 +1,34 @@
+{
+ "PLANTED": "every value marked PLANTED was changed by this script; nothing here is agent output",
+ "run": "20261209T032317Z-day2-live",
+ "report_case": {
+  "metric": "W2.kept",
+  "trace_value": 52,
+  "PLANTED_value": 99,
+  "trace_check": {
+   "checked": 29,
+   "ok": 28,
+   "mismatch": 1,
+   "unverifiable": 0
+  },
+  "caught_rows": [
+   {
+    "metric": "W2.kept",
+    "value": 99,
+    "sentence": "W2.kept = 99",
+    "PLANTED": "was 52 in the real report",
+    "trace": 52,
+    "result": "MISMATCH"
+   }
+  ]
+ },
+ "claim_case": {
+  "uid": "greenhouse:anthropic:4613568008",
+  "real_claim": "$500,000 — $850,000 USD",
+  "real_label": "supported",
+  "PLANTED_claim": "$99,000— $850,000 USD",
+  "label": "contradicted",
+  "check": "pay-numbers-in-source",
+  "why": "claimed [99000] not among source amounts [500000, 850000]"
+ }
+}

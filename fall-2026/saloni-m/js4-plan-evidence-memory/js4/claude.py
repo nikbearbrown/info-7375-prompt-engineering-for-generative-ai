@@ -50,10 +50,14 @@ def fill(template, **parts):
     return t
 
 
-def parse_json_reply(raw):
-    """Accept a bare JSON object, or one fenced in ```json; nothing else."""
+def parse_json_reply(raw, lenient=False):
+    """Accept a bare JSON object, or one fenced in ```json. With lenient=True (C11, used only to
+    re-read saved replies), accept the first complete JSON object and report what trailed it."""
     s = (raw or "").strip()
     if s.startswith("```"):
         s = s.split("\n", 1)[1] if "\n" in s else ""
         s = s.rsplit("```", 1)[0]
-    return json.loads(s)
+    if not lenient:
+        return json.loads(s)
+    obj, end = json.JSONDecoder().raw_decode(s)
+    return dict(obj, _trailing_chars_ignored=len(s) - end)

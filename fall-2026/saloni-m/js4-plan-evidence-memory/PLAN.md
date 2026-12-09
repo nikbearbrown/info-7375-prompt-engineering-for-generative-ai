@@ -458,4 +458,12 @@ is kept as `review/attempt1-failed-auth-2026-12-09T030109Z.json`.
 | C7 | same | Mermaid generated from the block; test | item 7 |
 | C8 | same | quotes from flagged spans support nothing | item 8 |
 
+| C9 | 2026-12-09, **after the day-2 run** (later finding) | remote claims are checked against Ashby's `workplaceType`, not `isRemote` | `isRemote` was `True` on OpenAI postings whose own `workplaceType` is `Hybrid` and whose text says "3 days in the office". The check I had chosen as the independent one was wrong; Claude's reading was right. 3 of its "contradicted" labels were false. This reopens the decision in EVIDENCE.md about which check counts. |
+| C10 | same | "office" added to the work-arrangement terms; a value that starts "not stated" counts as not stated | 3 correct quotes ("in one of our offices at least 25% of the time") were labelled insufficient because the list had "in office" only |
+| C11 | same | saved replies may be re-read leniently (first JSON object; trailing text counted and reported) | one reply was valid JSON followed by stray non-JSON text; by rule it was not retried. Re-reading the saved bytes is not a new call. |
+
+The original labels from the run are kept (`verified.jsonl`); the re-check of the same saved replies
+under C9–C11 is `verified-recheck.jsonl` (`scripts/recheck_claims.py`, no network, no Claude call).
+Memory still holds the original labels.
+
 Later findings that reopen a decision will be added here, with the date.

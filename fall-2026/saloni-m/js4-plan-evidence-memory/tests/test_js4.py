@@ -125,6 +125,35 @@ class TestReviewChanges(unittest.TestCase):
         self.assertEqual(checks.check_claim(c, {"text": c["quote"]})[:2], ("insufficient", "flagged-span"))
 
 
+class TestLaterFindings(unittest.TestCase):
+    """C9-C11 in PLAN.md section 9: found in the day-2 run's output, after the run."""
+
+    def test_c9_workplace_type_not_isremote(self):
+        p = {"text": "We use a hybrid work model of 3 days in the office per week.", "remote_field": True,
+             "workplace_type": "Hybrid"}
+        self.assertEqual(checks.check_claim({"kind": "remote", "value": "hybrid"}, p)[0], "supported")
+        self.assertEqual(checks.check_claim({"kind": "remote", "value": "remote"}, p)[0], "contradicted")
+
+    def test_c9_silent_text_with_a_field_is_insufficient_not_contradicted(self):
+        p = {"text": "Build things with customers.", "workplace_type": "Hybrid"}
+        self.assertEqual(checks.check_claim({"kind": "remote", "value": "not stated"}, p)[0], "insufficient")
+
+    def test_c10_offices_counts_as_an_office_term(self):
+        q = "Currently, we expect all staff to be in one of our offices at least 25% of the time."
+        self.assertEqual(checks.check_claim({"kind": "remote", "value": "hybrid", "quote": q}, {"text": q})[0],
+                         "supported")
+
+    def test_c11_lenient_parse_reads_json_followed_by_trailing_text(self):
+        raw = '{"claims": [], "notes": "x"} trailing words'
+        with self.assertRaises(ValueError):
+            claude.parse_json_reply(raw)
+        self.assertEqual(claude.parse_json_reply(raw, lenient=True)["_trailing_chars_ignored"], len(" trailing words"))
+
+    def test_not_stated_with_explanation_is_still_not_stated(self):
+        c = {"kind": "work_authorization", "value": "not stated. It mentions relocation only.", "quote": None}
+        self.assertEqual(checks.check_claim(c, {"text": "We offer relocation."})[0], "supported")
+
+
 class TestMemory(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
