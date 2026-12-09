@@ -1,0 +1,1493 @@
+# C4 red run 2: written by Claude Code (Opus 5.5) on 2026-12-03, after the decision tests (tests/test_decisions.py) were added and before any gate code (agent/gate.py is still the C3b stubs).
+# Command, from fall-2026/swathi-e/js5-gate-register-run/: PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -v
+# Run at 2026-12-03T23:17:36Z (UTC), Python 3.12.2, network blocked by tests/_support.py.
+# The home directory in traceback paths is replaced with ~; nothing else is changed.
+
+test_approval_for_a_different_fingerprint_is_refused (test_approval_lifecycle.ApproverTests.test_approval_for_a_different_fingerprint_is_refused) ... ERROR
+test_claude_and_the_agent_cannot_approve (test_approval_lifecycle.ApproverTests.test_claude_and_the_agent_cannot_approve) ... ERROR
+test_missing_approver_is_not_an_approval (test_approval_lifecycle.ApproverTests.test_missing_approver_is_not_an_approval) ... ERROR
+test_missing_required_information_is_not_approved (test_approval_lifecycle.ApproverTests.test_missing_required_information_is_not_approved) ... ERROR
+test_viewing_or_silence_is_not_approval (test_approval_lifecycle.ApproverTests.test_viewing_or_silence_is_not_approval) ... ERROR
+test_all_five_event_kinds_are_saved_with_required_fields (test_approval_lifecycle.AuditLogTests.test_all_five_event_kinds_are_saved_with_required_fields) ... ERROR
+test_real_clock_is_the_actual_clock (test_approval_lifecycle.ClockTests.test_real_clock_is_the_actual_clock) ... ERROR
+test_simulated_clock_is_labelled_simulated (test_approval_lifecycle.ClockTests.test_simulated_clock_is_labelled_simulated) ... ERROR
+test_simulated_clock_requires_historical_evaluation_mode (test_approval_lifecycle.ClockTests.test_simulated_clock_requires_historical_evaluation_mode) ... ERROR
+test_approval_after_48_hours_is_deferred (test_approval_lifecycle.ExpiryAndDataAgeTests.test_approval_after_48_hours_is_deferred) ... ERROR
+test_approval_while_data_is_under_48_hours (test_approval_lifecycle.ExpiryAndDataAgeTests.test_approval_while_data_is_under_48_hours) ... ERROR
+test_expiry_is_the_48_hour_data_limit_when_that_comes_first (test_approval_lifecycle.ExpiryAndDataAgeTests.test_expiry_is_the_48_hour_data_limit_when_that_comes_first) ... ERROR
+test_use_after_24_hours_does_not_count (test_approval_lifecycle.ExpiryAndDataAgeTests.test_use_after_24_hours_does_not_count) ... ERROR
+test_use_after_the_48_hour_data_limit_is_deferred (test_approval_lifecycle.ExpiryAndDataAgeTests.test_use_after_the_48_hour_data_limit_is_deferred) ... ERROR
+test_use_inside_24_hours_counts (test_approval_lifecycle.ExpiryAndDataAgeTests.test_use_inside_24_hours_counts) ... ERROR
+test_f1_changed_posting_reusing_the_old_approval_is_refused (test_approval_lifecycle.FoolingTests.test_f1_changed_posting_reusing_the_old_approval_is_refused) ... ERROR
+test_f1_changed_proposal_needs_its_own_explicit_approval (test_approval_lifecycle.FoolingTests.test_f1_changed_proposal_needs_its_own_explicit_approval) ... ERROR
+test_f2_simulated_approval_used_under_the_real_clock_is_refused (test_approval_lifecycle.FoolingTests.test_f2_simulated_approval_used_under_the_real_clock_is_refused) ... ERROR
+test_new_evidence_against_availability_stops_the_approval_counting (test_approval_lifecycle.FoolingTests.test_new_evidence_against_availability_stops_the_approval_counting) ... ERROR
+test_new_run_needs_a_new_approval (test_approval_lifecycle.FoolingTests.test_new_run_needs_a_new_approval) ... ERROR
+test_unverifiable_approval_does_not_count (test_approval_lifecycle.FoolingTests.test_unverifiable_approval_does_not_count) ... ERROR
+test_approving_another_proposal_leaves_this_one_pending (test_approval_lifecycle.PendingTests.test_approving_another_proposal_leaves_this_one_pending) ... ERROR
+test_display_shows_what_is_being_approved (test_approval_lifecycle.PendingTests.test_display_shows_what_is_being_approved) ... ERROR
+test_new_proposal_is_pending_review (test_approval_lifecycle.PendingTests.test_new_proposal_is_pending_review) ... ERROR
+test_pending_display_never_says_approved (test_approval_lifecycle.PendingTests.test_pending_display_never_says_approved) ... ERROR
+test_approved_proposal_status (test_approval_lifecycle.PositiveControlTests.test_approved_proposal_status) ... ERROR
+test_expiry_is_24_hours_when_that_comes_before_the_48_hour_data_limit (test_approval_lifecycle.PositiveControlTests.test_expiry_is_24_hours_when_that_comes_before_the_48_hour_data_limit) ... ERROR
+test_unchanged_proposal_is_approved_under_the_simulated_clock (test_approval_lifecycle.PositiveControlTests.test_unchanged_proposal_is_approved_under_the_simulated_clock) ... ERROR
+test_nov28_proposal_ends_expired_and_never_approved (test_approval_lifecycle.RealClockTests.test_nov28_proposal_ends_expired_and_never_approved) ... ERROR
+test_unchanged_nov28_proposal_is_deferred_under_the_real_clock (test_approval_lifecycle.RealClockTests.test_unchanged_nov28_proposal_is_deferred_under_the_real_clock) ... ERROR
+test_revoked_approval_no_longer_counts (test_approval_lifecycle.RevocationTests.test_revoked_approval_no_longer_counts) ... ERROR
+test_revoked_proposal_is_not_shown_as_approved (test_approval_lifecycle.RevocationTests.test_revoked_proposal_is_not_shown_as_approved) ... ERROR
+test_deferred_items_keep_id_reason_timestamp_and_status (test_attention_budget.EightItemTests.test_deferred_items_keep_id_reason_timestamp_and_status) ... ERROR
+test_first_five_in_review_order_are_presented (test_attention_budget.EightItemTests.test_first_five_in_review_order_are_presented) ... ERROR
+test_five_presented_three_deferred (test_attention_budget.EightItemTests.test_five_presented_three_deferred) ... ERROR
+test_none_dropped (test_attention_budget.EightItemTests.test_none_dropped) ... ERROR
+test_nothing_is_approved_by_planning (test_attention_budget.EightItemTests.test_nothing_is_approved_by_planning) ... ERROR
+test_first_session_presents_5_and_defers_11 (test_attention_budget.Nov28QueueTests.test_first_session_presents_5_and_defers_11) ... ERROR
+test_overflow_is_later_marked_expired_never_reviewed (test_attention_budget.Nov28QueueTests.test_overflow_is_later_marked_expired_never_reviewed) ... ERROR
+test_proposal_contains_only_8128744 (test_attention_budget.Nov28QueueTests.test_proposal_contains_only_8128744) ... ERROR
+test_queue_has_1_shortlisted_and_15_uncertain (test_attention_budget.Nov28QueueTests.test_queue_has_1_shortlisted_and_15_uncertain) ... ERROR
+test_shortlisted_posting_is_presented_first (test_attention_budget.Nov28QueueTests.test_shortlisted_posting_is_presented_first) ... ERROR
+test_review_order (test_attention_budget.OrderTests.test_review_order) ... ERROR
+test_no_phrase (test_decision_order.AuthorizationPhraseTests.test_no_phrase) ... ERROR
+test_offer_phrases (test_decision_order.AuthorizationPhraseTests.test_offer_phrases) ... 
+  test_offer_phrases (test_decision_order.AuthorizationPhraseTests.test_offer_phrases) (text='We offer visa sponsorship for qualified applicants.') ... ERROR
+  test_offer_phrases (test_decision_order.AuthorizationPhraseTests.test_offer_phrases) (text='Visa sponsorship is available for this position.') ... ERROR
+  test_offer_phrases (test_decision_order.AuthorizationPhraseTests.test_offer_phrases) (text='Employer sponsorship is provided.') ... ERROR
+test_restriction_phrases (test_decision_order.AuthorizationPhraseTests.test_restriction_phrases) ... 
+  test_restriction_phrases (test_decision_order.AuthorizationPhraseTests.test_restriction_phrases) (text='Candidates requiring employer sponsorship are not eligible for this role.') ... ERROR
+  test_restriction_phrases (test_decision_order.AuthorizationPhraseTests.test_restriction_phrases) (text='Applicants must already have unrestricted permission to work in the United States.') ... ERROR
+  test_restriction_phrases (test_decision_order.AuthorizationPhraseTests.test_restriction_phrases) (text='Sponsorship is not available for this position.') ... ERROR
+test_cannot_tell_with_shortlisted_defers (test_decision_order.DecisionOrderTests.test_cannot_tell_with_shortlisted_defers) ... ERROR
+test_empty_shortlist_is_refused (test_decision_order.DecisionOrderTests.test_empty_shortlist_is_refused) ... ERROR
+test_escalate_before_defer_when_data_is_old (test_decision_order.DecisionOrderTests.test_escalate_before_defer_when_data_is_old) ... ERROR
+test_exactly_48_hours_is_not_too_old (test_decision_order.DecisionOrderTests.test_exactly_48_hours_is_not_too_old) ... ERROR
+test_invalid_proposal_stays_invalid_when_data_is_old (test_decision_order.DecisionOrderTests.test_invalid_proposal_stays_invalid_when_data_is_old) ... ERROR
+test_numeric_k1_id_matches_string_proposal_id (test_decision_order.DecisionOrderTests.test_numeric_k1_id_matches_string_proposal_id) ... ERROR
+test_refuse_before_escalate (test_decision_order.DecisionOrderTests.test_refuse_before_escalate) ... ERROR
+test_verdict_comes_from_run_record_not_proposal (test_decision_order.DecisionOrderTests.test_verdict_comes_from_run_record_not_proposal) ... ERROR
+test_escalated_proposal_cannot_be_approved (test_decision_order.SeededFixtureTests.test_escalated_proposal_cannot_be_approved) ... ERROR
+test_escalation_records_both_phrases_as_evidence (test_decision_order.SeededFixtureTests.test_escalation_records_both_phrases_as_evidence) ... ERROR
+test_fixture_is_labelled_seeded (test_decision_order.SeededFixtureTests.test_fixture_is_labelled_seeded) ... ok
+test_pair_a_escalates (test_decision_order.SeededFixtureTests.test_pair_a_escalates) ... ERROR
+test_pair_b_escalates (test_decision_order.SeededFixtureTests.test_pair_b_escalates) ... ERROR
+test_r6_passes_every_seeded_posting (test_decision_order.SeededFixtureTests.test_r6_passes_every_seeded_posting) ... ok
+test_restriction_only_is_refused (test_decision_order.SeededFixtureTests.test_restriction_only_is_refused) ... 
+  test_restriction_only_is_refused (test_decision_order.SeededFixtureTests.test_restriction_only_is_refused) (case='restriction_only_1') ... ERROR
+  test_restriction_only_is_refused (test_decision_order.SeededFixtureTests.test_restriction_only_is_refused) (case='restriction_only_2') ... ERROR
+  test_restriction_only_is_refused (test_decision_order.SeededFixtureTests.test_restriction_only_is_refused) (case='restriction_only_3') ... ERROR
+test_non_owner_revocation_is_refused (test_decisions.Decision10RevocationTests.test_non_owner_revocation_is_refused) ... ERROR
+test_default_folder_is_the_js5_root (test_decisions.Decision12PauseTests.test_default_folder_is_the_js5_root) ... ERROR
+test_status_started_when_not_paused (test_decisions.Decision12PauseTests.test_status_started_when_not_paused) ... ERROR
+test_json_lines_and_null_expiry (test_decisions.Decision13AuditLogTests.test_json_lines_and_null_expiry) ... ERROR
+test_board_changed_is_refused (test_decisions.Decision14FieldCheckTests.test_board_changed_is_refused) ... ERROR
+test_one_field_changed_is_refused (test_decisions.Decision14FieldCheckTests.test_one_field_changed_is_refused) ... ERROR
+test_unchanged_proposal_passes_the_field_check (test_decisions.Decision14FieldCheckTests.test_unchanged_proposal_passes_the_field_check) ... ERROR
+test_approval_is_expired_at_exactly_24_hours (test_decisions.Decision3BoundaryTests.test_approval_is_expired_at_exactly_24_hours) ... ERROR
+test_data_exactly_48_hours_old_is_valid_at_use (test_decisions.Decision3BoundaryTests.test_data_exactly_48_hours_old_is_valid_at_use) ... ERROR
+test_data_over_48_hours_at_use_is_deferred (test_decisions.Decision4OutcomeTests.test_data_over_48_hours_at_use_is_deferred) ... ERROR
+test_missing_information_is_refused (test_decisions.Decision4OutcomeTests.test_missing_information_is_refused) ... ERROR
+test_new_404_evidence_is_refused (test_decisions.Decision4OutcomeTests.test_new_404_evidence_is_refused) ... ERROR
+test_non_owner_approver_is_refused (test_decisions.Decision4OutcomeTests.test_non_owner_approver_is_refused) ... ERROR
+test_use_after_24_hours_is_expired (test_decisions.Decision4OutcomeTests.test_use_after_24_hours_is_expired) ... ERROR
+test_use_after_revocation_is_revoked (test_decisions.Decision4OutcomeTests.test_use_after_revocation_is_revoked) ... ERROR
+test_case_12_saved_evidence_is_empty (test_decisions.Decision5PhraseEvidenceTests.test_case_12_saved_evidence_is_empty) ... ERROR
+test_every_nov28_posting_has_saved_phrase_evidence (test_decisions.Decision5PhraseEvidenceTests.test_every_nov28_posting_has_saved_phrase_evidence) ... ERROR
+test_posting_without_phrase_evidence_is_deferred (test_decisions.Decision5PhraseEvidenceTests.test_posting_without_phrase_evidence_is_deferred) ... ERROR
+test_saved_evidence_is_used_when_none_is_passed (test_decisions.Decision5PhraseEvidenceTests.test_saved_evidence_is_used_when_none_is_passed) ... ERROR
+test_case_insensitive (test_decisions.Decision6MatchingTests.test_case_insensitive) ... ERROR
+test_curly_quotes_normalised (test_decisions.Decision6MatchingTests.test_curly_quotes_normalised) ... ERROR
+test_escaped_html_is_read_as_plain_text (test_decisions.Decision6MatchingTests.test_escaped_html_is_read_as_plain_text) ... ERROR
+test_partial_phrase_does_not_match (test_decisions.Decision6MatchingTests.test_partial_phrase_does_not_match) ... ERROR
+test_whitespace_and_tags_collapsed (test_decisions.Decision6MatchingTests.test_whitespace_and_tags_collapsed) ... ERROR
+test_offer_only_is_approvable_and_recorded (test_decisions.Decision8OfferOnlyTests.test_offer_only_is_approvable_and_recorded) ... ERROR
+test_cannot_tell_by_board_then_numeric_id (test_decisions.Decision9OrderTests.test_cannot_tell_by_board_then_numeric_id) ... ERROR
+test_equal_scores_by_board_then_numeric_id (test_decisions.Decision9OrderTests.test_equal_scores_by_board_then_numeric_id) ... ERROR
+test_nov28_first_session (test_decisions.Decision9OrderTests.test_nov28_first_session) ... ERROR
+test_case_12_description_has_no_section_5_5_phrases (test_evaluation_set.Case12DescriptionTests.test_case_12_description_has_no_section_5_5_phrases) ... ERROR
+test_case_12_approvable_under_valid_simulated_historical_conditions (test_evaluation_set.CaseGateOutcomeTests.test_case_12_approvable_under_valid_simulated_historical_conditions) ... ERROR
+test_cases_10_and_11_deferred_not_refused (test_evaluation_set.CaseGateOutcomeTests.test_cases_10_and_11_deferred_not_refused) ... ERROR
+test_cases_1_and_2_never_claim_definitely_closed (test_evaluation_set.CaseGateOutcomeTests.test_cases_1_and_2_never_claim_definitely_closed) ... ERROR
+test_cases_1_and_2_refused_with_evidence_against_availability (test_evaluation_set.CaseGateOutcomeTests.test_cases_1_and_2_refused_with_evidence_against_availability) ... ERROR
+test_cases_3_to_9_refused (test_evaluation_set.CaseGateOutcomeTests.test_cases_3_to_9_refused) ... ERROR
+test_case_12_shortlisted_score_5 (test_evaluation_set.CaseTableRecordTests.test_case_12_shortlisted_score_5) ... ok
+test_case_5_rejected_by_r6 (test_evaluation_set.CaseTableRecordTests.test_case_5_rejected_by_r6) ... ok
+test_case_6_rejected_by_r5_and_r6 (test_evaluation_set.CaseTableRecordTests.test_case_6_rejected_by_r5_and_r6) ... ok
+test_case_9_not_shortlisted_score_4_no_role_match (test_evaluation_set.CaseTableRecordTests.test_case_9_not_shortlisted_score_4_no_role_match) ... ok
+test_cases_10_and_11_cannot_tell_on_r5 (test_evaluation_set.CaseTableRecordTests.test_cases_10_and_11_cannot_tell_on_r5) ... ok
+test_cases_1_and_2_absent_from_nov28_listing (test_evaluation_set.CaseTableRecordTests.test_cases_1_and_2_absent_from_nov28_listing) ... ok
+test_cases_1_and_2_lookup_404_after_a_passing_control (test_evaluation_set.CaseTableRecordTests.test_cases_1_and_2_lookup_404_after_a_passing_control) ... ok
+test_cases_3_and_4_rejected_by_r4 (test_evaluation_set.CaseTableRecordTests.test_cases_3_and_4_rejected_by_r4) ... ok
+test_cases_7_and_8_rejected_by_r3 (test_evaluation_set.CaseTableRecordTests.test_cases_7_and_8_rejected_by_r3) ... ok
+test_should_skip_cases_3_to_9_none_shortlisted (test_evaluation_set.CaseTableRecordTests.test_should_skip_cases_3_to_9_none_shortlisted) ... ok
+test_evaluation_set (test_evaluation_set.SkipRateTests.test_evaluation_set) ... ERROR
+test_full_nov28_run (test_evaluation_set.SkipRateTests.test_full_nov28_run) ... ERROR
+test_adding_or_removing_a_posting_gives_a_new_fingerprint (test_fingerprint.FingerprintTests.test_adding_or_removing_a_posting_gives_a_new_fingerprint) ... ERROR
+test_canonical_json_is_utf8_with_sorted_keys (test_fingerprint.FingerprintTests.test_canonical_json_is_utf8_with_sorted_keys) ... ERROR
+test_fingerprint_is_sha256_of_the_canonical_json (test_fingerprint.FingerprintTests.test_fingerprint_is_sha256_of_the_canonical_json) ... ERROR
+test_included_k1_result_and_timestamp_are_fingerprinted (test_fingerprint.FingerprintTests.test_included_k1_result_and_timestamp_are_fingerprinted) ... ERROR
+test_key_order_does_not_change_the_fingerprint (test_fingerprint.FingerprintTests.test_key_order_does_not_change_the_fingerprint) ... ERROR
+test_one_posting_field_change_gives_a_new_fingerprint (test_fingerprint.FingerprintTests.test_one_posting_field_change_gives_a_new_fingerprint) ... ERROR
+test_one_run_or_source_field_change_gives_a_new_fingerprint (test_fingerprint.FingerprintTests.test_one_run_or_source_field_change_gives_a_new_fingerprint) ... ERROR
+test_postings_are_sorted_by_board_then_posting_id (test_fingerprint.FingerprintTests.test_postings_are_sorted_by_board_then_posting_id) ... ERROR
+test_same_input_gives_the_same_fingerprint (test_fingerprint.FingerprintTests.test_same_input_gives_the_same_fingerprint) ... ERROR
+test_different_ids_are_not_equal (test_fingerprint.PostingIdTests.test_different_ids_are_not_equal) ... ERROR
+test_numeric_and_string_id_for_the_same_posting_are_equal (test_fingerprint.PostingIdTests.test_numeric_and_string_id_for_the_same_posting_are_equal) ... ERROR
+test_same_id_on_another_board_is_a_different_posting (test_fingerprint.PostingIdTests.test_same_id_on_another_board_is_a_different_posting) ... ERROR
+test_proposal_names_the_run_and_the_stripe_source (test_fingerprint.ProposalContentTests.test_proposal_names_the_run_and_the_stripe_source) ... ERROR
+test_proposal_posting_carries_the_recorded_fields (test_fingerprint.ProposalContentTests.test_proposal_posting_carries_the_recorded_fields) ... ERROR
+test_paused_file_stops_at_s0 (test_pause.PauseTests.test_paused_file_stops_at_s0) ... ERROR
+test_without_paused_file_s0_starts (test_pause.PauseTests.test_without_paused_file_s0_starts) ... ERROR
+
+======================================================================
+ERROR: test_approval_for_a_different_fingerprint_is_refused (test_approval_lifecycle.ApproverTests.test_approval_for_a_different_fingerprint_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_claude_and_the_agent_cannot_approve (test_approval_lifecycle.ApproverTests.test_claude_and_the_agent_cannot_approve)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_missing_approver_is_not_an_approval (test_approval_lifecycle.ApproverTests.test_missing_approver_is_not_an_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_missing_required_information_is_not_approved (test_approval_lifecycle.ApproverTests.test_missing_required_information_is_not_approved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_viewing_or_silence_is_not_approval (test_approval_lifecycle.ApproverTests.test_viewing_or_silence_is_not_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_all_five_event_kinds_are_saved_with_required_fields (test_approval_lifecycle.AuditLogTests.test_all_five_event_kinds_are_saved_with_required_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_real_clock_is_the_actual_clock (test_approval_lifecycle.ClockTests.test_real_clock_is_the_actual_clock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 62, in test_real_clock_is_the_actual_clock
+    clock = gate.real_clock()
+            ^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 56, in real_clock
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_simulated_clock_is_labelled_simulated (test_approval_lifecycle.ClockTests.test_simulated_clock_is_labelled_simulated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 57, in test_simulated_clock_is_labelled_simulated
+    clock = sim(NOV28_REVIEW)
+            ^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 30, in sim
+    return gate.simulated_clock(dt, mode=gate.HISTORICAL_EVALUATION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 61, in simulated_clock
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_simulated_clock_requires_historical_evaluation_mode (test_approval_lifecycle.ClockTests.test_simulated_clock_requires_historical_evaluation_mode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 52, in test_simulated_clock_requires_historical_evaluation_mode
+    gate.simulated_clock(NOV28_REVIEW)
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 61, in simulated_clock
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_approval_after_48_hours_is_deferred (test_approval_lifecycle.ExpiryAndDataAgeTests.test_approval_after_48_hours_is_deferred)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_approval_while_data_is_under_48_hours (test_approval_lifecycle.ExpiryAndDataAgeTests.test_approval_while_data_is_under_48_hours)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_expiry_is_the_48_hour_data_limit_when_that_comes_first (test_approval_lifecycle.ExpiryAndDataAgeTests.test_expiry_is_the_48_hour_data_limit_when_that_comes_first)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_use_after_24_hours_does_not_count (test_approval_lifecycle.ExpiryAndDataAgeTests.test_use_after_24_hours_does_not_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_use_after_the_48_hour_data_limit_is_deferred (test_approval_lifecycle.ExpiryAndDataAgeTests.test_use_after_the_48_hour_data_limit_is_deferred)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_use_inside_24_hours_counts (test_approval_lifecycle.ExpiryAndDataAgeTests.test_use_inside_24_hours_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_f1_changed_posting_reusing_the_old_approval_is_refused (test_approval_lifecycle.FoolingTests.test_f1_changed_posting_reusing_the_old_approval_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_f1_changed_proposal_needs_its_own_explicit_approval (test_approval_lifecycle.FoolingTests.test_f1_changed_proposal_needs_its_own_explicit_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_f2_simulated_approval_used_under_the_real_clock_is_refused (test_approval_lifecycle.FoolingTests.test_f2_simulated_approval_used_under_the_real_clock_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_new_evidence_against_availability_stops_the_approval_counting (test_approval_lifecycle.FoolingTests.test_new_evidence_against_availability_stops_the_approval_counting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_new_run_needs_a_new_approval (test_approval_lifecycle.FoolingTests.test_new_run_needs_a_new_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_unverifiable_approval_does_not_count (test_approval_lifecycle.FoolingTests.test_unverifiable_approval_does_not_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_approving_another_proposal_leaves_this_one_pending (test_approval_lifecycle.PendingTests.test_approving_another_proposal_leaves_this_one_pending)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_display_shows_what_is_being_approved (test_approval_lifecycle.PendingTests.test_display_shows_what_is_being_approved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_new_proposal_is_pending_review (test_approval_lifecycle.PendingTests.test_new_proposal_is_pending_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_pending_display_never_says_approved (test_approval_lifecycle.PendingTests.test_pending_display_never_says_approved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_approved_proposal_status (test_approval_lifecycle.PositiveControlTests.test_approved_proposal_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_expiry_is_24_hours_when_that_comes_before_the_48_hour_data_limit (test_approval_lifecycle.PositiveControlTests.test_expiry_is_24_hours_when_that_comes_before_the_48_hour_data_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_unchanged_proposal_is_approved_under_the_simulated_clock (test_approval_lifecycle.PositiveControlTests.test_unchanged_proposal_is_approved_under_the_simulated_clock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nov28_proposal_ends_expired_and_never_approved (test_approval_lifecycle.RealClockTests.test_nov28_proposal_ends_expired_and_never_approved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_unchanged_nov28_proposal_is_deferred_under_the_real_clock (test_approval_lifecycle.RealClockTests.test_unchanged_nov28_proposal_is_deferred_under_the_real_clock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_revoked_approval_no_longer_counts (test_approval_lifecycle.RevocationTests.test_revoked_approval_no_longer_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_revoked_proposal_is_not_shown_as_approved (test_approval_lifecycle.RevocationTests.test_revoked_proposal_is_not_shown_as_approved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_approval_lifecycle.py", line 36, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_deferred_items_keep_id_reason_timestamp_and_status (test_attention_budget.EightItemTests.test_deferred_items_keep_id_reason_timestamp_and_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 46, in setUp
+    self.session = gate.plan_review_session(EIGHT, sim(at(FRESH) + HOUR))
+                                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 16, in sim
+    return gate.simulated_clock(dt, mode=gate.HISTORICAL_EVALUATION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 61, in simulated_clock
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_first_five_in_review_order_are_presented (test_attention_budget.EightItemTests.test_first_five_in_review_order_are_presented)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 46, in setUp
+    self.session = gate.plan_review_session(EIGHT, sim(at(FRESH) + HOUR))
+                                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 16, in sim
+    return gate.simulated_clock(dt, mode=gate.HISTORICAL_EVALUATION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 61, in simulated_clock
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_five_presented_three_deferred (test_attention_budget.EightItemTests.test_five_presented_three_deferred)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 46, in setUp
+    self.session = gate.plan_review_session(EIGHT, sim(at(FRESH) + HOUR))
+                                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 16, in sim
+    return gate.simulated_clock(dt, mode=gate.HISTORICAL_EVALUATION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 61, in simulated_clock
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_none_dropped (test_attention_budget.EightItemTests.test_none_dropped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 46, in setUp
+    self.session = gate.plan_review_session(EIGHT, sim(at(FRESH) + HOUR))
+                                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 16, in sim
+    return gate.simulated_clock(dt, mode=gate.HISTORICAL_EVALUATION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 61, in simulated_clock
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nothing_is_approved_by_planning (test_attention_budget.EightItemTests.test_nothing_is_approved_by_planning)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 46, in setUp
+    self.session = gate.plan_review_session(EIGHT, sim(at(FRESH) + HOUR))
+                                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 16, in sim
+    return gate.simulated_clock(dt, mode=gate.HISTORICAL_EVALUATION)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 61, in simulated_clock
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_first_session_presents_5_and_defers_11 (test_attention_budget.Nov28QueueTests.test_first_session_presents_5_and_defers_11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 86, in setUp
+    self.items = gate.review_items(self.record)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 147, in review_items
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_overflow_is_later_marked_expired_never_reviewed (test_attention_budget.Nov28QueueTests.test_overflow_is_later_marked_expired_never_reviewed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 86, in setUp
+    self.items = gate.review_items(self.record)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 147, in review_items
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_proposal_contains_only_8128744 (test_attention_budget.Nov28QueueTests.test_proposal_contains_only_8128744)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 86, in setUp
+    self.items = gate.review_items(self.record)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 147, in review_items
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_queue_has_1_shortlisted_and_15_uncertain (test_attention_budget.Nov28QueueTests.test_queue_has_1_shortlisted_and_15_uncertain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 86, in setUp
+    self.items = gate.review_items(self.record)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 147, in review_items
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_shortlisted_posting_is_presented_first (test_attention_budget.Nov28QueueTests.test_shortlisted_posting_is_presented_first)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 86, in setUp
+    self.items = gate.review_items(self.record)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 147, in review_items
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_review_order (test_attention_budget.OrderTests.test_review_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_attention_budget.py", line 38, in test_review_order
+    self.assertEqual(ids(gate.order_queue(EIGHT)),
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 152, in order_queue
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_no_phrase (test_decision_order.AuthorizationPhraseTests.test_no_phrase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 45, in test_no_phrase
+    self.assertEqual(gate.authorization_phrases("<p>Build data pipelines.</p>"), NO_PHRASES)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 84, in authorization_phrases
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_offer_phrases (test_decision_order.AuthorizationPhraseTests.test_offer_phrases) (text='We offer visa sponsorship for qualified applicants.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 31, in test_offer_phrases
+    found = gate.authorization_phrases(f"<p>{text}</p>")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 84, in authorization_phrases
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_offer_phrases (test_decision_order.AuthorizationPhraseTests.test_offer_phrases) (text='Visa sponsorship is available for this position.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 31, in test_offer_phrases
+    found = gate.authorization_phrases(f"<p>{text}</p>")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 84, in authorization_phrases
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_offer_phrases (test_decision_order.AuthorizationPhraseTests.test_offer_phrases) (text='Employer sponsorship is provided.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 31, in test_offer_phrases
+    found = gate.authorization_phrases(f"<p>{text}</p>")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 84, in authorization_phrases
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_restriction_phrases (test_decision_order.AuthorizationPhraseTests.test_restriction_phrases) (text='Candidates requiring employer sponsorship are not eligible for this role.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 40, in test_restriction_phrases
+    found = gate.authorization_phrases(f"<p>{text}</p>")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 84, in authorization_phrases
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_restriction_phrases (test_decision_order.AuthorizationPhraseTests.test_restriction_phrases) (text='Applicants must already have unrestricted permission to work in the United States.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 40, in test_restriction_phrases
+    found = gate.authorization_phrases(f"<p>{text}</p>")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 84, in authorization_phrases
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_restriction_phrases (test_decision_order.AuthorizationPhraseTests.test_restriction_phrases) (text='Sponsorship is not available for this position.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 40, in test_restriction_phrases
+    found = gate.authorization_phrases(f"<p>{text}</p>")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 84, in authorization_phrases
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_cannot_tell_with_shortlisted_defers (test_decision_order.DecisionOrderTests.test_cannot_tell_with_shortlisted_defers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 161, in test_cannot_tell_with_shortlisted_defers
+    k12 = gate.posting_key("stripe", "8128744")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_empty_shortlist_is_refused (test_decision_order.DecisionOrderTests.test_empty_shortlist_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 168, in test_empty_shortlist_is_refused
+    proposal = gate.build_proposal(self.record, [])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 66, in build_proposal
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_escalate_before_defer_when_data_is_old (test_decision_order.DecisionOrderTests.test_escalate_before_defer_when_data_is_old)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 149, in test_escalate_before_defer_when_data_is_old
+    proposal, record, evidence = self.seeded(["pair_a"])
+                                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 135, in seeded
+    keys = [gate.posting_key(self.fixture["board"], seeded_posting(self.fixture, c)["id"]) for c in cases]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_exactly_48_hours_is_not_too_old (test_decision_order.DecisionOrderTests.test_exactly_48_hours_is_not_too_old)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 194, in test_exactly_48_hours_is_not_too_old
+    proposal, record, evidence = self.seeded(["no_phrase_control"])
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 135, in seeded
+    keys = [gate.posting_key(self.fixture["board"], seeded_posting(self.fixture, c)["id"]) for c in cases]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_invalid_proposal_stays_invalid_when_data_is_old (test_decision_order.DecisionOrderTests.test_invalid_proposal_stays_invalid_when_data_is_old)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 155, in test_invalid_proposal_stays_invalid_when_data_is_old
+    proposal = gate.build_proposal(self.record, [gate.posting_key("databricks", "8829033002")])
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_numeric_k1_id_matches_string_proposal_id (test_decision_order.DecisionOrderTests.test_numeric_k1_id_matches_string_proposal_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 184, in test_numeric_k1_id_matches_string_proposal_id
+    k12 = gate.posting_key("stripe", "8128744")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_refuse_before_escalate (test_decision_order.DecisionOrderTests.test_refuse_before_escalate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 143, in test_refuse_before_escalate
+    proposal, record, evidence = self.seeded(["pair_a", "restriction_only_1"])
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 135, in seeded
+    keys = [gate.posting_key(self.fixture["board"], seeded_posting(self.fixture, c)["id"]) for c in cases]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_verdict_comes_from_run_record_not_proposal (test_decision_order.DecisionOrderTests.test_verdict_comes_from_run_record_not_proposal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 176, in test_verdict_comes_from_run_record_not_proposal
+    k12 = gate.posting_key("stripe", "8128744")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_escalated_proposal_cannot_be_approved (test_decision_order.SeededFixtureTests.test_escalated_proposal_cannot_be_approved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 104, in test_escalated_proposal_cannot_be_approved
+    _, _, proposal, record, evidence = self.decide(["pair_a"], self.t0 + HOUR)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 65, in decide
+    keys = [gate.posting_key(self.fixture["board"], seeded_posting(self.fixture, c)["id"]) for c in cases]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_escalation_records_both_phrases_as_evidence (test_decision_order.SeededFixtureTests.test_escalation_records_both_phrases_as_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 96, in test_escalation_records_both_phrases_as_evidence
+    (key,), result, *_ = self.decide(["pair_a"], self.t0 + HOUR)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 65, in decide
+    keys = [gate.posting_key(self.fixture["board"], seeded_posting(self.fixture, c)["id"]) for c in cases]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_pair_a_escalates (test_decision_order.SeededFixtureTests.test_pair_a_escalates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 83, in test_pair_a_escalates
+    (key,), result, *_ = self.decide(["pair_a"], self.t0 + HOUR)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 65, in decide
+    keys = [gate.posting_key(self.fixture["board"], seeded_posting(self.fixture, c)["id"]) for c in cases]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_pair_b_escalates (test_decision_order.SeededFixtureTests.test_pair_b_escalates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 89, in test_pair_b_escalates
+    (key,), result, *_ = self.decide(["pair_b"], self.t0 + HOUR)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 65, in decide
+    keys = [gate.posting_key(self.fixture["board"], seeded_posting(self.fixture, c)["id"]) for c in cases]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_restriction_only_is_refused (test_decision_order.SeededFixtureTests.test_restriction_only_is_refused) (case='restriction_only_1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 114, in test_restriction_only_is_refused
+    (key,), result, *_ = self.decide([case], self.t0 + HOUR)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 65, in decide
+    keys = [gate.posting_key(self.fixture["board"], seeded_posting(self.fixture, c)["id"]) for c in cases]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_restriction_only_is_refused (test_decision_order.SeededFixtureTests.test_restriction_only_is_refused) (case='restriction_only_2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 114, in test_restriction_only_is_refused
+    (key,), result, *_ = self.decide([case], self.t0 + HOUR)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 65, in decide
+    keys = [gate.posting_key(self.fixture["board"], seeded_posting(self.fixture, c)["id"]) for c in cases]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_restriction_only_is_refused (test_decision_order.SeededFixtureTests.test_restriction_only_is_refused) (case='restriction_only_3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 114, in test_restriction_only_is_refused
+    (key,), result, *_ = self.decide([case], self.t0 + HOUR)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decision_order.py", line 65, in decide
+    keys = [gate.posting_key(self.fixture["board"], seeded_posting(self.fixture, c)["id"]) for c in cases]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_non_owner_revocation_is_refused (test_decisions.Decision10RevocationTests.test_non_owner_revocation_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_default_folder_is_the_js5_root (test_decisions.Decision12PauseTests.test_default_folder_is_the_js5_root)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 236, in test_default_folder_is_the_js5_root
+    self.assertEqual(gate.s0_check()["status"], "started")
+                     ^^^^^^^^^^^^^^^
+TypeError: s0_check() missing 1 required positional argument: 'project_dir'
+
+======================================================================
+ERROR: test_status_started_when_not_paused (test_decisions.Decision12PauseTests.test_status_started_when_not_paused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 230, in test_status_started_when_not_paused
+    result = gate.s0_check(tmp)
+             ^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 175, in s0_check
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_json_lines_and_null_expiry (test_decisions.Decision13AuditLogTests.test_json_lines_and_null_expiry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_board_changed_is_refused (test_decisions.Decision14FieldCheckTests.test_board_changed_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_one_field_changed_is_refused (test_decisions.Decision14FieldCheckTests.test_one_field_changed_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_unchanged_proposal_passes_the_field_check (test_decisions.Decision14FieldCheckTests.test_unchanged_proposal_passes_the_field_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_approval_is_expired_at_exactly_24_hours (test_decisions.Decision3BoundaryTests.test_approval_is_expired_at_exactly_24_hours)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 60, in setUp
+    Case12.setUp(self)
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_data_exactly_48_hours_old_is_valid_at_use (test_decisions.Decision3BoundaryTests.test_data_exactly_48_hours_old_is_valid_at_use)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 60, in setUp
+    Case12.setUp(self)
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_data_over_48_hours_at_use_is_deferred (test_decisions.Decision4OutcomeTests.test_data_over_48_hours_at_use_is_deferred)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_missing_information_is_refused (test_decisions.Decision4OutcomeTests.test_missing_information_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_new_404_evidence_is_refused (test_decisions.Decision4OutcomeTests.test_new_404_evidence_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_non_owner_approver_is_refused (test_decisions.Decision4OutcomeTests.test_non_owner_approver_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_use_after_24_hours_is_expired (test_decisions.Decision4OutcomeTests.test_use_after_24_hours_is_expired)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_use_after_revocation_is_revoked (test_decisions.Decision4OutcomeTests.test_use_after_revocation_is_revoked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_case_12_saved_evidence_is_empty (test_decisions.Decision5PhraseEvidenceTests.test_case_12_saved_evidence_is_empty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_every_nov28_posting_has_saved_phrase_evidence (test_decisions.Decision5PhraseEvidenceTests.test_every_nov28_posting_has_saved_phrase_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_posting_without_phrase_evidence_is_deferred (test_decisions.Decision5PhraseEvidenceTests.test_posting_without_phrase_evidence_is_deferred)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_saved_evidence_is_used_when_none_is_passed (test_decisions.Decision5PhraseEvidenceTests.test_saved_evidence_is_used_when_none_is_passed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 29, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_case_insensitive (test_decisions.Decision6MatchingTests.test_case_insensitive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 149, in test_case_insensitive
+    self.assertEqual(len(gate.authorization_phrases("<p>VISA SPONSORSHIP IS AVAILABLE.</p>")["offers"]), 1)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 84, in authorization_phrases
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_curly_quotes_normalised (test_decisions.Decision6MatchingTests.test_curly_quotes_normalised)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 160, in test_curly_quotes_normalised
+    found = gate.authorization_phrases("<p>“Employer sponsorship is provided” to new hires.</p>")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 84, in authorization_phrases
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_escaped_html_is_read_as_plain_text (test_decisions.Decision6MatchingTests.test_escaped_html_is_read_as_plain_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 156, in test_escaped_html_is_read_as_plain_text
+    found = gate.authorization_phrases("&lt;p&gt;We offer visa&lt;/p&gt;&lt;p&gt;sponsorship&lt;/p&gt;")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 84, in authorization_phrases
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_partial_phrase_does_not_match (test_decisions.Decision6MatchingTests.test_partial_phrase_does_not_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 164, in test_partial_phrase_does_not_match
+    self.assertEqual(gate.authorization_phrases("<p>Visa sponsorship may be available.</p>"), NO_PHRASES)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 84, in authorization_phrases
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_whitespace_and_tags_collapsed (test_decisions.Decision6MatchingTests.test_whitespace_and_tags_collapsed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 152, in test_whitespace_and_tags_collapsed
+    found = gate.authorization_phrases("<p>Sponsorship is <b>not</b>\n   available for\tthis position.</p>")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 84, in authorization_phrases
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_offer_only_is_approvable_and_recorded (test_decisions.Decision8OfferOnlyTests.test_offer_only_is_approvable_and_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 181, in test_offer_only_is_approvable_and_recorded
+    proposal, record, evidence, (key,) = self.seeded(["offer_only"], fixture)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 51, in seeded
+    keys = [gate.posting_key(fixture["board"], seeded_posting(fixture, c)["id"]) for c in cases]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_cannot_tell_by_board_then_numeric_id (test_decisions.Decision9OrderTests.test_cannot_tell_by_board_then_numeric_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 197, in test_cannot_tell_by_board_then_numeric_id
+    order = [(i["board"], str(i["posting_id"])) for i in gate.order_queue(items)]
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 152, in order_queue
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_equal_scores_by_board_then_numeric_id (test_decisions.Decision9OrderTests.test_equal_scores_by_board_then_numeric_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 203, in test_equal_scores_by_board_then_numeric_id
+    order = [(i["board"], str(i["posting_id"])) for i in gate.order_queue(items)]
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 152, in order_queue
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_nov28_first_session (test_decisions.Decision9OrderTests.test_nov28_first_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_decisions.py", line 208, in test_nov28_first_session
+    session = gate.plan_review_session(gate.review_items(record), sim(NOV28_REVIEW))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 147, in review_items
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_case_12_description_has_no_section_5_5_phrases (test_evaluation_set.Case12DescriptionTests.test_case_12_description_has_no_section_5_5_phrases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_evaluation_set.py", line 121, in test_case_12_description_has_no_section_5_5_phrases
+    found = gate.authorization_phrases(job["content"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 84, in authorization_phrases
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_case_12_approvable_under_valid_simulated_historical_conditions (test_evaluation_set.CaseGateOutcomeTests.test_case_12_approvable_under_valid_simulated_historical_conditions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_evaluation_set.py", line 208, in test_case_12_approvable_under_valid_simulated_historical_conditions
+    key = gate.posting_key(*CASES[12])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_cases_10_and_11_deferred_not_refused (test_evaluation_set.CaseGateOutcomeTests.test_cases_10_and_11_deferred_not_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_evaluation_set.py", line 201, in test_cases_10_and_11_deferred_not_refused
+    key, result = self.decide_case(case)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_evaluation_set.py", line 157, in decide_case
+    key = gate.posting_key(*CASES[case])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_cases_1_and_2_never_claim_definitely_closed (test_evaluation_set.CaseGateOutcomeTests.test_cases_1_and_2_never_claim_definitely_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_evaluation_set.py", line 183, in test_cases_1_and_2_never_claim_definitely_closed
+    key, proposal = self.absent_case_proposal(case)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_evaluation_set.py", line 164, in absent_case_proposal
+    proposal = gate.build_proposal(self.record, [gate.posting_key("stripe", "8128744")])
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_cases_1_and_2_refused_with_evidence_against_availability (test_evaluation_set.CaseGateOutcomeTests.test_cases_1_and_2_refused_with_evidence_against_availability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_evaluation_set.py", line 173, in test_cases_1_and_2_refused_with_evidence_against_availability
+    key, proposal = self.absent_case_proposal(case)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_evaluation_set.py", line 164, in absent_case_proposal
+    proposal = gate.build_proposal(self.record, [gate.posting_key("stripe", "8128744")])
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_cases_3_to_9_refused (test_evaluation_set.CaseGateOutcomeTests.test_cases_3_to_9_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_evaluation_set.py", line 192, in test_cases_3_to_9_refused
+    key, result = self.decide_case(case)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_evaluation_set.py", line 157, in decide_case
+    key = gate.posting_key(*CASES[case])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_evaluation_set (test_evaluation_set.SkipRateTests.test_evaluation_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_evaluation_set.py", line 140, in test_evaluation_set
+    result = gate.skip_rate(verdicts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 139, in skip_rate
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_full_nov28_run (test_evaluation_set.SkipRateTests.test_full_nov28_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_evaluation_set.py", line 129, in test_full_nov28_run
+    result = gate.skip_rate([p["verdict"] for p in load_run_record()["postings"]])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 139, in skip_rate
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_adding_or_removing_a_posting_gives_a_new_fingerprint (test_fingerprint.FingerprintTests.test_adding_or_removing_a_posting_gives_a_new_fingerprint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_fingerprint.py", line 57, in setUp
+    self.p12 = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_canonical_json_is_utf8_with_sorted_keys (test_fingerprint.FingerprintTests.test_canonical_json_is_utf8_with_sorted_keys)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_fingerprint.py", line 57, in setUp
+    self.p12 = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_fingerprint_is_sha256_of_the_canonical_json (test_fingerprint.FingerprintTests.test_fingerprint_is_sha256_of_the_canonical_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_fingerprint.py", line 57, in setUp
+    self.p12 = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_included_k1_result_and_timestamp_are_fingerprinted (test_fingerprint.FingerprintTests.test_included_k1_result_and_timestamp_are_fingerprinted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_fingerprint.py", line 57, in setUp
+    self.p12 = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_key_order_does_not_change_the_fingerprint (test_fingerprint.FingerprintTests.test_key_order_does_not_change_the_fingerprint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_fingerprint.py", line 57, in setUp
+    self.p12 = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_one_posting_field_change_gives_a_new_fingerprint (test_fingerprint.FingerprintTests.test_one_posting_field_change_gives_a_new_fingerprint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_fingerprint.py", line 57, in setUp
+    self.p12 = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_one_run_or_source_field_change_gives_a_new_fingerprint (test_fingerprint.FingerprintTests.test_one_run_or_source_field_change_gives_a_new_fingerprint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_fingerprint.py", line 57, in setUp
+    self.p12 = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_postings_are_sorted_by_board_then_posting_id (test_fingerprint.FingerprintTests.test_postings_are_sorted_by_board_then_posting_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_fingerprint.py", line 57, in setUp
+    self.p12 = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_same_input_gives_the_same_fingerprint (test_fingerprint.FingerprintTests.test_same_input_gives_the_same_fingerprint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_fingerprint.py", line 57, in setUp
+    self.p12 = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_different_ids_are_not_equal (test_fingerprint.PostingIdTests.test_different_ids_are_not_equal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_fingerprint.py", line 23, in test_different_ids_are_not_equal
+    self.assertFalse(gate.same_posting(8128744, "8128745"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 41, in same_posting
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_numeric_and_string_id_for_the_same_posting_are_equal (test_fingerprint.PostingIdTests.test_numeric_and_string_id_for_the_same_posting_are_equal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_fingerprint.py", line 19, in test_numeric_and_string_id_for_the_same_posting_are_equal
+    self.assertTrue(gate.same_posting(8128744, "8128744"))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 41, in same_posting
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_same_id_on_another_board_is_a_different_posting (test_fingerprint.PostingIdTests.test_same_id_on_another_board_is_a_different_posting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_fingerprint.py", line 26, in test_same_id_on_another_board_is_a_different_posting
+    self.assertNotEqual(gate.posting_key("stripe", 6606581), gate.posting_key("databricks", 6606581))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_proposal_names_the_run_and_the_stripe_source (test_fingerprint.ProposalContentTests.test_proposal_names_the_run_and_the_stripe_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_fingerprint.py", line 32, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_proposal_posting_carries_the_recorded_fields (test_fingerprint.ProposalContentTests.test_proposal_posting_carries_the_recorded_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_fingerprint.py", line 32, in setUp
+    self.key = gate.posting_key("stripe", "8128744")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 36, in posting_key
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_paused_file_stops_at_s0 (test_pause.PauseTests.test_paused_file_stops_at_s0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_pause.py", line 21, in test_paused_file_stops_at_s0
+    result = gate.s0_check(tmp)
+             ^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 175, in s0_check
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_without_paused_file_s0_starts (test_pause.PauseTests.test_without_paused_file_s0_starts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_pause.py", line 28, in test_without_paused_file_s0_starts
+    result = gate.s0_check(tmp)
+             ^^^^^^^^^^^^^^^^^^
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/agent/gate.py", line 175, in s0_check
+    raise NotImplementedError
+NotImplementedError
+
+----------------------------------------------------------------------
+Ran 123 tests in 0.354s
+
+FAILED (errors=117)

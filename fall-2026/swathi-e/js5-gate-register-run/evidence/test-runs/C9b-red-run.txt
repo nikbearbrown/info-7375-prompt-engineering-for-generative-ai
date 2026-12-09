@@ -1,0 +1,44 @@
+# C9b red run. Written by Claude Code (Opus 5.5) after the expected-value 6 and 7 tests in tests/test_run_record_binding.py and before the gate change (review finding 1).
+# Command (from the JS5 folder): PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests
+# Run at (UTC): 2026-12-06T02:38:33Z; Python 3.12.2; home path replaced with ~
+
+..................................................................................................................................FFFF..........
+======================================================================
+FAIL: test_check_use_without_the_run_record_fails (test_run_record_binding.CheckUseRequiresRunRecordTests.test_check_use_without_the_run_record_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_run_record_binding.py", line 161, in test_check_use_without_the_run_record_fails
+    with self.assertRaises(TypeError):
+AssertionError: TypeError not raised
+
+======================================================================
+FAIL: test_approve_refuses_a_missing_board_source (test_run_record_binding.MissingSourceTests.test_approve_refuses_a_missing_board_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_run_record_binding.py", line 141, in test_approve_refuses_a_missing_board_source
+    self.assertNotEqual(event["event"], "approval")
+AssertionError: 'approval' == 'approval'
+
+======================================================================
+FAIL: test_check_use_refuses_an_approval_of_a_missing_board_source (test_run_record_binding.MissingSourceTests.test_check_use_refuses_an_approval_of_a_missing_board_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_run_record_binding.py", line 150, in test_check_use_refuses_an_approval_of_a_missing_board_source
+    self.assertFalse(result["valid"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_decide_refuses_a_missing_board_source (test_run_record_binding.MissingSourceTests.test_decide_refuses_a_missing_board_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_run_record_binding.py", line 135, in test_decide_refuses_a_missing_board_source
+    self.assertEqual(result["outcome"], gate.REFUSE)
+AssertionError: 'APPROVABLE' != 'REFUSE'
+- APPROVABLE
++ REFUSE
+
+
+----------------------------------------------------------------------
+Ran 144 tests in 0.457s
+
+FAILED (failures=4)

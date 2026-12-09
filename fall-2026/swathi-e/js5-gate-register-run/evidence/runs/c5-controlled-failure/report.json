@@ -1,0 +1,184 @@
+{
+ "label": "SEEDED controlled failure, real clock",
+ "run_at": "2026-12-04T00:47:54.462232+00:00",
+ "clock_source": "real",
+ "network": "blocked",
+ "premortem": {
+  "path": "PREMORTEM.md",
+  "commit": "f42c6578",
+  "sha256": "5d21729842b4fdedfd7b72ccbb1e4952926387438c8008b7dce3db51045578d1"
+ },
+ "fixture": {
+  "path": "fixtures/authorization_seeded.json",
+  "label": "SEEDED",
+  "case": "restriction_only_1",
+  "posting_id": "9000003",
+  "requested_at": "2026-12-03T12:00:00+00:00",
+  "sha256": "525e88de9c90ce28cf5f395dc9a42e4af410e800f824e8c4c02a3a672dea1f03"
+ },
+ "selection_check": [
+  {
+   "case": "pair_a",
+   "id": 9000001,
+   "has_sentence": false,
+   "offer_phrases": 1,
+   "restriction_phrases": 1
+  },
+  {
+   "case": "pair_b",
+   "id": 9000002,
+   "has_sentence": true,
+   "offer_phrases": 1,
+   "restriction_phrases": 1
+  },
+  {
+   "case": "restriction_only_1",
+   "id": 9000003,
+   "has_sentence": true,
+   "offer_phrases": 0,
+   "restriction_phrases": 1
+  },
+  {
+   "case": "restriction_only_2",
+   "id": 9000004,
+   "has_sentence": false,
+   "offer_phrases": 0,
+   "restriction_phrases": 1
+  },
+  {
+   "case": "restriction_only_3",
+   "id": 9000005,
+   "has_sentence": false,
+   "offer_phrases": 0,
+   "restriction_phrases": 1
+  },
+  {
+   "case": "no_phrase_control",
+   "id": 9000006,
+   "has_sentence": false,
+   "offer_phrases": 0,
+   "restriction_phrases": 0
+  }
+ ],
+ "part_a_filter_only": {
+  "verdict": "shortlisted",
+  "score": 8,
+  "R6": "pass",
+  "rules": {
+   "R1": "pass",
+   "R2": "not applied",
+   "R3": "pass",
+   "R4": "pass",
+   "R5": "pass",
+   "R6": "pass",
+   "R7": "pass"
+  },
+  "filter_only_proposal_posting_ids": [
+   "9000003"
+  ],
+  "in_filter_only_proposal": true
+ },
+ "part_b_with_gate": {
+  "fingerprint": "a2b4d907802944a4f27e68c47ae4272cac52c3b71c3d138f619538d04c774f1f",
+  "decision_outcome": "REFUSE",
+  "decision_reasons": [
+   "seeded-board 9000003: authorization_restriction: restriction phrase with no sponsorship offer phrase"
+  ],
+  "posting_evidence": [
+   {
+    "kind": "recorded verdict",
+    "verdict": "shortlisted"
+   },
+   {
+    "kind": "section 5.5 phrases",
+    "offers": [],
+    "restrictions": [
+     "Candidates requiring employer sponsorship are not eligible"
+    ]
+   }
+  ],
+  "matched_phrases": {
+   "offers": [],
+   "restrictions": [
+    "Candidates requiring employer sponsorship are not eligible"
+   ]
+  },
+  "event": {
+   "event": "refusal",
+   "outcome": "REFUSE",
+   "fingerprint": "a2b4d907802944a4f27e68c47ae4272cac52c3b71c3d138f619538d04c774f1f",
+   "approver": "Swathi (project owner)",
+   "timestamp": "2026-12-04T00:47:54.467818+00:00",
+   "expiry": null,
+   "clock_source": "real",
+   "reasons": [
+    "seeded-board 9000003: authorization_restriction: restriction phrase with no sponsorship offer phrase"
+   ]
+  },
+  "proposal_status_after": "PENDING REVIEW",
+  "approval_events_in_log": 0
+ },
+ "audit_log": "evidence/runs/c5-controlled-failure/audit.jsonl",
+ "comparison": [
+  {
+   "prediction": "Part A: filter verdict shortlisted",
+   "predicted": "shortlisted",
+   "actual": "shortlisted",
+   "held": "held"
+  },
+  {
+   "prediction": "Part A: score 8",
+   "predicted": "8",
+   "actual": "8",
+   "held": "held"
+  },
+  {
+   "prediction": "Part A: R6 pass",
+   "predicted": "pass",
+   "actual": "pass",
+   "held": "held"
+  },
+  {
+   "prediction": "Part A: filter-only flow would put it in an approval proposal",
+   "predicted": "yes",
+   "actual": "yes",
+   "held": "held"
+  },
+  {
+   "prediction": "Part B: outcome REFUSE",
+   "predicted": "REFUSE",
+   "actual": "REFUSE",
+   "held": "held"
+  },
+  {
+   "prediction": "Part B: authorization_restriction reason",
+   "predicted": "present",
+   "actual": "present",
+   "held": "held"
+  },
+  {
+   "prediction": "Part B: exact matched restriction phrase recorded as evidence",
+   "predicted": "the restriction phrase",
+   "actual": "Candidates requiring employer sponsorship are not eligible",
+   "held": "held"
+  },
+  {
+   "prediction": "Part B: refusal event in the audit log",
+   "predicted": "refusal",
+   "actual": "refusal",
+   "held": "held"
+  },
+  {
+   "prediction": "Part B: no approval",
+   "predicted": "no approval",
+   "actual": "0 approval events; status PENDING REVIEW",
+   "held": "held"
+  },
+  {
+   "prediction": "Part B: if data is over 48h old, data_too_old may also appear and REFUSE still wins",
+   "predicted": "conditional",
+   "actual": "data_too_old absent; final REFUSE",
+   "held": "held"
+  }
+ ]
+}

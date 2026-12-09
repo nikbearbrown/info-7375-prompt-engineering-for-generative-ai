@@ -1,0 +1,101 @@
+# C9 red run. Written by Claude Code (Opus 5.5) after tests/test_run_record_binding.py and before the gate change (review finding 1).
+# Command (from the JS5 folder): PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests
+# Run at (UTC): 2026-12-06T02:32:44Z; Python 3.12.2; home path replaced with ~
+
+..................................................................................................................................FFFFFEFEF.
+======================================================================
+ERROR: test_check_use_refuses_an_approval_of_the_probe (test_run_record_binding.ReviewerProbeTests.test_check_use_refuses_an_approval_of_the_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_run_record_binding.py", line 87, in test_check_use_refuses_an_approval_of_the_probe
+    result = gate.check_use(approval, probe, clock, run_record=self.record)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: check_use() got an unexpected keyword argument 'run_record'
+
+======================================================================
+ERROR: test_positive_control_still_approved_and_valid_at_one_hour (test_run_record_binding.UnchangedBehaviourTests.test_positive_control_still_approved_and_valid_at_one_hour)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_run_record_binding.py", line 134, in test_positive_control_still_approved_and_valid_at_one_hour
+    result = gate.check_use(event, self.proposal, sim(NOV28_REVIEW + HOUR), run_record=self.record)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: check_use() got an unexpected keyword argument 'run_record'
+
+======================================================================
+FAIL: test_posting_k2_mismatch_is_refused (test_run_record_binding.OneFieldTests.test_posting_k2_mismatch_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_run_record_binding.py", line 111, in test_posting_k2_mismatch_is_refused
+    self.assertEqual(result["outcome"], gate.REFUSE)
+AssertionError: 'APPROVABLE' != 'REFUSE'
+- APPROVABLE
++ REFUSE
+
+
+======================================================================
+FAIL: test_posting_k3_mismatch_is_refused (test_run_record_binding.OneFieldTests.test_posting_k3_mismatch_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_run_record_binding.py", line 116, in test_posting_k3_mismatch_is_refused
+    self.assertEqual(result["outcome"], gate.REFUSE)
+AssertionError: 'APPROVABLE' != 'REFUSE'
+- APPROVABLE
++ REFUSE
+
+
+======================================================================
+FAIL: test_source_requested_at_mismatch_is_refused (test_run_record_binding.OneFieldTests.test_source_requested_at_mismatch_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_run_record_binding.py", line 101, in test_source_requested_at_mismatch_is_refused
+    self.assertEqual(result["outcome"], gate.REFUSE)
+AssertionError: 'APPROVABLE' != 'REFUSE'
+- APPROVABLE
++ REFUSE
+
+
+======================================================================
+FAIL: test_source_sha256_mismatch_is_refused (test_run_record_binding.OneFieldTests.test_source_sha256_mismatch_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_run_record_binding.py", line 106, in test_source_sha256_mismatch_is_refused
+    self.assertEqual(result["outcome"], gate.REFUSE)
+AssertionError: 'APPROVABLE' != 'REFUSE'
+- APPROVABLE
++ REFUSE
+
+
+======================================================================
+FAIL: test_approve_refuses_the_probe (test_run_record_binding.ReviewerProbeTests.test_approve_refuses_the_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_run_record_binding.py", line 75, in test_approve_refuses_the_probe
+    self.assertNotEqual(event["event"], "approval")
+AssertionError: 'approval' == 'approval'
+
+======================================================================
+FAIL: test_decide_refuses_the_probe (test_run_record_binding.ReviewerProbeTests.test_decide_refuses_the_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_run_record_binding.py", line 68, in test_decide_refuses_the_probe
+    self.assertEqual(result["outcome"], gate.REFUSE)
+AssertionError: 'APPROVABLE' != 'REFUSE'
+- APPROVABLE
++ REFUSE
+
+
+======================================================================
+FAIL: test_refuse_wins_over_defer_for_a_mismatch_with_old_data (test_run_record_binding.UnchangedBehaviourTests.test_refuse_wins_over_defer_for_a_mismatch_with_old_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/INFO7375/01-explainer-video/course-repo/fall-2026/swathi-e/js5-gate-register-run/tests/test_run_record_binding.py", line 141, in test_refuse_wins_over_defer_for_a_mismatch_with_old_data
+    self.assertEqual(result["outcome"], gate.REFUSE)
+AssertionError: 'DEFER' != 'REFUSE'
+- DEFER
++ REFUSE
+
+
+----------------------------------------------------------------------
+Ran 140 tests in 0.411s
+
+FAILED (failures=7, errors=2)

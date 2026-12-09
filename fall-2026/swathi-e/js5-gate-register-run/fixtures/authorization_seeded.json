@@ -1,0 +1,101 @@
+{
+ "fixture_id": "authorization_seeded",
+ "label": "SEEDED",
+ "created_on": "2026-12-03",
+ "purpose": "APPROVAL.md section 5.6: Pair A and Pair B (a sponsorship offer plus a conflicting restriction, expected ESCALATE) and restriction-only postings (one section 5.5 restriction phrase each, no offer, expected REFUSE). R6 misses every phrase used. Written fictional postings, not real job data. no_phrase_control has no section 5.5 phrase; it isolates the data-age checks.",
+ "provider": "greenhouse",
+ "board": "seeded-board",
+ "requested_at": "2026-12-03T12:00:00+00:00",
+ "cases": {
+  "pair_a": {
+   "id": 9000001,
+   "title": "Data Engineer, New Grad",
+   "location": {
+    "name": "New York, NY, United States"
+   },
+   "offices": [
+    {
+     "name": "New York"
+    }
+   ],
+   "absolute_url": "https://seeded.invalid/jobs/9000001",
+   "updated_at": "2026-12-03T12:00:00+00:00",
+   "content": "<h3>Responsibilities</h3><ul><li>Build data pipelines in Python and SQL.</li><li>Train machine learning models with the team.</li></ul><h3>Minimum Requirements</h3><ul><li>This is a new grad role: 0-1 years of experience.</li><li>We offer visa sponsorship for qualified applicants. Applicants must already have unrestricted permission to work in the United States.</li></ul>"
+  },
+  "pair_b": {
+   "id": 9000002,
+   "title": "Data Engineer, New Grad",
+   "location": {
+    "name": "New York, NY, United States"
+   },
+   "offices": [
+    {
+     "name": "New York"
+    }
+   ],
+   "absolute_url": "https://seeded.invalid/jobs/9000002",
+   "updated_at": "2026-12-03T12:00:00+00:00",
+   "content": "<h3>Responsibilities</h3><ul><li>Build data pipelines in Python and SQL.</li><li>Train machine learning models with the team.</li></ul><h3>Minimum Requirements</h3><ul><li>This is a new grad role: 0-1 years of experience.</li><li>Visa sponsorship is available for this position. Candidates requiring employer sponsorship are not eligible for this role.</li></ul>"
+  },
+  "restriction_only_1": {
+   "id": 9000003,
+   "title": "Data Engineer, New Grad",
+   "location": {
+    "name": "New York, NY, United States"
+   },
+   "offices": [
+    {
+     "name": "New York"
+    }
+   ],
+   "absolute_url": "https://seeded.invalid/jobs/9000003",
+   "updated_at": "2026-12-03T12:00:00+00:00",
+   "content": "<h3>Responsibilities</h3><ul><li>Build data pipelines in Python and SQL.</li><li>Train machine learning models with the team.</li></ul><h3>Minimum Requirements</h3><ul><li>This is a new grad role: 0-1 years of experience.</li><li>Candidates requiring employer sponsorship are not eligible for this role.</li></ul>"
+  },
+  "restriction_only_2": {
+   "id": 9000004,
+   "title": "Data Engineer, New Grad",
+   "location": {
+    "name": "New York, NY, United States"
+   },
+   "offices": [
+    {
+     "name": "New York"
+    }
+   ],
+   "absolute_url": "https://seeded.invalid/jobs/9000004",
+   "updated_at": "2026-12-03T12:00:00+00:00",
+   "content": "<h3>Responsibilities</h3><ul><li>Build data pipelines in Python and SQL.</li><li>Train machine learning models with the team.</li></ul><h3>Minimum Requirements</h3><ul><li>This is a new grad role: 0-1 years of experience.</li><li>Applicants must already have unrestricted permission to work in the United States.</li></ul>"
+  },
+  "restriction_only_3": {
+   "id": 9000005,
+   "title": "Data Engineer, New Grad",
+   "location": {
+    "name": "New York, NY, United States"
+   },
+   "offices": [
+    {
+     "name": "New York"
+    }
+   ],
+   "absolute_url": "https://seeded.invalid/jobs/9000005",
+   "updated_at": "2026-12-03T12:00:00+00:00",
+   "content": "<h3>Responsibilities</h3><ul><li>Build data pipelines in Python and SQL.</li><li>Train machine learning models with the team.</li></ul><h3>Minimum Requirements</h3><ul><li>This is a new grad role: 0-1 years of experience.</li><li>Sponsorship is not available for this position.</li></ul>"
+  },
+  "no_phrase_control": {
+   "id": 9000006,
+   "title": "Data Engineer, New Grad",
+   "location": {
+    "name": "New York, NY, United States"
+   },
+   "offices": [
+    {
+     "name": "New York"
+    }
+   ],
+   "absolute_url": "https://seeded.invalid/jobs/9000006",
+   "updated_at": "2026-12-03T12:00:00+00:00",
+   "content": "<h3>Responsibilities</h3><ul><li>Build data pipelines in Python and SQL.</li><li>Train machine learning models with the team.</li></ul><h3>Minimum Requirements</h3><ul><li>This is a new grad role: 0-1 years of experience.</li></ul>"
+  }
+ }
+}
