@@ -4,6 +4,7 @@ Every check here reads the source (the API's own fields, the posting text, or a 
 None of them asks a model. Labels: supported / contradicted / insufficient.
 """
 import datetime as dt
+import json
 import re
 
 from js4.boards import job_url
@@ -44,9 +45,19 @@ def liveness(postings_to_check, fetch, timeout, budget, board_reports, fresh_uid
                 continue
             budget["liveness_gets"] -= 1
             res = fetch(url, timeout)
-            status = "live" if res.status == 200 else "gone" if res.status == 404 else "unknown"
+            why = None
+            if res.status == 200:  # review item 2: a 200 counts only if the body is this job
+                try:
+                    body_id = str(json.loads(res.body).get("id"))
+                except (ValueError, AttributeError):
+                    body_id = None
+                status = "live" if body_id == p["id"] else "unknown"
+                if status == "unknown":
+                    why = f"HTTP 200 but body id {body_id!r} is not {p['id']!r}"
+            else:
+                status = "gone" if res.status == 404 else "unknown"
             out.append({"uid": p["uid"], "status": status, "url": url, "http_status": res.status,
-                        "error": res.error, "checked_utc": now(), "check": "per-job GET"})
+                        "error": res.error, "checked_utc": now(), "check": "per-job GET, id in body", "why": why})
         else:
             r = seen.get(key)
             if not r or not r["seen"]:
@@ -80,6 +91,8 @@ def quote_found(quote, posting):
 def check_claim(c, posting):
     """Returns (label, check_name, why)."""
     kind, value, quote = c.get("kind"), str(c.get("value") or "").strip(), c.get("quote")
+    if quote and INSTRUCTION_LIKE.search(quote):  # review item 8: a quote from a flagged span supports nothing
+        return "insufficient", "flagged-span", "the quote is instruction-like text from the posting"
     text = posting.get("text") or ""
     low = norm(text)
     stated = norm(value) not in NOT_STATED

@@ -7,6 +7,11 @@ Acyclic is not the same as runnable. Four checks, each with its own failure:
   2. inputs exist     - each step's `needs` is a starting resource or made by an earlier step
   3. permissions      - each step's `perms` is in `granted`
   4. budget           - the summed maximum `cost` of all steps fits config/budgets.json
+  5. degraded paths   - (review item 1) for every step that can fail, replace what it makes with its
+                        `on_failure_makes`; the rest of the plan must still be executable, unless the
+                        step is listed in `stops_run`
+The Mermaid graph in PLAN.md is generated from the same block (review item 7): `--mermaid` prints
+it, and a test fails if PLAN.md's copy differs.
 """
 import json
 import os
@@ -45,7 +50,7 @@ def topo_order(steps):
     return order, None
 
 
-def check(plan, budgets):
+def _core(plan, budgets):
     problems = []
     steps = plan["steps"]
     order, cyc = topo_order(steps)
@@ -67,7 +72,33 @@ def check(plan, budgets):
     return {"executable": not problems, "order": order, "problems": problems}
 
 
+def check(plan, budgets):
+    r = _core(plan, budgets)
+    if r["order"] is None:
+        return r
+    for s, d in plan["steps"].items():
+        if "on_failure_makes" not in d or s in plan.get("stops_run", []):
+            continue
+        degraded = json.loads(json.dumps(plan))
+        degraded["steps"][s]["makes"] = d["on_failure_makes"]
+        sub = _core(degraded, budgets)
+        r["problems"] += [f"if {s} fails: {p}" for p in sub["problems"]]
+    r["executable"] = not r["problems"]
+    return r
+
+
+def mermaid(plan):
+    steps = plan["steps"]
+    maker = {m: s for s, d in steps.items() for m in d["makes"]}
+    edges = sorted({(maker[n], s) for s, d in steps.items() for n in d["needs"] if n in maker})
+    lines = ["graph LR"] + [f"  {a}[{a} {steps[a]['label']}] --> {b}[{b} {steps[b]['label']}]" for a, b in edges]
+    return "\n".join(lines)
+
+
 def main():
+    if "--mermaid" in sys.argv:
+        print(mermaid(load_plan()))
+        return 0
     with open(os.path.join(HERE, "config", "budgets.json"), encoding="utf-8") as f:
         budgets = json.load(f)
     r = check(load_plan(), budgets)

@@ -43,7 +43,7 @@ def remembered_posting(uid):
     return {"uid": uid, "system": system, "board": board, "id": pid}
 
 
-def run_watcher(run_id, name, seeded=None, claims_n=0, simulate_fetch_failure=False):
+def run_watcher(run_id, name, seeded=None, claims_n=0, simulate_fetch_failure=False, simulate_truncated=False):
     cfg = jload(os.path.join(HERE, "config", "sources.json"))
     budgets = jload(os.path.join(HERE, "config", "budgets.json"))
     w = cfg["watchers"][name]
@@ -51,7 +51,7 @@ def run_watcher(run_id, name, seeded=None, claims_n=0, simulate_fetch_failure=Fa
     policy = Policy(HERE, OUT, cfg["allowed_hosts"])
     trace = {"run": run_id, "watcher": name, "system": w["system"], "boards": w["boards"],
              "mode": "seeded (saved JS3 responses, no network)" if seeded else "live",
-             "simulated_fetch_failure": simulate_fetch_failure, "started_utc": memory.utcnow(), "edges": {}}
+             "simulated_fetch_failure": simulate_fetch_failure, "simulated_truncated_list": simulate_truncated, "started_utc": memory.utcnow(), "edges": {}}
     budget = {"board_gets": len(w["boards"]),
               "liveness_gets": budgets["liveness_gets_per_run"] if w["system"] == "greenhouse" else 0}
 
@@ -63,9 +63,22 @@ def run_watcher(run_id, name, seeded=None, claims_n=0, simulate_fetch_failure=Fa
         fetch = make_fetcher(policy)
         if simulate_fetch_failure:  # the premortem trigger (PREMORTEM.md): every board GET times out
             fetch = lambda url, timeout: FetchResult(None, b"", "timeout (SIMULATED for the premortem)")  # noqa: E731
+        if simulate_truncated:  # review item 4 trigger: a real 200 whose job list is cut to 10% (SIMULATED)
+            real = fetch
+
+            def fetch(url, timeout):
+                r = real(url, timeout)
+                if r.status == 200 and ("?content=true" in url or "/posting-api/" in url):  # board lists only
+                    d = json.loads(r.body)
+                    if isinstance(d.get("jobs"), list) and len(d["jobs"]) > 10:
+                        d["jobs"] = d["jobs"][: len(d["jobs"]) // 10]
+                        return FetchResult(200, json.dumps(d).encode(), None)
+                return r
         now = memory.utcnow()
+        peek, _, _ = memory.read_state(STATE)  # only for the completeness rule's last counts
         postings, reports = collect_watcher(name, w["system"], w["boards"], os.path.join(wd, "snapshot"), fetch,
-                                            policy, cfg["request_timeout_seconds"], budget)
+                                            policy, cfg["request_timeout_seconds"], budget,
+                                            memory.last_complete_counts(peek))
     write_json(policy, os.path.join(wd, "boards.json"), reports)
     sha_ok = []
     for r in reports:
@@ -155,7 +168,7 @@ def run_watcher(run_id, name, seeded=None, claims_n=0, simulate_fetch_failure=Fa
 
     # S8 write memory: compare-and-swap, one re-read and retry on a stale write
     def apply(s):
-        counts = [memory.apply_board(s, r, [p for p in postings if f"{p['system']}:{p['board']}" == r["key"]],
+        counts = [memory.apply_board(s, r, [p for p in postings if f"{p['system']}:{p['board']}" == r["key"]] if r["seen"] else [],
                                      results, now, run_id, name) for r in reports]
         memory.apply_liveness(s, live, run_id, name)
         memory.apply_claims(s, verified, run_id, name)
@@ -164,15 +177,15 @@ def run_watcher(run_id, name, seeded=None, claims_n=0, simulate_fetch_failure=Fa
     counts = apply(state)
     summary = {"boards": counts, "liveness": len(live), "claims": len(verified)}
     try:
-        new = memory.cas_write(policy, STATE, state, v_read, name, run_id, summary)
+        new = memory.cas_write(policy, STATE, state, v_read, name, run_id, summary, expected_sha=sha_read)
         attempts.append({"expected": v_read, "result": f"wrote v{new['version']}"})
     except memory.StaleWrite as e:
         attempts.append({"expected": e.expected, "found": e.found, "result": "REJECTED (stale)"})
-        state2, v2, _ = memory.read_state(STATE)
+        state2, v2, sha2 = memory.read_state(STATE)
         counts = apply(state2)
         summary = {"boards": counts, "liveness": len(live), "claims": len(verified), "after_stale_reread_of": v2}
         try:
-            new = memory.cas_write(policy, STATE, state2, v2, name, run_id, summary)
+            new = memory.cas_write(policy, STATE, state2, v2, name, run_id, summary, expected_sha=sha2)
             attempts.append({"expected": v2, "result": f"wrote v{new['version']} after re-read and re-apply"})
         except memory.StaleWrite as e2:
             attempts.append({"expected": e2.expected, "found": e2.found, "result": "REJECTED again; stopped"})
@@ -193,8 +206,9 @@ def main(argv=None):
     ap.add_argument("--seeded")
     ap.add_argument("--claims", type=int, default=0)
     ap.add_argument("--simulate-fetch-failure", action="store_true")
+    ap.add_argument("--simulate-truncated", action="store_true")
     a = ap.parse_args(argv)
-    t = run_watcher(a.run, a.name, a.seeded, a.claims, a.simulate_fetch_failure)
+    t = run_watcher(a.run, a.name, a.seeded, a.claims, a.simulate_fetch_failure, a.simulate_truncated)
     print(json.dumps(t["edges"]["S8->S9"], indent=1))
     return 0
 

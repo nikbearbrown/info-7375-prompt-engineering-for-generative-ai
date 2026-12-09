@@ -42,7 +42,10 @@ def report(run_dir, policy, run):
     lines += ["", "| board | added | now gone | came back | still live |", "|---|---|---|---|---|"]
     lines += [f"| {k} | {len(v['added'])} | {len(v['now_gone'])} | {len(v['came_back'])} | {len(v['unchanged_live'])} |"
               for k, v in d.items()]
+    blocked = tc["mismatch"] or tc["unverifiable"]
     lines += ["", f"Trace check: {tc['ok']}/{tc['checked']} numbers match the trace on disk."]
+    if blocked:
+        lines = [f"# BLOCKED: {tc['mismatch']} numbers disagree with the trace (trace_check.json)", ""] + lines
     policy.write_bytes(os.path.join(run_dir, "REPORT.md"), ("\n".join(lines) + "\n").encode())
     return m
 
@@ -53,6 +56,7 @@ def main(argv=None):
     ap.add_argument("--seeded")
     ap.add_argument("--claims", type=int, default=0)
     ap.add_argument("--fail", choices=["W1", "W2"])
+    ap.add_argument("--truncate", choices=["W1", "W2"], help="SIMULATED: that watcher's board lists cut to 10%")
     ap.add_argument("--summary", action="store_true", help="one real Claude call summarising the trace")
     a = ap.parse_args(argv)
     with open(os.path.join(HERE, "config", "budgets.json"), encoding="utf-8") as f:
@@ -66,7 +70,8 @@ def main(argv=None):
     _, v0, _ = memory.read_state(STATE)
     run = {"run_id": run_id, "label": a.label, "started_utc": memory.utcnow(), "state_version_at_start": v0,
            "mode": ("SEEDED from saved JS3 responses " + a.seeded) if a.seeded else
-                   ("live" + (f"; {a.fail} board GET SIMULATED to fail" if a.fail else "")),
+                   ("live" + (f"; {a.fail} board GET SIMULATED to fail" if a.fail else "")
+                    + (f"; {a.truncate} board lists SIMULATED truncated to 10%" if a.truncate else "")),
            "claims_per_watcher": a.claims, "budgets": budgets}
     wj(policy, os.path.join(run_dir, "run.json"), run)
     procs = []
@@ -76,9 +81,16 @@ def main(argv=None):
             args += ["--seeded", a.seeded]
         if a.fail == w:
             args += ["--simulate-fetch-failure"]
+        if a.truncate == w:
+            args += ["--simulate-truncated"]
         procs.append((w, subprocess.Popen(args, cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)))
     for w, p in procs:
-        out, err = p.communicate(timeout=budgets["wall_seconds_per_run"])
+        try:
+            out, err = p.communicate(timeout=budgets["wall_seconds_per_run"])
+        except subprocess.TimeoutExpired:  # PLAN.md section 5: the clock ran out -> stop, keep what was written
+            p.kill()
+            out, err = p.communicate()
+            err += "\nKILLED: wall-clock budget used up"
         run.setdefault("watchers", {})[w] = {"exit": p.returncode, "stdout": out[-1500:], "stderr": err[-1500:]}
     _, v1, _ = memory.read_state(STATE)
     run.update(state_version_at_end=v1, finished_utc=memory.utcnow())

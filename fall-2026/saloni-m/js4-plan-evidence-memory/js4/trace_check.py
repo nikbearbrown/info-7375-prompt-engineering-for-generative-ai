@@ -28,9 +28,17 @@ def recompute(run_dir):
     for w in sorted(d for d in os.listdir(run_dir) if d.startswith("W") and os.path.isdir(os.path.join(run_dir, d))):
         wd = os.path.join(run_dir, w)
         with open(os.path.join(wd, "boards.json"), encoding="utf-8") as f:
-            for b in json.load(f):
-                m[f"{w}.{b['key']}.postings"] = b.get("postings", 0) if b["seen"] else 0
-                m[f"{w}.{b['key']}.seen"] = int(bool(b["seen"]))
+            boards = json.load(f)
+        for b in boards:
+            # Review item 5: count from the raw bytes with plain json, not through the watcher's parser.
+            n = 0
+            if b["seen"] and b.get("raw_file"):
+                import gzip
+                with gzip.open(os.path.join(HERE, b["raw_file"]), "rb") as f:
+                    jobs = json.load(f)["jobs"]
+                n = sum(1 for j in jobs if j.get("isListed") is not False and j.get("id") and isinstance(j.get("title"), str))
+            m[f"{w}.{b['key']}.postings"] = n
+            m[f"{w}.{b['key']}.seen"] = int(bool(b["seen"]))
         m[f"{w}.kept"] = len(_jsonl(os.path.join(wd, "kept.jsonl")))
         live = _jsonl(os.path.join(wd, "liveness.jsonl"))
         for s in ("live", "gone", "unknown"):

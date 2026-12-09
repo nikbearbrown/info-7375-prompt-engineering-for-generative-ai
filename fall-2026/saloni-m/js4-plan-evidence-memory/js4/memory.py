@@ -55,8 +55,10 @@ def read_state(path):
 
 
 class _Lock:
-    def __init__(self, path, timeout=15.0):
-        self.path, self.timeout = path + ".lock", timeout
+    """Exclusive lock file. Review item 6: a lock older than `expire` seconds is left by a crashed
+    writer; it is broken and the break is logged next to it, so a crash cannot block later runs."""
+    def __init__(self, path, timeout=15.0, expire=120.0):
+        self.path, self.timeout, self.expire = path + ".lock", timeout, expire
 
     def __enter__(self):
         t0 = time.monotonic()
@@ -67,6 +69,15 @@ class _Lock:
                 os.close(fd)
                 return self
             except FileExistsError:
+                try:
+                    age = time.time() - os.path.getmtime(self.path)
+                except FileNotFoundError:
+                    continue
+                if age > self.expire:
+                    with open(self.path + ".broken.log", "a", encoding="utf-8") as f:
+                        f.write(f"{utcnow()} broke lock aged {age:.0f}s\n")
+                    os.unlink(self.path)
+                    continue
                 if time.monotonic() - t0 > self.timeout:
                     raise LockTimeout(f"{self.path} held for more than {self.timeout}s")
                 time.sleep(0.05)
@@ -88,13 +99,13 @@ def _log(policy, path, rec):
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
-def cas_write(policy, path, state, expected_version, writer, run, summary):
+def cas_write(policy, path, state, expected_version, writer, run, summary, expected_sha=None):
     """Write state as version expected_version+1, only if the file is still at expected_version."""
     state_dir = os.path.dirname(path)
     os.makedirs(os.path.join(state_dir, "versions"), exist_ok=True)
     with _Lock(path):
-        _, found, _ = read_state(path)
-        if found != expected_version:
+        _, found, found_sha = read_state(path)
+        if found != expected_version or (expected_sha is not None and found_sha != expected_sha):
             _log(policy, os.path.join(state_dir, "rejected_writes.jsonl"),
                  {"utc": utcnow(), "writer": writer, "run": run, "expected_version": expected_version,
                   "found_version": found, "rejected": True, "would_have_written": summary})
@@ -112,6 +123,20 @@ def cas_write(policy, path, state, expected_version, writer, run, summary):
     return new
 
 
+def put(rec, key, new):
+    """Review item 6, merge rule: a fact is replaced only by an observation at least as new.
+    An older observation never overwrites a newer one, whoever wrote it."""
+    old = rec.get(key)
+    if old is None or (old.get("observed_utc") or "") <= (new.get("observed_utc") or ""):
+        rec[key] = new
+        return True
+    return False
+
+
+def last_complete_counts(state):
+    return {k: b["last_complete_count"]["value"] for k, b in state["boards"].items() if "last_complete_count" in b}
+
+
 def apply_board(state, report, postings, kept, now, run, writer):
     """Fold one board's fetch into state (in place). Returns counts. `kept`: uid -> filter result."""
     key = report["key"]
@@ -126,6 +151,7 @@ def apply_board(state, report, postings, kept, now, run, writer):
         return counts
     prev_complete = b.get("last_complete_fetch")
     b["last_complete_fetch"] = fact(report.get("raw_sha256"), src, now, by)
+    b["last_complete_count"] = fact(len(postings), src, now, by)
     listed = set()
     for p in postings:
         u = p["uid"]
@@ -144,18 +170,19 @@ def apply_board(state, report, postings, kept, now, run, writer):
         else:
             rec["new_since_last_complete_fetch"] = fact(False, f"present in {rec['first_seen']['source']}", now, by)
             counts["still_listed"] += 1
-        rec["title"] = fact(p["title"], src, now, by)
-        rec["location_field"] = fact(p.get("location"), src, now, by)
-        rec["listed"] = fact(True, src, now, by)
-        rec["live"] = fact(True, f"listed in {src}", now, by)
+        put(rec, "title", fact(p["title"], src, now, by))
+        put(rec, "location_field", fact(p.get("location"), src, now, by))
+        put(rec, "listed", fact(True, src, now, by))
+        put(rec, "live", fact(True, f"listed in {src}", now, by))
         k = kept.get(u)
-        rec["kept_by_filter"] = fact(bool(k and k["decision"] == "keep"), f"FILTER.md v{k['filter_version']}" if k else "FILTER.md", now, by)
+        put(rec, "kept_by_filter", fact(bool(k and k["decision"] == "keep"),
+                                        f"FILTER.md v{k['filter_version']}" if k else "FILTER.md", now, by))
     for u in remembered - listed:
         rec = state["postings"][u]
-        if rec.get("listed", {}).get("value") is not False:
+        was = rec.get("listed", {}).get("value")
+        if put(rec, "listed", fact(False, f"absent from complete fetch {src}", now, by)) and was is not False:
             counts["gone"] += 1
-        rec["listed"] = fact(False, f"absent from complete fetch {src}", now, by)
-        rec["live"] = fact(False, f"absent from complete fetch {src}", now, by)
+        put(rec, "live", fact(False, f"absent from complete fetch {src}", now, by))
     return counts
 
 
@@ -166,7 +193,7 @@ def apply_liveness(state, records, run, writer):
         rec = state["postings"].get(r["uid"])
         if rec is None or r["status"] == "unknown":
             continue
-        rec["live"] = fact(r["status"] == "live", f"GET {r['url']} -> HTTP {r['http_status']}", r["checked_utc"], by)
+        put(rec, "live", fact(r["status"] == "live", f"GET {r['url']} -> HTTP {r['http_status']}", r["checked_utc"], by))
 
 
 def apply_claims(state, verified, run, writer):

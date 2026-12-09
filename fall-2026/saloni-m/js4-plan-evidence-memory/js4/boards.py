@@ -79,8 +79,23 @@ def _parse(system, board, body):
     return PARSE[system](board, data)
 
 
-def collect_watcher(watcher, system, boards, snap_dir, fetch, policy, timeout, budget):
-    """Returns (postings, reports). `budget` is a dict with a 'board_gets' counter it decrements."""
+def completeness(body, n_parsed, last_complete_count, max_drop=0.5):
+    """Review item 4: a 200 is not a complete list. Returns None if complete, else the reason.
+    Greenhouse states meta.total; Ashby states nothing, so only a sharp drop against the last
+    complete fetch is caught there (a truncated list within the drop limit is NOT caught)."""
+    data = json.loads(body)
+    total = (data.get("meta") or {}).get("total")
+    if total is not None and total != len(data["jobs"]):
+        return f"incomplete: meta.total={total} but {len(data['jobs'])} jobs in the body"
+    if last_complete_count and n_parsed < (1 - max_drop) * last_complete_count:
+        return f"suspect: {n_parsed} postings, last complete fetch had {last_complete_count}"
+    return None
+
+
+def collect_watcher(watcher, system, boards, snap_dir, fetch, policy, timeout, budget, last_counts=None):
+    """Returns (postings, reports). `budget` is a dict with a 'board_gets' counter it decrements.
+    `last_counts`: board key -> posting count of the last complete fetch (from memory)."""
+    last_counts = last_counts or {}
     postings, reports = [], []
     for board in boards:
         url = board_url(system, board)
@@ -108,6 +123,11 @@ def collect_watcher(watcher, system, boards, snap_dir, fetch, policy, timeout, b
             continue
         if not items:
             rec["status"] = "suspicious: 0 jobs"
+            reports.append(rec)
+            continue
+        why = completeness(res.body, len(items), last_counts.get(rec["key"]))
+        if why:
+            rec["status"], rec["postings_in_body"] = why, len(items)
             reports.append(rec)
             continue
         rec.update(status="ok", seen=True, postings=len(items))
