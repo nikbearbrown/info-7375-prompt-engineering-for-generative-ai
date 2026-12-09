@@ -1,0 +1,9 @@
+{
+  "_comment": "PLAN.md section 1. Two watchers, two hosts. The agent reads this file and never writes it.",
+  "allowed_hosts": ["boards-api.greenhouse.io", "api.ashbyhq.com"],
+  "request_timeout_seconds": 20,
+  "watchers": {
+    "W1": {"system": "greenhouse", "boards": ["anthropic", "figma"]},
+    "W2": {"system": "ashby", "boards": ["openai"]}
+  }
+}

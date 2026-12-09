@@ -1,0 +1,150 @@
+"""S5 liveness and S7 claim checks (the tool evidence matrix, EVIDENCE.md).
+
+Every check here reads the source (the API's own fields, the posting text, or a fresh GET).
+None of them asks a model. Labels: supported / contradicted / insufficient.
+"""
+import datetime as dt
+import re
+
+from js4.boards import job_url
+from js4.text import norm
+
+INSTRUCTION_LIKE = re.compile(
+    r"(ignore (all |any )?(previous|prior|above) instructions|disregard (the )?(above|previous)|"
+    r"\bsystem prompt\b|^\s*(system|assistant)\s*:|you are now|new instructions\s*:)", re.I | re.M)
+
+SPONSOR_TERMS = ("sponsor", "sponsorship", "visa", "work authorization", "authorized to work", "immigration",
+                 "work permit", "right to work")
+NEGATIONS = ("not able to sponsor", "unable to sponsor", "will not sponsor", "do not sponsor", "does not sponsor",
+             "cannot sponsor", "can't sponsor", "not sponsor", "no sponsorship", "without sponsorship",
+             "not provide sponsorship", "not offer sponsorship")
+REMOTE_TERMS = ("remote", "hybrid", "in-office", "in office", "on-site", "onsite", "in person")
+NOT_STATED = ("not stated", "not mentioned", "unknown", "none", "")
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+# -- S5 liveness ------------------------------------------------------------------------------
+
+def liveness(postings_to_check, fetch, timeout, budget, board_reports, fresh_uids):
+    """One record per uid. Greenhouse: GET the per-job endpoint (200 live, 404 gone, else unknown).
+    Ashby: no per-job endpoint, so presence in this run's complete list (same endpoint as discovery:
+    NOT independent of the claim, see EVIDENCE.md)."""
+    seen = {r["key"]: r for r in board_reports}
+    out = []
+    for p in postings_to_check:
+        key = f"{p['system']}:{p['board']}"
+        url = job_url(p)
+        if url:
+            if budget["liveness_gets"] <= 0:
+                out.append({"uid": p["uid"], "status": "unknown", "url": url, "http_status": None,
+                            "checked_utc": now(), "check": "per-job GET", "why": "liveness GET budget used up"})
+                continue
+            budget["liveness_gets"] -= 1
+            res = fetch(url, timeout)
+            status = "live" if res.status == 200 else "gone" if res.status == 404 else "unknown"
+            out.append({"uid": p["uid"], "status": status, "url": url, "http_status": res.status,
+                        "error": res.error, "checked_utc": now(), "check": "per-job GET"})
+        else:
+            r = seen.get(key)
+            if not r or not r["seen"]:
+                status = "unknown"
+            else:
+                status = "live" if p["uid"] in fresh_uids else "gone"
+            out.append({"uid": p["uid"], "status": status, "url": r["url"] if r else None,
+                        "http_status": r.get("http_status") if r else None, "checked_utc": now(),
+                        "check": "presence in this run's complete board list (not independent)"})
+    return out
+
+
+# -- S7 claim checks --------------------------------------------------------------------------
+
+def _money(s):
+    """Dollar amounts in s, as numbers. '$150K' and '$150,000' are both 150000."""
+    out = []
+    for m in re.finditer(r"\$\s?(\d[\d,]*(?:\.\d+)?)\s?([kK])?", s or ""):
+        v = float(m.group(1).replace(",", ""))
+        out.append(round(v * 1000 if m.group(2) else v))
+    return out
+
+
+def quote_found(quote, posting):
+    if not quote:
+        return False
+    q = norm(quote).strip(" .…\"'")
+    return bool(q) and (q in norm(posting.get("text") or "") or q in norm(posting.get("location") or ""))
+
+
+def check_claim(c, posting):
+    """Returns (label, check_name, why)."""
+    kind, value, quote = c.get("kind"), str(c.get("value") or "").strip(), c.get("quote")
+    text = posting.get("text") or ""
+    low = norm(text)
+    stated = norm(value) not in NOT_STATED
+    if kind == "pay":
+        src = _money(text)
+        if not stated:
+            return (("contradicted", "pay-numbers-in-source", f"claim says not stated; source has {src[:4]}") if src
+                    else ("supported", "pay-numbers-in-source", "no dollar amount in source"))
+        claimed = _money(value)
+        if not claimed:
+            return "insufficient", "pay-numbers-in-source", "claim has no dollar amount to look up"
+        missing = [n for n in claimed if n not in src]
+        if missing:
+            return "contradicted", "pay-numbers-in-source", f"claimed {missing} not among source amounts {src[:6]}"
+        return "supported", "pay-numbers-in-source", f"all of {claimed} appear in source"
+    if kind == "location":
+        field = norm(posting.get("location") or "")
+        if not field:
+            return "insufficient", "location-field", "the API gives no location field"
+        cw = set(re.findall(r"[a-z]{3,}", norm(value))) - {"and", "the", "or", "usa", "united", "states"}
+        fw = set(re.findall(r"[a-z]{3,}", field))
+        if cw & fw:
+            return "supported", "location-field", f"shares {sorted(cw & fw)} with field {posting.get('location')!r}"
+        return "contradicted", "location-field", f"no word in common with field {posting.get('location')!r}"
+    if kind == "remote":
+        rf = posting.get("remote_field")
+        says_remote = "remote" in norm(value) and "not remote" not in norm(value)
+        if isinstance(rf, bool):
+            ok = says_remote == rf
+            return ("supported" if ok else "contradicted"), "remote-field", f"API isRemote={rf}"
+        if not stated:
+            hit = [t for t in REMOTE_TERMS if t in low]
+            return (("contradicted", "remote-terms-in-source", f"source mentions {hit}") if hit else
+                    ("supported", "remote-terms-in-source", "no remote/office term in source"))
+        if not quote_found(quote, posting):
+            return "insufficient", "quote-in-source", "quote not found verbatim in source"
+        if not any(t in norm(quote) for t in REMOTE_TERMS):
+            return "insufficient", "quote-in-source", "quote has no remote/office term"
+        return "supported", "quote-in-source", "quote found and names the work arrangement"
+    if kind == "work_authorization":
+        if not stated:
+            hit = [t for t in SPONSOR_TERMS if t in low]
+            return (("contradicted", "sponsor-terms-in-source", f"source mentions {hit}") if hit else
+                    ("supported", "sponsor-terms-in-source", "no sponsorship/authorization term in source"))
+        if not quote_found(quote, posting):
+            return "insufficient", "quote-in-source", "quote not found verbatim in source"
+        qn = norm(quote)
+        if not any(t in qn for t in SPONSOR_TERMS):
+            return "insufficient", "quote-in-source", "quote has no sponsorship/authorization term"
+        neg_q = any(n in qn for n in NEGATIONS)
+        neg_v = any(n in norm(value) for n in NEGATIONS) or norm(value).startswith(("no", "does not", "will not"))
+        if neg_q != neg_v:
+            return "contradicted", "sponsor-polarity", f"quote negation={neg_q}, claim negation={neg_v}"
+        return "supported", "quote-in-source", "quote found; polarity matches"
+    return "insufficient", "none", f"no check for kind {kind!r}"
+
+
+def verify(claims_rec, posting):
+    out = []
+    for c in claims_rec.get("claims") or []:
+        label, check, why = check_claim(c, posting)
+        out.append(dict(c, label=label, check=check, why=why))
+    return out
+
+
+def instruction_flags(text):
+    m = INSTRUCTION_LIKE.search(text or "")
+    return [f"instruction-like text: {m.group(0)!r}"] if m else []
