@@ -1,0 +1,24 @@
+> DRAFT by Claude Code, for Tushar's review
+
+# AUDIT-NOTE.md: JS5
+
+## Predictions
+
+Drafted by Claude Code on 2026-12-09, **before** any reviewer has looked. The reviewer is a code-and-docs reviewer; which one is still Tushar's choice. Record its displayed model label and the date when it runs: ____. Each prediction names a file and could turn out wrong. "Expect" is the drafter's guess about whether the finding will be genuine. Tushar's own judgment goes under "My verdicts".
+
+| # | Predicted finding | File | Reason | Expect |
+|---|---|---|---|---|
+| P1 | **A new session ID resets the attention budget.** The "unchanged proposal not shown again" rule and the 2-packet / 20-minute limits are per `--session` value. Typing a new ID (e.g. `review-2026-12-09b`) would show `da676ddd…` again with a fresh 20 minutes. | `agent/gate/attention.py` (`Session.__init__`, `check_can_show`); [APPROVAL.md §6](APPROVAL.md#6-my-attention-budget) | The session is keyed only by a caller-chosen string. APPROVAL.md never defines what a session is (a day? one sitting?), so the code cannot enforce it. | Genuine |
+| P2 | **The prompt invites copying the wrong 64-hex value.** The screen prints the persona, build, filter, normalizer and gate hashes, a text sha256 per posting and the output hashes before the fingerprint line. The live entry was the Stripe source hash. | `agent/gate/prompt.py` (`render`); [evidence/live-run/LIVE-RUN.md](evidence/live-run/LIVE-RUN.md#what-f724adeb-is) | The exact-match rule failed safe (recorded later). The cost lands on the review budget and the human, not on safety. | Genuine (usability); not a safety defect |
+| P3 | **Seam: the data boundary says live records stay in ignored `out/`, but `evidence/live-run/` holds full copies outside it, and committing is a publish the action map leaves to me.** | [REGISTER.md](REGISTER.md#data) "New live approval records" row vs `evidence/live-run/` and [packet/03-action-surface-map.md](packet/03-action-surface-map.md) | Two documents that each look fine alone disagree. The register's own rule says "only a redacted excerpt in shared evidence". | Genuine until REGISTER.md is amended or the folder is excluded |
+| P4 | **"Every gate command blocks sockets" is broader than the code.** `_block_network()` runs only in `python -m agent.gate`. The evaluation and recovery entry points do not call it. | `agent/gate/__main__.py`, `agent/gate/evaluate.py` `main`, `agent/gate/recovery.py` `main`; [BUILD-NOTES item 18](BUILD-NOTES.md#choices-where-the-contracts-are-silent) | Those runs read local files only, so no network was used. But the stated control did not apply to the runs that produced the evidence. | Genuine (wording); low risk |
+| P5 | **The "independent" check shares the normalizer and the author with G5.** | `checks/sponsorship_check.py` line 36 imports `agent.postings` (the frozen normalizer, which BUILD-NOTES says uses `agent/text.py`); [BUILD-NOTES item 4](BUILD-NOTES.md#choices-where-the-contracts-are-silent) | A normalizer bug would hit both the same way. Both were written by Claude Code. The frozen labels are the only check by a different hand. | Already disclosed. Expect the reviewer to raise it; judge whether the disclosure is enough |
+| P6 | **The recovery scores are on the rows used to make the fix.** 10/10 and 50/50 come from a development set. The G5 200-character, single-sentence window and the `U.S.` uppercase split are untested beyond it. | `agent/filter.py` (G5), `checks/sponsorship_check.py`; [RECOVERY-REVIEW.md](RECOVERY-REVIEW.md#not-checked-for-sign-off) | No held-out sponsorship text exists in JS5. | Genuine; already in Not checked |
+| P7 | **The output field `status.value: "live"` reads as a current claim.** The file opens with the dated-snapshot sentence, but each posting carries `"value": "live"` with a 2026-12-04 time. | `agent/gate/proposal.py` (output fields); `output_text` in the live packet; [APPROVAL.md §1](APPROVAL.md#evidence-dates-and-approval-expiry) | APPROVAL.md says "I cannot call those observations current". A reader skimming one row could miss the date. | Possibly a false positive: the time sits next to the value. Tushar to judge |
+| P8 | **All five live picks were evaluation fixtures, and some were altered in other cases.** 6042172 is C01 and also C12 (Toronto text inserted) and C24. 8128744 is C16, C07 (synthetic 404) and the missing-office fixture. ca74504a is C04 and C20. 297b4ece is C13 and C23. e32799d2 is C14. | `evaluation/manifest.json`; [RECOVERY-REVIEW.md](RECOVERY-REVIEW.md#not-checked-for-sign-off) | The allows in the fixtures were chosen with the live picks in view, so they are not independent evidence for the live packet. | Genuine; partly disclosed (RECOVERY-REVIEW lists only the allow cases) |
+
+## Findings
+
+## My verdicts
+
+## Gap Account
