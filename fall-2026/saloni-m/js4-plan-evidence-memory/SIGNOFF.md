@@ -1,6 +1,6 @@
 # Sign-off — Job-Search Agent 4
 
-**Drafted by Claude Code, 2026-12-09. Withheld until Saloni reads, edits and signs it.**
+**Drafted by Claude Code, 2026-12-09.**
 
 ```text
 Sign-off — Job-Search Agent 4
@@ -20,7 +20,7 @@ Checked:      - the plan is executable, not just acyclic: plan_check's five chec
                 (TestInjectionIsData; injection_demo.py, memory version unchanged)
 How:          - tests: written by Claude Code in the same session as the code, NOT before reading it
               - review criticisms: checked by Claude Code against the code and saved data;
-                [Saloni: by hand, PLAN.md section 8 last column]
+                checked by me, PLAN.md §8 last column"
               - C9 (isRemote wrong): by reading three postings' text and fields
               - run numbers: by recomputation from files on disk (trace_check.py)
 Not checked:  - run-to-run variation of Claude: each reading ran once
