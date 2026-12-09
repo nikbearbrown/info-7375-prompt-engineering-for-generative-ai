@@ -1,0 +1,957 @@
+{
+  "body": {
+    "action": "create_file_once",
+    "destination": "out/approved/shortlist-js5-live-amend1-r1.json",
+    "hashes": {
+      "build": "e1b5834dd1ce5d5216bb934d9290709cf3e26d3ddfc2fd9fe5f4336f4fc46ed9",
+      "filter": "a60d22dd097615eb5e643ecda5023d85d8ae7e46423903a01c308ef94a8340c1",
+      "gate": "f2a43a9dc32ddc524c89271300cb7d1ae26fffbabf32a2b78be2db8dc9c5adf3",
+      "normalizer": "b70a87215e91e93732daa6fdd8239136f4d8d398571d21582fee699c21f89ca4",
+      "persona": "476db3b8223d98db64cd54ef5ec3e0fcc94810b92ab4bdac2da3770149accd8b"
+    },
+    "mode": "live",
+    "output_sha256": "d4494760a2f56ea2487c551448e120772b67a22da50181b1df492d5a405978b9",
+    "persona": {
+      "path": "../js1-contract-and-watch/persona/cole-palmer.example.json",
+      "sha256": "476db3b8223d98db64cd54ef5ec3e0fcc94810b92ab4bdac2da3770149accd8b"
+    },
+    "posting_reasons": [],
+    "postings": [
+      {
+        "board": "notion",
+        "date": "2026-07-06T18:37:35.161+00:00",
+        "filter": {
+          "gates": {
+            "G1": {
+              "detail": "title 'Software Engineer, Growth (Early Career)' names a target role",
+              "matched": [
+                "Software Engineer"
+              ],
+              "result": "pass"
+            },
+            "G2": {
+              "detail": "title 'Software Engineer, Growth (Early Career)' has no seniority/intern word",
+              "matched": [],
+              "result": "pass"
+            },
+            "G3": {
+              "detail": "a listed location is in the US",
+              "matched": [
+                "'San Francisco, California': San Francisco, California"
+              ],
+              "result": "pass"
+            },
+            "G4": {
+              "detail": "no mandatory minimum; 0 years satisfies every stated maximum",
+              "matched": [
+                "max: less than two years"
+              ],
+              "result": "pass"
+            },
+            "G5": {
+              "detail": "no stated refusal to sponsor",
+              "matched": [],
+              "result": "pass"
+            }
+          },
+          "mode": "v0.2",
+          "overall_verdict": "keep",
+          "score": 4,
+          "text_status": "ok"
+        },
+        "id": "297b4ece-765f-4eea-b1b8-46057cb6501f",
+        "identity": {
+          "source": {
+            "detail": "meta target 'listing ashby/notion', HTTP 200",
+            "ok": true
+          },
+          "url": {
+            "detail": "URL path is /<board>/<id>",
+            "ok": true
+          }
+        },
+        "key": "ashby/notion/297b4ece-765f-4eea-b1b8-46057cb6501f",
+        "location_check": {
+          "detail": "addressCountry 'United States'; G3 pass",
+          "field": "address.postalAddress.addressCountry",
+          "outcome": "agree",
+          "value": "United States"
+        },
+        "locations": [
+          "San Francisco, California"
+        ],
+        "provider": "ashby",
+        "sponsorship": {
+          "assessment": "unknown/silent",
+          "check_version": "js5-sponsorship-check/2",
+          "g5": {
+            "matched": [],
+            "result": "pass"
+          },
+          "g5_comparison": {
+            "agree": true,
+            "check": "unknown/silent",
+            "g5": "pass",
+            "note": "agree"
+          },
+          "label": "Sponsorship unknown—verify manually before applying.",
+          "offset": null,
+          "quote": null,
+          "sentences": [],
+          "why": "no sentence about sponsorship or work authorization"
+        },
+        "status": {
+          "board_listing": "accepted",
+          "evidence_path": "runs/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+          "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+          "evidence_sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+          "note": null,
+          "observed_at": "2026-12-04T17:51:13.542117Z",
+          "record_sha256": "685cf38738f21cfc17c0a08ffd6c28e46534bf46412cb1c223123e17882e101e",
+          "source": "listing:run-20261204T175113Z-77684b",
+          "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+          "value": "live"
+        },
+        "text_source": {
+          "meta_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.meta.json",
+          "meta_sha256": "2d7d77d03adf6b9f1ec6baf304d99001565a525bf3156c46314a4f3323668650",
+          "observed_at": "2026-12-04T17:51:13.542117Z",
+          "observed_at_basis": "observed_at in the transport meta.json written at fetch time",
+          "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+          "sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368"
+        },
+        "title": "Software Engineer, Growth (Early Career)",
+        "url": "https://jobs.ashbyhq.com/notion/297b4ece-765f-4eea-b1b8-46057cb6501f"
+      },
+      {
+        "board": "notion",
+        "date": "2026-08-10T19:31:59.593+00:00",
+        "filter": {
+          "gates": {
+            "G1": {
+              "detail": "title 'Software Engineer, Product Infrastructure' names a target role",
+              "matched": [
+                "Software Engineer"
+              ],
+              "result": "pass"
+            },
+            "G2": {
+              "detail": "title 'Software Engineer, Product Infrastructure' has no seniority/intern word",
+              "matched": [],
+              "result": "pass"
+            },
+            "G3": {
+              "detail": "a listed location is in the US",
+              "matched": [
+                "'San Francisco, California': San Francisco, California",
+                "'New York, New York': New York, New York"
+              ],
+              "result": "pass"
+            },
+            "G4": {
+              "detail": "no stated experience requirement (C1: passes G4 only)",
+              "matched": [],
+              "result": "pass"
+            },
+            "G5": {
+              "detail": "no stated refusal to sponsor",
+              "matched": [],
+              "result": "pass"
+            }
+          },
+          "mode": "v0.2",
+          "overall_verdict": "keep",
+          "score": 5,
+          "text_status": "ok"
+        },
+        "id": "ca74504a-9b91-4ce3-b0df-97919b46e749",
+        "identity": {
+          "source": {
+            "detail": "meta target 'listing ashby/notion', HTTP 200",
+            "ok": true
+          },
+          "url": {
+            "detail": "URL path is /<board>/<id>",
+            "ok": true
+          }
+        },
+        "key": "ashby/notion/ca74504a-9b91-4ce3-b0df-97919b46e749",
+        "location_check": {
+          "detail": "addressCountry 'United States'; G3 pass",
+          "field": "address.postalAddress.addressCountry",
+          "outcome": "agree",
+          "value": "United States"
+        },
+        "locations": [
+          "San Francisco, California",
+          "New York, New York"
+        ],
+        "provider": "ashby",
+        "sponsorship": {
+          "assessment": "unknown/silent",
+          "check_version": "js5-sponsorship-check/2",
+          "g5": {
+            "matched": [],
+            "result": "pass"
+          },
+          "g5_comparison": {
+            "agree": true,
+            "check": "unknown/silent",
+            "g5": "pass",
+            "note": "agree"
+          },
+          "label": "Sponsorship unknown—verify manually before applying.",
+          "offset": null,
+          "quote": null,
+          "sentences": [],
+          "why": "no sentence about sponsorship or work authorization"
+        },
+        "status": {
+          "board_listing": "accepted",
+          "evidence_path": "runs/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+          "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+          "evidence_sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+          "note": null,
+          "observed_at": "2026-12-04T17:51:13.542117Z",
+          "record_sha256": "9d5c39b6b4f99eb73f79af15353295a6fbc8fe528f41470798efa5f9cc3f143e",
+          "source": "listing:run-20261204T175113Z-77684b",
+          "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+          "value": "live"
+        },
+        "text_source": {
+          "meta_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.meta.json",
+          "meta_sha256": "2d7d77d03adf6b9f1ec6baf304d99001565a525bf3156c46314a4f3323668650",
+          "observed_at": "2026-12-04T17:51:13.542117Z",
+          "observed_at_basis": "observed_at in the transport meta.json written at fetch time",
+          "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+          "sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368"
+        },
+        "title": "Software Engineer, Product Infrastructure",
+        "url": "https://jobs.ashbyhq.com/notion/ca74504a-9b91-4ce3-b0df-97919b46e749"
+      },
+      {
+        "board": "notion",
+        "date": "2026-08-14T19:12:39.557+00:00",
+        "filter": {
+          "gates": {
+            "G1": {
+              "detail": "title 'Software Engineer, New Grad (Dec 2026)' names a target role",
+              "matched": [
+                "Software Engineer"
+              ],
+              "result": "pass"
+            },
+            "G2": {
+              "detail": "title 'Software Engineer, New Grad (Dec 2026)' has no seniority/intern word",
+              "matched": [],
+              "result": "pass"
+            },
+            "G3": {
+              "detail": "a listed location is in the US",
+              "matched": [
+                "'San Francisco, California': San Francisco, California"
+              ],
+              "result": "pass"
+            },
+            "G4": {
+              "detail": "no stated experience requirement (C1: passes G4 only)",
+              "matched": [],
+              "result": "pass"
+            },
+            "G5": {
+              "detail": "no stated refusal to sponsor",
+              "matched": [],
+              "result": "pass"
+            }
+          },
+          "mode": "v0.2",
+          "overall_verdict": "keep",
+          "score": 4,
+          "text_status": "ok"
+        },
+        "id": "e32799d2-8ef8-4803-8189-c72514afa816",
+        "identity": {
+          "source": {
+            "detail": "meta target 'listing ashby/notion', HTTP 200",
+            "ok": true
+          },
+          "url": {
+            "detail": "URL path is /<board>/<id>",
+            "ok": true
+          }
+        },
+        "key": "ashby/notion/e32799d2-8ef8-4803-8189-c72514afa816",
+        "location_check": {
+          "detail": "addressCountry 'United States'; G3 pass",
+          "field": "address.postalAddress.addressCountry",
+          "outcome": "agree",
+          "value": "United States"
+        },
+        "locations": [
+          "San Francisco, California"
+        ],
+        "provider": "ashby",
+        "sponsorship": {
+          "assessment": "unknown/silent",
+          "check_version": "js5-sponsorship-check/2",
+          "g5": {
+            "matched": [],
+            "result": "pass"
+          },
+          "g5_comparison": {
+            "agree": true,
+            "check": "unknown/silent",
+            "g5": "pass",
+            "note": "agree"
+          },
+          "label": "Sponsorship unknown—verify manually before applying.",
+          "offset": null,
+          "quote": null,
+          "sentences": [],
+          "why": "no sentence about sponsorship or work authorization"
+        },
+        "status": {
+          "board_listing": "accepted",
+          "evidence_path": "runs/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+          "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+          "evidence_sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+          "note": null,
+          "observed_at": "2026-12-04T17:51:13.542117Z",
+          "record_sha256": "b9cfd8bc7e80508c215857a68ecb895520e5a3433a15af068c6312983d286681",
+          "source": "listing:run-20261204T175113Z-77684b",
+          "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+          "value": "live"
+        },
+        "text_source": {
+          "meta_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.meta.json",
+          "meta_sha256": "2d7d77d03adf6b9f1ec6baf304d99001565a525bf3156c46314a4f3323668650",
+          "observed_at": "2026-12-04T17:51:13.542117Z",
+          "observed_at_basis": "observed_at in the transport meta.json written at fetch time",
+          "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+          "sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368"
+        },
+        "title": "Software Engineer, New Grad (Dec 2026)",
+        "url": "https://jobs.ashbyhq.com/notion/e32799d2-8ef8-4803-8189-c72514afa816"
+      },
+      {
+        "board": "stripe",
+        "date": "2024-06-14T18:04:50-04:00",
+        "filter": {
+          "gates": {
+            "G1": {
+              "detail": "title 'Backend Engineer, Core Technology' names a target role",
+              "matched": [
+                "Backend Engineer"
+              ],
+              "result": "pass"
+            },
+            "G2": {
+              "detail": "title 'Backend Engineer, Core Technology' has no seniority/intern word",
+              "matched": [],
+              "result": "pass"
+            },
+            "G3": {
+              "detail": "a listed location is in the US",
+              "matched": [
+                "'US-Remote, Chicago, Seattle, San Francisco': US, San Francisco, Seattle, Chicago"
+              ],
+              "result": "pass"
+            },
+            "G4": {
+              "detail": "every mandatory minimum is <= 2 years",
+              "matched": [
+                "2–12+ years"
+              ],
+              "result": "pass"
+            },
+            "G5": {
+              "detail": "no stated refusal to sponsor",
+              "matched": [],
+              "result": "pass"
+            }
+          },
+          "mode": "v0.2",
+          "overall_verdict": "keep",
+          "score": 4,
+          "text_status": "ok"
+        },
+        "id": "6042172",
+        "identity": {
+          "source": {
+            "detail": "meta target 'listing greenhouse/stripe', HTTP 200",
+            "ok": true
+          },
+          "url": {
+            "detail": "gh_jid matches the posting ID",
+            "ok": true
+          }
+        },
+        "key": "greenhouse/stripe/6042172",
+        "location_check": {
+          "detail": "office US; G3 pass",
+          "field": "offices[].name",
+          "outcome": "agree",
+          "value": [
+            "US"
+          ]
+        },
+        "locations": [
+          "US-Remote, Chicago, Seattle, San Francisco"
+        ],
+        "provider": "greenhouse",
+        "sponsorship": {
+          "assessment": "unknown/silent",
+          "check_version": "js5-sponsorship-check/2",
+          "g5": {
+            "matched": [],
+            "result": "pass"
+          },
+          "g5_comparison": {
+            "agree": true,
+            "check": "unknown/silent",
+            "g5": "pass",
+            "note": "agree"
+          },
+          "label": "Sponsorship unknown—verify manually before applying.",
+          "offset": null,
+          "quote": null,
+          "sentences": [],
+          "why": "no sentence about sponsorship or work authorization"
+        },
+        "status": {
+          "board_listing": "accepted",
+          "evidence_path": "runs/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+          "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+          "evidence_sha256": "f724adebaa7d54df7cc682ea1b98eda65b1f7fedf3100485fe1fc35abf6ee20e",
+          "note": null,
+          "observed_at": "2026-12-04T17:51:13.541801Z",
+          "record_sha256": "50f61865e3b6a8a12672185e45f9d7bdfbf78d28167e55498b6ec37e28bc24dc",
+          "source": "listing:run-20261204T175113Z-77684b",
+          "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+          "value": "live"
+        },
+        "text_source": {
+          "meta_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.meta.json",
+          "meta_sha256": "50f984d8b34d0781a9024093d6fd42e087345d4b4c755586d8571f61cffe0402",
+          "observed_at": "2026-12-04T17:51:13.541801Z",
+          "observed_at_basis": "observed_at in the transport meta.json written at fetch time",
+          "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+          "sha256": "f724adebaa7d54df7cc682ea1b98eda65b1f7fedf3100485fe1fc35abf6ee20e"
+        },
+        "title": "Backend Engineer, Core Technology",
+        "url": "https://stripe.com/jobs/search?gh_jid=6042172"
+      },
+      {
+        "board": "stripe",
+        "date": "2026-08-31T18:22:27-04:00",
+        "filter": {
+          "gates": {
+            "G1": {
+              "detail": "title 'Software Engineer, New Grad' names a target role",
+              "matched": [
+                "Software Engineer"
+              ],
+              "result": "pass"
+            },
+            "G2": {
+              "detail": "title 'Software Engineer, New Grad' has no seniority/intern word",
+              "matched": [],
+              "result": "pass"
+            },
+            "G3": {
+              "detail": "a listed location is in the US",
+              "matched": [
+                "'San Francisco, Seattle, New York': San Francisco, New York, Seattle, New York"
+              ],
+              "result": "pass"
+            },
+            "G4": {
+              "detail": "no stated experience requirement (C1: passes G4 only)",
+              "matched": [],
+              "result": "pass"
+            },
+            "G5": {
+              "detail": "no stated refusal to sponsor",
+              "matched": [],
+              "result": "pass"
+            }
+          },
+          "mode": "v0.2",
+          "overall_verdict": "keep",
+          "score": 3,
+          "text_status": "ok"
+        },
+        "id": "8128744",
+        "identity": {
+          "source": {
+            "detail": "meta target 'listing greenhouse/stripe', HTTP 200",
+            "ok": true
+          },
+          "url": {
+            "detail": "gh_jid matches the posting ID",
+            "ok": true
+          }
+        },
+        "key": "greenhouse/stripe/8128744",
+        "location_check": {
+          "detail": "office US; G3 pass",
+          "field": "offices[].name",
+          "outcome": "agree",
+          "value": [
+            "US"
+          ]
+        },
+        "locations": [
+          "San Francisco, Seattle, New York"
+        ],
+        "provider": "greenhouse",
+        "sponsorship": {
+          "assessment": "unknown/silent",
+          "check_version": "js5-sponsorship-check/2",
+          "g5": {
+            "matched": [],
+            "result": "pass"
+          },
+          "g5_comparison": {
+            "agree": true,
+            "check": "unknown/silent",
+            "g5": "pass",
+            "note": "agree"
+          },
+          "label": "Sponsorship unknown—verify manually before applying.",
+          "offset": null,
+          "quote": null,
+          "sentences": [],
+          "why": "no sentence about sponsorship or work authorization"
+        },
+        "status": {
+          "board_listing": "accepted",
+          "evidence_path": "runs/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+          "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+          "evidence_sha256": "f724adebaa7d54df7cc682ea1b98eda65b1f7fedf3100485fe1fc35abf6ee20e",
+          "note": null,
+          "observed_at": "2026-12-04T17:51:13.541801Z",
+          "record_sha256": "69938a99cb49a7dc1cf3fa6c8b2eb80e5e1ab560d69d67023c5459a58a3b75fa",
+          "source": "listing:run-20261204T175113Z-77684b",
+          "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+          "value": "live"
+        },
+        "text_source": {
+          "meta_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.meta.json",
+          "meta_sha256": "50f984d8b34d0781a9024093d6fd42e087345d4b4c755586d8571f61cffe0402",
+          "observed_at": "2026-12-04T17:51:13.541801Z",
+          "observed_at_basis": "observed_at in the transport meta.json written at fetch time",
+          "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+          "sha256": "f724adebaa7d54df7cc682ea1b98eda65b1f7fedf3100485fe1fc35abf6ee20e"
+        },
+        "title": "Software Engineer, New Grad",
+        "url": "https://stripe.com/jobs/search?gh_jid=8128744"
+      }
+    ],
+    "proposal_id": "js5-live-amend1",
+    "proposal_reasons": [],
+    "revision": 1,
+    "rules": {
+      "approval_lifetime_seconds": 1800,
+      "dated_snapshot": "Dated snapshot. Each posting shows the UTC time its evidence was observed. These are not current observations: a dated posting does not show that the job is still available today.",
+      "max_postings_per_packet": 5
+    },
+    "run_id": "run-20261209T174306Z-c12108",
+    "schema": "js5-proposal/1",
+    "scope": {
+      "action": "create_file_once",
+      "boards": [
+        "greenhouse/stripe",
+        "ashby/notion",
+        "ashby/linear"
+      ],
+      "destination_dir": "out/approved",
+      "filter_mode": "v0.2"
+    }
+  },
+  "build_files": [
+    {
+      "path": "agent/__init__.py",
+      "sha256": "24b376de1309723509d6945e6221848e0328458841ef5324c2323aa282a07d97"
+    },
+    {
+      "path": "agent/__main__.py",
+      "sha256": "0c92a9d55d5c50c04d849c1e1bc4f81b0d53a7f2ed50d3a77923c60dc0f601ef"
+    },
+    {
+      "path": "agent/approval.py",
+      "sha256": "dba912172faed7d1055b7c75b5b50b1bc1d16ece577304e291dbbd7b3dd586f3"
+    },
+    {
+      "path": "agent/budget.py",
+      "sha256": "30b011d032b1171b0bd4ca4d6bc8676948cb161c33517a741b559e25dc32dcee"
+    },
+    {
+      "path": "agent/claims.py",
+      "sha256": "222230db636be8f6126177657ec6c0fbf0f73fdd4d04aa070765f0b623269fa0"
+    },
+    {
+      "path": "agent/config.py",
+      "sha256": "6aad6179c9d7c3bd9fdd293a5bd515bea0bd239a1cf8ba2c017c616a90569a9c"
+    },
+    {
+      "path": "agent/controller.py",
+      "sha256": "5d9bc9b1e1e7dc89697b3f17a26de14112a519ce028bad6284fd25cdaebfb455"
+    },
+    {
+      "path": "agent/errors.py",
+      "sha256": "28890de800e351632c0bb9236143a3f0e37d706e1466a4a21cf8f9f30edaaef8"
+    },
+    {
+      "path": "agent/filter.py",
+      "sha256": "23f8fbe7515238109d095e8d8e5b6ae006a5fa2e05725561b5ca470d8728a51a"
+    },
+    {
+      "path": "agent/fixture.py",
+      "sha256": "7b7c34ce5294d0a3b3d85d283f083f3c2570c4a18b4cf3f885c47cf619a50514"
+    },
+    {
+      "path": "agent/fsio.py",
+      "sha256": "fe69816508def67de60c7a4ada191929ed23c7beeb85dad10c829b83dfbc9673"
+    },
+    {
+      "path": "agent/gate/__init__.py",
+      "sha256": "b7c3af2a7ac9f893bf2b0caa7b76d6a42280942e442ee127d50ab34a79eb166d"
+    },
+    {
+      "path": "agent/gate/__main__.py",
+      "sha256": "22a954f648554409b37492ee13ddc3a2896edcb30354f350548c67fe717e0cbd"
+    },
+    {
+      "path": "agent/gate/approval.py",
+      "sha256": "fc1a1ef9c91ec339c1b6e2b6d4bfad118438d828edfdbd76162c381f620b9537"
+    },
+    {
+      "path": "agent/gate/attention.py",
+      "sha256": "a109fe00819ead2712b6917ab63a455c815ed6c360518285b623ce0661334b10"
+    },
+    {
+      "path": "agent/gate/buildhash.py",
+      "sha256": "969e6dcf3111be0e789ef2e6242a2d378c61f2e872a44f8704b69fcad1378323"
+    },
+    {
+      "path": "agent/gate/canonical.py",
+      "sha256": "3b50c889fdc40479fa45423d27273d8120414b9c7dc8c1f39c17f91264230eee"
+    },
+    {
+      "path": "agent/gate/clock.py",
+      "sha256": "49f560f3ba8d21b65c86dd4da13b467028d59d07fc28b44bbc97ac834be7a1a6"
+    },
+    {
+      "path": "agent/gate/decision.py",
+      "sha256": "5d38b928cb84aee98507ccb544bc780cda40cb897528e8aef6f3bcd2c2dd042c"
+    },
+    {
+      "path": "agent/gate/evaluate.py",
+      "sha256": "264fb95ef7b03f8813856a6d8d90c948ceed399c0546f66aa2cb17b4b868a96e"
+    },
+    {
+      "path": "agent/gate/evidence.py",
+      "sha256": "9cb3249699b0f0d0977725b8053dfd67dcdbf04a9de843658cc6b03deb7f623d"
+    },
+    {
+      "path": "agent/gate/fixtures.py",
+      "sha256": "024cc876e4282ea41bae112316bd9b0809287df29e32296c62d08b0eccfa59d9"
+    },
+    {
+      "path": "agent/gate/location.py",
+      "sha256": "f37a4deb7f905cadd858922534faee75b3d52838f4708ae16ad27bcc6862e20b"
+    },
+    {
+      "path": "agent/gate/prompt.py",
+      "sha256": "3254ad54d9d3431a22a1a69c910e54805b4bf604a441d2afc91f8e0cd4d871e2"
+    },
+    {
+      "path": "agent/gate/proposal.py",
+      "sha256": "1b5f48e469a0566dc7e3e1e45898f0023d11e45670f29570bba38a7aba9cca90"
+    },
+    {
+      "path": "agent/gate/recovery.py",
+      "sha256": "b08763ebaffee3ee1923143f0fd17186af582b601cb1177d4c084677a2ab2788"
+    },
+    {
+      "path": "agent/gate/register.py",
+      "sha256": "a1a0bcfc4cbfa9c439efd0f7486004cb0c09052a4ce30dae10ea67c4859ff721"
+    },
+    {
+      "path": "agent/importer.py",
+      "sha256": "16ccf8d238a02357707420a331704318650cf7c229d25ac11585654bfa58a271"
+    },
+    {
+      "path": "agent/js4io.py",
+      "sha256": "188ae67ddf6354edc5a8194c6c02c4176b2bdd4aa2319b13caff2b4b693def6e"
+    },
+    {
+      "path": "agent/js4limits.py",
+      "sha256": "4f04e6c1afaf6d36010dd110bd411ec60cf3e16dd0dd623550313afb87cc8145"
+    },
+    {
+      "path": "agent/js4trace.py",
+      "sha256": "c6125a76c55064959ad3c760af432e06f560104d9025253d6e3641e7f726d3b1"
+    },
+    {
+      "path": "agent/limits.py",
+      "sha256": "48594195a2c836ef2441af7bafc5f54ebe948f9cd7fecb65c1f3c347ee33ffdf"
+    },
+    {
+      "path": "agent/listing_gate.py",
+      "sha256": "ca8dc90e9cd0b875ac8cedff14a2afb30a55e1c2048ef83a524ffcc38198668f"
+    },
+    {
+      "path": "agent/loop.py",
+      "sha256": "0ab0cc9000b85f5cb82e533e7b714ed509e3adf546c07e4df33e44aab0b2aa26"
+    },
+    {
+      "path": "agent/memory.py",
+      "sha256": "df059b8e30fa49e2441f608ca2d367a3a3c9b8071720e1ee593f69baaa5fa836"
+    },
+    {
+      "path": "agent/offline.py",
+      "sha256": "dbf0217b96e2060163e7d64fd513590ab95284118f9994ae4a48483eace33f9b"
+    },
+    {
+      "path": "agent/policy.py",
+      "sha256": "30423be68151a30afbb64781b417d144eabc1b38a634c589c7cf832a2951b392"
+    },
+    {
+      "path": "agent/postings.py",
+      "sha256": "c07fde231c4aaa1408f84222702c51a370161eb57d79461112d2e8a7069b082c"
+    },
+    {
+      "path": "agent/providers.py",
+      "sha256": "ae7e48bc8ca51431dcb4db0e6774dc122864c4ab49c3156f77a9bb108104ac75"
+    },
+    {
+      "path": "agent/report.py",
+      "sha256": "36e2f7af8eed9af5d0ae5d8768604d94f278013b80291ad6b50582cd610632ec"
+    },
+    {
+      "path": "agent/sharedbudget.py",
+      "sha256": "1d042a839437ee6a130c5681b58556683e36829b0ee22667730d7696845dfa9a"
+    },
+    {
+      "path": "agent/sheets.py",
+      "sha256": "4edc402bf88e3f14eb7190a651d9bb331ffb185bada42e61e0b44b174e6fc0e0"
+    },
+    {
+      "path": "agent/state.py",
+      "sha256": "b2ca644f747c4fe1db5042a0fb3a90281094c28ae20f4297429744ea0e7f3c02"
+    },
+    {
+      "path": "agent/supervisor.py",
+      "sha256": "ec4d4ca7bc233d58835d35044eec8e102f768cd1f5d47527170535ea9686151d"
+    },
+    {
+      "path": "agent/text.py",
+      "sha256": "cfe77d5036b4187abf9fc9ad0b41393789c00c10be8a5dc713814d2e289c7d76"
+    },
+    {
+      "path": "agent/trace.py",
+      "sha256": "7cfcad11f04bd1a94a68f614b539f9e72ac5fffdf2205dbe7c90f299261427c3"
+    },
+    {
+      "path": "agent/transport.py",
+      "sha256": "6e233139c219e319d49d12c35a02875b5d01cd9fa8f3c8daeeec595aaa612766"
+    },
+    {
+      "path": "agent/watchers.py",
+      "sha256": "91190ce4751bb1cd95688e0948aa01f80a418371316cae9f192f17557fc03c66"
+    },
+    {
+      "path": "build-inputs.json",
+      "sha256": "7d3ab8e698b96abed97015755857f4b8ff8ad1d6b6921d27e777069bf8734d0d"
+    },
+    {
+      "path": "checks/ashby_membership.py",
+      "sha256": "cb94eef2ec53d601667f7f25588bdd0e3d1ae5b978a76dadbda2afabfb4a7a64"
+    },
+    {
+      "path": "checks/gate_report.py",
+      "sha256": "101bf129169504317661567f7215d23d4631090fea14c93bfd0b8db6cb0a11da"
+    },
+    {
+      "path": "checks/import_recount.py",
+      "sha256": "d1b0e36c937903b8be975354bc75f5757954a6e6147389f56631726e155ce788"
+    },
+    {
+      "path": "checks/location_check.py",
+      "sha256": "98379dbae12928eabe0e1ef716e42a15c10fb559ccca828a7a18532d2be7bcce"
+    },
+    {
+      "path": "checks/memory_history.py",
+      "sha256": "12aa9942d57177853caba5f320d10f96a0e2a693f3daf0a39b50d817b741c9dd"
+    },
+    {
+      "path": "checks/new_count.py",
+      "sha256": "fbfc30c585e9de4502c64a768677e17f85a338f0d41db6bd2001ecd033964efc"
+    },
+    {
+      "path": "checks/sponsorship_check.py",
+      "sha256": "8e799e193707466ee0907d97fa28e4792eda23630607127b91610ed5e7485261"
+    },
+    {
+      "path": "checks/sponsorship_quotes.py",
+      "sha256": "2206b5aa849d4c6e7bd77e8cd61b4905d0e62274685d61a0f1e366895433afea"
+    },
+    {
+      "path": "checks/stripe_liveness.py",
+      "sha256": "7f1be1c1f81460e9552de107828535c473d0cece2b2afe3ea80a6b1ec2ca986b"
+    },
+    {
+      "path": "checks/summary_check.py",
+      "sha256": "b362fbb55f1fdc6e927b9aea4e2a2055bb1391c1ed462571f9f903fdac7ca2a7"
+    },
+    {
+      "path": "config/boards.json",
+      "sha256": "3699b9a000e48000c7c08ba666aa7aadd32ed969aadc48dcd4be2d92a04270ea"
+    },
+    {
+      "path": "config/gate.json",
+      "sha256": "4ca5967c6cb79d8bbf148fe214170b282c9d8e0766ebc47cc64d4c651dc57def"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "0a743a5ada4a7ea807a0f4c37f730e6d638252f212278f84745172acc1c54437"
+    }
+  ],
+  "fingerprint": "da676ddd5876fc0b068d60e6601aa6e555fabdff5756cc89368619a5d9781c9c",
+  "git": {
+    "commit": "280514f97ad4693ef5a41cd72ec08df2bc87527f",
+    "working_tree_clean_in_project": true
+  },
+  "machine_decision": {
+    "decision": "allow",
+    "primary": [],
+    "reasons": []
+  },
+  "output_text": "{\n  \"dated_snapshot\": \"Dated snapshot. Each posting shows the UTC time its evidence was observed. These are not current observations: a dated posting does not show that the job is still available today.\",\n  \"mode\": \"live\",\n  \"postings\": [\n    {\n      \"board\": \"notion\",\n      \"id\": \"297b4ece-765f-4eea-b1b8-46057cb6501f\",\n      \"locations_as_listed\": [\n        \"San Francisco, California\"\n      ],\n      \"provider\": \"ashby\",\n      \"sponsorship\": {\n        \"assessment\": \"unknown/silent\",\n        \"label\": \"Sponsorship unknown—verify manually before applying.\",\n        \"offset\": null,\n        \"quote\": null\n      },\n      \"status\": {\n        \"observed_at\": \"2026-12-04T17:51:13.542117Z\",\n        \"source\": \"listing:run-20261204T175113Z-77684b\",\n        \"value\": \"live\"\n      },\n      \"text_observed_at\": \"2026-12-04T17:51:13.542117Z\",\n      \"text_source_sha256\": \"a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368\",\n      \"title\": \"Software Engineer, Growth (Early Career)\",\n      \"url\": \"https://jobs.ashbyhq.com/notion/297b4ece-765f-4eea-b1b8-46057cb6501f\"\n    },\n    {\n      \"board\": \"notion\",\n      \"id\": \"ca74504a-9b91-4ce3-b0df-97919b46e749\",\n      \"locations_as_listed\": [\n        \"San Francisco, California\",\n        \"New York, New York\"\n      ],\n      \"provider\": \"ashby\",\n      \"sponsorship\": {\n        \"assessment\": \"unknown/silent\",\n        \"label\": \"Sponsorship unknown—verify manually before applying.\",\n        \"offset\": null,\n        \"quote\": null\n      },\n      \"status\": {\n        \"observed_at\": \"2026-12-04T17:51:13.542117Z\",\n        \"source\": \"listing:run-20261204T175113Z-77684b\",\n        \"value\": \"live\"\n      },\n      \"text_observed_at\": \"2026-12-04T17:51:13.542117Z\",\n      \"text_source_sha256\": \"a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368\",\n      \"title\": \"Software Engineer, Product Infrastructure\",\n      \"url\": \"https://jobs.ashbyhq.com/notion/ca74504a-9b91-4ce3-b0df-97919b46e749\"\n    },\n    {\n      \"board\": \"notion\",\n      \"id\": \"e32799d2-8ef8-4803-8189-c72514afa816\",\n      \"locations_as_listed\": [\n        \"San Francisco, California\"\n      ],\n      \"provider\": \"ashby\",\n      \"sponsorship\": {\n        \"assessment\": \"unknown/silent\",\n        \"label\": \"Sponsorship unknown—verify manually before applying.\",\n        \"offset\": null,\n        \"quote\": null\n      },\n      \"status\": {\n        \"observed_at\": \"2026-12-04T17:51:13.542117Z\",\n        \"source\": \"listing:run-20261204T175113Z-77684b\",\n        \"value\": \"live\"\n      },\n      \"text_observed_at\": \"2026-12-04T17:51:13.542117Z\",\n      \"text_source_sha256\": \"a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368\",\n      \"title\": \"Software Engineer, New Grad (Dec 2026)\",\n      \"url\": \"https://jobs.ashbyhq.com/notion/e32799d2-8ef8-4803-8189-c72514afa816\"\n    },\n    {\n      \"board\": \"stripe\",\n      \"id\": \"6042172\",\n      \"locations_as_listed\": [\n        \"US-Remote, Chicago, Seattle, San Francisco\"\n      ],\n      \"provider\": \"greenhouse\",\n      \"sponsorship\": {\n        \"assessment\": \"unknown/silent\",\n        \"label\": \"Sponsorship unknown—verify manually before applying.\",\n        \"offset\": null,\n        \"quote\": null\n      },\n      \"status\": {\n        \"observed_at\": \"2026-12-04T17:51:13.541801Z\",\n        \"source\": \"listing:run-20261204T175113Z-77684b\",\n        \"value\": \"live\"\n      },\n      \"text_observed_at\": \"2026-12-04T17:51:13.541801Z\",\n      \"text_source_sha256\": \"f724adebaa7d54df7cc682ea1b98eda65b1f7fedf3100485fe1fc35abf6ee20e\",\n      \"title\": \"Backend Engineer, Core Technology\",\n      \"url\": \"https://stripe.com/jobs/search?gh_jid=6042172\"\n    },\n    {\n      \"board\": \"stripe\",\n      \"id\": \"8128744\",\n      \"locations_as_listed\": [\n        \"San Francisco, Seattle, New York\"\n      ],\n      \"provider\": \"greenhouse\",\n      \"sponsorship\": {\n        \"assessment\": \"unknown/silent\",\n        \"label\": \"Sponsorship unknown—verify manually before applying.\",\n        \"offset\": null,\n        \"quote\": null\n      },\n      \"status\": {\n        \"observed_at\": \"2026-12-04T17:51:13.541801Z\",\n        \"source\": \"listing:run-20261204T175113Z-77684b\",\n        \"value\": \"live\"\n      },\n      \"text_observed_at\": \"2026-12-04T17:51:13.541801Z\",\n      \"text_source_sha256\": \"f724adebaa7d54df7cc682ea1b98eda65b1f7fedf3100485fe1fc35abf6ee20e\",\n      \"title\": \"Software Engineer, New Grad\",\n      \"url\": \"https://stripe.com/jobs/search?gh_jid=8128744\"\n    }\n  ],\n  \"proposal_id\": \"js5-live-amend1\",\n  \"revision\": 1,\n  \"run_id\": \"run-20261209T174306Z-c12108\",\n  \"schema\": \"js5-shortlist/1\"\n}\n",
+  "prepared_at": "2026-12-09T17:43:06.540712Z",
+  "request": {
+    "action": "create_file_once",
+    "destination": "out/approved/shortlist-js5-live-amend1-r1.json",
+    "mode": "live",
+    "persona": "../js1-contract-and-watch/persona/cole-palmer.example.json",
+    "postings": [
+      {
+        "board": "stripe",
+        "id": "6042172",
+        "provider": "greenhouse",
+        "status_store": {
+          "evidence_bases": [
+            {
+              "base": "../js4-plan-evidence-memory/evidence/runs/live-day2/",
+              "prefix": "runs/"
+            },
+            {
+              "base": "../",
+              "prefix": "../"
+            }
+          ],
+          "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json"
+        },
+        "text": {
+          "meta": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.meta.json",
+          "raw": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw"
+        }
+      },
+      {
+        "board": "stripe",
+        "id": "8128744",
+        "provider": "greenhouse",
+        "status_store": {
+          "evidence_bases": [
+            {
+              "base": "../js4-plan-evidence-memory/evidence/runs/live-day2/",
+              "prefix": "runs/"
+            },
+            {
+              "base": "../",
+              "prefix": "../"
+            }
+          ],
+          "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json"
+        },
+        "text": {
+          "meta": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.meta.json",
+          "raw": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw"
+        }
+      },
+      {
+        "board": "notion",
+        "id": "297b4ece-765f-4eea-b1b8-46057cb6501f",
+        "provider": "ashby",
+        "status_store": {
+          "evidence_bases": [
+            {
+              "base": "../js4-plan-evidence-memory/evidence/runs/live-day2/",
+              "prefix": "runs/"
+            },
+            {
+              "base": "../",
+              "prefix": "../"
+            }
+          ],
+          "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json"
+        },
+        "text": {
+          "meta": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.meta.json",
+          "raw": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw"
+        }
+      },
+      {
+        "board": "notion",
+        "id": "ca74504a-9b91-4ce3-b0df-97919b46e749",
+        "provider": "ashby",
+        "status_store": {
+          "evidence_bases": [
+            {
+              "base": "../js4-plan-evidence-memory/evidence/runs/live-day2/",
+              "prefix": "runs/"
+            },
+            {
+              "base": "../",
+              "prefix": "../"
+            }
+          ],
+          "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json"
+        },
+        "text": {
+          "meta": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.meta.json",
+          "raw": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw"
+        }
+      },
+      {
+        "board": "notion",
+        "id": "e32799d2-8ef8-4803-8189-c72514afa816",
+        "provider": "ashby",
+        "status_store": {
+          "evidence_bases": [
+            {
+              "base": "../js4-plan-evidence-memory/evidence/runs/live-day2/",
+              "prefix": "runs/"
+            },
+            {
+              "base": "../",
+              "prefix": "../"
+            }
+          ],
+          "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json"
+        },
+        "text": {
+          "meta": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.meta.json",
+          "raw": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw"
+        }
+      }
+    ],
+    "proposal_id": "js5-live-amend1",
+    "revision": 1,
+    "run_id": "run-20261209T174306Z-c12108",
+    "schema": "js5-request/1"
+  },
+  "schema": "js5-packet/1"
+}

@@ -112,7 +112,7 @@ choices for Tushar to review, not his decisions.
     - Only the three boards are allowed, and posting URLs must be on `stripe.com` or `jobs.ashbyhq.com`.
     - Output bytes with an email- or phone-like string refuse (`personal_data_in_output`).
     - The persona path and sha256 are pinned in `config/gate.json`.
-    - Every gate command blocks sockets in-process, and a test checks the imports.
+    - Only `python -m agent.gate` commands block sockets in-process (`_block_network()` in `agent/gate/__main__.py`). The evaluation and recovery entry points (`python -m agent.gate.evaluate`, `python -m agent.gate.recovery`) do not call it. They read only local files. A test checks that the gate imports no network modules, and `tests/conftest.py` blocks sockets in every test. *(Wording corrected 2026-12-09. It previously said "Every gate command blocks sockets in-process"; no code changed.)*
     - REGISTER.md sets a deletion rule (30 days after final grading and any appeal) but no date or command.
       `retention-report` takes the dates as input and deletes nothing. `delete-local` removes one file under
       `out/` and logs the date, the artifact and its size, never its content.

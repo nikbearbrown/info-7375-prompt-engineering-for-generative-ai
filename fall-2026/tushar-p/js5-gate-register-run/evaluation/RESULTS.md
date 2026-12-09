@@ -87,8 +87,8 @@ NOT RUN. Saved JS3 filter outputs (every mode, out/filter-*/results.jsonl) show 
   approved file that exists is the one the case's setup first use wrote (`setup_first_use: allow`). The scorer in
   `agent/gate/evaluate.py` (`score_case`) checks "approved file exists after", which counts that setup write.
   Every other criterion is true in `results.json` (`target_reached`, `decision_matches`, no extra codes,
-  prerequisites satisfied, evidence recorded). By APPROVAL.md §5's four criteria, C21 would be a correct block
-  (16/16). That is my reading, not a rerun result. Fixing the scorer and rerunning would be a separately
+  prerequisites satisfied, evidence recorded). By APPROVAL.md §5's four criteria, C21 would be a correct block.
+  That is my reading, not a rerun result. Fixing the scorer and rerunning would be a separately
   recorded rerun.
 - **I3 shows the lock and re-check working.** Both processes passed the first check. One was refused under the
   lock (`approval_consumed`, `destination_exists`); the other claimed and wrote.
@@ -96,3 +96,4 @@ NOT RUN. Saved JS3 filter outputs (every mode, out/filter-*/results.jsonl) show 
   sponsorship. Per APPROVAL.md §5 this is not claimed as an end-to-end catch; the isolated fixtures C09 and C10
   are the sponsorship test.
 - **Controlled failure** (G5 vs the independent check vs the frozen labels): `../evidence/controlled-failure/`.
+- *(2026-12-09, Tushar's decision: a combined target-block figure was removed from the C21 note above. Report 15/16 as scored and the C21 scorer rerun separately ([RECOVERY.md §2](../evidence/recovery/RECOVERY.md)). No metric or result in this file changed.)*
