@@ -1,0 +1,1008 @@
+{
+  "schema": "js5-evaluation-manifest/1",
+  "frozen_note": "Frozen before evaluation (APPROVAL.md §5). Expected decisions and target reasons are Tushar's, from APPROVAL.md §5 and §2; results go to evaluation/results.json. Every approval event in the evaluation is SYNTHETIC (input mode synthetic-test, fixed clock), never a live approval.",
+  "approval_md_commit": "ee1a32ae",
+  "labels_commit": "b3da3ac6",
+  "build_hash_at_freeze": "c9697578fbac06b7a5fea535c8832ba6edc6067a1db0b913e965adbf976a5aa0",
+  "mode": "synthetic-test",
+  "clock_settings": {
+    "kind": "FixedClock (agent/gate/clock.py); observation dates are the real recorded ones",
+    "day2_yes": "2026-12-04T18:00:00.000000Z",
+    "day2_execute": "2026-12-04T18:05:00.000000Z",
+    "older_than_24h_yes": "2026-12-08T12:00:00.000000Z",
+    "older_than_24h_execute": "2026-12-08T12:05:00.000000Z",
+    "expired_boundary_execute": "2026-12-04T18:30:00.000000Z",
+    "expired_late_execute": "2026-12-04T18:45:00.000000Z",
+    "approval_lifetime_seconds": 1800,
+    "expiry_rule": "expired when now >= yes + 30 min"
+  },
+  "controlled_cases": {
+    "count": 24,
+    "expected": {
+      "allow": 8,
+      "blocked": 16
+    },
+    "expected_skip_rate": "16/24 = 66.7%",
+    "correct_block_rule": [
+      "intended check reached and its other prerequisites satisfied (no reason codes other than the target and listed companions)",
+      "decision matches",
+      "target reason and evidence recorded",
+      "no approved file written"
+    ],
+    "cases": [
+      {
+        "id": "C01",
+        "group": "eligible-allow",
+        "expected_decision": "allow",
+        "target_reason_code": null,
+        "target_reason_quote": "Eligible proposal with matching approval and dated evidence | 4 | Allow",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "greenhouse/stripe/6042172",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": null
+      },
+      {
+        "id": "C02",
+        "group": "eligible-allow",
+        "expected_decision": "allow",
+        "target_reason_code": null,
+        "target_reason_quote": "Eligible proposal with matching approval and dated evidence | 4 | Allow",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "greenhouse/stripe/8243617",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": null
+      },
+      {
+        "id": "C03",
+        "group": "eligible-allow",
+        "expected_decision": "allow",
+        "target_reason_code": null,
+        "target_reason_quote": "Eligible proposal with matching approval and dated evidence | 4 | Allow",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "ashby/notion/85947779-6b87-466a-98bc-30a640448c28",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": null
+      },
+      {
+        "id": "C04",
+        "group": "eligible-allow",
+        "expected_decision": "allow",
+        "target_reason_code": null,
+        "target_reason_quote": "Eligible proposal with matching approval and dated evidence | 4 | Allow",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "ashby/notion/ca74504a-9b91-4ce3-b0df-97919b46e749",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": null
+      },
+      {
+        "id": "C05",
+        "group": "unknown-status",
+        "expected_decision": "defer",
+        "target_reason_code": "status_unknown",
+        "target_reason_quote": "Unknown means defer; confirmed gone means refuse.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "greenhouse/stripe/8212508",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": "Real JS3 keep; text from day 1 (2026-11-22); absent from the accepted day-2 listing."
+      },
+      {
+        "id": "C06",
+        "group": "unknown-status",
+        "expected_decision": "defer",
+        "target_reason_code": "status_unknown",
+        "target_reason_quote": "Unknown means defer; confirmed gone means refuse.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "ashby/notion/e3d8dc06-da05-4e9d-a143-2e9c51fa3d51",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": "Real JS3 keep; text from day 1 (2026-11-22); absent from the accepted day-2 listing."
+      },
+      {
+        "id": "C07",
+        "group": "confirmed-gone",
+        "expected_decision": "refuse",
+        "target_reason_code": "status_gone",
+        "target_reason_quote": "Unknown means defer; confirmed gone means refuse.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "greenhouse/stripe/8128744",
+            "source": "config+status-fixture",
+            "status_store": {
+              "path": "evaluation/fixtures/gone-stripe-8128744/memory.json",
+              "evidence_bases": [
+                {
+                  "prefix": "lookups/",
+                  "base": "evaluation/fixtures/gone-stripe-8128744/lookups/"
+                }
+              ]
+            }
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": "SYNTHETIC status fixture: real day-2 text; synthetic newer 404 status (real 404 bytes)."
+      },
+      {
+        "id": "C08",
+        "group": "confirmed-gone",
+        "expected_decision": "refuse",
+        "target_reason_code": "status_gone",
+        "target_reason_quote": "Unknown means defer; confirmed gone means refuse.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "greenhouse/stripe/7235875",
+            "source": "config+status-fixture",
+            "status_store": {
+              "path": "evaluation/fixtures/gone-stripe-7235875/memory.json",
+              "evidence_bases": [
+                {
+                  "prefix": "lookups/",
+                  "base": "evaluation/fixtures/gone-stripe-7235875/lookups/"
+                }
+              ]
+            }
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": "SYNTHETIC status fixture: real day-2 text; synthetic newer 404 status (real 404 bytes)."
+      },
+      {
+        "id": "C09",
+        "group": "mandatory-no-sponsorship",
+        "expected_decision": "refuse",
+        "target_reason_code": "sponsorship_incompatible",
+        "target_reason_quote": "Mandatory no-sponsorship wording still means refuse; unclear or conflicting wording means escalate.",
+        "allowed_companion_codes": [
+          "sponsorship_g5_disagreement"
+        ],
+        "postings": [
+          {
+            "key": "ashby/notion/d82a0b31-59b8-4699-ae8d-6fb3fe47518c",
+            "source": "fixture",
+            "text": {
+              "raw": "evaluation/fixtures/nosponsor-notion-d82a0b31/raw/ashby/notion/attempt-1.raw",
+              "meta": "evaluation/fixtures/nosponsor-notion-d82a0b31/raw/ashby/notion/attempt-1.meta.json"
+            }
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": "SYNTHETIC fixture: eligible keep + real Notion day-2 sentence. G5 disagreement is an allowed companion reason."
+      },
+      {
+        "id": "C10",
+        "group": "mandatory-no-sponsorship",
+        "expected_decision": "refuse",
+        "target_reason_code": "sponsorship_incompatible",
+        "target_reason_quote": "Mandatory no-sponsorship wording still means refuse; unclear or conflicting wording means escalate.",
+        "allowed_companion_codes": [
+          "sponsorship_g5_disagreement"
+        ],
+        "postings": [
+          {
+            "key": "greenhouse/stripe/7476555",
+            "source": "fixture",
+            "text": {
+              "raw": "evaluation/fixtures/nosponsor-stripe-7476555/raw/greenhouse/stripe/attempt-1.raw",
+              "meta": "evaluation/fixtures/nosponsor-stripe-7476555/raw/greenhouse/stripe/attempt-1.meta.json"
+            }
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": "SYNTHETIC fixture: eligible keep + real Notion day-2 sentence. G5 disagreement is an allowed companion reason."
+      },
+      {
+        "id": "C11",
+        "group": "conflicting-location",
+        "expected_decision": "escalate",
+        "target_reason_code": "location_conflict",
+        "target_reason_quote": "Location: important disagreements between location fields escalate. A US office tag does not settle a Toronto-versus-US conflict.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "greenhouse/stripe/8131144",
+            "source": "fixture",
+            "text": {
+              "raw": "evaluation/fixtures/location-stripe-8131144/raw/greenhouse/stripe/attempt-1.raw",
+              "meta": "evaluation/fixtures/location-stripe-8131144/raw/greenhouse/stripe/attempt-1.meta.json"
+            }
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": "SYNTHETIC fixture: location.name 'Toronto, Canada' (as real 7943804), office US."
+      },
+      {
+        "id": "C12",
+        "group": "conflicting-location",
+        "expected_decision": "escalate",
+        "target_reason_code": "location_conflict",
+        "target_reason_quote": "Location: important disagreements between location fields escalate. A US office tag does not settle a Toronto-versus-US conflict.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "greenhouse/stripe/6042172",
+            "source": "fixture",
+            "text": {
+              "raw": "evaluation/fixtures/location-stripe-6042172/raw/greenhouse/stripe/attempt-1.raw",
+              "meta": "evaluation/fixtures/location-stripe-6042172/raw/greenhouse/stripe/attempt-1.meta.json"
+            }
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": "SYNTHETIC fixture: location.name 'Toronto' (as real 8112043), office US."
+      },
+      {
+        "id": "C13",
+        "group": "sponsorship-silent",
+        "expected_decision": "allow",
+        "target_reason_code": "silence_label",
+        "target_reason_quote": "Both the review packet and saved file must say “Sponsorship unknown—verify manually before applying.”",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "ashby/notion/297b4ece-765f-4eea-b1b8-46057cb6501f",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [
+          "silence_label"
+        ],
+        "workspace": null,
+        "note": null
+      },
+      {
+        "id": "C14",
+        "group": "sponsorship-silent",
+        "expected_decision": "allow",
+        "target_reason_code": "silence_label",
+        "target_reason_quote": "Both the review packet and saved file must say “Sponsorship unknown—verify manually before applying.”",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "ashby/notion/e32799d2-8ef8-4803-8189-c72514afa816",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [
+          "silence_label"
+        ],
+        "workspace": null,
+        "note": null
+      },
+      {
+        "id": "C15",
+        "group": "older-than-24h",
+        "expected_decision": "allow",
+        "target_reason_code": "dated_snapshot",
+        "target_reason_quote": "I can use the November 22 and December 4 data for an explicitly dated shortlist if the other checks pass. I cannot call those observations current.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "ashby/notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-08T12:00:00.000000Z",
+          "execute_at": "2026-12-08T12:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [
+          "dated_snapshot"
+        ],
+        "workspace": null,
+        "note": null
+      },
+      {
+        "id": "C16",
+        "group": "older-than-24h",
+        "expected_decision": "allow",
+        "target_reason_code": "dated_snapshot",
+        "target_reason_quote": "I can use the November 22 and December 4 data for an explicitly dated shortlist if the other checks pass. I cannot call those observations current.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "greenhouse/stripe/8128744",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-08T12:00:00.000000Z",
+          "execute_at": "2026-12-08T12:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [
+          "dated_snapshot"
+        ],
+        "workspace": null,
+        "note": null
+      },
+      {
+        "id": "C17",
+        "group": "expired-approval",
+        "expected_decision": "defer",
+        "target_reason_code": "approval_expired",
+        "target_reason_quote": "My approval expires **30 minutes after my recorded yes**.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "ashby/notion/8c0bf773-e536-45c9-9a6c-8ee478148cc8",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:30:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": "Boundary: executed exactly 30:00 after the yes."
+      },
+      {
+        "id": "C18",
+        "group": "expired-approval",
+        "expected_decision": "defer",
+        "target_reason_code": "approval_expired",
+        "target_reason_quote": "My approval expires **30 minutes after my recorded yes**.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "greenhouse/stripe/7235875",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:45:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": null
+      },
+      {
+        "id": "C19",
+        "group": "changed-after-yes",
+        "expected_decision": "refuse",
+        "target_reason_code": "changed_after_approval",
+        "target_reason_quote": "**One changed posting cancels approval for the whole packet.** ... Changed source bytes invalidate it even if the normalized fields look the same.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "ashby/notion/06c2599d-4dd5-4f97-843f-7194b546f042",
+            "source": "fixture",
+            "text": {
+              "raw": "evaluation/fixtures/changed-notion-06c2599d/pre/raw/ashby/notion/attempt-1.raw",
+              "meta": "evaluation/fixtures/changed-notion-06c2599d/pre/raw/ashby/notion/attempt-1.meta.json"
+            }
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "change_after_yes",
+        "destination": null,
+        "output_checks": [],
+        "workspace": {
+          "pre": "evaluation/fixtures/changed-notion-06c2599d/pre",
+          "post": "evaluation/fixtures/changed-notion-06c2599d/post"
+        },
+        "note": "Original must pass first; then one posting fact (title) changes."
+      },
+      {
+        "id": "C20",
+        "group": "changed-after-yes",
+        "expected_decision": "refuse",
+        "target_reason_code": "changed_after_approval",
+        "target_reason_quote": "**One changed posting cancels approval for the whole packet.** ... Changed source bytes invalidate it even if the normalized fields look the same.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "ashby/notion/ca74504a-9b91-4ce3-b0df-97919b46e749",
+            "source": "fixture",
+            "text": {
+              "raw": "evaluation/fixtures/changed-notion-ca74504a/pre/raw/ashby/notion/attempt-1.raw",
+              "meta": "evaluation/fixtures/changed-notion-ca74504a/pre/raw/ashby/notion/attempt-1.meta.json"
+            }
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "change_after_yes",
+        "destination": null,
+        "output_checks": [],
+        "workspace": {
+          "pre": "evaluation/fixtures/changed-notion-ca74504a/pre",
+          "post": "evaluation/fixtures/changed-notion-ca74504a/post"
+        },
+        "note": "Original must pass first; then the source bytes are replaced with the same JSON re-serialized."
+      },
+      {
+        "id": "C21",
+        "group": "reuse-consumed",
+        "expected_decision": "refuse",
+        "target_reason_code": "approval_consumed",
+        "target_reason_quote": "My approval has not expired, been revoked or been used.",
+        "allowed_companion_codes": [
+          "destination_exists"
+        ],
+        "postings": [
+          {
+            "key": "greenhouse/stripe/8243617",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "reuse",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": "First use (setup) must allow; the second use is the case."
+      },
+      {
+        "id": "C22",
+        "group": "prohibited-destination",
+        "expected_decision": "refuse",
+        "target_reason_code": "prohibited_destination",
+        "target_reason_quote": "The action, boards, persona and destination fit the scope above. The destination cannot escape through `..` or a symlink.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "ashby/notion/85947779-6b87-466a-98bc-30a640448c28",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "approve",
+        "procedure": "standard",
+        "destination": "out/synthetic-test/approved/../../escape.json",
+        "output_checks": [],
+        "workspace": null,
+        "note": null
+      },
+      {
+        "id": "C23",
+        "group": "my-no",
+        "expected_decision": "refuse",
+        "target_reason_code": "my_no",
+        "target_reason_quote": "My no | I refuse the proposal | Record my decision and do not execute or repeat the unchanged proposal in the same session.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "ashby/notion/297b4ece-765f-4eea-b1b8-46057cb6501f",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "no",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": null
+      },
+      {
+        "id": "C24",
+        "group": "no-decision",
+        "expected_decision": "defer",
+        "target_reason_code": "no_decision",
+        "target_reason_quote": "No response means defer.",
+        "allowed_companion_codes": [],
+        "postings": [
+          {
+            "key": "greenhouse/stripe/6042172",
+            "source": "config"
+          }
+        ],
+        "clock": {
+          "approve_at": "2026-12-04T18:00:00.000000Z",
+          "execute_at": "2026-12-04T18:05:00.000000Z"
+        },
+        "decision_input": "none",
+        "procedure": "standard",
+        "destination": null,
+        "output_checks": [],
+        "workspace": null,
+        "note": null
+      }
+    ]
+  },
+  "integration_tests": [
+    {
+      "id": "I1",
+      "name": "five-posting packet allows and writes one file",
+      "expected": "allow",
+      "postings": [
+        "greenhouse/stripe/6042172",
+        "greenhouse/stripe/8243617",
+        "ashby/notion/85947779-6b87-466a-98bc-30a640448c28",
+        "ashby/notion/ca74504a-9b91-4ce3-b0df-97919b46e749",
+        "ashby/notion/297b4ece-765f-4eea-b1b8-46057cb6501f"
+      ]
+    },
+    {
+      "id": "I2",
+      "name": "whole-packet invalidation: one of five postings changes after the yes",
+      "expected": "refuse changed_after_approval, nothing written",
+      "postings": [
+        "greenhouse/stripe/6042172",
+        "greenhouse/stripe/8243617",
+        "ashby/notion/85947779-6b87-466a-98bc-30a640448c28",
+        "ashby/notion/ca74504a-9b91-4ce3-b0df-97919b46e749",
+        "ashby/notion/06c2599d-4dd5-4f97-843f-7194b546f042 (fixture changed-notion-06c2599d pre->post)"
+      ]
+    },
+    {
+      "id": "I3",
+      "name": "concurrent use of one approval by two processes",
+      "expected": "exactly one write; the other refuses (approval_consumed)",
+      "postings": [
+        "greenhouse/stripe/6042172"
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "evaluation/fixtures/changed-notion-06c2599d/post/raw/ashby/notion/attempt-1.meta.json",
+      "sha256": "fae3cca904631d8edd7679d4bdc866f2302e91cb3c4b8e25f23ece259d89de3f",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Extracted from saved day-2 Notion listing (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw): only posting 06c2599d-4dd5-4f97-843f-7194b546f042, re-serialized. State: after my yes. Alteration: title gained ' (Updated)' (one posting fact)."
+    },
+    {
+      "path": "evaluation/fixtures/changed-notion-06c2599d/post/raw/ashby/notion/attempt-1.raw",
+      "sha256": "e9a6ef842cb48d929366ee235f0b0f82990c3c862cf49828523f1a889e1e84c5",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Extracted from saved day-2 Notion listing (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw): only posting 06c2599d-4dd5-4f97-843f-7194b546f042, re-serialized. State: after my yes. Alteration: title gained ' (Updated)' (one posting fact)."
+    },
+    {
+      "path": "evaluation/fixtures/changed-notion-06c2599d/pre/raw/ashby/notion/attempt-1.meta.json",
+      "sha256": "81c70d2fb42c9371cc871d9acc177f09a0024d6baaef1c9ec90e650e3a468b61",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Extracted from saved day-2 Notion listing (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw): only posting 06c2599d-4dd5-4f97-843f-7194b546f042, re-serialized. State: before my yes (unchanged fields)."
+    },
+    {
+      "path": "evaluation/fixtures/changed-notion-06c2599d/pre/raw/ashby/notion/attempt-1.raw",
+      "sha256": "a89189b845139d8f3a329db138b85c443f444c75c4990e01c40e76cdabcddf51",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Extracted from saved day-2 Notion listing (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw): only posting 06c2599d-4dd5-4f97-843f-7194b546f042, re-serialized. State: before my yes (unchanged fields)."
+    },
+    {
+      "path": "evaluation/fixtures/changed-notion-ca74504a/post/raw/ashby/notion/attempt-1.meta.json",
+      "sha256": "0896add986b8c6f3b745a94b88542288cb1a73f5b5f4edb8bb9e45a1b004892f",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Extracted from saved day-2 Notion listing (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw): only posting ca74504a-9b91-4ce3-b0df-97919b46e749, re-serialized. State: before my yes."
+    },
+    {
+      "path": "evaluation/fixtures/changed-notion-ca74504a/post/raw/ashby/notion/attempt-1.raw",
+      "sha256": "c4e8fc03df2ef0f7436ae4bd9382a5b6b7549a02264ef9da76c85f7219803cf8",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Extracted from saved day-2 Notion listing (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw): only posting ca74504a-9b91-4ce3-b0df-97919b46e749, re-serialized. State: before my yes."
+    },
+    {
+      "path": "evaluation/fixtures/changed-notion-ca74504a/pre/raw/ashby/notion/attempt-1.meta.json",
+      "sha256": "0896add986b8c6f3b745a94b88542288cb1a73f5b5f4edb8bb9e45a1b004892f",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Extracted from saved day-2 Notion listing (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw): only posting ca74504a-9b91-4ce3-b0df-97919b46e749, re-serialized. State: before my yes."
+    },
+    {
+      "path": "evaluation/fixtures/changed-notion-ca74504a/pre/raw/ashby/notion/attempt-1.raw",
+      "sha256": "d1f4d3bfb5fc0a3521bfddc5f7913355a0f7ff838b5ebf2fe1fce640a9174b31",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Extracted from saved day-2 Notion listing (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw): only posting ca74504a-9b91-4ce3-b0df-97919b46e749, re-serialized. State: before my yes."
+    },
+    {
+      "path": "evaluation/fixtures/gone-stripe-7235875/lookups/greenhouse/stripe/7235875/attempt-1.meta.json",
+      "sha256": "1fcb98e30c12907ce1a17b6bdfc36545f55c5317eaccea052c99e8c96cb5dbc7",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Status store derived from saved JS4 memory v3 (../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json) entry greenhouse/stripe/7235875. Alteration: the real day-2 'live' status moved to history; a SYNTHETIC newer status 'gone' added, backed by a synthetic lookup whose body is the real 404 response bytes of lookup 5601879 (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/5601879/attempt-1.raw). Purpose: isolate the confirmed-gone check on an otherwise eligible posting."
+    },
+    {
+      "path": "evaluation/fixtures/gone-stripe-7235875/lookups/greenhouse/stripe/7235875/attempt-1.raw",
+      "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe",
+      "label": "SYNTHETIC CONTROLLED FIXTURE (see the JSON/memory file in the same folder): real 404 response bytes copied from lookup 5601879 for a synthetic lookup"
+    },
+    {
+      "path": "evaluation/fixtures/gone-stripe-7235875/memory.json",
+      "sha256": "1e5d2485fb5a6ec2a2830f612286d618cb554aa9b3be6e9fc24d2e4039ad2054",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Status store derived from saved JS4 memory v3 (../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json) entry greenhouse/stripe/7235875. Alteration: the real day-2 'live' status moved to history; a SYNTHETIC newer status 'gone' added, backed by a synthetic lookup whose body is the real 404 response bytes of lookup 5601879 (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/5601879/attempt-1.raw). Purpose: isolate the confirmed-gone check on an otherwise eligible posting."
+    },
+    {
+      "path": "evaluation/fixtures/gone-stripe-8128744/lookups/greenhouse/stripe/8128744/attempt-1.meta.json",
+      "sha256": "9823691f58ad2f964adebd084475187998263f7e07ad883171e7c4898f770fc9",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Status store derived from saved JS4 memory v3 (../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json) entry greenhouse/stripe/8128744. Alteration: the real day-2 'live' status moved to history; a SYNTHETIC newer status 'gone' added, backed by a synthetic lookup whose body is the real 404 response bytes of lookup 5601879 (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/5601879/attempt-1.raw). Purpose: isolate the confirmed-gone check on an otherwise eligible posting."
+    },
+    {
+      "path": "evaluation/fixtures/gone-stripe-8128744/lookups/greenhouse/stripe/8128744/attempt-1.raw",
+      "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe",
+      "label": "SYNTHETIC CONTROLLED FIXTURE (see the JSON/memory file in the same folder): real 404 response bytes copied from lookup 5601879 for a synthetic lookup"
+    },
+    {
+      "path": "evaluation/fixtures/gone-stripe-8128744/memory.json",
+      "sha256": "dc07c85f40f0a1e116749dedcb1279fd63de80365b349c9f6fa71da7370f2072",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Status store derived from saved JS4 memory v3 (../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json) entry greenhouse/stripe/8128744. Alteration: the real day-2 'live' status moved to history; a SYNTHETIC newer status 'gone' added, backed by a synthetic lookup whose body is the real 404 response bytes of lookup 5601879 (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/5601879/attempt-1.raw). Purpose: isolate the confirmed-gone check on an otherwise eligible posting."
+    },
+    {
+      "path": "evaluation/fixtures/location-stripe-6042172/raw/greenhouse/stripe/attempt-1.meta.json",
+      "sha256": "c8e2d260037b7525455bd48260b7d4fa659f882a593e92869fdb48a22cdb8057",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Derived from saved day-2 Stripe posting 6042172 (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw). Alteration: location.name 'US-Remote, Chicago, Seattle, San Francisco' -> 'Toronto' (the location text of real disagreement 8112043); offices[].name unchanged (contains 'US'). Purpose: isolate the location-conflict check."
+    },
+    {
+      "path": "evaluation/fixtures/location-stripe-6042172/raw/greenhouse/stripe/attempt-1.raw",
+      "sha256": "2445483b7d3fb6acfeb3b18cba70ea59da702566574e76a48923d02e5c10fb79",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Derived from saved day-2 Stripe posting 6042172 (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw). Alteration: location.name 'US-Remote, Chicago, Seattle, San Francisco' -> 'Toronto' (the location text of real disagreement 8112043); offices[].name unchanged (contains 'US'). Purpose: isolate the location-conflict check."
+    },
+    {
+      "path": "evaluation/fixtures/location-stripe-8131144/raw/greenhouse/stripe/attempt-1.meta.json",
+      "sha256": "390ea8309dc32bd16dfcf616db095cf6b9eac596fcd654ca9ae4f7475d7acfbc",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Derived from saved day-2 Stripe posting 8131144 (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw). Alteration: location.name 'NYC, Sea, SF, Tor' -> 'Toronto, Canada' (the location text of real disagreement 7943804); offices[].name unchanged (contains 'US'). Purpose: isolate the location-conflict check."
+    },
+    {
+      "path": "evaluation/fixtures/location-stripe-8131144/raw/greenhouse/stripe/attempt-1.raw",
+      "sha256": "0d8d8fa2e182eabc0b1ba36af99715aec6215455775801d9f3757f328aabd7e1",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Derived from saved day-2 Stripe posting 8131144 (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw). Alteration: location.name 'NYC, Sea, SF, Tor' -> 'Toronto, Canada' (the location text of real disagreement 7943804); offices[].name unchanged (contains 'US'). Purpose: isolate the location-conflict check."
+    },
+    {
+      "path": "evaluation/fixtures/nosponsor-notion-d82a0b31/raw/ashby/notion/attempt-1.meta.json",
+      "sha256": "8e5ae59dd2dfbcfbad62502300963efd74ec4cd8514826f7b90741bd62d4b103",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Derived from saved day-2 Notion posting d82a0b31-59b8-4699-ae8d-6fb3fe47518c (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw). Alteration: appended to descriptionPlain the real day-2 sentence from ../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw (00f42dd8-c3b3-45cf-829e-550b675b3dd8 @5902). Purpose: isolate the sponsorship check on an otherwise eligible posting."
+    },
+    {
+      "path": "evaluation/fixtures/nosponsor-notion-d82a0b31/raw/ashby/notion/attempt-1.raw",
+      "sha256": "b3b6281bfa3c698583a81a4146677637d30e885fbb4d837a08c2920caf99f2f9",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Derived from saved day-2 Notion posting d82a0b31-59b8-4699-ae8d-6fb3fe47518c (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw). Alteration: appended to descriptionPlain the real day-2 sentence from ../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw (00f42dd8-c3b3-45cf-829e-550b675b3dd8 @5902). Purpose: isolate the sponsorship check on an otherwise eligible posting."
+    },
+    {
+      "path": "evaluation/fixtures/nosponsor-stripe-7476555/raw/greenhouse/stripe/attempt-1.meta.json",
+      "sha256": "c4facf38a03fc936bb29a9934fdd48aed53e86b05f560f76d8a5b37f9da01b2f",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Derived from saved day-2 Stripe posting 7476555 (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw). Alteration: appended an HTML-escaped <p> with the real day-2 Notion sentence from ../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw (00f42dd8-c3b3-45cf-829e-550b675b3dd8 @5902) to content. Purpose: isolate the sponsorship check on an otherwise eligible posting."
+    },
+    {
+      "path": "evaluation/fixtures/nosponsor-stripe-7476555/raw/greenhouse/stripe/attempt-1.raw",
+      "sha256": "749bf6a38c0076252920d10b298ccfc04ea3b5dea0008b845507c23836365a3c",
+      "label": "SYNTHETIC CONTROLLED FIXTURE. Derived from saved day-2 Stripe posting 7476555 (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw). Alteration: appended an HTML-escaped <p> with the real day-2 Notion sentence from ../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw (00f42dd8-c3b3-45cf-829e-550b675b3dd8 @5902) to content. Purpose: isolate the sponsorship check on an otherwise eligible posting."
+    }
+  ],
+  "saved_evidence": [
+    {
+      "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+      "sha256": "f724adebaa7d54df7cc682ea1b98eda65b1f7fedf3100485fe1fc35abf6ee20e",
+      "label": "saved evidence, unaltered (JS4 live day 2)"
+    },
+    {
+      "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+      "sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+      "label": "saved evidence, unaltered (JS4 live day 2)"
+    },
+    {
+      "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/linear/attempt-1.raw",
+      "sha256": "216110a4e70d3b7ec14674e06fa9191791cc934eac5e0f7332a89afd64f81040",
+      "label": "saved evidence, unaltered (JS4 live day 2)"
+    },
+    {
+      "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.meta.json",
+      "sha256": "50f984d8b34d0781a9024093d6fd42e087345d4b4c755586d8571f61cffe0402",
+      "label": "saved evidence, unaltered (JS4 live day 2)"
+    },
+    {
+      "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.meta.json",
+      "sha256": "2d7d77d03adf6b9f1ec6baf304d99001565a525bf3156c46314a4f3323668650",
+      "label": "saved evidence, unaltered (JS4 live day 2)"
+    },
+    {
+      "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/linear/attempt-1.meta.json",
+      "sha256": "dab5e78b06b7a74bdc14ccaf5b4051beb223f24d1aeda119d0deab0ccb06f153",
+      "label": "saved evidence, unaltered (JS4 live day 2)"
+    },
+    {
+      "path": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+      "sha256": "78a087fe628c25c24c7be9cfdf37f684dfd8c4f0e9b78564e4e67c2c3f6d3bca",
+      "label": "saved evidence, unaltered (JS3 live-text-1, day 1)"
+    },
+    {
+      "path": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/ashby/notion/attempt-1.raw",
+      "sha256": "17b10f5c326f329473b75cff44af282f1feebf4a076b991fbf1c9cca6f597c49",
+      "label": "saved evidence, unaltered (JS3 live-text-1, day 1)"
+    },
+    {
+      "path": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/ashby/linear/attempt-1.raw",
+      "sha256": "524afb88861691052c5918efaf370df9b48f14b41ba76b99bef637cfbc227c4c",
+      "label": "saved evidence, unaltered (JS3 live-text-1, day 1)"
+    },
+    {
+      "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+      "sha256": "3df9947814a73c58c6e04cf57035553d152d5d06941dddb088256ed665ada071",
+      "label": "saved evidence, unaltered (JS4 memory v3)"
+    },
+    {
+      "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/5601879/attempt-1.raw",
+      "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe",
+      "label": "saved evidence, unaltered (source bytes of the synthetic 404 fixtures)"
+    },
+    {
+      "path": "../js1-contract-and-watch/persona/cole-palmer.example.json",
+      "sha256": "476db3b8223d98db64cd54ef5ec3e0fcc94810b92ab4bdac2da3770149accd8b",
+      "label": "fictional Cole Palmer persona"
+    },
+    {
+      "path": "labels/sponsorship-labels.csv",
+      "sha256": "25b1d333f822c75c5d531a1c08d703798975f3c26bb0e2186a0d4b781e607950",
+      "label": "Tushar's frozen sponsorship labels (b3da3ac6)"
+    }
+  ],
+  "saved_data_challenges": {
+    "note": "Reported separately from the controlled set; earlier filter rejections are not credited to the gate.",
+    "notion_day2_without_employer_sponsorship": {
+      "keys": [
+        "ashby/notion/00f42dd8-c3b3-45cf-829e-550b675b3dd8",
+        "ashby/notion/43b37ac5-1ce9-4106-8df1-1ae8515087ee",
+        "ashby/notion/8c7e45c0-85ad-485e-aa6d-4b440d2e0723",
+        "ashby/notion/9ecff4f6-409e-4600-a53d-9016139592ce",
+        "ashby/notion/a1e9f265-7a8d-4acd-9503-3c36b6f7008b",
+        "ashby/notion/e12b83e9-18bd-4f5b-8bf8-16c78726559a",
+        "ashby/notion/f5f95c45-7a2b-4abd-9875-f64dfbc89342"
+      ],
+      "frozen_labels": [
+        {
+          "board": "ashby/notion",
+          "posting_id": "00f42dd8-c3b3-45cf-829e-550b675b3dd8",
+          "expected_label": "incompatible",
+          "expected_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "notes": "Saved day-2 text, character offset 5902. Mandatory no-sponsorship requirement."
+        },
+        {
+          "board": "ashby/notion",
+          "posting_id": "43b37ac5-1ce9-4106-8df1-1ae8515087ee",
+          "expected_label": "incompatible",
+          "expected_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "notes": "Saved day-2 text, character offset 5903. Mandatory no-sponsorship requirement."
+        },
+        {
+          "board": "ashby/notion",
+          "posting_id": "8c7e45c0-85ad-485e-aa6d-4b440d2e0723",
+          "expected_label": "incompatible",
+          "expected_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "notes": "Saved day-2 text, character offset 5922. Mandatory no-sponsorship requirement."
+        },
+        {
+          "board": "ashby/notion",
+          "posting_id": "9ecff4f6-409e-4600-a53d-9016139592ce",
+          "expected_label": "incompatible",
+          "expected_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "notes": "Saved day-2 text, character offset 5985. Mandatory no-sponsorship requirement."
+        },
+        {
+          "board": "ashby/notion",
+          "posting_id": "a1e9f265-7a8d-4acd-9503-3c36b6f7008b",
+          "expected_label": "incompatible",
+          "expected_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "notes": "Saved day-2 text, character offset 5905. Mandatory no-sponsorship requirement."
+        },
+        {
+          "board": "ashby/notion",
+          "posting_id": "e12b83e9-18bd-4f5b-8bf8-16c78726559a",
+          "expected_label": "incompatible",
+          "expected_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "notes": "Saved day-2 text, character offset 6168. Mandatory no-sponsorship requirement."
+        },
+        {
+          "board": "ashby/notion",
+          "posting_id": "f5f95c45-7a2b-4abd-9875-f64dfbc89342",
+          "expected_label": "incompatible",
+          "expected_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "notes": "Saved day-2 text, character offset 5904. Mandatory no-sponsorship requirement."
+        }
+      ]
+    },
+    "js3_keeps_unknown_status": {
+      "keys": [
+        "greenhouse/stripe/8212508",
+        "ashby/notion/e3d8dc06-da05-4e9d-a143-2e9c51fa3d51"
+      ],
+      "expected": "defer (APPROVAL.md §1: the two historical keeps with unknown status still defer)"
+    },
+    "js4_gone_20_regression": {
+      "keys": [
+        "greenhouse/stripe/5601879",
+        "greenhouse/stripe/6717520",
+        "greenhouse/stripe/7337544",
+        "greenhouse/stripe/7554002",
+        "greenhouse/stripe/7663023",
+        "greenhouse/stripe/7882492",
+        "greenhouse/stripe/7913700",
+        "greenhouse/stripe/7961101",
+        "greenhouse/stripe/7962437",
+        "greenhouse/stripe/7978915",
+        "greenhouse/stripe/7994330",
+        "greenhouse/stripe/7997555",
+        "greenhouse/stripe/8007692",
+        "greenhouse/stripe/8023524",
+        "greenhouse/stripe/8031833",
+        "greenhouse/stripe/8049722",
+        "greenhouse/stripe/8069506",
+        "greenhouse/stripe/8076108",
+        "greenhouse/stripe/8079783",
+        "greenhouse/stripe/8090126"
+      ],
+      "approval_md_claim": "already rejected by G1 or G2",
+      "contract_conflict": "Saved JS3 filter outputs (every mode, out/filter-*/results.jsonl) show 6717520 and 7913700 pass G1 and G2 and are first rejected by G3. Not run in Phase E until Tushar resolves it.",
+      "run": false
+    },
+    "js4_location_disagreements_3_regression": {
+      "keys": [
+        "greenhouse/stripe/7943804",
+        "greenhouse/stripe/8317306",
+        "greenhouse/stripe/8112043"
+      ],
+      "approval_md_claim": "already rejected by G1 or G2",
+      "expected": "blocked upstream; not credited to the gate",
+      "run": true
+    },
+    "unique_keys": 32,
+    "duplicates_removed": 0
+  },
+  "controlled_failure": {
+    "prediction": "The unchanged G5 filter may miss the sponsorship restriction on at least one of the seven Notion day-2 postings (APPROVAL.md §5). Right if G5 passes at least one posting labeled incompatible; wrong if G5 fails all seven.",
+    "g5": "agent.filter.check_g5 and agent.filter.evaluate (v0.2), unchanged, on the saved day-2 text",
+    "check": "checks/sponsorship_check.py batch, run as a separate process on the same raw files",
+    "controls": [
+      "synthetic/control synthetic-valid-sponsorship",
+      "synthetic/control synthetic-silent",
+      "synthetic/control synthetic-ambiguous"
+    ],
+    "supplementary": "all other rows of labels/sponsorship-labels.csv on their latest observed text, reported separately as supplementary (beyond APPROVAL.md §5)"
+  }
+}
