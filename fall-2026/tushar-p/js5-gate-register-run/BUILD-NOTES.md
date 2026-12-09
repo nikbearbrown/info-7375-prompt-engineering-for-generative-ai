@@ -151,4 +151,13 @@ choices for Tushar to review, not his decisions.
 
 ## Dated implementation record
 
-- 2026-12-08: Phase B build (this file); commit hash in the Phase B commit.
+- 2026-12-08: Phase B build committed as `ba68c179`.
+- 2026-12-08: Phase F manifest frozen and committed alone as `256b8755` (manifest sha256 `fd29ac0e…5254`, build hash
+  `c9697578…6aa0`).
+- 2026-12-08 (UTC 2026-12-09): Phase E first attempt. No code changed after the freeze. Findings, unfixed on purpose
+  (no recovery started):
+  - The harness scorer counts C21's setup write against C21 (`evaluation/RESULTS.md` post-run notes).
+  - `checks/sponsorship_check.py` splits a sentence after the abbreviation "U.S.", so the valid-sponsorship
+    control reads as `ambiguous` (label: valid-sponsorship).
+  - The check reads "BIN sponsorship models … (Visa, Mastercard …)" in Stripe 8177513 as `ambiguous` (label:
+    unknown/silent).
