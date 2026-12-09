@@ -10,6 +10,6 @@ The decision is laid out in [DECISION.md](../DECISION.md): ship, narrow, defer o
 | What I will keep practicing | [DECISION.md, "Draft: keep practicing"](../DECISION.md#draft-one-task-to-keep-practicing) |
 | A decision that stays human | The typed yes, and the 2026-12-09 `later` ([LIVE-RUN.md](../evidence/live-run/LIVE-RUN.md#sessions)) |
 | The controlled recovery this cites | [APPROVAL-AMENDMENT-1.md](../APPROVAL-AMENDMENT-1.md) → [RECOVERY.md](../evidence/recovery/RECOVERY.md) → [RECOVERY-REVIEW.md](../RECOVERY-REVIEW.md) |
-| Final decision | Tushar's decision: ____ |
+| Final decision | Narrow: drafted from Tushar's instruction, awaiting his approval ([DECISION.md, Decision](../DECISION.md#decision)) |
 
 Tushar's reflection: ____

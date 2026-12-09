@@ -39,3 +39,23 @@ Check quotes (exact):
 Check matches label 49/50; G5 consistent with label 50/50. Mismatches:
 
 - `greenhouse/stripe/8177513` label unknown/silent, check ambiguous, G5 pass; check quote "Familiarity with card network protocols, BIN sponsorship models, or issuing bank integrations (Visa, Mastercard, or equivalent)."
+
+## Post-review note (2026-12-09, after REVIEW-2026-12-09 F03 and F16)
+
+*Added by Claude Code at Tushar's request. Everything above this heading is the first-attempt record as generated at `7983e94b`. It is unchanged.*
+
+**Timeline (F03).** The prediction came first. The G5 miss was visible before the independent check existed. So the "trigger" above was a deliberate rerun of a failure already observed, and the check was written knowing the target sentence.
+
+| When (2026-12-08 EST) | What | Record |
+|---|---|---|
+| 22:24:48 | Prediction committed: unchanged G5 may miss ≥ 1 of the 7 | `ee1a32ae`, [APPROVAL.md §5](../../APPROVAL.md#my-separate-saved-data-challenges) |
+| 22:27:29 (file time) / 22:40:08 (commit) | The evidence sheet shows `G5 verdict: pass` (and "day 1: pass") on all 7 Notion rows, with the exact sentence. It adds the search term `authorization to work` "the word order Notion uses" | `3f16e448`, [labels/sponsorship-evidence-sheet.md](../../labels/sponsorship-evidence-sheet.md) |
+| before 23:12 | A read-only probe of the frozen filter again "showed G5 = pass on all 7" | [BUILD-NOTES item 21](../../BUILD-NOTES.md#choices-where-the-contracts-are-silent) |
+| 23:12:04 | `checks/sponsorship_check.py` written and committed with the build. Its `_AUTHZ` pattern includes `authorization to work` | `ba68c179` |
+| 23:12:27 | The controlled-failure run above | `7983e94b` |
+
+**What the 7/7 catch shows, given that timeline.** The check matches the sentence it was built for, and it agrees with labels Tushar wrote from the same evidence sheet. It does not show that the check detects a no-sponsorship clause it had not seen. The isolated cases C09 and C10 use that same sentence.
+
+**The prediction was low-risk (F16).** It said "at least one" miss, "because that wording is absent from its reported phrase list". `G5_PHRASES` in `agent/filter.py` contains `"without sponsorship"`, which is not a substring of "without **employer** sponsorship". The outcome could be read off the phrase list without running anything. The prediction was right, but it was a weak test of predicting.
+
+Review: [REVIEW-2026-12-09 F03, F16](../review/REVIEW-2026-12-09.md).

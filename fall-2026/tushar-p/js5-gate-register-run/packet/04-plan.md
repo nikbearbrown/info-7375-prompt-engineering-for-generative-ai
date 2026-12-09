@@ -2,7 +2,7 @@
 
 # 04 Plan
 
-The steps as they ran. Each one produced evidence before the next began. Times are git commit times, 2026-12-08 EST (2026-12-09 UTC).
+The steps as they ran. Each one produced evidence before the next began. Times are git commit times. Steps 1–9 are on 2026-12-08 EST (2026-12-09 UTC); steps 10–13 are on 2026-12-09 EST.
 
 | Step | Depends on | Evidence produced | Commit |
 |---|---|---|---|
@@ -15,8 +15,10 @@ The steps as they ran. Each one produced evidence before the next began. Times a
 | 7. Recovery decisions, before any fix | 6 | [APPROVAL-AMENDMENT-1.md](../APPROVAL-AMENDMENT-1.md) | `a95cb2c1` 23:36 |
 | 8. Recovery build and run | 7 | [RECOVERY.md](../evidence/recovery/RECOVERY.md), [recovery suite (85)](../evidence/test-runs/js5-recovery-suite.txt) | `0973fc26` 23:43 |
 | 9. Recovery reviewed and accepted | 8 | [RECOVERY-REVIEW.md](../RECOVERY-REVIEW.md) | `280514f9` 23:55 |
-| 10. Live packet and one review (2026-12-09 17:43–17:50Z) | 9 | [evidence/live-run/LIVE-RUN.md](../evidence/live-run/LIVE-RUN.md) | not committed |
-| 11. Decision and sign-off | 10 | [DECISION.md](../DECISION.md), [SIGNOFF.md](../SIGNOFF.md) | pending |
+| 10. Live packet and one review (2026-12-09 17:43–17:50Z) | 9 | [evidence/live-run/LIVE-RUN.md](../evidence/live-run/LIVE-RUN.md) | `5259c166` (2026-12-09 14:59 EST) |
+| 11. Audit predictions, then the review | 10 | [AUDIT-NOTE.md](../AUDIT-NOTE.md), [REVIEW-2026-12-09](../evidence/review/REVIEW-2026-12-09.md) | `90f7d1f2` (predictions); review in the next commit |
+| 12. Post-freeze runs and fixes after the review | 11 | [evidence/post-review/RESULTS.md](../evidence/post-review/RESULTS.md) | the commit after `5259c166` |
+| 13. Decision and sign-off | 12 | [DECISION.md](../DECISION.md) (Narrow, draft for Tushar's approval), [SIGNOFF.md](../SIGNOFF.md) (unsigned) | draft |
 
 **Stop conditions** are the refuse / defer / escalate table in [APPROVAL.md §4](../APPROVAL.md#4-when-i-refuse-defer-or-escalate). The plan calls the gate at step 6 (synthetic) and step 10 (live). See [05 Gates](05-gates.md).
 

@@ -14,6 +14,12 @@ JS5 puts a human approval gate in front of my JS4 agent's one consequential acti
 - A reviewed recovery.
 - One live review, on 2026-12-09. **Live approval not completed; the gate refused APPROVE with a mismatched value (`f724adeb…`, the Stripe source-file hash), recorded LATER.** No second attempt, and no shortlist file was written. See [evidence/live-run/LIVE-RUN.md](evidence/live-run/LIVE-RUN.md).
 - One post-freeze extra case: the REGISTER.md deferral posting, Stripe 7981587, in synthetic-test mode. See [evidence/register-deferral/](evidence/register-deferral/RESULT.md).
+- A read-only review by a fresh Claude Code session, on 2026-12-09: [evidence/review/REVIEW-2026-12-09.md](evidence/review/REVIEW-2026-12-09.md), with 17 findings judged in [AUDIT-NOTE.md](AUDIT-NOTE.md#my-verdicts).
+- Post-freeze runs after that review, all in synthetic-test mode with no code change. See [evidence/post-review/](evidence/post-review/RESULTS.md).
+  - Two keyword-only postings.
+  - All 955 live day-2 postings assessed.
+  - 12 new tests.
+  - The 24 cases rerun in a fresh workspace.
 
 ## Language and toolchain
 
@@ -34,7 +40,7 @@ The sibling folders `../js1-contract-and-watch/`, `../js3-filter-tool-score/` an
 ## Commands (run from this folder, offline)
 
 ```bash
-.venv/bin/python -m pytest -v -p no:cacheprovider     # 85 passed at build e1b5834d
+.venv/bin/python -m pytest -v -p no:cacheprovider     # 97 passed at build e1b5834d (85 before the post-review tests)
 .venv/bin/python -m agent.gate build-hash              # e1b5834d… 62 files
 
 # Gate CLI (exit codes: 0 allow, 3 refuse, 4 escalate, 5 defer, 2 usage)
@@ -48,9 +54,14 @@ The sibling folders `../js1-contract-and-watch/`, `../js3-filter-tool-score/` an
 .venv/bin/python -m agent.gate.evaluate run
 .venv/bin/python -m agent.gate.evaluate controlled-failure
 .venv/bin/python -m agent.gate.recovery run
+
+# Post-freeze, after review REVIEW-2026-12-09 (each refuses to overwrite its results)
+.venv/bin/python -m agent.gate propose --mode synthetic-test --proposal-id post-review-f01-8243617 --revision 1 --postings greenhouse/stripe/8243617
+.venv/bin/python evidence/post-review/f10-day2-sweep/run_sweep.py
+.venv/bin/python evidence/post-review/f11-rerun-24/run_rerun.py --workspace <a new folder outside the project>
 ```
 
-The exact `propose` and `review` lines used for the 2026-12-09 live run were not saved. The records show proposal ID `js5-live-amend1`, revision 1, the five postings in [APPROVAL-AMENDMENT-1 §5](APPROVAL-AMENDMENT-1.md#5-use-these-five-candidates-for-the-live-proposal) and session `review-2026-12-09`.
+For the 2026-12-09 live run, Tushar pasted `propose` and `review` together into his own Terminal. The lines were not saved. A reconstruction from the packet's recorded request (proposal `js5-live-amend1`, revision 1, the five postings in [APPROVAL-AMENDMENT-1 §5](APPROVAL-AMENDMENT-1.md#5-use-these-five-candidates-for-the-live-proposal), session `review-2026-12-09`) is in [LIVE-RUN.md, Commands](evidence/live-run/LIVE-RUN.md#commands).
 
 ## Results (each traced in [CLAIM-EVIDENCE.md](CLAIM-EVIDENCE.md))
 
@@ -66,6 +77,11 @@ The exact `propose` and `review` lines used for the 2026-12-09 live run were not
   - 7292520 escalates.
 - **Live run:** the packet machine decision was `allow`. The text entered at the prompt was a source-file hash, not the fingerprint, so it was recorded as `later`.
 - **Deferral case 7981587:** refuse (G1, G3), with `sponsorship_ambiguous` (escalate) recorded. That is blocked upstream, not an isolated escalation.
+- **Post-freeze, after review** ([evidence/post-review/](evidence/post-review/RESULTS.md)):
+  - **The gate was fooled by a keyword-only posting:** 8243617 allows. 8089353 refuses, but only on the filter score.
+  - The 955 live day-2 postings: 14 allow, 935 refuse, 5 defer, 1 escalate (skip rate 98.5%). 940 of the 941 skips carry a JS3 filter reason.
+  - 12 new tests pass.
+  - The 24-case rerun in a fresh workspace: 24/24 executed, 0 errors, 16/16 under the amended scorer.
 
 ## Documents
 
@@ -79,7 +95,8 @@ The exact `propose` and `review` lines used for the 2026-12-09 live run were not
   - [DECISION.md](DECISION.md)
   - [SIGNOFF.md](SIGNOFF.md)
   - [SOURCES.md](SOURCES.md)
-  - `FRICTIONAL.md` (Tushar's; facts in [FRICTIONAL-FACTS.md](FRICTIONAL-FACTS.md))
+  - [FRICTIONAL.md](FRICTIONAL.md) (draft for Tushar's edit; facts in [FRICTIONAL-FACTS.md](FRICTIONAL-FACTS.md))
+  - The review: [evidence/review/REVIEW-2026-12-09.md](evidence/review/REVIEW-2026-12-09.md), and the post-freeze runs: [evidence/post-review/RESULTS.md](evidence/post-review/RESULTS.md)
 - **Course AI policy:** [ai-policy.md](../../../prerequisites/ai-policy.md) · [AI Policy for Professor Bear's Courses | Using AI Responsibly in Class](https://youtu.be/8Ut0Cdl6vMw?si=9w3aEpt1ZyAR4Kiz)
 
 Not included: caches, `.venv`, the ignored `out/` folder, credentials, and any real résumé.

@@ -36,10 +36,22 @@ These are facts only, taken from commits and files. There are no feelings or ref
 | afternoon | Drafts written for Tushar's review | SOURCES.md |
 | afternoon | Tushar's decisions: apply all eight register additions (labels are Tushar's own classification; the 28 tracked files stay unedited because JS2–JS4 are already submitted; commit `evidence/live-run/`); make no second live attempt; remove the combined target-block figure and the JS3 background count; correct the BUILD-NOTES network wording; the audit reviewer is a fresh Claude Code session | REGISTER.md Changelog; SOURCES.md |
 | 14:54:59 [19:54:59Z] | Stripe 7981587 run through the gate as a post-freeze synthetic-test case, build `e1b5834d` before and after. Machine decision refuse (G1, G3 eligibility), with `sponsorship_ambiguous` (escalate) recorded; nothing written | `evidence/register-deferral/` |
-| afternoon | Two commits: the audit predictions alone, then everything else (hashes in the git log) | git log |
+| 14:59:41 / 14:59:51 [19:59Z] | Two commits: the audit predictions alone (`90f7d1f2`), then everything else (`5259c166`) | git log |
+| after 15:00 | A fresh Claude Code session reviewed the folder read-only and wrote [REVIEW-2026-12-09](evidence/review/REVIEW-2026-12-09.md): 17 findings (2 high, 9 medium, 6 low). It had seen prediction topics P1, P3, P4, P5 and P8 through other documents before reading the predictions | REVIEW-2026-12-09.md, "Contamination" |
+| after the review | Tushar's verdicts: F02 false positive (timing), F12 partly false positive, F11 partly genuine, all others genuine. Decision: Narrow (draft) | AUDIT-NOTE.md "My verdicts"; DECISION.md |
+| 15:49:45 [20:49:45Z] | Post-freeze F01: 8243617 `allow` (the gate was fooled by a keyword-only posting); 8089353 refused for score below threshold | `evidence/post-review/f01-keyword-only/` |
+| 15:50–15:51 [20:50–20:51Z] | Post-freeze F10: 955 live day-2 postings assessed, 14/935/5/1, skip 941/955; 940 of 941 skips carry a JS3 filter reason | `evidence/post-review/f10-day2-sweep/` |
+| afternoon | Post-freeze F05: 12 new tests (`packet_tampered`, `approval_mismatch`, `url_out_of_scope`, execute-path expiry), all pass; no code changed | `tests/test_claude_post_review.py` |
+| 15:52:43 [20:52:43Z] | Post-freeze F11: 24 cases rerun in a fresh workspace, 24 executed, 0 errors, 16/16 with the amended scorer. A first attempt of the script lacked `labels/` and is kept | `evidence/post-review/f11-rerun-24/` |
 
 ## Open items Tushar may want to write about (facts, not conclusions)
 
-- The live review did not produce an approval. Whether to run a new session or a revised packet is undecided.
-- Whether to commit `evidence/live-run/` given REGISTER.md's storage rule (REGISTER-REVIEW G2).
-- What Tushar accepted, modified or rejected from Claude Code. The record so far shows these: rejection of BUILD-NOTES item 3's location choice (`a95cb2c1` §4); the correction of the "G1 or G2" claim after Claude Code's CONFLICT-1; acceptance of R1–R4 with limits (`280514f9`).
+- The live review did not produce an approval. Tushar decided on no second attempt in JS5 (2026-12-09). The draft decision is Narrow.
+- `evidence/live-run/` was committed on 2026-12-09 by Tushar's choice; after review F08, REGISTER.md classes it as personal.
+- What Tushar accepted, modified or rejected from Claude Code. The record shows these:
+  - rejection of BUILD-NOTES item 3's location choice (`a95cb2c1` §4);
+  - the correction of the "G1 or G2" claim after Claude Code's CONFLICT-1;
+  - acceptance of R1–R4 with limits (`280514f9`);
+  - the eight register additions accepted with three changes (`5259c166`);
+  - the combined target-block figure and the JS3 background count removed (`5259c166`);
+  - the review verdicts above.

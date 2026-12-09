@@ -162,6 +162,14 @@ choices for Tushar to review, not his decisions.
   - The check reads "BIN sponsorship models … (Visa, Mastercard …)" in Stripe 8177513 as `ambiguous` (label:
     unknown/silent).
 
+- 2026-12-09, after review REVIEW-2026-12-09: no change under `agent/`, `checks/` or `config/`; the build hash stays
+  `e1b5834d…`. Added `tests/test_claude_post_review.py` (12 tests; tests are outside the build manifest) and the
+  post-freeze runners `evidence/post-review/f10-day2-sweep/run_sweep.py` and `evidence/post-review/f11-rerun-24/run_rerun.py`.
+  Those runners are outside the manifest too; they create no approval and run in synthetic-test mode only.
+  Both call `_block_network()` from `agent/gate/__main__.py`: the sweep before it reads anything, the rerun after copying
+  its workspace and before running any case
+  ([evidence/post-review/RESULTS.md](evidence/post-review/RESULTS.md)).
+
 ## Recovery under APPROVAL-AMENDMENT-1.md (a95cb2c1), 2026-12-08
 
 Implementation choices made for the amendment, where it is silent. First attempt: build `c9697578…6aa0` at

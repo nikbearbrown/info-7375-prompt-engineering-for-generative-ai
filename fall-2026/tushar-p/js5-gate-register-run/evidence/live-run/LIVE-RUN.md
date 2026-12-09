@@ -20,6 +20,18 @@ This folder is a copy of the git-ignored live records under `out/`, made on 2026
 - The machine decision was `allow` with no reasons. The five postings match [APPROVAL-AMENDMENT-1 §5](../../APPROVAL-AMENDMENT-1.md#5-use-these-five-candidates-for-the-live-proposal). All five read `unknown/silent` with the label "Sponsorship unknown—verify manually before applying." All text and status observations are dated 2026-12-04 17:51:13Z.
 - Destination: `out/approved/shortlist-js5-live-amend1-r1.json` (not created).
 
+## Commands
+
+*Added 2026-12-09 after review F17.* Tushar states that he pasted `propose` and `review` together into his own Terminal. That fits the record: the packet was prepared at `17:43:06.540712Z` and shown at `17:43:06.737237Z`, 0.2 s later. The terminal lines themselves were not saved. The lines below are **reconstructed** from the packet's recorded `request`: proposal ID, revision, mode, the postings in request order, and the session ID. The run ID `run-20261209T174306Z-c12108` has the format `propose` generates when `--run-id` is not given. The interpreter path (`.venv/bin/python` or another) is not recorded.
+
+```bash
+.venv/bin/python -m agent.gate propose --mode live --proposal-id js5-live-amend1 --revision 1 \
+  --postings greenhouse/stripe/6042172,greenhouse/stripe/8128744,ashby/notion/297b4ece-765f-4eea-b1b8-46057cb6501f,ashby/notion/ca74504a-9b91-4ce3-b0df-97919b46e749,ashby/notion/e32799d2-8ef8-4803-8189-c72514afa816
+.venv/bin/python -m agent.gate review --packet out/packets/js5-live-amend1-r1.json --session review-2026-12-09
+```
+
+`--mode live` is the default, so the original line may have omitted it. `execute` was not run.
+
 ## Sessions
 
 Only one review session record exists: `review-2026-12-09`. No second session was found under `out/review-sessions/` or anywhere else in `out/`.

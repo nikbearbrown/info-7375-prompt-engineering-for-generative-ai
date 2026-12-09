@@ -19,6 +19,53 @@ Drafted by Claude Code on 2026-12-09, **before** any reviewer has looked. The re
 
 ## Findings
 
+**Reviewer:** a fresh Claude Code session (displayed model: Claude Opus 5.5, `claude-opus-5-5`). Run on 2026-12-09, read-only, after the predictions above were committed (`90f7d1f2`). It was told not to read this file's Predictions section until it had finished. Its 17 findings, with file, line, evidence and severity, are in **[evidence/review/REVIEW-2026-12-09.md](evidence/review/REVIEW-2026-12-09.md)**: 2 high, 9 medium, 6 low. The findings are model output.
+
 ## My verdicts
 
+| Finding | Reviewer severity | My verdict | Action taken (2026-12-09) |
+|---|---|---|---|
+| F01 No keyword-only case; 8243617 scored a correct allow | high | Genuine | Ran 8243617 and 8089353 post-freeze: **the gate was fooled by a keyword-only posting** (8243617 allow) ([post-review §1](evidence/post-review/RESULTS.md#1-f01-keyword-only-postings-through-the-gate)). Premortem row added. A reason for Narrow |
+| F02 Required human-owned deliverables missing or blank | high | **False positive (timing)** | The review ran before the due date (2026-12-13) and before I had written them. Drafts now exist for my edit: FRICTIONAL.md, the DECISION.md choice and the updated SIGNOFF.md |
+| F03 The failure was observed before the check was written | medium | Genuine | Timeline added to [CONTROLLED-FAILURE.md](evidence/controlled-failure/CONTROLLED-FAILURE.md#post-review-note-2026-12-09-after-review-2026-12-09-f03-and-f16); CLAIM-EVIDENCE row 9 |
+| F04 Check independent in code, not in ground truth, fix or comparison | medium | Genuine | CLAIM-EVIDENCE row 31 and SIGNOFF "Not checked" list the shared label source, the joint fix, the "agree" rule and the citizenship gap. No code changed |
+| F05 Tamper, mismatch, URL-scope and execute-path expiry untested | medium | Genuine | 12 tests added, 12 pass, no code changed ([post-review §3](evidence/post-review/RESULTS.md#3-f05-new-tests-for-unexercised-gate-paths)) |
+| F06 Claim graph said REGISTER.md was unchanged; second orphan | medium | Genuine | CLAIM-EVIDENCE corrected; the "recon" sentence removed from REGISTER.md |
+| F07 Approval and authorship claims had no record | medium | Genuine | SOURCES.md now states what I wrote and what I reviewed, and when; CLAIM-EVIDENCE row 21 rescoped. Files I have not approved keep the DRAFT banner |
+| F08 REGISTER.md contradicted itself on the live records | medium | Genuine | REGISTER.md row and Changelog corrected: personal, published by my choice, no home paths |
+| F09 Labels not "by the real policy" | medium | Genuine | Labels mapped to the brief's "Privacy and boundaries" and the course AI policy; I state that no university policy was consulted |
+| F10 Skip rate constructed; the real proposal skipped 0/5 | medium | Genuine | All 955 live day-2 postings assessed: 941/955 skipped, 940 of those by the JS3 filter ([post-review §2](evidence/post-review/RESULTS.md#2-f10-every-live-posting-in-js4-day-2-memory-v3)) |
+| F11 Brief recovery review; the full rerun never completed | medium | **Partly genuine** | The 24 cases were rerun in a fresh workspace with fresh IDs: 24/24, 0 errors ([post-review §4](evidence/post-review/RESULTS.md#4-f11-all-24-controlled-cases-fresh-workspace-fresh-ids)). RECOVERY-REVIEW.md is unchanged |
+| F12 Deferral not shown as a stop-and-ask | low | **Partly false positive** | REGISTER.md "stop and ask" now points to C11/C12 and 7292520 as well as 7981587 |
+| F13 Attention budget is per session ID and counts wall-clock time | low | Genuine | No code change; stays in SIGNOFF "Not checked" |
+| F14 Stale and contradictory packet statements; one false link pass | low | Genuine | Fixed in packet 02–10, FRICTIONAL-FACTS and DECISION; the link check was re-run ([packet/LINK-CHECK.md](packet/LINK-CHECK.md)) |
+| F15 Sign-off "How" in the wrong categories | low | Genuine | SIGNOFF.md "How" rewritten |
+| F16 Low-risk prediction | low | Genuine | Note added to CONTROLLED-FAILURE.md |
+| F17 Live launch commands not recorded | low | Genuine | [LIVE-RUN.md, Commands](evidence/live-run/LIVE-RUN.md#commands): reconstructed from the packet; I pasted `propose` and `review` together in my Terminal |
+
 ## Gap Account
+
+> DRAFT by Claude Code, for Tushar's edit. The blanks are facts only Tushar has.
+
+The reviewer was a Claude Code session reading files on my machine. It could check the code, re-run the tests and compare documents with git. These things are out of its reach:
+
+1. **What I saw and intended at the terminal.** The decision record shows the screen as rendered and the exact text entered (`APPROVE f724adeb…`). It cannot show what I was looking at, whether I meant to approve, or how the Stripe source-file hash got into the line. ____ (Tushar)
+2. **Whether I read the packet.** The session records 466 s between the packet being shown and my entry. Elapsed time is not reading. Whether I checked the five rows, the dates and the sponsorship labels is not in any file. ____ (Tushar)
+3. **The employers' real policy.** Every allowed posting is silent on sponsorship, and the evidence is dated 2026-12-04. Whether Stripe or Notion would sponsor Cole for these roles today can only come from the employer. The never-list forbids the agent from asking.
+4. **Which ideas came from me and which from Claude chat.** Claude chat reviewed my APPROVAL.md drafts and the amendment, and wrote the Claude Code prompts. No transcript is in the repository. SOURCES.md records my statement, which the reviewer cannot verify. ____ (Tushar: which rules, labels and decisions were mine first)
+5. **A blind reading.** Before reading the predictions, the reviewer had already seen the topics of P1, P3, P4, P5 and P8 in other documents. It is also the same kind of model that drafted most of the record. What a blind reviewer, or a human reviewer, would find is outside this review.
+
+## Prediction scorecard
+
+| Prediction | Result |
+|---|---|
+| P1 New session ID resets the attention budget | Confirmed (F13) |
+| P2 The prompt invites copying the wrong 64-hex value | Missed |
+| P3 Live records vs the data boundary and the action map | Confirmed (F08) |
+| P4 Socket block broader in the docs than in the code | Partly (F14: leftover wording only) |
+| P5 The check shares the normalizer and author with G5 | Confirmed, and extended (F04) |
+| P6 Recovery scores are on the development rows | Partly (F04, inside another finding) |
+| P7 `status.value: "live"` reads as a current claim | Missed |
+| P8 All five live picks were evaluation fixtures | Partly (F10, inside another finding) |
+
+The reviewer read P1, P3, P4, P5 and P8 non-blind, so those confirmations are weaker. Not predicted: F01, F03, F05, F06, F07, F09, F10, F11, F12 and F14–F17. F02 I judge a false positive.
