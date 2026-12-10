@@ -58,7 +58,7 @@ The gate has four answers. It never treats "I can't tell" as "yes".
 | **Release** | Every condition in §3 holds | Writes `approved_shortlist.md`, with the fingerprint, the approval and the release-time lookups |
 | **Refuse** ("no") | No approval; the fingerprint differs; expired; the scope differs; a posting is gone (404); revoked | Releases nothing, and says which condition failed and for which posting |
 | **Defer** ("not yet") | A liveness lookup can't tell (429, 5xx or a timeout, after JS2's retry rule); or the queue is longer than one review can cover (§6) | Releases nothing, or only the reviewed part, and says what to retry or review next. A retry is a new lookup at a later time, not the same request repeated straight away |
-| **Escalate** ("needs someone else") | A posting's work-authorization statement is one that neither the agent nor I can judge for a candidate who needs sponsorship: "the legal right to work", a security clearance, citizenship. **Evan needs sponsorship** | Holds that posting back from release, and names who can answer: the employer's recruiter (whether they sponsor) or an immigration advisor. It is released only after I record the answer |
+| **Escalate** ("needs someone else") | A posting's work-authorization statement is **ambiguous** for a candidate who needs sponsorship, and neither the agent nor I can settle it: "the legal right to work", "authorized to work", "work authorization". **Evan needs sponsorship.** A **clear** refusal (unable to sponsor, a security clearance required, citizenship required) is not escalated: it is an authorization mismatch, and the agent skips the posting (§5) | Holds that posting back from release, and names who can answer: the employer's recruiter (whether they sponsor) or an immigration advisor. It is released only after I record the answer |
 
 A real case already exists: Samsara 8141959 (Senior Data Engineer, on the shortlist since JS3) says employment is contingent on "the
 legal right to work". For Evan, that is an escalation, not a yes.
@@ -115,4 +115,5 @@ proposal has more:
 | 2026-12-10 | Attention budget: 10 postings per review | What I can honestly read with their facts in one sitting |
 | 2026-12-10 | Evan needs sponsorship (fictional) | It makes authorization a real reason to skip or escalate, consistent with the +10 for sponsorship in JS3 |
 | 2026-12-10 | Only I can approve, through an interactive terminal | So the agent can't approve its own proposal |
+| 2026-12-10 | Clarified before any gate code: a **clear** authorization refusal is skipped as a mismatch; only an **ambiguous** line is escalated | v0.1 listed a security clearance under both escalate (§4) and skip (§5). A clear "no" needs nobody else's answer; an ambiguous line does |
 | 2026-12-10 | The proposal comes from a fresh snapshot, filtered by FILTER v1.4 (the three JS4 bugs fixed) | So the shortlist I approve is about current postings, and the filter's known errors are fixed |
