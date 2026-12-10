@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from typing import Optional
 from urllib.parse import urlsplit
 
-from . import policy
+from . import pause, policy
 
 USER_AGENT = "INFO7375-job-search-agent-2 (student coursework; read-only)"
 
@@ -55,12 +55,17 @@ def _retry_after(headers):
 
 
 class LiveFetcher:
-    def __init__(self, allow, max_hops, on_hop, before_wait, min_gap_s=1.0, clock=time.monotonic, sleep=time.sleep):
+    def __init__(self, allow, max_hops, on_hop, before_wait, min_gap_s=1.0, clock=time.monotonic, sleep=time.sleep, pause_root=None):
         self.allow, self.max_hops, self.on_hop, self.before_wait = allow, max_hops, on_hop, before_wait
+        self.pause_root = pause_root or policy.ROOT
         self.min_gap_s, self.clock, self.sleep = min_gap_s, clock, sleep
         self.last = {}
 
     def get(self, url, timeout):
+        # JS5 review finding D1: every script that uses the network comes through here, so the pause switch is checked here
+        paused = pause.reason(self.pause_root)
+        if paused:
+            raise policy.PolicyViolation("paused", f"the agent is paused ({paused}); no request was made")
         policy.check_url(url, self.allow)
         host = urlsplit(url).hostname
         if host in self.last:

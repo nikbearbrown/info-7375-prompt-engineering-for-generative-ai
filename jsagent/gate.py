@@ -144,19 +144,32 @@ def decide(p, approvals, now, lookup, scope_now):
         reasons.append("a newer proposal was approved after this one")
     if reasons:
         return out("refuse")
-    for k in p["review"]:
+    # Review finding B2: an escalated posting is released once the owner records an answer that it is open to Evan
+    answered = []
+    for e in p.get("escalated", []):
+        rs = [r for r in approvals if r.get("decision") == "resolve" and r.get("key") == e["key"] and r.get("fingerprint") == fp
+              and r.get("approver") == OWNER and r.get("interactive")]
+        if rs:
+            r = max(rs, key=lambda x: _t(x["at"]))
+            if r.get("ok"):
+                answered.append(e["key"])
+            else:
+                per[e["key"]] = "resolved: not open to Evan"
+    checking = list(p["review"]) + answered
+    for k in checking:
         per[k] = lookup(k)
-    gone = [k for k in p["review"] if per[k] == "gone"]
-    unsure = [k for k in p["review"] if per[k] not in ("live", "gone")]
+    gone = [k for k in checking if per[k] == "gone"]
+    unsure = [k for k in checking if per[k] not in ("live", "gone")]
     if gone:
         reasons.append("posting(s) gone since the approval: " + ", ".join(gone))
         return out("refuse")
     if unsure:
         reasons.append("liveness cannot tell for: " + ", ".join(unsure) + "; look again later")
         return out("defer")
-    released = list(p["review"])
-    if p.get("escalated"):
-        reasons.append("held back, needs someone else: " + ", ".join(e["key"] for e in p["escalated"]))
+    released = checking
+    held = [e["key"] for e in p.get("escalated", []) if e["key"] not in answered]
+    if held:
+        reasons.append("held back, needs someone else: " + ", ".join(held))
     if p.get("next_review"):
         reasons.append(f"{len(p['next_review'])} posting(s) wait for the next review (attention budget {p['budget']})")
     return out("release")
