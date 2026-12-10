@@ -3,7 +3,8 @@ out/<run>/gate_log.jsonl; on "release" it writes out/<run>/approved_shortlist_<f
 
     /usr/bin/python3 -B scripts/js5_gate.py --run 2026-12-10                            # network: one lookup per reviewed posting
     /usr/bin/python3 -B scripts/js5_gate.py --run 2026-12-10 --proposal <file> --out-dir out/seeded/...   # another proposal (SEEDED)
-    /usr/bin/python3 -B scripts/js5_gate.py --run 2026-12-10 --gone <key> --out-dir out/seeded/stale     # SEEDED: that lookup answers 404
+    /usr/bin/python3 -B scripts/js5_gate.py --run 2026-12-10 --closed <key>=<closed key> --out-dir out/seeded/stale
+        # SEEDED trigger: the lookup for <key> is a real request to the URL of <closed key>, a posting that has really closed
 """
 import argparse
 import json
@@ -24,7 +25,8 @@ def main():
     ap.add_argument("--proposal")
     ap.add_argument("--approvals")
     ap.add_argument("--out-dir")
-    ap.add_argument("--gone", action="append", default=[], help="SEEDED: answer 'gone' for this key without a request")
+    ap.add_argument("--closed", action="append", default=[],
+                    help="SEEDED: KEY=CLOSED_KEY, look KEY up at the URL of CLOSED_KEY (a posting that has really closed)")
     a = ap.parse_args()
     run = ROOT / "out" / a.run
     prop_path = Path(a.proposal) if a.proposal else run / "proposal.json"
@@ -38,18 +40,18 @@ def main():
     budgets = json.loads((ROOT / "config" / "budgets.json").read_text())
     js4 = json.loads((ROOT / "config" / "js4_budgets.json").read_text())
     live = P.Lookups(False, budgets, js4, out / "lookups_release.jsonl")
-    seeded = set(a.gone)
+    seeded = dict(x.split("=", 1) for x in a.closed)
 
     def lookup(key):
         if key in seeded:
             with open(out / "lookups_release.jsonl", "a") as f:
-                f.write(json.dumps({"key": key, "outcome": "gone", "SEEDED": "answered 404 by the trigger, no request made"}) + "\n")
-            return "gone"
+                f.write(json.dumps({"key": key, "SEEDED": f"looked up at the URL of {seeded[key]}, a posting that has really closed"}) + "\n")
+            return live(seeded[key])
         return live(key)
 
     now = datetime.now(timezone.utc)
     d = gate.decide(p, approvals, now, lookup, P.scope_of(ROOT / p["scope"]["snapshot"]))
-    rec = {"at": now.isoformat(timespec="seconds"), "proposal": str(prop_path.relative_to(ROOT)), "seeded_gone": sorted(seeded), **d}
+    rec = {"at": now.isoformat(timespec="seconds"), "proposal": str(prop_path.relative_to(ROOT)), "seeded_closed": seeded, **d}
     with open(out / "gate_log.jsonl", "a") as f:
         f.write(json.dumps(rec, sort_keys=True) + "\n")
     if d["answer"] == "release":
