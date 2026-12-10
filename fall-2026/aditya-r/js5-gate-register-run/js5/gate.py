@@ -95,6 +95,13 @@ def gate(proposal, decision, now, *, check_report=None, registry, allow_list, ro
                 fail("G3", f"{b['file']}: the proposal records a different body sha256")
         except ScopeError as e:
             fail("G3", str(e))
+    for pj in proposal.get("scope", {}).get("per_job", []):          # T8 (PM-2 technical review)
+        try:
+            meta, _ = read_capture(root, pj["file"], provenance_check=provenance_check)
+            if meta["body_sha256"] != pj.get("body_sha256"):
+                fail("G3", f"{pj['file']}: the proposal records a different body sha256")
+        except ScopeError as e:
+            fail("G3", str(e))
     fp_now = out["proposal_fingerprint_now"]
     if isinstance(decision, dict) and decision.get("proposal_fingerprint") != fp_now:
         fail("G4", f"the decision was made for {str(decision.get('proposal_fingerprint'))[:16]}…, the proposal is now {fp_now[:16]}…")

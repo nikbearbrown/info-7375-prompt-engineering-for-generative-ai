@@ -96,17 +96,41 @@ def stage_after(tmp, out):
     shutil.rmtree(out / "untampered_S1")
     shutil.rmtree(out / "untampered_S1.1")
     obs = ROOT / "evidence/controlled_failure_2/before_fix_observed"
-    rerun_same = all((out / f).read_bytes() == (obs / f).read_bytes()
-                     for f in ("tampered_run/proposal.json", "tampered_run/check.json", "D-SYNTH-PM2.json", "verify_manifest_stdout.txt")) \
-        if obs.exists() else None
+    # T4: every file of the before-fix state except RESULT.json/stdout.txt (which also hold the after-fix part), plus the
+    # before-fix section of RESULT.json itself; a missing record counts as NOT reproduced
+    names = sorted(str(f.relative_to(obs)) for f in obs.rglob("*") if f.is_file() and f.name not in ("RESULT.json", "stdout.txt")) \
+        if obs.exists() else []
+    rerun_same = bool(names) and all((out / n).read_bytes() == (obs / n).read_bytes() for n in names)
+    # T3: the PM-1 replay, run into a temporary folder and compared file by file with the committed PM-1 record
+    from . import failure as _pm1
+    pm1_tmp = Path(tempfile.mkdtemp(prefix="js5-pm1-")) / "formal"
+    _pm1.run(out=pm1_tmp)
+    pm1_dir = ROOT / "evidence/controlled_failure/formal"
+    pm1_files = sorted(str(f.relative_to(pm1_dir)) for f in pm1_dir.rglob("*") if f.is_file() and f.name != "stdout.txt")
+    pm1_same = all((pm1_tmp / n).is_file() and (pm1_tmp / n).read_bytes() == (pm1_dir / n).read_bytes() for n in pm1_files)
+    shutil.rmtree(pm1_tmp.parent)
     return {"run_refused": refused, "gate_on_saved_tampered_proposal": g["status"], "gate_failed": g["failed"],
             "untampered_fingerprints": {"S1": fp1, "S1.1": fp2}, "untampered_byte_identical": same,
-            "before_fix_state_reproduced_byte_for_byte": rerun_same,
-            "holds": refused is not None and "MANIFEST" in refused and g["status"] == "SCOPE_INVALID" and all(same.values())}
+            "before_fix_state_reproduced_byte_for_byte": rerun_same, "before_fix_files_compared": len(names),
+            "pm1_replay_identical": pm1_same, "pm1_files_compared": len(pm1_files),
+            "holds": refused is not None and "MANIFEST" in refused and g["status"] == "SCOPE_INVALID" and all(same.values())
+            and rerun_same and pm1_same}
+
+
+def _safe_out(out):
+    """T7 (PM-2 technical review): this command deletes and rebuilds its output folder, so the folder must be inside
+    this project's evidence/ or inside the system temporary directory, and never the project itself."""
+    import tempfile
+    o = Path(out).resolve()
+    ok = (o.is_relative_to((ROOT / "evidence").resolve()) and o != (ROOT / "evidence").resolve()) or \
+        o.is_relative_to(Path(tempfile.gettempdir()).resolve())
+    if not ok:
+        raise SystemExit(f"refused: --out {out} is not inside evidence/ or a temporary directory")
+    return o
 
 
 def run(out=None):
-    out = Path(out or ROOT / "evidence" / "controlled_failure_2" / "formal")
+    out = _safe_out(out or ROOT / "evidence" / "controlled_failure_2" / "formal")
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)

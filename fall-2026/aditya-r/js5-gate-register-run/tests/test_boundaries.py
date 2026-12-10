@@ -85,5 +85,86 @@ class TestProvenance(unittest.TestCase):
         self.assertNotIn('_arg(argv, "--provenance', src)
 
 
+
+class TestProvenanceAfterReview(unittest.TestCase):
+    """PM-2 technical review (review/PM2_REVIEW_2026-12-10.md): variants that got past the first fix."""
+
+    def _scope(self, tmp, **kv):
+        import json as _j
+        p = tmp / "config/scope.json"
+        sc = _j.loads(p.read_text())
+        sc.update(kv)
+        p.write_text(_j.dumps(sc, indent=1))
+
+    def _expect_refused(self, tmp):
+        from js5.inputs import ScopeError, load_all
+        with self.assertRaises(ScopeError):
+            load_all(tmp)
+
+    def test_t1_tampered_capture_moved_outside_raw_is_refused(self):
+        from js5.failure2 import NOTION, make_tampered_copy
+        tmp, _ = make_tampered_copy()
+        try:
+            (tmp / "captures").mkdir()
+            shutil.copy(tmp / NOTION, tmp / "captures/n.json.gz")
+            shutil.copy(tmp / (NOTION + ".meta.json"), tmp / "captures/n.json.gz.meta.json")
+            import json as _j
+            sc = _j.loads((tmp / "config/scope.json").read_text())
+            sc["boards"][2]["file"] = "captures/n.json.gz"
+            self._scope(tmp, boards=sc["boards"])
+            self._expect_refused(tmp)
+        finally:
+            shutil.rmtree(tmp.parent)
+
+    def test_t1_dot_slash_path_is_refused(self):
+        from js5.failure2 import NOTION, make_tampered_copy
+        tmp, _ = make_tampered_copy()
+        try:
+            import json as _j
+            sc = _j.loads((tmp / "config/scope.json").read_text())
+            sc["boards"][2]["file"] = "./" + NOTION
+            self._scope(tmp, boards=sc["boards"])
+            self._expect_refused(tmp)
+        finally:
+            shutil.rmtree(tmp.parent)
+
+    def test_t2_listed_inputs_outside_raw_are_enforced(self):
+        from js5.failure2 import make_tampered_copy
+        for rel in ("config/watchlist.json", "filters/v1.1.json", "resume/priya-nair.resume.example.json"):
+            tmp, _ = make_tampered_copy()
+            try:
+                import json as _j
+                sc = _j.loads((tmp / "config/scope.json").read_text())
+                sc["boards"][2]["file"] = sc["boards"][2]["file"]       # leave the Notion tamper aside: restore it
+                shutil.copy(ROOT / "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz", tmp / "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz")
+                shutil.copy(ROOT / "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz.meta.json", tmp / "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz.meta.json")
+                (tmp / rel).write_text((tmp / rel).read_text() + " ")
+                self._expect_refused(tmp)
+            finally:
+                shutil.rmtree(tmp.parent)
+
+    def test_t8_gate_rechecks_per_job_captures(self):
+        import gzip as _g, hashlib as _h, json as _j
+        from js5.gate import gate
+        from js5.inputs import allow_list
+        root = H.temp_root()
+        try:
+            rel = "raw/live/per_job/20261206T205652Z_live_perjob_databricks_6865698002.json.gz"
+            body = _g.decompress((root / rel).read_bytes()) + b" "
+            (root / rel).write_bytes(_g.compress(body, mtime=0))
+            meta = _j.loads((root / (rel + ".meta.json")).read_text())
+            meta["body_sha256"] = _h.sha256(body).hexdigest()
+            (root / (rel + ".meta.json")).write_text(_j.dumps(meta))
+            p, _ = H.proposal()
+            d = H.decision(p, outcome="defer")
+            r = gate(p, d, H.BEFORE_EXPIRY, registry=H.SYNTHETIC_REGISTRY, allow_list=allow_list(root), root=root, production=False)
+            self.assertEqual(r["status"], "SCOPE_INVALID", r["failed"])
+        finally:
+            shutil.rmtree(root)
+
+    def test_t8_cli_run_refuses_unknown_options(self):
+        self.assertEqual(js5run.main(["run", "--provenance-check", "False"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

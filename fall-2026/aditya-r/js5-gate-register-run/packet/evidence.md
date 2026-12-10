@@ -29,7 +29,10 @@
 
 ```bash
 python3 -m unittest                          # all tests (offline)
-python3 -m js5 run                           # production proposal -> out/runs/production/
+python3 -m js5 run                           # the reviewed proposal (rules S1) -> out/runs/production/
+python3 -m js5 run --rules S1.1 --name corrected   # the corrected proposal (X1) -> out/runs/corrected/
+python3 -m js5 failure2                      # controlled failure PM-2 -> evidence/controlled_failure_2/formal/
+python3 scripts/verify_manifest.py           # file bytes vs the checkpoint-0 provenance manifest
 python3 -m js5 eval                          # frozen evaluation set -> eval/results/
 python3 -m js5 failure                       # controlled failure PM-1 -> evidence/controlled_failure/formal/
 python3 scripts/check_claims.py              # recompute every number in the claim graph (no js5 imports)
@@ -47,7 +50,7 @@ sh scripts/package.sh && sh scripts/clean_extract_check.sh ../../../../Raj_Adity
 | `tests/test_gate.py` | every gate case in the [gates](gates.md) matrix, including overflow |
 | `tests/test_screen.py` | real sentences: the U+2011 hyphen, "U.S." sentence splitting, S50, the equal-opportunity false friend, the dead keys; constructed postings for each rule |
 | `tests/test_checker.py` | the checker's independence (imports; never reads `label`/`plant`; its own fingerprint agrees); the planted claim is `CONTRADICTED`; an edited quote, an edited title or a dropped posting → `FAIL` |
-| `tests/test_boundaries.py` | no network module; a full run and an eval run with sockets disabled; no email or phone in the proposal; the injection is never INCLUDE; pause |
+| `tests/test_boundaries.py` | no network module; a full run and an eval run with sockets disabled; no email or phone in the proposal; the injection is never INCLUDE; pause; **PM-2 provenance** (a consistent tamper is refused; no CLI switch can disable the check) |
 
 ## 3. The controlled failure (casebook)
 
@@ -61,6 +64,17 @@ sh scripts/package.sh && sh scripts/clean_extract_check.sh ../../../../Raj_Adity
   - the recovery was byte-identical to the original.
 - **Not a blind prediction for the headline:** see the [order slip](../evidence/controlled_failure/trial_before_premortem/README.md).
 - **Review of the recovery:** Aditya's, recorded in the [audit-note](audit-note.md).
+
+**A second controlled failure, PM-2** [DET; **PLANTED** tamper in a temporary copy; **SYNTHETIC** decisions]: [`evidence/controlled_failure_2/README.md`](../evidence/controlled_failure_2/README.md).
+- **Why it exists:** Aditya asked for one whose outcome had not been observed.
+- **The order:** the prediction was committed (`61df12b7`) before any PM-2 code or run.
+- **What happened:** a consistent tamper of S50 passed the run, the checker (PASS) and the gate (APPROVED). Only the provenance manifest caught it.
+- **The recovery:** provenance is now enforced in input loading and G3. The run refuses, and the gate says `SCOPE_INVALID`.
+- **Predictions:** Q-a to Q-e all held.
+- **Review:** a separate technical review ([`review/PM2_REVIEW_2026-12-10.md`](../review/PM2_REVIEW_2026-12-10.md)). Aditya did not review PM-2.
+  - It found the first fix narrower than its criterion: a tampered capture moved out of `raw/`, and a tampered listed input outside `raw/`, both still passed.
+  - The fix was revised. 5 regression tests fail before it and pass after it ([casebook, corrections](../evidence/controlled_failure_2/README.md#corrections-after-the-pm-2-technical-review)).
+  - The revision was not re-reviewed.
 
 **An unplanned failure** [DET, REPLAY]: the checker's first run on the real proposal FAILed on two pay quotes, because the generator had added whitespace between spans. See [`evidence/first_checker_run/`](../evidence/first_checker_run/README.md). It is the one real defect found by an independent check in this run.
 - **It is not fixed.** The generator still writes the spaced quote and labels it "verbatim".
@@ -108,9 +122,35 @@ sh scripts/package.sh && sh scripts/clean_extract_check.sh ../../../../Raj_Adity
   - the screen's is 78.9 % of 19;
   - the whole-board rejection rate (1,140 of 1,154) is the frozen filter's, **not** the gate's.
 
+## 5b. The corrected run (X1)
+
+[DET, REPLAY] [`out/runs/corrected/`](../out/runs/corrected/PROPOSAL.md), rules S1.1, fingerprint `3c7397bdec11326666c1d5877a392d45a739f8dfc99fb2637f85a9f660468e95`, check **PASS** (38 OK).
+- **What changed from the original:** 4 paths (the two pay quotes, the label, the rule version).
+- **Across all 1,154 postings:** 543 of 1,910 quotes changed whitespace only, and 0 dispositions changed.
+- **Eval rows under S1.1:** unchanged.
+- **Decision:** none. It is unapproved.
+
 ## 6. Human observations and decisions
 
-[HUMAN] Aditya's review, his decisions and his own checks are recorded in the [audit-note](audit-note.md) after his reply. **Until then, nothing in this packet is a human observation from this assignment.** His JS3 labels (2026-11-25) and his JS4 sign-off (2026-12-06) are earlier human evidence, cited where they are used.
+[HUMAN] **Aditya, 2026-12-09 23:52:14 EST (his terminal), three checks run himself:**
+1. the fingerprint display matched `da9e8562…`;
+2. S50's raw record printed "Software Engineer, Early Career (AI) San Francisco, California True Hybrid True";
+3. the PM-1 replay: all six predictions held.
+
+[HUMAN] **His decisions, received 2026-12-10T04:59:23Z:**
+- DEFER of `da9e8562…`;
+- A1–A6 accepted;
+- X1: fix the generator;
+- R1: ask course staff;
+- the roles accepted;
+- the PM-1 recovery accepted;
+- RF1–RF13 genuine;
+- NARROW;
+- sign-off WITHHELD.
+
+All verbatim in the [audit-note](audit-note.md) and the [transfer-reflection](transfer-reflection.md).
+
+**What he did not run:** the full test suite, the claim recomputations, PM-2 and the ZIP checks. Claude Code ran those.
 
 ## 7. Model output
 

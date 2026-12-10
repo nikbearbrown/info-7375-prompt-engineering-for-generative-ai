@@ -36,9 +36,21 @@ def _section(p, key):
     return None, None
 
 
+def _safe_out(out):
+    """T7 (PM-2 technical review): this command deletes and rebuilds its output folder, so the folder must be inside
+    this project's evidence/ or inside the system temporary directory, and never the project itself."""
+    import tempfile
+    o = Path(out).resolve()
+    ok = (o.is_relative_to((ROOT / "evidence").resolve()) and o != (ROOT / "evidence").resolve()) or \
+        o.is_relative_to(Path(tempfile.gettempdir()).resolve())
+    if not ok:
+        raise SystemExit(f"refused: --out {out} is not inside evidence/ or a temporary directory")
+    return o
+
+
 def run(root=ROOT, out=None):
     from .run import do_run, eval_rows, summarize, write_rows
-    out = Path(out or Path(root) / "evidence" / "controlled_failure" / "formal")
+    out = _safe_out(out or Path(root) / "evidence" / "controlled_failure" / "formal")
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)

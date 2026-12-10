@@ -274,3 +274,9 @@ The spec above is kept as written in `958505aa`. These revisions follow from [re
 | RF12 | §11 | The command is `python3 -m js5 run --batch 2`. `propose` does not exist. |
 | Aditya, 2026-12-10 | §4 | The churn citation now points to [`evidence/churn/`](evidence/churn/README.md), so it can be recomputed from the ZIP. The 211/920 figure was never in the DIFF.md that was cited. |
 | X1 (Aditya, 2026-12-10) | §5, §12 | Rules **S1.1**: every displayed quote is mapped to the exact source text (`screen.make_quotes_verbatim`). S1 remains reproducible (`--rules S1`), so the deferred proposal `da9e8562…` still rebuilds byte for byte. The corrected proposal `3c7397bd…` has its own fingerprint and **no decision**. |
+
+**Aditya's decision on §14 (2026-12-10, consolidated review):**
+- **A1–A6: accepted "for this supervised run".**
+- **A1 is "a fictional assumption about Priya".** Wherever the 50 % target is discussed, both figures are shown: 10/19 (52.6 %) with A1, and 8/19 (42.1 %) without it.
+- **The 5+ years requirement stays visible as a flag.**
+- **The eval-set figures stay separate from the production screening figures.**

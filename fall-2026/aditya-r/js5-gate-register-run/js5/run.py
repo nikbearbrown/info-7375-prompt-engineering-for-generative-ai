@@ -8,6 +8,7 @@
   python3 -m js5 gate PROPOSAL DECISION [--now 2026-12-10T15:00:00Z] [--apply]
   python3 -m js5 eval                                           the frozen evaluation set -> eval/results/
   python3 -m js5 failure                                        the controlled failure PM-1, triggered/replayed
+  python3 -m js5 failure2                                       the controlled failure PM-2 (temporary copy), triggered/replayed
   python3 -m js5 status                                         paused or not
 
 Every command except `status` refuses while a file named PAUSED exists in this folder (REGISTER.md, Owners).
@@ -89,6 +90,9 @@ def cmd_run(argv):
     batch = int(_arg(argv, "--batch", "1"))
     plant = _arg(argv, "--plant")
     rules = _arg(argv, "--rules", "S1")
+    if argv:                                            # T8: no silent options (there is no switch for provenance)
+        print(f"refused: unknown argument(s) {argv}")
+        return 2
     out_dir, p, fp, rep = do_run(name, batch, plant, rules=rules)
     print(f"{p['label']}")
     print(f"fingerprint {fp}")

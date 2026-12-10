@@ -46,6 +46,7 @@
 - **Written:** 2026-12-10T05:03Z, by Claude Code.
 - **Committed before any code for it existed and before any run, smoke test included.** The commit that adds this section comes before the commits that add `js5/failure2.py` and `evidence/controlled_failure_2/`. **Nothing below has been observed.**
 - **Aditya's acceptance of the recovery covers PM-1 only.** This one gets a separately attributed technical review.
+- *Note added after that review (T6):* git shows that this section was **committed before** the PM-2 code. It cannot show when the code was written. The predictions below are unchanged.
 
 | | |
 |---|---|

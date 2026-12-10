@@ -219,9 +219,28 @@ def aditya_decision():
         d["outcome"] == "defer" and d["reviewer_kind"] == "human" and g1["status"] == "DEFERRED" and g2["status"] == "STALE"
 
 
+def pm2_result():
+    base = ROOT / "evidence/controlled_failure_2"
+    obs = json.loads((base / "before_fix_observed/RESULT.json").read_text())["before_fix"]
+    fin = json.loads((base / "formal/RESULT.json").read_text())
+    qe = fin["Q-e (after the fix)"]
+    v = {"before_fix_observed": {k: obs[k]["holds"] for k in obs}, "checker_before_fix": obs["Q-b"]["check_status"],
+         "gate_before_fix": obs["Q-c"]["status"], "manifest_not_ok": obs["Q-d"]["not_ok"], "after_fix_gate": qe["gate_on_saved_tampered_proposal"],
+         "run_refused": bool(qe["run_refused"]), "before_fix_reproduced": qe["before_fix_state_reproduced_byte_for_byte"]}
+    return v, all(obs[k]["holds"] for k in obs) and qe["holds"] and qe["before_fix_state_reproduced_byte_for_byte"] is True \
+        and obs["Q-b"]["check_status"] == "PASS" and obs["Q-c"]["status"] == "APPROVED"
+
+
+def pm2_review_variants():
+    d = ROOT / "evidence/controlled_failure_2/review_variants"
+    before, after = (d / "tests_before_fix.txt").read_text(), (d / "tests_after_fix.txt").read_text()
+    nb, na = before.count("... FAIL"), after.count("... ok")
+    return {"before_fix_FAIL": nb, "after_fix_ok": na}, nb == 5 and na == 5 and "FAILED (failures=5)" in before and after.rstrip().endswith("OK")
+
+
 CHECKS = {f.__name__: f for f in (total_postings, filter_tally, screen_tally, eval_tally, eval_disagreements, covered_keys,
                                   s50_raw_fields, check_status, fingerprint_and_expiry, failure_result, test_log,
-                                  review_fix_tests, eval_without_A1, churn_rates, corrected_proposal, aditya_decision,
+                                  review_fix_tests, eval_without_A1, churn_rates, corrected_proposal, aditya_decision, pm2_result, pm2_review_variants,
                                   no_contacts_in_proposal, covered_observed)}
 
 

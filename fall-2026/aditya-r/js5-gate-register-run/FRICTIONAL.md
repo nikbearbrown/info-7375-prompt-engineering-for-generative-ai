@@ -214,3 +214,78 @@
 - **Unresolved:**
   - the review was not blind to my predictions (RF6), and a blind re-review was not run;
   - whether these fixes are the right responses is Aditya's call.
+
+---
+
+## Aditya's own entries (from his consolidated review, received 2026-12-10T04:59:23Z)
+
+*His words, placed here verbatim at his request ("Include these observations in FRICTIONAL.md with attribution to this review"). Claude Code added only the headings and the evidence links.*
+
+### A. What I checked myself [Aditya] — 2026-12-09 23:52:14 EST
+
+"I personally ran the fingerprint display, the independent read of S50's compressed Ashby record, and the controlled-failure replay. … The fingerprint matched … The raw record printed: Software Engineer, Early Career (AI) San Francisco, California True Hybrid True. All six predictions held. I saw STALE for the original synthetic decision against the changed proposal, CHECK_FAILED for the planted proposal, and byte_identical_to_production=true with PASS_WITH_FLAGS after recovery. These are the three checks I ran personally."
+
+- Commands: [review/REVIEW_CARD.md §5](review/REVIEW_CARD.md).
+- The terminal screenshot he sent is kept local.
+
+### B. What the raw record taught me [Aditya]
+
+- "Seeing 'True Hybrid True' in the raw S50 output made the ambiguity concrete for me. Reading isRemote alone would have given me the wrong impression." (Evidence: PM-1, [evidence/controlled_failure/](evidence/controlled_failure/README.md).)
+- "The Figma examples explain why I want seniority visible. A relevant title can earn a place on my reading list while the experience requirement still changes how I prioritize it." (Evidence: `YEARS_ABOVE_PRIYA` on both covered items; A2.)
+- "The difference between 10/19 and 8/19 changed how I interpreted the headline. I want to know which profile assumption moves the result across the target." (Evidence: review RF5; `scripts/check_claims.py` → `eval_without_A1`.)
+- "The planted sales posting is the miss I would remember in my own search. Matching the title and keywords still leaves the actual work for me to judge." (Evidence: eval row P05.)
+
+### C. What I decided, and what I accepted or changed from Claude [Aditya]
+
+- **The proposal.** He deferred `da9e8562…`.
+- **Defaults and roles.** He accepted A1–A6 "for this supervised run" and the register roles.
+- **X1.** He **changed** Claude's handling: "Fix the generator so anything labeled 'verbatim' accurately reproduces the source."
+- **R1.** "ask course staff" before any new public republication of the raw captures.
+- **Recoveries.** He accepted the PM-1 recovery only, and asked for a second, distinct controlled failure.
+- **Findings.** He judged RF1–RF13 genuine. He added his own reading of RF4, RF11 and RF13 ([audit-note §3](packet/audit-note.md#3-findings-judgments-and-responses)).
+- **Decision.** NARROW. **Sign-off:** WITHHELD.
+
+---
+
+### 19. Transcribing the decision without adding to it [Claude] — 2026-12-10T04:59Z
+
+- **What I did:**
+  - Recorded his DEFER as `decisions/D-20261210-01.json`, with the `reason` copied verbatim.
+  - Set `decided_utc` to the message's receipt time (04:59:23Z), at his instruction.
+  - Labeled `recorded_by` as a transcription.
+- **The gate's answers:**
+  - against the original: `DEFERRED`, no effect;
+  - against the corrected proposal: `STALE`.
+- **One thing I caught in my own draft:** in the transfer reflection I first filled "one decision he retained" as if he had said it. He had not, so the row is now labeled as my identification.
+
+### 20. The X1 fix, and a second controlled failure that found a real gap [Claude] — 2026-12-10 05:00–05:07Z
+
+- **The X1 fix (rules S1.1).**
+  - Quotes are now mapped to the exact source rendering.
+  - Across all 1,154 postings, 543 of 1,910 quotes changed whitespace only. 0 quotes failed to map, and 0 dispositions changed.
+  - The proposal changed in 4 paths. Its new fingerprint is `3c7397bd…`, and the check is PASS.
+  - S1 was kept reproducible, so the deferred `da9e8562…` still rebuilds byte for byte.
+- **PM-2.**
+  - **Order:** the prediction (`61df12b7`) came before any code, and the code was committed before any run.
+  - **A harness bug found by reading, not running:** the temporary copy left out `js3/` and `inherited/`, which would have made the manifest check report unrelated files as MISSING. I fixed it in `7dba1834`, before the first run.
+  - **What the formal run showed** (05:04:43Z): a consistent tamper of S50 passed my run, my "independent" checker (PASS) and the demonstration gate (APPROVED). Only the checkpoint-0 manifest caught it.
+  - **The fix** (`6dcf5e35`): provenance is checked in input loading and in G3.
+  - **What I learned:** the PM-1 checker was independent of the generator, but not of the data it was given.
+- **The DIFF.md citation** (his item 1).
+  - The APPROVAL.md §4 link implied that JS4's DIFF.md supported both churn figures. It supports only 75/902.
+  - I recomputed 211/920 from the JS4 Nov 10 capture and the in-folder Dec 6 capture.
+  - Because of R1, I carried in **ids only**, not the raw capture (`evidence/churn/`).
+
+### 21. My first PM-2 fix had the same flaw it was meant to fix [Claude] — 2026-12-10 ~05:10–05:20Z
+
+- **What I expected:** the recovery to meet its own criterion ("refuse any scoped file … that the manifest does not list").
+- **What the technical reviewer found:** two of its seven tamper variants got past my fix.
+  - **T1:** the check was `if not rel.startswith("raw/")`. A tampered capture moved to `captures/`, or spelled `./raw/…`, through `config/scope.json`, was never checked.
+  - **T2:** inherited inputs outside `raw/` were not enforced.
+- **What I checked:** I wrote five regression tests from its variants and ran them **before** touching the code. All five failed (`evidence/controlled_failure_2/review_variants/tests_before_fix.txt`).
+- **What I changed:** normalized paths; no prefix exemption; the manifest-listed scope inputs enforced; G3 re-checks per-job captures; `run` refuses unknown options; `--out` cannot delete outside `evidence/` or the temporary directory. The five tests then passed, and 72 tests pass in all.
+- **The lesson:** a path prefix is a convenient way to write a rule, and an attacker controls the path. My recovery passed my own predictions (Q-e) because I predicted only the tamper I had planted.
+- **Unresolved:**
+  - rewriting the manifest too still defeats it;
+  - the revision has not been re-reviewed;
+  - Aditya did not review PM-2.

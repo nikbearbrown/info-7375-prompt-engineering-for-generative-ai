@@ -38,7 +38,8 @@ flowchart TD
   S5 --> S6
   S6 --> S7["S7 audit predictions, then a separate review"]
   S7 --> S8["S8 Aditya's consolidated review"]
-  S8 --> S9["S9 final packet, sign-off, ZIP from one commit"]
+  S8 --> S8b["S8b X1 fix (S1.1), PM-2 predicted → triggered → recovered → reviewed"]
+  S8b --> S9["S9 final packet, sign-off, ZIP from one commit"]
 ```
 
 | Step | Input | Output (evidence) | Stop condition |
@@ -52,6 +53,7 @@ flowchart TD
 | S6 | draft v0 | `claims/` | an unsupported claim → remove it or narrow it (**happened**: C12 removed; C02, C03, C07, C10, C14 narrowed) |
 | S7 | the frozen candidate packet | `review/` | — |
 | S8 | the review card | Aditya's reply → `decisions/`, audit-note, transfer-reflection | he withholds or defers → finish with that outcome |
+| S8b | Aditya's reply (2026-12-10T04:59:23Z) | `decisions/D-20261210-01.json`; `out/runs/corrected/`; PM-2: `61df12b7` (prediction) → `b80fe7d2`/`7dba1834` (code) → `f09ef227` (before-fix evidence) → `6dcf5e35` (recovery) | a PM-2 prediction fails → record it; run nothing before the prediction commit (held) |
 | S9 | final commit | ZIP; clean-extraction log | a clean-extraction failure → fix, re-commit, rebuild |
 
 ## Budgets
@@ -69,4 +71,9 @@ flowchart TD
 1. **The independent check failed the real proposal** (S3, 2026-12-10; [`evidence/first_checker_run/`](../evidence/first_checker_run/README.md)). This reopened the checker's quote rule: whitespace-only matches are now `NEEDS_HUMAN_READ`. The failing output is preserved.
 2. **The order slip**: the planted path ran before the pre-mortem ([FRICTIONAL entry 11](../FRICTIONAL.md#11-i-ran-the-planted-path-before-writing-the-premortem-process-slip-claude--2026-12-10-before-0406z)). This changed what the pre-mortem could honestly lock.
 3. **The claim graph found an orphan and five overstatements** (S6). The final report was rewritten as v1.
-4. **Triggers that would reopen the gate itself:** Aditya changes any §14 default; a capture's bytes change; a reviewer finding he judges genuine changes the proposal. Each one gives a new fingerprint and a new decision.
+4. **PM-2 reopened the input boundary.**
+   - Provenance had been checked against a sidecar that the same edit could rewrite.
+   - The first fix checked only paths under `raw/`, and the PM-2 technical review got two tamper variants past it (T1, T2).
+   - **The revised fix:** every scoped capture and every inherited scope input must be listed in `MANIFEST.sha256` (the `raw/` lines are from checkpoint 0) and match it.
+   - **Still open:** rewriting the manifest as well defeats it.
+5. **Triggers that would reopen the gate itself:** Aditya changes any §14 default; a capture's bytes change; a reviewer finding he judges genuine changes the proposal. Each one gives a new fingerprint and a new decision.

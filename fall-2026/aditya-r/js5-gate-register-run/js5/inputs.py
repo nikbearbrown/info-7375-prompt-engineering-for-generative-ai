@@ -38,18 +38,32 @@ def manifest(root):
     return m
 
 
-def check_provenance(root, rel):
-    """PM-2 recovery: a file under raw/ must be listed in MANIFEST.sha256 and match it byte for byte, and so must its
-    sidecar. A sidecar that agrees with an edited capture is no longer enough."""
-    if not rel.startswith("raw/"):
-        return
+def _normalized(root, rel):
+    """The path as the manifest spells it: resolved, inside the folder, POSIX. './raw/x' and 'raw/../raw/x' -> 'raw/x'."""
+    root_r = Path(root).resolve()
+    try:
+        return (root_r / rel).resolve().relative_to(root_r).as_posix()
+    except ValueError:
+        raise ScopeError(f"provenance: {rel} resolves outside the JS5 folder") from None
+
+
+def check_listed(root, rel):
+    """The file must be listed in MANIFEST.sha256 (under its normalized path) and equal it byte for byte."""
+    norm = _normalized(root, rel)
     m = manifest(root)
-    for r in (rel, rel + ".meta.json"):
-        p = Path(root) / r
-        if r not in m:
-            raise ScopeError(f"provenance: {r} is not listed in MANIFEST.sha256")
-        if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() != m[r]:
-            raise ScopeError(f"provenance: {r} differs from MANIFEST.sha256 (the bytes changed after checkpoint 0)")
+    if norm not in m:
+        raise ScopeError(f"provenance: {norm} is not listed in MANIFEST.sha256")
+    p = Path(root) / norm
+    if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != m[norm]:
+        raise ScopeError(f"provenance: {norm} differs from MANIFEST.sha256 (the bytes changed after checkpoint 0)")
+
+
+def check_provenance(root, rel):
+    """PM-2 recovery, revised after the PM-2 technical review (T1): EVERY capture loaded as real scope data, wherever
+    its path points, must be listed in MANIFEST.sha256 and match it, and so must its sidecar. There is no path-prefix
+    exemption: moving or re-spelling the path no longer escapes the check."""
+    check_listed(root, rel)
+    check_listed(root, _normalized(root, rel) + ".meta.json")
 
 
 def read_capture(root, rel, *, provenance_check=True):
@@ -132,9 +146,16 @@ def load_all(root=ROOT, extra_boards=(), *, provenance_check=True):
         boards.append(info)
         postings += jobs
     for provider, board, rel, parser in extra_boards:
-        info, jobs = load_board(root, provider, board, rel, parser=parser)
+        # extra boards are the SYNTHETIC planted board of the eval harness only: not provenance-bound, and a proposal
+        # that contains one can never pass G3 (its provider is not on the allow-list)
+        info, jobs = load_board(root, provider, board, rel, parser=parser, provenance_check=False)
         boards.append(info)
         postings += jobs
+    if provenance_check:
+        # T2 (PM-2 technical review): the inherited scope inputs are enforced too. The persona supplement is JS5-written,
+        # not inherited, so it is not in the manifest; its sha256 is bound into every proposal instead.
+        for name in ("persona", "filter", "boilerplate", "carried_forward"):
+            check_listed(root, scope[name])
     inputs = {name: {"file": scope[name], "sha256": sha256_file(root, scope[name])}
               for name in ("persona", "supplement", "filter", "boilerplate")}
     return {

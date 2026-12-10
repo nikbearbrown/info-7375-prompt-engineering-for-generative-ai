@@ -63,4 +63,15 @@ The 1,140 filter rejects are in [`filter_rejected_keys.txt`](../out/runs/product
 
 ## Aditya's decision on it
 
-*Pending his reply.* The decision record goes in [`decisions/`](../decisions/README.md). The gate output for it, and the approved file if he approves, are linked here once they exist.
+**DEFERRED.**
+- **Record:** [`decisions/D-20261210-01.json`](../decisions/D-20261210-01.json), 2026-12-10T04:59:23Z.
+- **His reason:** "Both are useful leads, but both ask for 5+ years, and our evidence establishes what the boards showed on December 6. I would check current availability and read the experience requirements before spending time on either."
+- **Effect:** nothing is approved, and `out/approved/` does not exist.
+
+## The corrected artifact (X1), unapproved
+
+- **Why it exists:** he chose to have the generator fixed, so that every "verbatim" quote reproduces the source.
+- **The result:** [`out/runs/corrected/PROPOSAL.md`](../out/runs/corrected/PROPOSAL.md), fingerprint `3c7397bdec11326666c1d5877a392d45a739f8dfc99fb2637f85a9f660468e95`, check **PASS**. It has the same two covered items.
+- **What differs:** only the pay quotes (`$153,000—$296,000 USD`, `$153,000—$376,000 USD`), the label, and the rule version.
+- **Its status:** **no decision.** His DEFER of the original is STALE against it.
+- **How to reproduce it:** `python3 -m js5 run --rules S1.1 --name corrected`. The proposal expires at the same time (2026-12-13T20:54:51Z).

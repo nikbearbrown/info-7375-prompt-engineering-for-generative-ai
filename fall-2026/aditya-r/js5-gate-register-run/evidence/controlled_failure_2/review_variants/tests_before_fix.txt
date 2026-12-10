@@ -1,0 +1,9 @@
+2026-12-10T05:15:40Z
+commit d68a44e7 + the new tests in tests/test_boundaries.py::TestProvenanceAfterReview, BEFORE the fix
+test_t1_dot_slash_path_is_refused (tests.test_boundaries.TestProvenanceAfterReview.test_t1_dot_slash_path_is_refused) ... FAIL
+test_t1_tampered_capture_moved_outside_raw_is_refused (tests.test_boundaries.TestProvenanceAfterReview.test_t1_tampered_capture_moved_outside_raw_is_refused) ... FAIL
+test_t2_listed_inputs_outside_raw_are_enforced (tests.test_boundaries.TestProvenanceAfterReview.test_t2_listed_inputs_outside_raw_are_enforced) ... FAIL
+test_t8_cli_run_refuses_unknown_options (tests.test_boundaries.TestProvenanceAfterReview.test_t8_cli_run_refuses_unknown_options) ... FAIL
+test_t8_gate_rechecks_per_job_captures (tests.test_boundaries.TestProvenanceAfterReview.test_t8_gate_rechecks_per_job_captures) ... FAIL
+Ran 5 tests in 9.229s
+FAILED (failures=5)

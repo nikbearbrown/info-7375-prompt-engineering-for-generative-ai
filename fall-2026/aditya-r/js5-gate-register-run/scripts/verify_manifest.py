@@ -1,5 +1,5 @@
-"""Compare files with the provenance manifest MANIFEST.sha256 (written at checkpoint 0, commit 9396346d, from JS3/JS4's
-committed bytes). Standard library only; parses no JSON and imports nothing from js5 (PM-2's independent check).
+"""Compare files with the provenance manifest MANIFEST.sha256 (its raw/ and inherited-code lines were written at checkpoint 0,
+commit 9396346d, from JS3/JS4's committed bytes; two lines were added later, in 74724134 and 1e962dd5). Standard library only; parses no JSON and imports nothing from js5 (PM-2's independent check).
 
     python3 scripts/verify_manifest.py [ROOT]     # exit 0 if every listed file matches, 3 otherwise
 """

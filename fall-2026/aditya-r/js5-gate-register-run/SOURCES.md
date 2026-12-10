@@ -45,7 +45,11 @@ Each artifact's role in the run is in [packet/plan.md, "What each earlier assign
 
 ## 4. The audit reviewer
 
-A separate Claude Code review agent, run on 2026-12-10, read-only, over the frozen candidate commit. Its prompt, scope, date and verbatim report are in [`review/`](review/). It is **another instance of the same model family**, which is a limitation stated in the [audit-note](packet/audit-note.md). No human reviewer other than Aditya was involved, and none is claimed.
+Two separate Claude Code agents, both read-only, both 2026-12-10. Each is **another instance of the same model family**, which is a limitation stated in the [audit-note](packet/audit-note.md):
+1. **The packet review** of the frozen candidate `bee196ae`: 13 findings. Prompt: [`review/PROMPT.md`](review/PROMPT.md); report: [`review/REVIEW_2026-12-10.md`](review/REVIEW_2026-12-10.md).
+2. **The PM-2 technical review**, with read-only access to the repository and git. Prompt: [`review/PM2_PROMPT.md`](review/PM2_PROMPT.md); report: [`review/PM2_REVIEW_2026-12-10.md`](review/PM2_REVIEW_2026-12-10.md).
+
+No human reviewer other than Aditya was involved, and none is claimed.
 
 ## 5. Aditya Raj: what he actually contributed
 
@@ -54,10 +58,18 @@ A separate Claude Code review agent, run on 2026-12-10, read-only, over the froz
 - the JS4 decisions: S50 kept as "conflicting" with Boston eligibility left unresolved; K6/K8 counted as independent (2026-12-06).
 
 **In JS5 (2026-12-09/10):**
-- He wrote the instruction message that set the scope, the constraints and the review protocol.
-- He set this rule: "Approval is solely for my personal review of the exact shortlist. It grants no authority to contact anyone or apply."
-- **His review judgments, decisions, checks and sign-off:** *pending his reply.* They are added here verbatim, with the date, when he gives them.
-- **Nothing in this packet claims that he ran a command or checked a result until he says so.**
+- **His instructions (2026-12-10).** He wrote the instruction message that set the scope, the constraints and the review protocol. He set the rule "Approval is solely for my personal review of the exact shortlist. It grants no authority to contact anyone or apply."
+- **His consolidated review** (received 2026-12-10T04:59:23Z = 2026-12-09 23:59:23 EST). It is recorded verbatim in `decisions/D-20261210-01.json`, [audit-note §3, §5, §6](packet/audit-note.md), the [transfer-reflection](packet/transfer-reflection.md) and [FRICTIONAL A–C](FRICTIONAL.md#adityas-own-entries-from-his-consolidated-review-received-2026-12-10t045923z). In it he:
+  - **ran three checks himself**, at 2026-12-09 23:52:14 EST: the fingerprint display, an independent read of S50's raw record, and the PM-1 replay;
+  - **deferred** the proposal `da9e8562…`;
+  - **accepted** A1–A6 and the register roles;
+  - **chose** the X1 generator fix, and left the corrected proposal unapproved;
+  - **decided** R1: ask course staff;
+  - **accepted** the PM-1 recovery only, and **asked for** a second controlled failure;
+  - **judged** all 13 findings genuine;
+  - **wrote** the Gap Account, the NARROW decision, both transfer tasks and four FRICTIONAL observations;
+  - **withheld** the sign-off.
+- **What Claude Code ran, not Aditya:** the test suite, the claim recomputations, PM-2, and the ZIP checks.
 
 ## 6. The JS5 commit sequence (the order the packet's claims rely on)
 
@@ -82,4 +94,11 @@ TZ=UTC git log --reverse --format='%h %ad %s' --date=format-local:'%Y-%m-%dT%H:%
 | `27d3a422` | 04:21:22Z | claim graph (orphan C12 removed) |
 | `bee196ae` | 04:26:56Z | **frozen review candidate**, including the audit predictions AP1–AP6 |
 | `fb09f8d5` | 04:39:26Z | the review received verbatim, **before any response** |
-| later commits | | responses to the review; Aditya's reply; final packet. The final hash is in the Canvas text, because a commit cannot contain its own hash. |
+| `cab10573` | 04:50Z | responses to RF1–RF13 (revertible) |
+| `1e962dd5` | after 04:59:23Z | Aditya's DEFER transcribed; X1 fix (S1.1); churn evidence |
+| `61df12b7` | ~05:03Z | **PM-2 prediction**, before any PM-2 code |
+| `b80fe7d2`, `7dba1834` | | PM-2 code; harness fix found by reading, before any run |
+| `f09ef227` | after the 05:04:43Z run | PM-2 before-fix evidence |
+| `6dcf5e35` | after the 05:06:21Z run | first PM-2 recovery |
+| `d68a44e7` | | PM-2 technical review received verbatim |
+| later commits | | revised PM-2 recovery; final packet. The final hash is in the Canvas text, because a commit cannot contain its own hash. |

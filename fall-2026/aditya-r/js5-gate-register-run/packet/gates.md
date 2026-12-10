@@ -55,6 +55,14 @@ All decisions are **SYNTHETIC** (`reviewer_kind: "synthetic"`), and the clock is
 - **A diff:** `python3 -m js5 diff A/proposal.json B/proposal.json` lists every changed JSON path. Production vs. planted gives 169 paths (`evidence/controlled_failure/formal/diff_production_vs_planted.json`).
 - **A recomputation outside `js5`:** `python3 scripts/check_claims.py` recomputes the fingerprint with its own encoder (`fingerprint_and_expiry`).
 
-## The real decision (G-A, for proposal `da9e8562…`)
+## The real decision (G-A)
 
-*Pending Aditya's reply.* It is recorded in [`decisions/`](../decisions/) and the [audit-note](audit-note.md) when it exists.
+| Proposal | Decision | Gate output (production gate, `--now 2026-12-10T04:59:23Z`) |
+|---|---|---|
+| `da9e85621a96d7ed…` (rules S1, the reviewed one) | **DEFER**, by Aditya: [`decisions/D-20261210-01.json`](../decisions/D-20261210-01.json), his reason verbatim, decided 2026-12-10T04:59:23Z | **`DEFERRED`**, effect none; the independent check re-run gives PASS_WITH_FLAGS ([`evidence/decisions/gate_D-20261210-01_vs_production.json`](../evidence/decisions/gate_D-20261210-01_vs_production.json)) |
+| `3c7397bdec113266…` (rules S1.1, corrected after X1) | **none**: left unapproved by his choice | his DEFER presented against it: **`STALE`** (G4) ([`…_vs_corrected.json`](../evidence/decisions/gate_D-20261210-01_vs_corrected.json)). A decision does not carry over to a changed proposal. |
+
+**The other human gates:**
+- **G-C to G-G** were cleared by Aditya on 2026-12-10, as recorded in [audit-note §6](audit-note.md#6-sign-off--job-search-agent-5).
+- **The sign-off (G-G) is withheld.**
+- **The PM-2 recovery was not reviewed by him.** It has a separate technical review.

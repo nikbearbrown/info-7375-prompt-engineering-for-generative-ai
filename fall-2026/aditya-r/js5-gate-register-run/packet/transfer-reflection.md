@@ -37,22 +37,28 @@
 - that its skips are correct beyond the 19 evaluated cases;
 - anything about a real person's search.
 
-## Memo B: Aditya's decision
-
-*Pending Aditya's reply. Nothing is preselected.*
+## Memo B: Aditya's decision (verbatim from his consolidated review, received 2026-12-10T04:59:23Z)
 
 | | Aditya's words |
 |---|---|
-| Decision (ship / narrow / defer / stop), with his reasons | |
-| Criteria and weights he used, if different from Memo A | |
-| What would make him revisit it, and who may revisit it | |
+| **Decision** | **NARROW.** "Tomorrow I would use this agent to collect leads and show me the relevant passages. I would personally check current availability, actual duties, workplace expectations, and experience requirements before pursuing a role." |
+| What would make him revisit it, and who may | "I would revisit that decision after a fresh observation and an evaluation using near-misses chosen by someone independent of the screen's author." He is the person who may revisit it (REGISTER §2). |
+| Criteria and weights | He did not state separate weights. His reasons rest on: evidence strength (a December 6 observation; 5+ years); review labor (he checks availability, duties, workplace and experience himself); and the independence of the evaluation. |
+| The same view in his gate decision | DEFER of `da9e8562…`: "Both are useful leads, but both ask for 5+ years, and our evidence establishes what the boards showed on December 6." |
+
+**What "narrow" means here,** read against Memo A:
+- **Kept:** the agent's role as a lead collector and passage gatherer. Its skips and its quoted evidence are what he would use.
+- **Removed:** any reliance on it to judge fit, availability or eligibility. Those stay with him.
+- **The evidence behind that line:**
+  - P05: keyword stuffing was included;
+  - the two covered roles both ask for 5+ years;
+  - nothing is newer than the 2026-12-06 observation;
+  - the 50 % target is met with A1 (10/19) but not without it (8/19).
 
 ## The split of the work
 
-*Pending Aditya's reply. Each answer should point to a line, an edit or a test in this packet.*
-
-| | Aditya's words | Evidence he points to |
+| | Aditya's words | Evidence he points to (located by Claude Code) |
 |---|---|---|
-| One task he will hand to an agent more readily after this work | | |
-| One capability he will keep practicing himself | | |
-| One decision he retained in this assignment | | |
+| One task he will hand to an agent more readily after this work | "collecting candidate postings and bringing the relevant source passages into one place." | the proposal view (`out/runs/production/PROPOSAL.md`): every claim with its verbatim quote and pointer; S1.1 makes those quotes exact (`out/runs/corrected/`) |
+| One capability he will keep practicing himself | "reading the day-to-day responsibilities closely enough to recognize a poor fit even when the title looks ideal." | eval row P05 (`eval/results/rows.csv`): a door-to-door sales job titled "AI Engineer, Early Career", included by the screen |
+| One decision he retained in this assignment | *Not stated by him as a separate item.* Claude Code identifies it from his record: the gate decision itself, DEFER rather than approve, made after running three checks himself. | `decisions/D-20261210-01.json`; [audit-note §6](audit-note.md#6-sign-off--job-search-agent-5) |

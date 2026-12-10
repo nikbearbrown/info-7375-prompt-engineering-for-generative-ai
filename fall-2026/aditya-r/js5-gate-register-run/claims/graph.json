@@ -49,7 +49,7 @@
    "id": "C03",
    "v0": 3,
    "date": "eval run 2026-12-10",
-   "v1": "On the frozen 19-item evaluation set, the agent skipped 10 (52.6 %), above the 50 % target. 17 of 19 rows matched the expectations frozen before any JS5 code was committed. Two of the 10 skips (R04, P01) rest only on the synthetic persona supplement A1, which is pending Aditya; without A1 the count would be 8/19 = 42.1 %, below the target.",
+   "v1": "On the frozen 19-item evaluation set, the agent skipped 10 of 19 (52.6 %) with the persona supplement A1, and 8 of 19 (42.1 %, below the 50 % target) without it. Two skips (R04, P01) rest only on A1, which Aditya accepted for this supervised run as a fictional assumption. 17 of 19 rows matched the expectations frozen before any JS5 code was committed. These are eval-set figures, kept separate from the production screening figures (C02).",
    "evidence": [
     {
      "record": "eval/results/rows.csv",
@@ -294,7 +294,7 @@
    "id": "C16",
    "v0": null,
    "date": "review received 2026-12-10; fixes and tests 2026-12-10",
-   "v1": "The read-only review found two gate defects: RF1, a synthetic decision could create the real approval file through the CLI; RF2, a refusal did not block a later approval. Both were reproduced, then fixed, and regression tests were added. Aditya's judgment of every finding is pending.",
+   "v1": "The read-only review found two gate defects: RF1, a synthetic decision could create the real approval file through the CLI; RF2, a refusal did not block a later approval. Both were reproduced, then fixed, and regression tests were added. Aditya judged all 13 findings genuine.",
    "evidence": [
     {
      "record": "review/REVIEW_2026-12-10.md",
@@ -317,16 +317,107 @@
   {
    "id": "C15",
    "v0": null,
-   "date": "pending",
-   "v1": "Aditya's decision on proposal da9e8562… (expires 2026-12-13T20:54:51Z) and his ship / narrow / defer / stop decision.",
+   "date": "received 2026-12-10T04:59:23Z",
+   "v1": "Aditya deferred the proposal da9e8562… (2026-12-10T04:59:23Z), and the gate recorded DEFERRED. He then decided NARROW.",
    "evidence": [
     {
-     "record": "decisions/ (not yet written)",
-     "locator": "-"
+     "record": "decisions/D-20261210-01.json",
+     "locator": "outcome, reason (verbatim), decided_utc"
+    },
+    {
+     "record": "evidence/decisions/gate_D-20261210-01_vs_production.json",
+     "locator": "status"
+    },
+    {
+     "record": "packet/transfer-reflection.md",
+     "locator": "Memo B"
     }
    ],
-   "recompute": [],
-   "status": "PENDING_HUMAN"
+   "recompute": [
+    "aditya_decision"
+   ],
+   "status": "SUPPORTED",
+   "note": "A human decision. The record is a verbatim transcription of his message, labeled recorded_by."
+  },
+  {
+   "id": "C17",
+   "v0": null,
+   "date": "run 2026-12-10 (after Aditya's X1 decision)",
+   "v1": "After X1, the corrected proposal 3c7397bdec11326666c1d5877a392d45a739f8dfc99fb2637f85a9f660468e95 (rules S1.1) reproduces every quote exactly. Its check is PASS, it has the same two covered items, and it has no decision: his DEFER presented against it is STALE.",
+   "evidence": [
+    {
+     "record": "out/runs/corrected/",
+     "locator": "proposal.json, fingerprint.txt, check.json"
+    },
+    {
+     "record": "evidence/decisions/gate_D-20261210-01_vs_corrected.json",
+     "locator": "status STALE (G4)"
+    },
+    {
+     "record": "tests/test_proposal.py",
+     "locator": "TestCorrectedRules, TestAdityasDecision"
+    }
+   ],
+   "recompute": [
+    "corrected_proposal",
+    "aditya_decision"
+   ],
+   "status": "SUPPORTED"
+  },
+  {
+   "id": "C18",
+   "v0": null,
+   "date": "prediction 2026-12-10T05:03Z (61df12b7); trigger 05:04:43Z; recovery 05:06:21Z",
+   "v1": "A second controlled failure, PM-2, was predicted (61df12b7) before any of its code was committed or run. A consistently tampered capture passed the run, the checker and the gate; only the checkpoint-0 provenance manifest caught it. The first fix was narrower than its criterion: a separate technical review got two tamper variants past it. The revised fix enforces the manifest for every scoped capture and inherited input, and 5 regression tests fail before it and pass after it. Q-a to Q-e held. Rewriting the manifest as well still defeats it.",
+   "evidence": [
+    {
+     "record": "evidence/controlled_failure_2/before_fix_observed/RESULT.json",
+     "locator": "before_fix.Q-a..Q-d"
+    },
+    {
+     "record": "evidence/controlled_failure_2/formal/RESULT.json",
+     "locator": "Q-e (after the fix)"
+    },
+    {
+     "record": "git history",
+     "locator": "61df12b7 < b80fe7d2 < 7dba1834 < f09ef227 < 6dcf5e35"
+    },
+    {
+     "record": "review/PM2_REVIEW_2026-12-10.md",
+     "locator": "technical review"
+    },
+    {
+     "record": "evidence/controlled_failure_2/review_variants/",
+     "locator": "tests_before_fix.txt (5 FAIL), tests_after_fix.txt (5 ok)"
+    }
+   ],
+   "recompute": [
+    "pm2_result",
+    "pm2_review_variants"
+   ],
+   "status": "SUPPORTED_NARROWED",
+   "note": "Narrowed after the PM-2 technical review (T1, T2, T6): the first fix was incomplete, and git shows commit order, not when code was written."
+  },
+  {
+   "id": "C19",
+   "v0": null,
+   "date": "captures 2026-10-30, 2026-11-10, 2026-12-06",
+   "v1": "The 7-day expiry rests on Databricks churn: 75 of 902 postings absent after 11 days, and 211 of 920 after about 26 days (0.75 % and 0.89 % a day).",
+   "evidence": [
+    {
+     "record": "evidence/churn/databricks_ids.json + raw/live/…databricks.json.gz",
+     "locator": "id-set differences"
+    },
+    {
+     "record": "evidence/churn/js4_DIFF.md",
+     "locator": "absent_from_verified_complete_board 75"
+    }
+   ],
+   "recompute": [
+    "churn_rates"
+   ],
+   "status": "SUPPORTED",
+   "note": "The APPROVAL.md §4 citation first pointed outside the folder, to a DIFF.md that supports only 75/902. Corrected 2026-12-10."
   }
  ]
 }
