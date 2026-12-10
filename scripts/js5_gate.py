@@ -14,12 +14,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from jsagent import pause  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts"))
 from jsagent import gate  # noqa: E402
 import js5_propose as P  # noqa: E402
 
 
 def main():
+    pause.refuse_if_paused(ROOT)
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
     ap.add_argument("--proposal")

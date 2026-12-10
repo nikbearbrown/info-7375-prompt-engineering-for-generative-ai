@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from jsagent import pause  # noqa: E402
 from jsagent import collect, gate, js4edges, js5run, net, policy, providers, snapshot  # noqa: E402
 from jsagent import filter as flt  # noqa: E402
 
@@ -67,6 +68,7 @@ class Lookups:
 
 
 def main():
+    pause.refuse_if_paused(ROOT)
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
     ap.add_argument("--collect", action="store_true")
