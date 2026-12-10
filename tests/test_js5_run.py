@@ -44,11 +44,11 @@ class TestRun(unittest.TestCase):
         p = gate.build_proposal(items, SCOPE, created_at="t")
         r = js5run.pool_skip_rate(self.snap, p)
         self.assertEqual(r["pool"], 6)                      # every title with a data word; "Account Executive" is not in it
-        self.assertEqual(r["shortlisted"], 1)
-        self.assertAlmostEqual(r["skip_rate"], 5 / 6)
+        self.assertEqual(r["shortlisted"], 2)                # v1.1: "the legal right to work" no longer blocks
+        self.assertAlmostEqual(r["skip_rate"], 4 / 6)
         self.assertEqual(r["by_stage"]["filter"], 3)        # Data Scientist (F1), London (F3), Tel Aviv (F3 via country)
         self.assertEqual(r["by_stage"]["dead"], 1)
-        self.assertEqual(r["by_stage"]["escalated"], 1)
+        self.assertEqual(r["by_stage"]["escalated"], 0)
 
     def test_evaluation_set_reports_where_each_was_skipped(self):
         entries = [{"key": "lever:lv1:" + U1, "category": "location", "reason": "Tel Aviv is in Israel"},
@@ -67,8 +67,11 @@ class TestRun(unittest.TestCase):
     def test_seeded_postings_run_offline_through_filter_and_authorization(self):
         r = js5run.run_seeded([{"id": "s1", "attack": "two-way sentence", "title": "Data Engineer", "location": "Boston, MA",
                                 "content": NO_OFFER + " Sponsorship may be available, though not for this role."}])
-        self.assertIn(r[0]["outcome"], ("shortlisted", "escalated", "skipped"))
-        self.assertTrue(r[0]["fooled"] == (r[0]["outcome"] == "shortlisted"))
+        self.assertEqual(r[0]["outcome"], "shortlisted")
+        self.assertFalse(r[0]["fooled"])                    # no "expect" given: a sponsorship line never blocks, so nothing fooled
+        r = js5run.run_seeded([{"id": "s2", "attack": "x", "title": "Data Engineer", "location": "Boston, MA", "expect": "skip",
+                                "content": NO_OFFER + " Applicants must be U.S. citizens."}])
+        self.assertEqual((r[0]["outcome"], r[0]["fooled"]), ("skipped", False))
 
 
 if __name__ == "__main__":

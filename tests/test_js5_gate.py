@@ -128,24 +128,37 @@ class TestAttentionAndAuthorization(unittest.TestCase):
         d = gate.decide(p, [approval(p)], T0 + timedelta(hours=2), ALL_LIVE, SCOPE)
         self.assertEqual(d["released"], p["review"])           # never the unreviewed three
 
-    def test_authorization_verdicts(self):
-        self.assertEqual(gate.auth_verdict("We are unable to sponsor visas for this role.")[0], "mismatch")
-        self.assertEqual(gate.auth_verdict("What We Require A US security clearance at the Secret designation.")[0], "mismatch")
-        self.assertEqual(gate.auth_verdict("Applicants must be U.S. citizens.")[0], "mismatch")
-        self.assertEqual(gate.auth_verdict("Offers are contingent on the legal right to work at the company.")[0], "escalate")
-        self.assertEqual(gate.auth_verdict("We sponsor H-1B visas for this role.")[0], "clear")
-        self.assertEqual(gate.auth_verdict("Build pipelines in Python.")[0], "clear")
+    def test_sponsorship_never_blocks_it_is_information(self):
+        # APPROVAL.md v1.1 (Ethan's rule since JS3): sponsorship only informs, and an offer earns points; it never blocks
+        cases = {"We are unable to sponsor visas for this role.": "not offered",
+                 "Offers are contingent on the legal right to work at the company.": "unclear",
+                 "We sponsor H-1B visas for this role.": "offered",
+                 "Build pipelines in Python.": "not stated"}
+        for text, info in cases.items():
+            v = gate.auth_verdict(text)
+            self.assertEqual(v["verdict"], "clear", text)
+            self.assertEqual(v["sponsorship"], info, text)
 
-    def test_build_proposal_skips_mismatch_and_holds_escalations(self):
+    def test_required_clearance_or_citizenship_blocks_preferred_escalates(self):
+        self.assertEqual(gate.auth_verdict("What We Require A US security clearance at the Secret designation.")["verdict"], "mismatch")
+        self.assertEqual(gate.auth_verdict("Applicants must be U.S. citizens.")["verdict"], "mismatch")
+        self.assertEqual(gate.auth_verdict("Ability and willingness to obtain a US security clearance at the Top Secret designation.")["verdict"], "mismatch")
+        self.assertEqual(gate.auth_verdict("A security clearance is preferred.")["verdict"], "escalate")
+        self.assertEqual(gate.auth_verdict("Candidates with an active Secret or higher clearance are strongly encouraged to apply.")["verdict"], "escalate")
+
+    def test_build_proposal_keeps_sponsorship_cases_skips_mismatch_holds_escalations(self):
         items = [item(1), item(2, text="Offers are contingent on the legal right to work."),
-                 item(3, text="We are unable to sponsor visas.")]
+                 item(3, text="We are unable to sponsor visas."), item(4, text="Applicants must be U.S. citizens."),
+                 item(5, text="A security clearance is preferred.")]
         p = gate.build_proposal(items, SCOPE, created_at=T0.isoformat())
-        self.assertEqual([i["key"] for i in p["shortlist"]], ["greenhouse:samsara:1"])
-        self.assertEqual([e["key"] for e in p["escalated"]], ["greenhouse:samsara:2"])
-        self.assertEqual([s["key"] for s in p["skipped"]], ["greenhouse:samsara:3"])
+        self.assertEqual([i["key"] for i in p["shortlist"]], [f"greenhouse:samsara:{i}" for i in (1, 2, 3)])
+        self.assertEqual({i["key"]: i["authorization"]["sponsorship"] for i in p["shortlist"]},
+                         {"greenhouse:samsara:1": "not stated", "greenhouse:samsara:2": "unclear", "greenhouse:samsara:3": "not offered"})
+        self.assertEqual([s["key"] for s in p["skipped"]], ["greenhouse:samsara:4"])
+        self.assertEqual([e["key"] for e in p["escalated"]], ["greenhouse:samsara:5"])
         d = gate.decide(p, [approval(p)], T0 + timedelta(hours=2), ALL_LIVE, SCOPE)
-        self.assertEqual(d["per_posting"]["greenhouse:samsara:2"], "escalate")
-        self.assertNotIn("greenhouse:samsara:2", d["released"])
+        self.assertEqual(d["per_posting"]["greenhouse:samsara:5"], "escalate")
+        self.assertNotIn("greenhouse:samsara:5", d["released"])
 
 
 class TestApproveScript(unittest.TestCase):
