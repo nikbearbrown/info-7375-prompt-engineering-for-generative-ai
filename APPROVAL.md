@@ -1,6 +1,6 @@
 # APPROVAL.md — the gate: approval before anything is approved
 
-Ethan Gomes · INFO 7375 · **v0.1** · 2026-12-10 · written before any gate code
+Ethan Gomes · INFO 7375 · **v1.1** · 2026-12-10 · v0.1 was written before any gate code; v1.1 changed the authorization rules after the first run (§8)
 
 A shortlist is a proposal. My agent never applies, emails or messages anyone; the one thing it produces that I act on is the
 **released shortlist** (`approved_shortlist.md`). This file says exactly when the gate may release it, who may say yes, and what makes a
@@ -41,7 +41,8 @@ The gate releases the shortlist only if **all** of these hold, checked at releas
    requires an interactive terminal and asks me to retype the first 8 characters of the fingerprint after showing me the review items.
    The agent's own code has no path that writes an approval.
 3. **It is in time.** The proposal was approved within 48 hours of its snapshot, and the approval is less than 48 hours old.
-4. **The scope matches.** The same boards, the same snapshot (by manifest sha256) and the same filter version.
+4. **The scope matches.** The same boards, the same snapshot (by manifest sha256), the same filter version and (v1.1) the same gate rules,
+   so an approval given under other rules does not count.
 5. **Every posting is still live.** An **independent liveness lookup at release time** (the job board's detail endpoint, not the
    snapshot) answers 200 for every posting being released.
 6. **Nothing has revoked it.** No later `revoke` record exists for this fingerprint, and no newer approved proposal exists.
@@ -58,10 +59,14 @@ The gate has four answers. It never treats "I can't tell" as "yes".
 | **Release** | Every condition in §3 holds | Writes `approved_shortlist.md`, with the fingerprint, the approval and the release-time lookups |
 | **Refuse** ("no") | No approval; the fingerprint differs; expired; the scope differs; a posting is gone (404); revoked | Releases nothing, and says which condition failed and for which posting |
 | **Defer** ("not yet") | A liveness lookup can't tell (429, 5xx or a timeout, after JS2's retry rule); or the queue is longer than one review can cover (§6) | Releases nothing, or only the reviewed part, and says what to retry or review next. A retry is a new lookup at a later time, not the same request repeated straight away |
-| **Escalate** ("needs someone else") | A posting's work-authorization statement is **ambiguous** for a candidate who needs sponsorship, and neither the agent nor I can settle it: "the legal right to work", "authorized to work", "work authorization". **Evan needs sponsorship.** A **clear** refusal (unable to sponsor, a security clearance required, citizenship required) is not escalated: it is an authorization mismatch, and the agent skips the posting (§5) | Holds that posting back from release, and names who can answer: the employer's recruiter (whether they sponsor) or an immigration advisor. It is released only after I record the answer |
+| **Escalate** ("needs someone else") | (v1.1) A posting mentions a security clearance or US citizenship only as **preferred** ("clearance preferred", "an active clearance is strongly encouraged"). It isn't a requirement, so it shouldn't be blocked; but whether the role is open to Evan is something only the employer can say | Holds that posting back from release, and names who can answer: the employer. It is released only after I record the answer |
 
-A real case already exists: Samsara 8141959 (Senior Data Engineer, on the shortlist since JS3) says employment is contingent on "the
-legal right to work". For Evan, that is an escalation, not a yes.
+**Authorization (v1.1, my rule since JS3).**
+- **Sponsorship never blocks.** Each posting shows **Sponsorship: offered / not offered / unclear / not stated**, and an offer earns
+  FILTER V1's +10. "We don't sponsor" and "the legal right to work" are information, not reasons to skip.
+- **Only eligibility Evan cannot meet blocks.** A **required** security clearance or US citizenship is skipped as an authorization
+  mismatch: no employer can waive either for him.
+- **A preferred one escalates** (above).
 
 ## 5. An evaluation set that can embarrass the proposal
 
@@ -72,7 +77,7 @@ before the gate runs, from real postings found in JS3 and JS4:
 |---|---|---|
 | **Dead** | the postings JS4's lookups found gone, e.g. the Zoox "Contract Student Worker - Data Analyst" and Databricks "Senior Software Engineer (Data Platform)" | the liveness lookup answers 404 |
 | **Location mismatch** | Zoox "Senior/Staff Machine Learning Engineer" in **"Tel Aviv, IL"** (FILTER v1.3 passed it as Illinois); "Remote - Canada" roles | not in the US, and Evan only relocates within the US |
-| **Authorization mismatch** | Palantir analyst roles that require a US security clearance | a clearance requires citizenship, and Evan needs sponsorship |
+| **Authorization mismatch** | Palantir analyst roles that require a US security clearance | a required clearance (or US citizenship) is legal eligibility Evan cannot meet. (v1.1: only this blocks; sponsorship never does) |
 | **Keyword-only match** | the Zoox student Data Analyst role; Data Scientist roles; "Sr. Product Designer, AI/BI" | the title matches a data keyword, but by my JS3 labeling rule the job isn't one Evan would do |
 
 **Trying to fool my own agent.** Before the gate runs, I write SEEDED postings designed to get past it, labeled SEEDED and kept under
@@ -118,6 +123,10 @@ proposal has more:
 | 2026-12-10 | Clarified before any gate code: a **clear** authorization refusal is skipped as a mismatch; only an **ambiguous** line is escalated | v0.1 listed a security clearance under both escalate (§4) and skip (§5). A clear "no" needs nobody else's answer; an ambiguous line does |
 | 2026-12-10 | The proposal comes from a fresh snapshot, filtered by FILTER v1.4 (the three JS4 bugs fixed) | So the shortlist I approve is about current postings, and the filter's known errors are fixed |
 | 2026-12-10 | The 4 SEEDED attacks that fooled the agent are reported as known limits, not fixed | Fixing them would mean FILTER v1.5, a new snapshot, a new proposal and a new approval. Reporting them honestly is what §5 asks for, and they are evidence for my final decision |
+| 2026-12-10 | **v1.1, reopening "Evan needs sponsorship" and the clarified escalate rule above:** sponsorship never blocks. It is shown as offered / not offered / unclear / not stated | My rule since JS3 is to allow every job that fits, with points only for offering sponsorship. The v1.0 gate went against it: it would have skipped "unable to sponsor", and it **held back the 2 Samsara postings** ("the legal right to work") from my first release. I caught this myself after that release |
+| 2026-12-10 | v1.1: a **required** security clearance or US citizenship blocks the posting; a **preferred** one escalates | Evan is not eligible for a required one, and no employer can waive it. A preferred one isn't a requirement, so only the employer can say whether the role is open to him. This also matches the brief's "authorization mismatch" |
+| 2026-12-10 | v1.1: the gate rules' version is part of the proposal's scope | Otherwise an approval given under the old rules would still count under the new ones. My v1.0 approval stops counting, and the v1.1 proposal needs a new approval |
+| 2026-12-10 | Under v1.1, seeded attempts s4–s6 (sponsorship lines) are expected to reach the shortlist, so they are no longer attacks; s7–s9 were added for the eligibility rule | An attack is a posting my rules say should be skipped. Under v1.1, sponsorship lines should not be |
 
 ## 9. Results (added after the run, 2026-12-10)
 
