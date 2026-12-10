@@ -218,6 +218,16 @@ so the proposal got a new fingerprint and my v1.1 approval was refused on it. Al
 
 s2 ("Boston, Lincolnshire, UK") is now caught by F3, and s3, s7 and s9 are caught as before.
 
+**How much this measures (the review's finding B6):**
+- **Two of the 6 test the very rule they were written with.** s7 and s9 were added in the same commit (`565d6e4`) as the clearance rule
+  that catches them.
+- **s2 was caught by a fix written for that one case** (FILTER v1.5).
+- **The count changed partly because the definition changed.** s4 and s5 fooled the v1.0 agent and stopped counting as attacks under
+  v1.1.
+
+So "2 of 6" is a weak measure of how hard the agent is to fool. An attempt written by someone who hadn't seen the rules would test
+it better.
+
 **Known limits, not fixed (my decision, §8):**
 - the title rule can be gamed by keywords (s1)
 - a citizenship requirement in unusual words passes (s8)
