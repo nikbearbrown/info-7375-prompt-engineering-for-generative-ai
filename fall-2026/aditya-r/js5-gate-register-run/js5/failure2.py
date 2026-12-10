@@ -19,14 +19,13 @@ from .inputs import ROOT, allow_list, read_json
 NOW = "2026-12-10T15:00:00Z"
 S50 = "ashby:notion:85947779-6b87-466a-98bc-30a640448c28"
 NOTION = "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz"
-COPY = ("config", "raw", "eval", "persona", "resume", "filters", "MANIFEST.sha256")
 
 
 def make_tampered_copy():
-    tmp = Path(tempfile.mkdtemp(prefix="js5-pm2-"))
-    for c in COPY:
-        src = ROOT / c
-        (shutil.copytree if src.is_dir() else shutil.copy)(src, tmp / c)
+    # The whole folder is copied (minus caches and earlier outputs): a partial copy would make every manifest entry it
+    # left out look MISSING (found by reading this code before the first run; FRICTIONAL entry 20).
+    tmp = Path(tempfile.mkdtemp(prefix="js5-pm2-")) / "copy"
+    shutil.copytree(ROOT, tmp, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store", "PAUSED", "out", "build"))
     p = tmp / NOTION
     data = json.loads(gzip.decompress(p.read_bytes()))
     job = data["jobs"][24]
@@ -85,7 +84,7 @@ def run(out=None):
         res = {"label": "DELIBERATELY PLANTED controlled failure PM-2 (consistent capture tamper, temporary copy only); decisions SYNTHETIC",
                "tamper": tamper, "before_fix": stage_before(tmp, out)}
     finally:
-        shutil.rmtree(tmp)
+        shutil.rmtree(tmp.parent)
     (out / "RESULT.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     return res
 
