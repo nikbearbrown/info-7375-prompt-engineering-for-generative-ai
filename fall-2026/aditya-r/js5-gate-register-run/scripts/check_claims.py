@@ -1,0 +1,201 @@
+"""Recompute every numerical claim in the claim-to-evidence graph from the records, and write claims/CLAIMS.md.
+
+Standard library only; imports nothing from js5, js3 or inherited (a third, separate reader).
+
+    python3 scripts/check_claims.py            # exit 0 if every recomputation matches, 3 otherwise
+"""
+import csv
+import gzip
+import hashlib
+import json
+import re
+import sys
+import unicodedata
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RUN = ROOT / "out" / "runs" / "production"
+CAPS = ["raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+        "raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+        "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz"]
+S50 = "ashby:notion:85947779-6b87-466a-98bc-30a640448c28"
+
+
+def jl(p):
+    return [json.loads(l) for l in Path(p).read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def raw(rel):
+    return json.loads(gzip.decompress((ROOT / rel).read_bytes()))
+
+
+def side(rel):
+    return json.loads((ROOT / (rel + ".meta.json")).read_text())
+
+
+def canon_sha(o):
+    def nfc(x):
+        if isinstance(x, str):
+            return unicodedata.normalize("NFC", x)
+        if isinstance(x, list):
+            return [nfc(v) for v in x]
+        if isinstance(x, dict):
+            return {unicodedata.normalize("NFC", k): nfc(v) for k, v in x.items()}
+        return x
+    return hashlib.sha256(json.dumps(nfc(o), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+
+
+def total_postings():
+    n = [len(raw(c)["jobs"]) for c in CAPS]
+    return {"per_board": n, "total": sum(n)}, sum(n) == 1154 and n == [845, 132, 177]
+
+
+def filter_tally():
+    rows = jl(RUN / "screen.jsonl")
+    t = {v: sum(r["filter"]["verdict"] == v for r in rows) for v in ("keep", "cannot_tell", "reject", "not evaluated")}
+    return t, t == {"keep": 13, "cannot_tell": 1, "reject": 1140, "not evaluated": 5}
+
+
+def screen_tally():
+    rows = [r for r in jl(RUN / "screen.jsonl") if r["filter"]["verdict"] != "reject"]
+    t = {d: sum(r["disposition"] == d for r in rows) for d in ("SKIP", "DEFER", "INCLUDE")}
+    pct = f"{100 * t['SKIP'] / len(rows):.1f}"
+    return {"population": len(rows), **t, "skip_percent_1dp": pct}, len(rows) == 19 and t == {"SKIP": 15, "DEFER": 2, "INCLUDE": 2} and pct == "78.9"
+
+
+def _eval_rows():
+    with open(ROOT / "eval/results/rows.csv", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def eval_tally():
+    rows = _eval_rows()
+    skips = sum(r["skip"] == "yes" for r in rows)
+    recount = sum(r["observed"] == "SKIP" for r in rows)
+    agree = sum(r["agree"] == "yes" for r in rows)
+    pct = f"{100 * skips / len(rows):.1f}"
+    return {"rows": len(rows), "skips": skips, "skips_from_observed_column": recount, "skip_percent_1dp": pct, "agree": agree}, \
+        len(rows) == 19 and skips == recount == 10 and pct == "52.6" and agree == 17
+
+
+def eval_disagreements():
+    rows = {r["id"]: r for r in _eval_rows()}
+    dis = sorted(i for i, r in rows.items() if r["agree"] == "no")
+    ok = dis == ["P05", "P06"] and rows["P05"]["observed"] == "INCLUDE" and rows["P06"]["observed"] == "DEFER" \
+        and "FOOLED" in rows["P05"]["prediction_before_running"] and "DEFER" in rows["P06"]["prediction_before_running"]
+    return {"disagree": dis, "P05": rows["P05"]["observed"], "P06": rows["P06"]["observed"]}, ok
+
+
+def covered_keys():
+    p = json.loads((RUN / "proposal.json").read_text())
+    keys = p["decision_covers"]
+    years = all(any("5+ years" in e.get("text", "") for c in it["claims"] if c["field"] == "level" for e in c["evidence"]) for it in p["covered"])
+    remote = all(any("remotely in the United States" in e.get("text", "") for c in it["claims"] if c["field"] == "workplace"
+                     for e in c["evidence"]) for it in p["covered"])
+    return {"covers": keys, "all_state_5plus_years": years, "all_state_us_remote": remote}, \
+        keys == ["greenhouse:figma:6233043004", "greenhouse:figma:5551532004"] and years and remote
+
+
+def s50_raw_fields():
+    d = raw(CAPS[2])
+    j = d["jobs"][24]
+    v = {"id": j["id"], "isRemote": j["isRemote"], "workplaceType": j["workplaceType"], "location": j["location"],
+         "#LI-Onsite in text": "#LI-Onsite" in (j.get("descriptionHtml") or "")}
+    p = json.loads((RUN / "proposal.json").read_text())
+    in_needs = any(i["key"] == S50 for i in p["needs_a_person"])
+    return {**v, "in_needs_a_person": in_needs}, v["id"] == S50.rsplit(":", 1)[1] and v["isRemote"] is True and \
+        v["workplaceType"] == "Hybrid" and v["#LI-Onsite in text"] and in_needs
+
+
+def check_status():
+    c = json.loads((RUN / "check.json").read_text())
+    flags = [(r["item"], r["claim"], r["verdict"]) for r in c["results"] if r["verdict"] != "OK"]
+    return {"status": c["status"], "non_ok": flags}, c["status"] == "PASS_WITH_FLAGS" and len(flags) == 2 and all(f[1] == "pay" for f in flags)
+
+
+def fingerprint_and_expiry():
+    p = json.loads((RUN / "proposal.json").read_text())
+    fp = canon_sha(p)
+    first = min(datetime.strptime(side(c)["observed_utc"], "%Y-%m-%dT%H:%M:%SZ") for c in CAPS).replace(tzinfo=timezone.utc)
+    exp = (first + timedelta(hours=168)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {"fingerprint": fp, "fingerprint_txt": (RUN / "fingerprint.txt").read_text().strip(), "expires_recomputed": exp,
+            "expires_in_proposal": p["expires_utc"]}, \
+        fp == (RUN / "fingerprint.txt").read_text().strip() == "da9e85621a96d7ed8f01dc75eb8766dd115697f45192a9b481a2534bafefef8e" \
+        and exp == p["expires_utc"] == "2026-12-13T20:54:51Z"
+
+
+def failure_result():
+    r = json.loads((ROOT / "evidence/controlled_failure/formal/RESULT.json").read_text())
+    holds = {k: r[k]["holds"] for k in ("P-a", "P-b", "P-c", "P-d", "P-e", "P-f")}
+    same = (ROOT / "evidence/controlled_failure/formal/recovered/proposal.json").read_bytes() == (RUN / "proposal.json").read_bytes()
+    contradicted = [x["item"] for x in r["independent_check_on_planted"]["non_ok"] if x["verdict"] == "CONTRADICTED"]
+    return {"holds": holds, "recovered_byte_identical": same, "contradicted": contradicted}, all(holds.values()) and same and S50 in contradicted
+
+
+def test_log():
+    t = (ROOT / "evidence/test_runs/unittest_20261210.txt").read_text()
+    names = ["test_change_to_one_posting_makes_old_approval_stale", "test_change_of_scope_makes_old_approval_stale",
+             "test_next_batch_is_a_different_proposal", "test_board_outside_allow_list_is_scope_invalid",
+             "test_expiry_boundary_with_controlled_clock", "test_js5_imports_no_network_module",
+             "test_full_run_and_eval_with_network_disabled", "test_no_email_or_phone_in_the_proposal"]
+    okn = {n: bool(re.search(rf"^{n} \(.*\) \.\.\. ok$", t, re.M)) for n in names}
+    ran = re.search(r"^Ran (\d+) tests", t, re.M)
+    return {"ran": int(ran.group(1)) if ran else None, "OK": t.rstrip().endswith("OK"), **okn}, all(okn.values()) and t.rstrip().endswith("OK")
+
+
+def no_contacts_in_proposal():
+    s = (RUN / "proposal.json").read_text()
+    e = re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", s)
+    ph = re.findall(r"\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b", s)
+    return {"emails": e, "phones": ph}, not e and not ph
+
+
+def covered_observed():
+    c = json.loads((RUN / "check.json").read_text())
+    p = json.loads((RUN / "proposal.json").read_text())
+    obs = {r["item"] for r in c["results"] if r["claim"] == "observation" and r["verdict"] == "OK"}
+    return {"covered": p["decision_covers"], "observation_ok": sorted(obs & set(p["decision_covers"]))}, set(p["decision_covers"]) <= obs
+
+
+CHECKS = {f.__name__: f for f in (total_postings, filter_tally, screen_tally, eval_tally, eval_disagreements, covered_keys,
+                                  s50_raw_fields, check_status, fingerprint_and_expiry, failure_result, test_log,
+                                  no_contacts_in_proposal, covered_observed)}
+
+
+def main():
+    g = json.loads((ROOT / "claims/graph.json").read_text())
+    results, all_ok = {}, True
+    for name, f in CHECKS.items():
+        try:
+            val, ok = f()
+        except Exception as e:  # a missing record is a failed recomputation, reported, not hidden
+            val, ok = {"error": repr(e)}, False
+        results[name] = (val, ok)
+        all_ok &= ok
+        print(f"{'OK  ' if ok else 'FAIL'} {name}: {json.dumps(val, ensure_ascii=False)[:300]}")
+    md = ["# Claim-to-evidence graph", "",
+          "*Generated by `python3 scripts/check_claims.py` from [`graph.json`](graph.json). Do not edit by hand.*",
+          "",
+          "- **What it covers:** every consequential claim of the final report (README, \"Final report\").",
+          "- **How it was built:** the claims were first written as draft v0 ([`history/final_report_v0_draft.md`](history/final_report_v0_draft.md), commit `d2169f24`). Each was then traced to a record.",
+          "- **Recompute:** every recomputation re-derives the number from the records, using code that imports nothing from `js5`.", "",
+          "| ID | Final-report wording (v1) | Date | Evidence: record → locator | Recompute | Status |",
+          "|---|---|---|---|---|---|"]
+    for c in g["claims"]:
+        ev = "<br>".join(f"`{e['record']}` → {e['locator']}" for e in c["evidence"])
+        rc = "<br>".join(f"`{n}`: {'OK' if results[n][1] else 'FAIL'}" for n in c["recompute"]) or "—"
+        wording = c["v1"] if c["v1"] else f"**removed** (v0 sentence {c['v0']})"
+        md.append(f"| {c['id']} | {wording} | {c['date']} | {ev} | {rc} | **{c['status']}** |")
+    md += ["", "## Notes on narrowed and removed claims", ""]
+    md += [f"- **{c['id']}** ({c['status']}): {c['note']}" for c in g["claims"] if c.get("note")]
+    md += ["", "## Recomputation output", "", "```text"]
+    md += [f"{'OK  ' if ok else 'FAIL'} {n}: {json.dumps(v, ensure_ascii=False)}" for n, (v, ok) in results.items()]
+    md += ["```", ""]
+    (ROOT / "claims/CLAIMS.md").write_text("\n".join(md), encoding="utf-8")
+    print("all recomputations match" if all_ok else "SOME RECOMPUTATIONS FAILED")
+    return 0 if all_ok else 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
