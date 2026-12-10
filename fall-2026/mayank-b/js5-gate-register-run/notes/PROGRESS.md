@@ -9,5 +9,13 @@ Due **Sun 2026-12-13 23:59 ET**. Folder `fall-2026/mayank-b/js5-gate-register-ru
 - Register facts: 0 email addresses in 1,118 saved day-2 records (person names not scanned).
 - 03:45 Question sheet → `notes/JS5-QUESTIONS.md` (G1–G9, R1–R5, F1, A1).
 
+- ~04:00 Mayank: `all★`; then Rule 3 "Need Engineer/Scientist" + "Accept all 5" fill-ins (notes/answers-chat-2026-12-10.txt).
+- **CP1 58b2c9e4**: APPROVAL.md, REGISTER.md, eval/EVAL_SET.json, notes/F1-PREDICTION.md (locked before code).
+- **CP2 15753338**: gate + rules + fresh check + eval runner; 33 offline tests (`python3 -I -m unittest discover -s tests -t .`); `scripts/wrong_versions.py` catches WV1-3. Known gap: textnorm turns 'H-1B' into 'h - 1b' (JS4 inherited; 0 postings affected) -> expectedFailure test.
+- **CP3 ea471901**: F1 stale proposal P-20261210T092014Z-replay (REPLAYED Nov 30; 945 eval, 881 skip, 1 escalate (export control), 63 keep -> 10 + 53 queued; fingerprint a2082777892b…). Eval LIVE 09:20Z: 9/10 as locked (K2 failed as predicted), gate 11/11.
+  Findings: rule 5 never fired on real data; Notion 'New York, New York' fails JS4 location rule; JS5 rules skip only 13/77 of JS4 keeps; false keeps in queue ('People Research Scientist, Recruiting', 'Recruiting Analytics Data Engineer'); 4613568008 updated 2026-12-01 (after the replay data).
+
 ## WAITING ON MAYANK
-1. Answers to `notes/JS5-QUESTIONS.md`. Record them verbatim in `notes/answers-chat-2026-12-10.txt`, then write APPROVAL.md and REGISTER.md, lock EVAL_SET + the F1 prediction (CP1), and only then build the gate code.
+1. F1 trigger: he approves the stale proposal knowingly (`approve a2082777892b`), then `execute` should refuse. Record verbatim in notes/f1-chat-2026-12-10.txt.
+2. Then recovery: live proposal -> his review -> new decision -> execute.
+3. Later: H-1B fix yes/no; reviewer predictions (A1); judge findings; decision; transfer; FRICTIONAL; SIGNOFF; push.
