@@ -63,12 +63,12 @@ def write_run(out_dir, p, keys_blob, results, root=ROOT):
 RULES = ("S1", "S1.1")
 
 
-def do_run(name="production", batch=1, plant=None, root=ROOT, out_dir=None, rules="S1"):
+def do_run(name="production", batch=1, plant=None, root=ROOT, out_dir=None, rules="S1", *, provenance_check=True):
     """rules S1 = the reviewed version (reproduces out/runs/production/ and the PM-1 record byte for byte);
     S1.1 = quotes mapped to the exact source text (X1, Aditya 2026-12-10) -> out/runs/corrected/."""
     if rules not in RULES:
         raise SystemExit(f"unknown rules {rules!r}; choose one of {RULES}")
-    data = load_all(root)
+    data = load_all(root, provenance_check=provenance_check)
     data["scope"]["rules_version"] = rules
     reader = None
     if plant:

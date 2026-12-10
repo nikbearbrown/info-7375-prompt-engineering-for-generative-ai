@@ -76,6 +76,7 @@ def temp_root():
     for sub in ("config", "raw", "eval/planted", "persona", "resume", "filters"):
         shutil.copytree(ROOT / sub, d / sub, dirs_exist_ok=True)
     shutil.copy(ROOT / "eval/EVAL_SET.json", d / "eval/EVAL_SET.json")
+    shutil.copy(ROOT / "MANIFEST.sha256", d / "MANIFEST.sha256")
     return d
 
 

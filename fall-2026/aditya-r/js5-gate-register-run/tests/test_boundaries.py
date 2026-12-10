@@ -63,5 +63,27 @@ class TestPause(unittest.TestCase):
             self.assertEqual(js5run.main(["status"]), 0)
 
 
+
+class TestProvenance(unittest.TestCase):
+    """PM-2 recovery: a capture that agrees with its own (edited) sidecar but not with MANIFEST.sha256 is refused."""
+
+    def test_consistent_tamper_is_refused_by_run_and_gate(self):
+        from js5.failure2 import make_tampered_copy
+        from js5.inputs import ScopeError, load_all
+        tmp, _ = make_tampered_copy()
+        try:
+            with self.assertRaises(ScopeError) as cm:
+                load_all(tmp)
+            self.assertIn("MANIFEST", str(cm.exception))
+            load_all(tmp, provenance_check=False)          # the pre-fix behaviour, reachable only from Python
+        finally:
+            shutil.rmtree(tmp.parent)
+
+    def test_cli_has_no_switch_to_disable_provenance(self):
+        src = (ROOT / "js5" / "run.py").read_text()
+        self.assertNotIn("--no-provenance", src)
+        self.assertNotIn('_arg(argv, "--provenance', src)
+
+
 if __name__ == "__main__":
     unittest.main()

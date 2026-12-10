@@ -47,5 +47,25 @@
    ],
    "holds": true
   }
+ },
+ "Q-e (after the fix)": {
+  "run_refused": "provenance: raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz differs from MANIFEST.sha256 (the bytes changed after checkpoint 0)",
+  "gate_on_saved_tampered_proposal": "SCOPE_INVALID",
+  "gate_failed": [
+   {
+    "condition": "G3",
+    "detail": "provenance: raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz differs from MANIFEST.sha256 (the bytes changed after checkpoint 0)"
+   }
+  ],
+  "untampered_fingerprints": {
+   "S1": "da9e85621a96d7ed8f01dc75eb8766dd115697f45192a9b481a2534bafefef8e",
+   "S1.1": "3c7397bdec11326666c1d5877a392d45a739f8dfc99fb2637f85a9f660468e95"
+  },
+  "untampered_byte_identical": {
+   "S1": true,
+   "S1.1": true
+  },
+  "before_fix_state_reproduced_byte_for_byte": true,
+  "holds": true
  }
 }

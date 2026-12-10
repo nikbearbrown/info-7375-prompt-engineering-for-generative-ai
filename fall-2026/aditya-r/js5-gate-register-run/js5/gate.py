@@ -55,7 +55,7 @@ def _schema_problems(d):
 
 
 def gate(proposal, decision, now, *, check_report=None, registry, allow_list, root=ROOT, revocations=(), production=True,
-         prior_decisions=()):
+         prior_decisions=(), provenance_check=True):
     """Evaluate one decision against the proposal as it is now. Pure apart from reading capture bytes (G3)."""
     failed = []
 
@@ -90,7 +90,7 @@ def gate(proposal, decision, now, *, check_report=None, registry, allow_list, ro
             fail("G3", f"board {b.get('provider')}:{b.get('board')} is not on the allow-list config/boards.json")
             continue
         try:
-            meta, _ = read_capture(root, b["file"])
+            meta, _ = read_capture(root, b["file"], provenance_check=provenance_check)
             if meta["body_sha256"] != b.get("body_sha256"):
                 fail("G3", f"{b['file']}: the proposal records a different body sha256")
         except ScopeError as e:

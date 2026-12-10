@@ -28,12 +28,40 @@ def load_scope(root=ROOT):
     return read_json(root, "config/scope.json")
 
 
-def read_capture(root, rel):
-    """(meta, body bytes). The body is the decompressed response; its sha256 must equal the sidecar's."""
+def manifest(root):
+    """rel -> sha256 from MANIFEST.sha256 (checkpoint 0, 9396346d: the bytes as copied from JS3/JS4's commits)."""
+    m = {}
+    f = Path(root) / "MANIFEST.sha256"
+    for line in (f.read_text(encoding="utf-8").splitlines() if f.is_file() else []):
+        if line.strip():
+            m[line.split()[1]] = line.split()[0]
+    return m
+
+
+def check_provenance(root, rel):
+    """PM-2 recovery: a file under raw/ must be listed in MANIFEST.sha256 and match it byte for byte, and so must its
+    sidecar. A sidecar that agrees with an edited capture is no longer enough."""
+    if not rel.startswith("raw/"):
+        return
+    m = manifest(root)
+    for r in (rel, rel + ".meta.json"):
+        p = Path(root) / r
+        if r not in m:
+            raise ScopeError(f"provenance: {r} is not listed in MANIFEST.sha256")
+        if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() != m[r]:
+            raise ScopeError(f"provenance: {r} differs from MANIFEST.sha256 (the bytes changed after checkpoint 0)")
+
+
+def read_capture(root, rel, *, provenance_check=True):
+    """(meta, body bytes). The body is the decompressed response; its sha256 must equal the sidecar's, and (since PM-2)
+    the file and its sidecar must equal MANIFEST.sha256. provenance_check=False exists only so js5.failure2 can
+    re-create the pre-fix state in a temporary copy; no CLI option reaches it."""
     p = Path(root) / rel
     meta_p = Path(str(p) + ".meta.json")
     if not p.is_file() or not meta_p.is_file():
         raise ScopeError(f"missing capture or sidecar: {rel}")
+    if provenance_check:
+        check_provenance(root, rel)
     meta = json.loads(meta_p.read_text(encoding="utf-8"))
     raw = p.read_bytes()
     body = gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
@@ -48,9 +76,9 @@ def allow_list(root=ROOT):
     return {(b["provider"], b["board"]) for ws in cfg["watchers"].values() for b in ws}
 
 
-def load_board(root, provider, board, rel, parser=None):
+def load_board(root, provider, board, rel, parser=None, provenance_check=True):
     """All postings of one capture, in the response's order, with the raw fields the screen needs."""
-    meta, body = read_capture(root, rel)
+    meta, body = read_capture(root, rel, provenance_check=provenance_check)
     if meta.get("status") != 200:
         raise ScopeError(f"{rel}: status {meta.get('status')}, not a board listing")
     data = decode_body(body)
@@ -85,22 +113,22 @@ def load_board(root, provider, board, rel, parser=None):
             "jobs": len(out)}, out
 
 
-def load_per_job(root, rels):
+def load_per_job(root, rels, provenance_check=True):
     """key -> per-job endpoint record (status and time), from JS4's sidecars."""
     out = {}
     for rel in rels:
-        meta, _ = read_capture(root, rel)
+        meta, _ = read_capture(root, rel, provenance_check=provenance_check)
         out[meta["posting"]] = {"file": rel, "status": meta["status"], "observed_utc": meta["observed_utc"],
                                 "body_sha256": meta["body_sha256"]}
     return out
 
 
-def load_all(root=ROOT, extra_boards=()):
+def load_all(root=ROOT, extra_boards=(), *, provenance_check=True):
     """Everything a run needs. extra_boards = [(provider, board, file, parser)] (the planted board in eval)."""
     scope = load_scope(root)
     boards, postings = [], []
     for b in scope["boards"]:
-        info, jobs = load_board(root, b["provider"], b["board"], b["file"])
+        info, jobs = load_board(root, b["provider"], b["board"], b["file"], provenance_check=provenance_check)
         boards.append(info)
         postings += jobs
     for provider, board, rel, parser in extra_boards:
@@ -111,7 +139,7 @@ def load_all(root=ROOT, extra_boards=()):
               for name in ("persona", "supplement", "filter", "boilerplate")}
     return {
         "scope": scope, "boards": boards, "postings": postings,
-        "per_job": load_per_job(root, scope["per_job"]),
+        "per_job": load_per_job(root, scope["per_job"], provenance_check=provenance_check),
         "carried_forward": read_json(root, scope["carried_forward"])["postings"],
         "supplement": read_json(root, scope["supplement"]),
         "persona": read_json(root, scope["persona"]),

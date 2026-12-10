@@ -50,14 +50,14 @@ def make_tampered_copy():
 def stage_before(tmp, out):
     from .run import do_run
     reg = read_json(ROOT, "eval/synthetic_reviewers.json")
-    _, p, fp, rep = do_run(root=tmp, out_dir=out / "tampered_run", rules="S1.1")
+    _, p, fp, rep = do_run(root=tmp, out_dir=out / "tampered_run", rules="S1.1", provenance_check=False)  # pre-fix behaviour
     s50 = next((it for it in p["covered"] if it["key"] == S50), None)
     d = {"schema": "js5-decision/1", "decision_id": "D-SYNTH-PM2", "proposal_fingerprint": fp, "outcome": "approve",
          "reviewer": "synthetic-reviewer-1", "reviewer_kind": "synthetic", "decided_utc": "2026-12-10T14:00:00Z",
          "covers": list(p["decision_covers"]), "reason": "SYNTHETIC approval for the PM-2 demonstration",
          "recorded_by": "js5.failure2 (synthetic; not Aditya)"}
     (out / "D-SYNTH-PM2.json").write_text(dump(d))
-    g = gate(p, d, NOW, check_report=rep, registry=reg, allow_list=allow_list(tmp), root=tmp, production=False)
+    g = gate(p, d, NOW, check_report=rep, registry=reg, allow_list=allow_list(tmp), root=tmp, production=False, provenance_check=False)
     man = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/verify_manifest.py"), str(tmp)], capture_output=True, text=True)
     (out / "verify_manifest_stdout.txt").write_text(man.stdout)
     bad = [l.split()[1] for l in man.stdout.splitlines()[1:] if l.strip()]
@@ -74,6 +74,37 @@ def stage_before(tmp, out):
     }
 
 
+def stage_after(tmp, out):
+    """The same tamper, with the PM-2 fix in force (the default): Q-e."""
+    from .inputs import ScopeError
+    from .run import do_run
+    try:
+        do_run(root=tmp, out_dir=out / "after_fix_run", rules="S1.1")
+        refused = None
+    except ScopeError as e:
+        refused = str(e)
+    p = json.loads((out / "tampered_run" / "proposal.json").read_text())
+    d = json.loads((out / "D-SYNTH-PM2.json").read_text())
+    rep = json.loads((out / "tampered_run" / "check.json").read_text())
+    g = gate(p, d, NOW, check_report=rep, registry=read_json(ROOT, "eval/synthetic_reviewers.json"), allow_list=allow_list(tmp),
+             root=tmp, production=False)
+    # untampered inputs, the real folder: the reviewed and corrected proposals are unchanged
+    _, p1, fp1, _ = do_run(root=ROOT, out_dir=out / "untampered_S1", rules="S1")
+    _, p2, fp2, _ = do_run(root=ROOT, out_dir=out / "untampered_S1.1", rules="S1.1")
+    same = {"S1": (out / "untampered_S1/proposal.json").read_bytes() == (ROOT / "out/runs/production/proposal.json").read_bytes(),
+            "S1.1": (out / "untampered_S1.1/proposal.json").read_bytes() == (ROOT / "out/runs/corrected/proposal.json").read_bytes()}
+    shutil.rmtree(out / "untampered_S1")
+    shutil.rmtree(out / "untampered_S1.1")
+    obs = ROOT / "evidence/controlled_failure_2/before_fix_observed"
+    rerun_same = all((out / f).read_bytes() == (obs / f).read_bytes()
+                     for f in ("tampered_run/proposal.json", "tampered_run/check.json", "D-SYNTH-PM2.json", "verify_manifest_stdout.txt")) \
+        if obs.exists() else None
+    return {"run_refused": refused, "gate_on_saved_tampered_proposal": g["status"], "gate_failed": g["failed"],
+            "untampered_fingerprints": {"S1": fp1, "S1.1": fp2}, "untampered_byte_identical": same,
+            "before_fix_state_reproduced_byte_for_byte": rerun_same,
+            "holds": refused is not None and "MANIFEST" in refused and g["status"] == "SCOPE_INVALID" and all(same.values())}
+
+
 def run(out=None):
     out = Path(out or ROOT / "evidence" / "controlled_failure_2" / "formal")
     if out.exists():
@@ -83,6 +114,7 @@ def run(out=None):
     try:
         res = {"label": "DELIBERATELY PLANTED controlled failure PM-2 (consistent capture tamper, temporary copy only); decisions SYNTHETIC",
                "tamper": tamper, "before_fix": stage_before(tmp, out)}
+        res["Q-e (after the fix)"] = stage_after(tmp, out)
     finally:
         shutil.rmtree(tmp.parent)
     (out / "RESULT.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
@@ -93,8 +125,8 @@ def main(argv):
     out = argv[argv.index("--out") + 1] if "--out" in argv else None
     r = run(out)
     lines = [r["label"], f"tamper: {json.dumps(r['tamper'], ensure_ascii=False)}"]
-    for k, v in r["before_fix"].items():
-        brief = {kk: vv for kk, vv in v.items() if kk != "failed"}
+    for k, v in list(r["before_fix"].items()) + [("Q-e", r["Q-e (after the fix)"])]:
+        brief = {kk: vv for kk, vv in v.items() if kk not in ("failed", "gate_failed")}
         lines.append(f"{k}: prediction {'HELD' if v['holds'] else 'DID NOT HOLD'}  {json.dumps(brief, ensure_ascii=False)}")
     text = "\n".join(lines) + "\n"
     Path(out or ROOT / "evidence" / "controlled_failure_2" / "formal").joinpath("stdout.txt").write_text(text)
