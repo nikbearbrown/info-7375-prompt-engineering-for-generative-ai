@@ -1,0 +1,74 @@
+"""PLAN v1 §4b checks C1-C6 on constructed postings (no network)."""
+
+import unittest
+
+from agent import checks
+
+P = {"key": "greenhouse/acme/1", "ats": "greenhouse", "board": "acme",
+     "title": "ML Engineer", "locations": ["Boston, MA", "Remote - US"],
+     "text": "Pay: $120,000 - $150K per year. We cannot sponsor visas."}
+
+
+def claim(field, value, quote=""):
+    return {"key": P["key"], "field": field, "value": value, "quote": quote}
+
+
+class TestChecks(unittest.TestCase):
+    def test_numbers_normalize(self):
+        self.assertEqual(checks.numbers("$180K, 180,000 and 180000"),
+                         {180000.0})
+
+    def test_c5_pay_present_and_planted(self):
+        good = claim("pay", {"min": 120000, "max": 150000}, "$120,000 - $150K")
+        self.assertEqual(checks.c5(good, P)[0], "checked")
+        bad = claim("pay", {"min": 120000, "max": 199000}, "$120,000 - $150K")
+        self.assertEqual(checks.c5(bad, P)[0], "withdrawn")
+        self.assertEqual(checks.c5(claim("pay", "not_stated"), P)[0],
+                         "withdrawn")      # the posting has $ amounts
+
+    def test_c4_not_stated_is_wrong_when_words_present(self):
+        self.assertEqual(checks.c4(claim("sponsorship", "not_stated"), P)[0],
+                         "withdrawn")
+        ok = claim("sponsorship", "does_not_offer", "We cannot sponsor visas.")
+        self.assertEqual(checks.c4(ok, P)[0], "checked")
+        invented = claim("sponsorship", "offers", "We sponsor H-1B.")
+        self.assertEqual(checks.c4(invented, P)[0], "withdrawn")
+
+    def test_c3_location_and_remote(self):
+        self.assertEqual(checks.c3(claim("location", "Boston, MA"), P,
+                                   None)[0], "checked")
+        self.assertEqual(checks.c3(claim("location", "Austin, Texas"), P,
+                                   None)[0], "withdrawn")
+        self.assertEqual(checks.c3(claim("remote", "remote"), P, None)[0],
+                         "checked")
+        self.assertTrue(checks.c3(claim("remote", "hybrid"), P, None)[0]
+                        .startswith("unchecked"))
+
+    def test_c1a_and_c2(self):
+        today = {"greenhouse/acme": {"1"}}
+        self.assertEqual(checks.c1a("greenhouse/acme/1", today,
+                                    {"greenhouse/acme": "ok"})[0], "checked")
+        self.assertEqual(checks.c1a("greenhouse/acme/2", today,
+                                    {"greenhouse/acme": "ok"})[0], "withdrawn")
+        self.assertTrue(checks.c1a("greenhouse/acme/2", today,
+                                   {"greenhouse/acme": "timeout"})[0]
+                        .startswith("unchecked"))
+        posts = {P["key"]: P}
+        self.assertEqual(checks.c2(P["key"], {"greenhouse/acme": {"1"}}, {},
+                                   posts)[0], "withdrawn")
+        sig = {"greenhouse/acme": {("ml engineer",
+                                    ("Boston, MA", "Remote - US"))}}
+        verdict, why = checks.c2(P["key"], {}, sig, posts)
+        self.assertIn("REPOST", why)
+
+    def test_c6_catches_42_vs_99(self):
+        md = "- `greenhouse/acme`: 3 live today, 99 new, 1 absent from today's listing\n"
+        res = checks.c6(md, {"greenhouse/acme": {"1", "9"}},
+                        {"greenhouse/acme": {"1", "2", "3"}})
+        bad = [r for r in res if r["verdict"] == "withdrawn"]
+        self.assertEqual([r["field"] for r in bad], ["summary.new"])
+        self.assertIn("raw recount 2", bad[0]["detail"])
+
+
+if __name__ == "__main__":
+    unittest.main()
