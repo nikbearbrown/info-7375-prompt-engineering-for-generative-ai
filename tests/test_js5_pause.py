@@ -24,5 +24,19 @@ class TestPause(unittest.TestCase):
             self.assertIn("pause.refuse_if_paused(ROOT)", (ROOT / "scripts" / name).read_text(), name)
 
 
+class TestPauseStopsTheNetworkItself(unittest.TestCase):
+    """Review finding D1: every script that uses the network goes through net.LiveFetcher, so the pause check lives there.
+    A paused fetcher refuses before any request is made."""
+
+    def test_paused_fetcher_refuses_before_any_request(self):
+        from jsagent import net, policy
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "PAUSED").write_text("paused for the test\n")
+            f = net.LiveFetcher(policy.load_allowlist(), 3, on_hop=lambda *x: None, before_wait=lambda s: None, pause_root=Path(t))
+            with self.assertRaises(policy.PolicyViolation) as cm:
+                f.get("https://api.lever.co/v0/postings/zoox?mode=json", 5)
+            self.assertIn("paused", str(cm.exception))
+
+
 if __name__ == "__main__":
     unittest.main()

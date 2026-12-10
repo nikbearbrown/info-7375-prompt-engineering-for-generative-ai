@@ -161,6 +161,45 @@ class TestAttentionAndAuthorization(unittest.TestCase):
         self.assertNotIn("greenhouse:samsara:5", d["released"])
 
 
+class TestEscalationAnswers(unittest.TestCase):
+    """Review finding B2: an escalated posting must be releasable once the owner records an answer (js5_approve.py --resolve)."""
+
+    def setUp(self):
+        items = [item(1), item(5, text="A security clearance is preferred.")]
+        self.p = gate.build_proposal(items, SCOPE, created_at=T0.isoformat())
+        self.k5 = "greenhouse:samsara:5"
+
+    def resolve(self, ok, approver=gate.OWNER):
+        return {"decision": "resolve", "key": self.k5, "answer": "the recruiter said yes" if ok else "the recruiter said no",
+                "ok": ok, "fingerprint": gate.fingerprint(self.p), "approver": approver,
+                "at": (T0 + timedelta(hours=1, minutes=5)).isoformat(), "interactive": True}
+
+    def decide(self, extra, lookup=ALL_LIVE):
+        return gate.decide(self.p, [approval(self.p)] + extra, T0 + timedelta(hours=2), lookup, SCOPE)
+
+    def test_unanswered_escalation_is_held_back(self):
+        d = self.decide([])
+        self.assertEqual(d["per_posting"][self.k5], "escalate")
+        self.assertNotIn(self.k5, d["released"])
+
+    def test_answered_yes_is_released_after_a_liveness_check(self):
+        d = self.decide([self.resolve(True)])
+        self.assertIn(self.k5, d["released"])
+        self.assertEqual(d["per_posting"][self.k5], "live")
+        d = self.decide([self.resolve(True)], lookup=lambda k: "gone" if k == self.k5 else "live")
+        self.assertEqual(d["answer"], "refuse")
+
+    def test_answered_no_stays_out(self):
+        d = self.decide([self.resolve(False)])
+        self.assertNotIn(self.k5, d["released"])
+        self.assertEqual(d["per_posting"][self.k5], "resolved: not open to Evan")
+
+    def test_an_answer_from_anyone_else_does_not_count(self):
+        d = self.decide([self.resolve(True, approver="Claude")])
+        self.assertNotIn(self.k5, d["released"])
+        self.assertEqual(d["per_posting"][self.k5], "escalate")
+
+
 class TestApproveScript(unittest.TestCase):
     def test_refuses_without_an_interactive_terminal(self):
         with tempfile.TemporaryDirectory() as t:
