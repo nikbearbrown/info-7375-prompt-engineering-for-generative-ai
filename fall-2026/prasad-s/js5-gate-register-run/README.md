@@ -58,7 +58,8 @@ A proposal's header lines (Proposal, Produced by, State, Observation time, Scope
 ## Who did what
 - Claude Code built the code in five builds from my prompts; each prompt and report is saved in review/, and I committed each build, with its trailer, after running the tests myself.
 - Claude (Claude.ai), in the review chat and in my main chat, drafted many of the documents at my request; each document's changelog says which parts. The review chat also reviewed the work, so its review is not independent of it.
-- Mine: every decision and ruling, every approval and refusal in approvals.tsv, and the parts each changelog marks as mine, among them the audit note's predictions, rulings and Gap Account, the transfer reflection, the sign-off and FRICTIONAL.md.
+- Mine: every decision and ruling, every approval and refusal in approvals.tsv, and the parts each changelog marks as mine. The audit note's predictions, rulings and Gap Account, the transfer reflection, the sign-off and FRICTIONAL.md were drafted by Claude (Claude.ai) in my main chat from the record, at my request; the judgments in them are mine by ratification, and SIGNOFF.md §5 gives the split document by document.
 
 ## Changelog
 - **v1 — 2026-12-10.** JS5's README, replacing the copy JS4's came in as. Drafted by Claude (Claude.ai) in the review chat from the record, at my request; checked and edited by me.
+- **v1.1 — 2026-12-10.** "Who did what" corrected: the audit note's predictions, rulings and Gap Account, the transfer reflection, the sign-off and FRICTIONAL.md were drafted by Claude (Claude.ai) in my main chat and are mine by ratification, as each file now states.

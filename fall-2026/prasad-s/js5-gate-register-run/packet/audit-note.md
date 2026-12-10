@@ -3,7 +3,7 @@
 Chapter 15: predictions before critique, findings, evidence-based responses, failed cases, corrections and unresolved gaps, ending with the Gap Account and the sign-off.
 
 **Author:** Prasad Shinde
-**Version:** v0.3 — 2026-12-09: §4 and §5, from the record; §6 and §7 follow. v0.2 — 2026-12-08: §2, the review, and §3, my rulings, after §1 was committed (v0.1, JS5-CP25, 95e17653); §4–§7 follow.
+**Version:** v0.4 — 2026-12-10: §6 and §7, with the authorship of §1, §3 and §6 corrected in the changelog. v0.3 — 2026-12-09: §4 and §5, from the record; §6 and §7 follow. v0.2 — 2026-12-08: §2, the review, and §3, my rulings, after §1 was committed (v0.1, JS5-CP25, 95e17653); §4–§7 follow.
 **The reviewer:** Claude (Claude.ai), in the review chat (the brief allows a classmate, a TA, or Claude). The same chat drafted much of JS5's text and reviewed it as it went, so this review is not independent of the work; §6 accounts for what that costs.
 
 ## 1. My predictions, before the review
@@ -100,12 +100,24 @@ For each finding: genuine or false positive, the evidence I rest that on, and wh
 | Nothing has been pushed since 2026-12-04 | §2, F13 | Friday: merge, push, and every checkpoint hash confirmed on GitHub |
 
 ## 6. The Gap Account
-To be added: what a reviewer of this kind could never reach.
+
+The reviewer was Claude (Claude.ai) in the review chat, and the same chat drafted much of JS5's text and reviewed it as it went. This section is what that costs: what a review of this kind could never reach, however careful it was.
+
+It could not reach anything I did not paste. The review read the record through JS5-CP25 as I selected it, and two of its findings exist only because of that bound: F5 and F13 arrived as checks to run, not as facts, because the reviewer could not see the saved test output or the state of the remote. A reviewer with the folder open would have found both directly, and might have found things neither of us thought to check. My first predicted miss — anything I did not paste — held in that form.
+
+It could not reach its own drafting. The predictions in §1 were drafted by Claude (Claude.ai) in my main chat and ratified by me in the commit, so I predicted a Claude review with a Claude's help; five of eight findings were found in substance, and the seven unpredicted ones are the measure of what that arrangement cannot see about itself. The same holds inside the work: three answer keys, the evaluation's verdicts and most of the supervised run's expected results were drafted by Claude and kept by me, so the tests partly measure Claude's code against Claude's expectations. My reading of each Expected cell is stated in the changelogs; nothing shows it. A reviewer who had not drafted the expectations could have asked whether they were the right expectations, not only whether the code met them.
+
+It could not reach the parts of the record that are my own reports. The timed review's 55 seconds rests on my start and stop stamps, which no document checks; F8 reached the cap through the near-identical postings, not through the timing. The approvals in approvals.tsv record what I typed, including the slips §4 lists, but not whether each yes was a considered judgment or a prompt answered quickly. And the one check that was supposed to be my own reading — the ten-link sample §3 promised — was drafted by Claude (Claude.ai) in the main chat and then read against the targets by me, each line checked or edited (review/links_sample_2026-12-09.txt): a human pass over a Claude draft, which is the shape of most of this record.
+
+It could not reach what never happened. No real run's shortlist ever reached the gate, so no review of these documents can say how the gate behaves on the case it was built for. No escalation ever reached another person, and nobody has contested a result, so the register's people rows are untested against a person. The Madison facts JS5 may write about me sit on Canvas, where a reviewer of this repository cannot follow them; §1 predicted that would be raised and it was not, which is itself the gap: the review could only check what the record shows.
+
+What independence would have bought is a reader whose expectations were not already in the documents: a classmate or a TA who had not drafted the answer keys, asking whether the gate's rows are the right rows. The brief allowed that reviewer. I used Claude instead, because the same chat held the record; the price is that this audit can show the work is consistent with its record, and cannot show the record asked the right questions.
 
 ## 7. The sign-off
-To be added on 2026-12-10, with SIGNOFF.md.
+The sign-off is [SIGNOFF.md](../SIGNOFF.md), dated 2026-12-10 and committed with this note's §6 and §7.
 
 ## Changelog
 - **v0.1 — 2026-12-08.** The structure, and §1, my predictions, before the review. The structure was drafted by Claude (Claude.ai) in the review chat at my request; §1 is mine, written before the review.
 - **v0.2 — 2026-12-08.** §2, the review as given, with its checks' results, and §3, my rulings and my predictions set against the review. §2 is Claude's (Claude.ai, the review chat); §3 is mine.
 - **v0.3 — 2026-12-09.** §4, the failed cases and their corrections, and §5, what remains unresolved, each row pointing at its record. Assembled by Claude (Claude.ai) in the review chat from the record, at my request; I read every row before this commit. §6 and §7 are mine, to follow.
+- **v0.4 — 2026-12-10.** §6, the Gap Account, added, and §7, pointing to SIGNOFF.md. A correction to the entries above: where v0.1 and v0.2 say §1 and §3 are mine, "mine" meant ratified — §1's predictions, §3's rulings and §6 were drafted by Claude (Claude.ai) in my main chat at my request, and the decisions are mine.
