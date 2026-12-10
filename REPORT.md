@@ -4,6 +4,7 @@ On 2026-12-10 the agent asked 10 configured boards and 7 answered with postings,
 Of the 121 postings with a data-related title, it skipped 93%, every one of them by the filter carried over from JS3 and JS4; the gate itself skipped none. [C2]
 An approval of the final proposal (FILTER v1.5) was recorded in my name, from an interactive terminal; the record cannot prove who typed it. [C4]
 That approval came 89 seconds after the proposal was built, for 8 postings. [C16]
+My four approvals came about 6 minutes, 86 seconds, 88 seconds and 89 seconds after their proposals were built (v1.0, the SEEDED recovery, v1.1 and v1.5); the records show how long I took, not how carefully I read. [C18]
 The gate released 8 postings, each of which answered 200 to a lookup at release time. [C3]
 Sponsorship never blocked a posting: the 2 Samsara postings, whose sponsorship is unclear, were released with that status shown. [C5]
 Under the first rules, those 2 Samsara postings had been held back and 6 postings released; I changed the rules to match my own. [C14]

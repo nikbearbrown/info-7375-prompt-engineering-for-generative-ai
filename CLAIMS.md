@@ -5,7 +5,7 @@ the record that supports it, using the registry in that script. It also flags an
 number, or with every, all, none, never, always, only or each. A report is **clean** only when every claim is supported and nothing
 is unmarked.
 
-## The graph (final report, `out/claims/graph_v4.json`: clean, 16 of 16 supported)
+## The graph (final report, `out/claims/graph_v5.json`: clean, 17 of 17 supported)
 
 The final report describes the final run: FILTER v1.5 and the v1.1 gate rules (`out/2026-12-10-v1.5/`). C8–C11 and C14 are events from
 the first run, under the v1.0 rules (`out/2026-12-10/`, `out/seeded/`), and the report says so.
@@ -18,6 +18,7 @@ the first run, under the v1.0 rules (`out/2026-12-10/`, `out/seeded/`), and the 
   - C4 says only what the record proves
   - C9 says SEEDED, and its check now requires the substitution and the real 404
   - C16 (the 89-second approval) and C17 (attempts written in the same change as their rule) are new
+- **v5 adds C18:** all four approval times, so none of them appears only in AUDIT.md.
 
 ```mermaid
 flowchart LR
@@ -25,6 +26,7 @@ flowchart LR
   C2["C2 Of the 121 postings with a data-related title, i"] --> RC2[("out/2026-12-10-v1.5/skip_rate.json")]
   C4["C4 An approval of the final proposal FILTER v1.5 wa"] --> RC4[("out/2026-12-10-v1.5/approvals.jsonl")]
   C16["C16 That approval came 89 seconds after the proposal"] --> RC16[("out/2026-12-10-v1.5/proposal.json (created_at) + approvals.j")]
+  C18["C18 My four approvals came about 6 minutes, 86 secon"] --> RC18[("the four proposal.json (created_at) and approvals.jsonl (at)")]
   C3["C3 The gate released 8 postings, each of which answ"] --> RC3[("out/2026-12-10-v1.5/gate_log.jsonl + lookups_release.jsonl")]
   C5["C5 Sponsorship never blocked a posting the 2 Samsar"] --> RC5[("out/2026-12-10-v1.5/proposal.json + gate_log.jsonl")]
   C14["C14 Under the first rules, those 2 Samsara postings "] --> RC14[("out/2026-12-10/gate_log.jsonl (the first run, v1.0 rules)")]
@@ -45,6 +47,7 @@ flowchart LR
 | **C2** Of the 121 postings with a data-related title, it skipped 93%, every one of them by the filter carried over from JS3 and JS4; the gate itself skipped none. | `out/2026-12-10-v1.5/skip_rate.json` | `{"pool": 121, "shortlisted": 8, "skip_rate": 0.9338842975206612, "by_stage": {"filter": 113, "dead": 0, "authorization": 0, "escalated": 0, "deferred"…` | supported |
 | **C4** An approval of the final proposal (FILTER v1.5) was recorded in my name, from an interactive terminal; the record cannot prove who typed it. | `out/2026-12-10-v1.5/approvals.jsonl` | `{"decision": "approve", "approver": "Ethan Gomes", "at": "2026-12-10T20:19:35+00:00", "interactive": true}` | supported |
 | **C16** That approval came 89 seconds after the proposal was built, for 8 postings. | `out/2026-12-10-v1.5/proposal.json (created_at) + approvals.jsonl (at)` | `{"proposal_built": "2026-12-10T20:18:06+00:00", "approved": "2026-12-10T20:19:35+00:00", "seconds": 89.0, "postings": 8}` | supported |
+| **C18** My four approvals came about 6 minutes, 86 seconds, 88 seconds and 89 seconds after their proposals were built (v1.0, the SEEDED recovery, v1.1 and v1.5); the records show how long I took, not how carefully I read. | `the four proposal.json (created_at) and approvals.jsonl (at) pairs` | `{"v1.0": 355, "recovery (SEEDED)": 86, "v1.1": 88, "v1.5": 89}` | supported |
 | **C3** The gate released 8 postings, each of which answered 200 to a lookup at release time. | `out/2026-12-10-v1.5/gate_log.jsonl + lookups_release.jsonl` | `{"released_at": "2026-12-10T20:19:42+00:00", "released": 8, "releases": 1, "statuses": [200]}` | supported |
 | **C5** Sponsorship never blocked a posting: the 2 Samsara postings, whose sponsorship is unclear, were released with that status shown. | `out/2026-12-10-v1.5/proposal.json + gate_log.jsonl` | `{"samsara_sponsorship": {"Senior Data Engineer": "unclear", "Senior Software Engineer - Data Platform": "unclear"}, "escalated": 0}` | supported |
 | **C14** Under the first rules, those 2 Samsara postings had been held back and 6 postings released; I changed the rules to match my own. | `out/2026-12-10/gate_log.jsonl (the first run, v1.0 rules)` | `{"released": 6, "held_back": ["greenhouse:samsara:7922530", "greenhouse:samsara:8141959"]}` | supported |
@@ -56,7 +59,7 @@ flowchart LR
 | **C9** In a SEEDED test, the release-time lookup for one shortlisted posting was sent to the URL of a posting that has really closed; it got a real 404, and the gate refused and released nothing. | `out/seeded/stale/gate_log.jsonl + lookups_release.jsonl` | `{"answer": "refuse", "released": [], "shortlisted": "lever:zoox:978e36ef-e8e9-4874-ade6-f33a80e46309", "looked_up_at": "lever:zoox:5e03b357-0cc1-4194-…` | supported |
 | **C10** The recovery proposal was released only after I approved it, with 5 postings. | `out/seeded/stale/gate_log.jsonl + approvals.jsonl` | `{"released": 5, "approved_by": ["Ethan Gomes"]}` | supported |
 | **C11** Spotify's board answered with an empty list, and two of its earlier postings answered 404. | `out/2026-12-10/spotify_recheck.jsonl` | `[200, 404, 404]` | supported |
-| **C12** The full test suite passes. | `the test suite, run now` | `{"ran": "Ran 263 tests in 0.781s", "ok": true}` | supported |
+| **C12** The full test suite passes. | `the test suite, run now` | `{"ran": "Ran 264 tests in 0.757s", "ok": true}` | supported |
 
 ## The orphan claims removed
 

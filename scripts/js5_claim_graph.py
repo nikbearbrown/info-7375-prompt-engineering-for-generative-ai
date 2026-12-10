@@ -119,6 +119,21 @@ def c16():
         round(secs) == 89 and len(p["review"]) == 8
 
 
+def c18():
+    pairs = {"v1.0": (RUN0 / "proposal.json", RUN0 / "approvals.jsonl"),
+             "recovery (SEEDED)": (SEED / "stale" / "recovery_proposal.json", SEED / "stale" / "approvals.jsonl"),
+             "v1.1": (RUN1 / "proposal.json", RUN1 / "approvals.jsonl"),
+             "v1.5": (RUN / "proposal.json", RUN / "approvals.jsonl")}
+    secs = {}
+    for name, (prop, appr) in pairs.items():
+        p = J(prop)
+        fp = __import__("jsagent.gate", fromlist=["gate"]).fingerprint(p)
+        a = [x for x in L(appr) if x.get("decision") == "approve" and x.get("fingerprint") == fp][-1]
+        secs[name] = round((datetime.fromisoformat(a["at"]) - datetime.fromisoformat(p["created_at"])).total_seconds())
+    ok = round(secs["v1.0"] / 60) == 6 and secs["recovery (SEEDED)"] == 86 and secs["v1.1"] == 88 and secs["v1.5"] == 89
+    return secs, ok
+
+
 def c17():
     out = subprocess.run(["git", "show", "--stat", "--format=%s", "565d6e4"], cwd=ROOT, capture_output=True, text=True).stdout
     both = "eval/seeded_fool.json" in out and "jsagent/gate.py" in out
@@ -155,6 +170,7 @@ REGISTRY = {
     "C14": {"record": "out/2026-12-10/gate_log.jsonl (the first run, v1.0 rules)", "check": c14},
     "C16": {"record": "out/2026-12-10-v1.5/proposal.json (created_at) + approvals.jsonl (at)", "check": c16},
     "C17": {"record": "git commit 565d6e4", "check": c17},
+    "C18": {"record": "the four proposal.json (created_at) and approvals.jsonl (at) pairs", "check": c18},
     "C15": {"record": "out/2026-12-10-v1.1/old_approval_check/ and out/2026-12-10-v1.5/old_approval_check/ gate logs", "check": c15},
     "C8": {"record": "out/seeded/fingerprint/gate_log.jsonl", "check": c8},
     "C9": {"record": "out/seeded/stale/gate_log.jsonl + lookups_release.jsonl", "check": c9},
