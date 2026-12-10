@@ -75,5 +75,19 @@ an immigration advisor, can say whether Samsara sponsors this role. Neither the 
 
 As of this register, no answer has been recorded, so they are still held back.
 
-**A second case:** on 2026-12-10, Spotify's board answered with an empty list (it had 110 postings on 2026-12-06). The agent records
-"0 postings, needs review", never "no jobs". Whether Spotify moved its board, or the empty answer was temporary, needs a person to look.
+**A second case: Spotify's board.** On 2026-12-10, Spotify's board answered with an empty list; it had 110 postings on 2026-12-06. The
+agent records "0 postings, needs review", never "no jobs".
+
+I asked for a re-check through the agent's own allow-listed fetcher (`out/2026-12-10/spotify_recheck.jsonl`, 3 requests, 75 minutes
+later):
+- the board list was still empty
+- two Spotify postings that were live on 2026-12-06 both answered **404 "Document not found"**
+
+So the jobs are gone from this Lever address, not just hidden from its list. But Spotify's own hiring pages still name Lever as its
+system, so the likeliest explanation, unconfirmed, is that the jobs moved to a different address.
+
+**The agent may not look there:** its allow-list holds only `api.lever.co` and `boards-api.greenhouse.io`. Finding out takes a person,
+for example opening Spotify's careers site in a browser. Adding another host would be my decision, logged as a GATE change. It would
+also need a new snapshot, proposal and approval.
+
+**Until then:** the approved scope records Spotify as "0 postings, needs review", and Spotify's jobs are simply not covered.
