@@ -1,0 +1,56 @@
+"""Command line. Run every command from the JS5 folder.
+
+  python3 -m agent5 run                       S1-S6, LIVE (two GETs to boards-api.greenhouse.io, plus rechecks)
+  python3 -m agent5 approve RUN_ID --student "NAME" --statement "TEXT"   (JS4's S7a, kept until the JS5 gate)
+  python3 -m agent5 commit RUN_ID             S7b
+  python3 -m agent5 planted-demo RUN_ID [--label L]  PLANTED errors on copies of a real run's report/claims (offline)
+
+Started from JS4's agent4 at commit f0f08dda. JS4's seeded demos (race triggers, seeded two-day replay, injection
+demo, JS1 import) read JS4's own run folders and stay in ../js4-plan-evidence-memory/.
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+
+from .config import PROJECT_ROOT
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="python3 -m agent5")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("run")
+    a = sub.add_parser("approve")
+    a.add_argument("run_id")
+    a.add_argument("--student", required=True)
+    a.add_argument("--statement", required=True)
+    c = sub.add_parser("commit")
+    c.add_argument("run_id")
+    pd = sub.add_parser("planted-demo")
+    pd.add_argument("run_id")
+    pd.add_argument("--label", default=None, help="suffix for a new output folder; earlier demos are never overwritten")
+    args = ap.parse_args(argv)
+    root = PROJECT_ROOT
+    if args.cmd == "run":
+        from .run import run
+        return run(root, mode="live")
+    if args.cmd == "approve":
+        from .approve import approve
+        return approve(root, args.run_id, args.student, args.statement)
+    if args.cmd == "commit":
+        from .approve import commit
+        from .run import memory_store
+        return commit(root, args.run_id, memory_store(root))
+    if args.cmd == "planted-demo":
+        from .planted import planted_demo
+        if args.label and not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,60}", args.label):
+            print("refused: --label may use lowercase letters, digits and hyphens only")
+            return 2
+        name = f"planted-{args.run_id}" + (f"-{args.label}" if args.label else "")
+        return planted_demo(root, args.run_id, root / "evidence" / name)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
