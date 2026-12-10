@@ -261,7 +261,8 @@ def main(argv=None):
         return 5
     table = {"run": cmd_run, "show": cmd_show, "diff": cmd_diff, "decision-template": cmd_template, "gate": cmd_gate,
              "eval": cmd_eval, "check": lambda a: checker.main(a),
-             "failure": lambda a: __import__("js5.failure", fromlist=["main"]).main(a)}
+             "failure": lambda a: __import__("js5.failure", fromlist=["main"]).main(a),
+             "failure2": lambda a: __import__("js5.failure2", fromlist=["main"]).main(a)}
     if cmd not in table:
         print(__doc__)
         return 2

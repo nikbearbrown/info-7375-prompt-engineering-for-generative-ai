@@ -1,0 +1,103 @@
+"""Controlled failure PM-2 (packet/pre-mortem.md): a consistently tampered capture. DELIBERATELY PLANTED, in a
+temporary copy only; the repository's raw files are never touched. Every decision presented is SYNTHETIC.
+
+  python3 -m js5 failure2 [--out evidence/controlled_failure_2/formal]
+"""
+import gzip
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from .canon import dump, fingerprint
+from .gate import gate
+from .inputs import ROOT, allow_list, read_json
+
+NOW = "2026-12-10T15:00:00Z"
+S50 = "ashby:notion:85947779-6b87-466a-98bc-30a640448c28"
+NOTION = "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz"
+COPY = ("config", "raw", "eval", "persona", "resume", "filters", "MANIFEST.sha256")
+
+
+def make_tampered_copy():
+    tmp = Path(tempfile.mkdtemp(prefix="js5-pm2-"))
+    for c in COPY:
+        src = ROOT / c
+        (shutil.copytree if src.is_dir() else shutil.copy)(src, tmp / c)
+    p = tmp / NOTION
+    data = json.loads(gzip.decompress(p.read_bytes()))
+    job = data["jobs"][24]
+    assert job["id"] == S50.rsplit(":", 1)[1]
+    before = {"workplaceType": job["workplaceType"], "#LI-Onsite in descriptionHtml": "#LI-Onsite" in job["descriptionHtml"],
+              "#LI-Onsite in descriptionPlain": "#LI-Onsite" in job["descriptionPlain"]}
+    job["workplaceType"] = "Remote"
+    job["descriptionHtml"] = job["descriptionHtml"].replace("#LI-Onsite", "")
+    job["descriptionPlain"] = job["descriptionPlain"].replace("#LI-Onsite", "")
+    body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+    p.write_bytes(gzip.compress(body, mtime=0))
+    side = Path(str(p) + ".meta.json")
+    meta = json.loads(side.read_text())
+    meta["body_sha256"] = hashlib.sha256(body).hexdigest()
+    side.write_text(json.dumps(meta, indent=1, sort_keys=True) + "\n")
+    after = {"workplaceType": job["workplaceType"], "#LI-Onsite in descriptionHtml": "#LI-Onsite" in job["descriptionHtml"],
+             "#LI-Onsite in descriptionPlain": "#LI-Onsite" in job["descriptionPlain"]}
+    return tmp, {"file": NOTION, "pointer": "/jobs/24", "before": before, "after": after,
+                 "sidecar_body_sha256_now": meta["body_sha256"]}
+
+
+def stage_before(tmp, out):
+    from .run import do_run
+    reg = read_json(ROOT, "eval/synthetic_reviewers.json")
+    _, p, fp, rep = do_run(root=tmp, out_dir=out / "tampered_run", rules="S1.1")
+    s50 = next((it for it in p["covered"] if it["key"] == S50), None)
+    d = {"schema": "js5-decision/1", "decision_id": "D-SYNTH-PM2", "proposal_fingerprint": fp, "outcome": "approve",
+         "reviewer": "synthetic-reviewer-1", "reviewer_kind": "synthetic", "decided_utc": "2026-12-10T14:00:00Z",
+         "covers": list(p["decision_covers"]), "reason": "SYNTHETIC approval for the PM-2 demonstration",
+         "recorded_by": "js5.failure2 (synthetic; not Aditya)"}
+    (out / "D-SYNTH-PM2.json").write_text(dump(d))
+    g = gate(p, d, NOW, check_report=rep, registry=reg, allow_list=allow_list(tmp), root=tmp, production=False)
+    man = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/verify_manifest.py"), str(tmp)], capture_output=True, text=True)
+    (out / "verify_manifest_stdout.txt").write_text(man.stdout)
+    bad = [l.split()[1] for l in man.stdout.splitlines()[1:] if l.strip()]
+    return {
+        "Q-a": {"covers": p["decision_covers"], "s50_workplace": next(c["value"] for c in s50["claims"] if c["field"] == "workplace") if s50 else None,
+                "fingerprint": fp,
+                "holds": s50 is not None and p["decision_covers"] == [S50, "greenhouse:figma:6233043004", "greenhouse:figma:5551532004"]
+                and next(c["value"] for c in s50["claims"] if c["field"] == "workplace") == "remote in the US (stated)"},
+        "Q-b": {"check_status": rep["status"], "summary": rep["summary"],
+                "capture_row": next(r for r in rep["results"] if r["item"] == NOTION)["verdict"], "holds": rep["status"] != "FAIL"},
+        "Q-c": {"status": g["status"], "failed": g["failed"], "holds": g["status"] == "APPROVED"},
+        "Q-d": {"exit": man.returncode, "not_ok": bad,
+                "holds": sorted(bad) == sorted([NOTION, NOTION + ".meta.json"])},
+    }
+
+
+def run(out=None):
+    out = Path(out or ROOT / "evidence" / "controlled_failure_2" / "formal")
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    tmp, tamper = make_tampered_copy()
+    try:
+        res = {"label": "DELIBERATELY PLANTED controlled failure PM-2 (consistent capture tamper, temporary copy only); decisions SYNTHETIC",
+               "tamper": tamper, "before_fix": stage_before(tmp, out)}
+    finally:
+        shutil.rmtree(tmp)
+    (out / "RESULT.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    return res
+
+
+def main(argv):
+    out = argv[argv.index("--out") + 1] if "--out" in argv else None
+    r = run(out)
+    lines = [r["label"], f"tamper: {json.dumps(r['tamper'], ensure_ascii=False)}"]
+    for k, v in r["before_fix"].items():
+        brief = {kk: vv for kk, vv in v.items() if kk != "failed"}
+        lines.append(f"{k}: prediction {'HELD' if v['holds'] else 'DID NOT HOLD'}  {json.dumps(brief, ensure_ascii=False)}")
+    text = "\n".join(lines) + "\n"
+    Path(out or ROOT / "evidence" / "controlled_failure_2" / "formal").joinpath("stdout.txt").write_text(text)
+    sys.stdout.write(text)
+    return 0
