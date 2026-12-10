@@ -42,6 +42,9 @@ of the Zoox student Data Analyst posting (`lever:zoox:5e03b357…`), which has *
 
 ## 2. What happened (2026-12-10)
 
+This ran on the first proposal, under the v1.0 gate rules. The rules changed afterwards (APPROVAL.md v1.1, sponsorship never blocks), but
+the check this failure tested, the liveness lookup at release time, is the same in both.
+
 | Step | Record | Result |
 |---|---|---|
 | **1. My approval** of the real proposal (`c38df52e…`) | `out/2026-12-10/approvals.jsonl` (19:28:10 UTC, interactive, Ethan Gomes) | Approved |

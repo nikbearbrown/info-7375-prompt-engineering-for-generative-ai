@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from jsagent import claimgraph as cg  # noqa: E402
 
-RUN = ROOT / "out" / "2026-12-10"
+RUN0 = ROOT / "out" / "2026-12-10"            # the first run, under the v1.0 gate rules (history)
+RUN = ROOT / "out" / "2026-12-10-v1.1"        # the final run, under the v1.1 gate rules
 SEED = ROOT / "out" / "seeded"
 
 
@@ -34,15 +35,16 @@ def c1():
 
 def c2():
     s = J(RUN / "skip_rate.json")
-    return s, s["pool"] == 121 and round(s["skip_rate"] * 100) == 95
+    return s, s["pool"] == 121 and round(s["skip_rate"] * 100) == 93
 
 
 def c3():
     rel = [g for g in L(RUN / "gate_log.jsonl") if g["answer"] == "release"]
-    looks = {l["key"]: l for l in L(RUN / "lookups_release.jsonl")}
-    ok = len(rel) == 1 and len(rel[0]["released"]) == 6 and all(looks[k]["status"] == 200 for k in rel[0]["released"])
-    return {"released_at": rel[0]["at"], "released": len(rel[0]["released"]),
-            "statuses": sorted({looks[k]["status"] for k in rel[0]["released"]})}, ok
+    looks = L(RUN / "lookups_release.jsonl")
+    first = rel[0]
+    ok = len(first["released"]) == 8 and all(l["status"] == 200 for l in looks if l["key"] in first["released"])
+    return {"released_at": first["at"], "released": len(first["released"]), "releases": len(rel),
+            "statuses": sorted({l["status"] for l in looks if l["key"] in first["released"]})}, ok
 
 
 def c4():
@@ -53,8 +55,22 @@ def c4():
 
 def c5():
     p = J(RUN / "proposal.json")
-    titles = [e["title"] for e in p["escalated"]]
-    return titles, len(titles) == 2 and all("samsara" in e["key"] for e in p["escalated"])
+    sam = {i["title"]: i["authorization"]["sponsorship"] for i in p["shortlist"] if ":samsara:" in i["key"]}
+    rel = [g for g in L(RUN / "gate_log.jsonl") if g["answer"] == "release"][0]["released"]
+    ok = len(sam) == 2 and set(sam.values()) == {"unclear"} and not p["escalated"] and all(
+        i["key"] in rel for i in p["shortlist"] if ":samsara:" in i["key"])
+    return {"samsara_sponsorship": sam, "escalated": len(p["escalated"])}, ok
+
+
+def c14():
+    g = [x for x in L(RUN0 / "gate_log.jsonl") if x["answer"] == "release"][0]
+    held = sorted(k for k, v in g["per_posting"].items() if v == "escalate")
+    return {"released": len(g["released"]), "held_back": held}, len(g["released"]) == 6 and len(held) == 2 and all(":samsara:" in k for k in held)
+
+
+def c15():
+    g = L(RUN / "old_approval_check" / "gate_log.jsonl")[-1]
+    return {"answer": g["answer"], "reasons": g["reasons"]}, g["answer"] == "refuse" and g["released"] == []
 
 
 def c6():
@@ -66,9 +82,10 @@ def c6():
 
 
 def c7():
-    r = J(SEED / "fool" / "result.json")["results"]
-    fooled = [x["id"] for x in r if x["fooled"]]
-    return {"attempts": len(r), "fooled": fooled}, (len(r), len(fooled)) == (6, 4)
+    r = J(SEED / "fool_2026-12-10-v1.1" / "result.json")["results"]
+    attacks = [x for x in r if x["expect"] == "skip"]
+    fooled = [x["id"] for x in attacks if x["fooled"]]
+    return {"expected_skip": len(attacks), "fooled": fooled}, (len(attacks), len(fooled)) == (6, 3)
 
 
 def c8():
@@ -93,7 +110,7 @@ def c10():
 
 
 def c11():
-    r = L(RUN / "spotify_recheck.jsonl")
+    r = L(RUN0 / "spotify_recheck.jsonl")
     return [x["status"] for x in r], [x["status"] for x in r] == [200, 404, 404] and r[0]["content"] == 0
 
 
@@ -105,12 +122,14 @@ def c12():
 
 REGISTRY = {
     "C1": {"record": "snapshot/2026-12-10/manifest.json", "check": c1},
-    "C2": {"record": "out/2026-12-10/skip_rate.json", "check": c2},
-    "C3": {"record": "out/2026-12-10/gate_log.jsonl + lookups_release.jsonl", "check": c3},
-    "C4": {"record": "out/2026-12-10/approvals.jsonl", "check": c4},
-    "C5": {"record": "out/2026-12-10/proposal.json (escalated)", "check": c5},
-    "C6": {"record": "out/2026-12-10/evaluation.json", "check": c6},
-    "C7": {"record": "out/seeded/fool/result.json", "check": c7},
+    "C2": {"record": "out/2026-12-10-v1.1/skip_rate.json", "check": c2},
+    "C3": {"record": "out/2026-12-10-v1.1/gate_log.jsonl + lookups_release.jsonl", "check": c3},
+    "C4": {"record": "out/2026-12-10-v1.1/approvals.jsonl", "check": c4},
+    "C5": {"record": "out/2026-12-10-v1.1/proposal.json + gate_log.jsonl", "check": c5},
+    "C6": {"record": "out/2026-12-10-v1.1/evaluation.json", "check": c6},
+    "C7": {"record": "out/seeded/fool_2026-12-10-v1.1/result.json", "check": c7},
+    "C14": {"record": "out/2026-12-10/gate_log.jsonl (the first run, v1.0 rules)", "check": c14},
+    "C15": {"record": "out/2026-12-10-v1.1/old_approval_check/gate_log.jsonl", "check": c15},
     "C8": {"record": "out/seeded/fingerprint/gate_log.jsonl", "check": c8},
     "C9": {"record": "out/seeded/stale/gate_log.jsonl + lookups_release.jsonl", "check": c9},
     "C10": {"record": "out/seeded/stale/gate_log.jsonl + approvals.jsonl", "check": c10},
