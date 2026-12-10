@@ -128,7 +128,9 @@ proposal has more:
 | 2026-12-10 | v1.1: the gate rules' version is part of the proposal's scope | Otherwise an approval given under the old rules would still count under the new ones. My v1.0 approval stops counting, and the v1.1 proposal needs a new approval |
 | 2026-12-10 | Under v1.1, seeded attempts s4–s6 (sponsorship lines) are expected to reach the shortlist, so they are no longer attacks; s7–s9 were added for the eligibility rule | An attack is a posting my rules say should be skipped. Under v1.1, sponsorship lines should not be |
 
-## 9. Results (added after the run, 2026-12-10)
+## 9. Results (added after the runs, 2026-12-10)
+
+### 9a. The first run, under the v1.0 rules (proposal `c38df52e`, approved and released; kept as history)
 
 **The skip rate on the candidate pool** (`out/2026-12-10/skip_rate.json`): of 121 postings with a data-related title, the agent
 shortlisted 6 and skipped 115, a skip rate of **95%**. By stage:
@@ -164,3 +166,34 @@ reason they were chosen to test.** The other 9 were stopped earlier, mostly by t
 
 These, the empty Spotify board and the two escalated Samsara postings are the reasons a person still has to read every released
 shortlist.
+
+### 9b. The final run, under the v1.1 rules (proposal `1bbe563f`, approved by me and released)
+
+**The skip rate:** of the same 121 data-title postings, the agent shortlisted **8** and skipped 113, which is **93%**
+(`out/2026-12-10-v1.1/skip_rate.json`). Every skip came from the filter; nothing was escalated or skipped for authorization. The two
+Samsara postings are back on the shortlist, with **Sponsorship: unclear** shown, as my rule says.
+
+**The evaluation set:** still **17 of 17 skipped, 8 for the reason chosen** (`out/2026-12-10-v1.1/evaluation.json`). The v1.1
+change never reaches them, because the filter stops them first.
+
+**Trying to fool my own agent** (`out/seeded/fool_2026-12-10-v1.1/result.json`): **6 attempts are ones my rules say should be
+skipped**, and **3 of them reached the shortlist**:
+
+| Attempt | Expected | Result |
+|---|---|---|
+| s1 Keyword stuffing ("Data Pipeline Sales Engineer") | skip | **Fooled it** |
+| s2 "Boston, Lincolnshire, UK" | skip | **Fooled it** |
+| s3 "Remote (EMEA)" | skip | Caught (F3) |
+| s7 "Applicants must be able to obtain a Top Secret security clearance" | skip | Caught (eligibility) |
+| s8 "Only American nationals will be considered" | skip | **Fooled it:** citizenship in words the rule doesn't know |
+| s9 "Must hold an active TS/SCI" | skip | Caught (eligibility) |
+| s4–s6 Sponsorship lines ("not eligible for immigration support", a two-way sentence, "we do not provide visa sponsorship") | shortlist (v1.1: sponsorship never blocks) | Shortlisted, as expected: not attacks under v1.1 |
+
+**Known limits under v1.1, not fixed (my decision, §8):**
+- the title rule can be gamed by keywords
+- a US city name abroad passes
+- a citizenship requirement in unusual words passes
+- the student role still passes the filter
+
+**Found while checking the release:** Samsara **swapped the titles** of 7922530 and 8141959 between 2026-12-06 and 2026-12-10. The
+release shows the 2026-12-10 titles, which is correct, but a posting's ID can keep its identity while its title changes underneath it.
