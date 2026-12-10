@@ -60,22 +60,22 @@ The agent may **never**:
 
 ## 5. Deferral: when the right output is "stop and ask a person"
 
-**The case:** both Samsara postings on the shortlist ("Senior Data Engineer", 8141959, and "Senior Software Engineer - Data
-Platform", 7922530) say:
-> "All offers of employment are contingent upon an individual's ability to secure and maintain the legal right to work…"
+**What changed (APPROVAL.md v1.1).**
+- **Under the first rules (v1.0)**, the two Samsara postings were held back as "escalated" from my first release because of one
+  sentence: "All offers of employment are contingent upon an individual's ability to secure and maintain the legal right to work…"
+- **Under v1.1, my rule since JS3,** sponsorship never blocks. That sentence is now shown as **Sponsorship: unclear**, and both
+  postings were released. Whether Samsara would sponsor Evan is still a question for its recruiter, but it is mine to ask, not a
+  reason for the agent to withhold the job.
 
-**Why the agent must stop:** for Evan, who needs sponsorship, that sentence doesn't say yes or no. Only the employer's recruiter, or
-an immigration advisor, can say whether Samsara sponsors this role. Neither the agent nor I can settle it.
+**The gate's "needs someone else" case (v1.1):** a posting that mentions a security clearance or US citizenship only as
+**preferred**.
+- It isn't a requirement, so it shouldn't be blocked. But only the employer can say whether the role is open to Evan.
+- The gate holds the posting back and names who can answer: the employer.
+- It is released only after I record the answer (`scripts/js5_approve.py --resolve <key>`).
+- Example: Palantir's "Supply Chain Security Analyst" says "security clearance preferred". In this run the filter removed it first, by
+  its title, so **no live posting reached this case**. It is shown by the tests (`tests/test_js5_gate.py`).
 
-**What it does:**
-- The gate holds both postings back from every release.
-- It records them as "escalated", with the question and who can answer it (`out/2026-12-10/gate_log.jsonl`, and the "Held back" line
-  in each released shortlist).
-- It releases them only after I record the answer (`scripts/js5_approve.py --resolve <key>`).
-
-As of this register, no answer has been recorded, so they are still held back.
-
-**A second case: Spotify's board.** On 2026-12-10, Spotify's board answered with an empty list; it had 110 postings on 2026-12-06. The
+**The case that happened: Spotify's board.** On 2026-12-10, Spotify's board answered with an empty list; it had 110 postings on 2026-12-06. The
 agent records "0 postings, needs review", never "no jobs".
 
 I asked for a re-check through the agent's own allow-listed fetcher (`out/2026-12-10/spotify_recheck.jsonl`, 3 requests, 75 minutes
