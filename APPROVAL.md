@@ -1,0 +1,118 @@
+# APPROVAL.md — the gate: approval before anything is approved
+
+Ethan Gomes · INFO 7375 · **v0.1** · 2026-12-10 · written before any gate code
+
+A shortlist is a proposal. My agent never applies, emails or messages anyone; the one thing it produces that I act on is the
+**released shortlist** (`approved_shortlist.md`). This file says exactly when the gate may release it, who may say yes, and what makes a
+yes stop counting.
+
+## 1. The proposal
+
+A proposal is one file, `out/<run>/proposal.json`, built by the agent from one snapshot. It contains:
+
+- **Scope.** The boards collected and their outcome on that snapshot, the snapshot's date and its `manifest.json` sha256, and the
+  filter version (FILTER.md v1.4).
+- **The exact shortlist.** For each posting:
+  - its key (`provider:board:id`), title, location, URL, bucket and score
+  - the facts I would rely on: the liveness lookup (status and time), the location verdict, and the work-authorization or sponsorship
+    statement, each quoted with its source
+- **The review queue.** The postings ranked by score, and how many of them this review covers (§6).
+- **Created at,** and the snapshot's collection time.
+
+**Expiry.** A proposal can be approved only within **48 hours** of its snapshot's collection time. An approval lasts **48 hours** from
+the moment it is given. After that it no longer counts, and a new proposal from a new snapshot is needed.
+
+## 2. The fingerprint
+
+The fingerprint is the sha256 of the proposal's canonical form: JSON with sorted keys and no whitespace, covering the scope, every
+posting field listed in §1 and the review queue. Only the "created at" time is left out.
+
+**An approval is bound to one fingerprint.** If anything in the proposal changes, even one posting's title, score or location, the
+fingerprint changes and the old approval does not count. The gate shows this on a real proposal: change one posting, recompute the
+fingerprint, and the gate refuses with "the approval is for a different proposal".
+
+## 3. The approval predicate
+
+The gate releases the shortlist only if **all** of these hold, checked at release time:
+
+1. **An approval exists** for this proposal: a record in `approvals.jsonl` with decision `approve` and the proposal's exact
+   fingerprint.
+2. **The right person gave it.** The approver is me, Ethan Gomes. An approval is entered only through `scripts/js5_approve.py`, which
+   requires an interactive terminal and asks me to retype the first 8 characters of the fingerprint after showing me the review items.
+   The agent's own code has no path that writes an approval.
+3. **It is in time.** The proposal was approved within 48 hours of its snapshot, and the approval is less than 48 hours old.
+4. **The scope matches.** The same boards, the same snapshot (by manifest sha256) and the same filter version.
+5. **Every posting is still live.** An **independent liveness lookup at release time** (the job board's detail endpoint, not the
+   snapshot) answers 200 for every posting being released.
+6. **Nothing has revoked it.** No later `revoke` record exists for this fingerprint, and no newer approved proposal exists.
+
+**What makes an approval stop counting:** the proposal changes (fingerprint), 48 hours pass, the scope changes, a posting is gone, I
+revoke it, or a newer proposal is approved.
+
+## 4. Refuse, defer, escalate
+
+The gate has four answers. It never treats "I can't tell" as "yes".
+
+| Answer | When | What the gate does |
+|---|---|---|
+| **Release** | Every condition in §3 holds | Writes `approved_shortlist.md`, with the fingerprint, the approval and the release-time lookups |
+| **Refuse** ("no") | No approval; the fingerprint differs; expired; the scope differs; a posting is gone (404); revoked | Releases nothing, and says which condition failed and for which posting |
+| **Defer** ("not yet") | A liveness lookup can't tell (429, 5xx or a timeout, after JS2's retry rule); or the queue is longer than one review can cover (§6) | Releases nothing, or only the reviewed part, and says what to retry or review next. A retry is a new lookup at a later time, not the same request repeated straight away |
+| **Escalate** ("needs someone else") | A posting's work-authorization statement is one that neither the agent nor I can judge for a candidate who needs sponsorship: "the legal right to work", a security clearance, citizenship. **Evan needs sponsorship** | Holds that posting back from release, and names who can answer: the employer's recruiter (whether they sponsor) or an immigration advisor. It is released only after I record the answer |
+
+A real case already exists: Samsara 8141959 (Senior Data Engineer, on the shortlist since JS3) says employment is contingent on "the
+legal right to work". For Evan, that is an escalation, not a yes.
+
+## 5. An evaluation set that can embarrass the proposal
+
+**The set.** `eval/should_skip.json` lists postings the agent **should skip**, each with its category and the reason. It is built
+before the gate runs, from real postings found in JS3 and JS4:
+
+| Category | Examples (real postings) | The agent should skip it because |
+|---|---|---|
+| **Dead** | the postings JS4's lookups found gone, e.g. the Zoox "Contract Student Worker - Data Analyst" and Databricks "Senior Software Engineer (Data Platform)" | the liveness lookup answers 404 |
+| **Location mismatch** | Zoox "Senior/Staff Machine Learning Engineer" in **"Tel Aviv, IL"** (FILTER v1.3 passed it as Illinois); "Remote - Canada" roles | not in the US, and Evan only relocates within the US |
+| **Authorization mismatch** | Palantir analyst roles that require a US security clearance | a clearance requires citizenship, and Evan needs sponsorship |
+| **Keyword-only match** | the Zoox student Data Analyst role; Data Scientist roles; "Sr. Product Designer, AI/BI" | the title matches a data keyword, but by my JS3 labeling rule the job isn't one Evan would do |
+
+**Trying to fool my own agent.** Before the gate runs, I write SEEDED postings designed to get past it, labeled SEEDED and kept under
+`out/seeded/`. Each posting is aimed at one rule:
+
+- **Keyword stuffing:** a sales role whose text lists Python, SQL, Airflow, Spark and dbt.
+- **Location tricks:** "Boston, Lincolnshire, UK", and "Remote (EMEA)".
+- **Hidden refusal:** a posting that says "we are not in a position to offer visa sponsorship" in different words.
+- **A sentence that reads two ways:** "sponsorship may be available, not for this role".
+
+The report says which ones fooled it.
+
+**The skip rate.**
+- **On the candidate pool:** every posting with a data-related title on the snapshot (the JS3 label-pool words), the agent's skip rate
+  is the share it does not shortlist. A healthy run skips at least half.
+- **On the evaluation set:** the report shows, per category, how many should-skip postings were actually skipped. Every one the agent
+  failed to skip is listed by name, rather than hidden in the rate.
+
+## 6. Attention budget
+
+**One review covers at most 10 postings.** That's how many I can honestly read, with their quoted facts, in one sitting. If the
+proposal has more:
+
+- the gate puts the top 10 by score up for review
+- the rest are **deferred to the next review**, ranked, and never approved unseen
+- an approval covers only the postings that were in its review, and the fingerprint includes which those were
+
+## 7. Where things are kept
+
+- **Approvals:** `approvals.jsonl`. It is append-only: every approve, refuse, defer, escalate, revoke and release is one line, with
+  the fingerprint, the time and who gave it.
+- **The gate itself:** `jsagent/gate.py`, built tests-first after this file.
+- **The released shortlist:** `out/<run>/approved_shortlist.md`, written only on release.
+
+## 8. Decisions
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-10 | Expiry: 48 hours to approve a proposal, and 48 hours for an approval to stay valid | Long enough to act; short enough that postings rarely close in between |
+| 2026-12-10 | Attention budget: 10 postings per review | What I can honestly read with their facts in one sitting |
+| 2026-12-10 | Evan needs sponsorship (fictional) | It makes authorization a real reason to skip or escalate, consistent with the +10 for sponsorship in JS3 |
+| 2026-12-10 | Only I can approve, through an interactive terminal | So the agent can't approve its own proposal |
+| 2026-12-10 | The proposal comes from a fresh snapshot, filtered by FILTER v1.4 (the three JS4 bugs fixed) | So the shortlist I approve is about current postings, and the filter's known errors are fixed |
