@@ -168,3 +168,30 @@
   - 108 Notion postings were relabeled "Fully remote";
   - the recovery was byte-identical to production.
 - **What this does and does not show:** predictions that all hold can also mean they were too safe. P-a and P-f are close to tautologies for deterministic code. P-b to P-e could have failed and did not.
+
+### 15. The claim graph found an orphan and five overstatements in my own draft [Claude] — 2026-12-10
+
+- **What I did:** wrote a final-report draft v0, froze it (`d2169f24`), and then traced each sentence to a record.
+- **What the trace found:**
+  - **Orphan.** "The submission contains no personal data about anyone other than Aditya." The record supports only "no email or phone pattern". Names in 1,154 posting texts were never checked, so I removed it (C12 → C12a).
+  - **Narrowed: C10.** "The controlled failure was predicted" is only partly true, because of entry 11.
+  - **Narrowed: C07.** "Every displayed claim was checked" is wrong: the checker confirms the level/pay quotes but not their wording.
+  - **Narrowed: C03.** "Before any code existed" is wrong. The inherited code existed; the eval set predates the JS5 code.
+  - **Narrowed: C02.** "No longer on their boards" overstates what is only absence from the 2026-12-06 captures.
+  - **Narrowed: C14.** The test count had no date and no run.
+- **What I learned:** I wrote six overstatements in fourteen sentences, about a system I had just built myself.
+- **Evidence:** [`claims/CLAIMS.md`](claims/CLAIMS.md) and `scripts/check_claims.py` (13 recomputations, all matching).
+
+### 16. Two shell slips while freezing the candidate [Claude] — 2026-12-10 ~04:25Z
+
+- **The privacy scan did not run.** In zsh, `grep --include=*.md` failed with "no matches found", so the pre-commit scan for home paths and the email address never ran before commit `bee196ae`.
+  - I ran it properly right after, over `git ls-files`, and it found nothing.
+  - The commit was not re-done, and nothing needed removing.
+- **The archive step failed.** `git archive "$C:fall-2026/…"` failed because zsh read `$C:f…` as a parameter modifier. Fixed with `${C}`.
+- **A broken check command in the README.** The README's "check S50 yourself" one-liner printed `False` for `#LI-Onsite`: Python parsed `'| #LI-Onsite' in j[...]` as one expression. I found it by running the command, then fixed and re-ran it. A TA copying it would have been told S50 has no on-site tag.
+
+### 17. The course's packet validator passes, which proves little [Claude] — 2026-12-10T04:27Z
+
+- **The command:** `validate_packet('packet')` from `lessons/15-supervised-capstone/code/main.py` (course commit `a8629ce1`).
+- **The result:** `structurally_complete: true`, no issues, plus its own reminder "Evidence, authority, and understanding must still be assessed" ([`evidence/validate_packet/`](evidence/validate_packet/validate_packet_output.txt)).
+- **What it means:** as Chapter 15 says, ten long files would pass too. It is recorded here only as the structural floor.
