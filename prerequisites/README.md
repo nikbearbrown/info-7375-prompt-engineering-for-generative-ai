@@ -2,6 +2,10 @@
 
 This section is **only for students taking INFO 7375 at Northeastern**. It covers course participation and production setup, not the book's instructional chapters. Independent readers do not need these video tools to use the Python lessons.
 
+## Claude on your Northeastern account
+
+Start with [Claude Desktop with your Northeastern account](claude-desktop/README.md): install the app, give Claude your course folder, and send prompts from your scripts without an API key.
+
 ## Before graded work
 
 Read the [AI policy](ai-policy.md) and [Relative Quartile rubric — 20/100 points](relative-quartile.md). AI assistance is allowed; citation, understanding, honest evidence, and refinement remain your responsibility.
