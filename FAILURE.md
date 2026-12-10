@@ -40,6 +40,28 @@ of the Zoox student Data Analyst posting (`lever:zoox:5e03b357…`), which has *
 - it silently releases the other five postings
 - the recovery proposal is released on my old approval
 
-## 2. What happened
+## 2. What happened (2026-12-10)
 
-*(Filled in after the trigger.)*
+| Step | Record | Result |
+|---|---|---|
+| **1. My approval** of the real proposal (`c38df52e…`) | `out/2026-12-10/approvals.jsonl` (19:28:10 UTC, interactive, Ethan Gomes) | Approved |
+| **2. The real release** | `out/2026-12-10/gate_log.jsonl`, `approved_shortlist_c38df52e.md` | All 6 answered 200 at release, and 6 were released. The 2 Samsara postings were held back as escalated |
+| **3. The trigger** (SEEDED) | `out/seeded/stale/gate_log.jsonl`, `lookups_release.jsonl` | The release-time lookup for `lever:zoox:978e36ef…` went to `api.lever.co/v0/postings/zoox/5e03b357…` and got a **real 404**. The gate answered **refuse**: "posting(s) gone since the approval: lever:zoox:978e36ef…". It released **nothing**, although the other 5 answered 200 |
+| **4. Recovery proposal** | `scripts/js5_recover.py`, `out/seeded/stale/recovery_proposal.json` | The Zoox posting moved to "skipped: dead at release". 5 postings for review; new fingerprint `a91a40ca…` |
+| **5. The old yes on the recovery** | `out/seeded/stale/gate_log.jsonl` | **Refused:** "the approval on record is for a different proposal" |
+| **6. My review** of the recovery | `out/seeded/stale/approvals.jsonl` (19:30:35 UTC, interactive, Ethan Gomes) | I approved the 5 |
+| **7. The recovery release** | `out/seeded/stale/approved_shortlist_a91a40ca.md` | All 5 answered 200 at release, and 5 were released. Samsara is still held back |
+
+**Against my prediction:** every point held. The gate refused, named the posting, released nothing, and logged the real 404. The
+recovery needed my new approval, because the old one was refused on it. None of the "would prove me wrong" cases happened.
+
+**What I didn't predict:**
+- **The demonstration itself exposed two bugs in the gate script.** It crashed on a proposal path and on an output folder given
+  relative to the repo. The first crash happened before anything was written. The second came after the release had been logged and
+  the file written, on the final print line. Both were fixed.
+- **My review of the recovery took about a minute.** The recovery is only as careful as the person approving it, and a quick yes is
+  still a yes. Nothing in the gate can tell a careful review from a hurried one.
+
+**What this does not show:**
+- a posting closing on its own; the 404 came from a substituted URL, even though the request and the 404 were real
+- what happens to the 2 escalated Samsara postings, which still wait for an answer that only the employer or an advisor can give

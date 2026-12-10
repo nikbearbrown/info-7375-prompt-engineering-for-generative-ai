@@ -35,7 +35,7 @@ def main():
         sys.exit("refused: a dry-run proposal is never released")
     approvals_path = Path(a.approvals) if a.approvals else run / "approvals.jsonl"
     approvals = [json.loads(l) for l in approvals_path.read_text().splitlines()] if approvals_path.exists() else []
-    out = Path(a.out_dir) if a.out_dir else run
+    out = Path(a.out_dir).resolve() if a.out_dir else run
     out.mkdir(parents=True, exist_ok=True)
     budgets = json.loads((ROOT / "config" / "budgets.json").read_text())
     js4 = json.loads((ROOT / "config" / "js4_budgets.json").read_text())
