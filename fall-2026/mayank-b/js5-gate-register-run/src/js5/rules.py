@@ -58,7 +58,7 @@ def decide(posting: dict, raw_job: dict, ats: str, status: str, cfg: dict) -> di
     if status == "dead":
         return done("skip", "1-dead", "posting is gone (404 or missing from the fresh board list)")
     if rec["verdict"] != "keep":
-        return done("skip", "2-filter", f"JS4 filter v0.2 {rec['verdict']}: {rec['reason']}")
+        return done("skip", "2-filter", f"filter {rec['filter_version']} {rec['verdict']}: {rec['reason']}")
     if not rec["role_match"]:
         w = _word(title, sr["topic_only_title_words"])
         if not w:

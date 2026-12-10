@@ -60,14 +60,6 @@ class RuleTests(unittest.TestCase):
         self.assertEqual((r["rule"], r["sponsorship"]), ("8-keep", "case-by-case"))
         self.assertEqual(decide(post())["sponsorship"], "none")
 
-    @unittest.expectedFailure
-    def test_h1b_wording_KNOWN_GAP(self):
-        """KNOWN GAP inherited from JS4 (found 2026-12-10 by this file's first run): textnorm.norm() rewrites
-        'H-1B' as 'h - 1b', so no claim-rules pattern containing 'h-1b' can ever match. 0 of the 2026-11-30
-        postings mention H-1B, so no recorded result changed. Not fixed: the claim rules are JS4's, copied
-        unchanged (APPROVAL.md §5); fixing them is Mayank's decision (notes/PROGRESS.md)."""
-        self.assertEqual(decide(post(text=BODY + "We do not sponsor H-1B visas."))["rule"], "5-no-sponsorship")
-
     def test_executive_sponsors_is_not_visa(self):
         self.assertEqual(decide(post(text=BODY + "You will work with executive sponsors."))["sponsorship"], "none")
 

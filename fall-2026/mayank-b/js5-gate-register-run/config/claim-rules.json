@@ -1,14 +1,14 @@
 {
   "_source": "PLAN.md §3, the independent reading S7 uses for sponsorship. Drafted by Claude Code on 2026-11-30 from the employer sentences in the day-1 (REPLAYED) postings; Mayank approves it with the plan, and S0 hashes this file. Patterns are Python regexes, matched on the normalized text (dashes -> '-', curly quotes -> straight, whitespace collapsed, case-folded). Every pattern is written in the employer's voice about visas, work authorization or immigration, so 'executive sponsors' (HubSpot) and 'sponsor' as a noun for a person cannot match.",
-  "version": "0.2",
+  "version": "0.2-js5.1",
   "sponsorship": {
     "does-not-sponsor": [
       "without (?:the need for )?(?:current or future )?(?:employer |visa )?sponsorship",
-      "(?:not|unable to|cannot|can't|will not|won't|do not|don't|does not|doesn't) (?:currently )?(?:be able to )?(?:provide|offer|support)? ?(?:visa |immigration |work visa |h-1b )sponsorship",
-      "(?:not|unable to|cannot|can't|will not|won't|do not|don't|does not|doesn't) (?:currently )?sponsor (?:visas|work visas|employment visas|h-1b|immigration)",
-      "no (?:visa |immigration |h-1b )sponsorship (?:is )?(?:available|offered|provided)",
+      "(?:not|unable to|cannot|can't|will not|won't|do not|don't|does not|doesn't) (?:currently )?(?:be able to )?(?:provide|offer|support)? ?(?:visa |immigration |work visa |h(?: - |-| )?1b )sponsorship",
+      "(?:not|unable to|cannot|can't|will not|won't|do not|don't|does not|doesn't) (?:currently )?sponsor (?:visas|work visas|employment visas|h(?: - |-| )?1b|immigration)",
+      "no (?:visa |immigration |h(?: - |-| )?1b )sponsorship (?:is )?(?:available|offered|provided)",
       "sponsorship (?:is )?not (?:available|offered|provided)",
-      "(?:not|unable to|cannot|can't) (?:currently )?(?:be )?able to sponsor (?:visas|work visas|employment visas|h-1b)(?! for every)",
+      "(?:not|unable to|cannot|can't) (?:currently )?(?:be )?able to sponsor (?:visas|work visas|employment visas|h(?: - |-| )?1b)(?! for every)",
       "(?:are|is) not currently able to sponsor"
     ],
     "case-by-case": [
@@ -17,12 +17,14 @@
       "case-by-case (?:basis )?(?:for )?(?:visa |immigration )?sponsorship"
     ],
     "sponsors": [
-      "we (?:do |will |can )?sponsor (?:visas|work visas|h-1b)",
-      "(?:visa|immigration|h-1b) sponsorship (?:is )?(?:available|offered|provided)"
+      "we (?:do |will |can )?sponsor (?:visas|work visas|h(?: - |-| )?1b)",
+      "(?<!no )(?:visa|immigration|h(?: - |-| )?1b) sponsorship (?:is )?(?:available|offered|provided)"
     ],
     "precedence": "If case-by-case matches, it wins over sponsors (Anthropic's text says both 'We do sponsor visas!' and 'not able to sponsor visas for every role'). If does-not-sponsor matches together with sponsors or case-by-case, the reading is 'mixed' and S7 returns unverifiable for Mayank to read."
   },
   "_changes": [
-    "0.2 (2026-11-30, PLAN §10 change 1, decision E1): added the does-not-sponsor pattern for \"not currently able to sponsor visas\" (day-1 Anthropic Fellows 5183051008, where the v0.1 rules missed a correct Claude claim). It must not match Anthropic's 'aren't able to successfully sponsor visas for every role', which stays case-by-case (tests/test_checker_v03.py)."
+    "0.2 (2026-11-30, PLAN §10 change 1, decision E1): added the does-not-sponsor pattern for \"not currently able to sponsor visas\" (day-1 Anthropic Fellows 5183051008, where the v0.1 rules missed a correct Claude claim). It must not match Anthropic's 'aren't able to successfully sponsor visas for every role', which stays case-by-case (tests/test_checker_v03.py).",
+    "0.2-js5.1 (2026-12-10, JS5, Mayank: 'fix H-1B gap now'): textnorm.norm() rewrites 'H-1B' as 'h - 1b', so no pattern written 'h-1b' could match. Every 'h-1b' became 'h(?: - |-| )?1b' (matches 'h - 1b', 'h-1b', 'h 1b', 'h1b'). Tests written first: tests/test_fixes_20261210.py (notes/fixes-tests-before-2026-12-10.txt). JS4's own copy is unchanged.",
+    "0.2-js5.1, second part (2026-12-10): the 'sponsors' pattern '(visa|immigration|h-1b) sponsorship is available' also matched inside 'No visa sponsorship is available', so a plain does-not-sponsor sentence read as 'mixed' (deferred, never skipped). Added the lookbehind (?<!no ). 0 postings in the 2026-11-30 data or the JS5 runs carry 'no … sponsorship' wording, so no recorded result changes. Test first: tests/test_fixes_20261210.py::test_no_visa_sponsorship_is_not_mixed."
   ]
 }

@@ -30,9 +30,11 @@ def text_sha256(text: str | None) -> str | None:
 
 
 def item_fields(board: str, p: dict, status: str) -> dict:
-    """The data fields the fresh check at the effect boundary re-derives independently (fresh.py)."""
+    """The data fields the fresh check at the effect boundary re-derives independently (fresh.py).
+    No 'updated' timestamp: Mayank, 2026-12-10 (APPROVAL.md §12 change 2), a bulk timestamp touch with no text
+    change must not void an approval. The text hash, title, location, URL and liveness still bind."""
     return {"board": board, "id": p["id"], "title": p["title"].strip(), "location": p["location"], "url": p["url"],
-            "updated": p["updated"], "text_sha256": text_sha256(p.get("text")), "status": status}
+            "text_sha256": text_sha256(p.get("text")), "status": status}
 
 
 def raw_jobs(body: bytes) -> dict:
@@ -109,10 +111,10 @@ def review_md(p: dict) -> str:
          f"Expiry: {p['expires_policy']} · budget {p['budget_items_per_review']} items per review", "",
          "Boards: " + "; ".join(f"{b['board']} HTTP {b['http_status']} ({b['postings'] if b['postings'] is not None else b['error']})" for b in p["scope"]["boards"]), "",
          f"## The {len(p['items'])} postings this approval covers", "",
-         "| # | Posting | Location | Sponsorship (text) | Updated | Why kept |", "|---|---|---|---|---|---|"]
+         "| # | Posting | Location | Sponsorship (text) | Why kept |", "|---|---|---|---|---|"]
     for i, it in enumerate(p["items"], 1):
         sp = it["sponsorship"] + (f": “{it['sponsorship_spans'][0]}”" if it["sponsorship_spans"] else "")
-        L.append(f"| {i} | [{_cell(it['title'])}]({it['url']}) · {it['board']} {it['id']} | {_cell(it['location'])} | {_cell(sp)} | {it['updated']} | {_cell(it['why'])} |")
+        L.append(f"| {i} | [{_cell(it['title'])}]({it['url']}) · {it['board']} {it['id']} | {_cell(it['location'])} | {_cell(sp)} | {_cell(it['why'])} |")
     L += ["", f"## Queued, NOT covered by this approval ({len(p['queued'])})", ""]
     L += [f"- {it['title']} · {it['board']} {it['id']}" for it in p["queued"]] or ["- none"]
     L += ["", f"## Held by the agent ({len(p['held'])}): not on the list", ""]

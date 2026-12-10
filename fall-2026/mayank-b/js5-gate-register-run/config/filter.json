@@ -1,6 +1,6 @@
 {
-  "_source": "Machine copy of FILTER.md v0.2: v0.1 with ONE change, the exclude word 'Lead' cut, because the reject audit's only wrong reject (R08) was rejected by it. Everything else unchanged.",
-  "version": "0.2",
+  "_source": "Machine copy of FILTER.md v0.2: v0.1 with ONE change, the exclude word 'Lead' cut, because the reject audit's only wrong reject (R08) was rejected by it. Everything else unchanged. JS5 change 0.2-js5.1 (2026-12-10, Mayank: 'NYC jobs are fine as relocation is fine'): location.same_place maps Notion's spelled-out city names to the accepted pieces (New York, New York / New York, NY -> New York City, NY; San Francisco, California -> San Francisco, CA; Boston, Massachusetts -> Boston, MA). The SF and Boston entries are Claude Code's extension of the same rule, for Mayank to confirm. JS3's filter.location_check already supports same_place.",
+  "version": "0.2-js5.1",
   "date": "2026-11-25",
   "role_words_title": [
     "AI Engineer",
@@ -60,7 +60,13 @@
       "United States",
       "US-Remote"
     ],
-    "remote_us_rule": "a piece containing the whole words 'Remote' and 'United States' (JS1)"
+    "remote_us_rule": "a piece containing the whole words 'Remote' and 'United States' (JS1)",
+    "same_place": {
+      "New York, New York": "New York City, NY",
+      "New York, NY": "New York City, NY",
+      "San Francisco, California": "San Francisco, CA",
+      "Boston, Massachusetts": "Boston, MA"
+    }
   },
   "ignore_words_by_board": {},
   "close_call_score": 2

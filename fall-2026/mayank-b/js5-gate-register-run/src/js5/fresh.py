@@ -17,7 +17,7 @@ from jsa.boards import html_to_text
 
 from .proposal import text_sha256
 
-DATA_FIELDS = ("board", "id", "title", "location", "url", "updated", "text_sha256", "status")
+DATA_FIELDS = ("board", "id", "title", "location", "url", "text_sha256", "status")   # no 'updated' (APPROVAL.md §12 change 2)
 
 
 def _gh_fields(board: str, j: dict) -> dict:
@@ -25,7 +25,7 @@ def _gh_fields(board: str, j: dict) -> dict:
     text = html_to_text(j["content"]) if isinstance(j.get("content"), str) and j["content"].strip() else None
     return {"board": board, "id": str(j.get("id")), "title": str(j.get("title") or "").strip(),
             "location": loc.get("name", "") if isinstance(loc, dict) else "", "url": j.get("absolute_url", ""),
-            "updated": j.get("updated_at"), "text_sha256": text_sha256(text), "status": "live"}
+            "text_sha256": text_sha256(text), "status": "live"}
 
 
 def _ashby_fields(board: str, j: dict) -> dict:
@@ -33,11 +33,11 @@ def _ashby_fields(board: str, j: dict) -> dict:
     loc = "; ".join(x for x in locs if x) + ("; Remote" if j.get("isRemote") else "")
     text = j["descriptionPlain"] if isinstance(j.get("descriptionPlain"), str) and j["descriptionPlain"].strip() else None
     return {"board": board, "id": str(j.get("id")), "title": str(j.get("title") or "").strip(), "location": loc,
-            "url": j.get("jobUrl", ""), "updated": j.get("publishedAt"), "text_sha256": text_sha256(text), "status": "live"}
+            "url": j.get("jobUrl", ""), "text_sha256": text_sha256(text), "status": "live"}
 
 
 def dead(board: str, pid: str, how: str) -> dict:
-    return {"board": board, "id": pid, "title": None, "location": None, "url": None, "updated": None,
+    return {"board": board, "id": pid, "title": None, "location": None, "url": None,
             "text_sha256": None, "status": f"dead ({how})"}
 
 

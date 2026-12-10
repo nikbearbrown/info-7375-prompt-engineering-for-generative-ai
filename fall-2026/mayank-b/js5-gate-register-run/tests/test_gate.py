@@ -133,7 +133,7 @@ class GateTests(unittest.TestCase):
         self.assertEqual(r["outcome"], "refused")
         self.assertTrue(any("fingerprint mismatch" in x for x in r["reasons"]))
         fields = {(c["id"], c["field"]) for c in r["changes"]}
-        self.assertEqual(fields, {("102", "updated"), ("102", "text_sha256")})
+        self.assertEqual(fields, {("102", "text_sha256")})   # 'updated' no longer binds (APPROVAL.md §12 change 2)
         self.assertFalse((self.root / "shortlist").exists())
 
     def test_dead_posting_refused(self):

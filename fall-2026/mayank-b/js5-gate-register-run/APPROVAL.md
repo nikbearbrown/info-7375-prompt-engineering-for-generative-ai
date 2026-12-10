@@ -155,3 +155,20 @@ These were added by Claude Code while writing this file. The questions did not d
 5. §6: queued postings are listed in the output file as not reviewed.
 
 **Mayank's answer (2026-12-10): "Accept all 5"**, recorded in [notes/answers-chat-2026-12-10.txt](notes/answers-chat-2026-12-10.txt), second exchange. From this point these five are his decisions, drafted by Claude Code.
+
+## 12. Changes after JS5-CP1
+
+Each change is logged here and never edited into the sections above. A change to `config/` or to the rule code changes the scope hashes, so every earlier approval stops counting (§2).
+
+1. **2026-12-10, after the F1 run (JS5-CP5).** Mayank: "fix H-1B gap now" and "NYC jobs are fine as relocation is fine" ([notes/f1-chat-2026-12-10.txt](notes/f1-chat-2026-12-10.txt)).
+   - `config/claim-rules.json` 0.2 → 0.2-js5.1, in two parts:
+     - (a) H-1B patterns now match the normalized "h - 1b";
+     - (b) the positive pattern no longer matches inside "No visa sponsorship is available". Part (b) was found by the tests for (a).
+   - `config/filter.json` 0.2 → 0.2-js5.1: Notion-style city names map to the accepted pieces. The SF and Boston entries are Claude Code's extension of the same rule, for Mayank to confirm.
+   - The tests were written first, and the runs before and after are kept in `notes/fixes-tests-{before,after}-2026-12-10.txt`.
+   - In the saved data, no posting mentions H-1B or uses "no … sponsorship" wording, so (a) and (b) change no recorded result. The location change does change results; see the post-fix evaluation run.
+2. **2026-12-10, the decision revised after testing (JS5-CP5).** Mayank chose "Drop 'updated' (Recommended)" ([notes/answers-chat-2026-12-10.txt](notes/answers-chat-2026-12-10.txt), third exchange).
+   - **Why:** the F1 run showed all 10 approved postings changed only their `updated` timestamp. 49 Anthropic postings share the bulk timestamp `2026-12-01T13:29:50-05:00`, with no text change. See [CONTROLLED-FAILURE.md §6](CONTROLLED-FAILURE.md).
+   - **What changed:** posting items no longer carry `updated`. The fingerprint still binds the text hash, title, location, URL, liveness and the whole rest of the proposal (§3). The review sheet no longer shows the timestamp, so what Mayank sees and what binds stay the same set.
+   - **Tests:** written first. `TimestampTests` in `tests/test_fixes_20261210.py`: before the change, 1 failed; after it, 40/40 passed.
+   - **Superseded:** the live proposal built before this change, `P-20261210T094409Z-live` (fingerprint f4da673f…), was never decided. It is kept as a record, with a `.SUPERSEDED.txt` note.
