@@ -1,0 +1,20 @@
+{
+ "_note": "APPROVAL.md section 3. The boards, captures and inputs one proposal is bound to. Only Aditya may change this file. Any change gives a new fingerprint.",
+ "rules_version": "S1",
+ "expiry_hours": 168,
+ "attention_budget": 5,
+ "boards": [
+  {"provider": "greenhouse", "board": "databricks", "file": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz"},
+  {"provider": "greenhouse", "board": "figma", "file": "raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz"},
+  {"provider": "ashby", "board": "notion", "file": "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz"}
+ ],
+ "per_job": [
+  "raw/live/per_job/20261206T205652Z_live_perjob_databricks_6865698002.json.gz",
+  "raw/live/per_job/20261206T205652Z_live_perjob_databricks_8878946002.json.gz"
+ ],
+ "carried_forward": "config/watchlist.json",
+ "persona": "resume/priya-nair.resume.example.json",
+ "supplement": "persona/js5_supplement.json",
+ "filter": "filters/v1.1.json",
+ "boilerplate": "filters/boilerplate_segments.json"
+}
