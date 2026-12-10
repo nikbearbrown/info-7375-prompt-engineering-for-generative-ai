@@ -9,4 +9,4 @@ The first release, under the v1.0 rules, held back the 2 Samsara postings
 ([`approved_shortlist_c38df52e.md`](../out/2026-12-10/approved_shortlist_c38df52e.md) <!-- says: "Held back, needs someone else" -->).
 
 **What it says about itself** is in [REPORT.md](../REPORT.md) <!-- says: "The gate released 8 postings" -->. Every claim there is traced in
-[CLAIMS.md](../CLAIMS.md) <!-- says: "## The graph" -->.
+[CLAIMS.md](../CLAIMS.md) <!-- says: "C16 (the 89-second approval)" -->.

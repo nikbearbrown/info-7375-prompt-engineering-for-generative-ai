@@ -70,3 +70,18 @@ recovery needed my new approval, because the old one was refused on it. None of 
 **What this does not show:**
 - a posting closing on its own; the 404 came from a substituted URL, even though the request and the 404 were real
 - what happens to the 2 escalated Samsara postings, which still wait for an answer that only the employer or an advisor can give
+
+## 3. What the review found in these records (AUDIT.md)
+
+- **When the prediction was written:**
+  - it was committed at 14:23:37 ET (`ec7f8d8`), after the proposal run of 14:22 ET
+  - it quotes that run's 404 for the student posting, which JS4 had already found gone on 2026-12-06
+  - it came before the trigger, the approval and the release
+
+  So it was written before the failure was run, but not before every run of the day.
+- **A staged fact in a record.** `out/seeded/stale/recovery_proposal.json` says the Zoox posting was "dead at release … (404)". That
+  is what the gate saw in the SEEDED trigger, not a fact about the posting: the posting was live, and answered 200 at both later
+  releases.
+- **An unlabeled seeded file.** `out/seeded/stale/approved_shortlist_a91a40ca.md` does not say SEEDED, although its folder and
+  proposal do. Releases from a SEEDED proposal are labeled from now on (`tests/test_js5_release.py`). This file is left as it was
+  written.

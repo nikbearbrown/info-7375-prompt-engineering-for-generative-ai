@@ -12,12 +12,12 @@ institutional data-classification policy, and I say so rather than cite one I ha
 
 | Source or file | Label | Where it is stored | How long it is kept | How it is deleted |
 |---|---|---|---|---|
-| **Job postings**: the raw Greenhouse and Lever API responses in `snapshot/2026-11-25/`, `2026-12-06/` and `2026-12-10/` | **Public.** Published by the employers on public endpoints. **But see §4:** the text of at least 3 postings names an employee ("report to …"), and 4 company accessibility inboxes appear (role addresses, not people) | This repo (gzipped, with a sha256 per file), and the course repository once submitted | Until the course is graded | Delete the local repo folders. The course-repo copy is under the instructor's control: removal is requested through them |
+| **Job postings**: the raw Greenhouse and Lever API responses in `snapshot/2026-11-25/`, `2026-12-06/` and `2026-12-10/` | **Public.** Published by the employers on public endpoints. **But see §4:** the text of at least 4 postings names a person they would report to (`out/2026-12-10/named_person_scan.json`: posting IDs only, a lower bound), and 4 company accessibility inboxes appear (role addresses, not people) | This repo (gzipped, with a sha256 per file), and the course repository once submitted | Until the course is graded | Delete the local repo folders. The course-repo copy is under the instructor's control: removal is requested through them |
 | **Liveness lookups**: `out/*/lookups_*.jsonl` | Public: URLs, HTTP statuses, times and the sha256 of each response body | This repo | Until grading | As above |
 | **Derived results**: the proposal, the evaluation and skip rate, the gate log, the released shortlists, under `out/` | Public-derived: titles, locations, scores and quoted sentences from public postings | This repo | Until grading | As above |
 | **The persona Evan Gordon**: `persona/evan-gordon.resume.json` | **Synthetic.** A fictional person: an `example.com` email, a 555 phone number, fictional employers. My real résumé is never used | This repo | Until grading | As above |
 | **My labels**: `labels/labels.csv` (72 postings, from JS3) | **Personal:** my own judgments about public postings | This repo | Until grading | As above |
-| **Approvals**: `out/2026-12-10/approvals.jsonl`, `out/seeded/stale/approvals.jsonl` | **Personal:** my name, my decisions and their times | This repo | Until grading | As above |
+| **Approvals**: `out/2026-12-10/approvals.jsonl`, `out/2026-12-10-v1.1/approvals.jsonl`, `out/2026-12-10-v1.5/approvals.jsonl`, `out/seeded/stale/approvals.jsonl` | **Personal:** my name, my decisions and their times | This repo | Until grading | As above |
 | **Git commit metadata** | **Personal:** my name and university email, recorded by git on every commit | This repo's history, and the public course repository once pushed | Indefinitely once pushed: git history isn't easily erased | Locally by deleting the repo. For the course repo, only through the instructor. I accept this as the cost of submitting through GitHub |
 | **The SEEDED fixtures**: `eval/seeded_fool.json`, `out/seeded/` | **Synthetic:** postings I made up to test the agent | This repo | Until grading | As above |
 | **Claude Code session logs** | Personal (my prompts) | Claude Code's own local storage on my machine, **not** in this repo or the submission | Governed by Claude Code, not by this project | Outside this project |
@@ -55,7 +55,7 @@ The agent may **never**:
 |---|---|---|---|
 | **Me** (owner and approver) | My name and decisions in the approvals; my name and university email in the commit metadata; my labels | Mine: I chose to submit through GitHub | — |
 | **"Evan Gordon"** | The persona the agent searches for | **None, and none is possible: he is simulated, and simulated people are not consent.** Nothing here says anything about a real candidate. A real person in his place would need to agree to their data being used | — |
-| **Employees named in posting text** | At least 3 postings name a person in a "report to …" sentence (e.g. `greenhouse:databricks:8943772002`). My scan looked only for that phrasing, so others may exist | **They did not consent.** Their employer published the text. The agent stores it only inside the raw posting, never extracts it, and this register deliberately does not repeat their names | By opening an issue on the course GitHub repository, or contacting the course's instructor. I would remove the snapshot, or the posting from it, and record the removal |
+| **Employees named in posting text** | At least 4 distinct postings across the three snapshots (2 in each of the later two) name a person in a "report to …" or "report into …" sentence (`out/2026-12-10/named_person_scan.json`, IDs only). My first scan found only 3, because it missed "report into"; the review caught that. Other phrasings are not searched, so this is a lower bound | **They did not consent.** Their employer published the text. The agent stores it only inside the raw posting, never extracts it, and this register deliberately does not repeat their names | By opening an issue on the course GitHub repository, or contacting the course's instructor. I would remove the snapshot, or the posting from it, and record the removal |
 | **Employers** | Their public postings, and the agent's verdicts on them (skipped, dead, escalated) | Their postings are public. They did not consent to being scored | The same route. Every verdict traces to a quoted sentence and a recorded lookup, so a contested result can be checked and corrected |
 
 ## 5. Deferral: when the right output is "stop and ask a person"
@@ -78,16 +78,24 @@ The agent may **never**:
 **The case that happened: Spotify's board.** On 2026-12-10, Spotify's board answered with an empty list; it had 110 postings on 2026-12-06. The
 agent records "0 postings, needs review", never "no jobs".
 
-I asked for a re-check through the agent's own allow-listed fetcher (`out/2026-12-10/spotify_recheck.jsonl`, 3 requests, 75 minutes
+I asked for a re-check through the agent's own allow-listed fetcher (`out/2026-12-10/spotify_recheck.jsonl`, 3 requests, 18 minutes
 later):
 - the board list was still empty
 - two Spotify postings that were live on 2026-12-06 both answered **404 "Document not found"**
 
 So the jobs are gone from this Lever address, not just hidden from its list. But Spotify's own hiring pages still name Lever as its
-system, so the likeliest explanation, unconfirmed, is that the jobs moved to a different address.
+system (a web search by Claude on 2026-12-10, not a request by the agent; the pages are listed in SOURCES.md), so the likeliest explanation, unconfirmed, is that the jobs moved to a different address.
 
 **The agent may not look there:** its allow-list holds only `api.lever.co` and `boards-api.greenhouse.io`. Finding out takes a person,
 for example opening Spotify's careers site in a browser. Adding another host would be my decision, logged as a GATE change. It would
 also need a new snapshot, proposal and approval.
 
 **Until then:** the approved scope records Spotify as "0 postings, needs review", and Spotify's jobs are simply not covered.
+
+**A third board that returned nothing: Kraken.** Kraken's Lever board answered 404 on 2026-12-06 and again on 2026-12-10; on
+2026-11-25 it was live but empty. The agent records it as "not observed", never as "no jobs", and Kraken's jobs are not covered. The
+2026-12-10 collection is therefore marked "incomplete" in its manifest:
+- 10 boards were configured
+- 7 answered with postings
+- Spotify answered empty
+- Kraken and the deliberate test board answered 404

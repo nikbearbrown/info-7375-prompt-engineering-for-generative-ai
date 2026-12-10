@@ -23,6 +23,7 @@ import js5_propose as P  # noqa: E402
 def release_markdown(p, d, at):
     items = {i["key"]: i for i in p["shortlist"]}
     L = [f"# Approved shortlist ({p['scope']['snapshot']}, {p['scope']['filter_version']})", "",
+         f"**SEEDED:** {p['SEEDED']}" if p.get("SEEDED") else "Not seeded: a real proposal.", "",
          f"Fingerprint `{d['fingerprint']}` · released {at} · every posting below answered 200 at release time.", "",
          "| # | Posting | Location | Score | Sponsorship | Link |", "|---|---|---|---|---|---|"]
     for n, k in enumerate(d["released"], 1):

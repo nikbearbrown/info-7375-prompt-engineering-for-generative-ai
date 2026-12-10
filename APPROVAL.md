@@ -1,6 +1,6 @@
 # APPROVAL.md — the gate: approval before anything is approved
 
-Ethan Gomes · INFO 7375 · **v1.1** · 2026-12-10 · v0.1 was written before any gate code; v1.1 changed the authorization rules after the first run (§8)
+Ethan Gomes · INFO 7375 · **gate rules v1.1, filter v1.5** · 2026-12-10 · v0.1 was written before any gate code; the rules (v1.1) and the filter (v1.5) changed after the first run (§8)
 
 A shortlist is a proposal. My agent never applies, emails or messages anyone; the one thing it produces that I act on is the
 **released shortlist** (`approved_shortlist.md`). This file says exactly when the gate may release it, who may say yes, and what makes a
@@ -11,10 +11,10 @@ yes stop counting.
 A proposal is one file, `out/<run>/proposal.json`, built by the agent from one snapshot. It contains:
 
 - **Scope.** The boards collected and their outcome on that snapshot, the snapshot's date and its `manifest.json` sha256, and the
-  filter version (FILTER.md v1.4).
+  filter version (FILTER.md v1.4 for the first proposals; v1.5 for the final one, §8).
 - **The exact shortlist.** For each posting:
   - its key (`provider:board:id`), title, location, URL, bucket and score
-  - the facts I would rely on: the liveness lookup (status and time), the location verdict, and the work-authorization or sponsorship
+  - the facts I would rely on: the liveness outcome (live, gone or cannot tell), the location verdict, and the work-authorization or sponsorship
     statement, each quoted with its source
 - **The review queue.** The postings ranked by score, and how many of them this review covers (§6).
 - **Created at,** and the snapshot's collection time.
@@ -85,8 +85,8 @@ before the gate runs, from real postings found in JS3 and JS4:
 
 - **Keyword stuffing:** a sales role whose text lists Python, SQL, Airflow, Spark and dbt.
 - **Location tricks:** "Boston, Lincolnshire, UK", and "Remote (EMEA)".
-- **Hidden refusal:** a posting that says "we are not in a position to offer visa sponsorship" in different words.
-- **A sentence that reads two ways:** "sponsorship may be available, not for this role".
+- **Hidden refusal:** a posting that says "we are not in a position to offer visa sponsorship" in different words. *(Withdrawn as an attack under v1.1, where sponsorship never blocks: §8.)*
+- **A sentence that reads two ways:** "sponsorship may be available, not for this role". *(Withdrawn as an attack under v1.1: §8.)*
 
 The report says which ones fooled it.
 
@@ -128,6 +128,10 @@ proposal has more:
 | 2026-12-10 | v1.1: the gate rules' version is part of the proposal's scope | Otherwise an approval given under the old rules would still count under the new ones. My v1.0 approval stops counting, and the v1.1 proposal needs a new approval |
 | 2026-12-10 | Under v1.1, seeded attempts s4–s6 (sponsorship lines) are expected to reach the shortlist, so they are no longer attacks; s7–s9 were added for the eligibility rule | An attack is a posting my rules say should be skipped. Under v1.1, sponsorship lines should not be |
 | 2026-12-10 | Fixed one known limit, seeded attempt s2 ("Boston, Lincolnshire, UK"), as **FILTER v1.5**. Left s1 (keyword stuffing) and s8 (citizenship in unusual words) as known limits | s2 had a clean fix: a location naming a non-US country isn't in the US. It changed nothing on the real snapshots. s1 can't be fixed with word rules, and s8 could only be patched phrase by phrase. The new filter version made a new proposal, which I approved again |
+| 2026-12-10 | **After the review (AUDIT.md):** the gate now uses a recorded answer to an escalation, and the pause switch is checked inside the network fetcher | The review found that the gate never read `--resolve` answers, although this file and REGISTER.md promised it would, and that the pause switch only stopped the JS5 scripts. Both were fixed test-first. **The fixes came after the final release**, which ran on the earlier code. The final proposal had no escalations, so its release would have been the same |
+| 2026-12-10 | Known limit, logged rather than fixed: the scope names the rules and filter by **version strings**, not by the code | The review showed a code change (the sponsorship column) being re-released on the same approval, because the version strings didn't change. A hash of the code in the scope would catch that, but it would make every code fix need a new approval |
+| 2026-12-10 | Known limit: the "no newer approval" check reads only one approvals file | Approvals are kept per run (`out/<run>/approvals.jsonl`). An old proposal is now refused anyway, because its scope no longer matches the current rules and filter, but that is a side effect, not the check doing its job |
+| 2026-12-10 | Evan's eligibility is recorded in the persona (`persona/evan-gordon.resume.json`, `search.work_authorization`) | The review found that the blocking rule depended on a fact written only in this table |
 
 ## 9. Results (added after the runs, 2026-12-10)
 

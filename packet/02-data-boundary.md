@@ -1,6 +1,6 @@
 # 2. Data boundary
 
-**What it may touch, and how each item is labeled,** is in [REGISTER.md §1](../REGISTER.md) <!-- says: "## 1. Data" -->: job postings (public),
+**What it may touch, and how each item is labeled,** is in [REGISTER.md §1](../REGISTER.md) <!-- says: "the raw Greenhouse and Lever API responses" -->: job postings (public),
 Evan (synthetic), my labels and approvals (personal), and git metadata (personal, and public once pushed).
 
 **What never crosses the boundary:** my real résumé, credentials, and anyone's contact details. The never-list is in
