@@ -1,0 +1,30 @@
+Build 5 is done: the full suite passes with 693 tests, OK, the count you expected. The expiry row now fails a check or an approval made before the window opens. No existing test needed attention under point 4, tools/approve.py is unchanged, and nothing is committed.
+
+(a) Files
+
+Changed
+
+tools/gate.py: _expiry_row now tests both ends of the window. Before the window: "not yet in its window: clock [time], now [time]", or "observation time [time]" for a proposal with an observation time. After it closes: today's "expired: observed …, expiry …", unchanged. It also imports timezone, and the comment on EXPIRY is updated.
+tests/test_gate_cases.py: adds test_C15_a_constructed_clock_after_the_approval_fails_expiry, test_C16_a_typed_line_and_copy_for_a_clock_after_the_check_fail_expiry, and the helper ahead() they share. No existing test changed.
+agent/__init__.py, agent/__main__.py, agent/run.py: CONTRACT.md is now v0.26; GATE.md stays v0.8.
+tests/test_summary_run.py: the one version-pin test now expects v0.26 / v0.8, and its docstring records the old pin.
+
+Unchanged: tools/approve.py. The row alone produces both cases' lines. At approve, any verdict other than approvable already appends a refused line with the failed rows and saves no copy. At check, a failed row already appends a refused line.
+
+(b) Tests
+
+python3.13 -B -m unittest discover -s tests ran 693 tests, OK: 691 before, plus C15 and C16.
+
+(c) Decisions
+The window's bounds. The row holds when the observation time (or the clock) ≤ now ≤ 48 hours after it. "Not yet" is checked first; then the close is checked exactly as before.
+How "now" is written in the detail. In UTC to the second, the way approvals.tsv writes its time, with Z when the header used Z (as the expiry time already is). The system clock carries microseconds, which would otherwise appear in the real command's detail. Truncating only ever moves "now" earlier, so the detail never shows a "now" equal to or later than a whole-second clock.
+The constructed proposal for C15 and C16 is built the way C10 builds one: a constructed scope, the state "none — constructed", and a labeled clock. The clock is one second after the time of the command: 2026-12-05T11:00:01Z against 11:00:00Z.
+C16's hand-typed line acknowledges "constructed". It is built with F6's helpers (hand_line, hand_copy), with acknowledgements=("constructed",), so that expiry is the only row that fails. Without it, the constructed row would fail too, which is C10's case. F6 itself builds a non-constructed proposal, so it passes no acknowledgements.
+Citations stay. tools/check_claims.py's "CONTRACT.md v0.24 items 1-7" and the other item citations name the section that defines each tool, as v0.25 item 3 accepted for the harness.
+(d) Ambiguities
+"now [time]" doesn't say how precise the time is. I wrote it to the second (decision 2).
+"As F6 builds them" in C16. F6's line carries no acknowledgements, but a constructed proposal needs "constructed" in its line, or C16 would fail two rows instead of one. I passed it through F6's own helper (decision 4).
+No case tests the observation-time wording. A scratch check (no files changed) confirmed it: one second before T gives "not yet in its window: observation time 2026-12-05T10:00:00Z, now 2026-12-05T09:59:58Z". Exactly T and exactly T + 48 h hold, and T + 48 h + 1 s gives today's "expired" text.
+(e) Point 4: no existing test needed attention
+
+Before changing the gate, I ran the whole suite from a scratch script that wrapped the expiry row; it wrote no project files. Across 691 tests the row was called 62 times. Not one call came before its proposal's window opened. After the change, all 691 existing tests still pass unchanged.

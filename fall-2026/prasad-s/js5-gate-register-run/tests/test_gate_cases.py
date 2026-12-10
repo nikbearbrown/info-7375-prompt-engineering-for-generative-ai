@@ -525,6 +525,43 @@ class C_Predicate(GateCase):
         approved, first, second = self.lines()
         self.assertEqual([(l.event, l.failed) for l in (first, second)], [("refused", ["expiry"])] * 2)
 
+    def ahead(self):
+        """A constructed proposal, built as C10's is, whose labeled clock is one second after self.now."""
+        clock = (self.now + SECOND).strftime("%Y-%m-%dT%H:%M:%SZ")
+        scope = [P.scope_line(ACME, "constructed", [("seed", RESPONSES[ACME], self.sha(RESPONSES[ACME]))])]
+        path = self.proposal(name="proposal-constructed-1.md", scope=scope, state="none — constructed",
+                             observation=P.observation_line(clock=clock, set_by="the proposal tool"),
+                             exit_line="none — no run (built by the proposal tool, constructed)")
+        return path, f"not yet in its window: clock {clock}, now {self.now.strftime('%Y-%m-%dT%H:%M:%SZ')}"
+
+    def test_C15_a_constructed_clock_after_the_approval_fails_expiry(self):
+        """v1.3, the review's F7: the window opens at the clock (APPROVAL.md v2.6 §1)."""
+        path, detail = self.ahead()
+        self.assertEqual(detail, "not yet in its window: clock 2026-12-05T11:00:01Z, now 2026-12-05T11:00:00Z")
+        code, out = self.approve(path, "constructed")
+        self.assertEqual(code, 1, out)
+        self.assertIn("refused: failed rows: expiry", out)
+        (line,) = self.lines()
+        self.assertEqual((line.event, line.failed), ("refused", ["expiry"]))
+        self.assertEqual(line.detail["failed"]["expiry"], detail)
+        self.assertEqual([l for l in self.lines() if l.event == "approved"], [])
+        self.assertEqual(self.copies(), [])
+
+    def test_C16_a_typed_line_and_copy_for_a_clock_after_the_check_fail_expiry(self):
+        """As C15, with the line and the copy built as F6 builds them; the line acknowledges "constructed",
+        so that expiry is the only row the clock can fail (C10 is the case without it)."""
+        path, detail = self.ahead()
+        self.hand_line(path, acknowledgements=(P.CONSTRUCTED,))
+        self.hand_copy(path)
+        code, out = self.check(path)
+        self.assertEqual(code, 1, out)
+        self.assertIn("the approval does not count", out)
+        typed, line = self.lines()
+        self.assertEqual((typed.event, typed.acknowledgements), ("approved", [P.CONSTRUCTED]))
+        self.assertEqual((line.event, line.failed), ("refused", ["expiry"]))
+        self.assertEqual(line.detail["failed"]["expiry"], detail)
+        self.assertNotEqual(gate.evaluate(self.root, path, self.now).outcome, "counts")
+
 
 # ---------------------------------------------------------------- D. Labels and the other answers
 

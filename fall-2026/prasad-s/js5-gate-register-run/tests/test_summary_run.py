@@ -83,15 +83,16 @@ class LiveRun(SummaryCase):
         versions); the gate build brought them to CONTRACT.md v0.20, GATE.md v0.7 and PLAN.md v2.3. Before the
         evaluation harness's build (JS5 build 3) it pinned CONTRACT.md v0.20 and GATE.md v0.7; that build brings
         them to CONTRACT.md v0.22 and GATE.md v0.8. Before the claims checker's build (JS5 build 4) it pinned
-        CONTRACT.md v0.22; that build brings it to v0.24, and GATE.md stays v0.8. PLAN.md stays v2.3 and
-        EVIDENCE_MATRIX.md v1.3, as the code names them. The rest of the test is unchanged."""
+        CONTRACT.md v0.22; that build brings it to v0.24, and GATE.md stays v0.8. Before build 5 (the expiry
+        window's start) it pinned CONTRACT.md v0.24; that build brings it to v0.26, and GATE.md stays v0.8.
+        PLAN.md stays v2.3 and EVIDENCE_MATRIX.md v1.3, as the code names them. The rest of the test is unchanged."""
         self.controls()
         for posting_id, step in (("3", found("3")), ("2", NOT_FOUND), ("4", found("4"))):
             self.look(posting_id, step)
         report = self.go()
         self.assertEqual(report["documents"], DOCUMENTS)
-        self.assertEqual((report["contract_version"], report["gate_version"]), ("v0.24", "v0.8"))
-        self.assertEqual(DOCUMENTS, {"GATE.md": "v0.8", "CONTRACT.md": "v0.24", "PLAN.md": "v2.3",
+        self.assertEqual((report["contract_version"], report["gate_version"]), ("v0.26", "v0.8"))
+        self.assertEqual(DOCUMENTS, {"GATE.md": "v0.8", "CONTRACT.md": "v0.26", "PLAN.md": "v2.3",
                                      "EVIDENCE_MATRIX.md": "v1.3"})
         for name in ("trace", "draft_summary", "checks"):
             data = self.read(report, name)

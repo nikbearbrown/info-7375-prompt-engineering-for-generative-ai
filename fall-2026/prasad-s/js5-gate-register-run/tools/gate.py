@@ -25,12 +25,14 @@ import hashlib
 import json
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROWS = ("record", "fingerprint", "scope", "expiry", "sealed", "constructed", "labels", "state")
 CAP = 10  # APPROVAL.md §6: one review covers at most 10 postings
-EXPIRY = timedelta(hours=48)  # APPROVAL.md §1, counted from the observation time or the constructed clock
+# APPROVAL.md §1: the window opens at the observation time or the constructed clock and closes 48 hours
+# after it, both ends included (v2.6, CONTRACT.md v0.26 item 1: the window's start is tested too).
+EXPIRY = timedelta(hours=48)
 APPROVALS_FILE = "approvals.tsv"
 APPROVED_DIR = "proposals/approved"
 SEALED_FILE = "vault/final_heldout_ids.tsv"
@@ -416,12 +418,18 @@ def _scope_row(root, proposal, acknowledgements):
 
 
 def _expiry_row(proposal, now):
+    """The row holds when now lies inside the window, from the observation time (or a constructed
+    proposal's labeled clock) to 48 hours after it, both ends included (CONTRACT.md v0.26 item 1)."""
     if proposal.constructed_header:
-        moment, shown = proposal.clock, proposal.clock_text
+        moment, shown, called = proposal.clock, proposal.clock_text, "clock"
     else:
-        moment, shown = proposal.observation, proposal.observation_text
+        moment, shown, called = proposal.observation, proposal.observation_text, "observation time"
     if moment is None:
         return _row(False, "no observation time or constructed clock in the header")
+    if now < moment:
+        # now is written in UTC to the second, as approvals.tsv writes its time, with Z when the header used Z
+        written = _like(shown, now.astimezone(timezone.utc).replace(microsecond=0))
+        return _row(False, f"not yet in its window: {called} {shown}, now {written}")
     expiry = moment + EXPIRY
     if now <= expiry:
         return _row(True)

@@ -1,4 +1,4 @@
-"""The loop and its run report (GATE.md v0.8; CONTRACT.md v0.16-v0.24; PLAN.md v2.3; EVIDENCE_MATRIX.md v1.3).
+"""The loop and its run report (GATE.md v0.8; CONTRACT.md v0.16-v0.26; PLAN.md v2.3; EVIDENCE_MATRIX.md v1.3).
 
 run() reads the config, checks the run's own instructions against §5 before
 anything is fetched or written, reads the newest state version (S2's read),
