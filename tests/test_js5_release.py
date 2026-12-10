@@ -19,5 +19,17 @@ class TestReleaseTable(unittest.TestCase):
         self.assertIn("| offered |", md)
 
 
+class TestSeededReleaseIsLabeled(unittest.TestCase):
+    """Review finding C2: a release from a SEEDED proposal must say so at the top."""
+
+    def test_seeded_label(self):
+        import js5_gate
+        p = {"scope": {"snapshot": "s", "filter_version": "v"}, "escalated": [], "next_review": [], "budget": 10,
+             "SEEDED": "recovery from the SEEDED stale-approval trigger",
+             "shortlist": [{"key": "k1", "title": "t", "location": "l", "score": 1, "url": "u"}]}
+        md = js5_gate.release_markdown(p, {"fingerprint": "f" * 64, "released": ["k1"]}, "at")
+        self.assertIn("**SEEDED:** recovery from the SEEDED stale-approval trigger", md.splitlines()[2])
+
+
 if __name__ == "__main__":
     unittest.main()
