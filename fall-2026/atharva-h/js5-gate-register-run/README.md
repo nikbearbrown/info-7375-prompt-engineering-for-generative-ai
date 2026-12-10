@@ -107,13 +107,5 @@ APPROVAL.md section 4 says *what* the gate refuses and defers. These phrase list
 - **The fix:** the retry's error response now gets its own file (`….attempt2.http503.txt`). Test: `Proposal.test_a_board_failing_twice_is_failed_not_a_crash`.
 
 ## How the tests were checked
-Seven deliberate breaks of the gate were each caught by at least one test:
-- expiry ignored
-- refusal phrases removed
-- hedge phrases removed
-- the attention budget raised to 100
-- a 1-character fingerprint prefix
-- revocation ignored
-- a fingerprint that isn't deterministic
-
-The script was a scratch file, run once on 2026-12-06, and is not part of the submission.
+- **The tests themselves:** the table in `FAILURE.md` section 5a shows which tests fail on the gate before and after the fix. `check_claims.py` (claim F4) rebuilds both earlier versions of `gate.py` from the committed diffs and re-runs the tests on each.
+- **An earlier claim here was removed as an orphan** (Atharva, 2026-12-10). It said seven deliberate breaks of the gate were each caught. The script that showed this was a scratch file and its output was never saved, so no record supports it (`CLAIMS.md`, T2).

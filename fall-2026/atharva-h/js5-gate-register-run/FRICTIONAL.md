@@ -123,3 +123,14 @@
   - **Claude also changed the known-limit test,** because the "exactly one" rule now catches its old forgery. The test now rewrites the refusal instead, so the limit is still documented.
   - **My review decision is still to come.**
 - **Accepted the revised `status()` fix** as the recovery (FAILURE.md 5c, in my words), including its stated limit: matching local files can't prove who wrote them, and the forged-refusal case stays unresolved.
+
+## 2026-12-10
+- **The claim-to-evidence graph** (`CLAIMS.md`, `check_claims.py`): Claude traced 26 claims and recomputes each one from its record.
+  - **The results:** 21 supported (3 of them only from my local records), 1 contradicted, and 3 unsupported.
+  - **The contradiction (R1):** REGISTER.md says "147 recruiter tags, 33 distinct". That count also matched `#LI-HYB`, `#LI-ONS`, and `#LI-REM`, which are work-arrangement tags, not people. Recruiter initials alone come to 111 tags, 30 distinct. **Correction not yet decided.**
+- **I chose the orphan to remove: T2,** the README claim that "seven deliberate breaks of the gate were each caught". The script was a scratch file, and its output was never saved, so nothing backs the claim.
+  - **What Claude did:** removed the claim from README.md, and left a note there saying what was removed and why.
+  - **What stays, labeled as unsupported:** S5 (my account of reading during sitting 1) and F5 (the saved outputs match my paste).
+- **Asked why Claude recommended correcting R1, then decided to correct it.** The register is meant to be an accurate inventory of the data it keeps about people, and the old number counted three work-arrangement tags as if they were recruiter identifiers.
+  - **What changed:** REGISTER.md v1.1 now says 111 tags, 30 distinct, and states how they were counted and that some short tags may still not be people.
+  - **The result:** `check_claims.py` reports no contradicted claims: 20 supported, 3 supported only from my local records, 2 unsupported but labeled, and 1 removed. It exits 0.

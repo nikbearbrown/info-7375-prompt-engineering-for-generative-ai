@@ -1,6 +1,6 @@
 # REGISTER — the AI-use register for the JS5 job-search agent
 
-**Status: v1.0, 2026-12-06.** Every answer is Atharva's (20 answers, 2026-12-06), and Claude wrote them up.
+**Status: v1.1, 2026-12-10** (v1.0, 2026-12-06). Every answer is Atharva's (20 answers, 2026-12-06), and Claude wrote them up.
 - **Where Claude noted an answer against an earlier decision,** it says so: item 18 combines Atharva's earlier decision #21 with answer 18.
 - **Scope:** this course repository and the fictional Riley workflow only (item 20).
 
@@ -38,7 +38,10 @@
 - **What they are:** incidental identifiers of real people inside public posting text.
 - **How they're kept:** only where they're needed to preserve the source record, i.e. the raw responses and the copied posting text.
 - **What never happens:** no recruiter profiles, and no results reported by person.
-- **They have been counted once:** the data check on 2026-12-06 counted them in aggregate (147 tags, 33 distinct, in the live responses), so this register doesn't claim they were never counted.
+- **They have been counted, in aggregate only:** 111 tags, 30 distinct, in the live proposal's responses (`runs/2026-12-06T220746Z_proposal/raw/`, the posting files, not the `_board` files). So this register doesn't claim they were never counted.
+  - **How they were counted:** `#LI-` followed by 2–3 capital letters and optional digits, ending at a word boundary (`check_claims.py`, claim R1).
+  - **A limit:** some short tags may still not be people.
+  - **Corrected on 2026-12-10** (v1.1, Atharva's decision): the first count, on 2026-12-06, said 147 tags and 33 distinct. That count also matched `#LI-HYB`, `#LI-ONS`, and `#LI-REM`, the starts of the work-arrangement tags `#LI-HYBRID`, `#LI-ONSITE`, and `#LI-REMOTE`, which aren't people (`CLAIMS.md`, R1).
 - **The emails found:** all 9 email addresses in the live responses are company role inboxes (for example a benefits or accommodations address), not people.
 
 **What was sent to Claude.**
@@ -136,3 +139,4 @@ This register covers the course repository and the fictional Riley workflow. A r
 | Version | Date | What changed | Decided by |
 |---|---|---|---|
 | v1.0 | 2026-12-06 | First version, from 20 answers. Built alongside it: the `.gitignore` for personal records, `redact.py`, and the `state/PAUSED` switch with tests. | Atharva (answers); Claude (write-up, code) |
+| v1.1 | 2026-12-10 | Recruiter-tag count corrected from 147/33 to 111/30, with the counting method stated. Found by the claim-to-evidence check (`CLAIMS.md`, R1). | Atharva (decision); Claude (recount, edit) |
