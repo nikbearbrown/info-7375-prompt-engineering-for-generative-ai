@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import fetch, rule
 
-FILTER_VERSION = "FILTER.md v1.4"
+FILTER_VERSION = "FILTER.md v1.5"
 ROOT = Path(__file__).resolve().parent.parent
 PERSONA = json.loads((ROOT / "persona" / "evan-gordon.resume.json").read_text())
 
@@ -80,6 +80,10 @@ def check_f2(title):
 
 
 def _location_part(part):
+    # v1.5: a part that names a non-US country is not in the US, even with a US word in it ("Boston, Lincolnshire, UK").
+    # "New England" is a US region, not England.
+    if any(rx.search(re.sub(r"\bNew England\b", "", part)) for _, rx in _NON_US):
+        return "non_us"
     us = [m for m, rx in _US if rx.search(part)]
     if us:
         if _BOSTON.search(part):
@@ -94,7 +98,8 @@ def check_f3(loc):
     """Returns (rule, kind). kind: boston > remote_us > us, or None."""
     if not loc.strip():
         return _rule("cannot_tell", "location", loc, "no location"), None
-    kinds = [_location_part(p) for p in loc.split(";") if p.strip()]
+    # v1.5: "Boston, MA or London, UK" and "New York, NY / Toronto, Canada" are two locations each, like ";"
+    kinds = [_location_part(p) for p in re.split(r";|\s+or\s+|/", loc, flags=re.I) if p.strip()]
     for best in ("boston", "remote_us", "us"):
         if best in kinds:
             return _rule("pass", "location", loc, f"a US location ({best})"), best
