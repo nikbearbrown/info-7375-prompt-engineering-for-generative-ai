@@ -61,4 +61,12 @@ Source: [runs/2026-12-10T09-41-32Z-f1-execute-stale/execute.json](runs/2026-12-1
 - **The revised decision** ([§12 change 2](APPROVAL.md)): a timestamp-only change no longer voids an approval. It came from §6 of this record.
 - **The fresh LIVE proposal:** `P-20261210T094826Z-2`, built from run `2026-12-10T09-48-26Z-recovery-live-2`. It evaluated 909 postings and kept 71: 10 for review and 61 queued. Fingerprint `3d0134e9ef4e…`.
 - **Superseded:** an earlier live build from before change 2, `P-20261210T094409Z-live`, never decided.
-- **Mayank's review and decision:** _pending_.
+- **Mayank's review and decision.**
+  - He read the review sheet and approved it in his own terminal at 2026-12-10T10:03:33Z, about 15 minutes after it was built. The record is [decisions/D-20261210T100333Z-cfcc24f7.json](decisions/D-20261210T100333Z-cfcc24f7.json), committed before execution (JS5-CP6 `c1004fc1`).
+  - The review time is roughly what the attention budget assumes: about 20 minutes for 10 items. It was inferred from two timestamps, not measured.
+- **Execute (independent check):** [runs/2026-12-10T10-03-49Z-recovery-execute/execute.json](runs/2026-12-10T10-03-49Z-recovery-execute/execute.json), 10:03:49Z.
+  - 62 fresh requests: 61 Greenhouse per-posting, plus 1 Ashby list for the 10 Notion postings. All were HTTP 200.
+  - 0 changes; the fresh fingerprint equals the approved one.
+  - **WRITTEN:** [shortlist/approved-2026-12-10.json](shortlist/approved-2026-12-10.json), with 10 approved items, 61 `queued_not_reviewed` and 1 held. The decision was consumed (`state/consumed/D-20261210T100333Z-cfcc24f7`, which is local and gitignored).
+- **Second use of the same real decision:** [runs/2026-12-10T10-04-07Z-replay-attempt/execute.json](runs/2026-12-10T10-04-07Z-replay-attempt/execute.json): **REFUSED**, "already used: an approval authorizes one write".
+  - Finding: the refusal came only after 62 network requests. The cheap checks (used, expired, revoked) run after the fresh fetch, so they do not save the requests. Recorded, not changed.
