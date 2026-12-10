@@ -1,22 +1,35 @@
-# SOURCES.md: JS4
+# SOURCES.md — what JS5 rests on
 
-**Author:** Prasad Shinde
+**Written:** 2026-12-10. Paths in the course repository (nikbearbrown/info-7375-prompt-engineering-for-generative-ai) are given from its top.
 
-## The course, and my own earlier work
-- The JS4 brief, "The Plan, the Evidence, and the Memory" (INFO 7375, Fall 2026), as given in the course materials.
-- The instructor's Lectern: reference only, no code copied (PLAN.md header).
-- My own JS1–JS3 work in this repository (js1-contract-and-watch/, js2-loop-tools-diff/, js3-filter-tool-score/). JS4 started from JS3 at fbfebef8.
-- My own Reallocation Engine Mode Build: the fake-id control pattern behind S5's liveness controls (the pattern only, no code; PLAN.md header, R3).
+## The course
+- **The JS5 brief:** assignments/assignment-js5-the-gate-the-register-and-the-supervised-run.md.
+- **Chapter 15, "Ten artifacts, one argument"** (chapters/15-supervised-capstone.md): the packet's ten documents, and the data-boundary's labels "by the project's real policy".
+- **Chapter 7** (chapters/07-retrieval-and-cowork.md, line 276): a passage from a real policy needs its source, its version or retrieval date, and where to find it.
+- **The course AI policy:** prerequisites/ai-policy.md, and its video, https://youtu.be/8Ut0Cdl6vMw (read 2026-12-05).
+- **The course's prerequisites** on Frictional, GitHub submission and the relative quartile: prerequisites/frictional.md, github-submission.md and relative-quartile.md.
+- **Feedback carried in:** the Final Project Film's feedback, items 1, 2 and 4 (APPROVAL.md §9's note), and the JS3 grade's comment on Frictional.
 
-## Vendor documentation
-- Greenhouse Job Board API: GET https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs/{job_id}, unauthenticated. https://developers.greenhouse.io/job-board.html, read 2026-11-27. The basis of CONTRACT.md v0.13 item 1, together with the probe (probes/2026-11-27/).
-- Ashby's public Job Postings API, with one documented endpoint, GET https://api.ashbyhq.com/posting-api/job-board/{JOB_BOARD_NAME}. https://developers.ashbyhq.com/docs/public-job-posting-api, read 2026-11-27. The basis of Notion's list-only liveness (probes/2026-11-27/ashby.txt).
-- Ashby's per-posting call, jobPosting.info, belongs to its authenticated API; an OpenAPI listing shows BasicAuth. https://apis.io/apis/ashby/ashby-job-posting-api/, read 2026-11-27. GATE.md §5 never lets the agent use a credential.
-- A third-party write-up of Ashby's API that names the isListed field. https://dev.to/zsevic/integration-with-ashby-public-jobs-api-34n6, read 2026-11-27. It prompted the isListed count in the probe and the guard in CONTRACT.md v0.13 item 3; the count itself is mine.
+## University policies
+- **Policy 702, Policy on Protecting Confidential Information,** Northeastern University: its definition of personal information. Last revised 2025-11-12; read 2026-12-05; https://policies.northeastern.edu/policy702/.
+- **Policy 125, Policy on the Use of Artificial Intelligence Systems,** Northeastern University: its definition of Personal Information. Issued 2025-03-31, no revision listed; read 2026-12-05; https://policies.northeastern.edu/policy125/. Its requirements apply to faculty and staff.
 
-## Law cited in EVIDENCE_MATRIX.md
-- New York City Commission on Human Rights, "Salary Transparency in Job Advertisements": since November 1, 2022, employers advertising jobs in New York City must include a good-faith salary range. https://www.nyc.gov/site/cchr/media/pay-transparency.page and the fact sheet https://www.nyc.gov/assets/cchr/downloads/pdf/publications/Salary-Transparency-Factsheet.pdf, read 2026-11-29. EVIDENCE_MATRIX.md v1.1 §3 cites the rule as the reason stated pay was expected on New York roles. The claim was written on 2026-11-27 without a source; the source was found and read on 2026-11-29.
+## Earlier work reused
+- **JS1** (../js1-contract-and-watch/): the contract, and the corpus bodies.
+- **JS2** (../js2-loop-tools-diff/): the loop, and the corpus bodies.
+- **JS3** (../js3-filter-tool-score/): FILTER v2; SHORTLIST.md, whose two postings are the must-keep controls; the audit, for row 31 and the false friends; SEAL.md and the sealed sets.
+- **JS4** (../js4-plan-evidence-memory/, at b4c0aa4d): everything copied in at JS5-CP3, and the seed bodies of 2026-11-17.
+
+## Data
+- **Greenhouse's and Ashby's public job board APIs** (boards-api.greenhouse.io, api.ashbyhq.com): the postings published by Stripe, Duolingo, Robinhood and Notion. What JS5 kept of them, and how long, is in REGISTER.md §1.
 
 ## AI assistance
-- Claude Code (Anthropic, the desktop app) wrote the code and tests in builds 1–5 from my prompts. Its reports, and my answers to its questions, are recorded in CONTRACT.md v0.14–v0.18.
-- Claude (Claude.ai, Anthropic) reviewed PLAN.md, EVIDENCE_MATRIX.md and PREMORTEM.md, and drafted text, scripts and commands at my request. Each document's changelog and each commit message says what it drafted. The decisions are mine.
+- **Claude (Claude.ai),** on my university-provided seat, in two chats from 2026-12-03 to 2026-12-10: the review chat, which reviewed, checked and drafted, and my main chat, which drafted. What each drafted is in each document's changelog and each commit message.
+- **Claude Code,** five builds from 2026-12-05 to 2026-12-09, with prompts and reports in review/: build_gate_*, build2_gate_*, build3_harness_*, build4_claims_* and build5_window_*.
+
+## Named but not used
+- **Madison:** APPROVAL.md names my Branding and AI coursework, on Canvas, as the verified source for any claim JS5 makes about me. JS5's documents make no claim about my skills or experience, so none traces to it.
+- **The Reallocation Engine,** linked from the brief, was not used.
+
+## Changelog
+- **v1 — 2026-12-10.** JS5's sources, replacing the copy JS4's came in as. Drafted by Claude (Claude.ai) in the review chat from the record, at my request; checked and edited by me.

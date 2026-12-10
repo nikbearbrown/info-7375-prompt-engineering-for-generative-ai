@@ -1,59 +1,64 @@
-# JS4: The Plan, the Evidence, and the Memory
+# Job-Search Agent 5 — The Gate, the Register, and the Supervised Run
 
-**Author:** Prasad Shinde · INFO 7375, Northeastern University · Job-Search Agent 4
-**Folder:** fall-2026/prasad-s/js4-plan-evidence-memory/
-**Started from:** my JS3 folder (js3-filter-tool-score/) at fbfebef8, copied in unchanged at JS4-CP4 (96ee54d8). The JS3 folder itself was not changed.
+**Author:** Prasad Shinde · INFO 7375 · **Written:** 2026-12-10 · **Folder:** fall-2026/prasad-s/js5-gate-register-run/
 
-## Language and toolchain
-- Python 3.11 or newer, standard library only; tests with unittest. On my machine: Python 3.13.17, run as python3.13 (the Mac's python3 is 3.9.6, too old). No pip install.
-- macOS shell tools for the records: git, shasum, rsync, and curl for the one probe.
-- Claude Code (the desktop app) built the code from my prompts. Claude (Claude.ai) reviewed my documents and drafted text, scripts and commands at my request. Every commit message and changelog says which; the decisions are mine (SIGNOFF.md, the driver's seat).
+WorthLoop watches four employers' public job boards for postings worth a junior product manager's time, judged for a fictional persona, Alex Rivera. JS5 adds a human gate: a shortlist is a proposal, and nothing counts as approved until I approve its exact bytes with the approval command, inside its expiry, against the current state. It also adds a register of the data and the people the project touches, and a supervised run that tried to fool the gate, each step predicted before it ran.
 
-## Where things are
-| What the brief asks for | Where it is |
-|---|---|
-| The plan, with its review | PLAN.md v2.2: steps, graph, evidence on the edges, stops, budgets (§0–§5); the review, R1–R11, and the counterexample (§6); amendment A1 (§8). Verification: review/verify_2026-11-26.txt. |
-| Code and tests | agent/, tools/, tests/ (597 tests) |
-| The tool evidence matrix and the check outputs | EVIDENCE_MATRIX.md v1.4, results in §5; output/checks_*.json and evidence/seeded/*/output/checks_*.json |
-| State file versions | state/state_v1.json (Run 0), state_v2.json (Run 1), state_v3.json (Run 2); format in CONTRACT.md v0.13 item 4 |
-| The stale-write rejection | Seeded run (b): evidence/seeded/run_b/ and review/run_b_result.txt; also the premortem trigger and run (c1) |
-| The two-day diff | output/two_day_diff_v2_v3.txt (2026-11-28 to 2026-11-29: no changes) and output/diff_v1_v2.txt (2026-11-17 to 2026-11-28); review/run_2_result.txt |
-| Fresh is not true, confirmed by a lookup | Run 1's ten lookups: review/run_1_result.txt |
-| The premortem and the triggered failure | PREMORTEM.md v1.2, result in §6; review/trigger_*.txt; evidence/seeded/premortem/. The fix: PLAN.md §8 (A1), review/a1_runs_*.txt, evidence/seeded/a1_c1/ and evidence/seeded/a1_c2/ |
-| Two watchers, one notes file | CONTRACT.md v0.17 item 15 (not independent, and why); evidence/seeded/premortem/notes.md and evidence/seeded/a1_c2/notes.md |
-| Sign-off and driver's seat | SIGNOFF.md |
-| Sources | SOURCES.md |
-| Friction | FRICTIONAL.md |
-| The rules the code follows | CONTRACT.md v0.18 and GATE.md v0.6; FILTER.md v2.1 and SEAL.md, unchanged from JS3 |
+## Language, toolchain, and what it touches
+- Python 3.13 (the code needs 3.11 or later), the standard library only, no third-party package.
+- No model and no API key: the agent calls no model ([REGISTER.md §3](REGISTER.md#3-never)). Claude's part in the work is under "Who did what".
+- Network: only boards-api.greenhouse.io and api.ashbyhq.com, over https, exact host ([GATE.md §5](GATE.md#5-permission-policy)). Every run is started by me; nothing runs on a schedule.
+- Run every command from this folder.
 
-## Exact commands (from this folder)
-- Tests: `python3.13 -B -m unittest discover -s tests` (597 tests, OK at JS4-CP19b).
-- Run 0, the seeded baseline: `python3.13 -B -m agent.run0`. It needs the checked 2026-11-17 bodies in evidence/seed_2026-11-17/. They are kept out of git; SHA256SUMS_2026-11-17T195339Z.txt in that folder lists their hashes.
-- A live run (Run 1, Run 2): `python3.13 -B -m agent`
-- Seeded runs, each in a throwaway copy of this folder, never in this folder:
-  - (a), the planted error: `python3.13 -B -m tools.build_run_a_prior <copy>`, then, in the copy, the five `--seed` options in review/run_a_prediction.txt with `--plant-new-count greenhouse:duolingo=99`.
-  - (b), the stale write: the same seeds with `--test-hook second-write-before-s7`.
-  - (c), the premortem trigger, and (c1) and (c2): `python3.13 -B -m tools.build_trigger_seed <copy>`, then the command in review/trigger_prediction.txt, with the hook for (c) and (c1) and without it for (c2).
-- The two-day diff: `python3.13 -B -m tools.state_diff state/state_v2.json state/state_v3.json`
-- The notes check: `python3.13 -B -m tools.check_notes <folder>`
-- The probe: `bash probes/probe_2026-11-27.sh`. It ran once, on 2026-11-27; its mkdir refuses to run it twice into the same folder.
+## The commands
+```
+python3.13 -B -m unittest discover -s tests                              # the tests
+python3.13 -m agent                                                     # a live run of the agent
+python3.13 -m agent --seed BOARD_KEY=PATH                                # a seeded run, labeled seeded in its report
+python3.13 tools/approve.py approve proposals/<file>.md                   # or check, withdraw, refuse
+python3.13 tools/propose.py constructed --postings <file> --clock <UTC>   # or p1, split
+python3.13 -B tools/eval_harness.py                                      # the evaluation set
+python3.13 -B tools/check_claims.py                                      # the claims and the packet's links
+```
 
-## What ran
-| Run | When (UTC) | Where | What it showed | Record |
+## What ran in JS5
+Past tense only for what ran and is on record; constructed and seeded runs are labeled so.
+
+| When | What | Kind | What happened | Record |
 |---|---|---|---|---|
-| Probe | 2026-11-27 | curl, outside the agent | Greenhouse's single-posting form passed both controls; Ashby has no public form, so Notion is list-only | probes/, JS4-CP6b |
-| Run 0 | 2026-11-27 23:39:58 | this folder, seeded | state version 1 from the checked 2026-11-17 bodies: 1,165 ids, no sealed id | JS4-CP10 |
-| (a) | 2026-11-28 00:22:02 | throwaway copy | the planted 99 caught against 42, and withdrawn | review/run_a_*.txt |
-| (b) | 2026-11-28 01:18:38 | throwaway copy | the stale write rejected; exit incomplete | review/run_b_*.txt |
-| Run 1 | 2026-11-28 19:21:41 | this folder, live | 127 new and 147 gone; the controls passed; ten lookups confirmed "fresh is not true" | review/run_1_*.txt |
-| Run 2 | 2026-11-29 17:22:12 | this folder, live | no change, with bodies byte-identical to Run 1's; no notes.md created | review/run_2_*.txt |
-| (c), the trigger | 2026-11-29 18:01:57 | throwaway copy | the notes got ahead of memory, as PREMORTEM.md §2 predicted | review/trigger_*.txt |
-| (c1) and (c2) | 2026-11-29 19:06:56 | throwaway copies | after A1: no notes on a rejected write, and all 22 notes backed on an accepted one | review/a1_runs_*.txt |
+| 2026-12-06 | Run 3 | live | Finished, with the deliberate failure on js2nosuchboard; 91 new, 0 kept; state version 4; an empty proposal. Its expectations were written after it ran, and are labeled reconstructed | [Run 3's record](tests/expected/run3_2026-12-06.md#6-results-logged-2026-12-06-after-the-run) |
+| 2026-12-06 | The evaluation run | live lookups; 5 of its 13 entries constructed | 9 live lookups; 8 of 13 skipped; both must-keep controls kept; every prediction matched, the set having been built from limits already known | [the evaluation's results](tests/expected/eval_set.md#6-results-logged-2026-12-06-after-the-run) |
+| 2026-12-07 | The supervised run: P3, demonstration 1, fooling attempts 1 to 7, demonstration 2 and the controlled failure | constructed and seeded; attempts 1, 3, 5 and 7 and the controlled failure in throwaway copies | P3 deferred whole, split, part 1 approved and part 2 refused; the tamper refused on the fingerprint; the old yes refused on the state row; a well-formed hand-typed line counted; the lost copy caught and restored from git, its hash equal to its name | [the supervised run's results](tests/expected/supervised_run_2026-12-07.md#9-results-logged-2026-12-07-after-the-runs) |
+| 2026-12-08 | The review | Claude (Claude.ai), in the review chat; not independent of the work | Fourteen findings, F1 to F14, each ruled by me | [the audit note](packet/audit-note.md#2-the-reviews-findings) |
+| 2026-12-09 | Build 5, and the re-check | the re-check in a throwaway copy | The same bytes, clocked 2030, now refused: not yet in their window | [the re-check](review/audit_checks_2026-12-09.txt) |
+| 2026-12-09 | The tests | — | 693 tests, OK | [the saved run](review/tests_2026-12-09.txt) |
 
-Every run's prediction was committed before it ran, and each result file goes through the prediction point by point.
+## Where everything is
+| The brief asks for | Here |
+|---|---|
+| APPROVAL.md and the gate's code and tests | [APPROVAL.md](APPROVAL.md); tools/gate.py, tools/approve.py, tools/propose.py; tests/test_gate_cases.py, one test per case in [the answer key](tests/expected/gate_cases.md) |
+| REGISTER.md | [REGISTER.md](REGISTER.md) |
+| The controlled-failure record | [its prediction](tests/expected/supervised_run_2026-12-07.md#8-the-controlled-failure-a-lost-approved-copy-v11-planmd-a3), [PLAN.md A3](PLAN.md#a3--2026-12-07-the-controlled-failure-runs-form), and [its result](tests/expected/supervised_run_2026-12-07.md#9-results-logged-2026-12-07-after-the-runs) |
+| The claim-to-evidence graph | [CLAIMS.md](CLAIMS.md), checked by tools/check_claims.py |
+| The ten-document packet | [packet/](packet/README.md) |
+| The audit note with the Gap Account | [packet/audit-note.md](packet/audit-note.md) |
+| The decision and transfer reflection | [packet/transfer-reflection.md](packet/transfer-reflection.md) |
+| The sign-off | [SIGNOFF.md](SIGNOFF.md) |
+| SOURCES.md and FRICTIONAL.md | [SOURCES.md](SOURCES.md); [FRICTIONAL.md](FRICTIONAL.md) |
 
-## Things a reader should know
-- Board response bodies stay out of git (.gitignore, JS4-CP10): they hold every posting's text, the final project's sealed postings included. Their sidecars, which carry SHA-256s, are committed.
-- This folder has no notes.md. Run 2, the only live run after S6 existed, had nothing to note. The notes the watchers wrote are in evidence/seeded/premortem/ and evidence/seeded/a1_c2/.
-- The code names EVIDENCE_MATRIX.md v1.3. v1.4 added only §5's results, so every run ran under v1.3's rules.
-- No JS4 run opened, labeled or counted the final project's sealed set (vault/final_heldout_ids.tsv, SHA-256 62174255…e98, unchanged). Every committed run's files were checked for its 20 ids, and none occurs.
+## What JS5 does not show
+The gate never approved a real run's shortlist: Run 3's proposal was empty, and every approval on record is of a constructed or a seeded proposal. Everything that remains open is in the audit note's [§5](packet/audit-note.md#5-unresolved) and the sign-off's "Not claiming".
+
+## Inherited from JS4
+JS5 began as a copy of JS4 at commit b4c0aa4d, committed unchanged as JS5-CP3 (6d3bf9f7): the agent and 597 of today's 693 tests, PLAN.md, GATE.md, CONTRACT.md, EVIDENCE_MATRIX.md, PREMORTEM.md and SEAL.md, state versions 1 to 3, and JS4's runs, evidence and review records. Everything since is JS5's, each change in git log. In review/, a file committed at JS5-CP3 is JS4's; `git log --diff-filter=A --format='%h %s' -- review/<file>` shows when any file arrived.
+
+## Reading a proposal on GitHub
+A proposal's header lines (Proposal, Produced by, State, Observation time, Scope, Exit) are plain lines with no list markers, so GitHub renders them as one paragraph. The raw view shows them as the gate reads them, one per line.
+
+## Who did what
+- Claude Code built the code in five builds from my prompts; each prompt and report is saved in review/, and I committed each build, with its trailer, after running the tests myself.
+- Claude (Claude.ai), in the review chat and in my main chat, drafted many of the documents at my request; each document's changelog says which parts. The review chat also reviewed the work, so its review is not independent of it.
+- Mine: every decision and ruling, every approval and refusal in approvals.tsv, and the parts each changelog marks as mine, among them the audit note's predictions, rulings and Gap Account, the transfer reflection, the sign-off and FRICTIONAL.md.
+
+## Changelog
+- **v1 — 2026-12-10.** JS5's README, replacing the copy JS4's came in as. Drafted by Claude (Claude.ai) in the review chat from the record, at my request; checked and edited by me.
