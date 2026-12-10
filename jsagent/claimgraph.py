@@ -82,6 +82,7 @@ def check_links(md, base, course_root):
         else:
             f = path / "README.md" if path.is_dir() else path
             body = f.read_text(errors="replace") if f.exists() else ""
+            body = re.sub(r"<!--.*?-->", "", body, flags=re.S)   # the target's own hidden says-comments don't count
             status = "ok" if _norm(says) in _norm(body) else "does not say it"
         out.append({"text": text, "target": target, "resolved": str(path), "says": says, "status": status})
     return out
