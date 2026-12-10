@@ -30,7 +30,7 @@ def write_new(path, text):
 def scope_of(snap):
     m = snapshot.manifest(snap)
     return {"snapshot": f"snapshot/{snap.name}", "manifest_sha256": hashlib.sha256((snap / "manifest.json").read_bytes()).hexdigest(),
-            "filter_version": flt.FILTER_VERSION, "collected_at": m["started"],
+            "filter_version": flt.FILTER_VERSION, "gate_rules": gate.GATE_RULES, "collected_at": m["started"],
             "boards": {r["board"]: r["outcome"] for r in m["boards"]}}
 
 
@@ -73,10 +73,11 @@ def main():
     ap.add_argument("--run", required=True)
     ap.add_argument("--collect", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--out", help="output folder name under out/ (default: the run date)")
     a = ap.parse_args()
     budgets = json.loads((ROOT / "config" / "budgets.json").read_text())
     js4 = json.loads((ROOT / "config" / "js4_budgets.json").read_text())
-    snap, out = ROOT / "snapshot" / a.run, ROOT / "out" / a.run
+    snap, out = ROOT / "snapshot" / a.run, ROOT / "out" / (a.out or a.run)
     if a.collect:
         if a.dry_run:
             sys.exit("refused: --collect needs the network; it can't be combined with --dry-run")
@@ -106,7 +107,7 @@ def main():
     ev = js5run.evaluate_set(entries, [snap] + older, lookup)
     write_new(out / "evaluation.json", json.dumps(ev, indent=1) + "\n")
     seeded = js5run.run_seeded(json.loads((ROOT / "eval" / "seeded_fool.json").read_text())["postings"])
-    sp = ROOT / "out" / "seeded" / "fool" / "result.json"
+    sp = ROOT / "out" / "seeded" / ("fool" if not a.out else f"fool_{a.out}") / "result.json"
     if not sp.exists():
         write_new(sp, json.dumps({"SEEDED": True, "results": seeded}, indent=1) + "\n")
     print(json.dumps({"fingerprint": gate.fingerprint(prop), "shortlist": len(prop["shortlist"]), "review": len(prop["review"]),

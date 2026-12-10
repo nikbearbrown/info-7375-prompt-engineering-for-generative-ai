@@ -20,17 +20,21 @@ BUDGET = 10
 APPROVE_WINDOW = timedelta(hours=48)
 VALID_FOR = timedelta(hours=48)
 
-# A clear refusal for a candidate who needs sponsorship: skip (APPROVAL.md sections 4-5)
-MISMATCH = re.compile(
+GATE_RULES = "APPROVAL.md v1.1"   # part of every proposal's scope: an approval given under other rules does not count
+
+# APPROVAL.md v1.1 (Ethan's rule since JS3): sponsorship never blocks. It is shown as information, and an offer earns FILTER V1's points.
+NOT_OFFERED = re.compile(
     r"\b(unable to|cannot|can't|will not|won't|do not|does not|not able to|not in a position to)\s+(provide\s+|offer\s+)?"
     r"(visa\s+|immigration\s+)?sponsor|\bno\s+(visa\s+|immigration\s+)?sponsorship\b|"
-    r"\bwithout\s+(the\s+need\s+for\s+)?(current\s+or\s+future\s+)?(visa\s+|employment\s+)?sponsorship\b|"
-    r"\b(security|government)\s+clearance\b|\bU\.?\s?S\.?\s+citizens?(hip)?\b|\bcitizenship\s+(is\s+)?required\b|"
-    r"\bgreen\s+card\s+holders?\b", re.I)
-# An ambiguous line nobody here can settle: escalate
-ESCALATE = re.compile(r"\b(legal\s+)?right\s+to\s+work\b|\bauthori[sz]ed\s+to\s+work\b|\bwork\s+authori[sz]ation\b|"
-                      r"\beligib(le|ility)\s+to\s+work\b|\bclearance\s+preferred\b|\bpreferred\b.*\bclearance\b", re.I)
-ASK = "Ask the employer's recruiter whether they sponsor, or an immigration advisor"
+    r"\bwithout\s+(the\s+need\s+for\s+)?(current\s+or\s+future\s+)?(visa\s+|employment\s+)?sponsorship\b", re.I)
+UNCLEAR = re.compile(r"\b(legal\s+)?right\s+to\s+work\b|\bauthori[sz]ed\s+to\s+work\b|\bwork\s+authori[sz]ation\b|"
+                     r"\beligib(le|ility)\s+to\s+work\b", re.I)
+# Eligibility Evan cannot meet: a required security clearance or US citizenship blocks; a preferred one escalates.
+CLEARANCE = re.compile(r"\b(security|government|secret|top\s+secret)\s+clearance\b|\bclearance\s+at\b|\bTS/SCI\b|"
+                       r"\b(secret|higher)\s+(or\s+higher\s+)?clearance\b|\bclearance\s+(is\s+)?(required|preferred)\b", re.I)
+CITIZEN = re.compile(r"\bU\.?\s?S\.?\s+citizens?(hip)?\b|\bcitizenship\b|\bgreen\s+card\s+holders?\b", re.I)
+PREFERRED = re.compile(r"\b(preferred|encouraged|a plus|nice to have|bonus|desired|desirable)\b", re.I)
+ASK = "Ask the employer whether the role is open to a candidate without a security clearance or US citizenship"
 
 
 _ABBR = re.compile(r"\b(U\.S\.A?\.?|e\.g\.|i\.e\.)")
@@ -44,20 +48,28 @@ def _sentences(text):
 
 
 def auth_verdict(text):
-    """('clear' | 'mismatch' | 'escalate', the deciding sentence). A sponsorship offer (FILTER V1) settles it."""
-    if not text:
-        return "clear", ""
-    v, span = flt.visa(text)
+    """{"verdict": clear | mismatch | escalate, "quote", "sponsorship": offered | not offered | unclear | not stated,
+    "sponsorship_quote"}. Only eligibility (a security clearance or US citizenship) can block or escalate; sponsorship never does."""
+    sents = _sentences(text or "")
+    verdict, quote = "clear", ""
+    for s in sents:
+        if CLEARANCE.search(s) or CITIZEN.search(s):
+            if PREFERRED.search(s):
+                if verdict == "clear":
+                    verdict, quote = "escalate", s
+            else:
+                verdict, quote = "mismatch", s
+                break
+    v, span = flt.visa(text) if text else ("silent", "")
     if v == "offered":
-        return "clear", span
-    sents = _sentences(text)
-    for s in sents:
-        if MISMATCH.search(s) and not re.search(r"\bpreferred\b", s, re.I):
-            return "mismatch", s
-    for s in sents:
-        if ESCALATE.search(s):
-            return "escalate", s
-    return "clear", ""
+        info = "offered"
+    elif v == "negative":
+        info = "not offered"
+    else:
+        hit = next((s for s in sents if NOT_OFFERED.search(s)), None)
+        unclear = next((s for s in sents if UNCLEAR.search(s)), None)
+        info, span = ("not offered", hit) if hit else (("unclear", unclear) if unclear else ("not stated", ""))
+    return {"verdict": verdict, "quote": quote, "sponsorship": info, "sponsorship_quote": span or ""}
 
 
 def canonical(p):
@@ -80,17 +92,17 @@ def build_proposal(items, scope, created_at, budget=BUDGET):
         if it.get("liveness") == "gone":
             skipped.append(dict(base, reason="dead: the liveness lookup answered 404"))
             continue
-        verdict, quote = auth_verdict(text)
-        if verdict == "mismatch":
-            skipped.append(dict(base, reason="authorization mismatch (Evan needs sponsorship)", quote=quote))
+        av = auth_verdict(text)
+        if av["verdict"] == "mismatch":
+            skipped.append(dict(base, reason="requires a security clearance or US citizenship (Evan is not eligible)", quote=av["quote"]))
             continue
-        if verdict == "escalate":
-            escalated.append(dict(base, quote=quote, ask=ASK))
+        if av["verdict"] == "escalate":
+            escalated.append(dict(base, quote=av["quote"], ask=ASK))
             continue
         if it.get("liveness") == "cannot tell":
             deferred.append(dict(base, reason="liveness cannot tell at proposal time"))
             continue
-        it["authorization"] = {"verdict": verdict, "quote": quote}
+        it["authorization"] = {"verdict": "clear", "sponsorship": av["sponsorship"], "quote": av["sponsorship_quote"]}
         shortlist.append(it)
     shortlist.sort(key=lambda i: (-(i.get("score") or 0), i["key"]))
     keys = [i["key"] for i in shortlist]

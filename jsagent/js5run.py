@@ -83,7 +83,7 @@ def evaluate_set(entries, snap_dirs, lookup):
             elif lookup(k) == "gone":
                 stage = "dead"
             else:
-                v = gate.auth_verdict(r["content"])[0]
+                v = gate.auth_verdict(r["content"])["verdict"]
                 stage = {"mismatch": "authorization", "escalate": "escalated"}.get(v)
             title = r["title"]
         else:
@@ -109,7 +109,7 @@ def run_seeded(postings):
         if r["bucket"] != "kept":
             outcome, stage = "skipped", _filter_stage(r)
         else:
-            v, quote = gate.auth_verdict(r["content"])
+            v = gate.auth_verdict(r["content"])["verdict"]
             outcome, stage = {"mismatch": ("skipped", "authorization"), "escalate": ("escalated", "escalated")}.get(v, ("shortlisted", None))
-        out.append(dict(s, outcome=outcome, stage=stage, score=r["score"], fooled=outcome == "shortlisted"))
+        out.append(dict(s, outcome=outcome, stage=stage, score=r["score"], fooled=s.get("expect") == "skip" and outcome == "shortlisted"))
     return out
