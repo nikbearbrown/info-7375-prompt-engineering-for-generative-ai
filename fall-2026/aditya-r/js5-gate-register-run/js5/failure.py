@@ -9,6 +9,7 @@ Re-running it after the recovery re-creates the failed state and checks that it 
 """
 import json
 import shutil
+import sys
 from pathlib import Path
 
 from .canon import diff_paths, dump, fingerprint
@@ -120,6 +121,8 @@ def main(argv):
     if "--out" in argv:
         out = argv[argv.index("--out") + 1]
     r = run(out=out)
+    lines = []
+    print = lines.append  # noqa: A001 (collect, then echo and save: stdout.txt is part of the reproducible record)
     print(r["label"])
     print(f"independent check on the planted proposal: {r['independent_check_on_planted']['status']} {r['independent_check_on_planted']['summary']}")
     for x in r["independent_check_on_planted"]["non_ok"]:
@@ -137,4 +140,7 @@ def main(argv):
             brief = {"agree": v["eval_under_plant"]["agree"], "disagree": v["eval_under_plant"]["disagree"],
                      "skips": v["eval_under_plant"]["observed_skips"]}
         print(f"{k}: prediction {'HELD' if v['holds'] else 'DID NOT HOLD'}  {json.dumps(brief, ensure_ascii=False)}")
+    text = "\n".join(lines) + "\n"
+    Path(out or ROOT / "evidence" / "controlled_failure" / "formal").joinpath("stdout.txt").write_text(text, encoding="utf-8")
+    sys.stdout.write(text)
     return 0
