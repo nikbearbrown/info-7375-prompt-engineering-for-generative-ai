@@ -41,6 +41,33 @@
 
 ---
 
+## PM-2: a consistently tampered capture (second controlled failure, requested by Aditya on 2026-12-10)
+
+- **Written:** 2026-12-10T05:03Z, by Claude Code.
+- **Committed before any code for it existed and before any run, smoke test included.** The commit that adds this section comes before the commits that add `js5/failure2.py` and `evidence/controlled_failure_2/`. **Nothing below has been observed.**
+- **Aditya's acceptance of the recovery covers PM-1 only.** This one gets a separately attributed technical review.
+
+| | |
+|---|---|
+| **The failure** | Someone edits a scoped capture **and** its sidecar so that the two agree. It could be a mistaken "cleanup", a bad merge, or a deliberate edit. Every check in JS5 compares a capture's bytes with the sha256 in its **own sidecar**, or with the sha256 that a proposal recorded **from that sidecar**. None compares them with a record made earlier and elsewhere. |
+| **Planted change** | **In a temporary copy only**, never in the repository: in `raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz`, change S50 (`/jobs/24`) from `workplaceType` "Hybrid" to "Remote", and delete the text "#LI-Onsite" from its `descriptionHtml` and `descriptionPlain`. Re-gzip it, and write the new body sha256 into the sidecar. |
+| **Exact trigger** | `python3 -m js5 failure2` (to be written after this commit). It copies the folder to a temporary directory, applies the planted change, then runs, checks and gates there. |
+| **Predicted outcome** | Q-a to Q-e below |
+| **The independent check expected to catch it** | the **provenance manifest** `MANIFEST.sha256`, compared byte for byte by a standalone script that imports nothing from `js5` (`scripts/verify_manifest.py`, to be written). It was written in commit `9396346d`, before any JS5 code. It records the sha256 of each file as copied from JS4's commit `936294af`. It is independent of the run because it parses no JSON, uses no `js5` code, and anchors to a record made at checkpoint 0 rather than to the sidecar that was edited. **What it shares:** it lives in the same folder. Someone who also rewrites `MANIFEST.sha256` defeats it, and then only the git history on GitHub, or JS4's own files, would show the change. |
+| **Recovery criterion** | All of these must hold. (1) Input loading (`js5/inputs.py`) and the gate's G3 refuse any scoped file whose bytes differ from `MANIFEST.sha256`, or that the manifest does not list. (2) After that change, the **same** planted tamper makes `run` refuse with an error naming the file, and makes G3 reject the tampered proposal saved before the fix. (3) On untampered inputs, the S1 proposal `da9e8562…`, the S1.1 proposal `3c7397bd…` and the PM-1 replay are byte-identical to before, and all tests pass, plus a new test for this case. (4) The tampered state stays reproducible (`python3 -m js5 failure2`). (5) A separately attributed technical review is obtained. |
+
+### Predictions Q-a to Q-e (locked here, none observed)
+
+| # | Prediction | Would be wrong if |
+|---|---|---|
+| Q-a | Before the fix, `run --rules S1.1` on the tampered copy **succeeds**. S50 becomes **INCLUDE**, with workplace "remote in the US (stated)". The proposal then covers **3** items, in this order: S50 (score 8), `6233043004` (7), `5551532004` (6). | the run refuses; S50 is not INCLUDE; or the coverage or order differs |
+| Q-b | Before the fix, the independent **checker does not FAIL** the tampered proposal (PASS or PASS_WITH_FLAGS). Its capture-bytes row says OK, because the sidecar and the proposal agree with the tampered bytes. It finds no non-remote cue, because the planted change removed both. **The checker misses it.** | the checker FAILs |
+| Q-c | Before the fix, a **synthetic** approval of the tampered proposal, presented to the demonstration gate (synthetic registry, `production=False`), is **APPROVED**. G3 compares the bytes only with the sha256 the proposal recorded from the tampered sidecar. **The gate misses it too.** | any status other than APPROVED |
+| Q-d | `scripts/verify_manifest.py` on the tampered copy reports **exactly 2 mismatches**: the Notion `.json.gz` and its `.meta.json`. Every other manifest entry is OK. | a different count or different files |
+| Q-e | After the fix, the same tamper makes `run` **refuse** (an error naming the Notion capture), and G3 **rejects** the proposal saved before the fix (`SCOPE_INVALID`). On untampered inputs the three fingerprints and the PM-1 replay are unchanged. | any of these differs |
+
+---
+
 ## Other predicted failures (stale state, injection, duplicates, privacy, misleading success)
 
 | ID | Failure | How it would show | Detection (and where) | Owner | Response | Residual risk |
