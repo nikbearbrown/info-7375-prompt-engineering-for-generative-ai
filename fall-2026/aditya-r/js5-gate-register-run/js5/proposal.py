@@ -113,7 +113,8 @@ def build(data, results, prior_labels, batch=1, plant=None):
     p = {
         "schema": "js5-proposal/1",
         "label": ("DELIBERATELY PLANTED RUN (controlled failure, plant: " + plant + "). Not for approval.") if plant else
-                 "Proposal for Aditya's review",
+                 ("Corrected proposal (rules S1.1: every quote reproduces the source text; review X1)"
+                  if scope["rules_version"] == "S1.1" else "Proposal for Aditya's review"),
         "persona": "Priya Nair (fictional persona, JS1)",
         "purpose": "A reading list for Priya: postings worth her reading time, as observed on the dates below. "
                    "It does not say that any job is open today, that she is eligible, or that applying is wise.",

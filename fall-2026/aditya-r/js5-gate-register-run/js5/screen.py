@@ -4,7 +4,9 @@ flags and the displayed claims. Posting text is data. Nothing in it is ever obey
 The frozen JS3 filter v1.1 runs first (unchanged, js3/filter.py). Liveness, location, authorization and
 level then run on every posting, so every reason is recorded.
 """
+import html as _html
 import re
+from html.parser import HTMLParser
 
 from js3.filter import load_filter, score_posting
 from js3.text import readable
@@ -253,6 +255,66 @@ def check_pay(sents):
     return {"field": "pay", "value": "pay range stated (verbatim below)", "evidence": [{"kind": "quote", "text": hits[0]}]}
 
 
+# ------------------------------------------------------------------ verbatim quotes (rules S1.1, X1)
+
+class _Exact(HTMLParser):
+    """Renders the description WITHOUT inserting spaces between inline elements (JS3's readable() joins parts with
+    spaces, which made '$153,000 — $296,000' out of '<span>$153,000</span><span>&mdash;</span>...'; review RF3)."""
+    BLOCK = {"p", "br", "li", "ul", "ol", "div", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "section", "table"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts, self._skip = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self._skip += 1
+        elif tag in self.BLOCK:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self._skip:
+            self._skip -= 1
+        elif tag in self.BLOCK:
+            self.parts.append("\n")
+
+    def handle_data(self, data):
+        if not self._skip:
+            self.parts.append(data)
+
+
+def exact_text(raw):
+    p = _Exact()
+    p.feed(_html.unescape(raw or ""))
+    p.close()
+    lines = (" ".join(l.split()) for l in "".join(p.parts).split("\n"))
+    return "\n".join(l for l in lines if l)
+
+
+def verbatim(quote, exact):
+    """The span of the source rendering whose non-space characters equal the quote's; None if there is none."""
+    idx = [i for i, c in enumerate(exact) if not c.isspace()]
+    compact = "".join(exact[i] for i in idx)
+    target = re.sub(r"\s+", "", quote)
+    k = compact.find(target) if target else -1
+    if k < 0:
+        return None
+    return exact[idx[k]: idx[k + len(target) - 1] + 1]
+
+
+def make_quotes_verbatim(claims, raw):
+    """S1.1: every quote shown as evidence reproduces the source text. A quote that cannot be mapped is labeled."""
+    ex = exact_text(raw)
+    for c in claims:
+        for e in c.get("evidence", []):
+            if e.get("kind") == "quote":
+                v = verbatim(e["text"], ex)
+                if v is None:
+                    e["not_verbatim"] = True
+                else:
+                    e["text"] = v
+
+
 # ------------------------------------------------------------------ one posting
 
 def disposition(reasons):
@@ -300,6 +362,8 @@ def screen_posting(p, ctx, workplace_reader=None):
         {"field": "observation", "value": f"observed present in {p['file']} at {p['observed_utc']} (not a claim that it is open now)",
          "evidence": [{"kind": "pointer", "pointer": f"/jobs/{p['index']}/id"}]},
     ]
+    if ctx.get("rules") == "S1.1":
+        make_quotes_verbatim(claims, p["text"])
     return {
         "key": p["key"], "title": p["title"], "board": f"{p['provider']}:{p['board']}", "location": p["location"],
         "url": p["url"], "planted": p["planted"],
@@ -336,7 +400,7 @@ def screen_absent(key, ctx):
 
 def make_ctx(data):
     grad = data["supplement"]["experience"]["graduated"]
-    return {"filter_cfg": load_filter("v1.1"), "supplement": data["supplement"], "per_job": data["per_job"],
+    return {"rules": data["scope"]["rules_version"], "filter_cfg": load_filter("v1.1"), "supplement": data["supplement"], "per_job": data["per_job"],
             "boards": data["boards"], "persona_grad": (int(grad[:4]), int(grad[5:7]))}
 
 

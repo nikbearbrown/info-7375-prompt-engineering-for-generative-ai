@@ -46,5 +46,47 @@ class TestProposal(unittest.TestCase):
             self.assertTrue(obs.endswith("(not a claim that it is open now)"), obs)
 
 
+
+class TestCorrectedRules(unittest.TestCase):
+    """X1 (Aditya, 2026-12-10): rules S1.1 make every displayed quote reproduce the source text."""
+
+    def test_s1_1_quotes_are_exact_substrings_of_the_source_rendering(self):
+        from js5.screen import exact_text
+        data = H._data()
+        by_key = {p["key"]: p for p in data["postings"]}
+        import copy as _c
+        d2 = _c.deepcopy(data)
+        d2["scope"]["rules_version"] = "S1.1"
+        from js5.screen import screen_all
+        res = screen_all(d2, keys_expected=())
+        n = 0
+        for r in res:
+            ex = exact_text(by_key[r["key"]]["text"])
+            for c in r["claims"]:
+                for e in c["evidence"]:
+                    if e.get("kind") == "quote":
+                        self.assertNotIn("not_verbatim", e)
+                        self.assertIn(e["text"], ex)
+                        n += 1
+        self.assertGreater(n, 1000)
+
+    def test_s1_is_still_the_reviewed_proposal(self):
+        p, _ = H.proposal()
+        self.assertEqual(fingerprint(p), "da9e85621a96d7ed8f01dc75eb8766dd115697f45192a9b481a2534bafefef8e")
+
+
+class TestAdityasDecision(unittest.TestCase):
+    """His real decision record (transcribed verbatim): DEFER on the original; STALE against the corrected one."""
+
+    def test_defer_on_original_stale_on_corrected(self):
+        from js5.gate import gate
+        from js5.inputs import allow_list
+        d = H.load(H.ROOT / "decisions/D-20261210-01.json")
+        for path, want in (("out/runs/production/proposal.json", "DEFERRED"), ("out/runs/corrected/proposal.json", "STALE")):
+            p = H.load(H.ROOT / path)
+            r = gate(p, d, d["decided_utc"], registry=H.PRODUCTION_REGISTRY, allow_list=allow_list(H.ROOT), production=True)
+            self.assertEqual(r["status"], want, path)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 """JS5 command line. Offline: no command makes a network request.
 
-  python3 -m js5 run [--name production] [--batch 1] [--plant naive-workplace]
+  python3 -m js5 run [--name production] [--rules S1|S1.1] [--batch 1] [--plant naive-workplace]
   python3 -m js5 check out/runs/<name>/proposal.json            the independent checker (js5/checker.py)
   python3 -m js5 show out/runs/<name>/proposal.json             re-render the view, recompute the fingerprint
   python3 -m js5 diff A/proposal.json B/proposal.json           every changed JSON path
@@ -60,8 +60,16 @@ def write_run(out_dir, p, keys_blob, results, root=ROOT):
     return fp, rep
 
 
-def do_run(name="production", batch=1, plant=None, root=ROOT, out_dir=None):
+RULES = ("S1", "S1.1")
+
+
+def do_run(name="production", batch=1, plant=None, root=ROOT, out_dir=None, rules="S1"):
+    """rules S1 = the reviewed version (reproduces out/runs/production/ and the PM-1 record byte for byte);
+    S1.1 = quotes mapped to the exact source text (X1, Aditya 2026-12-10) -> out/runs/corrected/."""
+    if rules not in RULES:
+        raise SystemExit(f"unknown rules {rules!r}; choose one of {RULES}")
     data = load_all(root)
+    data["scope"]["rules_version"] = rules
     reader = None
     if plant:
         from .planted import PLANT_ID, naive_workplace
@@ -80,7 +88,8 @@ def cmd_run(argv):
     name = _arg(argv, "--name", "production")
     batch = int(_arg(argv, "--batch", "1"))
     plant = _arg(argv, "--plant")
-    out_dir, p, fp, rep = do_run(name, batch, plant)
+    rules = _arg(argv, "--rules", "S1")
+    out_dir, p, fp, rep = do_run(name, batch, plant, rules=rules)
     print(f"{p['label']}")
     print(f"fingerprint {fp}")
     print(f"covers {p['decision_covers']}")
@@ -162,9 +171,10 @@ def cmd_gate(argv):
 
 # ------------------------------------------------------------------ the frozen evaluation set
 
-def eval_rows(root=ROOT, workplace_reader=None):
+def eval_rows(root=ROOT, workplace_reader=None, rules="S1"):
     ev = read_json(root, "eval/EVAL_SET.json")
     data = load_all(root, extra_boards=[PLANTED_BOARD])
+    data["scope"]["rules_version"] = rules
     results = {r["key"]: r for r in screen_all(data, workplace_reader=workplace_reader, keys_expected=[i["key"] for i in ev["items"]])}
     prior = read_json(root, "config/prior_labels.json")["labels"]
     rows = []

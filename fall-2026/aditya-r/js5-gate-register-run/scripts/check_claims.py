@@ -185,9 +185,43 @@ def covered_observed():
     return {"covered": p["decision_covers"], "observation_ok": sorted(obs & set(p["decision_covers"]))}, set(p["decision_covers"]) <= obs
 
 
+def churn_rates():
+    caps = json.loads((ROOT / "evidence/churn/databricks_ids.json").read_text())["captures"]
+    o, n = set(caps[0]["ids"]), set(caps[1]["ids"])
+    d = {str(j["id"]) for j in raw(CAPS[0])["jobs"]}
+    t = lambda s: datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ")
+    days1 = (t(caps[1]["observed_utc"]) - t(caps[0]["observed_utc"])).total_seconds() / 86400
+    days2 = (t(side(CAPS[0])["observed_utc"]) - t(caps[1]["observed_utc"])).total_seconds() / 86400
+    r1, r2 = 100 * len(o - n) / len(o) / days1, 100 * len(n - d) / len(n) / days2
+    v = {"oct30": len(o), "nov10": len(n), "dec6": len(d), "absent_oct30_to_nov10": len(o - n), "absent_nov10_to_dec6": len(n - d),
+         "percent_per_day": [round(r1, 2), round(r2, 2)]}
+    return v, (len(o), len(o - n), len(n), len(n - d)) == (902, 75, 920, 211) and 0.7 <= r1 <= 0.9 and 0.7 <= r2 <= 0.9
+
+
+def corrected_proposal():
+    run = ROOT / "out/runs/corrected"
+    p = json.loads((run / "proposal.json").read_text())
+    c = json.loads((run / "check.json").read_text())
+    fp = canon_sha(p)
+    prod = json.loads((RUN / "proposal.json").read_text())
+    same_cover = p["decision_covers"] == prod["decision_covers"]
+    pay = [e["text"] for it in p["covered"] for cl in it["claims"] if cl["field"] == "pay" for e in cl["evidence"]]
+    return {"fingerprint": fp, "check": c["status"], "same_covers_as_original": same_cover, "pay_quotes": pay}, \
+        fp == (run / "fingerprint.txt").read_text().strip() == "3c7397bdec11326666c1d5877a392d45a739f8dfc99fb2637f85a9f660468e95" \
+        and c["status"] == "PASS" and same_cover and pay == ["$153,000—$296,000 USD", "$153,000—$376,000 USD"]
+
+
+def aditya_decision():
+    d = json.loads((ROOT / "decisions/D-20261210-01.json").read_text())
+    g1 = json.loads((ROOT / "evidence/decisions/gate_D-20261210-01_vs_production.json").read_text())
+    g2 = json.loads((ROOT / "evidence/decisions/gate_D-20261210-01_vs_corrected.json").read_text())
+    return {"outcome": d["outcome"], "decided_utc": d["decided_utc"], "vs_original": g1["status"], "vs_corrected": g2["status"]}, \
+        d["outcome"] == "defer" and d["reviewer_kind"] == "human" and g1["status"] == "DEFERRED" and g2["status"] == "STALE"
+
+
 CHECKS = {f.__name__: f for f in (total_postings, filter_tally, screen_tally, eval_tally, eval_disagreements, covered_keys,
                                   s50_raw_fields, check_status, fingerprint_and_expiry, failure_result, test_log,
-                                  review_fix_tests, eval_without_A1,
+                                  review_fix_tests, eval_without_A1, churn_rates, corrected_proposal, aditya_decision,
                                   no_contacts_in_proposal, covered_observed)}
 
 

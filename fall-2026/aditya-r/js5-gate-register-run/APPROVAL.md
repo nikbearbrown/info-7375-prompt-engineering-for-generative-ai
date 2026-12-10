@@ -87,7 +87,7 @@ Order is significant and deterministic:
 - **Why 7 days** (Claude's default, A4 in §14). JS4's recorded churn on the verified-complete Databricks board:
   - 75 of 902 postings were absent after 11 days (2026-10-30 → 11-10);
   - 211 of 920 were absent after about 26 days (11-10 → 12-06);
-  - both are about 0.75–0.9 % a day ([`js4…/out/diff/DIFF.md`](../js4-plan-evidence-memory/out/diff/DIFF.md); JS4 README, memory v0006).
+  - both are about 0.75–0.9 % a day ([`evidence/churn/`](evidence/churn/README.md), recomputable in this folder. *Corrected 2026-12-10:* this line first linked only to JS4's DIFF.md, outside this folder, and DIFF.md supports only the 75/902 figure).
   A week therefore leaves roughly 5–6 % of a list likely gone. That is acceptable for a reading list, but not for longer: after a week the list must be re-observed, not re-approved.
 
 ## 5. The fingerprint
@@ -272,3 +272,5 @@ The spec above is kept as written in `958505aa`. These revisions follow from [re
 | RF2 | §8 G6, §10 | G6 now also fails when an authorized reviewer has **refused** this fingerprint (`REFUSED_EARLIER`). §10's "can never be approved later" is now enforced. Before this, it was only stated. |
 | RF10 | §7 | The CLI accepts a decision only from a file inside `decisions/`. |
 | RF12 | §11 | The command is `python3 -m js5 run --batch 2`. `propose` does not exist. |
+| Aditya, 2026-12-10 | §4 | The churn citation now points to [`evidence/churn/`](evidence/churn/README.md), so it can be recomputed from the ZIP. The 211/920 figure was never in the DIFF.md that was cited. |
+| X1 (Aditya, 2026-12-10) | §5, §12 | Rules **S1.1**: every displayed quote is mapped to the exact source text (`screen.make_quotes_verbatim`). S1 remains reproducible (`--rules S1`), so the deferred proposal `da9e8562…` still rebuilds byte for byte. The corrected proposal `3c7397bd…` has its own fingerprint and **no decision**. |

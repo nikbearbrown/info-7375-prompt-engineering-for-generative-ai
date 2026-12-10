@@ -94,12 +94,12 @@ def main():
                         bad.append(where + "  (anchor on a non-Markdown file)")
                     elif anchor not in anchors(dest):
                         bad.append(where + f"  (no heading anchor #{anchor})")
-    print(f"{checked} relative links checked; {len(bad)} broken; {len(outside)} point outside this folder")
+    print(f"{checked} relative links checked; {len(bad)} broken; {len(outside)} point outside this folder (also failures)")
     for b in bad:
         print("BROKEN  " + b)
     for o in outside:
         print("OUTSIDE " + o)
-    return 1 if bad else 0
+    return 1 if (bad or outside) else 0   # an outside-folder target does not exist in the ZIP: a failure too
 
 
 if __name__ == "__main__":

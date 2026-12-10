@@ -53,6 +53,9 @@ OK   failure_result: {"holds": {"P-a": true, "P-b": true, "P-c": true, "P-d": tr
 OK   test_log: {"log": "unittest_20261210T0443Z.txt", "ran": 62, "OK": true, "test_change_to_one_posting_makes_old_approval_stale": true, "test_change_of_scope_makes_old_approval_stale": true, "test_next_batch_is_a_different_proposal": true, "test_board_outside_allow_list_is_scope_invalid": true, "test_expiry_boundary_with_controlled_clock": true, "test_js5_imports_no_network_module": true, "test_full_run_and_eval_with_network_disabled": true, "test_no_email_or_phone_in_the_proposal": true}
 OK   review_fix_tests: {"log": "unittest_20261210T0443Z.txt", "test_rf1_synthetic_approval_can_never_be_applied": true, "test_rf1_cli_has_no_registry_switch_and_reads_decisions_only_from_decisions": true, "test_rf2_an_earlier_refusal_blocks_a_later_approval": true}
 OK   eval_without_A1: {"skips_resting_only_on_A1": ["R04", "P01"], "skips_without_A1": 8, "percent_1dp": "42.1"}
+OK   churn_rates: {"oct30": 902, "nov10": 920, "dec6": 845, "absent_oct30_to_nov10": 75, "absent_nov10_to_dec6": 211, "percent_per_day": [0.75, 0.89]}
+OK   corrected_proposal: {"fingerprint": "3c7397bdec11326666c1d5877a392d45a739f8dfc99fb2637f85a9f660468e95", "check": "PASS", "same_covers_as_original": true, "pay_quotes": ["$153,000—$296,000 USD", "$153,000—$376,000 USD"]}
+OK   aditya_decision: {"outcome": "defer", "decided_utc": "2026-12-10T04:59:23Z", "vs_original": "DEFERRED", "vs_corrected": "STALE"}
 OK   no_contacts_in_proposal: {"emails": [], "phones": []}
 OK   covered_observed: {"covered": ["greenhouse:figma:6233043004", "greenhouse:figma:5551532004"], "observation_ok": ["greenhouse:figma:5551532004", "greenhouse:figma:6233043004"]}
 ```
