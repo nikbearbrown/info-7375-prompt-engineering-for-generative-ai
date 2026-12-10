@@ -6,4 +6,4 @@ The audit note covers four things:
 - my verdict on each finding, genuine or false positive
 - the Gap Account: what a reviewer of that kind could never reach
 
-It is in [AUDIT.md](../AUDIT.md) <!-- says: "## Gap Account" -->.
+It is in [AUDIT.md](../AUDIT.md) <!-- says: "A timestamp measures time, not attention." -->.

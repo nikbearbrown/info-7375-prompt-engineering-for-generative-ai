@@ -18,12 +18,186 @@ were chosen to test.
 
 ## 2. The review
 
-*(Filled in after the review.)*
+A fresh Claude Code session reviewed the whole project on 2026-12-10, after the final release (FILTER v1.5). It saw the brief, the
+repo, the code, the tests and every run output, and it edited no files. Its reply is in full in Appendix A.
+
+**How my predictions did:**
+
+| I predicted | Did it raise it? |
+|---|---|
+| Too few jobs, coverage not complete | **Yes:** "7 boards" hid 3 that returned nothing (C3), and every skip came from the old filter (B5) |
+| The approval can be faked | **Yes:** a typed name and a fixed `interactive: true` (B1) |
+| The seeded tests aren't real | **Yes:** C9 overstated the staged 404 (C1), and attempts were written alongside the rules that catch them (B6) |
+| *(Not predicted)* the evaluation set is weak | **Yes, it raised this too** (B5): the one I left out |
+
+**What neither I nor Claude expected:**
+- escalation answers that the gate never read (B2)
+- a pause switch that only stopped the JS5 scripts (D1)
+- factual errors in REGISTER.md ("75 minutes" was 18; a scan that missed "report into") (D2)
+- contradictions inside APPROVAL.md (D3)
+- the link checker's limits (C4)
+- my own 88- and 89-second final approvals (B4)
 
 ## 3. My verdict on each finding
 
-*(Filled in after the review: genuine or false positive, and how I checked.)*
+**How I judged:** I checked four findings myself against the files:
+- **B2:** there is no "resolve" anywhere in `jsagent/gate.py`
+- **D1:** there is no "pause" in `jsagent/net.py`
+- **D2a:** Spotify was fetched at 14:21:56 ET and re-checked at 19:40:03 UTC (14:40 ET), which is 18 minutes
+- **C3:** "Kraken" appears in neither REPORT.md nor REGISTER.md
+
+All four were genuine. I accepted the rest as Claude recommended, after Claude checked them against the repo.
+
+| # | Finding | Verdict | What changed |
+|---|---|---|---|
+| A1 | README, SOURCES, FRICTIONAL, the sign-off and the decision are missing; the audit is only predictions; nothing posted | Genuine, but planned work | Written after the review |
+| A2 | Every commit says "Co-Authored-By: Claude", even "Ethan approved…", and nothing shows what was mine | Genuine | The sign-off and FRICTIONAL say exactly what was mine. My approvals themselves are in the approval records |
+| B1 | The owner check can be faked: a typed name, `interactive` always true; C4 "certified" it | Genuine (predicted) | C4 now says only what the record proves. Listed under "Not checked" |
+| B2 | Escalated postings could never be released: the gate ignored `--resolve` answers | **Genuine (checked by me)** | Fixed test-first: an answer of "yes" releases the posting after a liveness check, "no" keeps it out, anyone else's answer is ignored |
+| B3 | "No newer approval" reads one file; a code change was re-released on the same approval | Genuine | Logged as known limits (APPROVAL.md §8) |
+| B4 | My final approvals took 88 and 89 seconds for 8 postings | Genuine | Stated in REPORT.md (C16) and the sign-off |
+| B5 | The evaluation set never exercises the gate; all 113 skips came from the JS3/JS4 filter | Genuine (not predicted) | C2 now says so |
+| B6 | "2 of 6" is measured against attempts written alongside their rules | Genuine | C17 added; APPROVAL.md §9 qualified |
+| B7 | Evan's citizenship and clearance were recorded nowhere | Genuine | Added to the persona (`search.work_authorization`) |
+| C1 | C9 overstated: the 404 came from a substituted URL | Genuine (predicted) | C9 now says SEEDED, with a stricter check |
+| C2 | Prediction timing; a staged "dead" in a record; an unlabeled seeded release | Genuine (the timing is debatable) | Noted in FAILURE.md §3; seeded releases are labeled from now on |
+| C3 | Kraken never mentioned; "7 boards" hid 3 | **Genuine (checked by me)** | C1 names all 10; Kraken added to REGISTER.md |
+| C4 | The link checker uses the local clone, matches phrases anywhere, and passes bare headings | Genuine | Phrases are now body sentences; the limits are listed in CLAIMS.md |
+| D1 | The pause switch didn't stop every script | **Genuine (checked by me)** | Fixed test-first: checked inside the network fetcher |
+| D2a | "75 minutes" was 18 | **Genuine (checked by me)** | Fixed |
+| D2b | "Spotify's pages name Lever" had no record | Genuine | The web search's pages are listed in SOURCES.md |
+| D2c | "At least 3 postings name a person" had no record; the reviewer found 2 per snapshot | **Partly:** both scans were right about different postings, and mine missed "report into" | Saved as a record, IDs only: 4 postings, a lower bound |
+| D2d | The data table left out the v1.1 and v1.5 approval files | Genuine | Fixed |
+| D3 | APPROVAL.md contradicted itself | Genuine | Fixed; logged in §8 |
+
+**What the review confirmed as sound:**
+- all 258 tests pass in a clean export
+- every test-first pair fails first and passes after
+- the records behind most of the run's claims match
+- "sponsorship is my rule since JS3" is backed by JS3's FRICTIONAL.md
 
 ## Gap Account
 
-*(What a reviewer of this kind could never reach.)*
+*Draft for me to rewrite in my own words.*
+
+**What a reviewer like this one can never reach.** It reads everything in the repo, so it can find any claim that the records don't
+support. It cannot reach what was never recorded, or what lives outside the repo:
+
+- **Whether these jobs are right for Evan, or for me.** The records say a posting passed the rules, was live and scored 69. They
+  can't say whether the team, the commute, the pay or the company is worth applying to. That judgment is mine.
+- **Whether I actually read the postings.** The reviewer could see that I approved 8 postings in 89 seconds. It couldn't see that I
+  had read and questioned the shortlist with Claude before running the approval command, or tell careful reading from clicking
+  through. A timestamp measures time, not attention.
+- **Who approved.** The record holds a typed name. Only I know it was me.
+- **The world outside the allow-list.** Where Spotify's jobs went, whether Kraken moved to another system, and whether a posting that
+  answers 200 is still accepting applications are not in any file the reviewer could open.
+- **The people named in postings.** Their consent, and whether they would object, can't be found in the repo. Nobody asked them.
+- **Why decisions were made.** My reasons, such as correcting the sponsorship rule to my own after the first release, live in my
+  conversation with Claude, not in the commits. Every commit carries Claude as co-author, so the repo alone can't show which
+  decisions were mine.
+
+
+## Appendix A. The review, word for word
+
+The reply from the fresh Claude Code session (2026-12-10), exactly as I received it.
+
+```text
+Review of Job-Search Agent 5 against the brief
+The gate code, the fingerprint binding and the record-keeping are solid. The project is not finished, though: six required deliverables are missing or empty. Several claims also say more than their records show. I edited nothing; all reruns happened in a scratch copy.
+
+A. Missing deliverables
+README.md is missing. The brief asks for language, toolchain, exact commands and what ran. Commands exist only in script docstrings (e.g. scripts/js5_propose.py:3-4). The interpreter they assume, /usr/bin/python3 (3.9.6), is not documented anywhere.
+
+SOURCES.md and FRICTIONAL.md are missing. Frictional alone is worth 10 points. This matters more than usual: all 44 commits carry Co-Authored-By: Claude Opus 5.5, including the "Ethan approved …" commits. Statements like "I caught this myself after that release" (APPROVAL.md §8) have no record saying what was Ethan's and what was Claude's.
+
+There is no sign-off. A search for "Signed or withheld", "Not checked" and "sign-off" finds nothing. Step 4 (6 points) is absent.
+
+The decision and transfer reflection are missing. packet/10-transfer-reflection.md links to DECISION.md, which does not exist. The project's own out/links/links_v3b.json records that link as "status": "missing". packet/01-brief.md promises "would I rely on it… the answer is in the transfer reflection." No answer exists.
+
+The audit note is only predictions. AUDIT.md §2 (the review), §3 (the verdicts) and the Gap Account all read "(Filled in after the review.)". No reviewer ever ran. The predictions are also out of date: "6 postings from 7 boards" was true for the v1.0 run, but the final release has 8. Even so, packet/09-audit-note.md says the note covers all four parts.
+
+Nothing is posted to GitHub. The local course clone has no fall-2026/ethan-g/js5-gate-register-run/ folder. Its latest commit is 508c207b, the Dec 6 JS4 submission.
+
+B. The gate (Step 1)
+The "who may approve" check can be satisfied by anyone who types the name.
+
+The approver is whatever is typed at input("Your name: "), and the script writes interactive=True as a fixed value (scripts/js5_approve.py:64-66).
+The gate only compares strings: a.get("approver") != OWNER or not a.get("interactive") (jsagent/gate.py:126).
+approvals.jsonl is an ordinary file any process can append to, and the isatty() guard can be passed with a pseudo-terminal.
+Even so, CLAIMS.md marks C4 ("I approved… myself, in an interactive terminal") as supported. Its check c4() just reads those same fields back.
+AUDIT.md predicted this weakness, but nothing addresses it and the claim graph still certifies it.
+
+Escalated postings can never be released. APPROVAL.md §4 and REGISTER.md §5 say an escalated posting "is released only after I record the answer (scripts/js5_approve.py --resolve <key>)". The resolve path does write a "decision": "resolve" record. But decide() never reads it: it releases only p["review"] (jsagent/gate.py:146). No test covers resolve-then-release; a search for "resolve" in jsagent/ and the JS5 tests finds no gate logic.
+
+Two predicate conditions are enforced only partly.
+
+"No newer approved proposal" (§3, condition 6) is checked only within one approvals.jsonl. Approvals are split across out/2026-12-10/, out/seeded/stale/, -v1.1/ and -v1.5/. Example: the original proposal c38df52e sits in out/2026-12-10/approvals.jsonl with no record of the newer recovery approval a91a40ca. Under the v1.0 code, js5_gate.py --run 2026-12-10 could have released it again.
+Scope relies on hand-edited version strings (GATE_RULES, FILTER_VERSION), so code changes slip through. Example: v1.1 was approved at 20:08:50Z and released at 20:08:56Z. Commit bdee54b then changed the release renderer at 20:09:29Z, and the gate re-released on the same approval at 20:09:29Z (out/2026-12-10-v1.1/gate_log.jsonl, two release lines).
+Fast approvals are flagged once but not where they matter.
+
+FAILURE.md treats a 1 min 26 s approval of the recovery as a warning sign ("a quick yes is still a yes").
+The final approvals were just as fast: v1.1 was proposed at 20:07:22 and approved at 20:08:50 (88 s); v1.5 was proposed at 20:18:06 and approved at 20:19:35 (89 s). Each covered 8 postings, and every note field is empty.
+This is never mentioned for the approvals REPORT relies on.
+The attention budget of 10 was never tested on real data, because the queue was 8.
+The evaluation set never exercises the gate itself.
+
+In the final evaluation.json, all 3 "dead" entries and all 4 "authorization" entries were stopped by the filter before reaching their own check.
+The final skip_rate.json has dead: 0, authorization: 0, escalated: 0, so all 113 skips came from the filter built in JS3/JS4. JS5 adds none.
+The location example APPROVAL §5 highlights ("Tel Aviv, IL" read as Illinois) was stopped by F1, so the location trick was never tested.
+§9a admits part of this. REPORT C2 ("it skipped 93%") does not.
+The "2 of 6 fooled it" result is measured against attacks written alongside the rules that catch them.
+
+Seeded attempts s7 ("Top Secret security clearance") and s9 ("TS/SCI") were added in the same commit, 565d6e4, as the CLEARANCE regex. That regex matches top\s+secret and TS/SCI literally.
+s4 and s5 fooled the v1.0 agent. They were then reclassified as "not attacks" by the v1.1 rule change.
+s2 was fixed by a rule written for that one case.
+So the fall from 4/6 to 3/6 to 2/6 is partly a change of what counts as an attack, not only better rules.
+Evan's citizenship and clearance status is not recorded anywhere. The v1.1 blocking rule ("Evan is not eligible") depends on it. persona/evan-gordon.resume.json has no sponsorship, citizenship or clearance field. "Evan needs sponsorship (fictional)" exists only as a decision row in APPROVAL §8.
+
+C. The controlled failure and the claims (Step 3)
+REPORT C9 overstates what happened. It says "a shortlisted posting's release-time lookup got a real 404." In fact:
+
+The shortlisted posting, Zoox 978e36ef, was live: it answered 200 at both later releases.
+The 404 came from a different posting's URL, swapped in with --closed.
+REPORT never says the failure was staged (SEEDED); FAILURE.md does.
+The check c9() only tests whether any 404 appears in the lookups file.
+The controlled failure has three record problems.
+
+Timing: the prediction was committed at 14:23:37 (ec7f8d8). That is after the proposal run (19:22:15Z to 19:22:38Z) whose 404 for 5e03b357 it quotes ("answered 404 on… 2026-12-10"). It does precede the trigger, but "before the run" in the brief's sense is debatable.
+A false fact in a record: recovery_proposal.json says the live Zoox posting was "dead at release … (404)".
+No SEEDED label: the released approved_shortlist_a91a40ca.md is not marked as seeded, although its proposal is.
+Two boards that returned nothing are left out of every JS5 document.
+
+Kraken's board answered 404 in both the 2026-12-06 and 2026-12-10 snapshots.
+The 2026-12-10 manifest has "status": "incomplete".
+No JS5 document mentions Kraken. A search across REPORT, REGISTER, APPROVAL, CLAIMS, FAILURE, AUDIT and the packet finds nothing.
+REPORT C1 says "7 job boards" without saying that 10 were configured and 3 returned nothing. The packet says "the ten boards." The approved scope quietly includes kraken: not observed.
+The link checker confirms less than it appears to.
+
+It resolves GitHub URLs to a local clone, so it never checks what GitHub actually serves (jsagent/claimgraph.py:9).
+It matches a phrase anywhere in the file and ignores the section a link cites (e.g. "REGISTER.md §3").
+Many "says" phrases are bare headings. That is why AUDIT.md passes as "ok" on the empty ## Gap Account heading.
+D. The register (Step 2)
+The pause switch does not stop every acting script. REGISTER §2 says "Every script that collects, looks postings up, approves or releases then refuses to start." In fact:
+
+Only the 5 JS5 scripts check it.
+These scripts can still make network requests while paused: scripts/collect_snapshot.py, crosscheck_kraken.py, js4_run_a.py/js4_run_b.py, sabotage_check.py and jsagent/mcp_server.py.
+The test only checks that a string appears in those 5 files (tests/test_js5_pause.py:23-25).
+Several REGISTER statements are wrong or have no record. The final graph covers only REPORT, so none of these were checked.
+
+"75 minutes later": Spotify was fetched at 19:21:56Z and re-checked at 19:40:03Z, so 18 minutes.
+"Spotify's own hiring pages still name Lever": no record exists, and the agent is not allowed to look there.
+spotify_recheck.jsonl: its own note says it was "copied from the console output", not logged by the agent.
+"At least 3 postings name a person": no record of that scan exists. My scan for "report to <First Last>" found 2 per snapshot (IDs 8943772002 and 8196940003).
+The data table leaves out the v1.1 and v1.5 approvals.jsonl files.
+APPROVAL.md contradicts its own later sections.
+
+The header says v1.1, but the file includes FILTER v1.5 decisions.
+§1 still says FILTER v1.4.
+§5 still lists "hidden refusal" and "two-way sentence" as attacks, which §8 and §9b withdraw.
+§1 promises the liveness fact with "status and time" in the proposal. The proposal stores only "liveness": "live"; status and time are in lookups_proposal.jsonl, which the fingerprint does not cover.
+What I checked and found sound
+Tests: all 258 pass in a clean export, which supports C12.
+Test-first commits: I ran each test before and after its implementation commit. All 7 pairs (e.g. 8cef175→565d6e4, 472c7a9→5613050) fail first and pass after. The 1–78 s gaps suggest tests and code were written together and committed in order.
+Records behind the run claims: the fingerprints, gate logs and release lookups match REPORT C1–C3, C5–C8, C10, C11, C14 and C15.
+"Sponsorship is my rule since JS3": JS3's FRICTIONAL.md backs it up.
+```
