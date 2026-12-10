@@ -20,6 +20,23 @@ from jsagent import gate  # noqa: E402
 import js5_propose as P  # noqa: E402
 
 
+def release_markdown(p, d, at):
+    items = {i["key"]: i for i in p["shortlist"]}
+    L = [f"# Approved shortlist ({p['scope']['snapshot']}, {p['scope']['filter_version']})", "",
+         f"Fingerprint `{d['fingerprint']}` · released {at} · every posting below answered 200 at release time.", "",
+         "| # | Posting | Location | Score | Sponsorship | Link |", "|---|---|---|---|---|---|"]
+    for n, k in enumerate(d["released"], 1):
+        i = items[k]
+        sp = (i.get("authorization") or {}).get("sponsorship", "not stated")
+        L.append(f"| {n} | {i['title'].replace('|', '/')} | {i['location'].replace('|', '/')} | {i['score']} | {sp} | {i['url']} |")
+    if p["escalated"]:
+        L += ["", "**Held back, needs someone else:** " + "; ".join(f"{e['title']}: \"{e['quote'][:120]}\" ({e['ask']})" for e in p["escalated"])]
+    if p["next_review"]:
+        L += ["", f"**Waiting for the next review:** {len(p['next_review'])} posting(s) (attention budget {p['budget']})."]
+    L += ["", "Sponsorship is information only (APPROVAL.md v1.1): offered earns +10; not offered, unclear or not stated never blocks."]
+    return "\n".join(L) + "\n"
+
+
 def main():
     pause.refuse_if_paused(ROOT)
     ap = argparse.ArgumentParser()
@@ -57,20 +74,11 @@ def main():
     with open(out / "gate_log.jsonl", "a") as f:
         f.write(json.dumps(rec, sort_keys=True) + "\n")
     if d["answer"] == "release":
-        items = {i["key"]: i for i in p["shortlist"]}
-        L = [f"# Approved shortlist ({p['scope']['snapshot']}, {p['scope']['filter_version']})", "",
-             f"Fingerprint `{d['fingerprint']}` · released {rec['at']} · every posting below answered 200 at release time.", "",
-             "| # | Posting | Location | Score | Link |", "|---|---|---|---|---|"]
-        for n, k in enumerate(d["released"], 1):
-            i = items[k]
-            L.append(f"| {n} | {i['title'].replace('|', '/')} | {i['location'].replace('|', '/')} | {i['score']} | {i['url']} |")
-        if p["escalated"]:
-            L += ["", "**Held back, needs someone else:** " + "; ".join(f"{e['title']}: \"{e['quote'][:120]}\" ({e['ask']})" for e in p["escalated"])]
-        if p["next_review"]:
-            L += ["", f"**Waiting for the next review:** {len(p['next_review'])} posting(s) (attention budget {p['budget']})."]
         path = out / f"approved_shortlist_{d['fingerprint'][:8]}.md"
+        if path.exists():
+            path = out / f"approved_shortlist_{d['fingerprint'][:8]}_{rec['at'].replace(':', '')}.md"
         with open(path, "x") as f:
-            f.write("\n".join(L) + "\n")
+            f.write(release_markdown(p, d, rec["at"]))
         print(f"released: {path.relative_to(ROOT)}")
     print(json.dumps({k: d[k] for k in ("answer", "reasons", "released", "per_posting")}, indent=1))
 
