@@ -54,14 +54,15 @@ def _schema_problems(d):
     return errs
 
 
-def gate(proposal, decision, now, *, check_report=None, registry, allow_list, root=ROOT, revocations=(), production=True):
+def gate(proposal, decision, now, *, check_report=None, registry, allow_list, root=ROOT, revocations=(), production=True,
+         prior_decisions=()):
     """Evaluate one decision against the proposal as it is now. Pure apart from reading capture bytes (G3)."""
     failed = []
 
     def fail(code, detail):
         failed.append({"condition": code, "detail": detail})
 
-    out = {"proposal_fingerprint_now": fingerprint(proposal), "now": now}
+    out = {"proposal_fingerprint_now": fingerprint(proposal), "now": now, "production": bool(production)}
     if is_paused(root):
         fail("G0", "PAUSED exists in the JS5 folder: the agent is paused")
     if decision is None:
@@ -115,6 +116,12 @@ def gate(proposal, decision, now, *, check_report=None, registry, allow_list, ro
                 r.get("outcome") == "revoke" and (registry.get("reviewers") or {}).get(r.get("reviewer")):
             fail("G6", f"revoked by {r.get('decision_id')} ({r.get('reviewer')}, {r.get('decided_utc')})")
     outcome = decision.get("outcome") if isinstance(decision, dict) else None
+    # RF2 (review 2026-12-10): APPROVAL.md section 10 says a refused fingerprint can never be approved later.
+    if outcome == "approve":
+        for r in prior_decisions:
+            if r.get("outcome") == "refuse" and r.get("proposal_fingerprint") == out["proposal_fingerprint_now"] and \
+                    (registry.get("reviewers") or {}).get(r.get("reviewer")) and r.get("decision_id") != decision.get("decision_id"):
+                fail("G6", f"this fingerprint was refused by {r.get('decision_id')} ({r.get('reviewer')}, {r.get('decided_utc')})")
     if outcome == "approve":
         if check_report is None:
             fail("G7", "no independent check report for this fingerprint (run python3 -m js5 check)")
@@ -131,6 +138,8 @@ def gate(proposal, decision, now, *, check_report=None, registry, allow_list, ro
     first = next((c for c in order if c in codes), None)
     if first == "G7" and check_report is None:
         status = "CHECK_MISSING"
+    elif first == "G6" and not any(f["condition"] == "G6" and f["detail"].startswith("revoked") for f in failed):
+        status = "REFUSED_EARLIER"
     else:
         status = names[first] if first else STATUS_FOR[outcome]
     out.update(status=status, failed=failed, outcome=outcome, reviewer=reviewer,
@@ -149,6 +158,9 @@ def apply(proposal, decision, result, root=ROOT):
     """The only effect in JS5: create out/approved/<fp>.json. Refuses unless the gate said APPROVED."""
     if result.get("status") != "APPROVED":
         raise PermissionError(f"refused: gate status {result.get('status')}, not APPROVED")
+    # RF1 (review 2026-12-10): only a production-gate approval by a human reviewer may create the file.
+    if result.get("production") is not True or result.get("reviewer_kind") != "human":
+        raise PermissionError("refused: only a production-gate approval by a human reviewer may be applied")
     fp = result["proposal_fingerprint_now"]
     target = Path(root) / "out" / "approved" / f"{fp}.json"
     target.parent.mkdir(parents=True, exist_ok=True)

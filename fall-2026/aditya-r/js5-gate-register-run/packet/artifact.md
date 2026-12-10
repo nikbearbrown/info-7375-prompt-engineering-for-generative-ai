@@ -27,7 +27,7 @@
    - Pay: "$153,000 — $296,000 USD". The checker flagged this quote: the source has no spaces around the dash.
    - Authorization: no statement found by this screen.
    - Aditya's JS3 label: `yes` (S43).
-2. **`greenhouse:figma:5551532004`, Software Engineer – Machine Learning.**
+2. **`greenhouse:figma:5551532004`, Software Engineer - Machine Learning.**
    - The same location and the same remote sentence.
    - Level: "5+ years of industry experience in software engineering, with 3+ years focused on applied machine learning or AI". Flag `YEARS_ABOVE_PRIYA`.
    - Pay: "$153,000 — $376,000 USD" (flagged the same way).

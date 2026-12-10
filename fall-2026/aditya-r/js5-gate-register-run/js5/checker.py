@@ -1,7 +1,7 @@
 """Independent source checker for a proposal (APPROVAL.md section 8, G7; packet/pre-mortem.md PM-1).
 
 What makes it independent of the generator (js5/screen.py, js5/proposal.py):
-- It imports only the standard library: no js5, js3 or inherited module (tests/test_independence.py checks
+- It imports only the standard library: no js5, js3 or inherited module (tests/test_checker.py checks
   this by reading the import statements).
 - It reads each raw capture file itself: gunzip, sha256 against the capture-time sidecar, then JSON.
 - It finds each posting by id in the raw jobs array, not through the generator's parsed records.

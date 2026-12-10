@@ -8,7 +8,7 @@
 | Source (folder at revision) | Files in JS5 | Use |
 |---|---|---|
 | my JS3 `fall-2026/aditya-r/js3-filter-tool-score/` at `a87097d7` (tree `46d8511f`) | `js3/{__init__,filter,text,boilerplate,corpus}.py`, `filters/v1.1.json`, `filters/boilerplate_segments.json`, `inherited/{__init__,rules,board,providers}.py`, `resume/priya-nair.resume.example.json` | the frozen filter, the text rendering, the parsers, the persona. `corpus.py` is present only because `boilerplate.py` imports it; JS5 never calls it. |
-| my JS3 label files at `a87097d7` (`labels/dev_labels.csv`, `audit_a4_labels.csv`, `heldout2_labels.csv`) | `config/prior_labels.json` (**derived**: verbatim rows for 15 keys) | prior human evidence shown to the reviewer; three eval expectations |
+| my JS3 label files at `a87097d7` (`labels/dev_labels.csv`, `audit_a4_labels.csv`, `heldout2_labels.csv`) | `config/prior_labels.json` (**derived**: verbatim rows for the 11 keys that have a label: 9 from `dev_labels.csv`, 2 from `audit_a4_labels.csv`, none from `heldout2_labels.csv`) | prior human evidence shown to the reviewer; three eval expectations |
 | my JS4 `fall-2026/aditya-r/js4-plan-evidence-memory/` at `936294af` (tree `6a84a0a2`) | `raw/live/…` (3 board captures, 2 per-job 404s, sidecars), `config/boards.json`, `config/watchlist.json` | the scope; the allow-list; the 15 carried-forward JS3 ids |
 | my JS1 (`693b7d3b`) and JS2 (`2927a321`) | **no files copied.** Cited by path in [packet/plan.md](packet/plan.md). | the record/judgment split, the refusal list, the approval-binds-to-content rule, the endpoint allow-list |
 
@@ -58,3 +58,28 @@ A separate Claude Code review agent, run on 2026-12-10, read-only, over the froz
 - He set this rule: "Approval is solely for my personal review of the exact shortlist. It grants no authority to contact anyone or apply."
 - **His review judgments, decisions, checks and sign-off:** *pending his reply.* They are added here verbatim, with the date, when he gives them.
 - **Nothing in this packet claims that he ran a command or checked a result until he says so.**
+
+## 6. The JS5 commit sequence (the order the packet's claims rely on)
+
+All commits are on branch `aditya-r/js5-gate-register-run`. Times are UTC from `TZ=UTC git log`.
+
+**To verify in the repository** (the ZIP has no `.git`):
+
+```bash
+TZ=UTC git log --reverse --format='%h %ad %s' --date=format-local:'%Y-%m-%dT%H:%M:%SZ' -- fall-2026/aditya-r/js5-gate-register-run
+```
+
+| Commit | UTC | What it fixes in time |
+|---|---|---|
+| `9396346d` | 2026-12-10T03:53:08Z | inherited inputs only; no JS5 code |
+| `958505aa` | 03:57:36Z | **APPROVAL.md and the frozen eval set, before any JS5 code** |
+| `74724134` | 04:09:18Z | first JS5 code and tests; the first checker FAIL; the **trial run of the plant (order slip)** |
+| `4b298c0b` | 04:10:46Z | **pre-mortem P-a to P-f**, before the formal trigger |
+| `c8302d52` | 04:12:22Z | the `failure` command, committed before it was run |
+| `4b98cc9b` | 04:13:21Z | the formal trigger's evidence (trigger ran 04:12:22Z) |
+| `2cce822b` | 04:15:10Z | REGISTER.md |
+| `d2169f24` | 04:16:34Z | **final report draft v0, frozen before the claim graph** |
+| `27d3a422` | 04:21:22Z | claim graph (orphan C12 removed) |
+| `bee196ae` | 04:26:56Z | **frozen review candidate**, including the audit predictions AP1–AP6 |
+| `fb09f8d5` | 04:39:26Z | the review received verbatim, **before any response** |
+| later commits | | responses to the review; Aditya's reply; final packet. The final hash is in the Canvas text, because a commit cannot contain its own hash. |

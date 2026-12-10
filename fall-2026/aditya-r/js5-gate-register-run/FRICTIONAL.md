@@ -17,7 +17,7 @@
 
 ### 1. The old course checkout could not be used as a Git repository [Claude] — 2026-12-10 03:4x UTC
 
-- **Context:** the JS4 folder `~/Desktop/Job Search Agent 4/course-repo` was the only local copy of JS1–JS4.
+- **Context:** the `course-repo` checkout inside the local JS4 folder was the only local copy of JS1–JS4.
 - **Expected:** a working Git checkout.
 - **What happened:**
   - `.git` is a file that points to `…/Job Search Agent 3/course-repo/.git/worktrees/course-repo`. That folder no longer exists.
@@ -195,3 +195,22 @@
 - **The command:** `validate_packet('packet')` from `lessons/15-supervised-capstone/code/main.py` (course commit `a8629ce1`).
 - **The result:** `structurally_complete: true`, no issues, plus its own reminder "Evidence, authority, and understanding must still be assessed" ([`evidence/validate_packet/`](evidence/validate_packet/validate_packet_output.txt)).
 - **What it means:** as Chapter 15 says, ten long files would pass too. It is recorded here only as the structural floor.
+
+### 18. The read-only review found two real gate defects I had missed [Claude] — 2026-12-10 04:39Z onward
+
+- **Context:** a separate Claude Code agent reviewed the frozen candidate `bee196ae` ([review/](review/REVIEW_2026-12-10.md)).
+- **Expected:** I predicted AP1–AP6 (audit-note §1). They aimed at weaknesses I had already written down.
+- **What happened:** 13 findings came back. The two most serious were ones I had not predicted:
+  - **RF1.** My own CLI let a synthetic decision create the real approval file. The undocumented `--registry` switch turned off the human-only check.
+  - **RF2.** A refusal did not block a later approval, although APPROVAL.md §10 says it does.
+- **Checked:** I reproduced both in a throwaway copy before changing anything (`APPROVED` + applied; `REFUSED` then `APPROVED`). I recomputed RF5 from `rows.csv`: without A1, 8/19 = 42.1 %. I recounted RF10's prior-label keys: 11, not 15.
+- **Accepted / modified / rejected (my proposed responses; Aditya judges each one):**
+  - **Accepted as code fixes:** RF1, RF2 and RF10, with regression tests (62 tests).
+  - **Accepted as wording corrections:** RF3–RF9, RF11–RF13.
+  - **Deliberately not changed:**
+    - the generator (RF3), because any fix changes the proposal, and that is Aditya's call (X1);
+    - the checker's cue list (RF11), because its output is part of the frozen failure record.
+- **A provenance slip of my own:** when I first saved the review, I tidied some wording ("Wrong:" for "What is wrong:") while calling it verbatim. I caught it before committing and rewrote the file from the exact text.
+- **Unresolved:**
+  - the review was not blind to my predictions (RF6), and a blind re-review was not run;
+  - whether these fixes are the right responses is Aditya's call.

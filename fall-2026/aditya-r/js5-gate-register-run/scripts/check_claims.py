@@ -133,15 +133,42 @@ def failure_result():
     return {"holds": holds, "recovered_byte_identical": same, "contradicted": contradicted}, all(holds.values()) and same and S50 in contradicted
 
 
+def _newest_log():
+    return sorted((ROOT / "evidence/test_runs").glob("unittest_*.txt"))[-1]
+
+
 def test_log():
-    t = (ROOT / "evidence/test_runs/unittest_20261210.txt").read_text()
+    t = _newest_log().read_text()
     names = ["test_change_to_one_posting_makes_old_approval_stale", "test_change_of_scope_makes_old_approval_stale",
              "test_next_batch_is_a_different_proposal", "test_board_outside_allow_list_is_scope_invalid",
              "test_expiry_boundary_with_controlled_clock", "test_js5_imports_no_network_module",
              "test_full_run_and_eval_with_network_disabled", "test_no_email_or_phone_in_the_proposal"]
     okn = {n: bool(re.search(rf"^{n} \(.*\) \.\.\. ok$", t, re.M)) for n in names}
     ran = re.search(r"^Ran (\d+) tests", t, re.M)
-    return {"ran": int(ran.group(1)) if ran else None, "OK": t.rstrip().endswith("OK"), **okn}, all(okn.values()) and t.rstrip().endswith("OK")
+    return {"log": _newest_log().name, "ran": int(ran.group(1)) if ran else None, "OK": t.rstrip().endswith("OK"), **okn}, \
+        all(okn.values()) and t.rstrip().endswith("OK")
+
+
+def review_fix_tests():
+    t = _newest_log().read_text()
+    names = ["test_rf1_synthetic_approval_can_never_be_applied",
+             "test_rf1_cli_has_no_registry_switch_and_reads_decisions_only_from_decisions",
+             "test_rf2_an_earlier_refusal_blocks_a_later_approval"]
+    okn = {n: bool(re.search(rf"^{n} \(.*\) \.\.\. ok$", t, re.M)) for n in names}
+    return {"log": _newest_log().name, **okn}, all(okn.values())
+
+
+SKIPS = {"DEAD", "NOT_OBSERVED", "FILTER_REJECT", "LOCATION", "AUTH_EXPLICIT", "LEVEL_EXCLUDED", "GRAD_WINDOW"}
+
+
+def eval_without_A1():
+    """Counterfactual from the saved rows: a SKIP whose only skip reason is AUTH_EXPLICIT would not be a skip without
+    the synthetic supplement A1 (review RF5)."""
+    rows = _eval_rows()
+    dep = [r["id"] for r in rows if r["observed"] == "SKIP" and set(r["observed_reasons"].split("+")) & SKIPS == {"AUTH_EXPLICIT"}]
+    left = sum(r["observed"] == "SKIP" for r in rows) - len(dep)
+    pct = f"{100 * left / len(rows):.1f}"
+    return {"skips_resting_only_on_A1": dep, "skips_without_A1": left, "percent_1dp": pct}, dep == ["R04", "P01"] and left == 8 and pct == "42.1"
 
 
 def no_contacts_in_proposal():
@@ -160,6 +187,7 @@ def covered_observed():
 
 CHECKS = {f.__name__: f for f in (total_postings, filter_tally, screen_tally, eval_tally, eval_disagreements, covered_keys,
                                   s50_raw_fields, check_status, fingerprint_and_expiry, failure_result, test_log,
+                                  review_fix_tests, eval_without_A1,
                                   no_contacts_in_proposal, covered_observed)}
 
 

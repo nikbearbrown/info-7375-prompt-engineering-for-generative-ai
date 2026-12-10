@@ -123,27 +123,40 @@ def cmd_template(argv):
     return 0
 
 
-def _revocations(root=ROOT):
+def _decision_records(root=ROOT):
     d = Path(root) / "decisions"
     return [json.loads(f.read_text()) for f in sorted(d.glob("*.json"))] if d.is_dir() else []
 
 
 def cmd_gate(argv):
+    """The production gate only (review 2026-12-10, RF1): Aditya's registry, human decisions, the decision file
+    inside decisions/ (RF10), and the independent checker re-run on the proposal here (not read from disk)."""
     now = _arg(argv, "--now") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    registry_path = _arg(argv, "--registry", "config/reviewers.json")
     do_apply = _flag(argv, "--apply")
-    production = registry_path == "config/reviewers.json"
-    p, d = load_json(argv[0]), load_json(argv[1])
-    chk = Path(argv[0]).parent / "check.json"
-    rep = load_json(chk) if chk.exists() else None
+    if any(a.startswith("--") for a in argv):
+        print(f"refused: unknown option(s) {[a for a in argv if a.startswith('--')]}. The gate has no test or registry switch.")
+        return 2
+    dpath = Path(argv[1]).resolve()
+    if not dpath.is_relative_to((ROOT / "decisions").resolve()):
+        print(f"refused: a decision must be a file in decisions/ (got {argv[1]})")
+        return 2
+    p, d = load_json(argv[0]), load_json(dpath)
+    rep = checker.check(Path(argv[0]), ROOT)
     from .inputs import allow_list
-    res = gate(p, d, now, check_report=rep, registry=read_json(ROOT, registry_path), allow_list=allow_list(ROOT),
-               revocations=[r for r in _revocations() if r.get("outcome") == "revoke"], production=production)
+    records = [r for r in _decision_records() if isinstance(r, dict)]
+    res = gate(p, d, now, check_report=rep, registry=read_json(ROOT, "config/reviewers.json"), allow_list=allow_list(ROOT),
+               revocations=[r for r in records if r.get("outcome") == "revoke"],
+               prior_decisions=[r for r in records if r.get("outcome") == "refuse"], production=True)
+    res["independent_check_rerun"] = {"status": rep["status"], "summary": rep["summary"]}
     if res["status"] == "STALE" and isinstance(d, dict):
         res["note"] = "decision was for a different proposal; run `python3 -m js5 diff <old> <new>` to see what changed"
     print(json.dumps(res, indent=1, ensure_ascii=False))
     if do_apply:
-        print(json.dumps(apply(p, d, res), indent=1))
+        try:
+            print(json.dumps(apply(p, d, res), indent=1))
+        except PermissionError as e:
+            print(str(e))
+            return 4
     return 0 if res["status"] in ("APPROVED", "REFUSED", "DEFERRED", "ESCALATED") else 4
 
 

@@ -259,3 +259,16 @@ Order is significant and deterministic:
 | A4 | Expiry is 7 days after observation | A new `expires_utc`, so a new fingerprint |
 | A5 | Attention budget of 5 covered items | Overflow behavior |
 | A6 | He is the only reviewer; Claude Code and the agent never decide | (Not expected to change. It is listed because it is his authority.) |
+
+---
+
+## Revisions after the read-only review (2026-12-10; Claude Code's proposed responses, pending Aditya)
+
+The spec above is kept as written in `958505aa`. These revisions follow from [review/REVIEW_2026-12-10.md](review/REVIEW_2026-12-10.md). Each is revertible, and Aditya judges each finding at the consolidated review. **None of them changes the proposal or its fingerprint.**
+
+| Finding | Section | Revision |
+|---|---|---|
+| RF1 | §6, §8 | The CLI gate is **production-only**. There is no `--registry` switch, the independent checker is re-run on the proposal (not read from `check.json`), and `apply` refuses any result that is not a production-gate approval by a human. Synthetic registries exist only inside tests and `js5 failure`. |
+| RF2 | §8 G6, §10 | G6 now also fails when an authorized reviewer has **refused** this fingerprint (`REFUSED_EARLIER`). §10's "can never be approved later" is now enforced. Before this, it was only stated. |
+| RF10 | §7 | The CLI accepts a decision only from a file inside `decisions/`. |
+| RF12 | §11 | The command is `python3 -m js5 run --batch 2`. `propose` does not exist. |

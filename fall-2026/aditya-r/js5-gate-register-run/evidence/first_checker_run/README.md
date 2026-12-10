@@ -30,3 +30,12 @@ FAIL  greenhouse:figma:5551532004 · pay: quote not found in the raw text by the
   - anything else is `FAIL`.
 - **The generator was not changed.** Its quote stays as it is, and the flag tells the reviewer exactly why.
 - **Who decided:** Claude Code, as a routine implementation decision. It is listed on Aditya's review card (finding X1), because whether whitespace-only differences are acceptable in a "verbatim" quote is his call.
+
+**After the read-only review (RF3, 2026-12-10).** The reviewer's point holds as stated:
+- The checker was loosened after it failed the real proposal. It went from `FAIL` to `PASS_WITH_FLAGS`.
+- G7 now lets an approval of `da9e8562…` count, even though both pay quotes are not byte-verbatim.
+- The generator's label "pay range stated (verbatim below)" is still inaccurate for those two quotes.
+
+Nothing was changed in response, because any fix changes the proposal and its fingerprint. The choice is Aditya's (X1):
+- (a) accept the flagged quotes as they are;
+- (b) have the generator fixed, which gives a new proposal that he must see before deciding.

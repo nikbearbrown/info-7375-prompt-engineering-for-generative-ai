@@ -6,13 +6,17 @@
 
 ## The boundary in one sentence
 
-The only inputs are the files that [`config/scope.json`](../config/scope.json) names. They are:
-- public captures (REGISTER D1, D2);
-- synthetic persona records (D3–D5);
-- inherited public code and configuration (D6);
-- Aditya's own published JS3 labels (D7).
+The inputs are:
+- the files that [`config/scope.json`](../config/scope.json) names: the captures, the persona, the supplement and the filter;
+- these configuration and evaluation files:
+  - `config/prior_labels.json` (D7);
+  - `config/boards.json` (the allow-list) and `config/reviewers.json`;
+  - `eval/EVAL_SET.json`, `eval/planted/` and `eval/synthetic_reviewers.json` (eval, failure and tests only);
+  - the decision files in `decisions/`.
 
-No command reads anything else, and no command reaches the network ([action-surface map](action-surface-map.md)).
+*Corrected after review RF10:* the first version said that `scope.json` names every input.
+
+All of these are public, synthetic, or Aditya's own (REGISTER D1–D8). No command reads anything else, and no JS5 code path reaches the network ([action-surface map](action-surface-map.md), row 11).
 
 ## The flow
 

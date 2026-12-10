@@ -12,6 +12,9 @@ from js5.gate import apply, gate
 from tests import helpers as H
 
 EXP = "2026-12-13T20:54:51Z"
+TEST_ONLY_HUMAN_REGISTRY = {"reviewers": {"test-only-human-standin": {"name": "TEST-ONLY stand-in (synthetic data, kind human)",
+                                                                      "kind": "human", "may": ["approve", "refuse"]}},
+                            "never_reviewers": ["claude-code", "js5-agent", "priya-nair"]}
 
 
 def G(p, d, now=H.BEFORE_EXPIRY, rep="auto", registry=None, production=False, root=None, revocations=()):
@@ -148,11 +151,14 @@ class TestGate(unittest.TestCase):
             shutil.rmtree(root)
 
     def test_apply_is_create_only_and_only_after_approval(self):
+        """Uses a TEST-ONLY registry whose stand-in has kind 'human' (never in config/reviewers.json), so the
+        production path of apply() is exercised. The decision is still SYNTHETIC test data."""
         root = H.temp_root()
         try:
             p = self.P()
-            d = H.decision(p)
-            r = G(p, d, root=root)
+            d = H.decision(p, reviewer="test-only-human-standin", kind="human")
+            r = G(p, d, root=root, registry=TEST_ONLY_HUMAN_REGISTRY, production=True)
+            self.assertEqual(r["status"], "APPROVED", r["failed"])
             first = apply(p, d, r, root=root)
             second = apply(p, d, r, root=root)
             self.assertTrue(first["applied"])
@@ -160,6 +166,36 @@ class TestGate(unittest.TestCase):
             self.assertTrue((root / first["path"]).is_file())
         finally:
             shutil.rmtree(root)
+
+
+class TestReviewFindings(unittest.TestCase):
+    """Regression tests for the read-only review of bee196ae (review/REVIEW_2026-12-10.md)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.p, _ = H.proposal()
+
+    def test_rf1_synthetic_approval_can_never_be_applied(self):
+        p = copy.deepcopy(self.p)
+        d = H.decision(p)
+        r = G(p, d)
+        self.assertEqual(r["status"], "APPROVED")          # the synthetic registry approves in a test...
+        with self.assertRaises(PermissionError):
+            apply(p, d, r)                                  # ...but that result can never create the approval file
+
+    def test_rf1_cli_has_no_registry_switch_and_reads_decisions_only_from_decisions(self):
+        from js5 import run as js5run
+        prop = str(H.ROOT / "out/runs/production/proposal.json")
+        self.assertEqual(js5run.main(["gate", prop, "decisions/x.json", "--registry", "eval/synthetic_reviewers.json"]), 2)
+        self.assertEqual(js5run.main(["gate", prop, "evidence/controlled_failure/formal/decisions_synthetic/D-SYNTH-PROD.json"]), 2)
+
+    def test_rf2_an_earlier_refusal_blocks_a_later_approval(self):
+        p = copy.deepcopy(self.p)
+        ref = H.decision(p, outcome="refuse", decision_id="D-SYNTH-REF")
+        app = H.decision(p, decision_id="D-SYNTH-APP")
+        self.assertEqual(gate(p, app, H.BEFORE_EXPIRY, check_report={"proposal_fingerprint": fingerprint(p), "status": "PASS"},
+                              registry=H.SYNTHETIC_REGISTRY, allow_list=H.ALLOW, production=False,
+                              prior_decisions=[ref])["status"], "REFUSED_EARLIER")
 
 
 class TestOverflow(unittest.TestCase):

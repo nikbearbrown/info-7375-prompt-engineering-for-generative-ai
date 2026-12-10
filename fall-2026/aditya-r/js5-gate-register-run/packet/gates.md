@@ -45,6 +45,9 @@ All decisions are **SYNTHETIC** (`reviewer_kind: "synthetic"`), and the clock is
 | paused agent | `test_paused_agent_approves_nothing`; `tests/test_boundaries.py::test_cli_refuses_while_paused` | `PAUSED`; CLI exit 5 |
 | an approval of a proposal whose check FAILed | `test_real_check_report_required_and_bound`; `RESULT.json` `P-c` | `CHECK_FAILED` |
 | a duplicate apply | `test_apply_is_create_only_and_only_after_approval` | the second apply is a no-op |
+| **review RF1**: a synthetic approval presented through the CLI with `--registry` | `TestReviewFindings::test_rf1_cli_has_no_registry_switch_and_reads_decisions_only_from_decisions`, `test_rf1_synthetic_approval_can_never_be_applied` | before the fix: `APPROVED` and the file applied (reproduced 2026-12-10). After: exit 2 "unknown option"; `apply` refuses any non-production result |
+| **review RF2**: approve after refuse, same fingerprint | `TestReviewFindings::test_rf2_an_earlier_refusal_blocks_a_later_approval` | before: `APPROVED` (reproduced). After: `REFUSED_EARLIER` (G6) |
+| **review RF10**: a decision file outside `decisions/` | `test_rf1_cli_…` (second assertion) | refused, exit 2 |
 
 ## How the reviewer inspects the content behind a fingerprint
 

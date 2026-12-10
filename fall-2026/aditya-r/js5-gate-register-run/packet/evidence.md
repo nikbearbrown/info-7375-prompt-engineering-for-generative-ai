@@ -33,7 +33,7 @@ python3 -m js5 run                           # production proposal -> out/runs/p
 python3 -m js5 eval                          # frozen evaluation set -> eval/results/
 python3 -m js5 failure                       # controlled failure PM-1 -> evidence/controlled_failure/formal/
 python3 scripts/check_claims.py              # recompute every number in the claim graph (no js5 imports)
-sh scripts/clean_extract_check.sh            # everything above, in a fresh extraction of one commit
+sh scripts/package.sh && sh scripts/clean_extract_check.sh ../../../../Raj_Aditya_INFO7375_JS5.zip   # ZIP from one commit, then everything above in a fresh extraction
 ```
 
 ## 2. Tests
@@ -63,6 +63,9 @@ sh scripts/clean_extract_check.sh            # everything above, in a fresh extr
 - **Review of the recovery:** Aditya's, recorded in the [audit-note](audit-note.md).
 
 **An unplanned failure** [DET, REPLAY]: the checker's first run on the real proposal FAILed on two pay quotes, because the generator had added whitespace between spans. See [`evidence/first_checker_run/`](../evidence/first_checker_run/README.md). It is the one real defect found by an independent check in this run.
+- **It is not fixed.** The generator still writes the spaced quote and labels it "verbatim".
+- **What changed instead:** the checker now flags it (`NEEDS_HUMAN_READ`) rather than failing, so G7 lets an approval count.
+- **Whose call:** whether that is acceptable is Aditya's (X1, review RF3).
 
 ## 4. The frozen evaluation set
 
