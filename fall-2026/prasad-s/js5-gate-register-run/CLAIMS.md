@@ -2,7 +2,7 @@
 
 **Author:** Prasad Shinde
 **Written:** 2026-12-08
-**Version:** v1 — 2026-12-08
+**Version:** v1.1 — 2026-12-09: C14–C16's notes point at the saved test run (the review's F5). Before it: v1 — 2026-12-08 (28cc8e41)
 **Checked by:** tools/check_claims.py (CONTRACT.md v0.24, v0.25), which also checks every link in packet/, README.md and this file
 
 (Brief: "For the claims in your final report ('it skipped 61%,' 'every shortlisted job is live'), trace each to the record that supports it. Mark every claim with no record as unsupported, and show one orphan claim you removed.")
@@ -26,11 +26,12 @@ Each row names where a claim is stated, its exact words, and the record that hol
 | C11 | packet/premortem.md | verified because its name is its own SHA-256 | review/supervised_run_2026-12-07.txt | its name: 8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9 | supported | The controlled failure's recovery; the hash printed just before it matches |
 | C12 | packet/premortem.md | P2 was empty, so no real run's proposal reached the gate | tests/expected/run3_2026-12-06.md | No approval was run on it | supported | Run 3's results |
 | C13 | packet/plan.md | One run's prediction was not written first: Run 3's | review/verify_run3_2026-12-06.txt | created 2026-12-06 13:29:50 -0500 | supported | After the run began at 13:17:08 -0500 |
-| C14 | packet/evidence.md | One test per case in the three answer keys | CONTRACT.md | one test per case in tests/expected/gate_cases.md v1.2 (57 cases; 654 tests, OK, run by me) | supported | The gate's answer key |
-| C15 | packet/evidence.md | One test per case in the three answer keys | CONTRACT.md | one test per case in tests/expected/harness_cases.md v1 (18 cases; 672 tests, OK, run by me) | supported | The harness's answer key |
-| C16 | packet/evidence.md | One test per case in the three answer keys | CONTRACT.md | one test per case in tests/expected/claims_cases.md v1 (19 cases; 691 tests, OK, run by me) | supported | The checker's answer key |
+| C14 | packet/evidence.md | One test per case in the three answer keys | CONTRACT.md | one test per case in tests/expected/gate_cases.md v1.2 (57 cases; 654 tests, OK, run by me) | supported | The gate's answer key; the run itself is saved in review/tests_2026-12-09.txt (693 tests, OK, at ed8f9b1a), which evidences the count on that day, not the mapping of tests to cases (the review's F5) |
+| C15 | packet/evidence.md | One test per case in the three answer keys | CONTRACT.md | one test per case in tests/expected/harness_cases.md v1 (18 cases; 672 tests, OK, run by me) | supported | The harness's answer key; the run itself is saved in review/tests_2026-12-09.txt (693 tests, OK, at ed8f9b1a), which evidences the count on that day, not the mapping of tests to cases (the review's F5) |
+| C16 | packet/evidence.md | One test per case in the three answer keys | CONTRACT.md | one test per case in tests/expected/claims_cases.md v1 (19 cases; 691 tests, OK, run by me) | supported | The checker's answer key; the run itself is saved in review/tests_2026-12-09.txt (693 tests, OK, at ed8f9b1a), which evidences the count on that day, not the mapping of tests to cases (the review's F5) |
 | C17 | APPROVAL.md | One review covers at most 10 postings. | — | — | unsupported | A cap I set, not a measurement; the 55-second review of near-identical constructed postings does not test it (APPROVAL.md §6, v2.5) |
 | C18 | tests/expected/run3_2026-12-06.md | Run 3 — what I expect, written before it runs | review/verify_run3_2026-12-06.txt | created 2026-12-06 13:29:50 -0500 | removed | The orphan: the file's title claimed a prediction written before Run 3; its creation time, after the run began, refuted it, and the title was relabeled before the file was committed (JS5-CP9) |
 
 ## Changelog
 - **v1 — 2026-12-08.** Eighteen rows: sixteen supported claims from the packet, one unsupported claim marked as such, and the orphan removed. The rows were drafted by Claude (Claude.ai) in the review chat at my request; the brief's scope sentence was narrowed the same day, because the supervised run did not show a changed scope; the decisions are mine.
+- **v1.1 — 2026-12-09.** C14–C16's notes point at the saved test run, review/tests_2026-12-09.txt (the review's F5). Drafted by Claude (Claude.ai) in the review chat at my request; the decision is mine.

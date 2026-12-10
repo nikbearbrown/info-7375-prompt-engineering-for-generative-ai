@@ -3,7 +3,7 @@
 Chapter 15: predictions before critique, findings, evidence-based responses, failed cases, corrections and unresolved gaps, ending with the Gap Account and the sign-off.
 
 **Author:** Prasad Shinde
-**Version:** v0.2 — 2026-12-08: §2, the review, and §3, my rulings, after §1 was committed (v0.1, JS5-CP25, 95e17653); §4–§7 follow.
+**Version:** v0.3 — 2026-12-09: §4 and §5, from the record; §6 and §7 follow. v0.2 — 2026-12-08: §2, the review, and §3, my rulings, after §1 was committed (v0.1, JS5-CP25, 95e17653); §4–§7 follow.
 **The reviewer:** Claude (Claude.ai), in the review chat (the brief allows a classmate, a TA, or Claude). The same chat drafted much of JS5's text and reviewed it as it went, so this review is not independent of the work; §6 accounts for what that costs.
 
 ## 1. My predictions, before the review
@@ -68,10 +68,36 @@ For each finding: genuine or false positive, the evidence I rest that on, and wh
 **My predictions against the review.** Of my eight §1 predictions, the review found five in substance: the missing Run 3 prediction (F4), the gate never answering a real run's proposal (F1), the hand-typed line passing (F9), the review's non-independence (F3 — found, and widened past my prediction, to the answer keys and the supervised run's expected results), and the documented-but-unfixed "prefers" miss, which the review reached in a different frame than I predicted — as the evaluation set's design (F2) rather than as E11 itself. Two predictions the review did not find by name: E04's "Remote - California" wrong keep (F2 covers the set's known limits in general and never names the case) and list-only never being exercised in a live approval (F1 counts constructed and seeded approvals and does not separate the list-only gap). One prediction it did not raise at all: Madison's traceability (my §1 #8) — consistent with the gate resting on no Madison data, though the review also never looked outside the packet for it. Seven findings I did not predict: the test counts without saved output (F5), links checked for existence rather than meaning (F6), the future clock (F7), the "independent check" wording (F10), REGISTER.md's unread addresses (F11), the unpushed checkpoints (F13), and the two accuracy points (F14). F12 is a statement of the packet's state, not a miss. Of my two predicted misses: "anything I did not paste" held only in part — F5 and F13 arrive as checks for me to run precisely because the reviewer could not see the underlying state, but the reviewer also reached past what I pasted, into the git record (F13, F14). The timed review the reviewer did reach (F8), but on the duplicates ground; that its start and stop are my own stamps, checked by nobody, went unexamined, as predicted.
 
 ## 4. Failed cases and corrections
-To be added: what failed during JS5, and what was corrected.
+| What failed | Where it is recorded | The correction |
+|---|---|---|
+| Run 3 ran before any prediction of it was written (2026-12-06) | [Run 3's record](../tests/expected/run3_2026-12-06.md); [CLAIMS.md](../CLAIMS.md#claims) C18 | The file relabeled as reconstructed before its commit, and the orphan claim removed (JS5-CP9) |
+| P2, Run 3's proposal, was empty, so no real run's proposal reached the gate | [Run 3's record](../tests/expected/run3_2026-12-06.md#3-the-gates-answer) | None possible in JS5; reported as a gap in §5 |
+| Fooling attempt 2's predicted command named a shortlist outside the project folder, which the proposal tool refused | [the supervised run's results](../tests/expected/supervised_run_2026-12-07.md#9-results-logged-2026-12-07-after-the-runs) | Redone from copies inside the folder, their hashes equal to the originals' (JS5-CP16) |
+| Fooling attempt 7's prediction, as written, missed: the hand-typed line copied from part 1 was deferred | [the supervised run's results](../tests/expected/supervised_run_2026-12-07.md#9-results-logged-2026-12-07-after-the-runs) | A well-formed hand-typed line counted; both are logged, and §9 says the prediction was met only by the second |
+| Demonstration 2's first try left a pay reading blank and was deferred | [the supervised run's results](../tests/expected/supervised_run_2026-12-07.md#9-results-logged-2026-12-07-after-the-runs) | Redone in a fresh copy; the state row refused the old yes (JS5-CP18) |
+| My slips at prompts: two pasted commands at confirmations, one blank reading, one answer at the wrong prompt | [the supervised run's results](../tests/expected/supervised_run_2026-12-07.md#9-results-logged-2026-12-07-after-the-runs); approvals.tsv lines 3 and 4 | The wrong confirmations recorded nothing; the misplaced refusal was restated by a second line, and both are kept |
+| APPROVAL.md promised remakes, and a yes for escalations, that no tool provides | [APPROVAL.md §4](../APPROVAL.md#4-no-not-yet-and-someone-else) | v2.4, before the gate saw a real proposal (JS5-CP8a) |
+| APPROVAL.md §7 said list-only could not be exercised on constructed postings; demonstration 2 exercised it | [APPROVAL.md §7](../APPROVAL.md#7-what-this-gate-does-not-do) | v2.5 (JS5-CP21) |
+| brief.md claimed the supervised run showed a changed scope refused; it never did | [CLAIMS.md](../CLAIMS.md#claims) C05 | Narrowed before its commit to the answer key's test (JS5-CP24) |
+| A constructed proposal clocked 2030 was approvable: the review's F7 | §2 and §3 | The expiry window's start: its case, build 5, and the re-check that refused the same bytes (JS5-CP27, CP29, CP30) |
+| The review's F2, F5, F10 and F11 | §3 | F2: brief.md's caveat; F10: premortem.md's wording; F11: REGISTER.md v1.3 (JS5-CP28); F5: the saved test run and C14–C16's notes (this version) |
+| CP24's commit message did not name one file it committed | CP25's message | Named there |
 
 ## 5. Unresolved
-To be added: what remains open, and where.
+| Unresolved | Where it is recorded | Where it goes |
+|---|---|---|
+| No real run's shortlist was approved; the gate's evidence is constructed and seeded | §2, F1; [Run 3's record](../tests/expected/run3_2026-12-06.md#3-the-gates-answer) | The final project's live runs; SIGNOFF.md's "Not claiming" |
+| The attention cap of 10 is a number I set, not a measurement | [CLAIMS.md](../CLAIMS.md#claims) C17; [APPROVAL.md §6](../APPROVAL.md#6-attention-budget) | A timed review of a real proposal, in the final project |
+| The approval record rests on convention: a well-formed hand-typed line counts, and a refusal does not bar a later approval | [APPROVAL.md §7](../APPROVAL.md#7-what-this-gate-does-not-do) | A hash chain over approvals.tsv, considered for the final project |
+| No tool remakes a run's proposal without one of its postings, and an escalation cannot end in a yes | [APPROVAL.md §4](../APPROVAL.md#4-no-not-yet-and-someone-else) | A drop action and a recorded yes, left for the final project |
+| FILTER v2's known misses: "Remote - California" kept (E04), work authorization not read (E05), preferred years read as required (E11) | [the evaluation's results](../tests/expected/eval_set.md#6-results-logged-2026-12-06-after-the-run) | The final project's rule changes, each one measured |
+| E13's claim wording is not exercised by the harness, and its lookups are recorded without a time each | [CONTRACT.md v0.23](../CONTRACT.md#v023--2026-12-06-js5-after-the-evaluation-harnesss-build) | Open |
+| List-only has been exercised only on a seeded constructed posting, never on a live one | [APPROVAL.md §7](../APPROVAL.md#7-what-this-gate-does-not-do) | A live run that shortlists a Notion posting |
+| Quotes keep HTML entities, and a run's proposal shows its pay quote as a JSON list | [the evaluation's results](../tests/expected/eval_set.md#6-results-logged-2026-12-06-after-the-run); [the supervised run's results](../tests/expected/supervised_run_2026-12-07.md#9-results-logged-2026-12-07-after-the-runs) | Open; these are the quotes the approval command shows for reading |
+| The answer keys and most predictions were drafted by Claude, and my reading of each Expected cell is stated, not shown | §2, F3 | FRICTIONAL.md and §6 |
+| Links are checked for existence; ten of the 106 were sampled and read for meaning (review/links_sample_2026-12-09.txt) | §3, F6 | The other 96 remain checked for existence only |
+| The slug rule removes underscores, where GitHub keeps them | [CONTRACT.md v0.25](../CONTRACT.md#v025--2026-12-08-js5-after-the-claims-checkers-build) | No link names such a heading |
+| Nothing has been pushed since 2026-12-04 | §2, F13 | Friday: merge, push, and every checkpoint hash confirmed on GitHub |
 
 ## 6. The Gap Account
 To be added: what a reviewer of this kind could never reach.
@@ -82,3 +108,4 @@ To be added on 2026-12-10, with SIGNOFF.md.
 ## Changelog
 - **v0.1 — 2026-12-08.** The structure, and §1, my predictions, before the review. The structure was drafted by Claude (Claude.ai) in the review chat at my request; §1 is mine, written before the review.
 - **v0.2 — 2026-12-08.** §2, the review as given, with its checks' results, and §3, my rulings and my predictions set against the review. §2 is Claude's (Claude.ai, the review chat); §3 is mine.
+- **v0.3 — 2026-12-09.** §4, the failed cases and their corrections, and §5, what remains unresolved, each row pointing at its record. Assembled by Claude (Claude.ai) in the review chat from the record, at my request; I read every row before this commit. §6 and §7 are mine, to follow.

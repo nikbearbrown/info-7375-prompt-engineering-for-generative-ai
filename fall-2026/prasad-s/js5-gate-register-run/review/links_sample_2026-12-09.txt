@@ -1,0 +1,12 @@
+Read for meaning, 2026-12-09 — the ten targets opened and read by Claude (Claude.ai) in the main chat, at my request; each line quotes or names what the target says:
+1. packet/README.md:7 -> brief.md: it states the need, the consenting owner, the affected people, the success condition, the non-purpose, the decision scope and what would make the workflow inappropriate — the brief, as the README's table names it. Matches.
+2. packet/README.md:18 -> ../CLAIMS.md: the README says every claim the packet and the README make is a row in "the claim-to-evidence graph, CLAIMS.md, checked by tools/check_claims.py"; CLAIMS.md is that graph, and its header names the same checker. Matches.
+3. packet/action-surface-map.md:14 -> ../REGISTER.md#3-never: the Send row cites §3 for "Nothing: no email, message, application or form" by anyone; §3 is Never, and its first row bars apply, email, message, log in, submit a form, spend money, use a credential. Matches.
+4. packet/brief.md:5 -> ../CONTRACT.md#1-in--what-the-agent-takes-in: brief.md cites §1 for "what the agent takes in"; §1's heading is "In — What the agent takes in". Matches.
+5. packet/brief.md:9 -> ../REGISTER.md#3-never: the non-purpose cites §3 for "never applies, emails, messages, logs in or spends"; §3's first row bars exactly those. Matches.
+6. packet/data-boundary.md:7 -> ../supervised/: cited, with eval/constructed/ and evidence/seeded/demo2/, as where constructed and seeded data name their source and change; supervised/ holds p3_postings.json, p4_postings.json and p1/, the supervised run's inputs. Matches.
+7. packet/evidence.md:8 -> ../tests/expected/run3_2026-12-06.md#6-results-logged-2026-12-06-after-the-run: cited as Run 3's results; §6 is "Results (logged 2026-12-06, after the run)" and logs the exit, the 91 new, the empty proposal and its SHA-256. Matches.
+8. packet/gates.md:5 -> ../APPROVAL.md#0-what-a-yes-lets-happen: cited under "What a yes lets happen"; §0's heading is that phrase, and its text says a yes appends the approval line to approvals.tsv and lets me act on the list myself, outside the agent. Matches.
+9. packet/gates.md:11 -> ../tests/expected/gate_cases.md: cited as "the answer key, one test per case"; the file's own rule line says "Every case gets one test, named by its id" (v1.3, with C15 and C16). Matches.
+10. packet/plan.md:9 -> ../PLAN.md#8-amendments-after-the-runs: cited for "the plan changes only by a dated amendment"; §8 is "Amendments after the runs" and holds A1, A2 and A3. Matches.
+No pointer failed: none of the ten needed correcting.
