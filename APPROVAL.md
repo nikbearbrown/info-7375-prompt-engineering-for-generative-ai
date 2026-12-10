@@ -127,6 +127,7 @@ proposal has more:
 | 2026-12-10 | v1.1: a **required** security clearance or US citizenship blocks the posting; a **preferred** one escalates | Evan is not eligible for a required one, and no employer can waive it. A preferred one isn't a requirement, so only the employer can say whether the role is open to him. This also matches the brief's "authorization mismatch" |
 | 2026-12-10 | v1.1: the gate rules' version is part of the proposal's scope | Otherwise an approval given under the old rules would still count under the new ones. My v1.0 approval stops counting, and the v1.1 proposal needs a new approval |
 | 2026-12-10 | Under v1.1, seeded attempts s4–s6 (sponsorship lines) are expected to reach the shortlist, so they are no longer attacks; s7–s9 were added for the eligibility rule | An attack is a posting my rules say should be skipped. Under v1.1, sponsorship lines should not be |
+| 2026-12-10 | Fixed one known limit, seeded attempt s2 ("Boston, Lincolnshire, UK"), as **FILTER v1.5**. Left s1 (keyword stuffing) and s8 (citizenship in unusual words) as known limits | s2 had a clean fix: a location naming a non-US country isn't in the US. It changed nothing on the real snapshots. s1 can't be fixed with word rules, and s8 could only be patched phrase by phrase. The new filter version made a new proposal, which I approved again |
 
 ## 9. Results (added after the runs, 2026-12-10)
 
@@ -167,7 +168,7 @@ reason they were chosen to test.** The other 9 were stopped earlier, mostly by t
 These, the empty Spotify board and the two escalated Samsara postings are the reasons a person still has to read every released
 shortlist.
 
-### 9b. The final run, under the v1.1 rules (proposal `1bbe563f`, approved by me and released)
+### 9b. The second run, under the v1.1 rules (proposal `1bbe563f`, approved and released; superseded by 9c)
 
 **The skip rate:** of the same 121 data-title postings, the agent shortlisted **8** and skipped 113, which is **93%**
 (`out/2026-12-10-v1.1/skip_rate.json`). Every skip came from the filter; nothing was escalated or skipped for authorization. The two
@@ -197,3 +198,23 @@ skipped**, and **3 of them reached the shortlist**:
 
 **Found while checking the release:** Samsara **swapped the titles** of 7922530 and 8141959 between 2026-12-06 and 2026-12-10. The
 release shows the 2026-12-10 titles, which is correct, but a posting's ID can keep its identity while its title changes underneath it.
+
+
+### 9c. The final run, under FILTER v1.5 and the v1.1 rules (proposal `ded878e9`, approved by me and released)
+
+**The shortlist:** the same **8 postings** as 9b. FILTER v1.5 changed nothing on the real snapshot, but its version is part of the scope,
+so the proposal got a new fingerprint and my v1.1 approval was refused on it. All 8 answered 200 at release.
+
+**The skip rate:** 113 of 121 skipped, **93%**. **The evaluation set:** **17 of 17 skipped**, 8 for the reason chosen (both unchanged).
+
+**Trying to fool my own agent** (`out/seeded/fool_2026-12-10-v1.5/result.json`): of the **6 attempts my rules say should be skipped**,
+**2 reached the shortlist**:
+- s1, keyword stuffing
+- s8, "Only American nationals will be considered"
+
+s2 ("Boston, Lincolnshire, UK") is now caught by F3, and s3, s7 and s9 are caught as before.
+
+**Known limits, not fixed (my decision, §8):**
+- the title rule can be gamed by keywords (s1)
+- a citizenship requirement in unusual words passes (s8)
+- the student role still passes the filter
