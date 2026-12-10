@@ -1,0 +1,4 @@
+plan: plan.json (plan_version 1.2.0), 13 steps, 15 edges
+acyclic:  YES  order: load_config -> read_memory -> fetch_listing -> normalize -> score -> diff -> extract_claims -> verify_liveness -> verify_claims -> commit_memory -> summarize -> verify_summary -> report
+runnable: YES  worst case: 10 HTTP requests, 6 claude calls
+exit 0

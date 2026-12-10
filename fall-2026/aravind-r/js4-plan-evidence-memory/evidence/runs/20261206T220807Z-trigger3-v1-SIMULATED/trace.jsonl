@@ -1,0 +1,22 @@
+{"at":"2026-12-06T22:08:07.769Z","event":"run_start","run_id":"20261206T220807Z-trigger3-v1-SIMULATED","mode":"SIMULATED","seed":null}
+{"at":"2026-12-06T22:08:07.770Z","event":"watcher","boards":["gh-stripe"]}
+{"at":"2026-12-06T22:08:07.771Z","event":"edge","name":"E_config","from":"load_config","to":"read_memory, fetch_listing","ok":true,"failures":[]}
+{"at":"2026-12-06T22:08:07.771Z","event":"read_memory","path":"evidence/runs/20261206T220807Z-premortem-trigger-3-same-posting-SIMULATED/state/memory.json","version":0,"content_hash":null,"baseline":true}
+{"at":"2026-12-06T22:08:07.771Z","event":"edge","name":"E_memory_read","from":"read_memory","to":"diff","ok":true,"failures":[]}
+{"at":"2026-12-06T22:08:07.790Z","event":"edge","name":"E_raw_listing","from":"fetch_listing[gh-stripe]","to":"normalize","ok":true,"failures":[]}
+{"at":"2026-12-06T22:08:07.791Z","event":"edge","name":"E_normalized","from":"normalize[gh-stripe]","to":"score, diff","ok":true,"failures":[]}
+{"at":"2026-12-06T22:08:07.791Z","event":"listing","board":"gh-stripe","ok":true,"ids":["1001","1002","1003"],"method":"api","url":"https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true","fetched_at":"2026-12-06T22:08:07.771Z","http_status":200,"sha256":"a95322ed7babb11aa7b4189c33308757f4b0dfb6bce4d73984ff5d8eb9089dac","raw_file":"evidence/runs/20261206T220807Z-trigger3-v1-SIMULATED/raw/gh-stripe.json","error":null}
+{"at":"2026-12-06T22:08:07.804Z","event":"score","postings":3,"keep":0,"cannot_tell":0,"reject":3,"shortlist":[]}
+{"at":"2026-12-06T22:08:07.804Z","event":"edge","name":"E_scores","from":"score","to":"extract_claims","ok":true,"failures":[]}
+{"at":"2026-12-06T22:08:07.804Z","event":"claims","total":0,"by_method":{"model":0,"rule":0}}
+{"at":"2026-12-06T22:08:07.804Z","event":"edge","name":"E_claims","from":"extract_claims","to":"verify_claims","ok":true,"failures":[]}
+{"at":"2026-12-06T22:08:07.804Z","event":"diff","board":"gh-stripe","added":["1001","1002","1003"],"removed":[],"kept":[]}
+{"at":"2026-12-06T22:08:07.804Z","event":"edge","name":"E_diff","from":"diff","to":"verify_liveness, commit_memory","ok":true,"failures":[]}
+{"at":"2026-12-06T22:08:07.805Z","event":"edge","name":"E_liveness","from":"verify_liveness","to":"commit_memory","ok":true,"failures":[]}
+{"at":"2026-12-06T22:08:07.805Z","event":"edge","name":"E_verdicts","from":"verify_claims","to":"commit_memory","ok":true,"failures":[]}
+{"at":"2026-12-06T22:08:07.806Z","event":"memory_commit","path":"evidence/runs/20261206T220807Z-premortem-trigger-3-same-posting-SIMULATED/state/memory.json","attempt":1,"version_before":0,"version_after":1,"content_hash":"49ab7a7573e6356949fd74493a3a0a7f02a23856e3a4fb8ec9b99877f1514b18"}
+{"at":"2026-12-06T22:08:07.806Z","event":"edge","name":"E_commit","from":"commit_memory","to":"summarize","ok":true,"failures":[]}
+{"at":"2026-12-06T22:08:07.806Z","event":"summary_written"}
+{"at":"2026-12-06T22:08:07.806Z","event":"edge","name":"E_summary","from":"summarize","to":"verify_summary","ok":true,"failures":[]}
+{"at":"2026-12-06T22:08:07.807Z","event":"edge","name":"E_summary_checked","from":"verify_summary","to":"report","ok":true,"failures":[]}
+{"at":"2026-12-06T22:08:07.807Z","event":"run_end","status":"finished","exit":0}

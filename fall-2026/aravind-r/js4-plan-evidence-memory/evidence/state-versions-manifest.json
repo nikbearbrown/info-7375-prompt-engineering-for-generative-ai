@@ -1,0 +1,109 @@
+{
+  "schema": "js4-state-versions-manifest/1",
+  "generated_at": "2026-12-07T01:36:42.541Z",
+  "source": "state/versions/ (gitignored; this manifest is the committed record)",
+  "note": "file_sha256 is the sha256 of the file bytes; content_hash is the hash memory.mjs records inside the file",
+  "versions": [
+    {
+      "version": 1,
+      "updated_by_run": "20261206T214714Z-day1-SEEDED",
+      "updated_at": "2026-12-06T21:47:14.817Z",
+      "content_hash": "b00a6c42916a6caa7198d558bf6cb250714041acf7cb9b81be273e619fe41600",
+      "postings": 861,
+      "postings_by_status": {
+        "live": 861
+      },
+      "file_bytes": 1392822,
+      "file_sha256": "a99c43009d4a85823680637bf2b4e3de9a342b1b54168a436f6300732917a505"
+    },
+    {
+      "version": 2,
+      "updated_by_run": "20261206T214729Z-day2-live",
+      "updated_at": "2026-12-06T21:47:36.373Z",
+      "content_hash": "68565b170e6ec8c87d7eacd502cf3e3ead52a87298736e8aff606bd35b7423b4",
+      "postings": 1093,
+      "postings_by_status": {
+        "gone": 8,
+        "live": 860,
+        "unconfirmed": 225
+      },
+      "file_bytes": 1769734,
+      "file_sha256": "65bde872a4b23b8b362d86cafaa0522c193d1c8672599aca2d64e39d10e2224e"
+    },
+    {
+      "version": 3,
+      "updated_by_run": "20261206T220434Z-premortem-trigger-1-pre-fix-watcher-A",
+      "updated_at": "2026-12-06T22:04:35.373Z",
+      "content_hash": "cf812225428b747273f193bbbc610fab3f671f6cbd1db5c2d5a334d82370efba",
+      "postings": 1093,
+      "postings_by_status": {
+        "gone": 8,
+        "live": 860,
+        "unconfirmed": 225
+      },
+      "file_bytes": 1919338,
+      "file_sha256": "dc92baabb7a860e481d04608e5de8bc1e3b234365a571e15ea8314f8c871039e"
+    },
+    {
+      "version": 4,
+      "updated_by_run": "20261206T220619Z-premortem-trigger-2-post-fix-watcher-A",
+      "updated_at": "2026-12-06T22:06:20.635Z",
+      "content_hash": "adea7ca001ae630921aeaa88f98879ea8af704f9663eb1d77cb2b0ae3946290b",
+      "postings": 1093,
+      "postings_by_status": {
+        "gone": 8,
+        "live": 860,
+        "unconfirmed": 225
+      },
+      "file_bytes": 1924621,
+      "file_sha256": "a2cb9c6113ff5f49ae1d97025653a41c972cece3f8d6cc6745931fe7f738f1e9"
+    },
+    {
+      "version": 5,
+      "updated_by_run": "20261206T220618Z-premortem-trigger-2-post-fix-watcher-B",
+      "updated_at": "2026-12-06T22:06:20.878Z",
+      "content_hash": "07aba8dd1facb8fc91e88ec30eeef2b47ad20d1c28f55b298999065f6977d5e2",
+      "postings": 1093,
+      "postings_by_status": {
+        "gone": 8,
+        "live": 860,
+        "unconfirmed": 225
+      },
+      "file_bytes": 1946951,
+      "file_sha256": "520cae7ca686b7f87f63b6895d99de1179385058b6a863ab8e4730cbf7de4136"
+    },
+    {
+      "version": 6,
+      "updated_by_run": "20261206T221652Z-day3-live",
+      "updated_at": "2026-12-06T22:17:20.432Z",
+      "content_hash": "b245414415659df053f8536818a89d8bcf7bdc1e41a98d93a5969b99f6224166",
+      "postings": 1093,
+      "postings_by_status": {
+        "gone": 8,
+        "live": 860,
+        "unconfirmed": 225
+      },
+      "file_bytes": 1771438,
+      "file_sha256": "31d12cc3cfb62de5b18934b1d18d6681a5e246591957010796a23e9d524f39a2"
+    },
+    {
+      "version": 7,
+      "updated_by_run": "20261206T222256Z-day3b-live-EVIDENCE-TARGETS",
+      "updated_at": "2026-12-06T22:23:24.714Z",
+      "content_hash": "92c82f2b5c9c14ff1b573292e25481be85d8de3ea312215ca1a24735fd64efe2",
+      "postings": 1093,
+      "postings_by_status": {
+        "gone": 8,
+        "live": 860,
+        "unconfirmed": 225
+      },
+      "file_bytes": 1891858,
+      "file_sha256": "ad51d92f53e28529be32590be4593df3fb887b579a4348e6808a1d81cf7400c9"
+    }
+  ],
+  "committed_copy": {
+    "version": 7,
+    "path": "evidence/state-versions/v7.json",
+    "note": "byte-identical copy of state/versions/v7.json (equal to state/memory.json at the time of the copy); v1-v6 are recorded here by hash only"
+  }
+}

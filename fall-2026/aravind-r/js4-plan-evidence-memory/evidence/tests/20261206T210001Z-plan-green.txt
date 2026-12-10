@@ -1,0 +1,31 @@
+# plan.json tests after writing plan.json. 20261206T210001Z
+TAP version 13
+# Subtest: plan.json is acyclic
+ok 1 - plan.json is acyclic
+  ---
+  duration_ms: 9.355625
+  ...
+# Subtest: plan.json: every dependency edge has an implemented predicate; hosts, writes, budget, inputs-upstream all hold
+ok 2 - plan.json: every dependency edge has an implemented predicate; hosts, writes, budget, inputs-upstream all hold
+  ---
+  duration_ms: 2.228292
+  ...
+# Subtest: plan.json: no step writes budget.json, plan.json, or config/
+ok 3 - plan.json: no step writes budget.json, plan.json, or config/
+  ---
+  duration_ms: 0.603
+  ...
+# Subtest: budget.json allows no identical retries (max_retries 0)
+ok 4 - budget.json allows no identical retries (max_retries 0)
+  ---
+  duration_ms: 0.104
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.893084

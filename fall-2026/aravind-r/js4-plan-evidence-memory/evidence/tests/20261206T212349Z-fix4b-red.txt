@@ -1,0 +1,230 @@
+# RED: fix 4b tests (request paths checked against the policy) before the plan-check change  (20261206T212349Z, node v20.20.2, at commit 6310bdc1)
+# node --test test/plan-check.test.mjs test/plan.test.mjs
+TAP version 13
+# Subtest: topoSort orders a chain and reports it acyclic
+ok 1 - topoSort orders a chain and reports it acyclic
+  ---
+  duration_ms: 1.20125
+  ...
+# Subtest: topoSort finds a cycle and names the steps on it
+ok 2 - topoSort finds a cycle and names the steps on it
+  ---
+  duration_ms: 0.118375
+  ...
+# Subtest: the good plan is acyclic AND runnable
+ok 3 - the good plan is acyclic AND runnable
+  ---
+  duration_ms: 0.651333
+  ...
+# Subtest: a cyclic plan is reported not acyclic and not runnable
+ok 4 - a cyclic plan is reported not acyclic and not runnable
+  ---
+  duration_ms: 0.194417
+  ...
+# Subtest: ACYCLIC BUT NOT RUNNABLE: an input is produced by a step that is not upstream
+ok 5 - ACYCLIC BUT NOT RUNNABLE: an input is produced by a step that is not upstream
+  ---
+  duration_ms: 0.25575
+  ...
+# Subtest: acyclic but not runnable: an input nobody produces and that does not exist before the run
+ok 6 - acyclic but not runnable: an input nobody produces and that does not exist before the run
+  ---
+  duration_ms: 0.152125
+  ...
+# Subtest: acyclic but not runnable: a pre-existing input file is absent (optional ones may be absent)
+ok 7 - acyclic but not runnable: a pre-existing input file is absent (optional ones may be absent)
+  ---
+  duration_ms: 0.365708
+  ...
+# Subtest: acyclic but not runnable: a network host not on the allow-list
+ok 8 - acyclic but not runnable: a network host not on the allow-list
+  ---
+  duration_ms: 0.108125
+  ...
+# Subtest: acyclic but not runnable: a write outside the write roots, to a protected file, or undeclared
+ok 9 - acyclic but not runnable: a write outside the write roots, to a protected file, or undeclared
+  ---
+  duration_ms: 0.433834
+  ...
+# Subtest: acyclic but not runnable: a claude step when claude is not allowed
+ok 10 - acyclic but not runnable: a claude step when claude is not allowed
+  ---
+  duration_ms: 0.254291
+  ...
+# Subtest: acyclic but not runnable: a missing tool file and a missing binary
+ok 11 - acyclic but not runnable: a missing tool file and a missing binary
+  ---
+  duration_ms: 0.185375
+  ...
+# Subtest: acyclic but not runnable: worst-case requests exceed the budget
+ok 12 - acyclic but not runnable: worst-case requests exceed the budget
+  ---
+  duration_ms: 0.162458
+  ...
+# Subtest: acyclic but not runnable: worst-case claude calls exceed the budget
+ok 13 - acyclic but not runnable: worst-case claude calls exceed the budget
+  ---
+  duration_ms: 0.097375
+  ...
+# Subtest: acyclic but not runnable: a dependency edge with no evidence predicate, or one not implemented
+ok 14 - acyclic but not runnable: a dependency edge with no evidence predicate, or one not implemented
+  ---
+  duration_ms: 0.985625
+  ...
+# Subtest: an edge listed in plan.edges that is not a dependency is reported
+ok 15 - an edge listed in plan.edges that is not a dependency is reported
+  ---
+  duration_ms: 0.100208
+  ...
+# Subtest: an unknown dependency id and a duplicate producer are reported
+ok 16 - an unknown dependency id and a duplicate producer are reported
+  ---
+  duration_ms: 0.120542
+  ...
+# Subtest: checkRunnable never mutates the plan
+ok 17 - checkRunnable never mutates the plan
+  ---
+  duration_ms: 0.076166
+  ...
+# Subtest: ACYCLIC BUT NOT RUNNABLE: a step needs a request path the policy denies
+not ok 18 - ACYCLIC BUT NOT RUNNABLE: a step needs a request path the policy denies
+  ---
+  duration_ms: 1.128208
+  location: './test/plan-check.test.mjs:179:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://test/plan-check.test.mjs:184:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: a single-posting liveness request is runnable under the JS4 policy
+ok 19 - a single-posting liveness request is runnable under the JS4 policy
+  ---
+  duration_ms: 0.123042
+  ...
+# Subtest: review counterexample \#1 reproduced: under a listing-only policy the liveness request is not runnable
+not ok 20 - review counterexample \#1 reproduced: under a listing-only policy the liveness request is not runnable
+  ---
+  duration_ms: 0.544709
+  location: './test/plan-check.test.mjs:195:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'request_not_permitted'
+    - ]
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'request_not_permitted'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://test/plan-check.test.mjs:201:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: a step with network hosts but no declared request shapes is not runnable
+not ok 21 - a step with network hosts but no declared request shapes is not runnable
+  ---
+  duration_ms: 0.181833
+  location: './test/plan-check.test.mjs:204:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'request_not_declared'
+    - ]
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'request_not_declared'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://test/plan-check.test.mjs:207:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: a request to a host the step did not declare is reported
+not ok 22 - a request to a host the step did not declare is reported
+  ---
+  duration_ms: 5.413291
+  location: './test/plan-check.test.mjs:210:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(kinds(checkPlan(p, opts({ permissions: { ...PERMS, hosts: [...PERMS.hosts, 'api.lever.co'] } }))).includes('host_not_allowed'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://test/plan-check.test.mjs:213:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: plan.json is acyclic
+ok 23 - plan.json is acyclic
+  ---
+  duration_ms: 5.939458
+  ...
+# Subtest: plan.json: every dependency edge has an implemented predicate; hosts, writes, budget, inputs-upstream all hold
+ok 24 - plan.json: every dependency edge has an implemented predicate; hosts, writes, budget, inputs-upstream all hold
+  ---
+  duration_ms: 2.33975
+  ...
+# Subtest: plan.json: no step writes budget.json, plan.json, or config/
+ok 25 - plan.json: no step writes budget.json, plan.json, or config/
+  ---
+  duration_ms: 0.495167
+  ...
+# Subtest: budget.json allows no identical retries (max_retries 0)
+ok 26 - budget.json allows no identical retries (max_retries 0)
+  ---
+  duration_ms: 0.126792
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 22
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68.988542

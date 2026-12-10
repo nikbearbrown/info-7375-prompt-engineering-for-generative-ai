@@ -1,0 +1,4 @@
+# Prompt 7 of 14 sent by Aravind to Claude Code in this session, received 2026-12-06T22:36:35Z (UTC).
+# The text below the line is verbatim. It was typed into the message box.
+# ----------------------------------------------------------------
+- By hand (2026-12-06): verified review counterexamples #1–#3 against policy.mjs, plan-check.mjs, edges.mjs and PLAN.md. Opened boards-api.greenhouse.io/v1/boards/stripe/jobs/8172510 in a browser at 17:33 ET: {"status":404,"error":"Job not found"} (screenshot in evidence/manual/). Grepped the day-3b quoted sentence: present in that run's raw/gh-stripe.json, i.e. in the source, not only in the model's output. Listed state/versions: v1–v7 with no gaps, matching the run history (both stale-write rejections produced no version). Read premortem trigger #1's INTERLEAVE.md: B started first (220433), A exited 0 at 22:04:35.449Z, B exited 12 with STALE_WRITE ~60 ms later.
