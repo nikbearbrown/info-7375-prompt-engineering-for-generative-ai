@@ -4,6 +4,7 @@ registry entry, and factual sentences without a marker, are unsupported. Writes 
     /usr/bin/python3 -B scripts/js5_claim_graph.py --label v1
 """
 import argparse
+from datetime import datetime
 import json
 import subprocess
 import sys
@@ -30,13 +31,19 @@ def L(p):
 def c1():
     m = J(ROOT / "snapshot" / "2026-12-10" / "manifest.json")
     n = sum(b["postings"] or 0 for b in m["boards"] if b["outcome"] == "observed")
-    boards = sum(1 for b in m["boards"] if b["outcome"] == "observed")
-    return {"postings": n, "boards_with_postings": boards}, (n, boards) == (2480, 7)
+    out = {b["board"]: b["outcome"] for b in m["boards"]}
+    boards = sum(1 for o in out.values() if o == "observed")
+    ok = (len(out), boards, n) == (10, 7, 2480) and out["spotify"] == "0 postings, needs review" and \
+        out["kraken"] == out["samsara-does-not-exist"] == "not observed"
+    return {"configured": len(out), "with_postings": boards, "postings": n, "spotify": out["spotify"], "kraken": out["kraken"],
+            "deliberate_404": out["samsara-does-not-exist"]}, ok
 
 
 def c2():
     s = J(RUN / "skip_rate.json")
-    return s, s["pool"] == 121 and round(s["skip_rate"] * 100) == 93
+    by = s["by_stage"]
+    only_filter = by["filter"] == 113 and by["dead"] == by["authorization"] == by["escalated"] == by["deferred"] == 0
+    return s, s["pool"] == 121 and round(s["skip_rate"] * 100) == 93 and only_filter
 
 
 def c3():
@@ -97,9 +104,25 @@ def c8():
 def c9():
     g = L(SEED / "stale" / "gate_log.jsonl")[0]
     looks = L(SEED / "stale" / "lookups_release.jsonl")
-    real404 = any(l.get("status") == 404 for l in looks)
-    return {"answer": g["answer"], "released": g["released"], "real_404": real404}, \
-        g["answer"] == "refuse" and g["released"] == [] and real404
+    (key, closed), = g["seeded_closed"].items()
+    sub = [l for l in looks if l.get("key") == key and "SEEDED" in l]
+    hit = [l for l in looks if l.get("key") == closed and l.get("status") == 404]
+    ok = g["answer"] == "refuse" and g["released"] == [] and bool(sub) and bool(hit) and key in " ".join(g["reasons"])
+    return {"answer": g["answer"], "released": g["released"], "shortlisted": key, "looked_up_at": closed,
+            "status_of_closed": hit[0]["status"] if hit else None}, ok
+
+
+def c16():
+    p, a = J(RUN / "proposal.json"), L(RUN / "approvals.jsonl")[0]
+    secs = (datetime.fromisoformat(a["at"]) - datetime.fromisoformat(p["created_at"])).total_seconds()
+    return {"proposal_built": p["created_at"], "approved": a["at"], "seconds": secs, "postings": len(p["review"])}, \
+        round(secs) == 89 and len(p["review"]) == 8
+
+
+def c17():
+    out = subprocess.run(["git", "show", "--stat", "--format=%s", "565d6e4"], cwd=ROOT, capture_output=True, text=True).stdout
+    both = "eval/seeded_fool.json" in out and "jsagent/gate.py" in out
+    return {"commit": "565d6e4", "changes_rule_and_attempts": both}, both
 
 
 def c10():
@@ -130,6 +153,8 @@ REGISTRY = {
     "C6": {"record": "out/2026-12-10-v1.5/evaluation.json", "check": c6},
     "C7": {"record": "out/seeded/fool_2026-12-10-v1.5/result.json", "check": c7},
     "C14": {"record": "out/2026-12-10/gate_log.jsonl (the first run, v1.0 rules)", "check": c14},
+    "C16": {"record": "out/2026-12-10-v1.5/proposal.json (created_at) + approvals.jsonl (at)", "check": c16},
+    "C17": {"record": "git commit 565d6e4", "check": c17},
     "C15": {"record": "out/2026-12-10-v1.1/old_approval_check/ and out/2026-12-10-v1.5/old_approval_check/ gate logs", "check": c15},
     "C8": {"record": "out/seeded/fingerprint/gate_log.jsonl", "check": c8},
     "C9": {"record": "out/seeded/stale/gate_log.jsonl + lookups_release.jsonl", "check": c9},

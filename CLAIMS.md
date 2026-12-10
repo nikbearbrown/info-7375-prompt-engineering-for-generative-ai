@@ -5,46 +5,58 @@ the record that supports it, using the registry in that script. It also flags an
 number, or with every, all, none, never, always, only or each. A report is **clean** only when every claim is supported and nothing
 is unmarked.
 
-## The graph (final report, `out/claims/graph_v3.json`: clean, 14 of 14 supported)
+## The graph (final report, `out/claims/graph_v4.json`: clean, 16 of 16 supported)
 
-The final report describes the final run: FILTER v1.5 and the v1.1 gate rules (`out/2026-12-10-v1.5/`). C8–C11 and C14 are events from the
-first run, under the v1.0 rules (`out/2026-12-10/`, `out/seeded/`), and the report says so. Earlier versions of this graph
-described the earlier runs: `graph_v1.json` (v1.0, clean, 12 claims) and `graph_v2.json` (v1.1, clean, 14 claims).
+The final report describes the final run: FILTER v1.5 and the v1.1 gate rules (`out/2026-12-10-v1.5/`). C8–C11 and C14 are events from
+the first run, under the v1.0 rules (`out/2026-12-10/`, `out/seeded/`), and the report says so.
+
+**Earlier versions:**
+- `graph_v1.json` (v1.0, 12 claims), `graph_v2.json` (v1.1) and `graph_v3.json` (v1.5) described the earlier runs.
+- **v4 rewords claims the review found overstated** (AUDIT.md):
+  - C1 now names the 3 boards that returned nothing
+  - C2 says every skip came from the filter
+  - C4 says only what the record proves
+  - C9 says SEEDED, and its check now requires the substitution and the real 404
+  - C16 (the 89-second approval) and C17 (attempts written in the same change as their rule) are new
 
 ```mermaid
 flowchart LR
-  C1[C1 2,480 postings, 7 boards] --> R1[(snapshot/2026-12-10/manifest.json)]
-  C2[C2 skipped 93% of 121] --> R2[(v1.5 skip_rate.json)]
-  C3[C3 8 released, all 200 at release] --> R3[(v1.5 gate_log + lookups_release)]
-  C4[C4 approved by me, interactively] --> R4[(v1.5 approvals.jsonl)]
-  C5[C5 Samsara released, sponsorship unclear] --> R5[(v1.5 proposal + gate_log)]
-  C14[C14 first rules: 2 held back, 6 released] --> R14[(v1.0 gate_log.jsonl)]
-  C15[C15 each earlier approval refused on the new proposal] --> R15[(v1.1 and v1.5 old_approval_check)]
-  C6[C6 17 of 17 skipped, 8 for the reason chosen] --> R6[(v1.5 evaluation.json)]
-  C7[C7 2 of 6 attempts fooled it] --> R7[(seeded fool_2026-12-10-v1.5)]
-  C8[C8 changed shortlist refused] --> R8[(seeded fingerprint gate_log)]
-  C9[C9 real 404, refused, nothing released] --> R9[(seeded stale: gate_log + lookups)]
-  C10[C10 recovery released after my approval] --> R10[(seeded stale: gate_log + approvals)]
-  C11[C11 Spotify empty, 2 postings 404] --> R11[(spotify_recheck.jsonl)]
-  C12[C12 the test suite passes] --> R12[(the tests, run when the graph is built)]
+  C1["C1 On 2026-12-10 the agent asked 10 configured boar"] --> RC1[("snapshot/2026-12-10/manifest.json")]
+  C2["C2 Of the 121 postings with a data-related title, i"] --> RC2[("out/2026-12-10-v1.5/skip_rate.json")]
+  C4["C4 An approval of the final proposal FILTER v1.5 wa"] --> RC4[("out/2026-12-10-v1.5/approvals.jsonl")]
+  C16["C16 That approval came 89 seconds after the proposal"] --> RC16[("out/2026-12-10-v1.5/proposal.json (created_at) + approvals.j")]
+  C3["C3 The gate released 8 postings, each of which answ"] --> RC3[("out/2026-12-10-v1.5/gate_log.jsonl + lookups_release.jsonl")]
+  C5["C5 Sponsorship never blocked a posting the 2 Samsar"] --> RC5[("out/2026-12-10-v1.5/proposal.json + gate_log.jsonl")]
+  C14["C14 Under the first rules, those 2 Samsara postings "] --> RC14[("out/2026-12-10/gate_log.jsonl (the first run, v1.0 rules)")]
+  C15["C15 Each time I changed the rules or the filter, my "] --> RC15[("out/2026-12-10-v1.1/old_approval_check/ and out/2026-12-10-v")]
+  C6["C6 The evaluation sets 17 should-skip postings were"] --> RC6[("out/2026-12-10-v1.5/evaluation.json")]
+  C7["C7 Of 6 postings my rules say should be skipped, wr"] --> RC7[("out/seeded/fool_2026-12-10-v1.5/result.json")]
+  C17["C17 Two of those 6 were written in the same change a"] --> RC17[("git commit 565d6e4")]
+  C8["C8 A shortlist changed by one point was refused on "] --> RC8[("out/seeded/fingerprint/gate_log.jsonl")]
+  C9["C9 In a SEEDED test, the release-time lookup for on"] --> RC9[("out/seeded/stale/gate_log.jsonl + lookups_release.jsonl")]
+  C10["C10 The recovery proposal was released only after I "] --> RC10[("out/seeded/stale/gate_log.jsonl + approvals.jsonl")]
+  C11["C11 Spotifys board answered with an empty list, and "] --> RC11[("out/2026-12-10/spotify_recheck.jsonl")]
+  C12["C12 The full test suite passes."] --> RC12[("the test suite, run now")]
 ```
 
 | Claim | Record | Recomputed from the record | Status |
 |---|---|---|---|
-| C1 2,480 postings on 7 job boards | `snapshot/2026-12-10/manifest.json` | 2,480 postings on the 7 boards whose outcome is "observed" | supported |
-| C2 Of 121 data-title postings, it skipped 93% | `out/2026-12-10-v1.5/skip_rate.json` | pool 121, shortlisted 8, skip rate 0.934 (all 113 skips by the filter) | supported |
-| C4 I approved the final proposal (FILTER v1.5) myself | `out/2026-12-10-v1.5/approvals.jsonl` | approve, Ethan Gomes, 20:19:35Z, interactive true | supported |
-| C3 8 released, each answered 200 at release | `out/2026-12-10-v1.5/gate_log.jsonl`, `lookups_release.jsonl` | 8 released at 20:19:42Z, with the sponsorship column; statuses {200} | supported |
-| C5 Sponsorship never blocked: Samsara released, shown as unclear | `out/2026-12-10-v1.5/proposal.json`, `gate_log.jsonl` | both Samsara postings: sponsorship "unclear", released; escalated 0 | supported |
-| C14 Under the first rules, 2 held back and 6 released | `out/2026-12-10/gate_log.jsonl` | released 6; held back samsara 7922530 and 8141959 | supported |
-| C15 Each earlier approval was refused on the new proposal | `out/2026-12-10-v1.1/old_approval_check/`, `out/2026-12-10-v1.5/old_approval_check/` | both refuse: "the approval on record is for a different proposal" | supported |
-| C6 17 of 17 skipped, 8 for the reason chosen | `out/2026-12-10-v1.5/evaluation.json` | total 17, skipped 17, for the expected reason 8 | supported |
-| C7 Of 6 should-skip attempts, 2 reached the shortlist | `out/seeded/fool_2026-12-10-v1.5/result.json` | 6 expected to be skipped; fooled s1, s8 (s2 caught since FILTER v1.5) | supported |
-| C8 A changed shortlist was refused | `out/seeded/fingerprint/gate_log.jsonl` | refuse: "the approval on record is for a different proposal" | supported |
-| C9 A real 404 at release: refused, nothing released | `out/seeded/stale/gate_log.jsonl`, `lookups_release.jsonl` | refuse; released []; a 404 is in the lookups | supported |
-| C10 The recovery was released only after my approval | `out/seeded/stale/gate_log.jsonl`, `approvals.jsonl` | 5 released; approved by Ethan Gomes | supported |
-| C11 Spotify: an empty board, two postings 404 | `out/2026-12-10/spotify_recheck.jsonl` | statuses [200, 404, 404]; the board list holds 0 postings | supported |
-| C12 The full test suite passes | the tests, run when the graph is built | OK (258 tests when graph_v3 was built) | supported |
+| **C1** On 2026-12-10 the agent asked 10 configured boards and 7 answered with postings, 2,480 in all; Spotify's answered with an empty list, and Kraken's board and the deliberate test board answered 404. | `snapshot/2026-12-10/manifest.json` | `{"configured": 10, "with_postings": 7, "postings": 2480, "spotify": "0 postings, needs review", "kraken": "not observed", "deliberate_404": "not obser…` | supported |
+| **C2** Of the 121 postings with a data-related title, it skipped 93%, every one of them by the filter carried over from JS3 and JS4; the gate itself skipped none. | `out/2026-12-10-v1.5/skip_rate.json` | `{"pool": 121, "shortlisted": 8, "skip_rate": 0.9338842975206612, "by_stage": {"filter": 113, "dead": 0, "authorization": 0, "escalated": 0, "deferred"…` | supported |
+| **C4** An approval of the final proposal (FILTER v1.5) was recorded in my name, from an interactive terminal; the record cannot prove who typed it. | `out/2026-12-10-v1.5/approvals.jsonl` | `{"decision": "approve", "approver": "Ethan Gomes", "at": "2026-12-10T20:19:35+00:00", "interactive": true}` | supported |
+| **C16** That approval came 89 seconds after the proposal was built, for 8 postings. | `out/2026-12-10-v1.5/proposal.json (created_at) + approvals.jsonl (at)` | `{"proposal_built": "2026-12-10T20:18:06+00:00", "approved": "2026-12-10T20:19:35+00:00", "seconds": 89.0, "postings": 8}` | supported |
+| **C3** The gate released 8 postings, each of which answered 200 to a lookup at release time. | `out/2026-12-10-v1.5/gate_log.jsonl + lookups_release.jsonl` | `{"released_at": "2026-12-10T20:19:42+00:00", "released": 8, "releases": 1, "statuses": [200]}` | supported |
+| **C5** Sponsorship never blocked a posting: the 2 Samsara postings, whose sponsorship is unclear, were released with that status shown. | `out/2026-12-10-v1.5/proposal.json + gate_log.jsonl` | `{"samsara_sponsorship": {"Senior Data Engineer": "unclear", "Senior Software Engineer - Data Platform": "unclear"}, "escalated": 0}` | supported |
+| **C14** Under the first rules, those 2 Samsara postings had been held back and 6 postings released; I changed the rules to match my own. | `out/2026-12-10/gate_log.jsonl (the first run, v1.0 rules)` | `{"released": 6, "held_back": ["greenhouse:samsara:7922530", "greenhouse:samsara:8141959"]}` | supported |
+| **C15** Each time I changed the rules or the filter, my earlier approval was refused on the new proposal. | `out/2026-12-10-v1.1/old_approval_check/ and out/2026-12-10-v1.5/old_approval_check/ gate logs` | `["refuse", "refuse"]` | supported |
+| **C6** The evaluation set's 17 should-skip postings were all skipped, 8 of them for the reason they were chosen to test. | `out/2026-12-10-v1.5/evaluation.json` | `{"total": 17, "skipped": 17, "for_the_expected_reason": 8}` | supported |
+| **C7** Of 6 postings my rules say should be skipped, written to fool the agent, 2 reached the shortlist. | `out/seeded/fool_2026-12-10-v1.5/result.json` | `{"expected_skip": 6, "fooled": ["s1", "s8"]}` | supported |
+| **C17** Two of those 6 were written in the same change as the rule that catches them, so they test that rule less than an outside attempt would. | `git commit 565d6e4` | `{"commit": "565d6e4", "changes_rule_and_attempts": true}` | supported |
+| **C8** A shortlist changed by one point was refused on the old approval. | `out/seeded/fingerprint/gate_log.jsonl` | `{"answer": "refuse", "reasons": ["the approval on record is for a different proposal (the fingerprint differs)"]}` | supported |
+| **C9** In a SEEDED test, the release-time lookup for one shortlisted posting was sent to the URL of a posting that has really closed; it got a real 404, and the gate refused and released nothing. | `out/seeded/stale/gate_log.jsonl + lookups_release.jsonl` | `{"answer": "refuse", "released": [], "shortlisted": "lever:zoox:978e36ef-e8e9-4874-ade6-f33a80e46309", "looked_up_at": "lever:zoox:5e03b357-0cc1-4194-…` | supported |
+| **C10** The recovery proposal was released only after I approved it, with 5 postings. | `out/seeded/stale/gate_log.jsonl + approvals.jsonl` | `{"released": 5, "approved_by": ["Ethan Gomes"]}` | supported |
+| **C11** Spotify's board answered with an empty list, and two of its earlier postings answered 404. | `out/2026-12-10/spotify_recheck.jsonl` | `[200, 404, 404]` | supported |
+| **C12** The full test suite passes. | `the test suite, run now` | `{"ran": "Ran 263 tests in 0.781s", "ok": true}` | supported |
 
 ## The orphan claims removed
 
@@ -63,3 +75,11 @@ committed before the fix) was **not clean**:
 - **A record can only support what it recorded.** The checks recompute counts and statuses. They cannot tell whether a released job
   is a good job for Evan; that judgment stays mine.
 - **C12 is re-run each time the graph is built,** so it says the suite passed then, not forever.
+- **A record proves what was written, not who wrote it.** C4 says an approval was recorded in my name from an interactive terminal.
+  Anyone who typed my name into a terminal would produce the same record.
+- **The link checker has three limits** (the review's finding C4):
+  - it resolves course-repo links to my local clone, not to what GitHub serves
+  - it finds a phrase anywhere in the file, not in the section a link cites
+  - a bare heading as the phrase proves almost nothing: an empty "## Gap Account" heading passed
+
+  The packet's phrases were changed to sentences from the body of each target.
