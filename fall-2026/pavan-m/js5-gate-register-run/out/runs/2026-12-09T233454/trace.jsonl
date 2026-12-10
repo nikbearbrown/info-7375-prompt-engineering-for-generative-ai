@@ -1,0 +1,17 @@
+{"t": 0.0, "event": "run_start", "budgets": {"max_boards": 4, "max_requests": 10, "max_seconds": 60, "request_timeout": 10, "retry_wait": 2}, "boards": 4}
+{"t": 0.001, "event": "request", "board": "greenhouse:gleanwork", "method": "GET", "url": "https://boards-api.greenhouse.io/v1/boards/gleanwork/jobs?content=true", "attempt": 1}
+{"t": 0.441, "event": "response", "board": "greenhouse:gleanwork", "attempt": 1, "status": 200, "bytes": 2110445, "redirects": 0, "final_url": "https://boards-api.greenhouse.io/v1/boards/gleanwork/jobs?content=true", "raw_file": "raw/greenhouse_gleanwork.json"}
+{"t": 0.46, "event": "state_write", "board": "greenhouse:gleanwork", "seen_ids": 112, "baseline": true}
+{"t": 0.46, "event": "board_result", "board": "greenhouse:gleanwork", "status": "ok", "reason": "baseline", "postings": 112, "new": 0}
+{"t": 0.46, "event": "request", "board": "lever:palantir", "method": "GET", "url": "https://api.lever.co/v0/postings/palantir?mode=json", "attempt": 1}
+{"t": 7.528, "event": "response", "board": "lever:palantir", "attempt": 1, "status": 200, "bytes": 6012939, "redirects": 0, "final_url": "https://api.lever.co/v0/postings/palantir?mode=json", "raw_file": "raw/lever_palantir.json"}
+{"t": 7.548, "event": "state_write", "board": "lever:palantir", "seen_ids": 309, "baseline": true}
+{"t": 7.548, "event": "board_result", "board": "lever:palantir", "status": "ok", "reason": "baseline", "postings": 309, "new": 0}
+{"t": 7.549, "event": "request", "board": "ashby:openai", "method": "GET", "url": "https://api.ashbyhq.com/posting-api/job-board/openai", "attempt": 1}
+{"t": 8.065, "event": "response", "board": "ashby:openai", "attempt": 1, "status": 200, "bytes": 14529178, "redirects": 0, "final_url": "https://api.ashbyhq.com/posting-api/job-board/openai", "raw_file": "raw/ashby_openai.json"}
+{"t": 8.116, "event": "state_write", "board": "ashby:openai", "seen_ids": 877, "baseline": true}
+{"t": 8.116, "event": "board_result", "board": "ashby:openai", "status": "ok", "reason": "baseline", "postings": 877, "new": 0}
+{"t": 8.118, "event": "request", "board": "greenhouse:pavan-js2-no-such-board", "method": "GET", "url": "https://boards-api.greenhouse.io/v1/boards/pavan-js2-no-such-board/jobs?content=true", "attempt": 1}
+{"t": 8.232, "event": "response", "board": "greenhouse:pavan-js2-no-such-board", "attempt": 1, "status": 404, "bytes": 38, "redirects": 0, "final_url": "https://boards-api.greenhouse.io/v1/boards/pavan-js2-no-such-board/jobs?content=true", "raw_file": "raw/greenhouse_pavan-js2-no-such-board.json"}
+{"t": 8.232, "event": "board_result", "board": "greenhouse:pavan-js2-no-such-board", "status": "failed", "reason": "bad_board", "postings": null, "new": null}
+{"t": 8.232, "event": "run_end", "status": "incomplete", "exit_code": 1, "reason": "1 board(s) did not succeed: greenhouse:pavan-js2-no-such-board", "requests_used": 4}
