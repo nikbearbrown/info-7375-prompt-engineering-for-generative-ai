@@ -66,14 +66,16 @@ def _lever_posting(j):
     if not isinstance(j, dict) or "id" not in j:
         raise ShapeError("Lever: a posting without an id")
     cats = j.get("categories") or {}
-    parts = [j.get("descriptionPlain") or ""]
+    # FILTER v1.4 (fix 3): some Lever postings leave descriptionPlain empty and keep the text only in `description`
+    parts = [j.get("descriptionPlain") or fetch.html_to_text(j.get("description")) or ""]
     for item in j.get("lists") or []:
         parts += [item.get("text") or "", fetch.html_to_text(item.get("content"))]
     parts.append(j.get("additionalPlain") or "")
     return {"id": str(j["id"]), "title": (j.get("text") or "").strip(),
             "location": {"name": (cats.get("location") or "").strip()},
             "departments": [cats.get("team") or ""], "content": " ".join(x for x in parts if x).strip(),
-            "absolute_url": j.get("hostedUrl", ""), "updated_at": str(j.get("createdAt", ""))}
+            "absolute_url": j.get("hostedUrl", ""), "updated_at": str(j.get("createdAt", "")),
+            "country": j.get("country"), "workplace_type": j.get("workplaceType")}  # FILTER v1.4 (fixes 1 and 2)
 
 
 def parse_list(provider, body, board):

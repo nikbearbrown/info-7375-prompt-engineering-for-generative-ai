@@ -18,7 +18,7 @@ A posting ends in exactly one of three buckets:
 - **cannot tell**: a field the rules need is missing or empty, so the filter does not guess. These are listed separately and never
   counted as rejects or as "nothing relevant".
 
-## 1. The filter (v1.3)
+## 1. The filter (v1.4)
 
 ### Hard rules
 
@@ -26,7 +26,7 @@ A posting ends in exactly one of three buckets:
 |---|---|---|---|
 | **F1 Role** | title | The title contains one of the role phrases: "data engineer", "analytics engineer", "data platform", "data infrastructure", "data analyst", "business intelligence", "BI engineer" (case-insensitive, whole phrase); **or** (v1.3) the title has the whole word Engineer or Developer **and** the whole word Data or Pipeline | Evan's target titles, plus the two BI phrases because Tableau and Power BI are among his shipped skills. Whole phrases, because the word "data" or "analyst" alone matches unrelated jobs. The v1.3 clause because data platform work is often titled "Software Engineer - Distributed Data Systems": it raised held-out recall from 2/7 to 6/7 |
 | **F2 Seniority** | title | The title contains none of these as whole words: Staff, Principal, Lead, Manager, Management, Director, Head, VP, Intern, Internship (v1.3), Distinguished, Architect. "Senior" is allowed | These levels are above or below 4 years. Senior is judged by years (F4) instead, because many Senior data roles ask for 4–5 |
-| **F3 Location** | location | Boston, or a US marker (state, code, "United States", listed metro) as a whole word; remote counts if it names the US | Evan is in Boston, open to remote and to relocating within the US only |
+| **F3 Location** | location; for Lever also the structured `country` and `workplaceType` (v1.4) | Boston, or a US marker (state, code, "United States", listed metro) as a whole word; remote counts if it names the US. **v1.4:** when a Lever posting has a structured country, that field decides (US passes, anything else fails), and `workplaceType: remote` in the US earns the remote-US bonus unless the text already earns Boston's | Evan is in Boston, open to remote and to relocating within the US only. The structured field because the text is ambiguous: "Tel Aviv, IL" passed v1.3 as Illinois |
 | **F4 Years** | description | The first "N years" phrase with "experience" within 60 characters has N ≤ 5 | Evan has about 4 years; up to 5 is a fit, more is not. 3 or fewer is preferred and scores higher |
 
 F4 fails only on a stated number above 5. A description with no years phrase passes F4, but the shortlist must then say "I cannot tell"
@@ -168,3 +168,4 @@ moves anything on tuning is then measured once on the held-out labels before it 
 | v1.3 | 2026-11-25 | **Added** "internship" to F2. **Not measured**: found on held-out, where change A kept "Software Engineer, Internship - Data Connectors"; validating it needs new labels | "intern" as a whole word misses "Internship"; my rule excludes internships |
 | v1.3 | 2026-11-25 | **Rejected** B (threshold 2 → 1), C (threshold 2 → 3), E (no location bonus): no effect on tuning (E: AUC 0.809 → 0.801), so not sent to held-out | A number that changes nothing measurable stays as written |
 | v1.3 | 2026-11-25 | **Rejected** D (drop the years ≤ 3 bonus): tuning AUC 0.809 → 0.711 (bonus helps), held-out 0.869 → 0.877 (bonus slightly hurts). Bonus kept at +16 | The two splits disagree, so with 4 and 7 relevant postings the effect is noise; no change is justified |
+| v1.4 | 2026-12-10 | **Fixed** three findings from JS4, test-first (`tests/test_js5_filter.py`): (1) for Lever, the structured `country` decides F3, so "Tel Aviv, IL" is no longer read as Illinois; (2) Lever's `workplaceType: remote` in the US earns the remote-US bonus; (3) a Lever posting with an empty `descriptionPlain` is read from `description` (40 postings on 2026-12-06) | Each was found in JS4: C3, C3b and my own hand check. Measured on the 2026-12-06 snapshot, not on the labels: 3 Spotify postings in "Stockholm" go from cannot tell to rejected (country SE), Spotify "Backend Engineer - Data Infrastructure" goes from 48 to 53, and 16 rejected postings change score only. No new keeps, and nothing kept is dropped. **Not measured on the held-out labels:** these were bug fixes found by checks, not tuned on labels, so no held-out look was spent. **Cost:** for Lever, JS4's checks C3 and C3b now read the same field as the filter, so they no longer fail independently of it |

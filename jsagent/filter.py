@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import fetch, rule
 
-FILTER_VERSION = "FILTER.md v1.3"
+FILTER_VERSION = "FILTER.md v1.4"
 ROOT = Path(__file__).resolve().parent.parent
 PERSONA = json.loads((ROOT / "persona" / "evan-gordon.resume.json").read_text())
 
@@ -103,6 +103,22 @@ def check_f3(loc):
     return _rule("fail", "location", loc, "every listed location is outside the US"), None
 
 
+def _structured_location(p, loc, rule, kind):
+    """FILTER v1.4 (fixes 1 and 2). Lever postings carry a structured country and workplace type. When the country is present it
+    decides F3, because the location text is ambiguous ("Tel Aviv, IL" read as Illinois). Remote work in the US earns the remote-US
+    bonus unless the text already earns Boston's larger one. Greenhouse postings have no such field and keep the text rule."""
+    country = p.get("country")
+    if not country:
+        return rule, kind
+    if country != "US":
+        return _rule("fail", "location", loc, f"the structured country field says {country}, not US"), None
+    if rule["result"] != "pass":
+        rule, kind = _rule("pass", "location", loc, "the structured country field says US"), "us"
+    if p.get("workplace_type") == "remote" and kind != "boston":
+        kind = "remote_us"
+    return rule, kind
+
+
 def check_f4(content):
     """Returns (rule, years, phrase)."""
     if not content:
@@ -142,6 +158,7 @@ def evaluate(p):
         missing.append("title")
         rules["F1"] = rules["F2"] = _rule("cannot_tell", "title", "", "no title")
     rules["F3"], kind = check_f3(loc)
+    rules["F3"], kind = _structured_location(p, loc, rules["F3"], kind)
     if not loc:
         missing.append("location")
     rules["F4"], years, phrase = check_f4(content)
