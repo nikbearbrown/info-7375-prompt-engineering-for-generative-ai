@@ -59,8 +59,10 @@ recovery needed my new approval, because the old one was refused on it. None of 
 - **The demonstration itself exposed two bugs in the gate script.** It crashed on a proposal path and on an output folder given
   relative to the repo. The first crash happened before anything was written. The second came after the release had been logged and
   the file written, on the final print line. Both were fixed.
-- **My review of the recovery took about a minute.** The recovery is only as careful as the person approving it, and a quick yes is
-  still a yes. Nothing in the gate can tell a careful review from a hurried one.
+- **My review of the recovery was quick.** The timestamps show at most 1 minute 26 seconds between the recovery proposal being built
+  (19:29:09 UTC) and my approval (19:30:35), against about 6 minutes for the first proposal (19:22:15 to 19:28:10). The recovery is
+  only as careful as the person approving it, and a quick yes is still a yes. Nothing in the gate can tell a careful review from a
+  hurried one.
 
 **What this does not show:**
 - a posting closing on its own; the 404 came from a substituted URL, even though the request and the 404 were real
