@@ -20,7 +20,7 @@ def lever(loc, country="US", workplace="onsite", plain=TEXT, html=""):
 
 class TestV14(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(flt.FILTER_VERSION, "FILTER.md v1.4")
+        self.assertEqual(flt.FILTER_VERSION, "FILTER.md v1.5")
 
     def test_fix1_structured_country_decides_for_lever(self):
         r = flt.evaluate(lever("Tel Aviv, IL", country="IL"))
@@ -57,6 +57,28 @@ class TestV14(unittest.TestCase):
         p = providers.parse_list("greenhouse", json.dumps({"jobs": [gh]}).encode(), "gh1")[0]
         self.assertNotIn("country", p)
         self.assertNotEqual(flt.evaluate(p)["rules"]["F3"]["result"], "pass")
+
+
+class TestV15(unittest.TestCase):
+    """FILTER v1.5 (seeded attempt s2): a location naming a non-US country is not in the US, even with a US word such as "Boston"."""
+
+    def f3(self, loc):
+        r, kind = flt.check_f3(loc)
+        return r["result"], kind
+
+    def test_boston_in_england_is_not_the_us(self):
+        self.assertEqual(self.f3("Boston, Lincolnshire, UK")[0], "fail")
+        self.assertEqual(self.f3("Boston, England")[0], "fail")
+
+    def test_boston_ma_is_unchanged(self):
+        self.assertEqual(self.f3("Boston, MA"), ("pass", "boston"))
+
+    def test_two_cities_joined_by_or_or_slash_are_two_locations(self):
+        self.assertEqual(self.f3("Boston, MA or London, UK"), ("pass", "boston"))
+        self.assertEqual(self.f3("New York, NY / Toronto, Canada")[0], "pass")
+
+    def test_new_england_is_a_us_region_not_england(self):
+        self.assertEqual(self.f3("Boston, MA (New England)"), ("pass", "boston"))
 
 
 if __name__ == "__main__":
