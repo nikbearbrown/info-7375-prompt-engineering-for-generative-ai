@@ -1,0 +1,7 @@
+$ (read-only preflight recheck before Day 2)   # run 2026-12-06 01:05:41 EST / 2026-12-06T06:05:41Z, HEAD ec1850c4
+PASS  memory/, runs/day1-2026-12-05/, checks/day1-2026-12-05/ still identical to HEAD (the same bytes the 23:13 preflight passed)
+PASS  no untracked files in memory/ or runs/
+PASS  S1 check: postings.json version 3, sha256 40e97bf24abc…, snapshot and lock present
+PASS  S1 check: notes.json version 3, sha256 5562a9d7b939…, snapshot and lock present
+PASS  runs/day2-2026-12-06 absent; 0 Day 2 entries in the write log; no watcher running
+RESULT: preflight still valid

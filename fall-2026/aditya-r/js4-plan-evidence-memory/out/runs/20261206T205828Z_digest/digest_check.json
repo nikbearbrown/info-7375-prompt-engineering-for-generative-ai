@@ -1,0 +1,2223 @@
+{
+ "verdict": "PASS",
+ "n_facts": 158,
+ "n_fail": 0,
+ "n_needs_human_read": 3,
+ "facts": [
+  {
+   "id": "F001",
+   "subject": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz",
+   "pred": "capture_completeness",
+   "qual": "greenhouse:databricks, observed 2026-10-30T21:38:24Z",
+   "claimed": "verified",
+   "expected": "verified",
+   "result": "PASS",
+   "evidence": {
+    "file": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz",
+    "body_sha256": "3dd47988e78a",
+    "status": 200,
+    "jobs": 902,
+    "meta": {
+     "total": 902
+    }
+   }
+  },
+  {
+   "id": "F002",
+   "subject": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+   "pred": "capture_completeness",
+   "qual": "greenhouse:databricks, observed 2026-11-10T23:21:15Z",
+   "claimed": "verified",
+   "expected": "verified",
+   "result": "PASS",
+   "evidence": {
+    "file": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+    "body_sha256": "b01c61a6e47e",
+    "status": 200,
+    "jobs": 920,
+    "meta": {
+     "total": 920
+    }
+   }
+  },
+  {
+   "id": "F003",
+   "subject": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz",
+   "pred": "capture_completeness",
+   "qual": "greenhouse:figma, observed 2026-11-10T23:21:15Z",
+   "claimed": "verified",
+   "expected": "verified",
+   "result": "PASS",
+   "evidence": {
+    "file": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz",
+    "body_sha256": "1bad06bb14cd",
+    "status": 200,
+    "jobs": 144,
+    "meta": {
+     "total": 144
+    }
+   }
+  },
+  {
+   "id": "F004",
+   "subject": "raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz",
+   "pred": "capture_completeness",
+   "qual": "ashby:notion, observed 2026-11-10T23:21:15Z",
+   "claimed": "unverifiable",
+   "expected": "unverifiable",
+   "result": "PASS",
+   "evidence": {
+    "file": "raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz",
+    "body_sha256": "7bdc96e50572",
+    "status": 200,
+    "jobs": 155,
+    "meta": null
+   }
+  },
+  {
+   "id": "F005",
+   "subject": "raw/js2_20261110T232115022Z_04_greenhouse_js2-no-such-board-zzz_a1.json.gz",
+   "pred": "capture_completeness",
+   "qual": "greenhouse:js2-no-such-board-zzz, observed 2026-11-10T23:21:15Z",
+   "claimed": "unavailable",
+   "expected": "unavailable",
+   "result": "PASS",
+   "evidence": {
+    "file": "raw/js2_20261110T232115022Z_04_greenhouse_js2-no-such-board-zzz_a1.json.gz",
+    "body_sha256": "76fe0d64c21e",
+    "status": 404,
+    "jobs": null,
+    "meta": null
+   }
+  },
+  {
+   "id": "F006",
+   "subject": "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz",
+   "pred": "capture_completeness",
+   "qual": "ashby:notion, observed 2026-12-06T20:54:51Z",
+   "claimed": "unverifiable",
+   "expected": "unverifiable",
+   "result": "PASS",
+   "evidence": {
+    "file": "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz",
+    "body_sha256": "22ceced960bf",
+    "status": 200,
+    "jobs": 177,
+    "meta": null
+   }
+  },
+  {
+   "id": "F007",
+   "subject": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+   "pred": "capture_completeness",
+   "qual": "greenhouse:databricks, observed 2026-12-06T20:54:51Z",
+   "claimed": "verified",
+   "expected": "verified",
+   "result": "PASS",
+   "evidence": {
+    "file": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "body_sha256": "a01a051fb2c8",
+    "status": 200,
+    "jobs": 845,
+    "meta": {
+     "total": 845
+    }
+   }
+  },
+  {
+   "id": "F008",
+   "subject": "raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+   "pred": "capture_completeness",
+   "qual": "greenhouse:figma, observed 2026-12-06T20:54:52Z",
+   "claimed": "verified",
+   "expected": "verified",
+   "result": "PASS",
+   "evidence": {
+    "file": "raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+    "body_sha256": "aec4a287eba9",
+    "status": 200,
+    "jobs": 132,
+    "meta": {
+     "total": 132
+    }
+   }
+  },
+  {
+   "id": "F009",
+   "subject": "raw/live/20261206T205449Z_live_W-GH_greenhouse_js2-no-such-board-zzz.json.gz",
+   "pred": "capture_completeness",
+   "qual": "greenhouse:js2-no-such-board-zzz, observed 2026-12-06T20:54:52Z",
+   "claimed": "unavailable",
+   "expected": "unavailable",
+   "result": "PASS",
+   "evidence": {
+    "file": "raw/live/20261206T205449Z_live_W-GH_greenhouse_js2-no-such-board-zzz.json.gz",
+    "body_sha256": "76fe0d64c21e",
+    "status": 404,
+    "jobs": null,
+    "meta": null
+   }
+  },
+  {
+   "id": "F010",
+   "subject": "ashby:notion",
+   "pred": "first_observed_by_watch",
+   "qual": "board first capture: raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz",
+   "claimed": "155",
+   "expected": "155",
+   "result": "PASS",
+   "evidence": {
+    "capture": "raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz"
+   }
+  },
+  {
+   "id": "F011",
+   "subject": "ashby:notion",
+   "pred": "present_in_both",
+   "qual": "raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz → raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz",
+   "claimed": "137",
+   "expected": "137",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz",
+    "to": "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz",
+    "completeness_to": "unverifiable",
+    "ids_sample": [
+     "00960f3c-46b6-4ad5-ae6b-4175035b3cb9",
+     "00f42dd8-c3b3-45cf-829e-550b675b3dd8",
+     "021f4891-c95f-41de-b8fc-66d285f57851",
+     "0439c4a6-7a8e-4ffa-8cfd-28ce373acbd5",
+     "05e14247-17c4-4e98-9a13-53828a4e2f13"
+    ]
+   }
+  },
+  {
+   "id": "F012",
+   "subject": "ashby:notion",
+   "pred": "first_observed_by_watch",
+   "qual": "raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz → raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz",
+   "claimed": "40",
+   "expected": "40",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz",
+    "to": "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz",
+    "completeness_to": "unverifiable",
+    "ids_sample": [
+     "0421eae1-7c22-4cd0-a040-53bb021d89b6",
+     "07ee080d-468c-4590-a82e-be806c3332d8",
+     "0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+     "133463c5-400b-4ba9-8563-42296c9b37a6",
+     "17338911-9313-4146-90f5-abd9fa5a17b0"
+    ]
+   }
+  },
+  {
+   "id": "F013",
+   "subject": "ashby:notion",
+   "pred": "not_observed_in_response",
+   "qual": "raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz → raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz",
+   "claimed": "18",
+   "expected": "18",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz",
+    "to": "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz",
+    "completeness_to": "unverifiable",
+    "ids_sample": [
+     "2b587e66-deac-421a-a824-9415ba78b5a7",
+     "477768e1-37af-49bc-a4de-6564e0a4ec54",
+     "4b543db7-650d-4fea-a379-7181f65de144",
+     "4e7b3471-20b7-4a37-8455-8b2735bfaf26",
+     "77af0faa-8f69-4dc5-baa6-6e253823bccb"
+    ]
+   }
+  },
+  {
+   "id": "F014",
+   "subject": "greenhouse:databricks",
+   "pred": "first_observed_by_watch",
+   "qual": "board first capture: raw/js1_20261030T213823Z_greenhouse_databricks.json.gz",
+   "claimed": "902",
+   "expected": "902",
+   "result": "PASS",
+   "evidence": {
+    "capture": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz"
+   }
+  },
+  {
+   "id": "F015",
+   "subject": "greenhouse:databricks",
+   "pred": "present_in_both",
+   "qual": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz → raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+   "claimed": "827",
+   "expected": "827",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz",
+    "to": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": [
+     "4513122002",
+     "4799387002",
+     "5048461002",
+     "5408888002",
+     "5445641002"
+    ]
+   }
+  },
+  {
+   "id": "F016",
+   "subject": "greenhouse:databricks",
+   "pred": "first_observed_by_watch",
+   "qual": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz → raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+   "claimed": "93",
+   "expected": "93",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz",
+    "to": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": [
+     "6866549002",
+     "6886281002",
+     "7647294002",
+     "7716357002",
+     "7827370002"
+    ]
+   }
+  },
+  {
+   "id": "F017",
+   "subject": "greenhouse:databricks",
+   "pred": "absent_from_verified_complete_board",
+   "qual": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz → raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+   "claimed": "75",
+   "expected": "75",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz",
+    "to": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": [
+     "7011263002",
+     "7274459002",
+     "7648674002",
+     "7958982002",
+     "8027404002"
+    ]
+   }
+  },
+  {
+   "id": "F018",
+   "subject": "greenhouse:databricks",
+   "pred": "relisted_on_board",
+   "qual": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz → raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+   "claimed": "0",
+   "expected": "0",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz",
+    "to": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": []
+   }
+  },
+  {
+   "id": "F019",
+   "subject": "greenhouse:databricks",
+   "pred": "first_observed_with_earlier_employer_first_published",
+   "qual": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz → raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+   "claimed": "15",
+   "expected": "15",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz",
+    "to": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": [
+     "6866549002",
+     "6886281002",
+     "7716357002",
+     "8035969002",
+     "8041698002"
+    ]
+   }
+  },
+  {
+   "id": "F020",
+   "subject": "greenhouse:databricks",
+   "pred": "present_in_both",
+   "qual": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz → raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+   "claimed": "709",
+   "expected": "709",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+    "to": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": [
+     "4513122002",
+     "4799387002",
+     "5048461002",
+     "5408888002",
+     "5445641002"
+    ]
+   }
+  },
+  {
+   "id": "F021",
+   "subject": "greenhouse:databricks",
+   "pred": "first_observed_by_watch",
+   "qual": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz → raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+   "claimed": "130",
+   "expected": "130",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+    "to": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": [
+     "7606848002",
+     "7698278002",
+     "7879725002",
+     "8184634002",
+     "8397554002"
+    ]
+   }
+  },
+  {
+   "id": "F022",
+   "subject": "greenhouse:databricks",
+   "pred": "absent_from_verified_complete_board",
+   "qual": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz → raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+   "claimed": "211",
+   "expected": "211",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+    "to": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": [
+     "5507088002",
+     "5634684002",
+     "6117719002",
+     "6709301002",
+     "6716344002"
+    ]
+   }
+  },
+  {
+   "id": "F023",
+   "subject": "greenhouse:databricks",
+   "pred": "relisted_on_board",
+   "qual": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz → raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+   "claimed": "6",
+   "expected": "6",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+    "to": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": [
+     "7011263002",
+     "8459031002",
+     "8502991002",
+     "8514430002",
+     "8644002002"
+    ]
+   }
+  },
+  {
+   "id": "F024",
+   "subject": "greenhouse:databricks",
+   "pred": "first_observed_with_earlier_employer_first_published",
+   "qual": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz → raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+   "claimed": "16",
+   "expected": "16",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz",
+    "to": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": [
+     "7606848002",
+     "7698278002",
+     "8184634002",
+     "8569624002",
+     "8627551002"
+    ]
+   }
+  },
+  {
+   "id": "F025",
+   "subject": "greenhouse:figma",
+   "pred": "first_observed_by_watch",
+   "qual": "board first capture: raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz",
+   "claimed": "144",
+   "expected": "144",
+   "result": "PASS",
+   "evidence": {
+    "capture": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz"
+   }
+  },
+  {
+   "id": "F026",
+   "subject": "greenhouse:figma",
+   "pred": "present_in_both",
+   "qual": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz → raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+   "claimed": "109",
+   "expected": "109",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz",
+    "to": "raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": [
+     "5364702004",
+     "5415515004",
+     "5426468004",
+     "5458801004",
+     "5551532004"
+    ]
+   }
+  },
+  {
+   "id": "F027",
+   "subject": "greenhouse:figma",
+   "pred": "first_observed_by_watch",
+   "qual": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz → raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+   "claimed": "23",
+   "expected": "23",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz",
+    "to": "raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": [
+     "5564202004",
+     "6147761004",
+     "6193468004",
+     "6238480004",
+     "6251104004"
+    ]
+   }
+  },
+  {
+   "id": "F028",
+   "subject": "greenhouse:figma",
+   "pred": "absent_from_verified_complete_board",
+   "qual": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz → raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+   "claimed": "35",
+   "expected": "35",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz",
+    "to": "raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": [
+     "5552560004",
+     "5552580004",
+     "5620034004",
+     "5647851004",
+     "5711595004"
+    ]
+   }
+  },
+  {
+   "id": "F029",
+   "subject": "greenhouse:figma",
+   "pred": "relisted_on_board",
+   "qual": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz → raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+   "claimed": "0",
+   "expected": "0",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz",
+    "to": "raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": []
+   }
+  },
+  {
+   "id": "F030",
+   "subject": "greenhouse:figma",
+   "pred": "first_observed_with_earlier_employer_first_published",
+   "qual": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz → raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+   "claimed": "3",
+   "expected": "3",
+   "result": "PASS",
+   "evidence": {
+    "from": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz",
+    "to": "raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+    "completeness_to": "verified",
+    "ids_sample": [
+     "5564202004",
+     "6147761004",
+     "6193468004"
+    ]
+   }
+  },
+  {
+   "id": "F031",
+   "subject": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:51Z",
+   "claimed": "observed present",
+   "expected": "observed present",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz",
+    "completeness": "unverifiable"
+   }
+  },
+  {
+   "id": "F032",
+   "subject": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-11-10T23:21:15Z",
+   "expected": "2026-11-10T23:21:15Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz"
+   }
+  },
+  {
+   "id": "F033",
+   "subject": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+   "pred": "employer_published_at",
+   "qual": null,
+   "claimed": "2026-07-06T18:37:42.434+00:00",
+   "expected": "2026-07-06T18:37:42.434+00:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/24/publishedAt",
+    "raw_value": "2026-07-06T18:37:42.434+00:00"
+   }
+  },
+  {
+   "id": "F034",
+   "subject": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+   "pred": "location",
+   "qual": null,
+   "claimed": "San Francisco, California",
+   "expected": "San Francisco, California",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/24/location",
+    "raw_value": "San Francisco, California"
+   }
+  },
+  {
+   "id": "F035",
+   "subject": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "conflicting",
+   "expected": "conflicting",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": true,
+    "workplaceType": "Hybrid",
+    "text_signals": [
+     "#LI-Onsite"
+    ]
+   }
+  },
+  {
+   "id": "F036",
+   "subject": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "no statement found by this scan",
+   "result": "PASS",
+   "evidence": {
+    "broader_scan_sentences": []
+   }
+  },
+  {
+   "id": "F037",
+   "subject": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "$130,000–$150,000",
+   "expected": "$130,000–$150,000",
+   "result": "PASS",
+   "evidence": {
+    "quote": "For roles based in San Francisco and New York, the estimated base salary range for this role is $130,000-$150,000",
+    "condition": "For roles based in San Francisco and New York, the estimated base salary range for this role is"
+   }
+  },
+  {
+   "id": "F038",
+   "subject": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:51Z",
+   "claimed": "observed present",
+   "expected": "observed present",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz",
+    "completeness": "unverifiable"
+   }
+  },
+  {
+   "id": "F039",
+   "subject": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-11-10T23:21:15Z",
+   "expected": "2026-11-10T23:21:15Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js2_20261110T232115022Z_03_ashby_notion_a1.json.gz"
+   }
+  },
+  {
+   "id": "F040",
+   "subject": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+   "pred": "employer_published_at",
+   "qual": null,
+   "claimed": "2026-08-14T19:12:39.557+00:00",
+   "expected": "2026-08-14T19:12:39.557+00:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/72/publishedAt",
+    "raw_value": "2026-08-14T19:12:39.557+00:00"
+   }
+  },
+  {
+   "id": "F041",
+   "subject": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+   "pred": "location",
+   "qual": null,
+   "claimed": "San Francisco, California",
+   "expected": "San Francisco, California",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/72/location",
+    "raw_value": "San Francisco, California"
+   }
+  },
+  {
+   "id": "F042",
+   "subject": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "conflicting",
+   "expected": "conflicting",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": true,
+    "workplaceType": "Hybrid",
+    "text_signals": [
+     "#LI-Onsite"
+    ]
+   }
+  },
+  {
+   "id": "F043",
+   "subject": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "no statement found by this scan",
+   "result": "PASS",
+   "evidence": {
+    "broader_scan_sentences": []
+   }
+  },
+  {
+   "id": "F044",
+   "subject": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "$135,000–$155,000",
+   "expected": "$135,000–$155,000",
+   "result": "PASS",
+   "evidence": {
+    "quote": "For roles based in San Francisco or New York City, the estimated salary range for this role is $135,000 - $155,000",
+    "condition": "For roles based in San Francisco or New York City, the estimated salary range for this role is"
+   }
+  },
+  {
+   "id": "F045",
+   "subject": "greenhouse:databricks:6865698002",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:51Z",
+   "claimed": "absent from a verified-complete board",
+   "expected": "absent from a verified-complete board",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness": "verified"
+   }
+  },
+  {
+   "id": "F046",
+   "subject": "greenhouse:databricks:6865698002",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-10-30T21:38:24Z",
+   "expected": "2026-10-30T21:38:24Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz"
+   }
+  },
+  {
+   "id": "F047",
+   "subject": "greenhouse:databricks:6865698002",
+   "pred": "endpoint_status",
+   "qual": "at 2026-12-06T20:54:49Z",
+   "claimed": "404",
+   "expected": "404",
+   "result": "PASS",
+   "evidence": {
+    "body": "raw/live/per_job/20261206T205449Z_live_recon_databricks_6865698002.json.gz",
+    "body_sha256": "76fe0d64c21e",
+    "sidecar_status": 404,
+    "body_status": 404
+   }
+  },
+  {
+   "id": "F048",
+   "subject": "greenhouse:databricks:6865698002",
+   "pred": "endpoint_status",
+   "qual": "at 2026-12-06T20:56:53Z",
+   "claimed": "404",
+   "expected": "404",
+   "result": "PASS",
+   "evidence": {
+    "body": "raw/live/per_job/20261206T205652Z_live_perjob_databricks_6865698002.json.gz",
+    "body_sha256": "76fe0d64c21e",
+    "sidecar_status": 404,
+    "body_status": 404
+   }
+  },
+  {
+   "id": "F049",
+   "subject": "greenhouse:databricks:6865698002",
+   "pred": "employer_first_published",
+   "qual": null,
+   "claimed": "2023-08-04T12:20:33-04:00",
+   "expected": "2023-08-04T12:20:33-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/430/first_published",
+    "raw_value": "2023-08-04T12:20:33-04:00"
+   }
+  },
+  {
+   "id": "F050",
+   "subject": "greenhouse:databricks:6865698002",
+   "pred": "employer_updated_at",
+   "qual": null,
+   "claimed": "2026-10-27T16:02:08-04:00",
+   "expected": "2026-10-27T16:02:08-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/430/updated_at",
+    "raw_value": "2026-10-27T16:02:08-04:00"
+   }
+  },
+  {
+   "id": "F051",
+   "subject": "greenhouse:databricks:6865698002",
+   "pred": "location",
+   "qual": null,
+   "claimed": "Bellevue, Washington; Mountain View, California; San Francisco, California; Vancouver, Canada",
+   "expected": "Bellevue, Washington; Mountain View, California; San Francisco, California; Vancouver, Canada",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/430/location/name",
+    "raw_value": "Bellevue, Washington; Mountain View, California; San Francisco, California; Vancouver, Canada"
+   }
+  },
+  {
+   "id": "F052",
+   "subject": "greenhouse:databricks:6865698002",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "not stated",
+   "expected": "not stated",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": null,
+    "workplaceType": null,
+    "text_signals": []
+   }
+  },
+  {
+   "id": "F053",
+   "subject": "greenhouse:databricks:6865698002",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "no statement found by this scan",
+   "result": "PASS",
+   "evidence": {
+    "broader_scan_sentences": []
+   }
+  },
+  {
+   "id": "F054",
+   "subject": "greenhouse:databricks:6865698002",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "$145,000–$155,000",
+   "expected": "$145,000–$155,000",
+   "result": "PASS",
+   "evidence": {
+    "quote": "Zone 1 Pay Range $145,000 — $155,000 USD",
+    "condition": "Zone 1 Pay Range"
+   }
+  },
+  {
+   "id": "F055",
+   "subject": "greenhouse:databricks:6865698002",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "$137,750–$147,450",
+   "expected": "$137,750–$147,450",
+   "result": "PASS",
+   "evidence": {
+    "quote": "Zone 2 Pay Range $137,750 — $147,450 USD",
+    "condition": "Zone 2 Pay Range"
+   }
+  },
+  {
+   "id": "F056",
+   "subject": "greenhouse:databricks:6865698002",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "$125,000–$130,000",
+   "expected": "$125,000–$130,000",
+   "result": "PASS",
+   "evidence": {
+    "quote": "Canada Pay Range $125,000 — $130,000 USD",
+    "condition": "Canada Pay Range"
+   }
+  },
+  {
+   "id": "F057",
+   "subject": "greenhouse:databricks:6865704002",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:51Z",
+   "claimed": "absent from a verified-complete board",
+   "expected": "absent from a verified-complete board",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness": "verified"
+   }
+  },
+  {
+   "id": "F058",
+   "subject": "greenhouse:databricks:6865704002",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-10-30T21:38:24Z",
+   "expected": "2026-10-30T21:38:24Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz"
+   }
+  },
+  {
+   "id": "F059",
+   "subject": "greenhouse:databricks:6865704002",
+   "pred": "endpoint_status",
+   "qual": "at 2026-12-06T20:56:54Z",
+   "claimed": "404",
+   "expected": "404",
+   "result": "PASS",
+   "evidence": {
+    "body": "raw/live/per_job/20261206T205652Z_live_perjob_databricks_6865704002.json.gz",
+    "body_sha256": "76fe0d64c21e",
+    "sidecar_status": 404,
+    "body_status": 404
+   }
+  },
+  {
+   "id": "F060",
+   "subject": "greenhouse:databricks:6865704002",
+   "pred": "employer_first_published",
+   "qual": null,
+   "claimed": "2023-08-04T12:21:44-04:00",
+   "expected": "2023-08-04T12:21:44-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/435/first_published",
+    "raw_value": "2023-08-04T12:21:44-04:00"
+   }
+  },
+  {
+   "id": "F061",
+   "subject": "greenhouse:databricks:6865704002",
+   "pred": "employer_updated_at",
+   "qual": null,
+   "claimed": "2026-10-27T16:22:04-04:00",
+   "expected": "2026-10-27T16:22:04-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/435/updated_at",
+    "raw_value": "2026-10-27T16:22:04-04:00"
+   }
+  },
+  {
+   "id": "F062",
+   "subject": "greenhouse:databricks:6865704002",
+   "pred": "location",
+   "qual": null,
+   "claimed": "Bellevue, Washington; Mountain View, California",
+   "expected": "Bellevue, Washington; Mountain View, California",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/435/location/name",
+    "raw_value": "Bellevue, Washington; Mountain View, California"
+   }
+  },
+  {
+   "id": "F063",
+   "subject": "greenhouse:databricks:6865704002",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "not stated",
+   "expected": "not stated",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": null,
+    "workplaceType": null,
+    "text_signals": []
+   }
+  },
+  {
+   "id": "F064",
+   "subject": "greenhouse:databricks:6865704002",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "no statement found by this scan",
+   "result": "PASS",
+   "evidence": {
+    "broader_scan_sentences": []
+   }
+  },
+  {
+   "id": "F065",
+   "subject": "greenhouse:databricks:6865704002",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "$145,000–$155,000",
+   "expected": "$145,000–$155,000",
+   "result": "PASS",
+   "evidence": {
+    "quote": "Zone 1 Pay Range $145,000 — $155,000 USD",
+    "condition": "Zone 1 Pay Range"
+   }
+  },
+  {
+   "id": "F066",
+   "subject": "greenhouse:databricks:6865704002",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "$137,750–$147,450",
+   "expected": "$137,750–$147,450",
+   "result": "PASS",
+   "evidence": {
+    "quote": "Zone 2 Pay Range $137,750 — $147,450 USD",
+    "condition": "Zone 2 Pay Range"
+   }
+  },
+  {
+   "id": "F067",
+   "subject": "greenhouse:databricks:6866549002",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:51Z",
+   "claimed": "absent from a verified-complete board",
+   "expected": "absent from a verified-complete board",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness": "verified"
+   }
+  },
+  {
+   "id": "F068",
+   "subject": "greenhouse:databricks:6866549002",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-11-10T23:21:15Z",
+   "expected": "2026-11-10T23:21:15Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz"
+   }
+  },
+  {
+   "id": "F069",
+   "subject": "greenhouse:databricks:6866549002",
+   "pred": "endpoint_status",
+   "qual": "at 2026-12-06T20:56:55Z",
+   "claimed": "404",
+   "expected": "404",
+   "result": "PASS",
+   "evidence": {
+    "body": "raw/live/per_job/20261206T205652Z_live_perjob_databricks_6866549002.json.gz",
+    "body_sha256": "76fe0d64c21e",
+    "sidecar_status": 404,
+    "body_status": 404
+   }
+  },
+  {
+   "id": "F070",
+   "subject": "greenhouse:databricks:6866549002",
+   "pred": "employer_first_published",
+   "qual": null,
+   "claimed": "2023-09-01T07:35:12-04:00",
+   "expected": "2023-09-01T07:35:12-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/432/first_published",
+    "raw_value": "2023-09-01T07:35:12-04:00"
+   }
+  },
+  {
+   "id": "F071",
+   "subject": "greenhouse:databricks:6866549002",
+   "pred": "employer_updated_at",
+   "qual": null,
+   "claimed": "2026-11-02T11:31:42-05:00",
+   "expected": "2026-11-02T11:31:42-05:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/432/updated_at",
+    "raw_value": "2026-11-02T11:31:42-05:00"
+   }
+  },
+  {
+   "id": "F072",
+   "subject": "greenhouse:databricks:6866549002",
+   "pred": "location",
+   "qual": null,
+   "claimed": "Amsterdam, Netherlands",
+   "expected": "Amsterdam, Netherlands",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/432/location/name",
+    "raw_value": "Amsterdam, Netherlands"
+   }
+  },
+  {
+   "id": "F073",
+   "subject": "greenhouse:databricks:6866549002",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "not stated",
+   "expected": "not stated",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": null,
+    "workplaceType": null,
+    "text_signals": []
+   }
+  },
+  {
+   "id": "F074",
+   "subject": "greenhouse:databricks:6866549002",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "no statement found by this scan",
+   "result": "PASS",
+   "evidence": {
+    "broader_scan_sentences": []
+   }
+  },
+  {
+   "id": "F075",
+   "subject": "greenhouse:databricks:6866549002",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "no pay range found by this scan",
+   "expected": "no pay range found by this scan",
+   "result": "PASS",
+   "evidence": {}
+  },
+  {
+   "id": "F076",
+   "subject": "greenhouse:databricks:6886281002",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:51Z",
+   "claimed": "absent from a verified-complete board",
+   "expected": "absent from a verified-complete board",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness": "verified"
+   }
+  },
+  {
+   "id": "F077",
+   "subject": "greenhouse:databricks:6886281002",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-11-10T23:21:15Z",
+   "expected": "2026-11-10T23:21:15Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz"
+   }
+  },
+  {
+   "id": "F078",
+   "subject": "greenhouse:databricks:6886281002",
+   "pred": "endpoint_status",
+   "qual": "at 2026-12-06T20:56:56Z",
+   "claimed": "404",
+   "expected": "404",
+   "result": "PASS",
+   "evidence": {
+    "body": "raw/live/per_job/20261206T205652Z_live_perjob_databricks_6886281002.json.gz",
+    "body_sha256": "76fe0d64c21e",
+    "sidecar_status": 404,
+    "body_status": 404
+   }
+  },
+  {
+   "id": "F079",
+   "subject": "greenhouse:databricks:6886281002",
+   "pred": "employer_first_published",
+   "qual": null,
+   "claimed": "2023-09-01T07:36:46-04:00",
+   "expected": "2023-09-01T07:36:46-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/433/first_published",
+    "raw_value": "2023-09-01T07:36:46-04:00"
+   }
+  },
+  {
+   "id": "F080",
+   "subject": "greenhouse:databricks:6886281002",
+   "pred": "employer_updated_at",
+   "qual": null,
+   "claimed": "2026-11-02T11:31:34-05:00",
+   "expected": "2026-11-02T11:31:34-05:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/433/updated_at",
+    "raw_value": "2026-11-02T11:31:34-05:00"
+   }
+  },
+  {
+   "id": "F081",
+   "subject": "greenhouse:databricks:6886281002",
+   "pred": "location",
+   "qual": null,
+   "claimed": "Berlin, Germany",
+   "expected": "Berlin, Germany",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/433/location/name",
+    "raw_value": "Berlin, Germany"
+   }
+  },
+  {
+   "id": "F082",
+   "subject": "greenhouse:databricks:6886281002",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "not stated",
+   "expected": "not stated",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": null,
+    "workplaceType": null,
+    "text_signals": []
+   }
+  },
+  {
+   "id": "F083",
+   "subject": "greenhouse:databricks:6886281002",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "no statement found by this scan",
+   "result": "PASS",
+   "evidence": {
+    "broader_scan_sentences": []
+   }
+  },
+  {
+   "id": "F084",
+   "subject": "greenhouse:databricks:6886281002",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "no pay range found by this scan",
+   "expected": "no pay range found by this scan",
+   "result": "PASS",
+   "evidence": {}
+  },
+  {
+   "id": "F085",
+   "subject": "greenhouse:databricks:8091041002",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:51Z",
+   "claimed": "observed present",
+   "expected": "observed present",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness": "verified"
+   }
+  },
+  {
+   "id": "F086",
+   "subject": "greenhouse:databricks:8091041002",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-10-30T21:38:24Z",
+   "expected": "2026-10-30T21:38:24Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz"
+   }
+  },
+  {
+   "id": "F087",
+   "subject": "greenhouse:databricks:8091041002",
+   "pred": "endpoint_status",
+   "qual": "at 2026-12-06T20:56:52Z",
+   "claimed": "200",
+   "expected": "200",
+   "result": "PASS",
+   "evidence": {
+    "body": "raw/live/per_job/20261206T205652Z_live_recon_databricks_8091041002.json.gz",
+    "body_sha256": "6602cecb4903",
+    "sidecar_status": 200,
+    "body_status": null
+   }
+  },
+  {
+   "id": "F088",
+   "subject": "greenhouse:databricks:8091041002",
+   "pred": "employer_first_published",
+   "qual": null,
+   "claimed": "2025-08-15T04:37:01-04:00",
+   "expected": "2025-08-15T04:37:01-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/22/first_published",
+    "raw_value": "2025-08-15T04:37:01-04:00"
+   }
+  },
+  {
+   "id": "F089",
+   "subject": "greenhouse:databricks:8091041002",
+   "pred": "employer_updated_at",
+   "qual": null,
+   "claimed": "2026-12-04T04:21:30-05:00",
+   "expected": "2026-12-04T04:21:30-05:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/22/updated_at",
+    "raw_value": "2026-12-04T04:21:30-05:00"
+   }
+  },
+  {
+   "id": "F090",
+   "subject": "greenhouse:databricks:8091041002",
+   "pred": "location",
+   "qual": null,
+   "claimed": "Belgrade, Serbia",
+   "expected": "Belgrade, Serbia",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/22/location/name",
+    "raw_value": "Belgrade, Serbia"
+   }
+  },
+  {
+   "id": "F091",
+   "subject": "greenhouse:databricks:8091041002",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "not stated",
+   "expected": "not stated",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": null,
+    "workplaceType": null,
+    "text_signals": []
+   }
+  },
+  {
+   "id": "F092",
+   "subject": "greenhouse:databricks:8091041002",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "no statement found by this scan",
+   "result": "PASS",
+   "evidence": {
+    "broader_scan_sentences": []
+   }
+  },
+  {
+   "id": "F093",
+   "subject": "greenhouse:databricks:8091041002",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "no pay range found by this scan",
+   "expected": "no pay range found by this scan",
+   "result": "PASS",
+   "evidence": {}
+  },
+  {
+   "id": "F094",
+   "subject": "greenhouse:databricks:8133691002",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:51Z",
+   "claimed": "observed present",
+   "expected": "observed present",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness": "verified"
+   }
+  },
+  {
+   "id": "F095",
+   "subject": "greenhouse:databricks:8133691002",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-11-10T23:21:15Z",
+   "expected": "2026-11-10T23:21:15Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz"
+   }
+  },
+  {
+   "id": "F096",
+   "subject": "greenhouse:databricks:8133691002",
+   "pred": "employer_first_published",
+   "qual": null,
+   "claimed": "2025-08-29T17:19:05-04:00",
+   "expected": "2025-08-29T17:19:05-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/393/first_published",
+    "raw_value": "2025-08-29T17:19:05-04:00"
+   }
+  },
+  {
+   "id": "F097",
+   "subject": "greenhouse:databricks:8133691002",
+   "pred": "employer_updated_at",
+   "qual": null,
+   "claimed": "2026-12-04T04:21:30-05:00",
+   "expected": "2026-12-04T04:21:30-05:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/393/updated_at",
+    "raw_value": "2026-12-04T04:21:30-05:00"
+   }
+  },
+  {
+   "id": "F098",
+   "subject": "greenhouse:databricks:8133691002",
+   "pred": "location",
+   "qual": null,
+   "claimed": "Aarhus, Denmark",
+   "expected": "Aarhus, Denmark",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/393/location/name",
+    "raw_value": "Aarhus, Denmark"
+   }
+  },
+  {
+   "id": "F099",
+   "subject": "greenhouse:databricks:8133691002",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "not stated",
+   "expected": "not stated",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": null,
+    "workplaceType": null,
+    "text_signals": []
+   }
+  },
+  {
+   "id": "F100",
+   "subject": "greenhouse:databricks:8133691002",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "no statement found by this scan",
+   "result": "PASS",
+   "evidence": {
+    "broader_scan_sentences": []
+   }
+  },
+  {
+   "id": "F101",
+   "subject": "greenhouse:databricks:8133691002",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "no pay range found by this scan",
+   "expected": "no pay range found by this scan",
+   "result": "PASS",
+   "evidence": {}
+  },
+  {
+   "id": "F102",
+   "subject": "greenhouse:databricks:8546367002",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:51Z",
+   "claimed": "observed present",
+   "expected": "observed present",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness": "verified"
+   }
+  },
+  {
+   "id": "F103",
+   "subject": "greenhouse:databricks:8546367002",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-10-30T21:38:24Z",
+   "expected": "2026-10-30T21:38:24Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz"
+   }
+  },
+  {
+   "id": "F104",
+   "subject": "greenhouse:databricks:8546367002",
+   "pred": "employer_first_published",
+   "qual": null,
+   "claimed": "2026-05-13T08:21:01-04:00",
+   "expected": "2026-05-13T08:21:01-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/10/first_published",
+    "raw_value": "2026-05-13T08:21:01-04:00"
+   }
+  },
+  {
+   "id": "F105",
+   "subject": "greenhouse:databricks:8546367002",
+   "pred": "employer_updated_at",
+   "qual": null,
+   "claimed": "2026-12-04T04:21:30-05:00",
+   "expected": "2026-12-04T04:21:30-05:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/10/updated_at",
+    "raw_value": "2026-12-04T04:21:30-05:00"
+   }
+  },
+  {
+   "id": "F106",
+   "subject": "greenhouse:databricks:8546367002",
+   "pred": "location",
+   "qual": null,
+   "claimed": "United States",
+   "expected": "United States",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/10/location/name",
+    "raw_value": "United States"
+   }
+  },
+  {
+   "id": "F107",
+   "subject": "greenhouse:databricks:8546367002",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "remote",
+   "expected": "remote",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": null,
+    "workplaceType": null,
+    "text_signals": [
+     "remote"
+    ]
+   }
+  },
+  {
+   "id": "F108",
+   "subject": "greenhouse:databricks:8546367002",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "no statement found by this scan",
+   "result": "PASS",
+   "evidence": {
+    "broader_scan_sentences": []
+   }
+  },
+  {
+   "id": "F109",
+   "subject": "greenhouse:databricks:8546367002",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "$182,000–$250,208",
+   "expected": "$182,000–$250,208",
+   "result": "PASS",
+   "evidence": {
+    "quote": "Local Pay Range $182,000 — $250,208 USD",
+    "condition": "Local Pay Range"
+   }
+  },
+  {
+   "id": "F110",
+   "subject": "greenhouse:databricks:8574655002",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:51Z",
+   "claimed": "observed present",
+   "expected": "observed present",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness": "verified"
+   }
+  },
+  {
+   "id": "F111",
+   "subject": "greenhouse:databricks:8574655002",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-10-30T21:38:24Z",
+   "expected": "2026-10-30T21:38:24Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz"
+   }
+  },
+  {
+   "id": "F112",
+   "subject": "greenhouse:databricks:8574655002",
+   "pred": "employer_first_published",
+   "qual": null,
+   "claimed": "2026-06-04T02:43:16-04:00",
+   "expected": "2026-06-04T02:43:16-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/9/first_published",
+    "raw_value": "2026-06-04T02:43:16-04:00"
+   }
+  },
+  {
+   "id": "F113",
+   "subject": "greenhouse:databricks:8574655002",
+   "pred": "employer_updated_at",
+   "qual": null,
+   "claimed": "2026-12-04T04:21:30-05:00",
+   "expected": "2026-12-04T04:21:30-05:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/9/updated_at",
+    "raw_value": "2026-12-04T04:21:30-05:00"
+   }
+  },
+  {
+   "id": "F114",
+   "subject": "greenhouse:databricks:8574655002",
+   "pred": "location",
+   "qual": null,
+   "claimed": "Seoul, South Korea",
+   "expected": "Seoul, South Korea",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/9/location/name",
+    "raw_value": "Seoul, South Korea"
+   }
+  },
+  {
+   "id": "F115",
+   "subject": "greenhouse:databricks:8574655002",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "not stated",
+   "expected": "not stated",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": null,
+    "workplaceType": null,
+    "text_signals": []
+   }
+  },
+  {
+   "id": "F116",
+   "subject": "greenhouse:databricks:8574655002",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "no statement found by this scan",
+   "result": "PASS",
+   "evidence": {
+    "broader_scan_sentences": []
+   }
+  },
+  {
+   "id": "F117",
+   "subject": "greenhouse:databricks:8574655002",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "no pay range found by this scan",
+   "expected": "no pay range found by this scan",
+   "result": "PASS",
+   "evidence": {}
+  },
+  {
+   "id": "F118",
+   "subject": "greenhouse:databricks:8760167002",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:51Z",
+   "claimed": "observed present",
+   "expected": "observed present",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness": "verified"
+   }
+  },
+  {
+   "id": "F119",
+   "subject": "greenhouse:databricks:8760167002",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-10-30T21:38:24Z",
+   "expected": "2026-10-30T21:38:24Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js1_20261030T213823Z_greenhouse_databricks.json.gz"
+   }
+  },
+  {
+   "id": "F120",
+   "subject": "greenhouse:databricks:8760167002",
+   "pred": "employer_first_published",
+   "qual": null,
+   "claimed": "2026-08-28T10:56:31-04:00",
+   "expected": "2026-08-28T10:56:31-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/11/first_published",
+    "raw_value": "2026-08-28T10:56:31-04:00"
+   }
+  },
+  {
+   "id": "F121",
+   "subject": "greenhouse:databricks:8760167002",
+   "pred": "employer_updated_at",
+   "qual": null,
+   "claimed": "2026-12-04T04:21:30-05:00",
+   "expected": "2026-12-04T04:21:30-05:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/11/updated_at",
+    "raw_value": "2026-12-04T04:21:30-05:00"
+   }
+  },
+  {
+   "id": "F122",
+   "subject": "greenhouse:databricks:8760167002",
+   "pred": "location",
+   "qual": null,
+   "claimed": "Maryland; Virginia; Washington, D.C.",
+   "expected": "Maryland; Virginia; Washington, D.C.",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/11/location/name",
+    "raw_value": "Maryland; Virginia; Washington, D.C."
+   }
+  },
+  {
+   "id": "F123",
+   "subject": "greenhouse:databricks:8760167002",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "remote",
+   "expected": "remote",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": null,
+    "workplaceType": null,
+    "text_signals": [
+     "remote"
+    ]
+   }
+  },
+  {
+   "id": "F124",
+   "subject": "greenhouse:databricks:8760167002",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "NEEDS_HUMAN_READ",
+   "result": "NEEDS_HUMAN_READ",
+   "evidence": {
+    "broader_scan_sentences": [
+     "citizenship and eligibility for a U.S.",
+     "government secret clearance are required to access classified information.",
+     "Candidates with an active Secret or higher clearance are strongly encouraged to apply."
+    ]
+   }
+  },
+  {
+   "id": "F125",
+   "subject": "greenhouse:databricks:8760167002",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "$182,000–$250,208",
+   "expected": "$182,000–$250,208",
+   "result": "PASS",
+   "evidence": {
+    "quote": "Local Pay Range $182,000 — $250,208 USD",
+    "condition": "Local Pay Range"
+   }
+  },
+  {
+   "id": "F126",
+   "subject": "greenhouse:databricks:8847747002",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:51Z",
+   "claimed": "observed present",
+   "expected": "observed present",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness": "verified"
+   }
+  },
+  {
+   "id": "F127",
+   "subject": "greenhouse:databricks:8847747002",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-11-10T23:21:15Z",
+   "expected": "2026-11-10T23:21:15Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz"
+   }
+  },
+  {
+   "id": "F128",
+   "subject": "greenhouse:databricks:8847747002",
+   "pred": "employer_first_published",
+   "qual": null,
+   "claimed": "2026-11-02T11:31:50-05:00",
+   "expected": "2026-11-02T11:31:50-05:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/394/first_published",
+    "raw_value": "2026-11-02T11:31:50-05:00"
+   }
+  },
+  {
+   "id": "F129",
+   "subject": "greenhouse:databricks:8847747002",
+   "pred": "employer_updated_at",
+   "qual": null,
+   "claimed": "2026-12-04T04:21:30-05:00",
+   "expected": "2026-12-04T04:21:30-05:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/394/updated_at",
+    "raw_value": "2026-12-04T04:21:30-05:00"
+   }
+  },
+  {
+   "id": "F130",
+   "subject": "greenhouse:databricks:8847747002",
+   "pred": "location",
+   "qual": null,
+   "claimed": "London, United Kingdom",
+   "expected": "London, United Kingdom",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/394/location/name",
+    "raw_value": "London, United Kingdom"
+   }
+  },
+  {
+   "id": "F131",
+   "subject": "greenhouse:databricks:8847747002",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "not stated",
+   "expected": "not stated",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": null,
+    "workplaceType": null,
+    "text_signals": []
+   }
+  },
+  {
+   "id": "F132",
+   "subject": "greenhouse:databricks:8847747002",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "no statement found by this scan",
+   "result": "PASS",
+   "evidence": {
+    "broader_scan_sentences": []
+   }
+  },
+  {
+   "id": "F133",
+   "subject": "greenhouse:databricks:8847747002",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "no pay range found by this scan",
+   "expected": "no pay range found by this scan",
+   "result": "PASS",
+   "evidence": {}
+  },
+  {
+   "id": "F134",
+   "subject": "greenhouse:databricks:8878946002",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:51Z",
+   "claimed": "absent from a verified-complete board",
+   "expected": "absent from a verified-complete board",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+    "completeness": "verified"
+   }
+  },
+  {
+   "id": "F135",
+   "subject": "greenhouse:databricks:8878946002",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-11-10T23:21:15Z",
+   "expected": "2026-11-10T23:21:15Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js2_20261110T232115022Z_01_greenhouse_databricks_a1.json.gz"
+   }
+  },
+  {
+   "id": "F136",
+   "subject": "greenhouse:databricks:8878946002",
+   "pred": "endpoint_status",
+   "qual": "at 2026-12-06T20:56:57Z",
+   "claimed": "404",
+   "expected": "404",
+   "result": "PASS",
+   "evidence": {
+    "body": "raw/live/per_job/20261206T205652Z_live_perjob_databricks_8878946002.json.gz",
+    "body_sha256": "76fe0d64c21e",
+    "sidecar_status": 404,
+    "body_status": 404
+   }
+  },
+  {
+   "id": "F137",
+   "subject": "greenhouse:databricks:8878946002",
+   "pred": "employer_first_published",
+   "qual": null,
+   "claimed": "2026-11-01T23:55:17-05:00",
+   "expected": "2026-11-01T23:55:17-05:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/141/first_published",
+    "raw_value": "2026-11-01T23:55:17-05:00"
+   }
+  },
+  {
+   "id": "F138",
+   "subject": "greenhouse:databricks:8878946002",
+   "pred": "employer_updated_at",
+   "qual": null,
+   "claimed": "2026-11-01T23:55:17-05:00",
+   "expected": "2026-11-01T23:55:17-05:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/141/updated_at",
+    "raw_value": "2026-11-01T23:55:17-05:00"
+   }
+  },
+  {
+   "id": "F139",
+   "subject": "greenhouse:databricks:8878946002",
+   "pred": "location",
+   "qual": null,
+   "claimed": "Bengaluru, India",
+   "expected": "Bengaluru, India",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/141/location/name",
+    "raw_value": "Bengaluru, India"
+   }
+  },
+  {
+   "id": "F140",
+   "subject": "greenhouse:databricks:8878946002",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "remote",
+   "expected": "remote",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": null,
+    "workplaceType": null,
+    "text_signals": [
+     "remote"
+    ]
+   }
+  },
+  {
+   "id": "F141",
+   "subject": "greenhouse:databricks:8878946002",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "no statement found by this scan",
+   "result": "PASS",
+   "evidence": {
+    "broader_scan_sentences": []
+   }
+  },
+  {
+   "id": "F142",
+   "subject": "greenhouse:databricks:8878946002",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "no pay range found by this scan",
+   "expected": "no pay range found by this scan",
+   "result": "PASS",
+   "evidence": {}
+  },
+  {
+   "id": "F143",
+   "subject": "greenhouse:figma:5551532004",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:52Z",
+   "claimed": "observed present",
+   "expected": "observed present",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+    "completeness": "verified"
+   }
+  },
+  {
+   "id": "F144",
+   "subject": "greenhouse:figma:5551532004",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-11-10T23:21:15Z",
+   "expected": "2026-11-10T23:21:15Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz"
+   }
+  },
+  {
+   "id": "F145",
+   "subject": "greenhouse:figma:5551532004",
+   "pred": "employer_first_published",
+   "qual": null,
+   "claimed": "2025-06-02T06:24:11-04:00",
+   "expected": "2025-06-02T06:24:11-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/121/first_published",
+    "raw_value": "2025-06-02T06:24:11-04:00"
+   }
+  },
+  {
+   "id": "F146",
+   "subject": "greenhouse:figma:5551532004",
+   "pred": "employer_updated_at",
+   "qual": null,
+   "claimed": "2026-10-27T13:40:12-04:00",
+   "expected": "2026-10-27T13:40:12-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/121/updated_at",
+    "raw_value": "2026-10-27T13:40:12-04:00"
+   }
+  },
+  {
+   "id": "F147",
+   "subject": "greenhouse:figma:5551532004",
+   "pred": "location",
+   "qual": null,
+   "claimed": "San Francisco, CA • New York, NY • United States",
+   "expected": "San Francisco, CA • New York, NY • United States",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/121/location/name",
+    "raw_value": "San Francisco, CA • New York, NY • United States"
+   }
+  },
+  {
+   "id": "F148",
+   "subject": "greenhouse:figma:5551532004",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "not stated",
+   "expected": "not stated",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": null,
+    "workplaceType": null,
+    "text_signals": []
+   }
+  },
+  {
+   "id": "F149",
+   "subject": "greenhouse:figma:5551532004",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "NEEDS_HUMAN_READ",
+   "result": "NEEDS_HUMAN_READ",
+   "evidence": {
+    "broader_scan_sentences": [
+     "Figma is an equal opportunity workplace - we are dedicated to equal employment opportunities regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, "
+    ]
+   }
+  },
+  {
+   "id": "F150",
+   "subject": "greenhouse:figma:5551532004",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "$153,000–$376,000",
+   "expected": "$153,000–$376,000",
+   "result": "PASS",
+   "evidence": {
+    "quote": "Annual Base Salary Range: $153,000 — $376,000 USD",
+    "condition": "Annual Base Salary Range:"
+   }
+  },
+  {
+   "id": "F151",
+   "subject": "greenhouse:figma:6233043004",
+   "pred": "latest_board_observation",
+   "qual": "as of 2026-12-06T20:54:52Z",
+   "claimed": "observed present",
+   "expected": "observed present",
+   "result": "PASS",
+   "evidence": {
+    "latest_capture": "raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+    "completeness": "verified"
+   }
+  },
+  {
+   "id": "F152",
+   "subject": "greenhouse:figma:6233043004",
+   "pred": "first_observed_by_watch",
+   "qual": null,
+   "claimed": "2026-11-10T23:21:15Z",
+   "expected": "2026-11-10T23:21:15Z",
+   "result": "PASS",
+   "evidence": {
+    "earliest_capture_on_disk": "raw/js2_20261110T232115022Z_02_greenhouse_figma_a1.json.gz"
+   }
+  },
+  {
+   "id": "F153",
+   "subject": "greenhouse:figma:6233043004",
+   "pred": "employer_first_published",
+   "qual": null,
+   "claimed": "2026-10-27T14:11:12-04:00",
+   "expected": "2026-10-27T14:11:12-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/20/first_published",
+    "raw_value": "2026-10-27T14:11:12-04:00"
+   }
+  },
+  {
+   "id": "F154",
+   "subject": "greenhouse:figma:6233043004",
+   "pred": "employer_updated_at",
+   "qual": null,
+   "claimed": "2026-10-27T14:11:12-04:00",
+   "expected": "2026-10-27T14:11:12-04:00",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/20/updated_at",
+    "raw_value": "2026-10-27T14:11:12-04:00"
+   }
+  },
+  {
+   "id": "F155",
+   "subject": "greenhouse:figma:6233043004",
+   "pred": "location",
+   "qual": null,
+   "claimed": "San Francisco, CA • New York, NY • United States",
+   "expected": "San Francisco, CA • New York, NY • United States",
+   "result": "PASS",
+   "evidence": {
+    "pointer": "/jobs/20/location/name",
+    "raw_value": "San Francisco, CA • New York, NY • United States"
+   }
+  },
+  {
+   "id": "F156",
+   "subject": "greenhouse:figma:6233043004",
+   "pred": "workplace",
+   "qual": null,
+   "claimed": "not stated",
+   "expected": "not stated",
+   "result": "PASS",
+   "evidence": {
+    "isRemote": null,
+    "workplaceType": null,
+    "text_signals": []
+   }
+  },
+  {
+   "id": "F157",
+   "subject": "greenhouse:figma:6233043004",
+   "pred": "work_authorization",
+   "qual": null,
+   "claimed": "no statement found by this scan",
+   "expected": "NEEDS_HUMAN_READ",
+   "result": "NEEDS_HUMAN_READ",
+   "evidence": {
+    "broader_scan_sentences": [
+     "What you’ll do at Figma: Partner directly with teams across GTM, Finance, People, Legal, Support, and other business functions to understand workflows and identify high-value opportunities for AI Desi",
+     "Figma is an equal opportunity workplace - we are dedicated to equal employment opportunities regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, "
+    ]
+   }
+  },
+  {
+   "id": "F158",
+   "subject": "greenhouse:figma:6233043004",
+   "pred": "pay",
+   "qual": null,
+   "claimed": "$153,000–$296,000",
+   "expected": "$153,000–$296,000",
+   "result": "PASS",
+   "evidence": {
+    "quote": "Annual Base Salary Range: $153,000 — $296,000 USD",
+    "condition": "Annual Base Salary Range:"
+   }
+  }
+ ]
+}

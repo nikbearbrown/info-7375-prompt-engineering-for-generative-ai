@@ -1,0 +1,30 @@
+{
+  "label": "SYNTHETIC / OFFLINE fixture - not a live observation",
+  "crashed": true,
+  "files_after_crash": {
+    "memory.json": "3947a9dfcc50b3559538518021fd99b045422edf65b377b147a1f1703d713d49",
+    "version": 1,
+    "snapshots": {
+      "v1.json": "3947a9dfcc50b3559538518021fd99b045422edf65b377b147a1f1703d713d49",
+      "v2.json": "50e847e7cf19e2860bb4415088dc062646c5dc6b9af08593a98b63b7ad99e4a5"
+    }
+  },
+  "startup_check": {
+    "result": "inconsistent",
+    "error": "memory.json is version 1 but snapshots are [1, 2]"
+  },
+  "next_run": {
+    "exit": 2,
+    "stdout": "error (exit 2): run run-20261204T174036Z-d5ec8f; attempts 0; summary: runs/run-20261204T174036Z-d5ec8f/summary.json\nsupervisor: live run-20261204T174036Z-d5ec8f child exit 2; supervisor exit 2; memory {'result': 'INCONSISTENT - writes stop for inspection', 'error': 'memory.json is version 1 but snapshots are [1, 2]'}; record: <scratch>/crash/out/supervisor/run-20261204T174036Z-d5ec8f.json",
+    "stderr": "",
+    "trace_operations": [
+      "run-start",
+      "config",
+      "startup-stop",
+      "finalize",
+      "summary-written"
+    ],
+    "attempts_started": 0
+  },
+  "memory_after_next_run_unchanged": true
+}

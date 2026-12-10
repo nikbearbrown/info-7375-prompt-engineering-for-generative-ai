@@ -1,0 +1,20 @@
+$ python3 -m js4.memory diff 2 4    # run 2026-11-28T17:51:48Z
+diff v2 -> v4
+  ashby:linear             listed -> not_listed_unverified: 3, unchanged status: 30
+  ashby:webflow            added: 4, listed -> not_listed_unverified: 2, unchanged status: 26
+  greenhouse:datadog       added: 46, listed -> gone: 12, listed -> not_listed_unverified: 24, unchanged status: 346
+  greenhouse:hubspotjobs   added: 18, listed -> gone: 12, listed -> not_listed_unverified: 4, unchanged status: 123
+  greenhouse:klaviyo       added: 16, listed -> gone: 9, listed -> live: 3, listed -> not_listed_unverified: 24, unchanged status: 105
+  greenhouse:toast         added: 74, listed -> gone: 10, listed -> not_listed_unverified: 97, unchanged status: 224
+  lever:spotify            added: 25, listed -> gone: 10, listed -> live: 1, listed -> not_listed_unverified: 5, unchanged status: 72
+  216 status changes; first 10:
+    ashby:linear:493579ff-3198-420f-ab6a-b8bb971cb513: listed -> not_listed_unverified  (now from board_list HTTP 200 at 2026-11-28T17:01:15Z)
+    ashby:linear:c21af93e-210f-4969-8eaa-90fb16a5b720: listed -> not_listed_unverified  (now from board_list HTTP 200 at 2026-11-28T17:01:15Z)
+    ashby:linear:f272fc4a-91a7-4dcf-9cb5-3600ebaf14e1: listed -> not_listed_unverified  (now from board_list HTTP 200 at 2026-11-28T17:01:15Z)
+    ashby:webflow:631a41af-c5d9-49b2-a293-35df1700c8b6: listed -> not_listed_unverified  (now from board_list HTTP 200 at 2026-11-28T17:01:15Z)
+    ashby:webflow:6733a6b0-e942-4e54-853a-ebe2e606ba2b: listed -> not_listed_unverified  (now from board_list HTTP 200 at 2026-11-28T17:01:15Z)
+    greenhouse:datadog:7405834: listed -> gone  (now from posting_lookup HTTP 404 at 2026-11-28T17:01:29Z)
+    greenhouse:datadog:7439152: listed -> not_listed_unverified  (now from board_list HTTP 200 at 2026-11-28T17:01:16Z)
+    greenhouse:datadog:7439573: listed -> not_listed_unverified  (now from board_list HTTP 200 at 2026-11-28T17:01:16Z)
+    greenhouse:datadog:7531575: listed -> not_listed_unverified  (now from board_list HTTP 200 at 2026-11-28T17:01:16Z)
+    greenhouse:datadog:7582679: listed -> not_listed_unverified  (now from board_list HTTP 200 at 2026-11-28T17:01:16Z)

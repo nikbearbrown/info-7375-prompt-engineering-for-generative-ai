@@ -525,6 +525,26 @@ Where to check each claim in this log. Commits in this repository are listed in 
 - **What I understand now / still do not understand:** Not yet stated by me. How deep the fine-tuning questions go is still mine to say.
 - **Evidence and next step:** fall-2026-exam/WHAT-IS-ON-THE-EXAM.md; the cheat sheet's "Where it stops" paragraph. Next: the cheat sheet still calls itself a midterm sheet in one place.
 
+### 2026-12-10 — Claude Desktop on the Northeastern account, no API key
+
+- **Date and what I was working on:** 2026-12-10. Setup instructions for all three of my classes.
+- **I tried / expected:** I said *"For all classes, create a document on, you don't really need the Claude API, how somebody can download Claude Desktop, just like we are doing right now. Point Claude Desktop and give them access to their data, and have the language models run locally through the Northeastern Claude account rather than having to use an API key. So make a README on instructions, post it to all 3 classes, and show me the README."*
+- **What happened:** A new page, `prerequisites/claude-desktop/README.md`, is in this repository and in the INFO 7375 Computational Skepticism and CSYE 7270 repositories. It covers the first Northeastern sign-in, requesting a Premium seat, installing the app, giving Claude one course folder in the Code tab, Chat for students without Premium, and sending prompts from scripts with `claude -p` instead of an API key. Two findings shaped it. Northeastern's portal lists Claude Code only under Claude Premium, a seat granted by request, so the page tells students to request one. And the language model does not run on the student's computer: the app, the files and the commands do, and the model answers from Anthropic's servers through Northeastern's plan. The page says so plainly.
+- **What I did:** Asked for it.
+- **What Claude or another person contributed:** Claude Code (Opus 5.5) read Northeastern's Claude portal and Anthropic's documentation on 2026-12-10, wrote the page, and ran its two `claude -p` examples, which worked with no API key set. It pushed the page and linked it from this repository's prerequisites page. I have not read it.
+- **What I understand now / still do not understand:** Not yet stated by me. Open: whether every student should request a Premium seat.
+- **Evidence and next step:** `prerequisites/claude-desktop/README.md`. Next: read it; post the link on Canvas.
+
+### 2026-12-10 — No API key in student work, and Claude needs an internet connection
+
+- **Date and what I was working on:** 2026-12-10. The Claude Desktop setup page (the entry above).
+- **I tried / expected:** I said *"Yeah, so they should not include any API key because, again, you should not be putting API keys on the GitHub. And the entire point is that they don't need an API key. Yes, the model does not run on their laptop. So they need an internet connection. If you think the obvious, that they need an internet connection, is added, add that. Yes, they need an internet connection to run. The entire point is they do not need an API key to run, nor do I need an API key to validate because I'll run it locally as well."*
+- **What happened:** The Claude Desktop page now says, in its summary and in Step 6, that no API key goes in code, a repository or GitHub, and that work is checked by running it locally on the instructor's computer, signed in to Claude, so code that needs a key will not run there. It also says Claude needs an internet connection and does not work offline: a "What you need" list and a troubleshooting row. The same change is in the other two course repositories. The page's Prompt Engineering note now says students do not need the `--live` API exercises.
+- **What I did:** Made the calls.
+- **What Claude or another person contributed:** Claude Code (Opus 5.5) made the changes and wrote this entry. It found that this repository's `.env.example` still has an empty `ANTHROPIC_API_KEY=` line for those exercises; it left that file unchanged.
+- **What I understand now / still do not understand:** Not yet stated by me.
+- **Evidence and next step:** `prerequisites/claude-desktop/README.md`. Next: read it; decide whether `.env.example` and the `--live` exercises stay.
+
 ## GitHub pushes
 
 One line per push to GitHub: the date and the commit note. The commit ID for each push is in `git log`; a commit can't contain its own ID.
@@ -660,3 +680,5 @@ One line per push to GitHub: the date and the commit note. The commit ID for eac
 | 2026-11-30 | docs(exam): add CLAUDE.md, AGENTS.md and instruction file to the glossary and the exam term list |
 | 2026-11-30 | docs(exam): the practice prompt's knowledge notes now follow the cheat sheet item by item, with a do-not-test list |
 | 2026-11-30 | docs(exam): fine-tuning and training are on the exam |
+| 2026-12-10 | docs(prerequisites): Claude Desktop with the Northeastern account, no API key needed |
+| 2026-12-10 | docs(prerequisites): Claude needs an internet connection; no API key in code, repositories or GitHub |

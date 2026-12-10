@@ -1,0 +1,146 @@
+[
+ {
+  "what": "dropped 11-09..11-11",
+  "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/6570259",
+  "status": 200,
+  "bytes": 6102,
+  "sha256": "bfc008fff6e31097ea74231bbce24068fdcc8a06aa1fab235e7d474a750b1b2b",
+  "at": "2026-11-30T00:46:19+00:00",
+  "keys": [
+   "absolute_url",
+   "ai_disclaimer",
+   "ai_opt_out_request_url",
+   "application_deadline",
+   "company_name",
+   "content",
+   "data_compliance",
+   "departments",
+   "education",
+   "first_published",
+   "id",
+   "include_ai_disclaimer",
+   "internal_job_id",
+   "language",
+   "location",
+   "metadata",
+   "offices",
+   "requisition_id",
+   "title",
+   "updated_at"
+  ],
+  "pay_input_ranges": null
+ },
+ {
+  "what": "listed on 11-11",
+  "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8370799?pay_transparency=true",
+  "status": 200,
+  "bytes": 8326,
+  "sha256": "4e21309a4ebc710bfd78037d3f0dfa27bdbe47b183330fb5950944555d037ec7",
+  "at": "2026-11-30T00:46:19+00:00",
+  "keys": [
+   "absolute_url",
+   "ai_disclaimer",
+   "ai_opt_out_request_url",
+   "application_deadline",
+   "company_name",
+   "content",
+   "data_compliance",
+   "departments",
+   "education",
+   "first_published",
+   "id",
+   "include_ai_disclaimer",
+   "internal_job_id",
+   "language",
+   "location",
+   "metadata",
+   "offices",
+   "pay_input_ranges",
+   "requisition_id",
+   "title"
+  ],
+  "pay_input_ranges": []
+ },
+ {
+  "what": "list with pay_transparency",
+  "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=true&pay_transparency=true",
+  "status": 200,
+  "bytes": 1788810,
+  "sha256": "1a74eea98b7beee41de0452479976897cf6c32c5533d016dd9b3351eb9ac63f3",
+  "at": "2026-11-30T00:46:19+00:00",
+  "jobs": 140,
+  "with_pay_input_ranges": 93,
+  "with_compensation": 0,
+  "example": "[{\"min_cents\": 16500000, \"max_cents\": 19000000, \"currency_type\": \"USD\", \"title\": \"Annual Base Salary Range:\", \"blurb\": \"<p><strong><span style=\\\"font-size: 16px;\\\">Pay Transparency Disclosure</span></strong></p>\\n<p>Job level and actual compensation will be decided based on factors including, but not limited to, individual qualifications objectively assessed during the interview process (including skills and prior relevant experience, potential impact, and scope of role), market demands, and specific work location.&nbsp;</p>\\n<p>Figma offers equity to employees, as well as a competitive packag"
+ },
+ {
+  "what": "ashby includeCompensation",
+  "url": "https://api.ashbyhq.com/posting-api/job-board/linear?includeCompensation=true",
+  "status": 200,
+  "bytes": 432319,
+  "sha256": "2154f78e1abbaade58856f7c2f0e06d03fc962180ce28af7066b792b95dfe48d",
+  "at": "2026-11-30T00:46:19+00:00",
+  "jobs": 30,
+  "with_pay_input_ranges": 0,
+  "with_compensation": 30,
+  "example": "{\"compensationTierSummary\": null, \"scrapeableCompensationSalarySummary\": null, \"compensationTiers\": [], \"summaryComponents\": []}"
+ },
+ {
+  "what": "stripe list (no content) membership",
+  "status": 200,
+  "jobs": 771,
+  "sha256": "fe10bf53ac071c16e73ab2136f1c758d322027e4dbd3cc1490017f2140fcf3e0",
+  "dropped_11_09_to_11_11_now_listed": [
+   "6570259"
+  ]
+ },
+ {
+  "what": "per-job status of IDs off the list",
+  "at": "2026-11-30T00:46:33+00:00",
+  "results": [
+   {
+    "id": "7530580",
+    "status": 404,
+    "listed_now": false
+   },
+   {
+    "id": "8007205",
+    "status": 404,
+    "listed_now": false
+   },
+   {
+    "id": "8044924",
+    "status": 404,
+    "listed_now": false
+   },
+   {
+    "id": "8055701",
+    "status": 404,
+    "listed_now": false
+   },
+   {
+    "id": "8066310",
+    "status": 404,
+    "listed_now": false
+   },
+   {
+    "id": "6606581",
+    "status": 404,
+    "listed_now": false,
+    "note": "on 11-11 list, off today"
+   },
+   {
+    "id": "7337544",
+    "status": 404,
+    "listed_now": false,
+    "note": "on 11-11 list, off today"
+   },
+   {
+    "id": "7557899",
+    "status": 404,
+    "listed_now": false,
+    "note": "on 11-11 list, off today"
+   }
+  ]
+ }
+]

@@ -1,0 +1,14 @@
+{"t": 0.096, "step": "S1", "event": "loaded", "postings_version": 3, "notes_version": 3, "baseline": "verified by S12"}
+{"t": 0.097, "step": "S2", "event": "request", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true", "attempt": 1, "requests_used": 1}
+{"t": 4.507, "step": "S2", "event": "observation", "attempt": 1, "http_status": 200, "bytes": 10097678, "sha256": "22a8c1a7401bfe7f55abfbacba441cc1b9bd2904d7a8e5d2278b63ef29875c6f", "raw_file": "raw-greenhouse-anthropic-attempt1-http200.json"}
+{"t": 4.555, "step": "S3", "event": "parsed", "count": 667}
+{"t": 4.589, "step": "S4", "event": "recounted", "count": 667}
+{"t": 4.61, "step": "S5", "event": "diffed", "new": 0, "reappeared": 0, "still_listed": 667, "not_listed": 0, "listed_in_memory": 667, "suspicious": false}
+{"t": 4.612, "step": "S6", "event": "request", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5497209008", "requests_used": 2}
+{"t": 4.75, "step": "S6", "event": "observation", "key": "anthropic:5497209008", "outcome": "listed (lookup)"}
+{"t": 4.75, "step": "S6", "event": "request", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5110511008", "requests_used": 3}
+{"t": 4.904, "step": "S6", "event": "observation", "key": "anthropic:5110511008", "outcome": "listed (lookup)"}
+{"t": 4.945, "step": "S7", "event": "claims", "kept": 2, "dropped": 0}
+{"t": 4.973, "step": "S8", "event": "scored", "count": 0, "filter_version": "1.2"}
+{"t": 5.105, "step": "S9", "event": "memory write", "attempts": [[false, 3, 4], [true, 4, 4]]}
+{"t": 5.149, "step": "S10", "event": "notes write", "attempts": [[false, 3, 4], [true, 4, 4]], "notes": 0}

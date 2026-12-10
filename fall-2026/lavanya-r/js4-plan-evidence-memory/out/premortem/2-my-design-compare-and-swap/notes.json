@@ -1,0 +1,120 @@
+{
+ "version": 2,
+ "notes": {
+  "ashby/notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0": {
+   "A": [
+    {
+     "key": "ashby/notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0",
+     "worker": "A",
+     "run": "premortem",
+     "memory_version": 2,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 1",
+     "quote": "agents",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "ashby/notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0",
+     "worker": "B",
+     "run": "premortem",
+     "memory_version": 2,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 1,
+     "verdict": "no",
+     "reason": "The posting is a 'Head of' leadership role that requires leading regional leaders and teams, which is a senior/lead/manager level the candidate does not match.",
+     "quote": "This is a hands-on leadership role",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/ashby__notion__939da8ac-3f55-4e23-8b13-ed4867a8f4e0.json",
+      "started": "2026-12-06T21:33:31+00:00"
+     }
+    }
+   ]
+  },
+  "ashby/openai/1fcff8ac-eb85-47f9-9206-62937dcb1f3b": {
+   "A": [
+    {
+     "key": "ashby/openai/1fcff8ac-eb85-47f9-9206-62937dcb1f3b",
+     "worker": "A",
+     "run": "premortem",
+     "memory_version": 2,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "keep",
+     "reason": "score 6",
+     "quote": "AWS, LLM, Software Engineer, inference",
+     "source": {
+      "score": 6,
+      "rejected_by": []
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "ashby/openai/1fcff8ac-eb85-47f9-9206-62937dcb1f3b",
+     "worker": "B",
+     "run": "premortem",
+     "memory_version": 2,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 1,
+     "verdict": "cannot_tell",
+     "reason": "The posting gives no years or level, so rule 1 cannot be decided, but it asks for essential large-scale infrastructure experience and deep distributed-systems expertise, which suggests more than entry-level.",
+     "quote": "Large-scale infrastructure experience is essential.",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/ashby__openai__1fcff8ac-eb85-47f9-9206-62937dcb1f3b.json",
+      "started": "2026-12-06T21:33:31+00:00"
+     }
+    }
+   ]
+  },
+  "ashby/openai/35a63caa-1dc7-4c27-adad-2a9f2ea44142": {
+   "A": [
+    {
+     "key": "ashby/openai/35a63caa-1dc7-4c27-adad-2a9f2ea44142",
+     "worker": "A",
+     "run": "premortem",
+     "memory_version": 2,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 1",
+     "quote": "agents",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "ashby/openai/35a63caa-1dc7-4c27-adad-2a9f2ea44142",
+     "worker": "B",
+     "run": "premortem",
+     "memory_version": 2,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 1,
+     "verdict": "no",
+     "reason": "This is a people-management leadership role (Head of Commercial Growth) leading strategists and program managers, which fails the senior/manager-level rule and is also not an engineering, ML or data role.",
+     "quote": "You’ll lead Commercial Growth Strategists and program managers",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/ashby__openai__35a63caa-1dc7-4c27-adad-2a9f2ea44142.json",
+      "started": "2026-12-06T21:33:31+00:00"
+     }
+    }
+   ]
+  }
+ }
+}

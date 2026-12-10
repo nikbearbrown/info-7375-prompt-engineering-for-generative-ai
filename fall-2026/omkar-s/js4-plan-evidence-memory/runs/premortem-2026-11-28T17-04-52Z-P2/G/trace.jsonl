@@ -1,0 +1,28 @@
+{"detail": "memory version 4, 1438 records, 0 without provenance", "edge": "S2->S3", "ok": true, "step": "edge", "utc": "2026-11-28T17:04:54Z", "watcher": "G"}
+{"base_version": 4, "records": 1438, "step": "S2", "utc": "2026-11-28T17:04:54Z", "watcher": "G"}
+{"attempts": 1, "board": "greenhouse:klaviyo", "count": 124, "http": 200, "observed_utc": "2026-11-28T17:04:54Z", "reason": "", "sha256": "66e6f898ef7f80b3865b1b97f6cf5f96a8540fcb26c973c6a0a53b353174e6e2", "status": "ok", "step": "S3", "utc": "2026-11-28T17:04:54Z", "watcher": "G"}
+{"attempts": 1, "board": "greenhouse:hubspotjobs", "count": 141, "http": 200, "observed_utc": "2026-11-28T17:04:54Z", "reason": "", "sha256": "60b76258c613a3da2c891feafa5436aa04b69be5d0e4640df8b36c8c1be5eacf", "status": "ok", "step": "S3", "utc": "2026-11-28T17:04:54Z", "watcher": "G"}
+{"attempts": 2, "board": "greenhouse:toast", "count": 0, "http": null, "observed_utc": "2026-11-28T17:04:54Z", "reason": "timeout", "sha256": null, "status": "error", "step": "S3", "utc": "2026-11-28T17:04:54Z", "watcher": "G"}
+{"attempts": 1, "board": "greenhouse:datadog", "count": 0, "http": 200, "observed_utc": "2026-11-28T17:04:54Z", "reason": "HTTP 200 with 0 postings: cannot tell (AB4)", "sha256": "3c17cd094da21b3650f5e310affcc8f17cffd315a516c588972a73588704a791", "status": "empty", "step": "S3", "utc": "2026-11-28T17:04:54Z", "watcher": "G"}
+{"attempts": 1, "board": "greenhouse:webflow", "count": 0, "http": 200, "observed_utc": "2026-11-28T17:04:54Z", "reason": "HTTP 200 with 0 postings: cannot tell (AB4)", "sha256": "09aefc0c2d96e9c065aab057f04eaa352d63f19114f01783cfa12c890427f7f8", "status": "empty", "step": "S3", "utc": "2026-11-28T17:04:54Z", "watcher": "G"}
+{"detail": "greenhouse:klaviyo: http 200, saved bytes hash/count match", "edge": "S3->S3b", "ok": true, "step": "edge", "utc": "2026-11-28T17:04:54Z", "watcher": "G"}
+{"detail": "greenhouse:hubspotjobs: http 200, saved bytes hash/count match", "edge": "S3->S3b", "ok": true, "step": "edge", "utc": "2026-11-28T17:04:54Z", "watcher": "G"}
+{"detail": "greenhouse:klaviyo: ok: count 124 vs last 124 (100%); still listed 124 (100%)", "edge": "S3b->S4", "ok": true, "step": "edge", "utc": "2026-11-28T17:04:54Z", "watcher": "G"}
+{"detail": "greenhouse:hubspotjobs: ok: count 141 vs last 141 (100%); still listed 141 (100%)", "edge": "S3b->S4", "ok": true, "step": "edge", "utc": "2026-11-28T17:04:54Z", "watcher": "G"}
+{"detail": "greenhouse:toast: incomplete: error: timeout", "edge": "S3b->S4", "ok": false, "step": "edge", "utc": "2026-11-28T17:04:54Z", "watcher": "G"}
+{"detail": "greenhouse:datadog: suspect: HTTP 200 with 0 postings; last complete look had 392", "edge": "S3b->S4", "ok": false, "step": "edge", "utc": "2026-11-28T17:04:54Z", "watcher": "G"}
+{"detail": "greenhouse:webflow: suspect: HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)", "edge": "S3b->S4", "ok": false, "step": "edge", "utc": "2026-11-28T17:04:54Z", "watcher": "G"}
+{"detail": "greenhouse:klaviyo: 124 records for 124 postings; points sum to score: True", "edge": "S4->S5", "ok": true, "step": "edge", "utc": "2026-11-28T17:04:55Z", "watcher": "G"}
+{"detail": "greenhouse:hubspotjobs: 141 records for 141 postings; points sum to score: True", "edge": "S4->S5", "ok": true, "step": "edge", "utc": "2026-11-28T17:04:56Z", "watcher": "G"}
+{"filter": "1.6", "kept": 3, "records": 265, "step": "S4", "utc": "2026-11-28T17:04:56Z", "watcher": "G"}
+{"detail": "greenhouse:klaviyo: new 0 + first observed 0 + relisted 0 + still 124 = 124; not listed 0", "edge": "S5->S6", "ok": true, "step": "edge", "utc": "2026-11-28T17:04:56Z", "watcher": "G"}
+{"detail": "greenhouse:hubspotjobs: new 0 + first observed 0 + relisted 0 + still 141 = 141; not listed 0", "edge": "S5->S6", "ok": true, "step": "edge", "utc": "2026-11-28T17:04:56Z", "watcher": "G"}
+{"board": "greenhouse:klaviyo", "http": 200, "id": "8041054003", "reason": "", "status": "live", "step": "S6", "utc": "2026-11-28T17:04:56Z", "watcher": "G", "why_checked": "kept today"}
+{"board": "greenhouse:klaviyo", "http": 200, "id": "8199437003", "reason": "", "status": "live", "step": "S6", "utc": "2026-11-28T17:04:56Z", "watcher": "G", "why_checked": "kept today"}
+{"board": "greenhouse:klaviyo", "http": 200, "id": "7792539003", "reason": "", "status": "live", "step": "S6", "utc": "2026-11-28T17:04:56Z", "watcher": "G", "why_checked": "kept today"}
+{"detail": "greenhouse:klaviyo:8041054003: not generated: Claude unavailable (S1 probe failed or --no-claude)", "edge": "S7->S8", "ok": false, "step": "edge", "utc": "2026-11-28T17:04:56Z", "watcher": "G"}
+{"detail": "greenhouse:klaviyo:8199437003: not generated: Claude unavailable (S1 probe failed or --no-claude)", "edge": "S7->S8", "ok": false, "step": "edge", "utc": "2026-11-28T17:04:56Z", "watcher": "G"}
+{"detail": "greenhouse:klaviyo:7792539003: not generated: Claude unavailable (S1 probe failed or --no-claude)", "edge": "S7->S8", "ok": false, "step": "edge", "utc": "2026-11-28T17:04:56Z", "watcher": "G"}
+{"detail": "3 claim verdicts, one per claim: True; canary results ['contradicted', 'contradicted']", "edge": "S8->S9", "ok": true, "step": "edge", "utc": "2026-11-28T17:04:56Z", "watcher": "G"}
+{"base_version": 4, "step": "S9", "upserts": 280, "utc": "2026-11-28T17:04:56Z", "watcher": "G"}
+{"result": "accepted", "step": "S9", "utc": "2026-11-28T17:04:57Z", "version": 5, "watcher": "G"}

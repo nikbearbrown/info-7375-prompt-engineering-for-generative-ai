@@ -1,0 +1,174 @@
+{
+ "c6_on_planted": {
+  "basis": "14 declared numbers vs 22 trace counts",
+  "check": "C6 recompute from trace",
+  "claim": "report numbers",
+  "result": "contradicted",
+  "why": "prose number 1110 in 'This run collected 1110 postings from 8 job boards, and 6 of those boa' is not declared and so not checked"
+ },
+ "c6_on_planted_declared_too": {
+  "basis": "14 declared numbers vs 22 trace counts",
+  "check": "C6 recompute from trace",
+  "claim": "report numbers",
+  "result": "contradicted",
+  "why": "postings_collected: claim 1110 but trace 1053; prose number 1110 does not equal its trace count(s) ['postings_collected']"
+ },
+ "c6_on_real": {
+  "basis": "14 declared numbers vs 22 trace counts",
+  "check": "C6 recompute from trace",
+  "claim": "report numbers",
+  "result": "verified",
+  "why": ""
+ },
+ "label": "PLANTED (constructed by js4.run.plant): one prose number changed so it differs from the trace; C6 must say contradicted",
+ "planted": {
+  "changed": {
+   "declared_too": false,
+   "from": 1053,
+   "sentence": 0,
+   "to": 1110
+  },
+  "narrative": {
+   "numbers_used": [
+    {
+     "label": "postings_collected",
+     "value": 1053
+    },
+    {
+     "label": "boards",
+     "value": 8
+    },
+    {
+     "label": "boards_ok",
+     "value": 6
+    },
+    {
+     "label": "boards_suspect",
+     "value": 2
+    },
+    {
+     "label": "new",
+     "value": 116
+    },
+    {
+     "label": "relisted",
+     "value": 6
+    },
+    {
+     "label": "gone_confirmed",
+     "value": 41
+    },
+    {
+     "label": "live_confirmed",
+     "value": 7
+    },
+    {
+     "label": "claims_checked",
+     "value": 33
+    },
+    {
+     "label": "claims_verified",
+     "value": 24
+    },
+    {
+     "label": "claims_contradicted",
+     "value": 6
+    },
+    {
+     "label": "claims_not_checkable",
+     "value": 3
+    },
+    {
+     "label": "writes_accepted",
+     "value": 2
+    },
+    {
+     "label": "writes_rejected_stale",
+     "value": 1
+    }
+   ],
+   "sentences": [
+    "This run collected 1110 postings from 8 job boards, and 6 of those boards looked fine while 2 looked suspect.",
+    "Of the postings collected, 116 were new to you and 6 were relisted after having disappeared.",
+    "The run confirmed that 41 previously seen postings are gone and 7 are still live.",
+    "Of the 33 claims that were checked, 24 were verified and 6 were contradicted, while 3 could not be checked.",
+    "Two memory updates were accepted and 1 was rejected as out of date."
+   ]
+  }
+ },
+ "planted_declared_too": {
+  "changed": {
+   "declared_too": true,
+   "from": 1053,
+   "sentence": 0,
+   "to": 1110
+  },
+  "narrative": {
+   "numbers_used": [
+    {
+     "label": "postings_collected",
+     "value": 1110
+    },
+    {
+     "label": "boards",
+     "value": 8
+    },
+    {
+     "label": "boards_ok",
+     "value": 6
+    },
+    {
+     "label": "boards_suspect",
+     "value": 2
+    },
+    {
+     "label": "new",
+     "value": 116
+    },
+    {
+     "label": "relisted",
+     "value": 6
+    },
+    {
+     "label": "gone_confirmed",
+     "value": 41
+    },
+    {
+     "label": "live_confirmed",
+     "value": 7
+    },
+    {
+     "label": "claims_checked",
+     "value": 33
+    },
+    {
+     "label": "claims_verified",
+     "value": 24
+    },
+    {
+     "label": "claims_contradicted",
+     "value": 6
+    },
+    {
+     "label": "claims_not_checkable",
+     "value": 3
+    },
+    {
+     "label": "writes_accepted",
+     "value": 2
+    },
+    {
+     "label": "writes_rejected_stale",
+     "value": 1
+    }
+   ],
+   "sentences": [
+    "This run collected 1110 postings from 8 job boards, and 6 of those boards looked fine while 2 looked suspect.",
+    "Of the postings collected, 116 were new to you and 6 were relisted after having disappeared.",
+    "The run confirmed that 41 previously seen postings are gone and 7 are still live.",
+    "Of the 33 claims that were checked, 24 were verified and 6 were contradicted, while 3 could not be checked.",
+    "Two memory updates were accepted and 1 was rejected as out of date."
+   ]
+  }
+ }
+}

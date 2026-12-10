@@ -1,0 +1,57 @@
+{
+  "label": "imported from JS3 run-20261122T042828Z",
+  "source_label": "import:JS3",
+  "run_id": "run-20261122T042828Z-07c6f0",
+  "source_dir": "../js3-filter-tool-score/evidence/runs/live-text-1",
+  "observed_at": "2026-11-22T04:28:28Z",
+  "observed_at_basis": "UTC run start encoded in the run ID; JS3's trace stores elapsed seconds only",
+  "fetch_elapsed_s": {
+    "greenhouse/stripe": 0.686,
+    "ashby/notion": 0.999,
+    "ashby/linear": 1.13
+  },
+  "imported_at": "2026-12-04T17:43:44.268004Z",
+  "counts": {
+    "greenhouse/stripe": 777,
+    "ashby/notion": 170,
+    "ashby/linear": 32
+  },
+  "total": 979,
+  "files": [
+    {
+      "path": "../js3-filter-tool-score/evidence/runs/live-text-1/summary.json",
+      "sha256": "004b9199201e67a0be917766c6ebf8bd77f56ebbc68f96f32b61c62168f7ffc1",
+      "bytes": 2341
+    },
+    {
+      "path": "../js3-filter-tool-score/evidence/runs/live-text-1/trace.jsonl",
+      "sha256": "2575e318f56cec83400a32ecf7bf255c42c4d96e60ada6216fdcb5849c258320",
+      "bytes": 4065
+    },
+    {
+      "path": "../js3-filter-tool-score/evidence/runs/live-text-1/pre-run-state.json",
+      "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+      "bytes": 5
+    },
+    {
+      "path": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+      "sha256": "78a087fe628c25c24c7be9cfdf37f684dfd8c4f0e9b78564e4e67c2c3f6d3bca",
+      "bytes": 6125024
+    },
+    {
+      "path": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/ashby/notion/attempt-1.raw",
+      "sha256": "17b10f5c326f329473b75cff44af282f1feebf4a076b991fbf1c9cca6f597c49",
+      "bytes": 3140954
+    },
+    {
+      "path": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/ashby/linear/attempt-1.raw",
+      "sha256": "524afb88861691052c5918efaf370df9b48f14b41ba76b99bef637cfbc227c4c",
+      "bytes": 448777
+    }
+  ],
+  "memory": {
+    "version": 1,
+    "sha256": "1947f37a6cb0816cc27e3f624cc11a99f7246dac924ea854411b75477cb56983",
+    "snapshot": "memory/v1.json"
+  }
+}

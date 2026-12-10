@@ -1,0 +1,14 @@
+{
+ "answered_utc": "2026-11-28T16:59:42Z",
+ "asked_utc": "2026-11-28T16:59:33Z",
+ "cost_usd": 0.019134,
+ "duration_ms": 3482,
+ "exit_code": 0,
+ "is_error": false,
+ "model": "claude-sonnet-5-5",
+ "prompt": "Write a short plain-English summary (3 to 5 sentences) of one job-search run for the job seeker,\nusing ONLY the counts in the JSON below. Return ONLY one JSON object, no prose outside it:\n{\"sentences\": [\"...\", \"...\"], \"numbers_used\": [{\"label\": \"<a key from the counts>\", \"value\": <the number>}, ...]}\nEvery number you write in a sentence must appear in numbers_used with the key it came from.\n\nCounts (from the run trace):\n{\n \"boards\": 0,\n \"boards_incomplete\": 0,\n \"boards_ok\": 0,\n \"boards_suspect\": 0,\n \"claims_checked\": 0,\n \"claims_contradicted\": 0,\n \"claims_not_checkable\": 0,\n \"claims_verified\": 0,\n \"first_observed\": 0,\n \"gone_confirmed\": 0,\n \"kept\": 0,\n \"live_confirmed\": 0,\n \"lookups\": 0,\n \"lookups_not_checked\": 0,\n \"memory_version_after\": 2,\n \"new\": 0,\n \"not_listed\": 0,\n \"postings_collected\": 0,\n \"relisted\": 0,\n \"still_listed\": 0,\n \"writes_accepted\": 0,\n \"writes_rejected_stale\": 0\n}\n",
+ "prompt_sha256": "da57487284eddf6636fc4f9e48b6eafeeefeb67b250b881b7ac6a8bcbd3da050",
+ "purpose": "narrative",
+ "reply": "{\"sentences\": [\"This run did not find any job postings: 0 boards were checked and 0 postings were collected.\", \"Because nothing was collected, there were 0 new postings, 0 kept postings, and 0 relisted postings to review.\", \"No claims were checked (0 claims checked), and no lookups were made (0 lookups).\", \"Nothing was written to memory in this run, with 0 writes accepted and 0 rejected as stale, and the memory version after the run is 2.\"], \"numbers_used\": [{\"label\": \"boards\", \"value\": 0}, {\"label\": \"postings_collected\", \"value\": 0}, {\"label\": \"new\", \"value\": 0}, {\"label\": \"kept\", \"value\": 0}, {\"label\": \"relisted\", \"value\": 0}, {\"label\": \"claims_checked\", \"value\": 0}, {\"label\": \"lookups\", \"value\": 0}, {\"label\": \"writes_accepted\", \"value\": 0}, {\"label\": \"writes_rejected_stale\", \"value\": 0}, {\"label\": \"memory_version_after\", \"value\": 2}]}",
+ "session_id": "16a14a60-6614-4331-ab6b-72dfcfd862b1"
+}

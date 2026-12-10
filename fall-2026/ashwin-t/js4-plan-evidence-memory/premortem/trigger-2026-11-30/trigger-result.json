@@ -1,0 +1,121 @@
+{
+ "label": "SEEDED premortem trigger (saved responses, no network)",
+ "results": {
+  "design": {
+   "board_note_run_ids": {
+    "greenhouse/hubspotjobs": "js2-2026-11-09-seeded",
+    "greenhouse/klaviyo": "js2-2026-11-09-seeded"
+   },
+   "both_updates_kept": true,
+   "exit_codes": [
+    0,
+    0
+   ],
+   "kept_board_notes": {
+    "greenhouse/hubspotjobs": "js2-2026-11-09-seeded",
+    "greenhouse/klaviyo": "js2-2026-11-09-seeded"
+   },
+   "postings_from_this_race": {
+    "hubspotjobs": 126,
+    "klaviyo": 151
+   },
+   "revision_after": 3,
+   "revision_before": 1,
+   "safe": true,
+   "worker_events": {
+    "hubspotjobs": [
+     {
+      "board": "hubspotjobs",
+      "current_revision": 2,
+      "event": "notes-stale-write-rejected",
+      "expected_revision": 1,
+      "pid": 32831,
+      "rebases_so_far": 0,
+      "utc": "2026-11-30T23:10:00Z"
+     },
+     {
+      "board": "hubspotjobs",
+      "event": "notes-committed",
+      "from_revision": 2,
+      "pid": 32831,
+      "rebases": 1,
+      "revision": 3,
+      "utc": "2026-11-30T23:10:00Z"
+     },
+     {
+      "event": "result",
+      "from_revision": 2,
+      "pid": 32831,
+      "rebases": 1,
+      "result": "committed",
+      "revision": 3,
+      "utc": "2026-11-30T23:10:00Z"
+     }
+    ],
+    "klaviyo": [
+     {
+      "board": "klaviyo",
+      "event": "notes-committed",
+      "from_revision": 1,
+      "pid": 32830,
+      "rebases": 0,
+      "revision": 2,
+      "utc": "2026-11-30T23:10:00Z"
+     },
+     {
+      "event": "result",
+      "from_revision": 1,
+      "pid": 32830,
+      "rebases": 0,
+      "result": "committed",
+      "revision": 2,
+      "utc": "2026-11-30T23:10:00Z"
+     }
+    ]
+   }
+  },
+  "wrong-version": {
+   "board_note_run_ids": {
+    "greenhouse/klaviyo": "js2-2026-11-09-seeded"
+   },
+   "both_updates_kept": false,
+   "exit_codes": [
+    0,
+    0
+   ],
+   "kept_board_notes": {
+    "greenhouse/klaviyo": "js2-2026-11-09-seeded"
+   },
+   "postings_from_this_race": {
+    "hubspotjobs": 0,
+    "klaviyo": 151
+   },
+   "revision_after": 2,
+   "revision_before": 1,
+   "safe": false,
+   "worker_events": {
+    "hubspotjobs": [
+     {
+      "event": "result",
+      "from_revision": 1,
+      "pid": 32829,
+      "result": "overwrote-without-check",
+      "revision": 2,
+      "utc": "2026-11-30T23:09:59Z"
+     }
+    ],
+    "klaviyo": [
+     {
+      "event": "result",
+      "from_revision": 1,
+      "pid": 32828,
+      "result": "overwrote-without-check",
+      "revision": 2,
+      "utc": "2026-11-30T23:10:00Z"
+     }
+    ]
+   }
+  }
+ },
+ "utc": "2026-11-30T23:10:00Z"
+}

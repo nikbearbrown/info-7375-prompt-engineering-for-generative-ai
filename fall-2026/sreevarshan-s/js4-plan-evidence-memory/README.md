@@ -3,7 +3,7 @@
 - **Language:** Python 3.13 (tested with 3.13.9)
 - **Toolchain:** pytest, plus the Python standard library only (json, re, urllib, fcntl, threading, importlib, hashlib, pathlib). No third-party runtime dependencies.
 - **GitHub folder:** `fall-2026/sreevarshan-s/js4-plan-evidence-memory/`
-- **Built on:** JS3's `eng_job_3/output/filter_results.json` (47 passed postings) and scorer `eng_job_3/js3/scorer.py`, and JS2's raw files in `eng_job 2/output/raw/` (fetched 2026-11-06). All read-only; never modified.
+- **Built on:** JS3's `eng_job_3/output/filter_results.json` (47 passed postings) and scorer `eng_job_3/js3/scorer.py`, and JS2's raw files in `eng_job 2/output/raw/` (fetched 2026-11-06). All read-only; never modified. Since 2026-12-01 the code reads bundled subsets of these files in `inputs/` (see `inputs/MANIFEST.json`), so the project runs from a clean extraction without the sibling folders.
 - **Final commit:** the course repo commit hash given in Canvas. It is not written here, because a commit cannot contain its own hash.
 
 ## What ran
@@ -21,6 +21,7 @@ Demonstrations:
 - **Run 2** (`js4/run_2.py`): version 2 of memory (`output/memory.json`, copy in `output/memory_v2.json`), **seeded from run_1's data**, not a real second day. Same data gives 47 of 47 unchanged; one planted gone → live change shows as 1 newly_live. → `output/run_2_diff.md`
 - **Stale write** (`js4/stale_write_demo.py`): a write expecting version 1 when version 2 is on disk is rejected, and memory.json is byte-for-byte unchanged. → `output/stale_write_demo.txt`
 - **Premortem** (`output/PREMORTEM.md`, `js4/trigger_premortem.py`): with the notes lock removed, one worker's notes were overwritten; with the lock, both survived. → `output/premortem_result.txt`
+- **Fresh is not true** (`js4/fresh_not_true.py`): JS2's saved 2026-11-06 responses, as a labelled HISTORICAL SEEDED STATE (no version number, not a memory write), diffed against memory version 1: 12 postings listed on 2026-11-06 are gone on 2026-11-30. → `output/fresh_not_true/`
 - **Tool evidence matrix:** `output/TOOL_EVIDENCE_MATRIX.md`
 - **AI-assisted external cross-check (ChatGPT, 2026-11-30):** six postings checked against public career pages. 2 corroborated, 2 inconclusive, 2 blocked; no conflict established. Not performed by me. → `output/external_checks/JS4_AI_Assisted_External_Check.md`
 
@@ -65,12 +66,24 @@ python3 -m js4.trigger_premortem
 ```
 
 ```bash
+python3 -m js4.fresh_not_true
+```
+
+```bash
 pytest
 ```
 
 The commands are not idempotent on purpose. Re-running Step 3 or run_2 against existing memory is refused as a stale write. Re-running Step 4 is refused with notes_conflict while notes.json has notes. To reproduce from scratch, start without `output/memory.json` and `output/notes.json`.
 
-`pytest.ini` puts the repo root on the import path so plain `pytest` works. Tests use fake HTTP and never touch the network. Some tests read the committed output files and JS2/JS3 data, and are skipped if those are missing.
+`pytest.ini` puts the repo root on the import path so plain `pytest` works. All 179 tests run from a clean extraction with no skips; they read only files inside this folder.
+
+To re-check the bundled inputs against the JS2/JS3 originals (needs the sibling `eng_job_3` and `eng_job 2` folders; writes nothing):
+
+```bash
+python3 -m js4.bundle_inputs --check
+```
+
+Tests use fake HTTP and never touch the network. Some tests read the committed output files and the bundled inputs.
 
 ## Other files
 

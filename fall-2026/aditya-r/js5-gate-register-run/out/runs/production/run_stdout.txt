@@ -1,0 +1,8 @@
+Proposal for Aditya's review
+fingerprint da9e85621a96d7ed8f01dc75eb8766dd115697f45192a9b481a2534bafefef8e
+covers ['greenhouse:figma:6233043004', 'greenhouse:figma:5551532004']
+counts {"carried_forward_from_js3_not_in_scope": 5, "covered": 2, "defer": 2, "earlier_batches": 0, "frozen_filter_cannot_tell": 1, "frozen_filter_keep": 13, "frozen_filter_reject": 1140, "include": 2, "overflow": 0, "postings_in_scoped_captures": 1154, "screen_population": 19, "skip_after_filter": 15}
+independent check: PASS_WITH_FLAGS {'NEEDS_HUMAN_READ': 2, 'OK': 38}
+  NEEDS_HUMAN_READ greenhouse:figma:6233043004 · pay: quote matches the raw text only when whitespace is ignored (the generator's rendering added spaces): $153,000 — $296,000 USD
+  NEEDS_HUMAN_READ greenhouse:figma:5551532004 · pay: quote matches the raw text only when whitespace is ignored (the generator's rendering added spaces): $153,000 — $376,000 USD
+-> out/runs/production/

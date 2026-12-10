@@ -1,0 +1,52 @@
+A4 -- the hand-written fixture becomes a given with a hash, and the workers'
+      notes files are declared
+
+Written before the code for this amendment moved. PLAN.md section 15.
+
+recorded 2026-12-07T00:18:09Z
+plan before: 15 steps, 25 edges, 7 givens
+
+WHY
+  Two gaps found while writing the steps, neither of them a rule change.
+
+  (a) E1 reads evidence/fixtures/handwritten-42-99.json, the fixture that
+      carries the assignment's literal 42-against-99. As it stands that file
+      is read by a step, declared by nobody, verified by nothing, and E1's
+      read glob `evidence/*` does not even match it -- the segment matcher in
+      plan/caps.py does not let `*` cross a `/`, so the step would have been
+      refused R-CAP on its own fixture.
+  (b) W1 and W2 write four notes files that plan.json does not list as
+      outputs. They are inside the steps' write globs, so nothing refuses
+      them, which is the problem: a path a step writes and does not declare
+      is exactly what rule 3 exists to notice, and rule 3 cannot notice a
+      path it was never told about.
+
+THE CHANGE
+  The fixture becomes a given of kind `record` with its sha256, so V2 verifies
+  it; a new edge V2->E1 carries given_matches_recorded_hash, so the
+  verification is ordered before the use rather than merely present somewhere
+  in the run; E1's read glob gains evidence/fixtures/*; E1's inputs gain the
+  fixture; W1 and W2 declare the notes files they write.
+
+PREDICTED EFFECT, exactly
+  1. edges go from 25 to 26; givens from 7 to 8.
+  2. The execution order CHANGES, because V2 gains an outgoing edge into E1
+     and Kahn's algorithm reaches it earlier. Predicted order:
+       V1 -> C1 -> F1 -> I1 -> T1 -> T2 -> V2 -> E1 -> M1 -> M2 -> M3 -> W1 -> W2 -> H1 -> R1
+     (it was
+       V1 -> C1 -> F1 -> I1 -> T1 -> T2 -> E1 -> V2 -> M1 -> M2 -> M3 -> W1 -> W2 -> H1 -> R1)
+  3. No new refusal. `python3 -m plan.runner --shape-only` exits 0.
+  4. rule 3 still finds no collision: the four notes files have one owner
+     each, and no two steps write the same one.
+
+HOW IT COULD BE WRONG
+  If V2 ends up ordered after E1 anyway, the verification would be present
+  but not ordered, and prediction 2 would be the thing that caught it.
+  Separately, (b) is a correction to plan.json and not to the rules: it makes
+  the declaration honest, it does not make it enforced. Nothing in this
+  folder checks that a step wrote ONLY what it declared, and that is the next
+  thing I would build.
+
+PINNED BY
+  tests/test_plan_shape.py::test_a4_every_path_a_step_writes_is_declared
+  tests/test_plan_shape.py::test_a4_fixture_is_verified_before_it_is_used

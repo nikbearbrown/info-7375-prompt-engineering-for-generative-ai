@@ -1,0 +1,904 @@
+{
+ "plan_version": "P-v7",
+ "document": "PLAN.md",
+ "frozen_at": "2026-12-06",
+ "roots": [
+  "V1",
+  "V2"
+ ],
+ "constants": {
+  "tool_max_text": 200000,
+  "threshold": 6,
+  "quarantine_delimiter": "-----UNTRUSTED POSTING TEXT-----",
+  "source_labels": [
+   "measured",
+   "derived",
+   "replayed",
+   "stated-by-source",
+   "stated-by-me",
+   "claude-said"
+  ],
+  "day1_board_postings": 163,
+  "claim_kinds": [
+   "still_live",
+   "is_new",
+   "location",
+   "remote_status",
+   "work_authorization",
+   "pay",
+   "score"
+  ]
+ },
+ "budgets": {
+  "wall_seconds_total": 600,
+  "wall_seconds_step": 180,
+  "bytes_read": 134217728,
+  "bytes_written": 16777216,
+  "subprocesses": 14,
+  "tool_calls": 200,
+  "network_connections": 0,
+  "model_calls": 0
+ },
+ "givens": [
+  {
+   "path": "../js2-loop-tools-diff/evidence/raw/20261111T001811Z-greenhouse-reddit.json",
+   "kind": "capture",
+   "sha256": "f9e53e5f788db378e247d4ff7f0844b63c4cb070de21dd5b3ca2ba2abb607615",
+   "bytes": 279785,
+   "why": "JS2's capture of 2026-11-11T00:18Z",
+   "set": "js2-2026-11-11",
+   "observed_at": "2026-11-11"
+  },
+  {
+   "path": "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-ashby-linear.json",
+   "kind": "capture",
+   "sha256": "ac2e34215a8b41df85b357494c444e8df2505cc8d762cfd6951d7f9bd2e3d35a",
+   "bytes": 467923,
+   "why": "JS2's capture of 2026-11-11T00:18Z",
+   "set": "js2-2026-11-11",
+   "observed_at": "2026-11-11"
+  },
+  {
+   "path": "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-ashby-ramp.json",
+   "kind": "capture",
+   "sha256": "f35232d7d376223a043da726cb878931965773d6ed50f1097944b82d432ddcf5",
+   "bytes": 2979308,
+   "why": "JS2's capture of 2026-11-11T00:18Z",
+   "set": "js2-2026-11-11",
+   "observed_at": "2026-11-11"
+  },
+  {
+   "path": "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-lever-spotify.json",
+   "kind": "capture",
+   "sha256": "8303a53fde8c3ec9f000464ea0b04326d0ac50bf7f9a4f687db95418f52035de",
+   "bytes": 813069,
+   "why": "JS2's capture of 2026-11-11T00:18Z",
+   "set": "js2-2026-11-11",
+   "observed_at": "2026-11-11"
+  },
+  {
+   "path": "../js3-filter-tool-score/reports/f-v1-as-frozen.txt",
+   "kind": "record",
+   "sha256": "f21d1251dfcd6e9ad9a352a7fc56c9b7295abae527d73abd218aa2498128a6e7",
+   "bytes": 4580,
+   "why": "day 1 of memory: a recorded result, replayed. PLAN.md 2.2"
+  },
+  {
+   "path": "../js3-filter-tool-score/data/resume.persona.json",
+   "kind": "record",
+   "sha256": "b70768bb94aebc565addafd3c9e835c28ac3dc2261d25bea31b059aa51f95896",
+   "bytes": 1173,
+   "why": "the fictional persona. PLAN.md 2.3"
+  },
+  {
+   "path": "SIGNOFF.md",
+   "kind": "human",
+   "bytes": null,
+   "why": "written by a human after the run. PLAN.md 2.4; no sha256, deliberately."
+  },
+  {
+   "path": "evidence/fixtures/handwritten-42-99.json",
+   "kind": "record",
+   "sha256": "c0ee1fc70edb6b0d4acd57da11af500888e27ebada383aec8bb5eb34bb386725",
+   "bytes": 1140,
+   "why": "hand-written fixture at the assignment's literal numbers (42 in the trace, 99 in the claim). PLAN.md 15, A4."
+  },
+  {
+   "path": "../js2-loop-tools-diff/evidence/fixtures/js1-greenhouse-reddit-20261031.json",
+   "kind": "capture",
+   "sha256": "8871e1bb5de49c071f3b661a7d59e5fc879b29c187dd0a90409521aa479b86d5",
+   "bytes": 290888,
+   "why": "JS1's capture of Reddit's Greenhouse board on 2026-10-31, kept verbatim by JS2. Day 1 of the seen-postings state. PLAN.md 10.6.",
+   "set": "js1-2026-10-31",
+   "observed_at": "2026-10-31"
+  }
+ ],
+ "steps": [
+  {
+   "id": "V1",
+   "title": "recompute the four capture hashes against PLAN.md 2.1",
+   "module": "plan.steps.v1_verify_bytes",
+   "inputs": [
+    "../js2-loop-tools-diff/evidence/raw/20261111T001811Z-greenhouse-reddit.json",
+    "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-ashby-linear.json",
+    "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-ashby-ramp.json",
+    "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-lever-spotify.json",
+    "../js2-loop-tools-diff/evidence/fixtures/js1-greenhouse-reddit-20261031.json"
+   ],
+   "outputs": [
+    "evidence/bytes-verified.json"
+   ],
+   "permissions": {
+    "read": [
+     "../js2-loop-tools-diff/evidence/raw/*",
+     "../js2-loop-tools-diff/evidence/fixtures/*"
+    ],
+    "write": [
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 20,
+   "stop": "R-BYTES"
+  },
+  {
+   "id": "V2",
+   "title": "hash the external givens against PLAN.md 2.2 and 2.3",
+   "module": "plan.steps.v2_verify_given",
+   "inputs": [
+    "../js3-filter-tool-score/reports/f-v1-as-frozen.txt",
+    "../js3-filter-tool-score/data/resume.persona.json",
+    "evidence/fixtures/handwritten-42-99.json"
+   ],
+   "outputs": [
+    "evidence/given-verified.json"
+   ],
+   "permissions": {
+    "read": [
+     "../js3-filter-tool-score/reports/*",
+     "../js3-filter-tool-score/data/*",
+     "evidence/fixtures/*"
+    ],
+    "write": [
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 10,
+   "stop": "R-GIVEN"
+  },
+  {
+   "id": "C1",
+   "title": "normalise the captures to 452 postings",
+   "module": "plan.steps.c1_load_corpus",
+   "inputs": [
+    "../js2-loop-tools-diff/evidence/raw/20261111T001811Z-greenhouse-reddit.json",
+    "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-ashby-linear.json",
+    "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-ashby-ramp.json",
+    "../js2-loop-tools-diff/evidence/raw/20261111T001812Z-lever-spotify.json"
+   ],
+   "outputs": [
+    "evidence/corpus.json"
+   ],
+   "permissions": {
+    "read": [
+     "../js2-loop-tools-diff/evidence/raw/*"
+    ],
+    "write": [
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 30,
+   "stop": "R-CORPUS"
+  },
+  {
+   "id": "F1",
+   "title": "run JS3's F-v2 over the corpus",
+   "module": "plan.steps.f1_run_filter",
+   "inputs": [
+    "evidence/corpus.json",
+    "../js3-filter-tool-score/data/resume.persona.json"
+   ],
+   "outputs": [
+    "evidence/decisions.json",
+    "evidence/summary.json"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*",
+     "../js3-filter-tool-score/data/*"
+    ],
+    "write": [
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 60,
+   "stop": "R-FILTER"
+  },
+  {
+   "id": "T1",
+   "title": "drive the honest tool server over every scored posting",
+   "module": "plan.steps.t1_tool_honest",
+   "inputs": [
+    "evidence/decisions.json",
+    "evidence/corpus.json"
+   ],
+   "outputs": [
+    "evidence/tool-honest.jsonl"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*"
+    ],
+    "write": [
+     "evidence/*"
+    ],
+    "spawn": [
+     "toolserver.server"
+    ]
+   },
+   "budget_seconds": 180,
+   "stop": "R-TOOL"
+  },
+  {
+   "id": "T2",
+   "title": "drive the planted tool server over the same postings",
+   "module": "plan.steps.t2_tool_planted",
+   "inputs": [
+    "evidence/decisions.json",
+    "evidence/corpus.json"
+   ],
+   "outputs": [
+    "evidence/tool-planted.jsonl"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*"
+    ],
+    "write": [
+     "evidence/*"
+    ],
+    "spawn": [
+     "planted.server"
+    ]
+   },
+   "budget_seconds": 180,
+   "stop": "R-TOOL"
+  },
+  {
+   "id": "E1",
+   "title": "run the evidence checks against both transcripts",
+   "module": "plan.steps.e1_evidence_matrix",
+   "inputs": [
+    "evidence/tool-honest.jsonl",
+    "evidence/tool-planted.jsonl",
+    "evidence/corpus.json",
+    "evidence/fixtures/handwritten-42-99.json"
+   ],
+   "outputs": [
+    "evidence/evidence-matrix.json",
+    "reports/evidence-matrix.md"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*",
+     "evidence/fixtures/*"
+    ],
+    "write": [
+     "evidence/*",
+     "reports/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 60,
+   "stop": "R-MATRIX"
+  },
+  {
+   "id": "M1",
+   "title": "write day-1 facts into the store",
+   "module": "plan.steps.m1_memory_day1",
+   "inputs": [
+    "../js3-filter-tool-score/reports/f-v1-as-frozen.txt",
+    "evidence/given-verified.json",
+    "evidence/bytes-verified.json"
+   ],
+   "outputs": [
+    "memory/facts.jsonl",
+    "memory/head.json"
+   ],
+   "permissions": {
+    "read": [
+     "../js3-filter-tool-score/reports/*",
+     "evidence/*",
+     "memory/*"
+    ],
+    "write": [
+     "memory/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 20,
+   "stop": "R-MEM"
+  },
+  {
+   "id": "M2",
+   "title": "write day-2 facts; attempt one stale write on purpose",
+   "module": "plan.steps.m2_memory_day2",
+   "inputs": [
+    "evidence/summary.json",
+    "evidence/decisions.json",
+    "evidence/bytes-verified.json",
+    "memory/facts.jsonl",
+    "memory/head.json"
+   ],
+   "outputs": [
+    "evidence/stale-write.txt"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*",
+     "memory/*"
+    ],
+    "write": [
+     "memory/*",
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 20,
+   "stop": "R-MEM",
+   "appends": [
+    "memory/facts.jsonl",
+    "memory/head.json"
+   ]
+  },
+  {
+   "id": "M3",
+   "title": "diff the two days, label every change, report stale observations",
+   "module": "plan.steps.m3_memory_diff",
+   "inputs": [
+    "memory/facts.jsonl"
+   ],
+   "outputs": [
+    "reports/memory-diff.md",
+    "evidence/memory-diff.json"
+   ],
+   "permissions": {
+    "read": [
+     "memory/*",
+     "evidence/*"
+    ],
+    "write": [
+     "reports/*",
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 20,
+   "stop": "R-MEM"
+  },
+  {
+   "id": "W1",
+   "title": "two workers, one notes file, with the lock",
+   "module": "plan.steps.w1_workers_locked",
+   "inputs": [
+    "evidence/corpus.json"
+   ],
+   "outputs": [
+    "notes/shared-notes.jsonl",
+    "evidence/workers-locked.txt",
+    "notes/shared-notes-planted.jsonl",
+    "notes/shared-notes-two-schemes.jsonl"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*",
+     "notes/*"
+    ],
+    "write": [
+     "notes/*",
+     "evidence/*"
+    ],
+    "spawn": [
+     "workers.worker"
+    ]
+   },
+   "budget_seconds": 120,
+   "stop": "R-WORK"
+  },
+  {
+   "id": "W2",
+   "title": "the same two workers without the lock, to trigger premortem P3",
+   "module": "plan.steps.w2_workers_unlocked",
+   "inputs": [
+    "evidence/corpus.json"
+   ],
+   "outputs": [
+    "evidence/workers-unlocked.txt",
+    "notes/unlocked-1-short.jsonl",
+    "notes/unlocked-2-padded.jsonl",
+    "notes/unlocked-3-split.jsonl"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*",
+     "notes/*"
+    ],
+    "write": [
+     "notes/*",
+     "evidence/*"
+    ],
+    "spawn": [
+     "workers.worker"
+    ]
+   },
+   "budget_seconds": 120,
+   "stop": "R-PREMORTEM"
+  },
+  {
+   "id": "I1",
+   "title": "scan all 452 bodies for injection; render one quarantined prompt",
+   "module": "plan.steps.i1_injection",
+   "inputs": [
+    "evidence/corpus.json"
+   ],
+   "outputs": [
+    "reports/injection.md",
+    "evidence/injection.json",
+    "evidence/quarantined-prompt.txt"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*"
+    ],
+    "write": [
+     "reports/*",
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 60,
+   "stop": "R-INJECT"
+  },
+  {
+   "id": "D1",
+   "title": "load JS1's 2026-10-31 capture of the Reddit board",
+   "module": "plan.steps.d1_load_day1",
+   "inputs": [
+    "../js2-loop-tools-diff/evidence/fixtures/js1-greenhouse-reddit-20261031.json"
+   ],
+   "outputs": [
+    "evidence/board-day1.json"
+   ],
+   "permissions": {
+    "read": [
+     "../js2-loop-tools-diff/evidence/fixtures/*"
+    ],
+    "write": [
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 20,
+   "stop": "R-CORPUS"
+  },
+  {
+   "id": "S1",
+   "title": "write the seen-postings state at version 1 (2026-10-31)",
+   "module": "plan.steps.s1_seen_day1",
+   "inputs": [
+    "evidence/board-day1.json"
+   ],
+   "outputs": [
+    "memory/seen.jsonl",
+    "memory/seen-head.json"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*",
+     "memory/*"
+    ],
+    "write": [
+     "memory/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 20,
+   "stop": "R-MEM"
+  },
+  {
+   "id": "S2",
+   "title": "version 2 (2026-11-11), retract what is gone, one stale write",
+   "module": "plan.steps.s2_seen_day2",
+   "inputs": [
+    "evidence/board-day1.json",
+    "evidence/corpus.json",
+    "memory/seen.jsonl",
+    "memory/seen-head.json"
+   ],
+   "outputs": [
+    "evidence/stale-write-seen.txt"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*",
+     "memory/*"
+    ],
+    "write": [
+     "memory/*",
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 20,
+   "stop": "R-MEM",
+   "appends": [
+    "memory/seen.jsonl",
+    "memory/seen-head.json"
+   ]
+  },
+  {
+   "id": "S3",
+   "title": "the liveness diff, and fresh-is-not-true by name",
+   "module": "plan.steps.s3_liveness_diff",
+   "inputs": [
+    "memory/seen.jsonl",
+    "evidence/board-day1.json"
+   ],
+   "outputs": [
+    "reports/liveness-diff.md",
+    "evidence/liveness-diff.json"
+   ],
+   "permissions": {
+    "read": [
+     "memory/*",
+     "evidence/*"
+    ],
+    "write": [
+     "reports/*",
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 20,
+   "stop": "R-MEM"
+  },
+  {
+   "id": "X1",
+   "title": "emit every claim the agent makes about every posting",
+   "module": "plan.steps.x1_emit_claims",
+   "inputs": [
+    "evidence/corpus.json",
+    "evidence/decisions.json",
+    "evidence/board-day1.json"
+   ],
+   "outputs": [
+    "evidence/claims.jsonl",
+    "evidence/claims-summary.json"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*"
+    ],
+    "write": [
+     "evidence/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 60,
+   "stop": "R-CLAIMS"
+  },
+  {
+   "id": "X2",
+   "title": "the shortlist summary, honest and planted",
+   "module": "plan.steps.x2_summarise",
+   "inputs": [
+    "evidence/claims.jsonl",
+    "evidence/decisions.json"
+   ],
+   "outputs": [
+    "evidence/shortlist-summary.json",
+    "evidence/shortlist-summary-planted.json",
+    "reports/shortlist-summary.md"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*"
+    ],
+    "write": [
+     "evidence/*",
+     "reports/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 30,
+   "stop": "R-CLAIMS"
+  },
+  {
+   "id": "X3",
+   "title": "run every claim check over both summaries, write the matrix",
+   "module": "plan.steps.x3_claim_checks",
+   "inputs": [
+    "evidence/claims.jsonl",
+    "evidence/claims-summary.json",
+    "evidence/shortlist-summary-planted.json",
+    "evidence/corpus.json",
+    "evidence/board-day1.json"
+   ],
+   "outputs": [
+    "evidence/claims-matrix.json",
+    "reports/claims-matrix.md"
+   ],
+   "permissions": {
+    "read": [
+     "evidence/*"
+    ],
+    "write": [
+     "evidence/*",
+     "reports/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 60,
+   "stop": "R-MATRIX"
+  },
+  {
+   "id": "H1",
+   "title": "halt: print what the human must check by hand",
+   "module": null,
+   "inputs": [],
+   "outputs": [],
+   "permissions": {
+    "read": [],
+    "write": [],
+    "spawn": []
+   },
+   "human_gate": true,
+   "budget_seconds": 0,
+   "stop": "HALTED AT HUMAN GATE"
+  },
+  {
+   "id": "R1",
+   "title": "assemble the run report",
+   "module": "plan.steps.r1_report",
+   "inputs": [
+    "SIGNOFF.md",
+    "evidence/evidence-matrix.json",
+    "evidence/memory-diff.json",
+    "evidence/workers-locked.txt",
+    "evidence/workers-unlocked.txt",
+    "evidence/injection.json"
+   ],
+   "outputs": [
+    "reports/run.md"
+   ],
+   "permissions": {
+    "read": [
+     "**"
+    ],
+    "write": [
+     "reports/*"
+    ],
+    "spawn": []
+   },
+   "budget_seconds": 30,
+   "stop": "R-SIGNOFF"
+  }
+ ],
+ "edges": [
+  {
+   "from": "V1",
+   "to": "C1",
+   "condition": "bytes_match_recorded_hashes"
+  },
+  {
+   "from": "V2",
+   "to": "M1",
+   "condition": "given_matches_recorded_hash"
+  },
+  {
+   "from": "C1",
+   "to": "F1",
+   "condition": "corpus_is_452_with_157_bodyless"
+  },
+  {
+   "from": "C1",
+   "to": "T1",
+   "condition": "every_body_under_tool_text_limit"
+  },
+  {
+   "from": "C1",
+   "to": "T2",
+   "condition": "every_body_under_tool_text_limit"
+  },
+  {
+   "from": "C1",
+   "to": "W1",
+   "condition": "corpus_splits_into_two_disjoint_halves"
+  },
+  {
+   "from": "C1",
+   "to": "I1",
+   "condition": "corpus_is_452_with_157_bodyless"
+  },
+  {
+   "from": "F1",
+   "to": "E1",
+   "condition": "buckets_sum_to_452"
+  },
+  {
+   "from": "F1",
+   "to": "M2",
+   "condition": "buckets_sum_to_452"
+  },
+  {
+   "from": "F1",
+   "to": "T1",
+   "condition": "buckets_sum_to_452"
+  },
+  {
+   "from": "F1",
+   "to": "T2",
+   "condition": "buckets_sum_to_452"
+  },
+  {
+   "from": "T1",
+   "to": "E1",
+   "condition": "transcript_is_well_formed",
+   "args": {
+    "transcript": "evidence/tool-honest.jsonl"
+   }
+  },
+  {
+   "from": "T2",
+   "to": "E1",
+   "condition": "transcript_is_well_formed",
+   "args": {
+    "transcript": "evidence/tool-planted.jsonl"
+   }
+  },
+  {
+   "from": "E1",
+   "to": "M1",
+   "condition": "at_least_one_check_caught_the_plant"
+  },
+  {
+   "from": "M1",
+   "to": "M2",
+   "condition": "every_fact_carries_a_source_label"
+  },
+  {
+   "from": "M2",
+   "to": "M3",
+   "condition": "stale_write_was_rejected_and_head_did_not_move"
+  },
+  {
+   "from": "M3",
+   "to": "R1",
+   "condition": "diff_labels_every_change"
+  },
+  {
+   "from": "W1",
+   "to": "W2",
+   "condition": "locked_notes_have_no_torn_line"
+  },
+  {
+   "from": "W2",
+   "to": "R1",
+   "condition": "unlocked_run_is_fully_recorded"
+  },
+  {
+   "from": "I1",
+   "to": "R1",
+   "condition": "quarantine_neutralised_the_delimiter"
+  },
+  {
+   "from": "E1",
+   "to": "H1",
+   "condition": "nothing"
+  },
+  {
+   "from": "M3",
+   "to": "H1",
+   "condition": "nothing"
+  },
+  {
+   "from": "W2",
+   "to": "H1",
+   "condition": "nothing"
+  },
+  {
+   "from": "I1",
+   "to": "H1",
+   "condition": "nothing"
+  },
+  {
+   "from": "H1",
+   "to": "R1",
+   "condition": "signoff_names_this_commit"
+  },
+  {
+   "from": "V2",
+   "to": "E1",
+   "condition": "given_matches_recorded_hash"
+  },
+  {
+   "from": "V1",
+   "to": "D1",
+   "condition": "bytes_match_recorded_hashes"
+  },
+  {
+   "from": "D1",
+   "to": "S1",
+   "condition": "day1_board_is_163_postings"
+  },
+  {
+   "from": "S1",
+   "to": "S2",
+   "condition": "every_fact_carries_a_source_label",
+   "args": {
+    "facts": "memory/seen.jsonl"
+   }
+  },
+  {
+   "from": "C1",
+   "to": "S2",
+   "condition": "corpus_is_452_with_157_bodyless"
+  },
+  {
+   "from": "S2",
+   "to": "S3",
+   "condition": "stale_write_was_rejected_and_head_did_not_move",
+   "args": {
+    "report": "evidence/stale-write-seen.txt"
+   }
+  },
+  {
+   "from": "S3",
+   "to": "H1",
+   "condition": "nothing"
+  },
+  {
+   "from": "S3",
+   "to": "R1",
+   "condition": "liveness_diff_names_a_posting_that_is_gone"
+  },
+  {
+   "from": "C1",
+   "to": "X1",
+   "condition": "corpus_is_452_with_157_bodyless"
+  },
+  {
+   "from": "F1",
+   "to": "X1",
+   "condition": "buckets_sum_to_452"
+  },
+  {
+   "from": "D1",
+   "to": "X1",
+   "condition": "day1_board_is_163_postings"
+  },
+  {
+   "from": "X1",
+   "to": "X2",
+   "condition": "every_claim_has_a_basis"
+  },
+  {
+   "from": "X2",
+   "to": "X3",
+   "condition": "summary_covers_every_shortlisted_posting"
+  },
+  {
+   "from": "X3",
+   "to": "H1",
+   "condition": "nothing"
+  },
+  {
+   "from": "X3",
+   "to": "R1",
+   "condition": "at_least_three_claim_checks_ran_and_one_caught_the_plant"
+  }
+ ]
+}

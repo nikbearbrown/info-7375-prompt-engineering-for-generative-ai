@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "~/info-7375/fall-2026/anisha-g/js4-plan-evidence-memory/js4/workers.py", line 88, in <module>
+    if __name__ == "__main__": sys.exit(main())
+                                        ~~~~^^
+  File "~/info-7375/fall-2026/anisha-g/js4-plan-evidence-memory/js4/workers.py", line 82, in main
+    notes = json.loads((ROOT / a.notes).read_text())
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 348, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 16 column 2 (char 464)
+{"event": "naive-saved", "worker": "A", "notes_in_file_after_my_save": 1, "at": "2026-11-27T21:26:10-05:00"}
+{"event": "naive-saved", "worker": "B", "notes_in_file_after_my_save": 1, "at": "2026-11-27T21:26:10-05:00"}

@@ -1,0 +1,25 @@
+{
+ "approved_fingerprint": "cee973ccca658e4fe7ae4eaaf4848a5d8ccd0fe1c369aabd47e2a38dec1765d7",
+ "triggers": [
+  {
+   "trigger": "one claim edited after approval (pay 'not stated' -> a number); fingerprint field left as approved",
+   "proposal": "runs/live-20261203/trigger/proposal-EDITED.json",
+   "use_allowed": false,
+   "reasons": [
+    "fingerprint mismatch: approved cee973ccca65…, proposal is now 9c636931b91b…"
+   ],
+   "private_files_unchanged": true
+  },
+  {
+   "trigger": "a deferred posting (figma:5691911004) swapped in after approval",
+   "proposal": "runs/live-20261203/trigger/proposal-SWAPPED-IN.json",
+   "use_allowed": false,
+   "reasons": [
+    "fingerprint mismatch: approved cee973ccca65…, proposal is now 1a538e31b3ee…",
+    "items_reviewed does not match the proposal's items"
+   ],
+   "private_files_unchanged": true
+  }
+ ],
+ "original_proposal_still_counts": true
+}

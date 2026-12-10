@@ -1,0 +1,152 @@
+{
+  "label": "SYNTHETIC / OFFLINE fixture - not a live observation",
+  "root": "<scratch>/premortem/out",
+  "submits": [
+    {
+      "worker": "greenhouse",
+      "try": 1,
+      "base_version": 1
+    },
+    {
+      "worker": "ashby",
+      "try": 1,
+      "base_version": 1
+    },
+    {
+      "worker": "ashby",
+      "try": 2,
+      "base_version": 2
+    }
+  ],
+  "rejection": {
+    "worker": "ashby",
+    "try": 1,
+    "expected_version": 1,
+    "current_version": 2,
+    "message": "stale write: submitted against version 1, current version is 2"
+  },
+  "rejected_request": {
+    "path": "runs/run-synthetic-premortem/writes/ashby-submit-1.json",
+    "worker": "ashby",
+    "base_version": 1
+  },
+  "state_before_stale_submit": {
+    "memory.json": "e3f9a26c3c7d9a4ed2f8cf0238aa509e70140d42cd6c34688b6c88ecd4b9b4b2",
+    "version": 2,
+    "snapshots": {
+      "v1.json": "26327203f50bc6fd03f4fdbdd96b50064f2c145175859a19c1d369a35bbe126a",
+      "v2.json": "e3f9a26c3c7d9a4ed2f8cf0238aa509e70140d42cd6c34688b6c88ecd4b9b4b2"
+    }
+  },
+  "state_after_rejection": {
+    "memory.json": "e3f9a26c3c7d9a4ed2f8cf0238aa509e70140d42cd6c34688b6c88ecd4b9b4b2",
+    "version": 2,
+    "snapshots": {
+      "v1.json": "26327203f50bc6fd03f4fdbdd96b50064f2c145175859a19c1d369a35bbe126a",
+      "v2.json": "e3f9a26c3c7d9a4ed2f8cf0238aa509e70140d42cd6c34688b6c88ecd4b9b4b2"
+    }
+  },
+  "final_version": 3,
+  "final_state": {
+    "memory.json": "7c52df329cbd01d3a984745e8cdb9fca250af627877b1cab71b7739fdef9855b",
+    "version": 3,
+    "snapshots": {
+      "v1.json": "26327203f50bc6fd03f4fdbdd96b50064f2c145175859a19c1d369a35bbe126a",
+      "v2.json": "e3f9a26c3c7d9a4ed2f8cf0238aa509e70140d42cd6c34688b6c88ecd4b9b4b2",
+      "v3.json": "7c52df329cbd01d3a984745e8cdb9fca250af627877b1cab71b7739fdef9855b"
+    }
+  },
+  "v3_snapshot_equals_memory": true,
+  "commits": [
+    {
+      "base_version": 0,
+      "committed_at": "2026-12-04T17:40:30.365827Z",
+      "run_id": "import-synthetic",
+      "version": 1,
+      "writer": "importer"
+    },
+    {
+      "base_version": 1,
+      "committed_at": "2026-12-04T00:00:00.000000Z",
+      "run_id": "run-synthetic-premortem",
+      "version": 2,
+      "writer": "greenhouse"
+    },
+    {
+      "base_version": 2,
+      "committed_at": "2026-12-04T00:00:00.000000Z",
+      "run_id": "run-synthetic-premortem",
+      "version": 3,
+      "writer": "ashby"
+    }
+  ],
+  "original_keys_all_present": true,
+  "originals_unchanged_first_seen": true,
+  "original_sources": [
+    "import:synthetic-fixture"
+  ],
+  "original_observed_at": [
+    "2026-12-01T12:00:00Z"
+  ],
+  "additions": {
+    "greenhouse": {
+      "greenhouse/stripe/201": {
+        "present": true,
+        "first_seen": {
+          "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-12-04T00:00:00.000000Z",
+          "source": "listing:run-synthetic-premortem",
+          "value": "2026-12-04T00:00:00.000000Z"
+        }
+      },
+      "greenhouse/stripe/202": {
+        "present": true,
+        "first_seen": {
+          "evidence": "runs/run-synthetic-premortem/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-12-04T00:00:00.000000Z",
+          "source": "listing:run-synthetic-premortem",
+          "value": "2026-12-04T00:00:00.000000Z"
+        }
+      }
+    },
+    "ashby": {
+      "ashby/notion/n4": {
+        "present": true,
+        "first_seen": {
+          "evidence": "runs/run-synthetic-premortem/raw/ashby/notion/attempt-1.raw",
+          "observed_at": "2026-12-04T00:00:00.000000Z",
+          "source": "listing:run-synthetic-premortem",
+          "value": "2026-12-04T00:00:00.000000Z"
+        }
+      },
+      "ashby/linear/l3": {
+        "present": true,
+        "first_seen": {
+          "evidence": "runs/run-synthetic-premortem/raw/ashby/linear/attempt-1.raw",
+          "observed_at": "2026-12-04T00:00:00.000000Z",
+          "source": "listing:run-synthetic-premortem",
+          "value": "2026-12-04T00:00:00.000000Z"
+        }
+      }
+    }
+  },
+  "posting_count": 14,
+  "expected_posting_count": 14,
+  "duplicate_json_keys": [],
+  "summary_exit": "finished",
+  "summary_memory": {
+    "final_version": 3,
+    "commits": 2,
+    "rejected_writes": 1,
+    "workers": {
+      "greenhouse": "committed",
+      "ashby": "committed"
+    }
+  },
+  "files": {
+    "memory.json": "memory.json",
+    "trace": "runs/run-synthetic-premortem/trace.jsonl",
+    "rejected_request": "runs/run-synthetic-premortem/writes/ashby-submit-1.json",
+    "merge_request": "runs/run-synthetic-premortem/writes/ashby-submit-2.json"
+  }
+}

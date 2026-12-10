@@ -1,0 +1,23 @@
+Raw inputs: evidence/raw/2026-11-08T234257Z/{stripe,openai}_content.json
+Rule: FILTER v2.1, Aarav Patel resume and profile, repo aliases and sponsorship phrases
+stripe: kept 14 of 766 raw jobs
+stripe: kept with salary in text 6/14
+stripe: raw len(jobs)=766; trace fetched=766
+stripe: Greenhouse meta.total=766; len(jobs)=766
+openai: kept 45 of 816 raw jobs
+openai: kept with salary in text 0/45
+openai: raw len(jobs)=816; trace fetched=816
+openai all: (isRemote, workplaceType) counts
+  (False, 'OnSite'): 27
+  (None, None): 236
+  (True, 'Hybrid'): 529
+  (True, 'Remote'): 24
+openai kept: (isRemote, workplaceType) counts
+  (None, None): 21
+  (True, 'Hybrid'): 23
+  (True, 'Remote'): 1
+openai: compensation key present in 0/816
+Both boards: 1582 raw jobs
+v1 request math: 10 - 2 initial fetches = 8 slots
+v1 request math: 4 kept details + 5 sample details = 9 slots needed
+Request slots after two boards use every attempt: 4

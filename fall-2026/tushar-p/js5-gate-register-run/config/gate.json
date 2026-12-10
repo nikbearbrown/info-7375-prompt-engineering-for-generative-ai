@@ -1,0 +1,44 @@
+{
+  "schema": "js5-gate-config/1",
+  "persona": {
+    "path": "../js1-contract-and-watch/persona/cole-palmer.example.json",
+    "sha256": "476db3b8223d98db64cd54ef5ec3e0fcc94810b92ab4bdac2da3770149accd8b",
+    "note": "Fictional Cole Palmer persona (JS1 commit a842c11c). Cole needs sponsorship. The gate reads it and never writes it."
+  },
+  "allowed_boards": ["greenhouse/stripe", "ashby/notion", "ashby/linear"],
+  "allowed_url_hosts": {
+    "greenhouse/stripe": ["stripe.com"],
+    "ashby/notion": ["jobs.ashbyhq.com"],
+    "ashby/linear": ["jobs.ashbyhq.com"]
+  },
+  "filter_mode": "v0.2",
+  "status_store": {
+    "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+    "evidence_bases": [
+      {"prefix": "runs/", "base": "../js4-plan-evidence-memory/evidence/runs/live-day2/"},
+      {"prefix": "../", "base": "../"}
+    ],
+    "note": "JS4 memory v3 after live run run-20261204T175113Z-77684b: the latest recorded status per posting. Memory evidence paths are relative to JS4's out/ root; evidence/runs/live-day2/MANIFEST.json records out/runs/<id>/ copied unchanged to evidence/runs/live-day2/<id>/, and import paths ('../js3-...') are relative to the JS4 folder, a sibling of this one."
+  },
+  "text_sources": [
+    {
+      "label": "JS4 live day 2, run-20261204T175113Z-77684b",
+      "raw": {
+        "greenhouse/stripe": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+        "ashby/notion": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "ashby/linear": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/linear/attempt-1.raw"
+      },
+      "observed_at": "meta"
+    },
+    {
+      "label": "JS3 live-text-1, run-20261122T042828Z-07c6f0",
+      "raw": {
+        "greenhouse/stripe": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+        "ashby/notion": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/ashby/notion/attempt-1.raw",
+        "ashby/linear": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/ashby/linear/attempt-1.raw"
+      },
+      "observed_at": "2026-11-22T04:28:28Z",
+      "observed_at_basis": "JS4 memory provenance for import:JS3: UTC run start encoded in run ID run-20261122T042828Z-07c6f0 (JS3 raw files carry no absolute time)"
+    }
+  ]
+}

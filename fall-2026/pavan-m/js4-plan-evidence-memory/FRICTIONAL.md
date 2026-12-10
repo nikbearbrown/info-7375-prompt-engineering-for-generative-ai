@@ -65,3 +65,6 @@ Mistake: Claude's first diff script read the wrong keys in diff.json (the sets a
 
 ## Entry 11 — November 30, 2026: README, sign-off, driver's seat, SOURCES
 Wrote the README (run commands, what ran, independence notes, sign-off with named tests, driver's seat with commits) and SOURCES.md, drafted by Claude from my committed results; I reviewed the Not checked list and filled in the sign-off.
+
+## Entry 12 — December 6, 2026: Fresh-clone test and submission
+The deadline was moved to Dec 6. Cloned the class repo fresh into /tmp and followed the README: 86 tests pass and the race demo (real mode) keeps both entries. No further live run; the evidence comes from the Nov 29 and Nov 30 runs.

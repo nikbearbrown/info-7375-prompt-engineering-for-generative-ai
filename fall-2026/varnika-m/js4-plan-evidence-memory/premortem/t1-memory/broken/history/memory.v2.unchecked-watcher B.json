@@ -1,0 +1,67 @@
+{
+  "about": "T1m start (constructed ids)",
+  "boards": {
+    "greenhouse/anthropic": {
+      "seen": [
+        "1",
+        "2"
+      ],
+      "live": [
+        "1",
+        "2"
+      ],
+      "first_seen": {
+        "1": "t1m-start",
+        "2": "t1m-start"
+      },
+      "observations": [
+        {
+          "run_id": "t1m-start",
+          "body_sha256": "constructed"
+        }
+      ],
+      "source": {
+        "label": "constructed for T1m",
+        "run_id": "t1m-start",
+        "body_sha256": "constructed"
+      }
+    },
+    "lever/palantir": {
+      "seen": [
+        "a",
+        "b"
+      ],
+      "live": [
+        "a",
+        "b"
+      ],
+      "first_seen": {
+        "a": "t1m-start",
+        "b": "t1m-B"
+      },
+      "observations": [
+        {
+          "run_id": "t1m-start",
+          "body_sha256": "constructed"
+        },
+        {
+          "label": "watcher B",
+          "run_id": "t1m-B",
+          "day": "constructed",
+          "body_sha256": "constructed-B",
+          "raw_file": "constructed",
+          "unique_ids": 2
+        }
+      ],
+      "source": {
+        "label": "watcher B",
+        "run_id": "t1m-B",
+        "day": "constructed",
+        "body_sha256": "constructed-B",
+        "raw_file": "constructed"
+      },
+      "live_as_of": "constructed"
+    }
+  },
+  "version": 2
+}

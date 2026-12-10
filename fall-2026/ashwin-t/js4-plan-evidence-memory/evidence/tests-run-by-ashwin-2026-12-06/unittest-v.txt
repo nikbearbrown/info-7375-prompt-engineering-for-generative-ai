@@ -1,0 +1,175 @@
+% cd ".../fall-2026/ashwin-t/js4-plan-evidence-memory" && python3 -m unittest -v; echo "exit=$?"
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 4/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-4mwldx0o/runs/p-seeded
+test_changed_observation_time_is_caught (tests.test_checks.Audit) ... ok
+test_invented_unit_is_caught (tests.test_checks.Audit) ... ok
+test_mutated_producer_location_is_contradicted (tests.test_checks.Audit) ... ok
+test_planted_count_99_vs_trace_is_caught (tests.test_checks.Audit) ... ok
+test_planted_demo_plumbing_on_fixture_run (tests.test_checks.Audit) ... control (unmodified report): audit passed=True
+count: line 9; audit passed=False; caught=True; displayed counts differ from the raw recount
+pay: line 21; audit passed=False; caught=True; displayed pay amount not in the source's compensation text; displayed pay range not found as a range in the source text
+producer-pay-claim-max-184000: S4 control=supported, planted=contradicted; caught=True
+caught 3 of 3 planted errors; control passed=True
+.../tests/tmp/js4-test-4mwldx0o/evidence/planted-p-seeded exists; refusing to overwrite an earlier demo
+ok
+test_planted_demo_uses_the_runs_historical_memory_and_needs_a_new_failure (tests.test_checks.Audit) ... {"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 6/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-6m3uonb_/runs/h-seeded
+control (unmodified report): audit passed=True
+count: line 9; audit passed=False; caught=True; displayed counts differ from the raw recount
+harmless: line 1; audit passed=True; caught=False; no new failure
+producer-pay-claim-max-184000: S4 control=supported, planted=contradicted; caught=True
+caught 2 of 3 planted errors; control passed=True
+ok
+test_planted_pay_160000_is_caught (tests.test_checks.Audit) ... ok
+test_real_render_passes (tests.test_checks.Audit) ... ok
+test_unexplained_number_and_dropped_claim_are_caught (tests.test_checks.Audit) ... ok
+test_upgraded_qualifier_is_caught (tests.test_checks.Audit) ... ok
+test_checker_does_not_import_the_producer (tests.test_checks.Independence) ... ok
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 4/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-17a59apd/runs/u-seeded
+test_annual_in_a_bonus_paragraph_does_not_support_per_year (tests.test_checks.PayClause) ... ok
+test_cad_changed_to_usd_and_hour_to_year_fail (tests.test_checks.PayClause) ... ok
+test_pay_clause_is_the_ranges_own_sentence (tests.test_checks.PayClause) ... ok
+test_supported_units_and_currencies_pass (tests.test_checks.PayClause) ... ok
+test_usd_changed_to_cad_fails (tests.test_checks.PayClause) ... ok
+test_revenue_is_not_pay_and_unit_needs_words (tests.test_checks.Producer) ... ok
+test_trigger_writes_both_copies_and_refuses_a_rerun (tests.test_notes.Dec6TriggerPlumbing) ... source klaviyo: 11 postings, sha256 4978d7c4f296…
+source hubspotjobs: 10 postings, sha256 0eb781165e6c…
+wrong-version: exit codes [0, 0]; revision 0 -> 1; postings kept {'klaviyo': 11, 'hubspotjobs': 0}; both updates kept: False
+  klaviyo: result (overwrote-without-check)
+  hubspotjobs: result (overwrote-without-check)
+design: exit codes [0, 0]; revision 0 -> 2; postings kept {'klaviyo': 11, 'hubspotjobs': 10}; both updates kept: True
+  klaviyo: notes-committed; result (committed)
+  hubspotjobs: notes-stale-write-rejected; notes-committed; result (committed)
+.../tests/tmp/js4-test-to8ca9fu/premortem/trigger-dec6 exists; refusing to overwrite an earlier trigger
+ok
+test_posting_text_stays_one_string_field (tests.test_notes.Injection) ... {"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 4/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-z9t15xa9/runs/inj-seeded
+ok
+test_reader_rejects_a_forged_extra_field (tests.test_notes.Injection) ... {"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 4/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-o_zb06d3/runs/a-seeded
+ok
+test_safe_protocol_keeps_both_updates (tests.test_notes.Race) ... ok
+test_wrong_version_loses_an_update (tests.test_notes.Race) ... ok
+test_a_day_cannot_run_twice (tests.test_replay.Replay) ... {"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 6/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-bhs47t1_/seeded-memory-nov9-dec6/runs/day1-2026-11-09T20-21-52Z-seeded
+ok
+test_two_days_diff_original_times_and_no_invented_responses (tests.test_replay.Replay) ... {"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 6/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-5ujw82x3/seeded-memory-nov9-dec6/runs/day1-2026-11-09T20-21-52Z-seeded
+approval recorded: approvals/06b1c8e84f3dd26370cddf82426f01baa03949088bbe26b614b20beeae2e75c4.json
+committed: memory revision 1
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 9/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-5ujw82x3/seeded-memory-nov9-dec6/runs/day2-2026-12-06T18-57-28Z-seeded
+ok
+test_allow_list_and_config_refusals (tests.test_run.Flow) ... {"status": "run-fatal", "exit_code": 3}
+ok
+test_budget_never_exceeded_when_everything_fails (tests.test_run.Flow) ... {"status": "partial-nothing-to-approve", "exit_code": 1}
+  greenhouse/klaviyo: usable=False watcher status failed: HTTP 503
+  greenhouse/hubspotjobs: usable=False watcher status failed: HTTP 503
+  attempts 4/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-yy9vah8o/runs/b-seeded
+ok
+test_commit_refused_without_approval_or_after_edit (tests.test_run.Flow) ... {"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 4/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-y7lulmir/runs/c-seeded
+refused: no approval for this exact proposal
+approval recorded: approvals/11355789d87e325576851fa2af1d6bcd1995d2a77db737470256612cf1aa5b43.json
+refused: report.md changed after the audit
+ok
+test_failed_board_is_partial_and_healthy_board_still_saves (tests.test_run.Flow) ... {"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 4/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-n22qpx51/runs/e1-seeded
+approval recorded: approvals/eaeb230ee712e97832749ea4dd4047205391ee910e66d13578e18e622a6c1c70.json
+committed: memory revision 1
+{"status": "partial-awaiting-approval", "exit_code": 1}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=False watcher status failed: no response: timeout
+  attempts 4/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-n22qpx51/runs/e2-seeded
+approval recorded: approvals/efcec13f963e2afb8657d263de7593763e9bf0e4430e0e6e4ba99d4207468e1c.json
+committed: memory revision 2
+ok
+test_filter_disagreement_is_run_fatal (tests.test_run.Flow) ... {"status": "run-fatal", "exit_code": 3}
+ok
+test_meta_total_mismatch_is_incomplete (tests.test_run.Flow) ... {"status": "partial-awaiting-approval", "exit_code": 1}
+  greenhouse/klaviyo: usable=False watcher status incomplete: meta.total 16 != 11 jobs returned
+  greenhouse/hubspotjobs: usable=True
+  attempts 3/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-0elpasf9/runs/m-seeded
+ok
+test_second_proposal_from_same_revision_is_rejected (tests.test_run.Flow) ... {"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 4/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-vua5fngc/runs/a-seeded
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 4/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-vua5fngc/runs/b-seeded
+approval recorded: approvals/2c3be2680d6572c5a5cef82f3271237e1c39af0b8c375978ea20d6bb92e6ecbc.json
+committed: memory revision 1
+approval recorded: approvals/000158a7a20b78b952d06c20580da50d281ed50f5c53b02de9a0ccfd867380f5.json
+rejected: stale write: expected revision 0 (none), current is 1 (2c3be2680d65)
+ok
+test_source_time_going_backwards_freezes_the_board (tests.test_run.Flow) ... {"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 4/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-1kvg_jmf/runs/r1-seeded
+approval recorded: approvals/5816584eb24a23998f58bb8298a6e67f795fe1bb56ed1fedea293a54f7f8f009.json
+committed: memory revision 1
+{"status": "partial-awaiting-approval", "exit_code": 1}
+  greenhouse/klaviyo: usable=False source time goes backwards: memory has 2026-12-06T15:00:00Z, this observation is 2026-11-09T20:21:52Z
+  greenhouse/hubspotjobs: usable=True
+  attempts 3/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-1kvg_jmf/runs/r2-seeded
+ok
+test_source_times_refused_in_live_mode (tests.test_run.Flow) ... {"status": "run-fatal", "exit_code": 3}
+ok
+test_truncated_nonempty_list_is_frozen_not_removed (tests.test_run.Flow) ... {"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 4/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-c37g6blt/runs/t1-seeded
+approval recorded: approvals/f1292ffed0f93f2b0a2edcae8520f348c9c58b895c35958dc008e3388af4be38.json
+committed: memory revision 1
+{"status": "partial-awaiting-approval", "exit_code": 1}
+  greenhouse/klaviyo: usable=False count fell from 150 to 3 (more than 20%): anomaly flag; board frozen
+  greenhouse/hubspotjobs: usable=True
+  attempts 3/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-c37g6blt/runs/t2-seeded
+ok
+test_two_runs_diff_and_fresh_is_not_true (tests.test_run.Flow) ... {"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 4/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-x9rwrbj_/runs/d1-seeded
+approval recorded: approvals/8f3a81306e61ce998e57b47450b24dc3d0207d38a7669af068eefd1d565627c1.json
+committed: memory revision 1
+{"status": "awaiting-approval", "exit_code": 0}
+  greenhouse/klaviyo: usable=True
+  greenhouse/hubspotjobs: usable=True
+  attempts 5/12; audit passed=True (0 failures); run folder .../tests/tmp/js4-test-x9rwrbj_/runs/d2-seeded
+approval recorded: approvals/eec189e3448300ef4916931756596974369c0c175c04f88c2b712caea92635e3.json
+committed: memory revision 2
+ok
+test_corrupt_file_is_run_fatal_not_revision_zero (tests.test_store.Store) ... ok
+test_lock_busy_then_killed_holder_releases_lock (tests.test_store.Store) ... ok
+test_missing_file_is_revision_zero_then_one (tests.test_store.Store) ... ok
+test_new_revision_must_be_expected_plus_one (tests.test_store.Store) ... ok
+test_stale_write_rejected_and_file_unchanged (tests.test_store.Store) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 5.687s
+
+OK
+exit=0

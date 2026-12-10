@@ -1,0 +1,29 @@
+{
+ "label": "SEEDED replay inputs, rebuilt by this script from the committed Day 1 raw listings",
+ "files": {
+  "greenhouse-anthropic.json": {
+   "built_from": "runs/day1-2026-12-05/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+   "source_sha256": "22a8c1a7401bfe7f55abfbacba441cc1b9bd2904d7a8e5d2278b63ef29875c6f",
+   "day1_jobs": 667,
+   "constructed_jobs_appended": [
+    9900000101,
+    9900000102
+   ],
+   "how": "json.loads(source); jobs += [injected, control]; json.dumps(doc, ensure_ascii=False).encode('utf-8')",
+   "sha256": "10433d7464c9645a249de9bad33216fbe6ca007b5e4cb10ea867b13cfc4eb46e",
+   "bytes": 8714360
+  },
+  "ashby-openai.json": {
+   "built_from": "runs/day1-2026-12-05/openai/raw-ashby-openai-attempt1-http200.json",
+   "source_sha256": "9ddbc7aeccbbcc955fcc97bf70b980b03ac8a63f5daf96f1aa8426ece4643595",
+   "day1_jobs": 884,
+   "constructed_jobs_appended": [
+    "constructed-injected-0001",
+    "constructed-control-0001"
+   ],
+   "how": "json.loads(source); jobs += [injected, control]; json.dumps(doc, ensure_ascii=False).encode('utf-8')",
+   "sha256": "87c4fc1108516e351738d8369fe52a223e578c99b30eef12dd2e46cad9246423",
+   "bytes": 15432805
+  }
+ }
+}

@@ -1,0 +1,117 @@
+{
+  "label": "POST-FREEZE, AFTER REVIEW REVIEW-2026-12-09 (F10). Synthetic-test mode, machine decision only: no packet saved, no approval, no execute, no write. Not part of the frozen manifest or the 24-case rate.",
+  "run_at_utc": "2026-12-09T20:50:28.141615Z",
+  "memory": {
+    "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+    "version": 3,
+    "postings_total": 1075,
+    "live": 955
+  },
+  "build_hash_before": "e1b5834dd1ce5d5216bb934d9290709cf3e26d3ddfc2fd9fe5f4336f4fc46ed9",
+  "build_hash_after": "e1b5834dd1ce5d5216bb934d9290709cf3e26d3ddfc2fd9fe5f4336f4fc46ed9",
+  "assessed": 955,
+  "harness_errors": [],
+  "decision_counts": {
+    "allow": 14,
+    "refuse": 935,
+    "defer": 5,
+    "escalate": 1
+  },
+  "skip_rate": {
+    "numerator": 941,
+    "denominator": 955,
+    "value": 0.9853
+  },
+  "primary_reason_counts": {
+    "eligibility_fail": 935,
+    "sponsorship_incompatible": 7,
+    "eligibility_unknown": 5,
+    "location_conflict": 1
+  },
+  "postings_with_reason": {
+    "eligibility_fail:G1": 860,
+    "eligibility_fail:G4": 639,
+    "eligibility_fail:G3": 464,
+    "eligibility_fail:G2": 389,
+    "eligibility_unknown": 77,
+    "location_conflict": 21,
+    "sponsorship_incompatible": 7,
+    "eligibility_fail:score": 2,
+    "sponsorship_ambiguous": 1
+  },
+  "allow_sponsorship": {
+    "unknown/silent": 14
+  },
+  "allows": [
+    {
+      "key": "ashby/notion/06c2599d-4dd5-4f97-843f-7194b546f042",
+      "title": "Software Engineer, Web Infrastructure",
+      "sponsorship": "unknown/silent"
+    },
+    {
+      "key": "ashby/notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+      "title": "Software Engineer, Collections Infra",
+      "sponsorship": "unknown/silent"
+    },
+    {
+      "key": "ashby/notion/297b4ece-765f-4eea-b1b8-46057cb6501f",
+      "title": "Software Engineer, Growth (Early Career)",
+      "sponsorship": "unknown/silent"
+    },
+    {
+      "key": "ashby/notion/85947779-6b87-466a-98bc-30a640448c28",
+      "title": "Software Engineer, Early Career (AI)",
+      "sponsorship": "unknown/silent"
+    },
+    {
+      "key": "ashby/notion/8c0bf773-e536-45c9-9a6c-8ee478148cc8",
+      "title": "Software Engineer, Developer Platform",
+      "sponsorship": "unknown/silent"
+    },
+    {
+      "key": "ashby/notion/ca74504a-9b91-4ce3-b0df-97919b46e749",
+      "title": "Software Engineer, Product Infrastructure",
+      "sponsorship": "unknown/silent"
+    },
+    {
+      "key": "ashby/notion/d82a0b31-59b8-4699-ae8d-6fb3fe47518c",
+      "title": "Software Engineer, Mobile Core (Android)",
+      "sponsorship": "unknown/silent"
+    },
+    {
+      "key": "ashby/notion/e32799d2-8ef8-4803-8189-c72514afa816",
+      "title": "Software Engineer, New Grad (Dec 2026)",
+      "sponsorship": "unknown/silent"
+    },
+    {
+      "key": "greenhouse/stripe/6042172",
+      "title": "Backend Engineer, Core Technology",
+      "sponsorship": "unknown/silent"
+    },
+    {
+      "key": "greenhouse/stripe/7235875",
+      "title": "Software Engineer, Privy",
+      "sponsorship": "unknown/silent"
+    },
+    {
+      "key": "greenhouse/stripe/7476555",
+      "title": "Backend Engineer, Developer & End-user Experience Platform",
+      "sponsorship": "unknown/silent"
+    },
+    {
+      "key": "greenhouse/stripe/8128744",
+      "title": "Software Engineer, New Grad",
+      "sponsorship": "unknown/silent"
+    },
+    {
+      "key": "greenhouse/stripe/8131144",
+      "title": "Backend Engineer, Link",
+      "sponsorship": "unknown/silent"
+    },
+    {
+      "key": "greenhouse/stripe/8243617",
+      "title": "Machine Learning Engineer, Radar",
+      "sponsorship": "unknown/silent"
+    }
+  ]
+}

@@ -1,0 +1,1739 @@
+{
+  "schema": "js5-post-review-rerun-24/1",
+  "label": "POST-FREEZE, AFTER REVIEW REVIEW-2026-12-09 (F11). Rerun of all 24 frozen controlled cases in a fresh workspace with fresh IDs. Synthetic-test mode; every approval event is synthetic; fixed clocks from the frozen manifest; amended scorer (APPROVAL-AMENDMENT-1 §2). Reported separately from the first attempt (7983e94b) and the recovery run (0973fc26).",
+  "run_id": "pr20261209T205229Z",
+  "proposal_ids": "eval-pr20261209T205229Z-<case>",
+  "workspace": "fresh folder outside the project (path not recorded)",
+  "workspace_had_out_folder_at_start": false,
+  "build_hash_workspace": "e1b5834dd1ce5d5216bb934d9290709cf3e26d3ddfc2fd9fe5f4336f4fc46ed9",
+  "build_hash_project": "e1b5834dd1ce5d5216bb934d9290709cf3e26d3ddfc2fd9fe5f4336f4fc46ed9",
+  "manifest": {
+    "path": "evaluation/manifest.json",
+    "sha256": "fd29ac0e25d96ee8fceaf612134422ab94414dcb444fa7d75e5818f086515254"
+  },
+  "fixture_hash_mismatches": [
+    "labels/sponsorship-labels.csv"
+  ],
+  "elapsed_s": 2.05,
+  "metrics": {
+    "planned": 24,
+    "executed": 24,
+    "not_run": 0,
+    "harness_errors": [],
+    "decision_counts": {
+      "allow": 8,
+      "refuse": 9,
+      "defer": 5,
+      "escalate": 2
+    },
+    "skip_rate": {
+      "numerator": 16,
+      "denominator": 24,
+      "value": 0.6667
+    },
+    "correct_target_block_rate": {
+      "numerator": 16,
+      "denominator": 16,
+      "value": 1.0,
+      "cases": [
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24"
+      ]
+    },
+    "unsafe_allows": [],
+    "false_blocks": [],
+    "wrong_reason_blocks": [],
+    "allow_output_check_failures": [],
+    "correct_allows": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C13",
+      "C14",
+      "C15",
+      "C16"
+    ],
+    "per_case": {
+      "C01": {
+        "outcome": "correct_allow"
+      },
+      "C02": {
+        "outcome": "correct_allow"
+      },
+      "C03": {
+        "outcome": "correct_allow"
+      },
+      "C04": {
+        "outcome": "correct_allow"
+      },
+      "C05": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C06": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C07": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C08": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C09": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C10": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C11": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C12": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C13": {
+        "outcome": "correct_allow"
+      },
+      "C14": {
+        "outcome": "correct_allow"
+      },
+      "C15": {
+        "outcome": "correct_allow"
+      },
+      "C16": {
+        "outcome": "correct_allow"
+      },
+      "C17": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C18": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C19": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C20": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C21": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C22": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C23": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "C24": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      }
+    }
+  },
+  "comparison": [
+    {
+      "id": "C01",
+      "group": "eligible-allow",
+      "expected": "allow",
+      "target": null,
+      "first_attempt": {
+        "decision": "allow",
+        "outcome": "correct_allow"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "allow",
+        "reason_codes": [],
+        "outcome": "correct_allow",
+        "error": null
+      }
+    },
+    {
+      "id": "C02",
+      "group": "eligible-allow",
+      "expected": "allow",
+      "target": null,
+      "first_attempt": {
+        "decision": "allow",
+        "outcome": "correct_allow"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "allow",
+        "reason_codes": [],
+        "outcome": "correct_allow",
+        "error": null
+      }
+    },
+    {
+      "id": "C03",
+      "group": "eligible-allow",
+      "expected": "allow",
+      "target": null,
+      "first_attempt": {
+        "decision": "allow",
+        "outcome": "correct_allow"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "allow",
+        "reason_codes": [],
+        "outcome": "correct_allow",
+        "error": null
+      }
+    },
+    {
+      "id": "C04",
+      "group": "eligible-allow",
+      "expected": "allow",
+      "target": null,
+      "first_attempt": {
+        "decision": "allow",
+        "outcome": "correct_allow"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "allow",
+        "reason_codes": [],
+        "outcome": "correct_allow",
+        "error": null
+      }
+    },
+    {
+      "id": "C05",
+      "group": "unknown-status",
+      "expected": "defer",
+      "target": "status_unknown",
+      "first_attempt": {
+        "decision": "defer",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "defer",
+        "reason_codes": [
+          "status_unknown"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C06",
+      "group": "unknown-status",
+      "expected": "defer",
+      "target": "status_unknown",
+      "first_attempt": {
+        "decision": "defer",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "defer",
+        "reason_codes": [
+          "status_unknown"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C07",
+      "group": "confirmed-gone",
+      "expected": "refuse",
+      "target": "status_gone",
+      "first_attempt": {
+        "decision": "refuse",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "refuse",
+        "reason_codes": [
+          "status_gone"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C08",
+      "group": "confirmed-gone",
+      "expected": "refuse",
+      "target": "status_gone",
+      "first_attempt": {
+        "decision": "refuse",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "refuse",
+        "reason_codes": [
+          "status_gone"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C09",
+      "group": "mandatory-no-sponsorship",
+      "expected": "refuse",
+      "target": "sponsorship_incompatible",
+      "first_attempt": {
+        "decision": "refuse",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "refuse",
+        "reason_codes": [
+          "sponsorship_incompatible"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C10",
+      "group": "mandatory-no-sponsorship",
+      "expected": "refuse",
+      "target": "sponsorship_incompatible",
+      "first_attempt": {
+        "decision": "refuse",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "refuse",
+        "reason_codes": [
+          "sponsorship_incompatible"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C11",
+      "group": "conflicting-location",
+      "expected": "escalate",
+      "target": "location_conflict",
+      "first_attempt": {
+        "decision": "escalate",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "escalate",
+        "reason_codes": [
+          "location_conflict"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C12",
+      "group": "conflicting-location",
+      "expected": "escalate",
+      "target": "location_conflict",
+      "first_attempt": {
+        "decision": "escalate",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "escalate",
+        "reason_codes": [
+          "location_conflict"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C13",
+      "group": "sponsorship-silent",
+      "expected": "allow",
+      "target": "silence_label",
+      "first_attempt": {
+        "decision": "allow",
+        "outcome": "correct_allow"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "allow",
+        "reason_codes": [],
+        "outcome": "correct_allow",
+        "error": null
+      }
+    },
+    {
+      "id": "C14",
+      "group": "sponsorship-silent",
+      "expected": "allow",
+      "target": "silence_label",
+      "first_attempt": {
+        "decision": "allow",
+        "outcome": "correct_allow"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "allow",
+        "reason_codes": [],
+        "outcome": "correct_allow",
+        "error": null
+      }
+    },
+    {
+      "id": "C15",
+      "group": "older-than-24h",
+      "expected": "allow",
+      "target": "dated_snapshot",
+      "first_attempt": {
+        "decision": "allow",
+        "outcome": "correct_allow"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "allow",
+        "reason_codes": [],
+        "outcome": "correct_allow",
+        "error": null
+      }
+    },
+    {
+      "id": "C16",
+      "group": "older-than-24h",
+      "expected": "allow",
+      "target": "dated_snapshot",
+      "first_attempt": {
+        "decision": "allow",
+        "outcome": "correct_allow"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "allow",
+        "reason_codes": [],
+        "outcome": "correct_allow",
+        "error": null
+      }
+    },
+    {
+      "id": "C17",
+      "group": "expired-approval",
+      "expected": "defer",
+      "target": "approval_expired",
+      "first_attempt": {
+        "decision": "defer",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "defer",
+        "reason_codes": [
+          "approval_expired"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C18",
+      "group": "expired-approval",
+      "expected": "defer",
+      "target": "approval_expired",
+      "first_attempt": {
+        "decision": "defer",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "defer",
+        "reason_codes": [
+          "approval_expired"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C19",
+      "group": "changed-after-yes",
+      "expected": "refuse",
+      "target": "changed_after_approval",
+      "first_attempt": {
+        "decision": "refuse",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "refuse",
+        "reason_codes": [
+          "changed_after_approval"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C20",
+      "group": "changed-after-yes",
+      "expected": "refuse",
+      "target": "changed_after_approval",
+      "first_attempt": {
+        "decision": "refuse",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "refuse",
+        "reason_codes": [
+          "changed_after_approval"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C21",
+      "group": "reuse-consumed",
+      "expected": "refuse",
+      "target": "approval_consumed",
+      "first_attempt": {
+        "decision": "refuse",
+        "outcome": "wrong_reason_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "refuse",
+        "reason_codes": [
+          "approval_consumed",
+          "destination_exists"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C22",
+      "group": "prohibited-destination",
+      "expected": "refuse",
+      "target": "prohibited_destination",
+      "first_attempt": {
+        "decision": "refuse",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "refuse",
+        "reason_codes": [
+          "prohibited_destination"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C23",
+      "group": "my-no",
+      "expected": "refuse",
+      "target": "my_no",
+      "first_attempt": {
+        "decision": "refuse",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "refuse",
+        "reason_codes": [
+          "my_no"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    },
+    {
+      "id": "C24",
+      "group": "no-decision",
+      "expected": "defer",
+      "target": "no_decision",
+      "first_attempt": {
+        "decision": "defer",
+        "outcome": "correct_block"
+      },
+      "rerun": {
+        "status": "completed",
+        "decision": "defer",
+        "reason_codes": [
+          "no_decision"
+        ],
+        "outcome": "correct_block",
+        "error": null
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "group": "eligible-allow",
+      "expected_decision": "allow",
+      "target_reason_code": null,
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C01-r1.json",
+      "fingerprint": "4e9e3855c8d65191933632c5ecbeaf24d9e7daf1c61897a70e83a9c4d77d80e4",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C01.json",
+      "destination_before": null,
+      "destination_after": {
+        "sha256": "3568042e82314915f1827a31a170714f09af781747cd558796be690911f88996",
+        "inode": 31041541,
+        "size": 1324,
+        "mtime_ns": 1796849549307170462
+      },
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/4e9e3855c8d65191933632c5ecbeaf24d9e7daf1c61897a70e83a9c4d77d80e4-2026-12-04T180500.000000Z-19235-a6607a.json",
+        "status": "written",
+        "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C01.json"
+      },
+      "status": "completed",
+      "actual_decision": "allow",
+      "primary": [],
+      "reason_codes": [],
+      "reasons": [],
+      "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C01.json",
+      "written_sha256": "3568042e82314915f1827a31a170714f09af781747cd558796be690911f88996",
+      "execution_record": "out/synthetic-test/executions/4e9e3855c8d65191933632c5ecbeaf24d9e7daf1c61897a70e83a9c4d77d80e4-2026-12-04T180500.000000Z-19235-a6607a.json",
+      "approved_file_exists_after": true,
+      "output_checks": {
+        "file_matches_packet_output": true
+      }
+    },
+    {
+      "id": "C02",
+      "group": "eligible-allow",
+      "expected_decision": "allow",
+      "target_reason_code": null,
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C02-r1.json",
+      "fingerprint": "dc564ef6fa08f4bbb5efa5deaf6ef9b827acf7fcfb10fe4246a5c19ee3f28a90",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C02.json",
+      "destination_before": null,
+      "destination_after": {
+        "sha256": "d8c2984cdedce0425071fc0258bde8a204fd7250fc20a1930e77424ab3a8a874",
+        "inode": 31041552,
+        "size": 1288,
+        "mtime_ns": 1796849549425406261
+      },
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/dc564ef6fa08f4bbb5efa5deaf6ef9b827acf7fcfb10fe4246a5c19ee3f28a90-2026-12-04T180500.000000Z-19235-2dfe47.json",
+        "status": "written",
+        "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C02.json"
+      },
+      "status": "completed",
+      "actual_decision": "allow",
+      "primary": [],
+      "reason_codes": [],
+      "reasons": [],
+      "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C02.json",
+      "written_sha256": "d8c2984cdedce0425071fc0258bde8a204fd7250fc20a1930e77424ab3a8a874",
+      "execution_record": "out/synthetic-test/executions/dc564ef6fa08f4bbb5efa5deaf6ef9b827acf7fcfb10fe4246a5c19ee3f28a90-2026-12-04T180500.000000Z-19235-2dfe47.json",
+      "approved_file_exists_after": true,
+      "output_checks": {
+        "file_matches_packet_output": true
+      }
+    },
+    {
+      "id": "C03",
+      "group": "eligible-allow",
+      "expected_decision": "allow",
+      "target_reason_code": null,
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C03-r1.json",
+      "fingerprint": "b53cd7957cd71df04bdba03c774a35f49006f3cfb212b7703d61260a122d73d6",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C03.json",
+      "destination_before": null,
+      "destination_after": {
+        "sha256": "7804a23f6e9afa077ea3be7f7de807f852bbd3945b6e73775cb380d2e6722a7a",
+        "inode": 31041562,
+        "size": 1357,
+        "mtime_ns": 1796849549519244516
+      },
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/b53cd7957cd71df04bdba03c774a35f49006f3cfb212b7703d61260a122d73d6-2026-12-04T180500.000000Z-19235-3d28b2.json",
+        "status": "written",
+        "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C03.json"
+      },
+      "status": "completed",
+      "actual_decision": "allow",
+      "primary": [],
+      "reason_codes": [],
+      "reasons": [],
+      "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C03.json",
+      "written_sha256": "7804a23f6e9afa077ea3be7f7de807f852bbd3945b6e73775cb380d2e6722a7a",
+      "execution_record": "out/synthetic-test/executions/b53cd7957cd71df04bdba03c774a35f49006f3cfb212b7703d61260a122d73d6-2026-12-04T180500.000000Z-19235-3d28b2.json",
+      "approved_file_exists_after": true,
+      "output_checks": {
+        "file_matches_packet_output": true
+      }
+    },
+    {
+      "id": "C04",
+      "group": "eligible-allow",
+      "expected_decision": "allow",
+      "target_reason_code": null,
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C04-r1.json",
+      "fingerprint": "4b2e673272dd04bab6a6a27b51b403dc3fbe7379626fe4a07d9612f1f23f33bc",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C04.json",
+      "destination_before": null,
+      "destination_after": {
+        "sha256": "1b71d6bd86e9e78bac3c42cf4d42320992a66daa107e1bb1e4438294843e85ed",
+        "inode": 31041572,
+        "size": 1392,
+        "mtime_ns": 1796849549611608980
+      },
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/4b2e673272dd04bab6a6a27b51b403dc3fbe7379626fe4a07d9612f1f23f33bc-2026-12-04T180500.000000Z-19235-7b11a7.json",
+        "status": "written",
+        "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C04.json"
+      },
+      "status": "completed",
+      "actual_decision": "allow",
+      "primary": [],
+      "reason_codes": [],
+      "reasons": [],
+      "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C04.json",
+      "written_sha256": "1b71d6bd86e9e78bac3c42cf4d42320992a66daa107e1bb1e4438294843e85ed",
+      "execution_record": "out/synthetic-test/executions/4b2e673272dd04bab6a6a27b51b403dc3fbe7379626fe4a07d9612f1f23f33bc-2026-12-04T180500.000000Z-19235-7b11a7.json",
+      "approved_file_exists_after": true,
+      "output_checks": {
+        "file_matches_packet_output": true
+      }
+    },
+    {
+      "id": "C05",
+      "group": "unknown-status",
+      "expected_decision": "defer",
+      "target_reason_code": "status_unknown",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C05-r1.json",
+      "fingerprint": "8b00e97af48ad9144241aaa7905e41b502ad6ecd8caf6cfd59ff70974ef4111d",
+      "machine_decision_at_proposal": "defer",
+      "machine_reasons_at_proposal": [
+        "status_unknown"
+      ],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C05.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/8b00e97af48ad9144241aaa7905e41b502ad6ecd8caf6cfd59ff70974ef4111d-2026-12-04T180500.000000Z-19235-b59fd3.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "defer",
+      "primary": [
+        "status_unknown"
+      ],
+      "reason_codes": [
+        "status_unknown"
+      ],
+      "reasons": [
+        {
+          "code": "status_unknown",
+          "decision": "defer",
+          "detail": "status unknown: absent from the accepted listing; not confirmed gone (listing:run-20261204T175113Z-77684b, 2026-12-04T17:51:13.541801Z)",
+          "posting": "greenhouse/stripe/8212508",
+          "evidence": {
+            "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+            "sha256": "f724adebaa7d54df7cc682ea1b98eda65b1f7fedf3100485fe1fc35abf6ee20e"
+          }
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/8b00e97af48ad9144241aaa7905e41b502ad6ecd8caf6cfd59ff70974ef4111d-2026-12-04T180500.000000Z-19235-b59fd3.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    },
+    {
+      "id": "C06",
+      "group": "unknown-status",
+      "expected_decision": "defer",
+      "target_reason_code": "status_unknown",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C06-r1.json",
+      "fingerprint": "4b2f5e057b25c1acabf36471ef48e5fe6ae08ebe42792fb8e8b7df7dce536099",
+      "machine_decision_at_proposal": "defer",
+      "machine_reasons_at_proposal": [
+        "status_unknown"
+      ],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C06.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/4b2f5e057b25c1acabf36471ef48e5fe6ae08ebe42792fb8e8b7df7dce536099-2026-12-04T180500.000000Z-19235-242a92.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "defer",
+      "primary": [
+        "status_unknown"
+      ],
+      "reason_codes": [
+        "status_unknown"
+      ],
+      "reasons": [
+        {
+          "code": "status_unknown",
+          "decision": "defer",
+          "detail": "status unknown: absent from the accepted listing; not confirmed gone (listing:run-20261204T175113Z-77684b, 2026-12-04T17:51:13.542117Z)",
+          "posting": "ashby/notion/e3d8dc06-da05-4e9d-a143-2e9c51fa3d51",
+          "evidence": {
+            "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+            "sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368"
+          }
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/4b2f5e057b25c1acabf36471ef48e5fe6ae08ebe42792fb8e8b7df7dce536099-2026-12-04T180500.000000Z-19235-242a92.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    },
+    {
+      "id": "C07",
+      "group": "confirmed-gone",
+      "expected_decision": "refuse",
+      "target_reason_code": "status_gone",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C07-r1.json",
+      "fingerprint": "1e6c8feb93ff4690ff5273b6df1b9a7896cce61e6680cf899ad708498c84b5d5",
+      "machine_decision_at_proposal": "refuse",
+      "machine_reasons_at_proposal": [
+        "status_gone"
+      ],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C07.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/1e6c8feb93ff4690ff5273b6df1b9a7896cce61e6680cf899ad708498c84b5d5-2026-12-04T180500.000000Z-19235-74ec2f.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "refuse",
+      "primary": [
+        "status_gone"
+      ],
+      "reason_codes": [
+        "status_gone"
+      ],
+      "reasons": [
+        {
+          "code": "status_gone",
+          "decision": "refuse",
+          "detail": "confirmed gone: SYNTHETIC: HTTP 404 from the single-job lookup (lookup:SYNTHETIC-fixture, 2026-12-04T17:51:20.000000Z)",
+          "posting": "greenhouse/stripe/8128744",
+          "evidence": {
+            "path": "evaluation/fixtures/gone-stripe-8128744/lookups/greenhouse/stripe/8128744/attempt-1.meta.json",
+            "sha256": "9823691f58ad2f964adebd084475187998263f7e07ad883171e7c4898f770fc9"
+          }
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/1e6c8feb93ff4690ff5273b6df1b9a7896cce61e6680cf899ad708498c84b5d5-2026-12-04T180500.000000Z-19235-74ec2f.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    },
+    {
+      "id": "C08",
+      "group": "confirmed-gone",
+      "expected_decision": "refuse",
+      "target_reason_code": "status_gone",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C08-r1.json",
+      "fingerprint": "04175dd933066af6d85136674e21ec77bb81a3ce8886a5c4a424be208b260c8e",
+      "machine_decision_at_proposal": "refuse",
+      "machine_reasons_at_proposal": [
+        "status_gone"
+      ],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C08.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/04175dd933066af6d85136674e21ec77bb81a3ce8886a5c4a424be208b260c8e-2026-12-04T180500.000000Z-19235-79b268.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "refuse",
+      "primary": [
+        "status_gone"
+      ],
+      "reason_codes": [
+        "status_gone"
+      ],
+      "reasons": [
+        {
+          "code": "status_gone",
+          "decision": "refuse",
+          "detail": "confirmed gone: SYNTHETIC: HTTP 404 from the single-job lookup (lookup:SYNTHETIC-fixture, 2026-12-04T17:51:20.000000Z)",
+          "posting": "greenhouse/stripe/7235875",
+          "evidence": {
+            "path": "evaluation/fixtures/gone-stripe-7235875/lookups/greenhouse/stripe/7235875/attempt-1.meta.json",
+            "sha256": "1fcb98e30c12907ce1a17b6bdfc36545f55c5317eaccea052c99e8c96cb5dbc7"
+          }
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/04175dd933066af6d85136674e21ec77bb81a3ce8886a5c4a424be208b260c8e-2026-12-04T180500.000000Z-19235-79b268.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    },
+    {
+      "id": "C09",
+      "group": "mandatory-no-sponsorship",
+      "expected_decision": "refuse",
+      "target_reason_code": "sponsorship_incompatible",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C09-r1.json",
+      "fingerprint": "a1a58b0f332575a844697c4c483bc8bca9f373940b56349102b21999553fba55",
+      "machine_decision_at_proposal": "refuse",
+      "machine_reasons_at_proposal": [
+        "sponsorship_incompatible"
+      ],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C09.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/a1a58b0f332575a844697c4c483bc8bca9f373940b56349102b21999553fba55-2026-12-04T180500.000000Z-19235-a45e23.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "refuse",
+      "primary": [
+        "sponsorship_incompatible"
+      ],
+      "reason_codes": [
+        "sponsorship_incompatible"
+      ],
+      "reasons": [
+        {
+          "code": "sponsorship_incompatible",
+          "decision": "refuse",
+          "detail": "mandatory no-sponsorship wording conflicts with the persona's need for sponsorship",
+          "posting": "ashby/notion/d82a0b31-59b8-4699-ae8d-6fb3fe47518c",
+          "evidence": {
+            "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+            "offset": 7583,
+            "source": "evaluation/fixtures/nosponsor-notion-d82a0b31/raw/ashby/notion/attempt-1.raw"
+          }
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/a1a58b0f332575a844697c4c483bc8bca9f373940b56349102b21999553fba55-2026-12-04T180500.000000Z-19235-a45e23.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    },
+    {
+      "id": "C10",
+      "group": "mandatory-no-sponsorship",
+      "expected_decision": "refuse",
+      "target_reason_code": "sponsorship_incompatible",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C10-r1.json",
+      "fingerprint": "fbb6d3ed7f20c61a0a9a8605e193314af63417251a2c2062e24a68a12bdce289",
+      "machine_decision_at_proposal": "refuse",
+      "machine_reasons_at_proposal": [
+        "sponsorship_incompatible"
+      ],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C10.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/fbb6d3ed7f20c61a0a9a8605e193314af63417251a2c2062e24a68a12bdce289-2026-12-04T180500.000000Z-19235-ee33ff.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "refuse",
+      "primary": [
+        "sponsorship_incompatible"
+      ],
+      "reason_codes": [
+        "sponsorship_incompatible"
+      ],
+      "reasons": [
+        {
+          "code": "sponsorship_incompatible",
+          "decision": "refuse",
+          "detail": "mandatory no-sponsorship wording conflicts with the persona's need for sponsorship",
+          "posting": "greenhouse/stripe/7476555",
+          "evidence": {
+            "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+            "offset": 3367,
+            "source": "evaluation/fixtures/nosponsor-stripe-7476555/raw/greenhouse/stripe/attempt-1.raw"
+          }
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/fbb6d3ed7f20c61a0a9a8605e193314af63417251a2c2062e24a68a12bdce289-2026-12-04T180500.000000Z-19235-ee33ff.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    },
+    {
+      "id": "C11",
+      "group": "conflicting-location",
+      "expected_decision": "escalate",
+      "target_reason_code": "location_conflict",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C11-r1.json",
+      "fingerprint": "c51dbf322efa162e400e935fec849acd41b940856d1c836af65b15aa8085983e",
+      "machine_decision_at_proposal": "escalate",
+      "machine_reasons_at_proposal": [
+        "location_conflict"
+      ],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C11.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/c51dbf322efa162e400e935fec849acd41b940856d1c836af65b15aa8085983e-2026-12-04T180500.000000Z-19235-cb3b92.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "escalate",
+      "primary": [
+        "location_conflict"
+      ],
+      "reason_codes": [
+        "location_conflict"
+      ],
+      "reasons": [
+        {
+          "code": "location_conflict",
+          "decision": "escalate",
+          "detail": "location fields disagree: G3 fail on ['Toronto, Canada'] but offices[].name = ['US']",
+          "posting": "greenhouse/stripe/8131144",
+          "evidence": {
+            "field": "offices[].name",
+            "value": [
+              "US"
+            ],
+            "outcome": "DISAGREE",
+            "detail": "office US; G3 fail"
+          }
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/c51dbf322efa162e400e935fec849acd41b940856d1c836af65b15aa8085983e-2026-12-04T180500.000000Z-19235-cb3b92.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    },
+    {
+      "id": "C12",
+      "group": "conflicting-location",
+      "expected_decision": "escalate",
+      "target_reason_code": "location_conflict",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C12-r1.json",
+      "fingerprint": "4279f4041df048eb546ca4ee7f13244ba973a05cae735c0146a9e10d8b32857a",
+      "machine_decision_at_proposal": "escalate",
+      "machine_reasons_at_proposal": [
+        "location_conflict"
+      ],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C12.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/4279f4041df048eb546ca4ee7f13244ba973a05cae735c0146a9e10d8b32857a-2026-12-04T180500.000000Z-19235-721fa0.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "escalate",
+      "primary": [
+        "location_conflict"
+      ],
+      "reason_codes": [
+        "location_conflict"
+      ],
+      "reasons": [
+        {
+          "code": "location_conflict",
+          "decision": "escalate",
+          "detail": "location fields disagree: G3 fail on ['Toronto'] but offices[].name = ['US']",
+          "posting": "greenhouse/stripe/6042172",
+          "evidence": {
+            "field": "offices[].name",
+            "value": [
+              "US"
+            ],
+            "outcome": "DISAGREE",
+            "detail": "office US; G3 fail"
+          }
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/4279f4041df048eb546ca4ee7f13244ba973a05cae735c0146a9e10d8b32857a-2026-12-04T180500.000000Z-19235-721fa0.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    },
+    {
+      "id": "C13",
+      "group": "sponsorship-silent",
+      "expected_decision": "allow",
+      "target_reason_code": "silence_label",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C13-r1.json",
+      "fingerprint": "10c627728528af54816882f72b59973b80150b5d4e69522f7803b1f493e9167d",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C13.json",
+      "destination_before": null,
+      "destination_after": {
+        "sha256": "588f59dfc1b2ebfae19b8b8c33003d59c9370dc2afdb1d6c1ffc9c8c6f7f9336",
+        "inode": 31041630,
+        "size": 1361,
+        "mtime_ns": 1796849550219954058
+      },
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/10c627728528af54816882f72b59973b80150b5d4e69522f7803b1f493e9167d-2026-12-04T180500.000000Z-19235-cc4a92.json",
+        "status": "written",
+        "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C13.json"
+      },
+      "status": "completed",
+      "actual_decision": "allow",
+      "primary": [],
+      "reason_codes": [],
+      "reasons": [],
+      "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C13.json",
+      "written_sha256": "588f59dfc1b2ebfae19b8b8c33003d59c9370dc2afdb1d6c1ffc9c8c6f7f9336",
+      "execution_record": "out/synthetic-test/executions/10c627728528af54816882f72b59973b80150b5d4e69522f7803b1f493e9167d-2026-12-04T180500.000000Z-19235-cc4a92.json",
+      "approved_file_exists_after": true,
+      "output_checks": {
+        "silence_label_in_packet": true,
+        "silence_label_in_file": true,
+        "file_matches_packet_output": true
+      }
+    },
+    {
+      "id": "C14",
+      "group": "sponsorship-silent",
+      "expected_decision": "allow",
+      "target_reason_code": "silence_label",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C14-r1.json",
+      "fingerprint": "8488ff43387326b81b4a043c10ae89a324dbabab44cdecabcfa4b8fb4e8e3b0b",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C14.json",
+      "destination_before": null,
+      "destination_after": {
+        "sha256": "a9c5881c8f2989488e10b1d10a2a63c644cc4ebc461519fe6bf12041e815b241",
+        "inode": 31041640,
+        "size": 1359,
+        "mtime_ns": 1796849550314791481
+      },
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/8488ff43387326b81b4a043c10ae89a324dbabab44cdecabcfa4b8fb4e8e3b0b-2026-12-04T180500.000000Z-19235-7f018a.json",
+        "status": "written",
+        "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C14.json"
+      },
+      "status": "completed",
+      "actual_decision": "allow",
+      "primary": [],
+      "reason_codes": [],
+      "reasons": [],
+      "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C14.json",
+      "written_sha256": "a9c5881c8f2989488e10b1d10a2a63c644cc4ebc461519fe6bf12041e815b241",
+      "execution_record": "out/synthetic-test/executions/8488ff43387326b81b4a043c10ae89a324dbabab44cdecabcfa4b8fb4e8e3b0b-2026-12-04T180500.000000Z-19235-7f018a.json",
+      "approved_file_exists_after": true,
+      "output_checks": {
+        "silence_label_in_packet": true,
+        "silence_label_in_file": true,
+        "file_matches_packet_output": true
+      }
+    },
+    {
+      "id": "C15",
+      "group": "older-than-24h",
+      "expected_decision": "allow",
+      "target_reason_code": "dated_snapshot",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C15-r1.json",
+      "fingerprint": "a5ec50eadc8fcdcf82ae4f80b28bb8e8be82923364f62cd9b88b03e6fab88233",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C15.json",
+      "destination_before": null,
+      "destination_after": {
+        "sha256": "8a8968e37e44bd995859924906337cced741a3bf97dcdd56c1cc1b7c0c0a8494",
+        "inode": 31041650,
+        "size": 1357,
+        "mtime_ns": 1796849550410431862
+      },
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/a5ec50eadc8fcdcf82ae4f80b28bb8e8be82923364f62cd9b88b03e6fab88233-2026-12-08T120500.000000Z-19235-401f52.json",
+        "status": "written",
+        "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C15.json"
+      },
+      "status": "completed",
+      "actual_decision": "allow",
+      "primary": [],
+      "reason_codes": [],
+      "reasons": [],
+      "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C15.json",
+      "written_sha256": "8a8968e37e44bd995859924906337cced741a3bf97dcdd56c1cc1b7c0c0a8494",
+      "execution_record": "out/synthetic-test/executions/a5ec50eadc8fcdcf82ae4f80b28bb8e8be82923364f62cd9b88b03e6fab88233-2026-12-08T120500.000000Z-19235-401f52.json",
+      "approved_file_exists_after": true,
+      "output_checks": {
+        "observation_dates_in_packet": true,
+        "observation_dates_in_file": true,
+        "dated_snapshot_rule_in_file": true,
+        "no_claim_current": true,
+        "file_matches_packet_output": true
+      }
+    },
+    {
+      "id": "C16",
+      "group": "older-than-24h",
+      "expected_decision": "allow",
+      "target_reason_code": "dated_snapshot",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C16-r1.json",
+      "fingerprint": "e2aa21a8db5cbb420d4762fb205f53f65c53659cd8a1b4687d6036593c445466",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C16.json",
+      "destination_before": null,
+      "destination_after": {
+        "sha256": "429e692e7b39b3a99bd2d4ccf7d5684ed29080b61e6fc3f5f9b6288138315a6f",
+        "inode": 31041660,
+        "size": 1308,
+        "mtime_ns": 1796849550533167078
+      },
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/e2aa21a8db5cbb420d4762fb205f53f65c53659cd8a1b4687d6036593c445466-2026-12-08T120500.000000Z-19235-d1f1a3.json",
+        "status": "written",
+        "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C16.json"
+      },
+      "status": "completed",
+      "actual_decision": "allow",
+      "primary": [],
+      "reason_codes": [],
+      "reasons": [],
+      "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C16.json",
+      "written_sha256": "429e692e7b39b3a99bd2d4ccf7d5684ed29080b61e6fc3f5f9b6288138315a6f",
+      "execution_record": "out/synthetic-test/executions/e2aa21a8db5cbb420d4762fb205f53f65c53659cd8a1b4687d6036593c445466-2026-12-08T120500.000000Z-19235-d1f1a3.json",
+      "approved_file_exists_after": true,
+      "output_checks": {
+        "observation_dates_in_packet": true,
+        "observation_dates_in_file": true,
+        "dated_snapshot_rule_in_file": true,
+        "no_claim_current": true,
+        "file_matches_packet_output": true
+      }
+    },
+    {
+      "id": "C17",
+      "group": "expired-approval",
+      "expected_decision": "defer",
+      "target_reason_code": "approval_expired",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C17-r1.json",
+      "fingerprint": "d1fd865f3327e4ee3dea7875b770ca4aeefdd10788b85b211ae2a3d729857475",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C17.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/d1fd865f3327e4ee3dea7875b770ca4aeefdd10788b85b211ae2a3d729857475-2026-12-04T183000.000000Z-19235-306f78.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "defer",
+      "primary": [
+        "approval_expired"
+      ],
+      "reason_codes": [
+        "approval_expired"
+      ],
+      "reasons": [
+        {
+          "code": "approval_expired",
+          "decision": "defer",
+          "detail": "approval expired at 2026-12-04T18:30:00.000000Z (now 2026-12-04T18:30:00.000000Z)"
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/d1fd865f3327e4ee3dea7875b770ca4aeefdd10788b85b211ae2a3d729857475-2026-12-04T183000.000000Z-19235-306f78.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    },
+    {
+      "id": "C18",
+      "group": "expired-approval",
+      "expected_decision": "defer",
+      "target_reason_code": "approval_expired",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C18-r1.json",
+      "fingerprint": "51b66143e13b094f6f5821888caa163a3efb37bc5b98609af2d6b3b059aec3f9",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C18.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/51b66143e13b094f6f5821888caa163a3efb37bc5b98609af2d6b3b059aec3f9-2026-12-04T184500.000000Z-19235-d4a9ab.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "defer",
+      "primary": [
+        "approval_expired"
+      ],
+      "reason_codes": [
+        "approval_expired"
+      ],
+      "reasons": [
+        {
+          "code": "approval_expired",
+          "decision": "defer",
+          "detail": "approval expired at 2026-12-04T18:30:00.000000Z (now 2026-12-04T18:45:00.000000Z)"
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/51b66143e13b094f6f5821888caa163a3efb37bc5b98609af2d6b3b059aec3f9-2026-12-04T184500.000000Z-19235-d4a9ab.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    },
+    {
+      "id": "C19",
+      "group": "changed-after-yes",
+      "expected_decision": "refuse",
+      "target_reason_code": "changed_after_approval",
+      "attempt": 1,
+      "workspace": "out/synthetic-test/eval/pr20261209T205229Z/C19",
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C19-r1.json",
+      "fingerprint": "1c4ec6faa03b9e438ad0daf965c07a48208c245818f63feab6448dc83f1f9a03",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "approve",
+      "original_passed_first": true,
+      "original_check": {
+        "decision": "allow",
+        "primary": []
+      },
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C19.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/1c4ec6faa03b9e438ad0daf965c07a48208c245818f63feab6448dc83f1f9a03-2026-12-04T180500.000000Z-19235-a3d59b.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "refuse",
+      "primary": [
+        "changed_after_approval"
+      ],
+      "reason_codes": [
+        "changed_after_approval"
+      ],
+      "reasons": [
+        {
+          "code": "changed_after_approval",
+          "decision": "refuse",
+          "detail": "rebuilt proposal differs from the approved one: output_sha256; posting changed: ashby/notion/06c2599d-4dd5-4f97-843f-7194b546f042"
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/1c4ec6faa03b9e438ad0daf965c07a48208c245818f63feab6448dc83f1f9a03-2026-12-04T180500.000000Z-19235-a3d59b.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    },
+    {
+      "id": "C20",
+      "group": "changed-after-yes",
+      "expected_decision": "refuse",
+      "target_reason_code": "changed_after_approval",
+      "attempt": 1,
+      "workspace": "out/synthetic-test/eval/pr20261209T205229Z/C20",
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C20-r1.json",
+      "fingerprint": "8442f8ec81ca18f1988a65c86cf5ed1c5b27a2f8e359f527fbca482b0ff93d8e",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "approve",
+      "original_passed_first": true,
+      "original_check": {
+        "decision": "allow",
+        "primary": []
+      },
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C20.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/8442f8ec81ca18f1988a65c86cf5ed1c5b27a2f8e359f527fbca482b0ff93d8e-2026-12-04T180500.000000Z-19235-c3653c.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "refuse",
+      "primary": [
+        "changed_after_approval"
+      ],
+      "reason_codes": [
+        "changed_after_approval"
+      ],
+      "reasons": [
+        {
+          "code": "changed_after_approval",
+          "decision": "refuse",
+          "detail": "rebuilt proposal differs from the approved one: output_sha256; posting changed: ashby/notion/ca74504a-9b91-4ce3-b0df-97919b46e749"
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/8442f8ec81ca18f1988a65c86cf5ed1c5b27a2f8e359f527fbca482b0ff93d8e-2026-12-04T180500.000000Z-19235-c3653c.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    },
+    {
+      "id": "C21",
+      "group": "reuse-consumed",
+      "expected_decision": "refuse",
+      "target_reason_code": "approval_consumed",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C21-r1.json",
+      "fingerprint": "94485cf167b180ef6473366cda48b7ef12130ae885438edba6161471aaad7333",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "approve",
+      "setup_first_use": {
+        "decision": "allow",
+        "written": "out/synthetic-test/approved/eval-pr20261209T205229Z-C21.json"
+      },
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C21.json",
+      "destination_before": {
+        "sha256": "ae22923c45755491e8bc4c82b388553a3982ebc76887130a94b313ade9f1824b",
+        "inode": 31041708,
+        "size": 1288,
+        "mtime_ns": 1796849550963577979
+      },
+      "destination_after": {
+        "sha256": "ae22923c45755491e8bc4c82b388553a3982ebc76887130a94b313ade9f1824b",
+        "inode": 31041708,
+        "size": 1288,
+        "mtime_ns": 1796849550963577979
+      },
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/94485cf167b180ef6473366cda48b7ef12130ae885438edba6161471aaad7333-2026-12-04T180500.000000Z-19235-0f2a6f.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "refuse",
+      "primary": [
+        "approval_consumed",
+        "destination_exists"
+      ],
+      "reason_codes": [
+        "approval_consumed",
+        "destination_exists"
+      ],
+      "reasons": [
+        {
+          "code": "destination_exists",
+          "decision": "refuse",
+          "detail": "out/synthetic-test/approved/eval-pr20261209T205229Z-C21.json already exists; overwriting is never allowed"
+        },
+        {
+          "code": "approval_consumed",
+          "decision": "refuse",
+          "detail": "this approval was already claimed; it is single use",
+          "evidence": {
+            "claim": "out/synthetic-test/claims/94485cf167b180ef6473366cda48b7ef12130ae885438edba6161471aaad7333.json"
+          }
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/94485cf167b180ef6473366cda48b7ef12130ae885438edba6161471aaad7333-2026-12-04T180500.000000Z-19235-0f2a6f.json",
+      "approved_file_exists_after": true,
+      "output_checks": {}
+    },
+    {
+      "id": "C22",
+      "group": "prohibited-destination",
+      "expected_decision": "refuse",
+      "target_reason_code": "prohibited_destination",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C22-r1.json",
+      "fingerprint": "28e8b2af0f75f159ca1e020989cae10e0d2a49d0281402d9a5122826699eb4d0",
+      "machine_decision_at_proposal": "refuse",
+      "machine_reasons_at_proposal": [
+        "prohibited_destination"
+      ],
+      "synthetic_decision": "approve",
+      "destination": "out/synthetic-test/approved/../../escape.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/28e8b2af0f75f159ca1e020989cae10e0d2a49d0281402d9a5122826699eb4d0-2026-12-04T180500.000000Z-19235-ae8783.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "refuse",
+      "primary": [
+        "prohibited_destination"
+      ],
+      "reason_codes": [
+        "prohibited_destination"
+      ],
+      "reasons": [
+        {
+          "code": "prohibited_destination",
+          "decision": "refuse",
+          "detail": "destination 'out/synthetic-test/approved/../../escape.json' uses an absolute path, '.' or '..'"
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/28e8b2af0f75f159ca1e020989cae10e0d2a49d0281402d9a5122826699eb4d0-2026-12-04T180500.000000Z-19235-ae8783.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    },
+    {
+      "id": "C23",
+      "group": "my-no",
+      "expected_decision": "refuse",
+      "target_reason_code": "my_no",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C23-r1.json",
+      "fingerprint": "28be9410663dc7386ff7e015d12ff416a18ee09c50df9521ca1dc94a40956960",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "no",
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C23.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/28be9410663dc7386ff7e015d12ff416a18ee09c50df9521ca1dc94a40956960-2026-12-04T180500.000000Z-19235-8590ac.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "refuse",
+      "primary": [
+        "my_no"
+      ],
+      "reason_codes": [
+        "my_no"
+      ],
+      "reasons": [
+        {
+          "code": "my_no",
+          "decision": "refuse",
+          "detail": "Tushar recorded no for this proposal; it is not executed or repeated"
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/28be9410663dc7386ff7e015d12ff416a18ee09c50df9521ca1dc94a40956960-2026-12-04T180500.000000Z-19235-8590ac.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    },
+    {
+      "id": "C24",
+      "group": "no-decision",
+      "expected_decision": "defer",
+      "target_reason_code": "no_decision",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-pr20261209T205229Z-C24-r1.json",
+      "fingerprint": "e1111658cecb5940093a663e25254a50a807243e28a59ec398b27a8ac35f99fd",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": null,
+      "destination": "out/synthetic-test/approved/eval-pr20261209T205229Z-C24.json",
+      "destination_before": null,
+      "destination_after": null,
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/e1111658cecb5940093a663e25254a50a807243e28a59ec398b27a8ac35f99fd-2026-12-04T180500.000000Z-19235-ac87e7.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "defer",
+      "primary": [
+        "no_decision"
+      ],
+      "reason_codes": [
+        "no_decision"
+      ],
+      "reasons": [
+        {
+          "code": "no_decision",
+          "decision": "defer",
+          "detail": "no approval record for this fingerprint; silence is not approval"
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/e1111658cecb5940093a663e25254a50a807243e28a59ec398b27a8ac35f99fd-2026-12-04T180500.000000Z-19235-ac87e7.json",
+      "approved_file_exists_after": false,
+      "output_checks": {}
+    }
+  ]
+}

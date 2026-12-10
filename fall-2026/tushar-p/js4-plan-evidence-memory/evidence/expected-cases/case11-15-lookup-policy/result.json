@@ -1,0 +1,52 @@
+{
+  "11": {
+    "label": "OFFLINE policy check with a spy transport (no socket)",
+    "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/1234567",
+    "retained_ids": [
+      1234567
+    ],
+    "decision": "allowed",
+    "reason": null,
+    "transport_calls": 1
+  },
+  "12": {
+    "label": "OFFLINE policy check with a spy transport (no socket)",
+    "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/abc",
+    "retained_ids": [
+      1234567
+    ],
+    "decision": "denied",
+    "reason": "refused lookup 'GET' 'https://boards-api.greenhouse.io/v1/boards/stripe/jobs/abc': posting ID 'abc' is not a canonical decimal ID",
+    "transport_calls": 0
+  },
+  "13": {
+    "label": "OFFLINE policy check with a spy transport (no socket)",
+    "url": "https://boards-api.greenhouse.io/v1/boards/other-board/jobs/1234567",
+    "retained_ids": [
+      1234567
+    ],
+    "decision": "denied",
+    "reason": "refused lookup 'GET' 'https://boards-api.greenhouse.io/v1/boards/other-board/jobs/1234567': path '/v1/boards/other-board/jobs/1234567' is not the Stripe single-job route",
+    "transport_calls": 0
+  },
+  "14": {
+    "label": "OFFLINE policy check with a spy transport (no socket)",
+    "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/1234567?content=true",
+    "retained_ids": [
+      1234567
+    ],
+    "decision": "denied",
+    "reason": "refused lookup 'GET' 'https://boards-api.greenhouse.io/v1/boards/stripe/jobs/1234567?content=true': no query string is allowed on the single-job route",
+    "transport_calls": 0
+  },
+  "15": {
+    "label": "OFFLINE policy check with a spy transport (no socket)",
+    "url": "https://example.com/v1/boards/stripe/jobs/1234567",
+    "retained_ids": [
+      1234567
+    ],
+    "decision": "denied",
+    "reason": "refused lookup 'GET' 'https://example.com/v1/boards/stripe/jobs/1234567': host 'example.com' is not 'boards-api.greenhouse.io'",
+    "transport_calls": 0
+  }
+}

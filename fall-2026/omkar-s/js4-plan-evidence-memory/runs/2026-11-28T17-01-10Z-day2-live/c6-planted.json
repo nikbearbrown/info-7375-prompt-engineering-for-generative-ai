@@ -1,0 +1,95 @@
+{
+ "c6_on_planted": {
+  "basis": "15 declared numbers vs 22 trace counts",
+  "check": "C6 recompute from trace",
+  "claim": "report numbers",
+  "result": "contradicted",
+  "why": "prose number 1170 in 'This run collected 1170 postings from 8 job boards, and 7 of those boa' is not declared and so not checked"
+ },
+ "c6_on_real": {
+  "basis": "15 declared numbers vs 22 trace counts",
+  "check": "C6 recompute from trace",
+  "claim": "report numbers",
+  "result": "verified",
+  "why": ""
+ },
+ "label": "PLANTED (constructed by js4.run.plant): one prose number changed so it differs from the trace; C6 must say contradicted",
+ "planted": {
+  "changed": {
+   "from": 1113,
+   "sentence": 0,
+   "to": 1170
+  },
+  "narrative": {
+   "numbers_used": [
+    {
+     "label": "postings_collected",
+     "value": 1113
+    },
+    {
+     "label": "boards",
+     "value": 8
+    },
+    {
+     "label": "boards_ok",
+     "value": 7
+    },
+    {
+     "label": "boards_suspect",
+     "value": 1
+    },
+    {
+     "label": "new",
+     "value": 183
+    },
+    {
+     "label": "still_listed",
+     "value": 930
+    },
+    {
+     "label": "live_confirmed",
+     "value": 7
+    },
+    {
+     "label": "gone_confirmed",
+     "value": 53
+    },
+    {
+     "label": "kept",
+     "value": 8
+    },
+    {
+     "label": "claims_checked",
+     "value": 35
+    },
+    {
+     "label": "claims_verified",
+     "value": 27
+    },
+    {
+     "label": "claims_contradicted",
+     "value": 6
+    },
+    {
+     "label": "claims_not_checkable",
+     "value": 2
+    },
+    {
+     "label": "writes_accepted",
+     "value": 2
+    },
+    {
+     "label": "writes_rejected_stale",
+     "value": 1
+    }
+   ],
+   "sentences": [
+    "This run collected 1170 postings from 8 job boards, and 7 of those boards came back fine while 1 looked suspect.",
+    "Of the postings collected, 183 were new to you, and 930 were still listed from before.",
+    "The run confirmed 7 postings as live and 53 as gone, and 8 were kept.",
+    "Of the 35 claims checked, 27 were verified and 6 were contradicted, while 2 could not be checked.",
+    "Memory saved 2 updates, but 1 was rejected because it was out of date."
+   ]
+  }
+ }
+}
