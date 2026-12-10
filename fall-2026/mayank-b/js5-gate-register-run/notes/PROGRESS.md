@@ -15,7 +15,11 @@ Due **Sun 2026-12-13 23:59 ET**. Folder `fall-2026/mayank-b/js5-gate-register-ru
 - **CP3 ea471901**: F1 stale proposal P-20261210T092014Z-replay (REPLAYED Nov 30; 945 eval, 881 skip, 1 escalate (export control), 63 keep -> 10 + 53 queued; fingerprint a2082777892b…). Eval LIVE 09:20Z: 9/10 as locked (K2 failed as predicted), gate 11/11.
   Findings: rule 5 never fired on real data; Notion 'New York, New York' fails JS4 location rule; JS5 rules skip only 13/77 of JS4 keeps; false keeps in queue ('People Research Scientist, Recruiting', 'Recruiting Analytics Data Engineer'); 4613568008 updated 2026-12-01 (after the replay data).
 
+- CP4 0be3c184 (his F1 decision) → F1 execute REFUSED (63/63 changed; 9 dead; 10 approved = timestamp-only) → CP5 828b1880 (H-1B + overlap fix, city names, 'updated' dropped; tests first; 40 OK) → CP6 c1004fc1 (his recovery approval 10:03:33Z) → CP7 5ceb2bf4 (WRITTEN; second use REFUSED) → CP7b cfe2ff31 (consumed marker tracked).
+- CP8 **d043da90** = frozen review candidate: CLAIMS.md (12 claims, recompute.txt), packet/ (10 docs), README, SOURCES, SIGNOFF/FRICTIONAL drafts; 158 links + anchors OK.
+- CP9: review/review-prompt.md + review/run-review.sh (clean archive copy, option files removed, guards).
+
 ## WAITING ON MAYANK
-1. F1 trigger: he approves the stale proposal knowingly (`approve a2082777892b`), then `execute` should refuse. Record verbatim in notes/f1-chat-2026-12-10.txt.
-2. Then recovery: live proposal -> his review -> new decision -> execute.
-3. Later: H-1B fix yes/no; reviewer predictions (A1); judge findings; decision; transfer; FRICTIONAL; SIGNOFF; push.
+1. Pick 3 audit predictions from notes/AUDIT-PREDICTION-OPTIONS.md (+ genuine/FP expectation) → record verbatim in notes/audit-predictions-mayank.md, commit, THEN `bash review/run-review.sh d043da90`.
+2. Optional browser check of https://job-boards.greenhouse.io/anthropic/jobs/5161402008 (CLAIMS row 2, evidence E11).
+3. After the review: he judges each finding (genuine/FP, Revise/Defend/Acknowledge); then D/T/F/S from notes/DECISION-OPTIONS.md; then Gap Account; then push OK → rebase, push, zip ~/Desktop/AgenticAI/Bhadrasen_Mayank_INFO7375_JS5.zip, Canvas text.
