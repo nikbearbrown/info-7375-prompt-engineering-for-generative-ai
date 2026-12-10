@@ -7,6 +7,7 @@
   python3 -m js5 decision-template out/runs/<name>/proposal.json
   python3 -m js5 gate PROPOSAL DECISION [--now 2026-12-10T15:00:00Z] [--apply]
   python3 -m js5 eval                                           the frozen evaluation set -> eval/results/
+  python3 -m js5 failure                                        the controlled failure PM-1, triggered/replayed
   python3 -m js5 status                                         paused or not
 
 Every command except `status` refuses while a file named PAUSED exists in this folder (REGISTER.md, Owners).
@@ -44,7 +45,7 @@ def _flag(argv, name):
     return False
 
 
-def write_run(out_dir, p, keys_blob, results):
+def write_run(out_dir, p, keys_blob, results, root=ROOT):
     out_dir.mkdir(parents=True, exist_ok=True)
     fp = fingerprint(p)
     (out_dir / "proposal.json").write_text(dump(p), encoding="utf-8")
@@ -54,12 +55,12 @@ def write_run(out_dir, p, keys_blob, results):
     with open(out_dir / "screen.jsonl", "w", encoding="utf-8") as f:
         for r in sorted(results, key=lambda r: r["key"]):
             f.write(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n")
-    rep = checker.check(out_dir / "proposal.json", ROOT if out_dir.is_relative_to(ROOT) else out_dir.parents[2])
+    rep = checker.check(out_dir / "proposal.json", root)
     (out_dir / "check.json").write_text(json.dumps(rep, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
     return fp, rep
 
 
-def do_run(name="production", batch=1, plant=None, root=ROOT):
+def do_run(name="production", batch=1, plant=None, root=ROOT, out_dir=None):
     data = load_all(root)
     reader = None
     if plant:
@@ -70,8 +71,8 @@ def do_run(name="production", batch=1, plant=None, root=ROOT):
     results = screen_all(data, workplace_reader=reader, keys_expected=data["carried_forward"])
     prior = read_json(root, "config/prior_labels.json")["labels"]
     p, keys_blob = build(data, results, prior, batch=batch, plant=plant)
-    out_dir = Path(root) / "out" / "runs" / name
-    fp, rep = write_run(out_dir, p, keys_blob, results)
+    out_dir = Path(out_dir) if out_dir else Path(root) / "out" / "runs" / name
+    fp, rep = write_run(out_dir, p, keys_blob, results, root)
     return out_dir, p, fp, rep
 
 
@@ -139,7 +140,6 @@ def cmd_gate(argv):
     res = gate(p, d, now, check_report=rep, registry=read_json(ROOT, registry_path), allow_list=allow_list(ROOT),
                revocations=[r for r in _revocations() if r.get("outcome") == "revoke"], production=production)
     if res["status"] == "STALE" and isinstance(d, dict):
-        old = Path(argv[0]).parent / "proposal.json"
         res["note"] = "decision was for a different proposal; run `python3 -m js5 diff <old> <new>` to see what changed"
     print(json.dumps(res, indent=1, ensure_ascii=False))
     if do_apply:
@@ -149,10 +149,10 @@ def cmd_gate(argv):
 
 # ------------------------------------------------------------------ the frozen evaluation set
 
-def cmd_eval(argv, root=ROOT):
+def eval_rows(root=ROOT, workplace_reader=None):
     ev = read_json(root, "eval/EVAL_SET.json")
     data = load_all(root, extra_boards=[PLANTED_BOARD])
-    results = {r["key"]: r for r in screen_all(data, keys_expected=[i["key"] for i in ev["items"]])}
+    results = {r["key"]: r for r in screen_all(data, workplace_reader=workplace_reader, keys_expected=[i["key"] for i in ev["items"]])}
     prior = read_json(root, "config/prior_labels.json")["labels"]
     rows = []
     for it in ev["items"]:
@@ -186,24 +186,37 @@ def cmd_eval(argv, root=ROOT):
                      "prior_label_in_eval_set": it.get("prior_human_label", ""),
                      "prior_label_on_record": f"{pl['label']} ({pl['sheet_id']})" if pl else "none",
                      "prediction_before_running": it.get("prediction_before_running", "")})
-    out = Path(root) / "eval" / "results"
+    return rows
+
+
+def summarize(rows, root=ROOT):
+    n = len(rows)
+    skips = sum(r["skip"] == "yes" for r in rows)
+    exp_skips = sum(r["expected"] == "SKIP" for r in rows)
+    agree = sum(r["agree"] == "yes" for r in rows)
+    return {"denominator": n, "observed_skips": skips, "observed_skip_rate_percent_1dp": f"{100 * skips / n:.1f}",
+            "expected_skips": exp_skips, "expected_skip_rate_percent_1dp": f"{100 * exp_skips / n:.1f}",
+            "agree": agree, "disagree": [r["id"] for r in rows if r["agree"] == "no"],
+            "observed_by_disposition": {d: sum(r["observed"] == d for r in rows) for d in ("INCLUDE", "SKIP", "DEFER")},
+            "eval_set_sha256": __import__("hashlib").sha256((Path(root) / "eval/EVAL_SET.json").read_bytes()).hexdigest(),
+            "prior_label_metadata_mismatches": [r["id"] for r in rows if r["prior_label_on_record"] != "none"
+                                                and r["prior_label_in_eval_set"].lower().startswith("none")]}
+
+
+def write_rows(rows, out):
     out.mkdir(parents=True, exist_ok=True)
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=list(rows[0].keys()), lineterminator="\n")
     w.writeheader()
     w.writerows(rows)
     (out / "rows.csv").write_text(buf.getvalue(), encoding="utf-8")
-    n = len(rows)
-    skips = sum(r["skip"] == "yes" for r in rows)
-    exp_skips = sum(r["expected"] == "SKIP" for r in rows)
-    agree = sum(r["agree"] == "yes" for r in rows)
-    summary = {"denominator": n, "observed_skips": skips, "observed_skip_rate_percent_1dp": f"{100 * skips / n:.1f}",
-               "expected_skips": exp_skips, "expected_skip_rate_percent_1dp": f"{100 * exp_skips / n:.1f}",
-               "agree": agree, "disagree": [r["id"] for r in rows if r["agree"] == "no"],
-               "observed_by_disposition": {d: sum(r["observed"] == d for r in rows) for d in ("INCLUDE", "SKIP", "DEFER")},
-               "eval_set_sha256": __import__("hashlib").sha256((Path(root) / "eval/EVAL_SET.json").read_bytes()).hexdigest(),
-               "prior_label_metadata_mismatches": [r["id"] for r in rows if r["prior_label_on_record"] != "none"
-                                                   and r["prior_label_in_eval_set"].lower().startswith("none")]}
+
+
+def cmd_eval(argv, root=ROOT):
+    rows = eval_rows(root)
+    out = Path(root) / "eval" / "results"
+    write_rows(rows, out)
+    summary = summarize(rows, root)
     (out / "summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n")
     print(json.dumps(summary, indent=1, sort_keys=True))
     for r in rows:
@@ -224,7 +237,8 @@ def main(argv=None):
         print("refused: the agent is paused (a file named PAUSED exists in the JS5 folder). Remove it to resume.")
         return 5
     table = {"run": cmd_run, "show": cmd_show, "diff": cmd_diff, "decision-template": cmd_template, "gate": cmd_gate,
-             "eval": cmd_eval, "check": lambda a: checker.main(a)}
+             "eval": cmd_eval, "check": lambda a: checker.main(a),
+             "failure": lambda a: __import__("js5.failure", fromlist=["main"]).main(a)}
     if cmd not in table:
         print(__doc__)
         return 2
