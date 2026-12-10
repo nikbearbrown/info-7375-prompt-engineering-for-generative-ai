@@ -29,7 +29,7 @@ def main():
                     help="SEEDED: KEY=CLOSED_KEY, look KEY up at the URL of CLOSED_KEY (a posting that has really closed)")
     a = ap.parse_args()
     run = ROOT / "out" / a.run
-    prop_path = Path(a.proposal) if a.proposal else run / "proposal.json"
+    prop_path = Path(a.proposal).resolve() if a.proposal else run / "proposal.json"
     p = json.loads(prop_path.read_text())
     if p.get("DRY_RUN"):
         sys.exit("refused: a dry-run proposal is never released")
