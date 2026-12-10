@@ -96,6 +96,11 @@ def build(evaluated: list[dict], board_infos: list[dict], *, data_label: str, cr
     return p
 
 
+def _cell(s) -> str:
+    """A markdown table cell: '|' inside a location ('San Francisco, CA | New York City, NY') would split the row."""
+    return str(s if s is not None else "").replace("|", "\\|")
+
+
 def review_md(p: dict) -> str:
     fp = p["fingerprint"]
     L = [f"# Review sheet: {p['proposal_id']}", "",
@@ -107,7 +112,7 @@ def review_md(p: dict) -> str:
          "| # | Posting | Location | Sponsorship (text) | Updated | Why kept |", "|---|---|---|---|---|---|"]
     for i, it in enumerate(p["items"], 1):
         sp = it["sponsorship"] + (f": “{it['sponsorship_spans'][0]}”" if it["sponsorship_spans"] else "")
-        L.append(f"| {i} | [{it['title']}]({it['url']}) · {it['board']} {it['id']} | {it['location']} | {sp} | {it['updated']} | {it['why']} |")
+        L.append(f"| {i} | [{_cell(it['title'])}]({it['url']}) · {it['board']} {it['id']} | {_cell(it['location'])} | {_cell(sp)} | {it['updated']} | {_cell(it['why'])} |")
     L += ["", f"## Queued, NOT covered by this approval ({len(p['queued'])})", ""]
     L += [f"- {it['title']} · {it['board']} {it['id']}" for it in p["queued"]] or ["- none"]
     L += ["", f"## Held by the agent ({len(p['held'])}): not on the list", ""]
