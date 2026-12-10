@@ -57,3 +57,12 @@ class TestLinks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLinkLoophole(unittest.TestCase):
+    def test_a_phrase_inside_the_targets_own_hidden_comment_does_not_count(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            (t / "b.md").write_text('See [x](c.md) <!-- says: "the decision" -->\n')
+            res = cg.check_links('[b](b.md) <!-- says: "the decision" -->', base=t, course_root=t)
+            self.assertEqual(res[0]["status"], "does not say it")
