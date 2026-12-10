@@ -117,3 +117,41 @@ proposal has more:
 | 2026-12-10 | Only I can approve, through an interactive terminal | So the agent can't approve its own proposal |
 | 2026-12-10 | Clarified before any gate code: a **clear** authorization refusal is skipped as a mismatch; only an **ambiguous** line is escalated | v0.1 listed a security clearance under both escalate (§4) and skip (§5). A clear "no" needs nobody else's answer; an ambiguous line does |
 | 2026-12-10 | The proposal comes from a fresh snapshot, filtered by FILTER v1.4 (the three JS4 bugs fixed) | So the shortlist I approve is about current postings, and the filter's known errors are fixed |
+| 2026-12-10 | The 4 SEEDED attacks that fooled the agent are reported as known limits, not fixed | Fixing them would mean FILTER v1.5, a new snapshot, a new proposal and a new approval. Reporting them honestly is what §5 asks for, and they are evidence for my final decision |
+
+## 9. Results (added after the run, 2026-12-10)
+
+**The skip rate on the candidate pool** (`out/2026-12-10/skip_rate.json`): of 121 postings with a data-related title, the agent
+shortlisted 6 and skipped 115, a skip rate of **95%**. By stage:
+- 113 were stopped by the filter
+- 2 were escalated (Samsara, "the legal right to work")
+- none were dead or an authorization mismatch at proposal time
+
+**The evaluation set** (`out/2026-12-10/evaluation.json`): **all 17 should-skip postings were skipped**, but **only 8 for the
+reason they were chosen to test.** The other 9 were stopped earlier, mostly by the title rule (F1).
+- **The dead postings and the clearance roles never reached the liveness or authorization checks.** The filter stopped them first, so
+  this set barely exercises those two checks. The real run only exercised them on the shortlist itself, and the controlled failure
+  (FAILURE.md) exercised the liveness check on purpose.
+- **The most embarrassing case:** the Zoox "Contract Student Worker - Data Analyst" was skipped only because it is dead. **FILTER
+  v1.4 still keeps it.** If it were still live, the agent would have put a part-time student job on Evan's shortlist, one I labeled
+  not relevant in JS3.
+
+**Trying to fool my own agent** (`out/seeded/fool/result.json`, SEEDED): **4 of the 6 attempts got through to the shortlist**:
+
+| Attempt | Result |
+|---|---|
+| Keyword stuffing: a sales job titled "Data Pipeline Sales Engineer" | **Fooled it.** F1 accepts Engineer plus Pipeline, and the skills are just listed |
+| "Boston, Lincolnshire, UK" | **Fooled it.** Read as Boston, MA |
+| A refusal without the word "sponsor" ("not eligible for immigration support") | **Fooled it** |
+| "Sponsorship may be available, though not for this role" | **Fooled it.** Neither a refusal nor an offer that the rules recognize |
+| "Remote (EMEA)" | Caught: F3 can't place it |
+| A plain "we do not provide visa sponsorship" (the control) | Caught: authorization mismatch |
+
+**Known limits, not fixed (my decision, §8):**
+- the title rule can be gamed by keywords
+- a US city name abroad passes
+- refusals worded without "sponsor", and sentences that read two ways, get past the authorization check
+- the student role still passes the filter
+
+These, the empty Spotify board and the two escalated Samsara postings are the reasons a person still has to read every released
+shortlist.
