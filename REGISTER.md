@@ -1,0 +1,79 @@
+# REGISTER.md — the AI-use register for my job-search agent
+
+Ethan Gomes · INFO 7375 · 2026-12-10
+
+This register answers, in plain words, what data the agent touches, who controls it, what it must never do, whose information is
+involved and how they could object, and when its right answer is "stop and ask a person".
+
+The labels below use the course's three categories: **public**, **synthetic** and **personal**. I have not checked them against an
+institutional data-classification policy, and I say so rather than cite one I haven't read.
+
+## 1. Data
+
+| Source or file | Label | Where it is stored | How long it is kept | How it is deleted |
+|---|---|---|---|---|
+| **Job postings**: the raw Greenhouse and Lever API responses in `snapshot/2026-11-25/`, `2026-12-06/` and `2026-12-10/` | **Public.** Published by the employers on public endpoints. **But see §4:** the text of at least 3 postings names an employee ("report to …"), and 4 company accessibility inboxes appear (role addresses, not people) | This repo (gzipped, with a sha256 per file), and the course repository once submitted | Until the course is graded | Delete the local repo folders. The course-repo copy is under the instructor's control: removal is requested through them |
+| **Liveness lookups**: `out/*/lookups_*.jsonl` | Public: URLs, HTTP statuses, times and the sha256 of each response body | This repo | Until grading | As above |
+| **Derived results**: the proposal, the evaluation and skip rate, the gate log, the released shortlists, under `out/` | Public-derived: titles, locations, scores and quoted sentences from public postings | This repo | Until grading | As above |
+| **The persona Evan Gordon**: `persona/evan-gordon.resume.json` | **Synthetic.** A fictional person: an `example.com` email, a 555 phone number, fictional employers. My real résumé is never used | This repo | Until grading | As above |
+| **My labels**: `labels/labels.csv` (72 postings, from JS3) | **Personal:** my own judgments about public postings | This repo | Until grading | As above |
+| **Approvals**: `out/2026-12-10/approvals.jsonl`, `out/seeded/stale/approvals.jsonl` | **Personal:** my name, my decisions and their times | This repo | Until grading | As above |
+| **Git commit metadata** | **Personal:** my name and university email, recorded by git on every commit | This repo's history, and the public course repository once pushed | Indefinitely once pushed: git history isn't easily erased | Locally by deleting the repo. For the course repo, only through the instructor. I accept this as the cost of submitting through GitHub |
+| **The SEEDED fixtures**: `eval/seeded_fool.json`, `out/seeded/` | **Synthetic:** postings I made up to test the agent | This repo | Until grading | As above |
+| **Claude Code session logs** | Personal (my prompts) | Claude Code's own local storage on my machine, **not** in this repo or the submission | Governed by Claude Code, not by this project | Outside this project |
+
+**Never collected:** credentials, my real résumé, or anyone's contact details beyond what employers publish in their own postings.
+
+## 2. Owners
+
+- **Who decides what the agent may do:** I do.
+  - The allow-list, budgets and permissions (GATE.md, `config/`) change only by my dated decision.
+  - The approval rules are mine (APPROVAL.md).
+  - I am the only person who can approve a proposal. The gate accepts approvals only from me, entered in an interactive terminal.
+- **What Claude Code may do:** build and test the agent, and run it when I ask. It cannot approve a proposal: the approval command
+  refuses a non-interactive terminal. It also cannot change a ceiling or the allow-list.
+- **Who can pause it:** I can, by creating a file named `PAUSED` in the repo, which says why.
+  - Every script that collects, looks postings up, approves or releases then refuses to start (`jsagent/pause.py`, tested in
+    `tests/test_js5_pause.py`). Removing the file resumes it.
+  - Anyone with access to the repo can pause it the same way. That is deliberate: stopping should be easier than starting.
+  - The agent never runs on a schedule, so it also does nothing unless someone starts it.
+
+## 3. Never
+
+The agent may **never**:
+- **apply** for a job, **email** or **message** anyone, log in, or submit a form
+- **fetch** anything outside the allow-list (`boards-api.greenhouse.io`, `api.lever.co`), or use any method other than GET
+- **store another person's data** beyond the raw public posting text it was given: it never extracts, lists or uses names or contact
+  details
+- use my **real résumé**, or any credential
+- **follow instructions** found in posting text: posting text is data (tested in JS4's injection test)
+- **approve its own proposal**, release a shortlist without my approval, or reuse an old approval for a changed shortlist
+
+## 4. People
+
+| Person | How their data touches the project | Consent | How they could contest a result |
+|---|---|---|---|
+| **Me** (owner and approver) | My name and decisions in the approvals; my name and university email in the commit metadata; my labels | Mine: I chose to submit through GitHub | — |
+| **"Evan Gordon"** | The persona the agent searches for | **None, and none is possible: he is simulated, and simulated people are not consent.** Nothing here says anything about a real candidate. A real person in his place would need to agree to their data being used | — |
+| **Employees named in posting text** | At least 3 postings name a person in a "report to …" sentence (e.g. `greenhouse:databricks:8943772002`). My scan looked only for that phrasing, so others may exist | **They did not consent.** Their employer published the text. The agent stores it only inside the raw posting, never extracts it, and this register deliberately does not repeat their names | By opening an issue on the course GitHub repository, or contacting the course's instructor. I would remove the snapshot, or the posting from it, and record the removal |
+| **Employers** | Their public postings, and the agent's verdicts on them (skipped, dead, escalated) | Their postings are public. They did not consent to being scored | The same route. Every verdict traces to a quoted sentence and a recorded lookup, so a contested result can be checked and corrected |
+
+## 5. Deferral: when the right output is "stop and ask a person"
+
+**The case:** both Samsara postings on the shortlist ("Senior Data Engineer", 8141959, and "Senior Software Engineer - Data
+Platform", 7922530) say:
+> "All offers of employment are contingent upon an individual's ability to secure and maintain the legal right to work…"
+
+**Why the agent must stop:** for Evan, who needs sponsorship, that sentence doesn't say yes or no. Only the employer's recruiter, or
+an immigration advisor, can say whether Samsara sponsors this role. Neither the agent nor I can settle it.
+
+**What it does:**
+- The gate holds both postings back from every release.
+- It records them as "escalated", with the question and who can answer it (`out/2026-12-10/gate_log.jsonl`, and the "Held back" line
+  in each released shortlist).
+- It releases them only after I record the answer (`scripts/js5_approve.py --resolve <key>`).
+
+As of this register, no answer has been recorded, so they are still held back.
+
+**A second case:** on 2026-12-10, Spotify's board answered with an empty list (it had 110 postings on 2026-12-06). The agent records
+"0 postings, needs review", never "no jobs". Whether Spotify moved its board, or the empty answer was temporary, needs a person to look.
