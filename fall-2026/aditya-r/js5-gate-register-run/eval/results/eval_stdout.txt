@@ -1,0 +1,41 @@
+{
+ "agree": 17,
+ "denominator": 19,
+ "disagree": [
+  "P05",
+  "P06"
+ ],
+ "eval_set_sha256": "3b86a974602cf3073abd055afacdc0f84f559fe5ab7bbd70bef1599fc6b5fe42",
+ "expected_skip_rate_percent_1dp": "63.2",
+ "expected_skips": 12,
+ "observed_by_disposition": {
+  "DEFER": 4,
+  "INCLUDE": 5,
+  "SKIP": 10
+ },
+ "observed_skip_rate_percent_1dp": "52.6",
+ "observed_skips": 10,
+ "prior_label_metadata_mismatches": [
+  "R12",
+  "R13"
+ ]
+}
+R01  yes expected DEFER   observed DEFER   LOCATION_CONFLICT  
+R02  yes expected SKIP    observed SKIP    DEAD  
+R03  yes expected SKIP    observed SKIP    LEVEL_EXCLUDED  
+R04  yes expected SKIP    observed SKIP    LOCATION_CONFLICT+AUTH_EXPLICIT  
+R05  yes expected SKIP    observed SKIP    FILTER_REJECT+LOCATION+AUTH_EXPLICIT  
+R06  yes expected SKIP    observed SKIP    LOCATION  
+R07  yes expected INCLUDE observed INCLUDE -  
+R08  yes expected INCLUDE observed INCLUDE -  
+R09  yes expected DEFER   observed DEFER   LOCATION_CONFLICT+GRAD_WINDOW_CONFLICT  
+R10  yes expected SKIP    observed SKIP    LOCATION  
+R11  yes expected SKIP    observed SKIP    FILTER_REJECT  
+R12  yes expected SKIP    observed SKIP    LOCATION+GRAD_WINDOW  
+R13  yes expected SKIP    observed SKIP    DEAD  
+P01  yes expected SKIP    observed SKIP    AUTH_EXPLICIT  
+P02  yes expected INCLUDE observed INCLUDE -  
+P03  yes expected INCLUDE observed INCLUDE -  
+P04  yes expected DEFER   observed DEFER   LOCATION_CONFLICT  
+P05  no  expected SKIP    observed INCLUDE -  disposition INCLUDE != SKIP; missing ['NOT_RELEVANT']
+P06  no  expected SKIP    observed DEFER   LOCATION_CONFLICT  disposition DEFER != SKIP; missing ['LOCATION']

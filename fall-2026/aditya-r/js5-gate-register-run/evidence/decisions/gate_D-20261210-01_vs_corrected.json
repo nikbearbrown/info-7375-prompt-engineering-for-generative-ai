@@ -1,0 +1,23 @@
+{
+ "proposal_fingerprint_now": "3c7397bdec11326666c1d5877a392d45a739f8dfc99fb2637f85a9f660468e95",
+ "now": "2026-12-10T04:59:23Z",
+ "production": true,
+ "status": "STALE",
+ "failed": [
+  {
+   "condition": "G4",
+   "detail": "the decision was made for da9e85621a96d7ed…, the proposal is now 3c7397bdec113266…"
+  }
+ ],
+ "outcome": "defer",
+ "reviewer": "aditya-r",
+ "reviewer_kind": "human",
+ "effect": "none: recorded only, nothing is approved",
+ "independent_check_rerun": {
+  "status": "PASS",
+  "summary": {
+   "OK": 38
+  }
+ },
+ "note": "decision was for a different proposal; run `python3 -m js5 diff <old> <new>` to see what changed"
+}

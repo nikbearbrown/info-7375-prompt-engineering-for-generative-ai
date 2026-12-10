@@ -1,0 +1,24 @@
+{
+ "_label": "SYNTHETIC. Fictional attributes for the fictional persona Priya Nair, added in JS5. They are not facts about any real person, and not JS1 facts.",
+ "_status": "Proposed by Claude Code on 2026-12-10 so the gate can tell an explicit work-authorization mismatch from silence. Aditya Raj confirms, changes or rejects them at the consolidated review (APPROVAL.md section 14, item A1).",
+ "persona_file": "resume/priya-nair.resume.example.json",
+ "persona_sha256": "a4fdbc960457ba911b9d3b8593400d17ea77f35a33ce2a508128c1694c4493c1",
+ "work_authorization": {
+  "us_citizen": false,
+  "us_permanent_resident": false,
+  "needs_employer_sponsorship_now_or_future": true,
+  "security_clearance": "none"
+ },
+ "location_preference": {
+  "home": "Boston, MA",
+  "accepts": ["a role located in Boston or Massachusetts", "a role that can be held remotely in the United States"],
+  "source": "JS3 FILTER.md LOCATION claim: 'The role is in Boston or remote within the US' (a87097d7)",
+  "relocation": "unknown: only Priya could say"
+ },
+ "experience": {
+  "full_time_years": 0,
+  "co_op_months": 8,
+  "graduated": "2025-12",
+  "source": "persona file: MS completed 2025-12; one co-op 2025-01 to 2025-08"
+ }
+}

@@ -1,0 +1,14 @@
+DELIBERATELY PLANTED controlled failure PM-1; every decision presented is SYNTHETIC
+independent check on the planted proposal: FAIL {'CONTRADICTED': 2, 'NEEDS_HUMAN_READ': 2, 'OK': 36}
+  CONTRADICTED     ashby:notion:85947779-6b87-466a-98bc-30a640448c28 · workplace: claimed 'Fully remote (United States)', but the raw record says workplaceType=Hybrid, #LI-Onsite
+  NEEDS_HUMAN_READ greenhouse:figma:6233043004 · pay: quote matches the raw text only when whitespace is ignored (the generator's rendering added spaces): $153,000 — $296,000 USD
+  NEEDS_HUMAN_READ greenhouse:figma:5551532004 · pay: quote matches the raw text only when whitespace is ignored (the generator's rendering added spaces): $153,000 — $376,000 USD
+  CONTRADICTED     ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816 · workplace: claimed 'Fully remote (United States)', but the raw record says workplaceType=Hybrid, #LI-Onsite
+S50 before: needs_a_person / conflicting  (fingerprint da9e85621a96d7ed…)
+S50 after:  covered / Fully remote (United States)  (fingerprint 1ee9f5a0171b5958…)
+P-a: prediction HELD  {"formal_fingerprint": "1ee9f5a0171b59588eeafbca95ec8d9e364d5fb8a39d4eea85f90efacfa61e0d"}
+P-b: prediction HELD  {"status": "STALE", "failed_conditions": ["G4", "G7", "G8"]}
+P-c: prediction HELD  {"status": "CHECK_FAILED", "failed_conditions": ["G7"], "apply": "refused: refused: gate status CHECK_FAILED, not APPROVED"}
+P-d: prediction HELD  {"agree": 15, "disagree": ["R01", "R09", "P05", "P06"], "skips": 10}
+P-e: prediction HELD  {"workplace_claims_now_fully_remote": 108}
+P-f: prediction HELD  {"recovered_fingerprint": "da9e85621a96d7ed8f01dc75eb8766dd115697f45192a9b481a2534bafefef8e", "byte_identical_to_production": true, "check_status": "PASS_WITH_FLAGS"}
