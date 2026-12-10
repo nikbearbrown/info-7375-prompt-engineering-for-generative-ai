@@ -6,7 +6,9 @@
 
 **Why read it.** You do not need a Claude API key for this course. An API key is a separate, pay-per-use account with its own bill. Everything the course asks a language model to do, you can do with the Claude desktop app and Claude Code, signed in with your Northeastern account: chat, read and edit files in a folder you choose, run your code, and send prompts to Claude from your own scripts.
 
-**One thing to know first.** The language model does not run on your laptop. The app, your files and the commands Claude runs for you are on your computer. Claude itself answers from Anthropic's servers, through Northeastern's plan and within its usage limits. Northeastern's Claude portal says Anthropic does not train its models on your inputs.
+**No API key anywhere.** Do not put an API key in your code, your repository or on GitHub. Your work is checked by running it locally on the instructor's own computer, signed in to Claude the same way, with no API key. Code that needs one will not run there.
+
+**One thing to know first.** The language model does not run on your laptop, so Claude needs an internet connection; it does not work offline. The app, your files and the commands Claude runs for you are on your computer. Claude itself answers from Anthropic's servers, through Northeastern's plan and within its usage limits. Northeastern's Claude portal says Anthropic does not train its models on your inputs.
 
 This is how the course materials are built: this page was written in the desktop app's Code tab. Checked on 2026-12-10 against Northeastern's Claude portal and Anthropic's documentation (sources at the end). Menus and plans change; if a screen does not match this page, the linked source wins.
 
@@ -18,6 +20,13 @@ This is how the course materials are built: this page was written in the desktop
 | Your files, and the commands Claude runs for you (Code tab) | Your computer, only in the folder you choose | Nobody |
 | The language model (Claude) | Anthropic's servers, through Northeastern's account | Northeastern's plan, within its usage limits |
 | An API key | Not used | Nobody |
+
+## What you need
+
+- A computer running macOS 13 or later, Windows 10 or later, or Linux (beta)
+- An internet connection, every time you use Claude
+- Your Northeastern email and password
+- No API key and no credit card
 
 ## Northeastern has two Claude plans
 
@@ -60,7 +69,7 @@ The **Code tab** is the part of the desktop app that works directly in a folder 
    - *"Explain what this file does, line by line, before you change anything."*
 5. Do not choose your home folder or your whole Documents folder. Give Claude the course folder only.
 
-**In INFO 7375 Prompt Engineering.** The `--live` exercises in `coursekit/claude.py` call the API directly and need a key. They are optional, not required ([Claude at Northeastern](../../docs/neu-claude-access.md)). To send the same prompts on your Northeastern account, use `claude -p` (Step 6).
+**In INFO 7375 Prompt Engineering.** The `--live` exercises in `coursekit/claude.py` call the API and need a key. You do not need them, and no API key belongs in your work: send the same prompts with `claude -p` (Step 6).
 
 ## Step 5. No Premium seat yet? Use Chat
 
@@ -92,7 +101,15 @@ irm https://claude.ai/install.ps1 | iex
 
 Open a new terminal and run `claude`. A browser window opens: sign in with your Northeastern account. Type `/status` to see which account is in use, then `/exit`.
 
-### Remove any API key first
+### No API key in your code, your repository or GitHub
+
+The point of this setup is that nobody needs an API key: not you, and not the instructor who checks your work.
+
+- Do not write an API key into your code, a notebook, a config file or a `.env` file in your repository.
+- Do not commit one to GitHub. Anyone who finds a key in a public repository can use it, and deleting the file later does not remove it from the repository's history. If it happens, revoke the key at once in the account that issued it.
+- Write your code so it calls Claude with `claude -p`, as shown below, and never reads `ANTHROPIC_API_KEY`. Your work is checked by running it locally on the instructor's computer, signed in to Claude the same way. Code that needs an API key will not run there.
+
+### Remove any API key from your computer
 
 If an `ANTHROPIC_API_KEY` is set on your computer, `claude -p` uses it instead of your Northeastern login. Anthropic's documentation says that in `-p` mode "the key is always used when present", so your prompts would be billed to whoever owns that key.
 
@@ -159,6 +176,7 @@ Read this course's [AI policy](../ai-policy.md) too. Northeastern asks students 
 
 | What you see | What to do |
 |---|---|
+| Claude does not answer, or the app says it cannot connect | Check your internet connection. Claude does not work offline. |
 | No Code tab, or it says you need a paid plan | You are in the default workspace. Request Premium (Step 2), or switch to your Premium workspace if you already have one. |
 | A script asks about an API key, or someone's key is being charged | Remove the key (Step 6), open a new terminal, run `claude` and check `/status`. |
 | `claude: command not found` | Open a new terminal after installing, then run `claude --version`. |
