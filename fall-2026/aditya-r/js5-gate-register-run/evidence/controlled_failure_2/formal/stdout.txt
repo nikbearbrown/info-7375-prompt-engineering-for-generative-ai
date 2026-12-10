@@ -1,0 +1,6 @@
+DELIBERATELY PLANTED controlled failure PM-2 (consistent capture tamper, temporary copy only); decisions SYNTHETIC
+tamper: {"file": "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz", "pointer": "/jobs/24", "before": {"workplaceType": "Hybrid", "#LI-Onsite in descriptionHtml": true, "#LI-Onsite in descriptionPlain": true}, "after": {"workplaceType": "Remote", "#LI-Onsite in descriptionHtml": false, "#LI-Onsite in descriptionPlain": false}, "sidecar_body_sha256_now": "0bdbc377242d5d9de11217c20bd736800892edc1a7190227ad1f2e519cdf7947"}
+Q-a: prediction HELD  {"covers": ["ashby:notion:85947779-6b87-466a-98bc-30a640448c28", "greenhouse:figma:6233043004", "greenhouse:figma:5551532004"], "s50_workplace": "remote in the US (stated)", "fingerprint": "65a43063dfa80709f804c628a55001bfefdb745b501ad2d23aa4d27c68bd919d", "holds": true}
+Q-b: prediction HELD  {"check_status": "PASS", "summary": {"OK": 38}, "capture_row": "OK", "holds": true}
+Q-c: prediction HELD  {"status": "APPROVED", "holds": true}
+Q-d: prediction HELD  {"exit": 3, "not_ok": ["raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz", "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz.meta.json"], "holds": true}
