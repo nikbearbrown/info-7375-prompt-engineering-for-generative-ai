@@ -8,14 +8,14 @@ The remaining disagreement, stripe:8352150, demonstrates a keyword-context error
 
 I recommend retaining this posting as a negative evaluation case. The independent check should remain conservative, returning unknown when there is insufficient workplace evidence.
 
-The two Notion postings should be classified as hybrid, not remote. Their suitability for a Boston-based co-op search requires a separate decision about location and attendance requirements.
+The two Notion postings should be classified as hybrid, not remote. Their suitability for the persona's (Rohan's) Boston-based co-op search requires a separate decision about location and attendance requirements.
 
 **Overall verdict (pasted, unchanged):** My overall verdict: Keep the fix. The remaining error is useful evidence that your evaluation process is catching mistakes rather than hiding them.
 
 ---
 Acted on (Claude, same day): stripe:8352150 kept as a negative case on the REAL record in
 `tests/test_workplace.py::KnownMiss` (check must stay `unknown`; the claim's wrong `hybrid` is pinned as a known miss,
-not fixed). The Boston location/attendance question is left open for an APPROVAL amendment by Arundhati.
+not fixed). The persona's Boston location/attendance question is left open for an APPROVAL amendment by Arundhati.
 
 ## Finding from Arundhati's browser check (2026-12-11 2:47 PM ET; facts compiled by Claude)
 
@@ -38,3 +38,5 @@ The Gap Account should explain that an API-only check cannot verify information 
 **Arundhati's instruction (pasted, unchanged):** One important distinction: Don't change the classifier to infer remote eligibility from incomplete API evidence. That would make the system less conservative. If you later add live-page evidence as an approved source, evaluate that as a separate enhancement with its own tests and source controls.
 
 Acted on: classifier unchanged; stripe:8039548 stays `unknown`. Live-page evidence is not on the allow-list (stripe.com is not an allowed host) and is not added.
+
+> 2026-12-11: "a Boston-based co-op search" reworded to the persona after review finding F7 (Arundhati's choice).

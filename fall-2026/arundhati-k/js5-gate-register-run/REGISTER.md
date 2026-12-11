@@ -26,6 +26,10 @@
 | Claude Code transcripts / prompts; ChatGPT conversations | my conversations with Claude and ChatGPT | on my machine / in my accounts; not in the repo | | | |
 | my real résumé, contacts, tracker; browser screenshots | real personal data (screenshots show my name, email, grades tabs) | my machine only, never in the repo | | | |
 
+> Note (Claude, 2026-12-11, after review F7 and Arundhati's choice): the F-1/CPT, Northeastern OGS and Boston co-op
+> details in this folder are written about the fictional persona Rohan Desai (`persona/…json`: Northeastern MS, Boston).
+> Two first-person lines were reworded to the persona; older local commits keep the original wording.
+
 ## 2. Owners [ARUNDHATI]
 Who decides what the agent may do? Who can pause it, and how (the exact command / file)?
 

@@ -68,6 +68,12 @@ Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-11 ~20:05 UTC, fresh subagent, did 
 | F2 | Genuine | reproduced it myself: an unofficial host was released |
 | F3 | Genuine | (my earlier verdict) |
 | F4 | Partly genuine (chose option B: "timeline is right, but the gate still did what I predicted: blocked a dead posting") | 8421434 404 at ≤19:24:57; proposal 19:25:37; my yes 19:34:01 |
+| F5 | Partly genuine (option A: "'mostly the pay rule' is overstated, but dead postings were never tested at the shortlist stage") | recomputed breakdown: 13/20 hit the defer rule; 16/20 still skipped without it; 0 dead cases passed the filter |
+| F6 | Genuine limitation (option A: "a typed name isn't proof it was me") — also a Gap Account item | gate.py `record_decision` compares a string; run.py checks isatty |
+| F7 | Genuine; chose persona wording, no history scrub (option A) | the 2 first-person lines reworded to the persona on 2026-12-11; older local commits keep the original wording |
+| F8 | Genuine for "opt in" (reproduced) and redirects; G4 redundant and weak link phrases are minor and acknowledged (option A) | 02-my-reproduction.txt; collect.fetch uses urlopen (follows redirects) |
+
+> F5–F8 picked by Arundhati from options Claude wrote in chat ("A, A, A, A"), 2026-12-11.
 
 ## 4. Gap Account — what a reviewer of that kind could never reach [ARUNDHATI]
 For each gap: would a better prompt, a second run or more evidence close it (contingent), or does it need me (situated)?
