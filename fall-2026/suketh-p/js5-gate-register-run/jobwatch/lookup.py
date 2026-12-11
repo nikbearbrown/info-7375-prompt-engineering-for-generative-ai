@@ -221,8 +221,7 @@ def _classify(item, response):
 
 def run(*, root, run_id, approval, fetch, clock, sleep, wall,
         interval=INTERVAL_SECONDS, request_seconds=REQUEST_SECONDS):
-    root = Path(root).resolve()
-    reader = Files(Policy(root, run_id, ()))
+    reader = Files(Policy(root, run_id, ()))       # Policy resolves the root itself
     try:
         if reader.exists(f"runs/{run_id}/trace.json"):
             return _refused(run_id, "this run ID has already run; an approval is single-use")
