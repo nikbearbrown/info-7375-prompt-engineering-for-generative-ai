@@ -444,5 +444,39 @@ class DecideTest(unittest.TestCase):
         self.assertEqual(list(self.root.iterdir()), [])
 
 
+class AfterTheCodeTest(unittest.TestCase):
+    """Written after jobwatch/gate.py was committed (73a4eff9), so these tests pass on it.
+
+    Statement sweep 3 (evidence/test-runs/2026-12-11-statement-sweep-3.txt) found four statements
+    that no test needed. Three are the checks that a posting, a check and a check's evidence are
+    dicts: the malformed cases above give text in those places, and the field check that follows
+    each one refuses text anyway. A list of the right field names gets past that field check. The
+    fourth is the general deferral for "unverified" liveness: on Greenhouse and Ashby, each board's
+    own rule defers it too, so only a board without a rule of its own shows that it is needed."""
+
+    def test_a_list_of_field_names_is_refused_where_a_dict_belongs(self):
+        cases = {
+            "each posting must be a dict": [["board", "key", "title", "location", "url"]],
+            "the live check must be a dict": [dict(item(), checks=dict(item()["checks"],
+                                                                       live=["status", "checked_at", "evidence"]))],
+            "the pay check's evidence must be a dict": [item(pay={"evidence": ["path", "sha256"]})],
+        }
+        for message, items in cases.items():
+            with self.subTest(message), self.assertRaisesRegex(ValueError, message):
+                gate.new_proposal("P-TEST-1", items=items, scope=copy.deepcopy(SCOPE), issued_at=ISSUED)
+
+    def test_unverified_liveness_is_deferred_on_a_board_without_a_rule_of_its_own(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        scope = dict(copy.deepcopy(SCOPE), boards=SCOPE["boards"] + ["lever/example"])
+        posting = dict(item("7", board="lever/example", live={"status": "unverified"}),
+                       url="https://jobs.lever.co/example/7")
+        proposal = gate.new_proposal("P-TEST-1", items=[posting], scope=scope, issued_at=ISSUED)
+        result = gate.decide(proposal, decision_for(proposal), root=Path(folder.name), now=NOW)
+        self.assertEqual(result["outcome"], "DEFERRED", result["reasons"])
+        self.assertIn(f"lever/example 7: liveness unverified (checked {CHECKED})", result["reasons"])
+        self.assertFalse((Path(folder.name) / "approved").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
