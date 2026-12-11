@@ -76,6 +76,7 @@ class PacketLinksTest(unittest.TestCase):
         code, out, _ = self.check()
         self.assertEqual(code, 1, out)
         self.assertIn("ISSUE evidence.md -> ../REGISTER.md: empty phrase", out)
+        self.assertNotIn("OK evidence.md -> ../REGISTER.md", out)
 
     def test_a_missing_target_fails(self):
         self.packet_with("See [the gate](../GATE.md).",
@@ -170,6 +171,29 @@ class PacketLinksTest(unittest.TestCase):
         code, _, err = self.check()
         self.assertEqual(code, 2)
         self.assertIn("usage:", err)
+
+    # The two tests below were written after checks/packet_links.py was committed (66e94539).
+    # A sweep that replaced each statement with `pass` found five statements no test needed;
+    # evidence/test-runs/README.md records the sweep and the rerun that shows each one needed.
+
+    def test_the_packet_folder_must_be_the_one_argument(self):
+        for args in ((), (str(self.root / "nowhere"),), (str(self.packet), str(self.packet))):
+            with self.subTest(args=args):
+                done = subprocess.run([sys.executable, "-I", str(CHECKER), *args],
+                                      capture_output=True, text=True)
+                self.assertEqual(done.returncode, 2, done.stdout + done.stderr)
+                self.assertIn("usage:", done.stderr)
+
+    def test_the_last_line_counts_each_kind_of_link(self):
+        web = "https://youtu.be/example"
+        self.packet_with(f"See [the register](../REGISTER.md), [its owner](../REGISTER.md#register) "
+                         f"and [the policy video]({web}).",
+                         [{"in": "evidence.md", "to": "../REGISTER.md", "says": "is the student"},
+                          {"in": "evidence.md", "to": "../REGISTER.md#register", "says": "  "},
+                          {"in": "evidence.md", "to": web, "says": "AI Policy"}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertEqual(out.splitlines()[-1], "links: 1 confirmed, 1 issues, 1 not opened")
 
 
 if __name__ == "__main__":
