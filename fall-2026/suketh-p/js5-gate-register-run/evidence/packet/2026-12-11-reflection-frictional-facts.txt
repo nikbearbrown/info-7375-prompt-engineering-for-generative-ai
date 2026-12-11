@@ -1,0 +1,259 @@
+$ date: 2026-12-11 18:29:50 EST
+$ python3 --version: Python 3.12.7
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -B -I - <<'EOF'   # each statement of fact in the student's packet/transfer-reflection.md and FRICTIONAL.md entries 2 to 5 (pasted 18:24:06 EST) beside its record; Claude Code's check, before the commit
+"""Each statement of fact in the student's packet/transfer-reflection.md and FRICTIONAL.md
+entries 2 to 5 (pasted 18:24:06 EST), beside the saved record it rests on. Commit citations
+are counted apart. The student's own views, reasons and intentions are listed last, unchecked:
+no file can show them. Standard library only; it imports nothing from the agent."""
+import gzip, hashlib, json, re, subprocess
+from pathlib import Path
+
+REFLECTION = " ".join(Path("packet/transfer-reflection.md").read_text(encoding="utf-8").split())
+FRICTIONAL = Path("FRICTIONAL.md").read_text(encoding="utf-8")
+ENTRIES = " ".join(FRICTIONAL[FRICTIONAL.index("## Entry 2"):].split())
+counts = {"fact": [0, 0], "commit": [0, 0]}
+
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def answer(run, item):
+    return json.loads(gzip.decompress(Path(run, item["raw"]).read_bytes()))
+
+
+def files_in(commit):
+    out = subprocess.run(["git", "show", "--name-only", "--format=", commit],
+                         capture_output=True, text=True, check=True).stdout
+    return [line.split("js5-gate-register-run/", 1)[-1] for line in out.splitlines() if line]
+
+
+def show(text, statement, record, holds, kind="fact"):
+    assert statement in text, statement
+    counts[kind][0 if holds else 1] += 1
+    label = ("MATCHES  " if holds else "DIFFERS  ") if kind == "fact" else ("CITED OK " if holds else "CITED NO ")
+    print(f"{label}{statement}\n         record: {record}")
+
+
+R5, R6, PLANTED = "runs/2026-12-11-shortlist-1", "runs/2026-12-11-recheck-1", "failure/planted/runs/PLANTED-2026-12-11-shortlist-1"
+r5, r6 = load(R5 + "/trace.json")["items"], load(R6 + "/trace.json")["items"]
+(planted,) = [i for i in load(PLANTED + "/trace.json")["items"] if i["key"] == "8546367002"]
+planted_raw = gzip.decompress(Path(PLANTED, planted["raw"]).read_bytes())
+results = Path("eval/RESULTS.md").read_text(encoding="utf-8")
+rows = {cells[0]: cells for cells in ([c.strip("| ") for c in line.split(" | ")]
+                                      for line in results.splitlines() if line.startswith("| E"))}
+labels = {l["eval_id"]: l["label"] for l in load("eval/labels.json")["labels"]}
+pasted = Path("evidence/live/2026-12-11-decisions-as-pasted.txt").read_text(encoding="utf-8")
+trigger = Path("evidence/failure/2026-12-11-trigger.txt").read_text(encoding="utf-8")
+receipts = [json.loads(l) for l in Path("proposals/decisions.jsonl").read_text(encoding="utf-8").splitlines()]
+planted_receipts = [json.loads(l) for l in Path("failure/planted/proposals/decisions.jsonl").read_text(encoding="utf-8").splitlines()]
+d1, d2 = load("proposals/decisions/D-2026-12-11-1.json"), load("proposals/decisions/D-2026-12-11-2.json")
+p1, p2 = load("proposals/P-2026-12-11-1.json"), load("proposals/P-2026-12-11-2.json")
+report = " ".join(Path("REPORT.md").read_text(encoding="utf-8").split())
+
+print("== packet/transfer-reflection.md")
+same_eight = [i["key"] for i in r5] == [i["key"] for i in r6] and len(r5) == 8
+own_urls = all(re.fullmatch(rf"https://boards-api\.greenhouse\.io/v1/boards/[a-z]+/jobs/{i['key']}", i["url"]) and i["board"].startswith("greenhouse/") for i in r5 + r6)
+show(REFLECTION, "R5 and R6 checked the same eight Greenhouse postings at their individual URLs.",
+     f"R5 and R6 traces: the same {len(r5)} keys in the same order: {same_eight}; every item a greenhouse board at .../jobs/<its key>: {own_urls}",
+     same_eight and own_urls)
+named = all(i["status"] == 200 and str(answer(run, i)["id"]) == i["key"] for run, items in ((R5, r5), (R6, r6)) for i in items)
+show(REFLECTION, "Each response named the expected posting",
+     f"R5 and R6: {len(r5) + len(r6)} saved answers, each HTTP 200 with an id equal to its planned key: {named}", named)
+unchanged = {pid: "every posting came back unchanged" in Path(f"proposals/rechecks/2026-12-11-recheck-1--{pid}.md").read_text(encoding="utf-8") for pid in ("P-2026-12-11-1", "P-2026-12-11-2")}
+show(REFLECTION, "R6 found no change in the details the proposals relied on.",
+     f"proposals/rechecks/, 'every posting came back unchanged': {unchanged}", all(unchanged.values()))
+deferred = [r for r in planted_receipts if r["proposal_id"] == "P-PLANTED-2026-12-11-1"]
+show(REFLECTION, "The gate left the proposal waiting for a decision.",
+     f"failure/planted/proposals/decisions.jsonl, P-PLANTED-2026-12-11-1: {[(r['outcome'], r['decision_id']) for r in deferred]}",
+     [(r["outcome"], r["decision_id"]) for r in deferred] == [("DEFERRED", None)])
+hash_ok = hashlib.sha256(planted_raw).hexdigest() == planted["sha256"]
+caught = "recorded open, but the saved answer names posting 8324875002" in trigger
+show(REFLECTION, "The separate check caught that the HTTP 200 response belonged to another posting, even though the hash matched.",
+     f"planted trace: HTTP {planted['status']}, planned key {planted['key']}, the saved answer's id {json.loads(planted_raw)['id']}, its SHA-256 equal to the trace's: {hash_ok}; the trigger log's lookup check: 'recorded open, but the saved answer names posting 8324875002': {caught}",
+     planted["status"] == 200 and hash_ok and caught and str(json.loads(planted_raw)["id"]) != planted["key"])
+unknown = "greenhouse/databricks 8546367002: sponsorship unknown and not acknowledged in the decision" in pasted
+show(REFLECTION, "For the Databricks posting I approved, sponsorship remained unknown.",
+     f"gate output on D-2026-12-11-1: 'sponsorship unknown and not acknowledged in the decision': {unknown}; D-2026-12-11-2 acknowledged: {d2['acknowledged']}",
+     unknown and d2["acknowledged"] == ["greenhouse/databricks 8546367002"])
+chip = None
+for raw in sorted(Path("runs/2026-12-11-live-1/raw").glob("greenhouse-anthropic*")):
+    for job in json.loads(gzip.decompress(raw.read_bytes())).get("jobs", []):
+        if str(job["id"]) == "5500970008":
+            chip = job["content"]
+show(REFLECTION, "The chip design posting passed the keyword filter, but the actual work called for RTL and tapeout experience.",
+     f"eval/RESULTS.md E09 {rows['E09'][2]!r}: filter v0.2 {rows['E09'][4]!r}; the captured posting mentions RTL: {'RTL' in chip}, tapeout: {'tapeout' in chip}",
+     rows["E09"][4] == "kept" and "RTL" in chip and "tapeout" in chip)
+
+print("\n== FRICTIONAL.md, entries 2 to 5")
+show(ENTRIES, "I kept the Security Data Engineer and RL Research Engineer roles",
+     f"E02 {rows['E02'][2]!r}: {labels['E02']}; E08 {rows['E08'][2]!r}: {labels['E08']}",
+     labels["E02"] == labels["E08"] == "keep")
+show(ENTRIES, "I skipped the molecular design and chip design roles",
+     f"E07 {rows['E07'][2]!r}: {labels['E07']}; E09 {rows['E09'][2]!r}: {labels['E09']}",
+     labels["E07"] == labels["E09"] == "skip")
+show(ENTRIES, "The filter kept both of those skips, and the later checks escalated them on sponsorship.",
+     f"E07 and E09: filter v0.2 {rows['E07'][4]!r}, {rows['E09'][4]!r}; agent verdicts {rows['E07'][5]!r}, {rows['E09'][5]!r}; reasons: 'E07: sponsorship wording is hedged' {'- E07: sponsorship wording is hedged' in results}, 'E09: ...' {'- E09: sponsorship wording is hedged' in results}",
+     rows["E07"][4] == rows["E09"][4] == "kept" and rows["E07"][5] == rows["E09"][5] == "escalate" and "- E07: sponsorship wording is hedged" in results and "- E09: sponsorship wording is hedged" in results)
+counts_line = "Escalated 4, deferred 0, kept 0. False keeps: none. False skips: none."
+show(ENTRIES, "It showed zero false keeps and zero false skips, but four postings were still escalated.",
+     f"eval/RESULTS.md: {counts_line!r}: {counts_line in results}", counts_line in results)
+escalated = {e: labels[e] for e, cells in rows.items() if cells[5] == "escalate"}
+show(ENTRIES, "I had put two on each side.",
+     f"the escalated postings and the student's labels: {escalated}",
+     sorted(escalated.values()) == ["keep", "keep", "skip", "skip"])
+show(ENTRIES, "Evidence in `cc489cd7` and `c5e3ac19`.",
+     f"cc489cd7 holds eval/labels.json: {'eval/labels.json' in files_in('cc489cd7')}; c5e3ac19 holds eval/RESULTS.md: {'eval/RESULTS.md' in files_in('c5e3ac19')}",
+     "eval/labels.json" in files_in("cc489cd7") and "eval/RESULTS.md" in files_in("c5e3ac19"), kind="commit")
+d1_receipt = [r["outcome"] for r in receipts if r["decision_id"] == "D-2026-12-11-1"]
+show(ENTRIES, "I approved the first batch of eight and got `ESCALATED` back.",
+     f"P-2026-12-11-1: {len(p1['items'])} postings; D-2026-12-11-1: verdict {d1['verdict']!r}; its receipt: {d1_receipt}",
+     len(p1["items"]) == 8 and d1["verdict"] == "approve" and d1_receipt == ["ESCALATED"])
+block = pasted.split("gate P-2026-12-11-1: ESCALATED", 1)[1].split("decision saved", 1)[0]
+hedged = block.count("sponsorship wording is hedged")
+show(ENTRIES, "Seven postings had qualified sponsorship wording, so my approval didn’t clear the batch.",
+     f"the gate's answer to D-2026-12-11-1, as pasted: {hedged} postings 'sponsorship wording is hedged' (the record's word), and ESCALATED",
+     hedged == 7)
+d2_receipt = [r["outcome"] for r in receipts if r["decision_id"] == "D-2026-12-11-2"]
+show(ENTRIES, "approved the one Databricks role after acknowledging that its sponsorship status was unknown.",
+     f"P-2026-12-11-2: {[i['board'] + ' ' + i['key'] for i in p2['items']]}; D-2026-12-11-2: verdict {d2['verdict']!r}, acknowledged {d2['acknowledged']}; its receipt: {d2_receipt}. The request for a smaller proposal is the student's account: no file records it",
+     len(p2["items"]) == 1 and d2["verdict"] == "approve" and d2_receipt == ["APPROVED"] and d2["acknowledged"] == ["greenhouse/databricks 8546367002"])
+refused = "--decision-id D-2026-12-11-2 --verdict refuse" in pasted and "refused: proposals/decisions/D-2026-12-11-2.json exists; a decision ID is single-use" in pasted
+show(ENTRIES, "I then tried the refusal command with the same decision ID. It rejected the reuse.",
+     f"as pasted: '--decision-id D-2026-12-11-2 --verdict refuse', then 'refused: ... a decision ID is single-use': {refused}", refused)
+one_each = all(isinstance(r["proposal_id"], str) for r in receipts) and all(r["decision_id"] is None or isinstance(r["decision_id"], str) for r in receipts)
+show(ENTRIES, "The receipt belongs to one decision on one proposal",
+     f"proposals/decisions.jsonl: {[(r['decision_id'], r['proposal_id']) for r in receipts]} (the first is the gate's check, with no decision)", one_each)
+show(ENTRIES, "Evidence in `46f7898e`.",
+     f"46f7898e holds the decisions as pasted and both decisions: {sorted(f for f in files_in('46f7898e') if 'decision' in f)}",
+     {"evidence/live/2026-12-11-decisions-as-pasted.txt", "proposals/decisions/D-2026-12-11-1.json", "proposals/decisions/D-2026-12-11-2.json"} <= set(files_in("46f7898e")), kind="commit")
+show(ENTRIES, "The filename and request URL both included `8546367002`.",
+     f"planted trace: raw {planted['raw']!r}, url {planted['url']!r}",
+     "8546367002" in planted["raw"] and planted["url"].endswith("/8546367002"))
+show(ENTRIES, "The mismatch only became clear when I looked inside the saved response and saw `8324875002`.",
+     f"the saved answer's id: {json.loads(planted_raw)['id']} (when it became clear to the student is the student's account)",
+     json.loads(planted_raw)["id"] == 8324875002)
+show(ENTRIES, "I kept the planted batch on hold.",
+     f"failure/planted/proposals/decisions.jsonl, P-PLANTED-2026-12-11-1: {[(r['outcome'], r['decision_id']) for r in deferred]}; no decision on it",
+     [(r["outcome"], r["decision_id"]) for r in deferred] == [("DEFERRED", None)])
+(r5_item,) = [i for i in r5 if i["key"] == "8546367002"]
+page_print = re.search(r"Fingerprint \(SHA-256\): `([0-9a-f]{64})`", Path("failure/planted/proposals/P-PLANTED-2026-12-11-2.md").read_text(encoding="utf-8")).group(1)
+dp = load("failure/planted/proposals/decisions/D-PLANTED-2026-12-11-2.json")
+approved = [r["outcome"] for r in planted_receipts if r["decision_id"] == "D-PLANTED-2026-12-11-2"]
+show(ENTRIES, "For the recovery, I checked the genuine R5 response against the expected ID, checked the new fingerprint, and recorded a fresh approval.",
+     f"R5's answer for 8546367002 names {answer(R5, r5_item)['id']}; D-PLANTED-2026-12-11-2's fingerprint equals P-PLANTED-2026-12-11-2's: {dp['fingerprint'] == page_print}; its receipt: {approved}. The checking is the student's account",
+     str(answer(R5, r5_item)["id"]) == "8546367002" and dp["fingerprint"] == page_print and approved == ["APPROVED"])
+show(ENTRIES, "Evidence in `da8f6260`, `63ef166f`, and `2fc886d6`.",
+     f"da8f6260 holds the planted trace: {'failure/planted/runs/PLANTED-2026-12-11-shortlist-1/trace.json' in files_in('da8f6260')}; 63ef166f the rebuilt proposal: {'failure/planted/proposals/P-PLANTED-2026-12-11-2.json' in files_in('63ef166f')}; 2fc886d6 the fresh decision: {'failure/planted/proposals/decisions/D-PLANTED-2026-12-11-2.json' in files_in('2fc886d6')}",
+     "failure/planted/runs/PLANTED-2026-12-11-shortlist-1/trace.json" in files_in("da8f6260") and "failure/planted/proposals/P-PLANTED-2026-12-11-2.json" in files_in("63ef166f") and "failure/planted/proposals/decisions/D-PLANTED-2026-12-11-2.json" in files_in("2fc886d6"), kind="commit")
+times = "it answered 200 at its own address at 2026-12-11T16:27:45Z, and the decision at 2026-12-11T16:37:09Z"
+show(ENTRIES, "The report had a successful lookup at 11:27:45 a.m. and my approval at 11:37:09 a.m.",
+     f"REPORT.md: {times!r}: {times in report}; 16:27:45Z and 16:37:09Z are 11:27:45 and 11:37:09 EST; R5's trace: {r5_item['requested_at']}, D-2026-12-11-2 decided at {d2['decided_at']}",
+     times in report and r5_item["requested_at"] == "2026-12-11T16:27:45Z" and d2["decided_at"] == "2026-12-11T16:37:09Z")
+note = subprocess.run(["git", "show", "c19b2361:./packet/audit-note.md"], capture_output=True, text=True, check=True).stdout
+show(ENTRIES, "Evidence in `c19b2361`.",
+     f"c19b2361's packet/audit-note.md holds the prediction about “was live when it was approved.”: {'“was live when it was approved.”' in note}",
+     "“was live when it was approved.”" in note, kind="commit")
+
+print("\n== Not checked: the student's own views, reasons and intentions, which no file can show")
+for sentence in ("I’d use the agent to watch the three public boards and prepare a shortlist for manual review.",
+                 "The planted case is why I’d keep the scope narrow.",
+                 "I’d rely on the shortlist after that source check and my review of the role.",
+                 "What I’d hand over.", "What I’ll keep practising.", "What I’ll always decide myself."):
+    assert sentence in REFLECTION, sentence
+    print("  reflection: " + sentence)
+for sentence in ("because the descriptions showed actual pipeline or ML systems work",
+                 "because I couldn’t map their core work to the persona’s profile",
+                 "The difficult part was reading the eval result correctly.",
+                 "I need to see what happened to those four before I decide how well the shortlist worked.",
+                 "That made the sequence clear to me.", "I can trace exactly which decision produced the list.",
+                 "I’ll carry forward the habit of checking the ID inside the response whenever I rely on a lookup.",
+                 "The phrase I got stuck on was “live when it was approved.”",
+                 "The wording implied we observed the posting at the moment I approved it.",
+                 "I put that in my audit predictions because I want the reviewer to check what each source supports in context, even when the numbers match.",
+                 "I’d write it as a successful lookup within the approval window and give both times."):
+    assert sentence in ENTRIES, sentence
+    print("  Frictional: " + sentence)
+
+print(f"\nstatements of fact: {counts['fact'][0]} match the records, {counts['fact'][1]} differ; "
+      f"commit citations: {counts['commit'][0]} hold what they are cited for, {counts['commit'][1]} do not")
+raise SystemExit(1 if counts["fact"][1] or counts["commit"][1] else 0)
+EOF
+== packet/transfer-reflection.md
+MATCHES  R5 and R6 checked the same eight Greenhouse postings at their individual URLs.
+         record: R5 and R6 traces: the same 8 keys in the same order: True; every item a greenhouse board at .../jobs/<its key>: True
+MATCHES  Each response named the expected posting
+         record: R5 and R6: 16 saved answers, each HTTP 200 with an id equal to its planned key: True
+MATCHES  R6 found no change in the details the proposals relied on.
+         record: proposals/rechecks/, 'every posting came back unchanged': {'P-2026-12-11-1': True, 'P-2026-12-11-2': True}
+MATCHES  The gate left the proposal waiting for a decision.
+         record: failure/planted/proposals/decisions.jsonl, P-PLANTED-2026-12-11-1: [('DEFERRED', None)]
+MATCHES  The separate check caught that the HTTP 200 response belonged to another posting, even though the hash matched.
+         record: planted trace: HTTP 200, planned key 8546367002, the saved answer's id 8324875002, its SHA-256 equal to the trace's: True; the trigger log's lookup check: 'recorded open, but the saved answer names posting 8324875002': True
+MATCHES  For the Databricks posting I approved, sponsorship remained unknown.
+         record: gate output on D-2026-12-11-1: 'sponsorship unknown and not acknowledged in the decision': True; D-2026-12-11-2 acknowledged: ['greenhouse/databricks 8546367002']
+MATCHES  The chip design posting passed the keyword filter, but the actual work called for RTL and tapeout experience.
+         record: eval/RESULTS.md E09 'Frontend Chip Design Engineer': filter v0.2 'kept'; the captured posting mentions RTL: True, tapeout: True
+
+== FRICTIONAL.md, entries 2 to 5
+MATCHES  I kept the Security Data Engineer and RL Research Engineer roles
+         record: E02 'Security Data Engineer': keep; E08 'Research Engineer, Machine Learning (Reinforcement Learning)': keep
+MATCHES  I skipped the molecular design and chip design roles
+         record: E07 'Applied AI Engineer, Beneficial Deployments, Life Sciences (Molecular Design)': skip; E09 'Frontend Chip Design Engineer': skip
+MATCHES  The filter kept both of those skips, and the later checks escalated them on sponsorship.
+         record: E07 and E09: filter v0.2 'kept', 'kept'; agent verdicts 'escalate', 'escalate'; reasons: 'E07: sponsorship wording is hedged' True, 'E09: ...' True
+MATCHES  It showed zero false keeps and zero false skips, but four postings were still escalated.
+         record: eval/RESULTS.md: 'Escalated 4, deferred 0, kept 0. False keeps: none. False skips: none.': True
+MATCHES  I had put two on each side.
+         record: the escalated postings and the student's labels: {'E02': 'keep', 'E07': 'skip', 'E08': 'keep', 'E09': 'skip'}
+CITED OK Evidence in `cc489cd7` and `c5e3ac19`.
+         record: cc489cd7 holds eval/labels.json: True; c5e3ac19 holds eval/RESULTS.md: True
+MATCHES  I approved the first batch of eight and got `ESCALATED` back.
+         record: P-2026-12-11-1: 8 postings; D-2026-12-11-1: verdict 'approve'; its receipt: ['ESCALATED']
+MATCHES  Seven postings had qualified sponsorship wording, so my approval didn’t clear the batch.
+         record: the gate's answer to D-2026-12-11-1, as pasted: 7 postings 'sponsorship wording is hedged' (the record's word), and ESCALATED
+MATCHES  approved the one Databricks role after acknowledging that its sponsorship status was unknown.
+         record: P-2026-12-11-2: ['greenhouse/databricks 8546367002']; D-2026-12-11-2: verdict 'approve', acknowledged ['greenhouse/databricks 8546367002']; its receipt: ['APPROVED']. The request for a smaller proposal is the student's account: no file records it
+MATCHES  I then tried the refusal command with the same decision ID. It rejected the reuse.
+         record: as pasted: '--decision-id D-2026-12-11-2 --verdict refuse', then 'refused: ... a decision ID is single-use': True
+MATCHES  The receipt belongs to one decision on one proposal
+         record: proposals/decisions.jsonl: [(None, 'P-2026-12-11-1'), ('D-2026-12-11-1', 'P-2026-12-11-1'), ('D-2026-12-11-2', 'P-2026-12-11-2')] (the first is the gate's check, with no decision)
+CITED OK Evidence in `46f7898e`.
+         record: 46f7898e holds the decisions as pasted and both decisions: ['evidence/live/2026-12-11-decisions-as-pasted.txt', 'proposals/decisions.jsonl', 'proposals/decisions/D-2026-12-11-1.json', 'proposals/decisions/D-2026-12-11-2.json']
+MATCHES  The filename and request URL both included `8546367002`.
+         record: planted trace: raw 'raw/greenhouse-databricks-8546367002.body.gz', url 'https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8546367002'
+MATCHES  The mismatch only became clear when I looked inside the saved response and saw `8324875002`.
+         record: the saved answer's id: 8324875002 (when it became clear to the student is the student's account)
+MATCHES  I kept the planted batch on hold.
+         record: failure/planted/proposals/decisions.jsonl, P-PLANTED-2026-12-11-1: [('DEFERRED', None)]; no decision on it
+MATCHES  For the recovery, I checked the genuine R5 response against the expected ID, checked the new fingerprint, and recorded a fresh approval.
+         record: R5's answer for 8546367002 names 8546367002; D-PLANTED-2026-12-11-2's fingerprint equals P-PLANTED-2026-12-11-2's: True; its receipt: ['APPROVED']. The checking is the student's account
+CITED OK Evidence in `da8f6260`, `63ef166f`, and `2fc886d6`.
+         record: da8f6260 holds the planted trace: True; 63ef166f the rebuilt proposal: True; 2fc886d6 the fresh decision: True
+MATCHES  The report had a successful lookup at 11:27:45 a.m. and my approval at 11:37:09 a.m.
+         record: REPORT.md: 'it answered 200 at its own address at 2026-12-11T16:27:45Z, and the decision at 2026-12-11T16:37:09Z': True; 16:27:45Z and 16:37:09Z are 11:27:45 and 11:37:09 EST; R5's trace: 2026-12-11T16:27:45Z, D-2026-12-11-2 decided at 2026-12-11T16:37:09Z
+CITED OK Evidence in `c19b2361`.
+         record: c19b2361's packet/audit-note.md holds the prediction about “was live when it was approved.”: True
+
+== Not checked: the student's own views, reasons and intentions, which no file can show
+  reflection: I’d use the agent to watch the three public boards and prepare a shortlist for manual review.
+  reflection: The planted case is why I’d keep the scope narrow.
+  reflection: I’d rely on the shortlist after that source check and my review of the role.
+  reflection: What I’d hand over.
+  reflection: What I’ll keep practising.
+  reflection: What I’ll always decide myself.
+  Frictional: because the descriptions showed actual pipeline or ML systems work
+  Frictional: because I couldn’t map their core work to the persona’s profile
+  Frictional: The difficult part was reading the eval result correctly.
+  Frictional: I need to see what happened to those four before I decide how well the shortlist worked.
+  Frictional: That made the sequence clear to me.
+  Frictional: I can trace exactly which decision produced the list.
+  Frictional: I’ll carry forward the habit of checking the ID inside the response whenever I rely on a lookup.
+  Frictional: The phrase I got stuck on was “live when it was approved.”
+  Frictional: The wording implied we observed the posting at the moment I approved it.
+  Frictional: I put that in my audit predictions because I want the reviewer to check what each source supports in context, even when the numbers match.
+  Frictional: I’d write it as a successful lookup within the approval window and give both times.
+
+statements of fact: 22 match the records, 0 differ; commit citations: 4 hold what they are cited for, 0 do not
+exit=0
+$ finished: 2026-12-11 18:29:51 EST
