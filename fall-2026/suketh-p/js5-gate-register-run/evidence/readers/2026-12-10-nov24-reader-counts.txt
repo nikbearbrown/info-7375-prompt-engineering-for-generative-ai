@@ -1,0 +1,116 @@
+$ date: 2026-12-10 22:08:39 EST
+$ git rev-parse --short HEAD: 7e88e3f2
+$ python3 -B evidence/readers/reader_counts.py runs/2026-11-24-js3-corpus   # Python 3.12.7
+capture: runs/2026-11-24-js3-corpus; greenhouse/anthropic 631, greenhouse/databricks 890, ashby/linear 30
+
+greenhouse/anthropic: 631 postings
+  pay: 544 with at least one range, 87 with none ('no pay stated'); ranges by currency: {'USD': 486, 'GBP': 38, 'EUR': 19, 'CAD': 1}
+  authorization, overall reading: {'hedged': 622, 'ambiguous': 9}
+
+greenhouse/databricks: 890 postings
+  pay: 470 with at least one range, 420 with none ('no pay stated'); ranges by currency: {'USD': 931, 'CAD': 15, 'EUR': 5}
+  authorization, overall reading: {'silent': 850, 'citizen-or-clearance': 36, 'ambiguous': 4}
+
+ashby/linear: 30 postings
+  pay: 12 with at least one range, 18 with none ('no pay stated'); ranges by currency: {'$ (no code)': 12}
+  authorization, overall reading: {'silent': 30}
+
+Ranges under $20,000 at the low end, or with a high end over 3x the low end (each as the posting states it, with the 40 characters before it):
+  greenhouse/anthropic 5474559008 | ase salary for the role. Annual Salary: $1 — $2 USD
+  greenhouse/anthropic 4020350008 | ase salary for the role. Annual Salary: $280,000 — $850,000 USD
+  greenhouse/anthropic 5463598008 | ase salary for the role. Annual Salary: $1 — $2 USD
+  greenhouse/anthropic 5398829008 | ase salary for the role. Annual Salary: £1 — £1 GBP
+  greenhouse/databricks 6866538002 | our page here . SF Bay Area Hourly Rate $54 — $60 USD
+  greenhouse/databricks 7011263002 | our page here . SF Bay Area Hourly Rate $54 — $60 USD
+  greenhouse/databricks 8787352002 | here . Bellevue, Washington Hourly Rate $34 — $42 USD
+  greenhouse/databricks 6883068002 | our page here . SF Bay Area Hourly Rate $54 — $56 USD
+  greenhouse/databricks 6883068002 | here . Bellevue, Washington Hourly Rate $51.50 — $53.50 USD
+  greenhouse/databricks 6865687002 | our page here . SF Bay Area Hourly Rate $54 — $60 USD
+  greenhouse/databricks 6865687002 | here . Bellevue, Washington Hourly Rate $51.50 — $60 USD
+  greenhouse/databricks 6865687002 | benefits listed above. Canada Pay Range $40 — $52 USD
+  greenhouse/databricks 7872746002 | n visit our page here . Local Pay Range $170.40 — $255.60 USD
+  greenhouse/databricks 8815165002 |  visit our page here . Zone 1 Pay Range $311 — $325,000 USD
+  greenhouse/databricks 8815165002 | 350,000 — $375,000 USD Zone 4 Pay Range $380,000 — $4,200,000 USD
+
+Each statement the reader found, by kind (first 150 characters), with the number of postings that carry it:
+
+[sponsors] 2 distinct
+   631 | Visa sponsorship: We do sponsor visas!
+     1 | Visa sponsorship: We do sponsor visas.
+
+[hedged] 1 distinct
+   631 | However, we aren't able to successfully sponsor visas for every role and every candidate.
+
+[does-not-sponsor] 1 distinct
+     3 | Visa Sponsorship: We are not currently able to sponsor visas for fellows.
+
+[citizen-or-clearance] 40 distinct
+     5 | What We Look For Required: Candidates have active Top Secret / Sensitive Compartmented Information (TS/SCI) security clearance.
+     3 | What We're Looking For Minimum Qualifications Required: Candidates have active Top Secret / Sensitive Compartmented Information (TS/SCI) security clea
+     2 | Eligibility for security clearance; existing clearance is an advantage.
+     2 | The Impact You Will Have Own the end-to-end technical strategy for your accounts, from initial discovery through production deployment and consumption
+     2 | This role requires an active Top Secret Clearance, the ability to access and work within a SCIF environment, and residence within the Washington, DC m
+     1 | Active security clearance or willingness to obtain one required.
+     1 | Additional Requirements: U.S. citizenship is required due to Public Sector client-support requirements.
+     1 | Build Strategic Partnerships: Forge deep, collaborative relationships with Security Assurance Team subject matter experts and technical stakeholders t
+     1 | CSQ128R208 PLEASE NOTE: Due to federal contract requirements and client site access obligations, U.S. citizenship and eligibility for a U.S. governmen
+     1 | CSQ128R80 PLEASE NOTE : Due to federal contract requirements and client site access obligations, U.S. citizenship is required to access classified inf
+     1 | CSQ327R219 PLEASE NOTE : Due to federal contract requirements and client site access obligations, U.S. citizenship and eligibility for a U.S. governme
+     1 | CSQ327R224 *Please note: this role requires the elligibility to obtain an active Public Trust, Secret or Top Secret clearance* About Databricks At Dat
+     1 | CSQ327R87 *Please note: this role requires the elligibility to obtain an active Public Trust, Secret or Top Secret clearance* About Databricks At Data
+     1 | CSQ426R15 PLEASE NOTE : Due to federal contract requirements and client site access obligations, U.S. citizenship is required to access classified inf
+     1 | CSQ427R318 PLEASE NOTE : Due to federal contract requirements and client site access obligations, U.S. citizenship is required to access classified in
+     1 | CSQ427R323 PLEASE NOTE : Due to federal contract requirements and client site access obligations, U.S. citizenship is required to access classified in
+     1 | CSQ427R324 PLEASE NOTE : Due to federal contract requirements and client site access obligations, U.S. citizenship is required to access classified in
+     1 | CSQ427R325 PLEASE NOTE : Due to federal contract requirements and client site access obligations, U.S. citizenship is required to access classified in
+     1 | CSQ427R326 Please note: Due to federal contract requirements and client-site access obligations, U.S. citizenship is required .
+     1 | CSQ427R35 PLEASE NOTE : Due to federal contract requirements and client site access obligations, U.S. citizenship is required to access classified inf
+     1 | Candidates must possess an active Top Secret Clearance and reside in the greater Huntsville, Alabama region.
+     1 | Eligibility for security clearance; existing clearance is an advantage, active TS/SCI Full Scope preferred.
+     1 | Eligibility for security clearance; existing clearance is an advantage, active TS/SCI preferred.
+     1 | It requires an active Secret or Top Secret clearance OR the willingness and eligibility to obtain one.
+     1 | Key responsibilities Architect and ship deployments that meet public sector compliance and security requirements, from FedRAMP to classified networks 
+     1 | Key responsibilities Build, lead, and scale a national security sales team covering the DoW and IC, including hiring top talent, setting clear perform
+     1 | Key responsibilities Design and run capability, uplift, and safety evaluations to assess cyber-relevant risk in new models Execute per-release safegua
+     1 | Key responsibilities Develop and execute the GTM strategy for our public sector and nonprofit partnerships through AWS, including co-selling motions, 
+     1 | Key responsibilities Serve as the dedicated technical advisor for one or more national security mission programs, from discovery and evaluation throug
+     1 | PLEASE NOTE : Due to federal contract requirements and client site access obligations, U.S. citizenship and eligibility for a U.S. government secret c
+     1 | PLEASE NOTE: Due to federal contract requirements and client site access obligations, U.S. citizenship and eligibility for a U.
+     1 | Responsibilities Serve as a specialist technical advisor for one or more national security mission programs, from discovery and evaluation through dep
+     1 | S. government secret clearance are required to access classified information.
+     1 | Security Clearance Active Top Secret (TS) and Top Secret/Sensitive Compartmented Information (TS/SCI) security clearance is required (eligibility for 
+     1 | Specifically, this position supports a United States federal, state, and/or local government agency customer and is subject to certain citizenship-bas
+     1 | US Citizenship Required.
+     1 | What We're Looking For Minimum Qualifications Active TS/SCI security clearance.
+     1 | What we look for: Clearance : An active U.S. government security clearance (Secret minimum, Top Secret preferred) and eligibility for SCI.
+     1 | What we look for: Must have an active or current US GOV Secret clearance eligibility; Top Secret preferred.
+     1 | You will make sure that your team is continuously learning and staying in line with the other field functions while consistently exceeding their certi
+
+[unclassified] 26 distinct
+   631 | But if we make you an offer, we will make every reasonable effort to get you a visa, and we retain an immigration lawyer to help with this.
+     6 | The impact you will have: Engage with Solutions Architects to understand the full use case demand plan for prioritized customers Lead the post-technic
+     4 | Candidates with an active Secret or higher clearance are strongly encouraged to apply.
+     3 | To participate in the Fellows program, you need to have or independently obtain full-time work authorization in the UK, the US, or Canada.
+     1 | Active high-level clearance Pay Range Transparency Databricks is committed to fair and equitable compensation practices.
+     1 | Advise on global mobility and immigration matters, including employee transfers, international assignments, work authorization, permanent residence pr
+     1 | Background in AI safety, machine learning security, or technology abuse investigation Experience building and scaling threat detection systems or abus
+     1 | Logistics Requirements: To participate in the Fellows program, you must have work authorization in the US, UK, or Canada and be located in that countr
+     1 | Partner with the APAC public sector sales team to support commercial efforts involving government agency deployments Support and promote public-privat
+     1 | Potential mentors include: Nicholas Carlini Keri Warr Evyatar Ben Asher Keane Lucas Newton Cheng On our Alignment Science and Frontier Red Team blogs,
+     1 | Potential research areas and mentors include: Ruhua Jiang Kaidi Cao Sunny Duan David Brandfonbrener Colt Steele Dino Distefano Will Williams Projects 
+     1 | Responsibilities Define and own Anthropic's public sector go-to-market strategy for France: where we play first, how we win, and what we need to build
+     1 | Responsibilities Detect and investigate attempts to misuse Anthropic's AI systems for cyber operations, including influence operations, malware develo
+     1 | Responsibilities Detect and investigate attempts to misuse Anthropic's AI systems for developing, enhancing, or disseminating CBRN-E weapons, pathogen
+     1 | Responsibilities Own the program for delivering new Claude models into public sector environments: sequencing, dependencies, and tradeoffs across rese
+     1 | Responsibilities Win new business and drive revenue for Anthropic by directly selling to Systems Integrators and ISVs in the public sector space, owni
+     1 | Responsibilities: Drive new business and revenue growth across the Canadian public sector, with the Government of Canada as the primary focus and prov
+     1 | Responsibilities: Drive new business and revenue growth specifically within DoW/IC agencies, owning the full sales cycle from initial outreach through
+     1 | Some portfolios require eligibility for a US security clearance, though most do not.
+     1 | Strong candidates may also have: Roughly 7+ years building and shipping products, or equivalent scope Real intuition for how government operates, earn
+     1 | To meet this legal requirement, citizenship will be verified via a valid passport, or other approved documents, or verified US government clearance.
+     1 | US citizenship and ability to obtain and hold a security clearance [Preferred] Active US security clearance (i.e.
+     1 | What we look for: We are looking for a professional with the following skills and practical experience in: Active Top Secret (TS) Clearance with the a
+     1 | You will complete a live coding assessment and a platform build during the interview Deep expertise in enterprise data architecture: distributed syste
+     1 | You will need to be able to spread the gamut from technical deep dives for engineering & development teams up to business value focused conversations 
+     1 | You will need to spread the gamut from hands-on Claude Code enablement for engineering teams (Train the Trainer, managed configuration as the "paved r
+exit=0
