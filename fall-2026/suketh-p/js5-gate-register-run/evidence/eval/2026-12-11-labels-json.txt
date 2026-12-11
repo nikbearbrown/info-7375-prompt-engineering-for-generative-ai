@@ -1,0 +1,29 @@
+$ date: 2026-12-11 10:52:22 EST
+$ python3 --version: Python 3.12.7
+$ cat labels_json.py   # a one-off script, kept here in full; it only reformats the student's paste
+import hashlib, json, re
+paste_path, candidates_path = "eval/labels-as-received.txt", "eval/candidates.json"
+paste = open(paste_path, "rb").read()
+candidates = {c["eval_id"]: c for c in json.loads(open(candidates_path, encoding="utf-8").read())["candidates"]}
+labels = []
+for line in paste.decode("utf-8").splitlines():
+    match = re.fullmatch(r"(E\d\d): (keep|skip), (.+)", line)
+    assert match, f"not 'E01: keep or skip, reason': {line!r}"
+    eval_id, label, reason = match.groups()
+    labels.append({"eval_id": eval_id, "board": candidates[eval_id]["board"], "key": candidates[eval_id]["key"],
+                   "label": label, "reason": reason})
+assert [l["eval_id"] for l in labels] == sorted(candidates), "one line per candidate, E01 to E12, in order"
+record = {"schema": "js5-eval-labels/1", "labelled_by": "the student",
+          "source": {"path": paste_path, "sha256": hashlib.sha256(paste).hexdigest(), "received_at": "2026-12-11T15:50:56Z"},
+          "candidates": {"path": candidates_path, "sha256": hashlib.sha256(open(candidates_path, "rb").read()).hexdigest()},
+          "labels": labels}
+open("eval/labels.json", "w", encoding="utf-8").write(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+again = json.loads(open("eval/labels.json", encoding="utf-8").read())
+rebuilt = "".join(f"{l['eval_id']}: {l['label']}, {l['reason']}\n" for l in again["labels"])
+assert rebuilt.encode("utf-8") == paste, "labels.json does not rebuild the paste"
+counts = {word: sum(l["label"] == word for l in labels) for word in ("keep", "skip")}
+print(f"{len(labels)} labels: {counts['keep']} keep, {counts['skip']} skip; every line rebuilt from eval/labels.json "
+      f"matches {paste_path} byte for byte (sha256 {record['source']['sha256']})")
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -I labels_json.py   # run from the JS5 folder, network blocked
+12 labels: 2 keep, 10 skip; every line rebuilt from eval/labels.json matches eval/labels-as-received.txt byte for byte (sha256 a18f56d7a6efa3e139126dbccfb870e40f152afa1e8a0b173b43d7062f14c03a)
+exit=0
