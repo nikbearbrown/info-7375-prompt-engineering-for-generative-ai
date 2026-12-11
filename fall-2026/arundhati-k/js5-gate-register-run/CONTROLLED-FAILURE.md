@@ -51,5 +51,7 @@ mistake (JS4 lesson: a model's reading is not a check on itself).
    postings). act after the defer → BLOCKED (`evidence/runs/05-after-defer.txt`, commit `07fff32f`).
 8. **remaining uncertainty:** (a) C-LIVE for Notion re-reads the whole Ashby board, so a listed-but-closed posting would
    still pass; (b) a posting can die between `act` and the moment I open it — the check is only as fresh as its run;
-   (c) the redirect to the search page is consistent with "gone" but I have not compared it with a live posting's link;
+   (c) ~~not compared with a live posting's link~~ — compared 2026-12-11 2:47 PM ET (Arundhati, Safari): the live
+   `https://stripe.com/jobs/search?gh_jid=8039548` opens a "Role details" page (Full Stack Engineer, Support Experience),
+   so a dead id landing on the search page does distinguish gone from live;
    (d) the evidence on the shortlist (C-PAY fail on 8421434) is not used by the gate at all.

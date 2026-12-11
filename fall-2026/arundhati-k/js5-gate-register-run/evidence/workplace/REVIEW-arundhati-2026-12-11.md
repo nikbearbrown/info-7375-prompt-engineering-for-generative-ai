@@ -16,3 +16,10 @@ The two Notion postings should be classified as hybrid, not remote. Their suitab
 Acted on (Claude, same day): stripe:8352150 kept as a negative case on the REAL record in
 `tests/test_workplace.py::KnownMiss` (check must stay `unknown`; the claim's wrong `hybrid` is pinned as a known miss,
 not fixed). The Boston location/attendance question is left open for an APPROVAL amendment by Arundhati.
+
+## Finding from Arundhati's browser check (2026-12-11 2:47 PM ET; facts compiled by Claude)
+
+`stripe:8039548` on stripe.com shows "Remote locations: Remote in Canada, Remote in United States" and offices
+Toronto, Chicago, New York, Seattle, South San Francisco. The Greenhouse API record the agent reads has only
+`location: "US"`, `offices: ["US"]`, no metadata. Claim and check both say **unknown** — conservative, not wrong, but
+the remote option is invisible from the allow-listed API. A data-source limit, not a classifier bug (Gap Account item).
