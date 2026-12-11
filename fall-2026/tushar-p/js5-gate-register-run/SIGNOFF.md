@@ -179,5 +179,5 @@ Not claiming:
   - That the sponsorship check is independent of G5 in authorship,
     normalizer, label source or fix.
 
-Signed or withheld: ____________ (name, date)
+Signed or withheld: Signed - Tushar Patel 12/10/26
 ```
