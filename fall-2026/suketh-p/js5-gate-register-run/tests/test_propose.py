@@ -4,11 +4,14 @@ and their evidence. Offline.
 
 Written before the module exists. Every posting, capture and lookup here is made up (SYNTHETIC)."""
 
+import datetime as dt
 import gzip
 import hashlib
 import html
 import io
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -188,6 +191,40 @@ class CommandTest(Project):
                      "- Pay: pay not stated"):
             with self.subTest(line=line):
                 self.assertIn(line, page)
+
+
+class AfterTheCodeTest(Project):
+    """Written after the code, for what statement sweep 5 found (evidence/test-runs/)."""
+
+    def test_an_audit_that_lists_other_postings_than_the_capture_is_refused(self):
+        self.audit.write_text("".join(json.dumps(r) + "\n" for r in AUDIT[:-1]), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "audit"):
+            self.queue()
+
+    def test_the_queue_follows_the_filter_rank_not_the_capture_order(self):
+        reranked = [dict(r, rank=None if r["rank"] is None else 200 - int(r["key"])) for r in AUDIT]
+        self.audit.write_text("".join(json.dumps(r) + "\n" for r in reranked), encoding="utf-8")
+        self.assertEqual([entry["key"] for entry in self.queue()["items"]], QUEUED[::-1])
+
+    def test_without_issued_at_the_proposal_is_issued_now_in_a_new_folder(self):
+        self.write_queue()
+        out = self.root / "new" / "proposals"
+        before = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+        with redirect_stdout(io.StringIO()):
+            propose.main(["proposal", "--id", "P-NOW", "--queue", str(self.queue_file), "--batch", "1",
+                          "--lookups", str(self.earlier), "--persona", str(self.persona), "--out", str(out)])
+        saved = json.loads((out / "P-NOW.json").read_text(encoding="utf-8"))
+        issued = dt.datetime.strptime(saved["issued_at"], gate.TIME_FORMAT).replace(tzinfo=dt.timezone.utc)
+        self.assertLessEqual(before, issued)
+        self.assertLess(issued - before, dt.timedelta(minutes=5))
+        self.assertTrue((out / "P-NOW.md").exists())
+
+    def test_the_module_runs_as_a_command(self):
+        done = subprocess.run([sys.executable, "-B", "-m", "jobwatch.propose", "queue", "--capture", str(self.capture),
+                               "--audit", str(self.audit), "--out", str(self.queue_file)], capture_output=True,
+                              text=True, cwd=Path(__file__).resolve().parent.parent)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertTrue(self.queue_file.exists())
 
 
 if __name__ == "__main__":

@@ -327,5 +327,13 @@ class GateItemTest(Folder):
         self.assertEqual(proposal["items"], [item])
 
 
+class AfterTheCodeTest(Folder):
+    """Written after the code, for what statement sweep 5 found (evidence/test-runs/)."""
+
+    def test_a_capture_folder_given_as_text_is_read_the_same_way(self):
+        run = self.capture()
+        self.assertEqual(postingchecks.read_capture(str(run)), postingchecks.read_capture(run))
+
+
 if __name__ == "__main__":
     unittest.main()

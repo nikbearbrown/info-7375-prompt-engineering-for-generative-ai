@@ -10,6 +10,8 @@ import hashlib
 import html
 import io
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -226,6 +228,66 @@ class CommandTest(Project):
                      "| 3 | greenhouse/alpha 14 | AI Engineer | keep | " + postingchecks.SILENT_NOTE + " |"):
             with self.subTest(line=line):
                 self.assertIn(line, page)
+
+
+class AfterTheCodeTest(Project):
+    """Written after the code, for what statement sweep 5 found (evidence/test-runs/)."""
+
+    def write_audit(self, records):
+        self.audit.write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf-8")
+
+    def test_a_posting_the_filter_holds_for_review_shows_its_review_reasons(self):
+        held = dict(record(11, "review", 1), review_reasons=["location unresolved"])
+        self.write_audit([held] + AUDIT[1:])
+        challenge = self.score()["challenge"]
+        items = {i["eval_id"]: i for i in challenge["items"]}
+        self.assertEqual(items["E02"]["filter"], "review (location unresolved)")
+        self.assertEqual(challenge["filter_alone"]["review"], ["E02"])
+
+    def test_labels_for_other_eval_ids_than_the_candidates_are_refused(self):
+        self.write_labels(tuple(("E06" if e == "E05" else e, k, label) for e, k, label in LABELS))
+        with self.assertRaisesRegex(ValueError, "different eval IDs"):
+            self.score()
+
+    def test_the_run_lists_follow_the_filter_rank_not_the_key(self):
+        self.write_audit([record(11, "kept", 3), record(12, "kept", 4), record(13, "kept", 2), record(14, "kept", 1)])
+        run = self.score()["run"]
+        self.assertEqual([p["key"] for p in run["skipped_beyond_the_filter"]], ["13", "12"])
+        self.assertEqual([(p["rank"], p["key"]) for p in run["not_skipped"]], [(1, "14"), (3, "11")])
+
+    def test_a_row_with_nothing_evaluated_says_so(self):
+        self.write(self.lookups / "trace.json", {"run_id": "lookups", "items": [
+            lookup("11", "open", 200, "2026-12-11T14:43:30Z")]})
+        page = evalscore.markdown(self.score()).splitlines()
+        self.assertIn("| remembered, not in the capture, looked up | 0 | 0 | 0 | 0 | 0 | none evaluated |", page)
+
+    def test_the_page_shows_the_reasons_the_filter_alone_and_the_whole_run(self):
+        page = evalscore.markdown(self.score()).splitlines()
+        for line in ("The agent's reasons:",
+                     "- E01: authorization mismatch (citizen-or-clearance)",
+                     "- E04: " + postingchecks.SILENT_NOTE,
+                     "The filter alone kept E01, E02, E04, held none for review and rejected E05; not in the capture: "
+                     "E03. Labelled skip but kept by the filter: E01, E04. Labelled keep but rejected by the filter: E05.",
+                     "## The whole live run",
+                     "| Postings | Evaluated | Skipped | Escalated | Deferred | Kept | Skipped ÷ evaluated |",
+                     "Target, at least half skipped: met.",
+                     "Skipped by a check after the filter kept them or held them for review: 1.",
+                     "- greenhouse/alpha 13 ML Engineer: authorization mismatch (citizen-or-clearance)",
+                     "Postings in the capture that the agent does not skip, in the filter's rank order:",
+                     "| Rank | Posting | Title | Agent verdict | Reasons |",
+                     "| 1 | greenhouse/alpha 11 | Machine Learning Engineer | escalate | sponsorship wording is hedged |"):
+            with self.subTest(line=line):
+                self.assertIn(line, page)
+
+    def test_the_module_runs_as_a_command(self):
+        out = self.root / "eval-out"
+        done = subprocess.run([sys.executable, "-B", "-m", "jobwatch.evalscore", "--labels", str(self.labels),
+                               "--candidates", str(self.candidates), "--capture", str(self.capture), "--audit",
+                               str(self.audit), "--lookups", str(self.lookups), "--memory", str(self.memory),
+                               "--out", str(out)], capture_output=True, text=True,
+                              cwd=Path(__file__).resolve().parent.parent)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertTrue((out / "RESULTS.md").exists())
 
 
 if __name__ == "__main__":

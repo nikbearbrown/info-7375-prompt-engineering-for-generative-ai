@@ -5,8 +5,11 @@ Written before the module exists. The proposal and every decision here are made 
 no decision in these tests is a person's."""
 
 import contextlib
+import datetime as dt
 import io
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -26,7 +29,7 @@ def item(key):
                        "pay": {"status": "not stated", "passage": "", "evidence": EVIDENCE}}}
 
 
-class DecideTest(unittest.TestCase):
+class Proposal(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -47,6 +50,8 @@ class DecideTest(unittest.TestCase):
         return ["--decision-id", decision_id, "--verdict", "approve", "--fingerprint", fingerprint or self.fingerprint,
                 "--acknowledge", "greenhouse/alpha 1", "--note", "SYNTHETIC: read every check."]
 
+
+class DecideTest(Proposal):
     def test_a_matching_decision_is_saved_and_the_gate_publishes_once(self):
         code, lines = self.main(*self.decision_args())
         self.assertEqual(code, 0)
@@ -99,6 +104,38 @@ class DecideTest(unittest.TestCase):
         code, lines = self.main(*self.decision_args())
         self.assertEqual((code, lines), (1, ["refused: proposals/decisions/D-1.json exists; a decision ID is single-use"]))
         self.assertEqual((self.root / "proposals/decisions/D-1.json").read_bytes(), before)
+
+
+class AfterTheCodeTest(Proposal):
+    """Written after the code, for what statement sweep 5 found (evidence/test-runs/)."""
+
+    def test_the_project_root_is_the_js5_folder(self):
+        self.assertEqual(decide.PROJECT_ROOT, Path(__file__).resolve().parent.parent)
+
+    def test_without_now_the_decision_is_dated_now(self):
+        before = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+        with contextlib.redirect_stdout(io.StringIO()):
+            decide.main(["--proposal", "proposals/P-T.json", *self.decision_args()], root=self.root)
+        saved = json.loads((self.root / "proposals/decisions/D-1.json").read_text(encoding="utf-8"))
+        decided = dt.datetime.strptime(saved["decided_at"], gate.TIME_FORMAT).replace(tzinfo=dt.timezone.utc)
+        self.assertLessEqual(before, decided)
+        self.assertLess(decided - before, dt.timedelta(minutes=5))
+
+    def test_a_decision_without_its_fingerprint_is_refused_before_anything_is_saved(self):
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors), self.assertRaises(SystemExit) as stopped:
+            decide.main(["--proposal", "proposals/P-T.json", "--decision-id", "D-9", "--verdict", "approve"],
+                        root=self.root, now=NOW)
+        self.assertEqual(stopped.exception.code, 2)
+        self.assertIn("a decision needs --decision-id, --verdict and --fingerprint (or use --check)", errors.getvalue())
+        self.assertFalse((self.root / "proposals/decisions").exists())
+
+    def test_the_module_runs_as_a_command(self):
+        done = subprocess.run([sys.executable, "-B", "-m", "jobwatch.decide", "--root", str(self.root), "--proposal",
+                               "proposals/P-T.json", "--check"], capture_output=True, text=True,
+                              cwd=Path(__file__).resolve().parent.parent)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(done.stdout.splitlines()[0], "gate P-T: DEFERRED")
 
 
 if __name__ == "__main__":
