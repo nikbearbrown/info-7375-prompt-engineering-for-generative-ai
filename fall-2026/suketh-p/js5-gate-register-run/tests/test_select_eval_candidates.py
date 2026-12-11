@@ -145,7 +145,8 @@ class SelectorTest(unittest.TestCase):
         refusal = by_key["5"]
         raw = self.root / "runs/today/raw/greenhouse-alpha.body.gz"
         self.assertEqual(refusal["source"], {"path": "runs/today/raw/greenhouse-alpha.body.gz",
-                                             "sha256": hashlib.sha256(raw.read_bytes()).hexdigest(), "index": 4})
+                                             "sha256": hashlib.sha256(gzip.decompress(raw.read_bytes())).hexdigest(),
+                                             "index": 4})
         self.assertEqual(refusal["passages"]["authorization"],
                          ["We are not currently able to sponsor visas for this role."])
         self.assertTrue(refusal["listed_on_capture"])
