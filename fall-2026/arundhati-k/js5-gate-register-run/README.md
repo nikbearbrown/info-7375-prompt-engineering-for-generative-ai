@@ -8,13 +8,14 @@ Network: HTTP GET to `boards-api.greenhouse.io` and `api.ashbyhq.com` only (allo
 
 ## Exact commands (run from this folder)
 ```bash
-python3 -m unittest discover -s tests          # 57 offline tests
+python3 -m unittest discover -s tests          # 64 offline tests
 python3 run.py collect --date YYYY-MM-DD       # LIVE fetch, 3 boards, 3 requests
 python3 run.py propose --date YYYY-MM-DD       # add --seeded for saved data; writes out/proposals/<fp8>.json + .md
 python3 run.py show out/proposals/<fp8>.json   # review sheet + decisions on record
 python3 run.py decide out/proposals/<fp8>.json --decision approve|refuse|defer|escalate --as arundhati-k --note "..."
                                                # a person types the fingerprint prefix at a terminal
-python3 run.py act out/proposals/<fp8>.json    # G1-G5, then a LIVE C-LIVE GET per item; exit 2 if blocked
+python3 run.py act out/proposals/<fp8>.json    # G1-G6, then a LIVE GET per item: live (G5) + text unchanged (G7); exit 2 if blocked
+python3 evidence/review/repro_findings.py        # review findings F1, F2, F8b, offline
 python3 run.py eval --tag NAME                 # eval/cases.json with LIVE C-LIVE
 python3 -m jsagent5.survey_workplace 2026-12-11
 python3 -m jsagent5.claim_graph                # regenerates CLAIM-GRAPH.md from the records
@@ -34,6 +35,13 @@ python3 -m jsagent5.check_links                # opens every packet link, checks
 | 19:43:08 | Arundhati DEFERRED 42d3d934 | human | `approvals/approvals.jsonl` |
 | 19:43 | act → BLOCKED (latest decision defer) | — | `evidence/runs/05-after-defer.txt` |
 | ~19:36–19:39 | workplace survey v1 then v2 on 1,050 postings | saved LIVE snapshot | `evidence/workplace/` |
+| ~20:05 | read-only Claude review, 8 findings | fresh subagent | `evidence/review/01-claude-review-2026-12-11.md` |
+| ~21:20 | Arundhati reproduced F1, F2, F8b | offline, SYNTHETIC | `evidence/review/02-my-reproduction.txt` |
+| 21:33 | tests for the fix, before the fix: 5 fail | offline | `evidence/logs/08-review-fix-tests-before.txt` |
+| 21:34 | fix (G6 URL host, G7 text re-check, case-sensitive acronyms): 64 OK | offline | `evidence/logs/09-tests-after-review-fix.txt` |
+| 21:34 | live text hash == snapshot hash, 2 postings | LIVE, 2 GETs | `evidence/runs/07-live-text-hash-matches-snapshot.txt` |
+| 21:34 | reproduction after the fix: 3 × not reproduced | offline | `evidence/review/03-reproduction-after-fix.txt` |
+| 21:35 | evaluation run 3: 18/20 skipped, fooled by none | cases SEEDED, C-LIVE LIVE | `evidence/eval/eval-2026-12-11-run3-after-review-fix.*` |
 
 Commands marked "run by Claude Code" in the logs were run by Claude Code (claude-opus-5-5); every decision was typed by Arundhati.
 

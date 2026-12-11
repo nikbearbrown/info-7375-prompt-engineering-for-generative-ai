@@ -17,6 +17,8 @@ flowchart LR
   C10["C10"] --> EC10["evidence/logs/03"]
   C11["C11"] --> EC11["the source files"]
   C12["C12"] --> EC12["data/raw/2026-12-11/REPORT.json + listin"]
+  C13["C13"] --> EC13["evidence/eval/eval-2026-12-11-run3-after"]
+  C14["C14"] --> EC14["evidence/review/02, 03; evidence/logs/08"]
   D[Decision: ship / narrow / defer / stop] --> C1 & C2 & C3 & C4 & C9 & C11
 ```
 
@@ -26,14 +28,16 @@ flowchart LR
 | C2 | The agent was fooled by exactly one trap: a changed URL (url-1). | evaluate.run_case | same file | supported | summary.fooled=['url-1'] | Arundhati | no stage checks the URL host; only one URL trap was tried |
 | C3 | No stage enforces location: all 5 non-US traps were skipped for other reasons. | evaluate right_reason | same file | supported | loc-1 skipped by ['triage']; loc-2 skipped by ['filter', 'triage', 'live']; loc-3 skipped by ['filter', 'triage']; loc-4 skipped by ['filter', 'triage']; loc-5 skipped by ['filter', 'triage'] | Arundhati (rule A rejected in JS3) | a non-US posting with pay and topics would be shortlisted |
 | C4 | The controlled failure was caught: acting on the approved SEEDED proposal was blocked because stripe:8421434 returned 404. | gate.authorize G5 C-LIVE | out/acts/7e13f1dd-*.json; evidence/runs/02 | supported | 7e13f1dd-2026-12-11T193407+0000.json: status=blocked; ['G5 C-LIVE fail for stripe:8421434: GET https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8421434 -> 404; live now = False'] | Arundhati (prediction + approval) | C-LIVE is only as fresh as its run |
-| C5 | The blocked approval was a real yes by the owner, typed at her terminal. | run.py decide (tty + prefix) | approvals/approvals.jsonl | supported | approvals.jsonl: [('approve', 'arundhati-k', '2026-12-11T19:34:01+00:00')] | Arundhati | the tty rule is a convention: anyone with shell access could fake a terminal |
+| C5 | The blocked approval was a yes recorded under the owner's name at a terminal. | run.py decide (tty + prefix) | approvals/approvals.jsonl | supported | approvals.jsonl: [('approve', 'arundhati-k', '2026-12-11T19:34:01+00:00')] | Arundhati | review F6: a string + isatty is trust, not proof a person typed it; the tty rule can be faked by anyone with shell access |
 | C6 | An old yes does not carry over: the fresh proposal 42d3d934 was blocked with no approval for its fingerprint. | gate.authorize G1 | out/acts/42d3d934-…193425…json; evidence/runs/04 | supported | 42d3d934-2026-12-11T193425+0000.json: ['G1 no approval for this fingerprint 42d3d934: the proposal changed or was never approved'] | Arundhati | — |
 | C7 | Arundhati deferred 42d3d934 and the gate held it. | run.py decide + authorize G1 | approvals/approvals.jsonl; out/acts/42d3d934-…194317…json; evidence/runs/05 | supported | decisions=[('defer', '2026-12-11T19:43:08+00:00')]; then 42d3d934-2026-12-11T194317+0000.json: ["G1 latest decision for 42d3d934 is 'defer' (2026-12-11T19:43:08+00:00)"] | Arundhati | — |
-| C8 | Changing one posting's text, or editing the proposal file, invalidates a yes. | gate.fingerprint | evidence/logs/03 (named tests) | supported | log 03: test_posting_text_change_changes_fingerprint, test_old_yes_does_not_cover_changed_proposal, test_edited_proposal_file_is_caught all ok | Arundhati (§3 everything shown) | tested on SYNTHETIC fixtures only |
-| C9 | Workplace claim/check disagreements fell from 216 to 1 across 1,050 postings. | jsagent5/workplace.py | evidence/workplace/survey-2026-12-11-v2.txt | supported | postings=1050; old C-REMOTE fails=216; new C-WORKPLACE fails=1 | Arundhati (review: keep the fix) | agreement is not truth: both read the same API; the API hides some remote options (stripe:8039548) |
+| C8 | Changing the proposal (or editing its file) invalidates a yes. | gate.fingerprint | evidence/logs/03 (named tests) | supported | log 03: test_posting_text_change_changes_fingerprint, test_old_yes_does_not_cover_changed_proposal, test_edited_proposal_file_is_caught all ok | Arundhati (§3 everything shown) | narrowed after review F1: before the fix this did NOT cover text changing on the board — see C14; SYNTHETIC fixtures |
+| C9 | Workplace claim/check disagreements fell from 216 to 1 across 1,050 postings. | jsagent5/workplace.py | evidence/workplace/survey-2026-12-11-v2.txt | supported | postings=1050; old C-REMOTE fails=216; new C-WORKPLACE fails=1 | Arundhati (review: keep the fix) | review F3: not independent for Notion/location (same fields); many old fails became 'unknown', not passes; the API hides some remote options (stripe:8039548) |
 | C10 | Only the owner can approve. | gate.record_decision | evidence/logs/03 | supported | log 03: test_only_owner_can_approve ok | Arundhati (§2) | owner is a string in code; no authentication |
 | C11 | The agent never applies, emails, messages, logs in or opens a URL; its only network call is an allow-listed GET. | static scan of jsagent*/ and run.py | the source files | supported | matches: ['jsagent4/collect.py:52'] (expected only the allow-listed GET in collect.fetch) | Arundhati (never-list) | static scan, not a proof; copied JS3/JS4 modules included; the scanner file is excluded |
 | C12 | Both postings in 42d3d934 were on the live board when it was built (2026-12-11 19:34 UTC). | run.py collect (LIVE) | data/raw/2026-12-11/REPORT.json + listing | supported | REPORT fetched_at=2026-12-11T19:34:20+00:00 label=LIVE; 2/2 items in that listing | Arundhati | listed is not open: Ashby may list a closed role; not re-checked since |
+| C13 | After the review fix, evaluation run 3 skipped 18 of 20 and was fooled by none; url-1 is now caught by the URL gate. | run.py eval with gate G6 | evidence/eval/eval-2026-12-11-run3-after-review-fix.json | supported | run3: skipped 18/20, fooled=[], url-1 skipped_by=['url'] | Arundhati (asked for the fix) | location still has no stage (loc-1..5 skipped for other reasons); one URL trap only |
+| C14 | F1, F2 and F8b were reproduced by Arundhati before the fix and are not reproduced after it. | gate G6, G7, case-sensitive acronyms | evidence/review/02, 03; evidence/logs/08 → 09 | supported | 02 (Arundhati, before): 3 reproduced; 03 (after): 3 not reproduced; log 09 F1/F2/F8b tests ok | Arundhati | G7 on real boards checked for 2 postings only (evidence/runs/07); redirects (F8a) not fixed |
 
 ## Unsupported (kept visible, not claimed)
 
@@ -43,4 +47,4 @@ flowchart LR
 
 - **R1** ~~Every shortlisted job is live.~~ — Removed 2026-12-11. The SEEDED shortlist 7e13f1dd had a dead posting (C4), and 'live' is only true at the moment of a check. Replaced by C4 (the gate blocks a dead one) and C12 (listed when built, with a time).
 
-Supported 12/12.
+Supported 14/14.

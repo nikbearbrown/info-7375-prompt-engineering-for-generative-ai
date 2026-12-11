@@ -6,6 +6,8 @@
   §4 refuse/defer/escalate  -> triage()
   §6 10 per sitting         -> BUDGET; the rest go to next_batch
   CONTROLLED-FAILURE        -> authorize() runs C-LIVE (a new GET) on every item at act time; one gone = blocked
+  review F1, F2, F8b (12-11) -> G7 posting text re-hashed at act time; G6 official https host per board; acronyms
+                                case-sensitive (evidence/review/01, reproduced by Arundhati in evidence/review/02)
 
 "Allowed" means only: these URLs may be opened by Arundhati herself. The gate never applies, emails, messages or
 logs in, and it never opens a URL.
@@ -13,6 +15,7 @@ logs in, and it never opens a URL.
 import hashlib
 import json
 import re
+import urllib.parse
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -25,12 +28,33 @@ MARKERS = ("[ARUNDHATI —", "___", "__%")
 REFUSE = re.compile(r"(?i)(security clearance|secret clearance|\bTS/SCI\b|clearance (is )?required|"
                     r"U\.?S\.? citizenship (is )?required|must be a U\.?S\.? citizen|\bU\.?S\.? persons? only\b)")
 # Real work-authorization language (not the word 'sponsor' alone: JS4 C-MENTIONS found 'executive sponsor' false hits)
-AUTH = re.compile(r"(?i)(sponsor(ship)? (a |for )?(visa|work|employment|immigration)|(unable|not able|cannot|do not|"
-                  r"don't|will not|won't)\s+(to\s+)?sponsor|visa sponsorship|work authori[sz]ation|authori[sz]ed to work|"
-                  r"right to work|\bF-?1\b|\bCPT\b|\bOPT\b|\bH-?1B\b)")
+AUTH_WORDS = re.compile(r"(?i)(sponsor(ship)? (a |for )?(visa|work|employment|immigration)|(unable|not able|cannot|do not|"
+                        r"don't|will not|won't)\s+(to\s+)?sponsor|visa sponsorship|work authori[sz]ation|"
+                        r"authori[sz]ed to work|right to work)")
+# Acronyms are case-SENSITIVE (review F8b, 2026-12-11: case-insensitive \bOPT\b escalated "opt in").
+AUTH_ACRONYMS = re.compile(r"\b(F-1|F1 (visa|status|student)|CPT|OPT|H-?1B)\b")
+
+
+class _AuthMatch:
+    @staticmethod
+    def search(text):
+        return AUTH_WORDS.search(text) or AUTH_ACRONYMS.search(text)
+
+
+AUTH = _AuthMatch
 VISA = re.compile(r"(?i)\bvisas?\b")
 CARD_CUES = ("mastercard", "card", "amex", "american express", "issuer", "network", "discover", "payments")
 PAY = re.compile(r"\$\s?\d[\d,]*(\.\d+)?\s?[kK]?\s*(-|–|—|to)\s*\$?\s?\d")
+
+
+# Review F2 (2026-12-11): only these job-page hosts may be released, per board, over https.
+OFFICIAL_HOSTS = {"stripe": {"stripe.com"}, "figma": {"boards.greenhouse.io", "job-boards.greenhouse.io"},
+                  "notion": {"jobs.ashbyhq.com"}}
+
+
+def official_url(posting_id, url):
+    u = urllib.parse.urlparse(url or "")
+    return u.scheme == "https" and (u.hostname or "") in OFFICIAL_HOSTS.get(posting_id.split(":", 1)[0], set())
 
 
 class GateError(Exception):
@@ -160,10 +184,20 @@ def authorize(proposal, log_path, now, live):
             reasons.append("G4 approval scope differs from proposal scope")
     if not reasons:
         for it in proposal["items"]:
-            c = live(it["id"])
+            if not official_url(it["id"], it["url"]):  # G6, review F2
+                reasons.append(f"G6 {it['id']}: {it['url']!r} is not an official job-page host for its board")
+        for it in proposal["items"]:
+            c = dict(live(it["id"]))
+            text = c.pop("text", None)
+            c["text_sha256_now"] = _sha(text) if text is not None else None
             checks.append(c)
             if c["verdict"] != "pass":
                 reasons.append(f"G5 C-LIVE {c['verdict']} for {it['id']}: {c['detail']}")
+            elif text is None:  # G7, review F1: fail closed
+                reasons.append(f"G7 {it['id']}: live check returned no text, cannot confirm text unchanged since approval")
+            elif c["text_sha256_now"] != it.get("text_sha256"):
+                reasons.append(f"G7 {it['id']}: posting text changed since approval "
+                               f"({str(it.get('text_sha256'))[:12]} -> {c['text_sha256_now'][:12]}); needs a fresh proposal and yes")
     status = "blocked" if reasons else "allowed"
     return {"status": status, "fingerprint": fp, "at": now.isoformat(), "reasons": reasons, "live_checks": checks,
             "open": [] if reasons else [i["url"] for i in proposal["items"]]}

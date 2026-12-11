@@ -14,7 +14,7 @@ PAY = "Pay: $120,000 - $150,000."
 
 
 def item(i, rank=3, title="Software Engineer", loc="New York, NY"):
-    return {"id": f"stripe:{i}", "title": title, "location": loc, "url": f"https://example.test/{i}",
+    return {"id": f"stripe:{i}", "title": title, "location": loc, "url": f"https://stripe.com/jobs/search?gh_jid={i}",
             "filter_reason": "kept", "rank": rank, "topics": ["java"],
             "evidence": [{"posting": f"stripe:{i}", "check": "C-PAY", "verdict": "pass", "detail": "x"}]}
 
@@ -26,18 +26,22 @@ def build(n=3):
             "counts": {"evaluated": n, "kept": n, "skipped": 0, "skip_reasons": {}}}
 
 
-def bodies(b, text="Build Java services. " + PAY):
+def bodies(b, text="Build Java services. " + PAY):  # == TEXT
     return {i["id"]: text for i in b["items"]}
 
 
-def live_all(pid):
-    return {"posting": pid, "check": "C-LIVE", "verdict": "pass", "detail": "fake 200"}
+TEXT = "Build Java services. " + PAY
+
+
+def live_all(pid, text=TEXT):
+    return {"posting": pid, "check": "C-LIVE", "verdict": "pass", "detail": "fake 200", "text": text}
 
 
 def dead(gone):
     def f(pid):
         v = "fail" if pid in gone else "pass"
-        return {"posting": pid, "check": "C-LIVE", "verdict": v, "detail": "fake 404" if v == "fail" else "fake 200"}
+        return {"posting": pid, "check": "C-LIVE", "verdict": v, "detail": "fake 404" if v == "fail" else "fake 200",
+                "text": None if v == "fail" else TEXT}
     return f
 
 
@@ -110,7 +114,7 @@ class Predicate(Base):  # APPROVAL §1, §2
     def test_edited_proposal_file_is_caught(self):
         self.approve()
         tampered = copy.deepcopy(self.p)
-        tampered["items"][0]["url"] = "https://example.test/other"   # fingerprint field left as it was
+        tampered["items"][0]["url"] = "https://stripe.com/jobs/search?gh_jid=999"   # fingerprint field left as it was
         r = gate.authorize(tampered, self.log, NOW, live_all)
         self.assertEqual(r["status"], "blocked")
         self.assertIn("fingerprint does not match contents", " ".join(r["reasons"]))
@@ -214,6 +218,54 @@ class MarkersGate(unittest.TestCase):  # Mode Build lesson: the gate runs in cod
         d = Path(tempfile.mkdtemp())
         (d / "APPROVAL.md").write_text("## 2 [ARUNDHATI]\n**Answer:** Only me.\n")
         self.assertEqual(gate.open_markers([d / "APPROVAL.md"]), [])
+
+
+class AfterReview(Base):
+    """Review findings F1, F2, F8(b) (evidence/review/01), reproduced by Arundhati (evidence/review/02).
+    Written 2026-12-11 BEFORE the fix; log 08 shows them failing."""
+    def test_F1_text_changed_on_board_blocks(self):
+        self.approve()
+        r = gate.authorize(self.p, self.log, NOW, lambda pid: live_all(pid, text=TEXT + " Now requires 8+ years."))
+        self.assertEqual(r["status"], "blocked")
+        self.assertIn("text changed since approval", " ".join(r["reasons"]))
+
+    def test_F1_same_text_still_allowed(self):
+        self.approve()
+        self.assertEqual(gate.authorize(self.p, self.log, NOW, live_all)["status"], "allowed")
+
+    def test_F1_live_check_without_text_fails_closed(self):
+        self.approve()
+        r = gate.authorize(self.p, self.log, NOW, lambda pid: dict(live_all(pid), text=None))
+        self.assertEqual(r["status"], "blocked")
+        self.assertIn("cannot confirm text", " ".join(r["reasons"]))
+
+    def test_F2_unofficial_url_blocks(self):
+        b = copy.deepcopy(self.b)
+        b["items"][0]["url"] = "https://stripe-careers.example.test/jobs/1"
+        p = gate.make_proposal(b, bodies(b), NOW)
+        gate.record_decision(p, "approve", gate.OWNER, p["fingerprint"][:8], NOW, self.log)
+        r = gate.authorize(p, self.log, NOW, live_all)
+        self.assertEqual(r["status"], "blocked")
+        self.assertIn("not an official job-page host", " ".join(r["reasons"]))
+        self.assertEqual(r["open"], [])
+
+    def test_F2_official_hosts_for_each_board(self):
+        for board, url in (("stripe", "https://stripe.com/jobs/search?gh_jid=1"),
+                           ("figma", "https://boards.greenhouse.io/figma/jobs/1?gh_jid=1"),
+                           ("notion", "https://jobs.ashbyhq.com/notion/abc")):
+            self.assertTrue(gate.official_url(f"{board}:1", url), url)
+        self.assertFalse(gate.official_url("stripe:1", "https://jobs.ashbyhq.com/notion/abc"))  # right host, wrong board
+        self.assertFalse(gate.official_url("stripe:1", "http://stripe.com/jobs/1"))             # not https
+
+
+class AfterReviewTriage(unittest.TestCase):
+    def test_F8b_opt_in_is_not_work_authorization(self):
+        for t in ("You can opt in to our newsletter.", "Employees may opt out of the plan.", "We opt for simple designs."):
+            self.assertEqual(gate.triage(item(1), t + " " + PAY)[0], "ready", t)
+
+    def test_F8b_upper_case_OPT_and_STEM_OPT_still_escalate(self):
+        for t in ("Candidates on OPT are welcome to apply.", "We support STEM OPT extensions."):
+            self.assertEqual(gate.triage(item(1), t + " " + PAY)[0], "escalate", t)
 
 
 if __name__ == "__main__":

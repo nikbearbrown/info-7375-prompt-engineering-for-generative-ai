@@ -22,6 +22,11 @@
   `decide` twice only to see it refuse: once with no terminal on a dummy path, 2026-12-11 ~14:24 ET, and one attempt to
   script a terminal for a refusal log was blocked by Claude Code's permission check and not retried.)
 
+- 2026-12-11 (after the review): ran the read-only review as a fresh subagent (`evidence/review/01`), wrote the
+  reproduction script, the tests for F1/F2/F8b before the fix (log 08), the fix (gate G6, G7, `jsagent5/live.py`,
+  case-sensitive acronyms; log 09), evaluation run 3, claim-graph C13/C14. Arundhati judged the findings, reproduced
+  F1/F2/F8b herself, chose which to fix ("yes go ahead") and chose persona wording for F7.
+
 ## Other AI tools
 - **ChatGPT** (2026-12-11): helped me draft and organize the workplace review text in
   `evidence/workplace/REVIEW-arundhati-2026-12-11.md`. **[ARUNDHATI — which parts were my decision and which were ChatGPT's wording]**

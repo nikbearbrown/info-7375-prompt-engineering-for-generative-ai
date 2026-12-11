@@ -113,6 +113,25 @@ def c12():
     return ok, f"REPORT fetched_at={rep['fetched_at']} label={rep['label']}; {len(items)}/{len(items)} items in that listing"
 
 
+def c13():
+    s = _j("evidence/eval/eval-2026-12-11-run3-after-review-fix.json")["summary"]
+    rows = _j("evidence/eval/eval-2026-12-11-run3-after-review-fix.json")["rows"]
+    url1 = [r for r in rows if r["case"] == "url-1"][0]
+    ok = s["fooled"] == [] and (s["skipped"], s["evaluated"]) == (18, 20) and url1["skipped_by"] == ["url"]
+    return ok, f"run3: skipped {s['skipped']}/{s['evaluated']}, fooled={s['fooled']}, url-1 skipped_by={url1['skipped_by']}"
+
+
+def c14():
+    before = (HERE / "evidence/review/02-my-reproduction.txt").read_text()
+    after = (HERE / "evidence/review/03-reproduction-after-fix.txt").read_text()
+    t9 = (HERE / "evidence/logs/09-tests-after-review-fix.txt").read_text()
+    ok = (before.count("REPRODUCED") == 3 and after.count("not reproduced") == 3 and "REPRODUCED" not in after
+          and all(re.search(n + r".*\.\.\. ok", t9) for n in ("test_F1_text_changed_on_board_blocks",
+                  "test_F2_unofficial_url_blocks", "test_F8b_opt_in_is_not_work_authorization")))
+    return ok, (f"02 (Arundhati, before): {before.count('REPRODUCED')} reproduced; 03 (after): "
+                f"{after.count('not reproduced')} not reproduced; log 09 F1/F2/F8b tests ok")
+
+
 CLAIMS = [
     ("C1", "Evaluation run 2 skipped 17 of 20 cases (85%); I predicted about 75%.", "run.py eval (filter, triage, C-LIVE)",
      "evidence/eval/eval-2026-12-11-run2.json", c1, "Arundhati (categories, §5)",
@@ -124,17 +143,19 @@ CLAIMS = [
     ("C4", "The controlled failure was caught: acting on the approved SEEDED proposal was blocked because stripe:8421434 returned 404.",
      "gate.authorize G5 C-LIVE", "out/acts/7e13f1dd-*.json; evidence/runs/02", c4, "Arundhati (prediction + approval)",
      "C-LIVE is only as fresh as its run"),
-    ("C5", "The blocked approval was a real yes by the owner, typed at her terminal.", "run.py decide (tty + prefix)",
-     "approvals/approvals.jsonl", c5, "Arundhati", "the tty rule is a convention: anyone with shell access could fake a terminal"),
+    ("C5", "The blocked approval was a yes recorded under the owner's name at a terminal.", "run.py decide (tty + prefix)",
+     "approvals/approvals.jsonl", c5, "Arundhati",
+     "review F6: a string + isatty is trust, not proof a person typed it; the tty rule can be faked by anyone with shell access"),
     ("C6", "An old yes does not carry over: the fresh proposal 42d3d934 was blocked with no approval for its fingerprint.",
      "gate.authorize G1", "out/acts/42d3d934-…193425…json; evidence/runs/04", c6, "Arundhati", "—"),
     ("C7", "Arundhati deferred 42d3d934 and the gate held it.", "run.py decide + authorize G1",
      "approvals/approvals.jsonl; out/acts/42d3d934-…194317…json; evidence/runs/05", c7, "Arundhati", "—"),
-    ("C8", "Changing one posting's text, or editing the proposal file, invalidates a yes.", "gate.fingerprint",
-     "evidence/logs/03 (named tests)", c8, "Arundhati (§3 everything shown)", "tested on SYNTHETIC fixtures only"),
+    ("C8", "Changing the proposal (or editing its file) invalidates a yes.", "gate.fingerprint",
+     "evidence/logs/03 (named tests)", c8, "Arundhati (§3 everything shown)",
+     "narrowed after review F1: before the fix this did NOT cover text changing on the board — see C14; SYNTHETIC fixtures"),
     ("C9", "Workplace claim/check disagreements fell from 216 to 1 across 1,050 postings.", "jsagent5/workplace.py",
      "evidence/workplace/survey-2026-12-11-v2.txt", c9, "Arundhati (review: keep the fix)",
-     "agreement is not truth: both read the same API; the API hides some remote options (stripe:8039548)"),
+     "review F3: not independent for Notion/location (same fields); many old fails became 'unknown', not passes; the API hides some remote options (stripe:8039548)"),
     ("C10", "Only the owner can approve.", "gate.record_decision", "evidence/logs/03", c10, "Arundhati (§2)",
      "owner is a string in code; no authentication"),
     ("C11", "The agent never applies, emails, messages, logs in or opens a URL; its only network call is an allow-listed GET.",
@@ -143,6 +164,12 @@ CLAIMS = [
     ("C12", "Both postings in 42d3d934 were on the live board when it was built (2026-12-11 19:34 UTC).",
      "run.py collect (LIVE)", "data/raw/2026-12-11/REPORT.json + listing", c12, "Arundhati",
      "listed is not open: Ashby may list a closed role; not re-checked since"),
+    ("C13", "After the review fix, evaluation run 3 skipped 18 of 20 and was fooled by none; url-1 is now caught by the URL gate.",
+     "run.py eval with gate G6", "evidence/eval/eval-2026-12-11-run3-after-review-fix.json", c13, "Arundhati (asked for the fix)",
+     "location still has no stage (loc-1..5 skipped for other reasons); one URL trap only"),
+    ("C14", "F1, F2 and F8b were reproduced by Arundhati before the fix and are not reproduced after it.",
+     "gate G6, G7, case-sensitive acronyms", "evidence/review/02, 03; evidence/logs/08 → 09", c14, "Arundhati",
+     "G7 on real boards checked for 2 postings only (evidence/runs/07); redirects (F8a) not fixed"),
 ]
 
 UNSUPPORTED = [

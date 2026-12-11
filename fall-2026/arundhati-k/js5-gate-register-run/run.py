@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from jsagent4 import checks, collect
-from jsagent5 import evaluate, gate, proposal
+from jsagent5 import evaluate, gate, live, proposal
 
 HERE = Path(__file__).resolve().parent
 LOG = HERE / "approvals" / "approvals.jsonl"
@@ -35,8 +35,9 @@ def require_answers():
 
 
 def live_fn(budget):
+    """C-LIVE plus the posting's text (jsagent5/live.py) so act can run G7 (review F1, 2026-12-11)."""
     def f(pid):
-        return checks.check_live({"posting": pid, "kind": "live", "value": True}, budget=budget)
+        return live.live_with_text(pid, budget=budget)
     return f
 
 
