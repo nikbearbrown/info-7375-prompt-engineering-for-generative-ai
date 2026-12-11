@@ -13,6 +13,8 @@
 | E | **Thin numbers.** The 24-hour expiry and the 8-item budget are argued, not measured | APPROVAL.md says "a guess I can defend" |
 | F | **The evaluation set is weaker than it looks.** Its categories were assigned by a rule, and its 5 dead rows were all dropped by the filter before liveness mattered | APPROVAL.md results |
 
+**My confirmation (my words, 2026-12-11):** I read A–F on 2026-12-11. I agree with all six—especially A (the same model family wrote and checked everything) and D (the recheck ignores fields postings.py never reads, like application form questions)—and E ended up being the one thing I actually tested later by timing batch 1 at ~25 minutes.
+
 ---
 
 ## 2. The review
