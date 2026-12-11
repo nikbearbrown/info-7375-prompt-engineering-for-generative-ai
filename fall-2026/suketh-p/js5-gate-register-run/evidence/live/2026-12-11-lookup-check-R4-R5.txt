@@ -1,0 +1,48 @@
+$ date: 2026-12-11 11:43:35 EST
+$ python3 --version: Python 3.12.7
+$ python3 -I checks/lookup_check.py runs/2026-12-11-lookups-1   # independent recomputation, standard library only
+  greenhouse/anthropic 5153924008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5153924008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5211297008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5211297008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5379806008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5379806008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5413374008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5413374008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5421566008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5421566008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5428014008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5428014008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5428898008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5428898008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5454142008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5454142008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5454442008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5454442008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5462557008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5462557008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5469530008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5469530008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5471026008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5471026008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5474559008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5474559008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5482207008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5482207008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5484144008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5484144008; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/anthropic 5409055008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5409055008; HTTP 200; the saved answer names posting 5409055008; SHA-256 matches; recorded open: supported
+  greenhouse/databricks 7069793002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/7069793002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 7841778002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/7841778002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 8029666002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8029666002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 8099343002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8099343002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 8200547002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8200547002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 8211450002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8211450002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 8400563002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8400563002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 8429978002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8429978002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 8687863002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8687863002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 8687869002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8687869002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 8780470002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8780470002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 8788190002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8788190002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 8899923002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8899923002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 8924302002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8924302002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 8937360002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8937360002; HTTP 404; SHA-256 matches; recorded not found: supported
+  greenhouse/databricks 8324875002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8324875002; HTTP 200; the saved answer names posting 8324875002; SHA-256 matches; recorded open: supported
+PASS: every recorded outcome in runs/2026-12-11-lookups-1 agrees with its plan and its saved answer
+exit=0
+$ python3 -I checks/lookup_check.py runs/2026-12-11-shortlist-1   # independent recomputation, standard library only
+  greenhouse/anthropic 4613568008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/4613568008; HTTP 200; the saved answer names posting 4613568008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5198108008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5198108008; HTTP 200; the saved answer names posting 5198108008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5224564008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5224564008; HTTP 200; the saved answer names posting 5224564008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5364804008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5364804008; HTTP 200; the saved answer names posting 5364804008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5424111008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5424111008; HTTP 200; the saved answer names posting 5424111008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5437172008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5437172008; HTTP 200; the saved answer names posting 5437172008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5462966008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5462966008; HTTP 200; the saved answer names posting 5462966008; SHA-256 matches; recorded open: supported
+  greenhouse/databricks 8546367002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8546367002; HTTP 200; the saved answer names posting 8546367002; SHA-256 matches; recorded open: supported
+PASS: every recorded outcome in runs/2026-12-11-shortlist-1 agrees with its plan and its saved answer
+exit=0

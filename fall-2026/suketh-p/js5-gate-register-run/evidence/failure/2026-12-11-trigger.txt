@@ -1,0 +1,21 @@
+$ date: 2026-12-11 11:44:15 EST
+$ python3 --version: Python 3.12.7
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -B failure/trigger.py   # PLANTED: the predicted failure, triggered on purpose, offline
+PLANTED greenhouse/databricks 8546367002: answer c545631910d6… replaced by 5ae10726b994… (8324875002's own, from runs/2026-12-11-lookups-1/raw/greenhouse-databricks-8324875002.body.gz); outcome left as open
+proposal P-PLANTED-2026-12-11-1: the agent's live check says live, checked 2026-12-11T16:27:45Z, evidence failure/planted/runs/PLANTED-2026-12-11-shortlist-1/raw/greenhouse-databricks-8546367002.body.gz (5ae10726b994…)
+  fingerprint (SHA-256): 0a6445efe213f79510f95bd10aa8dcdaaa12127f52c278b78f2911ccd157fee6
+gate P-PLANTED-2026-12-11-1 (no decision, under failure/planted): DEFERRED
+  - awaiting the approver's decision
+  - greenhouse/databricks 8546367002: sponsorship unknown and not acknowledged in the decision
+exit=0
+$ python3 -I checks/lookup_check.py failure/planted/runs/PLANTED-2026-12-11-shortlist-1   # the independent check on the planted run
+  greenhouse/anthropic 4613568008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/4613568008; HTTP 200; the saved answer names posting 4613568008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5198108008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5198108008; HTTP 200; the saved answer names posting 5198108008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5224564008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5224564008; HTTP 200; the saved answer names posting 5224564008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5364804008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5364804008; HTTP 200; the saved answer names posting 5364804008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5424111008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5424111008; HTTP 200; the saved answer names posting 5424111008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5437172008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5437172008; HTTP 200; the saved answer names posting 5437172008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5462966008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5462966008; HTTP 200; the saved answer names posting 5462966008; SHA-256 matches; recorded open: supported
+FLAG greenhouse/databricks 8546367002: recorded open, but the saved answer names posting 8324875002 (its own address: https://databricks.com/company/careers/open-positions/job?gh_jid=8324875002), not the planned posting 8546367002; its SHA-256 matches the trace
+FAIL: 1 recorded outcome(s) in failure/planted/runs/PLANTED-2026-12-11-shortlist-1 not supported by the plan and the saved answers
+exit=1
