@@ -1,0 +1,130 @@
+$ date '+%Y-%m-%d %H:%M:%S %Z'
+2026-12-11 18:21:51 EST
+exit=0
+
+$ python3 --version
+Python 3.12.7
+exit=0
+
+$ git log -1 --format='%H %ad %s' --date=format:'%Y-%m-%d %H:%M:%S'
+4027d595dbdf4e9028d21d432c620a40a76beba1 2026-12-11 17:30:28 docs(js5): the brief with the student's two changes; the packet, README and SOURCES record the predictions and the revised recovery review
+exit=0
+
+$ cat /private/tmp/claude-501/s/582769594201/scratchpad/review-before-time.txt
+2026-12-11 17:43:05 EST
+exit=0
+
+$ stat -f '%Sm  %z bytes  %N' -t '%Y-%m-%d %H:%M:%S' /private/tmp/claude-501/s/582769594201/scratchpad/review-before-head.txt /private/tmp/claude-501/s/582769594201/scratchpad/review-before-status.txt /private/tmp/claude-501/s/582769594201/scratchpad/review-before-files.sha /private/tmp/claude-501/s/582769594201/scratchpad/review-after-head.txt /private/tmp/claude-501/s/582769594201/scratchpad/review-after-status.txt /private/tmp/claude-501/s/582769594201/scratchpad/review-after-files.sha
+2026-12-11 17:43:04  41 bytes  /private/tmp/claude-501/s/582769594201/scratchpad/review-before-head.txt
+2026-12-11 17:43:04  0 bytes  /private/tmp/claude-501/s/582769594201/scratchpad/review-before-status.txt
+2026-12-11 17:43:05  49310 bytes  /private/tmp/claude-501/s/582769594201/scratchpad/review-before-files.sha
+2026-12-11 18:09:58  41 bytes  /private/tmp/claude-501/s/582769594201/scratchpad/review-after-head.txt
+2026-12-11 18:09:58  0 bytes  /private/tmp/claude-501/s/582769594201/scratchpad/review-after-status.txt
+2026-12-11 18:09:58  49310 bytes  /private/tmp/claude-501/s/582769594201/scratchpad/review-after-files.sha
+exit=0
+
+$ cat /private/tmp/claude-501/s/582769594201/scratchpad/review-before-head.txt /private/tmp/claude-501/s/582769594201/scratchpad/review-after-head.txt
+4027d595dbdf4e9028d21d432c620a40a76beba1
+4027d595dbdf4e9028d21d432c620a40a76beba1
+exit=0
+
+$ cp /private/tmp/claude-501/s/582769594201/scratchpad/review-before-files.sha evidence/packet/2026-12-11-review-files-before.sha
+exit=0
+
+$ cp /private/tmp/claude-501/s/582769594201/scratchpad/review-after-files.sha evidence/packet/2026-12-11-review-files-after.sha
+exit=0
+
+$ shasum -a 256 /private/tmp/claude-501/s/582769594201/scratchpad/review-before-files.sha /private/tmp/claude-501/s/582769594201/scratchpad/review-after-files.sha evidence/packet/2026-12-11-review-files-before.sha evidence/packet/2026-12-11-review-files-after.sha
+91f147cfa92ed852b59487d6548d2d3192eb4511ddda78cb1394f45a34d6492a  /private/tmp/claude-501/s/582769594201/scratchpad/review-before-files.sha
+91f147cfa92ed852b59487d6548d2d3192eb4511ddda78cb1394f45a34d6492a  /private/tmp/claude-501/s/582769594201/scratchpad/review-after-files.sha
+91f147cfa92ed852b59487d6548d2d3192eb4511ddda78cb1394f45a34d6492a  evidence/packet/2026-12-11-review-files-before.sha
+91f147cfa92ed852b59487d6548d2d3192eb4511ddda78cb1394f45a34d6492a  evidence/packet/2026-12-11-review-files-after.sha
+exit=0
+
+$ shasum -a 256 '../../../../Assignment 10/evidence/2026-12-11-reviewer-transcript.jsonl'
+d7e833f4ab84c69bf75c158ca5f567a42a789eebd2e7a5f196efd76b912b960d  ../../../../Assignment 10/evidence/2026-12-11-reviewer-transcript.jsonl
+exit=0
+
+$ python3 -B -I evidence/packet/review_integrity.py evidence/packet/2026-12-11-review-files-before.sha evidence/packet/2026-12-11-review-files-after.sha 4027d595 '../../../../Assignment 10/evidence/2026-12-11-reviewer-transcript.jsonl' evidence/packet/2026-12-11-review-brief.txt evidence/packet/2026-12-11-review-report.txt
+1. The file lists before and after the review
+   before: 453 files; after: 453 files; identical, byte for byte: True
+
+2. The files of commit 4027d595 against the list after the review
+   files in the commit: 451; same SHA-256 after the review: 451; different or missing: 0
+   listed after the review but not in the commit: .DS_Store
+   listed after the review but not in the commit: checks/__pycache__/claim_graph.cpython-312.pyc
+
+3. The reviewer's run
+   transcript rows: 789; first: 2026-12-11T22:43:21.688Z = 2026-12-11 17:43:21 EST; last: 2026-12-11T23:08:52.592Z = 2026-12-11 18:08:52 EST
+   models: {'claude-opus-5-5': 356}
+   times its conversation was compacted: 1
+   tool calls: 198: {'Bash': 196, 'Read': 1, 'SubagentHandback': 1}
+   Read at 2026-12-11T22:43:38.312Z = 2026-12-11 17:43:38 EST: {"file_path": "~/.claude/projects/-~-Desktop-Prompt-Engineering/69ee8990-9084-4696-9249-84e9082fe350/tool-results/b2xv7vkci.txt"}
+
+4. Shell commands that match a pattern for writing, git changes, network or a run the brief did not allow
+   - 2026-12-11T22:44:30.643Z = 2026-12-11 17:44:30 EST: redirects output to '/private/tmp/claude-501/s/582769594201/scratchpad/links.txt'
+     $ cd "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run" && python3 -B -I checks/packet_links.py packet > /private/tmp/claude-501/s/582769594201/scratchpad/links.txt; echo "exit=$?"; head -105 /private/tmp/claude-501/s/582769594201/scratchpad/links.txt
+   - 2026-12-11T22:49:02.680Z = 2026-12-11 17:49:02 EST: redirects output to '/private/tmp/claude-501/s/582769594201/scratchpad/js4files.txt'; redirects output to '/private/tmp/claude-501/s/582769594201/scratchpad/nowfiles.txt'
+     $ cd "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run" && git show --stat --format='%h %s' 54df5207 -- . | grep -E 'checks/|jobwatch/|tests/' | sed 's/|.*//' | sort | head -120 | tr -s ' ' | awk '{print $1}' | sed 's#fall-2026/suketh-p/js5-gate-register-run/##' > /private/tmp/claude-501/s/582769594201/scratchpad/js4files.txt; wc -l /private/tmp/claude-501/s/582769594201/sc [...]
+   commands matched: 2 of 196
+
+5. Tool calls that name the audit note, the pasted predictions or c19b2361
+   - 2026-12-11T22:53:43.116Z = 2026-12-11 17:53:43 EST (Bash)
+     $ cd "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run" && grep -rn -E '^\$ |^\(base\)' evidence/live evidence/failure evidence/eval evidence/filter evidence/claims evidence/boundary evidence/packet 2>/dev/null | grep -v -E '\$ date|\$ python3 --version|\$ finished' | grep -v 'sandbox-exec' | grep -v 'recovery-predictions-brief-as-pasted' | cut -c1-230
+   - 2026-12-11T22:58:13.670Z = 2026-12-11 17:58:13 EST (Bash)
+     $ cd "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run" && grep -n -E "approver|APPROVER|identity|who typed" jobwatch/decide.py jobwatch/gate.py | cut -c1-220 | head -20; grep -n -i -E "who typed|identity|cannot tell who|approver" packet/*.md REPORT.md README.md CLAIMS.md SOURCES.md | grep -v audit-note | cut -c1-220 | head
+   - 2026-12-11T22:59:09.797Z = 2026-12-11 17:59:09 EST (Bash)
+     $ cd "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run" && grep -rn -i "supersed\|revok\|revoc" jobwatch/*.py checks/*.py | cut -c1-200 | head; echo ....; grep -n -i "supersed\|revok\|revoc\|withdraw" APPROVAL.md REGISTER.md packet/*.md REPORT.md README.md 2>/dev/null | grep -v audit-note | cut -c1-250 | head -12; echo ....; grep -n -i "refuse\|single-use\|second decision\|D-2026-12-11-2" APPROVAL.md approvals/APPROVALS.md FRICTIONAL.md | cut -c1-250 | head -12
+   - 2026-12-11T23:00:36.500Z = 2026-12-11 18:00:36 EST (Bash)
+     $ cd "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run" && grep -n -i -E "before any (agent )?verdict|before any label or verdict|before any filter verdict|before any verdict" REPORT.md README.md CLAIMS.md SOURCES.md packet/*.md | grep -v audit-note | cut -c1-330
+   - 2026-12-11T23:01:04.709Z = 2026-12-11 18:01:04 EST (Bash)
+     $ cd "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run" && git log --format='%h %ad %s' --date=format:'%H:%M:%S' -- packet/artifact.md | head -3; git log -1 --format='%h %ad %s' --date=format:'%H:%M:%S' a40fa584; git log -1 --format='%h %ad' --date=format:'%H:%M:%S' c19b2361; git log -1 --format='%h %ad %s' --date=format:'%H:%M:%S' -- README.md; git log --oneline -3
+   - 2026-12-11T23:01:19.656Z = 2026-12-11 18:01:19 EST (Bash)
+     $ cd "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run" && grep -n -E "^\| *\`?(brief|data-boundary|action-surface-map|plan|gates|pre-mortem|evidence|artifact|audit-note|transfer-reflection)" ../../../chapters/15-supervised-capstone.md | cut -c1-500 | head -20
+   - 2026-12-11T23:05:04.065Z = 2026-12-11 18:05:04 EST (Bash)
+     $ cd "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run" && grep -n -E "recovery-predictions-brief-as-pasted|audit-note" packet/brief.md packet/plan.md packet/gates.md packet/evidence.md packet/artifact.md packet/pre-mortem.md packet/data-boundary.md packet/action-surface-map.md README.md SOURCES.md | cut -c1-260
+   - 2026-12-11T23:08:52.563Z = 2026-12-11 18:08:52 EST (SubagentHandback)
+     $ {"message": "Review of JS5 (js5-gate-register-run): REPORT.md, CLAIMS.md, README.md, SOURCES.md and the eight packet drafts. Read-only throughout: Python ran with -B (and -I for the checks), no network, nothing written, `git status --short .` clean at the end. I did not open packet/audit-note.md, the pasted predictions/brief file, or the diff of c19b2361.\n\nFINDINGS, MOST SERIOUS FIRST\n\n1. The controlled failure is described as something the agent did, but the code shows the agent's own lookup would have rejected the planted answer. Severity: high.\n- Where: packet/evidence.md L38, \"The gap | the agent's record and the gate both accepted an answer for another posting; only the separate c [...]
+   tool calls naming them: 8
+
+6. The student's prediction sentences, searched in every text of the transcript
+   0  11 December 2026 · Before review
+   0  The report overstates when liveness was observed.
+   0  In `REPORT.md` under The gate, I expect the reviewer to flag “was live when it was approved.”
+   0  R5 verified the posting at 11:27:45 a.m. ET, and I approved it at 11:37:09 a.m. ET.
+   0  The evidence supports a successful lookup within the six-hour window.
+   0  It gives us a timestamp we can cite precisely.
+   0  The queue description leaves out a distinction.
+   0  `REPORT.md` says the postings that the agent did not skip form a queue of 30.
+   0  I expect the reviewer to ask where the 253 deferred postings went.
+   0  The 30 queued postings are the 29 escalated and one kept from the current listing.
+   0  The 253 are remembered postings awaiting a lookup.
+   0  `eval/RESULTS.md` shows both groups.
+   0  The packet describes the write boundary too broadly.
+   0  In `packet/data-boundary.md`, I expect the reviewer to flag the statement that the agent writes only inside its run folder.
+   0  That describes collection.
+   0  The proposal and decision commands also write to `proposals/` and `approved/`, as `packet/action-surface-map.md` records.
+   0  The contact scan supports a narrower claim.
+   0  I expect the reviewer to flag “No contact details in the saved answers” in `packet/evidence.md`.
+   0  The scan found one company email address and zero phone numbers.
+   0  It searched for those two patterns, so I’d expect the reviewer to ask for the row to report that exact result.
+   sentences: 20; appearances in the transcript: 0
+
+7. The saved brief and report against the transcript
+   brief: evidence/packet/2026-12-11-review-brief.txt: identical, plus a final newline
+   report: evidence/packet/2026-12-11-review-report.txt: identical, plus a final newline
+   messages handed back: 1
+
+RESULT: PASS (1, 2, 6 and 7 hold)
+exit=0
+
+$ stat -f '%Sm  %z bytes  %N' -t '%Y-%m-%d %H:%M:%S' /private/tmp/claude-501/s/582769594201/scratchpad/links.txt /private/tmp/claude-501/s/582769594201/scratchpad/js4files.txt /private/tmp/claude-501/s/582769594201/scratchpad/nowfiles.txt
+2026-12-11 17:44:30  16853 bytes  /private/tmp/claude-501/s/582769594201/scratchpad/links.txt
+2026-12-11 17:49:02  1724 bytes  /private/tmp/claude-501/s/582769594201/scratchpad/js4files.txt
+2026-12-11 17:49:02  2404 bytes  /private/tmp/claude-501/s/582769594201/scratchpad/nowfiles.txt
+exit=0
+
+$ date '+%Y-%m-%d %H:%M:%S %Z'
+2026-12-11 18:21:51 EST
+exit=0
+

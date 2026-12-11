@@ -58,4 +58,4 @@ Where each stands: [REPORT.md](../REPORT.md) and [evidence.md](evidence.md).
 
 ## Confirmation
 
-On 2026-12-11 the student wrote: "The purpose, scope, and approval authority read correctly. I’d make two changes under What counts as done." Both changes are made above: the controlled failure now ends with the student's review and fresh decision, and a new item says what the packet includes ([the student's words](../evidence/packet/2026-12-11-recovery-predictions-brief-as-pasted.txt)). The student has not yet confirmed the changed brief.
+On 2026-12-11 the student wrote: "The purpose, scope, and approval authority read correctly. I’d make two changes under What counts as done." Both changes are made above: the controlled failure now ends with the student's review and fresh decision, and a new item says what the packet includes ([the student's words](../evidence/packet/2026-12-11-recovery-predictions-brief-as-pasted.txt)). At 18:07:19 EST, asked to reply "confirmed" or say what to change, the student replied "confirmed" ([as typed](../evidence/packet/2026-12-11-brief-confirmation-as-typed.txt)). That confirms the brief above as it stood in commit `4027d595`.

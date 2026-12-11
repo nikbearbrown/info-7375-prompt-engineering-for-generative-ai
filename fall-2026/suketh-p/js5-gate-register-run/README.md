@@ -261,6 +261,6 @@ Every test run, RED and GREEN, and every statement sweep: [evidence/test-runs/RE
 
 ## What is the student's
 
-Done: APPROVAL.md, REGISTER.md, the gate test written before any gate code (`tests/test_gate_student.py`), the failure prediction, the recovery review (`failure/RECOVERY.md`), the audit predictions and the choice of reviewer (`packet/audit-note.md`), the 12 labels, the approvals of R1 to R6, the gate decisions and the first Frictional entry.
+Done: APPROVAL.md, REGISTER.md, the gate test written before any gate code (`tests/test_gate_student.py`), the failure prediction, the recovery review (`failure/RECOVERY.md`), the audit predictions and the choice of reviewer (`packet/audit-note.md`), the confirmation of the changed `packet/brief.md`, the transfer reflection with the decision (`packet/transfer-reflection.md`), the 12 labels, the approvals of R1 to R6, the gate decisions and Frictional entries 1 to 5.
 
-Still to come: the review, then the audit note's rulings and Gap Account, the transfer reflection with the decision, the confirmation of the changed `packet/brief.md`, the sign-off, which closes the audit note (Chapter 15), and the later Frictional entries.
+Still to come: the audit note's rulings on the review's 14 findings and the Gap Account, then the sign-off, which closes the audit note (Chapter 15).

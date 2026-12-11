@@ -53,6 +53,11 @@ Times are EST on 2026-12-11, from each log's own date line, a commit's time wher
 | 17:20:45 | its 21 statements checked against the records: all match | [the check](../evidence/failure/2026-12-11-recovery-facts.txt) |
 | 17:28:57 | the student's audit predictions and choice of reviewer, committed before any review | `packet/audit-note.md`, commit `c19b2361` |
 | 17:29:23 | the student's revised recovery review: its 17 statements checked against the records, all match; then committed with headings | [the check](../evidence/failure/2026-12-11-recovery-facts-revised.txt), commit `9b021024` |
+| 17:43:05, 17:43:21 | every file in the folder listed with its SHA-256; the read-only review starts, with only its brief | [the brief](../evidence/packet/2026-12-11-review-brief.txt) |
+| 18:07:19 | the student confirms the changed brief | [as typed](../evidence/packet/2026-12-11-brief-confirmation-as-typed.txt) |
+| 18:08:52, 18:09:58 | the review's report; every file listed again: all 453 unchanged | [the check](../evidence/packet/2026-12-11-review-integrity.txt) |
+| 18:24:06 | the student's transfer reflection with the decision, and Frictional entries 2 to 5 | [as pasted](../evidence/packet/2026-12-11-reflection-frictional-as-pasted.txt) |
+| 18:29:50 | their 22 statements of fact checked against the records: all match | [the check](../evidence/packet/2026-12-11-reflection-frictional-facts.txt) |
 
 ## Dependencies and replanning
 
@@ -64,7 +69,7 @@ Times are EST on 2026-12-11, from each log's own date line, a commit's time wher
 
 ## Still to come
 
-The review, by Claude in a fresh, read-only session (the student's choice); the student's rulings and Gap Account; the decision with the transfer reflection; the confirmation of the changed brief; and the sign-off.
+The student's rulings on the review's 14 findings and the Gap Account, then the sign-off.
 
 ## When the plan stops
 

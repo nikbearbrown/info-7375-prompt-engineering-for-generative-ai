@@ -26,14 +26,17 @@ Claude Code drafted this file on 2026-12-11, and the student checks it.
 | The failure prediction, `failure/PREDICTION.md` | The student (`7e6fbb72`) |
 | The recovery review, `failure/RECOVERY.md` | The student: the first version committed as pasted (`a40fa584`); the revised text with the headings the student agreed to (`9b021024`). Claude Code checked each version's statements against the records, 21 and 17: all match ([first](evidence/failure/2026-12-11-recovery-facts.txt), [revised](evidence/failure/2026-12-11-recovery-facts-revised.txt)) |
 | The audit predictions and the choice of reviewer, `packet/audit-note.md` | The student (`c19b2361`), committed before any review, with the paste's label and "Reviewer" set as headings |
+| The confirmation of the changed brief | The student: "confirmed", at 18:07:19 EST ([as typed](evidence/packet/2026-12-11-brief-confirmation-as-typed.txt)) |
+| The read-only review of REPORT.md, CLAIMS.md, README.md, SOURCES.md and the eight packet drafts | A fresh Claude subagent on Claude Opus 5.5, the model that drafted them, started by Claude Code at 17:43:21 EST with [a brief Claude Code wrote](evidence/packet/2026-12-11-review-brief.txt). Its report is in `packet/audit-note.md`, word for word. Claude Code checked that it changed no file in the folder and saw none of the predictions ([the check](evidence/packet/2026-12-11-review-integrity.txt)) |
+| The transfer reflection with the decision, `packet/transfer-reflection.md`, and Frictional entries 2 to 5 | The student, pasted at 18:24:06 EST and committed with the words unchanged. Claude Code set the "My decision" line and each entry's first line as headings and added blank lines ([as pasted](evidence/packet/2026-12-11-reflection-frictional-as-pasted.txt)). Claude Code checked their 22 statements of fact and 4 commit citations against the records: all hold ([the check](evidence/packet/2026-12-11-reflection-frictional-facts.txt)) |
 | The 12 eval labels | The student (`cc489cd7`). The 12 candidates were picked by `checks/select_eval_candidates.py`, Claude Code's script |
 | The approvals of R1 to R6, and every gate decision | The student. Quoted in `approvals/APPROVALS.md`; the decisions are saved as pasted |
 | The JS5 code, checks and tests other than the student's test, `failure/trigger.py`, the one-off scripts kept beside their logs in `evidence/`, and every log | Claude Code (Claude Opus 5.5), in the student's Claude Code session, 2026-12-10 to 2026-12-11 |
 | REPORT.md v0 and v1, CLAIMS.md and the claim graphs | Claude Code, which also chose every record |
-| The packet's drafts: brief (changed as the student asked on 2026-12-11, for the student to confirm), data-boundary, action-surface-map, plan, gates, pre-mortem, evidence, artifact, and `packet/links.json` | Claude Code |
+| The packet's drafts: brief (changed as the student asked on 2026-12-11, then confirmed by the student), data-boundary, action-surface-map, plan, gates, pre-mortem, evidence, artifact, and `packet/links.json` | Claude Code |
 | The JS5 design, approved by the student on 2026-12-10 | Claude Code, with the student. It is in the student's local notes, not in this folder |
 | FRICTIONAL.md | The student |
-| Still to come | The review, by Claude in a fresh, read-only session (the student's choice); the student's rulings and Gap Account, transfer reflection with the decision, confirmation of the changed brief, and sign-off |
+| Still to come | The student's rulings on the review's 14 findings and the Gap Account, then the sign-off |
 
 The approvals in the tests are simulated fixtures in temporary folders. Every live request used the student's own approval, given beforehand.
 
@@ -45,3 +48,5 @@ The approvals in the tests are simulated fixtures in temporary folders. Every li
 - **Claim C19's record.** The PAUSE rows added to the test-run index in `053a84f4` broke a v1 record that pinned the index; it now names the log the row described (`af11df41`). [CLAIMS.md](CLAIMS.md) gives the details, and why v0's check now finds 36 claims supported, not 37.
 - **R5's end time in `approvals/APPROVALS.md`.** "11:27:38–11:27:46 EST" converts the trace's 2026-12-11T16:27:46Z by hand: R5's log has a start line only.
 - **Commit messages.** Three were amended to match their logs before the next commit; [evidence/test-runs/README.md](evidence/test-runs/README.md) names them.
+- **The reviewer's "nothing written".** Its report says it wrote nothing. Its transcript shows two commands that wrote three temporary files outside the folder, in Claude Code's scratch folder. No file in the folder changed ([the check](evidence/packet/2026-12-11-review-integrity.txt)).
+- **A cache file.** At 17:04:37 EST a script of Claude Code's imported `checks/claim_graph.py` without `-B`, which left `checks/__pycache__/claim_graph.cpython-312.pyc`. Git ignores it, so it was never committed. The reviewer noticed it, and Claude Code removed it after the review ([the log](evidence/packet/2026-12-11-packet-checks-after-review.txt)).
