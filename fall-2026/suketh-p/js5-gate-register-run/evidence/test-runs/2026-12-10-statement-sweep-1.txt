@@ -1,0 +1,51 @@
+$ date: 2026-12-10 22:55:03 EST
+$ git log -1 --format=%h -- jobwatch/ checks/: efa09340
+$ python3 -B evidence/test-runs/sweep_statements.py   # Python 3.12.7
+network blocked in Python (sitecustomize) and by macOS sandbox-exec
+jobwatch/lookup.py: 165 statements, each replaced by pass in turn: 128 caught (0 by the 60-second limit), 37 SURVIVED
+  SURVIVED line 25: import datetime as dt
+  SURVIVED line 30: import sys
+  SURVIVED line 31: import time
+  SURVIVED line 40: PROJECT_ROOT = Path(__file__).resolve().parent.parent
+  SURVIVED line 84: check_lookup_url(url)
+  SURVIVED line 94: return None, set()
+  SURVIVED line 129: raise ValueError(f"{rel}: give a path inside the project folder, without '..'")
+  SURVIVED line 132: raise ValueError(f"{rel} resolves outside the project folder")
+  SURVIVED line 165: counts[(item["board"], item["role"])] = counts.get((item["board"], item["role"]), 0) + 1
+  SURVIVED line 166: print(f"plan {args.run_id}: {plan['max_requests']} lookups planned (seed {args.seed}, up to {args.per_board} per board)")
+  SURVIVED line 168: print(f"  {board:24} {role:20} {n}")
+  SURVIVED line 169: print(f"  written: runs/{args.run_id}/plan.json")
+  SURVIVED line 181: return "no approval was given for this run (--approve RUN_ID:MAX_REQUESTS)"
+  SURVIVED line 186: return None
+  SURVIVED line 207: return {"outcome": "unverified: the 200 answer is not JSON"}
+  SURVIVED line 224: root = Path(root).resolve()
+  SURVIVED line 231: return _refused(run_id, f"the plan could not be read: {error}")
+  SURVIVED line 253: policy.check_request("GET", item["url"])
+  SURVIVED line 256: record["requested_at"] = wall()
+  SURVIVED line 286: return "" if value is None else str(value).replace("|", "\\|").replace("\n", " ")
+  SURVIVED line 296: lines.append(f"| {n} | {i['board']} | {i['key']} | {i['role']} | {_cell(i['remembered_listed_at'])} "
+  SURVIVED line 315: live.add_argument("--run-id", required=True)
+  SURVIVED line 316: live.add_argument("--approve", required=True, metavar="RUN_ID:MAX_REQUESTS")
+  SURVIVED line 321: return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+  SURVIVED line 326: root = Path(root).resolve() if root is not None else PROJECT_ROOT
+  SURVIVED line 331: print(f"refused: {error}")
+  SURVIVED line 334: approval = LookupApproval.parse(args.approve)
+  SURVIVED line 336: print(f"refused: {error}")
+  SURVIVED line 337: return EXIT_CODES["refused"]
+  SURVIVED line 338: result = run(root=root, run_id=args.run_id, approval=approval, fetch=fetch or net.https_get,
+  SURVIVED line 340: print(f"lookup run {args.run_id}: {result['status']}" + (f" — {result['reason']}" if result["reason"] else ""))
+  SURVIVED line 341: outcomes = {}
+  SURVIVED line 343: outcomes[(item["board"], item["role"], item["outcome"])] = outcomes.get(
+  SURVIVED line 346: print(f"  {board:24} {role:20} {outcome:28} {n}")
+  SURVIVED line 348: print(f"  evidence: runs/{args.run_id}/ (trace.json, results.md, raw/)")
+  SURVIVED line 349: return EXIT_CODES[result["status"]]
+  SURVIVED line 353: sys.exit(main())
+jobwatch/postingfacts.py: 73 statements, each replaced by pass in turn: 71 caught (2 by the 60-second limit), 2 SURVIVED
+  timed out line 139: word_start -= 1
+  timed out line 148: begin += 1
+  SURVIVED line 150: end -= 1
+  SURVIVED line 176: return None
+checks/validate_packet.py: 34 statements, each replaced by pass in turn: 34 caught (0 by the 60-second limit), 0 SURVIVED
+checks/packet_links.py: 62 statements, each replaced by pass in turn: 62 caught (0 by the 60-second limit), 0 SURVIVED
+checks/claim_graph.py: 70 statements, each replaced by pass in turn: 70 caught (0 by the 60-second limit), 0 SURVIVED
+exit=1
