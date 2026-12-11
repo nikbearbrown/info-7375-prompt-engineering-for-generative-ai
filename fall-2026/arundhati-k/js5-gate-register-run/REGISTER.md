@@ -10,7 +10,7 @@
 
 | source / file | what it is | where it is stored | label (public / synthetic / personal) | kept how long | deleted how |
 |---|---|---|---|---|---|
-| Greenhouse board API (Stripe, Figma), Ashby board API (Notion) | public job postings, GET only; postings name no recruiters in the fields the agent keeps (not checked in free text) | `data/raw/2026-11-10/`, `2026-11-30/`, `2026-12-11/` in this folder, committed to GitHub | | | |
+| Greenhouse board API (Stripe, Figma), Ashby board API (Notion) | public job postings, GET only; the saved raw text may name real people (e.g. recruiters, hiring managers) — not checked | `data/raw/2026-11-10/`, `2026-11-30/`, `2026-12-11/` in this folder, committed to GitHub | | | |
 | `persona/rohan-desai.resume.example.json` | fictional résumé (Rohan Desai) | repo + GitHub | | | |
 | JS4 memory (`state/`, `notes.jsonl`) | agent memory derived from postings | JS4 folder only; JS5 does not read or write it | | | |
 | `out/` proposals and act results, `evidence/` logs, `eval/cases.json` | derived from postings + my runs (3 SYNTHETIC eval cases) | this folder, committed to GitHub | | | |
