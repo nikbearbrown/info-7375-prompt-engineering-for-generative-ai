@@ -41,7 +41,7 @@ What the run shows, claim by claim, and what it does not show: [REPORT.md](../RE
 
 - Claude Code wrote the Python in this folder, both JS5's and what JS5 inherited from JS1 to JS4, and every test except one. In JS5 it also wrote the logs, REPORT.md, CLAIMS.md and these packet drafts. The tools and sources are listed in [SOURCES.md](../SOURCES.md).
 - The student wrote `tests/test_gate_student.py`, before any gate code; APPROVAL.md; REGISTER.md; the failure prediction; the 12 eval labels; the replies approving R1 to R6; the gate decisions; FILTER.md's rules, in JS3; and FRICTIONAL.md.
-- Still to come from the student: `failure/RECOVERY.md`, the audit note's predictions, rulings and Gap Account, the transfer reflection with the decision, the confirmation of [brief.md](brief.md), and the sign-off.
+- Still to come from the student: the audit note's predictions, rulings and Gap Account, the transfer reflection with the decision, the confirmation of [brief.md](brief.md), and the sign-off.
 
 ## License
 

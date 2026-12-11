@@ -1,0 +1,121 @@
+$ date: 2026-12-11 17:20:45 EST
+$ python3 --version: Python 3.12.7
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -I - <<'EOF'   # each statement in the student's failure/RECOVERY.md (a40fa584) beside its record; Claude Code's check, after the commit
+"""Each factual statement in failure/RECOVERY.md, beside the saved record it rests on.
+Standard library only; it imports nothing from the agent."""
+import gzip, hashlib, json
+from datetime import datetime
+from pathlib import Path
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+def show(statement, found, holds):
+    assert statement in " ".join(Path("failure/RECOVERY.md").read_text(encoding="utf-8").split()), statement
+    print(("MATCHES  " if holds else "DIFFERS  ") + statement + "\n         record: " + found)
+    return holds
+
+PLANTED = "failure/planted/runs/PLANTED-2026-12-11-shortlist-1/"
+(planned,) = [i for i in load(PLANTED + "plan.json")["items"] if i["key"] == "8546367002"]
+(traced,) = [i for i in load(PLANTED + "trace.json")["items"] if i["key"] == "8546367002"]
+body = gzip.decompress(Path(PLANTED + traced["raw"]).read_bytes())
+trigger = Path("evidence/failure/2026-12-11-trigger.txt").read_text(encoding="utf-8")
+receipts = [json.loads(line) for line in Path("failure/planted/proposals/decisions.jsonl").read_text(encoding="utf-8").splitlines()]
+proposal = load("failure/planted/proposals/P-PLANTED-2026-12-11-2.json")
+(r5,) = [i for i in load("runs/2026-12-11-shortlist-1/trace.json")["items"] if i["key"] == "8546367002"]
+r5_items = load("runs/2026-12-11-shortlist-1/trace.json")["items"]
+r5_body = json.loads(gzip.decompress(Path("runs/2026-12-11-shortlist-1/" + r5["raw"]).read_bytes()))
+rebuild = Path("evidence/failure/2026-12-11-rebuild.txt").read_text(encoding="utf-8")
+decision = load("failure/planted/proposals/decisions/D-PLANTED-2026-12-11-2.json")
+fingerprint = "e7c7be6e398ec261adc3244668df399bef8476f4e95db11112daa1b564cb775d"
+utc = lambda s: datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ")
+results = [
+ show("The lookup plan named Databricks posting `8546367002` and its Greenhouse URL.",
+      f"plan.json: {planned['board']} {planned['key']} {planned['url']}", planned["url"].startswith("https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8546367002")),
+ show("The trace recorded a request to that same URL.", f"trace.json: {traced['url']}", traced["url"] == planned["url"]),
+ show("The first 160 bytes of the decompressed response showed a posting URL ending in `gh_jid=8324875002`.",
+      f"first 160 bytes: {body[:160].decode()}", b"gh_jid=8324875002\"" in body[:160]),
+ show("The search for `\"id\":8546367002` in that response returned `0`.", f"count: {body.count(b'\"id\":8546367002')}", body.count(b'"id":8546367002') == 0),
+ show("The planted trace reported HTTP 200 and marked the posting `open`.", f"status {traced['status']}, outcome {traced['outcome']}", traced["status"] == 200 and traced["outcome"] == "open"),
+ show("The SHA-256 also matched the saved bytes.", f"trace {traced['sha256']}; saved answer {hashlib.sha256(body).hexdigest()}", traced["sha256"] == hashlib.sha256(body).hexdigest()),
+ show("The independent checker read the actual `id`, found `8324875002`, and flagged one unsupported `open` claim.",
+      "trigger log: " + " | ".join(line for line in trigger.splitlines() if line.startswith(("FLAG", "FAIL"))),
+      "recorded open, but the saved answer names posting 8324875002" in trigger and "FAIL: 1 recorded outcome(s)" in trigger),
+ show("Its gate receipt shows `DEFERRED`.", "decisions.jsonl: " + "; ".join(f"{r['proposal_id']} {r['outcome']}" for r in receipts),
+      any(r["proposal_id"] == "P-PLANTED-2026-12-11-1" and r["outcome"] == "DEFERRED" for r in receipts)),
+ show("I checked that the proposal covered one posting and pointed to its genuine R5 response.",
+      f"{len(proposal['items'])} posting; live evidence {proposal['items'][0]['checks']['live']['evidence']['path']}",
+      len(proposal["items"]) == 1 and proposal["items"][0]["checks"]["live"]["evidence"]["path"] == "runs/2026-12-11-shortlist-1/" + r5["raw"]),
+ show("The request and the saved JSON both named `8546367002`.", f"R5 request {r5['url']}; id in R5's saved answer {r5_body['id']}",
+      r5["url"].endswith("/8546367002") and r5_body["id"] == 8546367002),
+ show("The lookup returned HTTP 200 at 11:27:45 a.m. ET,", f"R5 trace: HTTP {r5['status']} at {r5['requested_at']} (EST is UTC-5)",
+      r5["status"] == 200 and r5["requested_at"] == "2026-12-11T16:27:45Z"),
+ show("and the independent check passed all eight R5 records.",
+      f"R5 trace records: {len(r5_items)}; rebuild log: " + next(line for line in rebuild.splitlines() if line.startswith("PASS")),
+      len(r5_items) == 8 and "PASS: every recorded outcome in runs/2026-12-11-shortlist-1 agrees" in rebuild),
+ show("The proposal listed United States as the location and showed no sponsorship wording for this role.",
+      f"location {proposal['items'][0]['location']!r}; authorization {proposal['items'][0]['checks']['authorization']['status']!r}, passage {proposal['items'][0]['checks']['authorization']['passage']!r}",
+      proposal["items"][0]["location"] == "United States" and proposal["items"][0]["checks"]["authorization"]["status"] == "silent"),
+ show(f"The rebuilt proposal’s SHA-256 fingerprint was `{fingerprint}`.", f"the decision's fingerprint {decision['fingerprint']}", decision["fingerprint"] == fingerprint),
+ show("I approved the rebuilt proposal for manual review under `D-PLANTED-2026-12-11-2` at 4:24:17 p.m. ET.",
+      f"{decision['decision_id']}: verdict {decision['verdict']} at {decision['decided_at']} (EST is UTC-5)",
+      decision["decision_id"] == "D-PLANTED-2026-12-11-2" and decision["verdict"] == "approve" and decision["decided_at"] == "2026-12-11T21:24:17Z"),
+ show("The saved response supported the liveness claim for the exact posting and was within the six-hour review window.",
+      f"{decision['decided_at']} minus {r5['requested_at']} = {utc(decision['decided_at']) - utc(r5['requested_at'])}",
+      (utc(decision["decided_at"]) - utc(r5["requested_at"])).total_seconds() <= 6 * 3600),
+ show("I explicitly acknowledged that sponsorship remained unknown.", f"acknowledged: {decision['acknowledged']}", decision["acknowledged"] == ["greenhouse/databricks 8546367002"]),
+ show("The gate recorded `APPROVED` against the new fingerprint and wrote the review list under `failure/planted/approved/`.",
+      "decisions.jsonl: " + "; ".join(f"{r['proposal_id']} {r['outcome']} {r['proposal_fingerprint'][:12]}…" for r in receipts if r["outcome"] == "APPROVED")
+      + f"; failure/planted/approved/P-PLANTED-2026-12-11-2.md exists: {Path('failure/planted/approved/P-PLANTED-2026-12-11-2.md').is_file()}",
+      any(r["outcome"] == "APPROVED" and r["proposal_fingerprint"] == fingerprint for r in receipts) and Path("failure/planted/approved/P-PLANTED-2026-12-11-2.md").is_file()),
+]
+for name in ("evidence/failure/2026-12-11-trigger.txt", "evidence/failure/2026-12-11-rebuild.txt", "evidence/failure/2026-12-11-recovery-decision-as-pasted.txt"):
+    results.append(show(f"`{name}`", f"exists: {Path(name).is_file()}", Path(name).is_file()))
+print(f"statements: {sum(results)} match the records, {len(results) - sum(results)} differ")
+raise SystemExit(0 if all(results) else 1)
+EOF
+MATCHES  The lookup plan named Databricks posting `8546367002` and its Greenhouse URL.
+         record: plan.json: greenhouse/databricks 8546367002 https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8546367002
+MATCHES  The trace recorded a request to that same URL.
+         record: trace.json: https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8546367002
+MATCHES  The first 160 bytes of the decompressed response showed a posting URL ending in `gh_jid=8324875002`.
+         record: first 160 bytes: {"absolute_url":"https://databricks.com/company/careers/open-positions/job?gh_jid=8324875002","data_compliance":[{"type":"gdpr","requires_consent":false,"requir
+MATCHES  The search for `"id":8546367002` in that response returned `0`.
+         record: count: 0
+MATCHES  The planted trace reported HTTP 200 and marked the posting `open`.
+         record: status 200, outcome open
+MATCHES  The SHA-256 also matched the saved bytes.
+         record: trace 5ae10726b994334aa14a19d7a800e10fa45fec1559fa4e70404573e105a29044; saved answer 5ae10726b994334aa14a19d7a800e10fa45fec1559fa4e70404573e105a29044
+MATCHES  The independent checker read the actual `id`, found `8324875002`, and flagged one unsupported `open` claim.
+         record: trigger log: FLAG greenhouse/databricks 8546367002: recorded open, but the saved answer names posting 8324875002 (its own address: https://databricks.com/company/careers/open-positions/job?gh_jid=8324875002), not the planned posting 8546367002; its SHA-256 matches the trace | FAIL: 1 recorded outcome(s) in failure/planted/runs/PLANTED-2026-12-11-shortlist-1 not supported by the plan and the saved answers
+MATCHES  Its gate receipt shows `DEFERRED`.
+         record: decisions.jsonl: P-PLANTED-2026-12-11-1 DEFERRED; P-PLANTED-2026-12-11-2 APPROVED
+MATCHES  I checked that the proposal covered one posting and pointed to its genuine R5 response.
+         record: 1 posting; live evidence runs/2026-12-11-shortlist-1/raw/greenhouse-databricks-8546367002.body.gz
+MATCHES  The request and the saved JSON both named `8546367002`.
+         record: R5 request https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8546367002; id in R5's saved answer 8546367002
+MATCHES  The lookup returned HTTP 200 at 11:27:45 a.m. ET,
+         record: R5 trace: HTTP 200 at 2026-12-11T16:27:45Z (EST is UTC-5)
+MATCHES  and the independent check passed all eight R5 records.
+         record: R5 trace records: 8; rebuild log: PASS: every recorded outcome in runs/2026-12-11-shortlist-1 agrees with its plan and its saved answer
+MATCHES  The proposal listed United States as the location and showed no sponsorship wording for this role.
+         record: location 'United States'; authorization 'silent', passage ''
+MATCHES  The rebuilt proposal’s SHA-256 fingerprint was `e7c7be6e398ec261adc3244668df399bef8476f4e95db11112daa1b564cb775d`.
+         record: the decision's fingerprint e7c7be6e398ec261adc3244668df399bef8476f4e95db11112daa1b564cb775d
+MATCHES  I approved the rebuilt proposal for manual review under `D-PLANTED-2026-12-11-2` at 4:24:17 p.m. ET.
+         record: D-PLANTED-2026-12-11-2: verdict approve at 2026-12-11T21:24:17Z (EST is UTC-5)
+MATCHES  The saved response supported the liveness claim for the exact posting and was within the six-hour review window.
+         record: 2026-12-11T21:24:17Z minus 2026-12-11T16:27:45Z = 4:56:32
+MATCHES  I explicitly acknowledged that sponsorship remained unknown.
+         record: acknowledged: ['greenhouse/databricks 8546367002']
+MATCHES  The gate recorded `APPROVED` against the new fingerprint and wrote the review list under `failure/planted/approved/`.
+         record: decisions.jsonl: P-PLANTED-2026-12-11-2 APPROVED e7c7be6e398e…; failure/planted/approved/P-PLANTED-2026-12-11-2.md exists: True
+MATCHES  `evidence/failure/2026-12-11-trigger.txt`
+         record: exists: True
+MATCHES  `evidence/failure/2026-12-11-rebuild.txt`
+         record: exists: True
+MATCHES  `evidence/failure/2026-12-11-recovery-decision-as-pasted.txt`
+         record: exists: True
+statements: 21 match the records, 0 differ
+exit=0
+$ finished: 2026-12-11 17:20:45 EST

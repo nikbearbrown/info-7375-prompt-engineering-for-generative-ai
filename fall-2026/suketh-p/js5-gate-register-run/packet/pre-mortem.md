@@ -20,7 +20,7 @@ The student's prediction is [failure/PREDICTION.md](../failure/PREDICTION.md), c
 | hold, rebuild with matching evidence, rerun the check, then a fresh decision | the planted proposal was deferred; at 16:02:45 EST it was rebuilt from R5's own answer, and the check passed; the student approved the rebuilt proposal (D-PLANTED-2026-12-11-2, decided at 2026-12-11T21:24:17Z) | [the rebuild log](../evidence/failure/2026-12-11-rebuild.txt), [the decision as pasted](../evidence/failure/2026-12-11-recovery-decision-as-pasted.txt) |
 | not in the prediction | the gate did not catch the planted record: it deferred the proposal only because no decision had been made and the silence on sponsorship was not acknowledged | the trigger log |
 
-The student's own account of the check by hand and of the recovery decision is to be written in `failure/RECOVERY.md`.
+The student's own account of the check by hand and of the recovery decision is [failure/RECOVERY.md](../failure/RECOVERY.md) (`a40fa584`). After it was committed, Claude Code checked its 21 statements against the records, and all match ([the check](../evidence/failure/2026-12-11-recovery-facts.txt)).
 
 ## JS4's pre-mortem, and what JS5 did with its last line
 

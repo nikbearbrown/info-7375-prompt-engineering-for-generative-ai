@@ -86,7 +86,7 @@ v1's rule for times follows from these four: EST only where a log's own date lin
 - C11 to C13 are new: R6, the one approved recheck.
 - C36 to C38 are new: the recheck receipts in `proposals/rechecks/`.
 - C43 now reads "passes R4 (32 records), R5 (8) and R6 (8)"; v0 was written before R6.
-- C45 to C47: v0 C41 described the recovery before it happened ("The recovery is the student's: a check by hand of the planted run, then a rebuild with matching evidence, the check rerun, and a fresh decision"). v1 says the recovery followed the student's prediction (C45, traced to the prediction, the hold, the rebuild's check and the decision) and what happened (C46, C47). v1 does not claim the student's check by hand: no saved record shows it yet.
+- C45 to C47: v0 C41 described the recovery before it happened ("The recovery is the student's: a check by hand of the planted run, then a rebuild with matching evidence, the check rerun, and a fresh decision"). v1 says the recovery followed the student's prediction (C45, traced to the prediction, the hold, the rebuild's check and the decision) and what happened (C46, C47). v1 does not claim the student's check by hand: when v1 was written, no saved record showed it. The student's own account came after, in [failure/RECOVERY.md](failure/RECOVERY.md).
 - C50: v0 C44 said "the student reads the hedged passages by hand". Its record is a rule the student wrote in `APPROVAL.md`, so v1 says what the rule says: "under APPROVAL.md the student reviews the full wording of each hedged passage".
 
 ## After v1: two files that changed

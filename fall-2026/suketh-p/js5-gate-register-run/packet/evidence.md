@@ -36,7 +36,7 @@ Chapter 15's miniature casebook entry: the prediction made before the run, the i
 | Reported outcome | the proposal: "the agent's live check says live, checked 2026-12-11T16:27:45Z", citing the planted answer as its evidence; the gate: DEFERRED, only for want of a decision and of an acknowledgement of the silence on sponsorship |
 | Independently observed outcome | the lookup check: "recorded open, but the saved answer names posting 8324875002", not the planned posting 8546367002; exit 1 ([the trigger log](../evidence/failure/2026-12-11-trigger.txt)) |
 | The gap | the agent's record and the gate both accepted an answer for another posting; only the separate check saw the difference |
-| Recovery, with review | rebuilt from R5's own answer at 16:02:45 EST, the check rerun (PASS), and the student's fresh decision: APPROVED at 2026-12-11T21:24:17Z ([the rebuild log](../evidence/failure/2026-12-11-rebuild.txt)) |
+| Recovery, with review | the student's check by hand of the planted run ([failure/RECOVERY.md](../failure/RECOVERY.md)); rebuilt from R5's own answer at 16:02:45 EST, the check rerun (PASS), and the student's fresh decision: APPROVED at 2026-12-11T21:24:17Z ([the rebuild log](../evidence/failure/2026-12-11-rebuild.txt)) |
 | Tested | that the check catches this substitution on this copy, and passes R4 (32 records), R5 (8) and R6 (8) |
 | Not tested | an answer whose own `id` was edited to the planned posting's: the check compares only that field. The gate still opens no saved answer |
-| Human decisions | the prediction; the approval of the rebuilt proposal; the student's check by hand, whose account is to be written in `failure/RECOVERY.md` |
+| Human decisions | the prediction; the student's check by hand and the approval of the rebuilt proposal, both in the student's own account, `failure/RECOVERY.md` |

@@ -24,6 +24,7 @@ Claude Code drafted this file on 2026-12-11, and the student checks it.
 | `tests/test_gate_student.py`, the gate test written before any gate code | The student (`1a0e3f5f`) |
 | GATE-INTERFACE.md, the four functions that test calls | Claude Code, before any gate code |
 | The failure prediction, `failure/PREDICTION.md` | The student (`7e6fbb72`) |
+| The recovery review, `failure/RECOVERY.md` | The student (`a40fa584`), committed as pasted. Claude Code then checked its 21 statements against the records: all match ([log](evidence/failure/2026-12-11-recovery-facts.txt)) |
 | The 12 eval labels | The student (`cc489cd7`). The 12 candidates were picked by `checks/select_eval_candidates.py`, Claude Code's script |
 | The approvals of R1 to R6, and every gate decision | The student. Quoted in `approvals/APPROVALS.md`; the decisions are saved as pasted |
 | The JS5 code, checks and tests other than the student's test, `failure/trigger.py`, the one-off scripts kept beside their logs in `evidence/`, and every log | Claude Code (Claude Opus 5.5), in the student's Claude Code session, 2026-12-10 to 2026-12-11 |
@@ -31,7 +32,7 @@ Claude Code drafted this file on 2026-12-11, and the student checks it.
 | The packet's drafts: brief (for the student to confirm), data-boundary, action-surface-map, plan, gates, pre-mortem, evidence, artifact, and `packet/links.json` | Claude Code |
 | The JS5 design, approved by the student on 2026-12-10 | Claude Code, with the student. It is in the student's local notes, not in this folder |
 | FRICTIONAL.md | The student |
-| Still to come | The student's `failure/RECOVERY.md`, audit predictions, rulings and Gap Account, transfer reflection with the decision, confirmation of the brief, and sign-off; the review, by a reviewer the student chooses |
+| Still to come | The student's audit predictions, rulings and Gap Account, transfer reflection with the decision, confirmation of the brief, and sign-off; the review, by a reviewer the student chooses |
 
 The approvals in the tests are simulated fixtures in temporary folders. Every live request used the student's own approval, given beforehand.
 

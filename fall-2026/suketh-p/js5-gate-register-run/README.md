@@ -57,7 +57,7 @@ Expected until the student's two documents exist: audit-note and transfer-reflec
 python3 -I checks/packet_links.py packet
 ```
 
-Expected: every link confirmed, 0 issues, exit 0 (124 links on 2026-12-11).
+Expected: every link confirmed, 0 issues, exit 0 (129 links on 2026-12-11).
 
 ```bash
 python3 -I evidence/boundary/scan_contacts.py
@@ -253,7 +253,7 @@ Every test run, RED and GREEN, and every statement sweep: [evidence/test-runs/RE
 | `approvals/` | the student's approvals of R1 to R6, word for word |
 | `proposals/`, `approved/` | the queue, the proposals, the decisions, the receipts, the rechecks; the published list |
 | `eval/` | the candidates, the student's labels and the results |
-| `failure/` | the student's prediction, the trigger, and the labelled `PLANTED` copy |
+| `failure/` | the student's prediction and recovery review, the trigger, and the labelled `PLANTED` copy |
 | `runs/` | every run's plan, trace and saved answers |
 | `evidence/` | the logs: `live/`, `failure/`, `eval/`, `filter/`, `claims/`, `boundary/`, `packet/`, `readers/`, `test-runs/` |
 | `jobwatch/`, `checks/`, `tests/` | the agent, the checks that share no code with it, the tests |
@@ -261,6 +261,6 @@ Every test run, RED and GREEN, and every statement sweep: [evidence/test-runs/RE
 
 ## What is the student's
 
-Done: APPROVAL.md, REGISTER.md, the gate test written before any gate code (`tests/test_gate_student.py`), the failure prediction, the 12 labels, the approvals of R1 to R6, the gate decisions and the first Frictional entry.
+Done: APPROVAL.md, REGISTER.md, the gate test written before any gate code (`tests/test_gate_student.py`), the failure prediction, the recovery review (`failure/RECOVERY.md`), the 12 labels, the approvals of R1 to R6, the gate decisions and the first Frictional entry.
 
-Still to come: `failure/RECOVERY.md`, the audit note's predictions, rulings and Gap Account, the transfer reflection with the decision, the confirmation of `packet/brief.md`, the sign-off, which closes the audit note (Chapter 15), and the later Frictional entries.
+Still to come: the audit note's predictions, rulings and Gap Account, the transfer reflection with the decision, the confirmation of `packet/brief.md`, the sign-off, which closes the audit note (Chapter 15), and the later Frictional entries.
