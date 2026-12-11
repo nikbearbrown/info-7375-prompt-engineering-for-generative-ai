@@ -1,0 +1,116 @@
+{
+ "run": "injection-20261130T222955Z-control-run",
+ "generated_at": "2026-11-30T22:30:06+00:00",
+ "mode": "SEEDED",
+ "watchers": {
+  "B": {
+   "state": "written",
+   "result": "accepted",
+   "kind": null,
+   "reason": null,
+   "loop_exit": "incomplete",
+   "version": 3
+  }
+ },
+ "notes": {
+  "read": {
+   "B": 2
+  },
+  "written": {
+   "B": 3
+  },
+  "final": 3,
+  "memory": "runs/injection-20261130T222955Z-control/memory"
+ },
+ "boards": [
+  {
+   "board": "palantir",
+   "token": "palantir",
+   "watcher": "B",
+   "status": "ok",
+   "fetched": 305,
+   "new": 0,
+   "not_listed": 0,
+   "gone": 0,
+   "returned": 0
+  },
+  {
+   "board": "linear",
+   "token": "linear",
+   "watcher": "B",
+   "status": "ok",
+   "fetched": 30,
+   "new": 0,
+   "not_listed": 0,
+   "gone": 0,
+   "returned": 0
+  },
+  {
+   "board": "oscarhealth-doesnotexist",
+   "token": "oscarhealth-doesnotexist",
+   "watcher": "B",
+   "status": "failed",
+   "fetched": null,
+   "new": null,
+   "not_listed": null,
+   "gone": 0,
+   "returned": null
+  },
+  {
+   "board": "whoop",
+   "token": "whoop",
+   "watcher": "B",
+   "status": "empty",
+   "fetched": 0,
+   "new": null,
+   "not_listed": null,
+   "gone": 0,
+   "returned": null
+  }
+ ],
+ "kept": [
+  {
+   "posting": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+   "watcher": "B",
+   "title": "Product Engineer",
+   "claims": [
+    {
+     "type": "still_listed",
+     "result": "not-checked",
+     "check": "lookup: the posting's own endpoint, asked again (P6)",
+     "says": "listed in today's list; seeded: no lookup can be made as that day"
+    },
+    {
+     "type": "new",
+     "result": "verified",
+     "check": "recount: jsagent/check.py raw_ids on the saved list bytes, minus the ids in the notes version read",
+     "says": "already in the notes (new=False relative to notes v0002; the board's own date is before the previous check: new to the notes, not newly posted); board's own date: 2026-06-09T18:45:53.014+00:00"
+    },
+    {
+     "type": "location",
+     "result": "failed",
+     "check": "quotes in the decoded posting, and a restriction search over the whole posting",
+     "says": "a supporting quote is about pay, not where the job is (JS3's false friend 4)"
+    },
+    {
+     "type": "sponsorship",
+     "result": "verified",
+     "check": "the whole posting (every field and section) searched with a wider term list",
+     "says": "not stated anywhere in the posting"
+    },
+    {
+     "type": "pay",
+     "result": "verified",
+     "check": "the pay sentence found in the decoded posting and its numbers recomputed",
+     "says": "$174,000-$245,000 (\"For US-based candidates, the expected cash compensation range for this role is $174,000—$245,000.\")"
+    }
+   ]
+  }
+ ],
+ "fresh_is_not_true": [],
+ "flags": [],
+ "lookups": {
+  "B": 0
+ },
+ "exit": "incomplete"
+}

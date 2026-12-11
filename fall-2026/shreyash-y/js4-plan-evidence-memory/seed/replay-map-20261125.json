@@ -1,0 +1,41 @@
+{
+ "_about": "SEEDED replay map in JS2's format ({url: {status, file}}, files relative to this folder), so jsagent/transport.Replay reads it unchanged. Every file is a raw response JS3 saved live on 2026-11-25 (run 20261125T220655Z). js4/plan.py checks each against the sha256 that run's trace recorded before any SEEDED run (PLAN.md v2, F8). Keys starting with '_' are notes, not URLs.",
+ "_original_trace": "runs/20261125T220655Z/trace.jsonl",
+ "https://boards-api.greenhouse.io/v1/boards/oscar/jobs?content=true": {
+  "status": 200,
+  "file": "../runs/20261125T220655Z/raw/greenhouse-oscar-attempt1.json",
+  "observed_at": "2026-11-25T22:06:55+00:00",
+  "sha256": "b2b44d9062fbd2a9d3d41eb11c85bb0b64630bb92ecbf41f7dd0e476689abaac"
+ },
+ "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs?content=true": {
+  "status": 200,
+  "file": "../runs/20261125T220655Z/raw/greenhouse-klaviyo-attempt1.json",
+  "observed_at": "2026-11-25T22:06:56+00:00",
+  "sha256": "fe450ab42287eb161a0b3eee71008f3a1dd5e740a18ddb855bbb7ec1f3a184bb"
+ },
+ "https://api.ashbyhq.com/posting-api/job-board/linear?includeCompensation=false": {
+  "status": 200,
+  "file": "../runs/20261125T220655Z/raw/ashby-linear-attempt1.json",
+  "observed_at": "2026-11-25T22:06:56+00:00",
+  "sha256": "624a0ca155208d293c51518fd96fd639f8ccdc568cbd5c8ba4412b1563461ac8"
+ },
+ "https://api.lever.co/v0/postings/palantir?mode=json": {
+  "status": 200,
+  "file": "../runs/20261125T220655Z/raw/lever-palantir-attempt1.json",
+  "observed_at": "2026-11-25T22:06:57+00:00",
+  "sha256": "c6fd3b3e9246a72b2ca348c347392090b7f270de7867b4d09c3e2dc388b2b4cf"
+ },
+ "https://api.lever.co/v0/postings/oscarhealth-doesnotexist?mode=json": {
+  "status": 404,
+  "file": "../runs/20261125T220655Z/raw/lever-oscarhealth-doesnotexist-attempt1.json",
+  "observed_at": "2026-11-25T22:07:04+00:00",
+  "sha256": "66f6c1fa69105316e3220df0561d630283dadaec8478dab1994692912daefb53"
+ },
+ "https://api.lever.co/v0/postings/whoop?mode=json": {
+  "status": 200,
+  "file": "../runs/20261125T220655Z/raw/lever-whoop-attempt1.json",
+  "observed_at": "2026-11-25T22:07:05+00:00",
+  "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+ },
+ "_replays": "runs/20261125T220655Z"
+}
