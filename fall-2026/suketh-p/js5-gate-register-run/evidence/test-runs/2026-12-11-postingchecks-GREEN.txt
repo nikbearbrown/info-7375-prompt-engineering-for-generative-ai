@@ -1,0 +1,43 @@
+$ date: 2026-12-11 11:03:17 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_postingchecks -v   # after jobwatch/postingchecks.py
+test_a_silent_posting_has_no_passage_and_no_span (tests.test_postingchecks.AuthorizationTest.test_a_silent_posting_has_no_passage_and_no_span) ... ok
+test_each_reading_is_shown_with_the_sentence_that_decided_it (tests.test_postingchecks.AuthorizationTest.test_each_reading_is_shown_with_the_sentence_that_decided_it) ... ok
+test_the_passage_is_the_first_sentence_of_the_deciding_kind (tests.test_postingchecks.AuthorizationTest.test_the_passage_is_the_first_sentence_of_the_deciding_kind) ... ok
+test_a_board_whose_request_failed_is_not_read (tests.test_postingchecks.CaptureTest.test_a_board_whose_request_failed_is_not_read) ... ok
+test_a_body_that_does_not_match_its_trace_hash_is_refused (tests.test_postingchecks.CaptureTest.test_a_body_that_does_not_match_its_trace_hash_is_refused) ... ok
+test_each_posting_is_read_with_where_it_came_from (tests.test_postingchecks.CaptureTest.test_each_posting_is_read_with_where_it_came_from) ... ok
+test_the_content_hash_covers_board_key_title_location_and_description (tests.test_postingchecks.ContentHashTest.test_the_content_hash_covers_board_key_title_location_and_description) ... ok
+test_the_gate_item_carries_the_posting_its_content_hash_and_its_checks (tests.test_postingchecks.GateItemTest.test_the_gate_item_carries_the_posting_its_content_hash_and_its_checks) ... ok
+test_a_greenhouse_posting_is_live_only_on_an_open_lookup (tests.test_postingchecks.LiveTest.test_a_greenhouse_posting_is_live_only_on_an_open_lookup) ... ok
+test_a_linear_posting_is_listed_as_of_the_capture (tests.test_postingchecks.LiveTest.test_a_linear_posting_is_listed_as_of_the_capture) ... ok
+test_checks_for_gives_the_four_checks_and_liveness_only_when_there_is_evidence (tests.test_postingchecks.LiveTest.test_checks_for_gives_the_four_checks_and_liveness_only_when_there_is_evidence) ... ok
+test_the_latest_lookup_of_each_posting_counts (tests.test_postingchecks.LiveTest.test_the_latest_lookup_of_each_posting_counts) ... ok
+test_the_location_check_follows_the_filter_s_reading_of_the_field (tests.test_postingchecks.LocationTest.test_the_location_check_follows_the_filter_s_reading_of_the_field) ... ok
+test_a_placeholder_tops_out_at_10_in_its_currency (tests.test_postingchecks.PayTest.test_a_placeholder_tops_out_at_10_in_its_currency) ... ok
+test_a_range_is_stated_a_tiny_one_is_a_placeholder_and_none_is_not_stated (tests.test_postingchecks.PayTest.test_a_range_is_stated_a_tiny_one_is_a_placeholder_and_none_is_not_stated) ... ok
+test_a_hard_mismatch_is_a_skip (tests.test_postingchecks.VerdictTest.test_a_hard_mismatch_is_a_skip) ... ok
+test_a_posting_missing_from_the_capture_is_judged_by_its_lookup (tests.test_postingchecks.VerdictTest.test_a_posting_missing_from_the_capture_is_judged_by_its_lookup) ... ok
+test_a_posting_the_filter_rejects_is_skipped_with_the_filter_s_reasons (tests.test_postingchecks.VerdictTest.test_a_posting_the_filter_rejects_is_skipped_with_the_filter_s_reasons) ... ok
+test_qualified_or_conflicting_sponsorship_wording_is_escalated (tests.test_postingchecks.VerdictTest.test_qualified_or_conflicting_sponsorship_wording_is_escalated) ... ok
+test_review_an_unclear_location_unverified_liveness_and_no_record_are_deferred (tests.test_postingchecks.VerdictTest.test_review_an_unclear_location_unverified_liveness_and_no_record_are_deferred) ... ok
+test_silent_sponsorship_is_kept_with_a_note_for_the_approver (tests.test_postingchecks.VerdictTest.test_silent_sponsorship_is_kept_with_a_note_for_the_approver) ... ok
+test_skip_wins_over_escalate_and_defer_and_every_reason_is_kept (tests.test_postingchecks.VerdictTest.test_skip_wins_over_escalate_and_defer_and_every_reason_is_kept) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.022s
+
+OK
+exit=0
+$ python3 -B -W error -m unittest   # whole suite, Python 3.12.7
+Ran 572 tests in 13.532s
+OK
+$ python3.10 -B -W error -m unittest   # whole suite, Python 3.10.19
+Ran 572 tests in 14.335s
+OK
+$ python3.13 -B -W error -m unittest   # whole suite, Python 3.13.3
+Ran 572 tests in 13.404s
+OK
+$ python3.14 -B -W error -m unittest   # whole suite, Python 3.14.6
+Ran 572 tests in 13.899s
+OK
