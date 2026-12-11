@@ -1,0 +1,21 @@
+1. `failure/RECOVERY.md`
+11 December 2026
+My first two checks showed that the lookup plan and trace both pointed to Databricks posting `8546367002`. The third check opened the saved response and showed a posting URL ending in `gh_jid=8324875002`. The fourth found zero matches for `"id":8546367002` in that response.
+That matched my prediction. The planted trace recorded HTTP 200 and `open`, and its SHA-256 matched the saved bytes. The independent checker read the `id` inside the response, identified the other posting, and flagged one unsupported `open` claim. I kept the planted proposal on hold. Its gate receipt stayed `DEFERRED`.
+Before approving `P-PLANTED-2026-12-11-2`, I checked that the proposal covered one Databricks posting and cited its genuine R5 response. The saved body named `8546367002`, and the independent check passed all eight R5 records. The proposal listed the United States as the location and showed that the posting was silent on sponsorship. I checked the rebuilt fingerprint before using it for the decision.
+I approved the rebuilt proposal for manual review at 4:24:17 p.m. ET under `D-PLANTED-2026-12-11-2`. The evidence matched the exact posting and was within the six-hour window. I explicitly acknowledged that sponsorship remained unknown. The gate recorded `APPROVED` against fingerprint `e7c7be6e398ec261adc3244668df399bef8476f4e95db11112daa1b564cb775d` and wrote the review list under `failure/planted/approved/`.
+Evidence in `evidence/failure/2026-12-11-trigger.txt`, `evidence/failure/2026-12-11-rebuild.txt`, and `evidence/failure/2026-12-11-recovery-decision-as-pasted.txt`.
+2. `packet/audit-note.md` · My predictions
+11 December 2026 · Before review
+
+1. The report overstates when liveness was observed. In `REPORT.md` under The gate, I expect the reviewer to flag “was live when it was approved.” R5 verified the posting at 11:27:45 a.m. ET, and I approved it at 11:37:09 a.m. ET. The evidence supports a successful lookup within the six-hour window. It gives us a timestamp we can cite precisely.
+2. The queue description leaves out a distinction. `REPORT.md` says the postings that the agent did not skip form a queue of 30. I expect the reviewer to ask where the 253 deferred postings went. The 30 queued postings are the 29 escalated and one kept from the current listing. The 253 are remembered postings awaiting a lookup. `eval/RESULTS.md` shows both groups.
+3. The packet describes the write boundary too broadly. In `packet/data-boundary.md`, I expect the reviewer to flag the statement that the agent writes only inside its run folder. That describes collection. The proposal and decision commands also write to `proposals/` and `approved/`, as `packet/action-surface-map.md` records.
+4. The contact scan supports a narrower claim. I expect the reviewer to flag “No contact details in the saved answers” in `packet/evidence.md`. The scan found one company email address and zero phone numbers. It searched for those two patterns, so I’d expect the reviewer to ask for the row to report that exact result.
+
+Reviewer I’ll use Claude in a fresh, read-only session after I commit these predictions.
+3. `packet/brief.md` · Changes before confirmation
+The purpose, scope, and approval authority read correctly. I’d make two changes under What counts as done.
+
+* Extend the controlled failure bullet to include my review of the corrected source evidence and a fresh decision tied to the rebuilt fingerprint.
+* Add that the packet links the report’s claims to evidence and includes the read-only audit, my rulings and Gap Account, my final decision, and my sign-off.
