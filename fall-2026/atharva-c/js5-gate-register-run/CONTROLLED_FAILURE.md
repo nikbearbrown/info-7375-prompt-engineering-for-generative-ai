@@ -148,7 +148,9 @@ batch 1 [64f159de9d54]: DEFERRED [SIMULATED APPROVAL, judged only because of --a
 
 **My reading (my words):**
 
-> (Did A and B match my prediction? Where not, why? What does the difference show about finding 4?)
+*Written 2026-12-11.*
+
+> I predicted both runs would be APPROVED, but Run A came back ESCALATED because P10 flagged the missing citizenship field (even though P9 also deferred five items without rechecks, escalation takes priority). Run B came back DEFERRED: switching the persona cleared P10, and the only thing still blocking it was P9 because five items had no recheck after the proposal was built from my created-at setup mistake. What held from my prediction is that nothing caught the persona swap itself—the approval record still matched the batch fingerprint cleanly. Because the gate reads --persona when it runs instead of locking it into the approval, Run B would have gone straight to APPROVED if those rechecks had been in place.
 
 ## Recovery, my decision
 
