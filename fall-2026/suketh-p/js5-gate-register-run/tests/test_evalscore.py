@@ -141,7 +141,8 @@ class ChallengeSetTest(Project):
         self.assertEqual(items["E01"]["reasons"], ["authorization mismatch (citizen-or-clearance)"])
         self.assertEqual(items["E03"]["reasons"], ["unavailable at its own address (checked 2026-12-11T14:43:15Z)"])
         self.assertEqual(items["E04"]["reasons"], [postingchecks.SILENT_NOTE])
-        self.assertEqual(items["E05"]["reasons"], ["the filter rejects it (location)", "location mismatch (London, UK)"])
+        self.assertEqual(items["E05"]["reasons"], ["the filter rejects it (location)", "location mismatch (London, UK)",
+                                                   postingchecks.SILENT_NOTE])
         self.assertEqual((items["E03"]["board"], items["E03"]["key"], items["E03"]["title"]),
                          ("greenhouse/alpha", "21", "Research Engineer"))
 
