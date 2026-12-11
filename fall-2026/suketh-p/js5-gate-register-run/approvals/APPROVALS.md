@@ -33,4 +33,30 @@ Every live step and every gate decision in JS5 needs the student's approval. The
 
 Once running, it waits at least one second between requests, gives each one five seconds, follows no redirect, and stops at the first HTTP 429.
 
+**When.** At 21:48 EST the student wrote "Lets do it today only after 12 AM", so nothing ran that evening. By 23:33 EST, asked whether the run IDs should carry the Dec 11 date, the student wrote "Do both dec 10th and dec 11th". Claude Code read this as R1 and R2 tonight, before midnight, under the approved IDs, plus the same pair again on Dec 11 (R3 and R4, below), and said so in its reply. The student's next reply approved R3 and R4.
+
 **Ran:** nothing yet. The student's failure prediction comes first; the brief asks for it before the run.
+
+## 2026-12-10 · R3 and R4: the same download and lookups again, on Fri 2026-12-11
+
+**Asked** by Claude Code in the chat on 2026-12-10, about 23:35 EST. The question box read: "Approve the Dec 11 pair (R3, R4) as written?" The two requests, word for word:
+
+> - **R3 `2026-12-11-live-1`:** the same live download as R1, on Fri 2026-12-11.
+>   - It reads the three boards at the exact addresses from JS2.
+>   - Read-only requests: 3 in total, 30 seconds overall, 5 seconds each, one attempt per board.
+>   - No change to the agent's memory file. The data is saved in the JS5 folder.
+> - **R4 `2026-12-11-lookups-1`:** the same lookup run as R2, under the same rule.
+>   - It looks up postings your JS4 memory listed on Nov 24 that are missing from the Dec 11 download: up to 15 per board, picked at random with seed 20261210.
+>   - It also looks up one control per board, taken from the Dec 11 download.
+>   - Limits: at most 32 read-only requests, one per second, 5 seconds each, one attempt each.
+>   - Linear is left out.
+
+The same message advised running R3 and R4 later on Friday rather than right after midnight. That advice is not part of the request.
+
+**The student's reply**, received by 23:36:49 EST on 2026-12-10:
+
+> Approved
+
+**What the reply covers.** R3 and R4 exactly as written, on Fri 2026-12-11: the run IDs, the boards, the addresses, the counts, the seed and the time limits. On the command line, R4's approval is `--approve 2026-12-11-lookups-1:32`. The reply does not cover the Friday shortlist lookups, the Saturday recheck, or any write to the memory file. Each of those needs its own request.
+
+**Ran:** nothing yet. The student's failure prediction comes first.
