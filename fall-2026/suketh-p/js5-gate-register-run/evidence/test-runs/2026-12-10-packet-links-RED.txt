@@ -1,0 +1,153 @@
+$ date: 2026-12-10 22:16:26 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_packet_links -v   # before checks/packet_links.py exists
+test_a_github_link_to_a_branch_is_not_pinned (tests.test_packet_links.PacketLinksTest.test_a_github_link_to_a_branch_is_not_pinned) ... FAIL
+test_a_github_link_to_a_repository_this_clone_does_not_track_fails (tests.test_packet_links.PacketLinksTest.test_a_github_link_to_a_repository_this_clone_does_not_track_fails) ... FAIL
+test_a_heading_anchor_on_a_file_link_opens_the_file (tests.test_packet_links.PacketLinksTest.test_a_heading_anchor_on_a_file_link_opens_the_file) ... FAIL
+test_a_link_to_a_heading_in_the_same_document_reads_that_document (tests.test_packet_links.PacketLinksTest.test_a_link_to_a_heading_in_the_same_document_reads_that_document) ... FAIL
+test_a_link_with_no_recorded_phrase_fails (tests.test_packet_links.PacketLinksTest.test_a_link_with_no_recorded_phrase_fails) ... FAIL
+test_a_missing_target_fails (tests.test_packet_links.PacketLinksTest.test_a_missing_target_fails) ... FAIL
+test_a_phrase_the_target_does_not_contain_fails (tests.test_packet_links.PacketLinksTest.test_a_phrase_the_target_does_not_contain_fails) ... FAIL
+test_a_pinned_github_link_is_opened_at_its_commit (tests.test_packet_links.PacketLinksTest.test_a_pinned_github_link_is_opened_at_its_commit) ... FAIL
+test_a_pinned_link_whose_commit_lacks_the_phrase_fails (tests.test_packet_links.PacketLinksTest.test_a_pinned_link_whose_commit_lacks_the_phrase_fails) ... FAIL
+test_a_pinned_path_that_the_commit_does_not_have_fails (tests.test_packet_links.PacketLinksTest.test_a_pinned_path_that_the_commit_does_not_have_fails) ... FAIL
+test_a_recorded_link_that_is_not_in_the_document_fails (tests.test_packet_links.PacketLinksTest.test_a_recorded_link_that_is_not_in_the_document_fails) ... FAIL
+test_a_relative_link_out_of_the_assignment_folder_fails (tests.test_packet_links.PacketLinksTest.test_a_relative_link_out_of_the_assignment_folder_fails) ... FAIL
+test_a_relative_link_whose_target_says_the_phrase_passes (tests.test_packet_links.PacketLinksTest.test_a_relative_link_whose_target_says_the_phrase_passes) ... FAIL
+test_an_empty_phrase_fails (tests.test_packet_links.PacketLinksTest.test_an_empty_phrase_fails) ... FAIL
+test_links_json_that_does_not_parse_is_a_usage_error (tests.test_packet_links.PacketLinksTest.test_links_json_that_does_not_parse_is_a_usage_error) ... FAIL
+test_other_web_links_are_listed_as_not_opened (tests.test_packet_links.PacketLinksTest.test_other_web_links_are_listed_as_not_opened) ... FAIL
+
+======================================================================
+FAIL: test_a_github_link_to_a_branch_is_not_pinned (tests.test_packet_links.PacketLinksTest.test_a_github_link_to_a_branch_is_not_pinned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 137, in test_a_github_link_to_a_branch_is_not_pinned
+    self.assertEqual(code, 1, out)
+AssertionError: 2 != 1 : 
+
+======================================================================
+FAIL: test_a_github_link_to_a_repository_this_clone_does_not_track_fails (tests.test_packet_links.PacketLinksTest.test_a_github_link_to_a_repository_this_clone_does_not_track_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 144, in test_a_github_link_to_a_repository_this_clone_does_not_track_fails
+    self.assertEqual(code, 1, out)
+AssertionError: 2 != 1 : 
+
+======================================================================
+FAIL: test_a_heading_anchor_on_a_file_link_opens_the_file (tests.test_packet_links.PacketLinksTest.test_a_heading_anchor_on_a_file_link_opens_the_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 165, in test_a_heading_anchor_on_a_file_link_opens_the_file
+    self.assertEqual(code, 0, out)
+AssertionError: 2 != 0 : 
+
+======================================================================
+FAIL: test_a_link_to_a_heading_in_the_same_document_reads_that_document (tests.test_packet_links.PacketLinksTest.test_a_link_to_a_heading_in_the_same_document_reads_that_document)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 159, in test_a_link_to_a_heading_in_the_same_document_reads_that_document
+    self.assertEqual(code, 0, out)
+AssertionError: 2 != 0 : 
+
+======================================================================
+FAIL: test_a_link_with_no_recorded_phrase_fails (tests.test_packet_links.PacketLinksTest.test_a_link_with_no_recorded_phrase_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 90, in test_a_link_with_no_recorded_phrase_fails
+    self.assertEqual(code, 1, out)
+AssertionError: 2 != 1 : 
+
+======================================================================
+FAIL: test_a_missing_target_fails (tests.test_packet_links.PacketLinksTest.test_a_missing_target_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 84, in test_a_missing_target_fails
+    self.assertEqual(code, 1, out)
+AssertionError: 2 != 1 : 
+
+======================================================================
+FAIL: test_a_phrase_the_target_does_not_contain_fails (tests.test_packet_links.PacketLinksTest.test_a_phrase_the_target_does_not_contain_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 70, in test_a_phrase_the_target_does_not_contain_fails
+    self.assertEqual(code, 1, out)
+AssertionError: 2 != 1 : 
+
+======================================================================
+FAIL: test_a_pinned_github_link_is_opened_at_its_commit (tests.test_packet_links.PacketLinksTest.test_a_pinned_github_link_is_opened_at_its_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 115, in test_a_pinned_github_link_is_opened_at_its_commit
+    self.assertEqual(code, 0, out)
+AssertionError: 2 != 0 : 
+
+======================================================================
+FAIL: test_a_pinned_link_whose_commit_lacks_the_phrase_fails (tests.test_packet_links.PacketLinksTest.test_a_pinned_link_whose_commit_lacks_the_phrase_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 123, in test_a_pinned_link_whose_commit_lacks_the_phrase_fails
+    self.assertEqual(code, 1, out)
+AssertionError: 2 != 1 : 
+
+======================================================================
+FAIL: test_a_pinned_path_that_the_commit_does_not_have_fails (tests.test_packet_links.PacketLinksTest.test_a_pinned_path_that_the_commit_does_not_have_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 130, in test_a_pinned_path_that_the_commit_does_not_have_fails
+    self.assertEqual(code, 1, out)
+AssertionError: 2 != 1 : 
+
+======================================================================
+FAIL: test_a_recorded_link_that_is_not_in_the_document_fails (tests.test_packet_links.PacketLinksTest.test_a_recorded_link_that_is_not_in_the_document_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 97, in test_a_recorded_link_that_is_not_in_the_document_fails
+    self.assertEqual(code, 1, out)
+AssertionError: 2 != 1 : 
+
+======================================================================
+FAIL: test_a_relative_link_out_of_the_assignment_folder_fails (tests.test_packet_links.PacketLinksTest.test_a_relative_link_out_of_the_assignment_folder_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 104, in test_a_relative_link_out_of_the_assignment_folder_fails
+    self.assertEqual(code, 1, out)
+AssertionError: 2 != 1 : 
+
+======================================================================
+FAIL: test_a_relative_link_whose_target_says_the_phrase_passes (tests.test_packet_links.PacketLinksTest.test_a_relative_link_whose_target_says_the_phrase_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 63, in test_a_relative_link_whose_target_says_the_phrase_passes
+    self.assertEqual(code, 0, out)
+AssertionError: 2 != 0 : 
+
+======================================================================
+FAIL: test_an_empty_phrase_fails (tests.test_packet_links.PacketLinksTest.test_an_empty_phrase_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 77, in test_an_empty_phrase_fails
+    self.assertEqual(code, 1, out)
+AssertionError: 2 != 1 : 
+
+======================================================================
+FAIL: test_links_json_that_does_not_parse_is_a_usage_error (tests.test_packet_links.PacketLinksTest.test_links_json_that_does_not_parse_is_a_usage_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 172, in test_links_json_that_does_not_parse_is_a_usage_error
+    self.assertIn("usage:", err)
+AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/packet_links.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_other_web_links_are_listed_as_not_opened (tests.test_packet_links.PacketLinksTest.test_other_web_links_are_listed_as_not_opened)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_packet_links.py", line 152, in test_other_web_links_are_listed_as_not_opened
+    self.assertEqual(code, 0, out)
+AssertionError: 2 != 0 : 
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.136s
+
+FAILED (failures=16)
+exit=1

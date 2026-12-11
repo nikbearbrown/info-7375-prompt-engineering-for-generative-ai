@@ -1,0 +1,176 @@
+"""checks/packet_links.py: a link in the packet is a claim, so the check opens its target.
+
+Each link has an entry in packet/links.json with a phrase the target must contain. The check
+runs the way a TA would run it (python3 -I, a separate process). These tests build a small
+git clone in a temporary folder (no network), so commit-pinned GitHub links can be opened
+with git, the way the real check opens links to JS1-JS4."""
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+CHECKER = Path(__file__).resolve().parent.parent / "checks" / "packet_links.py"
+OWNER_REPO = "student/course"
+
+
+def git(cwd, *args):
+    done = subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                           "-c", "init.defaultBranch=main", *args],
+                          cwd=cwd, capture_output=True, text=True, check=True)
+    return done.stdout.strip()
+
+
+class PacketLinksTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.clone = Path(tmp.name) / "clone"
+        self.root = self.clone / "assignment"
+        self.packet = self.root / "packet"
+        self.packet.mkdir(parents=True)
+        (self.clone / "old").mkdir()
+        (self.clone / "old" / "PLAN.md").write_text("# Plan v0.1\n\nThe filter keeps only U.S. roles.\n",
+                                                    encoding="utf-8")
+        (self.root / "REGISTER.md").write_text("# Register\n\nThe owner of the agent\nis the student.\n",
+                                               encoding="utf-8")
+        git(self.clone, "init", "-q")
+        git(self.clone, "remote", "add", "origin", f"https://github.com/{OWNER_REPO}.git")
+        git(self.clone, "add", "-A")
+        git(self.clone, "commit", "-q", "-m", "first")
+        self.sha = git(self.clone, "rev-parse", "HEAD")
+
+    def pinned(self, path, owner_repo=OWNER_REPO, ref=None):
+        return f"https://github.com/{owner_repo}/blob/{ref or self.sha}/{path}"
+
+    def packet_with(self, document, entries=None):
+        (self.packet / "evidence.md").write_text(document, encoding="utf-8")
+        if entries is not None:
+            (self.packet / "links.json").write_text(json.dumps({"links": entries}), encoding="utf-8")
+
+    def check(self):
+        done = subprocess.run([sys.executable, "-I", str(CHECKER), str(self.packet)],
+                              capture_output=True, text=True)
+        return done.returncode, done.stdout, done.stderr
+
+    def test_a_relative_link_whose_target_says_the_phrase_passes(self):
+        self.packet_with("See [the register](../REGISTER.md).",
+                         [{"in": "evidence.md", "to": "../REGISTER.md",
+                           "says": "The owner of the agent is the student."}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 0, out)
+        self.assertIn("OK evidence.md -> ../REGISTER.md", out)
+
+    def test_a_phrase_the_target_does_not_contain_fails(self):
+        self.packet_with("See [the register](../REGISTER.md).",
+                         [{"in": "evidence.md", "to": "../REGISTER.md", "says": "The owner is the TA."}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("ISSUE evidence.md -> ../REGISTER.md: phrase not found", out)
+
+    def test_an_empty_phrase_fails(self):
+        self.packet_with("See [the register](../REGISTER.md).",
+                         [{"in": "evidence.md", "to": "../REGISTER.md", "says": "  "}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("ISSUE evidence.md -> ../REGISTER.md: empty phrase", out)
+
+    def test_a_missing_target_fails(self):
+        self.packet_with("See [the gate](../GATE.md).",
+                         [{"in": "evidence.md", "to": "../GATE.md", "says": "APPROVED"}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("ISSUE evidence.md -> ../GATE.md: missing", out)
+
+    def test_a_link_with_no_recorded_phrase_fails(self):
+        self.packet_with("See [the register](../REGISTER.md).")
+        code, out, _ = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("ISSUE evidence.md -> ../REGISTER.md: no recorded phrase", out)
+
+    def test_a_recorded_link_that_is_not_in_the_document_fails(self):
+        self.packet_with("No links here.",
+                         [{"in": "evidence.md", "to": "../REGISTER.md", "says": "is the student"}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("ISSUE evidence.md -> ../REGISTER.md: recorded, but not linked in evidence.md", out)
+
+    def test_a_relative_link_out_of_the_assignment_folder_fails(self):
+        self.packet_with("See [the old plan](../../old/PLAN.md).",
+                         [{"in": "evidence.md", "to": "../../old/PLAN.md", "says": "only U.S. roles"}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("ISSUE evidence.md -> ../../old/PLAN.md: outside the assignment folder", out)
+
+    def test_a_pinned_github_link_is_opened_at_its_commit(self):
+        (self.clone / "old" / "PLAN.md").write_text("# Plan v0.2\n\nThe filter keeps every role.\n",
+                                                    encoding="utf-8")
+        git(self.clone, "commit", "-q", "-am", "second")
+        link = self.pinned("old/PLAN.md")
+        self.packet_with(f"See [the old plan]({link}).",
+                         [{"in": "evidence.md", "to": link, "says": "The filter keeps only U.S. roles."}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"OK evidence.md -> {link}", out)
+
+    def test_a_pinned_link_whose_commit_lacks_the_phrase_fails(self):
+        link = self.pinned("old/PLAN.md")
+        self.packet_with(f"See [the old plan]({link}).",
+                         [{"in": "evidence.md", "to": link, "says": "The filter keeps every role."}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"ISSUE evidence.md -> {link}: phrase not found", out)
+
+    def test_a_pinned_path_that_the_commit_does_not_have_fails(self):
+        link = self.pinned("old/GONE.md")
+        self.packet_with(f"See [a plan]({link}).", [{"in": "evidence.md", "to": link, "says": "plan"}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"ISSUE evidence.md -> {link}: not in this clone at that commit", out)
+
+    def test_a_github_link_to_a_branch_is_not_pinned(self):
+        link = self.pinned("old/PLAN.md", ref="main")
+        self.packet_with(f"See [the plan]({link}).", [{"in": "evidence.md", "to": link, "says": "Plan"}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"ISSUE evidence.md -> {link}: not pinned to a commit", out)
+
+    def test_a_github_link_to_a_repository_this_clone_does_not_track_fails(self):
+        link = self.pinned("old/PLAN.md", owner_repo="someone-else/course")
+        self.packet_with(f"See [the plan]({link}).", [{"in": "evidence.md", "to": link, "says": "Plan"}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"ISSUE evidence.md -> {link}: not a remote of this clone", out)
+
+    def test_other_web_links_are_listed_as_not_opened(self):
+        link = "https://youtu.be/example"
+        self.packet_with(f"Watch [the policy video]({link}).",
+                         [{"in": "evidence.md", "to": link, "says": "AI Policy"}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"NOT OPENED evidence.md -> {link}", out)
+
+    def test_a_link_to_a_heading_in_the_same_document_reads_that_document(self):
+        self.packet_with("See [the decision](#decision).\n\n## Decision\n\nNarrow the search.\n",
+                         [{"in": "evidence.md", "to": "#decision", "says": "Narrow the search."}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 0, out)
+
+    def test_a_heading_anchor_on_a_file_link_opens_the_file(self):
+        self.packet_with("See [the owner](../REGISTER.md#register).",
+                         [{"in": "evidence.md", "to": "../REGISTER.md#register", "says": "is the student"}])
+        code, out, _ = self.check()
+        self.assertEqual(code, 0, out)
+
+    def test_links_json_that_does_not_parse_is_a_usage_error(self):
+        self.packet_with("No links here.")
+        (self.packet / "links.json").write_text("{", encoding="utf-8")
+        code, _, err = self.check()
+        self.assertEqual(code, 2)
+        self.assertIn("usage:", err)
+
+
+if __name__ == "__main__":
+    unittest.main()
