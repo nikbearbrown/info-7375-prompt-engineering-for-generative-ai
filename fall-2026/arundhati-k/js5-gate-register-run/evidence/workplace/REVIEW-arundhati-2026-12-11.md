@@ -10,6 +10,8 @@ I recommend retaining this posting as a negative evaluation case. The independen
 
 The two Notion postings should be classified as hybrid, not remote. Their suitability for a Boston-based co-op search requires a separate decision about location and attendance requirements.
 
+**Overall verdict (pasted, unchanged):** My overall verdict: Keep the fix. The remaining error is useful evidence that your evaluation process is catching mistakes rather than hiding them.
+
 ---
 Acted on (Claude, same day): stripe:8352150 kept as a negative case on the REAL record in
 `tests/test_workplace.py::KnownMiss` (check must stay `unknown`; the claim's wrong `hybrid` is pinned as a known miss,
