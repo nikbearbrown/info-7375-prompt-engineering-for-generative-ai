@@ -1,0 +1,11 @@
+$ date: 2026-12-11 11:55:20 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B evidence/test-runs/sweep_statements.py jobwatch/postingchecks.py jobwatch/evalscore.py jobwatch/propose.py jobwatch/decide.py checks/lookup_check.py   # the five modules whose tests changed since sweep 5; tests at a39643fe
+network blocked in Python (sitecustomize) and by macOS sandbox-exec
+jobwatch/postingchecks.py: 75 statements, each replaced by pass in turn: 75 caught (0 by the 60-second limit), 0 kept on purpose, 0 SURVIVED
+jobwatch/evalscore.py: 97 statements, each replaced by pass in turn: 97 caught (0 by the 60-second limit), 0 kept on purpose, 0 SURVIVED
+jobwatch/propose.py: 81 statements, each replaced by pass in turn: 81 caught (0 by the 60-second limit), 0 kept on purpose, 0 SURVIVED
+jobwatch/decide.py: 36 statements, each replaced by pass in turn: 36 caught (0 by the 60-second limit), 0 kept on purpose, 0 SURVIVED
+checks/lookup_check.py: 50 statements, each replaced by pass in turn: 50 caught (0 by the 60-second limit), 0 kept on purpose, 0 SURVIVED
+exit=0
+$ finished: 2026-12-11 11:56:27 EST
