@@ -12,6 +12,7 @@ Built from my JS4 (`../js4-plan-evidence-memory/`, commit `30d4891`):
 - **Changed in JS5:** `policy.py` (`approved/` writable, `approvals/` not), `run.py` (refuses to start with a `PAUSE` file; passes every earlier run to verify), `verify.py` (v1.4 relisted recount, `--reverify`), and the persona (adds `work_authorization: "not stated"`).
 - **New:** `fingerprint.py`, `screen.py`, `propose.py`, `recheck.py`, `gate.py`, `approve.py`, `evalset.py`, `gate_demo.py`, `claimgraph.py`, `linkcheck.py`; `owners.json`; `evalset/`.
 - Not used: the Reallocation Engine and Madison. Nothing here writes about me, so there was no résumé source to verify.
+- **Commit hashes:** the documents cite the hashes of my local repository. On GitHub the commits were copied with `git cherry-pick -x`, so their hashes differ; [`COMMIT_MAP.md`](COMMIT_MAP.md) maps each local hash to its GitHub commit.
 
 ## Toolchain
 
