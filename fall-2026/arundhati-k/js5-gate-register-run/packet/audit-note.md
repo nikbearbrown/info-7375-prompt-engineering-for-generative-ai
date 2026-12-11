@@ -7,7 +7,7 @@ Three findings I expect a reviewer to make, each with a file location, why, and 
 false positive. (Chapter 15: a prediction has to forbid something.)
 
 > Pasted by Arundhati in chat, 2026-12-11, unchanged, committed BEFORE any review was run. Drafting help:
-> ChatGPT helped write them (Arundhati, 2026-12-11; see SOURCES.md).
+> I wrote them; ChatGPT edited the wording (2026-12-11; see SOURCES.md).
 
 **Prediction 1 — Workplace keyword-context error**
 

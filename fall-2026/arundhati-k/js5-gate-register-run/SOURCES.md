@@ -25,8 +25,8 @@
 ## Other AI tools
 - **ChatGPT** (2026-12-11): helped me draft and organize the workplace review text in
   `evidence/workplace/REVIEW-arundhati-2026-12-11.md`. **[ARUNDHATI — which parts were my decision and which were ChatGPT's wording]**
-- **ChatGPT** (2026-12-11): helped with the three review predictions in `packet/audit-note.md` §1 (Arundhati, in chat:
-  "yes..helped me"). They were committed (`a7104187`) before any review ran.
+- **ChatGPT** (2026-12-11): the three review predictions in `packet/audit-note.md` §1 — I wrote them; ChatGPT edited
+  the wording (my words in chat: "wrote them; ChatGPT edited the wording"). Committed (`a7104187`) before any review ran.
 - **[ARUNDHATI]** anything else ChatGPT (or another tool) helped with — which file, what it did
 
 ## What I did
