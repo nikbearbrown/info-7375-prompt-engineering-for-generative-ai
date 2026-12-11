@@ -1,0 +1,224 @@
+$ date: 2026-12-11 11:24:52 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_lookup_batch -v   # RED: lookup.py has no plan-batch command yet
+test_a_linear_posting_in_the_batch_is_left_out (tests.test_lookup_batch.PlanBatchTest.test_a_linear_posting_in_the_batch_is_left_out) ... usage: python3 -m jobwatch.lookup [-h] {plan,run} ...
+python3 -m jobwatch.lookup: error: argument command: invalid choice: 'plan-batch' (choose from 'plan', 'run')
+ERROR
+test_a_missing_batch_or_an_existing_plan_is_refused (tests.test_lookup_batch.PlanBatchTest.test_a_missing_batch_or_an_existing_plan_is_refused) ... usage: python3 -m jobwatch.lookup [-h] {plan,run} ...
+python3 -m jobwatch.lookup: error: argument command: invalid choice: 'plan-batch' (choose from 'plan', 'run')
+ERROR
+test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order (tests.test_lookup_batch.PlanBatchTest.test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order) ... usage: python3 -m jobwatch.lookup [-h] {plan,run} ...
+python3 -m jobwatch.lookup: error: argument command: invalid choice: 'plan-batch' (choose from 'plan', 'run')
+ERROR
+test_the_run_command_makes_the_batch_lookups_under_the_approval (tests.test_lookup_batch.PlanBatchTest.test_the_run_command_makes_the_batch_lookups_under_the_approval) ... usage: python3 -m jobwatch.lookup [-h] {plan,run} ...
+python3 -m jobwatch.lookup: error: argument command: invalid choice: 'plan-batch' (choose from 'plan', 'run')
+ERROR
+
+======================================================================
+ERROR: test_a_linear_posting_in_the_batch_is_left_out (tests.test_lookup_batch.PlanBatchTest.test_a_linear_posting_in_the_batch_is_left_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1931, in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2150, in _parse_known_args
+    positionals_end_index = consume_positionals(start_index)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2127, in consume_positionals
+    take_action(action, args)
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1991, in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2545, in _get_values
+    self._check_value(action, value[0])
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2595, in _check_value
+    raise ArgumentError(action, msg % args)
+argparse.ArgumentError: argument command: invalid choice: 'plan-batch' (choose from 'plan', 'run')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 66, in test_a_linear_posting_in_the_batch_is_left_out
+    code, out = self.main("plan-batch", "--run-id", "S1", "--queue", "proposals/queue.json", "--batch", "1")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 41, in main
+    code = lookup.main(list(argv), root=self.root, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 324, in main
+    args = _parser().parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1895, in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1933, in parse_known_args
+    self.error(str(err))
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2672, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2659, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+======================================================================
+ERROR: test_a_missing_batch_or_an_existing_plan_is_refused (tests.test_lookup_batch.PlanBatchTest.test_a_missing_batch_or_an_existing_plan_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1931, in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2150, in _parse_known_args
+    positionals_end_index = consume_positionals(start_index)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2127, in consume_positionals
+    take_action(action, args)
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1991, in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2545, in _get_values
+    self._check_value(action, value[0])
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2595, in _check_value
+    raise ArgumentError(action, msg % args)
+argparse.ArgumentError: argument command: invalid choice: 'plan-batch' (choose from 'plan', 'run')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 72, in test_a_missing_batch_or_an_existing_plan_is_refused
+    code, out = self.main("plan-batch", "--run-id", "S3", "--queue", "proposals/queue.json", "--batch", "3")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 41, in main
+    code = lookup.main(list(argv), root=self.root, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 324, in main
+    args = _parser().parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1895, in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1933, in parse_known_args
+    self.error(str(err))
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2672, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2659, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+======================================================================
+ERROR: test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order (tests.test_lookup_batch.PlanBatchTest.test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1931, in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2150, in _parse_known_args
+    positionals_end_index = consume_positionals(start_index)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2127, in consume_positionals
+    take_action(action, args)
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1991, in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2545, in _get_values
+    self._check_value(action, value[0])
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2595, in _check_value
+    raise ArgumentError(action, msg % args)
+argparse.ArgumentError: argument command: invalid choice: 'plan-batch' (choose from 'plan', 'run')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 48, in test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order
+    code, out = self.main("plan-batch", "--run-id", "S2", "--queue", "proposals/queue.json", "--batch", "2")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 41, in main
+    code = lookup.main(list(argv), root=self.root, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 324, in main
+    args = _parser().parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1895, in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1933, in parse_known_args
+    self.error(str(err))
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2672, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2659, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+======================================================================
+ERROR: test_the_run_command_makes_the_batch_lookups_under_the_approval (tests.test_lookup_batch.PlanBatchTest.test_the_run_command_makes_the_batch_lookups_under_the_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1931, in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2150, in _parse_known_args
+    positionals_end_index = consume_positionals(start_index)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2127, in consume_positionals
+    take_action(action, args)
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1991, in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2545, in _get_values
+    self._check_value(action, value[0])
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2595, in _check_value
+    raise ArgumentError(action, msg % args)
+argparse.ArgumentError: argument command: invalid choice: 'plan-batch' (choose from 'plan', 'run')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 82, in test_the_run_command_makes_the_batch_lookups_under_the_approval
+    self.main("plan-batch", "--run-id", "S2", "--queue", "proposals/queue.json", "--batch", "2")
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 41, in main
+    code = lookup.main(list(argv), root=self.root, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 324, in main
+    args = _parser().parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1895, in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1933, in parse_known_args
+    self.error(str(err))
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2672, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2659, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+FAILED (errors=4)
+exit=1
+$ python3 -B -W error -m unittest   # whole suite, Python 3.12.7
+ERROR: test_a_linear_posting_in_the_batch_is_left_out (tests.test_lookup_batch.PlanBatchTest.test_a_linear_posting_in_the_batch_is_left_out)
+ERROR: test_a_missing_batch_or_an_existing_plan_is_refused (tests.test_lookup_batch.PlanBatchTest.test_a_missing_batch_or_an_existing_plan_is_refused)
+ERROR: test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order (tests.test_lookup_batch.PlanBatchTest.test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order)
+ERROR: test_the_run_command_makes_the_batch_lookups_under_the_approval (tests.test_lookup_batch.PlanBatchTest.test_the_run_command_makes_the_batch_lookups_under_the_approval)
+Ran 595 tests in 13.876s
+FAILED (errors=4)
+$ python3.10 -B -W error -m unittest   # whole suite, Python 3.10.19
+ERROR: test_a_linear_posting_in_the_batch_is_left_out (tests.test_lookup_batch.PlanBatchTest)
+ERROR: test_a_missing_batch_or_an_existing_plan_is_refused (tests.test_lookup_batch.PlanBatchTest)
+ERROR: test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order (tests.test_lookup_batch.PlanBatchTest)
+ERROR: test_the_run_command_makes_the_batch_lookups_under_the_approval (tests.test_lookup_batch.PlanBatchTest)
+Ran 595 tests in 14.440s
+FAILED (errors=4)
+$ python3.13 -B -W error -m unittest   # whole suite, Python 3.13.3
+ERROR: test_a_linear_posting_in_the_batch_is_left_out (tests.test_lookup_batch.PlanBatchTest.test_a_linear_posting_in_the_batch_is_left_out)
+ERROR: test_a_missing_batch_or_an_existing_plan_is_refused (tests.test_lookup_batch.PlanBatchTest.test_a_missing_batch_or_an_existing_plan_is_refused)
+ERROR: test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order (tests.test_lookup_batch.PlanBatchTest.test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order)
+ERROR: test_the_run_command_makes_the_batch_lookups_under_the_approval (tests.test_lookup_batch.PlanBatchTest.test_the_run_command_makes_the_batch_lookups_under_the_approval)
+Ran 595 tests in 13.434s
+FAILED (errors=4)
+$ python3.14 -B -W error -m unittest   # whole suite, Python 3.14.6
+ERROR: test_a_linear_posting_in_the_batch_is_left_out (tests.test_lookup_batch.PlanBatchTest.test_a_linear_posting_in_the_batch_is_left_out)
+ERROR: test_a_missing_batch_or_an_existing_plan_is_refused (tests.test_lookup_batch.PlanBatchTest.test_a_missing_batch_or_an_existing_plan_is_refused)
+ERROR: test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order (tests.test_lookup_batch.PlanBatchTest.test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order)
+ERROR: test_the_run_command_makes_the_batch_lookups_under_the_approval (tests.test_lookup_batch.PlanBatchTest.test_the_run_command_makes_the_batch_lookups_under_the_approval)
+Ran 595 tests in 13.970s
+FAILED (errors=4)
