@@ -23,3 +23,14 @@ not fixed). The Boston location/attendance question is left open for an APPROVAL
 Toronto, Chicago, New York, Seattle, South San Francisco. The Greenhouse API record the agent reads has only
 `location: "US"`, `offices: ["US"]`, no metadata. Claim and check both say **unknown** — conservative, not wrong, but
 the remote option is invisible from the allow-listed API. A data-source limit, not a classifier bug (Gap Account item).
+
+**Arundhati's recommendation on the discrepancy (pasted, unchanged):**
+
+If the live page shows:
+
+* Remote in Canada
+* Remote in United States
+
+But the board API only returns US, then both the classifier and its independent check are working from incomplete information.
+My recommendation: classify this as an evidence-source limitation, not simply a classifier bug.
+The Gap Account should explain that an API-only check cannot verify information the API does not expose.
