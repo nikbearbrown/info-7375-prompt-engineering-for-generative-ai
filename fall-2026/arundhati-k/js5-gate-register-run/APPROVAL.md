@@ -78,3 +78,12 @@ What should the agent do when the queue is longer: cut, rank, split into batches
 3. Anything else I expect to break: (none given)
 
 ## Revisions
+
+### 2026-12-11 — the structure in my words (replaces my reliance on §0) [ARUNDHATI]
+
+I structured the pipeline so that job collection, classification, independent validation, proposal generation, approval, and action are separate steps. Today, I improved workplace classification by introducing remote, hybrid, onsite, and unknown categories instead of relying on a simple remote/non-remote decision. I also tested the changes across 1,050 postings and retained the remaining disagreement as an evaluation case. The live-page versus API discrepancy also showed that independent checks have limitations when the source itself provides incomplete information.
+
+> Where each step lives (pointer added by Claude): collection `jsagent4/collect.py` · classification `jsagent3/filter.py` +
+> `jsagent5/workplace.py` · independent validation `jsagent4/checks.py` + C-WORKPLACE · proposal `jsagent5/proposal.py` +
+> `gate.make_proposal` · approval `run.py decide` → `approvals/approvals.jsonl` · action `run.py act` (G1–G5, URLs only).
+> Commits: workplace `36397b55`, kept negative case `8fa8ba98`, API finding `f9c0b339`.
