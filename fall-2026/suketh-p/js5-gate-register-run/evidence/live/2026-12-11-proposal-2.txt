@@ -1,0 +1,7 @@
+$ date: 2026-12-11 11:36:22 EST
+$ python3 --version: Python 3.12.7
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -B -m jobwatch.propose proposal --id P-2026-12-11-2 --queue proposals/queue-2026-12-11-live-1.json --batch 1 --posting "greenhouse/databricks 8546367002" --lookups runs/2026-12-11-lookups-1 --lookups runs/2026-12-11-shortlist-1 --persona persona/alex_morgan.json --out proposals   # proposal 2: the posting of batch 1 the student asked for, offline
+proposal P-2026-12-11-2: batch 1, 1 postings of 30 in the queue; expires 2026-12-12T16:36:22Z
+  fingerprint (SHA-256): dff876248fc99739d9b16b11d2399dcb331bab6a1e58d3f05796e58bc492c81b
+  written: proposals/P-2026-12-11-2.json, proposals/P-2026-12-11-2.md
+exit=0
