@@ -27,13 +27,13 @@ main{width:min(96vw,1280px);margin:1.6vh auto 0}
 .js .slide:not(.active){display:none}
 .slide.dark{background:var(--color-ink);color:var(--color-white)}
 .slide.dark .kicker,.slide.dark a,.slide.dark .deck-foot,.slide.dark .intro{color:var(--color-white)}
-.kicker{color:var(--color-secondary);font-size:.66em;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}
+.kicker{color:var(--color-secondary);font-size:max(18px,.66em);font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}
 h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
 h1{font-size:clamp(2.3rem,6.2vw,5.6rem);line-height:1.02;margin:.23em 0;max-width:18ch}
 h2{font-size:clamp(1.75rem,4.3vw,3.8rem);line-height:1.08;margin:.25em 0 .45em}
 h3{margin:0;font-weight:900;line-height:1.14}
 .intro{max-width:63ch;font-size:1.12em;margin:0 0 1em}
-.legend{font-size:.72em;margin-top:1rem;color:var(--color-secondary)}
+.legend{font-size:max(18px,.72em);margin-top:1rem;color:var(--color-secondary)}
 .activity{border-left:3px solid var(--color-ochre);padding:.45em .7em;margin:1.1em 0;background:var(--surface)}
 pre,code{font-family:var(--mono);font-size:.82em}
 .activity code{white-space:pre-wrap}
@@ -46,7 +46,7 @@ pre,code{font-family:var(--mono);font-size:.82em}
 .number{width:2em;height:2em;background:var(--color-ink);color:var(--color-white);border-radius:50%;display:grid;place-items:center;font-weight:900;margin-bottom:.4em}
 .js .step[data-hidden="true"]{visibility:hidden}
 #viewer{display:none}
-.js #viewer{display:flex;gap:.38em;align-items:center;justify-content:center;flex-wrap:wrap;padding:.65em;background:var(--color-white);border-top:1px solid var(--color-border);font-size:.76em}
+.js #viewer{display:flex;gap:.38em;align-items:center;justify-content:center;flex-wrap:wrap;padding:.65em;background:var(--color-white);border-top:1px solid var(--color-border);font-size:max(18px,.76em)}
 button,select{font:inherit;padding:.32em .63em;border:1px solid var(--color-secondary);background:var(--color-white);color:var(--color-ink);border-radius:4px;cursor:pointer}
 button:hover{background:var(--tint)}
 button:disabled{opacity:.5;cursor:default}
@@ -56,7 +56,7 @@ button.primary{background:var(--color-red);color:var(--color-white);border-color
 #progress::-webkit-progress-value{background:var(--color-red)}
 #progress::-moz-progress-bar{background:var(--color-red)}
 #notes{padding:.6em 1.1em;margin:.4em auto 0;width:min(96vw,1280px);background:var(--color-white);font-size:.85em;white-space:pre-wrap}
-.deck-foot{font-size:.62em;letter-spacing:.13em;font-weight:700;color:var(--color-secondary);margin-top:2.5em;text-transform:uppercase}
+.deck-foot{font-size:max(18px,.62em);letter-spacing:.13em;font-weight:700;color:var(--color-secondary);margin-top:2.5em;text-transform:uppercase}
 @media(max-width:630px){main{width:100%;margin:0}.slide{min-height:64vh}.grid,.grid.flow{grid-template-columns:1fr}.deck-foot{margin-top:1em}}
 @media print{body{background:var(--color-white)}main{width:100%;margin:0}.js .slide:not(.active),.slide{display:block;break-after:page;min-height:0}.js .step[data-hidden=true]{visibility:visible}.js #viewer,#notes,#progress{display:none}}
 </style></head><body><main aria-label="Lab 06 · Reviewing a one-line rule fix"><section class="slide dark" aria-roledescription="slide" data-title="A passing fix can break a different input" data-notes="What we are doing and why anyone should care. No implementation detail in the first minute."><p class="kicker">In-class lab · Nik Bear Brown</p><h1 tabindex="-1">A passing fix can break a different input</h1><div class="rule"></div><p class="intro">Ask Claude Code to fix the watch&#x27;s known weak spot (a China-located post clears the bar) by changing the rule file only, then review the change against evidence before anyone accepts it.</p><p>Week 06 · Claude Code and evidence-based diff review</p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Write it down before anything runs" data-notes="Everyone writes an answer and a confidence. Keep the first answer; we compare at the end."><p class="kicker">01 · Predict</p><h2 tabindex="-1">Write it down before anything runs</h2><p class="activity">If the rule&#x27;s location mode changes from soft to hard, which of the seven postings the rule kept will drop out? Will any drop out that Aarav would want to see?</p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Start from what is already there" data-notes="Say what the running case already does before changing anything."><p class="kicker">02 · What exists</p><h2 tabindex="-1">Start from what is already there</h2><p class="intro">The engine documents this weakness on purpose: Staff Software Engineer, Community Support Engineering (China) clears the bar at 4.5 because a location miss costs only one point. The skill says a disagreement is fixed in the rule file, not in the code. Nothing yet reviews such a change.</p><p><a href="../labs/06-claude-code-and-diff-review.md">Open the full run sheet</a></p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Put the case on screen" data-notes="The seven postings the rule kept in the seeded run, with their recorded locations:
