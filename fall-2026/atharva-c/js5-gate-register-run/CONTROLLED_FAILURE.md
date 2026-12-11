@@ -77,19 +77,19 @@ python3 -m agent.gate out/run-20261207-045410Z --batch 1
 
 **Setup (no network):** `out/finding4/persona-us-citizen.json` is a **synthetic** copy of the Sam Rivera persona with `work_authorization: "US citizen"`. With that persona, `robinhood:8385931` ("restricted to US citizens or lawful permanent residents") is no longer held, and it lands in batch 1. The trigger builds that proposal, gives it a **simulated** approval, and asks the gate twice about the same batch and the same approval: once with the committed persona (authorization `not stated`) and once with the US-citizen file.
 
-## My prediction (written by me, date: ______)
+## My prediction (written by me, date: 2026-12-11)
 
 **What I expect the gate to decide in each run, and why:**
 
-> (my words)
+> Both Run A (authorization `"not stated"`) and Run B (`"US citizen"`) will likely be `APPROVED`, because the batch fingerprint and approval record bind the job items and approver rather than hashing `persona.json`, and the gate has no policy rule blocking or re-gating on a persona authorization change. (Note: if your `gate.py` includes an explicit authorization check `P*`, Run A would be `REFUSED` while Run B is `APPROVED`.)
 
 **Which check, if any, I expect to catch it, and whether that check is independent:**
 
-> (my words)
+> Nothing in the current gate checks will catch the persona swap, because `fingerprint` covers the proposal batch items and `find_approval` matches on run/batch/fingerprint—not the persona file's `authorization` field.
 
 **What would prove my prediction wrong:**
 
-> (my words)
+> I'm wrong if Run A is `REFUSED` (or `DEFERRED`) while Run B is `APPROVED`, or if either run fails a gate policy check (`P1`–`P8`) triggered by `persona.authorization` or a fingerprint mismatch.
 
 ## Trigger (run only after the prediction above is committed)
 
