@@ -60,6 +60,15 @@ Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-11 ~20:05 UTC, fresh subagent, did 
 | F3 — Not independent / 216 → 1 | Genuine |
 | F4 — Dead before yes | Needs timestamp verification |
 
+> Final verdicts after my reproduction (`evidence/review/02-my-reproduction.txt`) and the timestamps, 2026-12-11:
+
+| Finding | Verdict | Evidence I looked at |
+|---|---|---|
+| F1 | Genuine | reproduced it myself: an old yes released a posting whose text changed |
+| F2 | Genuine | reproduced it myself: an unofficial host was released |
+| F3 | Genuine | (my earlier verdict) |
+| F4 | Partly genuine (chose option B: "timeline is right, but the gate still did what I predicted: blocked a dead posting") | 8421434 404 at ≤19:24:57; proposal 19:25:37; my yes 19:34:01 |
+
 ## 4. Gap Account — what a reviewer of that kind could never reach [ARUNDHATI]
 For each gap: would a better prompt, a second run or more evidence close it (contingent), or does it need me (situated)?
 
