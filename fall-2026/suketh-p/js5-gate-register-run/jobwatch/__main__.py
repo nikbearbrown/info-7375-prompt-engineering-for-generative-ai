@@ -55,6 +55,9 @@ def main(argv=None, *, root=None, fetch=None, clock=None, wall=None):
         return 0
     if args.command == "verify":
         return _verify(root, args.run_dir)
+    if (root / "PAUSE").exists():                  # REGISTER.md: PAUSE pauses collection too
+        print(f"run {args.run_id}: refused — the project is paused (a PAUSE file is present); no request was made")
+        return EXIT_CODES["error"]
     requested = list(boards.FAILURE_RUN if args.failure_control else boards.NORMAL_RUN)
     result = loop.run(root=root, run_id=args.run_id, requested=requested, approval=args.approve_state,
                       fetch=fetch or net.https_get, clock=clock or time.monotonic, wall=wall or loop.utc_now)

@@ -251,6 +251,8 @@ def _classify(item, response):
 
 def run(*, root, run_id, approval, fetch, clock, sleep, wall,
         interval=INTERVAL_SECONDS, request_seconds=REQUEST_SECONDS):
+    if (Path(root) / "PAUSE").exists():           # REGISTER.md: PAUSE pauses collection too
+        return _refused(run_id, "the project is paused (a PAUSE file is present); no request was made")
     reader = Files(Policy(root, run_id, ()))       # Policy resolves the root itself
     try:
         if reader.exists(f"runs/{run_id}/trace.json"):
