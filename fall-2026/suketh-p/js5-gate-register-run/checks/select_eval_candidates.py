@@ -307,8 +307,7 @@ def main(argv=None):
     for group, n in counts.items():
         print(f"  {group}: {n['found']} of {n['wanted']} (postings that fit the rule: {n['pool']})")
     print(f"  written: {(out / 'candidates.json').as_posix()}, {(out / 'CANDIDATES.md').as_posix()}")
-    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
