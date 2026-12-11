@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 8: MCP from scratch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+:root{
+  --nu-red:#C8102E;--nu-black:#000000;--nu-white:#FFFFFF;--nu-gold:#A4804A;
+  --nu-red-hover:#A50C25;--nu-red-press:#870A1F;--nu-red-tint:#FBE7EA;
+  --nu-neutral-1:#E3E3E3;--nu-neutral-2:#C4C4C4;--nu-neutral-3:#909090;--nu-neutral-4:#787878;
+  --nu-neutral-5:#545454;--nu-neutral-6:#404040;--nu-neutral-7:#2D2926;--nu-neutral-8:#1A1A1A;
+  --diagram-ink:#2A1A0E;--panel-subtle:#F6F6F6;
+  --font-sans:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --font-mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,monospace;
+  --pad-x:120px;
+  /* page chrome tokens (slides themselves keep the fixed deck palette) */
+  --surround:#E3E3E3;--chrome-bg:rgba(26,26,26,.92);--chrome-fg:#FFFFFF;--chrome-muted:#C4C4C4;
+  --notes-bg:#F6F6F6;--notes-fg:#2D2926;--notes-muted:#545454;--notes-rule:#E3E3E3;
+  --ov-bg:rgba(227,227,227,.97);--ov-fg:#000000;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+    --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+  }
+}
+:root[data-theme="dark"]{
+  --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+  --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+}
+html{height:100%;background:var(--surround);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--surround);font-family:var(--font-sans);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+#viewport{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none;flex-direction:column;font-family:var(--font-sans);background:var(--nu-white)}
+.slide.active{display:flex}
+.slide .notes{display:none}
+.rule{position:absolute;top:0;left:0;right:0;height:8px;background:var(--nu-red)}
+.k-open{background:var(--nu-black);padding:120px var(--pad-x);justify-content:flex-end}
+.k-open .rule{height:10px}
+.k-intro{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-close{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-section{background:var(--nu-red);padding:110px var(--pad-x);justify-content:center}
+.k-text{padding:96px var(--pad-x)}
+.k-chart{padding:64px var(--pad-x) 56px}
+.k-diagram{padding:72px var(--pad-x) 56px}
+
+.eyebrow{color:var(--nu-red);font-size:22px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;margin:24px 0 28px}
+.k-chart .eyebrow{margin:24px 0 20px}
+.k-diagram .eyebrow{margin:16px 0 20px}
+.k-open .eyebrow,.k-intro .eyebrow{font-size:24px;letter-spacing:.18em;margin:0 0 36px}
+.k-section .eyebrow{color:var(--nu-white);opacity:.78;font-size:26px;letter-spacing:.2em;margin:0 0 40px}
+
+.t-open{color:var(--nu-white);font-size:104px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.bar-open{width:120px;height:8px;background:var(--nu-red);margin:48px 0 40px}
+.sub-open{color:var(--nu-neutral-2);font-size:38px;line-height:1.3;margin:0;max-width:1480px}
+
+.t-intro{color:var(--nu-white);font-size:72px;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;max-width:1560px}
+.p-intro{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:56px 0 0;max-width:1300px}
+
+.t-section{color:var(--nu-white);font-size:108px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.sub-section{color:var(--nu-white);opacity:.92;font-size:34px;line-height:1.3;margin:48px 0 0;max-width:1480px}
+
+.t-close{color:var(--nu-white);font-size:84px;font-weight:400;line-height:1.04;letter-spacing:-.02em;margin:0;max-width:1560px}
+.p-close{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:64px 0 0;max-width:1300px}
+
+.t-text{color:var(--nu-black);font-size:66px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0;max-width:1560px}
+.bar{width:88px;height:6px;background:var(--nu-red);margin:40px 0 72px}
+.bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px;max-width:1480px}
+.bullets li{position:relative;padding-left:36px;color:var(--nu-neutral-7);font-size:31px;line-height:1.42}
+.bullets li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:14px;background:var(--nu-red)}
+.bullets strong,.p-text strong{font-weight:700;color:var(--nu-black)}
+
+.t-fig{color:var(--nu-black);font-size:50px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0 0 48px;max-width:1560px}
+.k-diagram .t-fig{margin:0 0 40px}
+.caption{color:var(--nu-neutral-5);font-size:24px;line-height:1.36;margin:20px 0 0;max-width:1480px}
+.k-diagram .caption{margin:24px 0 0}
+.chart{display:block;width:1480px;height:600px;overflow:visible}
+.dg{display:block;width:1400px;height:auto;max-height:720px;overflow:visible}
+
+/* ---------- svg type ---------- */
+.slide svg text{font-family:var(--font-sans);fill:var(--diagram-ink)}
+.tick text{font-family:var(--font-mono)!important;font-size:17px;fill:var(--nu-neutral-5)!important}
+.tick line{stroke:var(--nu-neutral-1)}
+.domain{display:none}
+.axis-label{font-size:19px;fill:var(--nu-neutral-5)!important}
+.ann{font-size:21px}
+.cat{font-size:24px;font-weight:700}
+.val{font-family:var(--font-mono)!important;font-size:30px;font-weight:700}
+.mono{font-family:var(--font-mono)!important}
+.pre{white-space:pre}
+.fn{font-family:var(--font-mono)!important;font-size:24px;font-weight:700}
+.lbl{font-size:20px;font-weight:700;letter-spacing:1.5px}
+.lbl-s{font-size:18px;font-weight:700;letter-spacing:1.5px}
+.col{font-size:32px}
+.cardt{font-size:32px}
+.body{font-size:24px}
+.body-s{font-size:22px}
+.cap27{font-size:27px;font-weight:700}
+.panel{fill:var(--nu-white);stroke:var(--diagram-ink);stroke-width:1.5}
+.panel-q{fill:var(--panel-subtle);stroke:var(--diagram-ink);stroke-width:1.5}
+.hot{fill:var(--nu-red-tint);stroke:var(--nu-red);stroke-width:2}
+.ink-line{stroke:var(--diagram-ink);stroke-width:2;fill:none}
+.hair{stroke:var(--nu-neutral-1);stroke-width:1.5}
+.arrow{stroke:var(--nu-red);stroke-width:3;fill:none}
+.arrow-ink{stroke:var(--diagram-ink);stroke-width:2.5;fill:none}
+.head{fill:var(--nu-red)}
+.head-ink{fill:var(--diagram-ink)}
+.slide svg .redtext{fill:var(--nu-red)}
+.slide svg .grey{fill:var(--nu-neutral-5)}
+
+/* ---------- entrance (rise-and-fade, three groups) ---------- */
+.slide.play .e1,.slide.play .e2,.slide.play .e3{animation:rise 550ms cubic-bezier(.4,0,.2,1) both}
+.slide.play .e2{animation-delay:120ms}
+.slide.play .e3{animation-delay:240ms}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .slide.play .e1,.slide.play .e2,.slide.play .e3{animation:none}
+}
+
+/* ---------- presentation chrome (subordinate) ---------- */
+#chrome{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:2px;background:var(--chrome-bg);color:var(--chrome-fg);padding:4px;opacity:.38;transition:opacity 200ms ease;z-index:5}
+#chrome:hover,#chrome:focus-within,body.awake #chrome{opacity:1}
+body.presenting #chrome{opacity:0}
+body.presenting.awake #chrome,body.presenting #chrome:focus-within{opacity:1}
+#chrome button{appearance:none;border:0;border-radius:0;background:transparent;color:var(--chrome-fg);font:700 14px/1 var(--font-sans);letter-spacing:.02em;padding:10px 12px;cursor:pointer;min-height:36px}
+#chrome button:hover{background:var(--nu-neutral-6)}
+#chrome button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--nu-red)}
+#chrome .nav{font-size:20px;padding:6px 14px}
+#counter{font:400 14px/1 var(--font-mono);color:var(--chrome-muted);padding:0 10px;min-width:74px;text-align:center}
+#chrome .sep{width:1px;height:20px;background:var(--nu-neutral-6);margin:0 4px}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--nu-red);outline-offset:2px}
+#d3warn{position:absolute;left:16px;bottom:16px;background:var(--nu-red);color:#fff;font:700 14px/1.3 var(--font-sans);padding:10px 14px;z-index:6}
+
+#notes{flex:0 0 auto;height:30vh;min-height:150px;max-height:340px;overflow:auto;background:var(--notes-bg);color:var(--notes-fg);border-top:4px solid var(--nu-red);padding:16px 28px 22px;font:400 17px/1.55 var(--font-sans)}
+#notes[hidden]{display:none}
+#notes .nh{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-bottom:1px solid var(--notes-rule);padding-bottom:10px;margin-bottom:12px}
+#n-num{font:700 13px/1 var(--font-mono);color:var(--nu-red)}
+#n-title{font-weight:700;font-size:17px}
+#n-next{margin-left:auto;color:var(--notes-muted);font-size:14px}
+#n-body p{margin:0 0 10px;max-width:1100px}
+#n-body .why{border-left:3px solid var(--nu-red);padding-left:12px}
+#n-body .flag{color:var(--notes-muted);font-size:15px}
+
+#overview{position:fixed;inset:0;z-index:10;background:var(--ov-bg);color:var(--ov-fg);overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(32px + env(safe-area-inset-bottom,0px))}
+#overview[hidden]{display:none}
+#overview .ovh{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
+#overview h2{font:400 26px/1.1 var(--font-sans);margin:0}
+#ov-close{appearance:none;border:1px solid currentColor;border-radius:0;background:transparent;color:inherit;font:700 14px/1 var(--font-sans);padding:10px 14px;cursor:pointer}
+#ov-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+#ov-grid button{appearance:none;border:1px solid var(--nu-neutral-2);border-radius:0;width:100%;aspect-ratio:16/9;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font-sans);position:relative;overflow:hidden}
+#ov-grid button .n{font:400 12px/1 var(--font-mono);opacity:.8}
+#ov-grid button .t{font-size:14px;line-height:1.25}
+#ov-grid button.kw{background:#fff;color:#000}
+#ov-grid button.kw::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--nu-red)}
+#ov-grid button.kb{background:#000;color:#fff;border-color:#000}
+#ov-grid button.kr{background:var(--nu-red);color:#fff;border-color:var(--nu-red)}
+#ov-grid button[aria-current="true"]{outline:3px solid var(--nu-red);outline-offset:3px}
+#ov-grid button.kr[aria-current="true"]{outline-color:var(--ov-fg)}
+
+/* ---------- print: every slide, final state ---------- */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  :root{padding:0}
+  html,body{height:auto;overflow:visible;background:#fff;display:block}
+  #viewport{overflow:visible;height:auto}
+  #stage{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{display:flex!important;position:relative;break-after:page;page-break-after:always}
+  #chrome,#notes,#overview,#d3warn{display:none!important}
+  .slide .e1,.slide .e2,.slide .e3{animation:none!important;opacity:1!important;transform:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="viewport">
+<main id="stage" aria-roledescription="slide deck" aria-label="Chapter 8: MCP from scratch">
+<!-- 1 · Opening -->
+<section class="slide k-open" data-title="MCP from scratch" aria-label="Opening">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · Compatibility is not authorization</p>
+  <h1 class="t-open e1">MCP from scratch</h1>
+  <div class="bar-open e2"></div>
+  <p class="sub-open e3">A tool can introduce itself perfectly and still deserve no trust.</p>
+  <aside class="notes"><p>The teaching server implements initialization, an initialized notification, tool listing, and one read-only lookup. It keeps two Boolean state variables, rejects a tool request made too early, and separates protocol errors from a tool result whose isError is true. Every transition fits on one screen: you can audit a machine you can hold in your head, and you can't audit one you've only been told about.</p><p>The server runs offline. Don't claim a live Claude integration unless you actually configured, ran and recorded it.</p></aside>
+</section>
+
+<!-- 2 · Intro -->
+<section class="slide k-intro" data-title="Two servers, one tool name" aria-label="Introduction">
+  <p class="eyebrow e1">Two servers advertise lookup</p>
+  <p class="t-intro e1">Both return valid JSON-RPC. Both copy request IDs correctly. One reads a public fixture. The other writes files as a side effect.</p>
+  <p class="p-intro e2">Protocol syntax can't tell them apart, so it can't tell you they deserve different permissions. A clean handshake settles interoperability and is silent on authorization.</p>
+  <aside class="notes"><p>Claude, handed only the listing, has two descriptions to compare, and a description is a sentence the server wrote about itself. What Claude lacks isn't skill with JSON. It's any standpoint on whether this server belongs in this task: whose data sits behind it, what a stray write would cost, who maintains it.</p></aside>
+</section>
+
+<!-- 3 · Two servers -->
+<section class="slide k-chart" data-title="Identical transcripts, different behavior" aria-label="Animated chart: two servers with identical transcripts">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · Interoperability versus authorization</p>
+  <h2 class="t-fig e1">Byte-for-byte identical transcripts. Only one server writes files.</h2>
+  <svg class="chart" data-viz="twoservers" viewBox="0 0 1480 600" role="img" aria-labelledby="v3t v3d">
+    <title id="v3t">Two servers producing identical transcripts with different side effects</title>
+    <desc id="v3d">Server A and server B each receive initialize, the initialized notification, tools list and a lookup of office. Their responses are identical, byte for byte: the same protocol version, the same lookup tool described as reading a public course fixture, and the same result, 505A Dana Hall. Behind the interface, server A reads one in-memory mapping, while server B, highlighted, appends a record on every call. Both are interoperable; authorization is a different question.</desc>
+  </svg>
+  <p class="caption e3">Both servers run in the browser on a port of the reconstructed teaching server. B's write is simulated: it increments a counter; this page writes no file.</p>
+  <aside class="notes"><p>Interoperability answers whether components can exchange messages they understand. Authorization answers whether a capability should run in this task. The three jobs at the scale of one connection: Conduct, fix the order of events and the scope of use before anything is connected. Check, ask what a transcript entitles you to believe and what it never tested. Drive, let Claude read the transcript and list discrepancies; keep the decision to connect.</p><p class="why"><strong>Why this moves:</strong> the two transcripts scroll in lockstep, line for line, and the equality check confirms what the eye saw. Only then does the view drop below the interface. The order matters: you'd be convinced by the top half before you ever saw the bottom.</p></aside>
+</section>
+
+<!-- 4 · Three jobs -->
+<section class="slide k-text" data-title="The three jobs at one connection" aria-label="Three jobs">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 8 · Three jobs, one connection</p><h2 class="t-text">A description is a sentence the server wrote about itself</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2"><strong>Conduct:</strong> fix the order of events and the scope of use before anything is connected.</li>
+    <li class="e2"><strong>Check:</strong> ask what a transcript entitles you to believe, and what it never tested.</li>
+    <li class="e3"><strong>Drive:</strong> let Claude read the transcript and list every discrepancy. Keep the decision to connect.</li>
+  </ul>
+  <aside class="notes"><p>The research run records four observations of the local server, under chapters.08: tools/list before initialization returns an error; initialize returns 2025-11-25; a valid initialized notification returns no response; an unknown record produces a tool result with isError true. These are executed observations of this server, not claims about MCP generally.</p></aside>
+</section>
+
+<!-- 5 · Four parties -->
+<section class="slide k-diagram" data-title="Four parties and one decision" aria-label="Diagram: four parties">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · Who did what</p>
+  <h2 class="t-fig e1">Three parties are software. None can answer the fourth party's question.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 520" role="img" aria-labelledby="c5t c5d">
+    <title id="c5t">The server, the host, Claude, and the people and policies that define authority</title>
+    <desc id="c5d">The server implements capabilities and describes them; its description is its own testimony. The host constructs requests, interprets responses and decides what enters context; it can enforce a policy but cannot write one. Claude proposes using a tool; it has only what the session supplied. People and policies, highlighted, define authority: whether this server, this data and this action are appropriate for this task. MCP supplies a communication structure; it did not choose the tool and doesn't vouch for what comes back.</desc>
+    <g transform="translate(0,0)"><rect class="panel" width="320" height="380"/><text class="lbl-s" x="24" y="44">SOFTWARE</text><text class="cardt" x="24" y="96">The server</text>
+      <text class="body-s"><tspan x="24" y="150">Implements capabilities</tspan><tspan x="24" y="178">and describes them</tspan></text>
+      <text class="lbl-s" x="24" y="250">CAN'T ANSWER IT BECAUSE</text><text class="body-s"><tspan x="24" y="282">Its description is its</tspan><tspan x="24" y="310">own testimony</tspan></text></g>
+    <g transform="translate(360,0)"><rect class="panel" width="320" height="380"/><text class="lbl-s" x="24" y="44">SOFTWARE</text><text class="cardt" x="24" y="96">The host</text>
+      <text class="body-s"><tspan x="24" y="150">Builds requests, reads replies,</tspan><tspan x="24" y="178">decides what enters context</tspan></text>
+      <text class="lbl-s" x="24" y="250">CAN'T ANSWER IT BECAUSE</text><text class="body-s"><tspan x="24" y="282">It can enforce a policy;</tspan><tspan x="24" y="310">it can't write one</tspan></text></g>
+    <g transform="translate(720,0)"><rect class="panel" width="320" height="380"/><text class="lbl-s" x="24" y="44">SOFTWARE</text><text class="cardt" x="24" y="96">Claude</text>
+      <text class="body-s"><tspan x="24" y="150">Weighs a description against</tspan><tspan x="24" y="178">a request; proposes a call</tspan></text>
+      <text class="lbl-s" x="24" y="250">CAN'T ANSWER IT BECAUSE</text><text class="body-s"><tspan x="24" y="282">Data owner, task purpose and</tspan><tspan x="24" y="310">cost of error aren't its inputs</tspan></text></g>
+    <g transform="translate(1080,0)"><rect class="hot" width="320" height="380"/><text class="lbl-s redtext" x="24" y="44">AUTHORITY</text><text class="cardt" x="24" y="96">People, policies</text>
+      <text class="body-s"><tspan x="24" y="150">Is this server, this data,</tspan><tspan x="24" y="178">this action right for this task?</tspan></text>
+      <text class="lbl-s" x="24" y="250">WRITTEN WHERE</text><text class="body-s"><tspan x="24" y="282">Somewhere else, by someone,</tspan><tspan x="24" y="310">before the call</tspan></text></g>
+    <line class="ink-line" x1="0" y1="428" x2="1400" y2="428" style="stroke-width:1.5"/>
+    <text class="body" x="0" y="474">MCP carries the capability declaration. It didn't choose the tool, and it doesn't vouch for what comes back.</text>
+    <text class="body-s grey" x="0" y="510">Chapter 3 drew the capability/authority line; Chapter 5 made the permission policy yours. This chapter puts the line on a wire.</text>
+  </svg>
+  <p class="caption e3">Most confusion about MCP is confusion about which party did what.</p>
+  <aside class="notes"><p>Claude can weigh a tool description against a request, but in this task it has only what the session supplied, which doesn't include who owns the data, what the task is for, or what a wrong answer costs.</p></aside>
+</section>
+
+<!-- 6 · Section -->
+<section class="slide k-section" data-title="Initialization is a state transition" aria-label="Section: initialization">
+  <p class="eyebrow e1">The lifecycle</p>
+  <h2 class="t-section e1">Initialization is a state transition</h2>
+  <p class="sub-section e2">State the rule about order first, then check that the code enforces it. The other direction is how a rule you never chose becomes the rule you have.</p>
+  <aside class="notes"><p>Two flags: initialized and ready. A valid initialize sets the first; a later notifications/initialized, arriving while initialized is true, sets the second. Tool operations are rejected until ready. The request and response exchange protocol information; the notification lets the client say it has finished. The price is state, and every piece of state is a place where two parties can disagree about history.</p></aside>
+</section>
+
+<!-- 7 · Lifecycle -->
+<section class="slide k-chart" data-title="One history, ten messages" aria-label="Animated chart: the lifecycle as a state machine">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · History is part of the protocol</p>
+  <h2 class="t-fig e1">The same tools/list fails twice and succeeds once. The only difference is history.</h2>
+  <svg class="chart" data-viz="lifecycle" viewBox="0 0 1480 600" role="img" aria-labelledby="v7t v7d">
+    <title id="v7t">Ten messages sent to one server, with its two state flags before and after each</title>
+    <desc id="v7d">An empty object gets invalid request, minus 32600, with a null id. tools list before initialization gets minus 32000. An early initialized notification gets no response and changes nothing. initialize, requesting an unsupported version, gets 2025-11-25 and sets initialized. tools list now still gets minus 32000. The initialized notification gets no response and sets ready. tools list now returns the lookup tool. A call with a list for arguments gets minus 32602. A lookup of missing gets a result with isError true. An unknown method gets minus 32601, but only because the server is ready.</desc>
+  </svg>
+  <p class="caption e3">Run in the browser on a port of the teaching server, reconstructed from the chapter's description. Rows marked R match the recorded run in chapters.08.</p>
+  <aside class="notes"><p>Have the room predict each response and ending state before the row lands. Three things a list of isolated JSON examples hides: tools/list fails in rows 2 and 5 and succeeds in row 7; rows 3 and 6 receive the same response, none, with different effects; and row 10's −32601 appears only because the server was ready (sent in row 2's state, bad gets −32000). An error code reports the branch the server reached, not every defect the message had.</p><p>Silence looks the same whether or not readiness changed, so a client can't infer readiness from receiving nothing. It has to keep its own record of the lifecycle.</p><p class="flag">The reference source wasn't in the chapter text; the port is reconstructed from its description and reproduces every row of the chapter's table in Python 3.12.3. Check it against the real main.py.</p><p class="why"><strong>Why this moves:</strong> the messages arrive in order and the two flags change only at rows 4 and 6, so the audience sees the state the response depends on, then sees the same message answered differently three rows later.</p></aside>
+</section>
+
+<!-- 8 · Initialize claims -->
+<section class="slide k-diagram" data-title="The initialize exchange, and a claim narrow enough to test" aria-label="Diagram: the initialize exchange">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · What an introduction establishes</p>
+  <h2 class="t-fig e1">“It violates MCP” overstates. “It never reads the requested version” is testable.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c8t c8d">
+    <title id="c8t">The initialize request and response, and two ways to criticize them</title>
+    <desc id="c8d">The request asks for protocol version unsupported-fixture. The response declares 2025-11-25, a tools capability with an empty object, and server info info7375-readonly version 1.0.0, written by the process under review. The overbroad claim, the fixed version violates MCP, fails because the specification lets a server return another supported version. The precise claim: the server doesn't evaluate the requested version or validate the required initialization fields, so it isn't a conformance implementation. That names the missing mechanism and the next test.</desc>
+    <rect class="panel-q" x="0" y="0" width="660" height="300"/><rect class="panel-q" x="740" y="0" width="660" height="300"/>
+    <text class="lbl-s" x="28" y="40">REQUEST, AS RECORDED</text>
+    <g><text class="mono pre" style="font-size:19px" x="28" y="90">{"jsonrpc": "2.0", "id": 1,</text><text class="mono pre" style="font-size:19px" x="28" y="122"> "method": "initialize",</text><text class="mono pre" style="font-size:19px" x="28" y="154"> "params": {"protocolVersion":</text><text class="mono pre" style="font-size:19px;font-weight:700" x="28" y="186">   "unsupported-fixture"}}</text></g>
+    <text class="body-s grey" x="28" y="260">The server never reads params.</text>
+    <text class="lbl-s" x="768" y="40">RESULT</text>
+    <g><text class="mono pre" style="font-size:19px;font-weight:700" x="768" y="90">"protocolVersion": "2025-11-25",</text><text class="mono pre" style="font-size:19px" x="768" y="122">"capabilities": {"tools": {}},</text><text class="mono pre" style="font-size:19px" x="768" y="154">"serverInfo": {"name":</text><text class="mono pre" style="font-size:19px" x="768" y="186">  "info7375-readonly", "version": "1.0.0"}</text></g>
+    <text class="body-s grey"><tspan x="768" y="248">Inputs to a compatibility decision,</tspan><tspan x="768" y="276">written by the process under review.</tspan></text>
+    <rect class="panel" x="0" y="340" width="660" height="200"/><rect class="hot" x="740" y="340" width="660" height="200"/>
+    <text class="lbl" x="28" y="384">TOO BROAD TO TEST</text>
+    <text class="cardt" style="font-size:26px" x="28" y="432">“The fixed version violates MCP.”</text>
+    <text class="body-s"><tspan x="28" y="482">The lifecycle spec lets a server return another</tspan><tspan x="28" y="510">supported version; the client decides whether to continue.</tspan></text>
+    <text class="lbl redtext" x="768" y="384">NARROW ENOUGH TO TEST</text>
+    <text class="body"><tspan x="768" y="430">It doesn't evaluate the requested version or</tspan><tspan x="768" y="464">validate the required initialization fields,</tspan><tspan x="768" y="498">so it isn't a conformance implementation.</tspan></text>
+  </svg>
+  <p class="caption e3">Spec: the versioned MCP lifecycle (2025-11-25), checked 2026-09-06. A criticism too broad to test is one more fluent claim.</p>
+  <aside class="notes"><p>The recorded run sends initialize with requested version unsupported-fixture, and the server answers 2025-11-25 all the same. On this branch it can't distinguish a supported request from a malformed one. Capability negotiation is just as narrow: it declares a tools capability and checks nothing about the client. Sufficient for the tool list that follows; certifies no lifecycle clause.</p></aside>
+</section>
+
+<!-- 9 · Section -->
+<section class="slide k-section" data-title="Discovery reveals a declared capability" aria-label="Section: discovery">
+  <p class="eyebrow e1">Discovery</p>
+  <h2 class="t-section e1">Discovery reveals a declared capability</h2>
+  <p class="sub-section e2">A tool listing is server-supplied text about the server. Discovery is not consent to call.</p>
+  <aside class="notes"><p>If a host places a tool description in Claude's context, it's more text competing for influence there, and a misleading description can steer which tool gets chosen before any runtime check runs. Chapter 1's point about the system prompt, at the tool layer.</p></aside>
+</section>
+<!-- 10 · Tool listing -->
+<section class="slide k-diagram" data-title="A word the server had no standing to assert" aria-label="Diagram: the tool listing annotated">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · Who is reading this, and what do its words mean to them?</p>
+  <h2 class="t-fig e1">“Public” is a classification of data. Nothing in the code classifies anything.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c10t c10d">
+    <title id="c10t">The advertised lookup tool and what each part does and doesn't establish</title>
+    <desc id="c10d">The listing names lookup, describes it as Read a public course fixture, and gives an input schema requiring exactly one string property, key, with no additional properties. The description is accurate in the author's sense, since the code consults one mapping, but the word public, highlighted, is a data classification the server can't make; it belongs in the permission ledger, filled in by the data owner. The schema corresponds to the call branch, which checks for exactly one string key; that correspondence is inspectable, and a listing alone can never show it.</desc>
+    <rect class="panel-q" x="0" y="0" width="760" height="420"/>
+    <text class="lbl-s" x="28" y="40">tools/list RESULT</text>
+    <g>
+      <text class="mono pre" style="font-size:20px" x="28" y="92">{"name": "lookup",</text>
+      <text class="mono pre" style="font-size:20px" x="28" y="128"> "description": "Read a <tspan style="font-weight:700;fill:#C8102E;text-decoration:underline">public</tspan> course fixture",</text>
+      <text class="mono pre" style="font-size:20px" x="28" y="164"> "inputSchema": {</text>
+      <text class="mono pre" style="font-size:20px" x="28" y="200">   "type": "object",</text>
+      <text class="mono pre" style="font-size:20px" x="28" y="236">   "properties": {"key": {"type": "string"}},</text>
+      <text class="mono pre" style="font-size:20px" x="28" y="272">   "required": ["key"],</text>
+      <text class="mono pre" style="font-size:20px" x="28" y="308">   "additionalProperties": false}}</text>
+    </g>
+    
+    <text class="lbl-s" x="800" y="40">WHAT EACH PART ESTABLISHES</text>
+    <text class="body-s" style="font-weight:700" x="800" y="92">name</text><text class="body-s" x="920" y="92">The dispatch branch the host will call</text>
+    <text class="body-s redtext" style="font-weight:700" x="800" y="140">“public”</text><text class="body-s"><tspan x="920" y="140">The server's word. Only the data</tspan><tspan x="920" y="168">owner can say it, in your ledger.</tspan></text>
+    <text class="body-s" style="font-weight:700" x="800" y="236">schema</text><text class="body-s"><tspan x="920" y="236">Matches the call branch: exactly one</tspan><tspan x="920" y="264">string key. Inspectable in source;</tspan><tspan x="920" y="292">never visible from the listing alone.</tspan></text>
+    <rect class="hot" x="0" y="450" width="1400" height="110"/>
+    <text class="lbl redtext" x="32" y="492">DISCOVERY IS NOT CONSENT TO CALL</text>
+    <text class="body" x="32" y="532">A host can learn a tool exists and still deny it. A defective or malicious server can advertise a harmless purpose.</text>
+  </svg>
+  <p class="caption e3">Evaluating a candidate takes source inspection, sandboxing, provenance, or other evidence suited to the deployment, not faith in its description.</p>
+  <aside class="notes"><p>Put the companion book's question to any explanation: who is reading this, and what do its words mean to that reader? “Read a public course fixture” is accurate in the author's sense, because the code consults one mapping. But a description can be technically accurate and still carry a word the server had no standing to assert.</p></aside>
+</section>
+
+<!-- 11 · Replies -->
+<section class="slide k-chart" data-title="Three layers a call can fail at" aria-label="Animated chart: tools/call through lifecycle, request and task layers">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · Requests, identifiers, and tool results</p>
+  <h2 class="t-fig e1">A call can fail at the lifecycle, the request, or the task. The reply tells you which.</h2>
+  <svg class="chart" data-viz="replies" viewBox="0 0 1480 600" role="img" aria-labelledby="v11t v11d">
+    <title id="v11t">Five tools/call messages traced through three layers</title>
+    <desc id="v11d">A call before readiness fails at the lifecycle layer with minus 32000. A call naming an unknown tool fails at the request layer with minus 32602. A call with a non-string key fails at the request layer with minus 32602, Expected a string key. A lookup of missing passes both and fails at the task layer: a result with isError true, Record not found, not a protocol error. A lookup of office returns 505A Dana Hall with isError false.</desc>
+  </svg>
+  <p class="caption e3">Computed in the browser on the reconstructed server port. Missing and office rows match the research run.</p>
+  <aside class="notes"><p>The missing record isn't a JSON-RPC error: the request was well formed, the method existed, and the tool ran its lookup. The failure belongs to the task result. Keeping that layer distinct lets a host decide whether to revise the arguments, report an absence, or stop. A host that ignores isError and presents “Record not found” as an ordinary fact misuses a well-formed result.</p><p>Two limits apply to every reply: a matching id shows which response belongs with which request, nothing more; and the content stays untrusted data.</p><p class="why"><strong>Why this moves:</strong> each call travels through the layers in order and stops where it fails, so the audience sees that “Record not found” cleared two layers before failing at the third, which is why it isn't a protocol error.</p></aside>
+</section>
+
+<!-- 12 · Unchosen behaviors -->
+<section class="slide k-diagram" data-title="Two behaviors nobody chose" aria-label="Diagram: behaviors left implicit">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · The cost of an implicit rule</p>
+  <h2 class="t-fig e1">Two behaviors the code has because nothing said otherwise</h2>
+  <svg class="dg e2" viewBox="0 0 1400 500" role="img" aria-labelledby="c12t c12d">
+    <title id="c12t">A second initialize and an id-less tools/call</title>
+    <desc id="c12d">A second initialize sent to a ready server returns the result again and leaves ready true. A tools/call sent without an id, even to a ready server, is treated as a notification and dropped with no response. Neither behavior is pinned by the lesson's tests, and the chapter doesn't claim to know what the specification requires for either. Decided by: nobody.</desc>
+    <text class="lbl-s" x="0" y="26">MESSAGE, TO A READY SERVER</text><text class="lbl-s" x="560" y="26">WHAT THE CODE DOES</text><text class="lbl-s" x="1120" y="26">DECIDED BY</text>
+    <line class="ink-line" x1="0" y1="42" x2="1400" y2="42" style="stroke-width:1.5"/>
+    <text class="mono" style="font-size:20px" x="0" y="100">a second initialize, id 9</text>
+    <text class="body-s"><tspan x="560" y="92">Returns the result again; ready stays true.</tspan><tspan x="560" y="120">No re-initialization of state.</tspan></text>
+    <text class="cardt redtext" style="font-size:28px" x="1120" y="104">nobody</text>
+    <line class="hair" x1="0" y1="150" x2="1400" y2="150"/>
+    <text class="mono" style="font-size:20px" x="0" y="208">tools/call with no id</text>
+    <text class="body-s"><tspan x="560" y="200">Treated as a notification and dropped.</tspan><tspan x="560" y="228">No response, no lookup result.</tspan></text>
+    <text class="cardt redtext" style="font-size:28px" x="1120" y="212">nobody</text>
+    <line class="hair" x1="0" y1="258" x2="1400" y2="258"/>
+    <text class="body" x="0" y="330">Neither is pinned by the lesson's tests. The chapter doesn't claim to know what the specification requires.</text>
+    <text class="body" x="0" y="370">Read the spec first, then write the expected response down as a decision (Assessment 11).</text>
+    <text class="body-s grey" x="0" y="440">Parse errors live elsewhere: in stdio mode “{” fails before the handler with −32700 and a null id, while “{}” parses and gets −32600.</text>
+    <text class="body-s grey" x="0" y="472">Preserve the raw text when you need to tell those apart.</text>
+  </svg>
+  <p class="caption e3">Results from the reconstructed server in Python 3.12.3; the chapter describes both behaviors the same way.</p>
+  <aside class="notes"><p>The default demo constructs a server, initializes it, sends the notification, lists tools, prints, and exits. --stdio opts into reading newline-delimited messages until input ends. Don't infer production transport guarantees from that loop: no framing, cancellation, timeout, concurrency or security feature beyond one line in, one JSON line out, flush.</p></aside>
+</section>
+
+<!-- 13 · Section -->
+<section class="slide k-section" data-title="Compatibility is not authorized" aria-label="Section: the four ledgers">
+  <p class="eyebrow e1">The decision</p>
+  <h2 class="t-section e1">Compatibility is not authorized</h2>
+  <p class="sub-section e2">One word like “trusted” hides too much. Keep four small ledgers, and don't let one stand in for another.</p>
+  <aside class="notes"><p>The ledgers are a teaching device, not a standard, and they cost something: four columns for a one-tool server is more bookkeeping than the server deserves. They're cheap while the server is small, and the habit is what remains when it isn't.</p></aside>
+</section>
+
+<!-- 14 · Four ledgers -->
+<section class="slide k-diagram" data-title="Four ledgers for one connection decision" aria-label="Diagram: the four ledgers">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · Four ledgers</p>
+  <h2 class="t-fig e1">“Passed” must always name which review passed</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c14t c14d">
+    <title id="c14t">The protocol, capability, permission and evidence ledgers</title>
+    <desc id="c14d">Protocol: is the exchange well formed and in order? Filled by the transcript; reopened by a protocol-version change. Capability: does the code do what the listing says? Filled by source inspection, disposable fixtures and who maintains it; reopened by a new tool or release. Permission, highlighted: does this task allow that capability? Filled by the task brief, the data owner and your policy; reopened by a changed task or broader data scope. Evidence: does the returned content support the claim? Filled by comparison with the declared source; reopened by a changed corpus. Record unknowns as uninspected, not none.</desc>
+    <text class="lbl-s" x="0" y="26">LEDGER</text><text class="lbl-s" x="230" y="26">THE QUESTION</text><text class="lbl-s" x="680" y="26">WHAT FILLS IT</text><text class="lbl-s" x="1090" y="26">WHAT REOPENS IT</text>
+    <line class="ink-line" x1="0" y1="42" x2="1400" y2="42" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text class="cap27" x="0" y="100">Protocol</text><text><tspan x="230" y="92">Is the exchange well formed</tspan><tspan x="230" y="120">and in order?</tspan></text><text><tspan x="680" y="92">The transcript: methods, ids,</tspan><tspan x="680" y="120">states, codes</tspan></text><text x="1090" y="100">A protocol-version change</text>
+      <text class="cap27" x="0" y="204">Capability</text><text><tspan x="230" y="196">Does the code do what the</tspan><tspan x="230" y="224">listing says?</tspan></text><text><tspan x="680" y="196">Source inspection, disposable</tspan><tspan x="680" y="224">fixtures, who maintains it</tspan></text><text><tspan x="1090" y="196">A new advertised tool,</tspan><tspan x="1090" y="224">a new release</tspan></text>
+    </g>
+    <g><line class="hair" x1="0" y1="146" x2="1400" y2="146"/><line class="hair" x1="0" y1="250" x2="1400" y2="250"/></g>
+    <rect class="hot" x="0" y="256" width="1400" height="98"/>
+    <g class="body-s">
+      <text class="cap27" x="20" y="312">Permission</text><text><tspan x="230" y="300">Does this task allow</tspan><tspan x="230" y="328">that capability?</tspan></text><text><tspan x="680" y="300">The task brief, the data</tspan><tspan x="680" y="328">owner, your policy</tspan></text><text><tspan x="1090" y="300">A changed task, a</tspan><tspan x="1090" y="328">broader data scope</tspan></text>
+      <text class="cap27" x="0" y="412">Evidence</text><text><tspan x="230" y="404">Does the returned content</tspan><tspan x="230" y="432">support the claim?</tspan></text><text x="680" y="412">Comparison with the declared source</text><text x="1090" y="412">A changed corpus</text>
+    </g>
+    <line class="hair" x1="0" y1="458" x2="1400" y2="458"/>
+    <text class="body" x="0" y="510">If you haven't inspected network behavior, write <tspan style="font-weight:700">uninspected</tspan>, not none.</text>
+    <text class="body-s grey" x="0" y="546">The absence of observed harm in a test you didn't perform isn't evidence that the capability is absent.</text>
+  </svg>
+  <p class="caption e3">Trust becomes a decision over identifiable inputs that reopens when one changes, not a permanent property of a server's name.</p>
+  <aside class="notes"><p>In the teaching lookup: the protocol ledger can show a legal initialization and call; the capability ledger, that the code reads one in-memory mapping and performs no file write; the permission ledger, whether the public fixture is allowed for the classroom task; the evidence ledger compares 505A Dana Hall with the declared fixture source. None of these can stand in for another. If a server is closed-source, advertised behavior may be the only capability evidence, and the decision should say so.</p></aside>
+</section>
+
+<!-- 15 · Wrong versions × ledgers -->
+<section class="slide k-diagram" data-title="Each wrong version fails a different ledger" aria-label="Diagram: wrong versions against the ledgers">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · The wrong versions your checks must catch</p>
+  <h2 class="t-fig e1">Three wrong servers. Each one fails a different ledger.</h2>
+  <svg class="dg" viewBox="0 0 1400 520" role="img" aria-labelledby="c15t c15d" data-reveal>
+    <title id="c15t">Four candidate servers against the four ledgers</title>
+    <desc id="c15d">The reference teaching server passes all four ledgers for this task. A server that sets ready inside initialize fails the protocol ledger: tools are available before the notification. A lookup with a flawless lifecycle that appends to a log file on every call passes protocol and fails capability, an undeclared write, and permission, since the task allows no effects. A read-only lookup whose fixture value disagrees with the declared source passes three ledgers and fails evidence.</desc>
+    <g data-at="0"><text class="lbl-s" x="0" y="26">CANDIDATE</text><text class="lbl-s" x="440" y="26">PROTOCOL</text><text class="lbl-s" x="690" y="26">CAPABILITY</text><text class="lbl-s" x="940" y="26">PERMISSION</text><text class="lbl-s" x="1190" y="26">EVIDENCE</text>
+      <line class="ink-line" x1="0" y1="42" x2="1400" y2="42" style="stroke-width:1.5"/>
+      <text class="cap27" x="0" y="100">Reference</text><text class="body-s grey" x="0" y="128">the teaching server</text>
+      <text class="cap27" x="0" y="210">Ready on initialize</text><text class="body-s grey" x="0" y="238">skips the notification</text>
+      <text class="cap27" x="0" y="320">Logs every call</text><text class="body-s grey" x="0" y="348">appends to a file</text>
+      <text class="cap27" x="0" y="430">Stale fixture</text><text class="body-s grey" x="0" y="458">value disagrees with source</text>
+      <g><line class="hair" x1="0" y1="160" x2="1400" y2="160"/><line class="hair" x1="0" y1="270" x2="1400" y2="270"/><line class="hair" x1="0" y1="380" x2="1400" y2="380"/><line class="hair" x1="0" y1="490" x2="1400" y2="490"/></g></g>
+    <g data-at="600">
+      <path d="M440 104 l8 9 l17 -20" stroke="#2A1A0E" stroke-width="3.5" fill="none"/><text class="body-s" x="480" y="110">legal order</text>
+      <path d="M440 210 l20 20 M440 230 l20 -20" stroke="#C8102E" stroke-width="3.5"/><text class="body-s redtext" x="480" y="222">tools before</text><text class="body-s redtext" x="480" y="246">the notification</text>
+      <path d="M440 324 l8 9 l17 -20" stroke="#2A1A0E" stroke-width="3.5" fill="none"/><text class="body-s" x="480" y="330">flawless</text>
+      <path d="M440 434 l8 9 l17 -20" stroke="#2A1A0E" stroke-width="3.5" fill="none"/><text class="body-s" x="480" y="440">legal order</text></g>
+    <g data-at="1300">
+      <path d="M690 104 l8 9 l17 -20" stroke="#2A1A0E" stroke-width="3.5" fill="none"/><text class="body-s" x="730" y="110">reads one mapping</text>
+      <path d="M690 214 l8 9 l17 -20" stroke="#2A1A0E" stroke-width="3.5" fill="none"/><text class="body-s" x="730" y="220">reads only</text>
+      <path d="M690 320 l20 20 M690 340 l20 -20" stroke="#C8102E" stroke-width="3.5"/><text class="body-s redtext" x="730" y="334">undeclared write</text>
+      <path d="M690 434 l8 9 l17 -20" stroke="#2A1A0E" stroke-width="3.5" fill="none"/><text class="body-s" x="730" y="440">reads only</text></g>
+    <g data-at="2000">
+      <path d="M940 104 l8 9 l17 -20" stroke="#2A1A0E" stroke-width="3.5" fill="none"/><text class="body-s" x="980" y="110">owner allows it</text>
+      <path d="M940 214 l8 9 l17 -20" stroke="#2A1A0E" stroke-width="3.5" fill="none"/><text class="body-s" x="980" y="220">same data</text>
+      <path d="M940 320 l20 20 M940 340 l20 -20" stroke="#C8102E" stroke-width="3.5"/><text class="body-s redtext" x="980" y="334">no effects allowed</text>
+      <path d="M940 434 l8 9 l17 -20" stroke="#2A1A0E" stroke-width="3.5" fill="none"/><text class="body-s" x="980" y="440">same data</text></g>
+    <g data-at="2700">
+      <path d="M1190 104 l8 9 l17 -20" stroke="#2A1A0E" stroke-width="3.5" fill="none"/><text class="body-s" x="1230" y="110">matches source</text>
+      <path d="M1190 214 l8 9 l17 -20" stroke="#2A1A0E" stroke-width="3.5" fill="none"/><text class="body-s" x="1230" y="220">matches source</text>
+      <path d="M1190 324 l8 9 l17 -20" stroke="#2A1A0E" stroke-width="3.5" fill="none"/><text class="body-s" x="1230" y="330">matches source</text>
+      <path d="M1190 430 l20 20 M1190 450 l20 -20" stroke="#C8102E" stroke-width="3.5"/><text class="body-s redtext" x="1230" y="444">disagrees</text></g>
+  </svg>
+  <p class="caption e3">Conceptual: only the reference is executed. The permission cells follow the gate's permission ledger, which allows no effects beyond returning text.</p>
+  <aside class="notes"><p>The chapter names all three: ready-on-initialize, a lookup with a flawless lifecycle that logs every call, and a read-only lookup with a disagreeing fixture value. If your checks can't tell these from the right server, the gate isn't finished.</p><p class="flag">The chapter says the logging server fails the capability ledger. Marking it as failing permission too is the author's gate applied (no effects allowed); drop that cell if you'd rather keep strictly to the chapter's wording.</p><p class="why"><strong>Why this moves:</strong> the ledgers fill one column at a time, so each wrong version passes the earlier columns visibly before it fails its own. That's the order a reviewer who trusted one ledger would stop in.</p></aside>
+</section>
+
+<!-- 16 · Mutant grid -->
+<section class="slide k-chart" data-title="The six lesson tests pass a server that skips the notification" aria-label="Chart: the ready-on-initialize mutant">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · The first wrong version, run</p>
+  <h2 class="t-fig e1">Skip the notification, and all six lesson tests still pass</h2>
+  <svg class="chart" data-viz="mutant" viewBox="0 0 1480 600" role="img" aria-labelledby="v16t v16d">
+    <title id="v16t">Six lesson tests and one gate test against the reference and a ready-on-initialize server</title>
+    <desc id="v16d">Both the reference server and a server that sets ready inside initialize pass all six lesson tests: tools/list before initialization errors, initialize returns 2025-11-25, the notification returns nothing, tools/list after the full handshake returns lookup, a missing key returns isError true, and a non-string key returns minus 32602. The gate test, tools/list after initialize and before the notification must return minus 32000, fails the wrong server.</desc>
+  </svg>
+  <p class="caption e3">Live in the browser on ports of both servers; the same results in Python 3.12.3. The six lesson tests are reconstructed from the chapter's description.</p>
+  <aside class="notes"><p>The chapter's claim holds against the reconstruction: setting ready inside the initialize branch leaves all six lesson tests passing, because none sends tools/list in the gap between initialize and the notification. That's the one case worth adding first.</p><p class="why"><strong>Why this moves:</strong> the wrong column fills green for six rows before the one gate test arrives and fails it. The audience watches a suite certify a broken lifecycle.</p></aside>
+</section>
+
+<!-- 17 · Laundering -->
+<section class="slide k-chart" data-title="Laundering: valid transport, borrowed authority" aria-label="Animated chart: a value gaining polish through handoffs">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · Laundering</p>
+  <h2 class="t-fig e1">Each hop adds a form of trustworthiness for free. None of them checked the content.</h2>
+  <svg class="chart" data-viz="launder" viewBox="0 0 1480 600" role="img" aria-labelledby="v17t v17d">
+    <title id="v17t">A fixture value passing from server to host to Claude's context to an answer</title>
+    <desc id="v17d">The text 505A Dana Hall leaves the server and gains a JSON-RPC envelope, then a matching id, then isError false, then a fluent sentence: the office is in 505A Dana Hall. Each hop adds the look of trustworthiness and none checks the content. The check that earns trust sits at the first handoff: compare the value with the mapping in the source you inspected. The allowed final sentence keeps the fixture's role: the course fixture lists the office as 505A Dana Hall.</desc>
+  </svg>
+  <p class="caption e3">Conceptual illustration. “Laundering” is Conducting AI's framing; polish is not provenance.</p>
+  <aside class="notes"><p>The failure the ledgers exist to stop is rarely a malformed message. A server returns valid text, the host inserts it into context, Claude restates it fluently, and by the last sentence a string a server produced reads as an established fact. The defense: treat each handoff as a decision and write it down: what is passed, what it's trusted to be, and how that trust was earned.</p><p>When the tool returns a missing record, the right continuation is the absence itself, plus a decision about whether to ask another authorized source. Nothing in the loop that produces Claude's next token stops a fluent guess at an office number; the stop has to be a rule you wrote into the host or the instruction, and a check run afterward.</p><p class="why"><strong>Why this moves:</strong> the value physically travels and collects badges at each hop, so the audience sees authority accumulate without any step touching the content. The check then lands at the first hop, the only place it can do its job.</p></aside>
+</section>
+
+<!-- 18 · Section -->
+<section class="slide k-section" data-title="The gate: write the connection decision before you connect" aria-label="Section: the gate">
+  <p class="eyebrow e1">The gate</p>
+  <h2 class="t-section e1">Write the connection decision before you connect</h2>
+  <p class="sub-section e2">The lifecycle as a state machine you predicted, and the four ledgers for the decision.</p>
+  <aside class="notes"><p>Write both halves in the learner workspace before reading the reference and before asking Claude for anything. Name who decided each item. A table and a few plain sentences will do.</p></aside>
+</section>
+<!-- 19 · Gate -->
+<section class="slide k-diagram" data-title="The connection gate" aria-label="Diagram: the connection gate">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · The gate</p>
+  <h2 class="t-fig e1">A stranger with your transcript, the source and the brief can tell whether it's met</h2>
+  <svg class="dg e2" viewBox="0 0 1400 610" role="img" aria-labelledby="c19t c19d">
+    <title id="c19t">The connection gate: design, two contracts, wrong versions, failure sentence and pass condition</title>
+    <desc id="c19d">Design: answer where the office for key office is, using only the declared fixture; candidates are the read-only server, executed, and a hypothetical write-capable server advertising save_report, never run. State-machine contract: tools refused until initialize and then the notification; notifications never get a response; every response carries its request's id; tool negatives are isError results and protocol problems are coded errors; no version negotiation claimed. Connection contract: permission names readable sources, allowed effects, none, and destinations; capability lists claims to check in source; evidence requires source comparison before citing; every entry gets an evidence type. Pass condition, highlighted: a stranger can mark every ledger line with an evidence type, finds no empty cell, no safe or trusted without a type, and a re-review trigger.</desc>
+    <g class="body-s">
+      <text class="fn" style="font-size:21px" x="0" y="40">Design</text><text><tspan x="300" y="32">Answer one question, where the office for key office is, from the declared fixture only.</tspan><tspan x="300" y="58">Candidates: the read-only server (executed) and a hypothetical save_report server (never run).</tspan></text>
+      <text class="fn" style="font-size:21px" x="0" y="124">State machine</text><text><tspan x="300" y="116">Tools refused until initialize, then the notification, in that order. Notifications never get a</tspan><tspan x="300" y="142">response. Every response carries its request's id. Tool negatives: isError. Protocol: coded errors.</tspan></text>
+      <text class="fn" style="font-size:21px" x="0" y="208">Connection</text><text><tspan x="300" y="200">Permission: readable sources, effects (none beyond returning text), destinations. Capability: one</tspan><tspan x="300" y="226">mapping, no write, no network, to check in source. Evidence: compare before Claude may cite.</tspan></text>
+      <text class="fn" style="font-size:21px" x="0" y="292">Evidence types</text><text x="300" y="292">advertised · source-inspected · executed on a fixture · independently sourced · uninspected</text>
+      <text class="fn" style="font-size:21px" x="0" y="356">Wrong versions</text><text x="300" y="356">Ready on initialize; a lookup that logs every call; a read-only lookup with a stale value</text>
+      <text class="fn" style="font-size:21px" x="0" y="420">Failure looks like</text><text x="300" y="420">One dated sentence, before reading any transcript: what you'd see if your table were wrong</text>
+    </g>
+    <g><line class="hair" x1="0" y1="82" x2="1400" y2="82"/><line class="hair" x1="0" y1="166" x2="1400" y2="166"/><line class="hair" x1="0" y1="250" x2="1400" y2="250"/><line class="hair" x1="0" y1="318" x2="1400" y2="318"/><line class="hair" x1="0" y1="382" x2="1400" y2="382"/></g>
+    <rect class="hot" x="0" y="450" width="1400" height="160"/>
+    <text class="fn redtext" style="font-size:21px" x="20" y="494">Pass condition</text>
+    <text class="body-s"><tspan x="300" y="488">A stranger holding your transcript, the source and the task brief can mark every ledger line with</tspan><tspan x="300" y="516">an evidence type, finds no empty cell, finds no “safe” or “trusted” without a named type, and</tspan><tspan x="300" y="544">finds a re-review trigger beside the decision. “Looks good” isn't a handoff condition.</tspan></text>
+    <text class="body-s grey" x="300" y="588">Some lines need a qualified reviewer. Whether the fixture is public, only its owner can settle: record who.</text>
+  </svg>
+  <p class="caption e3">Claude is good at inventing the message you forgot. It can't write the gate without defeating its purpose: the gate is your decision about task, data and risk.</p>
+  <aside class="notes"><p>The pass condition comes from the companion book on delegation: any handoff condition must be something a person who didn't build the pipeline can read, observe, and judge. The same book is honest that some conditions need a qualified reviewer.</p></aside>
+</section>
+
+<!-- 20 · Use it -->
+<section class="slide k-diagram" data-title="Ask Claude for discrepancies, not a verdict" aria-label="Diagram: the discrepancy prompt and the import trap">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · Use it</p>
+  <h2 class="t-fig e1">Ask Claude for leads and withhold the verdict</h2>
+  <svg class="dg e2" viewBox="0 0 1400 600" role="img" aria-labelledby="c20t c20d">
+    <title id="c20t">The discrepancy prompt, and why imports prove nothing about file writes</title>
+    <desc id="c20d">The prompt gives Claude a transcript, the server source and the advertised description, asks it to list every disagreement or overclaim with the line it relied on, and forbids it to recommend connecting or to call anything safe. Its list is leads: some items will be wrong, and an absent item isn't evidence of no discrepancy. Highlighted, the source-inspection trap: the reference imports only argparse, json and sys, which hints at network and process access but proves nothing about files, because open is a builtin. What establishes no write is the call branch itself.</desc>
+    <rect class="panel-q" x="0" y="0" width="1400" height="290"/>
+    <text class="lbl-s" x="28" y="38">THE PROMPT</text>
+    <g><text class="mono pre" style="font-size:18px" x="28" y="78">Here are three things about one MCP server: a transcript of an initialize, a tools/list,</text>
+      <text class="mono pre" style="font-size:18px" x="28" y="106">and two tools/call exchanges; the server's source file; and the tool description it advertises.</text>
+      <text class="mono pre" style="font-size:18px" x="28" y="142">List every place where they disagree, or where one claims more than another supports.</text>
+      <text class="mono pre" style="font-size:18px" x="28" y="170">For each, quote the line you relied on.</text>
+      <text class="mono pre" style="font-size:18px;font-weight:700" x="28" y="206">Do not tell me whether to connect this server, and do not call any behavior safe.</text></g>
+    <text class="body-s grey" x="28" y="260">Check every item against the source yourself. The list is places to look; an item's absence proves nothing.</text>
+    <rect class="hot" x="0" y="320" width="1400" height="190"/>
+    <text class="lbl redtext" x="28" y="362">THE IMPORT TRAP</text>
+    <text class="mono" style="font-size:20px" x="28" y="404">import argparse, json, sys</text>
+    <text class="body"><tspan x="28" y="446">Hints there's no network or subprocess. Proves nothing about files: open is a builtin and</tspan><tspan x="28" y="480">needs no import. What shows no write is the call branch: it consults only a literal mapping.</tspan></text>
+    <text class="body-s" x="0" y="556">Inventory two candidates: the teaching server and a hypothetical write-capable one, labeled, never executed.</text>
+    <text class="body-s grey" x="0" y="588">For an external candidate, use only source you actually inspected. Incomplete inspection means pending or deny.</text>
+  </svg>
+  <p class="caption e3">Then the decision is yours: allow, deny, or pending, in your own words, with the version that gives it an identifiable object.</p>
+  <aside class="notes"><p>First use: give Claude Code the gate (transition table, contract, test list), not your implementation; run your tests on what it returns; compare with your baseline; ask for a wrong server that passes your tests; as a control, apply the ready-on-initialize change to a copy of your own server. A case your gate missed reopens the gate: revise it, date it, keep the original.</p><p>Anthropic's MCP builder materials and evaluation guide are upstream reading for designing answerable, verifiable evaluations. Don't install an external skill merely because the links exist.</p></aside>
+</section>
+
+<!-- 21 · Sign-off -->
+<section class="slide k-diagram" data-title="The decision and the sign-off are different statements" aria-label="Diagram: the sign-off">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · Ship it: an MCP evaluation packet</p>
+  <h2 class="t-fig e1">The decision is about the server. The sign-off is about your evidence.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 640" role="img" aria-labelledby="c21t c21d">
+    <title id="c21t">The MCP evaluation packet sign-off</title>
+    <desc id="c21d">Checked: which ledger lines and the evidence type for each. How: by hand, tests written before the reference, source comparison, Claude's help on named parts. Not checked, highlighted: network behavior, other server versions, client-side version handling, whether the fixture is true in the world, anything outside the transcript. Not claiming: secure, conformant, or endorsed beyond this task and version. Decision: allow, deny or pending, for a named task and server version, with a re-review trigger. You can sign a deny, and withhold your signature from an allow your evidence doesn't support.</desc>
+    <g class="body-s">
+      <text class="fn" x="0" y="40">Checked</text><text x="290" y="40">Which ledger lines, and the evidence type for each</text>
+      <text class="fn" x="0" y="100">How</text><text><tspan x="290" y="92">By hand; tests I wrote before reading the reference; source comparison;</tspan><tspan x="290" y="118">Claude's help on (say which parts)</tspan></text>
+    </g>
+    <line class="hair" x1="0" y1="64" x2="1400" y2="64"/>
+    <rect class="hot" x="0" y="142" width="1400" height="100"/>
+    <text class="fn" x="24" y="200">Not checked</text>
+    <text class="body-s"><tspan x="290" y="184">Network behavior; other versions of the server; client-side version handling;</tspan><tspan x="290" y="212">whether the fixture is true in the world; anything outside the recorded transcript</tspan></text>
+    <g class="body-s">
+      <text class="fn" x="0" y="292">Not claiming</text><text x="290" y="292">That the server is secure, conformant to MCP, or endorsed beyond this task and version</text>
+      <text class="fn" x="0" y="352">Decision</text><text x="290" y="352">allow / deny / pending, for task ____, server version ____</text>
+      <text class="fn" x="0" y="412">Re-review if</text><text x="290" y="412">a new tool, a version change, a changed corpus or task</text>
+      <text class="fn" x="0" y="472">Signed or withheld</text><text x="290" y="472">Name and date. You can sign a deny; you can withhold from an allow.</text>
+    </g>
+    <g><line class="hair" x1="0" y1="320" x2="1400" y2="320"/><line class="hair" x1="0" y1="380" x2="1400" y2="380"/><line class="hair" x1="0" y1="440" x2="1400" y2="440"/></g>
+    <line class="ink-line" x1="0" y1="506" x2="1400" y2="506" style="stroke-width:1.5"/>
+    <text class="lbl-s" x="0" y="538">VERBS THE EVIDENCE EARNS</text>
+    <g transform="translate(0,550)"><text class="fn" x="0" y="34">recorded</text><text class="body-s grey" x="0" y="68">a transcript</text></g>
+    <g transform="translate(280,550)"><text class="fn" x="0" y="34">inspected</text><text class="body-s grey" x="0" y="68">source you read</text></g>
+    <g transform="translate(560,550)"><text class="fn" x="0" y="34">executed</text><text class="body-s grey" x="0" y="68">a fixture you ran</text></g>
+    <g transform="translate(840,550)"><text class="fn" x="0" y="34">compared</text><text class="body-s grey" x="0" y="68">a source check</text></g>
+    <g transform="translate(1120,550)"><text class="fn" x="0" y="34" style="fill:#C8102E">secure, trusted</text><text class="body-s grey" x="0" y="68">need a criterion not supplied here</text></g>
+  </svg>
+  <p class="caption e3">The “Not checked” line is the one an AI-written sign-off leaves empty: the system that wrote it has no record of what you didn't do.</p>
+  <aside class="notes"><p>The packet: the transcript in order (requests, notifications, responses, ids, states, errors, one success and one failing call); the capability inventory (what the server says, what source shows, which tests ran, what's unknown); the allow/deny/pending decision with a reason; and one handoff analysis from the laundering slide filled in for your own run. Label the office value a course fixture, and mark constructed messages separately from any real host integration.</p></aside>
+</section>
+
+<!-- 22 · Driver's seat -->
+<section class="slide k-diagram" data-title="The driver's seat for a connection" aria-label="Diagram: the driver's seat">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 8 · The driver's seat</p>
+  <h2 class="t-fig e1">The transcript contains none of the facts the trust decision rests on</h2>
+  <svg class="dg e2" viewBox="0 0 1400 640" role="img" aria-labelledby="c22t c22d">
+    <title id="c22t">Six connection tasks split between Claude and you</title>
+    <desc id="c22d">Reading a transcript against source and description: Claude lists disagreements with quoted lines; you verify and decide which matter. Proposing out-of-order messages: Claude generates and runs them; you decide the expected response. Implementing the state machine: Claude implements and tests; you build your baseline and test it against a wrong server. Summarizing the lifecycle page: Claude quotes; you check clauses and keep the version claim narrow. Classifying data and scoping the task: Claude drafts the inventory; you decide. Allow, deny or pending, highlighted: Claude drafts the packet; you decide, set the trigger, sign or withhold.</desc>
+    <text class="lbl-s" x="0" y="30">TASK</text><text class="lbl-s" x="380" y="30">CLAUDE SHOULD</text><text class="lbl-s" x="720" y="30">YOU SHOULD</text><text class="lbl-s" x="1060" y="30">WHY IT STAYS WITH YOU</text>
+    <line class="ink-line" x1="0" y1="48" x2="1400" y2="48" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text><tspan x="0" y="90">Reading a transcript against</tspan><tspan x="0" y="118">source and description</tspan></text><text><tspan x="380" y="90">List every disagreement,</tspan><tspan x="380" y="118">quoting the line it used</tspan></text><text><tspan x="720" y="90">Verify each item; decide</tspan><tspan x="720" y="118">which matter here</tspan></text><text><tspan x="1060" y="90">The list is leads; a missing</tspan><tspan x="1060" y="118">item proves nothing</tspan></text>
+      <text><tspan x="0" y="182">Out-of-order and</tspan><tspan x="0" y="210">malformed messages</tspan></text><text><tspan x="380" y="182">Generate many, fast,</tspan><tspan x="380" y="210">and run them</tspan></text><text><tspan x="720" y="182">Decide the expected</tspan><tspan x="720" y="210">response for each</tspan></text><text><tspan x="1060" y="182">The expected response is</tspan><tspan x="1060" y="210">the contract</tspan></text>
+      <text><tspan x="0" y="274">Implementing the state</tspan><tspan x="0" y="302">machine from your gate</tspan></text><text><tspan x="380" y="274">Implement it and</tspan><tspan x="380" y="302">write tests</tspan></text><text><tspan x="720" y="274">Baseline first; test it,</tspan><tspan x="720" y="302">and a wrong server</tspan></text><text><tspan x="1060" y="274">You can't audit a lifecycle</tspan><tspan x="1060" y="302">you haven't built</tspan></text>
+      <text><tspan x="0" y="366">Summarizing the</tspan><tspan x="0" y="394">lifecycle page</tspan></text><text><tspan x="380" y="366">Quote and summarize</tspan></text><text><tspan x="720" y="366">Check the clauses; keep</tspan><tspan x="720" y="394">the version claim narrow</tspan></text><text><tspan x="1060" y="366">A recollection of a protocol</tspan><tspan x="1060" y="394">isn't the protocol</tspan></text>
+      <text><tspan x="0" y="458">Classifying the data;</tspan><tspan x="0" y="486">scoping the task</tspan></text><text><tspan x="380" y="458">Draft the inventory</tspan></text><text><tspan x="720" y="458">Decide what the data is and</tspan><tspan x="720" y="486">what the task may touch</tspan></text><text><tspan x="1060" y="458">Facts about your world aren't</tspan><tspan x="1060" y="486">in any transcript</tspan></text>
+    </g>
+    <g><line class="hair" x1="0" y1="144" x2="1400" y2="144"/><line class="hair" x1="0" y1="236" x2="1400" y2="236"/><line class="hair" x1="0" y1="328" x2="1400" y2="328"/><line class="hair" x1="0" y1="420" x2="1400" y2="420"/></g>
+    <rect class="hot" x="0" y="514" width="1400" height="100"/>
+    <g class="body-s">
+      <text><tspan x="20" y="554">Allow, deny,</tspan><tspan x="20" y="582">or pending</tspan></text><text><tspan x="380" y="554">Draft the packet</tspan></text><text><tspan x="720" y="554">Decide, set the trigger,</tspan><tspan x="720" y="582">sign or withhold</tspan></text><text><tspan x="1060" y="554">A wrong decision lands on</tspan><tspan x="1060" y="582">whoever owns the data</tspan></text>
+    </g>
+  </svg>
+  <p class="caption e3">Not that Claude can't reason about such facts: in this task they aren't among its inputs unless you supply them.</p>
+  <aside class="notes"><p>Record one task delegated and one judgment retained, each pointing at a transcript line or a diff: a discrepancy Claude listed that you accepted, and one you rejected, with the source line that settled each.</p></aside>
+</section>
+
+<!-- 23 · Fails differently -->
+<section class="slide k-text" data-title="A check must fail differently from the thing it checks" aria-label="Conducting AI: checks that fail differently">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 8 · Conducting AI</p><h2 class="t-text">If your check fails the same way as the answer, it's a repeat</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">Asking Claude whether “505A Dana Hall” looks right, with no source in hand, judges plausibility, the same ground the original answer stood on.</li>
+    <li class="e2">Comparing the value with the mapping in the source you inspected fails in an unrelated way: loudly, and it can't be persuaded.</li>
+    <li class="e3">For each check, write how it can fail and how the thing it checks can fail. <strong>If the two sentences match, you have a repeat, not a check.</strong></li>
+  </ul>
+  <aside class="notes"><p>From the companion's explicit-handoff chapter: an audit reduces error only to the degree that the checker fails differently from the thing it checks. Claude can organize and inspect the transcript and propose which source to compare against; the human decides whether server, data and action scope fit the task.</p></aside>
+</section>
+
+<!-- 24 · Synthesis -->
+<section class="slide k-text" data-title="What you can now trace" aria-label="Synthesis">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 8 · What you can now trace</p><h2 class="t-text">Protocol compatibility enables communication. It decides nothing else.</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">You can follow a minimal exchange as a state machine and read a transition table for what history does to the same message.</li>
+    <li class="e2">You can tell a protocol error from a tool result marked isError, and state the version limitation without overstating it.</li>
+    <li class="e3">You can keep four questions apart: <strong>well formed, does what it says, allowed here, supported by the source.</strong></li>
+  </ul>
+  <aside class="notes"><p>Reflection: which distinction did you collapse? Compatible and authorized, valid transport and true content, a description and the behavior behind it? Name the message, the table row or the ledger line that separated them. Then ask what would change your decision: broader file access, a new tool, different data, a version update, missing maintainer evidence.</p><p>Practice: the lesson's knowledge check, then Assessments 1–11.</p></aside>
+</section>
+
+<!-- 25 · Closing -->
+<section class="slide k-close" data-title="Connecting a tool is not training a model" aria-label="Closing">
+  <p class="t-close e1">Connecting a tool is not training a model.</p>
+  <p class="p-close e2">Next, Chapter 9: a tiny logistic predictor whose weight and bias genuinely update under a loss, compared with changes to prompts, context, tools and settings.</p>
+  <aside class="notes"><p>An MCP server can add information and actions to a host without changing model parameters. The gate question comes with us: before you change anything, state what should change and what would show that it did.</p></aside>
+</section>
+</main>
+<div id="chrome" role="toolbar" aria-label="Presentation controls">
+  <button class="nav" id="b-prev" type="button" aria-label="Previous slide">‹</button>
+  <span id="counter" aria-live="polite">01 / 25</span>
+  <button class="nav" id="b-next" type="button" aria-label="Next slide">›</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button id="b-replay" type="button" title="Replay this slide's animation (R)">Replay</button>
+  <button id="b-grid" type="button" aria-pressed="false" title="All slides (G)">Slides</button>
+  <button id="b-notes" type="button" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+  <button id="b-full" type="button" aria-pressed="false" title="Fullscreen (F)">Fullscreen</button>
+</div>
+<div id="d3warn" hidden>Charts need D3, which didn't load. Check the connection and reload.</div>
+</div>
+<aside id="notes" hidden aria-label="Speaker notes">
+  <div class="nh"><span id="n-num"></span><span id="n-title"></span><span id="n-next"></span></div>
+  <div id="n-body"></div>
+</aside>
+<div id="overview" hidden role="dialog" aria-modal="true" aria-labelledby="ov-h">
+  <div class="ovh"><h2 id="ov-h">All slides</h2><button id="ov-close" type="button">Close</button></div>
+  <ol id="ov-grid"></ol>
+</div>
+<script>
+(function(){
+'use strict';
+var C={red:'#C8102E',ink:'#2A1A0E',n1:'#E3E3E3',n2:'#C4C4C4',n3:'#909090',n4:'#787878',n5:'#545454',tint:'#FBE7EA',sub:'#F6F6F6',white:'#FFFFFF'};
+var VIZ={};window.DECK_VIZ=VIZ;
+function T(sel,ctx,delay,dur,ease){return ctx.anim?sel.transition().delay(delay||0).duration(dur==null?500:dur).ease(ease||d3.easeCubicOut):sel;}
+function fadeIn(sel,ctx,delay,dur){if(ctx.anim){sel.style('opacity',0);}T(sel,ctx,delay,dur==null?500:dur).style('opacity',1);return sel;}
+function drawPath(path,ctx,delay,dur){if(!ctx.anim)return;var len=path.node().getTotalLength();path.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len).transition().delay(delay||0).duration(dur||1400).ease(d3.easeCubicOut).attr('stroke-dashoffset',0).on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});}
+function txt(g,x,y,lines,o){o=o||{};var t=g.append('text').attr('class',o.cls||'ann').attr('x',x).attr('y',y);if(o.anchor)t.attr('text-anchor',o.anchor);if(o.size)t.style('font-size',o.size+'px');if(o.fill)t.style('fill',o.fill);
+  lines.forEach(function(ln,i){var segs=typeof ln==='string'?[[ln]]:(typeof ln[0]==='string'?[ln]:ln);segs.forEach(function(s,j){var sp=t.append('tspan').text(s[0]);if(j===0)sp.attr('x',x).attr('dy',i===0?0:(o.lh||30));if(s[1])sp.style('font-weight',700);if(s[2])sp.style('fill',s[2]);});});return t;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function seg(ms,a,b){return Math.max(0,Math.min(1,(ms-a)/(b-a)));}
+function clock(g,ctx,total,frame){if(!ctx.anim){frame(total);return;}frame(0);g.append('rect').attr('width',0).attr('height',0).attr('fill','none').transition().duration(total).ease(d3.easeLinear).tween('clock',function(){return function(t){frame(t*total);};});}
+function softmax(z,Tm){Tm=Tm==null?1:Tm;var m=Math.max.apply(null,z);var w=z.map(function(x){return Math.exp((x-m)/Tm);});var s=w.reduce(function(a,b){return a+b;},0);return w.map(function(x){return x/s;});}
+function headR(x,y){return 'M'+x+' '+y+' L'+(x-12)+' '+(y-7)+' L'+(x-12)+' '+(y+7)+' Z';}
+function arrowR(g,x1,x2,y){g.append('path').attr('class','arrow-ink').attr('d','M'+x1+' '+y+' H'+(x2-10));g.append('path').attr('class','head-ink').attr('d',headR(x2,y));}
+function minus(s){return String(s).replace(/-/g,'\u2212');}
+
+function tick(g,x,y,color,s){s=s||1;return g.append('path').attr('d','M'+(x-12*s)+' '+(y-2*s)+' l'+(8*s)+' '+(9*s)+' l'+(17*s)+' '+(-20*s)).attr('stroke',color||C.ink).attr('stroke-width',3.5).attr('fill','none');}
+function cross(g,x,y,color){return g.append('path').attr('d','M'+(x-10)+' '+(y-10)+' l20 20 M'+(x-10)+' '+(y+10)+' l20 -20').attr('stroke',color||C.ink).attr('stroke-width',3.5);}
+function Server(opts){opts=opts||{};this.initialized=false;this.ready=false;this.roi=!!opts.readyOnInit;this.onCall=opts.onCall||null;}
+Server.prototype.err=function(id,code,msg){return {jsonrpc:'2.0',id:id,error:{code:code,message:msg}};};
+Server.prototype.handle=function(m){
+  if(m===null||typeof m!=='object'||Array.isArray(m)||m.jsonrpc!=='2.0')return this.err(null,-32600,'Invalid request');
+  if(!('id' in m)){if(m.method==='notifications/initialized'&&this.initialized)this.ready=true;return null;}
+  var id=m.id,method=m.method;
+  if(method==='initialize'){this.initialized=true;if(this.roi)this.ready=true;
+    return {jsonrpc:'2.0',id:id,result:{protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'info7375-readonly',version:'1.0.0'}}};}
+  if(!this.ready)return this.err(id,-32000,'Server not initialized');
+  if(method==='tools/list')return {jsonrpc:'2.0',id:id,result:{tools:[{name:'lookup',description:'Read a public course fixture',inputSchema:{type:'object',properties:{key:{type:'string'}},required:['key'],additionalProperties:false}}]}};
+  if(method==='tools/call'){var p=m.params;
+    if(p===null||typeof p!=='object'||Array.isArray(p)||p.name!=='lookup')return this.err(id,-32602,'Unknown tool');
+    var a=p.arguments;
+    if(a===null||typeof a!=='object'||Array.isArray(a)||Object.keys(a).length!==1||!('key' in a)||typeof a.key!=='string')return this.err(id,-32602,'Expected a string key');
+    if(this.onCall)this.onCall(a.key);
+    var rec={office:'505A Dana Hall'};
+    if(Object.prototype.hasOwnProperty.call(rec,a.key))return {jsonrpc:'2.0',id:id,result:{content:[{type:'text',text:rec[a.key]}],isError:false}};
+    return {jsonrpc:'2.0',id:id,result:{content:[{type:'text',text:'Record not found'}],isError:true}};}
+  return this.err(id,-32601,'Method not found');};
+function M(method,id,params){var m={jsonrpc:'2.0',method:method};if(id!==undefined&&id!==null)m.id=id;if(params)m.params=params;return m;}
+function summary(r){if(r===null)return 'none';if(r.error)return 'error '+String(r.error.code).replace('-','\u2212')+(r.id===null?', id null':'');
+  if(r.result.protocolVersion)return 'result: version '+r.result.protocolVersion;if(r.result.tools)return 'result: one tool, '+r.result.tools[0].name;
+  return 'result: isError '+r.result.isError+', \u201c'+r.result.content[0].text+'\u201d';}
+function readyUp(s){s.handle(M('initialize',1));s.handle(M('notifications/initialized'));return s;}
+function flags(g,x,y,i,r){[['I',i],['R',r]].forEach(function(f,k){g.append('rect').attr('x',x+k*40).attr('y',y-20).attr('width',30).attr('height',28).attr('fill',f[1]?C.ink:C.white).attr('stroke',f[1]?C.ink:C.n2).attr('stroke-width',1.5);
+  g.append('text').attr('class','mono').style('font-size','16px').style('font-weight',700).style('fill',f[1]?C.white:C.n3).attr('x',x+k*40+15).attr('y',y).attr('text-anchor','middle').text(f[0]);});}
+
+/* ---------- 3 · two servers ---------- */
+VIZ.twoservers=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var writes=0,A=new Server(),B=new Server({onCall:function(){writes++;}});
+  var msgs=[M('initialize',1),M('notifications/initialized'),M('tools/list',2),M('tools/call',3,{name:'lookup',arguments:{key:'office'}})];
+  var RA=msgs.map(function(m){return A.handle(JSON.parse(JSON.stringify(m)));}),RB=msgs.map(function(m){return B.handle(JSON.parse(JSON.stringify(m)));});
+  var same=JSON.stringify(RA)===JSON.stringify(RB);
+  var lines=['\u2192 initialize, id 1','\u2192 notifications/initialized','\u2192 tools/list, id 2','\u2192 tools/call key "office", id 3'];
+  var rlines=['\u2190 version 2025-11-25','\u2190 (no response)','\u2190 lookup: \u201cRead a public course fixture\u201d','\u2190 \u201c505A Dana Hall\u201d, isError false'];
+  g.append('line').attr('x1',740).attr('x2',740).attr('y1',0).attr('y2',330).attr('stroke',C.n1).attr('stroke-width',1.5);
+  [[0,'SERVER A'],[780,'SERVER B']].forEach(function(p){g.append('text').attr('class','lbl').attr('x',p[0]).attr('y',28).text(p[1]+' \u00b7 TRANSCRIPT');
+    lines.forEach(function(l,i){var t=g.append('g');t.append('text').attr('class','mono pre').style('font-size','17px').attr('x',p[0]).attr('y',76+i*62).text(l);
+      t.append('text').attr('class','mono pre').style('font-size','17px').style('fill',C.n5).attr('x',p[0]+20).attr('y',100+i*62).text(rlines[i]);fadeIn(t,ctx,300+i*500,300);});});
+  var eq=g.append('g');eq.append('rect').attr('class','panel-q').attr('x',290).attr('y',330).attr('width',900).attr('height',56);
+  eq.append('text').attr('class','mono').style('font-size','20px').style('font-weight',700).attr('x',740).attr('y',366).attr('text-anchor','middle').text('JSON.stringify(A) === JSON.stringify(B)  \u2192  '+same);
+  fadeIn(eq,ctx,2500,400);
+  var ba=g.append('g');ba.append('rect').attr('class','panel').attr('x',0).attr('y',414).attr('width',700).attr('height',100);
+  ba.append('text').attr('class','lbl-s').attr('x',24).attr('y',446).text('BEHIND THE INTERFACE');ba.append('text').attr('class','body').attr('x',24).attr('y',488).text('Reads one in-memory mapping');
+  var bb=g.append('g');bb.append('rect').attr('class','hot').attr('x',780).attr('y',414).attr('width',700).attr('height',100);
+  bb.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',804).attr('y',446).text('BEHIND THE INTERFACE');bb.append('text').attr('class','body').attr('x',804).attr('y',488).text('Appends a record on every call');
+  bb.append('text').attr('class','mono').style('font-size','18px').style('fill',C.red).style('font-weight',700).attr('x',1456).attr('y',488).attr('text-anchor','end').text('writes: '+writes);
+  fadeIn(ba,ctx,3300,400);fadeIn(bb,ctx,3300,400);
+  var fin=txt(g,0,568,[[['Interoperable: both.',1],[' Authorized for this task: a question the transcript can\u2019t answer.']]],{size:22});fadeIn(fin,ctx,4000,400);
+};
+
+/* ---------- 7 · lifecycle ---------- */
+VIZ.lifecycle=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var s=new Server();
+  var steps=[[{},'{}'],[M('tools/list',1),'tools/list  id 1'],[M('notifications/initialized'),'notifications/initialized  (no id)'],
+    [M('initialize',2,{protocolVersion:'unsupported-fixture'}),'initialize  id 2  asks "unsupported-fixture"'],[M('tools/list',3),'tools/list  id 3'],
+    [M('notifications/initialized'),'notifications/initialized  (no id)'],[M('tools/list',4),'tools/list  id 4'],
+    [M('tools/call',5,{name:'lookup',arguments:['office']}),'tools/call  id 5  arguments ["office"]'],[M('tools/call',6,{name:'lookup',arguments:{key:'missing'}}),'tools/call  id 6  key "missing"'],[M('bad',7),'bad  id 7']];
+  var R=[2,4,6,9],hl=[2,5,7];
+  var cols=[[0,'#'],[44,'BEFORE'],[180,'MESSAGE'],[740,'RESPONSE'],[1230,'AFTER'],[1390,'SRC']];
+  cols.forEach(function(c){g.append('text').attr('class','lbl-s').attr('x',c[0]).attr('y',26).text(c[1]);});
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',40).attr('y2',40).attr('stroke',C.ink).attr('stroke-width',1.5);
+  steps.forEach(function(st,i){var n=i+1,y=78+i*45,b=[s.initialized,s.ready],r=s.handle(st[0]),a=[s.initialized,s.ready],base=300+i*420;
+    if(hl.indexOf(n)>=0){var bg=g.append('rect').attr('x',-8).attr('y',y-30).attr('width',1496).attr('height',42).attr('fill',C.tint);fadeIn(bg,ctx,base,200);}
+    var rg=g.append('g');rg.append('text').attr('class','mono').style('font-size','17px').attr('x',0).attr('y',y).text(n);flags(rg,44,y,b[0],b[1]);
+    rg.append('text').attr('class','mono pre').style('font-size','17px').attr('x',180).attr('y',y).text(st[1]);fadeIn(rg,ctx,base,250);
+    var rs=g.append('text').attr('class','mono').style('font-size','17px').style('font-weight',700).attr('x',740).attr('y',y).text(summary(r));fadeIn(rs,ctx,base+150,250);
+    var ag=g.append('g');flags(ag,1230,y,a[0],a[1]);if(R.indexOf(n)>=0)ag.append('text').attr('class','mono').style('font-size','16px').style('font-weight',700).attr('x',1400).attr('y',y).text('R');
+    if(a[0]!==b[0]||a[1]!==b[1])ag.append('text').attr('class','lbl-s').style('font-size','13px').attr('x',1320).attr('y',y).text('CHANGED');fadeIn(ag,ctx,base+250,250);});
+  g.append('text').attr('class','lbl-s').style('font-size','13px').style('fill',C.n5).attr('x',44).attr('y',530).text('I = initialized   R = ready   (filled = true)');
+  var n1=txt(g,0,566,[[['Rows 2, 5, 7:',1,C.red],[' same message, different history.  '],['Rows 3 and 6:',1],[' same silence, different effect.']]],{size:20});fadeIn(n1,ctx,300+10*420,400);
+  var n2=txt(g,0,596,['Row 10\u2019s \u221232601 appears only because the server was ready; in row 2\u2019s state, bad gets \u221232000.'],{size:19,fill:C.n5});fadeIn(n2,ctx,300+10*420+300,400);
+};
+
+/* ---------- 11 · replies ---------- */
+VIZ.replies=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var C5=[{n:'Before readiness',d:'key "office", fresh server',srv:function(){return new Server();},args:{name:'lookup',arguments:{key:'office'}}},
+    {n:'Unknown tool',d:'name "lookdown"',args:{name:'lookdown',arguments:{key:'office'}}},
+    {n:'Non-string key',d:'arguments {"key": 7}',args:{name:'lookup',arguments:{key:7}}},
+    {n:'Missing record',d:'key "missing"',args:{name:'lookup',arguments:{key:'missing'}}},
+    {n:'Known record',d:'key "office"',args:{name:'lookup',arguments:{key:'office'}}}];
+  C5.forEach(function(c,i){var s=c.srv?c.srv():readyUp(new Server());c.r=s.handle(M('tools/call',10+i,c.args));
+    c.res=c.r.error?(c.r.error.code===-32000?[0]:[1,0]):(c.r.result.isError?[1,1,0]:[1,1,1]);});
+  var heads=[['LIFECYCLE','READY?'],['REQUEST','TOOL AND ARGS VALID?'],['TASK','RECORD FOUND?']],cx=[560,750,940],X0=470;
+  heads.forEach(function(h,k){g.append('text').attr('class','lbl-s').style('font-size','15px').attr('text-anchor','middle').attr('x',cx[k]).attr('y',40).text(h[0]);g.append('text').attr('class','lbl-s').style('font-size','14px').attr('text-anchor','middle').attr('x',cx[k]).attr('y',62).text(h[1]);});
+  g.append('text').attr('class','lbl-s').style('font-size','15px').attr('x',1040).attr('y',40).text('REPLY');
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',78).attr('y2',78).attr('stroke',C.ink).attr('stroke-width',1.5);
+  var STEP=260,t=300;
+  C5.forEach(function(c,i){var y=124+i*88;c.y=y;c.start=t;var L=c.res.length;t+=L*STEP+450;
+    g.append('text').attr('class','cat').style('font-size','21px').attr('x',0).attr('y',y-6).text(c.n);
+    g.append('text').attr('class','mono pre').style('font-size','16px').style('fill',C.n5).attr('x',0).attr('y',y+20).text(c.d);
+    if(i<4)g.append('line').attr('x1',0).attr('x2',1480).attr('y1',y+44).attr('y2',y+44).attr('stroke',C.n1).attr('stroke-width',1.5);
+    c.marks=cx.map(function(x,k){var m=g.append('g');if(k<L){if(c.res[k])tick(m,x,y,C.ink);else cross(m,x,y,C.ink);}else m.append('text').attr('class','mono').style('font-size','22px').style('fill',C.n2).attr('x',x).attr('y',y+8).attr('text-anchor','middle').text('\u2014');return m;});
+    c.out=g.append('g');c.out.append('text').attr('class','mono').style('font-size','18px').style('font-weight',700).attr('x',1040).attr('y',y-6).text(summary(c.r));
+    var layer=c.r.error?(c.r.error.code===-32000?'protocol error at the lifecycle layer':'protocol error: the request was invalid'):(c.r.result.isError?'a task result, not a protocol error':'a value to compare with the source');
+    c.out.append('text').attr('class','body-s').style('font-size','18px').style('fill',c.res.length===3&&!c.res[2]?C.red:C.n5).style('font-weight',c.res.length===3&&!c.res[2]?700:400).attr('x',1040).attr('y',y+20).text(layer);
+    c.tok=g.append('rect').attr('width',14).attr('height',14).attr('y',y-7).attr('fill',C.ink);});
+  function frame(ms){C5.forEach(function(c){var L=c.res.length,P=[X0].concat(cx.slice(0,L)),u=(ms-c.start)/STEP,x;var stopAt=c.start+L*STEP+250;
+    c.tok.style('opacity',ms<c.start?0:(ms<stopAt?1:1-seg(ms,stopAt,stopAt+250)));
+    if(ms<c.start)x=X0;else{var j=Math.min(L-1,Math.floor(u)),f=Math.min(1,u-j);x=u>=L?P[L]:P[j]+(P[j+1]-P[j])*d3.easeCubicInOut(f);}c.tok.attr('x',x-7);
+    c.marks.forEach(function(m,k){m.style('opacity',ms>=(k<L?c.start+(k+1)*STEP:c.start+L*STEP+150)?1:0);});c.out.style('opacity',ms>=c.start+L*STEP+200?1:0);});}
+  clock(g,ctx,t+400,frame);
+};
+
+/* ---------- 16 · mutant ---------- */
+VIZ.mutant=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var mk=[function(){return new Server();},function(){return new Server({readyOnInit:true});}];
+  var T=[['tools/list before initialize \u2192 \u221232000',function(S){return S().handle(M('tools/list',1)).error.code===-32000;}],
+    ['initialize \u2192 version 2025-11-25',function(S){return S().handle(M('initialize',1,{protocolVersion:'unsupported-fixture'})).result.protocolVersion==='2025-11-25';}],
+    ['The notification gets no response',function(S){var s=S();s.handle(M('initialize',1));return s.handle(M('notifications/initialized'))===null;}],
+    ['After the handshake, tools/list \u2192 lookup',function(S){var s=readyUp(S());return s.handle(M('tools/list',2)).result.tools[0].name==='lookup';}],
+    ['A missing key \u2192 isError true',function(S){var s=readyUp(S());return s.handle(M('tools/call',2,{name:'lookup',arguments:{key:'missing'}})).result.isError===true;}],
+    ['A non-string key \u2192 \u221232602',function(S){var s=readyUp(S());return s.handle(M('tools/call',2,{name:'lookup',arguments:{key:1}})).error.code===-32602;}],
+    ['initialize, then tools/list before the notification \u2192 \u221232000',function(S){var s=S();s.handle(M('initialize',1));var r=s.handle(M('tools/list',2));return !!r.error&&r.error.code===-32000;}]];
+  var R=T.map(function(t){return mk.map(function(S){try{return !!t[1](S);}catch(e){return false;}});});
+  var cols=[['Reference',''],['Ready on','initialize']],cx=[960,1240];
+  cols.forEach(function(c,j){g.append('text').attr('class','cat').style('font-size','21px').attr('x',cx[j]).attr('y',30).attr('text-anchor','middle').text(c[0]);g.append('text').attr('class','cat').style('font-size','21px').attr('x',cx[j]).attr('y',56).attr('text-anchor','middle').text(c[1]);});
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',70).attr('y2',70).attr('stroke',C.ink).attr('stroke-width',1.5);
+  g.append('text').attr('class','lbl-s').attr('x',0).attr('y',100).text('THE SIX LESSON TESTS');
+  function rowY(i){return i<6?140+i*48:478;}
+  T.forEach(function(t,i){var y=rowY(i),base=i<6?300+i*330:3200,rg=g.append('g');
+    rg.append('text').attr('class','body-s').attr('x',0).attr('y',y+7).text(t[0]);fadeIn(rg,ctx,base,250);
+    R[i].forEach(function(ok,j){var c=g.append('g');if(ok)tick(c,cx[j],y,C.ink);else cross(c,cx[j],y,C.red);fadeIn(c,ctx,base+150+j*120,200);});});
+  var out=g.append('g');if(R.slice(0,6).every(function(r){return r[1];})){out.append('rect').attr('x',cx[1]-110).attr('y',116).attr('width',220).attr('height',282).attr('fill','none').attr('stroke',C.red).attr('stroke-width',2.5).attr('stroke-dasharray','8 6');
+    out.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',cx[1]).attr('y',422).attr('text-anchor','middle').text('ALL SIX GREEN');}
+  fadeIn(out,ctx,300+6*330+200,500);
+  var grp=g.append('g');grp.append('line').attr('x1',0).attr('x2',1480).attr('y1',436).attr('y2',436).attr('stroke',C.n1).attr('stroke-width',1.5);
+  grp.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',0).attr('y',452).text('THE TEST FROM THE GATE');fadeIn(grp,ctx,3000,300);
+  var fin=txt(g,0,566,[[['None of the six sends tools/list in the gap',1],[' between initialize and the notification. That\u2019s the case to add first.']]],{size:21});fadeIn(fin,ctx,3700,400);
+};
+
+/* ---------- 17 · laundering ---------- */
+VIZ.launder=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var s=readyUp(new Server()),r=s.handle(M('tools/call',3,{name:'lookup',arguments:{key:'office'}})),val=r.result.content[0].text;
+  var X=[170,540,910,1280],names=['SERVER','HOST','CLAUDE\u2019S CONTEXT','ANSWER'];
+  X.forEach(function(x,i){g.append('rect').attr('class',i===0?'panel-q':'panel').attr('x',x-150).attr('y',20).attr('width',300).attr('height',70);g.append('text').attr('class','lbl-s').attr('x',x).attr('y',62).attr('text-anchor','middle').text(names[i]);
+    if(i<3){g.append('path').attr('class','arrow-ink').attr('d','M'+(x+150)+' 55 H'+(X[i+1]-160));g.append('path').attr('class','head-ink').attr('d',headR(X[i+1]-150,55));}});
+  var chip=g.append('g').attr('transform','translate('+X[0]+',120)');
+  chip.append('rect').attr('x',-140).attr('y',0).attr('width',280).attr('height',52).attr('fill',C.white).attr('stroke',C.ink).attr('stroke-width',2.5);
+  var t1=chip.append('text').attr('class','mono').style('font-size','22px').style('font-weight',700).attr('x',0).attr('y',34).attr('text-anchor','middle').text('\u201c'+val+'\u201d');
+  var badges=['JSON-RPC envelope','matching id: '+r.id,'isError: '+r.result.isError,'a fluent sentence'];
+  var bg=badges.map(function(b,k){var e=chip.append('g');e.append('rect').attr('x',-130).attr('y',66+k*44).attr('width',260).attr('height',34).attr('fill',C.sub).attr('stroke',C.n2);
+    e.append('text').attr('class','mono').style('font-size','16px').attr('x',0).attr('y',89+k*44).attr('text-anchor','middle').text('+ '+b);return e;});
+  var sent=g.append('text').attr('class','body').style('font-weight',700).attr('x',X[3]).attr('y',420).attr('text-anchor','middle').text('\u201cThe office is in '+val+'.\u201d');
+  var red=txt(g,0,470,[[['None of these hops checked the content.',1,C.red],[' Polish is not provenance.']]],{size:22});
+  var chk=g.append('g');chk.append('rect').attr('class','hot').attr('x',0).attr('y',500).attr('width',1480).attr('height',88);
+  tick(chk,40,532,C.ink);chk.append('text').attr('class','lbl-s').attr('x',70).attr('y',530).text('THE CHECK THAT EARNS IT, AT THE FIRST HANDOFF');
+  chk.append('text').attr('class','body-s').attr('x',70).attr('y',566).text('Compare the value with the mapping in the source you inspected. Allowed sentence: \u201cThe course fixture lists the office as '+val+'.\u201d');
+  if(ctx.anim){
+    bg.forEach(function(b){b.style('opacity',0);});sent.style('opacity',0);red.style('opacity',0);chk.style('opacity',0);
+    var tr=chip.transition().delay(600).duration(800).ease(d3.easeCubicInOut).attr('transform','translate('+X[1]+',120)');
+    bg[0].transition().delay(1000).duration(300).style('opacity',1);bg[1].transition().delay(1500).duration(300).style('opacity',1);
+    tr=tr.transition().delay(500).duration(800).ease(d3.easeCubicInOut).attr('transform','translate('+X[2]+',120)');
+    bg[2].transition().delay(2500).duration(300).style('opacity',1);
+    tr.transition().delay(500).duration(800).ease(d3.easeCubicInOut).attr('transform','translate('+X[3]+',120)');
+    bg[3].transition().delay(3800).duration(300).style('opacity',1);
+    sent.transition().delay(4100).duration(400).style('opacity',1);red.transition().delay(4700).duration(400).style('opacity',1);chk.transition().delay(5400).duration(500).style('opacity',1);
+  }else{chip.attr('transform','translate('+X[3]+',120)');}
+};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var slides=Array.prototype.slice.call(document.querySelectorAll('#stage > .slide'));
+var N=slides.length,cur=-1;
+var body=document.body,stage=document.getElementById('stage'),vp=document.getElementById('viewport');
+var counter=document.getElementById('counter'),notes=document.getElementById('notes');
+var ov=document.getElementById('overview'),grid=document.getElementById('ov-grid');
+var bNotes=document.getElementById('b-notes'),bGrid=document.getElementById('b-grid'),bFull=document.getElementById('b-full');
+var hasD3=!!window.d3,VIZ=window.DECK_VIZ||{};
+var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+function pad(n){return (n<10?'0':'')+n;}
+if(!hasD3){document.getElementById('d3warn').hidden=false;}
+
+slides.forEach(function(el,i){el.setAttribute('aria-roledescription','slide');el.setAttribute('aria-hidden','true');el.setAttribute('aria-label',(i+1)+' of '+N+': '+(el.getAttribute('data-title')||''));});
+
+/* ---- scale the 1920x1080 canvas into the viewport ---- */
+function fit(){
+  var w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;
+  var s=Math.min(w/1920,h/1080),x=(w-1920*s)/2,y=(h-1080*s)/2;
+  stage.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+}
+window.addEventListener('resize',fit);
+if(window.ResizeObserver){new ResizeObserver(fit).observe(vp);}
+
+/* ---- progressive reveal for markup diagrams ---- */
+function reveal(svg,anim){
+  var s=d3.select(svg);
+  s.selectAll('[data-at]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-at'),dur=+(this.getAttribute('data-dur')||500);
+    n.interrupt();
+    if(!anim){n.style('opacity',1);return;}
+    n.style('opacity',0).transition().delay(at).duration(dur).ease(d3.easeCubicOut).style('opacity',1);
+  });
+  s.selectAll('[data-draw]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-draw'),dur=+(this.getAttribute('data-dur')||700);
+    n.interrupt();
+    if(!anim){n.attr('stroke-dasharray',null).attr('stroke-dashoffset',null);return;}
+    var len=this.getTotalLength();
+    n.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len)
+      .transition().delay(at).duration(dur).ease(d3.easeCubicOut).attr('stroke-dashoffset',0)
+      .on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});
+  });
+}
+function render(el,anim){
+  if(!hasD3)return;
+  var ctx={anim:!!anim};
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-viz]'),function(svg){
+    var s=d3.select(svg);s.selectAll('*').interrupt();s.selectAll('g.root').remove();
+    var f=VIZ[svg.getAttribute('data-viz')];
+    if(f){try{f(s,ctx);}catch(err){if(window.console)console.error(err);}}
+  });
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-reveal]'),function(svg){reveal(svg,ctx.anim);});
+}
+
+/* ---- slide lifecycle ---- */
+function leave(i){
+  var el=slides[i];if(!el)return;
+  if(hasD3)d3.select(el).selectAll('*').interrupt();
+  el.classList.remove('active','play');el.setAttribute('aria-hidden','true');
+}
+function enter(i){
+  var el=slides[i];
+  el.classList.add('active');el.removeAttribute('aria-hidden');
+  el.classList.remove('play');void el.offsetWidth;el.classList.add('play');
+  render(el,!mq.matches);
+}
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  if(i===cur)return;
+  if(cur>=0)leave(cur);
+  cur=i;enter(cur);update();
+}
+function replay(){if(cur<0)return;leave(cur);enter(cur);}
+function update(){
+  counter.textContent=pad(cur+1)+' / '+pad(N);
+  var el=slides[cur],nx=slides[cur+1];
+  document.getElementById('n-num').textContent='SLIDE '+pad(cur+1)+' / '+pad(N);
+  document.getElementById('n-title').textContent=el.getAttribute('data-title')||'';
+  document.getElementById('n-next').textContent=nx?'Next: '+(nx.getAttribute('data-title')||''):'End of deck';
+  var src=el.querySelector('.notes');
+  document.getElementById('n-body').innerHTML=src?src.innerHTML:'<p>No notes for this slide.</p>';
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+  try{localStorage.setItem('mcp-ch8-slide',String(cur));}catch(e){}
+}
+
+/* ---- notes, overview, fullscreen ---- */
+function toggleNotes(force){
+  var show=typeof force==='boolean'?force:notes.hidden;
+  notes.hidden=!show;bNotes.setAttribute('aria-pressed',String(show));
+  fit();
+}
+slides.forEach(function(el,i){
+  var li=document.createElement('li'),b=document.createElement('button');
+  var k=el.classList.contains('k-section')?'kr':(el.classList.contains('k-open')||el.classList.contains('k-intro')||el.classList.contains('k-close'))?'kb':'kw';
+  b.type='button';b.className=k;
+  var n=document.createElement('span');n.className='n';n.textContent=pad(i+1);
+  var t=document.createElement('span');t.className='t';t.textContent=el.getAttribute('data-title')||'';
+  b.appendChild(n);b.appendChild(t);
+  b.setAttribute('aria-label','Go to slide '+(i+1)+': '+(el.getAttribute('data-title')||''));
+  b.addEventListener('click',function(){toggleOverview(false);go(i);});
+  li.appendChild(b);grid.appendChild(li);
+});
+var lastFocus=null;
+function toggleOverview(show){
+  if(show){
+    lastFocus=document.activeElement;
+    Array.prototype.forEach.call(grid.querySelectorAll('button'),function(b,i){b.setAttribute('aria-current',i===cur?'true':'false');});
+    ov.hidden=false;bGrid.setAttribute('aria-pressed','true');
+    var c=grid.querySelectorAll('button')[cur];if(c){c.focus();c.scrollIntoView({block:'nearest'});}
+  }else{
+    ov.hidden=true;bGrid.setAttribute('aria-pressed','false');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+}
+document.getElementById('ov-close').addEventListener('click',function(){toggleOverview(false);});
+var notesBefore=false;
+function setPresenting(on){
+  if(on===body.classList.contains('presenting'))return;
+  body.classList.toggle('presenting',on);bFull.setAttribute('aria-pressed',String(on));
+  if(on){notesBefore=!notes.hidden;toggleNotes(false);}else if(notesBefore){toggleNotes(true);}
+  fit();
+}
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+function toggleFull(){
+  if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+  if(body.classList.contains('presenting')){setPresenting(false);return;}
+  var el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!req){setPresenting(true);return;}
+  try{var p=req.call(el);if(p&&p.catch)p.catch(function(){setPresenting(true);});}catch(e){setPresenting(true);}
+}
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){setPresenting(!!fsEl());});});
+
+/* ---- input ---- */
+document.getElementById('b-prev').addEventListener('click',function(){go(cur-1);});
+document.getElementById('b-next').addEventListener('click',function(){go(cur+1);});
+document.getElementById('b-replay').addEventListener('click',replay);
+bGrid.addEventListener('click',function(){toggleOverview(ov.hidden);});
+bNotes.addEventListener('click',function(){toggleNotes();});
+bFull.addEventListener('click',toggleFull);
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(!ov.hidden){if(e.key==='Escape'||e.key==='g'||e.key==='G'){e.preventDefault();toggleOverview(false);}return;}
+  var tag=e.target&&e.target.tagName;
+  if((tag==='BUTTON'||tag==='A')&&(e.key===' '||e.key==='Enter'))return;
+  switch(e.key){
+    case 'ArrowRight':case 'PageDown':case 'ArrowDown':e.preventDefault();go(cur+1);break;
+    case ' ':case 'Spacebar':e.preventDefault();go(e.shiftKey?cur-1:cur+1);break;
+    case 'ArrowLeft':case 'PageUp':case 'ArrowUp':e.preventDefault();go(cur-1);break;
+    case 'Home':e.preventDefault();go(0);break;
+    case 'End':e.preventDefault();go(N-1);break;
+    case 'n':case 'N':toggleNotes();break;
+    case 'g':case 'G':case 'o':case 'O':toggleOverview(true);break;
+    case 'f':case 'F':toggleFull();break;
+    case 'r':case 'R':replay();break;
+    case 'Escape':if(body.classList.contains('presenting')&&!fsEl())setPresenting(false);break;
+  }
+});
+var idle=null;
+function wake(){body.classList.add('awake');clearTimeout(idle);idle=setTimeout(function(){body.classList.remove('awake');},2200);}
+['mousemove','touchstart'].forEach(function(ev){document.addEventListener(ev,wake,{passive:true});});
+var tx0=null,ty0=null;
+vp.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx0=t.clientX;ty0=t.clientY;},{passive:true});
+vp.addEventListener('touchend',function(e){if(tx0===null)return;var t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;tx0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(dx<0?cur+1:cur-1);},{passive:true});
+
+/* ---- print: every slide in its final state ---- */
+window.addEventListener('beforeprint',function(){slides.forEach(function(el){render(el,false);});});
+window.addEventListener('afterprint',function(){if(cur>=0)render(slides[cur],false);});
+
+window.addEventListener('hashchange',function(){var v=parseInt((location.hash||'').slice(1),10);if(v>=1&&v<=N)go(v-1);});
+
+/* ---- start ---- */
+var start=0,h=parseInt((location.hash||'').slice(1),10);
+if(h>=1&&h<=N)start=h-1;
+else{try{var sv=parseInt(localStorage.getItem('mcp-ch8-slide'),10);if(sv>=0&&sv<N)start=sv;}catch(e){}}
+fit();go(start);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit);}
+})();
+</script>
+</body>
+</html>
