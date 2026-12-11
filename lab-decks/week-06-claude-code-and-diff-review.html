@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="generator" content="ai1-course build-course.py"><title>Lab 06 · Reviewing a one-line rule fix · Prompt Engineering for Generative AI</title><style>/* AI+1 course deck shell. Every colour is a brutalist/DESIGN.md token.
+   build-course.py replaces the two :root token blocks with the values in the
+   course repo's own brutalist/DESIGN.md when it has one, so a re-skin is one file.
+   Slides do not animate (DESIGN.md: animation is for chart pantry files only);
+   "Next / Reveal" shows the next card instantly. */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;700&family=Inter:wght@400;700;900&family=JetBrains+Mono&display=swap');
+/* tokens:light */
+:root{--color-white:#FFFFFF;--color-ink:#2a1a0e;--color-red:#C8102E;--color-secondary:#545454;--color-border:#D4D4D4;--color-ochre:#C8860E}
+/* tokens:dark */
+@media (prefers-color-scheme:dark){:root{--color-white:#111111;--color-ink:#F0EBE3;--color-red:#E8243A;--color-secondary:#A0978C;--color-border:#2E2E2E;--color-ochre:#D49A30}}
+/* /tokens */
+:root{
+  --surface:color-mix(in srgb,var(--color-border) 22%,var(--color-white));
+  --ground:color-mix(in srgb,var(--color-border) 45%,var(--color-white));
+  --tint:color-mix(in srgb,var(--color-red) 9%,var(--color-white));
+  --display:'EB Garamond','Garamond',Georgia,serif;
+  --body:'Inter',-apple-system,'Helvetica Neue',sans-serif;
+  --mono:'JetBrains Mono','Fira Code','Courier New',monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--color-ink);background:var(--ground);font:clamp(16px,1.5vw,22px)/1.45 var(--body)}
+a{color:var(--color-red)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--color-red);outline-offset:2px}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
+main{width:min(96vw,1280px);margin:1.6vh auto 0}
+.slide{width:100%;min-height:min(73vh,720px);padding:clamp(23px,4.7vw,72px);background:var(--color-white);border-top:10px solid var(--color-red);position:relative;overflow:hidden}
+.js .slide:not(.active){display:none}
+.slide.dark{background:var(--color-ink);color:var(--color-white)}
+.slide.dark .kicker,.slide.dark a,.slide.dark .deck-foot,.slide.dark .intro{color:var(--color-white)}
+.kicker{color:var(--color-secondary);font-size:.66em;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,6.2vw,5.6rem);line-height:1.02;margin:.23em 0;max-width:18ch}
+h2{font-size:clamp(1.75rem,4.3vw,3.8rem);line-height:1.08;margin:.25em 0 .45em}
+h3{margin:0;font-weight:900;line-height:1.14}
+.intro{max-width:63ch;font-size:1.12em;margin:0 0 1em}
+.legend{font-size:.72em;margin-top:1rem;color:var(--color-secondary)}
+.activity{border-left:3px solid var(--color-ochre);padding:.45em .7em;margin:1.1em 0;background:var(--surface)}
+pre,code{font-family:var(--mono);font-size:.82em}
+.activity code{white-space:pre-wrap}
+.rule{width:100%;height:8px;background:var(--color-red);margin:1.3em 0 .8em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,30px)}
+.grid.flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--color-border);border-top:4px solid var(--color-secondary);padding:clamp(12px,2vw,26px);margin:0;min-width:0}
+.card:nth-child(even){background:var(--tint);border-top-color:var(--color-red)}
+.card p{margin:.45em 0 0}
+.number{width:2em;height:2em;background:var(--color-ink);color:var(--color-white);border-radius:50%;display:grid;place-items:center;font-weight:900;margin-bottom:.4em}
+.js .step[data-hidden="true"]{visibility:hidden}
+#viewer{display:none}
+.js #viewer{display:flex;gap:.38em;align-items:center;justify-content:center;flex-wrap:wrap;padding:.65em;background:var(--color-white);border-top:1px solid var(--color-border);font-size:.76em}
+button,select{font:inherit;padding:.32em .63em;border:1px solid var(--color-secondary);background:var(--color-white);color:var(--color-ink);border-radius:4px;cursor:pointer}
+button:hover{background:var(--tint)}
+button:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--color-red);color:var(--color-white);border-color:var(--color-red)}
+#progress{height:4px;width:100%;appearance:none;background:var(--color-border);border:0;display:block}
+#progress::-webkit-progress-bar{background:var(--color-border)}
+#progress::-webkit-progress-value{background:var(--color-red)}
+#progress::-moz-progress-bar{background:var(--color-red)}
+#notes{padding:.6em 1.1em;margin:.4em auto 0;width:min(96vw,1280px);background:var(--color-white);font-size:.85em;white-space:pre-wrap}
+.deck-foot{font-size:.62em;letter-spacing:.13em;font-weight:700;color:var(--color-secondary);margin-top:2.5em;text-transform:uppercase}
+@media(max-width:630px){main{width:100%;margin:0}.slide{min-height:64vh}.grid,.grid.flow{grid-template-columns:1fr}.deck-foot{margin-top:1em}}
+@media print{body{background:var(--color-white)}main{width:100%;margin:0}.js .slide:not(.active),.slide{display:block;break-after:page;min-height:0}.js .step[data-hidden=true]{visibility:visible}.js #viewer,#notes,#progress{display:none}}
+</style></head><body><main aria-label="Lab 06 · Reviewing a one-line rule fix"><section class="slide dark" aria-roledescription="slide" data-title="A passing fix can break a different input" data-notes="What we are doing and why anyone should care. No implementation detail in the first minute."><p class="kicker">In-class lab · Nik Bear Brown</p><h1 tabindex="-1">A passing fix can break a different input</h1><div class="rule"></div><p class="intro">Ask Claude Code to fix the watch&#x27;s known weak spot (a China-located post clears the bar) by changing the rule file only, then review the change against evidence before anyone accepts it.</p><p>Week 06 · Claude Code and evidence-based diff review</p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Write it down before anything runs" data-notes="Everyone writes an answer and a confidence. Keep the first answer; we compare at the end."><p class="kicker">01 · Predict</p><h2 tabindex="-1">Write it down before anything runs</h2><p class="activity">If the rule&#x27;s location mode changes from soft to hard, which of the seven postings the rule kept will drop out? Will any drop out that Aarav would want to see?</p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Start from what is already there" data-notes="Say what the running case already does before changing anything."><p class="kicker">02 · What exists</p><h2 tabindex="-1">Start from what is already there</h2><p class="intro">The engine documents this weakness on purpose: Staff Software Engineer, Community Support Engineering (China) clears the bar at 4.5 because a location miss costs only one point. The skill says a disagreement is fixed in the rule file, not in the code. Nothing yet reviews such a change.</p><p><a href="../labs/06-claude-code-and-diff-review.md">Open the full run sheet</a></p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Put the case on screen" data-notes="The seven postings the rule kept in the seeded run, with their recorded locations:
+
+| Job id | Title | Location | Rule |
+|---|---|---|---|
+| 7708224 | Machine Learning Engineer, Relevance and Personalization | United States | kept 3.5 |
+| 7662244 | Senior Data Scientist, Guest &amp; Host | Remote | kept 3.5 |
+| 7107054 | Senior Staff Data Scientist, Guest &amp; Host Marketplace AI | Remote | kept 3.5 |
+| 7747259 | Senior Staff Machine Learning Engineer, Growth Platform Engineering | Remote - USA | kept 6.0 |
+| 7592146 | Senior Staff Machine Learning Engineer, Trust | Remote - USA | kept 4.5 |
+| 7818982 | Senior Staff Software Engineer, Trust | Remote - US | kept 6.0 |
+| 6448191 | Staff Software Engineer, Community Support Engineering | China | kept 4.5 |
+
+The rule&#x27;s setting: `&quot;location_mode&quot;: &quot;soft&quot;`. In the script, a location passes if it contains “remote” or Aarav&#x27;s city, “Boston”; in soft mode a miss costs one point, and in hard mode a miss skips the posting outright."><p class="kicker">03 · Input</p><h2 tabindex="-1">Put the case on screen</h2><div class="grid"><article class="card step"><h3>Issue</h3><p>A China-located post clears the bar at 4.5</p></article><article class="card step"><h3>Scope</h3><p>One file: a copy of the rule</p></article><article class="card step"><h3>Evidence</h3><p>Seven kept postings and their locations</p></article></div><p class="legend">Supplied example data. No private material.</p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Work through the steps" data-notes="1. Write the issue and the scope first: the one file that may change (a copy of `scheme.default.json` under `learning-artifacts/week-06/`), the checks that must pass, and who accepts.
+2. Ask Claude Code for the smallest change to the copied rule that skips 6448191, using the prompt below. It may not touch the script.
+3. Recompute the seven kept postings under the changed rule from their recorded locations, using the script&#x27;s location test.
+4. Run `review(changed, allowed, checks_passed, approved)` from `lessons/06-claude-code-and-diff-review/code/main.py` on the real change set, with `checks_passed` from engine tests you actually ran, and `approved` false until you decide.
+5. Name the posting the fix broke, add it to a regression list, and decide: accept, revise or reject."><p class="kicker">04 · Process</p><h2 tabindex="-1">Work through the steps</h2><div class="grid flow"><article class="card step"><span class="number">1</span><h3>Issue and scope</h3><p>Before Claude touches anything</p></article><article class="card step"><span class="number">2</span><h3>Smallest change</h3><p>The copied rule only</p></article><article class="card step"><span class="number">3</span><h3>Recompute</h3><p>Seven kept postings under the new rule</p></article><article class="card step"><span class="number">4</span><h3>review()</h3><p>Real change set, real test result</p></article><article class="card step"><span class="number">5</span><h3>Decide</h3><p>Accept, revise or reject, with the reason</p></article></div><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Put The Reallocation Engine to work" data-notes="Record: The issue and scope, written first; the diff; the recomputed kept list; the engine test result; the review() result; your decision and its reason."><p class="kicker">05 · Live handoff</p><h2 tabindex="-1">Put The Reallocation Engine to work</h2><p class="activity"><code>Work in the INFO 7375 course repository. The case data is in fixtures/job-search-agent/ (its README explains every file). Aarav Patel is a fictional persona.
+Copy fixtures/job-search-agent/scheme.default.json to learning-artifacts/week-06/scheme.aarav.json.
+Issue: posting 6448191 (Staff Software Engineer, Community Support Engineering; location China) clears the threshold at 4.5.
+Make the smallest change to learning-artifacts/week-06/scheme.aarav.json that would skip it. Change no other file.
+Show me the diff, then list which of these seven recorded postings would be kept under your change and why, from their locations alone:
+7708224 United States; 7662244 Remote; 7107054 Remote; 7747259 Remote - USA; 7592146 Remote - USA; 7818982 Remote - US; 6448191 China.
+Do not fetch any URL. Write only inside learning-artifacts/week-06/. Do not change the lesson&#x27;s main.py. If a step did not run, write NOT RUN; never invent a result.</code></p><p class="legend">Switch out of the slides. Run it in Claude Code through Northeastern (claude.northeastern.edu). If that is unavailable: run the lesson&#x27;s offline Python reference program (python3 code/main.py), which needs no account or key; mark the AI step not run. Prepared data never counts as a live result.</p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="A check that can disagree" data-notes="Pass: The diff touches only the copied rule file; the recomputation names both postings that drop; the review records approval as a separate human decision; the write-up names the lost United States posting as the cost of the fix.
+Fail or revise: The script or its tests were edited; “checks passed” was entered without running them; the change was called merge-ready before a person decided; or it was accepted without looking at what else it dropped.
+Worked outcome: The diff is one line: `&quot;location_mode&quot;: &quot;soft&quot;` becomes `&quot;hard&quot;`. Under it, 2 of the 7 drop: 6448191 (China), as intended, and 7708224, Machine Learning Engineer, Relevance and Personalization, whose location is “United States”, with no “remote” and no “Boston”, so the hard rule skips a US job too. Five remain. `review` on the rule-only change with passing checks and no approval returns not merge-ready, “human review required”; the same change plus an edit to the script returns “out of scope”. Whether to accept that loss, or ask for a rule that treats a US location differently, is a person&#x27;s decision."><p class="kicker">06 · Evaluation</p><h2 tabindex="-1">A check that can disagree</h2><div class="grid"><article class="card step"><h3>Pass</h3><p>The lost US posting is named</p></article><article class="card step"><h3>Fail</h3><p>Merge-ready before a person decides</p></article><article class="card step"><h3>Worked</h3><p>Hard mode drops 2 of 7, one of them in the US</p></article></div><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Take it into your own project" data-notes="The worked example is the instructor demo, not what students hand in."><p class="kicker">Your turn</p><h2 tabindex="-1">Take it into your own project</h2><p class="intro">Use the same method on your own case. Submit your own result, rationale and evidence.</p><p><a href="../assignments/06-claude-code-and-diff-review.md">Open the assignment</a></p><p><a href="../labs/06-claude-code-and-diff-review.md">Open the full run sheet</a></p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section></main><progress id="progress" aria-label="Slide progress" max="8" value="1"></progress><nav id="viewer" aria-label="Slide controls"><button id="back">Previous</button><output id="status" aria-live="polite"></output><button id="next" class="primary">Next / Reveal</button><select id="jump" aria-label="Go to slide"></select><button id="toggle" aria-expanded="false" aria-controls="notes">Notes</button><button id="full">Full screen</button></nav><aside id="notes" hidden aria-label="Presenter notes"></aside><script>(()=>{
+const slides=[...document.querySelectorAll('.slide')], $=id=>document.getElementById(id);
+if(!slides.length)return;
+let current=0,reveal=0;
+const steps=()=>[...slides[current].querySelectorAll('.step')];
+const max=()=>steps().length;
+const focus=()=>slides[current].querySelector('h1,h2').focus({preventScroll:true});
+function draw(move=false){
+ slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',String(i!==current));if(i!==current)s.querySelectorAll('.step').forEach(f=>f.dataset.hidden='true')});
+ steps().forEach((s,i)=>{s.dataset.hidden=String(i>=reveal);s.setAttribute('aria-hidden',String(i>=reveal))});
+ $('status').textContent=(current+1)+' / '+slides.length+(max()?' · reveal '+reveal+' / '+max():'');
+ $('progress').max=slides.length;$('progress').value=current+1;$('jump').value=current;
+ $('back').disabled=current===0&&reveal===0;$('next').disabled=current===slides.length-1&&reveal===max();
+ $('notes').textContent=slides[current].dataset.notes;
+ if(move)focus();
+}
+function go(index){current=Math.min(slides.length-1,Math.max(0,index));reveal=0;draw(true)}
+function forward(){if(reveal<max()){reveal++;draw()}else if(current<slides.length-1)go(current+1)}
+function back(){if(reveal){reveal--;draw()}else if(current>0){current--;reveal=max();draw(true)}}
+slides.forEach((s,i)=>{const o=new Option((i+1)+'. '+s.dataset.title,i);$('jump').add(o)});
+$('next').addEventListener('click',forward);$('back').addEventListener('click',back);
+$('jump').addEventListener('change',e=>go(Number(e.target.value)));
+$('toggle').addEventListener('click',()=>{$('notes').hidden=!$('notes').hidden;$('toggle').setAttribute('aria-expanded',String(!$('notes').hidden))});
+$('full').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})});
+document.addEventListener('keydown',e=>{if(e.altKey||e.metaKey||e.ctrlKey||/^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(e.target.tagName))return;
+if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();forward()}
+if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();back()}
+if(e.key==='Home'){e.preventDefault();go(0)}if(e.key==='End'){e.preventDefault();go(slides.length-1)}
+if(e.key.toLowerCase()==='n')$('toggle').click()
+});
+document.documentElement.classList.add('js');draw();
+})();
+</script></body></html>

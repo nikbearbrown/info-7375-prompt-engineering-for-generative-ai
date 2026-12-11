@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="generator" content="ai1-course build-course.py"><title>Lab 02 · A relevance contract and a held-out test · Prompt Engineering for Generative AI</title><style>/* AI+1 course deck shell. Every colour is a brutalist/DESIGN.md token.
+   build-course.py replaces the two :root token blocks with the values in the
+   course repo's own brutalist/DESIGN.md when it has one, so a re-skin is one file.
+   Slides do not animate (DESIGN.md: animation is for chart pantry files only);
+   "Next / Reveal" shows the next card instantly. */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;700&family=Inter:wght@400;700;900&family=JetBrains+Mono&display=swap');
+/* tokens:light */
+:root{--color-white:#FFFFFF;--color-ink:#2a1a0e;--color-red:#C8102E;--color-secondary:#545454;--color-border:#D4D4D4;--color-ochre:#C8860E}
+/* tokens:dark */
+@media (prefers-color-scheme:dark){:root{--color-white:#111111;--color-ink:#F0EBE3;--color-red:#E8243A;--color-secondary:#A0978C;--color-border:#2E2E2E;--color-ochre:#D49A30}}
+/* /tokens */
+:root{
+  --surface:color-mix(in srgb,var(--color-border) 22%,var(--color-white));
+  --ground:color-mix(in srgb,var(--color-border) 45%,var(--color-white));
+  --tint:color-mix(in srgb,var(--color-red) 9%,var(--color-white));
+  --display:'EB Garamond','Garamond',Georgia,serif;
+  --body:'Inter',-apple-system,'Helvetica Neue',sans-serif;
+  --mono:'JetBrains Mono','Fira Code','Courier New',monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--color-ink);background:var(--ground);font:clamp(16px,1.5vw,22px)/1.45 var(--body)}
+a{color:var(--color-red)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--color-red);outline-offset:2px}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
+main{width:min(96vw,1280px);margin:1.6vh auto 0}
+.slide{width:100%;min-height:min(73vh,720px);padding:clamp(23px,4.7vw,72px);background:var(--color-white);border-top:10px solid var(--color-red);position:relative;overflow:hidden}
+.js .slide:not(.active){display:none}
+.slide.dark{background:var(--color-ink);color:var(--color-white)}
+.slide.dark .kicker,.slide.dark a,.slide.dark .deck-foot,.slide.dark .intro{color:var(--color-white)}
+.kicker{color:var(--color-secondary);font-size:.66em;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,6.2vw,5.6rem);line-height:1.02;margin:.23em 0;max-width:18ch}
+h2{font-size:clamp(1.75rem,4.3vw,3.8rem);line-height:1.08;margin:.25em 0 .45em}
+h3{margin:0;font-weight:900;line-height:1.14}
+.intro{max-width:63ch;font-size:1.12em;margin:0 0 1em}
+.legend{font-size:.72em;margin-top:1rem;color:var(--color-secondary)}
+.activity{border-left:3px solid var(--color-ochre);padding:.45em .7em;margin:1.1em 0;background:var(--surface)}
+pre,code{font-family:var(--mono);font-size:.82em}
+.activity code{white-space:pre-wrap}
+.rule{width:100%;height:8px;background:var(--color-red);margin:1.3em 0 .8em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,30px)}
+.grid.flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--color-border);border-top:4px solid var(--color-secondary);padding:clamp(12px,2vw,26px);margin:0;min-width:0}
+.card:nth-child(even){background:var(--tint);border-top-color:var(--color-red)}
+.card p{margin:.45em 0 0}
+.number{width:2em;height:2em;background:var(--color-ink);color:var(--color-white);border-radius:50%;display:grid;place-items:center;font-weight:900;margin-bottom:.4em}
+.js .step[data-hidden="true"]{visibility:hidden}
+#viewer{display:none}
+.js #viewer{display:flex;gap:.38em;align-items:center;justify-content:center;flex-wrap:wrap;padding:.65em;background:var(--color-white);border-top:1px solid var(--color-border);font-size:.76em}
+button,select{font:inherit;padding:.32em .63em;border:1px solid var(--color-secondary);background:var(--color-white);color:var(--color-ink);border-radius:4px;cursor:pointer}
+button:hover{background:var(--tint)}
+button:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--color-red);color:var(--color-white);border-color:var(--color-red)}
+#progress{height:4px;width:100%;appearance:none;background:var(--color-border);border:0;display:block}
+#progress::-webkit-progress-bar{background:var(--color-border)}
+#progress::-webkit-progress-value{background:var(--color-red)}
+#progress::-moz-progress-bar{background:var(--color-red)}
+#notes{padding:.6em 1.1em;margin:.4em auto 0;width:min(96vw,1280px);background:var(--color-white);font-size:.85em;white-space:pre-wrap}
+.deck-foot{font-size:.62em;letter-spacing:.13em;font-weight:700;color:var(--color-secondary);margin-top:2.5em;text-transform:uppercase}
+@media(max-width:630px){main{width:100%;margin:0}.slide{min-height:64vh}.grid,.grid.flow{grid-template-columns:1fr}.deck-foot{margin-top:1em}}
+@media print{body{background:var(--color-white)}main{width:100%;margin:0}.js .slide:not(.active),.slide{display:block;break-after:page;min-height:0}.js .step[data-hidden=true]{visibility:visible}.js #viewer,#notes,#progress{display:none}}
+</style></head><body><main aria-label="Lab 02 · A relevance contract and a held-out test"><section class="slide dark" aria-roledescription="slide" data-title="A valid answer can still be false" data-notes="What we are doing and why anyone should care. No implementation detail in the first minute."><p class="kicker">In-class lab · Nik Bear Brown</p><h1 tabindex="-1">A valid answer can still be false</h1><div class="rule"></div><p class="intro">Turn Week 1&#x27;s question into a contract with a fixed output format and a validator, then try one change to the prompt on postings we may look at and test it on postings we don&#x27;t.</p><p>Week 02 · Prompt contracts and evaluation</p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Write it down before anything runs" data-notes="Everyone writes an answer and a confidence. Keep the first answer; we compare at the end."><p class="kicker">01 · Predict</p><h2 tabindex="-1">Write it down before anything runs</h2><p class="activity">Five sample responses to the relevance contract go through the lesson&#x27;s validator. How many pass? Will a response that is valid JSON but says something false about a posting pass?</p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Start from what is already there" data-notes="Say what the running case already does before changing anything."><p class="kicker">02 · What exists</p><h2 tabindex="-1">Start from what is already there</h2><p class="intro">Week 1 asked Claude for two free-text lines, and nothing checked their shape. The run record gives the rule&#x27;s verdict for all 25 postings in the seeded run, and nothing yet gives Claude&#x27;s verdict in a form a program can read. This lab adds the contract, the validator and a development/held-out split.</p><p><a href="../labs/02-prompt-contracts-and-evaluation.md">Open the full run sheet</a></p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Put the case on screen" data-notes="Ten postings from `airbnb-second-run-2026-09-16.json`: one real run of the watch on Airbnb&#x27;s 163-posting board for Aarav, a **seeded second run** (25 ids removed from the state file to stand in for a later day). The record has titles, locations, scores and reasons, not the ad text.
+
+Development set (you may look at these while revising):
+
+| Job id | Title | Location | Rule |
+|---|---|---|---|
+| 7818982 | Senior Staff Software Engineer, Trust | Remote - US | kept 6.0 |
+| 6448191 | Staff Software Engineer, Community Support Engineering | China | kept 4.5 |
+| 7525479 | Senior Staff Software Engineer, Payments | Remote - Bangalore, India | skipped 4.0 |
+| 7789554 | Associate Legal Counsel, Japan | Tokyo, Japan | skipped −1.0 |
+| 7662244 | Senior Data Scientist, Guest &amp; Host | Remote | kept 3.5 |
+
+Held-out set (untouched until both prompts are final):
+
+| Job id | Title | Location | Rule |
+|---|---|---|---|
+| 7463421 | Staff Software Engineer, Assistance Engineering | Remote - USA | skipped 4.0 |
+| 7708224 | Machine Learning Engineer, Relevance and Personalization | United States | kept 3.5 |
+| 7421419 | Staff Software Engineer, Communication &amp; Connectivity | United States | skipped 2.0 |
+| 7590542 | Growth Marketing Lead, Japan | Tokyo, Japan | skipped −1.0 |
+| 7747259 | Senior Staff Machine Learning Engineer, Growth Platform Engineering | Remote - USA | kept 6.0 |
+
+Allowed source ids: `resume.experience.title`, `resume.skills`, `resume.location`, `posting.title`, `posting.location`.
+
+Five sample responses for the validator: (a) `{&quot;answer&quot;:&quot;not_relevant: a legal role; no resume title or skill appears in the title&quot;,&quot;sources&quot;:[&quot;posting.title&quot;,&quot;resume.skills&quot;]}`; (b) `{&quot;answer&quot;:&quot;relevant: the posting requires Kubernetes&quot;,&quot;sources&quot;:[&quot;posting.title&quot;]}` about 7789554; (c) `Probably not relevant, it is a legal job.`; (d) `{&quot;answer&quot;:&quot;not_relevant&quot;,&quot;sources&quot;:[&quot;linkedin&quot;]}`; (e) `{&quot;answer&quot;:&quot;relevant&quot;,&quot;sources&quot;:[&quot;posting.title&quot;],&quot;confidence&quot;:0.9}`."><p class="kicker">03 · Input</p><h2 tabindex="-1">Put the case on screen</h2><div class="grid"><article class="card step"><h3>Contract</h3><p>JSON with answer and sources; five allowed source ids</p></article><article class="card step"><h3>Development</h3><p>Five postings you may look at while revising</p></article><article class="card step"><h3>Held-out</h3><p>Five postings, untouched until both prompts are final</p></article></div><p class="legend">Supplied example data. No private material.</p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Work through the steps" data-notes="1. Write your labelling rule for RELEVANT first, then hand-label all ten postings by it before any prompt runs.
+2. Run the five sample responses through `validate(text, source_ids)` from `lessons/02-prompt-contracts-and-evaluation/code/main.py` with the five allowed source ids.
+3. Run the baseline contract (prompt below) once per development posting in Claude Code; save each raw response and its validator result.
+4. Change one thing in the prompt (for example, add Aarav&#x27;s location preference), rerun the five development postings, and write down the change.
+5. Only now run both prompts on the five held-out postings. For each prompt and each set, report the format-pass rate and the agreement with your labels separately."><p class="kicker">04 · Process</p><h2 tabindex="-1">Work through the steps</h2><div class="grid flow"><article class="card step"><span class="number">1</span><h3>Rule, then labels</h3><p>Your labelling rule and ten labels first</p></article><article class="card step"><span class="number">2</span><h3>Validate samples</h3><p>Five sample responses through validate()</p></article><article class="card step"><span class="number">3</span><h3>Baseline</h3><p>The contract on the development set</p></article><article class="card step"><span class="number">4</span><h3>One change</h3><p>Revise one thing; rerun development</p></article><article class="card step"><span class="number">5</span><h3>Held-out</h3><p>Both prompts, once, at the end</p></article></div><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Put The Reallocation Engine to work" data-notes="Record: The labelling rule and when you wrote it; ten hand labels; every raw response; the validator result for each; the one change and why; for each prompt and each set, the format-pass count and the agreement count, out of five."><p class="kicker">05 · Live handoff</p><h2 tabindex="-1">Put The Reallocation Engine to work</h2><p class="activity"><code>Work in the INFO 7375 course repository. The case data is in fixtures/job-search-agent/ (its README explains every file). Aarav Patel is a fictional persona.
+Read fixtures/job-search-agent/aarav-patel.resume.json.
+Posting (title and location only): &lt;TITLE&gt; — &lt;LOCATION&gt;
+Is this posting worth Aarav&#x27;s time to read closely? Reply with JSON only, exactly this shape, no other text:
+{&quot;answer&quot;: &quot;relevant: &lt;one sentence&gt;&quot; or &quot;not_relevant: &lt;one sentence&gt;&quot;, &quot;sources&quot;: [&lt;ids you used&gt;]}
+Allowed source ids: resume.experience.title, resume.skills, resume.location, posting.title, posting.location.
+Do not fetch any URL. Write only inside learning-artifacts/week-02/. Do not change the lesson&#x27;s main.py. If a step did not run, write NOT RUN; never invent a result.</code></p><p class="legend">Switch out of the slides. Run it in Claude Code through Northeastern (claude.northeastern.edu). If that is unavailable: run the lesson&#x27;s offline Python reference program (python3 code/main.py), which needs no account or key; mark the AI step not run. Prepared data never counts as a live result.</p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="A check that can disagree" data-notes="Pass: The labelling rule and labels existed before any response; format-pass rate and agreement with labels are reported apart; the held-out set was untouched until both prompts were final; the write-up says how little five cases per set can show.
+Fail or revise: Format-pass rate is reported as accuracy; the revision changed more than one thing; held-out postings were read while revising; or sample (b) is counted as a correct answer because it passed.
+Worked outcome: The validator accepts 2 of the 5 samples (0.4): (a), and (b), which is valid JSON with a valid source id and falsely says the Associate Legal Counsel post requires Kubernetes. It rejects plain prose (c), an unknown source id (d) and an extra field (e). Format pass is not truth, so each answer also needs checking against the posting and Aarav&#x27;s file. On these ten postings the rule keeps five (7818982, 6448191, 7662244, 7708224, 7747259); your labels may differ, and 6448191 (China) is the engine&#x27;s known weak case. With five postings per set, one disagreement moves agreement by 20 points."><p class="kicker">06 · Evaluation</p><h2 tabindex="-1">A check that can disagree</h2><div class="grid"><article class="card step"><h3>Pass</h3><p>Format pass and agreement reported apart</p></article><article class="card step"><h3>Fail</h3><p>Format pass called accuracy</p></article><article class="card step"><h3>Worked</h3><p>2 of 5 pass, one of them false</p></article></div><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Take it into your own project" data-notes="The worked example is the instructor demo, not what students hand in."><p class="kicker">Your turn</p><h2 tabindex="-1">Take it into your own project</h2><p class="intro">Use the same method on your own case. Submit your own result, rationale and evidence.</p><p><a href="../assignments/02-prompt-contracts-and-evaluation.md">Open the assignment</a></p><p><a href="../labs/02-prompt-contracts-and-evaluation.md">Open the full run sheet</a></p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section></main><progress id="progress" aria-label="Slide progress" max="8" value="1"></progress><nav id="viewer" aria-label="Slide controls"><button id="back">Previous</button><output id="status" aria-live="polite"></output><button id="next" class="primary">Next / Reveal</button><select id="jump" aria-label="Go to slide"></select><button id="toggle" aria-expanded="false" aria-controls="notes">Notes</button><button id="full">Full screen</button></nav><aside id="notes" hidden aria-label="Presenter notes"></aside><script>(()=>{
+const slides=[...document.querySelectorAll('.slide')], $=id=>document.getElementById(id);
+if(!slides.length)return;
+let current=0,reveal=0;
+const steps=()=>[...slides[current].querySelectorAll('.step')];
+const max=()=>steps().length;
+const focus=()=>slides[current].querySelector('h1,h2').focus({preventScroll:true});
+function draw(move=false){
+ slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',String(i!==current));if(i!==current)s.querySelectorAll('.step').forEach(f=>f.dataset.hidden='true')});
+ steps().forEach((s,i)=>{s.dataset.hidden=String(i>=reveal);s.setAttribute('aria-hidden',String(i>=reveal))});
+ $('status').textContent=(current+1)+' / '+slides.length+(max()?' · reveal '+reveal+' / '+max():'');
+ $('progress').max=slides.length;$('progress').value=current+1;$('jump').value=current;
+ $('back').disabled=current===0&&reveal===0;$('next').disabled=current===slides.length-1&&reveal===max();
+ $('notes').textContent=slides[current].dataset.notes;
+ if(move)focus();
+}
+function go(index){current=Math.min(slides.length-1,Math.max(0,index));reveal=0;draw(true)}
+function forward(){if(reveal<max()){reveal++;draw()}else if(current<slides.length-1)go(current+1)}
+function back(){if(reveal){reveal--;draw()}else if(current>0){current--;reveal=max();draw(true)}}
+slides.forEach((s,i)=>{const o=new Option((i+1)+'. '+s.dataset.title,i);$('jump').add(o)});
+$('next').addEventListener('click',forward);$('back').addEventListener('click',back);
+$('jump').addEventListener('change',e=>go(Number(e.target.value)));
+$('toggle').addEventListener('click',()=>{$('notes').hidden=!$('notes').hidden;$('toggle').setAttribute('aria-expanded',String(!$('notes').hidden))});
+$('full').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})});
+document.addEventListener('keydown',e=>{if(e.altKey||e.metaKey||e.ctrlKey||/^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(e.target.tagName))return;
+if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();forward()}
+if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();back()}
+if(e.key==='Home'){e.preventDefault();go(0)}if(e.key==='End'){e.preventDefault();go(slides.length-1)}
+if(e.key.toLowerCase()==='n')$('toggle').click()
+});
+document.documentElement.classList.add('js');draw();
+})();
+</script></body></html>

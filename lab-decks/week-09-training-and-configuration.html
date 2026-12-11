@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="generator" content="ai1-course build-course.py"><title>Lab 09 · A model that imitates the rule · Prompt Engineering for Generative AI</title><style>/* AI+1 course deck shell. Every colour is a brutalist/DESIGN.md token.
+   build-course.py replaces the two :root token blocks with the values in the
+   course repo's own brutalist/DESIGN.md when it has one, so a re-skin is one file.
+   Slides do not animate (DESIGN.md: animation is for chart pantry files only);
+   "Next / Reveal" shows the next card instantly. */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;700&family=Inter:wght@400;700;900&family=JetBrains+Mono&display=swap');
+/* tokens:light */
+:root{--color-white:#FFFFFF;--color-ink:#2a1a0e;--color-red:#C8102E;--color-secondary:#545454;--color-border:#D4D4D4;--color-ochre:#C8860E}
+/* tokens:dark */
+@media (prefers-color-scheme:dark){:root{--color-white:#111111;--color-ink:#F0EBE3;--color-red:#E8243A;--color-secondary:#A0978C;--color-border:#2E2E2E;--color-ochre:#D49A30}}
+/* /tokens */
+:root{
+  --surface:color-mix(in srgb,var(--color-border) 22%,var(--color-white));
+  --ground:color-mix(in srgb,var(--color-border) 45%,var(--color-white));
+  --tint:color-mix(in srgb,var(--color-red) 9%,var(--color-white));
+  --display:'EB Garamond','Garamond',Georgia,serif;
+  --body:'Inter',-apple-system,'Helvetica Neue',sans-serif;
+  --mono:'JetBrains Mono','Fira Code','Courier New',monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--color-ink);background:var(--ground);font:clamp(16px,1.5vw,22px)/1.45 var(--body)}
+a{color:var(--color-red)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--color-red);outline-offset:2px}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
+main{width:min(96vw,1280px);margin:1.6vh auto 0}
+.slide{width:100%;min-height:min(73vh,720px);padding:clamp(23px,4.7vw,72px);background:var(--color-white);border-top:10px solid var(--color-red);position:relative;overflow:hidden}
+.js .slide:not(.active){display:none}
+.slide.dark{background:var(--color-ink);color:var(--color-white)}
+.slide.dark .kicker,.slide.dark a,.slide.dark .deck-foot,.slide.dark .intro{color:var(--color-white)}
+.kicker{color:var(--color-secondary);font-size:.66em;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,6.2vw,5.6rem);line-height:1.02;margin:.23em 0;max-width:18ch}
+h2{font-size:clamp(1.75rem,4.3vw,3.8rem);line-height:1.08;margin:.25em 0 .45em}
+h3{margin:0;font-weight:900;line-height:1.14}
+.intro{max-width:63ch;font-size:1.12em;margin:0 0 1em}
+.legend{font-size:.72em;margin-top:1rem;color:var(--color-secondary)}
+.activity{border-left:3px solid var(--color-ochre);padding:.45em .7em;margin:1.1em 0;background:var(--surface)}
+pre,code{font-family:var(--mono);font-size:.82em}
+.activity code{white-space:pre-wrap}
+.rule{width:100%;height:8px;background:var(--color-red);margin:1.3em 0 .8em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,30px)}
+.grid.flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--color-border);border-top:4px solid var(--color-secondary);padding:clamp(12px,2vw,26px);margin:0;min-width:0}
+.card:nth-child(even){background:var(--tint);border-top-color:var(--color-red)}
+.card p{margin:.45em 0 0}
+.number{width:2em;height:2em;background:var(--color-ink);color:var(--color-white);border-radius:50%;display:grid;place-items:center;font-weight:900;margin-bottom:.4em}
+.js .step[data-hidden="true"]{visibility:hidden}
+#viewer{display:none}
+.js #viewer{display:flex;gap:.38em;align-items:center;justify-content:center;flex-wrap:wrap;padding:.65em;background:var(--color-white);border-top:1px solid var(--color-border);font-size:.76em}
+button,select{font:inherit;padding:.32em .63em;border:1px solid var(--color-secondary);background:var(--color-white);color:var(--color-ink);border-radius:4px;cursor:pointer}
+button:hover{background:var(--tint)}
+button:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--color-red);color:var(--color-white);border-color:var(--color-red)}
+#progress{height:4px;width:100%;appearance:none;background:var(--color-border);border:0;display:block}
+#progress::-webkit-progress-bar{background:var(--color-border)}
+#progress::-webkit-progress-value{background:var(--color-red)}
+#progress::-moz-progress-bar{background:var(--color-red)}
+#notes{padding:.6em 1.1em;margin:.4em auto 0;width:min(96vw,1280px);background:var(--color-white);font-size:.85em;white-space:pre-wrap}
+.deck-foot{font-size:.62em;letter-spacing:.13em;font-weight:700;color:var(--color-secondary);margin-top:2.5em;text-transform:uppercase}
+@media(max-width:630px){main{width:100%;margin:0}.slide{min-height:64vh}.grid,.grid.flow{grid-template-columns:1fr}.deck-foot{margin-top:1em}}
+@media print{body{background:var(--color-white)}main{width:100%;margin:0}.js .slide:not(.active),.slide{display:block;break-after:page;min-height:0}.js .step[data-hidden=true]{visibility:visible}.js #viewer,#notes,#progress{display:none}}
+</style></head><body><main aria-label="Lab 09 · A model that imitates the rule"><section class="slide dark" aria-roledescription="slide" data-title="A trained model can only learn what its features carry" data-notes="What we are doing and why anyone should care. No implementation detail in the first minute."><p class="kicker">In-class lab · Nik Bear Brown</p><h1 tabindex="-1">A trained model can only learn what its features carry</h1><div class="rule"></div><p class="intro">Train the lesson&#x27;s one-feature model to copy the rule&#x27;s verdicts from the score alone, and see what a parameter update can and can&#x27;t learn, compared with changing a prompt or changing the rule.</p><p>Week 09 · Training mechanics and Claude configuration</p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Write it down before anything runs" data-notes="Everyone writes an answer and a confidence. Keep the first answer; we compare at the end."><p class="kicker">01 · Predict</p><h2 tabindex="-1">Write it down before anything runs</h2><p class="activity">The model sees only each posting&#x27;s score and the rule&#x27;s verdict, for all 25 postings. Can it reproduce all 25 verdicts? If not, which postings will it get wrong?</p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Start from what is already there" data-notes="Say what the running case already does before changing anything."><p class="kicker">02 · What exists</p><h2 tabindex="-1">Start from what is already there</h2><p class="intro">The rule&#x27;s verdict depends on the score and on one more condition: a posting with no résumé skill hit is never relevant, whatever its score. In Week 2, changing the prompt changed Claude&#x27;s input; in Week 6, changing the rule file changed the rule. Nothing in the case has changed a learned parameter.</p><p><a href="../labs/09-training-and-configuration.md">Open the full run sheet</a></p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Put the case on screen" data-notes="The 25 (score, verdict) pairs from `airbnb-second-run-2026-09-16.json`: one real run of the watch on Airbnb&#x27;s 163-posting board for Aarav, a **seeded second run** (25 ids removed from the state file to stand in for a later day). The record has titles, locations, scores and reasons, not the ad text. Verdict 1 means the rule kept it.
+
+Kept (7): 3.5, 3.5, 3.5, 6.0, 4.5, 6.0, 4.5. Skipped (18): −1.0 fourteen times, then 1.0, 2.0, 4.0 and 4.0. The two skipped postings at 4.0 are 7525479 (Senior Staff Software Engineer, Payments; Remote - Bangalore, India) and 7463421 (Staff Software Engineer, Assistance Engineering; Remote - USA)."><p class="kicker">03 · Input</p><h2 tabindex="-1">Put the case on screen</h2><div class="grid"><article class="card step"><h3>Data</h3><p>25 (score, verdict) pairs from the seeded run</p></article><article class="card step"><h3>Model</h3><p>sigmoid(w·score + b), one feature</p></article><article class="card step"><h3>The catch</h3><p>Two skipped postings score 4.0</p></article></div><p class="legend">Supplied example data. No private material.</p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Work through the steps" data-notes="1. Predict, then train with `train(data, steps=2000, rate=0.2)` from `lessons/09-training-and-configuration/code/main.py`; record w, b and the loss before and after.
+2. Find the score where the model&#x27;s probability crosses 0.5, and list every posting it gets wrong.
+3. Reverse the labels, retrain, and record how w and b change.
+4. Fill the comparison table: what changes when you train this model, when you change Week 2&#x27;s prompt, and when you change Week 6&#x27;s rule file.
+5. Explain why scoring the model on these same 25 postings, used again as a test set, would look better and mean less."><p class="kicker">04 · Process</p><h2 tabindex="-1">Work through the steps</h2><div class="grid flow"><article class="card step"><span class="number">1</span><h3>Train</h3><p>2,000 steps at rate 0.2</p></article><article class="card step"><span class="number">2</span><h3>Boundary</h3><p>Where the probability crosses 0.5</p></article><article class="card step"><span class="number">3</span><h3>Errors</h3><p>Which postings, and why</p></article><article class="card step"><span class="number">4</span><h3>Reverse</h3><p>Flip the labels, retrain</p></article><article class="card step"><span class="number">5</span><h3>Compare</h3><p>Parameters, prompt, rule file</p></article></div><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Put The Reallocation Engine to work" data-notes="Record: Your prediction; w, b and both losses; the crossing score; the misclassified postings with their scores; the reversed-label parameters; the three-way comparison table; the leakage sentence."><p class="kicker">05 · Live handoff</p><h2 tabindex="-1">Put The Reallocation Engine to work</h2><p class="activity"><code>Work in the INFO 7375 course repository. The case data is in fixtures/job-search-agent/ (its README explains every file). Aarav Patel is a fictional persona.
+Read lessons/09-training-and-configuration/code/main.py and fixtures/job-search-agent/airbnb-second-run-2026-09-16.json.
+Build data as (score, 1) for each relevant posting and (score, 0) for each skipped one. I have written my prediction.
+Run train(data, steps=2000, rate=0.2). Print w, b and the loss history to three decimals, the score where sigmoid(w*x+b) crosses 0.5, and every posting the model gets wrong with its id, title and score.
+Then do the same with the labels reversed.
+Do not fetch any URL. Write only inside learning-artifacts/week-09/. Do not change the lesson&#x27;s main.py. If a step did not run, write NOT RUN; never invent a result.</code></p><p class="legend">Switch out of the slides. Run it in Claude Code through Northeastern (claude.northeastern.edu). If that is unavailable: run the lesson&#x27;s offline Python reference program (python3 code/main.py), which needs no account or key; mark the AI step not run. Prepared data never counts as a live result.</p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="A check that can disagree" data-notes="Pass: The two 4.0-scored skipped postings are identified as unlearnable from the score alone, with the reason (no skill hit); the comparison keeps parameters, inputs and rules apart; the write-up says the model learned the rule, not Aarav&#x27;s interests.
+Fail or revise: Accuracy on the same 25 postings is reported as how good the model is; the model is described as learning what Aarav wants; or the toy is presented as how Claude is trained.
+Worked outcome: After 2,000 steps, w = 1.418 and b = −4.674; the loss falls from 0.693 to 0.196, and the probability crosses 0.5 at a score of about 3.3. The model gets 23 of 25 right. Its two errors are 7525479 and 7463421: both score 4.0, and both were skipped because no résumé skill appears in their text, a condition the score doesn&#x27;t carry. Reversed labels give w = −1.418 and b = 4.674: the same boundary, flipped. Training changed two numbers; Week 2&#x27;s change altered Claude&#x27;s input; Week 6&#x27;s change altered the rule itself."><p class="kicker">06 · Evaluation</p><h2 tabindex="-1">A check that can disagree</h2><div class="grid"><article class="card step"><h3>Pass</h3><p>The 4.0 pair named as unlearnable from score</p></article><article class="card step"><h3>Fail</h3><p>Training accuracy called quality</p></article><article class="card step"><h3>Worked</h3><p>w 1.418, b −4.674; 23 of 25; boundary ≈ 3.3</p></article></div><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section><section class="slide" aria-roledescription="slide" data-title="Take it into your own project" data-notes="The worked example is the instructor demo, not what students hand in."><p class="kicker">Your turn</p><h2 tabindex="-1">Take it into your own project</h2><p class="intro">Use the same method on your own case. Submit your own result, rationale and evidence.</p><p><a href="../assignments/09-training-and-configuration.md">Open the assignment</a></p><p><a href="../labs/09-training-and-configuration.md">Open the full run sheet</a></p><p class="deck-foot">INFO 7375 · Prompt Engineering for Generative AI</p></section></main><progress id="progress" aria-label="Slide progress" max="8" value="1"></progress><nav id="viewer" aria-label="Slide controls"><button id="back">Previous</button><output id="status" aria-live="polite"></output><button id="next" class="primary">Next / Reveal</button><select id="jump" aria-label="Go to slide"></select><button id="toggle" aria-expanded="false" aria-controls="notes">Notes</button><button id="full">Full screen</button></nav><aside id="notes" hidden aria-label="Presenter notes"></aside><script>(()=>{
+const slides=[...document.querySelectorAll('.slide')], $=id=>document.getElementById(id);
+if(!slides.length)return;
+let current=0,reveal=0;
+const steps=()=>[...slides[current].querySelectorAll('.step')];
+const max=()=>steps().length;
+const focus=()=>slides[current].querySelector('h1,h2').focus({preventScroll:true});
+function draw(move=false){
+ slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',String(i!==current));if(i!==current)s.querySelectorAll('.step').forEach(f=>f.dataset.hidden='true')});
+ steps().forEach((s,i)=>{s.dataset.hidden=String(i>=reveal);s.setAttribute('aria-hidden',String(i>=reveal))});
+ $('status').textContent=(current+1)+' / '+slides.length+(max()?' · reveal '+reveal+' / '+max():'');
+ $('progress').max=slides.length;$('progress').value=current+1;$('jump').value=current;
+ $('back').disabled=current===0&&reveal===0;$('next').disabled=current===slides.length-1&&reveal===max();
+ $('notes').textContent=slides[current].dataset.notes;
+ if(move)focus();
+}
+function go(index){current=Math.min(slides.length-1,Math.max(0,index));reveal=0;draw(true)}
+function forward(){if(reveal<max()){reveal++;draw()}else if(current<slides.length-1)go(current+1)}
+function back(){if(reveal){reveal--;draw()}else if(current>0){current--;reveal=max();draw(true)}}
+slides.forEach((s,i)=>{const o=new Option((i+1)+'. '+s.dataset.title,i);$('jump').add(o)});
+$('next').addEventListener('click',forward);$('back').addEventListener('click',back);
+$('jump').addEventListener('change',e=>go(Number(e.target.value)));
+$('toggle').addEventListener('click',()=>{$('notes').hidden=!$('notes').hidden;$('toggle').setAttribute('aria-expanded',String(!$('notes').hidden))});
+$('full').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})});
+document.addEventListener('keydown',e=>{if(e.altKey||e.metaKey||e.ctrlKey||/^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(e.target.tagName))return;
+if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();forward()}
+if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();back()}
+if(e.key==='Home'){e.preventDefault();go(0)}if(e.key==='End'){e.preventDefault();go(slides.length-1)}
+if(e.key.toLowerCase()==='n')$('toggle').click()
+});
+document.documentElement.classList.add('js');draw();
+})();
+</script></body></html>
