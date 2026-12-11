@@ -35,7 +35,7 @@ Once running, it waits at least one second between requests, gives each one five
 
 **When.** At 21:48 EST the student wrote "Lets do it today only after 12 AM", so nothing ran that evening. By 23:33 EST, asked whether the run IDs should carry the Dec 11 date, the student wrote "Do both dec 10th and dec 11th". Claude Code read this as R1 and R2 tonight, before midnight, under the approved IDs, plus the same pair again on Dec 11 (R3 and R4, below), and said so in its reply. The student's next reply approved R3 and R4.
 
-**Ran:** nothing yet. The student's failure prediction comes first; the brief asks for it before the run.
+**Ran:** nothing. R1 and R2 needed the student's failure prediction first, and it had not arrived by midnight, so they did not run on Dec 10. Claude Code's 23:34 message said that in that case only the Dec 11 pair would run. R1 and R2 will not run under their Dec 10 IDs; R3 and R4 take their place.
 
 ## 2026-12-10 · R3 and R4: the same download and lookups again, on Fri 2026-12-11
 
