@@ -1,0 +1,11 @@
+$ date: 2026-12-11 09:57:26 EST
+$ python3 --version: Python 3.12.7
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -I checks/select_eval_candidates.py --capture runs/2026-12-11-live-1 --lookups runs/2026-12-11-lookups-1 --earlier runs/2026-11-24-js3-corpus --seed 20261210 --out eval   # offline, network blocked; no filter run; selector at the commit above
+eval candidates: 12 picked (seed 20261210)
+  unavailable: 3 of 3 (postings that fit the rule: 30)
+  location: 3 of 3 (postings that fit the rule: 17)
+  authorization: 2 of 2 (postings that fit the rule: 7)
+  keyword-only: 2 of 2 (postings that fit the rule: 23)
+  keep: 2 of 2 (postings that fit the rule: 5)
+  written: eval/candidates.json, eval/CANDIDATES.md
+exit=0
