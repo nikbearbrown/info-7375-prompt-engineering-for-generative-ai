@@ -307,5 +307,91 @@ class PlanCommandTest(unittest.TestCase):
             project._tmp.cleanup()
 
 
+
+class SafetyTest(unittest.TestCase):
+    """Refusals added test-first after the first GREEN commit (cycle 2)."""
+
+    def setUp(self):
+        self.project = Project()
+        self.root = self.project.root
+        self.clock = FakeClock()
+
+    def tearDown(self):
+        self.project._tmp.cleanup()
+
+    def capture(self, databricks_usable=True):
+        capture = self.root / "runs" / "C1"
+        (capture / "raw").mkdir(parents=True)
+        events = []
+        body = greenhouse(gh_job(101), gh_job(102), gh_job(103))
+        (capture / "raw" / "greenhouse-anthropic.body.gz").write_bytes(gzip.compress(body))
+        events.append({"event": "request", "board": "greenhouse/anthropic", "outcome": "usable",
+                       "raw": "raw/greenhouse-anthropic.body.gz", "sha256": hashlib.sha256(body).hexdigest(),
+                       "at": "2026-12-11T02:40:00Z"})
+        if databricks_usable:
+            body = greenhouse(gh_job(301))
+            (capture / "raw" / "greenhouse-databricks.body.gz").write_bytes(gzip.compress(body))
+            events.append({"event": "request", "board": "greenhouse/databricks", "outcome": "usable",
+                           "raw": "raw/greenhouse-databricks.body.gz", "sha256": hashlib.sha256(body).hexdigest(),
+                           "at": "2026-12-11T02:40:01Z"})
+        else:
+            events.append({"event": "request", "board": "greenhouse/databricks", "outcome": "unverified",
+                           "reason": "HTTP 503"})
+        (capture / "trace.json").write_text(json.dumps({"events": events}), encoding="utf-8")
+        (self.root / "replay" / "state").mkdir(parents=True)
+        (self.root / "replay" / "state" / "state.json").write_text(json.dumps(memory_fixture()), encoding="utf-8")
+
+    def plan_args(self, capture="runs/C1", memory="replay/state/state.json"):
+        return ["plan", "--run-id", "L1", "--capture", capture, "--memory", memory,
+                "--per-board", "3", "--seed", str(SEED)]
+
+    def test_plan_refuses_a_capture_whose_board_list_was_not_usable(self):
+        # Without today's Databricks list, every remembered Databricks posting would look missing.
+        self.capture(databricks_usable=False)
+        code = lookup.main(self.plan_args(), root=self.root)
+        self.assertEqual(code, 1)
+        self.assertFalse((self.root / "runs" / "L1" / "plan.json").exists())
+
+    def test_plan_never_overwrites_an_existing_plan(self):
+        self.capture()
+        (self.root / "runs" / "L1").mkdir(parents=True)
+        (self.root / "runs" / "L1" / "plan.json").write_text("{}", encoding="utf-8")
+        code = lookup.main(self.plan_args(), root=self.root)
+        self.assertEqual(code, 1)
+        self.assertEqual((self.root / "runs" / "L1" / "plan.json").read_text(encoding="utf-8"), "{}")
+
+    def test_plan_refuses_paths_outside_the_project(self):
+        self.capture()
+        for capture, memory in (("../C1", "replay/state/state.json"), ("runs/C1", "/etc/hosts"),
+                                ("runs/C1", "replay/../../outside.json")):
+            with self.subTest(capture=capture, memory=memory):
+                self.assertEqual(lookup.main(self.plan_args(capture, memory), root=self.root), 1)
+        self.assertFalse((self.root / "runs" / "L1").exists())
+
+    def test_run_refuses_a_plan_that_names_one_address_twice(self):
+        plan = literal_plan()
+        plan["items"].append(dict(plan["items"][0]))
+        plan["max_requests"] = len(plan["items"])
+        (self.root / "runs" / "L1").mkdir(parents=True)
+        (self.root / "runs" / "L1" / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
+        transport = FakeTransport(self.clock, {})
+        result = lookup.run(root=self.root, run_id="L1", approval=lookup.LookupApproval("L1", 32),
+                            fetch=transport, clock=self.clock, sleep=self.clock.advance, wall=lambda: "T")
+        self.assertEqual(result["status"], "refused")
+        self.assertEqual(transport.calls, [])
+
+    def test_run_stops_at_the_first_too_many_requests_answer(self):
+        (self.root / "runs" / "L1").mkdir(parents=True)
+        (self.root / "runs" / "L1" / "plan.json").write_text(json.dumps(literal_plan()), encoding="utf-8")
+        transport = FakeTransport(self.clock, {A + "104": Reply(200, OPEN_104), A + "105": Reply(429, b"slow down")})
+        result = lookup.run(root=self.root, run_id="L1", approval=lookup.LookupApproval("L1", 32),
+                            fetch=transport, clock=self.clock, sleep=self.clock.advance, wall=lambda: "T")
+        self.assertEqual(transport.urls(), [A + "104", A + "105"])     # nothing after the 429
+        self.assertEqual(result["status"], "incomplete")
+        self.assertEqual([i["outcome"] for i in result["items"]],
+                         ["open", "HTTP 429", "not requested: stopped after HTTP 429",
+                          "not requested: stopped after HTTP 429"])
+
+
 if __name__ == "__main__":
     unittest.main()
