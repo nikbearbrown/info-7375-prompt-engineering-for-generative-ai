@@ -117,7 +117,7 @@ python3 -m agent.gate out/run-20261207-045410Z --proposal out/finding4/proposal.
 
 ## What happened (filled in after the trigger, from the output)
 
-Triggered 2026-12-11 by me, in the order above, after the prediction was committed (`ff018a1`). The outputs below are verbatim. The decisions are also logged in `out/run-20261207-045410Z/gate-decisions.jsonl` (the last two lines).
+Triggered 2026-12-11 by me, in the order above, after the prediction was committed (`ff018a1`). The outputs below are verbatim. The decisions are also logged in `out/run-20261207-045410Z/gate-decisions.jsonl` (the last four lines). The approval step and runs A and B were each run twice, with the same results both times (ESCALATED, DEFERRED), so `out/finding4/approvals-simulated.jsonl` holds two identical simulated approval lines.
 
 Step 1 (the proposal with the US-citizen persona): `held 0`. `robinhood:8385931` is item 8 of batch 1 (`64f159de9d54`), and `robinhood:8355577` is in batch 3. The real proposal held both as ESCALATED.
 
