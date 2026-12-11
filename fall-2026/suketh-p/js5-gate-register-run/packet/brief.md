@@ -45,16 +45,17 @@ The student's register names what pauses it: "One unauthorized request, one acci
 
 ## What counts as done
 
-From the student's APPROVAL.md and the assignment brief:
+From the student's APPROVAL.md, the assignment brief and the student's two changes of 2026-12-11:
 
 - A yes binds to one exact proposal through its SHA-256 fingerprint, scope and expiry, so a changed proposal cannot ride on an old yes.
 - The gate can refuse, escalate and defer, as well as approve.
 - An evaluation set, labelled by the student before any verdict, can embarrass the agent. The skip rate is reported with false keeps and false skips, and the target is at least half skipped.
 - One review covers at most eight postings.
-- One failure, predicted before the run, is triggered on purpose and caught by a check that shares no code with the agent.
+- One failure, predicted before the run, is triggered on purpose and caught by a check that shares no code with the agent. The student then reviews the corrected source evidence and makes a fresh decision, tied to the rebuilt proposal's fingerprint.
+- The packet links the report's claims to their evidence, and it includes the read-only audit, the student's rulings and Gap Account, the student's final decision and the student's sign-off.
 
 Where each stands: [REPORT.md](../REPORT.md) and [evidence.md](evidence.md).
 
 ## Confirmation
 
-The student has not confirmed this brief yet.
+On 2026-12-11 the student wrote: "The purpose, scope, and approval authority read correctly. I’d make two changes under What counts as done." Both changes are made above: the controlled failure now ends with the student's review and fresh decision, and a new item says what the packet includes ([the student's words](../evidence/packet/2026-12-11-recovery-predictions-brief-as-pasted.txt)). The student has not yet confirmed the changed brief.

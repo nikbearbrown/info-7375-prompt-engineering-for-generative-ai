@@ -51,6 +51,8 @@ Times are EST on 2026-12-11, from each log's own date line, a commit's time wher
 | 17:05:16 | v1's check at 50 of 51: the PAUSE rows had changed a file that one record pinned. The record moved; 51 of 51 again | [the recheck](../evidence/claims/2026-12-11-graph-recheck.txt) |
 | 17:20:13 | the student's recovery review, committed as pasted | [failure/RECOVERY.md](../failure/RECOVERY.md), commit `a40fa584` |
 | 17:20:45 | its 21 statements checked against the records: all match | [the check](../evidence/failure/2026-12-11-recovery-facts.txt) |
+| 17:28:57 | the student's audit predictions and choice of reviewer, committed before any review | `packet/audit-note.md`, commit `c19b2361` |
+| 17:29:23 | the student's revised recovery review: its 17 statements checked against the records, all match; then committed with headings | [the check](../evidence/failure/2026-12-11-recovery-facts-revised.txt), commit `9b021024` |
 
 ## Dependencies and replanning
 
@@ -62,7 +64,7 @@ Times are EST on 2026-12-11, from each log's own date line, a commit's time wher
 
 ## Still to come
 
-The student's confirmation of the brief, the audit predictions, the review, the student's rulings and Gap Account, the decision with the transfer reflection, and the sign-off.
+The review, by Claude in a fresh, read-only session (the student's choice); the student's rulings and Gap Account; the decision with the transfer reflection; the confirmation of the changed brief; and the sign-off.
 
 ## When the plan stops
 

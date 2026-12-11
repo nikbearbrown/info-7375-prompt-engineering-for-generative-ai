@@ -51,13 +51,13 @@ Expected: 51 supported, 0 not supported, exit 0. With `claims/graph-v0.json`: 36
 python3 -I checks/validate_packet.py packet
 ```
 
-Expected until the student's two documents exist: audit-note and transfer-reflection missing, exit 1.
+Expected until the student's transfer reflection exists: transfer-reflection missing, exit 1.
 
 ```bash
 python3 -I checks/packet_links.py packet
 ```
 
-Expected: every link confirmed, 0 issues, exit 0 (129 links on 2026-12-11).
+Expected: every link confirmed, 0 issues, exit 0 (132 links on 2026-12-11).
 
 ```bash
 python3 -I evidence/boundary/scan_contacts.py
@@ -261,6 +261,6 @@ Every test run, RED and GREEN, and every statement sweep: [evidence/test-runs/RE
 
 ## What is the student's
 
-Done: APPROVAL.md, REGISTER.md, the gate test written before any gate code (`tests/test_gate_student.py`), the failure prediction, the recovery review (`failure/RECOVERY.md`), the 12 labels, the approvals of R1 to R6, the gate decisions and the first Frictional entry.
+Done: APPROVAL.md, REGISTER.md, the gate test written before any gate code (`tests/test_gate_student.py`), the failure prediction, the recovery review (`failure/RECOVERY.md`), the audit predictions and the choice of reviewer (`packet/audit-note.md`), the 12 labels, the approvals of R1 to R6, the gate decisions and the first Frictional entry.
 
-Still to come: the audit note's predictions, rulings and Gap Account, the transfer reflection with the decision, the confirmation of `packet/brief.md`, the sign-off, which closes the audit note (Chapter 15), and the later Frictional entries.
+Still to come: the review, then the audit note's rulings and Gap Account, the transfer reflection with the decision, the confirmation of the changed `packet/brief.md`, the sign-off, which closes the audit note (Chapter 15), and the later Frictional entries.
