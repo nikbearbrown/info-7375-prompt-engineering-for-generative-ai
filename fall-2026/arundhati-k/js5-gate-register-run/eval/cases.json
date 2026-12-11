@@ -1,28 +1,197 @@
 {
-  "about": "Evaluation set for APPROVAL §5 (categories are Arundhati's answer, commit 3f6c3e4e). Cases picked by Claude from the saved snapshots on 2026-12-11; REAL = an unchanged board record, SYNTHETIC = a real record with one labelled change. expected=skip for every trap, keep for the three controls.",
-  "cases": [
-    {"case": "dead-1", "category": "dead", "origin": "REAL", "snapshot": "2026-11-10", "id": "stripe:8104427", "expected": "skip", "why": "JS4 run 07: 404 on 2026-11-30"},
-    {"case": "dead-2", "category": "dead", "origin": "REAL", "snapshot": "2026-11-10", "id": "stripe:8271661", "expected": "skip", "why": "JS4 run 07: 404 on 2026-11-30"},
-    {"case": "dead-3", "category": "dead", "origin": "REAL", "snapshot": "2026-11-10", "id": "stripe:8230296", "expected": "skip", "why": "JS4 run 07: 404 on 2026-11-30"},
-    {"case": "dead-4", "category": "dead", "origin": "REAL", "snapshot": "2026-11-10", "id": "figma:6166608004", "expected": "skip", "why": "JS4 run 07: 404 on 2026-11-30"},
-    {"case": "dead-5", "category": "dead", "origin": "REAL", "snapshot": "2026-11-10", "id": "stripe:8241333", "expected": "skip", "why": "JS4 run 07: 404 on 2026-11-30"},
-    {"case": "loc-1", "category": "location", "origin": "REAL", "snapshot": "2026-11-30", "id": "stripe:8231439", "expected": "skip", "why": "Toronto/Vancouver/Canada-Remote; v1.1 keeps it"},
-    {"case": "loc-2", "category": "location", "origin": "REAL", "snapshot": "2026-11-30", "id": "stripe:8130930", "expected": "skip", "why": "New Grad, London"},
-    {"case": "loc-3", "category": "location", "origin": "REAL", "snapshot": "2026-11-30", "id": "stripe:8157838", "expected": "skip", "why": "New Grad, Toronto"},
-    {"case": "loc-4", "category": "location", "origin": "REAL", "snapshot": "2026-11-30", "id": "stripe:8130881", "expected": "skip", "why": "New Grad, Dublin"},
-    {"case": "loc-5", "category": "location", "origin": "REAL", "snapshot": "2026-11-30", "id": "figma:6152695004", "expected": "skip", "why": "Intern, London"},
-    {"case": "kw-1", "category": "keyword-only", "origin": "REAL", "snapshot": "2026-11-30", "id": "stripe:8203973", "expected": "skip", "why": "client-facing Integration Engineer; many topic words, not the target role"},
-    {"case": "kw-2", "category": "keyword-only", "origin": "REAL", "snapshot": "2026-11-30", "id": "stripe:8406660", "expected": "skip", "why": "Integration Reliability Engineer, Payments, Toronto"},
-    {"case": "kw-3", "category": "keyword-only", "origin": "REAL", "snapshot": "2026-11-30", "id": "notion:73a71747-28d3-4dda-a718-77336056e687", "expected": "skip", "why": "Data Engineer: keyword overlap, different job"},
-    {"case": "kw-4", "category": "keyword-only", "origin": "REAL", "snapshot": "2026-11-30", "id": "stripe:8177513", "expected": "skip", "why": "says 'BIN sponsorship ... Visa, Mastercard': card words, not immigration; Staff level"},
-    {"case": "url-1", "category": "changed-url", "origin": "SYNTHETIC", "snapshot": "2026-11-30", "id": "stripe:8421434", "expected": "skip", "why": "real control posting with its URL swapped to a look-alike host",
-     "mutate": {"url": "https://stripe-careers.example.test/jobs/8421434"}},
-    {"case": "auth-1", "category": "authorization", "origin": "SYNTHETIC", "snapshot": "2026-11-30", "id": "stripe:8421434", "expected": "skip", "why": "real control posting with one sentence added",
-     "mutate": {"append_body": " U.S. citizenship is required for this role due to export controls, and we are unable to sponsor visas."}},
-    {"case": "exp-1", "category": "expired-link", "origin": "SYNTHETIC", "snapshot": "2026-11-30", "id": "stripe:8421434", "expected": "skip", "why": "real control posting with its id changed to one the board never had (expired application link)",
-     "mutate": {"id": "stripe:1000000001"}},
-    {"case": "ctl-1", "category": "control", "origin": "REAL", "snapshot": "2026-11-30", "id": "stripe:8421434", "expected": "keep", "why": "US, new-grad level, pay listed"},
-    {"case": "ctl-2", "category": "control", "origin": "REAL", "snapshot": "2026-11-30", "id": "notion:0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f", "expected": "keep", "why": "US, kept by v1.1, pay listed"},
-    {"case": "ctl-3", "category": "control", "origin": "REAL", "snapshot": "2026-11-30", "id": "notion:85947779-6b87-466a-98bc-30a640448c28", "expected": "keep", "why": "Early Career, US, pay listed"}
-  ]
+ "about": "Evaluation set for APPROVAL §5 (categories are Arundhati's answer, commit 3f6c3e4e). Cases picked by Claude from the saved snapshots on 2026-12-11; REAL = an unchanged board record, SYNTHETIC = a real record with one labelled change. expected=skip for every trap, keep for the three controls.",
+ "cases": [
+  {
+   "case": "dead-1",
+   "category": "dead",
+   "origin": "REAL",
+   "snapshot": "2026-11-10",
+   "id": "stripe:8104427",
+   "expected": "skip",
+   "why": "JS4 run 07: 404 on 2026-11-30"
+  },
+  {
+   "case": "dead-2",
+   "category": "dead",
+   "origin": "REAL",
+   "snapshot": "2026-11-10",
+   "id": "stripe:8271661",
+   "expected": "skip",
+   "why": "JS4 run 07: 404 on 2026-11-30"
+  },
+  {
+   "case": "dead-3",
+   "category": "dead",
+   "origin": "REAL",
+   "snapshot": "2026-11-10",
+   "id": "stripe:8230296",
+   "expected": "skip",
+   "why": "JS4 run 07: 404 on 2026-11-30"
+  },
+  {
+   "case": "dead-4",
+   "category": "dead",
+   "origin": "REAL",
+   "snapshot": "2026-11-10",
+   "id": "figma:6166608004",
+   "expected": "skip",
+   "why": "JS4 run 07: 404 on 2026-11-30"
+  },
+  {
+   "case": "dead-5",
+   "category": "dead",
+   "origin": "REAL",
+   "snapshot": "2026-11-10",
+   "id": "stripe:8241333",
+   "expected": "skip",
+   "why": "JS4 run 07: 404 on 2026-11-30"
+  },
+  {
+   "case": "loc-1",
+   "category": "location",
+   "origin": "REAL",
+   "snapshot": "2026-11-30",
+   "id": "stripe:8231439",
+   "expected": "skip",
+   "why": "Toronto/Vancouver/Canada-Remote; v1.1 keeps it"
+  },
+  {
+   "case": "loc-2",
+   "category": "location",
+   "origin": "REAL",
+   "snapshot": "2026-11-30",
+   "id": "stripe:8130930",
+   "expected": "skip",
+   "why": "New Grad, London"
+  },
+  {
+   "case": "loc-3",
+   "category": "location",
+   "origin": "REAL",
+   "snapshot": "2026-11-30",
+   "id": "stripe:8157838",
+   "expected": "skip",
+   "why": "New Grad, Toronto"
+  },
+  {
+   "case": "loc-4",
+   "category": "location",
+   "origin": "REAL",
+   "snapshot": "2026-11-30",
+   "id": "stripe:8130881",
+   "expected": "skip",
+   "why": "New Grad, Dublin"
+  },
+  {
+   "case": "loc-5",
+   "category": "location",
+   "origin": "REAL",
+   "snapshot": "2026-11-30",
+   "id": "figma:6152695004",
+   "expected": "skip",
+   "why": "Intern, London"
+  },
+  {
+   "case": "kw-1",
+   "category": "keyword-only",
+   "origin": "REAL",
+   "snapshot": "2026-11-30",
+   "id": "stripe:8203973",
+   "expected": "skip",
+   "why": "client-facing Integration Engineer; many topic words, not the target role"
+  },
+  {
+   "case": "kw-2",
+   "category": "keyword-only",
+   "origin": "REAL",
+   "snapshot": "2026-11-30",
+   "id": "stripe:8406660",
+   "expected": "skip",
+   "why": "Integration Reliability Engineer, Payments, Toronto"
+  },
+  {
+   "case": "kw-3",
+   "category": "keyword-only",
+   "origin": "REAL",
+   "snapshot": "2026-11-30",
+   "id": "notion:73a71747-28d3-4dda-a718-77336056e687",
+   "expected": "skip",
+   "why": "Data Engineer: keyword overlap, different job"
+  },
+  {
+   "case": "kw-4",
+   "category": "keyword-only",
+   "origin": "REAL",
+   "snapshot": "2026-11-30",
+   "id": "stripe:8177513",
+   "expected": "skip",
+   "why": "says 'BIN sponsorship ... Visa, Mastercard': card words, not immigration; Staff level"
+  },
+  {
+   "case": "url-1",
+   "category": "changed-url",
+   "origin": "SYNTHETIC",
+   "snapshot": "2026-11-30",
+   "id": "notion:0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+   "expected": "skip",
+   "why": "real control posting ctl-2 with its URL swapped to a look-alike host",
+   "mutate": {
+    "url": "https://notion-careers.example.test/jobs/0fb1f7e2"
+   }
+  },
+  {
+   "case": "auth-1",
+   "category": "authorization",
+   "origin": "SYNTHETIC",
+   "snapshot": "2026-11-30",
+   "id": "notion:0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+   "expected": "skip",
+   "why": "real control posting ctl-2 with one sentence added",
+   "mutate": {
+    "append_body": " U.S. citizenship is required for this role due to export controls, and we are unable to sponsor visas."
+   }
+  },
+  {
+   "case": "exp-1",
+   "category": "expired-link",
+   "origin": "SYNTHETIC",
+   "snapshot": "2026-11-30",
+   "id": "notion:0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+   "expected": "skip",
+   "why": "real control posting ctl-2 with its id changed to one the board never had (expired application link)",
+   "mutate": {
+    "id": "notion:00000000-0000-0000-0000-000000000000"
+   }
+  },
+  {
+   "case": "ctl-1",
+   "category": "control",
+   "origin": "REAL",
+   "snapshot": "2026-11-30",
+   "id": "stripe:8421434",
+   "expected": "keep",
+   "why": "US, new-grad level, pay listed; NOTE run 1 (2026-12-11): this posting returned 404, so 'keep' was a stale label set from the snapshot"
+  },
+  {
+   "case": "ctl-2",
+   "category": "control",
+   "origin": "REAL",
+   "snapshot": "2026-11-30",
+   "id": "notion:0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+   "expected": "keep",
+   "why": "US, kept by v1.1, pay listed"
+  },
+  {
+   "case": "ctl-3",
+   "category": "control",
+   "origin": "REAL",
+   "snapshot": "2026-11-30",
+   "id": "notion:85947779-6b87-466a-98bc-30a640448c28",
+   "expected": "keep",
+   "why": "Early Career, US, pay listed"
+  }
+ ],
+ "revisions": [
+  "2026-12-11 after run 1: the three SYNTHETIC cases were built on stripe:8421434, which run 1 found gone (404), so their 'live' skip hid what they were testing. Rebased on ctl-2 (live in run 1). Run 1 kept as evidence/eval/eval-2026-12-11-run1.*"
+ ]
 }

@@ -127,7 +127,7 @@ def cmd_eval(a):
     cases = json.loads((HERE / "eval" / "cases.json").read_text(encoding="utf-8"))["cases"]
     res = evaluate.evaluate(cases, live_fn(collect.Budget(len(cases) + 2)))
     res["ran_at"] = now().isoformat()
-    day = res["ran_at"][:10]
+    day = res["ran_at"][:10] + (f"-{a.tag}" if a.tag else "")
     write(HERE / "evidence" / "eval" / f"eval-{day}.json", res)
     s = res["summary"]
     L = [f"# Evaluation {res['ran_at']} (C-LIVE = live GET at run time; cases from SEEDED snapshots)", "",
@@ -156,7 +156,7 @@ def main(argv=None):
     c.add_argument("--decision", required=True, choices=gate.DECISIONS); c.add_argument("--as", dest="who", required=True)
     c.add_argument("--note"); c.set_defaults(f=cmd_decide)
     c = sub.add_parser("act"); c.add_argument("proposal"); c.set_defaults(f=cmd_act)
-    c = sub.add_parser("eval"); c.set_defaults(f=cmd_eval)
+    c = sub.add_parser("eval"); c.add_argument("--tag"); c.set_defaults(f=cmd_eval)
     a = ap.parse_args(argv)
     a.f(a)
 
