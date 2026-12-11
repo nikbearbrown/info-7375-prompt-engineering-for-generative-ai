@@ -42,8 +42,10 @@ CASES = [
 ]
 # ------------------------------------------------------------------------------
 
-REAL_REPLY_FILE = (HERE.parent / "js1-contract-and-watch/evidence/claude/"
-                   "experiment/revision-dev/6865698002.json")
+# Byte-identical copy of ../js1-contract-and-watch/evidence/claude/experiment/
+# revision-dev/6865698002.json (a real Claude reply, 2026-10-30), kept inside
+# this folder so the suite passes from this folder alone.
+REAL_REPLY_FILE = HERE / "tests/data/js1-claude-reply-2026-10-30-6865698002.json"
 
 
 class TestPathIndex(unittest.TestCase):
