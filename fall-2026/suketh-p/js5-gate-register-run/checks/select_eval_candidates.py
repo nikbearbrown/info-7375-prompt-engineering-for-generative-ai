@@ -82,22 +82,21 @@ REQUIREMENT = re.compile(r"citizenship[^.]{0,60}\brequired\b|\brequire[sd]?\b[^.
 YEARS = re.compile(r"\b(\d{1,2})\s*\+?\s*(?:or more\s+|plus\s+)?years?\b", re.I)
 PAY = re.compile(r"[$£€]\s?\d[\d,]*(?:\.\d+)?[kK]?\s*(?:[-–—]|to)\s*[$£€]?\s?\d[\d,]*(?:\.\d+)?[kK]?"
                  r"(?:\s+(?:USD|GBP|EUR|CAD))?")
+def words(terms, flags=0):
+    """A pattern for whole words or word sequences, longest first (on lowercased text unless flags say)."""
+    alternatives = "|".join(re.escape(term) for term in sorted(terms, key=len, reverse=True))
+    return re.compile(r"(?<![a-z0-9])(?:%s)(?![a-z0-9])" % alternatives, flags)
+
+
+LEVEL_WORDS, ROLE_WORDS = words(LEVEL.split("|")), words(ROLE.split("|"))
+TEXT_TOPIC_WORDS = words(TEXT_TOPICS)
 PASSAGES = {
+    "topic": (words(TEXT_TOPICS, re.I), 2),
     "location": (re.compile(r"\bremote\b|\bhybrid\b|in[- ]office|relocat|\btravel", re.I), 2),
     "authorization": (re.compile(r"sponsor|visa|citizen|clearance|work authori[sz]ation|authorized to work"
                                  r"|right to work|immigration", re.I), 4),
     "experience": (YEARS, 3),
 }
-
-
-def words(terms):
-    """A pattern for whole words or word sequences, longest first, on lowercased text."""
-    alternatives = "|".join(re.escape(term) for term in sorted(terms, key=len, reverse=True))
-    return re.compile(r"(?<![a-z0-9])(?:%s)(?![a-z0-9])" % alternatives)
-
-
-LEVEL_WORDS, ROLE_WORDS = words(LEVEL.split("|")), words(ROLE.split("|"))
-TEXT_TOPIC_WORDS = words(TEXT_TOPICS)
 
 
 def plain(markup):
@@ -271,6 +270,7 @@ def sheet(candidates, counts, inputs, seed):
             "",
             f"- **Posting:** {c['board']} {c['key']} · {c['url']}",
             f"- **Status:** {status}",
+            f"- **Topic wording:** {quoted(c['passages']['topic'])}",
             f"- **Location field:** {c['location'] or '(blank)'}",
             f"- **Location wording:** {quoted(c['passages']['location'])}",
             f"- **Work authorization wording:** {quoted(c['passages']['authorization'])}",
