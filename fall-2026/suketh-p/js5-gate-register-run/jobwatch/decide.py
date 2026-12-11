@@ -4,6 +4,7 @@
       --verdict approve|refuse|defer --fingerprint SHA256 --note "your own words" \
       [--acknowledge "BOARD KEY" ...]
   python3 -B -m jobwatch.decide --proposal proposals/P-ID.json --check
+  (add --root FOLDER to run the gate in another folder, such as failure/planted)
 
 The approver types the fingerprint they read on the proposal's review page; the gate refuses a
 decision whose fingerprint is not the proposal's as it is now. The decision is saved once to
@@ -31,8 +32,10 @@ def main(argv=None, *, root=None, now=None):
     parser.add_argument("--acknowledge", action="append", default=[], metavar="'BOARD KEY'")
     parser.add_argument("--note", default="")
     parser.add_argument("--approver", default=gate.APPROVER)
+    parser.add_argument("--root", help="run the gate in this folder instead of the project's, for example "
+                                       "failure/planted")
     args = parser.parse_args(argv)
-    root = Path(root) if root is not None else PROJECT_ROOT
+    root = Path(args.root) if args.root else Path(root) if root is not None else PROJECT_ROOT
     now = now or dt.datetime.now(dt.timezone.utc).strftime(gate.TIME_FORMAT)
     proposal = json.loads((root / args.proposal).read_text(encoding="utf-8"))
     decision, saved = None, None
