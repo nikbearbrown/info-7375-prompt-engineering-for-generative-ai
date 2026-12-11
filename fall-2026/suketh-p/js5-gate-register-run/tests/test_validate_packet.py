@@ -100,6 +100,17 @@ class ValidatePacketTest(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("usage:", err)
 
+    # Written after checks/validate_packet.py was committed (09502cc7): no test gave the check
+    # no folder or two folders, so nothing needed the argument count in main().
+
+    def test_the_packet_folder_must_be_the_one_argument(self):
+        for args in ((), (str(self.packet), str(self.packet))):
+            with self.subTest(args=args):
+                done = subprocess.run([sys.executable, "-I", str(CHECKER), *args],
+                                      capture_output=True, text=True)
+                self.assertEqual(done.returncode, 2, done.stdout + done.stderr)
+                self.assertIn("usage:", done.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
