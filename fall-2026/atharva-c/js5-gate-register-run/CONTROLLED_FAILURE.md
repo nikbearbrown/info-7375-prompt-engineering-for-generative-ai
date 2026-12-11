@@ -117,7 +117,38 @@ python3 -m agent.gate out/run-20261207-045410Z --proposal out/finding4/proposal.
 
 ## What happened (filled in after the trigger, from the output)
 
-> (paste both gate outputs; then my words: did it match my prediction?)
+Triggered 2026-12-11 by me, in the order above, after the prediction was committed (`ff018a1`). The outputs below are verbatim. The decisions are also logged in `out/run-20261207-045410Z/gate-decisions.jsonl` (the last two lines).
+
+Step 1 (the proposal with the US-citizen persona): `held 0`. `robinhood:8385931` is item 8 of batch 1 (`64f159de9d54`), and `robinhood:8355577` is in batch 3. The real proposal held both as ESCALATED.
+
+**Run A** (committed persona, authorization `not stated`):
+
+```
+batch 1 [64f159de9d54]: ESCALATED [SIMULATED APPROVAL, judged only because of --accept-simulated] [CLOCK OVERRIDDEN: 2026-12-07T06:00:00Z]
+  P10 ESCALATED robinhood:8385931: posting states a citizenship or clearance restriction; persona work authorization is 'not stated'. Eligibility is a fact about the applicant: ask the applicant (for visa questions, an international student office or an immigration attorney), not the agent — "restricted to US citizens or lawful permanent residents"
+   P9 DEFERRED  affirm:7819445003: no recheck made after the proposal was built
+   P9 DEFERRED  affirm:8016866003: no recheck made after the proposal was built
+   P9 DEFERRED  affirm:8032173003: no recheck made after the proposal was built
+   P9 DEFERRED  affirm:8196112003: no recheck made after the proposal was built
+   P9 DEFERRED  robinhood:8385931: no recheck made after the proposal was built
+```
+
+**Run B** (same batch, same simulated approval, `--persona out/finding4/persona-us-citizen.json`):
+
+```
+batch 1 [64f159de9d54]: DEFERRED [SIMULATED APPROVAL, judged only because of --accept-simulated] [CLOCK OVERRIDDEN: 2026-12-07T06:00:00Z]
+   P9 DEFERRED  affirm:7819445003: no recheck made after the proposal was built
+   P9 DEFERRED  affirm:8016866003: no recheck made after the proposal was built
+   P9 DEFERRED  affirm:8032173003: no recheck made after the proposal was built
+   P9 DEFERRED  affirm:8196112003: no recheck made after the proposal was built
+   P9 DEFERRED  robinhood:8385931: no recheck made after the proposal was built
+```
+
+**A setup error (Claude's, noted by Claude).** The P9 lines for the four Affirm items are an artifact of the trigger. I gave a simulated creation time of `04:55:00`, but those four were rechecked at `04:54:57`–`04:54:59` (`recheck-20261207-045503Z.jsonl`). The gate rightly ignores rechecks made before the proposal. `04:54:00` would have avoided it. The P9 line for `robinhood:8385931` is real: it was never rechecked. So neither run could reach APPROVED. What the trigger does show is P10 present in A and absent in B, with everything else identical.
+
+**My reading (my words):**
+
+> (Did A and B match my prediction? Where not, why? What does the difference show about finding 4?)
 
 ## Recovery, my decision
 
