@@ -1,0 +1,140 @@
+{
+ "id": "P-PLANTED-2026-12-11-2",
+ "action": "add these postings to the local list of postings to check by hand for the fictional persona; the agent applies to nothing",
+ "target": "approved/P-PLANTED-2026-12-11-2.md",
+ "reason": "proposed for checking by hand; each posting carries its checks and their evidence",
+ "effects": "writes approved/P-PLANTED-2026-12-11-2.md once and appends a receipt to proposals/decisions.jsonl; sends, submits and applies to nothing",
+ "evidence": [
+  {
+   "path": "runs/2026-12-11-live-1/raw/greenhouse-databricks.body.gz",
+   "sha256": "eca8c538542fae2497e593bf01072c25cdab385afa13560c6789d1cd5fa2c026"
+  },
+  {
+   "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-databricks-8546367002.body.gz",
+   "sha256": "c545631910d607e8688b3a69c9dbf69c5dd2502b1d5f89f6796625509d3bc27e"
+  }
+ ],
+ "rollback": "mark the published list superseded and keep its decision receipt; the written list is never edited or deleted",
+ "scope": {
+  "boards": [
+   "ashby/linear",
+   "greenhouse/anthropic",
+   "greenhouse/databricks"
+  ],
+  "capture": {
+   "run": "runs/2026-12-11-live-1",
+   "captured_at": {
+    "ashby/linear": "2026-12-11T14:42:39Z",
+    "greenhouse/anthropic": "2026-12-11T14:42:38Z",
+    "greenhouse/databricks": "2026-12-11T14:42:39Z"
+   }
+  },
+  "filter": {
+   "version": "v0.2",
+   "audit": "audit/2026-12-11-live-1-v0.2/audit.jsonl",
+   "sha256": "1bd3871d480ff968d753f3b617deb50dd5abb83d1ac92267dcf974d56088d5a1"
+  },
+  "persona": {
+   "path": "persona/alex_morgan.json",
+   "sha256": "510975d64e94718d0d46bf592db2f3219baaa242e23287434885df2d396fa5b3"
+  },
+  "queue": {
+   "path": "proposals/queue-2026-12-11-live-1.json",
+   "sha256": "8e6f9e573be90032e6b02fbb052987643cfc2cf5f11fd9a27a989969404c9840"
+  },
+  "lookups": [
+   "runs/2026-12-11-lookups-1",
+   "runs/2026-12-11-shortlist-1"
+  ]
+ },
+ "issued_at": "2026-12-11T21:02:45Z",
+ "expires_at": "2026-12-12T21:02:45Z",
+ "batch": {
+  "index": 1,
+  "size": 1,
+  "queue_total": 30,
+  "deferred_keys": [
+   "greenhouse/anthropic 4613568008",
+   "greenhouse/anthropic 5198108008",
+   "greenhouse/anthropic 5224564008",
+   "greenhouse/anthropic 5364804008",
+   "greenhouse/anthropic 5424111008",
+   "greenhouse/anthropic 5437172008",
+   "greenhouse/anthropic 5462966008",
+   "greenhouse/anthropic 4017331008",
+   "greenhouse/anthropic 4020350008",
+   "greenhouse/anthropic 4631822008",
+   "greenhouse/anthropic 4951814008",
+   "greenhouse/anthropic 4952051008",
+   "greenhouse/anthropic 4973067008",
+   "greenhouse/anthropic 5265365008",
+   "greenhouse/anthropic 5283063008",
+   "greenhouse/anthropic 5285246008",
+   "greenhouse/anthropic 5412334008",
+   "greenhouse/anthropic 5459191008",
+   "greenhouse/anthropic 5463598008",
+   "greenhouse/anthropic 5468947008",
+   "greenhouse/anthropic 5485188008",
+   "greenhouse/anthropic 5487188008",
+   "greenhouse/anthropic 5489567008",
+   "greenhouse/anthropic 5500970008",
+   "greenhouse/anthropic 5501536008",
+   "greenhouse/anthropic 5501564008",
+   "greenhouse/anthropic 5503755008",
+   "greenhouse/anthropic 5506000008",
+   "greenhouse/anthropic 5506813008"
+  ]
+ },
+ "items": [
+  {
+   "board": "greenhouse/databricks",
+   "key": "8546367002",
+   "title": "AI Engineer – Forward Deployed Engineering (AI FDE)",
+   "location": "United States",
+   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8546367002",
+   "content_sha256": "e2ce9d99a422fe9ab10e5343c6f48c0018e93d1c87c0cf436394acef02ec6d32",
+   "checks": {
+    "live": {
+     "status": "live",
+     "checked_at": "2026-12-11T16:27:45Z",
+     "evidence": {
+      "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-databricks-8546367002.body.gz",
+      "sha256": "c545631910d607e8688b3a69c9dbf69c5dd2502b1d5f89f6796625509d3bc27e",
+      "field": "id"
+     }
+    },
+    "location": {
+     "status": "match",
+     "passage": "United States",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-databricks.body.gz",
+      "sha256": "eca8c538542fae2497e593bf01072c25cdab385afa13560c6789d1cd5fa2c026",
+      "field": "jobs[9].location.name"
+     }
+    },
+    "authorization": {
+     "status": "silent",
+     "passage": "",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-databricks.body.gz",
+      "sha256": "eca8c538542fae2497e593bf01072c25cdab385afa13560c6789d1cd5fa2c026",
+      "field": "jobs[9].content"
+     }
+    },
+    "pay": {
+     "status": "stated",
+     "passage": "$182,000 — $250,208 USD",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-databricks.body.gz",
+      "sha256": "eca8c538542fae2497e593bf01072c25cdab385afa13560c6789d1cd5fa2c026",
+      "field": "jobs[9].content",
+      "span": [
+       3534,
+       3557
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+$ date: 2026-12-11 16:02:45 EST
+$ python3 --version: Python 3.12.7
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -B -m jobwatch.propose proposal --id P-PLANTED-2026-12-11-2 --queue proposals/queue-2026-12-11-live-1.json --batch 1 --posting "greenhouse/databricks 8546367002" --lookups runs/2026-12-11-lookups-1 --lookups runs/2026-12-11-shortlist-1 --persona persona/alex_morgan.json --out failure/planted/proposals   # the recovery, after the student's check by hand: the same posting rebuilt from R5's own saved answer, not the planted one; offline
+proposal P-PLANTED-2026-12-11-2: batch 1, 1 postings of 30 in the queue; expires 2026-12-12T21:02:45Z
+  fingerprint (SHA-256): e7c7be6e398ec261adc3244668df399bef8476f4e95db11112daa1b564cb775d
+  written: failure/planted/proposals/P-PLANTED-2026-12-11-2.json, failure/planted/proposals/P-PLANTED-2026-12-11-2.md
+exit=0
+$ python3 -I checks/lookup_check.py runs/2026-12-11-shortlist-1   # the check rerun on the evidence the rebuilt proposal uses, before any fresh decision
+  greenhouse/anthropic 4613568008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/4613568008; HTTP 200; the saved answer names posting 4613568008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5198108008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5198108008; HTTP 200; the saved answer names posting 5198108008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5224564008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5224564008; HTTP 200; the saved answer names posting 5224564008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5364804008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5364804008; HTTP 200; the saved answer names posting 5364804008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5424111008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5424111008; HTTP 200; the saved answer names posting 5424111008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5437172008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5437172008; HTTP 200; the saved answer names posting 5437172008; SHA-256 matches; recorded open: supported
+  greenhouse/anthropic 5462966008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5462966008; HTTP 200; the saved answer names posting 5462966008; SHA-256 matches; recorded open: supported
+  greenhouse/databricks 8546367002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8546367002; HTTP 200; the saved answer names posting 8546367002; SHA-256 matches; recorded open: supported
+PASS: every recorded outcome in runs/2026-12-11-shortlist-1 agrees with its plan and its saved answer
+exit=0
+$ python3 -I -c (prints the rebuilt proposal's live evidence for greenhouse/databricks 8546367002, and the id inside that saved answer)
+posting: greenhouse/databricks 8546367002
+live check: live checked 2026-12-11T16:27:45Z
+evidence: runs/2026-12-11-shortlist-1/raw/greenhouse-databricks-8546367002.body.gz c545631910d607e8688b3a69c9dbf69c5dd2502b1d5f89f6796625509d3bc27e
+SHA-256 of the saved file: 277e252aa719b571f727f9b1956c89261257fbe8723989b3790a32058cb19983
+SHA-256 of the decompressed answer: c545631910d607e8688b3a69c9dbf69c5dd2502b1d5f89f6796625509d3bc27e
+id inside the saved answer: 8546367002
+exit=0
+$ date (end): 2026-12-11 16:02:45 EST
