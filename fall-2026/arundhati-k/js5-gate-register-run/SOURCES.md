@@ -13,17 +13,18 @@
 
 - 2026-12-04 note: `proposal.py` was written BEFORE APPROVAL.md existed (disclosed in its docstring). The gate code came
   after my APPROVAL commit `3f6c3e4e`.
-- 2026-12-11: offered multiple-choice options in chat for APPROVAL §1–3, §6, §7 and the failure to trigger (I picked; the
-  reasons are my words). Wrote and tested `jsagent5/gate.py` (tests first: logs 02 → 03), `jsagent5/evaluate.py`,
+- 2026-12-11: offered multiple-choice options in chat for APPROVAL §1–3, §6, §7 and the failure to trigger (Arundhati picked; the
+  reasons are hers). Wrote and tested `jsagent5/gate.py` (tests first: logs 02 → 03), `jsagent5/evaluate.py`,
   `eval/cases.json` (picked the cases from the saved snapshots after my §5 categories; 3 SYNTHETIC), `run.py`,
   `jsagent5/workplace.py` + survey (tests first: logs 05, 06, 07), the casebook text in CONTROLLED-FAILURE.md (facts from
-  the logs; field 5 observation is mine). Ran every command marked "run by Claude Code" in `evidence/runs/` and
-  `evidence/eval/`. Never ran `decide`: every decision in `approvals/approvals.jsonl` was typed by me at my terminal.
+  the logs; the field 5 observation is Arundhati's, from her browser). Ran every command marked "run by Claude Code" in `evidence/runs/` and
+  `evidence/eval/`. Never recorded a decision: every line in `approvals/approvals.jsonl` was typed by Arundhati at her terminal. (Claude ran
+  `decide` twice only to see it refuse: once with no terminal on a dummy path, 2026-12-11 ~14:24 ET, and one attempt to
+  script a terminal for a refusal log was blocked by Claude Code's permission check and not retried.)
 
 ## Other AI tools
 - **ChatGPT** (2026-12-11): helped me draft and organize the workplace review text in
-  `evidence/workplace/REVIEW-arundhati-2026-12-11.md`. I chose the verdict (keep the fix, keep stripe:8352150 as a
-  negative case, treat the API gap as an evidence-source limitation).
+  `evidence/workplace/REVIEW-arundhati-2026-12-11.md`. **[ARUNDHATI — which parts were my decision and which were ChatGPT's wording]**
 - **[ARUNDHATI]** anything else ChatGPT (or another tool) helped with — which file, what it did
 
 ## What I did
