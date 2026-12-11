@@ -74,7 +74,8 @@ class DecideTest(unittest.TestCase):
     def test_without_a_decision_the_gate_waits_for_the_approver(self):
         code, lines = self.main("--check")
         self.assertEqual((code, lines), (0, ["gate P-T: DEFERRED", "  - awaiting the approver's decision",
-                                             "  receipt: proposals/decisions.jsonl"]))
+                                             "  - greenhouse/alpha 1: sponsorship unknown and not acknowledged in "
+                                             "the decision", "  receipt: proposals/decisions.jsonl"]))
         self.assertFalse((self.root / "proposals/decisions").exists())
 
     def test_a_saved_decision_is_never_replaced(self):
