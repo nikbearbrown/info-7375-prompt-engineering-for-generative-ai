@@ -1,0 +1,45 @@
+# Sources · Job-Search Agent 5
+
+Claude Code drafted this file on 2026-12-11, and the student checks it.
+
+## Course material
+
+- **The brief:** `assignments/assignment-js5-the-gate-the-register-and-the-supervised-run.md` in the course repository (last changed in `408a8fac`, 2026-10-11).
+- **Chapter 13:** `chapters/13-evaluation-and-approval-gates.md`. Its approval request names action, target, reason, effects, evidence and rollback; APPROVAL.md asks every proposal to record those six.
+- **Chapter 14:** `chapters/14-governance-and-ethics.md`, behind the team-style AI-use register in REGISTER.md.
+- **Chapter 15:** `chapters/15-supervised-capstone.md`: the ten artifacts and what each holds, and the miniature casebook entry in `packet/evidence.md`. Its reference validator, `lessons/15-supervised-capstone/code/main.py`, is what `checks/validate_packet.py` extends.
+- This branch starts from `ff332b40`; the three chapters last changed in `d286a61a`.
+- **The course AI policy and video,** linked from the brief.
+
+## Code and data this builds on
+
+- **JS4 at `75a49e4a`,** copied byte for byte in `54df5207`: the code, the tests, the Nov 8 and Nov 24 captures, the JS4 replay memory, the fixtures, the fictional persona and JS3's labels and records. JS4's own documents, and JS1's to JS3's, are linked at their final commits.
+- **The public board APIs:** on 2026-12-11, under the student's approvals, R3 read the Greenhouse job-board lists of Anthropic and Databricks and the Ashby list of Linear (the three addresses are in `jobwatch/boards.py`), and R4 to R6 read single Greenhouse postings at their own addresses. Every answer is saved under `runs/`.
+
+## Who did what
+
+| Part | Who |
+| --- | --- |
+| APPROVAL.md and REGISTER.md | The student, pasted in the chat and committed as pasted (`1159d142`, `bae0670e`) |
+| `tests/test_gate_student.py`, the gate test written before any gate code | The student (`1a0e3f5f`) |
+| GATE-INTERFACE.md, the four functions that test calls | Claude Code, before any gate code |
+| The failure prediction, `failure/PREDICTION.md` | The student (`7e6fbb72`) |
+| The 12 eval labels | The student (`cc489cd7`). The 12 candidates were picked by `checks/select_eval_candidates.py`, Claude Code's script |
+| The approvals of R1 to R6, and every gate decision | The student. Quoted in `approvals/APPROVALS.md`; the decisions are saved as pasted |
+| The JS5 code, checks and tests other than the student's test, `failure/trigger.py`, the one-off scripts kept beside their logs in `evidence/`, and every log | Claude Code (Claude Opus 5.5), in the student's Claude Code session, 2026-12-10 to 2026-12-11 |
+| REPORT.md v0 and v1, CLAIMS.md and the claim graphs | Claude Code, which also chose every record |
+| The packet's drafts: brief (for the student to confirm), data-boundary, action-surface-map, plan, gates, pre-mortem, evidence, artifact, and `packet/links.json` | Claude Code |
+| The JS5 design, approved by the student on 2026-12-10 | Claude Code, with the student. It is in the student's local notes, not in this folder |
+| FRICTIONAL.md | The student |
+| Still to come | The student's `failure/RECOVERY.md`, audit predictions, rulings and Gap Account, transfer reflection with the decision, confirmation of the brief, and sign-off; the review, by a reviewer the student chooses |
+
+The approvals in the tests are simulated fixtures in temporary folders. Every live request used the student's own approval, given beforehand.
+
+## Corrections
+
+- **REPORT.md v0.** Tracing its claims found an orphan claim and seven others its records did not support as written. v1 removes the orphan and corrects the seven; [CLAIMS.md](CLAIMS.md) lists each.
+- **PAUSE.** REGISTER.md's PAUSE was read only by the gate until `b4566bbd`; since then it also stops the two commands that make live requests (tests first, in `02a13c08`).
+- **Claim C45 of REPORT.md v1.** In the first version of the v1 commit, "The recovery followed the student's prediction." rested on one record, the prediction's own words, and the check passed it at 16:28:11 EST: a phrase record does not test the claim's wording. Before the next commit, Claude Code added four records of the recovery itself (the deferral, the saved answer naming the planned posting, the lookup check's PASS, and the student's approval of the rebuilt proposal), ran the check again at 16:31:24 EST and amended the commit, now `d980a9d9`.
+- **Claim C19's record.** The PAUSE rows added to the test-run index in `053a84f4` broke a v1 record that pinned the index; it now names the log the row described (`af11df41`). [CLAIMS.md](CLAIMS.md) gives the details, and why v0's check now finds 36 claims supported, not 37.
+- **R5's end time in `approvals/APPROVALS.md`.** "11:27:38–11:27:46 EST" converts the trace's 2026-12-11T16:27:46Z by hand: R5's log has a start line only.
+- **Commit messages.** Three were amended to match their logs before the next commit; [evidence/test-runs/README.md](evidence/test-runs/README.md) names them.

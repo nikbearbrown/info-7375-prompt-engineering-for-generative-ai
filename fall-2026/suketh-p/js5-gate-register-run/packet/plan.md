@@ -1,0 +1,67 @@
+# Plan · Job-Search Agent 5
+
+*Claude Code drafted this index on 2026-12-11. JS4's plan is the base; JS5's runs followed the student's approvals.*
+
+## The base: JS4's plan
+
+[JS4's PLAN.md](https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai/blob/75a49e4abf6ee1857030f7c8749eea98b12ce3b9/fall-2026/suketh-p/js4-plan-evidence-memory/PLAN.md) set the loop's exits, its budgets and the student's review budget of eight postings. JS5 keeps that review budget: "I’ll review up to **eight postings per batch**, carrying forward my JS4 limit" ([APPROVAL.md](../APPROVAL.md#when-my-approval-counts)).
+
+## The runs the student approved
+
+| Request | Run ID | Cap | What happened |
+|---|---|---|---|
+| R1 and R2 | `2026-12-10-live-1`, `2026-12-10-lookups-1` | 3 and 32 requests | did not run: the student's failure prediction had not arrived by midnight |
+| R3 | `2026-12-11-live-1` | 3 requests | ran 09:42:38 to 09:42:40 EST |
+| R4 | `2026-12-11-lookups-1` | 32 requests | ran 09:43:15 to 09:43:46 EST |
+| R5 | `2026-12-11-shortlist-1` | 10 requests | ran from 11:27:38 EST: 8 requests |
+| R6 | `2026-12-11-recheck-1` | 10 requests, at least 3 hours after the gate decision | ran 16:06:44 to 16:06:51 EST: 8 requests |
+
+The requests and the student's replies, word for word: [approvals/APPROVALS.md](../approvals/APPROVALS.md).
+
+## The steps, in the order they ran
+
+Times are EST on 2026-12-11, from each log's own date line, a commit's time where the row names a commit, or UTC as a decision record holds it.
+
+| Time | Step | Record |
+|---|---|---|
+| 09:15:28 | the student's APPROVAL.md and REGISTER.md, committed as pasted, before any gate code | commits `1159d142`, `bae0670e` |
+| 09:27:17 | the student's own gate test, seen failing before any gate code | `tests/test_gate_student.py`, commit `1a0e3f5f` |
+| 09:42:07 | the student's failure prediction, committed before any live request | [failure/PREDICTION.md](../failure/PREDICTION.md) |
+| 09:42:38 | R3: the three boards | [R3's log](../evidence/live/2026-12-11-R3-live-1.txt) |
+| 09:42:55, 09:43:15 | R4's plan, offline; then R4 | [R4's log](../evidence/live/2026-12-11-R4-lookups-1.txt) |
+| 09:57:26 | the eval candidates, picked by a script that shares no code with the filter | [the selection log](../evidence/eval/2026-12-11-select-candidates.txt) |
+| 10:52:30 | the student's 12 labels, committed before any verdict on them | commit `cc489cd7` |
+| 10:56:08 | the student's filter v0.2 screens R3's capture, offline | [the screening log](../evidence/filter/2026-12-11-screen-live-1-v0.2.txt) |
+| 11:17:20 | the labels set beside the agent's verdicts | [eval/RESULTS.md](../eval/RESULTS.md) |
+| 11:27:29, 11:27:38 | R5's plan from batch 1 of the queue; then R5 | [R5's log](../evidence/live/2026-12-11-R5-shortlist-1.txt) |
+| 11:27:52, 11:30:56 | proposal P-2026-12-11-1; the gate's check on it: ESCALATED | [the check](../evidence/live/2026-12-11-proposal-1-gate-check.txt) |
+| 11:36:22 | proposal P-2026-12-11-2 | [the proposal's log](../evidence/live/2026-12-11-proposal-2.txt) |
+| 2026-12-11T16:37:02Z, T16:37:09Z | the student's decisions D-2026-12-11-1 and D-2026-12-11-2 | [as pasted](../evidence/live/2026-12-11-decisions-as-pasted.txt) |
+| 11:43:35 | the lookup check on R4 and R5: PASS | [the check](../evidence/live/2026-12-11-lookup-check-R4-R5.txt) |
+| 11:44:15 | the failure, triggered on a labelled copy of R5; the lookup check fails it | [the trigger log](../evidence/failure/2026-12-11-trigger.txt) |
+| 13:34:40 | REPORT.md v0, frozen before its claims were traced | commit `e5d13aaa` |
+| 16:02:45 | the proposal rebuilt from matching evidence; the lookup check rerun: PASS | [the rebuild log](../evidence/failure/2026-12-11-rebuild.txt) |
+| 16:06:37 to 16:08:06 | R6's plan, R6, and the lookup check on R6: PASS | [R6's log](../evidence/live/2026-12-11-R6-recheck-1.txt) |
+| 16:13:58 | the recheck receipts: every posting unchanged | [the receipts' log](../evidence/live/2026-12-11-R6-recheck-receipts.txt) |
+| 16:22:49 | REPORT.md v0's claims checked: 37 of 45 supported | [the check](../evidence/claims/2026-12-11-graph-v0-check.txt) |
+| 2026-12-11T21:24:17Z | the student approves the rebuilt proposal | [as pasted](../evidence/failure/2026-12-11-recovery-decision-as-pasted.txt) |
+| 16:31:24 | REPORT.md v1's claims checked: 51 of 51 supported | [the check](../evidence/claims/2026-12-11-graph-v1-check.txt) |
+| 16:40:46, 16:42:03 | PAUSE: REGISTER.md says it pauses collection and publication, and only the gate read it. Two tests failed first; then the fix, and all 649 tests pass | [RED](../evidence/test-runs/2026-12-11-pause-RED.txt), [GREEN](../evidence/test-runs/2026-12-11-pause-GREEN.txt) |
+| 16:59:54 | every saved answer scanned for email addresses and phone numbers: one company address, no phone number | [the scan](../evidence/boundary/2026-12-11-contact-details-scan.txt) |
+| 17:05:16 | v1's check at 50 of 51: the PAUSE rows had changed a file that one record pinned. The record moved; 51 of 51 again | [the recheck](../evidence/claims/2026-12-11-graph-recheck.txt) |
+
+## Dependencies and replanning
+
+- No live request before the student's prediction. It had not arrived by midnight on Dec 10, so R1 and R2 never ran, and R3 and R4 replaced them on Dec 11.
+- The eval candidates were picked before the student labelled them, and the labels were committed before any verdict was computed on them.
+- R5 looked up batch 1 of the queue; the proposals used R5's answers; R6 waited at least 3 hours after the gate decision.
+- A batch holds at most 8 postings, and the rest stay queued: the queue held 30.
+- A posting that changes at the recheck sends a revised proposal back to the student. At R6 none had changed.
+
+## Still to come
+
+The student's `failure/RECOVERY.md` and confirmation of the brief, the audit predictions, the review, the student's rulings and Gap Account, the decision with the transfer reflection, and the sign-off.
+
+## When the plan stops
+
+The gate's outcomes, and the order in which they apply: [gates.md](gates.md).
