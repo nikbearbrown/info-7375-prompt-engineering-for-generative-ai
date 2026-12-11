@@ -34,8 +34,6 @@ def empty_sections(text):
     for line in text.splitlines():
         if _FENCE.match(line):
             in_fence = not in_fence
-            items.append(None)
-            continue
         heading = None if in_fence else _HEADING.match(line)
         if heading:
             items.append((len(heading.group(1)), heading.group(2)))
