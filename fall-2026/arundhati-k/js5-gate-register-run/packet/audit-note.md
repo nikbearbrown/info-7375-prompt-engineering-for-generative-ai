@@ -33,7 +33,21 @@ false positive. (Chapter 15: a prediction has to forbid something.)
 **Prediction 3 decision (2026-12-11):** keep, unchanged (Arundhati, in chat: "Prediction 3 — KEEP"). The review was
 launched a few minutes before this reply, on the same unchanged text, so no prediction was edited after the review began.
 
-## 2. The review (Claude, read-only; model label and date recorded) — running
+## 2. The review (Claude, read-only; model label and date recorded)
+
+Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-11 ~20:05 UTC, fresh subagent, did not see these predictions. Full report:
+[01-claude-review-2026-12-11.md](../evidence/review/01-claude-review-2026-12-11.md "F1 (high)").
+
+| id | finding (short) | reviewer confidence |
+|---|---|---|
+| F1 | a posting's text can change after approval and still be released (act checks liveness, not content) | high |
+| F2 | released URL is not the checked URL; url-1 look-alike host gets through | high |
+| F3 | C-WORKPLACE not independent; 216 → 1 overstates (unknowns, self-agreement) | high |
+| F4 | controlled failure: posting was already dead before approval, not "after"; approve has no liveness check | medium-high |
+| F5 | 85% skip rate mostly the no-pay defer rule; dead cases never reach the shortlist stage | medium |
+| F6 | owner/terminal rule is trust, not enforcement; C5 recomputation only checks a string | medium |
+| F7 | privacy: real F-1/CPT + Boston details in the public folder, persona is Rohan | medium |
+| F8 | redirects not re-checked; "opt in" escalates; weak link phrases; G4 redundant | low |
 
 ## 3. My verdict on each finding (genuine / false positive, with the evidence I looked at) [ARUNDHATI]
 
