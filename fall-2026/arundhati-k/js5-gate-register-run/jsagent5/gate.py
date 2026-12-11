@@ -120,7 +120,7 @@ def record_decision(proposal, decision, approver, typed, now, log_path, note="")
     if bad:
         raise GateError(bad)
     if typed != proposal["fingerprint"][:8]:
-        raise GateError("typed fingerprint prefix does not match: look at the proposal you are deciding on")
+        raise GateError(f"typed fingerprint prefix {typed!r} does not match: look at the proposal you are deciding on")
     if now >= datetime.fromisoformat(proposal["expires_at"]):
         raise GateError(f"proposal expired at {proposal['expires_at']}: build a new one")
     rec = {"fingerprint": proposal["fingerprint"], "decision": decision, "approver": approver,

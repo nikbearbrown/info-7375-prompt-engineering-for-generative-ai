@@ -4,6 +4,7 @@
   python3 run.py propose --date D [--seeded] [--plant ID@SNAPSHOT]   build + triage + fingerprint -> out/proposals/
   python3 run.py decide out/proposals/<fp8>.json --decision approve|refuse|defer|escalate --as arundhati-k
                                                              (needs a real terminal: you type the fingerprint prefix)
+  python3 run.py show out/proposals/<fp8>.json               the review sheet + decisions on record
   python3 run.py act out/proposals/<fp8>.json                G1-G4 then C-LIVE on every item -> out/acts/
   python3 run.py eval                                        eval/cases.json, live C-LIVE -> evidence/eval/
 
@@ -112,6 +113,14 @@ def cmd_decide(a):
     print(f"recorded: {rec['decision']} {rec['fingerprint'][:8]} by {rec['approver']} at {rec['at']} -> {LOG.relative_to(HERE)}")
 
 
+def cmd_show(a):
+    p = json.loads(Path(a.proposal).read_text(encoding="utf-8"))
+    ok = gate.fingerprint(p) == p["fingerprint"]
+    print(sheet(p) + f"\nfingerprint recomputed from contents: {'matches' if ok else 'DOES NOT MATCH (file edited)'}")
+    mine = [x for x in gate.read_log(LOG) if x["fingerprint"] == p["fingerprint"]]
+    print("decisions on record: " + ("; ".join(f"{x['decision']} by {x['approver']} at {x['at']}" for x in mine) or "none"))
+
+
 def cmd_act(a):
     p = json.loads(Path(a.proposal).read_text(encoding="utf-8"))
     r = gate.authorize(p, LOG, now(), live_fn(collect.Budget(len(p["items"]) + 2)))
@@ -121,6 +130,8 @@ def cmd_act(a):
         print("  " + x)
     for u in r["open"]:
         print("  open yourself: " + u)
+    if r["status"] != "allowed":
+        sys.exit(2)  # added 2026-12-11 after the trigger run (it exited 0 when blocked)
 
 
 def cmd_eval(a):
@@ -155,6 +166,7 @@ def main(argv=None):
     c = sub.add_parser("decide"); c.add_argument("proposal")
     c.add_argument("--decision", required=True, choices=gate.DECISIONS); c.add_argument("--as", dest="who", required=True)
     c.add_argument("--note"); c.set_defaults(f=cmd_decide)
+    c = sub.add_parser("show"); c.add_argument("proposal"); c.set_defaults(f=cmd_show)
     c = sub.add_parser("act"); c.add_argument("proposal"); c.set_defaults(f=cmd_act)
     c = sub.add_parser("eval"); c.add_argument("--tag"); c.set_defaults(f=cmd_eval)
     a = ap.parse_args(argv)
