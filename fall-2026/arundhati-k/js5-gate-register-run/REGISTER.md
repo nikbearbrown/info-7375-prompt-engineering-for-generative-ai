@@ -3,8 +3,16 @@
 > Plain words. The file list and the "what / where" columns in section 1 were gathered by Claude (2026-12-03, updated 2026-12-11) from my folders; the label, keep and
 > delete columns and sections 2–5 are mine **[ARUNDHATI]**.
 >
-> "By the real policy": **[ARUNDHATI]** which policy I used for the labels (my own lookup: name, URL, date, what it
-> says about public / personal data):
+> "By the real policy": which policy I used for the labels (pasted by Arundhati 2026-12-11; the search was done with
+> ChatGPT — the links it returned carried `utm_source=chatgpt.com`, removed here; see SOURCES):
+>
+> - **Northeastern University Data Classification Guidelines** — public matrix:
+>   https://uds.northeastern.edu/wp-content/uploads/Data-Classification-Matrix-Home.pdf (full guidelines are login-required)
+> - Supporting policy: **Policy 702 — Policy on Protecting Confidential Information**: https://policies.northeastern.edu/policy702/
+> - Date checked: December 11, 2026
+> - Public vs. personal data: Public data may be disclosed without confidentiality restrictions. Personal information,
+>   including student educational records and contact details, is confidential information and requires appropriate protection.
+> - Opened by me in my browser: **[ARUNDHATI — yes/no, and one thing you saw on the page]**
 
 ## 1. Data
 

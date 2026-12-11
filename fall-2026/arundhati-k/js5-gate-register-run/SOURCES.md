@@ -27,6 +27,8 @@
   `evidence/workplace/REVIEW-arundhati-2026-12-11.md`. **[ARUNDHATI — which parts were my decision and which were ChatGPT's wording]**
 - **ChatGPT** (2026-12-11): the three review predictions in `packet/audit-note.md` §1 — I wrote them; ChatGPT edited
   the wording (my words in chat: "wrote them; ChatGPT edited the wording"). Committed (`a7104187`) before any review ran.
+- **ChatGPT** (2026-12-11): found the Northeastern data-classification sources for REGISTER.md (links carried
+  `utm_source=chatgpt.com`) and wrote the one-line public-vs-personal summary I pasted.
 - **[ARUNDHATI]** anything else ChatGPT (or another tool) helped with — which file, what it did
 
 ## What I did
