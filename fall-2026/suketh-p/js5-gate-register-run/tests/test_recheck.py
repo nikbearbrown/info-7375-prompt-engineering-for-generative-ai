@@ -216,5 +216,20 @@ class RecheckTest(Project):
         self.assertEqual(done.stdout.splitlines()[0], "recheck recheck-1 of P-T: 2 unchanged")
 
 
+class AfterTheCodeTest(Project):
+    """Written after the code, for the 2 statements statement sweep 7 found (evidence/test-runs/)."""
+
+    def test_the_project_root_is_the_js5_folder(self):
+        self.assertEqual(recheck.PROJECT_ROOT, Path(__file__).resolve().parent.parent)
+
+    def test_the_saved_receipt_ends_with_a_newline(self):
+        self.write(self.run_dir / "trace.json", {"run_id": "recheck-1", "items": self.items})
+        self.write(self.root / "proposals/P-T.json", self.proposal)
+        with contextlib.redirect_stdout(io.StringIO()):
+            recheck.main(["--proposal", "proposals/P-T.json", "--run", "runs/recheck-1", "--out", "proposals/rechecks"],
+                         root=self.root)
+        self.assertTrue((self.root / "proposals/rechecks/recheck-1--P-T.json").read_text(encoding="utf-8").endswith("}\n"))
+
+
 if __name__ == "__main__":
     unittest.main()
