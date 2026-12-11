@@ -1,0 +1,74 @@
+{
+  "run_id": "2026-12-11-live-1",
+  "status": "incomplete",
+  "reason": "the state was not saved: no approval was given for this run; results are provisional",
+  "state_advanced": false,
+  "budget": {
+    "max_boards": 4,
+    "max_requests": 4,
+    "max_seconds": 30.0,
+    "max_request_seconds": 5.0
+  },
+  "used": {
+    "boards": 3,
+    "requests": 3,
+    "seconds": 1.976
+  },
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-12-11T14:42:38Z",
+      "event": "request",
+      "board": "greenhouse/anthropic",
+      "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",
+      "elapsed_s": 0.621,
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 10706863,
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "raw": "raw/greenhouse-anthropic.body.gz",
+      "outcome": "usable",
+      "jobs": 707,
+      "reason": null
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-11T14:42:39Z",
+      "event": "request",
+      "board": "greenhouse/databricks",
+      "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true",
+      "elapsed_s": 0.439,
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 8944828,
+      "sha256": "eca8c538542fae2497e593bf01072c25cdab385afa13560c6789d1cd5fa2c026",
+      "raw": "raw/greenhouse-databricks.body.gz",
+      "outcome": "usable",
+      "jobs": 809,
+      "reason": null
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-11T14:42:39Z",
+      "event": "request",
+      "board": "ashby/linear",
+      "url": "https://api.ashbyhq.com/posting-api/job-board/linear",
+      "elapsed_s": 0.167,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 440618,
+      "sha256": "425b873caf0287609081386bfcf33f13c089cc3b0bdd640e78ef308c89e068ac",
+      "raw": "raw/ashby-linear.body.gz",
+      "outcome": "usable",
+      "jobs": 31,
+      "reason": null
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-11T14:42:40Z",
+      "event": "exit",
+      "status": "incomplete",
+      "reason": "the state was not saved: no approval was given for this run; results are provisional"
+    }
+  ]
+}

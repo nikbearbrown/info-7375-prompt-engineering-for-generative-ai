@@ -1,0 +1,272 @@
+{
+ "schema": "jobwatch-lookup-plan/1",
+ "run_id": "2026-12-11-lookups-1",
+ "rule": "GET https://boards-api.greenhouse.io/v1/boards/{anthropic|databricks}/jobs/{numeric id}; no query string; one request per second; 5 s each; one attempt; no redirects followed",
+ "selection": "the keys with the smallest SHA-256 of '<seed>:<board>:<key>', listed in key order",
+ "seed": 20261210,
+ "per_board": 15,
+ "max_requests": 32,
+ "inputs": {
+  "memory": {
+   "path": "replay/state/state.json",
+   "sha256": "dc40d7b9d7bffe47f876f81ebd017fce6d2b343087e0ef033aa081deb9307a88",
+   "schema": "jobwatch-state/3",
+   "revision": 2
+  },
+  "capture": {
+   "run": "runs/2026-12-11-live-1",
+   "boards": [
+    {
+     "board": "greenhouse/anthropic",
+     "count": 707,
+     "captured_at": "2026-12-11T14:42:38Z",
+     "raw": "raw/greenhouse-anthropic.body.gz",
+     "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+     "failure": null
+    },
+    {
+     "board": "greenhouse/databricks",
+     "count": 809,
+     "captured_at": "2026-12-11T14:42:39Z",
+     "raw": "raw/greenhouse-databricks.body.gz",
+     "sha256": "eca8c538542fae2497e593bf01072c25cdab385afa13560c6789d1cd5fa2c026",
+     "failure": null
+    },
+    {
+     "board": "ashby/linear",
+     "count": 31,
+     "captured_at": "2026-12-11T14:42:39Z",
+     "raw": "raw/ashby-linear.body.gz",
+     "sha256": "425b873caf0287609081386bfcf33f13c089cc3b0bdd640e78ef308c89e068ac",
+     "failure": null
+    }
+   ]
+  }
+ },
+ "items": [
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5153924008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5153924008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5211297008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5211297008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5379806008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5379806008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5413374008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5413374008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5421566008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5421566008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5428014008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5428014008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5428898008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5428898008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5454142008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5454142008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5454442008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5454442008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5462557008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5462557008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5469530008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5469530008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5471026008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5471026008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5474559008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5474559008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5482207008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5482207008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5484144008",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5484144008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5409055008",
+   "role": "control",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5409055008",
+   "remembered_listed_at": "2026-11-24T22:36:19Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "7069793002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/7069793002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "7841778002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/7841778002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8029666002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8029666002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8099343002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8099343002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8200547002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8200547002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8211450002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8211450002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8400563002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8400563002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8429978002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8429978002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8687863002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8687863002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8687869002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8687869002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8780470002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8780470002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8788190002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8788190002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8899923002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8899923002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8924302002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8924302002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8937360002",
+   "role": "remembered-missing",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8937360002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8324875002",
+   "role": "control",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8324875002",
+   "remembered_listed_at": "2026-11-24T22:36:20Z"
+  }
+ ]
+}
