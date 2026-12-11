@@ -1,6 +1,6 @@
 # Approvals for state writes
 
-Each state write in this folder needs the student's approval for its run ID, target path, starting revision and SHA-256 ([PLAN.md](../PLAN.md) v0.2, Approval). This file records each approval as the student sent it, what it answered, and what the write then did. The approvals are the student's; Claude Code keeps this record.
+Each state write in this folder needs the student's approval for its run ID, target path, starting revision and SHA-256 ([PLAN.md](https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai/blob/75a49e4abf6ee1857030f7c8749eea98b12ce3b9/fall-2026/suketh-p/js4-plan-evidence-memory/PLAN.md) v0.2, Approval). This file records each approval as the student sent it, what it answered, and what the write then did. The approvals are the student's; Claude Code keeps this record.
 
 ## 2026-11-28: three writes from revision 0
 

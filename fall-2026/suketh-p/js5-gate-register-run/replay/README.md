@@ -1,12 +1,12 @@
 # The replay workspace (SEEDED)
 
-Everything in this folder comes from offline replays of saved captures ([PLAN.md](../PLAN.md) v0.2). Nothing here was fetched. A replay makes 0 HTTP requests and 0 model calls, labels every run SEEDED and keeps the original capture times. Claude Code created this folder on 2026-11-28 and wrote `jobwatch/replay.py`, which fills it.
+Everything in this folder comes from offline replays of saved captures ([PLAN.md](https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai/blob/75a49e4abf6ee1857030f7c8749eea98b12ce3b9/fall-2026/suketh-p/js4-plan-evidence-memory/PLAN.md) v0.2). Nothing here was fetched. A replay makes 0 HTTP requests and 0 model calls, labels every run SEEDED and keeps the original capture times. Claude Code created this folder on 2026-11-28 and wrote `jobwatch/replay.py`, which fills it.
 
 | Path | What it is |
 | --- | --- |
-| `state/state.json` | The replay's shared memory, `jobwatch-state/3` ([MEMORY-GATE.md](../MEMORY-GATE.md)). It starts empty at revision 0. Each new revision needs the student's approval for that run ID, this path, the starting revision and its SHA-256. |
+| `state/state.json` | The replay's shared memory, `jobwatch-state/3` ([MEMORY-GATE.md](https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai/blob/75a49e4abf6ee1857030f7c8749eea98b12ce3b9/fall-2026/suketh-p/js4-plan-evidence-memory/MEMORY-GATE.md)). It starts empty at revision 0. Each new revision needs the student's approval for that run ID, this path, the starting revision and its SHA-256. |
 | `runs/<RUN_ID>/` | One replay's evidence, steps 1 to 7 of the plan (below). |
-| `premortem/state.json` | The disposable state file for the premortem trigger ([PREMORTEM.md](../PREMORTEM.md)). It also starts empty at revision 0. |
+| `premortem/state.json` | The disposable state file for the premortem trigger ([PREMORTEM.md](https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai/blob/75a49e4abf6ee1857030f7c8749eea98b12ce3b9/fall-2026/suketh-p/js4-plan-evidence-memory/PREMORTEM.md)). It also starts empty at revision 0. |
 | `premortem/record.json`, `record.md` | Once the premortem is triggered: what each write did, and whether the refusal left the bytes unchanged. |
 
 The two empty revision 0 files were created with `python3 -m jobwatch.replay init`. Their SHA-256 is `f046969f9ae59329fe59cd35ae89f2646852312efa07620522efc6416a824f7d`: both hold the same empty state. No approval has been used yet.
