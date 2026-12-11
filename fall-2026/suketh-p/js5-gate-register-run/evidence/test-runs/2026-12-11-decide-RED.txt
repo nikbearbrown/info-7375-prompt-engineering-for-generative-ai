@@ -1,0 +1,39 @@
+$ date: 2026-12-11 11:28:28 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_decide -v   # RED: jobwatch/decide.py does not exist yet
+test_decide (unittest.loader._FailedTest.test_decide) ... ERROR
+
+======================================================================
+ERROR: test_decide (unittest.loader._FailedTest.test_decide)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_decide
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_decide.py", line 14, in <module>
+    from jobwatch import decide, gate
+ImportError: cannot import name 'decide' from 'jobwatch' (/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1
+$ python3 -B -W error -m unittest   # whole suite, Python 3.12.7
+ERROR: tests.test_decide (unittest.loader._FailedTest.tests.test_decide)
+Ran 596 tests in 13.637s
+FAILED (errors=1)
+$ python3.10 -B -W error -m unittest   # whole suite, Python 3.10.19
+ERROR: tests.test_decide (unittest.loader._FailedTest)
+Ran 596 tests in 14.354s
+FAILED (errors=1)
+$ python3.13 -B -W error -m unittest   # whole suite, Python 3.13.3
+ERROR: tests.test_decide (unittest.loader._FailedTest.tests.test_decide)
+Ran 596 tests in 13.498s
+FAILED (errors=1)
+$ python3.14 -B -W error -m unittest   # whole suite, Python 3.14.6
+ERROR: tests.test_decide (unittest.loader._FailedTest.tests.test_decide)
+Ran 596 tests in 14.076s
+FAILED (errors=1)
