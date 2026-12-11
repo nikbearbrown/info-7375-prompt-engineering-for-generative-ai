@@ -39,3 +39,13 @@ How `decide` behaves:
 - When the proposal's fingerprint is not the one the decision names, one reason starts with `fingerprint differs`.
 - It collects every reason, then picks the outcome in APPROVAL.md's order: refuse, then escalate, then defer.
 - An item with no evidence of its checks gives the reason `evidence missing` (a deferral). So a proposal of bare synthetic items is never `APPROVED`. A test of the fingerprint refusal does not need it to be.
+
+## Added after the student's test (2026-12-11)
+
+The page above is what the student's test was written against: the test was committed in `1a0e3f5f` and seen failing before any gate code existed. The gate committed in `73a4eff9` accepts every call above unchanged. Everything it adds is optional and has a default:
+
+- `new_proposal` also takes `queue_total` (default: the number of postings), `deferred_keys` (default: none) and `reason` (default: "proposed for checking by hand; each posting carries its checks and their evidence"). `proposal["batch"]` is a dict with `index`, `size`, `queue_total` and `deferred_keys`.
+- A posting may also carry `content_sha256` and `checks`. The checks are `live`, `location`, `authorization` and `pay`. Each has a `status` and may have a `passage` (text) and an `evidence` dict: `path` and `sha256`, and optionally `field` and `span`. `live` also needs `checked_at`. A posting without its content hash, or without evidence for any of the four checks, is deferred with the reason `evidence missing`.
+- `new_decision` also takes `acknowledged`: the postings, each written `board key`, whose silent sponsorship the approver accepts as "sponsorship unknown". It becomes the decision's ninth field.
+- `decide` also accepts `None` as the decision. The outcome is then `DEFERRED`, with the reason "awaiting the approver's decision".
+- `scope` still accepts any dict. When it has a `boards` list, a posting on a board outside that list is refused.
