@@ -30,7 +30,10 @@ false positive. (Chapter 15: a prediction has to forbid something.)
 * Why: Your controlled-failure exercise showed that the old approval did not carry over to the recovered proposal, and the gate blocked action when the new fingerprint had no approval.
 * Genuine or false positive: Genuine if the current implementation and tests still enforce this behavior.
 
-## 2. The review (Claude, read-only; model label and date recorded) — not run yet
+**Prediction 3 decision (2026-12-11):** keep, unchanged (Arundhati, in chat: "Prediction 3 — KEEP"). The review was
+launched a few minutes before this reply, on the same unchanged text, so no prediction was edited after the review began.
+
+## 2. The review (Claude, read-only; model label and date recorded) — running
 
 ## 3. My verdict on each finding (genuine / false positive, with the evidence I looked at) [ARUNDHATI]
 
