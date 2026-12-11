@@ -1,4 +1,4 @@
-> DRAFT by Claude Code, for Tushar's review
+> Drafted by Claude Code on 2026-12-09; reviewed and accepted by Tushar Patel on 2026-12-10.
 
 # FRICTIONAL-FACTS.md: dated facts for writing FRICTIONAL.md
 
@@ -38,11 +38,12 @@ These are facts only, taken from commits and files. There are no feelings or ref
 | 14:54:59 [19:54:59Z] | Stripe 7981587 run through the gate as a post-freeze synthetic-test case, build `e1b5834d` before and after. Machine decision refuse (G1, G3 eligibility), with `sponsorship_ambiguous` (escalate) recorded; nothing written | `evidence/register-deferral/` |
 | 14:59:41 / 14:59:51 [19:59Z] | Two commits: the audit predictions alone (`90f7d1f2`), then everything else (`5259c166`) | git log |
 | after 15:00 | A fresh Claude Code session reviewed the folder read-only and wrote [REVIEW-2026-12-09](evidence/review/REVIEW-2026-12-09.md): 17 findings (2 high, 9 medium, 6 low). It had seen prediction topics P1, P3, P4, P5 and P8 through other documents before reading the predictions | REVIEW-2026-12-09.md, "Contamination" |
-| after the review | Tushar's verdicts: F02 false positive (timing), F12 partly false positive, F11 partly genuine, all others genuine. Decision: Narrow (draft) | AUDIT-NOTE.md "My verdicts"; DECISION.md |
+| after the review | Tushar's verdicts (proposed by Claude chat, reviewed and confirmed by Tushar): F02 false positive (timing), F12 partly false positive, F11 partly genuine, all others genuine. Decision: Narrow (draft; confirmed 2026-12-10) | AUDIT-NOTE.md "My verdicts"; DECISION.md |
 | 15:49:45 [20:49:45Z] | Post-freeze F01: 8243617 `allow` (the gate was fooled by a keyword-only posting); 8089353 refused for score below threshold | `evidence/post-review/f01-keyword-only/` |
 | 15:50–15:51 [20:50–20:51Z] | Post-freeze F10: 955 live day-2 postings assessed, 14/935/5/1, skip 941/955; 940 of 941 skips carry a JS3 filter reason | `evidence/post-review/f10-day2-sweep/` |
 | afternoon | Post-freeze F05: 12 new tests (`packet_tampered`, `approval_mismatch`, `url_out_of_scope`, execute-path expiry), all pass; no code changed | `tests/test_claude_post_review.py` |
 | 15:52:43 [20:52:43Z] | Post-freeze F11: 24 cases rerun in a fresh workspace, 24 executed, 0 errors, 16/16 with the amended scorer. A first attempt of the script lacked `labels/` and is kept | `evidence/post-review/f11-rerun-24/` |
+| 16:03:27 [21:03:27Z] | The review, the verdicts, the post-freeze runs and the fixes committed | `bf8ea78d` |
 
 ## Open items Tushar may want to write about (facts, not conclusions)
 

@@ -1,8 +1,8 @@
-> DRAFT by Claude Code, for Tushar's review
+> Drafted by Claude Code on 2026-12-09; reviewed and accepted by Tushar Patel on 2026-12-10.
 
 # CLAIM-EVIDENCE.md: JS5 claim-to-evidence graph
 
-Each row is a claim the final report may make, the file that supports it, and what that record cannot show. Claude Code opened each cited file on 2026-12-09. Rows 35–43 were added after the review [REVIEW-2026-12-09](evidence/review/REVIEW-2026-12-09.md) for the post-freeze runs. The "Re-observed" column lists checks Claude Code reran on 2026-12-09. Those reruns were not saved as files, so they corroborate the cited record but do not replace it.
+Each row is a claim the final report may make, the file that supports it, and what that record cannot show. Claude Code opened each cited file on 2026-12-09. Rows 35–43 were added after the review [REVIEW-2026-12-09](evidence/review/REVIEW-2026-12-09.md) for the post-freeze runs. Row 44 was added on 2026-12-11 after the pre-submission audit. The "Re-observed" column lists checks Claude Code reran on 2026-12-09. Those reruns were not saved as files, so they corroborate the cited record but do not replace it.
 
 **Status key:** **S** = supported by the cited record. **S-scoped** = supported only with the stated qualifier; the report must keep it. **U** = unsupported; do not claim. **REMOVED** = an orphan claim taken out (see the end).
 
@@ -117,6 +117,12 @@ All in synthetic-test mode, build `e1b5834d…` before and after, no code change
 | 41 | The full suite passes: 97 tests at build `e1b5834d…` | S | [js5-post-review-suite.txt](evidence/test-runs/js5-post-review-suite.txt) | Claude Code wrote every test |
 | 42 | Rerun of all 24 controlled cases in a fresh workspace with fresh IDs: 24 executed, 0 errors, 8/9/5/2, 16/16 correct target blocks | S-scoped | [f11-rerun-24/results.json](evidence/post-review/f11-rerun-24/results.json) | **Amended scorer.** C21's change (wrong reason → correct) is the scorer's, not the gate's; the first attempt stays 15/16 as scored. An earlier attempt of the script lacked `labels/` and is kept |
 | 43 | The gate's skip rate on real postings is at least half | S-scoped | Row 37 | True of the whole live snapshot, but nearly all of it is the JS3 filter (row 38). The live proposal itself was hand-picked and skipped 0/5 |
+
+## Output content (added 2026-12-11)
+
+| # | Claim | Status | Evidence | Residual gap |
+|---|---|---|---|---|
+| 44 | The saved output makes no pay or remote-work claim | S-scoped | `agent/gate/proposal.py` `claims_check` docstring (the output has only fixed keys copied from the evidence; locations are labeled "as listed"); [BUILD-NOTES.md](BUILD-NOTES.md#choices-where-the-contracts-are-silent) item 19 ("Pay is never included"); the live packet's `output_text` has no pay wording, and "Remote" appears only inside the employer's own string in `locations_as_listed` (6042172: "US-Remote, Chicago, Seattle, San Francisco"; checked by Claude Code on 2026-12-11) | By construction only. No dedicated test checks `output_text` for pay or remote-work wording |
 
 Row numbers 6 and 34 are left unused so the other row references stay valid.
 

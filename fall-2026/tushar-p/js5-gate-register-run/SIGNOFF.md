@@ -1,4 +1,4 @@
-> DRAFT by Claude Code, for Tushar's review. Updated 2026-12-09 after the review [REVIEW-2026-12-09](evidence/review/REVIEW-2026-12-09.md) and the [post-freeze runs](evidence/post-review/RESULTS.md).
+> Drafted by Claude Code on 2026-12-09; reviewed and accepted by Tushar Patel on 2026-12-10. Updated 2026-12-09 after the review [REVIEW-2026-12-09](evidence/review/REVIEW-2026-12-09.md) and the [post-freeze runs](evidence/post-review/RESULTS.md).
 
 # Sign-off — Job-Search Agent 5
 
@@ -42,7 +42,8 @@ Checked:
     test_claude_build_hash_cases, test_claude_build_change_after_yes_cancels_approval;
     e1b5834d... recomputed 2026-12-09 in the project and in a fresh
     workspace (evidence/post-review/f11-rerun-24/results.json).
-  - Status, location, sponsorship decisions: C05-C14; the controlled failure
+  - Status, location, sponsorship decisions: C05-C14 (synthetic fixtures);
+    the controlled failure
     (G5 passed 7/7, the independent check caught 7/7 against my frozen labels,
     evidence/controlled-failure/, with the post-review timeline: the miss was
     visible before the check was written); recovery (G5 and check 10/10 and
@@ -76,6 +77,11 @@ How:
     counts on 2026-12-09. The outputs are recorded in REVIEW-2026-12-09.md
     ("Commands I ran"), and the build hash before and after each post-freeze
     run is in evidence/post-review/.
+  - By recomputation (me, 2026-12-10):
+    evidence/test-runs/tushar-hash-check-2026-12-10.txt (sha256 of the saved
+    JS4 day-2 Stripe raw listing = f724adeb..., the value I typed at the
+    prompt) and tushar-suite-2026-12-10.txt (97 passed). I did not
+    recompute the packet fingerprint myself.
   - With Claude's help: Claude Code wrote the gate, the independent check,
     the evaluation harness, the recovery runner, the post-review scripts,
     every test, BUILD-NOTES and these drafts. A fresh Claude Code session
@@ -85,8 +91,8 @@ Cleared by:
   - Gate rules (APPROVAL.md): Tushar Patel, ee1a32ae, 2026-12-08.
   - Data and people rules (REGISTER.md) and the frozen labels: Tushar Patel,
     b3da3ac6, 2026-12-08. Register additions 2026-12-09 (5259c166) and the
-    post-review corrections (F08, F09, F12) are not yet cleared by this
-    sign-off.
+    post-review corrections (F08, F09, F12, bf8ea78d): cleared by Tushar
+    Patel, 2026-12-10, by this sign-off.
   - Gate build (ba68c179) and frozen manifest (256b8755): written by Claude Code,
     committed by me. No separate review record of the build before the
     first attempt.
@@ -94,17 +100,18 @@ Cleared by:
     Patel, 280514f9.
   - Machine checks on the live packet (allow, no blockers): the gate code at
     build e1b5834d. That is software, not a person.
-  - Live write: NOT cleared. Live approval not completed; the gate refused
-    APPROVE with a mismatched value (f724adeb..., the Stripe source-file
+  - Live write: NOT cleared. Live approval not completed; the gate did not
+    accept APPROVE with a mismatched value (f724adeb..., the Stripe source-file
     hash), recorded LATER. No second attempt (evidence/live-run/).
   - Review verdicts and the actions taken: Tushar Patel, 2026-12-09
-    (AUDIT-NOTE.md). Post-freeze runs: run by Claude Code at my request in
+    (AUDIT-NOTE.md). Claude chat proposed the verdicts; I reviewed and
+    confirmed each. Post-freeze runs: run by Claude Code at my request in
     synthetic-test mode; they clear no gate.
   - Data and publication of evidence/live-run/ and these files: Tushar
     Patel, 2026-12-09, by my choice, as personal records (REGISTER.md
     Changelog, corrected after review F08).
-  - Decision (Narrow): my choice, 2026-12-09; DECISION.md is a draft for my
-    approval.
+  - Decision (Narrow): Tushar Patel, 2026-12-10 (DECISION.md). Claude chat
+    proposed it on 2026-12-09; I reviewed and confirmed it.
 
 Not checked:
   From RECOVERY-REVIEW.md:

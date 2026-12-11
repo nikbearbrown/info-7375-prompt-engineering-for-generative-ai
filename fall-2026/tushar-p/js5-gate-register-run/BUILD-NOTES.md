@@ -12,7 +12,7 @@ choices for Tushar to review, not his decisions.
   the same way. The build also copied `config/boards.json` (runtime configuration the build manifest must
   include), `pytest.ini` and `tests/conftest.py` (JS4's offline socket guard). JS4's own tests and `demos/` were
   not copied: they test JS4 behavior, and the JS5 suite is new.
-- **`.venv`, same as JS4.** `/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 -m venv --without-pip .venv`
+- **`.venv`, same as JS4.** `python3.12 -m venv --without-pip .venv` (python3.12 from the python.org macOS installer; path removed 2026-12-11)
   (Python 3.12.10, the interpreter JS4 used), then the 21 installed distributions were copied from JS4's
   `.venv/lib/python3.12/site-packages`. No pip, no network. `anthropic==2.3.0` and `pytest==9.2.0` import. The
   gate never imports `anthropic`.

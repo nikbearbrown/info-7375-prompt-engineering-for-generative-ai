@@ -1,4 +1,4 @@
-> DRAFT by Claude Code, for Tushar's review
+> Drafted by Claude Code on 2026-12-09; reviewed and accepted by Tushar Patel on 2026-12-10.
 
 # 07 Evidence
 
@@ -22,6 +22,6 @@ The claim-by-claim map is [CLAIM-EVIDENCE.md](../CLAIM-EVIDENCE.md). This page l
 - `build-hash` = `e1b5834d…` (62 files).
 - The live packet fingerprint recomputed to `da676ddd…`.
 
-**Live outcome.** Live approval not completed; the gate refused APPROVE with a mismatched value (`f724adeb…`, the Stripe source-file hash), recorded LATER. No second attempt.
+**Live outcome.** Live approval not completed; the gate did not accept APPROVE with a mismatched value (`f724adeb…`, the Stripe source-file hash), recorded LATER. No second attempt.
 
 **Brief → evidence.** The brief's success condition ([01](01-brief.md)) needs one approved file. None exists. The evidence supports "the gate refused to write without an exact yes". It does not support "the shortlist was approved" ([CLAIM-EVIDENCE rows 25, 28](../CLAIM-EVIDENCE.md#the-live-run-2026-12-09)).
