@@ -8,6 +8,8 @@
 
 *(To write myself: dated entries on what I checked, changed, accepted, modified or rejected, and what is still unresolved. Prompts: the branch choice; reviewing batch 1 and how long it took; reading the verify v1.4 diff; each reviewer finding I rejected.)*
 
+**2026-12-11, finding-4 prediction and trigger.** Writing the prediction before running the test forced me to commit to how I thought the fingerprint worked instead of explaining it away after seeing the output. What surprised me was that P10 actually caught the "not stated" authorization against the citizenship requirement in Run A, while the approval fingerprint itself never noticed --persona changed between runs—and Run B only stopped because the created-at setup mistake left five items without rechecks for P9. Running commands from the parent INFO7375 folder instead of inside js5-gate-register-run also tripped me up again with module and git path errors.
+
 ## Session record (written by Claude, Opus 5.5, 2026-12-06/07; kept and labeled, not my words)
 
 Each entry: what happened → what was checked or changed → where to see it.

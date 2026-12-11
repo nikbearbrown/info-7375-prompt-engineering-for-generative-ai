@@ -150,8 +150,10 @@ batch 1 [64f159de9d54]: DEFERRED [SIMULATED APPROVAL, judged only because of --a
 
 *Written 2026-12-11.*
 
-> I predicted both runs would be APPROVED, but Run A came back ESCALATED because P10 flagged the missing citizenship field (even though P9 also deferred five items without rechecks, escalation takes priority). Run B came back DEFERRED: switching the persona cleared P10, and the only thing still blocking it was P9 because five items had no recheck after the proposal was built from my created-at setup mistake. What held from my prediction is that nothing caught the persona swap itself—the approval record still matched the batch fingerprint cleanly. Because the gate reads --persona when it runs instead of locking it into the approval, Run B would have gone straight to APPROVED if those rechecks had been in place.
+> I predicted both runs would be APPROVED, but Run A came back ESCALATED because P10 flagged that the persona's work authorization was "not stated" on a posting requiring citizenship (even though P9 also deferred five items without rechecks, escalation takes priority). Run B came back DEFERRED: switching the persona cleared P10, and the only thing still blocking it was P9 because five items had no recheck after the proposal was built from the created-at setup mistake. What held from my prediction is that nothing caught the persona swap itself—the approval record still matched the batch fingerprint cleanly. Because the gate reads --persona when it runs instead of locking it into the approval, Run B would have gone straight to APPROVED if those rechecks had been in place.
 
 ## Recovery, my decision
 
-> (fix it, for example by binding the persona's authorization into the proposal scope and fingerprint with a test written first, or leave it as a stated limit, and why)
+*Written 2026-12-11.* Decision: **leave it as a stated limit** (finding 4 is not fixed).
+
+> I'm leaving the persona-unbound fingerprint as a stated boundary limit instead of patching the code right now, because P10 still caught the authorization mismatch at run time, the persona file is only set by me locally, and keeping the code frozen avoids re-opening the verified test suite right before Sunday's deadline.
