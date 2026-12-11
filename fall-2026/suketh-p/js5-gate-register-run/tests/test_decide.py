@@ -78,6 +78,21 @@ class DecideTest(unittest.TestCase):
                                              "the decision", "  receipt: proposals/decisions.jsonl"]))
         self.assertFalse((self.root / "proposals/decisions").exists())
 
+    def test_root_runs_the_gate_in_another_folder_such_as_the_planted_one(self):
+        planted = self.root / "failure" / "planted"
+        (planted / "proposals").mkdir(parents=True)
+        (planted / "proposals" / "P-T.json").write_text(json.dumps(self.proposal), encoding="utf-8")
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            code = decide.main(["--root", str(planted), "--proposal", "proposals/P-T.json", *self.decision_args()],
+                               now=NOW)
+        self.assertEqual(code, 0)
+        self.assertEqual(printed.getvalue().splitlines()[0], "gate P-T: APPROVED")
+        self.assertTrue((planted / "approved/P-T.md").exists())
+        self.assertTrue((planted / "proposals/decisions/D-1.json").exists())
+        self.assertFalse((self.root / "approved").exists())
+        self.assertFalse((self.root / "proposals/decisions.jsonl").exists())
+
     def test_a_saved_decision_is_never_replaced(self):
         self.main(*self.decision_args())
         before = (self.root / "proposals/decisions/D-1.json").read_bytes()

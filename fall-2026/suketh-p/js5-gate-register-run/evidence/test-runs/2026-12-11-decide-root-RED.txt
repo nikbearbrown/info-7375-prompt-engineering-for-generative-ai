@@ -1,0 +1,55 @@
+$ date: 2026-12-11 11:44:39 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_decide -v   # RED: jobwatch/decide.py has no --root option yet
+test_a_decision_naming_another_fingerprint_is_refused_by_the_gate (tests.test_decide.DecideTest.test_a_decision_naming_another_fingerprint_is_refused_by_the_gate) ... ok
+test_a_matching_decision_is_saved_and_the_gate_publishes_once (tests.test_decide.DecideTest.test_a_matching_decision_is_saved_and_the_gate_publishes_once) ... ok
+test_a_saved_decision_is_never_replaced (tests.test_decide.DecideTest.test_a_saved_decision_is_never_replaced) ... ok
+test_root_runs_the_gate_in_another_folder_such_as_the_planted_one (tests.test_decide.DecideTest.test_root_runs_the_gate_in_another_folder_such_as_the_planted_one) ... usage: python3 -B -m jobwatch.decide [-h] --proposal PROPOSAL [--check]
+                                     [--decision-id DECISION_ID]
+                                     [--verdict {approve,refuse,defer}]
+                                     [--fingerprint FINGERPRINT]
+                                     [--acknowledge 'BOARD KEY'] [--note NOTE]
+                                     [--approver APPROVER]
+python3 -B -m jobwatch.decide: error: unrecognized arguments: --root /var/folders/qz/g8mnghw97m97_8yfp6lv1qc00000gn/T/tmps_ct1l2h/failure/planted
+ERROR
+test_without_a_decision_the_gate_waits_for_the_approver (tests.test_decide.DecideTest.test_without_a_decision_the_gate_waits_for_the_approver) ... ok
+
+======================================================================
+ERROR: test_root_runs_the_gate_in_another_folder_such_as_the_planted_one (tests.test_decide.DecideTest.test_root_runs_the_gate_in_another_folder_such_as_the_planted_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_decide.py", line 87, in test_root_runs_the_gate_in_another_folder_such_as_the_planted_one
+    code = decide.main(["--root", str(planted), "--proposal", "proposals/P-T.json", *self.decision_args()],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/decide.py", line 34, in main
+    args = parser.parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 1899, in parse_args
+    self.error(msg)
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2672, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "/opt/anaconda3/lib/python3.12/argparse.py", line 2659, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+FAILED (errors=1)
+exit=1
+$ python3 -B -W error -m unittest   # whole suite, Python 3.12.7
+ERROR: test_root_runs_the_gate_in_another_folder_such_as_the_planted_one (tests.test_decide.DecideTest.test_root_runs_the_gate_in_another_folder_such_as_the_planted_one)
+Ran 606 tests in 13.728s
+FAILED (errors=1)
+$ python3.10 -B -W error -m unittest   # whole suite, Python 3.10.19
+ERROR: test_root_runs_the_gate_in_another_folder_such_as_the_planted_one (tests.test_decide.DecideTest)
+Ran 606 tests in 14.520s
+FAILED (errors=1)
+$ python3.13 -B -W error -m unittest   # whole suite, Python 3.13.3
+ERROR: test_root_runs_the_gate_in_another_folder_such_as_the_planted_one (tests.test_decide.DecideTest.test_root_runs_the_gate_in_another_folder_such_as_the_planted_one)
+Ran 606 tests in 13.813s
+FAILED (errors=1)
+$ python3.14 -B -W error -m unittest   # whole suite, Python 3.14.6
+ERROR: test_root_runs_the_gate_in_another_folder_such_as_the_planted_one (tests.test_decide.DecideTest.test_root_runs_the_gate_in_another_folder_such_as_the_planted_one)
+Ran 606 tests in 14.279s
+FAILED (errors=1)
