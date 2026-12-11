@@ -23,7 +23,7 @@
 
 ## How
 
-- **By hand (me):** *not yet. See "Before I sign".*
+- **By hand (me):** on 2026-12-11 I ran the unit tests (`OK`), `agent.claimgraph` (19 claims: 19 supported, 0 not) and `agent.linkcheck` (87 links in 20 files: 87 ok, 0 failed) myself, from inside this folder. My command showed only the last lines of the test output, so the count of 108 comes from Claude's re-run the same day. The line "refusing to start: PAUSE file present" in that output comes from the test that checks the pause; there is no `PAUSE` file in the folder.
 - **By a test I wrote before reading Claude's code:** **none.** Claude wrote every test. Tests were committed before their code twice: the 31 gate tests (`3ef9edf`, before the gate code in `d44f6b1`) and the 3 relisted tests (`40d7375`, before the fix in `1b27160`). The tests in `test_js5.py` and `test_packet_tools.py` came after the code. My own advance contribution is the JS3 hand labels the evaluation set is built from.
 - **By recomputation:** the gate recomputes the fingerprint from raw files, not from the proposal (`agent/gate.py`). `agent.verify` re-derives every claim from raw responses. `agent.claimgraph` re-runs a check against each claim's record. `agent.linkcheck` opens every link target.
 - **With Claude's help:** Claude wrote APPROVAL.md, REGISTER.md, all JS5 code and tests, and the packet. It also ran the live run, the trigger and the demo, and launched the reviewer subagent. See `SOURCES.md`.
@@ -62,7 +62,7 @@
 
 ## Before I sign (my to-do)
 
-- [ ] Run `python3 -m unittest discover -s tests -t .`, `python3 -m agent.claimgraph` and `python3 -m agent.linkcheck` myself.
+- [x] Run `python3 -m unittest discover -s tests -t .`, `python3 -m agent.claimgraph` and `python3 -m agent.linkcheck` myself. *(done 2026-12-11)*
 - [x] Review batch 1 of Dec 7 for real (open each of the 8 postings) and run `python3 -m agent.approve out/run-20261207-045410Z --batch 1 --approver atharva` **before 2026-12-08 04:54 UTC** (11:54 pm Boston, Dec 7), then `python3 -m agent.gate out/run-20261207-045410Z --batch 1`. Time myself.
 - [x] Read the verify v1.4 diff and accept or reject it (2026-12-07: accepted with reservation).
 - [ ] Rule on each reviewer finding in `AUDIT_NOTE.md` (column "My ruling").
