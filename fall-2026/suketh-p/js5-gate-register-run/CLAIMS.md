@@ -25,6 +25,8 @@ python3 -I checks/claim_graph.py claims/graph-v0.json
 python3 -I checks/claim_graph.py claims/graph.json --mermaid
 ```
 
+On today's files the v0 check gives 36 supported and 9 not supported, not 37 and 8: one of its files has changed since. "After v1: two files that changed", below, says which, and how to rerun it on the files it was traced on.
+
 Each record names a file and the SHA-256 of that file as saved. Then it gives either a field and its value, which the check reads from the file again (`"measure": "length"` counts the items there), or a phrase the file must contain. The check marks a claim:
 
 - UNSUPPORTED when it lists no record;
@@ -40,7 +42,7 @@ A number is stated when it appears whole ("1,547" states 1547); any other value,
 | Report | Graph | Claims | Supported | Not supported | Log |
 |---|---|---|---|---|---|
 | v0, `claims/REPORT-v0.md` | `claims/graph-v0.json` | 45 | 37 | 8: 2 UNSUPPORTED, 6 MISMATCH | [2026-12-11-graph-v0-check.txt](evidence/claims/2026-12-11-graph-v0-check.txt), exit 1 |
-| v1, `REPORT.md` | `claims/graph.json` | 51 | 51 | 0 | [2026-12-11-graph-v1-check.txt](evidence/claims/2026-12-11-graph-v1-check.txt), exit 0 |
+| v1, `REPORT.md` | `claims/graph.json` | 51 | 51 | 0 | [2026-12-11-graph-v1-check.txt](evidence/claims/2026-12-11-graph-v1-check.txt), exit 0; after one record moved, [2026-12-11-graph-recheck.txt](evidence/claims/2026-12-11-graph-recheck.txt), exit 0 |
 
 v1's graph has 193 records in 52 files: 80 read a field, 113 look for a phrase. The two kinds of claim the brief names are there: the skip rate is C16 (the challenge set, 8 of 12) and C22 (the whole run, 1,547 of 1,830, 84.5%); liveness is C34 and C35 (the approved posting was live when it was approved) and C37 and C38 (R6 found every posting unchanged).
 
@@ -86,6 +88,19 @@ v1's rule for times follows from these four: EST only where a log's own date lin
 - C43 now reads "passes R4 (32 records), R5 (8) and R6 (8)"; v0 was written before R6.
 - C45 to C47: v0 C41 described the recovery before it happened ("The recovery is the student's: a check by hand of the planted run, then a rebuild with matching evidence, the check rerun, and a fresh decision"). v1 says the recovery followed the student's prediction (C45, traced to the prediction, the hold, the rebuild's check and the decision) and what happened (C46, C47). v1 does not claim the student's check by hand: no saved record shows it yet.
 - C50: v0 C44 said "the student reads the hedged passages by hand". Its record is a rule the student wrote in `APPROVAL.md`, so v1 says what the rule says: "under APPROVAL.md the student reviews the full wording of each hedged passage".
+
+## After v1: two files that changed
+
+Each record names its file's SHA-256, so a later change to the file breaks the record. That happened twice after the traces ([log](evidence/claims/2026-12-11-graph-recheck.txt)):
+
+- **v1 C19.** One of its records was a row of the test-run index, `evidence/test-runs/README.md`. The index gained two rows for the PAUSE fix in `053a84f4`, and the check found C19 BROKEN: 50 of 51 supported. The record now names the log that row described, [2026-12-11-postingchecks-RED.txt](evidence/test-runs/2026-12-11-postingchecks-RED.txt), which is not edited after it is saved, and the check finds all 51 supported again. No record of v1 names the index now.
+- **v0 C40.** Its records name `failure/planted/proposals/decisions.jsonl`, which gained a line when the student approved the rebuilt proposal (`2fc886d6`), after v0 was traced. v0's graph is kept as it was traced, so on today's files its check finds C40 BROKEN as well: 36 supported, 9 not supported. On the files of `02560a85`, where it was traced, it gives 37 and 8:
+
+```bash
+d=$(mktemp -d) && git archive 02560a85 | tar -x -C "$d" && (cd "$d" && python3 -I checks/claim_graph.py claims/graph-v0.json); rm -rf "$d"
+```
+
+The same would happen to v1's six records that name `proposals/decisions.jsonl` if the gate ran again: `jobwatch.decide` appends every outcome to that file, `--check` included. The README does not list it among the commands to rerun.
 
 ## What the check shows, and what it does not
 
@@ -199,7 +214,7 @@ flowchart LR
   C18 --> C18R4["FILTER.md<br>contains **The one change in v0.2.**"]
   C18 --> C18R5["proposals/P-2026-12-11-2.json<br>scope/filter/version = v0.2"]
   C19["C19: The checks added in JS5 skipped one of the three and escalated the other two on hedged sponsorship wording."]
-  C19 --> C19R1["evidence/test-runs/README.md<br>contains | [2026-12-11-postingchecks-RED.txt](2026-12-11-postingchecks-RED.txt) | `tests/test_postingchecks.py` (22 tests), before `jobwatch/postingchecks.py` existed |"]
+  C19 --> C19R1["evidence/test-runs/2026-12-11-postingchecks-RED.txt<br>contains tests.test_postingchecks -v # before jobwatch/postingchecks.py exists"]
   C19 --> C19R2["eval/RESULTS.md<br>contains Skipped by a check after the filter kept them or held them for review: 1."]
   C19 --> C19R3["eval/RESULTS.md<br>contains - E07: sponsorship wording is hedged"]
   C19 --> C19R4["eval/RESULTS.md<br>contains - E09: sponsorship wording is hedged"]
