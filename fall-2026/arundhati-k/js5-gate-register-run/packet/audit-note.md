@@ -63,4 +63,18 @@ Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-11 ~20:05 UTC, fresh subagent, did 
 ## 4. Gap Account — what a reviewer of that kind could never reach [ARUNDHATI]
 For each gap: would a better prompt, a second run or more evidence close it (contingent), or does it need me (situated)?
 
+> Draft pasted by Arundhati in chat, 2026-12-11, unchanged — a classification of the review's findings (the Gap Account
+> proper, what the review could NOT reach, is still to write):
+
+| Finding | Likely gap type |
+|---|---|
+| F1 | Implementation/evidence gap; requires code inspection and possibly a new test |
+| F2 | Implementation/evidence gap; requires URL binding and redirect tests |
+| F3 | Evaluation-method gap; requires better metrics and independent validation |
+| F4 | Historical evidence gap; requires timestamps and records |
+| F5 | Measurement gap; requires skip-reason breakdown |
+| F6 | Enforcement gap; requires an actual identity/authorization mechanism |
+| F7 | Situated privacy gap; requires your judgment about what personal data belongs in the project |
+| F8 | Mixed; investigate each subfinding separately |
+
 ## 5. Sign-off → [SIGNOFF.md](../SIGNOFF.md "Sign-off")
