@@ -69,4 +69,4 @@
 - [x] Make the decision and write the transfer reflection in my own words (`packet/10-transfer-reflection.md`). *(done 2026-12-11: narrow)*
 - [x] Write my own entries in `FRICTIONAL.md`. *(entries of 2026-12-07 and 2026-12-11)*
 
-**Signed or withheld:** ____________ (name, date)
+**Signed or withheld:** Signed: Atharva, 2026-12-11
