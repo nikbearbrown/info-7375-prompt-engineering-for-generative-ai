@@ -60,3 +60,21 @@ The same message advised running R3 and R4 later on Friday rather than right aft
 **What the reply covers.** R3 and R4 exactly as written, on Fri 2026-12-11: the run IDs, the boards, the addresses, the counts, the seed and the time limits. On the command line, R4's approval is `--approve 2026-12-11-lookups-1:32`. The reply does not cover the Friday shortlist lookups, the Saturday recheck, or any write to the memory file. Each of those needs its own request.
 
 **Ran:** nothing yet. The student's failure prediction comes first.
+
+## 2026-12-11 · R5 and R6: the first batch checked at its own addresses, then rechecked
+
+**Asked** by Claude Code in the chat on 2026-12-11, about 08:13 EST, in a list of every live run left. The question box read: "Approve R5 and R6 as written?" The two requests, word for word:
+
+> - **R5 `2026-12-11-shortlist-1`:** one read-only request to each Anthropic or Databricks posting in the gate's first batch, at its own address, to check it's still open.
+>   - At most 10 requests: one per second, 5 seconds each, one attempt each.
+>   - Linear postings are checked against today's download instead, because Linear has no single-posting address.
+>   - No change to the agent's memory file.
+> - **R6 `2026-12-11-recheck-1`** (or `2026-12-12-recheck-1` if it runs Saturday): the same requests as R5, once more, at least 3 hours after your gate decision. Same limits.
+
+**The student's reply**, received by 08:40:16 EST on 2026-12-11:
+
+> Approved
+
+**What the reply covers.** R5 and R6 exactly as written: the run IDs, the two Greenhouse boards, one request per posting in the gate's first batch, at most 10 requests each, the time limits, and for R6 the wait of at least 3 hours after the student's gate decision. On the command line, the approvals are `--approve 2026-12-11-shortlist-1:10` and `--approve 2026-12-11-recheck-1:10` (or `2026-12-12-recheck-1:10`). The reply does not cover any other posting, a second recheck, or any write to the memory file.
+
+**Ran:** nothing yet. R5 waits for the gate's first batch, and R6 for the student's gate decision.
