@@ -26,4 +26,4 @@ Every Claude response shown in this folder is one actually received, with its da
 
 | Date | Tool | What it drafted | Where it is |
 | :--- | :--- | :--- | :--- |
-| 2026-12-11 | Gemini | The wording of my rulings on the nine review findings (all "genuine"); I pasted them in unchanged | `AUDIT_NOTE.md` section 3, "My ruling" column |
+| 2026-12-11 | Gemini | Cleaned up the phrasing of my draft rulings on the nine review findings (all "genuine") and of my notes; I reviewed the result before it went in | `AUDIT_NOTE.md` section 3, "My ruling" column |

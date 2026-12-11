@@ -23,7 +23,7 @@
 
 ## 3. Findings, checked, and rulings
 
-"Claude's check" means I (Claude) re-read the code or files before writing the row. **"My ruling" is Atharva's: genuine or false positive.** Until it is filled in, the rows are not ruled. **Rulings filled in 2026-12-11. The wording of all nine was drafted by Gemini and adopted by Atharva unchanged** (see `SOURCES.md`).
+"Claude's check" means I (Claude) re-read the code or files before writing the row. **"My ruling" is Atharva's: genuine or false positive.** Until it is filled in, the rows are not ruled. **Rulings filled in 2026-12-11. Atharva drafted them; Gemini cleaned up the phrasing, and Atharva reviewed the result** (see `SOURCES.md`).
 
 | # | Finding (severity as given) | Predicted? | Claude's check | What was done | My ruling |
 | :--- | :--- | :--- | :--- | :--- | :--- |

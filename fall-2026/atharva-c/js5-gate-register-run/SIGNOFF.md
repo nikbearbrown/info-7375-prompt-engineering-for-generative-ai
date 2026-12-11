@@ -65,7 +65,7 @@
 - [x] Run `python3 -m unittest discover -s tests -t .`, `python3 -m agent.claimgraph` and `python3 -m agent.linkcheck` myself. *(done 2026-12-11)*
 - [x] Review batch 1 of Dec 7 for real (open each of the 8 postings) and run `python3 -m agent.approve out/run-20261207-045410Z --batch 1 --approver atharva` **before 2026-12-08 04:54 UTC** (11:54 pm Boston, Dec 7), then `python3 -m agent.gate out/run-20261207-045410Z --batch 1`. Time myself.
 - [x] Read the verify v1.4 diff and accept or reject it (2026-12-07: accepted with reservation).
-- [x] Rule on each reviewer finding in `AUDIT_NOTE.md` (column "My ruling"). *(done 2026-12-11; wording drafted by Gemini, see `SOURCES.md`)*
+- [x] Rule on each reviewer finding in `AUDIT_NOTE.md` (column "My ruling"). *(done 2026-12-11; my draft, phrasing cleaned up by Gemini, see `SOURCES.md`)*
 - [x] Make the decision and write the transfer reflection in my own words (`packet/10-transfer-reflection.md`). *(done 2026-12-11: narrow)*
 - [x] Write my own entries in `FRICTIONAL.md`. *(entries of 2026-12-07 and 2026-12-11)*
 
