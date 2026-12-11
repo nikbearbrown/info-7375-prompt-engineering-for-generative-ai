@@ -18,7 +18,8 @@ Left out: docstrings, and a function's closing `return None` (Python returns Non
 `pass` there changes nothing). One statement is kept on purpose although no test can notice
 it; KEPT names it and why, and if it survives it is printed as kept, not hidden.
 
-Usage, from the JS5 folder:  python3 -B evidence/test-runs/sweep_statements.py"""
+Usage, from the JS5 folder:  python3 -B evidence/test-runs/sweep_statements.py [module ...]
+(with modules named, only those are swept; their tests are the ones MODULES lists)"""
 
 import ast
 import os
@@ -37,6 +38,8 @@ MODULES = {
     "checks/validate_packet.py": "tests.test_validate_packet",
     "checks/packet_links.py": "tests.test_packet_links",
     "checks/claim_graph.py": "tests.test_claim_graph",
+    "jobwatch/gate.py": "tests.test_gate tests.test_gate_student",
+    "checks/select_eval_candidates.py": "tests.test_select_eval_candidates",
 }
 
 KEPT = {
@@ -98,7 +101,11 @@ def run_tests(command, copy, environment):
     return "passed" if done.returncode == 0 else "failed"
 
 
-def main():
+def main(names=()):
+    unknown = set(names) - set(MODULES)
+    if unknown:
+        print(f"not in MODULES: {sorted(unknown)}")
+        return 2
     survived = 0
     with tempfile.TemporaryDirectory() as tmp:
         blocker = Path(tmp) / "no-network"
@@ -111,7 +118,9 @@ def main():
         copy = Path(tmp) / "js5"
         shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns("runs", "replay", "__pycache__"))
         for module, tests in MODULES.items():
-            command = [*prefix, sys.executable, "-B", "-m", "unittest", tests]
+            if names and module not in names:
+                continue
+            command = [*prefix, sys.executable, "-B", "-m", "unittest", *tests.split()]
             if run_tests(command, copy, environment) != "passed":
                 print(f"{module}: its tests do not pass unchanged under the blocks; sweep stopped")
                 return 2
@@ -148,4 +157,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
