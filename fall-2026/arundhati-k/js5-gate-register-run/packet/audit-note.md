@@ -51,6 +51,15 @@ Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-11 ~20:05 UTC, fresh subagent, did 
 
 ## 3. My verdict on each finding (genuine / false positive, with the evidence I looked at) [ARUNDHATI]
 
+> Pasted by Arundhati in chat, 2026-12-11, unchanged (evidence lines still to add):
+
+| Finding | My assessment |
+|---|---|
+| F1 — Text change | Genuine |
+| F2 — URL not checked | Genuine |
+| F3 — Not independent / 216 → 1 | Genuine |
+| F4 — Dead before yes | Needs timestamp verification |
+
 ## 4. Gap Account — what a reviewer of that kind could never reach [ARUNDHATI]
 For each gap: would a better prompt, a second run or more evidence close it (contingent), or does it need me (situated)?
 
