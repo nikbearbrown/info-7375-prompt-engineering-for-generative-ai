@@ -11,8 +11,20 @@
   `jsagent5/proposal.py` (snapshot → filter → checks → proposal, no approval logic) and 6 fixture tests
   (`tests/test_proposal.py`, log `evidence/logs/01-proposal-tests.txt`). Not run on real data before APPROVAL.md.
 
+- 2026-12-04 note: `proposal.py` was written BEFORE APPROVAL.md existed (disclosed in its docstring). The gate code came
+  after my APPROVAL commit `3f6c3e4e`.
+- 2026-12-11: offered multiple-choice options in chat for APPROVAL §1–3, §6, §7 and the failure to trigger (I picked; the
+  reasons are my words). Wrote and tested `jsagent5/gate.py` (tests first: logs 02 → 03), `jsagent5/evaluate.py`,
+  `eval/cases.json` (picked the cases from the saved snapshots after my §5 categories; 3 SYNTHETIC), `run.py`,
+  `jsagent5/workplace.py` + survey (tests first: logs 05, 06, 07), the casebook text in CONTROLLED-FAILURE.md (facts from
+  the logs; field 5 observation is mine). Ran every command marked "run by Claude Code" in `evidence/runs/` and
+  `evidence/eval/`. Never ran `decide`: every decision in `approvals/approvals.jsonl` was typed by me at my terminal.
+
 ## Other AI tools
-- **[ARUNDHATI]** (e.g. ChatGPT: which files, what it did)
+- **ChatGPT** (2026-12-11): helped me draft and organize the workplace review text in
+  `evidence/workplace/REVIEW-arundhati-2026-12-11.md`. I chose the verdict (keep the fix, keep stripe:8352150 as a
+  negative case, treat the API gap as an evidence-source limitation).
+- **[ARUNDHATI]** anything else ChatGPT (or another tool) helped with — which file, what it did
 
 ## What I did
 - **[ARUNDHATI]**
