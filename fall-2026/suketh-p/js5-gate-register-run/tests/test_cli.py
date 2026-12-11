@@ -50,6 +50,15 @@ class CliTest(unittest.TestCase):
         self.assertEqual(self.transport.calls, [])
         self.assertFalse((self.project.root / "runs").exists())
 
+    def test_a_pause_file_stops_a_board_run_before_any_request(self):
+        # REGISTER.md: "I can pause collection and publication with `PAUSE`."
+        (self.project.root / "PAUSE").write_text("paused by the owner\n", encoding="utf-8")
+        code, out = self.main("run", "--run-id", "R1", "--approve-state", "R1:state/state.json")
+        self.assertEqual(code, 1, out)
+        self.assertIn("paused", out)
+        self.assertEqual(self.transport.calls, [])
+        self.assertFalse((self.project.root / "runs").exists())
+
     def test_verify_checks_each_raw_body_against_its_recorded_hash(self):
         self.main("run", "--run-id", "R1", "--approve-state", "R1:state/state.json")
         code, out = self.main("verify", "runs/R1")

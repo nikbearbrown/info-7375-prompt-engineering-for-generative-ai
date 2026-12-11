@@ -265,6 +265,17 @@ class RunTest(unittest.TestCase):
         self.assertEqual(result["status"], "refused")
         self.assertEqual(transport.calls, [])
 
+    def test_a_pause_file_stops_the_run_before_any_request(self):
+        # REGISTER.md: "I can pause collection and publication with `PAUSE`."
+        self.write_plan(literal_plan())
+        (self.root / "PAUSE").write_text("paused by the owner\n", encoding="utf-8")
+        transport = self.transport()
+        result = self.run_lookup(lookup.LookupApproval("L1", 32), transport)
+        self.assertEqual(result["status"], "refused")
+        self.assertIn("paused", result["reason"])
+        self.assertEqual(transport.calls, [])
+        self.assertFalse((self.root / "runs" / "L1" / "trace.json").exists())
+
     def test_trace_and_results_are_written(self):
         self.write_plan(literal_plan())
         self.run_lookup(lookup.LookupApproval("L1", 32), self.transport())
