@@ -6,8 +6,6 @@
 
 **2026-12-07, verify v1.4 fix (`1b27160`).** My ruling: accept with reservation — the cross-run recount logic is right, keeps the original WITHHELD verify.json intact, and passed 151/151 on real data, though P8 trusting reverify-v1.4.json by filename without provenance or run-hash verification remains a known limit.
 
-*(To write myself: dated entries on what I checked, changed, accepted, modified or rejected, and what is still unresolved. Prompts: the branch choice; reviewing batch 1 and how long it took; reading the verify v1.4 diff; each reviewer finding I rejected.)*
-
 **2026-12-11, finding-4 prediction and trigger.** Writing the prediction before running the test forced me to commit to how I thought the fingerprint worked instead of explaining it away after seeing the output. What surprised me was that P10 actually caught the "not stated" authorization against the citizenship requirement in Run A, while the approval fingerprint itself never noticed --persona changed between runs—and Run B only stopped because the created-at setup mistake left five items without rechecks for P9. Running commands from the parent INFO7375 folder instead of inside js5-gate-register-run also tripped me up again with module and git path errors.
 
 ## Session record (written by Claude, Opus 5.5, 2026-12-06/07; kept and labeled, not my words)
@@ -33,5 +31,9 @@ Each entry: what happened → what was checked or changed → where to see it.
 
 ## Still open
 
-- Batch 1 approved by me on 2026-12-07 (gate `APPROVED` 05:57:41 UTC). Batches 2 and 3 not reviewed.
-- My review of verify v1.4, my rulings on the audit findings, my decision, and my transfer reflection.
+*Updated 2026-12-11.*
+
+- Batches 2 and 3 of Dec 7 were never reviewed; batch 1 is the only real approval (2026-12-07, gate `APPROVED` 05:57:41 UTC).
+- Reviewer finding 4 (persona not in the fingerprint) is left as a stated limit, not fixed (`CONTROLLED_FAILURE.md`, 2026-12-11).
+- P8 trusts `reverify-v1.4.json` by file name, without provenance (my reservation on verify v1.4).
+- Done since the first version of this list: my review of verify v1.4 (12-07), my rulings on the findings, my decision and my transfer reflection (12-11).

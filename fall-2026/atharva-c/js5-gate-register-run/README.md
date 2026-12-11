@@ -66,9 +66,12 @@ To pause the agent, create a file named `PAUSE` in this folder. The run and the 
 | 04:54:10 | **Live** run | 422 postings; verify **WITHHELD** (relisted gap) | `out/run-20261207-045410Z/` |
 | 04:54:57–04:55:03 | Proposal (18 in 3 batches, 2 escalated), control recheck, gate | 8/8 live, unchanged; `REFUSED` (P8) | same folder |
 | 04:55:15–45 | **Trigger:** Nov 30 list + simulated old yes | `REFUSED`: expiry; on today's list P2/P3/P4/P5 | `CONTROLLED_FAILURE.md` |
-| Dec 7 | verify v1.4 (tests first), re-verification | 151/151; batch 1 → `DEFERRED` (awaits me) | `40d7375` → `1b27160` |
+| Dec 7 | verify v1.4 (tests first), re-verification | 151/151; batch 1 → `DEFERRED` (awaited my review) | `40d7375` → `1b27160` |
 | Dec 7 | Claim graph, orphan removed; packet; link check | 19/19 supported; links checked | `CLAIM_GRAPH.md`, `out/linkcheck.txt` |
-| Dec 7 | Claude reviewer subagent (fresh context) | findings and my rulings | `review/`, `AUDIT_NOTE.md` |
+| Dec 7 | Claude reviewer subagent (fresh context) | 9 findings | `review/`, `AUDIT_NOTE.md` |
+| 05:56:59–05:57:41 | **My real approval** of batch 1 (`agent.approve`, 8/8 reviewed, about 25 min, estimated), then the gate | `APPROVED` (v1.2) → `approved/480573eeaf24….json` | `76aff54` |
+| Dec 11 | My finding-4 prediction committed, then the trigger I ran (simulated approval and clock, no network): same batch, only `--persona` differs | run A `ESCALATED` (P10), run B `DEFERRED` (P10 gone) | `ff018a1` → `bf37643`, `CONTROLLED_FAILURE.md` |
+| Dec 11 | My rulings on the 9 findings; my decision (narrow) and transfer reflection; my re-run of tests, claim graph and link check | all 9 genuine; tests OK, 19/19 claims, 87/87 links | `cea3231`, `ce7992d`, `051915d` |
 
 ## Requirement map
 

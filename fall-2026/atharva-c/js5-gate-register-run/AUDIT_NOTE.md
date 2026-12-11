@@ -41,6 +41,8 @@
 
 ## 4. The Gap Account: what a reviewer of this kind could never reach
 
+*Drafted by Claude (Opus 5.5) on 2026-12-07.*
+
 This reviewer was the same model family as the author, ran inside the repository, made no network calls, and saw only files.
 
 1. **The world.** It cannot know whether the postings say what the files say, or whether a 200 means the application is open. It said so itself.
