@@ -43,6 +43,20 @@ In the lookup logs, the `plan …` and `refused: …` lines after unittest's sum
 | [2026-12-11-eval-candidates-tests-after.txt](2026-12-11-eval-candidates-tests-after.txt) | the selector tests, 4 of them written after the code, then the whole suite | 10:14:24 | `7c889f08` | 10 OK; 550 OK on each version |
 | [2026-12-11-eval-candidates-refactor.txt](2026-12-11-eval-candidates-refactor.txt) | the selector tests after a refactor (main() no longer ends with `return 0`), the whole suite, then the real candidates regenerated into a scratch folder with the network blocked and compared with the committed ones | 10:15:41 | `e6f7d192` | 10 OK; 550 OK on each version; both files identical byte for byte |
 | [2026-12-11-statement-sweep-4.txt](2026-12-11-statement-sweep-4.txt) | sweep_statements.py as committed in `d297a3ca`: all seven JS5 modules | 10:16:51 | code at `e6f7d192` | none survive: 675 of 676 statements caught (4 by the 60-second limit), 1 kept on purpose, printed in the log |
+| [2026-12-11-postingchecks-RED.txt](2026-12-11-postingchecks-RED.txt) | `tests/test_postingchecks.py` (22 tests), before `jobwatch/postingchecks.py` existed | 11:01:35 | `3b4329d8` | fails: the module does not exist |
+| [2026-12-11-postingchecks-GREEN.txt](2026-12-11-postingchecks-GREEN.txt) | the 22 tests, then the whole suite on Python 3.12.7, 3.10.19, 3.13.3 and 3.14.6 | 11:03:17 | `fbe3d627` | 22 OK; 572 OK on each version |
+| [2026-12-11-evalscore-RED.txt](2026-12-11-evalscore-RED.txt) | `tests/test_evalscore.py` (11 tests), before `jobwatch/evalscore.py` existed | 11:14:06 | `7022bb16` | fails: the module does not exist |
+| [2026-12-11-evalscore-GREEN.txt](2026-12-11-evalscore-GREEN.txt) | the 11 tests, one expectation corrected (E05's reasons also carry the silent-sponsorship note), then the whole suite | 11:16:06 | `b9cc81d4` | 11 OK; 583 OK on each version |
+| [2026-12-11-propose-RED.txt](2026-12-11-propose-RED.txt) | `tests/test_propose.py` (8 tests), before `jobwatch/propose.py` existed | 11:19:52 | `102f6798` | fails: the module does not exist |
+| [2026-12-11-propose-GREEN.txt](2026-12-11-propose-GREEN.txt) | the 8 tests, then the whole suite | 11:22:14 | `62be1c9d` | 8 OK; 591 OK on each version |
+| [2026-12-11-lookup-batch-RED.txt](2026-12-11-lookup-batch-RED.txt) | `tests/test_lookup_batch.py` (4 tests), before `lookup plan-batch` existed | 11:24:52 | `3d7c96ae` | 4 errors: no plan-batch command |
+| [2026-12-11-lookup-batch-GREEN.txt](2026-12-11-lookup-batch-GREEN.txt) | the 4 tests, then the whole suite | 11:26:14 | `ccc797f5` | 4 OK; 595 OK on each version |
+| [2026-12-11-decide-RED.txt](2026-12-11-decide-RED.txt) | `tests/test_decide.py` (4 tests), before `jobwatch/decide.py` existed | 11:28:28 | `436be480` | fails: the module does not exist |
+| [2026-12-11-decide-GREEN.txt](2026-12-11-decide-GREEN.txt) | the 4 tests, one expectation corrected (--check also gives the unacknowledged-silence reason), then the whole suite | 11:29:47 | `6b0a9d30` | 4 OK; 599 OK on each version |
+| [2026-12-11-lookup-check-RED.txt](2026-12-11-lookup-check-RED.txt) | `tests/test_lookup_check.py` (6 tests), before `checks/lookup_check.py` existed | 11:40:43 | `14ed4f03` | 5 failures and 1 error: no script |
+| [2026-12-11-lookup-check-GREEN.txt](2026-12-11-lookup-check-GREEN.txt) | the 6 tests, then the whole suite | 11:42:09 | `b13042a0` | 6 OK; 605 OK on each version |
+| [2026-12-11-decide-root-RED.txt](2026-12-11-decide-root-RED.txt) | `tests/test_decide.py` with 1 new test, before `--root` existed | 11:44:39 | `29ce6d94` | 1 error: argparse rejects --root |
+| [2026-12-11-decide-root-GREEN.txt](2026-12-11-decide-root-GREEN.txt) | the 5 decide tests, then the whole suite | 11:45:46 | `12893e08` | 5 OK; 606 OK on each version |
 
 ## What the history shows
 
