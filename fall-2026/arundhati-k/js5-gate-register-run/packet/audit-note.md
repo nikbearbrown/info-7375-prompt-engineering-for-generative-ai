@@ -92,4 +92,19 @@ For each gap: would a better prompt, a second run or more evidence close it (con
 | F7 | Situated privacy gap; requires your judgment about what personal data belongs in the project |
 | F8 | Mixed; investigate each subfinding separately |
 
+### Gap Account — what the review could not reach
+
+> Pasted by Arundhati in chat, 2026-12-11. Items 2 and 5 reworded to the persona per my F7 choice (marked); otherwise
+> unchanged. Drafting help: **[ARUNDHATI — ChatGPT? say so in SOURCES]**
+
+1. **Posting closure (stripe:8421434):** The review could establish that the posting returned 404 at the recorded time, but could not establish the actual reason for closure or independently reconstruct its full availability history. *Contingent* — additional historical evidence may help.
+
+2. **Hybrid location suitability:** The review could identify San Francisco hybrid roles, but could not decide whether their location and attendance requirements fit ~~my~~ *the persona's (Rohan's)* Boston-based co-op search. *Situated* — requires my decision.
+
+3. **Human approval:** The review could inspect the username and terminal check, but could not establish who physically entered the approval. *Situated/enforcement* — requires stronger identity controls to verify.
+
+4. **Live page versus API:** The API-only review could not see remote-location information that the live Stripe page displayed for Canada and the United States. *Contingent* — an additional approved evidence source could close this gap.
+
+5. **Personal suitability:** The review could inspect job requirements, but could not decide ~~my individual~~ *the persona's* F-1/CPT eligibility or make ~~my~~ *the* Northeastern co-op decisions. *Situated* — requires my judgment and, where necessary, university confirmation.
+
 ## 5. Sign-off → [SIGNOFF.md](../SIGNOFF.md "Sign-off")
