@@ -1,0 +1,543 @@
+{
+ "id": "P-2026-12-11-1",
+ "action": "add these postings to the local list of postings to check by hand for the fictional persona; the agent applies to nothing",
+ "target": "approved/P-2026-12-11-1.md",
+ "reason": "proposed for checking by hand; each posting carries its checks and their evidence",
+ "effects": "writes approved/P-2026-12-11-1.md once and appends a receipt to proposals/decisions.jsonl; sends, submits and applies to nothing",
+ "evidence": [
+  {
+   "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+   "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5"
+  },
+  {
+   "path": "runs/2026-12-11-live-1/raw/greenhouse-databricks.body.gz",
+   "sha256": "eca8c538542fae2497e593bf01072c25cdab385afa13560c6789d1cd5fa2c026"
+  },
+  {
+   "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-anthropic-4613568008.body.gz",
+   "sha256": "5e2bcced71716e0ffb4c133222de87d2f7de8c03e2638f950bd73a6e4f56c8f1"
+  },
+  {
+   "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-anthropic-5198108008.body.gz",
+   "sha256": "d8a53b170cfa1f09dbce75aec03da2ab3da84cfe0e3d8245900de1a3653ca45d"
+  },
+  {
+   "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-anthropic-5224564008.body.gz",
+   "sha256": "d7228af605b187d5a1ad0fecc441ed042669356d481daca2dfaa90f16f4f9a64"
+  },
+  {
+   "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-anthropic-5364804008.body.gz",
+   "sha256": "702de02f1b8d0a290c11383cc766908ba2405b44463d66d6f49790e903696a65"
+  },
+  {
+   "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-anthropic-5424111008.body.gz",
+   "sha256": "ca0a031826e366cfd63ae7b829a7133a120a18e8977268a22be147872872d916"
+  },
+  {
+   "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-anthropic-5437172008.body.gz",
+   "sha256": "48ab65a149db171ab624d4747aacfb17b69653858aa94bc987b776a235147645"
+  },
+  {
+   "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-anthropic-5462966008.body.gz",
+   "sha256": "b70243d7588b93d927faca09478ea0cd5f6aa349ee3334d32b1ca26be4899456"
+  },
+  {
+   "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-databricks-8546367002.body.gz",
+   "sha256": "c545631910d607e8688b3a69c9dbf69c5dd2502b1d5f89f6796625509d3bc27e"
+  }
+ ],
+ "rollback": "mark the published list superseded and keep its decision receipt; the written list is never edited or deleted",
+ "scope": {
+  "boards": [
+   "ashby/linear",
+   "greenhouse/anthropic",
+   "greenhouse/databricks"
+  ],
+  "capture": {
+   "run": "runs/2026-12-11-live-1",
+   "captured_at": {
+    "ashby/linear": "2026-12-11T14:42:39Z",
+    "greenhouse/anthropic": "2026-12-11T14:42:38Z",
+    "greenhouse/databricks": "2026-12-11T14:42:39Z"
+   }
+  },
+  "filter": {
+   "version": "v0.2",
+   "audit": "audit/2026-12-11-live-1-v0.2/audit.jsonl",
+   "sha256": "1bd3871d480ff968d753f3b617deb50dd5abb83d1ac92267dcf974d56088d5a1"
+  },
+  "persona": {
+   "path": "persona/alex_morgan.json",
+   "sha256": "510975d64e94718d0d46bf592db2f3219baaa242e23287434885df2d396fa5b3"
+  },
+  "queue": {
+   "path": "proposals/queue-2026-12-11-live-1.json",
+   "sha256": "8e6f9e573be90032e6b02fbb052987643cfc2cf5f11fd9a27a989969404c9840"
+  },
+  "lookups": [
+   "runs/2026-12-11-lookups-1",
+   "runs/2026-12-11-shortlist-1"
+  ]
+ },
+ "issued_at": "2026-12-11T16:27:52Z",
+ "expires_at": "2026-12-12T16:27:52Z",
+ "batch": {
+  "index": 1,
+  "size": 8,
+  "queue_total": 30,
+  "deferred_keys": [
+   "greenhouse/anthropic 4017331008",
+   "greenhouse/anthropic 4020350008",
+   "greenhouse/anthropic 4631822008",
+   "greenhouse/anthropic 4951814008",
+   "greenhouse/anthropic 4952051008",
+   "greenhouse/anthropic 4973067008",
+   "greenhouse/anthropic 5265365008",
+   "greenhouse/anthropic 5283063008",
+   "greenhouse/anthropic 5285246008",
+   "greenhouse/anthropic 5412334008",
+   "greenhouse/anthropic 5459191008",
+   "greenhouse/anthropic 5463598008",
+   "greenhouse/anthropic 5468947008",
+   "greenhouse/anthropic 5485188008",
+   "greenhouse/anthropic 5487188008",
+   "greenhouse/anthropic 5489567008",
+   "greenhouse/anthropic 5500970008",
+   "greenhouse/anthropic 5501536008",
+   "greenhouse/anthropic 5501564008",
+   "greenhouse/anthropic 5503755008",
+   "greenhouse/anthropic 5506000008",
+   "greenhouse/anthropic 5506813008"
+  ]
+ },
+ "items": [
+  {
+   "board": "greenhouse/anthropic",
+   "key": "4613568008",
+   "title": "Research Engineer, Machine Learning (Reinforcement Learning) ",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/4613568008",
+   "content_sha256": "8c1a4aea8e5850a9914e14643bcdc13897a8446e615eff5624e97fa00bff4c7f",
+   "checks": {
+    "live": {
+     "status": "live",
+     "checked_at": "2026-12-11T16:27:38Z",
+     "evidence": {
+      "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-anthropic-4613568008.body.gz",
+      "sha256": "5e2bcced71716e0ffb4c133222de87d2f7de8c03e2638f950bd73a6e4f56c8f1",
+      "field": "id"
+     }
+    },
+    "location": {
+     "status": "match",
+     "passage": "San Francisco, CA | New York City, NY",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[450].location.name"
+     }
+    },
+    "authorization": {
+     "status": "hedged",
+     "passage": "However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[450].content",
+      "span": [
+       4999,
+       5088
+      ]
+     }
+    },
+    "pay": {
+     "status": "stated",
+     "passage": "$500,000 — $850,000 USD",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[450].content",
+      "span": [
+       4387,
+       4410
+      ]
+     }
+    }
+   }
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5198108008",
+   "title": "Research Engineer, Machine Learning (RL Velocity)",
+   "location": "Remote-Friendly (Travel-Required) | San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5198108008",
+   "content_sha256": "86164f982248b6eb576d688de28ea429fb0de64e4b1149a6fb883ba9b7128cbc",
+   "checks": {
+    "live": {
+     "status": "live",
+     "checked_at": "2026-12-11T16:27:39Z",
+     "evidence": {
+      "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-anthropic-5198108008.body.gz",
+      "sha256": "d8a53b170cfa1f09dbce75aec03da2ab3da84cfe0e3d8245900de1a3653ca45d",
+      "field": "id"
+     }
+    },
+    "location": {
+     "status": "match",
+     "passage": "Remote-Friendly (Travel-Required) | San Francisco, CA | New York City, NY",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[451].location.name"
+     }
+    },
+    "authorization": {
+     "status": "hedged",
+     "passage": "However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[451].content",
+      "span": [
+       3130,
+       3219
+      ]
+     }
+    },
+    "pay": {
+     "status": "stated",
+     "passage": "$500,000 — $850,000 USD",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[451].content",
+      "span": [
+       2518,
+       2541
+      ]
+     }
+    }
+   }
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5224564008",
+   "title": "Performance Engineer, Inference Systems",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5224564008",
+   "content_sha256": "2fe9277669c623105210953aa599848b4e3553a983c8efc998c44824f4de4ced",
+   "checks": {
+    "live": {
+     "status": "live",
+     "checked_at": "2026-12-11T16:27:40Z",
+     "evidence": {
+      "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-anthropic-5224564008.body.gz",
+      "sha256": "d7228af605b187d5a1ad0fecc441ed042669356d481daca2dfaa90f16f4f9a64",
+      "field": "id"
+     }
+    },
+    "location": {
+     "status": "match",
+     "passage": "San Francisco, CA | New York City, NY | Seattle, WA",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[381].location.name"
+     }
+    },
+    "authorization": {
+     "status": "hedged",
+     "passage": "However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[381].content",
+      "span": [
+       5867,
+       5956
+      ]
+     }
+    },
+    "pay": {
+     "status": "stated",
+     "passage": "$350,000 — $850,000 USD",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[381].content",
+      "span": [
+       5255,
+       5278
+      ]
+     }
+    }
+   }
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5364804008",
+   "title": "Machine Learning Infrastructure Engineer, Safeguards Research",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5364804008",
+   "content_sha256": "645313c3038eb748d99a80c0e5dc7c7f380f87dadbb76de3e137322fef51f87b",
+   "checks": {
+    "live": {
+     "status": "live",
+     "checked_at": "2026-12-11T16:27:41Z",
+     "evidence": {
+      "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-anthropic-5364804008.body.gz",
+      "sha256": "702de02f1b8d0a290c11383cc766908ba2405b44463d66d6f49790e903696a65",
+      "field": "id"
+     }
+    },
+    "location": {
+     "status": "match",
+     "passage": "San Francisco, CA | New York City, NY",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[313].location.name"
+     }
+    },
+    "authorization": {
+     "status": "hedged",
+     "passage": "However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[313].content",
+      "span": [
+       4489,
+       4578
+      ]
+     }
+    },
+    "pay": {
+     "status": "stated",
+     "passage": "$350,000 — $500,000 USD",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[313].content",
+      "span": [
+       3877,
+       3900
+      ]
+     }
+    }
+   }
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5424111008",
+   "title": "Recruiting Analytics Data Engineer ",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5424111008",
+   "content_sha256": "155848764b2d757c3bc11016619b48ea77b43c36b296ef49971d20b3bb60b715",
+   "checks": {
+    "live": {
+     "status": "live",
+     "checked_at": "2026-12-11T16:27:42Z",
+     "evidence": {
+      "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-anthropic-5424111008.body.gz",
+      "sha256": "ca0a031826e366cfd63ae7b829a7133a120a18e8977268a22be147872872d916",
+      "field": "id"
+     }
+    },
+    "location": {
+     "status": "match",
+     "passage": "San Francisco, CA | New York City, NY | Seattle, WA",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[427].location.name"
+     }
+    },
+    "authorization": {
+     "status": "hedged",
+     "passage": "However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[427].content",
+      "span": [
+       4429,
+       4518
+      ]
+     }
+    },
+    "pay": {
+     "status": "stated",
+     "passage": "$285,000 — $380,000 USD",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[427].content",
+      "span": [
+       3817,
+       3840
+      ]
+     }
+    }
+   }
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5437172008",
+   "title": "Applied AI Engineer, Beneficial Deployments, Life Sciences (Molecular Design)",
+   "location": "San Francisco, CA | New York City, NY",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5437172008",
+   "content_sha256": "aa3cd6f4da0b1a21b0b57843538e0280e7b5c9624ec01a567be735b2e818af70",
+   "checks": {
+    "live": {
+     "status": "live",
+     "checked_at": "2026-12-11T16:27:43Z",
+     "evidence": {
+      "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-anthropic-5437172008.body.gz",
+      "sha256": "48ab65a149db171ab624d4747aacfb17b69653858aa94bc987b776a235147645",
+      "field": "id"
+     }
+    },
+    "location": {
+     "status": "match",
+     "passage": "San Francisco, CA | New York City, NY",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[69].location.name"
+     }
+    },
+    "authorization": {
+     "status": "hedged",
+     "passage": "However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[69].content",
+      "span": [
+       4293,
+       4382
+      ]
+     }
+    },
+    "pay": {
+     "status": "stated",
+     "passage": "$280,000 — $320,000 USD",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[69].content",
+      "span": [
+       3681,
+       3704
+      ]
+     }
+    }
+   }
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5462966008",
+   "title": "Security Data Engineer",
+   "location": "Remote-Friendly (Travel Required) | San Francisco, CA",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5462966008",
+   "content_sha256": "3107c9c0645a1dc48f6de19c2b9e3d49cbdd346953862ec03d10b73478f97c38",
+   "checks": {
+    "live": {
+     "status": "live",
+     "checked_at": "2026-12-11T16:27:44Z",
+     "evidence": {
+      "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-anthropic-5462966008.body.gz",
+      "sha256": "b70243d7588b93d927faca09478ea0cd5f6aa349ee3334d32b1ca26be4899456",
+      "field": "id"
+     }
+    },
+    "location": {
+     "status": "match",
+     "passage": "Remote-Friendly (Travel Required) | San Francisco, CA",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[503].location.name"
+     }
+    },
+    "authorization": {
+     "status": "hedged",
+     "passage": "However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[503].content",
+      "span": [
+       6362,
+       6451
+      ]
+     }
+    },
+    "pay": {
+     "status": "stated",
+     "passage": "$320,000 — $405,000 USD",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+      "sha256": "a21860c24166d8e7721a453bf9f792064891a8ff8dea8cdd2463a01dd76a65a5",
+      "field": "jobs[503].content",
+      "span": [
+       5750,
+       5773
+      ]
+     }
+    }
+   }
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8546367002",
+   "title": "AI Engineer – Forward Deployed Engineering (AI FDE)",
+   "location": "United States",
+   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8546367002",
+   "content_sha256": "e2ce9d99a422fe9ab10e5343c6f48c0018e93d1c87c0cf436394acef02ec6d32",
+   "checks": {
+    "live": {
+     "status": "live",
+     "checked_at": "2026-12-11T16:27:45Z",
+     "evidence": {
+      "path": "runs/2026-12-11-shortlist-1/raw/greenhouse-databricks-8546367002.body.gz",
+      "sha256": "c545631910d607e8688b3a69c9dbf69c5dd2502b1d5f89f6796625509d3bc27e",
+      "field": "id"
+     }
+    },
+    "location": {
+     "status": "match",
+     "passage": "United States",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-databricks.body.gz",
+      "sha256": "eca8c538542fae2497e593bf01072c25cdab385afa13560c6789d1cd5fa2c026",
+      "field": "jobs[9].location.name"
+     }
+    },
+    "authorization": {
+     "status": "silent",
+     "passage": "",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-databricks.body.gz",
+      "sha256": "eca8c538542fae2497e593bf01072c25cdab385afa13560c6789d1cd5fa2c026",
+      "field": "jobs[9].content"
+     }
+    },
+    "pay": {
+     "status": "stated",
+     "passage": "$182,000 — $250,208 USD",
+     "evidence": {
+      "path": "runs/2026-12-11-live-1/raw/greenhouse-databricks.body.gz",
+      "sha256": "eca8c538542fae2497e593bf01072c25cdab385afa13560c6789d1cd5fa2c026",
+      "field": "jobs[9].content",
+      "span": [
+       3534,
+       3557
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

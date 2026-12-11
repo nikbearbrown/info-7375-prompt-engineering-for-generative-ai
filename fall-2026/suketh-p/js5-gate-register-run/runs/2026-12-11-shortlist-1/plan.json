@@ -1,0 +1,72 @@
+{
+ "schema": "jobwatch-lookup-plan/1",
+ "run_id": "2026-12-11-shortlist-1",
+ "rule": "GET https://boards-api.greenhouse.io/v1/boards/{anthropic|databricks}/jobs/{numeric id}; no query string; one request per second; 5 s each; one attempt; no redirects followed",
+ "selection": "the Greenhouse postings of batch 1 in the queue, in queue order",
+ "max_requests": 8,
+ "inputs": {
+  "queue": {
+   "path": "proposals/queue-2026-12-11-live-1.json",
+   "sha256": "8e6f9e573be90032e6b02fbb052987643cfc2cf5f11fd9a27a989969404c9840"
+  },
+  "batch": 1
+ },
+ "items": [
+  {
+   "board": "greenhouse/anthropic",
+   "key": "4613568008",
+   "role": "shortlisted",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/4613568008",
+   "remembered_listed_at": null
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5198108008",
+   "role": "shortlisted",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5198108008",
+   "remembered_listed_at": null
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5224564008",
+   "role": "shortlisted",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5224564008",
+   "remembered_listed_at": null
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5364804008",
+   "role": "shortlisted",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5364804008",
+   "remembered_listed_at": null
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5424111008",
+   "role": "shortlisted",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5424111008",
+   "remembered_listed_at": null
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5437172008",
+   "role": "shortlisted",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5437172008",
+   "remembered_listed_at": null
+  },
+  {
+   "board": "greenhouse/anthropic",
+   "key": "5462966008",
+   "role": "shortlisted",
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5462966008",
+   "remembered_listed_at": null
+  },
+  {
+   "board": "greenhouse/databricks",
+   "key": "8546367002",
+   "role": "shortlisted",
+   "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8546367002",
+   "remembered_listed_at": null
+  }
+ ]
+}

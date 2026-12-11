@@ -1,0 +1,7 @@
+$ date: 2026-12-11 11:27:52 EST
+$ python3 --version: Python 3.12.7
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -B -m jobwatch.propose proposal --id P-2026-12-11-1 --queue proposals/queue-2026-12-11-live-1.json --batch 1 --lookups runs/2026-12-11-lookups-1 --lookups runs/2026-12-11-shortlist-1 --persona persona/alex_morgan.json --out proposals   # proposal 1: batch 1 with the R5 evidence, offline
+proposal P-2026-12-11-1: batch 1, 8 postings of 30 in the queue; expires 2026-12-12T16:27:52Z
+  fingerprint (SHA-256): 0e6adf12fbe3142d2a24f533b959274353b83012e2249a23089c649d5fdc47f5
+  written: proposals/P-2026-12-11-1.json, proposals/P-2026-12-11-1.md
+exit=0

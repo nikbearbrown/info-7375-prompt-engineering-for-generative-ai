@@ -80,4 +80,7 @@ The same message advised running R3 and R4 later on Friday rather than right aft
 
 **What the reply covers.** R5 and R6 exactly as written: the run IDs, the two Greenhouse boards, one request per posting in the gate's first batch, at most 10 requests each, the time limits, and for R6 the wait of at least 3 hours after the student's gate decision. On the command line, the approvals are `--approve 2026-12-11-shortlist-1:10` and `--approve 2026-12-11-recheck-1:10` (or `2026-12-12-recheck-1:10`). The reply does not cover any other posting, a second recheck, or any write to the memory file.
 
-**Ran:** nothing yet. R5 waits for the gate's first batch, and R6 for the student's gate decision.
+**Ran:**
+
+- **R5**, 11:27:38–11:27:46 EST: 8 requests (the 7 Anthropic and 1 Databricks postings of batch 1 in `proposals/queue-2026-12-11-live-1.json`, planned offline by `lookup plan-batch`), no redirect. All 8 returned HTTP 200, and each body names the posting asked for. Log `evidence/live/2026-12-11-R5-shortlist-1.txt`; plan log `evidence/live/2026-12-11-R5-plan.txt`; data `runs/2026-12-11-shortlist-1/`.
+- **R6**: not yet. It waits for the student's gate decision, then at least 3 hours.
