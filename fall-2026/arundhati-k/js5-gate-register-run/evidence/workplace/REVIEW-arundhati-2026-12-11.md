@@ -34,3 +34,7 @@ If the live page shows:
 But the board API only returns US, then both the classifier and its independent check are working from incomplete information.
 My recommendation: classify this as an evidence-source limitation, not simply a classifier bug.
 The Gap Account should explain that an API-only check cannot verify information the API does not expose.
+
+**Arundhati's instruction (pasted, unchanged):** One important distinction: Don't change the classifier to infer remote eligibility from incomplete API evidence. That would make the system less conservative. If you later add live-page evidence as an approved source, evaluate that as a separate enhancement with its own tests and source controls.
+
+Acted on: classifier unchanged; stripe:8039548 stays `unknown`. Live-page evidence is not on the allow-list (stripe.com is not an allowed host) and is not added.
