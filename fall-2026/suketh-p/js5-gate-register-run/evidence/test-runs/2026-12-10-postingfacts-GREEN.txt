@@ -1,0 +1,67 @@
+$ date: 2026-12-10 22:06:43 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_postingfacts -v
+test_a_citizenship_requirement (tests.test_postingfacts.AuthorizationTest.test_a_citizenship_requirement) ... ok
+test_a_clearance_preference_is_unclassified_and_ambiguous (tests.test_postingfacts.AuthorizationTest.test_a_clearance_preference_is_unclassified_and_ambiguous) ... ok
+test_a_clearance_requirement (tests.test_postingfacts.AuthorizationTest.test_a_clearance_requirement) ... ok
+test_a_plain_sponsorship_sentence_sponsors (tests.test_postingfacts.AuthorizationTest.test_a_plain_sponsorship_sentence_sponsors) ... ok
+test_a_question_mark_ends_a_sentence (tests.test_postingfacts.AuthorizationTest.test_a_question_mark_ends_a_sentence) ... ok
+test_a_sentence_can_end_before_a_number (tests.test_postingfacts.AuthorizationTest.test_a_sentence_can_end_before_a_number) ... ok
+test_a_visa_sentence_without_a_sponsor_word_is_listed_but_decides_nothing (tests.test_postingfacts.AuthorizationTest.test_a_visa_sentence_without_a_sponsor_word_is_listed_but_decides_nothing) ... ok
+test_citizenship_and_no_sponsorship_agree (tests.test_postingfacts.AuthorizationTest.test_citizenship_and_no_sponsorship_agree) ... ok
+test_clearance_for_some_teams_only_is_not_a_requirement (tests.test_postingfacts.AuthorizationTest.test_clearance_for_some_teams_only_is_not_a_requirement) ... ok
+test_dotted_initials_before_a_capital_do_not_end_a_sentence (tests.test_postingfacts.AuthorizationTest.test_dotted_initials_before_a_capital_do_not_end_a_sentence) ... ok
+test_each_statement_points_at_its_sentence (tests.test_postingfacts.AuthorizationTest.test_each_statement_points_at_its_sentence) ... ok
+test_needing_no_sponsorship_does_not_sponsor (tests.test_postingfacts.AuthorizationTest.test_needing_no_sponsorship_does_not_sponsor) ... ok
+test_no_authorization_words_is_silent (tests.test_postingfacts.AuthorizationTest.test_no_authorization_words_is_silent) ... ok
+test_other_meanings_of_clearance_and_citizen_are_not_statements (tests.test_postingfacts.AuthorizationTest.test_other_meanings_of_clearance_and_citizen_are_not_statements) ... ok
+test_refusing_sponsorship_without_the_word_visa (tests.test_postingfacts.AuthorizationTest.test_refusing_sponsorship_without_the_word_visa) ... ok
+test_saying_no_clearance_is_needed_states_no_restriction (tests.test_postingfacts.AuthorizationTest.test_saying_no_clearance_is_needed_states_no_restriction) ... ok
+test_sponsoring_and_refusing_together_is_ambiguous (tests.test_postingfacts.AuthorizationTest.test_sponsoring_and_refusing_together_is_ambiguous) ... ok
+test_sponsorship_with_a_stated_limit_is_hedged (tests.test_postingfacts.AuthorizationTest.test_sponsorship_with_a_stated_limit_is_hedged) ... ok
+test_a_dollar_range_with_its_code (tests.test_postingfacts.PayRangesTest.test_a_dollar_range_with_its_code) ... ok
+test_a_dollar_sign_alone_names_no_currency (tests.test_postingfacts.PayRangesTest.test_a_dollar_sign_alone_names_no_currency) ... ok
+test_a_euro_sign_alone_means_eur (tests.test_postingfacts.PayRangesTest.test_a_euro_sign_alone_means_eur) ... ok
+test_a_high_end_below_the_low_end_is_not_a_range (tests.test_postingfacts.PayRangesTest.test_a_high_end_below_the_low_end_is_not_a_range) ... ok
+test_a_pound_sign_means_gbp_with_or_without_the_code (tests.test_postingfacts.PayRangesTest.test_a_pound_sign_means_gbp_with_or_without_the_code) ... ok
+test_a_range_followed_by_million_is_not_pay (tests.test_postingfacts.PayRangesTest.test_a_range_followed_by_million_is_not_pay) ... ok
+test_canadian_dollars_by_code (tests.test_postingfacts.PayRangesTest.test_canadian_dollars_by_code) ... ok
+test_cents_are_kept_exactly (tests.test_postingfacts.PayRangesTest.test_cents_are_kept_exactly) ... ok
+test_euro_dots_separate_thousands (tests.test_postingfacts.PayRangesTest.test_euro_dots_separate_thousands) ... ok
+test_figures_written_with_k_m_or_b_are_not_pay (tests.test_postingfacts.PayRangesTest.test_figures_written_with_k_m_or_b_are_not_pay) ... ok
+test_no_range_means_nothing_found (tests.test_postingfacts.PayRangesTest.test_no_range_means_nothing_found) ... ok
+test_several_ranges_come_back_in_text_order (tests.test_postingfacts.PayRangesTest.test_several_ranges_come_back_in_text_order) ... ok
+test_to_separates_a_range (tests.test_postingfacts.PayRangesTest.test_to_separates_a_range) ... ok
+test_a_requirement_for_some_roles_only_is_not_sorted (tests.test_postingfacts.PhrasingsTest.test_a_requirement_for_some_roles_only_is_not_sorted) ... ok
+test_another_way_of_saying_no_clearance_is_needed (tests.test_postingfacts.PhrasingsTest.test_another_way_of_saying_no_clearance_is_needed) ... ok
+test_ways_of_limiting_sponsorship (tests.test_postingfacts.PhrasingsTest.test_ways_of_limiting_sponsorship) ... ok
+test_ways_of_offering_sponsorship (tests.test_postingfacts.PhrasingsTest.test_ways_of_offering_sponsorship) ... ok
+test_ways_of_refusing_sponsorship (tests.test_postingfacts.PhrasingsTest.test_ways_of_refusing_sponsorship) ... ok
+test_ways_of_requiring_citizenship_or_a_clearance (tests.test_postingfacts.PhrasingsTest.test_ways_of_requiring_citizenship_or_a_clearance) ... ok
+test_work_authorization_alone_is_unclassified (tests.test_postingfacts.PhrasingsTest.test_work_authorization_alone_is_unclassified) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.001s
+
+OK
+exit=0
+
+$ python3 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.12.7
+Ran 441 tests in 8.816s
+OK
+exit=0
+
+$ python3.10 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.10.19
+Ran 441 tests in 9.319s
+OK
+exit=0
+
+$ python3.13 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.13.3
+Ran 441 tests in 8.614s
+OK
+exit=0
+
+$ python3.14 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.14.6
+Ran 441 tests in 9.048s
+OK
+exit=0
