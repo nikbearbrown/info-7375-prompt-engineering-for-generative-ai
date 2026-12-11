@@ -12,3 +12,7 @@
 | `persona/rohan-desai.resume.example.json` | JS4 persona (fictional) | — | — |
 
 A run on `data/raw/2026-11-30/` is a **SEEDED** run (saved data, not fetched today) and is labelled so.
+| `data/raw/2026-11-10/` | `../js4-plan-evidence-memory/data/raw/2026-11-10/` (JS2 fetch replayed in JS4) | `dc6429bd` | — |
+
+`data/raw/2026-11-10/` is the source of the evaluation set's dead postings (JS4 run 07 found them 404 on 2026-11-30)
+and of the item planted for the controlled failure. Copied 2026-12-11.
