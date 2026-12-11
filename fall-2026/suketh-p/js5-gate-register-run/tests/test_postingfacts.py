@@ -216,5 +216,18 @@ class PhrasingsTest(unittest.TestCase):
         ])
 
 
+class AfterTheCodeTest(unittest.TestCase):
+    """Written after jobwatch/postingfacts.py was committed (7e88e3f2), so it passes on it. The
+    statement sweep (evidence/test-runs/sweep_statements.py) found that no test gave the readers
+    text ending in spaces or a line break, so no test needed the loop that trims a sentence's end
+    (without it, such text never finishes reading)."""
+
+    def test_spaces_and_a_line_break_after_the_last_sentence_are_not_part_of_it(self):
+        text = "We build tools. We do not sponsor visas. \n"
+        [statement] = authorization(text).statements
+        self.assertEqual(statement.sentence, "We do not sponsor visas.")
+        self.assertEqual(statement.end, len("We build tools. We do not sponsor visas."))
+
+
 if __name__ == "__main__":
     unittest.main()
