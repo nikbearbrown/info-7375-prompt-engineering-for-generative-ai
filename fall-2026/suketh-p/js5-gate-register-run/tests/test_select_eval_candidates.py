@@ -156,6 +156,9 @@ class SelectorTest(unittest.TestCase):
         self.assertEqual((closed["title"], closed["source"]["path"]),
                          ("Software Engineer", "runs/earlier/raw/greenhouse-alpha.body.gz"))
         self.assertEqual(by_key[LINEAR["jobUrl"]]["passages"]["pay"], ["$120,000 – $150,000"])
+        self.assertEqual(by_key["8"]["passages"]["topic"], ["You will touch machine learning once."])
+        sheet = (self.root / "eval/CANDIDATES.md").read_text(encoding="utf-8")
+        self.assertIn("- **Topic wording:** “You will touch machine learning once.”", sheet)
 
     def test_the_label_sheet_shows_the_groups_only_in_its_appendix(self):
         self.make_project()
