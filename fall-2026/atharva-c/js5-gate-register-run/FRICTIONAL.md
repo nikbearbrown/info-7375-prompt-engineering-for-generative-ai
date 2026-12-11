@@ -26,6 +26,7 @@ Each entry: what happened → what was checked or changed → where to see it.
 12. **Size.** `out/gate-demo/run-edited/` is a 7.5 MB copy of the Nov 30 run with one planted edit. It was kept so the demo can be re-run and inspected, at the cost of repository size.
 
 13. **The review found a real hole.** A fresh Claude subagent showed that the gate never compared the proposal's stored items with the raw rebuild. A doctored URL or pay figure could ride on a true fingerprint into `approved/`. Test first (`3d3ae25`), then gate v1.2. It also found that pause did not stop the recheck's GETs (fixed), that the backdated proposal was unlabeled (labeled), and that P9 changed in the same commit as the trigger (admitted in `CONTROLLED_FAILURE.md`). Finding 4 (persona not bound) was left unfixed on purpose. All nine are in `AUDIT_NOTE.md`, awaiting my rulings.
+14. **The finding-4 slot (2026-12-11).** I asked Claude to set up a second controlled failure whose prediction is mine. Claude added the synthetic US-citizen persona (`out/finding4/persona-us-citizen.json`), the empty prediction slot and the trigger commands in `CONTROLLED_FAILURE.md`. It checked the four commands in a throwaway copy outside the repository, looking only for errors (0 tracebacks; both gate runs printed a decision), and deleted the copy. It did not read the decisions, and nothing was written to this folder's `out/run-*` or `approvals/`.
 
 ## Still open
 

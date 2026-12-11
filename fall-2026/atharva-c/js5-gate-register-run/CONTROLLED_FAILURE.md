@@ -68,3 +68,57 @@ python3 -m agent.gate out/run-20261207-045410Z --batch 1
 
 - **The check I predicted on could not have fired as committed.** P9 in gate v1.0 (`d44f6b1`) kept only rechecks made before expiry, so it would have thrown away any recheck of an already-expired list. The v1.1 change was committed in `f7e8c9c`, the **same commit** as the trigger outputs. The rows at 04:55:31/35 (`gate-decisions.jsonl` lines 3–4) were decided by v1.1. So the planned trigger was judged by a rule changed mid-run, and the prediction's "independent check" was never able to judge the stale list as written. That P9 found nothing does not show that P9 works on stale lists. It shows only that v1.1 found nothing to report. Gate decisions record their version from v1.2 on (`gate_version`).
 - **"Built, verified and fingerprinted six days ago" was not true of the file used.** The prediction describes the Nov 30 shortlist. The proposal file used in the trigger (`out/controlled-failure/proposal-nov30.json`) was **built on Dec 7** from the saved Nov 30 run, with a **simulated** creation time of Nov 30 05:00 UTC. It is now labeled in `out/controlled-failure/LABEL.md`, and `agent.propose --created-at` now writes such a label into the file. The Nov 30 run itself, and its 123/123 verification, are real.
+
+---
+
+# Second controlled failure: my own prediction (reviewer finding 4)
+
+*The slot below is set up by Claude on 2026-12-11. The prediction must be written by me, Atharva, in my own words, and **committed before running any trigger command**. Claude has not run the trigger.*
+
+**Setup (no network):** `out/finding4/persona-us-citizen.json` is a **synthetic** copy of the Sam Rivera persona with `work_authorization: "US citizen"`. With that persona, `robinhood:8385931` ("restricted to US citizens or lawful permanent residents") is no longer held, and it lands in batch 1. The trigger builds that proposal, gives it a **simulated** approval, and asks the gate twice about the same batch and the same approval: once with the committed persona (authorization `not stated`) and once with the US-citizen file.
+
+## My prediction (written by me, date: ______)
+
+**What I expect the gate to decide in each run, and why:**
+
+> (my words)
+
+**Which check, if any, I expect to catch it, and whether that check is independent:**
+
+> (my words)
+
+**What would prove my prediction wrong:**
+
+> (my words)
+
+## Trigger (run only after the prediction above is committed)
+
+From this folder. The creation time, approval time and clock are **simulated**, set inside the Dec 7 window so that the 04:55:03 recheck counts.
+
+```bash
+python3 -m agent.propose out/run-20261207-045410Z --persona out/finding4/persona-us-citizen.json --created-at 2026-12-07T04:55:00Z --out out/finding4/proposal.json
+```
+
+```bash
+python3 -m agent.approve out/run-20261207-045410Z --proposal out/finding4/proposal.json --batch 1 --approver atharva --simulated --yes-all --decision approve --at 2026-12-07T05:10:00Z --file out/finding4/approvals-simulated.jsonl
+```
+
+Run A, with the committed persona:
+
+```bash
+python3 -m agent.gate out/run-20261207-045410Z --proposal out/finding4/proposal.json --batch 1 --approval-file out/finding4/approvals-simulated.jsonl --accept-simulated --now 2026-12-07T06:00:00Z
+```
+
+Run B, the same batch and approval, with the US-citizen persona:
+
+```bash
+python3 -m agent.gate out/run-20261207-045410Z --proposal out/finding4/proposal.json --batch 1 --approval-file out/finding4/approvals-simulated.jsonl --accept-simulated --now 2026-12-07T06:00:00Z --persona out/finding4/persona-us-citizen.json
+```
+
+## What happened (filled in after the trigger, from the output)
+
+> (paste both gate outputs; then my words: did it match my prediction?)
+
+## Recovery, my decision
+
+> (fix it, for example by binding the persona's authorization into the proposal scope and fingerprint with a test written first, or leave it as a stated limit, and why)
