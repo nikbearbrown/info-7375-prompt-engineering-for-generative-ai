@@ -14,6 +14,10 @@ statement whose removal makes a loop run forever is reported as "timed out", and
 caught, because the tests cannot finish without it. Before the sweep, each module's tests must
 pass unchanged under the same blocks, or the sweep stops.
 
+Left out: docstrings, and a function's closing `return None` (Python returns None anyway, so
+`pass` there changes nothing). One statement is kept on purpose although no test can notice
+it; KEPT names it and why, and if it survives it is printed as kept, not hidden.
+
 Usage, from the JS5 folder:  python3 -B evidence/test-runs/sweep_statements.py"""
 
 import ast
@@ -35,6 +39,12 @@ MODULES = {
     "checks/claim_graph.py": "tests.test_claim_graph",
 }
 
+KEPT = {
+    ("jobwatch/lookup.py", 'policy.check_request("GET", item["url"])'):
+        "a second guard: every address has already passed _checked_urls, and this Policy is built "
+        "from those same addresses, so no test can reach it",
+}
+
 SIMPLE = (ast.Assign, ast.AugAssign, ast.AnnAssign, ast.Expr, ast.Return, ast.Raise, ast.Continue,
           ast.Break, ast.Import, ast.ImportFrom, ast.Assert, ast.Delete)
 
@@ -53,10 +63,19 @@ socket.getaddrinfo = _blocked
 SANDBOX = ["sandbox-exec", "-p", "(version 1)(allow default)(deny network*)"]
 
 
+def _returns_none(node):
+    return isinstance(node, ast.Return) and (
+        node.value is None or (isinstance(node.value, ast.Constant) and node.value.value is None))
+
+
 def statements(source):
-    """The simple statements of a module, docstrings left out, in source order."""
-    found = [node for node in ast.walk(ast.parse(source))
-             if isinstance(node, SIMPLE)
+    """The simple statements of a module in source order, without docstrings or a function's
+    closing `return None`."""
+    tree = ast.parse(source)
+    closing = {id(node.body[-1]) for node in ast.walk(tree)
+               if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and _returns_none(node.body[-1])}
+    found = [node for node in ast.walk(tree)
+             if isinstance(node, SIMPLE) and id(node) not in closing
              and not (isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant)
                       and isinstance(node.value.value, str))]
     return sorted(found, key=lambda node: (node.lineno, node.col_offset))
@@ -107,19 +126,24 @@ def main():
                 mutated = without(data, line_starts, node)
                 ast.parse(mutated)  # a statement replaced by `pass` must still parse
                 (copy / module).write_bytes(mutated)
-                outcomes.append((node.lineno, run_tests(command, copy, environment)))
+                outcome = run_tests(command, copy, environment)
+                if outcome == "passed" and (module, ast.get_source_segment(source, node)) in KEPT:
+                    outcome = "kept"
+                outcomes.append((node.lineno, ast.get_source_segment(source, node), outcome))
             (copy / module).write_bytes(data)
-            missed = [lineno for lineno, outcome in outcomes if outcome == "passed"]
-            hung = [lineno for lineno, outcome in outcomes if outcome == "timed out"]
+            missed = [(lineno, text) for lineno, text, outcome in outcomes if outcome == "passed"]
+            hung = [(lineno, text) for lineno, text, outcome in outcomes if outcome == "timed out"]
+            kept = [(lineno, text) for lineno, text, outcome in outcomes if outcome == "kept"]
             survived += len(missed)
             print(f"{module}: {len(found)} statements, each replaced by pass in turn: "
-                  f"{len(found) - len(missed)} caught ({len(hung)} by the {SECONDS}-second limit), "
-                  f"{len(missed)} SURVIVED")
-            lines = source.splitlines()
-            for lineno in hung:
-                print(f"  timed out line {lineno}: {lines[lineno - 1].strip()}")
-            for lineno in missed:
-                print(f"  SURVIVED line {lineno}: {lines[lineno - 1].strip()}")
+                  f"{len(found) - len(missed) - len(kept)} caught ({len(hung)} by the {SECONDS}-second limit), "
+                  f"{len(kept)} kept on purpose, {len(missed)} SURVIVED")
+            for lineno, text in hung:
+                print(f"  timed out line {lineno}: {text}")
+            for lineno, text in kept:
+                print(f"  kept on purpose line {lineno}: {text} ({KEPT[(module, text)]})")
+            for lineno, text in missed:
+                print(f"  SURVIVED line {lineno}: {text}")
     return 1 if survived else 0
 
 

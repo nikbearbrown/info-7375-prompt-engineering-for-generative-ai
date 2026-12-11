@@ -1,0 +1,14 @@
+$ date: 2026-12-10 23:04:48 EST
+$ git log -1 --format=%h -- jobwatch/ checks/ tests/: 0189547b
+$ python3 -B evidence/test-runs/sweep_statements.py   # Python 3.12.7
+network blocked in Python (sitecustomize) and by macOS sandbox-exec
+jobwatch/lookup.py: 163 statements, each replaced by pass in turn: 162 caught (0 by the 60-second limit), 1 kept on purpose, 0 SURVIVED
+  kept on purpose line 252: policy.check_request("GET", item["url"]) (a second guard: every address has already passed _checked_urls, and this Policy is built from those same addresses, so no test can reach it)
+jobwatch/postingfacts.py: 72 statements, each replaced by pass in turn: 72 caught (3 by the 60-second limit), 0 kept on purpose, 0 SURVIVED
+  timed out line 139: word_start -= 1
+  timed out line 148: begin += 1
+  timed out line 150: end -= 1
+checks/validate_packet.py: 34 statements, each replaced by pass in turn: 34 caught (0 by the 60-second limit), 0 kept on purpose, 0 SURVIVED
+checks/packet_links.py: 62 statements, each replaced by pass in turn: 62 caught (0 by the 60-second limit), 0 kept on purpose, 0 SURVIVED
+checks/claim_graph.py: 70 statements, each replaced by pass in turn: 70 caught (0 by the 60-second limit), 0 kept on purpose, 0 SURVIVED
+exit=0
