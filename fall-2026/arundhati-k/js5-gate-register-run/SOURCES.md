@@ -34,6 +34,9 @@
   the wording (my words in chat: "wrote them; ChatGPT edited the wording"). Committed (`a7104187`) before any review ran.
 - **ChatGPT** (2026-12-11): found the Northeastern data-classification sources for REGISTER.md (links carried
   `utm_source=chatgpt.com`) and wrote the one-line public-vs-personal summary I pasted.
+- **ChatGPT** (2026-12-11): helped with the Gap Account in `packet/audit-note.md` §4 (my words in chat: "yes ChatGPT
+  helped with the Gap Account"). Also helped with my chat replies listing initial assessments of the review findings
+  (§3 first table, §4 draft classification) and the Prediction 3 "keep" reply.
 - **[ARUNDHATI]** anything else ChatGPT (or another tool) helped with — which file, what it did
 
 ## What I did

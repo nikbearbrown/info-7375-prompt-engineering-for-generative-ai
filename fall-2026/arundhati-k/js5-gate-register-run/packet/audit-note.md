@@ -95,7 +95,7 @@ For each gap: would a better prompt, a second run or more evidence close it (con
 ### Gap Account — what the review could not reach
 
 > Pasted by Arundhati in chat, 2026-12-11. Items 2 and 5 reworded to the persona per my F7 choice (marked); otherwise
-> unchanged. Drafting help: **[ARUNDHATI — ChatGPT? say so in SOURCES]**
+> unchanged. ChatGPT helped write it (Arundhati, 2026-12-11; see SOURCES.md).
 
 1. **Posting closure (stripe:8421434):** The review could establish that the posting returned 404 at the recorded time, but could not establish the actual reason for closure or independently reconstruct its full availability history. *Contingent* — additional historical evidence may help.
 
