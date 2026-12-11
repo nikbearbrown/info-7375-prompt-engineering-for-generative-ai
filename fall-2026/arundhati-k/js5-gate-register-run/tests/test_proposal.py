@@ -62,5 +62,14 @@ class Proposal(unittest.TestCase):
         self.assertTrue(names & {"C-SILENT", "C-MENTIONS"})
 
 
+
+class WorkplaceWired(unittest.TestCase):
+    def test_c_remote_replaced_by_c_workplace(self):
+        p = proposal.build(fixture(), "2099-01-01", seeded=True)
+        names = {e["check"] for i in p["items"] for e in i["evidence"]}
+        self.assertIn("C-WORKPLACE", names)
+        self.assertNotIn("C-REMOTE", names)
+
+
 if __name__ == "__main__":
     unittest.main()

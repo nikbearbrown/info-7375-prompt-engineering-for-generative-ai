@@ -10,6 +10,8 @@ from pathlib import Path
 from jsagent3.filter import decide, load_rules
 from jsagent4 import checks, claims, collect
 
+from . import workplace
+
 
 def evidence_for(posting, job):
     """JS4 checks for one kept posting. Each result names the check that decided it."""
@@ -18,8 +20,8 @@ def evidence_for(posting, job):
         k = c["kind"]
         if k == "pay":
             out.append(checks.check_pay(c, job))
-        elif k == "remote":
-            out.append(checks.check_remote(c, job))
+        elif k == "remote":  # JS4 yes/no remote + C-REMOTE replaced 2026-12-11 (see jsagent5/workplace.py)
+            out.append(workplace.check(workplace.claim(posting), job))
         elif k == "work_auth" and c.get("value") == "mentions":
             out += [checks.check_quote(c, job), checks.check_mentions(c, job)]
         elif k == "work_auth" and c.get("value") == "silent":

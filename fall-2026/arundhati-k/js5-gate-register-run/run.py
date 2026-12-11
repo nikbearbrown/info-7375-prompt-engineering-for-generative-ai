@@ -59,7 +59,8 @@ def sheet(p):
         L.append(f"- **PLANTED on purpose (controlled failure): {', '.join(s['planted'])}**")
     L += ["", "## Shortlist (what a yes covers)", "", "| # | id | title | location | evidence | gate |", "|---|---|---|---|---|---|"]
     for n, i in enumerate(p["items"], 1):
-        ev = ", ".join(f"{e['check']} {e['verdict']}" for e in i.get("evidence", []))
+        ev = ", ".join(f"{e['check']} {e['verdict']}" + (f" ({e['claim']})" if e["check"] == "C-WORKPLACE" else "")
+                       for e in i.get("evidence", []))
         L.append(f"| {n} | `{i['id']}` | {i['title']} | {i['location']} | {ev} | {i['gate_reason']} |")
     for key, head in (("next_batch", "Next batch (over the attention budget)"), ("refused", "Refused"),
                       ("escalated", "Escalated (needs someone else)"), ("deferred", "Deferred (not yet)")):
