@@ -1,0 +1,51 @@
+$ date: 2026-12-10 22:48:44 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_claim_graph -v
+test_a_changed_file_breaks_the_claim (tests.test_claim_graph.ClaimGraphTest.test_a_changed_file_breaks_the_claim) ... ok
+test_a_claim_that_is_not_in_the_report_is_flagged (tests.test_claim_graph.ClaimGraphTest.test_a_claim_that_is_not_in_the_report_is_flagged) ... ok
+test_a_claim_whose_record_gives_its_number_is_supported (tests.test_claim_graph.ClaimGraphTest.test_a_claim_whose_record_gives_its_number_is_supported) ... ok
+test_a_claim_with_no_records_is_unsupported (tests.test_claim_graph.ClaimGraphTest.test_a_claim_with_no_records_is_unsupported) ... ok
+test_a_count_is_recomputed_from_a_gzipped_raw_body (tests.test_claim_graph.ClaimGraphTest.test_a_count_is_recomputed_from_a_gzipped_raw_body) ... ok
+test_a_decimal_is_read_whole (tests.test_claim_graph.ClaimGraphTest.test_a_decimal_is_read_whole) ... ok
+test_a_digit_inside_a_name_does_not_state_a_number (tests.test_claim_graph.ClaimGraphTest.test_a_digit_inside_a_name_does_not_state_a_number) ... ok
+test_a_field_the_record_lacks_breaks_the_claim (tests.test_claim_graph.ClaimGraphTest.test_a_field_the_record_lacks_breaks_the_claim) ... ok
+test_a_graph_file_that_does_not_exist_is_a_usage_error (tests.test_claim_graph.ClaimGraphTest.test_a_graph_file_that_does_not_exist_is_a_usage_error) ... ok
+test_a_graph_that_cannot_be_read_is_a_usage_error (tests.test_claim_graph.ClaimGraphTest.test_a_graph_that_cannot_be_read_is_a_usage_error) ... ok
+test_a_missing_file_breaks_the_claim (tests.test_claim_graph.ClaimGraphTest.test_a_missing_file_breaks_the_claim) ... ok
+test_a_number_the_claim_does_not_state_is_a_mismatch (tests.test_claim_graph.ClaimGraphTest.test_a_number_the_claim_does_not_state_is_a_mismatch) ... ok
+test_a_number_written_with_thousands_commas_matches (tests.test_claim_graph.ClaimGraphTest.test_a_number_written_with_thousands_commas_matches) ... ok
+test_a_phrase_the_text_record_lacks_is_a_mismatch (tests.test_claim_graph.ClaimGraphTest.test_a_phrase_the_text_record_lacks_is_a_mismatch) ... ok
+test_a_recomputed_number_that_differs_from_the_graph_is_a_mismatch (tests.test_claim_graph.ClaimGraphTest.test_a_recomputed_number_that_differs_from_the_graph_is_a_mismatch) ... ok
+test_a_text_record_supports_a_claim_by_containing_a_phrase (tests.test_claim_graph.ClaimGraphTest.test_a_text_record_supports_a_claim_by_containing_a_phrase) ... ok
+test_a_word_is_stated_only_as_a_whole_word (tests.test_claim_graph.ClaimGraphTest.test_a_word_is_stated_only_as_a_whole_word) ... ok
+test_a_word_value_must_be_stated_in_the_claim (tests.test_claim_graph.ClaimGraphTest.test_a_word_value_must_be_stated_in_the_claim) ... ok
+test_line_breaks_in_the_report_and_in_a_text_record_do_not_matter (tests.test_claim_graph.ClaimGraphTest.test_line_breaks_in_the_report_and_in_a_text_record_do_not_matter) ... ok
+test_mermaid_draws_each_claim_and_its_records (tests.test_claim_graph.ClaimGraphTest.test_mermaid_draws_each_claim_and_its_records) ... ok
+test_the_graph_file_must_be_the_one_argument (tests.test_claim_graph.ClaimGraphTest.test_the_graph_file_must_be_the_one_argument) ... ok
+test_the_last_line_counts_claims_not_problems (tests.test_claim_graph.ClaimGraphTest.test_the_last_line_counts_claims_not_problems) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.614s
+
+OK
+exit=0
+
+$ python3 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.12.7
+Ran 492 tests in 11.923s
+OK
+exit=0
+
+$ python3.10 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.10.19
+Ran 492 tests in 12.736s
+OK
+exit=0
+
+$ python3.13 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.13.3
+Ran 492 tests in 11.999s
+OK
+exit=0
+
+$ python3.14 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.14.6
+Ran 492 tests in 12.387s
+OK
+exit=0

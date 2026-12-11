@@ -68,10 +68,12 @@ def _read(root, record):
 
 
 def _at(value, field):
+    """The value at field. A missing index or key raises IndexError or KeyError, both
+    LookupErrors; a step into a number or a string raises TypeError, turned into one here."""
     for step in field:
         try:
             value = value[step]
-        except (IndexError, KeyError, TypeError):
+        except TypeError:
             raise LookupError(step) from None
     return value
 
