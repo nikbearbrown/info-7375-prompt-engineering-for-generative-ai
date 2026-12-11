@@ -113,5 +113,26 @@ class Check(unittest.TestCase):
         self.assertEqual(r["verdict"], "fail")
 
 
+class KnownMiss(unittest.TestCase):
+    """Arundhati's review 2026-12-11 (evidence/workplace/REVIEW-arundhati-2026-12-11.md): keep stripe:8352150 as a
+    negative case. REAL record from data/raw/2026-12-11. 'hybrid code and no-code automations' is not a workplace."""
+    def setUp(self):
+        from jsagent4 import collect
+        raw = "data/raw/2026-12-11"
+        self.post = {p["id"]: p for p in collect.collect(raw, offline=True)[0]}["stripe:8352150"]
+        self.job = collect.raw_job(raw, "stripe:8352150")
+
+    def test_check_stays_conservative(self):
+        r = w.check({"posting": "stripe:8352150", "kind": "workplace", "value": "unknown"}, self.job)
+        self.assertEqual(r["verdict"], "unknown")
+
+    def test_claim_is_a_known_miss_and_the_check_flags_it(self):
+        """Pins CURRENT behaviour: the generator says hybrid (wrong), the check disagrees. If the generator is fixed,
+        this test must be changed on purpose, not silently."""
+        c = w.claim(self.post)
+        self.assertEqual(c["value"], "hybrid")
+        self.assertEqual(w.check(c, self.job)["verdict"], "fail")
+
+
 if __name__ == "__main__":
     unittest.main()
