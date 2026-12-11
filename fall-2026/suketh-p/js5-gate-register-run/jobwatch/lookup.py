@@ -124,15 +124,28 @@ def make_plan(*, run_id, memory, today_keys, per_board, seed, inputs):
 
 
 def _inside_root(root, rel):
-    return root / rel
+    path = Path(rel)
+    if path.is_absolute() or ".." in path.parts:
+        raise ValueError(f"{rel}: give a path inside the project folder, without '..'")
+    full = (root / path).resolve()
+    if full != root and root not in full.parents:
+        raise ValueError(f"{rel} resolves outside the project folder")
+    return full
 
 
 def plan_command(root, args):
+    if (root / "runs" / args.run_id / "plan.json").exists():
+        raise ValueError(f"runs/{args.run_id}/plan.json exists; a plan is never replaced (use a new run ID)")
     capture_dir = _inside_root(root, args.capture)
     memory_path = _inside_root(root, args.memory)
     memory_bytes = memory_path.read_bytes()
     memory = json.loads(memory_bytes)
     postings, boards = corpus.load(capture_dir)
+    usable = {b["board"] for b in boards if b.get("count") is not None}
+    for board in LOOKUP_BOARDS:
+        if board not in usable:
+            raise ValueError(f"the capture has no usable list for {board}; every remembered posting "
+                             "would look missing, so no plan is made")
     today = {}
     for posting in postings:
         today.setdefault(posting.board, set()).add(posting.key)
@@ -181,6 +194,8 @@ def _checked_urls(plan):
             raise PolicyDenied("lookup-pattern", f"items[{index}]: {item.get('url')!r} is not the address of "
                                                  f"{item.get('board')} {item.get('key')}")
         urls.append(item["url"])
+    if len(set(urls)) != len(urls):
+        raise PolicyDenied("lookup-pattern", "the plan names one address twice; each posting gets one attempt")
     return urls
 
 
@@ -224,8 +239,13 @@ def run(*, root, run_id, approval, fetch, clock, sleep, wall,
 
     policy = Policy(root, run_id, urls)
     files = Files(policy)
-    started_at, items, last_start = wall(), [], None
+    started_at, items, last_start, stopped = wall(), [], None, None
     for item in plan["items"]:
+        if stopped:
+            record = {k: item[k] for k in ("board", "key", "role", "url", "remembered_listed_at")}
+            record.update(requested_at=None, status=None, outcome=f"not requested: stopped after {stopped}")
+            items.append(record)
+            continue
         if last_start is not None:
             wait = interval - (clock() - last_start)
             if wait > 0:
@@ -246,6 +266,8 @@ def run(*, root, run_id, approval, fetch, clock, sleep, wall,
                       bytes=len(response.body), content_type=response.content_type, location_header=response.location)
         record.update(_classify(item, response))
         items.append(record)
+        if response.status == 429:
+            stopped = "HTTP 429"      # the board asked us to slow down: no further request in this run
 
     status = "finished" if all(i.get("status") is not None for i in items) else "incomplete"
     trace = {"schema": TRACE_SCHEMA, "run_id": run_id, "kind": "LIVE", "rule": RULE,
@@ -303,7 +325,11 @@ def main(argv=None, *, root=None, fetch=None, clock=None, sleep=None, wall=None)
     args = _parser().parse_args(argv)
     root = Path(root).resolve() if root is not None else PROJECT_ROOT
     if args.command == "plan":
-        return plan_command(root, args)
+        try:
+            return plan_command(root, args)
+        except (ValueError, OSError, KeyError, corpus.CorpusError, PolicyDenied) as error:
+            print(f"refused: {error}")
+            return EXIT_CODES["refused"]
     try:
         approval = LookupApproval.parse(args.approve)
     except ValueError as error:
