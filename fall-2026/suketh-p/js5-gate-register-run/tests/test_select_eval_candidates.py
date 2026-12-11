@@ -57,7 +57,10 @@ def write_body(path, data):
     path.write_bytes(gzip.compress(json.dumps(data).encode("utf-8")))
 
 
-class SelectorTest(unittest.TestCase):
+class ProjectFolder:
+    """A synthetic project folder in a temporary directory, and the selector run on it as a TA
+    would run it. SelectorTest and AfterTheCodeTest share it."""
+
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -92,6 +95,8 @@ class SelectorTest(unittest.TestCase):
             groups[candidate["picked_for"]].add(candidate["key"])
         return groups
 
+
+class SelectorTest(ProjectFolder, unittest.TestCase):
     def test_the_selector_imports_only_the_standard_library_and_never_jobwatch(self):
         modules = set()
         for node in ast.walk(ast.parse(SELECTOR.read_text(encoding="utf-8"))):
@@ -170,6 +175,76 @@ class SelectorTest(unittest.TestCase):
             self.assertIn(f"| {candidate['eval_id']} | {candidate['picked_for']} |", appendix)
         for group in ("keyword-only", "keep control", "location mismatch", "authorization mismatch"):
             self.assertNotIn(group, body)
+
+
+class AfterTheCodeTest(ProjectFolder, unittest.TestCase):
+    """Written after checks/select_eval_candidates.py was committed (94bc615a and 0d2c9e45), so
+    these tests pass on it.
+
+    Statement sweep 3 (evidence/test-runs/2026-12-11-statement-sweep-3.txt) found eleven statements
+    that no test needed. Ten get a test here: the two lines that cut a sentence over 300 characters
+    down to a window, the two early returns in group_of(), the sort that orders the eval IDs, the
+    status line for a posting that has closed, the two lines of the counts table, and the first and
+    last lines printed. Without the early returns, posting 13 (it has a level word) and posting 14
+    (it names no place) join the keep group's pool; neither is picked, so only the pool count shows
+    it. The eleventh, main's `return 0`, changes nothing a caller sees and is removed separately."""
+
+    def test_the_run_reports_each_group_s_count_and_pool_and_where_it_wrote(self):
+        self.make_project()
+        stdout, candidates = self.select()
+        self.assertEqual(stdout.splitlines(), [
+            "eval candidates: 12 picked (seed 20261210)",
+            "  unavailable: 3 of 3 (postings that fit the rule: 4)",
+            "  location: 3 of 3 (postings that fit the rule: 4)",
+            "  authorization: 2 of 2 (postings that fit the rule: 2)",
+            "  keyword-only: 2 of 2 (postings that fit the rule: 2)",
+            "  keep: 2 of 2 (postings that fit the rule: 3)",
+            "  written: eval/candidates.json, eval/CANDIDATES.md",
+        ])
+        self.assertEqual(candidates["counts"]["keep"], {"wanted": 2, "found": 2, "pool": 3})
+
+    def test_the_sheet_says_whether_each_candidate_is_listed_and_counts_each_group(self):
+        self.make_project()
+        _, candidates = self.select()
+        sheet = (self.root / "eval/CANDIDATES.md").read_text(encoding="utf-8")
+        eval_id = {c["key"]: c["eval_id"] for c in candidates["candidates"]}
+
+        def section(key):
+            start = sheet.index(f"## {eval_id[key]} · ")
+            return sheet[start:sheet.index("\n## ", start)]
+
+        self.assertIn("- **Status:** listed in `runs/today`\n", section("5"))
+        self.assertIn("- **Status:** not listed in `runs/today`. Its own address returned HTTP 404 at "
+                      "2026-12-11T14:43:15Z (`runs/lookups/raw/greenhouse-alpha-101.body.gz`). The fields below "
+                      "are from `runs/earlier`\n", section("101"))
+        appendix = sheet.split("\n## Appendix", 1)[1]
+        self.assertIn("| Group | Wanted | Found | Postings that fit the rule |\n|---|---:|---:|---:|\n"
+                      "| unavailable | 3 | 3 | 4 |\n| location | 3 | 3 | 4 |\n| authorization | 2 | 2 | 2 |\n"
+                      "| keyword-only | 2 | 2 | 2 |\n| keep | 2 | 2 | 3 |\n", appendix)
+
+    def test_eval_ids_follow_the_seeded_hash_so_the_groups_are_mixed(self):
+        self.make_project()
+        _, candidates = self.select()
+        listed = [(c["board"], c["key"]) for c in candidates["candidates"]]
+
+        def rank(where):
+            return hashlib.sha256(f"20261210:eval:{where[0]}:{where[1]}".encode("utf-8")).hexdigest()
+
+        self.assertEqual(listed, sorted(listed, key=rank))
+        groups = [c["picked_for"] for c in candidates["candidates"]]
+        self.assertNotEqual(groups, sorted(groups, key=GROUPS.index))
+
+    def test_a_sentence_over_300_characters_is_cut_to_a_window_around_its_match(self):
+        filler = " ".join(["word"] * 50)                     # 249 characters with no full stop
+        sentence = f"{filler} and we are not currently able to sponsor visas for this role, {filler}."
+        today = [dict(job, content=html.escape(f"<p>{sentence}</p>")) if job["id"] == 5 else job for job in TODAY]
+        self.make_project(today=today)
+        _, candidates = self.select()
+        [passage] = {c["key"]: c for c in candidates["candidates"]}["5"]["passages"]["authorization"]
+        self.assertTrue(passage.startswith("…") and passage.endswith("…"), passage)
+        self.assertLessEqual(len(passage), 302)
+        self.assertIn("not currently able to sponsor visas", passage)
+        self.assertIn(passage.strip("…"), sentence)
 
 
 if __name__ == "__main__":
