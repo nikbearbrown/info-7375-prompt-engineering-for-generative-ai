@@ -21,3 +21,9 @@
 | Review | Launched a fresh Claude subagent with the prompt in `review/prompt-2026-12-07.md`. Its report is verbatim, with its date, in `review/` | *Rulings on each finding* |
 
 Every Claude response shown in this folder is one actually received, with its date. Simulated approvals, the seeded demo and the synthetic posting are labeled where they are stored.
+
+## Other AI tools
+
+| Date | Tool | What it drafted | Where it is |
+| :--- | :--- | :--- | :--- |
+| 2026-12-11 | Gemini | The wording of my rulings on the nine review findings (all "genuine"); I pasted them in unchanged | `AUDIT_NOTE.md` section 3, "My ruling" column |
