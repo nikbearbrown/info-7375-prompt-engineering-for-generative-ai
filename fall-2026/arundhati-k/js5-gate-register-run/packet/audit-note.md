@@ -6,6 +6,30 @@
 Three findings I expect a reviewer to make, each with a file location, why, and whether I expect it to be genuine or a
 false positive. (Chapter 15: a prediction has to forbid something.)
 
+> Pasted by Arundhati in chat, 2026-12-11, unchanged, committed BEFORE any review was run. Drafting help:
+> **[ARUNDHATI — did ChatGPT help write these? say so in SOURCES]**
+
+**Prediction 1 — Workplace keyword-context error**
+
+* What: The reviewer will identify a workplace-classification edge case where the word "hybrid" refers to something other than a hybrid work arrangement. I predict the reviewer will find that the conservative `unknown` result is appropriate, rather than recommend changing the classifier to `hybrid`.
+* Where: `tests/test_workplace.py`, particularly `KnownMiss` and the `stripe:8352150` case.
+* Why: The posting uses "hybrid" in the context of code/no-code automations. The classifier's known miss is already documented in the tests.
+* Genuine or false positive: Genuine. The keyword ambiguity is real; treating it as a workplace arrangement would be a false classification.
+
+**Prediction 2 — API evidence limitation**
+
+* What: The reviewer will be unable to establish the full remote-location options for `stripe:8039548` from the API record alone. I predict the reviewer will not be able to verify the live-page options using only the API evidence.
+* Where: The Gap Account entry for the Stripe API/live-page discrepancy; the source/API record for `stripe:8039548`. The exact source filename still needs confirmation.
+* Why: The API record exposes only `location: "US"` and `offices: ["US"]`, while the live page shows remote options in Canada and the United States.
+* Genuine or false positive: Genuine. This is a limitation of the available evidence, not necessarily a classifier defect.
+
+**Prediction 3 — Approval gate and stale approval**
+
+* What: The reviewer will find that approval is tied to a specific proposal fingerprint, and that a changed proposal or unavailable posting cannot proceed using an earlier approval. I predict the reviewer will not find that an old approval automatically transfers to a new proposal.
+* Where: The approval/decision implementation and its tests. I don't have the exact source filenames or line numbers from the information in this conversation, so don't invent them.
+* Why: Your controlled-failure exercise showed that the old approval did not carry over to the recovered proposal, and the gate blocked action when the new fingerprint had no approval.
+* Genuine or false positive: Genuine if the current implementation and tests still enforce this behavior.
+
 ## 2. The review (Claude, read-only; model label and date recorded) — not run yet
 
 ## 3. My verdict on each finding (genuine / false positive, with the evidence I looked at) [ARUNDHATI]
