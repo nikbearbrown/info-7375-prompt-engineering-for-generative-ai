@@ -59,7 +59,10 @@ The same message advised running R3 and R4 later on Friday rather than right aft
 
 **What the reply covers.** R3 and R4 exactly as written, on Fri 2026-12-11: the run IDs, the boards, the addresses, the counts, the seed and the time limits. On the command line, R4's approval is `--approve 2026-12-11-lookups-1:32`. The reply does not cover the Friday shortlist lookups, the Saturday recheck, or any write to the memory file. Each of those needs its own request.
 
-**Ran:** nothing yet. The student's failure prediction comes first.
+**Ran** on Fri 2026-12-11, after the student's prediction was committed (`7e6fbb72`, 09:42:07 EST). Data and logs: commit `a334c0db`.
+- **R3**, 09:42:38–09:42:40 EST: 3 requests, one per board, all HTTP 200 and usable: Anthropic 707 postings, Databricks 809, Linear 31. The memory file was not written, so the runner reported "incomplete" (exit 3), as the request said. Log `evidence/live/2026-12-11-R3-live-1.txt`; data `runs/2026-12-11-live-1/`.
+- **R4's plan**, 09:42:55 EST, offline, with the network blocked: 32 lookups, 15 remembered-missing and 1 control per Greenhouse board, seed 20261210. Before R4 ran, Claude Code checked plan.json against the raw R3 bodies: every address is on the approved route and names its own posting, none appears twice, each control is in the Dec 11 download, and each remembered posting is absent from it. Log `evidence/live/2026-12-11-R4-plan.txt`.
+- **R4**, 09:43:15–09:43:46 EST: 32 requests over 31 seconds, no redirect. Both controls returned HTTP 200, and each raw body names the posting asked for. All 30 remembered postings returned HTTP 404 with the body `{"status":404,"error":"Job not found"}`. Log `evidence/live/2026-12-11-R4-lookups-1.txt`; data `runs/2026-12-11-lookups-1/`.
 
 ## 2026-12-11 · R5 and R6: the first batch checked at its own addresses, then rechecked
 
