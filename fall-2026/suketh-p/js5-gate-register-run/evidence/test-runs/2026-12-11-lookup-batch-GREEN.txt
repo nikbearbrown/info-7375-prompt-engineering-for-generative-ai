@@ -1,0 +1,25 @@
+$ date: 2026-12-11 11:26:14 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_lookup_batch -v   # GREEN: plan-batch added to jobwatch/lookup.py
+test_a_linear_posting_in_the_batch_is_left_out (tests.test_lookup_batch.PlanBatchTest.test_a_linear_posting_in_the_batch_is_left_out) ... ok
+test_a_missing_batch_or_an_existing_plan_is_refused (tests.test_lookup_batch.PlanBatchTest.test_a_missing_batch_or_an_existing_plan_is_refused) ... ok
+test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order (tests.test_lookup_batch.PlanBatchTest.test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order) ... ok
+test_the_run_command_makes_the_batch_lookups_under_the_approval (tests.test_lookup_batch.PlanBatchTest.test_the_run_command_makes_the_batch_lookups_under_the_approval) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.011s
+
+OK
+exit=0
+$ python3 -B -W error -m unittest   # whole suite, Python 3.12.7
+Ran 595 tests in 13.361s
+OK
+$ python3.10 -B -W error -m unittest   # whole suite, Python 3.10.19
+Ran 595 tests in 14.795s
+OK
+$ python3.13 -B -W error -m unittest   # whole suite, Python 3.13.3
+Ran 595 tests in 13.856s
+OK
+$ python3.14 -B -W error -m unittest   # whole suite, Python 3.14.6
+Ran 595 tests in 14.242s
+OK

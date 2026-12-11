@@ -9,6 +9,7 @@ its public posting API has no address for a single posting.
 
   python3 -m jobwatch.lookup plan --run-id ID --capture runs/CAPTURE \
       --memory replay/state/state.json --per-board 15 --seed 20261210
+  python3 -m jobwatch.lookup plan-batch --run-id ID --queue proposals/queue-CAPTURE.json --batch N
   python3 -m jobwatch.lookup run --run-id ID --approve ID:MAX_REQUESTS
 
 `plan` is offline. It reads the memory file and a saved capture and writes runs/ID/plan.json:
@@ -16,6 +17,9 @@ for each of the two boards, the postings the memory listed at its latest capture
 missing from the capture, up to --per-board of them, plus one posting listed in both as a
 control. The pick is the keys with the smallest SHA-256 of "<seed>:<board>:<key>" (Claude
 Code's way of choosing "at random with a seed" so that anyone can recompute it).
+
+`plan-batch` is offline too (added for R5 and R6): one request per Greenhouse posting in batch N
+of the queue that jobwatch/propose.py writes, in queue order; a Linear posting is left out.
 
 `run` is the only part that touches the network. It reads only runs/ID/plan.json, checks
 every address against the rule above and the approval before the first request, and writes
@@ -170,6 +174,32 @@ def plan_command(root, args):
     return 0
 
 
+def plan_batch_command(root, args):
+    """R5 and R6: one request per Greenhouse posting in one batch of the queue (jobwatch/propose.py)."""
+    if (root / "runs" / args.run_id / "plan.json").exists():
+        raise ValueError(f"runs/{args.run_id}/plan.json exists; a plan is never replaced (use a new run ID)")
+    queue_bytes = _inside_root(root, args.queue).read_bytes()
+    queue = json.loads(queue_bytes)
+    size, entries = queue["batch_size"], queue["items"]
+    batch = entries[(args.batch - 1) * size:args.batch * size] if args.batch >= 1 else []
+    if not batch:
+        raise ValueError(f"the queue has no batch {args.batch}")
+    items = [{"board": e["board"], "key": str(e["key"]), "role": "shortlisted", "url": lookup_url(e["board"], e["key"]),
+              "remembered_listed_at": None} for e in batch if e["board"] in LOOKUP_BOARDS]
+    plan = {"schema": PLAN_SCHEMA, "run_id": args.run_id, "rule": RULE,
+            "selection": f"the Greenhouse postings of batch {args.batch} in the queue, in queue order",
+            "max_requests": len(items),
+            "inputs": {"queue": {"path": args.queue, "sha256": hashlib.sha256(queue_bytes).hexdigest()},
+                       "batch": args.batch},
+            "items": items}
+    files = Files(Policy(root, args.run_id, ()))
+    files.write_bytes(f"runs/{args.run_id}/plan.json", (json.dumps(plan, indent=1) + "\n").encode("utf-8"))
+    print(f"plan {args.run_id}: {len(items)} lookups planned (batch {args.batch} of {args.queue})")
+    print(f"  left out (no single-posting address): {len(batch) - len(items)}")
+    print(f"  written: runs/{args.run_id}/plan.json")
+    return 0
+
+
 # The live run --------------------------------------------------------------------------------
 
 def _refused(run_id, reason):
@@ -310,6 +340,10 @@ def _parser():
     plan.add_argument("--memory", required=True, help="the memory file, for example replay/state/state.json")
     plan.add_argument("--per-board", type=int, required=True)
     plan.add_argument("--seed", type=int, required=True)
+    batch = commands.add_parser("plan-batch", help="offline: plan one batch of the queue; write runs/ID/plan.json")
+    batch.add_argument("--run-id", required=True)
+    batch.add_argument("--queue", required=True, help="the queue, for example proposals/queue-2026-12-11-live-1.json")
+    batch.add_argument("--batch", type=int, required=True)
     live = commands.add_parser("run", help="LIVE: make the planned lookups, under the student's approval")
     live.add_argument("--run-id", required=True)
     live.add_argument("--approve", required=True, metavar="RUN_ID:MAX_REQUESTS")
@@ -323,9 +357,9 @@ def _utc_now():
 def main(argv=None, *, root=None, fetch=None, clock=None, sleep=None, wall=None):
     args = _parser().parse_args(argv)
     root = Path(root).resolve() if root is not None else PROJECT_ROOT
-    if args.command == "plan":
+    if args.command in ("plan", "plan-batch"):
         try:
-            return plan_command(root, args)
+            return (plan_command if args.command == "plan" else plan_batch_command)(root, args)
         except (ValueError, OSError, KeyError, corpus.CorpusError, PolicyDenied) as error:
             print(f"refused: {error}")
             return EXIT_CODES["refused"]
