@@ -13,10 +13,17 @@ anthropic missing 104..110 ranks 106, 107, 104, 105, 110, 108, 109; anthropic li
 today 101..103 ranks 103, 101, 102; databricks missing 302..306 ranks 305, 303, 304, 306, 302.
 """
 
+import contextlib
 import gzip
 import hashlib
+import io
 import json
+import re
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 from jobwatch import lookup
 from jobwatch.errors import PolicyDenied
@@ -391,6 +398,216 @@ class SafetyTest(unittest.TestCase):
         self.assertEqual([i["outcome"] for i in result["items"]],
                          ["open", "HTTP 429", "not requested: stopped after HTTP 429",
                           "not requested: stopped after HTTP 429"])
+
+
+class AfterTheCodeTest(unittest.TestCase):
+    """Written after jobwatch/lookup.py was committed (aa9cbbaa), so these tests pass on it.
+
+    The statement sweep (evidence/test-runs/sweep_statements.py, first run at 22:55 on
+    2026-12-10) found statements that no test needed: each of the two path guards (the other
+    one always caught the same cases), the plan-time address check, the plan's printout, the
+    run command's whole path through main(), the record of when each request was made, and
+    results.md. Every response and approval here is a fixture, as above. The two tests that
+    keep the real defaults use a run ID with no plan, so they stop before any request."""
+
+    NO_PLAN = "test-no-such-plan"
+
+    def setUp(self):
+        self.project = Project()
+        self.root = self.project.root
+        self.clock = FakeClock()
+        self.addCleanup(self.project.cleanup)
+
+    # Planning ----------------------------------------------------------------------------
+
+    def capture_and_memory(self, memory=None):
+        capture = self.root / "runs" / "C1"
+        (capture / "raw").mkdir(parents=True)
+        events = []
+        for board, body in (("greenhouse/anthropic", greenhouse(gh_job(101), gh_job(102), gh_job(103))),
+                            ("greenhouse/databricks", greenhouse(gh_job(301)))):
+            raw = f"raw/{board.replace('/', '-')}.body.gz"
+            (capture / raw).write_bytes(gzip.compress(body))
+            events.append({"event": "request", "board": board, "outcome": "usable", "raw": raw,
+                           "sha256": hashlib.sha256(body).hexdigest(), "at": "2026-12-11T02:40:00Z"})
+        (capture / "trace.json").write_text(json.dumps({"events": events}), encoding="utf-8")
+        (self.root / "replay" / "state").mkdir(parents=True)
+        (self.root / "replay" / "state" / "state.json").write_text(json.dumps(memory or memory_fixture()),
+                                                                   encoding="utf-8")
+
+    def main(self, *argv, **fakes):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = lookup.main(list(argv), **fakes)
+        return code, out.getvalue()
+
+    def plan(self, memory_path="replay/state/state.json", per_board=3):
+        return self.main("plan", "--run-id", "L1", "--capture", "runs/C1", "--memory", memory_path,
+                         "--per-board", str(per_board), "--seed", str(SEED), root=self.root)
+
+    def test_a_path_with_dot_dot_or_an_absolute_path_is_refused_even_inside_the_project(self):
+        self.capture_and_memory()
+        for memory_path in ("replay/../replay/state/state.json", str(self.root / "replay" / "state" / "state.json")):
+            with self.subTest(memory=memory_path):
+                code, out = self.plan(memory_path)
+                self.assertEqual(code, 1, out)
+                self.assertIn("without '..'", out)
+        self.assertFalse((self.root / "runs" / "L1").exists())
+
+    def test_a_symbolic_link_out_of_the_project_is_refused(self):
+        self.capture_and_memory()
+        outside = tempfile.TemporaryDirectory()
+        self.addCleanup(outside.cleanup)
+        (Path(outside.name) / "state.json").write_text(json.dumps(memory_fixture()), encoding="utf-8")
+        (self.root / "elsewhere").symlink_to(outside.name)
+        code, out = self.plan("elsewhere/state.json")
+        self.assertEqual(code, 1, out)
+        self.assertIn("resolves outside the project folder", out)
+        self.assertFalse((self.root / "runs" / "L1").exists())
+
+    def test_plan_refuses_a_remembered_key_that_is_not_a_posting_id(self):
+        memory = memory_fixture()
+        memory["facts"].append(listed("greenhouse/anthropic", "not-a-number", NOV_24))
+        self.capture_and_memory(memory)
+        code, out = self.plan(per_board=50)
+        self.assertEqual(code, 1, out)
+        self.assertIn("lookup-pattern", out)
+        self.assertFalse((self.root / "runs" / "L1").exists())
+
+    def test_a_board_the_memory_never_listed_gets_no_lookups(self):
+        memory = memory_fixture()
+        memory["facts"] = [f for f in memory["facts"] if f["board"] != "greenhouse/databricks"]
+        self.capture_and_memory(memory)
+        code, out = self.plan()
+        self.assertEqual(code, 0, out)
+        plan = json.loads((self.root / "runs" / "L1" / "plan.json").read_text(encoding="utf-8"))
+        self.assertEqual({i["board"] for i in plan["items"]}, {"greenhouse/anthropic"})
+
+    def test_plan_prints_what_it_planned(self):
+        self.capture_and_memory()
+        code, out = self.plan()
+        self.assertEqual(code, 0, out)
+        lines = out.splitlines()
+        self.assertEqual(lines[0], f"plan L1: 8 lookups planned (seed {SEED}, up to 3 per board)")
+        self.assertEqual([line.split() for line in lines[1:-1]], [
+            ["greenhouse/anthropic", "control", "1"],
+            ["greenhouse/anthropic", "remembered-missing", "3"],
+            ["greenhouse/databricks", "control", "1"],
+            ["greenhouse/databricks", "remembered-missing", "3"]])
+        self.assertEqual(lines[-1], "  written: runs/L1/plan.json")
+
+    # The run, with fixtures --------------------------------------------------------------
+
+    def write_plan(self, plan):
+        folder = self.root / "runs" / plan["run_id"]
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
+
+    def transport(self, script=None):
+        return FakeTransport(self.clock, script or {
+            A + "104": Reply(200, OPEN_104),
+            A + "105": Reply(404, NOT_FOUND),
+            D + "303": Reply(302, b"", location="https://example.com/elsewhere"),
+            D + "301": Fail(),
+        })
+
+    def run_lookup(self, approval, transport, wall=lambda: "2026-12-11T03:00:00Z"):
+        return lookup.run(root=self.root, run_id="L1", approval=approval, fetch=transport,
+                          clock=self.clock, sleep=self.clock.advance, wall=wall)
+
+    def test_a_run_with_no_approval_is_refused(self):
+        self.write_plan(literal_plan())
+        transport = self.transport()
+        result = self.run_lookup(None, transport)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("refused", "no approval was given for this run (--approve RUN_ID:MAX_REQUESTS)"))
+        self.assertEqual(transport.calls, [])
+
+    def test_a_run_with_no_plan_is_refused(self):
+        transport = self.transport()
+        result = self.run_lookup(lookup.LookupApproval("L1", 32), transport)
+        self.assertEqual(result["status"], "refused")
+        self.assertTrue(result["reason"].startswith("the plan could not be read"), result["reason"])
+        self.assertEqual(transport.calls, [])
+
+    def test_a_200_answer_that_is_not_json_is_unverified(self):
+        self.write_plan(literal_plan())
+        transport = self.transport({A + "104": Reply(200, b"<html>maintenance</html>"),
+                                    A + "105": Reply(404, NOT_FOUND), D + "303": Reply(404, NOT_FOUND),
+                                    D + "301": Reply(404, NOT_FOUND)})
+        result = self.run_lookup(lookup.LookupApproval("L1", 32), transport)
+        self.assertEqual(result["items"][0]["outcome"], "unverified: the 200 answer is not JSON")
+
+    def test_each_record_says_when_its_request_was_made(self):
+        self.write_plan(literal_plan())
+        times = iter(["T0", "T1", "T2", "T3", "T4", "T5"])
+        result = self.run_lookup(lookup.LookupApproval("L1", 32), self.transport(), wall=lambda: next(times))
+        self.assertEqual([i["requested_at"] for i in result["items"]], ["T1", "T2", "T3", "T4"])
+
+    def test_results_md_has_one_table_row_per_lookup(self):
+        self.write_plan(literal_plan())
+        piped = json.dumps(gh_job(104, title="Engineer | Inference", location="San Francisco, CA")).encode()
+        transport = self.transport({A + "104": Reply(200, piped), A + "105": Reply(404, NOT_FOUND),
+                                    D + "303": Reply(404, NOT_FOUND), D + "301": Fail()})
+        self.run_lookup(lookup.LookupApproval("L1", 32), transport)
+        rows = (self.root / "runs" / "L1" / "results.md").read_text(encoding="utf-8").splitlines()
+        sha = hashlib.sha256(piped).hexdigest()[:12]
+        self.assertIn(f"| 1 | greenhouse/anthropic | 104 | remembered-missing | {NOV_24} | 200 | open "
+                      f"| Engineer \\| Inference | {sha} |", rows)
+        self.assertIn(f"| 4 | greenhouse/databricks | 301 | control | {NOV_24} |  | no response |  |  |", rows)
+
+    # The run command, through main() --------------------------------------------------------
+
+    def test_the_run_command_makes_the_planned_lookups_and_reports_them(self):
+        self.write_plan(literal_plan())
+        transport = self.transport()
+        code, out = self.main("run", "--run-id", "L1", "--approve", "L1:4", root=self.root, fetch=transport,
+                              clock=self.clock, sleep=self.clock.advance, wall=lambda: "T")
+        self.assertEqual(code, 3, out)     # incomplete: one request had no answer
+        lines = out.splitlines()
+        self.assertEqual(lines[0], "lookup run L1: incomplete")
+        self.assertEqual([re.split(r" {2,}", line.strip()) for line in lines[1:-1]], [
+            ["greenhouse/anthropic", "remembered-missing", "not found", "1"],
+            ["greenhouse/anthropic", "remembered-missing", "open", "1"],
+            ["greenhouse/databricks", "control", "no response", "1"],
+            ["greenhouse/databricks", "remembered-missing", "redirect not followed", "1"]])
+        self.assertEqual(lines[-1], "  evidence: runs/L1/ (trace.json, results.md, raw/)")
+        self.assertEqual(len(transport.calls), 4)
+
+    def test_the_run_command_refuses_a_malformed_approval(self):
+        self.write_plan(literal_plan())
+        transport = self.transport()
+        code, out = self.main("run", "--run-id", "L1", "--approve", "L1", root=self.root, fetch=transport,
+                              clock=self.clock, sleep=self.clock.advance, wall=lambda: "T")
+        self.assertEqual(code, 1)
+        self.assertEqual(out, "refused: an approval must look like RUN_ID:MAX_REQUESTS, with a count above 0\n")
+        self.assertEqual(transport.calls, [])
+
+    def test_a_refused_run_prints_its_reason_and_no_evidence_line(self):
+        self.write_plan(literal_plan())
+        transport = self.transport()
+        code, out = self.main("run", "--run-id", "L1", "--approve", "L2:4", root=self.root, fetch=transport,
+                              clock=self.clock, sleep=self.clock.advance, wall=lambda: "T")
+        self.assertEqual(code, 1)
+        self.assertEqual(out, "lookup run L1: refused — the approval names run 'L2', not this run ('L1')\n")
+        self.assertEqual(transport.calls, [])
+
+    def test_the_run_command_uses_the_project_folder_by_default(self):
+        code, out = self.main("run", "--run-id", self.NO_PLAN, "--approve", f"{self.NO_PLAN}:1")
+        self.assertEqual(code, 1, out)
+        self.assertTrue(out.startswith(f"lookup run {self.NO_PLAN}: refused — the plan could not be read"), out)
+        self.assertFalse((lookup.PROJECT_ROOT / "runs" / self.NO_PLAN).exists())
+
+    def test_utc_now_is_an_iso_time_in_utc(self):
+        self.assertRegex(lookup._utc_now(), r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+    def test_python_m_jobwatch_lookup_exits_with_the_command_s_code(self):
+        done = subprocess.run([sys.executable, "-B", "-m", "jobwatch.lookup", "run", "--run-id", self.NO_PLAN,
+                               "--approve", f"{self.NO_PLAN}:1"], cwd=lookup.PROJECT_ROOT,
+                              capture_output=True, text=True)
+        self.assertEqual(done.returncode, 1, done.stdout + done.stderr)
+        self.assertTrue(done.stdout.startswith(f"lookup run {self.NO_PLAN}: refused"), done.stdout)
+        self.assertEqual(done.stderr, "")
 
 
 if __name__ == "__main__":
