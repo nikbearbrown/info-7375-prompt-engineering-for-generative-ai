@@ -33,13 +33,18 @@ ROOT = Path(__file__).resolve().parents[2]
 SECONDS = 60
 
 MODULES = {
-    "jobwatch/lookup.py": "tests.test_lookup",
+    "jobwatch/lookup.py": "tests.test_lookup tests.test_lookup_batch",
     "jobwatch/postingfacts.py": "tests.test_postingfacts",
     "checks/validate_packet.py": "tests.test_validate_packet",
     "checks/packet_links.py": "tests.test_packet_links",
     "checks/claim_graph.py": "tests.test_claim_graph",
     "jobwatch/gate.py": "tests.test_gate tests.test_gate_student",
     "checks/select_eval_candidates.py": "tests.test_select_eval_candidates",
+    "jobwatch/postingchecks.py": "tests.test_postingchecks",
+    "jobwatch/evalscore.py": "tests.test_evalscore",
+    "jobwatch/propose.py": "tests.test_propose",
+    "jobwatch/decide.py": "tests.test_decide",
+    "checks/lookup_check.py": "tests.test_lookup_check",
 }
 
 KEPT = {

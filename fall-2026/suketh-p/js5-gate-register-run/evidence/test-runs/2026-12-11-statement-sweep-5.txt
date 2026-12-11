@@ -1,0 +1,57 @@
+$ date: 2026-12-11 11:47:47 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B evidence/test-runs/sweep_statements.py jobwatch/postingchecks.py jobwatch/evalscore.py jobwatch/propose.py jobwatch/decide.py jobwatch/lookup.py checks/lookup_check.py   # the six modules new or changed since sweep 4; code at 12893e08
+network blocked in Python (sitecustomize) and by macOS sandbox-exec
+jobwatch/lookup.py: 181 statements, each replaced by pass in turn: 180 caught (0 by the 60-second limit), 1 kept on purpose, 0 SURVIVED
+  kept on purpose line 282: policy.check_request("GET", item["url"]) (a second guard: every address has already passed _checked_urls, and this Policy is built from those same addresses, so no test can reach it)
+jobwatch/postingchecks.py: 75 statements, each replaced by pass in turn: 74 caught (0 by the 60-second limit), 0 kept on purpose, 1 SURVIVED
+  SURVIVED line 56: run_dir = Path(run_dir)
+jobwatch/evalscore.py: 97 statements, each replaced by pass in turn: 84 caught (0 by the 60-second limit), 0 kept on purpose, 13 SURVIVED
+  SURVIVED line 63: return f"review ({', '.join(record['review_reasons'])})"
+  SURVIVED line 76: raise ValueError("the labels and the candidates have different eval IDs")
+  SURVIVED line 133: screened.sort(key=lambda w: records[w]["rank"])
+  SURVIVED line 144: run["not_skipped"].sort(key=lambda p: p["rank"])
+  SURVIVED line 155: return "none evaluated"
+  SURVIVED line 164: return ", ".join(ids) or "none"
+  SURVIVED line 191: lines += ["", "The agent's reasons:", ""]
+  SURVIVED line 192: lines += [f"- {i['eval_id']}: {'; '.join(i['reasons']) or 'none'}" for i in challenge["items"]]
+  SURVIVED line 193: lines += ["", f"The filter alone kept {_names(alone['kept'])}, held {_names(alone['review'])} for review and "
+                  f"rejected {_names(alone['rejected'])}; not in the capture: {_names(alone['not in the capture'])}. "
+                  f"Labelled skip but kept by the filter: {_names(alone['false_keeps'])}. Labelled keep but "
+                  f"rejected by the filter: {_names(alone['false_skips'])}.",
+              "", "## The whole live run", "",
+              "Every posting the agent holds on the day: each one the capture lists, and each one the memory "
+              "lists at its latest capture of a board that the capture does not list.", "",
+              "| Postings | Evaluated | Skipped | Escalated | Deferred | Kept | Skipped ÷ evaluated |",
+              "|---|---|---|---|---|---|---|"]
+  SURVIVED line 206: lines += ["", f"Target, at least half skipped: {_met(run['total'])}.", "",
+              f"Skipped by a check after the filter kept them or held them for review: {len(beyond)}."]
+  SURVIVED line 208: lines += [f"- {p['board']} {p['key']} {p['title']}: {'; '.join(p['reasons'])}" for p in beyond]
+  SURVIVED line 209: lines += ["", "Postings in the capture that the agent does not skip, in the filter's rank order:", "",
+              "| Rank | Posting | Title | Agent verdict | Reasons |", "|---|---|---|---|---|"]
+  SURVIVED line 240: main()
+jobwatch/propose.py: 81 statements, each replaced by pass in turn: 76 caught (0 by the 60-second limit), 0 kept on purpose, 5 SURVIVED
+  SURVIVED line 22: import datetime as dt
+  SURVIVED line 49: raise ValueError(f"the audit {Path(audit).as_posix()} and the capture list different postings")
+  SURVIVED line 59: items.sort(key=lambda entry: entry["rank"])
+  SURVIVED line 167: out.mkdir(parents=True, exist_ok=True)
+  SURVIVED line 177: main()
+jobwatch/decide.py: 36 statements, each replaced by pass in turn: 31 caught (0 by the 60-second limit), 0 kept on purpose, 5 SURVIVED
+  SURVIVED line 15: import datetime as dt
+  SURVIVED line 21: PROJECT_ROOT = Path(__file__).resolve().parent.parent
+  SURVIVED line 39: now = now or dt.datetime.now(dt.timezone.utc).strftime(gate.TIME_FORMAT)
+  SURVIVED line 44: parser.error("a decision needs --decision-id, --verdict and --fingerprint (or use --check)")
+  SURVIVED line 70: raise SystemExit(main())
+checks/lookup_check.py: 50 statements, each replaced by pass in turn: 40 caught (0 by the 60-second limit), 0 kept on purpose, 10 SURVIVED
+  SURVIVED line 36: flags.append(f"{name}: recorded {outcome}, but no answer was saved")
+  SURVIVED line 37: return (None if flags else f"{name}: planned {planned['url']}; no answer saved; recorded {outcome}"), flags
+  SURVIVED line 41: return None, flags
+  SURVIVED line 47: found = None
+  SURVIVED line 55: flags.append(f"{name}: recorded not found, but the answer's HTTP status is {status}")
+  SURVIVED line 58: return None, flags
+  SURVIVED line 63: run_dir = Path(run_dir)
+  SURVIVED line 80: print("usage: python3 -I checks/lookup_check.py runs/RUN_ID")
+  SURVIVED line 81: return 2
+  SURVIVED line 93: return 0
+exit=1
+$ finished: 2026-12-11 11:49:12 EST
