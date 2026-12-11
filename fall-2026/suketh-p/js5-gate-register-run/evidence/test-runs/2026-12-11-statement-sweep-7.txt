@@ -1,0 +1,9 @@
+$ date: 2026-12-11 16:13:48 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B evidence/test-runs/sweep_statements.py jobwatch/recheck.py   # the new module; code at 93b465b1, the tool with recheck.py added to its list
+network blocked in Python (sitecustomize) and by macOS sandbox-exec
+jobwatch/recheck.py: 72 statements, each replaced by pass in turn: 70 caught (0 by the 60-second limit), 0 kept on purpose, 2 SURVIVED
+  SURVIVED line 35: PROJECT_ROOT = Path(__file__).resolve().parent.parent
+  SURVIVED line 131: fh.write("\n")
+exit=1
+$ finished: 2026-12-11 16:13:58 EST

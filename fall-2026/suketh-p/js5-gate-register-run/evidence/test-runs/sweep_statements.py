@@ -45,6 +45,7 @@ MODULES = {
     "jobwatch/propose.py": "tests.test_propose",
     "jobwatch/decide.py": "tests.test_decide",
     "checks/lookup_check.py": "tests.test_lookup_check",
+    "jobwatch/recheck.py": "tests.test_recheck",
 }
 
 KEPT = {
