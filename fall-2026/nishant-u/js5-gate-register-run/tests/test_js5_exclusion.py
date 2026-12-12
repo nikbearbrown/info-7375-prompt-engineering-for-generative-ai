@@ -97,6 +97,37 @@ class ProposeReadsTheLog(Setup):
         self.assertEqual(p["excluded"][0]["refusals"][0]["reason"], "Refused by Nishant U: legacy")
         self.assertEqual(out["excluded"], [key(1)])
 
+    def _refuse_then_propose(self, key_):
+        log = self.root / "approved" / "outcomes.jsonl"
+        log.parent.mkdir(parents=True, exist_ok=True)
+        with open(log, "a", encoding="utf-8") as f:
+            f.write(json.dumps(refusal([key_])) + "\n")
+        code, out, msg = cli(self.root, "propose", "--run-id", RUN_ID, "--created-at", CREATED.isoformat())
+        self.assertEqual(code, 0, msg)
+        self.proposal = self.root / out["proposal"]
+        p = json.loads(self.proposal.read_text(encoding="utf-8"))
+        from tests.js5_helpers import gate
+        self.batch_fp = gate().fingerprint(mod("attention").batch(p))
+
+    def test_apply_rebuilds_with_the_same_exclusions(self):
+        """Found while implementing (2026-12-12): apply rebuilt without the refusals, so a refused key came
+        back into the batch and no approval of a proposal with exclusions could ever match."""
+        self._refuse_then_propose(key(1))
+        self.assertEqual(self.approve()[0], 0)
+        code, out, msg = self.apply()
+        self.assertEqual(code, 0, (out, msg))
+        self.assertNotIn(key(1), self.approved_md().read_text(encoding="utf-8"))
+
+    def test_a_refusal_of_a_batch_key_after_approval_voids_it(self):
+        self._refuse_then_propose(key(1))
+        self.approve()
+        with open(self.root / "approved" / "outcomes.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(refusal([key(2)], at="2099-01-01T13:30:00+00:00")) + "\n")
+        code, out, _ = self.apply()
+        self.assertNotEqual(code, 0)
+        self.assertIn("fingerprint", out["reasons"])
+        self.assertFalse(self.approved_md().exists())
+
 
 if __name__ == "__main__":
     unittest.main()

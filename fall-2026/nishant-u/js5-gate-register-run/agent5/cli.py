@@ -36,13 +36,14 @@ def _print(obj):
 def cmd_propose(a):
     gate.require_not_paused(a.root)
     run = proposal_mod.run_info(Path(a.root) / "runs" / a.run_id)
-    p = proposal_mod.build(_load(Path(a.root) / a.memory), run, _now(a.created_at))
+    p = proposal_mod.build(_load(Path(a.root) / a.memory), run, _now(a.created_at),
+                           refusals=gate.read_outcomes(a.root))
     fp = gate.fingerprint(p)
     out = gate.approved_dir(a.root) / "proposals" / f"{a.run_id}-{fp[:12]}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(p, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
     _print({"proposal": str(out.relative_to(a.root)), "entries": len(p["entries"]), "fingerprint": fp,
-            "expires_at": p["expires_at"]})
+            "expires_at": p["expires_at"], "excluded": [e["key"] for e in p["excluded"]]})
 
 
 def cmd_review(a):
@@ -90,8 +91,9 @@ def cmd_approve(a):
 
 
 def cmd_apply(a):
-    """At the effect boundary: rebuild the batch from CURRENT memory and the decision's run, then let the
-    gate write approved/<id>.md or refuse with its reasons."""
+    """At the effect boundary: rebuild the batch from CURRENT memory, the decision's run and the CURRENT
+    refusals in outcomes.jsonl (so a key refused after approval voids it), then let the gate write
+    approved/<id>.md or refuse with its reasons."""
     if not gate.safe_id(a.decision):
         sys.exit(f"refused: decision {a.decision!r} is not a safe file name")
     rec = gate.approved_dir(a.root) / "decisions" / f"{a.decision}.json"
@@ -101,7 +103,8 @@ def cmd_apply(a):
     now = _now(a.now)
     run = proposal_mod.run_info(Path(a.root) / "runs" / decision["run_id"])
     fresh = attention.batch(
-        proposal_mod.build(_load(Path(a.root) / a.memory), run, datetime.fromisoformat(decision["created_at"])),
+        proposal_mod.build(_load(Path(a.root) / a.memory), run, datetime.fromisoformat(decision["created_at"]),
+                           refusals=gate.read_outcomes(a.root)),
         decision["budget"])
     try:
         path = gate.write_approved(a.root, fresh, decision, now)
