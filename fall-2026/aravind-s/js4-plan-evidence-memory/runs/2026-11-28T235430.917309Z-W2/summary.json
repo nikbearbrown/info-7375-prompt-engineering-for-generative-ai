@@ -1,0 +1,57 @@
+{
+ "run_id": "2026-11-28T235430.917309Z-W2",
+ "worker": "W2",
+ "source": "live",
+ "boards": [
+  {
+   "board": "greenhouse-verkada",
+   "status": "read",
+   "reason": "",
+   "answer_sha256": "3cfaad1cb3ca059c9bd523866310027fe49d02889029ceb46fed929290e1eca3",
+   "memory_version_read": 1,
+   "memory_sha256_read": "88bad4b5b89be718c2590bbd6bf7be62cd3af86322ab9db5165f7a30149c91ff",
+   "counts": {
+    "postings": 349,
+    "new": 0,
+    "gone": 1,
+    "kept": 6,
+    "rejected": 343,
+    "cannot_tell": 0
+   }
+  },
+  {
+   "board": "lever-palantir",
+   "status": "read",
+   "reason": "",
+   "answer_sha256": "c6fd3b3e9246a72b2ca348c347392090b7f270de7867b4d09c3e2dc388b2b4cf",
+   "memory_version_read": 1,
+   "memory_sha256_read": "1dce9ed0f89440268b5ac3b20f6de0705e948c0c227ebe7d05283220a667adf2",
+   "counts": {
+    "postings": 305,
+    "new": 0,
+    "gone": 0,
+    "kept": 7,
+    "rejected": 298,
+    "cannot_tell": 0
+   }
+  },
+  {
+   "board": "greenhouse-no-such-board-js2-test",
+   "status": "unverified",
+   "reason": "the board answered HTTP 404, not 200",
+   "answer_sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe",
+   "memory_version_read": 0,
+   "memory_sha256_read": null,
+   "counts": null
+  }
+ ],
+ "claims": [],
+ "gone": [
+  {
+   "board": "greenhouse-verkada",
+   "posting_id": "5038150007",
+   "title": "Sales Strategy and Operations Manager",
+   "last_seen_run": "2026-11-26T054502.390755Z-W2"
+  }
+ ]
+}
