@@ -20,11 +20,14 @@ and each claim type has a check that fails differently
 | A4 apply | `python -m agent5 apply --decision <id>` | `approved/<id>.md`, or a logged refusal | A3 approve, plus **current** memory and refusals | **yes** ([gates.md](gates.md)) |
 
 ## Stop conditions
-- **PAUSE** in the folder: run and apply refuse ([REGISTER](../REGISTER.md#owner-and-purpose)).
+- **PAUSE** in the folder: `run`, `propose`, `evaluate` and `apply` refuse. `approve` can still record a
+  decision, which `apply` then refuses ([REGISTER: Amendments](../REGISTER.md#amendments)).
 - **Halt, defer, refuse** inside a run, as in JS4 ([PLAN: Stop conditions](../PLAN.md#stop-conditions-and-refusal-paths)).
   "Incomplete" is now the normal exit, because the per-job backlog is larger than the budget
   ([FRICTIONAL: "R6: the backlog is real"](../FRICTIONAL.md#2026-11-29--r6-the-backlog-is-real-and-incomplete-is-now-the-normal-exit)).
-- **Expiry:** a proposal expires 48 hours after creation. An approval after that point counts for nothing.
+- **Expiry:** [APPROVAL: "48 hours after the proposal is created, or earlier if a later run changes the memory record of any posting on it"](../APPROVAL.md#the-proposal).
+  The code enforces the 48 hours directly. It enforces "or earlier" only at `apply`, through the fingerprint,
+  because every live run changes `last_seen`.
 
 ## Budgets
 - Per run: 10 requests, 60 seconds, 6 per-job checks, 1 retry ([PLAN: Budgets](../PLAN.md#budgets-per-run-5-8-22)).
@@ -38,3 +41,8 @@ and each claim type has a check that fails differently
   ([EVALUATION: Disagreements](../EVALUATION.md#disagreements-stated-plainly)).
 - **A new claim producer bug** (the one-"$" pay range): documented. A fix would be a new FILTER/claims
   version, decided by Nishant U ([CLAIMS](../CLAIMS.md#the-graph), row C7).
+
+## Revisions after the audit (2026-12-12)
+Made on Nishant U's verdicts in [audit-note.md](audit-note.md#findings-and-my-judgments). Text as first committed is in commit 91368ec9.
+- **B1.** Before: "a proposal expires 48 hours after creation". APPROVAL's "or earlier" clause was missing.
+- **B7.** Before: "PAUSE in the folder: run and apply refuse". It now matches the code and the REGISTER amendment.

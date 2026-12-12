@@ -21,8 +21,10 @@ The job seeker is fictional: Priya Nair, from a synthetic résumé
 
 ## Success, as an observable state
 Success is a state that can be inspected:
-1. `approved/<id>.md` exists only for a batch whose fingerprint Nishant U typed, and only while a batch
-   rebuilt from current memory still has that fingerprint ([gates.md](gates.md)).
+1. `approved/<id>.md` is written only when a decision recorded under the name "Nishant U", with the
+   first 12 characters of the batch fingerprint typed, still matches a batch rebuilt from current memory
+   at the moment of `apply` ([gates.md](gates.md)). The file is then kept as a record. It is not updated
+   or withdrawn when memory changes later, so it describes the batch at apply time only.
 2. Every claim in the final report has a record ([CLAIMS.md](../CLAIMS.md#the-graph)).
 3. Nothing was sent, submitted or posted anywhere by the agent ([action-surface-map.md](action-surface-map.md)).
 
@@ -39,8 +41,9 @@ does not judge whether a person may work under a visa restriction. It does not r
 not decide for anyone which jobs to apply to. The shortlist is a proposal that Nishant U acts on, or not.
 
 ## Decision scope
-The agent may read three public boards, keep a versioned memory, and propose. Only Nishant U approves,
-refuses, defers, escalates or revokes, and the gate enforces it
+The agent may read three public boards, keep a versioned memory, and propose. Approving, refusing,
+deferring, escalating and revoking are Nishant U's. The gate enforces the name "Nishant U", which is typed,
+not authenticated
 ([APPROVAL: "Claude, Claude Code and automation may never approve"](../APPROVAL.md#the-approval-predicate)).
 Earlier scopes: JS1's contract ([CONTRACT](../CONTRACT.md#in)), JS4's goal ([PLAN](../PLAN.md#goal)).
 
@@ -50,3 +53,8 @@ Earlier scopes: JS1's contract ([CONTRACT](../CONTRACT.md#in)), JS4's goal ([PLA
 - When a board's terms change to forbid automated reads, or the endpoints need a login.
 - As evidence that a job is open today. "Live" means "on the list at the last run"
   ([CLAIMS, the orphan claim](../CLAIMS.md#the-orphan-claim-removed-by-narrowing)).
+
+## Revisions after the audit (2026-12-12)
+Made on Nishant U's verdicts in [audit-note.md](audit-note.md#findings-and-my-judgments). Text as first committed is in commit 91368ec9.
+- **A11, Success 1.** Before: "`approved/<id>.md` exists only for a batch whose fingerprint Nishant U typed, and only while a batch rebuilt from current memory still has that fingerprint." The file is not withdrawn when memory changes, and a 12-character prefix is typed, not the fingerprint.
+- **A10, Decision scope.** Before: "Only Nishant U approves, refuses, defers, escalates or revokes, and the gate enforces it." The gate checks a typed name.
