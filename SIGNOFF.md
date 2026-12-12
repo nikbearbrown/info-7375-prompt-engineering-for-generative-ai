@@ -32,7 +32,8 @@
   - **catching that the first rules broke my own sponsorship rule** (v1.0 held back the two Samsara postings), which led to v1.1
   - **four approvals, each entered by me in my own terminal:** v1.0, the SEEDED recovery, v1.1 and v1.5
   - reading REGISTER.md and agreeing with it
-  - checking four of the review's findings myself against the files (B2, D1, D2a, C3, in AUDIT.md §3)
+  - checking all 20 of the review's findings myself against the files, in my own terminal: four on 2026-12-10 and the other 16 on
+    2026-12-11, with my verdict on each (AUDIT.md §3; the output is in `out/audit/ethan_checks_2026-12-11.txt`)
   - ⟨ETHAN: add anything else you checked by hand⟩
 - **By a test written before Claude's code:** each JS5 change has a "Test first" commit before the code it tests, for example
   `5902044` before the gate, `8cef175` before the v1.1 rules, `472c7a9` before FILTER v1.5, and `cac21ef` before the review fixes.
@@ -45,7 +46,7 @@
 - **With Claude's help:**
   - all the code and the first drafts of every document
   - running the snapshot, proposals, gate, seeded tests, claim graph and link checks
-  - checking the other 16 review findings against the repo
+  - one check per review finding for me to run, and explaining the output when I asked
   - the Spotify web search
 
   Every commit carries Claude as co-author, even the ones that record my approvals. Claude made those commits; the approvals

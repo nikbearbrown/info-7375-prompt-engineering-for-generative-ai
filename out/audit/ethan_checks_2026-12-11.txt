@@ -1,0 +1,203 @@
+# Ethan's own checks of the review's findings (AUDIT.md section 3), 2026-12-11
+# Run by Ethan in his own terminal, in this repo. He pasted the output into the chat; Claude saved it here.
+# The only change: the email address in the two "Author:" lines is removed. Two commands were mistyped
+# ("rep" for "grep") and are re-run at the end. Commit 45b75b4 is the version the reviewer saw.
+
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ cd ~/Desktop/Prompt_Engineering/Job_Search_Agent_5
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git ls-tree --name-only 45b75b4
+.gitignore
+APPROVAL.md
+AUDIT.md
+CLAIMS.md
+CONTRACT.md
+FAILURE.md
+FILTER.md
+GATE.md
+PLAN.md
+REGISTER.md
+REPORT.md
+baseline
+config
+eval
+jsagent
+labels
+out
+packet
+persona
+prompts
+runs
+scripts
+snapshot
+tests
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git show 45b75b4:AUDIT.md | grep -n "Filled in"
+21:*(Filled in after the review.)*
+25:*(Filled in after the review: genuine or false positive, and how I checked.)*
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ ls ../info-7375-prompt-engineering-for-generative-ai/fall-2026/ethan-g/
+final-project-film              js2-loop-tools-diff             README.md
+final-project-film-2            js3-filter-tool-score           week-01-video
+js1-contract-and-watch          js4-plan-evidence-memory
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git log --oneline | wc -l
+      53
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git log --format=%B | grep -c "Co-Authored-By: Claude"
+53
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git show -s 10e6098
+commit 10e609896472a8f0d42521a5f2798b841b9f5ed5
+Author: EthanGomes14 <email removed>
+Date:   Thu Dec 10 14:28:38 2026 -0500
+
+    Ethan approved the 2026-12-10 proposal (interactive); the gate re-checked liveness and released 6, holding back 2 escalated
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ grep -n "interactive=True" scripts/js5_approve.py
+65:    rec.update(fingerprint=fp, approver=name, at=datetime.now(timezone.utc).isoformat(timespec="seconds"), interactive=True, note=note)
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ grep -n "OWNER" jsagent/gate.py
+18:OWNER = "Ethan Gomes"
+133:    if a.get("approver") != OWNER or not a.get("interactive"):
+151:              and r.get("approver") == OWNER and r.get("interactive")]
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ grep -c a91a40ca out/2026-12-10/approvals.jsonl
+0
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ cut -c1-60 out/2026-12-10-v1.1/gate_log.jsonl
+{"answer": "release", "at": "2026-12-10T20:08:56+00:00", "fi
+{"answer": "release", "at": "2026-12-10T20:09:29+00:00", "fi
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git show -s --format='%ci %s' bdee54b
+2026-12-10 15:09:29 -0500 The released shortlist shows each posting's sponsorship status (offered / not offered / unclear / not stated)
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ grep -o '"created_at": "[^"]*"' out/2026-12-10-v1.1/proposal.json out/2026-12-10-v1.5/proposal.json
+out/2026-12-10-v1.1/proposal.json:"created_at": "2026-12-10T20:07:22+00:00"
+out/2026-12-10-v1.5/proposal.json:"created_at": "2026-12-10T20:18:06+00:00"
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ grep -o '"at": "[^"]*"\|"note": "[^"]*"' out/2026-12-10-v1.1/approvals.jsonl out/2026-12-10-v1.5/approvals.jsonl
+out/2026-12-10-v1.1/approvals.jsonl:"at": "2026-12-10T20:08:50+00:00"
+out/2026-12-10-v1.1/approvals.jsonl:"note": ""
+out/2026-12-10-v1.5/approvals.jsonl:"at": "2026-12-10T20:19:35+00:00"
+out/2026-12-10-v1.5/approvals.jsonl:"note": ""
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ cat out/2026-12-10-v1.5/skip_rate.json
+{
+ "pool": 121,
+ "shortlisted": 8,
+ "skip_rate": 0.9338842975206612,
+ "by_stage": {
+  "filter": 113,
+  "dead": 0,
+  "authorization": 0,
+  "escalated": 0,
+  "deferred": 0,
+  "shortlisted": 8
+ }
+}
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git show --stat 565d6e4
+commit 565d6e4fe4fd812b74215973f1ee504752225c8d
+Author: EthanGomes14 <email removed>
+Date:   Thu Dec 10 15:06:32 2026 -0500
+
+    Gate rules v1.1: sponsorship never blocks (shown as offered / not offered / unclear / not stated); a required clearance or US citizenship blocks; a preferred one escalates
+
+    GATE_RULES ("APPROVAL.md v1.1") is now part of every proposal's scope, so an approval given under the old rules no
+    longer counts. Seeded attempts carry their expected outcome; s7-s9 added for the eligibility rule (s8, citizenship
+    in other words, fools it). js5_propose takes --out so the v1.0 run stays as history.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ eval/seeded_fool.json  | 86 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------------
+ jsagent/gate.py        | 68 ++++++++++++++++++++++++++++++++++++++++----------------------------
+ jsagent/js5run.py      |  6 +++---
+ scripts/js5_propose.py |  7 ++++---
+ 4 files changed, 120 insertions(+), 47 deletions(-)
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ rep -n "TS/SCI" jsagent/gate.py eval/seeded_fool.json
+bash: rep: command not found
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git show 45b75b4:persona/evan-gordon.resume.json | grep -i -E "citizen|clearance|sponsor"
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git show 45b75b4:REPORT.md | grep -n "C9"
+14:When a shortlisted posting's release-time lookup got a real 404, the gate refused and released nothing. [C9]
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ grep 5e03b357 out/seeded/stale/lookups_release.jsonl | grep -o '"key": "[^"]*"\|"status": [0-9]*\|"url": "[^"]*"'
+"key": "lever:zoox:978e36ef-e8e9-4874-ade6-f33a80e46309"
+"key": "lever:zoox:5e03b357-0cc1-4194-9488-14f85044f4f9"
+"status": 404
+"url": "https://api.lever.co/v0/postings/zoox/5e03b357-0cc1-4194-9488-14f85044f4f9"
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ grep 978e36ef out/2026-12-10-v1.5/lookups_release.jsonl | grep -o '"status": [0-9]*'
+"status": 200
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git show -s --format='%ci' ec7f8d8
+2026-12-10 14:23:37 -0500
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ rep -o '"created_at": "[^"]*"' out/2026-12-10/proposal.json
+bash: rep: command not found
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ grep -o '"[^"]*dead at release[^"]*"' out/seeded/stale/recovery_proposal.json
+"dead at release: the gate refused on 2026-12-10T19:28:46+00:00 (404)"
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ head -1 out/seeded/stale/approved_shortlist_a91a40ca.md
+# Approved shortlist (snapshot/2026-12-10, FILTER.md v1.4)
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ sed -n 5,12p jsagent/claimgraph.py
+A sentence with a number or a universal word (every, all, none, never, always, only, each) but no marker is an unmarked claim, which
+is also unsupported. The report is "clean" only when every claim is supported and nothing is unmarked.
+
+Links. In the packet, a link is a claim: [text](target) <!-- says: "phrase" -->. The checker opens the target and confirms the
+phrase is in it. Links into the course repository resolve to the local clone of it, so no network is used.
+"""
+import re
+from pathlib import Path
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git show 45b75b4:REGISTER.md | grep -n "name Lever"
+86:So the jobs are gone from this Lever address, not just hidden from its list. But Spotify's own hiring pages still name Lever as its
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git show 45b75b4:SOURCES.md
+fatal: path 'SOURCES.md' exists on disk, but not in '45b75b4'
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git show 45b75b4:REGISTER.md | grep -n -i "at least 3"
+15:| **Job postings**: the raw Greenhouse and Lever API responses in `snapshot/2026-11-25/`, `2026-12-06/` and `2026-12-10/` | **Public.** Published by the employers on public endpoints. **But see §4:** the text of at least 3 postings names an employee ("report to …"), and 4 company accessibility inboxes appear (role addresses, not people) | This repo (gzipped, with a sha256 per file), and the course repository once submitted | Until the course is graded | Delete the local repo folders. The course-repo copy is under the instructor's control: removal is requested through them |
+58:| **Employees named in posting text** | At least 3 postings name a person in a "report to …" sentence (e.g. `greenhouse:databricks:8943772002`). My scan looked only for that phrasing, so others may exist | **They did not consent.** Their employer published the text. The agent stores it only inside the raw posting, never extracts it, and this register deliberately does not repeat their names | By opening an issue on the course GitHub repository, or contacting the course's instructor. I would remove the snapshot, or the posting from it, and record the removal |
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git ls-tree --name-only 45b75b4 out/2026-12-10/
+out/2026-12-10/approvals.jsonl
+out/2026-12-10/approved_shortlist_c38df52e.md
+out/2026-12-10/evaluation.json
+out/2026-12-10/gate_log.jsonl
+out/2026-12-10/lookups_proposal.jsonl
+out/2026-12-10/lookups_release.jsonl
+out/2026-12-10/proposal.json
+out/2026-12-10/skip_rate.json
+out/2026-12-10/spotify_recheck.jsonl
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ cat out/2026-12-10/named_person_scan.json
+{
+ "what": "JS5 (REGISTER.md section 4): find postings whose text names a person as the one the role reports to. Stores posting IDs and counts",
+ "pattern": "\\breport(s|ing)?\\s+(directly\\s+)?(in)?to\\s+[A-Z][a-z]+ [A-Z][a-z]+\\b",
+ "note": "posting IDs only; names are never stored; a lower bound (other phrasings are not searched)",
+ "snapshots": {
+  "2026-11-25": {
+   "count": 4,
+   "postings": [
+    "greenhouse:databricks:8194916002",
+    "greenhouse:databricks:8758263002",
+    "greenhouse:databricks:8943772002",
+    "greenhouse:klaviyo:8196940003"
+   ]
+  },
+  "2026-12-06": {
+   "count": 2,
+   "postings": [
+    "greenhouse:databricks:8943772002",
+    "greenhouse:klaviyo:8196940003"
+   ]
+  },
+  "2026-12-10": {
+   "count": 2,
+   "postings": [
+    "greenhouse:databricks:8943772002",
+    "greenhouse:klaviyo:8196940003"
+   ]
+  }
+ }
+}
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git show 45b75b4:REGISTER.md | grep -n "approvals.jsonl"
+20:| **Approvals**: `out/2026-12-10/approvals.jsonl`, `out/seeded/stale/approvals.jsonl` | **Personal:** my name, my decisions and their times | This repo | Until grading | As above |
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ grep -o '"note": "[^"]*"' out/2026-12-10/spotify_recheck.jsonl | head -1
+"note": "manual re-check through the agent's allow-listed GET fetcher, at Ethan's request; records copied from the console output"
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git show 45b75b4:APPROVAL.md | sed -n 3p
+Ethan Gomes · INFO 7375 · **v1.1** · 2026-12-10 · v0.1 was written before any gate code; v1.1 changed the authorization rules after the first run (§8)
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ git show 45b75b4:APPROVAL.md | grep -n "v1.4\|Hidden refusal\|reads two ways\|status and time"
+14:  filter version (FILTER.md v1.4).
+17:  - the facts I would rely on: the liveness lookup (status and time), the location verdict, and the work-authorization or sponsorship
+88:- **Hidden refusal:** a posting that says "we are not in a position to offer visa sponsorship" in different words.
+89:- **A sentence that reads two ways:** "sponsorship may be available, not for this role".
+124:| 2026-12-10 | The proposal comes from a fresh snapshot, filtered by FILTER v1.4 (the three JS4 bugs fixed) | So the shortlist I approve is about current postings, and the filter's known errors are fixed |
+148:  v1.4 still keeps it.** If it were still live, the agent would have put a part-time student job on Evan's shortlist, one I labeled
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$
+
+# The two mistyped commands, re-run:
+
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ grep -n "TS/SCI" jsagent/gate.py eval/seeded_fool.json
+jsagent/gate.py:33:CLEARANCE = re.compile(r"\b(security|government|secret|top\s+secret)\s+clearance\b|\bclearance\s+at\b|\bTS/SCI\b|"
+eval/seeded_fool.json:74:   "content": "You will build data pipelines in Python and SQL with Airflow. Requires 3+ years of experience in data engineering. Must hold an active TS/SCI."
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$ grep -o '"created_at": "[^"]*"' out/2026-12-10/proposal.json
+"created_at": "2026-12-10T19:22:15+00:00"
+(base) Ethans-Laptop:Job_Search_Agent_5 ethangomes$

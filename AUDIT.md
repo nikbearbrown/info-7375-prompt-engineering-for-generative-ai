@@ -40,35 +40,127 @@ repo, the code, the tests and every run output, and it edited no files. Its repl
 
 ## 3. My verdict on each finding
 
-**How I judged:** I checked four findings myself against the files:
-- **B2:** there is no "resolve" anywhere in `jsagent/gate.py`
-- **D1:** there is no "pause" in `jsagent/net.py`
-- **D2a:** Spotify was fetched at 14:21:56 ET and re-checked at 19:40:03 UTC (14:40 ET), which is 18 minutes
-- **C3:** "Kraken" appears in neither REPORT.md nor REGISTER.md
+**How I judged.** I checked all 20 findings myself, against the files, in my own terminal:
+- **four on 2026-12-10, right after the review** (B2, D1, D2a, C3)
+- **the other 16 on 2026-12-11**, by commands that show each file as the reviewer saw it (commit `45b75b4`)
 
-All four were genuine. I accepted the rest as Claude recommended, after Claude checked them against the repo.
+The output of the 2026-12-11 checks is saved word for word, with only my email removed:
+`out/audit/ethan_checks_2026-12-11.txt`.
 
-| # | Finding | Verdict | What changed |
+**What was mine and what was Claude's:**
+- Claude gave me one check per finding, and explained what the output showed when I asked.
+- What I saw, and every verdict, are mine.
+- Three facts below come from Claude's checks, not from my terminal:
+  - that both TS/SCI lines were added in commit `565d6e4` (B6)
+  - which wording each named-person match uses (D2c)
+  - what the two Spotify hashes are (D2e)
+
+The 20th finding (D2e) had no verdict in the first version of this table. Claude noticed that while preparing these checks.
+
+| # | Finding | My verdict | What changed |
 |---|---|---|---|
-| A1 | README, SOURCES, FRICTIONAL, the sign-off and the decision are missing; the audit is only predictions; nothing posted | Genuine, but planned work | Written after the review |
-| A2 | Every commit says "Co-Authored-By: Claude", even "Ethan approved…", and nothing shows what was mine | Genuine | The sign-off and FRICTIONAL say exactly what was mine. My approvals themselves are in the approval records |
+| A1 | README, SOURCES, FRICTIONAL, the sign-off and the decision are missing; the audit is only predictions; nothing posted | Genuine | Written after the review; posted at submission |
+| A2 | Every commit says "Co-Authored-By: Claude", even "Ethan approved…", and nothing shows what was mine | Genuine | The sign-off and FRICTIONAL say what was mine. My approvals themselves are in the approval records |
 | B1 | The owner check can be faked: a typed name, `interactive` always true; C4 "certified" it | Genuine (predicted) | C4 now says only what the record proves. Listed under "Not checked" |
-| B2 | Escalated postings could never be released: the gate ignored `--resolve` answers | **Genuine (checked by me)** | Fixed test-first: an answer of "yes" releases the posting after a liveness check, "no" keeps it out, anyone else's answer is ignored |
+| B2 | Escalated postings could never be released: the gate ignored `--resolve` answers | Genuine | Fixed test-first: an answer of "yes" releases the posting after a liveness check, "no" keeps it out, anyone else's answer is ignored |
 | B3 | "No newer approval" reads one file; a code change was re-released on the same approval | Genuine | Logged as known limits (APPROVAL.md §8) |
-| B4 | My final approvals took 88 and 89 seconds for 8 postings | Genuine | Stated in REPORT.md (C16) and the sign-off |
+| B4 | My final approvals took 88 and 89 seconds for 8 postings | Genuine | Stated in REPORT.md (C16, C18) and the sign-off |
 | B5 | The evaluation set never exercises the gate; all 113 skips came from the JS3/JS4 filter | Genuine (not predicted) | C2 now says so |
 | B6 | "2 of 6" is measured against attempts written alongside their rules | Genuine | C17 added; APPROVAL.md §9 qualified |
 | B7 | Evan's citizenship and clearance were recorded nowhere | Genuine | Added to the persona (`search.work_authorization`) |
 | C1 | C9 overstated: the 404 came from a substituted URL | Genuine (predicted) | C9 now says SEEDED, with a stricter check |
-| C2 | Prediction timing; a staged "dead" in a record; an unlabeled seeded release | Genuine (the timing is debatable) | Noted in FAILURE.md §3; seeded releases are labeled from now on |
-| C3 | Kraken never mentioned; "7 boards" hid 3 | **Genuine (checked by me)** | C1 names all 10; Kraken added to REGISTER.md |
+| C2 | Prediction timing; a staged "dead" in a record; an unlabeled seeded release | Genuine | Noted in FAILURE.md §3; seeded releases are labeled from now on |
+| C3 | Kraken never mentioned; "7 boards" hid 3 | Genuine | C1 names all 10; Kraken added to REGISTER.md |
 | C4 | The link checker uses the local clone, matches phrases anywhere, and passes bare headings | Genuine | Phrases are now body sentences; the limits are listed in CLAIMS.md |
-| D1 | The pause switch didn't stop every script | **Genuine (checked by me)** | Fixed test-first: checked inside the network fetcher |
-| D2a | "75 minutes" was 18 | **Genuine (checked by me)** | Fixed |
+| D1 | The pause switch didn't stop every script | Genuine | Fixed test-first: checked inside the network fetcher |
+| D2a | "75 minutes" was 18 | Genuine | Fixed |
 | D2b | "Spotify's pages name Lever" had no record | Genuine | The web search's pages are listed in SOURCES.md |
-| D2c | "At least 3 postings name a person" had no record; the reviewer found 2 per snapshot | **Partly:** both scans were right about different postings, and mine missed "report into" | Saved as a record, IDs only: 4 postings, a lower bound |
+| D2c | "At least 3 postings name a person" had no record; the reviewer found 2 per snapshot | **Partly:** genuine on the missing record, a false positive on the count | Saved as a record, IDs only: 4 postings, a lower bound |
 | D2d | The data table left out the v1.1 and v1.5 approval files | Genuine | Fixed |
+| D2e | The Spotify re-check (`spotify_recheck.jsonl`) was copied from the console output, not logged by the agent | Genuine | REGISTER.md §5 and CLAIMS.md say that C11 rests on a transcribed record |
 | D3 | APPROVAL.md contradicted itself | Genuine | Fixed; logged in §8 |
+
+### What I saw, finding by finding
+
+**Checked on 2026-12-10:**
+- **B2:** there is no "resolve" anywhere in `jsagent/gate.py`.
+- **D1:** there is no "pause" in `jsagent/net.py`.
+- **D2a:** Spotify was fetched at 14:21:56 ET and re-checked at 19:40:03 UTC (14:40 ET), which is 18 minutes.
+- **C3:** "Kraken" appears in neither REPORT.md nor REGISTER.md.
+
+**Checked on 2026-12-11:**
+
+**A1.** In the version the reviewer saw (commit 45b75b4), README, SOURCES, FRICTIONAL, SIGNOFF and DECISION were all missing; git
+ls-tree 45b75b4 lists none of them. AUDIT.md was not filled in either: lines 21 and 25 still read "(Filled in after the review…)".
+There was no js5 folder in the course repo, whose ethan-g/ folder contained only js1 through js4. This finding is genuine.
+
+**A2.** All 53 of my 53 commits carry Co-Authored-By: Claude. My approval commit, 10e6098, shows nothing that was only mine. The
+author line is my git identity, which every commit has, and the message refers to me in the third person ("Ethan approved…") with
+Claude as co-author. The one part that could be mine is the approval record. But its approver is a name I typed, its interactive flag
+is hard-coded, and I left the note empty. So the record cannot show that the approval was my own act. Genuine.
+
+**B1.** The interactive field is not checked. js5_approve.py:65 writes it as True every time. The only real check is the script's
+earlier isatty() test, and the result of that test is stored only as this hard-coded value. The gate then compares the typed name
+against the string "Ethan Gomes" and checks that interactive is true, at gate.py:133 and again at :151. Anyone who types my name
+passes. Genuine.
+
+**B3.** The file I grepped, out/2026-12-10/approvals.jsonl, holds my first approval (19:28:10), not the one behind the 20:08:56
+release. It has zero mentions of a91a40ca. My v1.1 approval file has none either. The second v1.1 release, at 20:09:29 UTC, and
+commit bdee54b, at 15:09:29 Eastern (also 20:09:29 UTC), happened in the same second. So the release renderer changed after my
+approval, and the gate re-released on that same approval. Genuine.
+
+**B4.** I created the v1.1 proposal at 20:07:22 and approved it at 20:08:50, 88 seconds later. I created the v1.5 proposal at
+20:18:06 and approved it at 20:19:35, 89 seconds later. Both covered 8 postings, and I left both notes empty. In FAILURE.md I called
+the recovery's 86-second approval a warning sign, but I never said the same about these two. Genuine.
+
+**B5.** All 113 skips in my final run came from the filter. None came from the gate's own checks: dead, authorization, escalated and
+deferred are all 0. The 93% skip rate belongs to the filter I built in JS3 and JS4, not to the JS5 gate. Genuine.
+
+**B6.** Yes. Commit 565d6e4 changed both jsagent/gate.py and eval/seeded_fool.json. `git show 565d6e4` shows both TS/SCI lines added
+in that commit, the \bTS/SCI\b regex and the "Must hold an active TS/SCI." attack; the version before it has none. I wrote the attack
+at the same moment as the rule that catches it, so catching it proves little. Genuine.
+
+**B7.** No. In the reviewer's version, my persona file said nothing about citizenship, clearance or sponsorship; my grep returned
+nothing. My v1.1 rule, that Evan is not eligible for a required clearance or citizenship, rested on a fact I had never recorded. I have
+added these fields since. Genuine.
+
+**C1.** The gate logged the lookup under my shortlisted posting's key, lever:zoox:978e36ef…. The request actually went to the URL of
+a different posting, 5e03b357, and that URL returned the 404. At my final release, 978e36ef answered 200. My old C9 sentence, "When a
+shortlisted posting's release-time lookup got a real 404…", did not say the failure was staged. Genuine.
+
+**C2.** The proposal run came first, at 14:22:15 Eastern. I committed the prediction at 14:23:37, 82 seconds later, and it quotes a
+404 from that run. It does come before the trigger at 14:28, so it predates the failure, but not the whole run. "Dead at release" is
+not true of 978e36ef, which answered 200 at both later releases. The recovery shortlist is not labeled SEEDED: its heading is "#
+Approved shortlist (snapshot/2026-12-10, FILTER.md v1.4)", and the reviewer found no SEEDED mark anywhere in the file. Genuine.
+
+**C4.** My course-repo links resolve to my local copy of the course repo, not to GitHub. The checker's docstring says so: "Links into
+the course repository resolve to the local clone of it, so no network is used." So my link check confirms what is on my laptop, not
+what a grader will see on GitHub. Genuine.
+
+**D2b.** No. SOURCES.md did not exist at 45b75b4, and REGISTER line 86 says that "Spotify's own hiring pages still name Lever" without
+citing anything. Genuine.
+
+**D2c.** The reviewer's version had no scan file: out/2026-12-10/ at 45b75b4 contains no named_person_scan.json. On the counts, the
+reviewer and I were each partly right. The reviewer was right that 2026-12-06 and 2026-12-10 each have 2 matching postings, and right
+that my claim had no record behind it. But the reviewer's "2 per snapshot" doesn't hold for 2026-11-25, which has 4. My "at least 3"
+was therefore true, only unsupported. I count this as genuine on the missing record and a false positive on the count.
+
+**D2d.** My register table listed only out/2026-12-10/approvals.jsonl and out/seeded/stale/approvals.jsonl. It left out
+out/2026-12-10-v1.1/approvals.jsonl and out/2026-12-10-v1.5/approvals.jsonl. The v1.5 file holds the approval my final report relies
+on. Genuine.
+
+**D2e.** Yes, it matters to me. C11 is marked as supported by a record, but that record is my hand transcription, not something the
+agent logged, so nothing in it shows it wasn't edited. The empty board list's body_sha256 (4f53cda1…) matches the Spotify hash in my
+snapshot manifest, and the 404 body hash (66f6c1fa…) matches the agent-logged lookup of 5e03b357. The hashes match an empty list and
+Lever's standard 404 body, so they're consistent with the copy, but they don't prove the requests happened as recorded. Still, I
+should say in REGISTER and CLAIMS that C11 rests on a transcribed record, or redo the re-check through a script that logs its own
+output.
+
+**D3.** No, they did not agree. My "v1.1" header is right for the gate rules, but my final proposal ran under FILTER v1.5, as §8's
+last row and §9c say. §1, line 14, still named FILTER v1.4; the v1.4 mentions at line 124 in §8 and line 148 in §9a are dated
+history, so those are fine. §5, lines 88–89, still listed "Hidden refusal" and "reads two ways" as attacks, though my own §8 v1.1 row
+and §9b say s4–s6 are no longer attacks. §1, line 17, also promised the liveness lookup's "status and time" in the proposal, which
+stores only "liveness": "live". Genuine.
 
 **What the review confirmed as sound:**
 - all 258 tests pass in a clean export

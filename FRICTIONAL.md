@@ -130,7 +130,9 @@ Its other findings were overstatements and errors in the records:
 - a "7 boards" that hid the 3 that returned nothing
 - a staged 404 the report didn't call SEEDED
 
-I checked four of the findings myself against the files (B2, D1, D2a, C3), and accepted the rest as recommended. Both bugs were
+I checked four of the findings myself against the files (B2, D1, D2a, C3) that day, and the other 16 the next day, after reading
+my JS4 feedback: Claude gave me one check per finding, I ran each in my own terminal, and the verdicts are mine (AUDIT.md §3).
+Doing that turned up a 20th finding that had never been given a verdict. Both bugs were
 fixed test-first, and the claims were reworded to what their records prove. When I asked whether everything from the review was
 done, Claude found one fix it had marked done that wasn't (the qualification for "2 of 6"), and did it. I also asked how to make
 sure my 88- and 89-second approvals weren't only mentioned in the audit, and all four approval times became a claim in the report.
@@ -141,7 +143,6 @@ sure my 88- and 89-second approvals weren't only mentioned in the audit, and all
 - the expiry and attention budget
 - stale approval as the failure to trigger
 - the escalate-or-skip clarification
-- the review's verdicts beyond the four I checked
 - the order of the fixes
 
 **Modified:**

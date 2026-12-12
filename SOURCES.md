@@ -13,7 +13,8 @@
   - `snapshot/2026-12-06/` (from JS4)
   - `snapshot/2026-12-10/`, collected for this assignment
 - **The liveness lookups**: `out/*/lookups_*.jsonl`, and `out/2026-12-10/spotify_recheck.jsonl`. Each records the URL, the status, the
-  time and the sha256 of the response body.
+  time and the sha256 of the response body. The Spotify re-check was copied from the console output, not logged by the agent
+  (AUDIT.md §3, D2e).
 - **The Samsara 2026-10-31 baseline** (`baseline/`, from JS2). Not used in JS5.
 - **The fictional persona Evan Gordon**: `persona/evan-gordon.resume.json`, from JS1. Its work authorization was added in JS5 (my
   decision, APPROVAL.md §8). No real résumé was used.

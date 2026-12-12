@@ -78,6 +78,8 @@ committed before the fix) was **not clean**:
 - **A record can only support what it recorded.** The checks recompute counts and statuses. They cannot tell whether a released job
   is a good job for Evan; that judgment stays mine.
 - **C12 is re-run each time the graph is built,** so it says the suite passed then, not forever.
+- **C11 rests on a transcribed record** (the review's finding D2e). `out/2026-12-10/spotify_recheck.jsonl` was copied from the
+  console output, not logged by the agent. The graph recomputes C11 from that copy, so "supported" means the copy says so.
 - **A record proves what was written, not who wrote it.** C4 says an approval was recorded in my name from an interactive terminal.
   Anyone who typed my name into a terminal would produce the same record.
 - **The link checker has three limits** (the review's finding C4):

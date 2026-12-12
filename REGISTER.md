@@ -83,6 +83,11 @@ later):
 - the board list was still empty
 - two Spotify postings that were live on 2026-12-06 both answered **404 "Document not found"**
 
+**That record was transcribed, not logged** (the review's finding D2e, AUDIT.md §3). The three requests went through the agent's
+fetcher, but the lines in `spotify_recheck.jsonl` were copied from the console output, so nothing in the file shows it wasn't edited.
+Its hashes match an empty list and Lever's standard 404 body: consistent with the copy, not proof of it. REPORT claim C11 rests on
+this record.
+
 So the jobs are gone from this Lever address, not just hidden from its list. But Spotify's own hiring pages still name Lever as its
 system (a web search by Claude on 2026-12-10, not a request by the agent; the pages are listed in SOURCES.md), so the likeliest explanation, unconfirmed, is that the jobs moved to a different address.
 
