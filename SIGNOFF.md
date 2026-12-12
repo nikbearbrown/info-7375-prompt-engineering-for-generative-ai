@@ -1,6 +1,7 @@
 # Sign-off — Job-Search Agent 5
 
-> **DRAFT for Ethan to read, edit and then sign or withhold.** Claude drafted it from the records.
+> **DRAFT for Ethan.** Claude drafted everything except "By hand" from the records. Ethan writes "By hand", reviews the rest, and
+> signs or withholds.
 
 **Checked:** which properties, by which of my own tests
 
@@ -21,21 +22,7 @@
 | The inherited JS2–JS4 behavior still holds | the 216 inherited tests; `scripts/js3_sabotage_check.py`, 9 of 9 |
 
 **How:**
-- **By hand (me):**
-  - my decisions:
-    - the expiry (48 h)
-    - the attention budget (10)
-    - Evan needs sponsorship
-    - stale approval as the controlled failure
-    - reporting the seeded attacks as known limits
-    - fixing s2 only
-    - the data and people choices in REGISTER.md
-  - **catching that the first rules broke my own sponsorship rule** (v1.0 held back the two Samsara postings), which led to v1.1
-  - **four approvals, each entered by me in my own terminal:** v1.0, the SEEDED recovery, v1.1 and v1.5
-  - reading REGISTER.md and agreeing with it
-  - checking all 20 of the review's findings myself against the files, in my own terminal: four on 2026-12-10 and the other 16 on
-    2026-12-11, with my verdict on each (AUDIT.md §3; the output is in `out/audit/ethan_checks_2026-12-11.txt`)
-  - ⟨ETHAN: add anything else you checked by hand⟩
+- **By hand (me):** ⟨ETHAN: what you checked or decided yourself, in your own words.⟩
 - **By a test written before Claude's code:** each JS5 change has a "Test first" commit before the code it tests, for example
   `5902044` before the gate, `8cef175` before the v1.1 rules, `472c7a9` before FILTER v1.5, and `cac21ef` before the review fixes.
   The reviewer confirmed that each pair fails first and passes after. *Claude wrote these tests too: what makes them "before" is the

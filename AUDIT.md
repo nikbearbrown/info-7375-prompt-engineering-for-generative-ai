@@ -170,24 +170,7 @@ stores only "liveness": "live". Genuine.
 
 ## Gap Account
 
-*Draft for me to rewrite in my own words.*
-
-**What a reviewer like this one can never reach.** It reads everything in the repo, so it can find any claim that the records don't
-support. It cannot reach what was never recorded, or what lives outside the repo:
-
-- **Whether these jobs are right for Evan, or for me.** The records say a posting passed the rules, was live and scored 69. They
-  can't say whether the team, the commute, the pay or the company is worth applying to. That judgment is mine.
-- **Whether I actually read the postings.** The reviewer could see that I approved 8 postings in 89 seconds. It couldn't see that I
-  had read and questioned the shortlist with Claude before running the approval command, or tell careful reading from clicking
-  through. A timestamp measures time, not attention.
-- **Who approved.** The record holds a typed name. Only I know it was me.
-- **The world outside the allow-list.** Where Spotify's jobs went, whether Kraken moved to another system, and whether a posting that
-  answers 200 is still accepting applications are not in any file the reviewer could open.
-- **The people named in postings.** Their consent, and whether they would object, can't be found in the repo. Nobody asked them.
-- **Why decisions were made.** My reasons, such as correcting the sponsorship rule to my own after the first release, live in my
-  conversation with Claude, not in the commits. Every commit carries Claude as co-author, so the repo alone can't show which
-  decisions were mine.
-
+⟨ETHAN: what a reviewer like this one can never reach, in your own words.⟩
 
 ## Appendix A. The review, word for word
 
