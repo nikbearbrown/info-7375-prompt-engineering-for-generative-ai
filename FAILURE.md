@@ -1,6 +1,6 @@
-# FAILURE.md — the controlled failure
+# FAILURE.md — the controlled failures
 
-Ethan Gomes · INFO 7375 · 2026-12-10
+Ethan Gomes · INFO 7375 · the first on 2026-12-10 (§1–§3), the second on 2026-12-12 (§4–§5)
 
 ## 1. The prediction (written and committed before the trigger)
 
@@ -69,7 +69,8 @@ recovery needed my new approval, because the old one was refused on it. None of 
 
 **What this does not show:**
 - a posting closing on its own; the 404 came from a substituted URL, even though the request and the 404 were real
-- what happens to the 2 escalated Samsara postings, which still wait for an answer that only the employer or an advisor can give
+- what happens to an escalated posting: the 2 Samsara postings were escalated only under the v1.0 rules, and v1.1 released them with
+  their sponsorship shown as unclear, so no escalation has ever been answered on a real posting
 
 ## 3. What the review found in these records (AUDIT.md)
 
