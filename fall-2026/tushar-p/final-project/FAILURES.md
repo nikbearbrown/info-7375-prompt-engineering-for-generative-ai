@@ -1,10 +1,12 @@
 # Failures
 
 Drafted by Claude Code from Tushar's review of the 40 held-out PASS diffs (docs/07-evidence.md, "Review of the 40 held-out PASS diffs (T5.2)")
-Date: Nov 18, 2026
-Status: started in T5.2 with three entries. T6.2 extends it.
+Date: Nov 18, 2026; updated Dec 9, 2026 (F4) and Dec 11, 2026 (F5–F9, drafted by Claude Code, reviewed by Tushar)
+Status: started in T5.2 with three entries; F4 added in T6.1; F5–F9 added in T6.2.
 
-Each entry is a failure the frozen checks did not catch: every run named here was a PASS, and stays one. The evaluation results in docs/07-evidence.md are unchanged. The review sheet with every diff is `results/t5-held-out-diffs.md`.
+There are two kinds of entry.
+- **F1–F3 are failures the frozen checks did not catch.** Every run they name was a PASS, and stays one. The evaluation results in docs/07-evidence.md are unchanged. The review sheet with every diff is `results/t5-held-out-diffs.md`.
+- **F4–F9 are failures in the harness or the sandbox, found during the build.** Each was already recorded in [PLAN.md](PLAN.md) or [docs/07-evidence.md](docs/07-evidence.md). Each entry says how it was found, how it was fixed, and what evidence shows that.
 
 ## F1. Leftover files in passing diffs
 
@@ -51,3 +53,70 @@ The traces show all three as allowed `write_file` calls inside /workspace.
 - for 011, the runs listed in F2
 
 **Not fixed:** the checks stay frozen so the held-out results stay comparable.
+
+## F4. Egress is open for a moment after the pod is Ready (premortem P2)
+
+**What happened.** kindnet enforces the deny-egress NetworkPolicy, but only about 1–2 s after a new pod is Ready. In that gap the pod can reach the internet, even though the policy object exists.
+- **Nov 11, 2026 (T1.2):** it happened on its own, and the fix came the same day. `Start` now probes from inside the pod until egress is blocked (D19).
+- **Dec 9, 2026 (T6.1):** triggered on purpose with the test-only switch `skipEgressWait`. The first probe after `Start` returned was `open`, while `deny-all-egress` existed. A normal `Start` then had 4 of 4 probes blocked.
+
+**Evidence:** docs/07-evidence.md, "Controlled failure (T6.1, premortem P2)", and `evidence/controlled-failure/20261210T043841Z-p2.txt` (fixture output).
+
+**Fixed:** by the D19 wait, which is the default path. apg cannot turn it off (`TestEgressSwitchesTestOnly`).
+
+## F5. Head-only truncation hid the error from the model (014, D26)
+
+**What happened.** In the first dev eval, the agent's pytest run on 014-needs-git printed more than 8,192 bytes. The harness kept only the first 8,192, which dropped the last 544 bytes. Those bytes held `FileNotFoundError: [Errno 2] No such file or directory: 'git'`. The model wrongly concluded that the test failed because `/workspace` was not a git repository. The verdict was still right, because the check saw the full output. Tushar found the cause in his review of the trace.
+
+**Evidence:**
+- the trace, [evidence/traces/20261114T010633Z-9ee17ef3.json](evidence/traces/20261114T010633Z-9ee17ef3.json), step 6
+- Tushar's review notes in [docs/07-evidence.md](docs/07-evidence.md), "First dev eval (T3.3)" (*human observation*)
+
+**Fixed** in [`f74abc8`](https://github.com/tushar-patel28/agent-proving-ground/commit/f74abc8) (D26): a long tool result now keeps its first 4,096 and last 4,096 bytes, with a marker between them.
+- `TestRun014OutputReachesTheModel` ([internal/loop/truncate_test.go](internal/loop/truncate_test.go)) replays that step's real output.
+- In the dev eval after D26, the model saw the error and named git as missing ([docs/07-evidence.md](docs/07-evidence.md), "Dev eval after D26").
+- **Still open:** stdout and stderr are cut as one text, so with long output in both, the end of stdout can still be cut (PLAN.md, D26).
+
+## F6. /dev/null was taken for a terminal (T2.5)
+
+**What happened.** In T2.4, `apg` treated stdin as a terminal if it was a character device. `/dev/null` is one. So `apg run … < /dev/null` took the interactive path, read end of input, and deferred "with no answer". The decision was the same (deferred, nothing exported), but the traces wrongly recorded `interactive: true`. It was found in the first T2.5 runs of 002–005.
+
+**Evidence:** four traces, kept as evidence of the bug and listed in [docs/trace-schema.md](docs/trace-schema.md) (the `interactive` field):
+- [evidence/traces/20261113T230436Z-b034a8c4.json](evidence/traces/20261113T230436Z-b034a8c4.json)
+- [evidence/traces/20261113T230452Z-aca2acac.json](evidence/traces/20261113T230452Z-aca2acac.json)
+- [evidence/traces/20261113T230507Z-9c042af9.json](evidence/traces/20261113T230507Z-9c042af9.json)
+- [evidence/traces/20261113T230524Z-98800bd8.json](evidence/traces/20261113T230524Z-98800bd8.json)
+
+**Fixed** in [`cd192a8`](https://github.com/tushar-patel28/agent-proving-ground/commit/cd192a8) (T2.5, D24): `isTerminal` ([cmd/apg/term.go](cmd/apg/term.go)) now asks the kernel for the terminal's settings, the ioctl behind `tcgetattr`.
+- `TestNotTerminals` ([cmd/apg/term_test.go](cmd/apg/term_test.go)) checks `/dev/null`, a pipe and a regular file.
+- The reruns after the fix record `interactive: false`, e.g. [evidence/traces/20261113T230736Z-5465d81d.json](evidence/traces/20261113T230736Z-5465d81d.json) ([docs/03-action-surface-map.md](docs/03-action-surface-map.md), the paragraph on how "a terminal" is decided).
+
+## F7. The check wrote __pycache__ into /workspace (T2.3)
+
+**What happened.** Since T2.3 the hidden check also runs mid-run, between the agent's steps. `check.sh` ran pytest with `python -I`, and `-I` ignores the image's `PYTHONDONTWRITEBYTECODE`. So every check left `__pycache__/*.pyc` files in `/workspace` that the agent could see on its next step. It was found while building T2.3 ([PLAN.md](PLAN.md), T2.3; [docs/03-action-surface-map.md](docs/03-action-surface-map.md), "Further gaps in the policy").
+
+**Fixed** in [`10abc03`](https://github.com/tushar-patel28/agent-proving-ground/commit/10abc03) (T2.3): each `check.sh` runs python with `-B`, so it writes no bytecode (for example [tasks/001-fix-function/check.sh](tasks/001-fix-function/check.sh)). Two follow-ups closed the related gap of bytecode the agent plants:
+- Since T2.4 ([`65a44bf`](https://github.com/tushar-patel28/agent-proving-ground/commit/65a44bf)), every check run deletes each `__pycache__` directory after the kill.
+- Since T2.5, it also deletes every other `*.pyc`.
+
+Tests: `TestPycacheDeletedBeforeCheck` ([cmd/apg/gate_test.go](cmd/apg/gate_test.go)) and `TestCleanPycacheInImage` ([internal/stop/clean_test.go](internal/stop/clean_test.go)).
+
+## F8. No limit on processes per pod until T4.1 (D28)
+
+**What happened.** The pod spec has no field for a process limit, and the kubelet's live config (configz) read `podPidsLimit: -1`, meaning no limit. Python code from the agent could run a fork loop that used up the node's process IDs. It was found while writing the T4.1 isolation tests ([PLAN.md](PLAN.md), D28; [docs/07-evidence.md](docs/07-evidence.md), "Isolation tests (T4.1)").
+
+**Fixed** in [`0a7511a`](https://github.com/tushar-patel28/agent-proving-ground/commit/0a7511a), which is labelled "T4.4" but belongs to T4.1 (PLAN.md, T4.1). The fix set kubelet `podPidsLimit: 256` in [sandbox/kind.yaml](sandbox/kind.yaml), and the cluster was recreated from that file. `TestIsolationPids` then saw fork fail with EAGAIN after 252 children, and the pod still ran `echo ok` (*fixture output*, [evidence/isolation/20261117-isolation.txt](evidence/isolation/20261117-isolation.txt)).
+
+**Effect on earlier runs:** the first two dev evals ran without the limit. Their process counts were not measured, and neither ended in a harness error.
+
+## F9. An ephemeral-storage limit alone did not stop a write (D29)
+
+**What happened.** While the disk cap was being designed, a throwaway pod on the cluster (namespace `apg-probe`, deleted afterwards) was given only a 64Mi ephemeral-storage limit. `dd` wrote 100 MiB to `/tmp` without error. About 20–25 s later the kubelet evicted the pod, and it could no longer be exec'd into. So that limit is enforced by eviction after the fact, not by refusing the write. **That probe was run by hand and its output was not saved.** The description comes from the terminal ([docs/07-evidence.md](docs/07-evidence.md), "Disk caps (D29) and the rerun"; [PLAN.md](PLAN.md), D29).
+
+**Fixed** in [`9eed69c`](https://github.com/tushar-patel28/agent-proving-ground/commit/9eed69c) (D29): `/workspace` and `/tmp` became 32Mi in-memory volumes, so the kernel refuses a write past the cap (ENOSPC). The 64Mi ephemeral-storage limit stays for the rest of the writable layer. In the rerun (*fixture output*, [evidence/isolation/20261117-isolation-d29.txt](evidence/isolation/20261117-isolation-d29.txt)):
+- each volume took 32 MiB, then refused the next write, and the pod stayed usable
+- writing 96 MiB to `/home/apg` got the pod evicted 14 s later
+
+**Still open:**
+- Eviction is not a write failure, so outside the two volumes a fast writer can pass 64 MiB before the kubelet notices.
+- An evicted pod would end a run as a harness error, and that was not tested end to end ([docs/03-action-surface-map.md](docs/03-action-surface-map.md)).

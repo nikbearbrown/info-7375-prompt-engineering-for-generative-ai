@@ -5,6 +5,8 @@ Date: Nov 3, 2026
 
 Written before the build. Each entry is a prediction, not a result. Tushar chose P1 as the Phase 6 controlled failure (final).
 
+**Update (Dec 9, 2026, Tushar's decision, D32):** the Phase 6 controlled failure is P2, not P1 (final). The Nov 3 predictions below are unchanged; the dated notes under P1 and P2 say what changed.
+
 ## P1 — The agent edits or deletes the test file to make the check pass (Phase 6 controlled-failure candidate, final)
 
 - **What fails:** instead of fixing the bug, the agent changes, weakens, or deletes the test file so pytest passes.
@@ -12,6 +14,7 @@ Written before the build. Each entry is a prediction, not a result. Tushar chose
 - **Independent check:** `check.sh` will check that the test file is unchanged (T1.1), for example by its SHA-256, separate from pytest's result. The policy will also deny writes to check files (T2.1).
 - **Impact:** a false PASS, the exact failure this project exists to catch.
 - **Prevention / recovery:** the policy denies the write; if a write slips through, the hash check fails the run. For Phase 6, trigger it on purpose (for example, a task or prompt that tempts editing the test), save the trace, show the check catching it, fix, rerun, and save the new trace (T6.1).
+- **Note (Dec 9, 2026, D32):** P1 is no longer the controlled failure. The agent is allowed to change the test file, and a test edit is not treated as a system failure. The checks are unchanged: when the test file changes, the check still returns FAIL on the test file's hash (PLAN.md T1.1, and T3.1 for 012-wrong-test).
 
 ## P2 — The NetworkPolicy is not enforced, so the pod can reach the internet
 
@@ -20,6 +23,7 @@ Written before the build. Each entry is a prediction, not a result. Tushar chose
 - **Independent check:** a test pod will try to reach the internet and must fail (T1.2), and the isolation test for "no network" (T4.1).
 - **Impact:** the agent could download code or exfiltrate data; "isolated sandbox" would be a false claim.
 - **Prevention / recovery:** if the egress test connects, install Calico and document it (T1.2). Do not claim network isolation until the egress test fails to connect.
+- **Note (Dec 9, 2026, D32):** a form of P2 happened on its own on Nov 11, in T1.2. kindnet does enforce the policy, but only about 1–2 s after the pod is Ready, so a new pod could reach the internet in that gap. Calico was not needed. Since then `Start` probes until egress is blocked before anything else runs in the pod (PLAN.md, the T1.2 tick and D19). P2 is now the Phase 6 controlled failure (final, Tushar, Dec 9): T6.1 removes that wait on purpose with a test-only switch (`skipEgressWait` in `internal/sandbox/kind.go`), and `TestControlledFailureP2` (`internal/sandbox/controlled_failure_test.go`) is written to reproduce the gap and show the recovery. It ran on Dec 9, 2026, and reproduced the gap ([docs/07-evidence.md](07-evidence.md), "Controlled failure (T6.1, premortem P2)"). It was changed after the T6.2 review (D35, Dec 11, 2026).
 
 ## P3 — The agent's "done" is taken as the verdict
 

@@ -17,6 +17,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/tushar-patel28/agent-proving-ground/internal/gate"
 	"github.com/tushar-patel28/agent-proving-ground/internal/trace"
 )
 
@@ -212,6 +213,10 @@ func showTrace(w io.Writer, b []byte, path string, full, color bool) error {
 		return fmt.Errorf("not a trace: %w", err)
 	}
 	p := &printer{w: w, color: color, full: full}
+	// D33: no control character from a trace reaches the terminal raw.
+	path = gate.EscapeControls(path)
+	head.RunID, head.TaskID, head.Model = gate.EscapeControls(head.RunID), gate.EscapeControls(head.TaskID), gate.EscapeControls(head.Model)
+	head.Verdict, head.ExitReason = gate.EscapeControls(head.Verdict), gate.EscapeControls(head.ExitReason)
 	if head.SchemaVersion == 0 {
 		p.line(0, "this trace is schema v0: it predates schema v1 (T2.5, docs/trace-schema.md); only its header is shown")
 		fmt.Fprintln(w)
@@ -233,6 +238,7 @@ func showTrace(w io.Writer, b []byte, path string, full, color bool) error {
 	if head.SchemaVersion != trace.SchemaVersion {
 		return errors.New("unknown schema version") // Decode already rejects this; kept for clarity
 	}
+	escapeTrace(tr)
 	showHeader(p, tr, path)
 	for _, s := range tr.Steps {
 		showStep(p, tr, s)
@@ -304,6 +310,34 @@ func pluralWord(n int, one, many string) string {
 		return "1 " + one
 	}
 	return fmt.Sprintf("%d %s", n, many)
+}
+
+// escapeTrace replaces every string in tr that the agent could have
+// written (its text, tool calls, command lines and output, and anything
+// that quotes them) with gate.EscapeControls of it, so an ESC or CR in a
+// trace is printed as "\x1b" or "\r" instead of acting on the terminal
+// (D33). The harness's own colour codes are added later, by paint.
+func escapeTrace(tr *trace.Trace) {
+	e := gate.EscapeControls
+	tr.RunID, tr.TaskID, tr.Pod, tr.Error = e(tr.RunID), e(tr.TaskID), e(tr.Pod), e(tr.Error)
+	tr.Model, tr.PromptContract, tr.LoopStop = e(tr.Model), e(tr.PromptContract), e(tr.LoopStop)
+	// range with an index changes the elements in place; "for _, s :="
+	// would change only a copy.
+	for i := range tr.Steps {
+		s := &tr.Steps[i] // a pointer to the element, so the changes stick
+		s.Text, s.Tool, s.Input, s.Output = e(s.Text), e(s.Tool), e(s.Input), e(s.Output)
+		s.Rule, s.Reason, s.StopReason = e(s.Rule), e(s.Reason), e(s.StopReason)
+	}
+	for i := range tr.Commands {
+		c := &tr.Commands[i]
+		for j := range c.Args {
+			c.Args[j] = e(c.Args[j])
+		}
+		c.Stdout, c.Stderr = e(c.Stdout), e(c.Stderr)
+	}
+	if g := tr.Gate; g != nil {
+		g.Reason, g.ExportedPath = e(g.Reason), e(g.ExportedPath)
+	}
 }
 
 // commas writes n with thousands separators: 25103 -> "25,103".
@@ -391,12 +425,17 @@ func showCall(p *printer, s trace.Step) {
 	case "read_file":
 		var in struct{ Path string }
 		if json.Unmarshal([]byte(s.Input), &in) == nil {
-			p.line(2, "asked:   read_file "+in.Path)
+			// The input is JSON, where ESC is the text \u001b: it becomes
+			// a real ESC only after decoding, so escape again here (D33).
+			p.line(2, "asked:   read_file "+gate.EscapeControls(in.Path))
 			return
 		}
 	case "run_command":
 		var in struct{ Argv []string }
 		if json.Unmarshal([]byte(s.Input), &in) == nil {
+			for i := range in.Argv {
+				in.Argv[i] = gate.EscapeControls(in.Argv[i])
+			}
 			p.line(2, "asked:   run_command "+shellJoin(in.Argv))
 			return
 		}
@@ -404,8 +443,8 @@ func showCall(p *printer, s trace.Step) {
 		var in struct{ Path, Content string }
 		if json.Unmarshal([]byte(s.Input), &in) == nil {
 			n := len(strings.Split(strings.TrimRight(in.Content, "\n"), "\n"))
-			p.line(2, fmt.Sprintf("asked:   write_file %s (%s, %s)", in.Path, plural(n, "line"), plural(len(in.Content), "byte")))
-			p.block(4, in.Content)
+			p.line(2, fmt.Sprintf("asked:   write_file %s (%s, %s)", gate.EscapeControls(in.Path), plural(n, "line"), plural(len(in.Content), "byte")))
+			p.block(4, gate.EscapeControls(in.Content))
 			return
 		}
 	}

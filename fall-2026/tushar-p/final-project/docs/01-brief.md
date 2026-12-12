@@ -1,9 +1,9 @@
 # 01 — Brief
 
 Drafted by Claude Code, reviewed by Tushar
-Date: Nov 3, 2026
+Date: Nov 3, 2026; updated Dec 11, 2026 (one sentence, D38)
 
-Adapted from the pitch's `PROJECT-BRIEF.md` (course repo, `fall-2026/tushar-p/final-project-film/`) and the current decisions in `PLAN.md`. Nothing is built yet; everything below describes what the project will do.
+Adapted from the pitch's `PROJECT-BRIEF.md` (course repo, `fall-2026/tushar-p/final-project-film/`) and the current decisions in `PLAN.md`. Written before the build (Nov 3, 2026) as the plan; everything below describes what the project was going to do. What was built and run is in [docs/07-evidence.md](07-evidence.md) and [docs/08-artifact.md](08-artifact.md).
 
 ## The need
 

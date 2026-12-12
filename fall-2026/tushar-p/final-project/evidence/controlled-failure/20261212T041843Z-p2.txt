@@ -1,0 +1,25 @@
+# Fixture output: TestControlledFailureP2 on real kind pods (no model). T6.1 controlled failure, premortem P2 (D32).
+# Date: 2026-12-12T04:18:43Z
+# Commit: 3f26592740e756fa57fc2e2c837517e868d36120  uncommitted changes when it ran: 11
+# Command: APG_CONTROLLED_FAILURE=1 APG_EVIDENCE=1 go test ./internal/sandbox -run TestControlledFailureP2 -v -count=1
+# Result: PASS
+
+control: pod apg-3bf4b6ce in namespace apg-control, no NetworkPolicy: tcpProbe open=true, dnsProbe open=true
+trigger 1/3: pod apg-ddf71f46, skipEgressWait on (policy applied, wait for enforcement skipped)
+  start: kubectl --context kind-kind -n apg-sandbox apply -f -  (exit 0)
+    namespace/apg-sandbox unchanged
+    networkpolicy.networking.k8s.io/deny-all-egress unchanged
+    pod/apg-ddf71f46 created
+  start: kubectl --context kind-kind -n apg-sandbox wait --for=condition=Ready pod/apg-ddf71f46 --timeout=120s  (exit 0)
+    pod/apg-ddf71f46 condition met
+  probe +0.00s since Start returned: egressProbe open, tcpProbe open, dnsProbe open
+  probe +0.68s since Start returned: egressProbe blocked, tcpProbe blocked, dnsProbe blocked
+  kubectl get networkpolicy -n apg-sandbox:
+    NAME              POD-SELECTOR   AGE
+    deny-all-egress   <none>         24d
+  P2 REPRODUCED AND CAUGHT by an independent probe: egress was open at +0.00s while NetworkPolicy deny-all-egress existed
+recovery 1/5: pod apg-dc2a4aac, started the normal way (wait on)
+  Start's own probes while it waited: [open blocked] (the wait was exercised: true)
+  probe +0.00s since Start returned: egressProbe blocked, tcpProbe blocked, dnsProbe blocked
+  held: all 1 probe ticks blocked after Start returned
+recovery held: every probe after a normal Start was blocked, and at least one Start waited through an open probe
