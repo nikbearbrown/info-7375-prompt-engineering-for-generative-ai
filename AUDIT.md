@@ -180,17 +180,28 @@ The reviewer can open every file in my repo, so any claim my records don't back 
 - **Whether I actually read the postings.**
   The reviewer saw that I approved 8 postings in 89 seconds. What it couldn't see is that I had already gone through the shortlist with Claude and questioned it before I ran the approval command. From the records alone, a careful review and a quick click-through look the same. A timestamp records how long something took, not how much attention I paid.
 
+- **Why my approval notes are always empty.**
+  Every approval I entered has "note": "". The reviewer can see that the notes are empty, but not why. My questioning of the shortlist happened before I ran the command, in my conversation with Claude, and none of it went into the note field. An empty note looks the same whether I thought hard about the postings or not at all. Leaving the note empty was my choice, and it cost me the one place the record could have shown my thinking.
+
 - **Who approved.**
   All the approval record holds is the name I typed. Nothing in it proves the person at the keyboard was me; only I know that.
 
+- **Whether my predictions were made blind.**
+  The reviewer can see when each prediction was committed, but not what I already knew when I wrote it, and that differed between my two predictions.
+
+  - First prediction (Dec 10): I committed it after the proposal run, and it quotes that run's 404 for the student posting. So I already knew which posting was closed and that the trigger would get a real 404.
+  - Second prediction (Dec 12): I wrote it myself, and it was committed exactly as I wrote it, with no Claude co-author, before the trigger. So it was informed by the code, not written blind. Even so, it missed something: it predicted the attempts would be labeled "timeout", and they were labeled "connection".
+
+  Neither prediction was blind. The records show the order of events, but not what I had seen or been told before each one was written.
+
 - **The world outside the allow-list.**
-  Some questions can only be answered outside the two board hosts my agent may contact. Where Spotify's jobs moved, whether Kraken changed hiring systems, and whether a posting that answers 200 is still taking applications are among them. None of this is in a file the reviewer could open.
+  The reviewer can now reach part of this. SOURCES.md lists the pages Claude found in a web search on 2026-12-10, including Spotify's own "how we hire" and "AI notice" pages, which still name Lever. But those are links, not saved copies. SOURCES.md records what Claude read on them that day, but the links only show the pages as they are now. None of it shows where Spotify's jobs actually went, and one of the sources (LoopCV) disagrees and names Greenhouse. Nothing in the repo shows whether Kraken moved to another system. Nothing shows whether a posting that answers 200 is still taking applications. Answering these takes a person looking outside the two board hosts my agent is allowed to contact.
 
 - **The people named in postings.**
   Nothing in the repo can show whether the employees named in posting text would consent, or whether they'd object. No one ever asked them.
 
-- **Why decisions were made.**
-  The reasons behind my choices mostly live in my conversations with Claude, not in my commits. One example is changing the sponsorship rule back to my own after the first release.
+- **Why decisions were made, and whose they were.**
+  Some of my reasons are recorded. APPROVAL.md §8 says why I changed the sponsorship rule back to my own after the first release. But every commit is co-authored by Claude, and a written reason can't show whether it was my judgment or a suggestion I accepted. The records also can't show what I considered and rejected, because most of that happened in my conversations with Claude and never reached a file.
 
 ## Appendix A. The review, word for word
 
