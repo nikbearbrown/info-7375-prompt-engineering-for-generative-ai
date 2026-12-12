@@ -1,7 +1,6 @@
 # FRICTIONAL — Job-Search Agent 5 (nishant-u)
 
-**Draft for Nishant to edit.** Claude wrote this in my voice from the records on 2026-12-12. I have not
-edited it yet. JS4's log is in commit `fb983140` (this folder's first JS5 commit) and on branch
+JS4's log is in commit `fb983140` (this folder's first JS5 commit) and on branch
 `nishant-u-js4`.
 
 An honest log of what went wrong, what I checked, and what I accepted, changed or rejected.
