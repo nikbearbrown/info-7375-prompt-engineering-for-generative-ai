@@ -51,8 +51,8 @@ class TestSeededTimeoutOption(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             live = P.Lookups(False, budgets, js4, Path(d) / "l.jsonl")
             live.fetcher = Fake()
-            live("lever:zoox:a", timeout=0.001)
-            live("lever:zoox:b")
+            live("lever:zoox:00000000-0000-0000-0000-00000000000a", timeout=0.001)
+            live("lever:zoox:00000000-0000-0000-0000-00000000000b")
         self.assertEqual(seen, [0.001, budgets["request_timeout_s"]])
 
 
