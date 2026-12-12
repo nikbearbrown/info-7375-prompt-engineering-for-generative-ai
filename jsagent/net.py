@@ -3,6 +3,7 @@
 LiveFetcher talks to the network. ReplayFetcher serves saved files for SEEDED runs. Both return a Response and never raise for
 an HTTP or network failure: the loop's error policy decides what a failure means. Policy violations do raise.
 """
+import socket
 import ssl
 import time
 import urllib.error
@@ -14,6 +15,9 @@ from urllib.parse import urlsplit
 from . import pause, policy
 
 USER_AGENT = "INFO7375-job-search-agent-2 (student coursework; read-only)"
+# On Python 3.9 a socket timeout is socket.timeout, which is not a TimeoutError (they merged in 3.10). Found by the JS5 second
+# controlled failure (FAILURE.md section 5): real timeouts had been recorded as "connection".
+TIMEOUTS = (TimeoutError, socket.timeout)
 
 
 @dataclass
@@ -93,10 +97,10 @@ class LiveFetcher:
         except urllib.error.URLError as e:
             reason = e.reason
             kind = "tls" if isinstance(reason, ssl.SSLCertVerificationError) else (
-                "timeout" if isinstance(reason, TimeoutError) else "connection")
+                "timeout" if isinstance(reason, TIMEOUTS) else "connection")
             return Response(None, None, error=f"{type(reason).__name__}: {reason}"[:200], final_url=url, hops=handler.hops, kind=kind)
-        except TimeoutError as e:
-            return Response(None, None, error=f"TimeoutError: {e}"[:200], final_url=url, hops=handler.hops, kind="timeout")
+        except TIMEOUTS as e:
+            return Response(None, None, error=f"{type(e).__name__}: {e}"[:200], final_url=url, hops=handler.hops, kind="timeout")
         except OSError as e:  # connection reset and similar
             return Response(None, None, error=f"{type(e).__name__}: {e}"[:200], final_url=url, hops=handler.hops, kind="connection")
         finally:
