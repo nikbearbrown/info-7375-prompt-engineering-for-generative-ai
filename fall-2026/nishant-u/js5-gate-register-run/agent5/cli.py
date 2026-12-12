@@ -93,28 +93,36 @@ def cmd_approve(a):
 def cmd_apply(a):
     """At the effect boundary: rebuild the batch from CURRENT memory, the decision's run and the CURRENT
     refusals in outcomes.jsonl (so a key refused after approval voids it), then let the gate write
-    approved/<id>.md or refuse with its reasons."""
+    approved/<id>.md or refuse with its reasons. Every attempt, approved or refused, is appended to
+    approved/outcomes.jsonl as one "apply" record (gate.log_apply)."""
+    now = _now(a.now)
     if not gate.safe_id(a.decision):
+        gate.log_apply(a.root, now, a.decision, "refused", ["decision_id"])
         sys.exit(f"refused: decision {a.decision!r} is not a safe file name")
     rec = gate.approved_dir(a.root) / "decisions" / f"{a.decision}.json"
     if not rec.is_file():
+        gate.log_apply(a.root, now, a.decision, "refused", ["no_decision"])
         sys.exit(f"refused: no recorded decision {a.decision!r} (run approve first)")
     decision = _load(rec)
-    now = _now(a.now)
     run = proposal_mod.run_info(Path(a.root) / "runs" / decision["run_id"])
     fresh = attention.batch(
         proposal_mod.build(_load(Path(a.root) / a.memory), run, datetime.fromisoformat(decision["created_at"]),
                            refusals=gate.read_outcomes(a.root)),
         decision["budget"])
+    log = dict(fresh_fingerprint=gate.fingerprint(fresh), recorded_fingerprint=decision.get("fingerprint"),
+               proposal_fingerprint=decision.get("proposal_fingerprint"),
+               fresh_batch_keys=[x["key"] for x in fresh["entries"]], approver=decision.get("approver"))
     try:
         path = gate.write_approved(a.root, fresh, decision, now)
     except gate.GateRefused as e:
+        gate.log_apply(a.root, now, a.decision, "refused", e.reasons, **log)
         _print({"outcome": "refused by the gate", "reasons": e.reasons, "decision": str(rec.relative_to(a.root)),
-                "fresh_fingerprint": gate.fingerprint(fresh), "recorded_fingerprint": decision.get("fingerprint"),
-                "fresh_batch_keys": [x["key"] for x in fresh["entries"]], "at": now.isoformat()})
+                "fresh_fingerprint": log["fresh_fingerprint"], "recorded_fingerprint": log["recorded_fingerprint"],
+                "fresh_batch_keys": log["fresh_batch_keys"], "at": now.isoformat(), "logged": "approved/outcomes.jsonl"})
         sys.exit(1)
+    gate.log_apply(a.root, now, a.decision, "approved", [], **log)
     _print({"outcome": "approved", "file": str(Path(path).relative_to(a.root)),
-            "fingerprint": decision["fingerprint"], "at": now.isoformat()})
+            "fingerprint": decision["fingerprint"], "at": now.isoformat(), "logged": "approved/outcomes.jsonl"})
 
 
 # --- refuse / defer / escalate / revoke ------------------------------------------------------------

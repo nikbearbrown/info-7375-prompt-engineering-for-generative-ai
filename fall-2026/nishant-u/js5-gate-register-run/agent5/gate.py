@@ -195,6 +195,21 @@ def write_approved(root, proposal, decision, now):
     return path
 
 
+def log_apply(root, now, decision_id, result, reasons, fresh_fingerprint=None, recorded_fingerprint=None,
+              proposal_fingerprint=None, fresh_batch_keys=(), approver=None):
+    """Append one "apply" record for every apply attempt, approved or refused (added 2026-12-12 after the
+    controlled failure, whose refusal was only printed). Not a refusal of any key, not a revocation."""
+    _aware(now)
+    if result not in ("approved", "refused"):
+        raise ValueError(f"apply result must be approved or refused; got {result!r}")
+    rec = {"outcome": "apply", "result": result, "at": now.isoformat(), "decision_id": decision_id,
+           "reasons": list(reasons), "fresh_fingerprint": fresh_fingerprint,
+           "recorded_fingerprint": recorded_fingerprint, "proposal_fingerprint": proposal_fingerprint,
+           "fresh_batch_keys": list(fresh_batch_keys), "approver": approver}
+    _append(root, rec)
+    return rec
+
+
 # --- the other outcomes --------------------------------------------------------------------------
 def _require_him(who):
     if not (isinstance(who, str) and who == APPROVER):
