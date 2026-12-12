@@ -1,0 +1,11 @@
+== Evaluation run checks, 2026-12-06T21:47Z
+eval/results/eval_2026-12-06T212430Z.json top-level keys: ['format', 'name', 'tool', 'documents', 'set', 'started_at', 'filter', 'checks', 'budgets', 'controls', 'lookups', 'lookups_made', 'seconds_used', 'stopped', 'entries', 'numbers', 'numbers_withheld']
+lookups: list, 9
+  first: {"for": "the fake-id control", "constructed": false, "board": "greenhouse:stripe", "id": "999999999", "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/999999999", "n": 1, "sent": true, "answer": "not found", "detail": "404", "status": 404}
+lookups_made: int, 
+
+== shasum -a 256 eval/results/*
+078f7ff5c10885a7cb940724f741079f390e5814f42cb41dd3571f02a8f398ef  eval/results/eval_2026-12-06T212430Z.json
+21138ea7df9867bfb1dffaeb2e14196c83916cbb9376cd4620fc7a76fad262d8  eval/results/eval_2026-12-06T212430Z.md
+
+== staging scan of the results (nonzero counts only)

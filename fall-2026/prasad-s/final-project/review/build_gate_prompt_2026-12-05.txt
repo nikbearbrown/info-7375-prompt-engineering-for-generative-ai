@@ -1,0 +1,79 @@
+JS5 gate build. Build and test only. Work only in fall-2026/prasad-s/js5-gate-register-run/.
+Python 3.13, standard library only. Do not stage, commit, push, stash or check out anything
+in git. Do not run the agent against live boards; make no network request anywhere. Do not
+run tools/approve.py, tools/propose.py or the agent against this folder's real files, and do
+not create proposals/ or approvals.tsv in this folder: every test works in a temporary folder.
+Do not edit any .md file. If a document and a case disagree, or a case in
+tests/expected/gate_cases.md cannot be met exactly as written, stop and ask me; never change
+an expected outcome to fit the code.
+
+Read first, in this order: APPROVAL.md v2.2 (all of §0–§7, and §4's "Decided with the expected
+outcomes" list); GATE.md v0.7 (§1, §5); CONTRACT.md v0.19 and v0.20 sections, and the items
+they cite (v0.7 E5, v0.13, v0.15 item 9, v0.17 item 3, v0.18 item 4); PLAN.md §8 A1 and A2;
+tests/expected/gate_cases.md v1.1. Then the code they touch: agent/run.py, agent/policy.py,
+agent/tool_layer.py, agent/notes.py, agent/summary.py, agent/memory.py, agent/__init__.py,
+tools/mcp_server.py, and tools/check_notes.py as a pattern for a read-only checker.
+
+Build:
+1. S9, the run's proposal step (CONTRACT.md v0.19 item 1; PLAN.md A2): after S7, only when S7
+   accepted the write, before S6 and S8. It creates proposals/proposal-v<N>.md (N = the version
+   S7 wrote) through the tool layer, exclusively, in APPROVAL.md §1's fixed format: header lines
+   in §1's order, then one block per shortlisted posting in F8 order, with posting text
+   (title, URL, location, quotes) JSON-quoted on one line in fields marked as posting text, as
+   notes.md entries are. A run that judged postings and kept none writes an empty proposal; a
+   run with nothing new writes none; a rejected or unattempted state write writes none and the
+   report says why. A run with any seeded board writes
+   proposals/proposal-constructed-<k>.md instead, with the run's start time as its labeled
+   clock. The header's observation time is the earliest fetch time among the scope's responses,
+   read from their sidecars. The header's exit line records the loop's outcome as of S7,
+   labeled "as of S7". S8's report names the proposal file and its SHA-256 and states no
+   approval.
+2. The permission layer (GATE.md v0.7 §5): refuse, with or without --approve, any agent write
+   to approvals.tsv or under proposals/approved/, and any overwrite in proposals/; allow S9 to
+   create new files in proposals/ with no approval. A run whose --approve names approvals.tsv or
+   a path under proposals/approved/ ends refused before any fetch or write (GATE.md §1; v0.7 E5).
+3. tools/gate.py (CONTRACT.md v0.19 item 2): evaluates every row of APPROVAL.md §3 (record,
+   fingerprint, scope, expiry, sealed, constructed, labels, state) and the label table, and
+   returns the verdict, the names of every failed row, and for a refusal or deferral the
+   receipt (both fingerprints, each differing field with its approved and presented values from
+   a field-by-field comparison of the approved copy and the presented file, both observation
+   times). It writes nothing and reads header fields only from their own lines. It reads the
+   sealed list only to test intersection and reports only whether there is one, never which
+   id. The current time is a parameter; there is no other clock in this module.
+4. tools/approve.py (v0.19 item 3, v0.20): four actions, approve, check, withdraw, refuse.
+   Every input is taken at its prompts on standard input, never as an argument: the
+   confirmation is the full 64-character fingerprint as printed; the approver's name; an
+   acknowledgement for each failed board, each list-only posting and, for a constructed
+   proposal, that it is constructed; my reading of each quote; the reason for a refusal or
+   withdrawal. It refuses any time argument; its time is the system clock. It alone appends to
+   approvals.tsv (APPROVAL.md §3's nine columns, detail JSON-quoted, created on first use) and
+   creates proposals/approved/<fingerprint>.md exclusively at approval. It follows v0.20 item 3
+   for when it writes. Check must be able to present a file against a named approval (case C1).
+5. tools/propose.py (v0.19 item 4): builds P1 from a JS3-shaped shortlist and corpus files
+   checked against a manifest, constructed proposals from postings it is given, and the split
+   parts of an over-budget proposal; it alone takes a clock argument, only for a constructed
+   proposal; it creates files exclusively in proposals/, never in proposals/approved/.
+6. Import rules (v0.19 item 5), pinned by a test: the agent imports none of the three tools;
+   none of the three imports agent/policy.py; tools/mcp_server.py never imports
+   tools/approve.py. tools/mcp_server.py itself is unchanged (v0.19 item 6).
+7. Version strings: bring agent/__init__.py and anything that labels versions to CONTRACT.md
+   v0.20, GATE.md v0.7 and PLAN.md v2.3, and update the test that pins them.
+
+Tests: one test per case in tests/expected/gate_cases.md v1.1 (A1–A9, B1–B5, C1–C14, D1–D11,
+E1–E4, F1–F7, G1–G2), each named after its case id and asserting exactly its Expected cell.
+Constructed postings, constructed state, a constructed sealed list, an injected clock and the
+existing patched network only. All 597 existing tests must still pass. If an existing test must
+change because S9 now writes a proposal, port it rather than delete it, and give it a docstring
+saying what it pinned before, as build 5 did; list every such change.
+
+Not in this build: P3's twelve constructed postings, and the evaluation harness and its budgets.
+
+When done, report:
+(a) every file added or changed, with a one-line purpose;
+(b) the test count, and a table of the 52 case ids with their test names;
+(c) every existing test you changed, why, and what it pinned before;
+(d) every decision you made on your own, numbered, so I can accept or change each one;
+(e) one example proposal file and one example set of approvals.tsv lines, both from a test's
+    constructed data, shown verbatim;
+(f) anything in the documents you found unclear or contradictory.
+Do not run the full test suite as your final word; I will run it myself.

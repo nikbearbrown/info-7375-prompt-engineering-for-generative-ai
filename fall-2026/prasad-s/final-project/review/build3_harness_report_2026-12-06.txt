@@ -1,0 +1,99 @@
+Build 3 is done: the full suite passes, 672 tests, OK (654 before, plus the 18 new ones). Nothing is committed, and the harness has never run against the real set or touched the network. In the real folder there is still no eval/results/ and no approvals.tsv. The one file in proposals/ is your committed proposal-v4.md from JS5-CP9.
+
+(a) Files
+
+Created
+
+tools/eval_harness.py
+tests/test_eval_harness.py: test_H1_ through test_H18_, one per case.
+
+Changed
+
+agent/limits.py: adds HARNESS_MAX_LOOKUPS = 12 and HARNESS_MAX_SECONDS = 60 beside the run's budgets, which are unchanged.
+agent/__init__.py: CONTRACT_VERSION = "v0.22", and DOCUMENTS now names GATE.md v0.8 and CONTRACT.md v0.22.
+agent/run.py: GATE_VERSION = "v0.8", plus its docstring line.
+agent/__main__.py: the description's version string.
+tests/test_summary_run.py: the one version-pin test now expects v0.22 / v0.8. No other existing test changed.
+(b) Tests
+
+python3.13 -B -m unittest discover -s tests ran 672 tests, OK.
+
+Two things to know:
+
+One read of a real file. I called the harness's table parser once on the real eval_set.md, to confirm it reads all 13 rows. It opened no body file, made no lookup and wrote nothing.
+A bug the tests caught. The first version printed E03 without the "constructed" label in the "Lookups" section and the numbers lines. Every line that names a constructed entry now carries [constructed].
+(c) Decisions
+FILTER v2 is agent/filter.py's judge(…, V2_OPTIONS), which is built on rule.py, as summary.py and filter_run.py use it.
+"Rejects" means any FILTER v2 verdict other than relevant. So cannot_tell is a skip, and the missing conditions are named.
+Order of the checks before any lookup: table, then sealed list, then body hashes, then report names, persona, postings, and finally whether the known-live control is in the set. I put the sealed check before the bodies so nothing is read for a sealed entry. Your brief listed bodies first.
+H1 names every entry whose body fails, so a shared body names all the entries that use it.
+Extra stops before any lookup that the brief doesn't name, each with nothing written:
+the sealed list can't be read;
+a body can't be read, isn't a job list, or lacks the entry's id;
+the persona fails check_persona;
+7737124 isn't on a Greenhouse row marked yes;
+the fake id appears as an entry;
+an entry is listed twice;
+a row doesn't end in |.
+How a row is read:
+The table runs from ## 1. to the next ## heading, and the header row is skipped by its first cell, "Entry".
+Each row needs an E<number> entry, a board written as greenhouse: or ashby: plus a name, an id with no spaces, a body file, a 64-hex SHA, and a constructed cell starting yes or no.
+Kind, Live, Hand and Predicted must be non-empty. The Check column may be empty.
+Reading the Live column:
+A cell counts as "yes" by its first word.
+The Notion case is matched by the exact text "Run 3's Notion list", and "yes" wins if a cell has both.
+State v4: an entry is live only if its record's flag is live. Any of these makes it unchecked, never a stop: a missing or unreadable file, a version other than 4, no record, or another flag. A must-keep entry in that position also gets the note "to be replaced, not excused (APPROVAL.md §5)".
+The known-live control:
+KNOWN_LIVE = "7737124" is a constant taken from item 4.
+The fake id is looked up on that row's board.
+E02's liveness comes from the control lookup, which is not repeated. That is what gives H5's nine lookups.
+When a control counts as failed: any answer other than the required one fails it, including no answer, a redirect, or a policy refusal. A control that can't start because a budget ran out is reported as "did not complete".
+Lookups:
+They go through ToolLayer(Policy(root, the set's Greenhouse boards)).fetch and classify_lookup.
+I didn't use agent.lookup.Lookups, because it saves every response under evidence/, which H15 forbids.
+A URL the policy refuses is not sent, costs nothing, and leaves the entry unchecked.
+Budgets:
+Seconds count from the harness's start, on a module-level clock (time.monotonic); report times come from system_now(). Tests patch both.
+Both budgets are module names imported from agent/limits.py. I reused the existing LOOKUP_MIN_REMAINING.
+Once one lookup can't start, no later lookup starts.
+Notes on an entry's line:
+The "came back the wrong way" note goes on any dead-posting entry whose lookup comes back found, even if FILTER rejects it.
+The "to be replaced" note on a must-keep entry is added only when state v4 doesn't confirm it or its lookup came back not found. It is not added for a budget stop or a failed lookup.
+The numbers:
+Unchecked entries are left out of every rate and counted separately.
+A wrong skip is a harness skip whose hand verdict doesn't start with "skip".
+Kept ÷ must-keep counts every must-keep entry, unchecked ones included, and gives the unchecked count beside it.
+Predictions are compared on the first word, and an unchecked harness verdict counts as not matched.
+Percentages are rounded to whole numbers.
+The report:
+Names are eval_<stamp> using agent/fetch.py's stamp. They are checked before any lookup and claimed again with exclusive create at write time; if the second file can't be claimed, the first is removed.
+eval/results/ is created only at write time.
+The harness reads body files and writes reports directly, not through agent/policy.py. The policy would refuse the ../ paths, and its writable folders don't include eval/.
+On a passing run, the report states that the set does not intersect the sealed list and that every body hashed correctly (APPROVAL §5 says "printed"). It gives no id and no count.
+Exit codes: 0 when a report is written, even if the controls failed (the report says so); 1 when it stops. The Markdown report goes to stdout.
+How the tests are built:
+The patch point is agent/tool_layer._send, and socket.create_connection is made to fail, so the policy check, the URL and the User-Agent stay real.
+The fixture set copies v1's cells over constructed bodies, with E11's body outside the folder as in v1.
+H7 and H8 add E14, a FILTER-kept "yes" row after v1's rows, so a budget stop reaches a kept entry (unchecked) as well as rejected ones (skip).
+H12 calls the numbers functions directly.
+H17 reuses module_imports and reach from test_gate_cases, and H18 reads the real GATE.md.
+(d) Ambiguities
+Item 3 names agent/rule.py for FILTER v2. rule.judge on its own is FILTER v1; v2 is filter.py's options layered over rule.py. I used filter.py.
+"Rows starting | E" also matches the header row (| Entry |).
+H3 and item 4 say "no skip rate". They don't say whether the other numbers stay. I withheld all of them.
+A control that can't run because a budget ran out isn't covered; item 4 only covers a control that "comes back the other way". I treat it as "did not complete" and withhold the numbers.
+H6's "a state file that does not" doesn't say whether that means a missing file or one that doesn't list E01 live. Both give unchecked.
+Whether cannot_tell counts as "rejects" isn't stated.
+Kept ÷ must-keep doesn't say what to do when a must-keep entry is unchecked.
+A hand verdict that is neither keep nor skip would count as a wrong skip. There are none in v1.
+Item 4 says "constructed entries other than E03 are never looked up". The harness goes by the Live column, not by entry name. For v1 the result is the same.
+"Every line … carries the label constructed" doesn't define a line. I applied it to every Markdown line that names a constructed entry.
+APPROVAL §5 also says the report names which label rules the evaluation exercised (for example, "list-only was exercised nowhere"). Neither CONTRACT v0.22 item 7 nor your brief asks for that, so the harness doesn't do it. It may belong in your written report rather than the harness's.
+E13's check column is about the wording of the skills claim. The harness produces no claims (item 7 doesn't list them); the JSON does include FILTER's skills_found.
+(e) The real run
+
+Run it from this folder. -B keeps Python from writing __pycache__, so the only files created are the two in eval/results/:
+
+cd /Users/prasadshinde/Documents/Code/info-7375-prompt-engineering-for-generative-ai/fall-2026/prasad-s/js5-gate-register-run && python3.13 -B tools/eval_harness.py
+
+--root defaults to this folder, so you don't need it. PLAN A2 says the run waits until GATE.md v0.8 is committed.

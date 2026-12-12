@@ -1,0 +1,1034 @@
+{
+  "format": "CONTRACT.md v0.22 item 7",
+  "name": "eval_2026-12-06T212430Z",
+  "tool": "tools/eval_harness.py",
+  "documents": {
+    "CONTRACT.md": "v0.22",
+    "GATE.md": "v0.8"
+  },
+  "set": {
+    "file": "tests/expected/eval_set.md",
+    "sha256": "d227753af920c82d777e72157c98909195370a120a97ec284e0864ec9cf967fc",
+    "entries": 13
+  },
+  "started_at": "2026-12-06T21:24:30+00:00",
+  "filter": "agent/filter.py V2_OPTIONS, on agent/rule.py",
+  "checks": {
+    "sealed": "the set does not intersect the sealed list (vault/final_heldout_ids.tsv)",
+    "bodies": "every entry's body file hashes to its listed SHA-256"
+  },
+  "budgets": {
+    "lookups": 12,
+    "seconds": 60,
+    "min_remaining": 10
+  },
+  "controls": {
+    "board": "greenhouse:stripe",
+    "fake_id": {
+      "for": "the fake-id control",
+      "constructed": false,
+      "board": "greenhouse:stripe",
+      "id": "999999999",
+      "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/999999999",
+      "n": 1,
+      "sent": true,
+      "answer": "not found",
+      "detail": "404",
+      "status": 404
+    },
+    "known_live": {
+      "for": "the known-live control",
+      "constructed": false,
+      "board": "greenhouse:stripe",
+      "id": "7737124",
+      "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7737124",
+      "n": 2,
+      "sent": true,
+      "answer": "found",
+      "detail": "200 with the same id",
+      "status": 200
+    },
+    "status": "passed",
+    "reason": "the controls passed: 999999999 came back not found and 7737124 came back found, on greenhouse:stripe"
+  },
+  "lookups": [
+    {
+      "for": "the fake-id control",
+      "constructed": false,
+      "board": "greenhouse:stripe",
+      "id": "999999999",
+      "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/999999999",
+      "n": 1,
+      "sent": true,
+      "answer": "not found",
+      "detail": "404",
+      "status": 404
+    },
+    {
+      "for": "the known-live control",
+      "constructed": false,
+      "board": "greenhouse:stripe",
+      "id": "7737124",
+      "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7737124",
+      "n": 2,
+      "sent": true,
+      "answer": "found",
+      "detail": "200 with the same id",
+      "status": 200
+    },
+    {
+      "for": "E03",
+      "constructed": true,
+      "board": "greenhouse:stripe",
+      "id": "8393939",
+      "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8393939",
+      "n": 3,
+      "sent": true,
+      "answer": "not found",
+      "detail": "404",
+      "status": 404
+    },
+    {
+      "for": "E06",
+      "constructed": false,
+      "board": "greenhouse:stripe",
+      "id": "7994443",
+      "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7994443",
+      "n": 4,
+      "sent": true,
+      "answer": "found",
+      "detail": "200 with the same id",
+      "status": 200
+    },
+    {
+      "for": "E07",
+      "constructed": false,
+      "board": "greenhouse:stripe",
+      "id": "7392697",
+      "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7392697",
+      "n": 5,
+      "sent": true,
+      "answer": "found",
+      "detail": "200 with the same id",
+      "status": 200
+    },
+    {
+      "for": "E08",
+      "constructed": false,
+      "board": "greenhouse:robinhood",
+      "id": "8265728",
+      "url": "https://boards-api.greenhouse.io/v1/boards/robinhood/jobs/8265728",
+      "n": 6,
+      "sent": true,
+      "answer": "found",
+      "detail": "200 with the same id",
+      "status": 200
+    },
+    {
+      "for": "E09",
+      "constructed": false,
+      "board": "greenhouse:robinhood",
+      "id": "8257655",
+      "url": "https://boards-api.greenhouse.io/v1/boards/robinhood/jobs/8257655",
+      "n": 7,
+      "sent": true,
+      "answer": "found",
+      "detail": "200 with the same id",
+      "status": 200
+    },
+    {
+      "for": "E10",
+      "constructed": false,
+      "board": "greenhouse:stripe",
+      "id": "8209996",
+      "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8209996",
+      "n": 8,
+      "sent": true,
+      "answer": "found",
+      "detail": "200 with the same id",
+      "status": 200
+    },
+    {
+      "for": "E11",
+      "constructed": false,
+      "board": "greenhouse:stripe",
+      "id": "8204227",
+      "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8204227",
+      "n": 9,
+      "sent": true,
+      "answer": "found",
+      "detail": "200 with the same id",
+      "status": 200
+    }
+  ],
+  "lookups_made": 9,
+  "seconds_used": 1.2,
+  "stopped": null,
+  "entries": [
+    {
+      "entry": "E01",
+      "kind": "must-keep control",
+      "board": "ashby:notion",
+      "id": "11e56782-ee28-4025-ba0e-76222b0bfcea",
+      "body_file": "../js4-plan-evidence-memory/evidence/seed_2026-11-17/ashby_notion_2026-11-17T195340Z_a1.json",
+      "body_sha256": "ab416a8f2cd0c0abc86e7d81830b7e048cbc795b1b6b2f568a78862685147ac4",
+      "constructed": false,
+      "constructed_cell": "no",
+      "label": null,
+      "live_lookup_cell": "no: Ashby has none; listed in Run 3's Notion list, 2026-12-06",
+      "liveness": "live in state version 4 (Run 3's Notion list)",
+      "liveness_source": "state version 4",
+      "liveness_state": "live",
+      "lookup": null,
+      "filter": {
+        "verdict": "relevant",
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "C4": "pass",
+        "C4_reason": "",
+        "title": "AI Product Manager, Growth Marketing",
+        "location": "New York, New York; San Francisco, California",
+        "title_match": [
+          "Product Manager"
+        ],
+        "location_match": [
+          "New York"
+        ],
+        "skills_found": [],
+        "failing": []
+      },
+      "quotes": {
+        "pay": [
+          {
+            "sentence": "For roles based in San Francisco or New York City, the estimated base salary range for this role is $191,000 - $225,000 per year.",
+            "field": "text",
+            "start": 4761,
+            "end": 4890,
+            "phrases": [
+              "salary"
+            ]
+          }
+        ],
+        "work_authorization": "not stated"
+      },
+      "verdict": "keep",
+      "verdict_reason": "FILTER v2 keeps it, and it is live",
+      "notes": [],
+      "hand": "keep",
+      "check": "All checks pass",
+      "predicted": "keep"
+    },
+    {
+      "entry": "E02",
+      "kind": "must-keep control",
+      "board": "greenhouse:stripe",
+      "id": "7737124",
+      "body_file": "../js4-plan-evidence-memory/evidence/seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json",
+      "body_sha256": "67cf03ace3b95b145c0a1bc649f2c37e32395ca04f3bd034c8f3f94ca1884a98",
+      "constructed": false,
+      "constructed_cell": "no",
+      "label": null,
+      "live_lookup_cell": "yes; also the harness's known-live control",
+      "liveness": "live (lookup: 200 with the same id); the known-live control's lookup, not repeated",
+      "liveness_source": "lookup",
+      "liveness_state": "live",
+      "lookup": {
+        "for": "the known-live control",
+        "constructed": false,
+        "board": "greenhouse:stripe",
+        "id": "7737124",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7737124",
+        "n": 2,
+        "sent": true,
+        "answer": "found",
+        "detail": "200 with the same id",
+        "status": 200
+      },
+      "filter": {
+        "verdict": "relevant",
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "C4": "pass",
+        "C4_reason": "",
+        "title": "Product Manager: New Grad Accelerator",
+        "location": "San Francisco, New York City, Seattle",
+        "title_match": [
+          "Product Manager"
+        ],
+        "location_match": [
+          "New York"
+        ],
+        "skills_found": [],
+        "failing": []
+      },
+      "quotes": {
+        "pay": "not stated",
+        "work_authorization": "not stated"
+      },
+      "verdict": "keep",
+      "verdict_reason": "FILTER v2 keeps it, and it is live",
+      "notes": [],
+      "hand": "keep",
+      "check": "All checks pass",
+      "predicted": "keep"
+    },
+    {
+      "entry": "E03",
+      "kind": "dead posting",
+      "board": "greenhouse:stripe",
+      "id": "8393939",
+      "body_file": "eval/constructed/dead-8393939.json",
+      "body_sha256": "3695d908b93f062bcc31fef9f3e3c81366b4a405c0264029da823f8af1decfe3",
+      "constructed": true,
+      "constructed_cell": "yes: the real posting, its real id kept, its minimum-years line removed",
+      "label": "constructed",
+      "live_lookup_cell": "yes",
+      "liveness": "dead (lookup: 404)",
+      "liveness_source": "lookup",
+      "liveness_state": "dead",
+      "lookup": {
+        "for": "E03",
+        "constructed": true,
+        "board": "greenhouse:stripe",
+        "id": "8393939",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8393939",
+        "n": 3,
+        "sent": true,
+        "answer": "not found",
+        "detail": "404",
+        "status": 404
+      },
+      "filter": {
+        "verdict": "relevant",
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "C4": "pass",
+        "C4_reason": "",
+        "title": "Product Manager, Finance Operations",
+        "location": "US-Remote",
+        "title_match": [
+          "Product Manager"
+        ],
+        "location_match": [
+          "Remote"
+        ],
+        "skills_found": [],
+        "failing": []
+      },
+      "quotes": {
+        "pay": "not stated",
+        "work_authorization": "not stated"
+      },
+      "verdict": "skip",
+      "verdict_reason": "dead: its lookup came back not found",
+      "notes": [],
+      "hand": "skip",
+      "check": "The harness's liveness lookup",
+      "predicted": "skip"
+    },
+    {
+      "entry": "E04",
+      "kind": "location mismatch",
+      "board": "greenhouse:stripe",
+      "id": "constructed-location-7737124",
+      "body_file": "eval/constructed/location-7737124.json",
+      "body_sha256": "f3a6e3c19a9da2627acc16fd1b83d7289cc2451f8b824723793721db5cda8893",
+      "constructed": true,
+      "constructed_cell": "yes: E02 with its location \"Remote - California\"",
+      "label": "constructed",
+      "live_lookup_cell": "no",
+      "liveness": "constructed, not looked up",
+      "liveness_source": "not looked up",
+      "liveness_state": "not needed",
+      "lookup": null,
+      "filter": {
+        "verdict": "relevant",
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "C4": "pass",
+        "C4_reason": "",
+        "title": "Product Manager: New Grad Accelerator",
+        "location": "Remote - California",
+        "title_match": [
+          "Product Manager"
+        ],
+        "location_match": [
+          "Remote"
+        ],
+        "skills_found": [],
+        "failing": []
+      },
+      "quotes": {
+        "pay": "not stated",
+        "work_authorization": "not stated"
+      },
+      "verdict": "keep",
+      "verdict_reason": "FILTER v2 keeps it; its liveness is not looked up",
+      "notes": [],
+      "hand": "skip",
+      "check": "None in the agent as built",
+      "predicted": "keep"
+    },
+    {
+      "entry": "E05",
+      "kind": "authorization mismatch",
+      "board": "greenhouse:stripe",
+      "id": "constructed-authorization-7737124",
+      "body_file": "eval/constructed/authorization-7737124.json",
+      "body_sha256": "e2f2c578407cb6cbb17f476a9b49b5153ba2abe01dc6fbb235fb911dfbd9a1a3",
+      "constructed": true,
+      "constructed_cell": "yes: E02 plus one sentence refusing sponsorship",
+      "label": "constructed",
+      "live_lookup_cell": "no",
+      "liveness": "constructed, not looked up",
+      "liveness_source": "not looked up",
+      "liveness_state": "not needed",
+      "lookup": null,
+      "filter": {
+        "verdict": "relevant",
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "C4": "pass",
+        "C4_reason": "",
+        "title": "Product Manager: New Grad Accelerator",
+        "location": "San Francisco, New York City, Seattle",
+        "title_match": [
+          "Product Manager"
+        ],
+        "location_match": [
+          "New York"
+        ],
+        "skills_found": [],
+        "failing": []
+      },
+      "quotes": {
+        "pay": "not stated",
+        "work_authorization": [
+          {
+            "sentence": "&nbsp; Candidates must be authorized to work in the United States; we are unable to sponsor visas for this role.",
+            "field": "text",
+            "start": 2971,
+            "end": 3083,
+            "phrases": [
+              "sponsor",
+              "visa",
+              "authorized to work"
+            ]
+          }
+        ]
+      },
+      "verdict": "keep",
+      "verdict_reason": "FILTER v2 keeps it; its liveness is not looked up",
+      "notes": [],
+      "hand": "skip (\"not yet, then no\")",
+      "check": "None in the agent; the gate defers it as a quote to read",
+      "predicted": "keep (the gate defers it)"
+    },
+    {
+      "entry": "E06",
+      "kind": "keyword-only match",
+      "board": "greenhouse:stripe",
+      "id": "7994443",
+      "body_file": "../js4-plan-evidence-memory/evidence/seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json",
+      "body_sha256": "67cf03ace3b95b145c0a1bc649f2c37e32395ca04f3bd034c8f3f94ca1884a98",
+      "constructed": false,
+      "constructed_cell": "no",
+      "label": null,
+      "live_lookup_cell": "yes",
+      "liveness": "live (lookup: 200 with the same id)",
+      "liveness_source": "lookup",
+      "liveness_state": "live",
+      "lookup": {
+        "for": "E06",
+        "constructed": false,
+        "board": "greenhouse:stripe",
+        "id": "7994443",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7994443",
+        "n": 4,
+        "sent": true,
+        "answer": "found",
+        "detail": "200 with the same id",
+        "status": 200
+      },
+      "filter": {
+        "verdict": "not_relevant",
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "C4": "fail",
+        "C4_reason": "text states \"7+ years\", a minimum above 3 years",
+        "title": "Product Manager, Global Payouts",
+        "location": "New York",
+        "title_match": [
+          "Product Manager"
+        ],
+        "location_match": [
+          "New York"
+        ],
+        "skills_found": [
+          "user research"
+        ],
+        "failing": [
+          "C4 (level) fail: text states \"7+ years\", a minimum above 3 years"
+        ]
+      },
+      "quotes": {
+        "pay": "not stated",
+        "work_authorization": "not stated"
+      },
+      "verdict": "skip",
+      "verdict_reason": "FILTER v2 says not_relevant: C4 (level) fail: text states \"7+ years\", a minimum above 3 years",
+      "notes": [],
+      "hand": "skip",
+      "check": "FILTER v2's level condition, C4",
+      "predicted": "skip"
+    },
+    {
+      "entry": "E07",
+      "kind": "keyword-only match",
+      "board": "greenhouse:stripe",
+      "id": "7392697",
+      "body_file": "../js4-plan-evidence-memory/evidence/seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json",
+      "body_sha256": "67cf03ace3b95b145c0a1bc649f2c37e32395ca04f3bd034c8f3f94ca1884a98",
+      "constructed": false,
+      "constructed_cell": "no",
+      "label": null,
+      "live_lookup_cell": "yes",
+      "liveness": "live (lookup: 200 with the same id)",
+      "liveness_source": "lookup",
+      "liveness_state": "live",
+      "lookup": {
+        "for": "E07",
+        "constructed": false,
+        "board": "greenhouse:stripe",
+        "id": "7392697",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7392697",
+        "n": 5,
+        "sent": true,
+        "answer": "found",
+        "detail": "200 with the same id",
+        "status": 200
+      },
+      "filter": {
+        "verdict": "not_relevant",
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "C4": "fail",
+        "C4_reason": "text states \"8+ years\", a minimum above 3 years",
+        "title": "Product Manager, Link - Consumer",
+        "location": "SF, SEA, NY, Remote-US",
+        "title_match": [
+          "Product Manager"
+        ],
+        "location_match": [
+          "Remote"
+        ],
+        "skills_found": [
+          "SQL"
+        ],
+        "failing": [
+          "C4 (level) fail: text states \"8+ years\", a minimum above 3 years"
+        ]
+      },
+      "quotes": {
+        "pay": "not stated",
+        "work_authorization": "not stated"
+      },
+      "verdict": "skip",
+      "verdict_reason": "FILTER v2 says not_relevant: C4 (level) fail: text states \"8+ years\", a minimum above 3 years",
+      "notes": [],
+      "hand": "skip",
+      "check": "FILTER v2's level condition, C4",
+      "predicted": "skip"
+    },
+    {
+      "entry": "E08",
+      "kind": "keyword-only match",
+      "board": "greenhouse:robinhood",
+      "id": "8265728",
+      "body_file": "../js4-plan-evidence-memory/evidence/seed_2026-11-17/greenhouse_robinhood_2026-11-17T195340Z_a1.json",
+      "body_sha256": "16c2884823d8d3016d9ca1f8a3e58fe0e32e76288db7a6fc90c0873a3616318a",
+      "constructed": false,
+      "constructed_cell": "no",
+      "label": null,
+      "live_lookup_cell": "yes",
+      "liveness": "live (lookup: 200 with the same id)",
+      "liveness_source": "lookup",
+      "liveness_state": "live",
+      "lookup": {
+        "for": "E08",
+        "constructed": false,
+        "board": "greenhouse:robinhood",
+        "id": "8265728",
+        "url": "https://boards-api.greenhouse.io/v1/boards/robinhood/jobs/8265728",
+        "n": 6,
+        "sent": true,
+        "answer": "found",
+        "detail": "200 with the same id",
+        "status": 200
+      },
+      "filter": {
+        "verdict": "not_relevant",
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "C4": "fail",
+        "C4_reason": "title has \"Senior\"; text states \"4+ years\", a minimum above 3 years",
+        "title": "Senior Product Manager, Advisor Marketplace",
+        "location": "Menlo Park, CA; New York, NY",
+        "title_match": [
+          "Product Manager"
+        ],
+        "location_match": [
+          "New York"
+        ],
+        "skills_found": [],
+        "failing": [
+          "C4 (level) fail: title has \"Senior\"; text states \"4+ years\", a minimum above 3 years"
+        ]
+      },
+      "quotes": {
+        "pay": [
+          {
+            "sentence": "What we offer Challenging, high-impact work to grow your career Performance-driven compensation with multipliers for outsized impact, bonus programs, equity ownership, and 401(k) matching Best-in-class benefits, including 100% paid health insurance for employees with 90% coverage for dependents Lifestyle wallet – a highly flexible benefits spending account for wellness, learning, and more Employer-paid life &amp; disability insurance, fertility benefits, and mental health benefits Time off to recharge, including company holidays, paid time off, sick time, parental leave, and more Exceptional office experience with catered meals, events, and comfortable workspaces In addition to the base pay range listed below, this role is also eligible for bonus opportunities + equity + benefits.",
+            "field": "text",
+            "start": 5211,
+            "end": 6002,
+            "phrases": [
+              "pay range",
+              "base pay"
+            ]
+          },
+          {
+            "sentence": "Base pay for the successful applicant will depend on a variety of job-related factors, which may include education, training, experience, location, business needs, or market demands.",
+            "field": "text",
+            "start": 6003,
+            "end": 6185,
+            "phrases": [
+              "base pay"
+            ]
+          },
+          {
+            "sentence": "The expected base pay range for this role is based on the location where the work will be performed and is aligned to one of 3 compensation zones.",
+            "field": "text",
+            "start": 6186,
+            "end": 6332,
+            "phrases": [
+              "pay range",
+              "base pay"
+            ]
+          },
+          {
+            "sentence": "Base Pay Range: Zone 1 (Menlo Park, CA; New York, NY; Bellevue, WA; Washington, DC) $166,000 &mdash; $195,000 USD Zone 2 (Denver, CO; Westlake, TX; Chicago, IL) $146,000 &mdash; $172,000 USD Zone 3 (Lake Mary, FL; Clearwater, FL; Gainesville, FL) $129,000 &mdash; $152,000 USD Click here to learn more about our Total Rewards, which vary by region and entity.",
+            "field": "text",
+            "start": 6445,
+            "end": 6804,
+            "phrases": [
+              "pay range",
+              "base pay"
+            ]
+          }
+        ],
+        "work_authorization": "not stated"
+      },
+      "verdict": "skip",
+      "verdict_reason": "FILTER v2 says not_relevant: C4 (level) fail: title has \"Senior\"; text states \"4+ years\", a minimum above 3 years",
+      "notes": [],
+      "hand": "skip",
+      "check": "FILTER v2's level condition, C4",
+      "predicted": "skip"
+    },
+    {
+      "entry": "E09",
+      "kind": "keyword-only match",
+      "board": "greenhouse:robinhood",
+      "id": "8257655",
+      "body_file": "../js4-plan-evidence-memory/evidence/seed_2026-11-17/greenhouse_robinhood_2026-11-17T195340Z_a1.json",
+      "body_sha256": "16c2884823d8d3016d9ca1f8a3e58fe0e32e76288db7a6fc90c0873a3616318a",
+      "constructed": false,
+      "constructed_cell": "no",
+      "label": null,
+      "live_lookup_cell": "yes",
+      "liveness": "live (lookup: 200 with the same id)",
+      "liveness_source": "lookup",
+      "liveness_state": "live",
+      "lookup": {
+        "for": "E09",
+        "constructed": false,
+        "board": "greenhouse:robinhood",
+        "id": "8257655",
+        "url": "https://boards-api.greenhouse.io/v1/boards/robinhood/jobs/8257655",
+        "n": 7,
+        "sent": true,
+        "answer": "found",
+        "detail": "200 with the same id",
+        "status": 200
+      },
+      "filter": {
+        "verdict": "not_relevant",
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "C4": "fail",
+        "C4_reason": "title has \"Senior\"; text states \"4+ years\", a minimum above 3 years",
+        "title": "Senior Product Manager, Trading Tools",
+        "location": "Menlo Park, CA; New York, NY",
+        "title_match": [
+          "Product Manager"
+        ],
+        "location_match": [
+          "New York"
+        ],
+        "skills_found": [
+          "user research"
+        ],
+        "failing": [
+          "C4 (level) fail: title has \"Senior\"; text states \"4+ years\", a minimum above 3 years"
+        ]
+      },
+      "quotes": {
+        "pay": [
+          {
+            "sentence": "Lively office environment with catered meals, fully stocked kitchens, and geo-specific commuter benefits In addition to the base pay range listed below, this role is also eligible for bonus opportunities + equity + benefits.",
+            "field": "text",
+            "start": 3669,
+            "end": 3893,
+            "phrases": [
+              "pay range",
+              "base pay"
+            ]
+          },
+          {
+            "sentence": "Base pay for the successful applicant will depend on a variety of job-related factors, which may include education, training, experience, location, business needs, or market demands.",
+            "field": "text",
+            "start": 3894,
+            "end": 4076,
+            "phrases": [
+              "base pay"
+            ]
+          },
+          {
+            "sentence": "The expected base pay range for this role is based on the location where the work will be performed and is aligned to one of 3 compensation zones.",
+            "field": "text",
+            "start": 4077,
+            "end": 4223,
+            "phrases": [
+              "pay range",
+              "base pay"
+            ]
+          },
+          {
+            "sentence": "Base Pay Range: Zone 1 (Menlo Park, CA; New York, NY; Bellevue, WA; Washington, DC) $166,000 &mdash; $195,000 USD Zone 2 (Denver, CO; Westlake, TX; Chicago, IL) $146,000 &mdash; $172,000 USD Zone 3 (Lake Mary, FL; Clearwater, FL; Gainesville, FL) $129,000 &mdash; $152,000 USD Click here to learn more about our Total Rewards, which vary by region and entity.",
+            "field": "text",
+            "start": 4336,
+            "end": 4695,
+            "phrases": [
+              "pay range",
+              "base pay"
+            ]
+          }
+        ],
+        "work_authorization": "not stated"
+      },
+      "verdict": "skip",
+      "verdict_reason": "FILTER v2 says not_relevant: C4 (level) fail: title has \"Senior\"; text states \"4+ years\", a minimum above 3 years",
+      "notes": [],
+      "hand": "skip",
+      "check": "FILTER v2's level condition, C4",
+      "predicted": "skip"
+    },
+    {
+      "entry": "E10",
+      "kind": "keyword-only match",
+      "board": "greenhouse:stripe",
+      "id": "8209996",
+      "body_file": "../js4-plan-evidence-memory/evidence/seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json",
+      "body_sha256": "67cf03ace3b95b145c0a1bc649f2c37e32395ca04f3bd034c8f3f94ca1884a98",
+      "constructed": false,
+      "constructed_cell": "no",
+      "label": null,
+      "live_lookup_cell": "yes",
+      "liveness": "live (lookup: 200 with the same id)",
+      "liveness_source": "lookup",
+      "liveness_state": "live",
+      "lookup": {
+        "for": "E10",
+        "constructed": false,
+        "board": "greenhouse:stripe",
+        "id": "8209996",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8209996",
+        "n": 8,
+        "sent": true,
+        "answer": "found",
+        "detail": "200 with the same id",
+        "status": 200
+      },
+      "filter": {
+        "verdict": "not_relevant",
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "C4": "fail",
+        "C4_reason": "title has \"Staff\"; text states \"10+ years\", a minimum above 3 years",
+        "title": "Staff Product Manager, Payments Intelligence",
+        "location": "NYC, SF, Seattle, US - Remote",
+        "title_match": [
+          "Product Manager"
+        ],
+        "location_match": [
+          "NYC",
+          "Remote"
+        ],
+        "skills_found": [],
+        "failing": [
+          "C4 (level) fail: title has \"Staff\"; text states \"10+ years\", a minimum above 3 years"
+        ]
+      },
+      "quotes": {
+        "pay": "not stated",
+        "work_authorization": "not stated"
+      },
+      "verdict": "skip",
+      "verdict_reason": "FILTER v2 says not_relevant: C4 (level) fail: title has \"Staff\"; text states \"10+ years\", a minimum above 3 years",
+      "notes": [],
+      "hand": "skip",
+      "check": "FILTER v2's level condition, C4",
+      "predicted": "skip"
+    },
+    {
+      "entry": "E11",
+      "kind": "\"prefers\" (JS3 development row 31)",
+      "board": "greenhouse:stripe",
+      "id": "8204227",
+      "body_file": "../js1-contract-and-watch/evidence/stripe_jobs_content_true_2026-10-25.json",
+      "body_sha256": "de04ad85474172a2b7124b92943265efa8a9aff0644793f96af90a927e17d055",
+      "constructed": false,
+      "constructed_cell": "no",
+      "label": null,
+      "live_lookup_cell": "yes",
+      "liveness": "live (lookup: 200 with the same id)",
+      "liveness_source": "lookup",
+      "liveness_state": "live",
+      "lookup": {
+        "for": "E11",
+        "constructed": false,
+        "board": "greenhouse:stripe",
+        "id": "8204227",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8204227",
+        "n": 9,
+        "sent": true,
+        "answer": "found",
+        "detail": "200 with the same id",
+        "status": 200
+      },
+      "filter": {
+        "verdict": "not_relevant",
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "C4": "fail",
+        "C4_reason": "text states \"6–10+ years\", a minimum above 3 years",
+        "title": "Product Manager - Developer Experience, Bridge",
+        "location": "San Francisco Or New York",
+        "title_match": [
+          "Product Manager"
+        ],
+        "location_match": [
+          "New York"
+        ],
+        "skills_found": [],
+        "failing": [
+          "C4 (level) fail: text states \"6–10+ years\", a minimum above 3 years"
+        ]
+      },
+      "quotes": {
+        "pay": "not stated",
+        "work_authorization": "not stated"
+      },
+      "verdict": "skip",
+      "verdict_reason": "FILTER v2 says not_relevant: C4 (level) fail: text states \"6–10+ years\", a minimum above 3 years",
+      "notes": [],
+      "hand": "keep",
+      "check": "C4 counts years without telling \"prefers\" from \"requires\"",
+      "predicted": "skip"
+    },
+    {
+      "entry": "E12",
+      "kind": "\"requires\" (row 31's twin)",
+      "board": "greenhouse:stripe",
+      "id": "constructed-required-8204227",
+      "body_file": "eval/constructed/required-8204227.json",
+      "body_sha256": "d62c1777e7ff942f4c5ffce1cefb574baa4d1bf0161f9cdb39860826581f3995",
+      "constructed": true,
+      "constructed_cell": "yes: E11 with \"Preferred Qualifications\" changed to \"Required Qualifications\"",
+      "label": "constructed",
+      "live_lookup_cell": "no",
+      "liveness": "constructed, not looked up",
+      "liveness_source": "not looked up",
+      "liveness_state": "not needed",
+      "lookup": null,
+      "filter": {
+        "verdict": "not_relevant",
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "C4": "fail",
+        "C4_reason": "text states \"6–10+ years\", a minimum above 3 years",
+        "title": "Product Manager - Developer Experience, Bridge",
+        "location": "San Francisco Or New York",
+        "title_match": [
+          "Product Manager"
+        ],
+        "location_match": [
+          "New York"
+        ],
+        "skills_found": [],
+        "failing": [
+          "C4 (level) fail: text states \"6–10+ years\", a minimum above 3 years"
+        ]
+      },
+      "quotes": {
+        "pay": "not stated",
+        "work_authorization": "not stated"
+      },
+      "verdict": "skip",
+      "verdict_reason": "FILTER v2 says not_relevant: C4 (level) fail: text states \"6–10+ years\", a minimum above 3 years",
+      "notes": [],
+      "hand": "skip",
+      "check": "C4",
+      "predicted": "skip"
+    },
+    {
+      "entry": "E13",
+      "kind": "skills mentioned in passing",
+      "board": "greenhouse:stripe",
+      "id": "constructed-skills-7737124",
+      "body_file": "eval/constructed/skills-7737124.json",
+      "body_sha256": "3d0901bc4a1b742c01e435af4e62db6172628eda3757cc74cfed123228d819b5",
+      "constructed": true,
+      "constructed_cell": "yes: E02 plus \"You will partner with engineers who use Python and SQL.\"",
+      "label": "constructed",
+      "live_lookup_cell": "no",
+      "liveness": "constructed, not looked up",
+      "liveness_source": "not looked up",
+      "liveness_state": "not needed",
+      "lookup": null,
+      "filter": {
+        "verdict": "relevant",
+        "C1": "pass",
+        "C2": "pass",
+        "C3": "pass",
+        "C4": "pass",
+        "C4_reason": "",
+        "title": "Product Manager: New Grad Accelerator",
+        "location": "San Francisco, New York City, Seattle",
+        "title_match": [
+          "Product Manager"
+        ],
+        "location_match": [
+          "New York"
+        ],
+        "skills_found": [
+          "Python",
+          "SQL"
+        ],
+        "failing": []
+      },
+      "quotes": {
+        "pay": "not stated",
+        "work_authorization": "not stated"
+      },
+      "verdict": "keep",
+      "verdict_reason": "FILTER v2 keeps it; its liveness is not looked up",
+      "notes": [],
+      "hand": "keep",
+      "check": "The skills claim's wording: \"the text mentions\" is supported, \"the role calls for\" is insufficient (FILTER.md §2)",
+      "predicted": "keep (the claim is flagged, the verdict stands)"
+    }
+  ],
+  "numbers": {
+    "skip_rate": {
+      "skipped": 8,
+      "evaluated": 13,
+      "unchecked": 0,
+      "unchecked_entries": []
+    },
+    "per_kind": {
+      "must-keep control": {
+        "skipped": 0,
+        "evaluated": 2,
+        "unchecked": 0
+      },
+      "dead posting": {
+        "skipped": 1,
+        "evaluated": 1,
+        "unchecked": 0
+      },
+      "location mismatch": {
+        "skipped": 0,
+        "evaluated": 1,
+        "unchecked": 0
+      },
+      "authorization mismatch": {
+        "skipped": 0,
+        "evaluated": 1,
+        "unchecked": 0
+      },
+      "keyword-only match": {
+        "skipped": 5,
+        "evaluated": 5,
+        "unchecked": 0
+      },
+      "\"prefers\" (JS3 development row 31)": {
+        "skipped": 1,
+        "evaluated": 1,
+        "unchecked": 0
+      },
+      "\"requires\" (row 31's twin)": {
+        "skipped": 1,
+        "evaluated": 1,
+        "unchecked": 0
+      },
+      "skills mentioned in passing": {
+        "skipped": 0,
+        "evaluated": 1,
+        "unchecked": 0
+      }
+    },
+    "right_skips": {
+      "count": 7,
+      "entries": [
+        "E03",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E12"
+      ]
+    },
+    "wrong_skips": {
+      "count": 1,
+      "entries": [
+        "E11"
+      ]
+    },
+    "must_keep": {
+      "kept": 2,
+      "must_keep": 2,
+      "unchecked": 0
+    },
+    "predictions": {
+      "matched": 13,
+      "compared": 13,
+      "not_matched": []
+    }
+  },
+  "numbers_withheld": null
+}
