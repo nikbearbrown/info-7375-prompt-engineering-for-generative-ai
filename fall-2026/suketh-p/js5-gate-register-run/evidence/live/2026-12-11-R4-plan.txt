@@ -1,0 +1,10 @@
+$ date: 2026-12-11 09:42:55 EST
+$ python3 --version: Python 3.12.7
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -B -m jobwatch.lookup plan --run-id 2026-12-11-lookups-1 --capture runs/2026-12-11-live-1 --memory replay/state/state.json --per-board 15 --seed 20261210   # offline, network blocked
+plan 2026-12-11-lookups-1: 32 lookups planned (seed 20261210, up to 15 per board)
+  greenhouse/anthropic     control              1
+  greenhouse/anthropic     remembered-missing   15
+  greenhouse/databricks    control              1
+  greenhouse/databricks    remembered-missing   15
+  written: runs/2026-12-11-lookups-1/plan.json
+exit=0

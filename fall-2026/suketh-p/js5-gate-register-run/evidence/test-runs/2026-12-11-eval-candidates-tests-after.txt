@@ -1,0 +1,31 @@
+$ date: 2026-12-11 10:14:24 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_select_eval_candidates -v   # AfterTheCodeTest's 4 tests were written after checks/select_eval_candidates.py; SelectorTest's 6 before it
+test_a_sentence_over_300_characters_is_cut_to_a_window_around_its_match (tests.test_select_eval_candidates.AfterTheCodeTest.test_a_sentence_over_300_characters_is_cut_to_a_window_around_its_match) ... ok
+test_eval_ids_follow_the_seeded_hash_so_the_groups_are_mixed (tests.test_select_eval_candidates.AfterTheCodeTest.test_eval_ids_follow_the_seeded_hash_so_the_groups_are_mixed) ... ok
+test_the_run_reports_each_group_s_count_and_pool_and_where_it_wrote (tests.test_select_eval_candidates.AfterTheCodeTest.test_the_run_reports_each_group_s_count_and_pool_and_where_it_wrote) ... ok
+test_the_sheet_says_whether_each_candidate_is_listed_and_counts_each_group (tests.test_select_eval_candidates.AfterTheCodeTest.test_the_sheet_says_whether_each_candidate_is_listed_and_counts_each_group) ... ok
+test_a_group_with_fewer_cases_records_its_actual_count (tests.test_select_eval_candidates.SelectorTest.test_a_group_with_fewer_cases_records_its_actual_count) ... ok
+test_each_candidate_carries_its_source_and_the_passages_to_read (tests.test_select_eval_candidates.SelectorTest.test_each_candidate_carries_its_source_and_the_passages_to_read) ... ok
+test_each_group_gets_its_own_cases_up_to_the_student_s_count (tests.test_select_eval_candidates.SelectorTest.test_each_group_gets_its_own_cases_up_to_the_student_s_count) ... ok
+test_the_label_sheet_shows_the_groups_only_in_its_appendix (tests.test_select_eval_candidates.SelectorTest.test_the_label_sheet_shows_the_groups_only_in_its_appendix) ... ok
+test_the_same_inputs_give_the_same_candidates_and_ids (tests.test_select_eval_candidates.SelectorTest.test_the_same_inputs_give_the_same_candidates_and_ids) ... ok
+test_the_selector_imports_only_the_standard_library_and_never_jobwatch (tests.test_select_eval_candidates.SelectorTest.test_the_selector_imports_only_the_standard_library_and_never_jobwatch) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.281s
+
+OK
+exit=0
+$ python3 -B -W error -m unittest   # whole suite, Python 3.12.7
+Ran 550 tests in 13.113s
+OK
+$ python3.10 -B -W error -m unittest   # whole suite, Python 3.10.19
+Ran 550 tests in 13.688s
+OK
+$ python3.13 -B -W error -m unittest   # whole suite, Python 3.13.3
+Ran 550 tests in 12.916s
+OK
+$ python3.14 -B -W error -m unittest   # whole suite, Python 3.14.6
+Ran 550 tests in 13.367s
+OK

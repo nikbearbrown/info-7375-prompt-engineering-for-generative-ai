@@ -1,0 +1,39 @@
+$ date: 2026-12-11 16:11:03 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_recheck -v   # the 15 recheck tests, before jobwatch/recheck.py exists
+test_recheck (unittest.loader._FailedTest.test_recheck) ... ERROR
+
+======================================================================
+ERROR: test_recheck (unittest.loader._FailedTest.test_recheck)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_recheck
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_recheck.py", line 19, in <module>
+    from jobwatch import gate, postingchecks, recheck
+ImportError: cannot import name 'recheck' from 'jobwatch' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1
+$ python3 -B -W error -m unittest   # whole suite, Python 3.12.7
+ERROR: tests.test_recheck (unittest.loader._FailedTest.tests.test_recheck)
+Ran 631 tests in 15.311s
+FAILED (errors=1)
+$ python3.10 -B -W error -m unittest   # whole suite, Python 3.10.19
+ERROR: tests.test_recheck (unittest.loader._FailedTest)
+Ran 631 tests in 15.385s
+FAILED (errors=1)
+$ python3.13 -B -W error -m unittest   # whole suite, Python 3.13.3
+ERROR: tests.test_recheck (unittest.loader._FailedTest.tests.test_recheck)
+Ran 631 tests in 14.481s
+FAILED (errors=1)
+$ python3.14 -B -W error -m unittest   # whole suite, Python 3.14.6
+ERROR: tests.test_recheck (unittest.loader._FailedTest.tests.test_recheck)
+Ran 631 tests in 15.414s
+FAILED (errors=1)

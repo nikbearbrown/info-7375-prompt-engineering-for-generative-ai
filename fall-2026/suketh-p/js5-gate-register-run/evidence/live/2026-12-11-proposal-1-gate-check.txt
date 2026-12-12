@@ -1,0 +1,15 @@
+$ date: 2026-12-11 11:30:56 EST
+$ python3 --version: Python 3.12.7
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -B -m jobwatch.decide --proposal proposals/P-2026-12-11-1.json --check   # the gate on proposal 1 before any decision
+gate P-2026-12-11-1: ESCALATED
+  - awaiting the approver's decision
+  - greenhouse/anthropic 4613568008: sponsorship wording is hedged; the approver reads the full passage and may ask the employer's recruiting team
+  - greenhouse/anthropic 5198108008: sponsorship wording is hedged; the approver reads the full passage and may ask the employer's recruiting team
+  - greenhouse/anthropic 5224564008: sponsorship wording is hedged; the approver reads the full passage and may ask the employer's recruiting team
+  - greenhouse/anthropic 5364804008: sponsorship wording is hedged; the approver reads the full passage and may ask the employer's recruiting team
+  - greenhouse/anthropic 5424111008: sponsorship wording is hedged; the approver reads the full passage and may ask the employer's recruiting team
+  - greenhouse/anthropic 5437172008: sponsorship wording is hedged; the approver reads the full passage and may ask the employer's recruiting team
+  - greenhouse/anthropic 5462966008: sponsorship wording is hedged; the approver reads the full passage and may ask the employer's recruiting team
+  - greenhouse/databricks 8546367002: sponsorship unknown and not acknowledged in the decision
+  receipt: proposals/decisions.jsonl
+exit=0

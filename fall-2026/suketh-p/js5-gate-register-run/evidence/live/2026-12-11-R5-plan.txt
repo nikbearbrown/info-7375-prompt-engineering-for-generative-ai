@@ -1,0 +1,11 @@
+$ date: 2026-12-11 11:27:29 EST
+$ python3 --version: Python 3.12.7
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -B -m jobwatch.propose queue --capture runs/2026-12-11-live-1 --audit audit/2026-12-11-live-1-v0.2/audit.jsonl --lookups runs/2026-12-11-lookups-1 --out proposals/queue-2026-12-11-live-1.json   # the queue, offline
+queue: 30 postings the agent does not skip, in 4 batches of up to 8
+  written: proposals/queue-2026-12-11-live-1.json
+exit=0
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -B -m jobwatch.lookup plan-batch --run-id 2026-12-11-shortlist-1 --queue proposals/queue-2026-12-11-live-1.json --batch 1   # the R5 plan from batch 1, offline
+plan 2026-12-11-shortlist-1: 8 lookups planned (batch 1 of proposals/queue-2026-12-11-live-1.json)
+  left out (no single-posting address): 0
+  written: runs/2026-12-11-shortlist-1/plan.json
+exit=0

@@ -1,0 +1,61 @@
+$ date: 2026-12-10 22:47:00 EST
+$ git log -1 --format=%h -- checks/: 652a13ec
+$ python3 -B evidence/test-runs/mutate_checks.py   # Python 3.12.7
+checks/validate_packet.py
+  no code-block handling             -> caught
+  same level is not a sibling        -> caught
+  end of file is not empty           -> caught
+  no length check                    -> caught
+  no outside-the-packet check        -> caught
+  extra arguments accepted           -> caught
+  missing folder accepted            -> caught
+checks/claim_graph.py
+  no missing-file check              -> caught
+  no sha256 check                    -> caught
+  gzip not opened                    -> caught
+  index past the end not caught      -> SURVIVED
+  missing key not caught             -> SURVIVED
+  step into a value not caught       -> caught
+  value not compared                 -> caught
+  claim text not checked             -> caught
+  thousands commas kept              -> caught
+  digits inside names count          -> caught
+  decimals split                     -> caught
+  floats read in binary              -> caught
+  words not checked                  -> caught
+  words matched at any start         -> caught
+  words matched at any end           -> caught
+  length not counted                 -> caught
+  phrase not checked                 -> caught
+  record line breaks kept            -> caught
+  report not checked                 -> caught
+  report line breaks kept            -> caught
+  no records accepted                -> caught
+  problems counted, not claims       -> caught
+  one graph file not required        -> caught
+  unparsable graph not caught        -> caught
+  graph without claims not caught    -> caught
+  graph not an object not caught     -> caught
+  missing report not caught          -> caught
+  Mermaid not drawn                  -> caught
+  Mermaid quotes unescaped           -> caught
+  Mermaid record quotes unescaped    -> caught
+  Mermaid phrase label lost          -> caught
+  Mermaid count label lost           -> caught
+  Mermaid unsupported not marked     -> caught
+  Mermaid dashed style undefined     -> caught
+checks/packet_links.py
+  no same-document anchors           -> caught
+  branches count as pinned           -> caught
+  any repository accepted            -> caught
+  git show failure ignored           -> caught
+  web links read as paths            -> caught
+  links may leave the folder         -> caught
+  anchor kept on file links          -> caught
+  empty phrase accepted              -> caught
+  unrecorded links accepted          -> caught
+  stale entries accepted             -> caught
+  whitespace not collapsed           -> caught
+  extra arguments accepted           -> caught
+  missing folder accepted            -> caught
+exit=1

@@ -1,0 +1,23 @@
+$ date: 2026-12-11 10:01:07 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_gate -v   # Claude Code's gate tests, before jobwatch/gate.py exists
+test_gate (unittest.loader._FailedTest.test_gate) ... ERROR
+
+======================================================================
+ERROR: test_gate (unittest.loader._FailedTest.test_gate)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_gate
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_gate.py", line 19, in <module>
+    from jobwatch import gate
+ImportError: cannot import name 'gate' from 'jobwatch' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1

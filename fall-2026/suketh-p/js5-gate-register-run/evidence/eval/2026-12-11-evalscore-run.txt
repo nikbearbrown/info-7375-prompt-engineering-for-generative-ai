@@ -1,0 +1,7 @@
+$ date: 2026-12-11 11:17:20 EST
+$ python3 --version: Python 3.12.7
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -B -m jobwatch.evalscore --labels eval/labels.json --candidates eval/candidates.json --capture runs/2026-12-11-live-1 --audit audit/2026-12-11-live-1-v0.2/audit.jsonl --lookups runs/2026-12-11-lookups-1 --memory replay/state/state.json --out eval   # the student's 12 labels and the whole 2026-12-11 run, offline
+eval: 8 of 12 (66.7%) skipped; escalated 4, deferred 0, kept 0; false keeps 0, false skips 0
+run: 1547 of 1830 (84.5%) skipped; escalated 29, deferred 253, kept 1
+  written: eval/results.json, eval/RESULTS.md
+exit=0

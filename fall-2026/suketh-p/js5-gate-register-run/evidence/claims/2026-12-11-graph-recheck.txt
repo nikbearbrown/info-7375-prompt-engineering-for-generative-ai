@@ -1,0 +1,69 @@
+$ date: 2026-12-11 17:05:16 EST
+$ python3 --version: Python 3.12.7
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -I checks/claim_graph.py claims/graph.json | grep -v '^SUPPORTED'   # v1's graph at 053a84f4, after the PAUSE commits
+BROKEN C19: evidence/test-runs/README.md: sha256 differs
+claims: 50 supported, 1 not supported
+exit=1
+$ git log --format='%h %s' 49631b58..HEAD -- evidence/test-runs/README.md   # what changed C19's file
+053a84f4 docs(js5): the test-run index lists the PAUSE RED and GREEN logs
+exit=0
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -I - <<'EOF'   # C19's record moves from the test-run index, which grows, to the log its row described, which does not
+import hashlib, json, sys
+from pathlib import Path
+sys.path.insert(0, "checks")
+from claim_graph import _squash          # the check's own whitespace rule
+graph_path = Path("claims/graph.json")
+graph = json.loads(graph_path.read_text(encoding="utf-8"))
+new_path = "evidence/test-runs/2026-12-11-postingchecks-RED.txt"
+phrase = "tests.test_postingchecks -v # before jobwatch/postingchecks.py exists"
+assert phrase in _squash(Path(new_path).read_text(encoding="utf-8"))
+(claim,) = [c for c in graph["claims"] if c["id"] == "C19"]
+(i,) = [n for n, r in enumerate(claim["records"]) if r["path"] == "evidence/test-runs/README.md"]
+print("before:", claim["records"][i]["path"], "|", claim["records"][i]["contains"])
+claim["records"][i] = {"path": new_path, "contains": phrase,
+                       "sha256": hashlib.sha256(Path(new_path).read_bytes()).hexdigest()}
+print("after: ", new_path, "|", phrase)
+graph_path.write_text(json.dumps(graph, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+EOF
+before: evidence/test-runs/README.md | | [2026-12-11-postingchecks-RED.txt](2026-12-11-postingchecks-RED.txt) | `tests/test_postingchecks.py` (22 tests), before `jobwatch/postingchecks.py` existed |
+after:  evidence/test-runs/2026-12-11-postingchecks-RED.txt | tests.test_postingchecks -v # before jobwatch/postingchecks.py exists
+exit=0
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -I checks/claim_graph.py claims/graph.json | grep -v '^SUPPORTED'   # the same check again
+claims: 51 supported, 0 not supported
+exit=0
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -I checks/claim_graph.py claims/graph-v0.json | grep -v '^SUPPORTED'   # v0's graph, left as traced, on today's files
+MISMATCH C08: the claim does not state 2026-12-11T16:27:46Z
+UNSUPPORTED C15: lists no record
+MISMATCH C17: the claim does not state authorization mismatch (citizen-or-clearance)
+MISMATCH C19: the claim does not state 30
+MISMATCH C19: the claim does not state 253
+UNSUPPORTED C22: lists no record
+MISMATCH C27: the claim does not state 2026-12-11T16:37:02Z
+MISMATCH C30: the claim does not state 2026-12-11T16:37:09Z
+MISMATCH C34: the claim does not state 2026-12-11T16:27:45Z
+MISMATCH C34: the claim does not state 2026-12-11T16:37:09Z
+BROKEN C40: failure/planted/proposals/decisions.jsonl: sha256 differs
+BROKEN C40: failure/planted/proposals/decisions.jsonl: sha256 differs
+claims: 36 supported, 9 not supported
+exit=1
+$ git log --format='%h %s' 02560a85..HEAD -- failure/planted/proposals/decisions.jsonl   # what changed C40's file
+2fc886d6 evidence(js5): the recovery's fresh decision: the student approves the rebuilt proposal, and the gate publishes it
+exit=0
+$ d=$(mktemp -d) && git archive 02560a85 | tar -x -C "$d"   # the files of 02560a85, where v0's graph was traced, in a new temporary folder
+exit=0
+$ (cd "$d" && sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -I checks/claim_graph.py claims/graph-v0.json | grep -v '^SUPPORTED')   # the same graph on those files
+MISMATCH C08: the claim does not state 2026-12-11T16:27:46Z
+UNSUPPORTED C15: lists no record
+MISMATCH C17: the claim does not state authorization mismatch (citizen-or-clearance)
+MISMATCH C19: the claim does not state 30
+MISMATCH C19: the claim does not state 253
+UNSUPPORTED C22: lists no record
+MISMATCH C27: the claim does not state 2026-12-11T16:37:02Z
+MISMATCH C30: the claim does not state 2026-12-11T16:37:09Z
+MISMATCH C34: the claim does not state 2026-12-11T16:27:45Z
+MISMATCH C34: the claim does not state 2026-12-11T16:37:09Z
+claims: 37 supported, 8 not supported
+exit=1
+$ rm -rf "$d"
+exit=0
+$ finished: 2026-12-11 17:05:18 EST

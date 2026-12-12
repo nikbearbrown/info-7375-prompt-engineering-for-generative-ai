@@ -1,0 +1,18 @@
+$ python3 -B -W error -m unittest   # 2026-12-11T02:42:35Z, Python 3.12.7, after the cycle-2 refusals
+...................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 403 tests in 9.013s
+
+OK
+plan L1: 8 lookups planned (seed 20261210, up to 3 per board)
+  greenhouse/anthropic     control              1
+  greenhouse/anthropic     remembered-missing   3
+  greenhouse/databricks    control              1
+  greenhouse/databricks    remembered-missing   3
+  written: runs/L1/plan.json
+refused: runs/L1/plan.json exists; a plan is never replaced (use a new run ID)
+refused: the capture has no usable list for greenhouse/databricks; every remembered posting would look missing, so no plan is made
+refused: ../C1: give a path inside the project folder, without '..'
+refused: /etc/hosts: give a path inside the project folder, without '..'
+refused: replay/../../outside.json: give a path inside the project folder, without '..'
+exit code: 0

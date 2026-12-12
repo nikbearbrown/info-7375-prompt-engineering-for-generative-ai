@@ -1,0 +1,136 @@
+$ python3 -B -W error -m unittest tests.test_lookup   # 2026-12-11T02:42:02Z, Python 3.12.7, cycle 2 tests before their code
+......................FFEEEFF
+======================================================================
+ERROR: test_plan_refuses_paths_outside_the_project (tests.test_lookup.SafetyTest.test_plan_refuses_paths_outside_the_project) (capture='../C1', memory='replay/state/state.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup.py", line 368, in test_plan_refuses_paths_outside_the_project
+    self.assertEqual(lookup.main(self.plan_args(capture, memory), root=self.root), 1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 306, in main
+    return plan_command(root, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 135, in plan_command
+    postings, boards = corpus.load(capture_dir)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/corpus.py", line 36, in load
+    trace = json.loads((run_dir / "trace.json").read_text(encoding="utf-8"))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/qz/g8mnghw97m97_8yfp6lv1qc00000gn/T/tmp4b7nuoa7/project/../C1/trace.json'
+
+======================================================================
+ERROR: test_plan_refuses_paths_outside_the_project (tests.test_lookup.SafetyTest.test_plan_refuses_paths_outside_the_project) (capture='runs/C1', memory='/etc/hosts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup.py", line 368, in test_plan_refuses_paths_outside_the_project
+    self.assertEqual(lookup.main(self.plan_args(capture, memory), root=self.root), 1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 306, in main
+    return plan_command(root, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 134, in plan_command
+    memory = json.loads(memory_bytes)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_plan_refuses_paths_outside_the_project (tests.test_lookup.SafetyTest.test_plan_refuses_paths_outside_the_project) (capture='runs/C1', memory='replay/../../outside.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup.py", line 368, in test_plan_refuses_paths_outside_the_project
+    self.assertEqual(lookup.main(self.plan_args(capture, memory), root=self.root), 1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 306, in main
+    return plan_command(root, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 133, in plan_command
+    memory_bytes = memory_path.read_bytes()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/qz/g8mnghw97m97_8yfp6lv1qc00000gn/T/tmp4b7nuoa7/project/replay/../../outside.json'
+
+======================================================================
+FAIL: test_plan_never_overwrites_an_existing_plan (tests.test_lookup.SafetyTest.test_plan_never_overwrites_an_existing_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup.py", line 360, in test_plan_never_overwrites_an_existing_plan
+    self.assertEqual(code, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_plan_refuses_a_capture_whose_board_list_was_not_usable (tests.test_lookup.SafetyTest.test_plan_refuses_a_capture_whose_board_list_was_not_usable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup.py", line 352, in test_plan_refuses_a_capture_whose_board_list_was_not_usable
+    self.assertEqual(code, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_run_refuses_a_plan_that_names_one_address_twice (tests.test_lookup.SafetyTest.test_run_refuses_a_plan_that_names_one_address_twice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup.py", line 378, in test_run_refuses_a_plan_that_names_one_address_twice
+    result = lookup.run(root=self.root, run_id="L1", approval=lookup.LookupApproval("L1", 32),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 238, in run
+    response = fetch(item["url"], last_start + request_seconds)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/fakes.py", line 117, in __call__
+    raise AssertionError(f"unscripted request to {url}")
+AssertionError: unscripted request to https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/104
+
+======================================================================
+FAIL: test_run_stops_at_the_first_too_many_requests_answer (tests.test_lookup.SafetyTest.test_run_stops_at_the_first_too_many_requests_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup.py", line 387, in test_run_stops_at_the_first_too_many_requests_answer
+    result = lookup.run(root=self.root, run_id="L1", approval=lookup.LookupApproval("L1", 32),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 238, in run
+    response = fetch(item["url"], last_start + request_seconds)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/fakes.py", line 117, in __call__
+    raise AssertionError(f"unscripted request to {url}")
+AssertionError: unscripted request to https://boards-api.greenhouse.io/v1/boards/databricks/jobs/303
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.043s
+
+FAILED (failures=4, errors=3)
+plan L1: 8 lookups planned (seed 20261210, up to 3 per board)
+  greenhouse/anthropic     control              1
+  greenhouse/anthropic     remembered-missing   3
+  greenhouse/databricks    control              1
+  greenhouse/databricks    remembered-missing   3
+  written: runs/L1/plan.json
+plan L1: 8 lookups planned (seed 20261210, up to 3 per board)
+  greenhouse/anthropic     control              1
+  greenhouse/anthropic     remembered-missing   3
+  greenhouse/databricks    control              1
+  greenhouse/databricks    remembered-missing   3
+  written: runs/L1/plan.json
+plan L1: 7 lookups planned (seed 20261210, up to 3 per board)
+  greenhouse/anthropic     control              1
+  greenhouse/anthropic     remembered-missing   3
+  greenhouse/databricks    remembered-missing   3
+  written: runs/L1/plan.json
+exit code: 1

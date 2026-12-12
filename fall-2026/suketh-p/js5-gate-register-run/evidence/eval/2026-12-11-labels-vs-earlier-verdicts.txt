@@ -1,0 +1,21 @@
+$ date: 2026-12-11 19:13:52 EST
+$ python3 --version: Python 3.12.7
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -B -I evidence/eval/labels_vs_earlier_verdicts.py   # the student's 12 labels beside what was on record about the same postings before them; reads, writes nothing
+E01 greenhouse/databricks 8931449002: picked for authorization; the student's label skip; no v0.1 verdict
+E02 greenhouse/anthropic 5462966008: picked for keep; the student's label keep; v0.1 kept, rank 17 (captured 2026-11-24T22:36:19Z); JS3 hand label P03: cannot tell
+E03 greenhouse/anthropic 5445760008: picked for location; the student's label skip; v0.1 rejected (captured 2026-11-24T22:36:19Z)
+E04 greenhouse/anthropic 5413374008: picked for unavailable; the student's label skip; v0.1 rejected (captured 2026-11-24T22:36:19Z)
+E05 greenhouse/anthropic 5432575008: picked for location; the student's label skip; v0.1 rejected (captured 2026-11-24T22:36:19Z)
+E06 greenhouse/anthropic 5471026008: picked for unavailable; the student's label skip; v0.1 rejected (captured 2026-11-24T22:36:19Z)
+E07 greenhouse/anthropic 5437172008: picked for keyword-only; the student's label skip; v0.1 kept, rank 11 (captured 2026-11-24T22:36:19Z); JS3 hand label P20: cannot tell
+E08 greenhouse/anthropic 4613568008: picked for keep; the student's label keep; v0.1 kept, rank 1 (captured 2026-11-24T22:36:19Z); JS3 hand label P33: cannot tell
+E09 greenhouse/anthropic 5500970008: picked for keyword-only; the student's label skip; no v0.1 verdict
+E10 greenhouse/anthropic 5183044008: picked for authorization; the student's label skip; v0.1 rejected (captured 2026-11-24T22:36:19Z)
+E11 greenhouse/databricks 8930381002: picked for location; the student's label skip; v0.1 rejected (captured 2026-11-24T22:36:20Z)
+E12 greenhouse/databricks 8029666002: picked for unavailable; the student's label skip; v0.1 rejected (captured 2026-11-24T22:36:20Z)
+
+candidates with a v0.1 verdict in audit/v0.1/audit.jsonl: 10 of 12 (3 kept, 7 rejected)
+labels that match the group each was picked for (keep -> keep, any other group -> skip): 12 of 12
+candidates the student also labelled in JS3: 3 (E02 = P03, E07 = P20, E08 = P33)
+exit=0
+$ finished: 2026-12-11 19:13:52 EST

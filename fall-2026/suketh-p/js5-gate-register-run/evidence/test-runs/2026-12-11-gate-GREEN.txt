@@ -1,0 +1,57 @@
+$ date: 2026-12-11 10:02:39 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_gate_student -v   # the student's own test, after jobwatch/gate.py
+test_location_change_refuses_existing_approval (tests.test_gate_student.GateFingerprintTest.test_location_change_refuses_existing_approval) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+exit=0
+$ python3 -B -W error -m unittest tests.test_gate -v   # Claude Code's gate tests, after jobwatch/gate.py
+test_a_linear_listing_counts_only_from_the_same_new_york_day (tests.test_gate.DecideTest.test_a_linear_listing_counts_only_from_the_same_new_york_day) ... ok
+test_a_malformed_gate_time_is_refused_before_anything_is_written (tests.test_gate.DecideTest.test_a_malformed_gate_time_is_refused_before_anything_is_written) ... ok
+test_an_approval_expires_24_hours_after_the_proposal_is_issued (tests.test_gate.DecideTest.test_an_approval_expires_24_hours_after_the_proposal_is_issued) ... ok
+test_an_approved_batch_is_written_once_with_what_the_approver_saw (tests.test_gate.DecideTest.test_an_approved_batch_is_written_once_with_what_the_approver_saw) ... ok
+test_an_approved_list_is_never_replaced (tests.test_gate.DecideTest.test_an_approved_list_is_never_replaced) ... ok
+test_an_unreadable_receipt_file_stops_the_gate_before_it_writes (tests.test_gate.DecideTest.test_an_unreadable_receipt_file_stops_the_gate_before_it_writes) ... ok
+test_deciding_changes_neither_the_proposal_nor_the_decision (tests.test_gate.DecideTest.test_deciding_changes_neither_the_proposal_nor_the_decision) ... ok
+test_each_deferral (tests.test_gate.DecideTest.test_each_deferral) ... ok
+test_each_refusal (tests.test_gate.DecideTest.test_each_refusal) ... ok
+test_escalation_wins_over_deferral (tests.test_gate.DecideTest.test_escalation_wins_over_deferral) ... ok
+test_every_gate_run_leaves_a_receipt_and_a_decision_id_works_once (tests.test_gate.DecideTest.test_every_gate_run_leaves_a_receipt_and_a_decision_id_works_once) ... ok
+test_liveness_evidence_exactly_6_hours_old_still_counts (tests.test_gate.DecideTest.test_liveness_evidence_exactly_6_hours_old_still_counts) ... ok
+test_pay_is_shown_but_never_decides (tests.test_gate.DecideTest.test_pay_is_shown_but_never_decides) ... ok
+test_posting_text_cannot_add_lines_to_the_approved_list (tests.test_gate.DecideTest.test_posting_text_cannot_add_lines_to_the_approved_list) ... ok
+test_qualified_or_conflicting_sponsorship_wording_is_escalated (tests.test_gate.DecideTest.test_qualified_or_conflicting_sponsorship_wording_is_escalated) ... ok
+test_refusal_wins_over_escalation_and_deferral_and_every_reason_is_kept (tests.test_gate.DecideTest.test_refusal_wins_over_escalation_and_deferral_and_every_reason_is_kept) ... ok
+test_silent_sponsorship_acknowledged_in_the_decision_can_be_approved (tests.test_gate.DecideTest.test_silent_sponsorship_acknowledged_in_the_decision_can_be_approved) ... ok
+test_a_decision_binds_the_proposal_as_it_is_at_that_moment (tests.test_gate.DecisionTest.test_a_decision_binds_the_proposal_as_it_is_at_that_moment) ... ok
+test_a_malformed_decision_is_refused (tests.test_gate.DecisionTest.test_a_malformed_decision_is_refused) ... ok
+test_any_change_to_the_proposal_changes_the_fingerprint (tests.test_gate.FingerprintTest.test_any_change_to_the_proposal_changes_the_fingerprint) ... ok
+test_key_order_does_not_change_the_fingerprint (tests.test_gate.FingerprintTest.test_key_order_does_not_change_the_fingerprint) ... ok
+test_the_fingerprint_is_the_sha256_of_the_canonical_json (tests.test_gate.FingerprintTest.test_the_fingerprint_is_the_sha256_of_the_canonical_json) ... ok
+test_a_malformed_proposal_is_refused_before_any_decision (tests.test_gate.ProposalTest.test_a_malformed_proposal_is_refused_before_any_decision) ... ok
+test_a_proposal_records_action_target_reason_effects_rollback_and_expiry (tests.test_gate.ProposalTest.test_a_proposal_records_action_target_reason_effects_rollback_and_expiry) ... ok
+test_evidence_may_name_the_field_and_span_it_comes_from (tests.test_gate.ProposalTest.test_evidence_may_name_the_field_and_span_it_comes_from) ... ok
+test_the_batch_records_its_number_size_queue_and_deferred_keys (tests.test_gate.ProposalTest.test_the_batch_records_its_number_size_queue_and_deferred_keys) ... ok
+test_the_evidence_list_names_each_saved_file_once_in_path_order (tests.test_gate.ProposalTest.test_the_evidence_list_names_each_saved_file_once_in_path_order) ... ok
+test_the_proposal_keeps_its_own_copy_of_the_postings_and_scope (tests.test_gate.ProposalTest.test_the_proposal_keeps_its_own_copy_of_the_postings_and_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.027s
+
+OK
+exit=0
+$ python3 -B -W error -m unittest   # whole suite, Python 3.12.7
+Ran 544 tests in 11.408s
+OK
+$ python3.10 -B -W error -m unittest   # whole suite, Python 3.10.19
+Ran 544 tests in 12.501s
+OK
+$ python3.13 -B -W error -m unittest   # whole suite, Python 3.13.3
+Ran 544 tests in 12.206s
+OK
+$ python3.14 -B -W error -m unittest   # whole suite, Python 3.14.6
+Ran 544 tests in 12.369s
+OK

@@ -1,0 +1,1816 @@
+{
+ "report": "REPORT.md",
+ "version": "v2",
+ "claims": [
+  {
+   "id": "C01",
+   "claim": "Tracing its 45 claims to their records found 2 with no record and 6 that their records did not state.",
+   "records": [
+    {
+     "path": "claims/graph-v0.json",
+     "field": [
+      "claims"
+     ],
+     "value": 45,
+     "measure": "length",
+     "sha256": "3f7019d6e1d67c822c40a6c0b22de9650cb50ac7796767cf855a7519e042fcaf"
+    },
+    {
+     "path": "evidence/claims/2026-12-11-graph-v0-check.txt",
+     "contains": "UNSUPPORTED C15: lists no record",
+     "sha256": "40eac4d8183dbd3f24997df34e1dc2a8ae6bb6449df396436e247c7fdc63df12"
+    },
+    {
+     "path": "evidence/claims/2026-12-11-graph-v0-check.txt",
+     "contains": "UNSUPPORTED C22: lists no record",
+     "sha256": "40eac4d8183dbd3f24997df34e1dc2a8ae6bb6449df396436e247c7fdc63df12"
+    },
+    {
+     "path": "evidence/claims/2026-12-11-graph-v0-check.txt",
+     "contains": "MISMATCH C08:",
+     "sha256": "40eac4d8183dbd3f24997df34e1dc2a8ae6bb6449df396436e247c7fdc63df12"
+    },
+    {
+     "path": "evidence/claims/2026-12-11-graph-v0-check.txt",
+     "contains": "MISMATCH C17:",
+     "sha256": "40eac4d8183dbd3f24997df34e1dc2a8ae6bb6449df396436e247c7fdc63df12"
+    },
+    {
+     "path": "evidence/claims/2026-12-11-graph-v0-check.txt",
+     "contains": "MISMATCH C19:",
+     "sha256": "40eac4d8183dbd3f24997df34e1dc2a8ae6bb6449df396436e247c7fdc63df12"
+    },
+    {
+     "path": "evidence/claims/2026-12-11-graph-v0-check.txt",
+     "contains": "MISMATCH C27:",
+     "sha256": "40eac4d8183dbd3f24997df34e1dc2a8ae6bb6449df396436e247c7fdc63df12"
+    },
+    {
+     "path": "evidence/claims/2026-12-11-graph-v0-check.txt",
+     "contains": "MISMATCH C30:",
+     "sha256": "40eac4d8183dbd3f24997df34e1dc2a8ae6bb6449df396436e247c7fdc63df12"
+    },
+    {
+     "path": "evidence/claims/2026-12-11-graph-v0-check.txt",
+     "contains": "MISMATCH C34:",
+     "sha256": "40eac4d8183dbd3f24997df34e1dc2a8ae6bb6449df396436e247c7fdc63df12"
+    },
+    {
+     "path": "evidence/claims/2026-12-11-graph-v0-check.txt",
+     "contains": "claims: 37 supported, 8 not supported",
+     "sha256": "40eac4d8183dbd3f24997df34e1dc2a8ae6bb6449df396436e247c7fdc63df12"
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "claim": "The student approved every request below in writing beforehand, for its run ID and its request cap",
+   "records": [
+    {
+     "path": "approvals/APPROVALS.md",
+     "contains": "R3 and R4 exactly as written",
+     "sha256": "deeb2a7df4890e2f1d14309afa0868eed84f79866697b259e9c7e7f28a092d0b"
+    },
+    {
+     "path": "approvals/APPROVALS.md",
+     "contains": "received by 23:36:49 EST on 2026-12-10",
+     "sha256": "deeb2a7df4890e2f1d14309afa0868eed84f79866697b259e9c7e7f28a092d0b"
+    },
+    {
+     "path": "approvals/APPROVALS.md",
+     "contains": "R5 and R6 exactly as written",
+     "sha256": "deeb2a7df4890e2f1d14309afa0868eed84f79866697b259e9c7e7f28a092d0b"
+    },
+    {
+     "path": "approvals/APPROVALS.md",
+     "contains": "received by 08:40:16 EST on 2026-12-11",
+     "sha256": "deeb2a7df4890e2f1d14309afa0868eed84f79866697b259e9c7e7f28a092d0b"
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "claim": "R3, `2026-12-11-live-1`, 09:42:38 to 09:42:40: three board requests, each answered HTTP 200.",
+   "records": [
+    {
+     "path": "evidence/live/2026-12-11-R3-live-1.txt",
+     "contains": "$ date: 2026-12-11 09:42:38 EST",
+     "sha256": "0f11e1516efd2b50aa35f2ab6db44dee81474ebd67a846896ab72064c1ed5831"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R3-live-1.txt",
+     "contains": "$ date (end): 2026-12-11 09:42:40 EST",
+     "sha256": "0f11e1516efd2b50aa35f2ab6db44dee81474ebd67a846896ab72064c1ed5831"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R3-live-1.txt",
+     "contains": "used 3 boards, 3 requests",
+     "sha256": "0f11e1516efd2b50aa35f2ab6db44dee81474ebd67a846896ab72064c1ed5831"
+    },
+    {
+     "path": "runs/2026-12-11-live-1/trace.json",
+     "field": [
+      "events",
+      0,
+      "status"
+     ],
+     "value": 200,
+     "sha256": "a14a14b341acb621e4384c66934efbb21ebac772661fd94a05ca8a1182abfb3a"
+    },
+    {
+     "path": "runs/2026-12-11-live-1/trace.json",
+     "field": [
+      "events",
+      1,
+      "status"
+     ],
+     "value": 200,
+     "sha256": "a14a14b341acb621e4384c66934efbb21ebac772661fd94a05ca8a1182abfb3a"
+    },
+    {
+     "path": "runs/2026-12-11-live-1/trace.json",
+     "field": [
+      "events",
+      2,
+      "status"
+     ],
+     "value": 200,
+     "sha256": "a14a14b341acb621e4384c66934efbb21ebac772661fd94a05ca8a1182abfb3a"
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "claim": "Anthropic listed 707 postings, Databricks 809 and Linear 31: 1,547 in all.",
+   "records": [
+    {
+     "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+     "field": [
+      "jobs"
+     ],
+     "value": 707,
+     "measure": "length",
+     "sha256": "8c0dd7c2e3a2c7699102ebb7d5a589538f1851b29bd4f3444bb8fa4cd2f2e595"
+    },
+    {
+     "path": "runs/2026-12-11-live-1/raw/greenhouse-databricks.body.gz",
+     "field": [
+      "jobs"
+     ],
+     "value": 809,
+     "measure": "length",
+     "sha256": "95646d6c79d8ecc02ab71676351e0c1d6bbcb281f9e2569d6c8720c437bbdcc2"
+    },
+    {
+     "path": "runs/2026-12-11-live-1/raw/ashby-linear.body.gz",
+     "field": [
+      "jobs"
+     ],
+     "value": 31,
+     "measure": "length",
+     "sha256": "19241ba6f8cdf8edb097af43b249a030c55739b8ee16e6458deccab38b34e862"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "rows",
+      0,
+      "evaluated"
+     ],
+     "value": 1547,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "claim": "The run ended \"incomplete\" on purpose: no approval was given to save the memory, so the memory file, `state/state.json`, was not written.",
+   "records": [
+    {
+     "path": "runs/2026-12-11-live-1/trace.json",
+     "field": [
+      "status"
+     ],
+     "value": "incomplete",
+     "sha256": "a14a14b341acb621e4384c66934efbb21ebac772661fd94a05ca8a1182abfb3a"
+    },
+    {
+     "path": "runs/2026-12-11-live-1/trace.json",
+     "contains": "the state was not saved: no approval was given for this run",
+     "sha256": "a14a14b341acb621e4384c66934efbb21ebac772661fd94a05ca8a1182abfb3a"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R3-live-1.txt",
+     "contains": "state advanced: False",
+     "sha256": "0f11e1516efd2b50aa35f2ab6db44dee81474ebd67a846896ab72064c1ed5831"
+    },
+    {
+     "path": "jobwatch/policy.py",
+     "contains": "Creating or replacing state/state.json",
+     "sha256": "2a2e01b7a6a1133462c5d54c3430df3ff05d692a77ac7d9686cea974782676dc"
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "claim": "R4, `2026-12-11-lookups-1`, 09:43:15 to 09:43:46: 32 lookups, each at one posting's own address.",
+   "records": [
+    {
+     "path": "evidence/live/2026-12-11-R4-lookups-1.txt",
+     "contains": "$ date: 2026-12-11 09:43:15 EST",
+     "sha256": "7e3baa10f7b18b128ac7f8f11197415a6fc3433c15093ad8d523bdbf5482c3f1"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R4-lookups-1.txt",
+     "contains": "$ date (end): 2026-12-11 09:43:46 EST",
+     "sha256": "7e3baa10f7b18b128ac7f8f11197415a6fc3433c15093ad8d523bdbf5482c3f1"
+    },
+    {
+     "path": "runs/2026-12-11-lookups-1/trace.json",
+     "field": [
+      "items"
+     ],
+     "value": 32,
+     "measure": "length",
+     "sha256": "dd58e4b7b8a30c06f044828ad632dbf138678f511273fcf5a7bee5290c8c175a"
+    },
+    {
+     "path": "evidence/live/2026-12-11-lookup-check-R4-R5.txt",
+     "contains": "PASS: every recorded outcome in runs/2026-12-11-lookups-1 agrees with its plan and its saved answer",
+     "sha256": "3ab11634a2f566eb77ea71087977b38f84eba983f7927ec40c8ffa5fd62ba760"
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "claim": "The 2 controls, postings the capture still listed, answered 200 and named themselves.",
+   "records": [
+    {
+     "path": "evidence/live/2026-12-11-R4-plan.txt",
+     "contains": "greenhouse/anthropic control 1",
+     "sha256": "9b478242df190ed3c47ed16a2a03e4d8ed34f6998f98f1ac2459e3d5a9526845"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R4-plan.txt",
+     "contains": "greenhouse/databricks control 1",
+     "sha256": "9b478242df190ed3c47ed16a2a03e4d8ed34f6998f98f1ac2459e3d5a9526845"
+    },
+    {
+     "path": "runs/2026-12-11-live-1/raw/greenhouse-anthropic.body.gz",
+     "contains": "\"id\":5409055008",
+     "sha256": "8c0dd7c2e3a2c7699102ebb7d5a589538f1851b29bd4f3444bb8fa4cd2f2e595"
+    },
+    {
+     "path": "runs/2026-12-11-live-1/raw/greenhouse-databricks.body.gz",
+     "contains": "\"id\":8324875002",
+     "sha256": "95646d6c79d8ecc02ab71676351e0c1d6bbcb281f9e2569d6c8720c437bbdcc2"
+    },
+    {
+     "path": "evidence/live/2026-12-11-lookup-check-R4-R5.txt",
+     "contains": "greenhouse/anthropic 5409055008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5409055008; HTTP 200; the saved answer names posting 5409055008",
+     "sha256": "3ab11634a2f566eb77ea71087977b38f84eba983f7927ec40c8ffa5fd62ba760"
+    },
+    {
+     "path": "evidence/live/2026-12-11-lookup-check-R4-R5.txt",
+     "contains": "greenhouse/databricks 8324875002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8324875002; HTTP 200; the saved answer names posting 8324875002",
+     "sha256": "3ab11634a2f566eb77ea71087977b38f84eba983f7927ec40c8ffa5fd62ba760"
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "claim": "The 30 postings that the replay memory remembered and the capture no longer listed each answered 404.",
+   "records": [
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "rows",
+      1,
+      "evaluated"
+     ],
+     "value": 30,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R4-lookups-1.txt",
+     "contains": "greenhouse/anthropic remembered-missing not found 15",
+     "sha256": "7e3baa10f7b18b128ac7f8f11197415a6fc3433c15093ad8d523bdbf5482c3f1"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R4-lookups-1.txt",
+     "contains": "greenhouse/databricks remembered-missing not found 15",
+     "sha256": "7e3baa10f7b18b128ac7f8f11197415a6fc3433c15093ad8d523bdbf5482c3f1"
+    },
+    {
+     "path": "runs/2026-12-11-lookups-1/trace.json",
+     "field": [
+      "items",
+      0,
+      "status"
+     ],
+     "value": 404,
+     "sha256": "dd58e4b7b8a30c06f044828ad632dbf138678f511273fcf5a7bee5290c8c175a"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R4-plan.txt",
+     "contains": "--memory replay/state/state.json",
+     "sha256": "9b478242df190ed3c47ed16a2a03e4d8ed34f6998f98f1ac2459e3d5a9526845"
+    }
+   ]
+  },
+  {
+   "id": "C52",
+   "claim": "That memory, `replay/state/state.json`, holds two runs, `SEEDED-1-2026-11-08` and `SEEDED-2-2026-11-24`, both labelled SEEDED.",
+   "records": [
+    {
+     "path": "replay/state/state.json",
+     "contains": "\"run_id\": \"SEEDED-1-2026-11-08\"",
+     "sha256": "dc40d7b9d7bffe47f876f81ebd017fce6d2b343087e0ef033aa081deb9307a88"
+    },
+    {
+     "path": "replay/state/state.json",
+     "contains": "\"run_id\": \"SEEDED-2-2026-11-24\"",
+     "sha256": "dc40d7b9d7bffe47f876f81ebd017fce6d2b343087e0ef033aa081deb9307a88"
+    },
+    {
+     "path": "replay/state/state.json",
+     "contains": "\"label\": \"SEEDED\"",
+     "sha256": "dc40d7b9d7bffe47f876f81ebd017fce6d2b343087e0ef033aa081deb9307a88"
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "claim": "R5, `2026-12-11-shortlist-1`, from 11:27:38 (its trace runs from 2026-12-11T16:27:38Z to 2026-12-11T16:27:46Z): the 8 postings of the queue's first batch, each looked up at its own address.",
+   "records": [
+    {
+     "path": "evidence/live/2026-12-11-R5-shortlist-1.txt",
+     "contains": "$ date: 2026-12-11 11:27:38 EST",
+     "sha256": "02f2486ef0462d8ce93a524f4c49eaab430bb7029dd52af0356525e98c203961"
+    },
+    {
+     "path": "runs/2026-12-11-shortlist-1/trace.json",
+     "field": [
+      "started_at"
+     ],
+     "value": "2026-12-11T16:27:38Z",
+     "sha256": "39bc62d4b2871e7d474229c0a124d22ada38b864ce2c8092102ca772c66a0444"
+    },
+    {
+     "path": "runs/2026-12-11-shortlist-1/trace.json",
+     "field": [
+      "finished_at"
+     ],
+     "value": "2026-12-11T16:27:46Z",
+     "sha256": "39bc62d4b2871e7d474229c0a124d22ada38b864ce2c8092102ca772c66a0444"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R5-plan.txt",
+     "contains": "plan 2026-12-11-shortlist-1: 8 lookups planned (batch 1 of proposals/queue-2026-12-11-live-1.json)",
+     "sha256": "d4401f249d428be87b98f2d4693dad64084cc2b0eae2326d91f94a173d15d45a"
+    },
+    {
+     "path": "runs/2026-12-11-shortlist-1/trace.json",
+     "field": [
+      "items"
+     ],
+     "value": 8,
+     "measure": "length",
+     "sha256": "39bc62d4b2871e7d474229c0a124d22ada38b864ce2c8092102ca772c66a0444"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "claim": "All 8 answered 200 and named the planned posting.",
+   "records": [
+    {
+     "path": "runs/2026-12-11-shortlist-1/trace.json",
+     "field": [
+      "items"
+     ],
+     "value": 8,
+     "measure": "length",
+     "sha256": "39bc62d4b2871e7d474229c0a124d22ada38b864ce2c8092102ca772c66a0444"
+    },
+    {
+     "path": "runs/2026-12-11-shortlist-1/trace.json",
+     "field": [
+      "items",
+      0,
+      "status"
+     ],
+     "value": 200,
+     "sha256": "39bc62d4b2871e7d474229c0a124d22ada38b864ce2c8092102ca772c66a0444"
+    },
+    {
+     "path": "evidence/live/2026-12-11-lookup-check-R4-R5.txt",
+     "contains": "PASS: every recorded outcome in runs/2026-12-11-shortlist-1 agrees with its plan and its saved answer",
+     "sha256": "3ab11634a2f566eb77ea71087977b38f84eba983f7927ec40c8ffa5fd62ba760"
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "claim": "R6, `2026-12-11-recheck-1`, 16:06:44 to 16:06:51: the same 8 addresses as R5, in the same order, rechecked once.",
+   "records": [
+    {
+     "path": "evidence/live/2026-12-11-R6-recheck-1.txt",
+     "contains": "$ date: 2026-12-11 16:06:44 EST",
+     "sha256": "1456cf6fa5184182b1cc6d4ba03b4856a7b1570fc085d7af9270b79675a65ba4"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R6-recheck-1.txt",
+     "contains": "$ date (end): 2026-12-11 16:06:51 EST",
+     "sha256": "1456cf6fa5184182b1cc6d4ba03b4856a7b1570fc085d7af9270b79675a65ba4"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R6-plan.txt",
+     "contains": "R5 planned 8 lookups; R6 planned 8 same addresses, same order: True",
+     "sha256": "15611eb918306925596305e6767a8e7ef443d772ff5ba7495c06f72a5c60b9b8"
+    },
+    {
+     "path": "runs/2026-12-11-recheck-1/trace.json",
+     "field": [
+      "items"
+     ],
+     "value": 8,
+     "measure": "length",
+     "sha256": "a14e65fe3a7772b33737c276ec19ee225d92563a3299dd5fa28ec790f15812ad"
+    },
+    {
+     "path": "approvals/APPROVALS.md",
+     "contains": "the same requests as R5, once more",
+     "sha256": "deeb2a7df4890e2f1d14309afa0868eed84f79866697b259e9c7e7f28a092d0b"
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "claim": "Its trace starts at 2026-12-11T21:06:44Z, more than 3 hours after the gate decision at 2026-12-11T16:37:09Z, as the approval required.",
+   "records": [
+    {
+     "path": "runs/2026-12-11-recheck-1/trace.json",
+     "field": [
+      "started_at"
+     ],
+     "value": "2026-12-11T21:06:44Z",
+     "sha256": "a14e65fe3a7772b33737c276ec19ee225d92563a3299dd5fa28ec790f15812ad"
+    },
+    {
+     "path": "proposals/decisions/D-2026-12-11-2.json",
+     "field": [
+      "decided_at"
+     ],
+     "value": "2026-12-11T16:37:09Z",
+     "sha256": "218def4ca46844310e63cc9d6a17e6e0b38dee4a648226b97855d9a920ea26bf"
+    },
+    {
+     "path": "approvals/APPROVALS.md",
+     "contains": "at least 3 hours after your gate decision",
+     "sha256": "deeb2a7df4890e2f1d14309afa0868eed84f79866697b259e9c7e7f28a092d0b"
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "claim": "All 8 answered 200 again, each naming the planned posting.",
+   "records": [
+    {
+     "path": "runs/2026-12-11-recheck-1/trace.json",
+     "field": [
+      "items"
+     ],
+     "value": 8,
+     "measure": "length",
+     "sha256": "a14e65fe3a7772b33737c276ec19ee225d92563a3299dd5fa28ec790f15812ad"
+    },
+    {
+     "path": "runs/2026-12-11-recheck-1/trace.json",
+     "field": [
+      "items",
+      0,
+      "status"
+     ],
+     "value": 200,
+     "sha256": "a14e65fe3a7772b33737c276ec19ee225d92563a3299dd5fa28ec790f15812ad"
+    },
+    {
+     "path": "evidence/live/2026-12-11-lookup-check-R6.txt",
+     "contains": "PASS: every recorded outcome in runs/2026-12-11-recheck-1 agrees with its plan and its saved answer",
+     "sha256": "59d6903c528fde39a50483befdee106cb324b67af6e0aa39d7251232cf273713"
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "claim": "R1 and R2, approved for 2026-12-10, did not run: the student's failure prediction had not arrived, and no request was to run before it.",
+   "records": [
+    {
+     "path": "approvals/APPROVALS.md",
+     "contains": "R1 and R2 needed the student's failure prediction first, and it had not arrived by midnight, so they did not run on Dec 10.",
+     "sha256": "deeb2a7df4890e2f1d14309afa0868eed84f79866697b259e9c7e7f28a092d0b"
+    }
+   ]
+  },
+  {
+   "id": "C15",
+   "claim": "The challenge set is 12 postings that the student labelled keep or skip before this run's verdicts: the labels were saved at 10:52:22 and the screen ran at 10:56:08.",
+   "records": [
+    {
+     "path": "eval/labels.json",
+     "field": [
+      "labels"
+     ],
+     "value": 12,
+     "measure": "length",
+     "sha256": "5ac71793cc8995703e29b7855ffb2772e58580a9eeb1f530a88697c1d1d92007"
+    },
+    {
+     "path": "eval/labels.json",
+     "field": [
+      "labelled_by"
+     ],
+     "value": "the student",
+     "sha256": "5ac71793cc8995703e29b7855ffb2772e58580a9eeb1f530a88697c1d1d92007"
+    },
+    {
+     "path": "evidence/eval/2026-12-11-labels-json.txt",
+     "contains": "$ date: 2026-12-11 10:52:22 EST",
+     "sha256": "76bf551a74e27f4d95c0b043689c3ef00bb8e94274e512ac9383ad3ff9bd9491"
+    },
+    {
+     "path": "evidence/filter/2026-12-11-screen-live-1-v0.2.txt",
+     "contains": "$ date: 2026-12-11 10:56:08 EST",
+     "sha256": "01bf8282622362f74364d80ab0e29cfc0ea8a7795692225e1f8786c21a3ccf79"
+    },
+    {
+     "path": "evidence/filter/2026-12-11-screen-live-1-v0.2.txt",
+     "contains": "eval/labels.json # the student's labels, committed before this run",
+     "sha256": "01bf8282622362f74364d80ab0e29cfc0ea8a7795692225e1f8786c21a3ccf79"
+    }
+   ]
+  },
+  {
+   "id": "C53",
+   "claim": "Two things on record could have shaped the labels: JS3's audit of the Nov 24 capture (`audit/v0.1/`) already held the v0.1 filter's verdicts on 10 of the 12, and the candidate sheet's appendix gave the group each posting was picked for, which all 12 labels match.",
+   "records": [
+    {
+     "path": "evidence/eval/2026-12-11-labels-vs-earlier-verdicts.txt",
+     "contains": "candidates with a v0.1 verdict in audit/v0.1/audit.jsonl: 10 of 12 (3 kept, 7 rejected)",
+     "sha256": "865140104c8cb7b2026f9aa4171082748ea1eac83d776f5ae2a87a28a579a5c7"
+    },
+    {
+     "path": "evidence/eval/2026-12-11-labels-vs-earlier-verdicts.txt",
+     "contains": "labels that match the group each was picked for (keep -> keep, any other group -> skip): 12 of 12",
+     "sha256": "865140104c8cb7b2026f9aa4171082748ea1eac83d776f5ae2a87a28a579a5c7"
+    },
+    {
+     "path": "audit/v0.1/audit.jsonl",
+     "contains": "\"fate\": \"kept\", \"filter_version\": \"v0.1\", \"key\": \"4613568008\"",
+     "sha256": "a6c18ef7a1f23d552328c6b3e8cd5efe72698405db655092cc5452867daa514f"
+    },
+    {
+     "path": "eval/CANDIDATES.md",
+     "contains": "## Appendix: what each was picked for",
+     "sha256": "55b49445d960a60264967af075cdcaa68b8536d89562cf9272ea13009074d80b"
+    }
+   ]
+  },
+  {
+   "id": "C54",
+   "claim": "The student says they opened neither before labelling (`packet/audit-note.md`).",
+   "records": [
+    {
+     "path": "evidence/packet/2026-12-11-rulings-gap-signoff-as-pasted.txt",
+     "contains": "Finding 2 No. I opened neither `audit/v0.1/` nor the candidate appendix before labelling.",
+     "sha256": "abc9dc33747ffbd50719e94f98fede3e9f2506c7396e380810b457df80b0855c"
+    }
+   ]
+  },
+  {
+   "id": "C16",
+   "claim": "The agent skipped 8 of the 12 (66.7%) and escalated the other 4 to the student.",
+   "records": [
+    {
+     "path": "eval/results.json",
+     "field": [
+      "challenge",
+      "counts",
+      "skipped"
+     ],
+     "value": 8,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "challenge",
+      "counts",
+      "evaluated"
+     ],
+     "value": 12,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "challenge",
+      "counts",
+      "escalated"
+     ],
+     "value": 4,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/RESULTS.md",
+     "contains": "Skipped ÷ evaluated: 8 of 12 (66.7%).",
+     "sha256": "6537113e2774034fe5ddfe24814ee27fe5ec5bfdd4071c5e6c9c00d9094c4aff"
+    }
+   ]
+  },
+  {
+   "id": "C17",
+   "claim": "It kept no posting the student labelled skip, and skipped none the student labelled keep.",
+   "records": [
+    {
+     "path": "eval/RESULTS.md",
+     "contains": "False keeps: none. False skips: none.",
+     "sha256": "6537113e2774034fe5ddfe24814ee27fe5ec5bfdd4071c5e6c9c00d9094c4aff"
+    }
+   ]
+  },
+  {
+   "id": "C18",
+   "claim": "The filter alone, the student's JS3 filter in its v0.2 form, kept 5 of the 12, and the student had labelled 3 of those 5 skip.",
+   "records": [
+    {
+     "path": "eval/results.json",
+     "field": [
+      "challenge",
+      "filter_alone",
+      "kept"
+     ],
+     "value": 5,
+     "measure": "length",
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "challenge",
+      "filter_alone",
+      "false_keeps"
+     ],
+     "value": 3,
+     "measure": "length",
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "FILTER.md",
+     "contains": "# FILTER.md — Job-Search Agent 3",
+     "sha256": "d924da1b51052e7da1d277ded32daff39bb106d5a01c6675a3ff17926c014c56"
+    },
+    {
+     "path": "FILTER.md",
+     "contains": "**The one change in v0.2.**",
+     "sha256": "d924da1b51052e7da1d277ded32daff39bb106d5a01c6675a3ff17926c014c56"
+    },
+    {
+     "path": "proposals/P-2026-12-11-2.json",
+     "field": [
+      "scope",
+      "filter",
+      "version"
+     ],
+     "value": "v0.2",
+     "sha256": "d8dd653db7cf6181b9515fa957bb1d0db252627f18a76702681ec43ff676c1e2"
+    }
+   ]
+  },
+  {
+   "id": "C19",
+   "claim": "The checks added in JS5 skipped one of the three and escalated the other two on hedged sponsorship wording.",
+   "records": [
+    {
+     "path": "evidence/test-runs/2026-12-11-postingchecks-RED.txt",
+     "contains": "tests.test_postingchecks -v # before jobwatch/postingchecks.py exists",
+     "sha256": "d2bbd7b97c911bc1ea67742f79f79ed085b86f94800a0d5f0263387e3f882f92"
+    },
+    {
+     "path": "eval/RESULTS.md",
+     "contains": "Skipped by a check after the filter kept them or held them for review: 1.",
+     "sha256": "6537113e2774034fe5ddfe24814ee27fe5ec5bfdd4071c5e6c9c00d9094c4aff"
+    },
+    {
+     "path": "eval/RESULTS.md",
+     "contains": "- E07: sponsorship wording is hedged",
+     "sha256": "6537113e2774034fe5ddfe24814ee27fe5ec5bfdd4071c5e6c9c00d9094c4aff"
+    },
+    {
+     "path": "eval/RESULTS.md",
+     "contains": "- E09: sponsorship wording is hedged",
+     "sha256": "6537113e2774034fe5ddfe24814ee27fe5ec5bfdd4071c5e6c9c00d9094c4aff"
+    }
+   ]
+  },
+  {
+   "id": "C20",
+   "claim": "For E01, the one skipped, the agent's reason is \"authorization mismatch (citizen-or-clearance)\": the posting says U.S. citizenship and eligibility for a U.S. government secret clearance are required.",
+   "records": [
+    {
+     "path": "eval/results.json",
+     "field": [
+      "challenge",
+      "items",
+      0,
+      "eval_id"
+     ],
+     "value": "E01",
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "challenge",
+      "items",
+      0,
+      "reasons",
+      0
+     ],
+     "value": "authorization mismatch (citizen-or-clearance)",
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "runs/2026-12-11-live-1/raw/greenhouse-databricks.body.gz",
+     "contains": "U.S. citizenship and eligibility for a U.S. government secret clearance are required",
+     "sha256": "95646d6c79d8ecc02ab71676351e0c1d6bbcb281f9e2569d6c8720c437bbdcc2"
+    }
+   ]
+  },
+  {
+   "id": "C21",
+   "claim": "Over the whole run the agent held 1,830 postings: the 1,547 the capture listed, and the remembered postings that today's capture no longer lists, 30 of them looked up and 253 not.",
+   "records": [
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "total",
+      "evaluated"
+     ],
+     "value": 1830,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "rows",
+      0,
+      "evaluated"
+     ],
+     "value": 1547,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "rows",
+      1,
+      "evaluated"
+     ],
+     "value": 30,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "rows",
+      2,
+      "evaluated"
+     ],
+     "value": 253,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    }
+   ]
+  },
+  {
+   "id": "C22",
+   "claim": "It skipped 1,547 (84.5%), escalated 29, deferred 253 and kept 1.",
+   "records": [
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "total",
+      "skipped"
+     ],
+     "value": 1547,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "total",
+      "escalated"
+     ],
+     "value": 29,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "total",
+      "deferred"
+     ],
+     "value": 253,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "total",
+      "kept"
+     ],
+     "value": 1,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/RESULTS.md",
+     "contains": "| The whole live run | 1830 | 1547 | 29 | 253 | 1 | 1547 of 1830 (84.5%) |",
+     "sha256": "6537113e2774034fe5ddfe24814ee27fe5ec5bfdd4071c5e6c9c00d9094c4aff"
+    }
+   ]
+  },
+  {
+   "id": "C23",
+   "claim": "The 253 deferred postings are remembered ones that were not looked up.",
+   "records": [
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "rows",
+      2,
+      "deferred"
+     ],
+     "value": 253,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/RESULTS.md",
+     "contains": "| remembered, not in the capture, not looked up | 253 | 0 | 0 | 253 | 0 | 0 of 253 (0.0%) |",
+     "sha256": "6537113e2774034fe5ddfe24814ee27fe5ec5bfdd4071c5e6c9c00d9094c4aff"
+    }
+   ]
+  },
+  {
+   "id": "C24",
+   "claim": "The 30 postings of the capture that the agent did not skip, 29 escalated and 1 kept, form the queue, in the filter's rank order, in 4 batches of up to 8",
+   "records": [
+    {
+     "path": "proposals/queue-2026-12-11-live-1.json",
+     "field": [
+      "items"
+     ],
+     "value": 30,
+     "measure": "length",
+     "sha256": "8e6f9e573be90032e6b02fbb052987643cfc2cf5f11fd9a27a989969404c9840"
+    },
+    {
+     "path": "proposals/queue-2026-12-11-live-1.json",
+     "field": [
+      "batch_size"
+     ],
+     "value": 8,
+     "sha256": "8e6f9e573be90032e6b02fbb052987643cfc2cf5f11fd9a27a989969404c9840"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R5-plan.txt",
+     "contains": "queue: 30 postings the agent does not skip, in 4 batches of up to 8",
+     "sha256": "d4401f249d428be87b98f2d4693dad64084cc2b0eae2326d91f94a173d15d45a"
+    },
+    {
+     "path": "jobwatch/propose.py",
+     "contains": "the queue of postings the agent does not skip, in the filter's rank order",
+     "sha256": "db80292b54dc9dea85de235a03da59aa43c72851b4567966dcf2025abbb82851"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "rows",
+      0,
+      "escalated"
+     ],
+     "value": 29,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "rows",
+      0,
+      "kept"
+     ],
+     "value": 1,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    }
+   ]
+  },
+  {
+   "id": "C25",
+   "claim": "Proposal P-2026-12-11-1 put the first batch of 8 to the gate.",
+   "records": [
+    {
+     "path": "proposals/P-2026-12-11-1.json",
+     "field": [
+      "batch",
+      "size"
+     ],
+     "value": 8,
+     "sha256": "9dc220da470bc29d384168e3fa9c936af6d4d5b5248432a3d97f3be09a9df9a6"
+    },
+    {
+     "path": "evidence/live/2026-12-11-proposal-1-gate-check.txt",
+     "contains": "gate P-2026-12-11-1: ESCALATED",
+     "sha256": "6049e987b579791b65aac1f2af2bba78ea9fa90e4930b7ed3ab3ee4b1f785a7e"
+    }
+   ]
+  },
+  {
+   "id": "C26",
+   "claim": "Seven of the 8 carry hedged sponsorship wording, which the gate always escalates.",
+   "records": [
+    {
+     "path": "proposals/P-2026-12-11-1.json",
+     "field": [
+      "items",
+      0,
+      "checks",
+      "authorization",
+      "status"
+     ],
+     "value": "hedged",
+     "sha256": "9dc220da470bc29d384168e3fa9c936af6d4d5b5248432a3d97f3be09a9df9a6"
+    },
+    {
+     "path": "proposals/P-2026-12-11-1.json",
+     "field": [
+      "items",
+      1,
+      "checks",
+      "authorization",
+      "status"
+     ],
+     "value": "hedged",
+     "sha256": "9dc220da470bc29d384168e3fa9c936af6d4d5b5248432a3d97f3be09a9df9a6"
+    },
+    {
+     "path": "proposals/P-2026-12-11-1.json",
+     "field": [
+      "items",
+      2,
+      "checks",
+      "authorization",
+      "status"
+     ],
+     "value": "hedged",
+     "sha256": "9dc220da470bc29d384168e3fa9c936af6d4d5b5248432a3d97f3be09a9df9a6"
+    },
+    {
+     "path": "proposals/P-2026-12-11-1.json",
+     "field": [
+      "items",
+      3,
+      "checks",
+      "authorization",
+      "status"
+     ],
+     "value": "hedged",
+     "sha256": "9dc220da470bc29d384168e3fa9c936af6d4d5b5248432a3d97f3be09a9df9a6"
+    },
+    {
+     "path": "proposals/P-2026-12-11-1.json",
+     "field": [
+      "items",
+      4,
+      "checks",
+      "authorization",
+      "status"
+     ],
+     "value": "hedged",
+     "sha256": "9dc220da470bc29d384168e3fa9c936af6d4d5b5248432a3d97f3be09a9df9a6"
+    },
+    {
+     "path": "proposals/P-2026-12-11-1.json",
+     "field": [
+      "items",
+      5,
+      "checks",
+      "authorization",
+      "status"
+     ],
+     "value": "hedged",
+     "sha256": "9dc220da470bc29d384168e3fa9c936af6d4d5b5248432a3d97f3be09a9df9a6"
+    },
+    {
+     "path": "proposals/P-2026-12-11-1.json",
+     "field": [
+      "items",
+      6,
+      "checks",
+      "authorization",
+      "status"
+     ],
+     "value": "hedged",
+     "sha256": "9dc220da470bc29d384168e3fa9c936af6d4d5b5248432a3d97f3be09a9df9a6"
+    },
+    {
+     "path": "jobwatch/gate.py",
+     "contains": "- ESCALATED: qualified or conflicting sponsorship wording (\"hedged\" or \"ambiguous\").",
+     "sha256": "5e89ec19900683d28aeb12872b5945f455b0077e8880d25c3880f990563a4fe2"
+    }
+   ]
+  },
+  {
+   "id": "C27",
+   "claim": "The gate's check at 11:30:56 escalated it.",
+   "records": [
+    {
+     "path": "evidence/live/2026-12-11-proposal-1-gate-check.txt",
+     "contains": "$ date: 2026-12-11 11:30:56 EST",
+     "sha256": "6049e987b579791b65aac1f2af2bba78ea9fa90e4930b7ed3ab3ee4b1f785a7e"
+    },
+    {
+     "path": "evidence/live/2026-12-11-proposal-1-gate-check.txt",
+     "contains": "gate P-2026-12-11-1: ESCALATED",
+     "sha256": "6049e987b579791b65aac1f2af2bba78ea9fa90e4930b7ed3ab3ee4b1f785a7e"
+    }
+   ]
+  },
+  {
+   "id": "C28",
+   "claim": "The student approved it (D-2026-12-11-1, decided at 2026-12-11T16:37:02Z), and the gate escalated it again: an approval cannot override hedged wording.",
+   "records": [
+    {
+     "path": "proposals/decisions/D-2026-12-11-1.json",
+     "contains": "\"verdict\": \"approve\"",
+     "sha256": "ae34baf2e37c69ae6237766435b6e98144228ac35a54c3906979158a0fd04122"
+    },
+    {
+     "path": "proposals/decisions/D-2026-12-11-1.json",
+     "field": [
+      "decided_at"
+     ],
+     "value": "2026-12-11T16:37:02Z",
+     "sha256": "ae34baf2e37c69ae6237766435b6e98144228ac35a54c3906979158a0fd04122"
+    },
+    {
+     "path": "proposals/decisions.jsonl",
+     "contains": "\"decision_id\": \"D-2026-12-11-1\", \"gate_ran_at\": \"2026-12-11T16:37:02Z\", \"outcome\": \"ESCALATED\"",
+     "sha256": "b7ac11e28edf0e8279d0ec0961766427f65800d4e500c8f656c71d7cfb039b29"
+    }
+   ]
+  },
+  {
+   "id": "C29",
+   "claim": "Nothing was published.",
+   "records": [
+    {
+     "path": "proposals/decisions.jsonl",
+     "contains": "\"proposal_id\": \"P-2026-12-11-1\", \"published\": null",
+     "sha256": "b7ac11e28edf0e8279d0ec0961766427f65800d4e500c8f656c71d7cfb039b29"
+    }
+   ]
+  },
+  {
+   "id": "C30",
+   "claim": "Proposal P-2026-12-11-2 put the batch's eighth posting to the gate alone: Databricks 8546367002, AI Engineer – Forward Deployed Engineering (AI FDE), in the United States, paying $182,000 — $250,208 USD, and silent about sponsorship.",
+   "records": [
+    {
+     "path": "proposals/queue-2026-12-11-live-1.json",
+     "field": [
+      "items",
+      7,
+      "key"
+     ],
+     "value": "8546367002",
+     "sha256": "8e6f9e573be90032e6b02fbb052987643cfc2cf5f11fd9a27a989969404c9840"
+    },
+    {
+     "path": "proposals/P-2026-12-11-2.json",
+     "field": [
+      "items",
+      0,
+      "key"
+     ],
+     "value": "8546367002",
+     "sha256": "d8dd653db7cf6181b9515fa957bb1d0db252627f18a76702681ec43ff676c1e2"
+    },
+    {
+     "path": "proposals/P-2026-12-11-2.json",
+     "field": [
+      "items",
+      0,
+      "title"
+     ],
+     "value": "AI Engineer – Forward Deployed Engineering (AI FDE)",
+     "sha256": "d8dd653db7cf6181b9515fa957bb1d0db252627f18a76702681ec43ff676c1e2"
+    },
+    {
+     "path": "proposals/P-2026-12-11-2.json",
+     "field": [
+      "items",
+      0,
+      "location"
+     ],
+     "value": "United States",
+     "sha256": "d8dd653db7cf6181b9515fa957bb1d0db252627f18a76702681ec43ff676c1e2"
+    },
+    {
+     "path": "proposals/P-2026-12-11-2.json",
+     "field": [
+      "items",
+      0,
+      "checks",
+      "pay",
+      "passage"
+     ],
+     "value": "$182,000 — $250,208 USD",
+     "sha256": "d8dd653db7cf6181b9515fa957bb1d0db252627f18a76702681ec43ff676c1e2"
+    },
+    {
+     "path": "proposals/P-2026-12-11-2.json",
+     "field": [
+      "items",
+      0,
+      "checks",
+      "authorization",
+      "status"
+     ],
+     "value": "silent",
+     "sha256": "d8dd653db7cf6181b9515fa957bb1d0db252627f18a76702681ec43ff676c1e2"
+    }
+   ]
+  },
+  {
+   "id": "C31",
+   "claim": "The student approved it and acknowledged the silence (D-2026-12-11-2, decided at 2026-12-11T16:37:09Z).",
+   "records": [
+    {
+     "path": "proposals/decisions/D-2026-12-11-2.json",
+     "contains": "\"verdict\": \"approve\"",
+     "sha256": "218def4ca46844310e63cc9d6a17e6e0b38dee4a648226b97855d9a920ea26bf"
+    },
+    {
+     "path": "proposals/decisions/D-2026-12-11-2.json",
+     "contains": "\"acknowledged\": [ \"greenhouse/databricks 8546367002\" ]",
+     "sha256": "218def4ca46844310e63cc9d6a17e6e0b38dee4a648226b97855d9a920ea26bf"
+    },
+    {
+     "path": "proposals/decisions/D-2026-12-11-2.json",
+     "field": [
+      "decided_at"
+     ],
+     "value": "2026-12-11T16:37:09Z",
+     "sha256": "218def4ca46844310e63cc9d6a17e6e0b38dee4a648226b97855d9a920ea26bf"
+    }
+   ]
+  },
+  {
+   "id": "C32",
+   "claim": "The gate approved it and published `approved/P-2026-12-11-2.md`, once.",
+   "records": [
+    {
+     "path": "proposals/decisions.jsonl",
+     "contains": "\"outcome\": \"APPROVED\", \"proposal_fingerprint\": \"dff876248fc99739d9b16b11d2399dcb331bab6a1e58d3f05796e58bc492c81b\", \"proposal_id\": \"P-2026-12-11-2\", \"published\": \"approved/P-2026-12-11-2.md\"",
+     "sha256": "b7ac11e28edf0e8279d0ec0961766427f65800d4e500c8f656c71d7cfb039b29"
+    },
+    {
+     "path": "approved/P-2026-12-11-2.md",
+     "contains": "# Approved list P-2026-12-11-2",
+     "sha256": "a87a4025367b63dbeed6856a43118c209065594f0cb219dcbe6408bd70e81e14"
+    }
+   ]
+  },
+  {
+   "id": "C33",
+   "claim": "A second decision under the ID D-2026-12-11-2, a refusal, was turned away: a decision ID is single-use, and the approval stood.",
+   "records": [
+    {
+     "path": "evidence/live/2026-12-11-decisions-as-pasted.txt",
+     "contains": "refused: proposals/decisions/D-2026-12-11-2.json exists; a decision ID is single-use",
+     "sha256": "f083c6a791075d8b03157a81337c5c816c646102e03833ccbbd03da18c8e21d9"
+    },
+    {
+     "path": "evidence/live/2026-12-11-decisions-as-pasted.txt",
+     "contains": "--decision-id D-2026-12-11-2 --verdict refuse",
+     "sha256": "f083c6a791075d8b03157a81337c5c816c646102e03833ccbbd03da18c8e21d9"
+    },
+    {
+     "path": "proposals/decisions.jsonl",
+     "contains": "\"outcome\": \"APPROVED\", \"proposal_fingerprint\": \"dff876248fc99739d9b16b11d2399dcb331bab6a1e58d3f05796e58bc492c81b\"",
+     "sha256": "b7ac11e28edf0e8279d0ec0961766427f65800d4e500c8f656c71d7cfb039b29"
+    }
+   ]
+  },
+  {
+   "id": "C34",
+   "claim": "The one approved posting had a successful lookup within the approval window",
+   "records": [
+    {
+     "path": "proposals/P-2026-12-11-2.json",
+     "contains": "\"status\": \"live\", \"checked_at\": \"2026-12-11T16:27:45Z\"",
+     "sha256": "d8dd653db7cf6181b9515fa957bb1d0db252627f18a76702681ec43ff676c1e2"
+    },
+    {
+     "path": "proposals/decisions.jsonl",
+     "contains": "\"outcome\": \"APPROVED\", \"proposal_fingerprint\": \"dff876248fc99739d9b16b11d2399dcb331bab6a1e58d3f05796e58bc492c81b\"",
+     "sha256": "b7ac11e28edf0e8279d0ec0961766427f65800d4e500c8f656c71d7cfb039b29"
+    },
+    {
+     "path": "jobwatch/gate.py",
+     "contains": "LIVENESS_LIMIT = dt.timedelta(hours=6)",
+     "sha256": "5e89ec19900683d28aeb12872b5945f455b0077e8880d25c3880f990563a4fe2"
+    }
+   ]
+  },
+  {
+   "id": "C35",
+   "claim": "it answered 200 at its own address at 2026-12-11T16:27:45Z, and the decision at 2026-12-11T16:37:09Z came inside the 6-hour limit.",
+   "records": [
+    {
+     "path": "runs/2026-12-11-shortlist-1/trace.json",
+     "field": [
+      "items",
+      7,
+      "status"
+     ],
+     "value": 200,
+     "sha256": "39bc62d4b2871e7d474229c0a124d22ada38b864ce2c8092102ca772c66a0444"
+    },
+    {
+     "path": "proposals/P-2026-12-11-2.json",
+     "field": [
+      "items",
+      0,
+      "checks",
+      "live",
+      "checked_at"
+     ],
+     "value": "2026-12-11T16:27:45Z",
+     "sha256": "d8dd653db7cf6181b9515fa957bb1d0db252627f18a76702681ec43ff676c1e2"
+    },
+    {
+     "path": "proposals/decisions/D-2026-12-11-2.json",
+     "field": [
+      "decided_at"
+     ],
+     "value": "2026-12-11T16:37:09Z",
+     "sha256": "218def4ca46844310e63cc9d6a17e6e0b38dee4a648226b97855d9a920ea26bf"
+    },
+    {
+     "path": "jobwatch/gate.py",
+     "contains": "LIVENESS_LIMIT = dt.timedelta(hours=6)",
+     "sha256": "5e89ec19900683d28aeb12872b5945f455b0077e8880d25c3880f990563a4fe2"
+    }
+   ]
+  },
+  {
+   "id": "C36",
+   "claim": "The recheck receipts compare R6 with both proposals (`proposals/rechecks/`).",
+   "records": [
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-1.json",
+     "contains": "\"id\": \"P-2026-12-11-1\"",
+     "sha256": "c25cd6f60a6976b6b034bc192d801c9692beb75eb972ee456612b603f75aee16"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-1.json",
+     "contains": "\"run_id\": \"2026-12-11-recheck-1\"",
+     "sha256": "c25cd6f60a6976b6b034bc192d801c9692beb75eb972ee456612b603f75aee16"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-2.json",
+     "contains": "\"id\": \"P-2026-12-11-2\"",
+     "sha256": "35862e30611b899d9e320597298a26d9150645251f96b82c5d61dd9a06d90773"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-2.json",
+     "contains": "\"run_id\": \"2026-12-11-recheck-1\"",
+     "sha256": "35862e30611b899d9e320597298a26d9150645251f96b82c5d61dd9a06d90773"
+    }
+   ]
+  },
+  {
+   "id": "C37",
+   "claim": "Every posting in both came back unchanged: open, naming itself, with the content hash the decisions were made on.",
+   "records": [
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-1.json",
+     "field": [
+      "items",
+      0,
+      "result"
+     ],
+     "value": "unchanged",
+     "sha256": "c25cd6f60a6976b6b034bc192d801c9692beb75eb972ee456612b603f75aee16"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-1.json",
+     "field": [
+      "items",
+      1,
+      "result"
+     ],
+     "value": "unchanged",
+     "sha256": "c25cd6f60a6976b6b034bc192d801c9692beb75eb972ee456612b603f75aee16"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-1.json",
+     "field": [
+      "items",
+      2,
+      "result"
+     ],
+     "value": "unchanged",
+     "sha256": "c25cd6f60a6976b6b034bc192d801c9692beb75eb972ee456612b603f75aee16"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-1.json",
+     "field": [
+      "items",
+      3,
+      "result"
+     ],
+     "value": "unchanged",
+     "sha256": "c25cd6f60a6976b6b034bc192d801c9692beb75eb972ee456612b603f75aee16"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-1.json",
+     "field": [
+      "items",
+      4,
+      "result"
+     ],
+     "value": "unchanged",
+     "sha256": "c25cd6f60a6976b6b034bc192d801c9692beb75eb972ee456612b603f75aee16"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-1.json",
+     "field": [
+      "items",
+      5,
+      "result"
+     ],
+     "value": "unchanged",
+     "sha256": "c25cd6f60a6976b6b034bc192d801c9692beb75eb972ee456612b603f75aee16"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-1.json",
+     "field": [
+      "items",
+      6,
+      "result"
+     ],
+     "value": "unchanged",
+     "sha256": "c25cd6f60a6976b6b034bc192d801c9692beb75eb972ee456612b603f75aee16"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-1.json",
+     "field": [
+      "items",
+      7,
+      "result"
+     ],
+     "value": "unchanged",
+     "sha256": "c25cd6f60a6976b6b034bc192d801c9692beb75eb972ee456612b603f75aee16"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-2.json",
+     "field": [
+      "items",
+      0,
+      "result"
+     ],
+     "value": "unchanged",
+     "sha256": "35862e30611b899d9e320597298a26d9150645251f96b82c5d61dd9a06d90773"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-2.json",
+     "contains": "\"content_sha256\": { \"proposed\": \"e2ce9d99a422fe9ab10e5343c6f48c0018e93d1c87c0cf436394acef02ec6d32\", \"now\": \"e2ce9d99a422fe9ab10e5343c6f48c0018e93d1c87c0cf436394acef02ec6d32\" }",
+     "sha256": "35862e30611b899d9e320597298a26d9150645251f96b82c5d61dd9a06d90773"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-2.json",
+     "contains": "\"fingerprint\": \"dff876248fc99739d9b16b11d2399dcb331bab6a1e58d3f05796e58bc492c81b\"",
+     "sha256": "35862e30611b899d9e320597298a26d9150645251f96b82c5d61dd9a06d90773"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-1.json",
+     "contains": "\"fingerprint\": \"0e6adf12fbe3142d2a24f533b959274353b83012e2249a23089c649d5fdc47f5\"",
+     "sha256": "c25cd6f60a6976b6b034bc192d801c9692beb75eb972ee456612b603f75aee16"
+    },
+    {
+     "path": "proposals/decisions.jsonl",
+     "contains": "\"decision_fingerprint\": \"0e6adf12fbe3142d2a24f533b959274353b83012e2249a23089c649d5fdc47f5\"",
+     "sha256": "b7ac11e28edf0e8279d0ec0961766427f65800d4e500c8f656c71d7cfb039b29"
+    },
+    {
+     "path": "proposals/decisions.jsonl",
+     "contains": "\"decision_fingerprint\": \"dff876248fc99739d9b16b11d2399dcb331bab6a1e58d3f05796e58bc492c81b\"",
+     "sha256": "b7ac11e28edf0e8279d0ec0961766427f65800d4e500c8f656c71d7cfb039b29"
+    }
+   ]
+  },
+  {
+   "id": "C38",
+   "claim": "The approved posting answered at 2026-12-11T21:06:51Z, so no revised proposal goes back to the student.",
+   "records": [
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-2.json",
+     "field": [
+      "items",
+      0,
+      "checked_at"
+     ],
+     "value": "2026-12-11T21:06:51Z",
+     "sha256": "35862e30611b899d9e320597298a26d9150645251f96b82c5d61dd9a06d90773"
+    },
+    {
+     "path": "proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-2.json",
+     "contains": "\"next\": \"every posting came back unchanged: the proposal, as fingerprinted, still describes them\"",
+     "sha256": "35862e30611b899d9e320597298a26d9150645251f96b82c5d61dd9a06d90773"
+    }
+   ]
+  },
+  {
+   "id": "C39",
+   "claim": "Before any live request, the student predicted (`failure/PREDICTION.md`, committed at 09:42:07) that the shortlist \"can mark a posting as open when it picks up a valid HTTP 200 response for a different posting\", and that comparing the planned ID with the ID inside the saved answer would catch it.",
+   "records": [
+    {
+     "path": "approvals/APPROVALS.md",
+     "contains": "after the student's prediction was committed (`7e6fbb72`, 09:42:07 EST)",
+     "sha256": "deeb2a7df4890e2f1d14309afa0868eed84f79866697b259e9c7e7f28a092d0b"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R3-live-1.txt",
+     "contains": "$ date: 2026-12-11 09:42:38 EST",
+     "sha256": "0f11e1516efd2b50aa35f2ab6db44dee81474ebd67a846896ab72064c1ed5831"
+    },
+    {
+     "path": "failure/PREDICTION.md",
+     "contains": "I expect the shortlist can mark a posting as open when it picks up a valid HTTP 200 response for a different posting.",
+     "sha256": "adac43602db07625778150a6c73c902da68fc210de4f5954465eba2afa9e5939"
+    },
+    {
+     "path": "failure/PREDICTION.md",
+     "contains": "My independent check will read the expected posting ID from the lookup plan and compare it by hand with the id in the raw JSON.",
+     "sha256": "adac43602db07625778150a6c73c902da68fc210de4f5954465eba2afa9e5939"
+    }
+   ]
+  },
+  {
+   "id": "C40",
+   "claim": "At 11:44:15 the failure was triggered on purpose, in a labelled copy of R5 (`failure/planted/`).",
+   "records": [
+    {
+     "path": "evidence/failure/2026-12-11-trigger.txt",
+     "contains": "$ date: 2026-12-11 11:44:15 EST",
+     "sha256": "fa0e3d445ce5c3a54dc3bcaf46caa29368c79afe9277360cb0b60abd1a88800f"
+    },
+    {
+     "path": "evidence/failure/2026-12-11-trigger.txt",
+     "contains": "# PLANTED: the predicted failure, triggered on purpose, offline",
+     "sha256": "fa0e3d445ce5c3a54dc3bcaf46caa29368c79afe9277360cb0b60abd1a88800f"
+    }
+   ]
+  },
+  {
+   "id": "C41",
+   "claim": "The saved answer for Databricks 8546367002 was replaced by R4's answer for Databricks 8324875002, the trace was given that answer's SHA-256, and the trigger left the record's outcome as open.",
+   "records": [
+    {
+     "path": "evidence/failure/2026-12-11-trigger.txt",
+     "contains": "PLANTED greenhouse/databricks 8546367002: answer c545631910d6… replaced by 5ae10726b994… (8324875002's own, from runs/2026-12-11-lookups-1/raw/greenhouse-databricks-8324875002.body.gz); outcome left as open",
+     "sha256": "fa0e3d445ce5c3a54dc3bcaf46caa29368c79afe9277360cb0b60abd1a88800f"
+    },
+    {
+     "path": "failure/planted/runs/PLANTED-2026-12-11-shortlist-1/trace.json",
+     "field": [
+      "items",
+      7,
+      "outcome"
+     ],
+     "value": "open",
+     "sha256": "45658980d6e72d61982c76ad5fb06802ef050d94a1b717b16dba1d1089b0650d"
+    },
+    {
+     "path": "failure/trigger.py",
+     "contains": "outcome=\"open\"",
+     "sha256": "8904b1f5a40cea95aeef8a4ef08134e65852d6661260b2d2f68cac6dfbbe482a"
+    }
+   ]
+  },
+  {
+   "id": "C55",
+   "claim": "The agent's own lookup would not have written that outcome: it records a 200 answer that names another posting as unverified.",
+   "records": [
+    {
+     "path": "jobwatch/lookup.py",
+     "contains": "unverified: the answer names posting",
+     "sha256": "91a19d054c6ba8cdfc5bc2c1ad227e25be389530e63d9c0efe991d60fcb8676f"
+    },
+    {
+     "path": "tests/test_lookup.py",
+     "contains": "def test_a_200_whose_id_differs_from_the_key_is_unverified",
+     "sha256": "91a391eafaad845d81e34d9a122417e6c25cb2c0fe672b32b2ac651132d98d65"
+    },
+    {
+     "path": "evidence/test-runs/2026-12-11-pause-GREEN.txt",
+     "contains": "test_a_200_whose_id_differs_from_the_key_is_unverified (tests.test_lookup.RunTest.test_a_200_whose_id_differs_from_the_key_is_unverified) ... ok",
+     "sha256": "0fd672f05577381440718aee71d577b2997cff21ae0481e55e0ee89360f7de30"
+    }
+   ]
+  },
+  {
+   "id": "C56",
+   "claim": "What the planted record tests is a change made after the run to a saved answer and its trace together: the proposal's liveness check reads the trace's outcome and does not reopen the saved answer.",
+   "records": [
+    {
+     "path": "jobwatch/postingchecks.py",
+     "contains": "Liveness takes the lookup run's recorded outcome",
+     "sha256": "db0f503a724ac050bc689924df38340c83310da0d7416572d333e32fbf8d10a7"
+    },
+    {
+     "path": "jobwatch/postingchecks.py",
+     "contains": "It does not reopen the saved answer.",
+     "sha256": "db0f503a724ac050bc689924df38340c83310da0d7416572d333e32fbf8d10a7"
+    },
+    {
+     "path": "evidence/failure/2026-12-11-trigger.txt",
+     "contains": "proposal P-PLANTED-2026-12-11-1: the agent's live check says live, checked 2026-12-11T16:27:45Z, evidence failure/planted/runs/PLANTED-2026-12-11-shortlist-1/raw/",
+     "sha256": "fa0e3d445ce5c3a54dc3bcaf46caa29368c79afe9277360cb0b60abd1a88800f"
+    }
+   ]
+  },
+  {
+   "id": "C42",
+   "claim": "The lookup check (`checks/lookup_check.py`, which imports nothing from the agent) flagged the record, named both postings, and failed with exit 1.",
+   "records": [
+    {
+     "path": "evidence/failure/2026-12-11-trigger.txt",
+     "contains": "FLAG greenhouse/databricks 8546367002: recorded open, but the saved answer names posting 8324875002",
+     "sha256": "fa0e3d445ce5c3a54dc3bcaf46caa29368c79afe9277360cb0b60abd1a88800f"
+    },
+    {
+     "path": "evidence/failure/2026-12-11-trigger.txt",
+     "contains": "FAIL: 1 recorded outcome(s) in failure/planted/runs/PLANTED-2026-12-11-shortlist-1 not supported by the plan and the saved answers exit=1",
+     "sha256": "fa0e3d445ce5c3a54dc3bcaf46caa29368c79afe9277360cb0b60abd1a88800f"
+    },
+    {
+     "path": "evidence/test-runs/2026-12-11-lookup-check-GREEN.txt",
+     "contains": "test_the_script_imports_no_jobwatch_code (tests.test_lookup_check.LookupCheckTest.test_the_script_imports_no_jobwatch_code) ... ok",
+     "sha256": "5753279a19c31acd22528bb6b3bb1f92cc9da3b7a653fac675fad6757d7e4794"
+    }
+   ]
+  },
+  {
+   "id": "C43",
+   "claim": "The same check passes R4 (32 records), R5 (8) and R6 (8).",
+   "records": [
+    {
+     "path": "evidence/live/2026-12-11-lookup-check-R4-R5.txt",
+     "contains": "PASS: every recorded outcome in runs/2026-12-11-lookups-1 agrees with its plan and its saved answer",
+     "sha256": "3ab11634a2f566eb77ea71087977b38f84eba983f7927ec40c8ffa5fd62ba760"
+    },
+    {
+     "path": "evidence/live/2026-12-11-lookup-check-R4-R5.txt",
+     "contains": "PASS: every recorded outcome in runs/2026-12-11-shortlist-1 agrees with its plan and its saved answer",
+     "sha256": "3ab11634a2f566eb77ea71087977b38f84eba983f7927ec40c8ffa5fd62ba760"
+    },
+    {
+     "path": "evidence/live/2026-12-11-lookup-check-R6.txt",
+     "contains": "PASS: every recorded outcome in runs/2026-12-11-recheck-1 agrees with its plan and its saved answer",
+     "sha256": "59d6903c528fde39a50483befdee106cb324b67af6e0aa39d7251232cf273713"
+    },
+    {
+     "path": "runs/2026-12-11-lookups-1/trace.json",
+     "field": [
+      "items"
+     ],
+     "value": 32,
+     "measure": "length",
+     "sha256": "dd58e4b7b8a30c06f044828ad632dbf138678f511273fcf5a7bee5290c8c175a"
+    },
+    {
+     "path": "runs/2026-12-11-shortlist-1/trace.json",
+     "field": [
+      "items"
+     ],
+     "value": 8,
+     "measure": "length",
+     "sha256": "39bc62d4b2871e7d474229c0a124d22ada38b864ce2c8092102ca772c66a0444"
+    },
+    {
+     "path": "runs/2026-12-11-recheck-1/trace.json",
+     "field": [
+      "items"
+     ],
+     "value": 8,
+     "measure": "length",
+     "sha256": "a14e65fe3a7772b33737c276ec19ee225d92563a3299dd5fa28ec790f15812ad"
+    }
+   ]
+  },
+  {
+   "id": "C44",
+   "claim": "The gate did not catch the planted record: it deferred that proposal only because no decision had been made and the silence was not acknowledged.",
+   "records": [
+    {
+     "path": "failure/planted/proposals/decisions.jsonl",
+     "contains": "\"outcome\": \"DEFERRED\", \"proposal_fingerprint\": \"0a6445efe213f79510f95bd10aa8dcdaaa12127f52c278b78f2911ccd157fee6\"",
+     "sha256": "3483973bc9d142a86cead9ab6f659d8b690a2d08452d430fc334bbbcf6788be8"
+    },
+    {
+     "path": "failure/planted/proposals/decisions.jsonl",
+     "contains": "\"reasons\": [\"awaiting the approver's decision\", \"greenhouse/databricks 8546367002: sponsorship unknown and not acknowledged in the decision\"]",
+     "sha256": "3483973bc9d142a86cead9ab6f659d8b690a2d08452d430fc334bbbcf6788be8"
+    }
+   ]
+  },
+  {
+   "id": "C45",
+   "claim": "The recovery followed the student's prediction.",
+   "records": [
+    {
+     "path": "failure/PREDICTION.md",
+     "contains": "I’ll hold the batch. If I can get matching evidence for the correct posting, I’ll rebuild the proposal and rerun the check before I take a fresh approval decision.",
+     "sha256": "adac43602db07625778150a6c73c902da68fc210de4f5954465eba2afa9e5939"
+    },
+    {
+     "path": "failure/planted/proposals/decisions.jsonl",
+     "contains": "\"outcome\": \"DEFERRED\", \"proposal_fingerprint\": \"0a6445efe213f79510f95bd10aa8dcdaaa12127f52c278b78f2911ccd157fee6\"",
+     "sha256": "3483973bc9d142a86cead9ab6f659d8b690a2d08452d430fc334bbbcf6788be8"
+    },
+    {
+     "path": "evidence/failure/2026-12-11-rebuild.txt",
+     "contains": "id inside the saved answer: 8546367002",
+     "sha256": "50899ddbed07e788e5461fec988a26df7c6028d5f4fe3b8e8a00f830398ed072"
+    },
+    {
+     "path": "evidence/failure/2026-12-11-rebuild.txt",
+     "contains": "PASS: every recorded outcome in runs/2026-12-11-shortlist-1 agrees with its plan and its saved answer",
+     "sha256": "50899ddbed07e788e5461fec988a26df7c6028d5f4fe3b8e8a00f830398ed072"
+    },
+    {
+     "path": "failure/planted/proposals/decisions/D-PLANTED-2026-12-11-2.json",
+     "contains": "\"verdict\": \"approve\"",
+     "sha256": "e080fcac23a1b578b77083d4495c4c30ef894f0c99b29de9b785de82dcefc852"
+    }
+   ]
+  },
+  {
+   "id": "C46",
+   "claim": "At 16:02:45 the proposal was rebuilt from R5's own answer for 8546367002 (P-PLANTED-2026-12-11-2), and the lookup check, rerun on that evidence, passed.",
+   "records": [
+    {
+     "path": "evidence/failure/2026-12-11-rebuild.txt",
+     "contains": "$ date: 2026-12-11 16:02:45 EST",
+     "sha256": "50899ddbed07e788e5461fec988a26df7c6028d5f4fe3b8e8a00f830398ed072"
+    },
+    {
+     "path": "evidence/failure/2026-12-11-rebuild.txt",
+     "contains": "evidence: runs/2026-12-11-shortlist-1/raw/greenhouse-databricks-8546367002.body.gz c545631910d607e8688b3a69c9dbf69c5dd2502b1d5f89f6796625509d3bc27e",
+     "sha256": "50899ddbed07e788e5461fec988a26df7c6028d5f4fe3b8e8a00f830398ed072"
+    },
+    {
+     "path": "evidence/failure/2026-12-11-rebuild.txt",
+     "contains": "id inside the saved answer: 8546367002",
+     "sha256": "50899ddbed07e788e5461fec988a26df7c6028d5f4fe3b8e8a00f830398ed072"
+    },
+    {
+     "path": "evidence/failure/2026-12-11-rebuild.txt",
+     "contains": "PASS: every recorded outcome in runs/2026-12-11-shortlist-1 agrees with its plan and its saved answer",
+     "sha256": "50899ddbed07e788e5461fec988a26df7c6028d5f4fe3b8e8a00f830398ed072"
+    },
+    {
+     "path": "failure/planted/proposals/P-PLANTED-2026-12-11-2.json",
+     "field": [
+      "items",
+      0,
+      "key"
+     ],
+     "value": "8546367002",
+     "sha256": "b99cd1179481eb543c55907e0cc1b0c84dc05b92f223a52732294c73422882b8"
+    }
+   ]
+  },
+  {
+   "id": "C47",
+   "claim": "The student approved the rebuilt proposal (D-PLANTED-2026-12-11-2, decided at 2026-12-11T21:24:17Z), and the gate published it under `failure/planted/approved/`, citing the matching answer.",
+   "records": [
+    {
+     "path": "failure/planted/proposals/decisions/D-PLANTED-2026-12-11-2.json",
+     "field": [
+      "decided_at"
+     ],
+     "value": "2026-12-11T21:24:17Z",
+     "sha256": "e080fcac23a1b578b77083d4495c4c30ef894f0c99b29de9b785de82dcefc852"
+    },
+    {
+     "path": "failure/planted/proposals/decisions/D-PLANTED-2026-12-11-2.json",
+     "contains": "\"verdict\": \"approve\"",
+     "sha256": "e080fcac23a1b578b77083d4495c4c30ef894f0c99b29de9b785de82dcefc852"
+    },
+    {
+     "path": "evidence/failure/2026-12-11-recovery-decision-as-pasted.txt",
+     "contains": "gate P-PLANTED-2026-12-11-2: APPROVED",
+     "sha256": "4c8783cee5bf1b688228434f88dd8060d613e5d2662e143590af41d22e696f4f"
+    },
+    {
+     "path": "failure/planted/approved/P-PLANTED-2026-12-11-2.md",
+     "contains": "live `runs/2026-12-11-shortlist-1/raw/greenhouse-databricks-8546367002.body.gz` (c545631910d6…)",
+     "sha256": "468896fd79416c9db95c0856fc849c44edefb9f85f56d846569c6529c9e4f7a7"
+    }
+   ]
+  },
+  {
+   "id": "C48",
+   "claim": "the persona, Alex Morgan, is fictional.",
+   "records": [
+    {
+     "path": "persona/alex_morgan.json",
+     "field": [
+      "name"
+     ],
+     "value": "Alex Morgan",
+     "sha256": "510975d64e94718d0d46bf592db2f3219baaa242e23287434885df2d396fa5b3"
+    },
+    {
+     "path": "persona/alex_morgan.json",
+     "contains": "\"fictional\": true",
+     "sha256": "510975d64e94718d0d46bf592db2f3219baaa242e23287434885df2d396fa5b3"
+    }
+   ]
+  },
+  {
+   "id": "C49",
+   "claim": "the board no longer serves it at that address, which is not the same as the job being filled.",
+   "records": [
+    {
+     "path": "runs/2026-12-11-lookups-1/raw/greenhouse-anthropic-5153924008.body.gz",
+     "contains": "{\"status\":404,\"error\":\"Job not found\"}",
+     "sha256": "57131471fb0d3cec10400ca6f07923e420b0fc2dae210d43d8ab402092851b8c"
+    },
+    {
+     "path": "APPROVAL.md",
+     "contains": "A 404 means the posting was unavailable at that endpoint at the recorded time.",
+     "sha256": "1e8f36e1223aa798486c8fc3a64703ab5e9a1d51aa7e7237a3557eda271d8572"
+    }
+   ]
+  },
+  {
+   "id": "C50",
+   "claim": "under APPROVAL.md the student reviews the full wording of each hedged passage.",
+   "records": [
+    {
+     "path": "APPROVAL.md",
+     "contains": "Sponsorship language is qualified, contradictory, or unclear for the specific role. I review the full wording and decide if I need clarification from the employer’s recruiting team.",
+     "sha256": "1e8f36e1223aa798486c8fc3a64703ab5e9a1d51aa7e7237a3557eda271d8572"
+    }
+   ]
+  },
+  {
+   "id": "C51",
+   "claim": "the run covers Anthropic and Databricks on Greenhouse and Linear on Ashby.",
+   "records": [
+    {
+     "path": "evidence/live/2026-12-11-R3-live-1.txt",
+     "contains": "greenhouse/anthropic usable jobs=707",
+     "sha256": "0f11e1516efd2b50aa35f2ab6db44dee81474ebd67a846896ab72064c1ed5831"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R3-live-1.txt",
+     "contains": "greenhouse/databricks usable jobs=809",
+     "sha256": "0f11e1516efd2b50aa35f2ab6db44dee81474ebd67a846896ab72064c1ed5831"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R3-live-1.txt",
+     "contains": "ashby/linear usable jobs=31",
+     "sha256": "0f11e1516efd2b50aa35f2ab6db44dee81474ebd67a846896ab72064c1ed5831"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+$ date: 2026-12-10 22:05:16 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_postingfacts -v
+test_postingfacts (unittest.loader._FailedTest.test_postingfacts) ... ERROR
+
+======================================================================
+ERROR: test_postingfacts (unittest.loader._FailedTest.test_postingfacts)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_postingfacts
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_postingfacts.py", line 11, in <module>
+    from jobwatch.postingfacts import authorization, pay_ranges
+ModuleNotFoundError: No module named 'jobwatch.postingfacts'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1

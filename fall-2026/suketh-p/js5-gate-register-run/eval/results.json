@@ -1,0 +1,600 @@
+{
+ "challenge": {
+  "agree": [
+   "E01",
+   "E03",
+   "E04",
+   "E05",
+   "E06",
+   "E10",
+   "E11",
+   "E12"
+  ],
+  "counts": {
+   "deferred": 0,
+   "escalated": 4,
+   "evaluated": 12,
+   "kept": 0,
+   "skipped": 8,
+   "target_met": true
+  },
+  "deferred": [],
+  "escalated": [
+   "E02",
+   "E07",
+   "E08",
+   "E09"
+  ],
+  "false_keeps": [],
+  "false_skips": [],
+  "filter_alone": {
+   "false_keeps": [
+    "E01",
+    "E07",
+    "E09"
+   ],
+   "false_skips": [],
+   "kept": [
+    "E01",
+    "E02",
+    "E07",
+    "E08",
+    "E09"
+   ],
+   "not in the capture": [
+    "E04",
+    "E06",
+    "E12"
+   ],
+   "rejected": [
+    "E03",
+    "E05",
+    "E10",
+    "E11"
+   ],
+   "review": []
+  },
+  "items": [
+   {
+    "board": "greenhouse/databricks",
+    "eval_id": "E01",
+    "filter": "kept",
+    "key": "8931449002",
+    "label": "skip",
+    "outcome": "agree",
+    "reasons": [
+     "authorization mismatch (citizen-or-clearance)"
+    ],
+    "title": "AI Engineer – Forward Deployed Engineering (AI FDE), U.S. Public Sector (Federal Focus)",
+    "verdict": "skip"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "eval_id": "E02",
+    "filter": "kept",
+    "key": "5462966008",
+    "label": "keep",
+    "outcome": "escalated",
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Security Data Engineer",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "eval_id": "E03",
+    "filter": "rejected (location)",
+    "key": "5445760008",
+    "label": "skip",
+    "outcome": "agree",
+    "reasons": [
+     "the filter rejects it (location)",
+     "location mismatch (London, UK)",
+     "sponsorship wording is hedged"
+    ],
+    "title": "Applied AI Engineer, Beneficial Deployments (Clinical Development, Rare and Neglected Diseases)",
+    "verdict": "skip"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "eval_id": "E04",
+    "filter": "not in the capture",
+    "key": "5413374008",
+    "label": "skip",
+    "outcome": "agree",
+    "reasons": [
+     "unavailable at its own address (checked 2026-12-11T14:43:18Z)"
+    ],
+    "title": "Salesforce Developer",
+    "verdict": "skip"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "eval_id": "E05",
+    "filter": "rejected (experience, location)",
+    "key": "5432575008",
+    "label": "skip",
+    "outcome": "agree",
+    "reasons": [
+     "the filter rejects it (experience, location)",
+     "location mismatch (London, UK)",
+     "sponsorship wording is hedged"
+    ],
+    "title": "Applied AI Engineer, Startups",
+    "verdict": "skip"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "eval_id": "E06",
+    "filter": "not in the capture",
+    "key": "5471026008",
+    "label": "skip",
+    "outcome": "agree",
+    "reasons": [
+     "unavailable at its own address (checked 2026-12-11T14:43:26Z)"
+    ],
+    "title": "Partner Account Manager - France",
+    "verdict": "skip"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "eval_id": "E07",
+    "filter": "kept",
+    "key": "5437172008",
+    "label": "skip",
+    "outcome": "escalated",
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Applied AI Engineer, Beneficial Deployments, Life Sciences (Molecular Design)",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "eval_id": "E08",
+    "filter": "kept",
+    "key": "4613568008",
+    "label": "keep",
+    "outcome": "escalated",
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer, Machine Learning (Reinforcement Learning)",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "eval_id": "E09",
+    "filter": "kept",
+    "key": "5500970008",
+    "label": "skip",
+    "outcome": "escalated",
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Frontend Chip Design Engineer",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "eval_id": "E10",
+    "filter": "rejected (role)",
+    "key": "5183044008",
+    "label": "skip",
+    "outcome": "agree",
+    "reasons": [
+     "the filter rejects it (role)",
+     "sponsorship wording is ambiguous"
+    ],
+    "title": "Anthropic Fellows Program, AI Safety & Security",
+    "verdict": "skip"
+   },
+   {
+    "board": "greenhouse/databricks",
+    "eval_id": "E11",
+    "filter": "rejected (experience, location)",
+    "key": "8930381002",
+    "label": "skip",
+    "outcome": "agree",
+    "reasons": [
+     "the filter rejects it (experience, location)",
+     "location mismatch (Stockholm, Sweden)",
+     "sponsorship unknown: on a list only if the approver acknowledges it"
+    ],
+    "title": "AI Forward Deployed Engineer - Sweden",
+    "verdict": "skip"
+   },
+   {
+    "board": "greenhouse/databricks",
+    "eval_id": "E12",
+    "filter": "not in the capture",
+    "key": "8029666002",
+    "label": "skip",
+    "outcome": "agree",
+    "reasons": [
+     "unavailable at its own address (checked 2026-12-11T14:43:33Z)"
+    ],
+    "title": "Software Engineer - Backend",
+    "verdict": "skip"
+   }
+  ]
+ },
+ "inputs": {
+  "audit": {
+   "filter_version": "v0.2",
+   "path": "audit/2026-12-11-live-1-v0.2/audit.jsonl",
+   "sha256": "1bd3871d480ff968d753f3b617deb50dd5abb83d1ac92267dcf974d56088d5a1"
+  },
+  "candidates": {
+   "path": "eval/candidates.json",
+   "sha256": "7cba7100a3f34bce46a8d082219423d31042f7a5d176a2a09298c4ebaa65487c"
+  },
+  "capture": "runs/2026-12-11-live-1",
+  "labels": {
+   "path": "eval/labels.json",
+   "sha256": "5ac71793cc8995703e29b7855ffb2772e58580a9eeb1f530a88697c1d1d92007"
+  },
+  "lookups": [
+   "runs/2026-12-11-lookups-1"
+  ],
+  "memory": {
+   "path": "replay/state/state.json",
+   "sha256": "dc40d7b9d7bffe47f876f81ebd017fce6d2b343087e0ef033aa081deb9307a88"
+  }
+ },
+ "run": {
+  "not_skipped": [
+   {
+    "board": "greenhouse/anthropic",
+    "key": "4613568008",
+    "rank": 1,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer, Machine Learning (Reinforcement Learning) ",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5198108008",
+    "rank": 2,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer, Machine Learning (RL Velocity)",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5224564008",
+    "rank": 3,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Performance Engineer, Inference Systems",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5364804008",
+    "rank": 4,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Machine Learning Infrastructure Engineer, Safeguards Research",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5424111008",
+    "rank": 5,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Recruiting Analytics Data Engineer ",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5437172008",
+    "rank": 6,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Applied AI Engineer, Beneficial Deployments, Life Sciences (Molecular Design)",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5462966008",
+    "rank": 7,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Security Data Engineer",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/databricks",
+    "key": "8546367002",
+    "rank": 8,
+    "reasons": [
+     "sponsorship unknown: on a list only if the approver acknowledges it"
+    ],
+    "title": "AI Engineer – Forward Deployed Engineering (AI FDE)",
+    "verdict": "keep"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "4017331008",
+    "rank": 10,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer, Knowledge Team",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "4020350008",
+    "rank": 11,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Performance Engineer",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "4631822008",
+    "rank": 12,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer / Scientist, Alignment",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "4951814008",
+    "rank": 13,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": " Research Engineer / Research Scientist, Tokens",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "4952051008",
+    "rank": 14,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer, RL Engineering",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "4973067008",
+    "rank": 15,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Data Infra Engineer, Pretraining",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5265365008",
+    "rank": 16,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer, Life Sciences",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5283063008",
+    "rank": 17,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Software Engineer, Research Productivity",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5285246008",
+    "rank": 18,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer/Research Scientist, Computer Use",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5412334008",
+    "rank": 19,
+    "reasons": [
+     "the filter holds it for review (location unresolved)",
+     "location needs clarification (Zürich, CH)",
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer, Cybersecurity RL (Reinforcement Learning)",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5459191008",
+    "rank": 20,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer, Cybersecurity RL",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5463598008",
+    "rank": 21,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer, Cybersecurity RL (Reinforcement Learning)",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5468947008",
+    "rank": 22,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer / Scientist, Pretraining",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5485188008",
+    "rank": 23,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer, Beneficial Deployments",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5487188008",
+    "rank": 24,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Software Engineer, Model-to-Product Behavior Engineering",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5489567008",
+    "rank": 25,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer / Research Scientist, Finetuning",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5500970008",
+    "rank": 26,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Frontend Chip Design Engineer",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5501536008",
+    "rank": 27,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Offensive Hardware Security Engineer, Platform Security",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5501564008",
+    "rank": 28,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Red Team Engineer, Safeguards",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5503755008",
+    "rank": 29,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Product Engineer, Finetuning ",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5506000008",
+    "rank": 30,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Research Engineer / Scientist,  Pretraining Alignment",
+    "verdict": "escalate"
+   },
+   {
+    "board": "greenhouse/anthropic",
+    "key": "5506813008",
+    "rank": 31,
+    "reasons": [
+     "sponsorship wording is hedged"
+    ],
+    "title": "Chip Physical Design Engineer",
+    "verdict": "escalate"
+   }
+  ],
+  "rows": [
+   {
+    "deferred": 0,
+    "escalated": 29,
+    "evaluated": 1547,
+    "kept": 1,
+    "postings": "listed in the capture",
+    "skipped": 1517,
+    "target_met": true
+   },
+   {
+    "deferred": 0,
+    "escalated": 0,
+    "evaluated": 30,
+    "kept": 0,
+    "postings": "remembered, not in the capture, looked up",
+    "skipped": 30,
+    "target_met": true
+   },
+   {
+    "deferred": 253,
+    "escalated": 0,
+    "evaluated": 253,
+    "kept": 0,
+    "postings": "remembered, not in the capture, not looked up",
+    "skipped": 0,
+    "target_met": false
+   }
+  ],
+  "skipped_beyond_the_filter": [
+   {
+    "board": "greenhouse/databricks",
+    "key": "8931449002",
+    "reasons": [
+     "authorization mismatch (citizen-or-clearance)"
+    ],
+    "title": "AI Engineer – Forward Deployed Engineering (AI FDE), U.S. Public Sector (Federal Focus)"
+   }
+  ],
+  "total": {
+   "deferred": 253,
+   "escalated": 29,
+   "evaluated": 1830,
+   "kept": 1,
+   "skipped": 1547,
+   "target_met": true
+  }
+ },
+ "schema": "js5-eval-results/1"
+}

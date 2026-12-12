@@ -1,0 +1,39 @@
+$ date: 2026-12-10 22:43:47 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_validate_packet -v
+test_a_complete_packet_passes_but_still_needs_a_person (tests.test_validate_packet.ValidatePacketTest.test_a_complete_packet_passes_but_still_needs_a_person) ... ok
+test_a_folder_that_does_not_exist_is_a_usage_error (tests.test_validate_packet.ValidatePacketTest.test_a_folder_that_does_not_exist_is_a_usage_error) ... ok
+test_a_heading_followed_by_its_own_subsection_is_not_empty (tests.test_validate_packet.ValidatePacketTest.test_a_heading_followed_by_its_own_subsection_is_not_empty) ... ok
+test_a_heading_with_nothing_under_it_fails (tests.test_validate_packet.ValidatePacketTest.test_a_heading_with_nothing_under_it_fails) ... ok
+test_a_last_heading_with_nothing_under_it_fails (tests.test_validate_packet.ValidatePacketTest.test_a_last_heading_with_nothing_under_it_fails) ... ok
+test_a_long_meaningless_file_passes_because_the_check_reads_only_structure (tests.test_validate_packet.ValidatePacketTest.test_a_long_meaningless_file_passes_because_the_check_reads_only_structure) ... ok
+test_a_missing_artifact_fails (tests.test_validate_packet.ValidatePacketTest.test_a_missing_artifact_fails) ... ok
+test_a_symbolic_link_out_of_the_packet_fails (tests.test_validate_packet.ValidatePacketTest.test_a_symbolic_link_out_of_the_packet_fails) ... ok
+test_comment_lines_in_a_code_block_are_not_headings (tests.test_validate_packet.ValidatePacketTest.test_comment_lines_in_a_code_block_are_not_headings) ... ok
+test_fewer_than_40_characters_fails (tests.test_validate_packet.ValidatePacketTest.test_fewer_than_40_characters_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.174s
+
+OK
+exit=0
+
+$ python3 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.12.7
+Ran 491 tests in 11.828s
+OK
+exit=0
+
+$ python3.10 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.10.19
+Ran 491 tests in 12.543s
+OK
+exit=0
+
+$ python3.13 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.13.3
+Ran 491 tests in 11.972s
+OK
+exit=0
+
+$ python3.14 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.14.6
+Ran 491 tests in 12.459s
+OK
+exit=0

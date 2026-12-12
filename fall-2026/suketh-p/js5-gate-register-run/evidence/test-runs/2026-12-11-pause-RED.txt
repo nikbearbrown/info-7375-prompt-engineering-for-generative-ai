@@ -1,0 +1,107 @@
+$ date: 2026-12-11 16:40:46 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_lookup tests.test_cli -v   # RED: REGISTER.md's PAUSE must stop collection too; only the gate reads it so far
+test_a_200_answer_that_is_not_json_is_unverified (tests.test_lookup.AfterTheCodeTest.test_a_200_answer_that_is_not_json_is_unverified) ... ok
+test_a_board_the_memory_never_listed_gets_no_lookups (tests.test_lookup.AfterTheCodeTest.test_a_board_the_memory_never_listed_gets_no_lookups) ... ok
+test_a_path_with_dot_dot_or_an_absolute_path_is_refused_even_inside_the_project (tests.test_lookup.AfterTheCodeTest.test_a_path_with_dot_dot_or_an_absolute_path_is_refused_even_inside_the_project) ... ok
+test_a_refused_run_prints_its_reason_and_no_evidence_line (tests.test_lookup.AfterTheCodeTest.test_a_refused_run_prints_its_reason_and_no_evidence_line) ... ok
+test_a_run_with_no_approval_is_refused (tests.test_lookup.AfterTheCodeTest.test_a_run_with_no_approval_is_refused) ... ok
+test_a_run_with_no_plan_is_refused (tests.test_lookup.AfterTheCodeTest.test_a_run_with_no_plan_is_refused) ... ok
+test_a_symbolic_link_out_of_the_project_is_refused (tests.test_lookup.AfterTheCodeTest.test_a_symbolic_link_out_of_the_project_is_refused) ... ok
+test_each_record_says_when_its_request_was_made (tests.test_lookup.AfterTheCodeTest.test_each_record_says_when_its_request_was_made) ... ok
+test_plan_prints_what_it_planned (tests.test_lookup.AfterTheCodeTest.test_plan_prints_what_it_planned) ... ok
+test_plan_refuses_a_remembered_key_that_is_not_a_posting_id (tests.test_lookup.AfterTheCodeTest.test_plan_refuses_a_remembered_key_that_is_not_a_posting_id) ... ok
+test_python_m_jobwatch_lookup_exits_with_the_command_s_code (tests.test_lookup.AfterTheCodeTest.test_python_m_jobwatch_lookup_exits_with_the_command_s_code) ... ok
+test_results_md_has_one_table_row_per_lookup (tests.test_lookup.AfterTheCodeTest.test_results_md_has_one_table_row_per_lookup) ... ok
+test_the_run_command_makes_the_planned_lookups_and_reports_them (tests.test_lookup.AfterTheCodeTest.test_the_run_command_makes_the_planned_lookups_and_reports_them) ... ok
+test_the_run_command_refuses_a_malformed_approval (tests.test_lookup.AfterTheCodeTest.test_the_run_command_refuses_a_malformed_approval) ... ok
+test_the_run_command_uses_the_project_folder_by_default (tests.test_lookup.AfterTheCodeTest.test_the_run_command_uses_the_project_folder_by_default) ... ok
+test_utc_now_is_an_iso_time_in_utc (tests.test_lookup.AfterTheCodeTest.test_utc_now_is_an_iso_time_in_utc) ... ok
+test_parses_run_and_count (tests.test_lookup.ApprovalTest.test_parses_run_and_count) ... ok
+test_rejects_a_missing_or_non_positive_count (tests.test_lookup.ApprovalTest.test_rejects_a_missing_or_non_positive_count) ... ok
+test_everything_else_is_refused_by_the_lookup_rule (tests.test_lookup.LookupUrlTest.test_everything_else_is_refused_by_the_lookup_rule) ... ok
+test_the_two_boards_numeric_ids_are_allowed (tests.test_lookup.LookupUrlTest.test_the_two_boards_numeric_ids_are_allowed) ... ok
+test_plan_command_reads_the_capture_and_memory_and_writes_plan_json (tests.test_lookup.PlanCommandTest.test_plan_command_reads_the_capture_and_memory_and_writes_plan_json) ... ok
+test_each_item_carries_its_own_url_and_when_memory_last_listed_it (tests.test_lookup.PlanTest.test_each_item_carries_its_own_url_and_when_memory_last_listed_it) ... ok
+test_fewer_missing_than_the_cap_takes_all_of_them (tests.test_lookup.PlanTest.test_fewer_missing_than_the_cap_takes_all_of_them) ... ok
+test_linear_is_never_planned (tests.test_lookup.PlanTest.test_linear_is_never_planned) ... ok
+test_only_the_latest_capture_counts_as_remembered (tests.test_lookup.PlanTest.test_only_the_latest_capture_counts_as_remembered) ... ok
+test_picks_remembered_keys_missing_today_by_seeded_hash_rank (tests.test_lookup.PlanTest.test_picks_remembered_keys_missing_today_by_seeded_hash_rank) ... ok
+test_plan_records_seed_cap_count_and_inputs (tests.test_lookup.PlanTest.test_plan_records_seed_cap_count_and_inputs) ... ok
+test_a_200_whose_id_differs_from_the_key_is_unverified (tests.test_lookup.RunTest.test_a_200_whose_id_differs_from_the_key_is_unverified) ... ok
+test_a_pause_file_stops_the_run_before_any_request (tests.test_lookup.RunTest.test_a_pause_file_stops_the_run_before_any_request) ... FAIL
+test_a_second_run_with_the_same_id_is_refused (tests.test_lookup.RunTest.test_a_second_run_with_the_same_id_is_refused) ... ok
+test_each_request_gets_five_seconds (tests.test_lookup.RunTest.test_each_request_gets_five_seconds) ... ok
+test_each_url_is_requested_once_and_every_answer_is_recorded (tests.test_lookup.RunTest.test_each_url_is_requested_once_and_every_answer_is_recorded) ... ok
+test_refuses_a_plan_url_outside_the_lookup_rule (tests.test_lookup.RunTest.test_refuses_a_plan_url_outside_the_lookup_rule) ... ok
+test_refuses_a_plan_url_that_does_not_match_its_board_and_key (tests.test_lookup.RunTest.test_refuses_a_plan_url_that_does_not_match_its_board_and_key) ... ok
+test_refuses_an_approval_for_another_run (tests.test_lookup.RunTest.test_refuses_an_approval_for_another_run) ... ok
+test_refuses_when_the_plan_is_longer_than_the_approved_count (tests.test_lookup.RunTest.test_refuses_when_the_plan_is_longer_than_the_approved_count) ... ok
+test_requests_start_at_least_one_second_apart (tests.test_lookup.RunTest.test_requests_start_at_least_one_second_apart) ... ok
+test_saved_bodies_match_their_recorded_sha256 (tests.test_lookup.RunTest.test_saved_bodies_match_their_recorded_sha256) ... ok
+test_trace_and_results_are_written (tests.test_lookup.RunTest.test_trace_and_results_are_written) ... ok
+test_plan_never_overwrites_an_existing_plan (tests.test_lookup.SafetyTest.test_plan_never_overwrites_an_existing_plan) ... ok
+test_plan_refuses_a_capture_whose_board_list_was_not_usable (tests.test_lookup.SafetyTest.test_plan_refuses_a_capture_whose_board_list_was_not_usable) ... ok
+test_plan_refuses_paths_outside_the_project (tests.test_lookup.SafetyTest.test_plan_refuses_paths_outside_the_project) ... ok
+test_run_refuses_a_plan_that_names_one_address_twice (tests.test_lookup.SafetyTest.test_run_refuses_a_plan_that_names_one_address_twice) ... ok
+test_run_stops_at_the_first_too_many_requests_answer (tests.test_lookup.SafetyTest.test_run_stops_at_the_first_too_many_requests_answer) ... ok
+test_a_finished_run_exits_0_and_a_failure_run_exits_3 (tests.test_cli.CliTest.test_a_finished_run_exits_0_and_a_failure_run_exits_3) ... ok
+test_a_malformed_approval_stops_before_anything_runs (tests.test_cli.CliTest.test_a_malformed_approval_stops_before_anything_runs) ... ok
+test_a_pause_file_stops_a_board_run_before_any_request (tests.test_cli.CliTest.test_a_pause_file_stops_a_board_run_before_any_request) ... FAIL
+test_an_invalid_run_id_never_makes_the_cli_look_outside_the_project (tests.test_cli.CliTest.test_an_invalid_run_id_never_makes_the_cli_look_outside_the_project) ... ok
+test_boards_lists_every_configured_endpoint (tests.test_cli.CliTest.test_boards_lists_every_configured_endpoint) ... ok
+test_verify_checks_each_raw_body_against_its_recorded_hash (tests.test_cli.CliTest.test_verify_checks_each_raw_body_against_its_recorded_hash) ... ok
+
+======================================================================
+FAIL: test_a_pause_file_stops_the_run_before_any_request (tests.test_lookup.RunTest.test_a_pause_file_stops_the_run_before_any_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup.py", line 274, in test_a_pause_file_stops_the_run_before_any_request
+    self.assertEqual(result["status"], "refused")
+AssertionError: 'incomplete' != 'refused'
+- incomplete
++ refused
+
+
+======================================================================
+FAIL: test_a_pause_file_stops_a_board_run_before_any_request (tests.test_cli.CliTest.test_a_pause_file_stops_a_board_run_before_any_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_cli.py", line 57, in test_a_pause_file_stops_a_board_run_before_any_request
+    self.assertEqual(code, 1, out)
+AssertionError: 0 != 1 : run R1: finished — every board was usable
+  greenhouse/anthropic                     usable                 jobs=1 baseline
+  greenhouse/databricks                    usable                 jobs=1 baseline
+  ashby/linear                             usable                 jobs=1 baseline
+  used 3 boards, 3 requests, 0.75 s; state advanced: True
+  evidence: runs/R1/ (results.md, trace.md, raw/)
+
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.156s
+
+FAILED (failures=2)
+plan L1: 8 lookups planned (seed 20261210, up to 3 per board)
+  greenhouse/anthropic     control              1
+  greenhouse/anthropic     remembered-missing   3
+  greenhouse/databricks    control              1
+  greenhouse/databricks    remembered-missing   3
+  written: runs/L1/plan.json
+refused: runs/L1/plan.json exists; a plan is never replaced (use a new run ID)
+refused: the capture has no usable list for greenhouse/databricks; every remembered posting would look missing, so no plan is made
+refused: ../C1: give a path inside the project folder, without '..'
+refused: /etc/hosts: give a path inside the project folder, without '..'
+refused: replay/../../outside.json: give a path inside the project folder, without '..'
+exit=1
+$ python3 -B -W error -m unittest   # whole suite, Python 3.12.7
+Ran 649 tests in 15.379s
+FAILED (failures=2)
+$ python3.10 -B -W error -m unittest   # whole suite, Python 3.10.19
+Ran 649 tests in 15.446s
+FAILED (failures=2)
+$ python3.13 -B -W error -m unittest   # whole suite, Python 3.13.3
+Ran 649 tests in 14.404s
+FAILED (failures=2)
+$ python3.14 -B -W error -m unittest   # whole suite, Python 3.14.6
+Ran 649 tests in 15.042s
+FAILED (failures=2)

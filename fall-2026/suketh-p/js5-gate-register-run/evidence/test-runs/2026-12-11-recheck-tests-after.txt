@@ -1,0 +1,38 @@
+$ date: 2026-12-11 16:14:19 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_recheck -v   # the recheck tests, 2 of them written after the code for sweep 7's survivors; code at 93b465b1
+test_the_project_root_is_the_js5_folder (tests.test_recheck.AfterTheCodeTest.test_the_project_root_is_the_js5_folder) ... ok
+test_the_saved_receipt_ends_with_a_newline (tests.test_recheck.AfterTheCodeTest.test_the_saved_receipt_ends_with_a_newline) ... ok
+test_a_changed_location_sends_a_revised_proposal_back_to_the_approver (tests.test_recheck.RecheckTest.test_a_changed_location_sends_a_revised_proposal_back_to_the_approver) ... ok
+test_a_lookup_with_no_answer_is_not_open (tests.test_recheck.RecheckTest.test_a_lookup_with_no_answer_is_not_open) ... ok
+test_a_lookup_with_no_answer_shows_no_http_status (tests.test_recheck.RecheckTest.test_a_lookup_with_no_answer_shows_no_http_status) ... ok
+test_a_posting_no_longer_served_is_not_open (tests.test_recheck.RecheckTest.test_a_posting_no_longer_served_is_not_open) ... ok
+test_a_posting_the_run_did_not_look_up_is_not_looked_up (tests.test_recheck.RecheckTest.test_a_posting_the_run_did_not_look_up_is_not_looked_up) ... ok
+test_an_answer_that_does_not_match_its_trace_is_refused (tests.test_recheck.RecheckTest.test_an_answer_that_does_not_match_its_trace_is_refused) ... ok
+test_an_answer_that_names_another_posting_is_not_this_posting (tests.test_recheck.RecheckTest.test_an_answer_that_names_another_posting_is_not_this_posting) ... ok
+test_an_open_record_with_no_saved_answer_is_refused (tests.test_recheck.RecheckTest.test_an_open_record_with_no_saved_answer_is_refused) ... ok
+test_each_changed_field_is_named_in_order (tests.test_recheck.RecheckTest.test_each_changed_field_is_named_in_order) ... ok
+test_each_posting_gets_one_line_on_screen_and_on_the_page (tests.test_recheck.RecheckTest.test_each_posting_gets_one_line_on_screen_and_on_the_page) ... ok
+test_postings_that_come_back_the_same_leave_the_proposal_standing (tests.test_recheck.RecheckTest.test_postings_that_come_back_the_same_leave_the_proposal_standing) ... ok
+test_the_command_writes_the_receipt_and_its_page_once (tests.test_recheck.RecheckTest.test_the_command_writes_the_receipt_and_its_page_once) ... ok
+test_the_module_runs_as_a_command (tests.test_recheck.RecheckTest.test_the_module_runs_as_a_command) ... ok
+test_the_receipt_names_the_proposal_by_its_fingerprint_and_the_run (tests.test_recheck.RecheckTest.test_the_receipt_names_the_proposal_by_its_fingerprint_and_the_run) ... ok
+test_the_receipt_records_the_later_lookup_and_both_content_hashes (tests.test_recheck.RecheckTest.test_the_receipt_records_the_later_lookup_and_both_content_hashes) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.074s
+
+OK
+exit=0
+$ python3 -B -W error -m unittest   # whole suite, Python 3.12.7
+Ran 647 tests in 15.746s
+OK
+$ python3.10 -B -W error -m unittest   # whole suite, Python 3.10.19
+Ran 647 tests in 16.154s
+OK
+$ python3.13 -B -W error -m unittest   # whole suite, Python 3.13.3
+Ran 647 tests in 14.222s
+OK
+$ python3.14 -B -W error -m unittest   # whole suite, Python 3.14.6
+Ran 647 tests in 14.689s
+OK

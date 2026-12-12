@@ -1,0 +1,29 @@
+$ date: 2026-12-11 11:22:14 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_propose -v   # GREEN: jobwatch/propose.py written
+test_queue_then_proposal_write_their_files_and_print_the_fingerprint (tests.test_propose.CommandTest.test_queue_then_proposal_write_their_files_and_print_the_fingerprint) ... ok
+test_a_batch_past_the_end_of_the_queue_is_refused (tests.test_propose.ProposalTest.test_a_batch_past_the_end_of_the_queue_is_refused) ... ok
+test_a_smaller_batch_takes_only_the_named_postings_of_that_batch (tests.test_propose.ProposalTest.test_a_smaller_batch_takes_only_the_named_postings_of_that_batch) ... ok
+test_batch_1_is_the_first_eight_in_the_queue_with_the_rest_deferred (tests.test_propose.ProposalTest.test_batch_1_is_the_first_eight_in_the_queue_with_the_rest_deferred) ... ok
+test_each_posting_carries_its_checks_from_the_capture_and_the_latest_lookups (tests.test_propose.ProposalTest.test_each_posting_carries_its_checks_from_the_capture_and_the_latest_lookups) ... ok
+test_the_scope_names_boards_capture_filter_persona_and_queue (tests.test_propose.ProposalTest.test_the_scope_names_boards_capture_filter_persona_and_queue) ... ok
+test_the_queue_is_every_posting_the_agent_does_not_skip_in_rank_order (tests.test_propose.QueueTest.test_the_queue_is_every_posting_the_agent_does_not_skip_in_rank_order) ... ok
+test_the_queue_records_what_it_was_made_from (tests.test_propose.QueueTest.test_the_queue_records_what_it_was_made_from) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.106s
+
+OK
+exit=0
+$ python3 -B -W error -m unittest   # whole suite, Python 3.12.7
+Ran 591 tests in 13.585s
+OK
+$ python3.10 -B -W error -m unittest   # whole suite, Python 3.10.19
+Ran 591 tests in 14.497s
+OK
+$ python3.13 -B -W error -m unittest   # whole suite, Python 3.13.3
+Ran 591 tests in 13.926s
+OK
+$ python3.14 -B -W error -m unittest   # whole suite, Python 3.14.6
+Ran 591 tests in 14.371s
+OK

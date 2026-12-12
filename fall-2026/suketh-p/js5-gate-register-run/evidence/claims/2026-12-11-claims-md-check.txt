@@ -1,0 +1,30 @@
+$ date: 2026-12-11 16:35:07 EST
+$ python3 --version: Python 3.12.7
+$ git show e5d13aaa:./REPORT.md | cmp - claims/REPORT-v0.md   # the v0 copy is byte-identical to the frozen v0
+exit=0
+$ python3 -I - <<'EOF'   # CLAIMS.md's two Mermaid blocks against the check's own drawings, and its links
+import re, subprocess, sys
+from pathlib import Path
+text = Path("CLAIMS.md").read_text(encoding="utf-8")
+blocks = re.findall(r"^```mermaid\n(.*?)\n```$", text, flags=re.S | re.M)
+def drawn(graph):
+    return subprocess.run([sys.executable, "-I", "checks/claim_graph.py", graph, "--mermaid"],
+                          capture_output=True, text=True, check=True).stdout.rstrip("\n")
+v0, v1 = drawn("claims/graph-v0.json").split("\n"), drawn("claims/graph.json")
+excerpt = blocks[0].split("\n")
+it = iter(v0)
+print("Mermaid blocks in CLAIMS.md:", len(blocks))
+print("block 1, the orphan: its", len(excerpt), "lines appear in order in the v0 drawing:", all(line in it for line in excerpt))
+print("block 2, the v1 graph: equal to the v1 drawing:", blocks[1] == v1, f"({len(v1)} characters)")
+prose = re.sub(r"^```.*?^```$", "", text, flags=re.S | re.M)
+links = re.findall(r"\]\(([^)#]+)\)", prose)
+missing = [link for link in links if not Path(link).exists()]
+print("links outside code blocks:", len(links), "missing:", missing or "none")
+sys.exit(0 if len(blocks) == 2 and blocks[1] == v1 and not missing else 1)
+EOF
+Mermaid blocks in CLAIMS.md: 2
+block 1, the orphan: its 7 lines appear in order in the v0 drawing: True
+block 2, the v1 graph: equal to the v1 drawing: True (29198 characters)
+links outside code blocks: 7 missing: none
+exit=0
+$ finished: 2026-12-11 16:35:07 EST

@@ -1,0 +1,20 @@
+(base) <user>@<host> js5-gate-register-run % python3 -B -m jobwatch.decide --proposal proposals/P-2026-12-11-1.json --decision-id D-2026-12-11-1 --verdict approve --fingerprint 0e6adf12fbe3142d2a24f533b959274353b83012e2249a23089c649d5fdc47f5
+gate P-2026-12-11-1: ESCALATED
+  - greenhouse/anthropic 4613568008: sponsorship wording is hedged; the approver reads the full passage and may ask the employer's recruiting team
+  - greenhouse/anthropic 5198108008: sponsorship wording is hedged; the approver reads the full passage and may ask the employer's recruiting team
+  - greenhouse/anthropic 5224564008: sponsorship wording is hedged; the approver reads the full passage and may ask the employer's recruiting team
+  - greenhouse/anthropic 5364804008: sponsorship wording is hedged; the approver reads the full passage and may ask the employer's recruiting team
+  - greenhouse/anthropic 5424111008: sponsorship wording is hedged; the approver reads the full passage and may ask the employer's recruiting team
+  - greenhouse/anthropic 5437172008: sponsorship wording is hedged; the approver reads the full passage and may ask the employer's recruiting team
+  - greenhouse/anthropic 5462966008: sponsorship wording is hedged; the approver reads the full passage and may ask the employer's recruiting team
+  - greenhouse/databricks 8546367002: sponsorship unknown and not acknowledged in the decision
+  decision saved: proposals/decisions/D-2026-12-11-1.json
+  receipt: proposals/decisions.jsonl
+(base) <user>@<host> js5-gate-register-run % python3 -B -m jobwatch.decide --proposal proposals/P-2026-12-11-2.json --decision-id D-2026-12-11-2 --verdict approve --fingerprint dff876248fc99739d9b16b11d2399dcb331bab6a1e58d3f05796e58bc492c81b --acknowledge "greenhouse/databricks 8546367002"
+gate P-2026-12-11-2: APPROVED
+  decision saved: proposals/decisions/D-2026-12-11-2.json
+  published: approved/P-2026-12-11-2.md
+  receipt: proposals/decisions.jsonl
+(base) <user>@<host> js5-gate-register-run % python3 -B -m jobwatch.decide --proposal proposals/P-2026-12-11-2.json --decision-id D-2026-12-11-2 --verdict refuse --fingerprint dff876248fc99739d9b16b11d2399dcb331bab6a1e58d3f05796e58bc492c81b
+refused: proposals/decisions/D-2026-12-11-2.json exists; a decision ID is single-use
+(base) <user>@<host> js5-gate-register-run %

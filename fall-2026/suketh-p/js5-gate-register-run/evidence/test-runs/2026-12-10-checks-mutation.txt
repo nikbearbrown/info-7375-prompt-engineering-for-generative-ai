@@ -1,0 +1,22 @@
+$ date: 2026-12-10 22:20:02 EST
+$ git log -1 --format=%h -- checks/: 66e94539
+$ python3 -B evidence/test-runs/mutate_checks.py   # Python 3.12.7
+checks/validate_packet.py
+  no code-block handling         -> caught
+  same level is not a sibling    -> caught
+  end of file is not empty       -> caught
+  no length check                -> caught
+  no outside-the-packet check    -> caught
+checks/packet_links.py
+  no same-document anchors       -> caught
+  branches count as pinned       -> caught
+  any repository accepted        -> caught
+  git show failure ignored       -> caught
+  web links read as paths        -> caught
+  links may leave the folder     -> caught
+  anchor kept on file links      -> caught
+  empty phrase accepted          -> caught
+  unrecorded links accepted      -> caught
+  stale entries accepted         -> caught
+  whitespace not collapsed       -> caught
+exit=0

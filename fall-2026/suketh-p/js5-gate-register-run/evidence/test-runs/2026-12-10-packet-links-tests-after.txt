@@ -1,0 +1,47 @@
+$ date: 2026-12-10 22:40:38 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_packet_links -v
+test_a_github_link_to_a_branch_is_not_pinned (tests.test_packet_links.PacketLinksTest.test_a_github_link_to_a_branch_is_not_pinned) ... ok
+test_a_github_link_to_a_repository_this_clone_does_not_track_fails (tests.test_packet_links.PacketLinksTest.test_a_github_link_to_a_repository_this_clone_does_not_track_fails) ... ok
+test_a_heading_anchor_on_a_file_link_opens_the_file (tests.test_packet_links.PacketLinksTest.test_a_heading_anchor_on_a_file_link_opens_the_file) ... ok
+test_a_link_to_a_heading_in_the_same_document_reads_that_document (tests.test_packet_links.PacketLinksTest.test_a_link_to_a_heading_in_the_same_document_reads_that_document) ... ok
+test_a_link_with_no_recorded_phrase_fails (tests.test_packet_links.PacketLinksTest.test_a_link_with_no_recorded_phrase_fails) ... ok
+test_a_missing_target_fails (tests.test_packet_links.PacketLinksTest.test_a_missing_target_fails) ... ok
+test_a_phrase_the_target_does_not_contain_fails (tests.test_packet_links.PacketLinksTest.test_a_phrase_the_target_does_not_contain_fails) ... ok
+test_a_pinned_github_link_is_opened_at_its_commit (tests.test_packet_links.PacketLinksTest.test_a_pinned_github_link_is_opened_at_its_commit) ... ok
+test_a_pinned_link_whose_commit_lacks_the_phrase_fails (tests.test_packet_links.PacketLinksTest.test_a_pinned_link_whose_commit_lacks_the_phrase_fails) ... ok
+test_a_pinned_path_that_the_commit_does_not_have_fails (tests.test_packet_links.PacketLinksTest.test_a_pinned_path_that_the_commit_does_not_have_fails) ... ok
+test_a_recorded_link_that_is_not_in_the_document_fails (tests.test_packet_links.PacketLinksTest.test_a_recorded_link_that_is_not_in_the_document_fails) ... ok
+test_a_relative_link_out_of_the_assignment_folder_fails (tests.test_packet_links.PacketLinksTest.test_a_relative_link_out_of_the_assignment_folder_fails) ... ok
+test_a_relative_link_whose_target_says_the_phrase_passes (tests.test_packet_links.PacketLinksTest.test_a_relative_link_whose_target_says_the_phrase_passes) ... ok
+test_an_empty_phrase_fails (tests.test_packet_links.PacketLinksTest.test_an_empty_phrase_fails) ... ok
+test_links_json_that_does_not_parse_is_a_usage_error (tests.test_packet_links.PacketLinksTest.test_links_json_that_does_not_parse_is_a_usage_error) ... ok
+test_other_web_links_are_listed_as_not_opened (tests.test_packet_links.PacketLinksTest.test_other_web_links_are_listed_as_not_opened) ... ok
+test_the_last_line_counts_each_kind_of_link (tests.test_packet_links.PacketLinksTest.test_the_last_line_counts_each_kind_of_link) ... ok
+test_the_packet_folder_must_be_the_one_argument (tests.test_packet_links.PacketLinksTest.test_the_packet_folder_must_be_the_one_argument) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.875s
+
+OK
+exit=0
+
+$ python3 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.12.7
+Ran 491 tests in 12.277s
+OK
+exit=0
+
+$ python3.10 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.10.19
+Ran 491 tests in 12.438s
+OK
+exit=0
+
+$ python3.13 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.13.3
+Ran 491 tests in 11.708s
+OK
+exit=0
+
+$ python3.14 -B -W error -m unittest 2>&1 | grep -E '^(Ran|OK|FAILED)'   # whole suite, Python 3.14.6
+Ran 491 tests in 12.353s
+OK
+exit=0

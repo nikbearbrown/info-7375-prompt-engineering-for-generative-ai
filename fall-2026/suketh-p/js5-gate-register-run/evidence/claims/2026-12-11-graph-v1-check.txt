@@ -1,0 +1,56 @@
+$ date: 2026-12-11 16:31:24 EST
+$ python3 --version: Python 3.12.7
+$ python3 -I checks/claim_graph.py claims/graph.json   # REPORT.md v1, each claim traced by Claude Code
+SUPPORTED C01: Tracing its 45 claims to their records found 2 with no record and 6 that their records did not state.
+SUPPORTED C02: The student approved every request below in writing beforehand, for its run ID and its request cap
+SUPPORTED C03: R3, `2026-12-11-live-1`, 09:42:38 to 09:42:40: three board requests, each answered HTTP 200.
+SUPPORTED C04: Anthropic listed 707 postings, Databricks 809 and Linear 31: 1,547 in all.
+SUPPORTED C05: The run ended "incomplete" on purpose: no approval was given to save the memory, so the memory file was not written.
+SUPPORTED C06: R4, `2026-12-11-lookups-1`, 09:43:15 to 09:43:46: 32 lookups, each at one posting's own address.
+SUPPORTED C07: The 2 controls, postings the capture still listed, answered 200 and named themselves.
+SUPPORTED C08: The 30 postings that the memory remembered and the capture no longer listed each answered 404.
+SUPPORTED C09: R5, `2026-12-11-shortlist-1`, from 11:27:38 (its trace runs from 2026-12-11T16:27:38Z to 2026-12-11T16:27:46Z): the 8 postings of the queue's first batch, each looked up at its own address.
+SUPPORTED C10: All 8 answered 200 and named the planned posting.
+SUPPORTED C11: R6, `2026-12-11-recheck-1`, 16:06:44 to 16:06:51: the same 8 addresses as R5, in the same order, rechecked once.
+SUPPORTED C12: Its trace starts at 2026-12-11T21:06:44Z, more than 3 hours after the gate decision at 2026-12-11T16:37:09Z, as the approval required.
+SUPPORTED C13: All 8 answered 200 again, each naming the planned posting.
+SUPPORTED C14: R1 and R2, approved for 2026-12-10, did not run: the student's failure prediction had not arrived, and no request was to run before it.
+SUPPORTED C15: The challenge set is 12 postings that the student labelled keep or skip before any verdict was computed on them.
+SUPPORTED C16: The agent skipped 8 of the 12 (66.7%) and escalated the other 4 to the student.
+SUPPORTED C17: It kept no posting the student labelled skip, and skipped none the student labelled keep.
+SUPPORTED C18: The filter alone, the student's JS3 filter in its v0.2 form, kept 5 of the 12, and the student had labelled 3 of those 5 skip.
+SUPPORTED C19: The checks added in JS5 skipped one of the three and escalated the other two on hedged sponsorship wording.
+SUPPORTED C20: For E01, the one skipped, the agent's reason is "authorization mismatch (citizen-or-clearance)": the posting says U.S. citizenship and eligibility for a U.S. government secret clearance are required.
+SUPPORTED C21: Over the whole run the agent held 1,830 postings: the 1,547 the capture listed, and the remembered postings that today's capture no longer lists, 30 of them looked up and 253 not.
+SUPPORTED C22: It skipped 1,547 (84.5%), escalated 29, deferred 253 and kept 1.
+SUPPORTED C23: The 253 deferred postings are remembered ones that were not looked up.
+SUPPORTED C24: The 30 postings the agent did not skip form the queue, in the filter's rank order, in batches of 8
+SUPPORTED C25: Proposal P-2026-12-11-1 put the first batch of 8 to the gate.
+SUPPORTED C26: Seven of the 8 carry hedged sponsorship wording, which the gate always escalates.
+SUPPORTED C27: The gate's check at 11:30:56 escalated it.
+SUPPORTED C28: The student approved it (D-2026-12-11-1, decided at 2026-12-11T16:37:02Z), and the gate escalated it again: an approval cannot override hedged wording.
+SUPPORTED C29: Nothing was published.
+SUPPORTED C30: Proposal P-2026-12-11-2 put the batch's eighth posting to the gate alone: Databricks 8546367002, AI Engineer – Forward Deployed Engineering (AI FDE), in the United States, paying $182,000 — $250,208 USD, and silent about sponsorship.
+SUPPORTED C31: The student approved it and acknowledged the silence (D-2026-12-11-2, decided at 2026-12-11T16:37:09Z).
+SUPPORTED C32: The gate approved it and published `approved/P-2026-12-11-2.md`, once.
+SUPPORTED C33: A second decision under the ID D-2026-12-11-2 was refused: a decision ID is single-use.
+SUPPORTED C34: The one approved posting was live when it was approved
+SUPPORTED C35: it answered 200 at its own address at 2026-12-11T16:27:45Z, and the decision at 2026-12-11T16:37:09Z came inside the 6-hour limit.
+SUPPORTED C36: The recheck receipts compare R6 with both proposals (`proposals/rechecks/`).
+SUPPORTED C37: Every posting in both came back unchanged: open, naming itself, with the content hash the decisions were made on.
+SUPPORTED C38: The approved posting answered at 2026-12-11T21:06:51Z, so no revised proposal goes back to the student.
+SUPPORTED C39: Before any live request, the student predicted (`failure/PREDICTION.md`, committed at 09:42:07) that a lookup could record a posting as open on a valid answer for a different posting, and that comparing the planned ID with the ID inside the saved answer would catch it.
+SUPPORTED C40: At 11:44:15 the failure was triggered on purpose, in a labelled copy of R5 (`failure/planted/`).
+SUPPORTED C41: The saved answer for Databricks 8546367002 was replaced by R4's answer for Databricks 8324875002, the trace was given that answer's SHA-256, and the record still said open.
+SUPPORTED C42: The lookup check (`checks/lookup_check.py`, which imports nothing from the agent) flagged the record, named both postings, and failed with exit 1.
+SUPPORTED C43: The same check passes R4 (32 records), R5 (8) and R6 (8).
+SUPPORTED C44: The gate did not catch the planted record: it deferred that proposal only because no decision had been made and the silence was not acknowledged.
+SUPPORTED C45: The recovery followed the student's prediction.
+SUPPORTED C46: At 16:02:45 the proposal was rebuilt from R5's own answer for 8546367002 (P-PLANTED-2026-12-11-2), and the lookup check, rerun on that evidence, passed.
+SUPPORTED C47: The student approved the rebuilt proposal (D-PLANTED-2026-12-11-2, decided at 2026-12-11T21:24:17Z), and the gate published it under `failure/planted/approved/`, citing the matching answer.
+SUPPORTED C48: the persona, Alex Morgan, is fictional.
+SUPPORTED C49: the board no longer serves it at that address, which is not the same as the job being filled.
+SUPPORTED C50: under APPROVAL.md the student reviews the full wording of each hedged passage.
+SUPPORTED C51: the run covers Anthropic and Databricks on Greenhouse and Linear on Ashby.
+claims: 51 supported, 0 not supported
+exit=0

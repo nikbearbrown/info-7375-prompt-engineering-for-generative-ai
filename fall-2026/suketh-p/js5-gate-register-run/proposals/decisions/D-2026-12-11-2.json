@@ -1,0 +1,45 @@
+{
+ "decision_id": "D-2026-12-11-2",
+ "approver": "Suketh Reddy Produtoor",
+ "verdict": "approve",
+ "proposal_id": "P-2026-12-11-2",
+ "fingerprint": "dff876248fc99739d9b16b11d2399dcb331bab6a1e58d3f05796e58bc492c81b",
+ "scope": {
+  "boards": [
+   "ashby/linear",
+   "greenhouse/anthropic",
+   "greenhouse/databricks"
+  ],
+  "capture": {
+   "run": "runs/2026-12-11-live-1",
+   "captured_at": {
+    "ashby/linear": "2026-12-11T14:42:39Z",
+    "greenhouse/anthropic": "2026-12-11T14:42:38Z",
+    "greenhouse/databricks": "2026-12-11T14:42:39Z"
+   }
+  },
+  "filter": {
+   "version": "v0.2",
+   "audit": "audit/2026-12-11-live-1-v0.2/audit.jsonl",
+   "sha256": "1bd3871d480ff968d753f3b617deb50dd5abb83d1ac92267dcf974d56088d5a1"
+  },
+  "persona": {
+   "path": "persona/alex_morgan.json",
+   "sha256": "510975d64e94718d0d46bf592db2f3219baaa242e23287434885df2d396fa5b3"
+  },
+  "queue": {
+   "path": "proposals/queue-2026-12-11-live-1.json",
+   "sha256": "8e6f9e573be90032e6b02fbb052987643cfc2cf5f11fd9a27a989969404c9840"
+  },
+  "lookups": [
+   "runs/2026-12-11-lookups-1",
+   "runs/2026-12-11-shortlist-1"
+  ]
+ },
+ "expires_at": "2026-12-12T16:36:22Z",
+ "decided_at": "2026-12-11T16:37:09Z",
+ "acknowledged": [
+  "greenhouse/databricks 8546367002"
+ ],
+ "note": ""
+}

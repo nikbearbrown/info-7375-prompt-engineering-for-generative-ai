@@ -1,0 +1,24 @@
+$ date: 2026-12-11 09:56:14 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_select_eval_candidates -v   # topic wording asserted, before the code shows it
+test_a_group_with_fewer_cases_records_its_actual_count (tests.test_select_eval_candidates.SelectorTest.test_a_group_with_fewer_cases_records_its_actual_count) ... ok
+test_each_candidate_carries_its_source_and_the_passages_to_read (tests.test_select_eval_candidates.SelectorTest.test_each_candidate_carries_its_source_and_the_passages_to_read) ... ERROR
+test_each_group_gets_its_own_cases_up_to_the_student_s_count (tests.test_select_eval_candidates.SelectorTest.test_each_group_gets_its_own_cases_up_to_the_student_s_count) ... ok
+test_the_label_sheet_shows_the_groups_only_in_its_appendix (tests.test_select_eval_candidates.SelectorTest.test_the_label_sheet_shows_the_groups_only_in_its_appendix) ... ok
+test_the_same_inputs_give_the_same_candidates_and_ids (tests.test_select_eval_candidates.SelectorTest.test_the_same_inputs_give_the_same_candidates_and_ids) ... ok
+test_the_selector_imports_only_the_standard_library_and_never_jobwatch (tests.test_select_eval_candidates.SelectorTest.test_the_selector_imports_only_the_standard_library_and_never_jobwatch) ... ok
+
+======================================================================
+ERROR: test_each_candidate_carries_its_source_and_the_passages_to_read (tests.test_select_eval_candidates.SelectorTest.test_each_candidate_carries_its_source_and_the_passages_to_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 159, in test_each_candidate_carries_its_source_and_the_passages_to_read
+    self.assertEqual(by_key["8"]["passages"]["topic"], ["You will touch machine learning once."])
+                     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'topic'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.159s
+
+FAILED (errors=1)
+exit=1

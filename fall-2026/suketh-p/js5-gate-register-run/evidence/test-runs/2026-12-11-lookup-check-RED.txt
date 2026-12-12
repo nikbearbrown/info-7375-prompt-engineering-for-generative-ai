@@ -1,0 +1,86 @@
+$ date: 2026-12-11 11:40:43 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B -W error -m unittest tests.test_lookup_check -v   # RED: checks/lookup_check.py does not exist yet
+test_a_record_whose_address_differs_from_the_plan_is_flagged (tests.test_lookup_check.LookupCheckTest.test_a_record_whose_address_differs_from_the_plan_is_flagged) ... FAIL
+test_a_saved_answer_that_does_not_match_its_trace_hash_is_flagged (tests.test_lookup_check.LookupCheckTest.test_a_saved_answer_that_does_not_match_its_trace_hash_is_flagged) ... FAIL
+test_a_trace_with_more_or_fewer_records_than_the_plan_is_flagged (tests.test_lookup_check.LookupCheckTest.test_a_trace_with_more_or_fewer_records_than_the_plan_is_flagged) ... FAIL
+test_a_valid_200_for_another_posting_recorded_as_open_is_flagged (tests.test_lookup_check.LookupCheckTest.test_a_valid_200_for_another_posting_recorded_as_open_is_flagged) ... FAIL
+test_outcomes_that_agree_with_the_plan_and_the_saved_answers_pass (tests.test_lookup_check.LookupCheckTest.test_outcomes_that_agree_with_the_plan_and_the_saved_answers_pass) ... FAIL
+test_the_script_imports_no_jobwatch_code (tests.test_lookup_check.LookupCheckTest.test_the_script_imports_no_jobwatch_code) ... ERROR
+
+======================================================================
+ERROR: test_the_script_imports_no_jobwatch_code (tests.test_lookup_check.LookupCheckTest.test_the_script_imports_no_jobwatch_code)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_check.py", line 93, in test_the_script_imports_no_jobwatch_code
+    source = SCRIPT.read_text(encoding="utf-8")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/lookup_check.py'
+
+======================================================================
+FAIL: test_a_record_whose_address_differs_from_the_plan_is_flagged (tests.test_lookup_check.LookupCheckTest.test_a_record_whose_address_differs_from_the_plan_is_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_check.py", line 83, in test_a_record_whose_address_differs_from_the_plan_is_flagged
+    self.assertEqual(code, 1, lines)
+AssertionError: 2 != 1 : []
+
+======================================================================
+FAIL: test_a_saved_answer_that_does_not_match_its_trace_hash_is_flagged (tests.test_lookup_check.LookupCheckTest.test_a_saved_answer_that_does_not_match_its_trace_hash_is_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_check.py", line 76, in test_a_saved_answer_that_does_not_match_its_trace_hash_is_flagged
+    self.assertEqual(code, 1, lines)
+AssertionError: 2 != 1 : []
+
+======================================================================
+FAIL: test_a_trace_with_more_or_fewer_records_than_the_plan_is_flagged (tests.test_lookup_check.LookupCheckTest.test_a_trace_with_more_or_fewer_records_than_the_plan_is_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_check.py", line 89, in test_a_trace_with_more_or_fewer_records_than_the_plan_is_flagged
+    self.assertEqual(code, 1, lines)
+AssertionError: 2 != 1 : []
+
+======================================================================
+FAIL: test_a_valid_200_for_another_posting_recorded_as_open_is_flagged (tests.test_lookup_check.LookupCheckTest.test_a_valid_200_for_another_posting_recorded_as_open_is_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_check.py", line 66, in test_a_valid_200_for_another_posting_recorded_as_open_is_flagged
+    self.assertEqual(code, 1, lines)
+AssertionError: 2 != 1 : []
+
+======================================================================
+FAIL: test_outcomes_that_agree_with_the_plan_and_the_saved_answers_pass (tests.test_lookup_check.LookupCheckTest.test_outcomes_that_agree_with_the_plan_and_the_saved_answers_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_check.py", line 55, in test_outcomes_that_agree_with_the_plan_and_the_saved_answers_pass
+    self.assertEqual(code, 0, lines)
+AssertionError: 2 != 0 : []
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.063s
+
+FAILED (failures=5, errors=1)
+exit=1
+$ python3 -B -W error -m unittest   # whole suite, Python 3.12.7
+ERROR: test_the_script_imports_no_jobwatch_code (tests.test_lookup_check.LookupCheckTest.test_the_script_imports_no_jobwatch_code)
+Ran 605 tests in 13.940s
+FAILED (failures=5, errors=1)
+$ python3.10 -B -W error -m unittest   # whole suite, Python 3.10.19
+ERROR: test_the_script_imports_no_jobwatch_code (tests.test_lookup_check.LookupCheckTest)
+Ran 605 tests in 14.569s
+FAILED (failures=5, errors=1)
+$ python3.13 -B -W error -m unittest   # whole suite, Python 3.13.3
+ERROR: test_the_script_imports_no_jobwatch_code (tests.test_lookup_check.LookupCheckTest.test_the_script_imports_no_jobwatch_code)
+Ran 605 tests in 13.563s
+FAILED (failures=5, errors=1)
+$ python3.14 -B -W error -m unittest   # whole suite, Python 3.14.6
+ERROR: test_the_script_imports_no_jobwatch_code (tests.test_lookup_check.LookupCheckTest.test_the_script_imports_no_jobwatch_code)
+Ran 605 tests in 14.331s
+FAILED (failures=5, errors=1)

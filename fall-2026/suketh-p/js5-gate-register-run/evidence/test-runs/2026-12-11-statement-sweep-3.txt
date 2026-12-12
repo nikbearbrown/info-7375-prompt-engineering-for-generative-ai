@@ -1,0 +1,26 @@
+$ date: 2026-12-11 10:05:00 EST
+$ python3 --version: Python 3.12.7
+$ python3 -B evidence/test-runs/sweep_statements.py jobwatch/gate.py checks/select_eval_candidates.py   # code at 73a4eff9
+network blocked in Python (sitecustomize) and by macOS sandbox-exec
+jobwatch/gate.py: 157 statements, each replaced by pass in turn: 153 caught (0 by the 60-second limit), 0 kept on purpose, 4 SURVIVED
+  SURVIVED line 86: _need(isinstance(evidence, dict), f"the {name} check's evidence must be a dict")
+  SURVIVED line 94: _need(isinstance(check, dict), f"the {name} check must be a dict")
+  SURVIVED line 106: _need(isinstance(item, dict), "each posting must be a dict")
+  SURVIVED line 228: return [(DEFER, f"{name}: liveness unverified (checked {checked})")]
+checks/select_eval_candidates.py: 119 statements, each replaced by pass in turn: 108 caught (1 by the 60-second limit), 0 kept on purpose, 11 SURVIVED
+  timed out line 183: picked.append(queues[name].pop(0))
+  SURVIVED line 135: start = max(0, match.start() - 140)
+  SURVIVED line 136: sentence = ("…" if start else "") + sentence[start:start + 300].strip() + "…"
+  SURVIVED line 194: return None
+  SURVIVED line 198: return None
+  SURVIVED line 231: picked.sort(key=lambda p: order(seed, p, "eval:"))
+  SURVIVED line 264: status = (f"not listed in `{inputs['capture']}`. Its own address returned HTTP {c['lookup']['status']} at "
+                      f"{c['lookup']['requested_at']} (`{c['lookup']['raw']}`). The fields below are from "
+                      f"`{inputs['earlier']}`")
+  SURVIVED line 286: lines += ["", "| Group | Wanted | Found | Postings that fit the rule |", "|---|---:|---:|---:|"]
+  SURVIVED line 287: lines += [f"| {group} | {n['wanted']} | {n['found']} | {n['pool']} |" for group, n in counts.items()]
+  SURVIVED line 306: print(f"eval candidates: {len(candidates)} picked (seed {args.seed})")
+  SURVIVED line 309: print(f"  written: {(out / 'candidates.json').as_posix()}, {(out / 'CANDIDATES.md').as_posix()}")
+  SURVIVED line 310: return 0
+exit=1
+$ date (end): 2026-12-11 10:06:34 EST

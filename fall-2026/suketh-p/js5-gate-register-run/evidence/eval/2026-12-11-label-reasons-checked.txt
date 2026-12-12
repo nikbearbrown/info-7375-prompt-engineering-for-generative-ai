@@ -1,0 +1,159 @@
+$ date: 2026-12-11 10:53:43 EST
+$ python3 --version: Python 3.12.7
+# Claude Code's check that the facts each of the student's label reasons cites appear in the saved data.
+# It checks the cited facts only, not the keep or skip judgments, and changes nothing in eval/labels-as-received.txt.
+$ cat check_reasons.py
+import gzip, html, json, re
+cands = {c["eval_id"]: c for c in json.load(open("eval/candidates.json", encoding="utf-8"))["candidates"]}
+terms = {
+    "E01": r"citizen|secret|clearance|eligib", "E02": r"\bSQL\b|reconcil|data quality|security control|pipeline",
+    "E03": r"london|office|in-person|hybrid|relocat", "E04": r"", "E05": r"london|office|relocat|remote",
+    "E06": r"paris|partner", "E07": r"molecul|experiment|validat|\blab\b|wet|biolog|chemist",
+    "E08": r"python|pytorch|distributed|training infra", "E09": r"\bRTL\b|tape-?out|verilog|systemverilog",
+    "E10": r"authori[sz]|sponsor|visa|full-time|full time", "E11": r"sweden|remote|years|stockholm",
+    "E12": r"amsterdam|backend",
+}
+def plain(markup):
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", html.unescape(markup))).split())
+for eid in sorted(cands):
+    c = cands[eid]
+    body = json.loads(gzip.decompress(open(c["source"]["path"], "rb").read()))
+    job = body["jobs"][c["source"]["index"]]
+    text = plain(job.get("content") or job.get("descriptionHtml") or "")
+    loc = (job.get("location") or {}).get("name") if isinstance(job.get("location"), dict) else job.get("location")
+    print(f"=== {eid} {c['board']} {c['key']} | {c['title']} | location field: {loc!r} | listed today: {c['listed_on_capture']}")
+    if c.get("lookup"):
+        print(f"    lookup: HTTP {c['lookup']['status']} at {c['lookup']['requested_at']} {c['lookup']['url']}")
+    if job.get("offices"):
+        print("    offices:", [o.get("name") for o in job["offices"]])
+    if terms[eid]:
+        shown = 0
+        for sentence in re.split(r"(?<=[.!?])\s+", text):
+            if re.search(terms[eid], sentence, re.I) and shown < 7:
+                print("    -", sentence[:260])
+                shown += 1
+$ python3 -I check_reasons.py   # run from the JS5 folder
+=== E01 greenhouse/databricks 8931449002 | AI Engineer – Forward Deployed Engineering (AI FDE), U.S. Public Sector (Federal Focus) | location field: 'Maryland; Virginia; Washington, D.C.' | listed today: True
+    offices: ['Remote - Washington D.C.']
+    - citizenship and eligibility for a U.S.
+    - government secret clearance are required to access classified information.
+    - Candidates with an active Secret or higher clearance are strongly encouraged to apply.
+    - The total compensation package for this position may also include eligibility for annual performance bonus, equity, and the benefits listed above.
+=== E02 greenhouse/anthropic 5462966008 | Security Data Engineer | location field: 'Remote-Friendly (Travel Required) | San Francisco, CA' | listed today: True
+    offices: ['San Francisco, CA']
+    - You set the architecture, agree schemas and interfaces with the teams, operators and vendors that own the sources, build the pipelines, stores and tools, and run what you ship.
+    - Key responsibilities Hardware inventory and chain of custody: own the component-level record of what hardware exists, where it is and who has handled it: the data model, the pipelines that join inventory and custody events from many source systems, change hist
+    - When a review keeps costing people time, you build the tool or agent that retires it Custody workflows and field software: build the workflows and the site and host software that capture custody events as they happen (a receipt, a move, a data wipe, a decommis
+=== E03 greenhouse/anthropic 5445760008 | Applied AI Engineer, Beneficial Deployments (Clinical Development, Rare and Neglected Diseases) | location field: 'London, UK' | listed today: True
+    offices: ['London, UK']
+    - Annual Salary: £225,000 — £255,000 GBP Logistics Minimum education: Bachelor’s degree or an equivalent combination of education, training, and/or experience Required field of study: A field relevant to the role as demonstrated through coursework, training, or 
+    - However, some roles may require more time in our offices.
+    - We offer competitive compensation and benefits, optional equity donation matching, generous vacation and parental leave, flexible working hours, and a lovely office space in which to collaborate with colleagues.
+=== E04 greenhouse/anthropic 5413374008 | Salesforce Developer | location field: 'San Francisco, CA | New York City, NY | Seattle, WA' | listed today: False
+    lookup: HTTP 404 at 2026-12-11T14:43:18Z https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5413374008
+    offices: ['San Francisco, CA']
+=== E05 greenhouse/anthropic 5432575008 | Applied AI Engineer, Startups | location field: 'London, UK' | listed today: True
+    offices: ['London, UK']
+    - Responsibilities Serve as a deep technical advisor to high-growth, tech-forward companies, working alongside them to build innovative use cases that push the boundaries of AI Work hands-on with customer engineering teams: pair programming, architecture reviews
+    - Annual Salary: £225,000 — £255,000 GBP Logistics Minimum education: Bachelor’s degree or an equivalent combination of education, training, and/or experience Required field of study: A field relevant to the role as demonstrated through coursework, training, or 
+    - However, some roles may require more time in our offices.
+    - We offer competitive compensation and benefits, optional equity donation matching, generous vacation and parental leave, flexible working hours, and a lovely office space in which to collaborate with colleagues.
+=== E06 greenhouse/anthropic 5471026008 | Partner Account Manager - France | location field: 'Paris, France' | listed today: False
+    lookup: HTTP 404 at 2026-12-11T14:43:26Z https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5471026008
+    offices: ['Paris, France']
+    - Lieu et déplacements Ce poste est basé à Paris, en France, avec des déplacements à prévoir pour rencontrer les partenaires et les clients.
+    - About the Role This is a critical leadership role responsible for building and scaling Anthropic's consulting, GSIs and AI-native boutique partners in France.
+    - You will be working closely with the sales team to make sure customers are adopting AI through our partners.
+    - Given Anthropic's stage, we need someone who has proven they can take partnerships from zero to scaled revenue engines — someone who has built these relationships from the ground up, not just inherited and managed existing ones.
+    - Responsibilities: Partnerships and execution: You will engage closely with the sales team to understand how partners can support customer Claude adoption You will guide partners in creating repeatable customer solutions that address specific use cases across i
+    - Performance and KPI ownership: Own and drive key performance indicators, partner-influenced revenue, partner delivery, consultants trained and certified Every deal influenced through your partner portfolio must be architected for customer success and long-term
+    - Report on partnership health, progress, and commercial outcomes with data-driven insights Market Development & Brand Building Amplify the Anthropic brand in France strategic partner relationships Develop and execute market-specific GTM strategies adapted to lo
+=== E07 greenhouse/anthropic 5437172008 | Applied AI Engineer, Beneficial Deployments, Life Sciences (Molecular Design) | location field: 'San Francisco, CA | New York City, NY' | listed today: True
+    offices: ['San Francisco, CA']
+    - About the Role We're looking for an Applied AI Engineer to join our Beneficial Deployments, Life Sciences team, focused on using Claude to speed up protein and small-molecule design.
+    - Responsibilities Work with research partners on protein and molecular design end-to-end with Claude, from advising, to prototyping, to writing production code.
+    - Work in a design–make–test loop with wet-lab partners (e.g.
+    - Be an ambassador for Claude in molecular design, from small settings to large conferences.
+    - You Might Be a Good Fit If You Have Hands-on experience applying protein or small-molecule design to real drug development programs, in an AI-first biotech, pharma, a rare-disease non-profit, a research institute, or a translational academic design lab.
+    - Experience with molecular dynamics (system prep, trajectory analysis) or large-scale antibody/immune-repertoire data, and with closing the loop against experimental results from a partner lab.
+    - Deep understanding on how to quantitatively measure success in drug design, experimentally and computationally.
+=== E08 greenhouse/anthropic 4613568008 | Research Engineer, Machine Learning (Reinforcement Learning) | location field: 'San Francisco, CA | New York City, NY' | listed today: True
+    offices: ['New York City, NY', 'San Francisco, CA']
+    - Representative projects: Architect and optimize core reinforcement learning infrastructure, from clean training abstractions to distributed experiment management across GPU clusters.
+    - Implement efficient caching solutions and debug distributed systems to accelerate both training and evaluation workflows.
+    - You may be a good fit if you: Are proficient in Python and async/concurrent programming with frameworks like Trio Have experience with machine learning frameworks (PyTorch, TensorFlow, JAX) Have industry experience in machine learning research Can balance rese
+=== E09 greenhouse/anthropic 5500970008 | Frontend Chip Design Engineer | location field: 'San Francisco, CA' | listed today: True
+    offices: ['San Francisco, CA']
+    - You will drive frontend design: own the micro-architecture, RTL and functionality through all stages of design and delivery, and decide how it gets built.
+    - Key responsibilities Own frontend delivery for the chip, its subsystems, or both; set the quality bar; and decide when the RTL and netlist are ready for release Lead and personally drive micro-architecture design and integration Shape the architecture with our
+=== E10 greenhouse/anthropic 5183044008 | Anthropic Fellows Program, AI Safety & Security | location field: 'London, UK; Ontario, CAN; Remote-Friendly, United States; San Francisco, CA' | listed today: True
+    offices: ['British Columbia, CA', 'London, UK', 'Ontario, CA', 'Remote-Friendly US (Travel Required)', 'San Francisco, CA']
+    - What to expect 4 months of full-time research Direct mentorship from Anthropic researchers Access to a shared workspace (in either Bay Area, California, Toronto, Canada, or London, UK) Connection to the broader AI safety and security research community Weekly 
+    - Across the workstreams, you may be a good fit if you: Are motivated by making sure AI is safe and beneficial for society as a whole Are excited to transition into empirical AI research and would be interested in a full-time role at Anthropic Have a strong tech
+    - economics, social sciences, or cybersecurity) Experience in areas of research or engineering related to their workstream Candidates must be: Fluent in Python programming Available to work full-time on the Fellows program AI Safety Fellows Mentors, research are
+    - Potential mentors include: Nicholas Carlini Keri Warr Evyatar Ben Asher Keane Lucas Newton Cheng On our Alignment Science and Frontier Red Team blogs, you can read about some past Fellows projects, including: AI agents find $4.6M in blockchain smart contract e
+    - Visa Sponsorship: We are not currently able to sponsor visas for fellows.
+    - To participate in the Fellows program, you need to have or independently obtain full-time work authorization in the UK, the US, or Canada.
+    - Program Duration: The program runs for 4 months, full-time.
+=== E11 greenhouse/databricks 8930381002 | AI Forward Deployed Engineer - Sweden | location field: 'Stockholm, Sweden' | listed today: True
+    offices: ['Remote - France']
+    - AI Engineer - FDE (Forward Deployed Engineer) Req ID: CSQ427R334 We welcome remote applicants located near our offices.
+    - Preferred locations: Stockholm, Sweden.
+    - Remote location for candidates to be based in the Sweden region only (not remote from any other country) Mission The AI Forward Deployed Engineering (AI FDE) team is a highly specialised customer-facing AI team at Databricks.
+    - Reporting to: Senior Manager - AI FDE, EMEA The impact you will have: Develop cutting-edge GenAI solutions, incorporating the latest techniques from Databricks AI research to solve customer problems Own production rollouts of consumer and internally facing Gen
+=== E12 greenhouse/databricks 8029666002 | Software Engineer - Backend | location field: 'Amsterdam, Netherlands' | listed today: False
+    lookup: HTTP 404 at 2026-12-11T14:43:33Z https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8029666002
+    offices: ['Amsterdam, Netherlands']
+    - As a software engineer with a backend focus, you will work with your team to build infrastructure and products for the Databricks platform at scale.
+    - The impact you'll have: Our backend teams span many domains across our essential service platforms.
+    - Deliver reliable and high performance services and client libraries for storing and accessing humongous amount of data on cloud storage backends, e.g., AWS S3, Azure Blob Store.
+exit=0
+$ cat check_windows.py
+import gzip, html, json, re
+cands = {c["eval_id"]: c for c in json.load(open("eval/candidates.json", encoding="utf-8"))["candidates"]}
+look = {"E01": r"citizenship", "E02": r"\bSQL\b|reconcil|data quality|quality|security control|controls",
+        "E03": r"25%|in one of our offices", "E09": r"tape|silicon", "E11": r"\byears?\b|experience"}
+def plain(markup):
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", html.unescape(markup))).split())
+for eid, pattern in look.items():
+    c = cands[eid]
+    job = json.loads(gzip.decompress(open(c["source"]["path"], "rb").read()))["jobs"][c["source"]["index"]]
+    text = plain(job.get("content") or "")
+    hits = list(re.finditer(pattern, text, re.I))
+    print(f"=== {eid} {c['key']}: {len(hits)} matches for /{pattern}/")
+    for m in hits[:8]:
+        print("    …" + text[max(0, m.start() - 110):m.end() + 110] + "…")
+$ python3 -I check_windows.py   # run from the JS5 folder
+=== E01 8931449002: 1 matches for /citizenship/
+    …PLEASE NOTE : Due to federal contract requirements and client site access obligations, U.S. citizenship and eligibility for a U.S. government secret clearance are required to access classified information. The pos…
+=== E02 5462966008: 8 matches for /\bSQL\b|reconcil|data quality|quality|security control|controls/
+    …nce verified continuously from records, with tools and AI agents doing the reviews. We favor simple, standard controls and tools that can be verified over elaborate ones. We use Claude throughout our engineering workflow and exp…
+    …dent stores behind it Tools, automation and AI agents: build the tools and agents the team runs on this data: reconciliation, audit evidence exports, custody checks. When a review keeps costing people time, you build the tool or…
+    …and our partners are assessed against, and the posture calculation that decides what a site is cleared to run Data quality: build coverage checks, reconciliation against sources and alerts on a silent or drifting feed, so a wrong or…
+    …, and the posture calculation that decides what a site is cleared to run Data quality: build coverage checks, reconciliation against sources and alerts on a silent or drifting feed, so a wrong or missing record is caught the sam…
+    …s on a silent or drifting feed, so a wrong or missing record is caught the same day; own retention and access controls on the records Integration and reporting: agree schemas and interfaces with the engineers who run the securit…
+    … batch or streaming pipelines and the services around them) and kept them correct: coverage measured, records reconciled against the source, alerts on silence, and a design that expects records to get corrupted or lost Have inte…
+    …m made decisions on and defended them when challenged Have worked hands-on with data about physical assets or security controls: a hardware fleet, data center or supply chain inventory, asset custody, or the control and evidence data of…
+    …it with the teams and vendors whose systems it depends on, and run it as something people use every day Write SQL and at least one general-purpose programming language well Preferred qualifications Experience with asset man…
+=== E03 5445760008: 2 matches for /25%|in one of our offices/
+    …al job level requirements for the position Location-based hybrid policy: Currently, we expect all staff to be in one of our offices at least 25% of the time. However, some roles may require more time in our offices. Visa sponsorship: We do s…
+    …he position Location-based hybrid policy: Currently, we expect all staff to be in one of our offices at least 25% of the time. However, some roles may require more time in our offices. Visa sponsorship: We do sponsor visas!…
+=== E09 5500970008: 5 matches for /tape|silicon/
+    …inference workloads in the world, across multiple hardware platforms. We work from the chip level up with our silicon partners, and we are now deepening that investment by building a custom silicon team. You will drive frontend…
+    …om the chip level up with our silicon partners, and we are now deepening that investment by building a custom silicon team. You will drive frontend design: own the micro-architecture, RTL and functionality through all stages of…
+    …ting-edge chips, and we care just as much about how we build them. This is a role for someone who has shipped silicon, has a realistic relationship with schedules, and is comfortable making consequential calls without a large o…
+    …chitecture with our architects and the teams that run our models Own RTL and functionality end-to-end through tapeout and bring-up, working closely with design verification and physical design experts Own the handoffs to ver…
+    …at that team should look like Minimum qualifications Led frontend design of a chip or major subsystem through tapeout and bring-up, and can speak in detail to the calls you made and what went wrong Hands-on in SystemVerilog …
+=== E11 8930381002: 9 matches for /\byears?\b|experience/
+    …e product and engineering teams to influence priorities and shape the product roadmap What we look for: Min 4 years' experience Experience building GenAI applications, including RAG, multi-agent systems, Text2SQL, fine-tuning…
+    …ct and engineering teams to influence priorities and shape the product roadmap What we look for: Min 4 years' experience Experience building GenAI applications, including RAG, multi-agent systems, Text2SQL, fine-tuning, etc., with…
+    …neering teams to influence priorities and shape the product roadmap What we look for: Min 4 years' experience Experience building GenAI applications, including RAG, multi-agent systems, Text2SQL, fine-tuning, etc., with tools such…
+    … Expertise in deploying production-grade GenAI applications, including evaluation and optimisations Extensive years of hands-on industry data science experience, leveraging common machine learning and data science tools, i.e.…
+    … GenAI applications, including evaluation and optimisations Extensive years of hands-on industry data science experience, leveraging common machine learning and data science tools, i.e. pandas, scikit-learn, PyTorch, etc. Experien…
+    …perience, leveraging common machine learning and data science tools, i.e. pandas, scikit-learn, PyTorch, etc. Experience building production-grade machine learning deployments on AWS, Azure, or GCP Graduate degree in a quantitativ…
+    …ive discipline (Computer Science, Engineering, Statistics, Operations Research, etc.) or equivalent practical experience Experience communicating and/or teaching technical concepts to non-technical and technical audiences alike Pa…
+    …ine (Computer Science, Engineering, Statistics, Operations Research, etc.) or equivalent practical experience Experience communicating and/or teaching technical concepts to non-technical and technical audiences alike Passion for c…
+exit=0
+$ python3 -I -c "import json; print(json.load(open('persona/alex_morgan.json'))['preferences']['location_terms'], json.load(open('persona/alex_morgan.json'))['skills'])"
+['boston', 'new york', 'san francisco', 'seattle', 'united states'] ['python', 'sql', 'spark', 'pytorch', 'aws', 'docker']
+exit=0
