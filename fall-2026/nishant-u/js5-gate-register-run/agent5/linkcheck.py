@@ -7,7 +7,7 @@ For every Markdown link [text](target) in packet/*.md (not inside code, not in L
   - the target must resolve inside --root and be an existing file;
   - "#L12" / "#L12-L20" must name existing lines; any other fragment on a .md target must be the
     GitHub slug of one of its headings;
-  - quoted link text ("..." or “...”) must appear in the linked section, lines, or (no fragment) file,
+  - every quoted part of the link text ("..." or “...”) must appear in the linked section, lines, or (no fragment) file,
     ignoring whitespace runs, "**" and backticks.
 What it does not check: whether the quoted words mean what the packet says they mean. That stays a
 reader's judgment. Standard library only; reads files, never the network.
@@ -23,7 +23,6 @@ LINK = re.compile(r"(?<!!)\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^()\s]+)\)")
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 LINE_FRAG = re.compile(r"^L(\d+)(?:-L(\d+))?$")
-QUOTES = (('"', '"'), ("“", "”"))
 
 
 def _norm(text):
@@ -66,12 +65,12 @@ def _links(text):
             yield n, m.group(1), m.group(2)
 
 
+QUOTED = re.compile(r'"([^"]+)"|“([^”]+)”')
+
+
 def _quoted(text):
-    t = text.strip()
-    for a, b in QUOTES:
-        if len(t) > 2 and t.startswith(a) and t.endswith(b):
-            return t[1:-1]
-    return None
+    """Every quoted part of a link label: 'DOC: "a" and “b”' -> ["a", "b"]."""
+    return [a or b for a, b in QUOTED.findall(text)]
 
 
 def _one(src, label, target, root):
@@ -102,10 +101,12 @@ def _one(src, label, target, root):
             scope, where = lines[start:end], f"section #{frag}"
         else:
             return False, f"fragment #{frag} on a non-Markdown file is not a line anchor"
-    q = _quoted(label)
-    if q is not None and _norm(q) not in _norm("\n".join(scope)):
-        return False, f"quoted text not found in {where}"
-    return True, f"{where}" + (", quoted text found" if q is not None else "")
+    body = _norm("\n".join(scope))
+    quotes = _quoted(label)
+    missing = [q for q in quotes if _norm(q) not in body]
+    if missing:
+        return False, f"quoted text not found in {where}: {missing[0]!r}"
+    return True, where + (f", {len(quotes)} quoted text(s) found" if quotes else "")
 
 
 def check(folder, root):
