@@ -9,7 +9,7 @@ per Markdown link [text](target), skipping links inside code fences and inline c
   - any other fragment on a .md target is the GitHub slug of a heading in that file
     (lowercase; drop characters other than letters, digits, spaces, "-" and "_"; spaces -> "-";
     a repeated slug gets "-1", "-2", ...);
-  - if the link text is quoted ("..." or “...”), the quoted words appear in the linked section (heading
+  - every quoted part of the link text ("..." or “...”, e.g. 'DOC: "the words"') appears in the linked section (heading
     to the next heading of the same or higher level), the linked lines, or, with no fragment, the file.
     Whitespace runs, "**" and backticks are ignored on both sides.
 Every test builds its own temporary folder; nothing touches the network.
@@ -121,6 +121,25 @@ class QuotedText(Folder):
     def test_quoted_text_anywhere_in_a_file_without_fragment(self):
         self.assertTrue(self.one('["second"](../DOC.md)\n')["ok"])
         self.assertFalse(self.one('["not in the file"](../DOC.md)\n')["ok"])
+
+
+class QuotedPartOfALabel(Folder):
+    """Added 2026-12-12 while writing the packet: its links read 'DOC: "words"', not '"words"'."""
+
+    def test_a_quoted_part_after_a_prefix_is_checked(self):
+        self.assertTrue(self.one('[DOC: "detail words"](../DOC.md#results-written-after-the-run)\n')["ok"])
+        r = self.one('[DOC: "other words"](../DOC.md#results-written-after-the-run)\n')
+        self.assertFalse(r["ok"])
+        self.assertIn("text", r["why"])
+
+    def test_every_quoted_part_must_be_there(self):
+        self.assertFalse(self.one('[DOC: "detail words" and "missing words"](../DOC.md)\n')["ok"])
+        self.assertTrue(self.one('[DOC: “detail words” and “second”](../DOC.md)\n')["ok"])
+
+    def test_a_label_without_quotes_checks_no_text(self):
+        r = self.one("[DOC: Results](../DOC.md#results-written-after-the-run)\n")
+        self.assertTrue(r["ok"])
+        self.assertNotIn("quoted", r["why"])
 
 
 class Report(Folder):
