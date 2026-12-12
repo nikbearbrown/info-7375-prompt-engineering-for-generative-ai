@@ -135,10 +135,14 @@ def _saved_jobs(root):
 
 
 def _per_job(root):
+    """The latest saved per-job record that has an HTTP status. Records marked "unchecked" (beyond the
+    per-job budget) carry no status and no time, so they are not liveness evidence and are skipped."""
     latest = {}
     for path in Path(root).glob("runs/*/W-*/checks.json"):
         for r in _load(path):
-            if r.get("key") and (r["key"] not in latest or r["checked_at"] > latest[r["key"]]["checked_at"]):
+            if not r.get("key") or r.get("http_status") is None or not r.get("checked_at"):
+                continue
+            if r["key"] not in latest or r["checked_at"] > latest[r["key"]]["checked_at"]:
                 latest[r["key"]] = r
     return latest
 
