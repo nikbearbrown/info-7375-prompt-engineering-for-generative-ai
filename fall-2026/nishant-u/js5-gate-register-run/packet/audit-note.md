@@ -1,6 +1,6 @@
 # audit-note — Job-Search Agent 5 (nishant-u)
 
-Part of the ten-document packet. Sections marked "to be written by Nishant" are headings only.
+Part of the ten-document packet. Predictions, verdicts, the Gap Account and the sign-off are Nishant U's; the other sections were written by Claude from the records, for Nishant U to review.
 
 ## Predictions before critique
 | # | I predict the reviewer will say… | Where | I expect it to be… |
@@ -82,19 +82,117 @@ The reviewer's findings, in its order and with its labels. The short wording is 
 - **Not predicted:** the other 38 findings, including the approval timing (A1), the Faire email (A3–A5) and the empty decision documents (D5).
 
 ## Evidence-based responses
-to be written by Nishant
+Written by Claude from the records, 2026-12-12, for Nishant U to review.
+- **Defended with records:** B6 ([mutants-report.txt](../runs/2026-12-12-eval/mutants-report.txt): 6 of 6 wrong
+  versions caught); C7 and C8 (both PREMORTEM anchors exist; [LINK-CHECK.md](LINK-CHECK.md) checks targets,
+  anchors and quoted text); D3 (commit times: the prediction and both notes were committed 10:01–10:14 local,
+  before d-01 was recorded at 15:30:29Z, and nothing above the Results has changed since); D6
+  ([notes/notes.jsonl](../notes/notes.jsonl) lines 33 and 35, one commit per worker); C2 (Priya's profile.yml
+  in the Reallocation Engine repo, commit d08afdd); D5 (written after the review, by design).
+- **Checked against the files before a verdict:** A4 (the address is only in 10 raw files, not in notes or
+  memory; absent by luck), A7 (all 8 rebuilt entries carried r6 hashes), A15 (the wider search found 0
+  per-job records for the 8 keys), B7 (PAUSE stops run, propose, evaluate and apply; tests cover run and
+  apply), B8 (only `evaluate` runs the authorization check; 0 restrictions in f915046f,
+  [record](../runs/2026-12-12-eval/authorization-check-f915046f.json)).
 
 ## Failed cases
-to be written by Nishant
+- **My P3 prediction was wrong** (A2). I expected the reviewer's point to be a false positive. `apply`
+  rebuilds from local memory, not from the boards, so a change with no run in between passes the gate.
+- **P1 was not raised.** The reviewer accepted C14's narrowing and only questioned how far the search went
+  (A15).
+- **The controlled failure exposed two gaps:** the gate's refusal was printed but not logged, and the rebuild
+  used r6 body hashes for all 8 entries
+  ([CONTROLLED-FAILURE: Results](../CONTROLLED-FAILURE.md#results-written-after-the-trigger)).
+- **The evaluation set:** E7 was kept instead of skipped, and E9 and E10 were kept instead of deferred
+  ([EVALUATION: Disagreements](../EVALUATION.md#disagreements-stated-plainly)).
+- **My reviews** took about 5 minutes for 8 entries and relied partly on Claude's summaries (A1).
+- **Claude's first C14 search** covered only `runs/*/W-GH/checks.json`. **Claude's first link checker**
+  missed quoted text after a prefix, which was fixed with tests first (f1ff9706, 569eaf96). **Claude's first
+  C2 citation** did not find the profile, which lives outside this folder.
 
 ## Corrections
-to be written by Nishant
+Every correction has a date and keeps the text it replaced:
+- **REGISTER amendments** A5 and B7 (6e3190fa).
+- **CONTROLLED-FAILURE notes** A6, A7 and A8 (6b15702a).
+- **FINAL-REPORT and CLAIMS** A7, A8, A9, A10 and A15 (7856d9e0).
+- **The packet** A10, A11, A13, B1, B2, B7, C1, C3, C4, C5, C6 and C9 (0aba8576).
+- **Code, tests first:** every apply outcome logged (2ad6ff20, fefb1c76); email addresses removed from notes
+  (3afc4417, 2544fb32); defer --entries (f57e0834, 53e09130).
+- **Records:** the D4 demo (706cbd2b), the B6 mutant report (643a717e), the B8 authorization check (df3ccf89).
+- **Nishant U's actions:** revoked d-01 (b8841deb) and deferred the 14 unreviewed keys (745407c0).
 
 ## Unresolved gaps
-to be written by Nishant
+Acknowledged, not fixed:
+- A1: my reviews leaned on summaries, and no record shows reading.
+- A2: apply does not re-read the boards.
+- A3: the Faire address stays in committed raw bodies.
+- A12: no network capture.
+- A14: the d-01 refusal record is relayed.
+- B4: gaps in the outcome log before the fix.
+- B5: the tested code is newer than the code that wrote d-02.
+- B8: no authorization check in propose.
+- B9: E7 and E9 are still eligible, now deferred.
+- B10: defer cannot happen for accepted postings.
+- C10: the sponsorship producer bug.
+- D1: the decisions in CLAIMS have no record.
+- D2: the evaluation ran with an uncommitted CLI fix.
+
+Also open:
+- The r6 body-hash issue in `apply` (C20).
+- The one-"$" pay producer bug (C7).
+- 57 unconfirmed postings from r7 (C17).
+- No per-job check for any of the 8 shortlisted postings (C14).
 
 ## Gap Account
-to be written by Nishant
+*Nishant U's text, 2026-12-12.*
+
+- **Contingent (more evidence would fix it):** the reviewer saw no code, tests, data or git history, so B6, C7/C8, D3 and D6 were false positives that the records answered.
+- **Structural (no document-reader can reach it):** whether I actually read each posting (no record exists, and A1 shows my reviews leaned on summaries); whether a posting is worth Priya's time (seniority tolerance, her priorities); whether an employer really sponsors visas (no posting says, so it needs asking or a DSO); who was at the keyboard when "Nishant U" was typed; and whether a 404 means "closed" or just "moved."
 
 ## Sign-off — Job-Search Agent 5
-to be written by Nishant
+*Nishant U's sign-off, 2026-12-12. The same text is in [README.md](../README.md#sign-off--job-search-agent-5).*
+
+```text
+Sign-off — Job-Search Agent 5
+Checked:      the seven-condition approval predicate plus `paused` and `decision_id` (tests/test_js5_gate.py,
+              tests/test_js5_cli.py); the six wrong versions in APPROVAL.md, each caught
+              (tests/test_js5_mutants.py; runs/2026-12-12-eval/mutants-report.txt, 6 of 6); refuse/defer/
+              escalate/revoke record who decided and both fingerprints (tests/test_js5_outcomes.py,
+              tests/test_js5_who.py); defer --entries (tests/test_js5_defer_entries.py); every apply outcome
+              logged (tests/test_js5_apply_log.py); refused keys excluded from proposals
+              (tests/test_js5_exclusion.py); round-robin order, budget 8 and the reviewed batch
+              (tests/test_js5_attention.py); skip checks and their precedence (tests/test_js5_skips.py,
+              tests/test_js5_precedence.py); PAUSE before any live request (tests/test_js5_cli_run.py);
+              no email address in notes (tests/test_js5_notes_redaction.py); packet links
+              (tests/test_js5_linkcheck.py, packet/LINK-CHECK.md). Full suite: 479 tests, OK, 1 skipped
+              (JS2 symlink case on Windows). Live: the controlled failure (CONTROLLED-FAILURE.md); sandbox:
+              the one-posting fingerprint demo (runs/2026-12-12-d4-sandbox/output.json).
+How:          by hand: my verdicts on the 41 audit findings, the refusal, both approvals, the revoke and
+              the defer; my reviews relied partly on Claude's summaries (A1).
+              by a test written before the code: every test file above was committed failing before its
+              code, but Claude Code wrote the tests from my APPROVAL.md and REGISTER.md; I did not write them.
+              by recomputation (run by Claude Code): the offline rebuild of the d-01 batch (d0279f09…), the
+              per-key r7 report, the searches for the Faire address (A4) and for per-job records (A15), the
+              authorization check over f915046f (B8), the D4 sandbox demo.
+              with Claude's help: the gate code, tests, link checker, FINAL-REPORT, CLAIMS, the packet
+              drafts, and the audit review (a fresh Claude session).
+Cleared by:   APPROVAL.md and REGISTER.md written and approved by Nishant U before the gate code; the JS4
+              PLAN review and this audit by fresh Claude sessions, with every finding judged by Nishant U;
+              review batch 1 refused (E10) by Nishant U; decision d-01 approved by Nishant U, refused by the
+              gate at apply, then revoked by Nishant U; decision d-02 approved by Nishant U and cleared by the
+              gate at apply; 14 entries deferred by Nishant U; tests and code by Claude Code.
+Not checked:  (1) the authorization check is not run by propose or review, only by evaluate (B8);
+              (2) 8 of 8 shortlisted postings have no per-job check in any run (C14);
+              (3) person binding is not enforced: "Nishant U" is a typed name (A10);
+              (4) apply takes body_sha256 from the decision's run, so a later rebuild carries old list
+                  hashes (A7, C20), not fixed;
+              (5) apply rebuilds from local memory and does not re-read the boards (A2);
+              (6) 57 postings from r7 stay unconfirmed, unchecked per job (C17);
+              (7) no network capture shows the agent sends only GETs (A12);
+              (8) the one-"$" pay-range producer bug and the sponsorship producer bug are not fixed (C7, C10);
+              (9) E7 and E9, known false accepts, are still eligible and only deferred (B9).
+Not claiming: that any shortlisted job is open today; that any employer sponsors visas; that the agent
+              judges which jobs are worth applying to; that the 58.3% skip rate holds beyond the 12 chosen
+              cases; that the gate authenticates a person; that I read every posting in full.
+Signed or withheld: Signed: Nishant U, 2026-12-12
+```
