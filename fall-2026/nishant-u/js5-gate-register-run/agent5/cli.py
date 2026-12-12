@@ -1,4 +1,4 @@
-"""python -m agent5 propose | review | approve | apply | refuse | defer | escalate | revoke | evaluate
+"""python -m agent5 propose | review | approve | apply | run | refuse | defer | escalate | revoke | evaluate
 
 Offline only: every command reads saved files and writes only under approved/ (or prints).
 Times default to the current UTC time read here, at the command, and are passed into the gate.
@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from agent5 import attention, evaluate, gate, proposal as proposal_mod
+from agent5 import run as run_mod
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -201,6 +202,20 @@ def cmd_evaluate(a):
             "skip_rate": round(skipped / len(results), 4)})
 
 
+# --- run ----------------------------------------------------------------------------------------
+def cmd_run(a):
+    """A live JS4 run (JS4 budgets from config/budgets.json and PLAN.md, memory/memory.json), through
+    agent5.run.run, which checks PAUSE before any request. Replays stay with python -m agent4."""
+    if not a.live:
+        sys.exit("refused: only --live is supported here; use python -m agent4 run --replay for replays")
+    gate.require_not_paused(a.root)
+    import time
+    from agent4.http import live_get
+    report = run_mod.run(a.root, a.run_id, live_get, time.monotonic, label=a.label, mode="live")
+    _print({k: report.get(k) for k in ("run_id", "label", "exit", "failed_edge", "step_reached", "withheld")}
+           | {"memory": {k: (report.get("memory") or {}).get(k) for k in ("before", "after")}})
+
+
 # --- parser --------------------------------------------------------------------------------------
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m agent5")
@@ -258,6 +273,12 @@ def main(argv=None):
     p.add_argument("--cases")
     p.add_argument("--memory", default="memory/memory.json")
     p.set_defaults(fn=cmd_evaluate)
+
+    p = sub.add_parser("run", help="a live JS4 run behind the PAUSE check")
+    p.add_argument("--live", action="store_true")
+    p.add_argument("--run-id", required=True)
+    p.add_argument("--label", required=True)
+    p.set_defaults(fn=cmd_run)
 
     a = ap.parse_args(argv)
     a.root = Path(a.root).resolve()
