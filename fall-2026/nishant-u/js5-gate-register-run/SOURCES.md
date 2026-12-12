@@ -1,20 +1,18 @@
-# SOURCES — Job-Search Agent 4 (nishant-u)
+# SOURCES — Job-Search Agent 5 (nishant-u)
 
 ## Sources used
-- My JS3 (branch nishant-u-js3, 9174c11), which contains JS1–JS2 and the saved 2026-11-10 board responses.
-- Course chapters 10–12 and the JS4 brief in this repository.
-- Greenhouse Job Board API docs (per-job endpoint) and Ashby public posting API docs, read 2026-11-29.
-- Live public board responses fetched 2026-11-29 (R1, R6), saved verbatim under runs/.
-- The fictional persona Priya Nair (data/resume.example.json), from the Reallocation Engine.
+- My JS4 (branch nishant-u-js4, be526d4), which contains JS1–JS3, copied unchanged.
+- Course chapters 13–15 and the JS5 brief in this repository.
+- Live public board responses fetched 2026-12-12 (run r7), saved verbatim under runs/.
+- Priya Nair's synthetic profile (Reallocation Engine, search/examples/priya-nair, commit d08afdd).
 
 ## What I did
-- Approved PLAN.md v1, its v2 after review, and both dated amendments.
-- Checked each of the 23 review criticisms against PLAN v1 and decided accept/reject.
-- Adopted the premortem predictions before the run; authorized the live runs R1 and R6.
-- Decided the post-run amendment (re-check unconfirmed, deferred checks, round-robin, constructed flag).
-- Reviewed the reports and signed the sign-off.
+- Wrote and approved APPROVAL.md and REGISTER.md before the gate code, the evaluation set's expected outcomes, and the controlled-failure prediction before the trigger.
+- Refused E10 from the first batch; approved d-01; ran the live trigger and apply myself; revoked d-01; read cf124dba's full description, approved d-02 and applied it; deferred the 14 unreviewed entries.
+- Wrote my audit predictions before the review, judged all 41 findings, and wrote the Gap Account, the NARROW decision and the transfer reflection.
+- My reviews relied partly on Claude's summaries (audit A1).
 
 ## What Claude contributed
-- Claude (claude.ai): drafted PLAN.md v1, the evidence matrix and premortem outlines, suggested verdicts on the 23 review criticisms, the amendment decisions, the prompts I gave Claude Code, and the sign-off draft; I checked and approved them.
-- A fresh Claude session (claude -p, no tools, session 1b08dea5…): the first review of PLAN v1 (review/).
-- Claude Code: wrote agent4/ and all JS4 tests; ran R0–R6 and the checks; drafted PLAN v2, EVIDENCE-MATRIX.md, PREMORTEM.md (predictions and results), MEMORY-VERSIONS.md, README.md and FRICTIONAL.md; found that my #21 wording would re-create counterexample #1, that the "new" check wasn't independent, the gaps after the runs, and the replay-path bug in the fresh-clone check.
+- Claude (claude.ai): drafted APPROVAL.md, REGISTER.md, the controlled-failure prediction, the evaluation set, my audit predictions, suggested verdicts on the 41 findings, the Gap Account, decision and reflection drafts, and summaries of the review batches; I checked and approved them.
+- A fresh Claude session (claude -p, no tools, session a55650ad…): the audit review (packet/review/).
+- Claude Code: wrote agent5/, the link checker and all JS5 tests (tests first); ran propose, evaluate, the offline checks, the D4 sandbox demo and the mutant report; drafted FINAL-REPORT.md, CLAIMS.md, the packet documents, the audit-note sections marked as Claude's, README.md and FRICTIONAL.md; found the E1 attribution issue, the apply-uses-old-hashes gap, the unlogged refusal and its own first-draft mistakes.

@@ -156,7 +156,7 @@ python -m agent5 --root runs/scratch-js5 run --live --run-id scratch-live-1 --la
 | The audit note with the Gap Account | [packet/audit-note.md](packet/audit-note.md); the review itself in `packet/review/` |
 | The decision and transfer reflection | [packet/transfer-reflection.md](packet/transfer-reflection.md) |
 | The sign-off | below, and in [packet/audit-note.md](packet/audit-note.md) |
-| SOURCES.md | [SOURCES.md](SOURCES.md) (JS4's, unchanged in JS5) |
+| SOURCES.md | [SOURCES.md](SOURCES.md) (JS5; JS4's is in commit `fb983140`) |
 | FRICTIONAL.md | [FRICTIONAL.md](FRICTIONAL.md) |
 | Evaluation set | [EVALUATION.md](EVALUATION.md); `runs/2026-12-12-eval/` |
 | The approved shortlist | `approved/d-2026-12-12-02.md` (see [packet/artifact.md](packet/artifact.md)) |
