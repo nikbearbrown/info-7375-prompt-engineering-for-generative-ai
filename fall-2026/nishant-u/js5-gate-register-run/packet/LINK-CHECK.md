@@ -1,8 +1,8 @@
 # LINK CHECK — packet/
 
-Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` at 2026-12-12T16:33:46Z. It checks that each target exists, that each anchor or line exists, and that quoted link text is there. It does not check that the words mean what the packet says.
+Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` at 2026-12-12T16:38:00Z. It checks that each target exists, that each anchor or line exists, and that quoted link text is there. It does not check that the words mean what the packet says.
 
-124 links: 124 ok, 0 broken
+136 links: 136 ok, 0 broken
 
 | Source | Target | Result | Detail |
 |---|---|---|---|
@@ -41,6 +41,13 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | audit-note.md:68 | `../SHORTLIST.md#L70` | ok | lines L70, 1 quoted text(s) found |
 | audit-note.md:74 | `../runs/2026-12-12-d4-sandbox/output.json` | ok | file |
 | audit-note.md:76 | `../notes/notes.jsonl` | ok | file |
+| audit-note.md:86 | `../runs/2026-12-12-eval/mutants-report.txt` | ok | file |
+| audit-note.md:87 | `LINK-CHECK.md` | ok | file |
+| audit-note.md:90 | `../notes/notes.jsonl` | ok | file |
+| audit-note.md:96 | `../runs/2026-12-12-eval/authorization-check-f915046f.json` | ok | file |
+| audit-note.md:105 | `../CONTROLLED-FAILURE.md#results-written-after-the-trigger` | ok | section #results-written-after-the-trigger |
+| audit-note.md:107 | `../EVALUATION.md#disagreements-stated-plainly` | ok | section #disagreements-stated-plainly |
+| audit-note.md:153 | `../README.md#sign-off--job-search-agent-5` | ok | section #sign-off--job-search-agent-5 |
 | brief.md:5 | `LINK-CHECK.md` | ok | file |
 | brief.md:11 | `../REGISTER.md#data` | ok | section #data, 1 quoted text(s) found |
 | brief.md:15 | `../REGISTER.md#owner-and-purpose` | ok | section #owner-and-purpose, 1 quoted text(s) found |
@@ -102,7 +109,6 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | plan.md:20 | `gates.md` | ok | file |
 | plan.md:24 | `../REGISTER.md#amendments` | ok | section #amendments |
 | plan.md:25 | `../PLAN.md#stop-conditions-and-refusal-paths` | ok | section #stop-conditions-and-refusal-paths |
-| plan.md:27 | `../FRICTIONAL.md#2026-11-29--r6-the-backlog-is-real-and-incomplete-is-now-the-normal-exit` | ok | section #2026-11-29--r6-the-backlog-is-real-and-incomplete-is-now-the-normal-exit, 1 quoted text(s) found |
 | plan.md:28 | `../APPROVAL.md#the-proposal` | ok | section #the-proposal, 1 quoted text(s) found |
 | plan.md:33 | `../PLAN.md#budgets-per-run-5-8-22` | ok | section #budgets-per-run-5-8-22 |
 | plan.md:34 | `../APPROVAL.md#attention-budget` | ok | section #attention-budget |
@@ -130,3 +136,9 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | pre-mortem.md:18 | `../FINAL-REPORT.md#the-approved-shortlist` | ok | section #the-approved-shortlist |
 | pre-mortem.md:19 | `../CLAIMS.md#the-graph` | ok | section #the-graph |
 | pre-mortem.md:21 | `audit-note.md` | ok | file |
+| transfer-reflection.md:8 | `../CONTROLLED-FAILURE.md#results-written-after-the-trigger` | ok | section #results-written-after-the-trigger, 1 quoted text(s) found |
+| transfer-reflection.md:13 | `audit-note.md#findings-and-my-judgments` | ok | section #findings-and-my-judgments |
+| transfer-reflection.md:18 | `gates.md` | ok | file |
+| transfer-reflection.md:25 | `../CONTROLLED-FAILURE.md#results-written-after-the-trigger` | ok | section #results-written-after-the-trigger |
+| transfer-reflection.md:25 | `../EVALUATION.md#disagreements-stated-plainly` | ok | section #disagreements-stated-plainly |
+| transfer-reflection.md:25 | `../CLAIMS.md#the-orphan-claim-removed-by-narrowing` | ok | section #the-orphan-claim-removed-by-narrowing |

@@ -5,7 +5,7 @@ Part of the ten-document packet. *Nishant U's text, 2026-12-12; record links add
 ## What I will hand to an agent more readily
 I'll delegate more readily: test-first scaffolding and evidence bookkeeping (link checks, claim graphs, fingerprints). Claude Code wrote them reliably, and its own checks caught real problems (the replay-path bug, the unlogged refusal).
 
-Records: [FRICTIONAL: the fresh-clone check found a replay bug](../FRICTIONAL.md#2026-11-29--the-fresh-clone-check-found-a-replay-bug) (JS4); [CONTROLLED-FAILURE: "not written to"](../CONTROLLED-FAILURE.md#results-written-after-the-trigger).
+Records: JS4's FRICTIONAL.md, entry "2026-11-29 — The fresh-clone check found a replay bug", at commit `fb983140`; [CONTROLLED-FAILURE: "not written to"](../CONTROLLED-FAILURE.md#results-written-after-the-trigger).
 
 ## What I will keep practicing myself
 I'll keep practicing myself: reading postings and judging fit. My approvals took about 5 minutes for 8 entries and leaned on summaries (A1).

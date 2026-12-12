@@ -24,7 +24,7 @@ and each claim type has a check that fails differently
   decision, which `apply` then refuses ([REGISTER: Amendments](../REGISTER.md#amendments)).
 - **Halt, defer, refuse** inside a run, as in JS4 ([PLAN: Stop conditions](../PLAN.md#stop-conditions-and-refusal-paths)).
   "Incomplete" is now the normal exit, because the per-job backlog is larger than the budget
-  ([FRICTIONAL: "R6: the backlog is real"](../FRICTIONAL.md#2026-11-29--r6-the-backlog-is-real-and-incomplete-is-now-the-normal-exit)).
+  (JS4's FRICTIONAL.md, entry "2026-11-29 — R6: the backlog is real, and 'incomplete' is now the normal exit", at commit `fb983140`).
 - **Expiry:** [APPROVAL: "48 hours after the proposal is created, or earlier if a later run changes the memory record of any posting on it"](../APPROVAL.md#the-proposal).
   The code enforces the 48 hours directly. It enforces "or earlier" only at `apply`, through the fingerprint,
   because every live run changes `last_seen`.
@@ -46,3 +46,4 @@ and each claim type has a check that fails differently
 Made on Nishant U's verdicts in [audit-note.md](audit-note.md#findings-and-my-judgments). Text as first committed is in commit 91368ec9.
 - **B1.** Before: "a proposal expires 48 hours after creation". APPROVAL's "or earlier" clause was missing.
 - **B7.** Before: "PAUSE in the folder: run and apply refuse". It now matches the code and the REGISTER amendment.
+- **Link fix, 2026-12-12 (after the audit):** FRICTIONAL.md in this folder is now JS5's log, so the R6-backlog link points to JS4's FRICTIONAL.md at commit `fb983140` instead.
