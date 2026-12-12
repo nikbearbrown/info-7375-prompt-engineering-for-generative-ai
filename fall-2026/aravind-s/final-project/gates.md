@@ -80,7 +80,7 @@ Both waited until the run had ended, so each run's record shows the books as the
 
 **Labels.** `evidence/` holds 74 `label.json` files, and all 74 say "typed at a terminal". The first is from 2026-11-06 17:41:29 UTC, the last from 2026-12-04 11:48:49 UTC (a script that reads every `label.json`, run 2026-12-08). The way he labels was his choice on 2026-11-04: "Blind, one run at a time" ([DECISIONS.md](klaxon/docs/DECISIONS.md#L732)). The last is his held-out label: the cause "partly", and the fix fits ([DECISIONS.md](klaxon/docs/DECISIONS.md#L1323)).
 
-**His words for live runs and pushes, from week 9 on.** How the list was made: DECISIONS.md was read from its 2026-11-26 entry, where week 9 was planned, to its end at `06f95af` (lines 1091 to 1372). The last five rows come from its next entries, in `72c4421`, `0e9a687`, `1377e84`, `63bafd7` and `cd6bbe2`. Seven rows, from 2026-12-03 to 2026-12-07, come from records written late, on 2026-12-09, at his calls. Each OK for a run that called a model on his seat, and each OK for a push, is listed. Stack steps with no model call also had his OK, such as "Yes, run it" on 2026-11-29 and on 2026-12-03, and are left out. Earlier OKs are under DECISIONS.md's dated entries, from the first push on 2026-10-11 ([DECISIONS.md](klaxon/docs/DECISIONS.md#L57)).
+**His words for live runs and pushes, from week 9 on.** How the list was made: DECISIONS.md was read from its 2026-11-26 entry, where week 9 was planned, to its end at `06f95af` (lines 1091 to 1372). The last six rows come from its next entries, in `72c4421`, `0e9a687`, `1377e84`, `63bafd7`, `cd6bbe2` and `9ce6d80`. Seven rows, from 2026-12-03 to 2026-12-07, come from records written late, on 2026-12-09, at his calls. Each OK for a run that called a model on his seat, and each OK for a push, is listed. Stack steps with no model call also had his OK, such as "Yes, run it" on 2026-11-29 and on 2026-12-03, and are left out. Earlier OKs are under DECISIONS.md's dated entries, from the first push on 2026-10-11 ([DECISIONS.md](klaxon/docs/DECISIONS.md#L57)).
 
 | Date (UTC) | His words | What it allowed | Record |
 |---|---|---|---|
@@ -115,6 +115,7 @@ Both waited until the run had ended, so each run's record shows the books as the
 | 2026-12-09 | "Yes, fix and push" | `main` from `0e9a687` to `1377e84`: README line 11 | [DECISIONS.md](klaxon/docs/DECISIONS.md), "README line 11" |
 | 2026-12-09 | "Yes, commit and push" | `main` from `1377e84` to `63bafd7`: the packet's notes in STATUS, DECISIONS and STUDY-NOTES | [DECISIONS.md](klaxon/docs/DECISIONS.md), "the packet's notes" |
 | 2026-12-09 | "Yes, commit and push" | `main` from `63bafd7` to `cd6bbe2`: his calls on the packet's findings, and the seven push records written late | [DECISIONS.md](klaxon/docs/DECISIONS.md), "the calls' notes, pushed" |
+| 2026-12-12 | "Yes, commit and push" | `main` from `cd6bbe2` to `9ce6d80`: the notes on the committed drafts, and Klaxon described as "a project for Northeastern University" | [L1456](klaxon/docs/DECISIONS.md#L1456) |
 
 ## 4. Limits
 

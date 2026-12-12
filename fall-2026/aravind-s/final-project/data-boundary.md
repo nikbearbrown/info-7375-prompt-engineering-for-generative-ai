@@ -116,4 +116,4 @@ The [action-surface-map.md](action-surface-map.md) has to stay inside this bound
 - Inference to confirm: STATUS.md:1162 records that the held-out file "was read" on 2026-12-04, not in which tool. Row 11 says a coding session read it, so its text reached the model provider.
 - Not verified: the provider's retention for his seat; what Claude Code adds to each prompt; what else the raw recording shows, and whether the film's review viewed any of its frames beyond those in the cuts.
 - From the drafting session's own record, not a Klaxon file: the film's second review ran in a Claude Code session and viewed frames as images (row 14). Aravind to confirm.
-- Left out: two folders in the repo that DECISIONS.md:1033 keeps out of this course's materials. The packet's copy of Klaxon will hold them unless he decides otherwise.
+- Left out: two folders in the repo that DECISIONS.md:1033 keeps out of the Claude-only results. The packet's copy of Klaxon will hold them unless he decides otherwise.
