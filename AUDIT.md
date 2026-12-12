@@ -170,7 +170,27 @@ stores only "liveness": "live". Genuine.
 
 ## Gap Account
 
-⟨ETHAN: what a reviewer like this one can never reach, in your own words.⟩
+**What a reviewer like this one can never reach.**
+
+The reviewer can open every file in my repo, so any claim my records don't back up is within its reach. What it can't reach is anything I never wrote down, or anything that exists outside the repo:
+
+- **Whether these jobs are right for Evan, or for me.**
+  My records can show that a posting met my rules, answered 200 and scored 69. They can't show whether the team is good, the commute is workable, the pay is fair or the company is one I'd want to work for. Deciding whether a job is worth applying to is still my call.
+
+- **Whether I actually read the postings.**
+  The reviewer saw that I approved 8 postings in 89 seconds. What it couldn't see is that I had already gone through the shortlist with Claude and questioned it before I ran the approval command. From the records alone, a careful review and a quick click-through look the same. A timestamp records how long something took, not how much attention I paid.
+
+- **Who approved.**
+  All the approval record holds is the name I typed. Nothing in it proves the person at the keyboard was me; only I know that.
+
+- **The world outside the allow-list.**
+  Some questions can only be answered outside the two board hosts my agent may contact. Where Spotify's jobs moved, whether Kraken changed hiring systems, and whether a posting that answers 200 is still taking applications are among them. None of this is in a file the reviewer could open.
+
+- **The people named in postings.**
+  Nothing in the repo can show whether the employees named in posting text would consent, or whether they'd object. No one ever asked them.
+
+- **Why decisions were made.**
+  The reasons behind my choices mostly live in my conversations with Claude, not in my commits. One example is changing the sponsorship rule back to my own after the first release.
 
 ## Appendix A. The review, word for word
 
