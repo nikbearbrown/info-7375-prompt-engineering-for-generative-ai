@@ -164,6 +164,10 @@ Only the timeout value is staged. It is set through a SEEDED option on the gate 
 **Checked by Claude:** a local reproduction on `/usr/bin/python3` 3.9.6, with no network, confirms the cause. A 0.001 s timeout raises
 `socket.timeout`, which is not a `TimeoutError` on this Python, so `jsagent/net.py` records it as "connection".
 
+**Fixed afterwards (my decision):** test first (`e8d739b`), then the fix in `jsagent/net.py` (`9d1ecdb`). The same SEEDED trigger, run
+again, recorded all 3 attempts as "timeout" and still deferred (`out/seeded/timeout_after_fix/`). The records above are left as they
+were written.
+
 **What this does not show:**
 - a board timing out on its own; only the timeout value was staged, although the requests, the timeouts and the retries were real
 - what happens after 48 hours: my recovery came about 9 minutes after the deferral

@@ -18,6 +18,7 @@ RUN0 = ROOT / "out" / "2026-12-10"            # the first run, under the v1.0 ga
 RUN1 = ROOT / "out" / "2026-12-10-v1.1"       # the second run, under the v1.1 gate rules (history)
 RUN = ROOT / "out" / "2026-12-10-v1.5"        # the final run: FILTER v1.5, gate rules v1.1
 SEED = ROOT / "out" / "seeded"
+RUN12 = ROOT / "out" / "2026-12-12"           # the second controlled failure's real proposal, approval and recovery (FAILURE.md section 4-5)
 
 
 def J(p):
@@ -153,6 +154,41 @@ def c11():
     return [x["status"] for x in r], [x["status"] for x in r] == [200, 404, 404] and r[0]["content"] == 0
 
 
+def c19():
+    g = L(SEED / "timeout" / "gate_log.jsonl")[0]
+    (key, t), = g["seeded_timeout"].items()
+    rec = [l for l in L(SEED / "timeout" / "lookups_release.jsonl") if l.get("key") == key and "attempts" in l][0]
+    others = [v for k, v in g["per_posting"].items() if k != key]
+    ok = (g["answer"] == "defer" and g["released"] == [] and t == 0.001 and len(rec["attempts"]) == 3
+          and rec["outcome"] == "cannot tell" and others == ["live"] * 7)
+    return {"answer": g["answer"], "released": g["released"], "seeded_timeout": g["seeded_timeout"],
+            "attempts": len(rec["attempts"]), "others_live": others.count("live")}, ok
+
+
+def c20():
+    defer = L(SEED / "timeout" / "gate_log.jsonl")[0]
+    rel = [g for g in L(RUN12 / "gate_log.jsonl") if g["answer"] == "release"][0]
+    appr = L(RUN12 / "approvals.jsonl")
+    fp = __import__("jsagent.gate", fromlist=["gate"]).fingerprint(J(RUN12 / "proposal.json"))
+    mins = (datetime.fromisoformat(rel["at"]) - datetime.fromisoformat(defer["at"])).total_seconds() / 60
+    ok = (round(mins) == 9 and len(rel["released"]) == 8 and rel["fingerprint"] == defer["fingerprint"] == fp
+          and len(appr) == 1 and appr[0]["fingerprint"] == fp and "seeded_timeout" not in rel)
+    return {"minutes_after_defer": round(mins, 1), "released": len(rel["released"]), "same_fingerprint": rel["fingerprint"] == fp,
+            "approvals": len(appr)}, ok
+
+
+def c21():
+    def labels(folder):
+        g = L(SEED / folder / "gate_log.jsonl")[0]
+        (key, _), = g["seeded_timeout"].items()
+        rec = [l for l in L(SEED / folder / "lookups_release.jsonl") if l.get("key") == key and "attempts" in l][0]
+        return [a["outcome"] for a in rec["attempts"]]
+    before, after = labels("timeout"), labels("timeout_after_fix")
+    test_first = subprocess.run(["git", "merge-base", "--is-ancestor", "e8d739b", "9d1ecdb"], cwd=ROOT).returncode == 0
+    ok = before == ["connection"] * 3 and after == ["timeout"] * 3 and test_first
+    return {"before_fix": before, "after_fix": after, "test_commit_before_fix": test_first}, ok
+
+
 def c12():
     out = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests"], cwd=ROOT, capture_output=True, text=True)
     line = next((l for l in out.stderr.splitlines() if l.startswith("Ran ")), "")
@@ -176,6 +212,9 @@ REGISTRY = {
     "C9": {"record": "out/seeded/stale/gate_log.jsonl + lookups_release.jsonl", "check": c9},
     "C10": {"record": "out/seeded/stale/gate_log.jsonl + approvals.jsonl", "check": c10},
     "C11": {"record": "out/2026-12-10/spotify_recheck.jsonl", "check": c11},
+    "C19": {"record": "out/seeded/timeout/gate_log.jsonl + lookups_release.jsonl", "check": c19},
+    "C20": {"record": "out/2026-12-12/gate_log.jsonl + approvals.jsonl, out/seeded/timeout/gate_log.jsonl", "check": c20},
+    "C21": {"record": "out/seeded/timeout/ and out/seeded/timeout_after_fix/ lookups; git commits e8d739b, 9d1ecdb", "check": c21},
     "C12": {"record": "the test suite, run now", "check": c12},
 }
 

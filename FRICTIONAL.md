@@ -188,4 +188,4 @@ me; checks are mechanical, but deciding what counts is not.⟩
 - the v1.1 and v1.5 changes
 - the review fixes
 
-There are 264 tests. The evidence is in `out/`, `snapshot/2026-12-10/` and `eval/`.
+There are 269 tests. The evidence is in `out/`, `snapshot/2026-12-10/` and `eval/`.

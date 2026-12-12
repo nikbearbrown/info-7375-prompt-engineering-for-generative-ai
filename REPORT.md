@@ -17,4 +17,8 @@ A shortlist changed by one point was refused on the old approval. [C8]
 In a SEEDED test, the release-time lookup for one shortlisted posting was sent to the URL of a posting that has really closed; it got a real 404, and the gate refused and released nothing. [C9]
 The recovery proposal was released only after I approved it, with 5 postings. [C10]
 Spotify's board answered with an empty list, and two of its earlier postings answered 404. [C11]
+On 2026-12-12, in a second SEEDED test, one posting's release-time lookup was given a 0.001 s timeout; after 3 attempts the gate answered defer and released nothing, although the other 7 postings answered 200. [C19]
+About 9 minutes later I re-ran the gate myself without the SEEDED option, and it released all 8 on the same proposal and my one approval. [C20]
+Those 3 attempts were recorded as "connection", not "timeout"; after a test-first fix, the same trigger recorded all 3 as "timeout". [C21]
+
 The full test suite passes. [C12]

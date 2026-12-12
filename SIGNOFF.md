@@ -12,10 +12,11 @@
 | Refuse, defer and escalate; an escalation answered "yes" is released after a liveness check, "no" stays out | `TestPredicate`, `TestEscalationAnswers` |
 | Sponsorship never blocks; a required clearance or US citizenship blocks; a preferred one escalates | `test_sponsorship_never_blocks_it_is_information`, `test_required_clearance_or_citizenship_blocks_preferred_escalates` |
 | The attention budget: at most 10 per review, the rest wait unapproved | `test_attention_budget_10` |
+| A lookup that times out makes the gate defer, not release or refuse, and is recorded as "timeout" | `test_cannot_tell_defers`, `tests/test_js5_timeout_label.py`; the second controlled failure (`FAILURE.md` §4–§5) |
 | Approvals are entered only in an interactive terminal | `test_refuses_without_an_interactive_terminal` |
 | The pause switch stops every network request and every acting script | `TestPauseStopsTheNetworkItself`, `test_paused_file_stops_the_agent` |
 | FILTER v1.4 (Lever country and remote fields, empty descriptions) and v1.5 (non-US country beats a US word) | `tests/test_js5_filter.py`; measured on the real snapshots (FILTER.md change log) |
-| Every claim in the final report traces to a record | `scripts/js5_claim_graph.py`: `out/claims/graph_v5.json`, 17 of 17 supported |
+| Every claim in the final report traces to a record | `scripts/js5_claim_graph.py`: `out/claims/graph_v7.json`, 20 of 20 supported |
 | Every packet link opens and says what it claims | `scripts/js5_check_links.py`, `tests/test_js5_claims_links.py` |
 | The inherited JS2–JS4 behavior still holds | the 216 inherited tests; `scripts/js3_sabotage_check.py`, 9 of 9 |
 
@@ -60,7 +61,8 @@
 | The filter (FILTER v1.5) | the code. The rules and every version change are mine | `FILTER.md` change log |
 | **The approval gate, final proposal (`ded878e9`)** | **me**, 89 seconds after it was built | `out/2026-12-10-v1.5/approvals.jsonl` |
 | The approval gate, the earlier proposals | me: v1.0 (about 6 minutes), the SEEDED recovery (86 seconds), v1.1 (88 seconds) | each run's `approvals.jsonl` |
-| Release (liveness at release time) | the gate. It refused once, in the SEEDED trigger | each `gate_log.jsonl` |
+| The approval gate, the second controlled failure's proposal (`68b1cf50`) | me, 95 seconds after it was built | `out/2026-12-12/approvals.jsonl` |
+| Release (liveness at release time) | the gate. It refused once, in the SEEDED stale trigger, and deferred once, in the SEEDED timeout trigger | each `gate_log.jsonl` |
 | Escalations | **nobody yet.** None came up in the final proposal, and the answer path was fixed after it | — |
 | The register | me | `REGISTER.md` |
 | The review's findings | the reviewer raised them; I judged them | `AUDIT.md` |
@@ -68,7 +70,7 @@
 **Not checked:**
 1. **Who approved.** The records hold my typed name and a fixed "interactive" flag. Anyone at my terminal, or a pseudo-terminal, could
    produce the same record.
-2. **How carefully I read.** My approvals took about 6 minutes, 86 seconds, 88 seconds and 89 seconds. The records show the time, not
+2. **How carefully I read.** My approvals took about 6 minutes, 86 seconds, 88 seconds, 89 seconds and, on 2026-12-12, 95 seconds. The records show the time, not
    whether I read each posting.
 3. **The parts of the gate the final run never exercised:**
    - escalation (none came up)

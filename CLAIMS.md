@@ -5,7 +5,7 @@ the record that supports it, using the registry in that script. It also flags an
 number, or with every, all, none, never, always, only or each. A report is **clean** only when every claim is supported and nothing
 is unmarked.
 
-## The graph (final report, `out/claims/graph_v5.json`: clean, 17 of 17 supported)
+## The graph (final report, `out/claims/graph_v7.json`: clean, 20 of 20 supported)
 
 The final report describes the final run: FILTER v1.5 and the v1.1 gate rules (`out/2026-12-10-v1.5/`). C8–C11 and C14 are events from
 the first run, under the v1.0 rules (`out/2026-12-10/`, `out/seeded/`), and the report says so.
@@ -19,6 +19,8 @@ the first run, under the v1.0 rules (`out/2026-12-10/`, `out/seeded/`), and the 
   - C9 says SEEDED, and its check now requires the substitution and the real 404
   - C16 (the 89-second approval) and C17 (attempts written in the same change as their rule) are new
 - **v5 adds C18:** all four approval times, so none of them appears only in AUDIT.md.
+- `graph_v6.json` is v5 rebuilt after the audit update (no claim changed).
+- **v7 adds C19–C21:** the second controlled failure (FAILURE.md §4–§5), from the 2026-12-12 records.
 
 ```mermaid
 flowchart LR
@@ -38,6 +40,9 @@ flowchart LR
   C9["C9 In a SEEDED test, the release-time lookup for on"] --> RC9[("out/seeded/stale/gate_log.jsonl + lookups_release.jsonl")]
   C10["C10 The recovery proposal was released only after I "] --> RC10[("out/seeded/stale/gate_log.jsonl + approvals.jsonl")]
   C11["C11 Spotifys board answered with an empty list, and "] --> RC11[("out/2026-12-10/spotify_recheck.jsonl")]
+  C19["C19 On 2026-12-12, in a second SEEDED test, one post"] --> RC19[("out/seeded/timeout/gate_log.jsonl + lookups_release.jsonl")]
+  C20["C20 About 9 minutes later I re-ran the gate myself w"] --> RC20[("out/2026-12-12/gate_log.jsonl + approvals.jsonl, out/seeded/")]
+  C21["C21 Those 3 attempts were recorded as connection, no"] --> RC21[("out/seeded/timeout/ and out/seeded/timeout_after_fix/ lookup")]
   C12["C12 The full test suite passes."] --> RC12[("the test suite, run now")]
 ```
 
@@ -59,7 +64,10 @@ flowchart LR
 | **C9** In a SEEDED test, the release-time lookup for one shortlisted posting was sent to the URL of a posting that has really closed; it got a real 404, and the gate refused and released nothing. | `out/seeded/stale/gate_log.jsonl + lookups_release.jsonl` | `{"answer": "refuse", "released": [], "shortlisted": "lever:zoox:978e36ef-e8e9-4874-ade6-f33a80e46309", "looked_up_at": "lever:zoox:5e03b357-0cc1-4194-…` | supported |
 | **C10** The recovery proposal was released only after I approved it, with 5 postings. | `out/seeded/stale/gate_log.jsonl + approvals.jsonl` | `{"released": 5, "approved_by": ["Ethan Gomes"]}` | supported |
 | **C11** Spotify's board answered with an empty list, and two of its earlier postings answered 404. | `out/2026-12-10/spotify_recheck.jsonl` | `[200, 404, 404]` | supported |
-| **C12** The full test suite passes. | `the test suite, run now` | `{"ran": "Ran 264 tests in 0.757s", "ok": true}` | supported |
+| **C19** On 2026-12-12, in a second SEEDED test, one posting's release-time lookup was given a 0.001 s timeout; after 3 attempts the gate answered defer and released nothing, although the other 7 postings answered 200. | `out/seeded/timeout/gate_log.jsonl + lookups_release.jsonl` | `{"answer": "defer", "released": [], "seeded_timeout": {"greenhouse:samsara:7922530": 0.001}, "attempts": 3, "others_live": 7}` | supported |
+| **C20** About 9 minutes later I re-ran the gate myself without the SEEDED option, and it released all 8 on the same proposal and my one approval. | `out/2026-12-12/gate_log.jsonl + approvals.jsonl, out/seeded/timeout/gate_log.jsonl` | `{"minutes_after_defer": 8.7, "released": 8, "same_fingerprint": true, "approvals": 1}` | supported |
+| **C21** Those 3 attempts were recorded as "connection", not "timeout"; after a test-first fix, the same trigger recorded all 3 as "timeout". | `out/seeded/timeout/ and out/seeded/timeout_after_fix/ lookups; git commits e8d739b, 9d1ecdb` | `{"before_fix": ["connection", "connection", "connection"], "after_fix": ["timeout", "timeout", "timeout"], "test_commit_before_fix": true}` | supported |
+| **C12** The full test suite passes. | `the test suite, run now` | `{"ran": "Ran 269 tests in 0.755s", "ok": true}` | supported |
 
 ## The orphan claims removed
 

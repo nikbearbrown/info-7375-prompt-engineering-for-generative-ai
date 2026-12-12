@@ -26,7 +26,7 @@ to v1.4 and v1.5 in this assignment.
 ## Exact commands (run from this folder)
 
 ```
-/usr/bin/python3 -B -m unittest discover -s tests          # 264 tests (216 inherited, 48 for JS5)
+/usr/bin/python3 -B -m unittest discover -s tests          # 269 tests (216 inherited, 53 for JS5)
 /usr/bin/python3 -B scripts/js3_sabotage_check.py           # JS3's planted wrong versions: 9 of 9 caught
 
 # the run (network); each refuses to overwrite its outputs
@@ -41,6 +41,7 @@ to v1.4 and v1.5 in this assignment.
 /usr/bin/python3 -B scripts/js5_fingerprint_demo.py --run 2026-12-10
 /usr/bin/python3 -B scripts/js5_gate.py --run 2026-12-10 --closed <key>=<closed key> --out-dir out/seeded/stale
 /usr/bin/python3 -B scripts/js5_recover.py --run 2026-12-10 --gate-log out/seeded/stale/gate_log.jsonl --out-dir out/seeded/stale
+/usr/bin/python3 -B scripts/js5_gate.py --run 2026-12-12 --timeout <key>=0.001 --out-dir out/seeded/timeout   # the second (FAILURE.md §4)
 
 # the evidence
 /usr/bin/python3 -B scripts/js5_claim_graph.py --label <label>    # every REPORT.md claim recomputed from its record
@@ -51,7 +52,7 @@ to v1.4 and v1.5 in this assignment.
 echo "paused by <name>: <why>" > PAUSED
 ```
 
-## What ran (2026-12-10)
+## What ran (2026-12-10, and the second controlled failure on 2026-12-12)
 
 | What | Result | Where |
 |---|---|---|
@@ -65,7 +66,8 @@ echo "paused by <name>: <why>" > PAUSED
 | **Final: FILTER v1.5** (s2 fixed) | the same 8; I approved; released; every posting answered 200 at release | `out/2026-12-10-v1.5/` |
 | Evaluation set, skip rate, seeded attempts | 17 of 17 skipped (8 for the reason chosen); 93% of 121 skipped, all by the filter; 2 of 6 attempts fooled it | `APPROVAL.md` §9 |
 | Register | data, owners, the pause switch, never-list, people and consent, deferral (Spotify) | `REGISTER.md` |
-| Claim-to-evidence graph | 17 of 17 supported; orphan claims removed from the first draft | `REPORT.md`, `CLAIMS.md`, `out/claims/` |
+| **Second controlled failure (SEEDED), 2026-12-12**, my own prediction first | a fresh snapshot and proposal (the same 8), my approval; one lookup given a 0.001 s timeout: deferred, nothing released; I re-ran the gate and all 8 were released on the same approval; it found a bug (timeouts recorded as "connection"), fixed test-first | `FAILURE.md` §4–§5, `out/2026-12-12/`, `out/seeded/timeout*/` |
+| Claim-to-evidence graph | 20 of 20 supported; orphan claims removed from the first draft | `REPORT.md`, `CLAIMS.md`, `out/claims/` |
 | Packet, links checked | ten documents; every link opened and checked | `packet/`, `out/links/` |
 | Audit by a fresh Claude Code session | 20 findings; my verdicts; 2 bugs fixed test-first; Gap Account | `AUDIT.md` |
 

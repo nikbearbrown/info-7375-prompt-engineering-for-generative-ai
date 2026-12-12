@@ -12,6 +12,7 @@
   - `snapshot/2026-11-25/` (from JS3)
   - `snapshot/2026-12-06/` (from JS4)
   - `snapshot/2026-12-10/`, collected for this assignment
+  - `snapshot/2026-12-12/`, collected for the second controlled failure (FAILURE.md §4)
 - **The liveness lookups**: `out/*/lookups_*.jsonl`, and `out/2026-12-10/spotify_recheck.jsonl`. Each records the URL, the status, the
   time and the sha256 of the response body. The Spotify re-check was copied from the console output, not logged by the agent
   (AUDIT.md §3, D2e).

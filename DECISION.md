@@ -17,7 +17,7 @@ what I've missed, or whether I'm eligible.
 - **The gate holds.** It refused a shortlist changed by one point (`out/seeded/fingerprint/`). It refused every earlier approval once
   the rules or the filter changed. And when a release-time lookup came back 404, it released nothing until I approved a recovery
   (`FAILURE.md`).
-- **Every claim in the report traces to a record** (`CLAIMS.md`, 17 of 17). The released shortlist shows each posting's sponsorship
+- **Every claim in the report traces to a record** (`CLAIMS.md`, 20 of 20). The released shortlist shows each posting's sponsorship
   status, which is what I wanted to know (`out/2026-12-10-v1.5/approved_shortlist_ded878e9.md`).
 - **It looks again at the moment of acting.** All 8 released postings answered 200 when they were released, not just when they were
   collected.
