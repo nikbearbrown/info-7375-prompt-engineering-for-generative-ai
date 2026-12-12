@@ -1,8 +1,8 @@
 # LINK CHECK — packet/
 
-Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` at 2026-12-12T15:54:44Z. It checks that each target exists, that each anchor or line exists, and that quoted link text is there. It does not check that the words mean what the packet says.
+Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md` at 2026-12-12T16:07:50Z. It checks that each target exists, that each anchor or line exists, and that quoted link text is there. It does not check that the words mean what the packet says.
 
-100 links: 100 ok, 0 broken
+105 links: 105 ok, 0 broken
 
 | Source | Target | Result | Detail |
 |---|---|---|---|
@@ -26,6 +26,11 @@ Output of `python -m agent5.linkcheck packet --root . --out packet/LINK-CHECK.md
 | artifact.md:30 | `../FINAL-REPORT.md#the-approved-shortlist` | ok | section #the-approved-shortlist, 1 quoted text(s) found |
 | artifact.md:33 | `../SHORTLIST.md#relevance-is-not-entailment` | ok | section #relevance-is-not-entailment |
 | artifact.md:36 | `../SHORTLIST.md#case-3-a-skill-offered-as-one-option-among-several-c2-faire8660923002-and-faire8856357002` | ok | section #case-3-a-skill-offered-as-one-option-among-several-c2-faire8660923002-and-faire8856357002, 1 quoted text(s) found |
+| audit-note.md:17 | `review/prompt.md` | ok | file |
+| audit-note.md:25 | `review/README.md` | ok | file |
+| audit-note.md:26 | `review/reply.md` | ok | file |
+| audit-note.md:26 | `review/reply-raw.json` | ok | file |
+| audit-note.md:32 | `review/reply.md` | ok | file |
 | brief.md:5 | `LINK-CHECK.md` | ok | file |
 | brief.md:11 | `../REGISTER.md#data` | ok | section #data, 1 quoted text(s) found |
 | brief.md:15 | `../REGISTER.md#owner-and-purpose` | ok | section #owner-and-purpose, 1 quoted text(s) found |
