@@ -1,7 +1,8 @@
 # DECISION.md — the decision and the transfer reflection
 
-> **DRAFT for Ethan to rewrite in his own words.** The decision is his. Claude drafted one option from the evidence, and every reason
-> below points to a record. Change the decision itself if you see it differently.
+> **DRAFT for Ethan to rewrite in his own words.** The decision is his. Claude drafted one option from the evidence (updated
+> 2026-12-12 for the second controlled failure), and every reason below points to a record. Change the decision itself if you see it
+> differently.
 
 ## The decision
 
@@ -16,23 +17,28 @@ what I've missed, or whether I'm eligible.
 **What the evidence says I can rely on:**
 - **The gate holds.** It refused a shortlist changed by one point (`out/seeded/fingerprint/`). It refused every earlier approval once
   the rules or the filter changed. And when a release-time lookup came back 404, it released nothing until I approved a recovery
-  (`FAILURE.md`).
+  (`FAILURE.md` §2). When a lookup timed out, it deferred and released nothing, then released all 8 on the same approval once every
+  posting answered again (`FAILURE.md` §5, `out/seeded/timeout/`, `out/2026-12-12/`). It never treated "no answer" as yes or as no.
 - **Every claim in the report traces to a record** (`CLAIMS.md`, 20 of 20). The released shortlist shows each posting's sponsorship
   status, which is what I wanted to know (`out/2026-12-10-v1.5/approved_shortlist_ded878e9.md`).
-- **It looks again at the moment of acting.** All 8 released postings answered 200 when they were released, not just when they were
-  collected.
+- **It looks again at the moment of acting.** All 8 released postings answered 200 when they were released, on 2026-12-10 and again
+  on 2026-12-12, not just when they were collected.
+- **A failure I predicted myself found a real bug, and it was fixed test-first.** Timeouts had been recorded as "connection" since
+  JS2 (`FAILURE.md` §5). It changed no decision, but the records couldn't show what really happened until it was fixed.
 
 **What stops me shipping it as it is:**
 - **Coverage.** 3 of the 10 boards returned nothing on 2026-12-10, and Spotify's jobs moved somewhere the agent may not look
   (REGISTER.md §5). An empty board looks the same as a quiet week unless I read the scope.
 - **It matches words, not meaning.** Keyword stuffing and "only American nationals" still get through (APPROVAL.md §9c). FILTER v1.5
-  still keeps a part-time student role I judged not relevant. All 113 of the skips came from the filter, not the gate.
-- **The approval only proves a name was typed,** and my own approvals took under 90 seconds three times (REPORT.md C18). A gate is
-  only as good as the attention behind the yes.
-- **The answer path for escalations was fixed after the final release,** and has never been used on a real posting.
+  still keeps a part-time student role I judged not relevant. All 113 of the skips on 2026-12-10, and all 111 on 2026-12-12, came
+  from the filter, not the gate.
+- **The approval only proves a name was typed,** and 4 of my 5 approvals took between 86 and 95 seconds, every one with an empty
+  note (REPORT.md C18, `out/2026-12-12/approvals.jsonl`). A gate is only as good as the attention behind the yes.
+- **Three fixes came after the final release** (the escalation answers, the pause switch, the timeout label), and escalation, the
+  attention budget and an authorization skip have never happened on a real posting.
 
 **Why not stop or defer:** the parts I'd lean on, the gate and the liveness check at release, worked every time they were tested, on
-real requests. What fails is the coverage and the reading, and I can cover both myself by reading every posting it hands me.
+real requests: a changed shortlist, changed rules, a posting gone at release and a board that didn't answer. What fails is the coverage and the reading, and I can cover both myself by reading every posting it hands me.
 
 ## Transfer reflection
 

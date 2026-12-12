@@ -24,8 +24,9 @@
 **How:**
 - **By hand (me):** ⟨ETHAN: what you checked or decided yourself, in your own words.⟩
 - **By a test written before Claude's code:** each JS5 change has a "Test first" commit before the code it tests, for example
-  `5902044` before the gate, `8cef175` before the v1.1 rules, `472c7a9` before FILTER v1.5, and `cac21ef` before the review fixes.
-  The reviewer confirmed that each pair fails first and passes after. *Claude wrote these tests too: what makes them "before" is the
+  `5902044` before the gate, `8cef175` before the v1.1 rules, `472c7a9` before FILTER v1.5, `cac21ef` before the review fixes,
+  `1a44d93` before the SEEDED timeout option and `e8d739b` before the timeout-label fix. The reviewer confirmed that the pairs it
+  saw fail first and pass after; the two from 2026-12-12 came after the review and were checked by running them before and after. *Claude wrote these tests too: what makes them "before" is the
   commit order, and the gaps of seconds to minutes show they were written together.*
 - **By recomputation:**
   - every claim in REPORT.md is recomputed from its record by the claim graph
@@ -36,9 +37,12 @@
   - running the snapshot, proposals, gate, seeded tests, claim graph and link checks
   - one check per review finding for me to run, and explaining the output when I asked
   - the Spotify web search
+  - building the second controlled failure's trigger from my prediction, and choosing which posting it used (at my request)
+  - the fact sheet I wrote my own documents from
 
-  Every commit carries Claude as co-author, even the ones that record my approvals. Claude made those commits; the approvals
-  themselves are the records I entered.
+  Every commit carries Claude as co-author except my own edits (`edff943`, my second prediction; `95c8302` and `fcdf6a4`, my Gap
+  Account). That includes the commits that record my approvals: Claude made those commits; the approvals themselves are the records
+  I entered.
 
 **Cleared by:** who cleared which gate
 
@@ -49,8 +53,8 @@
 | **The approval gate, final proposal (`ded878e9`)** | **me**, 89 seconds after it was built | `out/2026-12-10-v1.5/approvals.jsonl` |
 | The approval gate, the earlier proposals | me: v1.0 (about 6 minutes), the SEEDED recovery (86 seconds), v1.1 (88 seconds) | each run's `approvals.jsonl` |
 | The approval gate, the second controlled failure's proposal (`68b1cf50`) | me, 95 seconds after it was built | `out/2026-12-12/approvals.jsonl` |
-| Release (liveness at release time) | the gate. It refused once, in the SEEDED stale trigger, and deferred once, in the SEEDED timeout trigger | each `gate_log.jsonl` |
-| Escalations | **nobody yet.** None came up in the final proposal, and the answer path was fixed after it | — |
+| Release (liveness at release time) | the gate. It refused once, in the SEEDED stale trigger, and deferred twice, in the SEEDED timeout trigger and its re-run after the fix | each `gate_log.jsonl` |
+| Escalations | **nobody yet.** None came up in the final proposal or on 2026-12-12, and the answer path was fixed after the final release | — |
 | The register | me | `REGISTER.md` |
 | The review's findings | the reviewer raised them; I judged them | `AUDIT.md` |
 
@@ -59,26 +63,31 @@
    produce the same record.
 2. **How carefully I read.** My approvals took about 6 minutes, 86 seconds, 88 seconds, 89 seconds and, on 2026-12-12, 95 seconds. The records show the time, not
    whether I read each posting.
-3. **The parts of the gate the final run never exercised:**
+3. **The parts of the gate no real run exercised** (2026-12-10 or 2026-12-12):
    - escalation (none came up)
    - the attention budget (8 postings, under the limit of 10)
    - an authorization skip (none)
+   - an approval expiring after a deferral: my retry came about 9 minutes after it
 
-   The escalation and pause fixes came after the final release.
-4. **Coverage.** 3 of 10 boards returned nothing (Spotify empty, Kraken 404, the deliberate test board). Spotify's jobs moved
+   The escalation, pause and timeout-label fixes came after the final release of 2026-12-10.
+4. **Coverage.** 3 of 10 boards returned nothing on both 2026-12-10 and 2026-12-12 (Spotify empty, Kraken 404, the deliberate test board). Spotify's jobs moved
    somewhere the agent may not look. Every skip came from the filter, which has known misses.
 5. **What can still fool it.** Keyword stuffing (s1), and citizenship in unusual words (s8). The student Data Analyst role still
    passes the filter.
 6. **Whether "live" means open for applications.** A 200 comes from the same board that lists the posting.
 7. **What GitHub actually serves.** The link checker reads my local copy of the course repository.
 8. **People named in postings.** The scan is a lower bound (two phrasings only), and nobody named was asked.
+9. **The timeout records written before the fix.** `out/seeded/timeout/` labels its three timeouts "connection"; it is left as
+   written, and FAILURE.md §5 explains it.
 
 **Not claiming:**
 - that the shortlist is complete, or that its 8 postings are right for Evan
 - that an approval record proves who approved, or how carefully
 - that the agent can't be fooled: 2 of 6 attempts got through, and the 6 were written alongside the rules
-- that the escalation and pause fixes were part of the final release
-- that the controlled failure was a posting closing on its own: it was SEEDED, by a substituted URL
+- that the escalation, pause and timeout-label fixes were part of the final release of 2026-12-10
+- that the first controlled failure was a posting closing on its own: it was SEEDED, by a substituted URL
+- that the second was a board timing out on its own: only its timeout value was SEEDED
+- that either prediction was made blind (AUDIT.md, Gap Account)
 
 **Signed or withheld:** ⟨ETHAN: "Signed, Ethan Gomes, <date>" or "Withheld, Ethan Gomes, <date>: <why>". Withholding is an honest
 result if the record doesn't support signing.⟩
