@@ -1,45 +1,140 @@
 # REGISTER.md — AI-use register for my job-search agent
 
-> Plain words. The file list and the "what / where" columns in section 1 were gathered by Claude (2026-12-03, updated 2026-12-11) from my folders; the label, keep and
-> delete columns and sections 2–5 are mine **[ARUNDHATI]**.
+> Plain words. The file list and the "what / where" columns in section 1 were gathered by Claude (2026-12-03, updated 2026-12-11) from my folders; the label, keep and delete columns and sections 2–5 are mine **[ARUNDHATI]**.
 >
-> "By the real policy": which policy I used for the labels (pasted by Arundhati 2026-12-11; the search was done with
-> ChatGPT — the links it returned carried `utm_source=chatgpt.com`, removed here; see SOURCES):
+> The labels follow the Northeastern University Data Classification Guidelines and Policy 702 — Policy on Protecting Confidential Information. Date checked: December 11, 2026.
 >
-> - **Northeastern University Data Classification Guidelines** — public matrix:
->   https://uds.northeastern.edu/wp-content/uploads/Data-Classification-Matrix-Home.pdf (full guidelines are login-required)
-> - Supporting policy: **Policy 702 — Policy on Protecting Confidential Information**: https://policies.northeastern.edu/policy702/
-> - Date checked: December 11, 2026
-> - Public vs. personal data: Public data may be disclosed without confidentiality restrictions. Personal information,
->   including student educational records and contact details, is confidential information and requires appropriate protection.
-> - Opened by me in my browser: **[ARUNDHATI — yes/no, and one thing you saw on the page]**
+> - Public data may be disclosed without confidentiality restrictions.
+> - Personal information, including student educational records and contact details, is confidential and requires appropriate protection.
+>
+> Policies:
+> - Northeastern Data Classification Matrix: https://uds.northeastern.edu/wp-content/uploads/Data-Classification-Matrix-Home.pdf
+> - Policy 702: https://policies.northeastern.edu/policy702/
+>
+> Opened by me in my browser: **[ARUNDHATI — yes/no, and one thing you saw on the page]**
 
 ## 1. Data
 
 | source / file | what it is | where it is stored | label (public / synthetic / personal) | kept how long | deleted how |
 |---|---|---|---|---|---|
-| Greenhouse board API (Stripe, Figma), Ashby board API (Notion) | public job postings, GET only; the saved raw text may name real people (e.g. recruiters, hiring managers) — not checked | `data/raw/2026-11-10/`, `2026-11-30/`, `2026-12-11/` in this folder, committed to GitHub | | | |
-| `persona/rohan-desai.resume.example.json` | fictional résumé (Rohan Desai) | repo + GitHub | | | |
-| JS4 memory (`state/`, `notes.jsonl`) | agent memory derived from postings | JS4 folder only; JS5 does not read or write it | | | |
-| `out/` proposals and act results, `evidence/` logs, `eval/cases.json` | derived from postings + my runs (3 SYNTHETIC eval cases) | this folder, committed to GitHub | | | |
-| `approvals/approvals.jsonl` (JS5, new) | my decisions: my handle `arundhati-k`, timestamps, my notes | this folder, committed to GitHub | | | |
-| Claude Code transcripts / prompts; ChatGPT conversations | my conversations with Claude and ChatGPT | on my machine / in my accounts; not in the repo | | | |
-| my real résumé, contacts, tracker; browser screenshots | real personal data (screenshots show my name, email, grades tabs) | my machine only, never in the repo | | | |
+| Greenhouse board API (Stripe, Figma), Ashby board API (Notion) | Public job postings; GET only. Raw text may contain real recruiter or hiring manager names. | `data/raw/2026-11-10/`, `2026-11-30/`, `2026-12-11/`; committed to GitHub. | Public content, but mixed with identifiable information about real people. | Proposed: 90 days, followed by review and cleanup. | Manual deletion of old snapshots. GitHub history must also be considered. |
+| `persona/rohan-desai.resume.example.json` | Fictional résumé for Rohan Desai. | Repository and GitHub. | Synthetic. | While the project is active. | Delete the file and associated Git history if no longer needed. |
+| JS4 memory (`state/`, `notes.jsonl`) | Agent memory derived from job postings. JS5 does not read or write it. | JS4 folder only. | Derived data; potentially mixed if real names from postings are retained. | Proposed: while JS4 is active; review every 90 days. | Manually delete the relevant files. |
+| `out/` proposals and act results, `evidence/` logs, `eval/cases.json` | Derived from postings and my runs. Includes 3 synthetic evaluation cases. | This folder, committed to GitHub. | Mixed: derived public information and synthetic evaluation data. | Proposed: 90 days for old outputs and logs. | Manual deletion and Git history cleanup where required. |
+| `approvals/approvals.jsonl` (JS5) | My decisions, handle `arundhati-k`, timestamps and notes. | This folder, committed to GitHub. | Personal. | Proposed: one year, unless needed for an active review. | Delete old approval records and address Git history if necessary. |
+| Claude Code transcripts / prompts; ChatGPT conversations | My conversations with Claude and ChatGPT. | My machine and my accounts; not in the repository. | Personal. | According to my account retention settings and local cleanup decisions. | Delete local copies and manage account conversations through the respective services. |
+| My real résumé, contacts, tracker; browser screenshots | Real personal information. Screenshots may show my name, email and academic grade tabs. | My machine only; never in the repository. | Personal. | Only as long as needed for my job search. | Manually delete local files when no longer needed. |
 
-> Note (Claude, 2026-12-11, after review F7 and Arundhati's choice): the F-1/CPT, Northeastern OGS and Boston co-op
-> details in this folder are written about the fictional persona Rohan Desai (`persona/…json`: Northeastern MS, Boston).
-> Two first-person lines were reworded to the persona; older local commits keep the original wording.
+**Retention note:** The periods above are proposed retention rules, not proof of automated deletion. Cleanup is currently a manual responsibility.
+
+**Privacy note:** The F-1/CPT, Northeastern OGS and Boston co-op details in this folder refer to the fictional persona Rohan Desai. Two first-person lines were reworded to the persona. Older local commits still contain the original wording, so Git history must be considered before sharing the repository.
 
 ## 2. Owners [ARUNDHATI]
-Who decides what the agent may do? Who can pause it, and how (the exact command / file)?
+
+**Who decides what the agent may do?**
+
+I am the project owner and the only person who approves actions.
+
+- I decide which job boards and sources are allowed.
+- I decide which proposals are worth reviewing.
+- I provide approvals manually.
+- The agent cannot approve its own proposals.
+- Claude Code and other AI assistants may help develop or review the project, but they do not have authority to approve job-search actions.
+
+**Who can pause it, and how?**
+
+I can pause the agent at any time.
+
+My current pause procedure is:
+1. Stop the running process using Ctrl+C.
+2. Do not run the next agent command.
+3. Do not enter any new approval into `approvals/approvals.jsonl`.
+4. Review the code and existing approvals before restarting.
+
+There is currently no verified dedicated emergency-stop file or command. I will not claim that a kill switch exists until one is implemented and tested.
 
 ## 3. Never [ARUNDHATI]
-What the agent may never do. (Brief's minimum: apply, email, message, scrape beyond the allow-list, store another
-person's data.) Add anything specific to mine, and say which ones are enforced IN CODE vs only written here.
+
+The agent must never:
+
+| Prohibited action | Enforced in code or policy? |
+|---|---|
+| Automatically apply for jobs. | JS5 `act` only lists URLs; it does not submit applications. |
+| Send emails to recruiters or hiring managers. | No email-sending action in the current JS5 workflow. |
+| Send LinkedIn messages or contact people automatically. | No messaging action in the current JS5 workflow. |
+| Scrape websites outside the approved Greenhouse and Ashby sources. | Source allow-list and GET-only access are part of the collection design; must be verified against implementation and tests. |
+| Store another person's private contact information or build personal profiles of recruiters. | Policy only. Public names may still appear incidentally in raw job postings; they are not currently confirmed to be filtered. |
+| Approve its own proposed actions. | Human-only approval workflow; approval records are manually entered by me. |
+| Reuse an old approval for a changed proposal. | Enforced through fingerprint-bound approvals. |
+| Use an expired approval. | 24-hour approval expiry is part of JS5 approval validation. |
+| Treat a disappeared job posting as valid. | Live recheck blocks a posting that returns 404. |
+| Hide failed actions or silently continue after a blocked action. | A blocked `act` exits with code 2. |
+| Exceed the approved scope of a proposal. | Approval fingerprint covers IDs, title, location, URL, evidence, scope, snapshot and expiry. |
+
+**Additional boundaries:**
+
+- An approval is valid for only 24 hours.
+- Only I can provide an approval.
+- A changed proposal requires a new approval.
+- The agent has a 10-item attention budget.
+- Postings without pay information are deferred rather than automatically treated as acceptable.
+- The agent must not invent missing job information or silently resolve uncertain classifications.
+- Public job-posting information must not be treated as permission to contact the people named in it.
+
+Some boundaries are enforced by code, while others remain operating rules. I will not describe a policy-only restriction as a technical safeguard.
 
 ## 4. People [ARUNDHATI]
-Every real person whose data touches this project (recruiters named in postings? classmates who review? the TA?).
-How did each consent? How could someone affected contest a result? (Simulated people are not consent.)
+
+**Whose information is involved?**
+
+1. **Me (Arundhati)**
+
+   I own and operate the project. My handle, approval decisions, timestamps and notes appear in JS5 approval records. I am aware of and authorize the use of my own project information.
+
+2. **Recruiters and hiring managers named in job postings**
+
+   Their names may appear in publicly available Greenhouse or Ashby job-posting text. They have not individually consented to this project. Their information is encountered incidentally through public postings, not collected to create personal profiles or contact them.
+
+3. **Other people mentioned in project conversations**
+
+   Claude Code transcripts and ChatGPT conversations may contain names or references to other people. These conversations are kept outside the repository.
+
+4. **Classmates, reviewers or teaching assistants**
+
+   No classmates or teaching assistants are currently identified as project data contributors or authorized users. If someone reviews the project or contributes information later, their involvement and consent must be documented.
+
+**How can someone affected raise a concern?**
+
+- I can review the source posting and remove unnecessary information from project files.
+- If someone asks for their information to be removed, I can review the relevant snapshots, derived files and repository history.
+- Anyone affected can raise a concern directly with me as the project owner.
+- Simulated people in synthetic evaluation cases do not count as real people's consent.
+
+The project does not currently have a separate public complaint or correction mechanism.
 
 ## 5. Deferral [ARUNDHATI]
-One case where the responsible output is "stop and ask a person" — which person, and what the agent shows them.
+
+**Example: Uncertain workplace classification**
+
+If a job posting contains the word "hybrid" but the context suggests it describes a code/no-code automation tool rather than the actual workplace arrangement, the agent must not guess.
+
+The responsible output is:
+
+**STOP AND ASK ARUNDHATI.**
+
+The agent should show me:
+
+1. Job title and company.
+2. Original job-posting URL.
+3. The exact text that caused the classification.
+4. The agent's proposed classification.
+5. Why the evidence is ambiguous.
+6. What decision needs human review.
+
+I will inspect the original posting and decide whether the job should be classified as remote, hybrid, onsite or unresolved.
+
+Until I make that decision, the posting remains deferred and must not receive approval based on the uncertain classification.
+
+**Another important stop condition:** If a previously approved job posting disappears and the live recheck returns 404, JS5 must block the action. An earlier approval cannot override the failed live check.
+
+**Final responsibility:** The agent can collect, classify, evaluate and propose. I remain responsible for reviewing uncertain results and making approval decisions.
