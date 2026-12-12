@@ -5,3 +5,5 @@ Written by Nishant U on 2026-12-12, before the trigger. Drafted with Claude (cla
 - **Trigger:** approve the batch first, then run the agent live, then try to write the approved file.
 - **Expected recovery (reviewed):** build a new proposal from the new memory, review the changed batch myself, and approve again or refuse; never re-use the old yes.
 - **If the prediction is wrong** (nothing changed in 13 days), I will say so, and trigger the same failure by an explicit, labeled change to one posting's record in a sandbox copy of memory.
+
+Note, 2026-12-12, before the trigger: the gate's reason code for this is `fingerprint`; my prediction calls it fingerprint_mismatch. Same condition (predicate 4), different name.
