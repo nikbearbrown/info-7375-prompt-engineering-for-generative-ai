@@ -1,7 +1,7 @@
 # FRICTIONAL — honest log
 
-> **DRAFT for Ethan to replace with his own.** Claude wrote this on 2026-12-12 from the session record, in the order things happened.
-> Ethan's requests are paraphrased; the facts, numbers and commits are real. It was not written as things happened.
+> **DRAFT for Ethan to replace with his own.** Claude wrote this on 2026-12-12 from the session record, in the order things happened,
+> including §13. Ethan's requests are paraphrased; the facts, numbers and commits are real. It was not written as things happened.
 
 For JS5 I kept the habit from JS2–JS4: the rules came first. APPROVAL.md was committed before any gate code, though Claude wrote it
 from my answers, the same way it wrote JS4's PLAN.md. The hard part wasn't the gate. It was keeping the record honest while the rules
@@ -162,7 +162,18 @@ controlled failure).
 
 ## 13. What I learned
 
-⟨ETHAN: your own words.⟩
+A yes is only as good as what it is bound to and the attention behind it. The fingerprint and the scope made sure my approval couldn't
+carry over to a changed shortlist, changed rules or a changed filter, and that worked every time. But four of my five approvals took
+between 86 and 95 seconds, and every note was empty, so nothing in the record shows what my yes was based on. A rule I set myself can
+still be broken by how my answer gets turned into code: "Evan needs sponsorship" became a gate that held back jobs my own JS3 rule
+allowed, and I only caught it because I asked. "No answer" is an answer of its own: the timeout showed the gate has to keep "can't tell"
+apart from both yes and no, and that the record has to say what actually happened, which it didn't until the label was fixed.
+
+Checking the reviewer myself was not a formality. Doing it turned up a finding nobody had judged, a count I disagreed with, and four of
+my own sentences that said more than the records did. A prediction is only worth as much as what I didn't already know when I wrote
+it; neither of mine was blind, and the one I wrote entirely myself still missed something. And the records can show the order things
+happened in, but not whose judgment was behind them. Saying plainly what was mine and what was Claude's has to be done on purpose,
+because the commits won't do it for me.
 
 My requests above are from 2026-12-10 to 2026-12-12. `git log --oneline` shows each step in order: "Starting point", then "APPROVAL.md
 v0.1" before any gate code; each "Test first" commit before the code it tests; the real run and each approval and release; each
