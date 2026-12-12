@@ -221,3 +221,57 @@ NOT CHECKED
 - The student's own documents, beyond what the findings needed. Chapters 13 and 14, only in part.
 - Code correctness beyond the paths cited.
 - Side note: checks/__pycache__/claim_graph.cpython-312.pyc (dated 17:04, git-ignored, not mine) is on disk. A Canvas zip made from the working folder rather than from git would include it.
+
+## Rulings
+
+1: genuine, because the live lookup already rejects a response with the wrong ID. The fixture substituted the saved response after the lookup and left the trace marked `open`. I’ll describe what the proposal trusted and what the separate checker caught.
+
+2: genuine, because I committed my labels before the JS5 screening run, and the inherited JS3 audit already contained verdicts for ten of the twelve postings. I’ll narrow the claim to the JS5 run and disclose the earlier records and the selection appendix.
+
+3: genuine, because several logs show plain `python3 -I` commands, which do not establish network isolation. I’ll identify which commands explicitly ran under `sandbox-exec` and note that the packet validator read course code outside the project folder.
+
+4: genuine, because JS2’s `SOURCES.md` credits me with `tests/test_review_empty_board.py`, which JS5 inherited. I’ll correct the attribution and add my recovery review and audit predictions to `packet/artifact.md`.
+
+5: genuine, because the CLI checks the declared run, cap, and approver name. The approval records show who authorised the action. R3 made three requests under my approval, while the code allowed up to four.
+
+6: genuine, because the queue contains 29 escalated and one kept posting from the current capture. The 253 deferred remembered postings are outside that queue, and the batches hold up to eight items.
+
+7: genuine, because the collection command writes under `runs/`, and the screening, evaluation, proposal, and decision commands have additional write paths. I’ll make the data boundary agree with the action map.
+
+8: genuine, because rerunning the proposal commands in place can overwrite the original files with new timestamps and fingerprints. A gate check can also append a receipt. I’ll mark those commands for reproduction in a disposable copy.
+
+9: genuine, because R3 used `state/state.json`, while R4 and the evaluation used `replay/state/state.json`. I’ll name both files and label the JS4 replay source `SEEDED`.
+
+10: genuine, because the packet needs the contribution estimate and PEP 8 declaration. I’ll also identify which records existed before the run, date the retrospective drafts, and add the one-second lookup interval and first-429 stop to the plan.
+
+11: genuine, because marking a list superseded is a manual step. The CLI rejected the reused decision ID before the gate ran, so that attempt generated no new receipt.
+
+12: genuine, because R5 observed the posting nine minutes and 24 seconds before approval. The receipt records my decision. The recovery fact check verifies cited facts and file paths, and my account describes the by-hand comparison.
+
+13: genuine, because the Terminal prompts and traceback paths expose personal machine details. I entered the decisions in Terminal. I want the identifiers removed from the logs and commits that will go public, with the affected evidence hashes refreshed.
+
+14: genuine, because two log lines describe Python snippets without giving runnable commands, the data inventory omits inherited folders, and the plan uses the RED run time where it promises the test commit time.
+
+Finding 2 No. I opened neither `audit/v0.1/` nor the candidate appendix before labelling.
+
+Finding 13 Yes.
+
+## Gap Account
+
+* Writes outside the project — contingent miss. The reviewer reported that nothing was written. The transcript check found three scratch files and confirmed that all 453 project files stayed byte-identical. Checking the command transcript alongside the project inventory closed that gap.
+* Results outside the review environment — contingent miss. The reviewer ran the suite on the default interpreter and relied on the saved logs for the other three Python versions. A clean rerun on those versions with the course validator would give direct evidence.
+* My judgement and accountability — beyond this kind of review. A file review can trace the evidence I cited and the decision I recorded. It cannot establish how well I understood the trade-off or take responsibility for whether I should act on a posting. I own that decision.
+
+## Sign-off — Job-Search Agent 5
+
+Checked: `tests/test_gate_student.py`, specifically `test_location_change_refuses_existing_approval`, passed. It checks that changing only the location after approval produces `REFUSED` for a fingerprint mismatch and leaves no published list. The recovery check compared the planned ID, trace URL, and saved response ID. The independent lookup check caught the planted mismatch and passed the genuine R4, R5, and R6 records.
+
+How: I supplied the gate test before the implementation existed, with drafting help. The recovery comparison used direct inspection of the plan, trace, and raw JSON. I used recomputation for the saved IDs, hashes, and report claims. Claude helped with the gate and checker implementation, and a fresh Claude session reviewed the report and packet.
+
+Cleared by: I authorised R3 through R6 and recorded the approval decisions for `P-2026-12-11-2` and the rebuilt `P-PLANTED-2026-12-11-2`, acknowledging that sponsorship was unknown. The gate approved those exact proposals and escalated `P-2026-12-11-1`. I gave no memory-write approval.
+
+Not checked: The current status of the 253 deferred postings, employer sponsorship for the Databricks requisition, a real shortlisted posting changing or closing between R5 and R6, and the final package after redaction.
+
+Not claiming: Eligibility for a real applicant, availability beyond the recorded lookup times, or authentication of who typed an approval. My decision is narrow, for supervised manual review of the three boards.
+
+Signed or withheld: Signed for the verified manual-review scope — Suketh Reddy Produtoor, 11 December 2026 (ET).
