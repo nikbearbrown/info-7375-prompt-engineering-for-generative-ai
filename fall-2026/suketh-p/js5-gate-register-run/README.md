@@ -14,7 +14,7 @@ JS4 at `75a49e4a`, copied byte for byte in `54df5207` without JS4's own document
 |---|---|
 | Language | Python, standard library only. Nothing to install. |
 | Tests | `unittest`: 649 tests, offline, run with `-B -W error` on Python 3.12.7, 3.10.19, 3.13.3 and 3.14.6. Python 3.11 was not tested. |
-| Platform | macOS. Each offline step below ran under `sandbox-exec` with the network denied; elsewhere, run the same command without that wrapper. The test runs did not use it: four tests in `tests/test_net_socket.py` open a socket on 127.0.0.1, which that sandbox refuses. |
+| Platform | macOS. The offline steps below whose command starts with `sandbox-exec` ran with the network denied; elsewhere, run the same command without that wrapper. The others ran without it: the lookup checks (steps 15, 16, 18, 20 and 23), the student's decisions (13, 14 and 26), and the claim and packet checks. None of them imports `jobwatch/net.py`, the only module that opens a connection. The test runs did not use it: four tests in `tests/test_net_socket.py` open a socket on 127.0.0.1, which that sandbox refuses. |
 | Coding assistant | Claude Code (Claude Opus 5.5), in the student's session. The agent made no model call in JS5. |
 
 ## Exact commands
@@ -45,7 +45,7 @@ Expected: FLAG on Databricks 8546367002, then FAIL, exit 1: the controlled failu
 python3 -I checks/claim_graph.py claims/graph.json
 ```
 
-Expected: 51 supported, 0 not supported, exit 0. With `claims/graph-v0.json`: 36 supported, 9 not supported, exit 1. It gave 37 and 8 when it was traced; one of its files has changed since, and [CLAIMS.md](CLAIMS.md) gives the command that reruns it on the files of `02560a85`.
+Expected: 56 supported, 0 not supported, exit 0. With `claims/graph-v1.json`, the frozen v1: 48 supported, 3 not supported, exit 1, after the redaction of three files it pins (51 of 51 on the files of `725e87de`). With `claims/graph-v0.json`: 35 supported, 10 not supported, exit 1. It gave 37 and 8 when it was traced; two of its files have changed since, and [CLAIMS.md](CLAIMS.md) gives the command that reruns it on the files of `02560a85`.
 
 ```bash
 python3 -I checks/validate_packet.py packet
@@ -57,7 +57,7 @@ Expected until the student's transfer reflection exists: transfer-reflection mis
 python3 -I checks/packet_links.py packet
 ```
 
-Expected: every link confirmed, 0 issues, exit 0 (132 links on 2026-12-11).
+Expected: every link confirmed, 0 issues, exit 0 (159 links on 2026-12-11).
 
 ```bash
 python3 -I evidence/boundary/scan_contacts.py
@@ -67,7 +67,7 @@ Expected: 51 answers scanned; one email address, `security@linear.app`, 93 times
 
 ### The steps as they ran
 
-Each command is copied from its log, where the output follows it. The live runs (R3 to R6) are not to be rerun: each approval covered one run, and a lookup run ID that has run is refused.
+Each command is copied from its log, where the output follows it. The live runs (R3 to R6) are not to be rerun: each approval covered one run, and a lookup run ID that has run is refused. The offline steps write into this folder, and the claim graph pins some of what they wrote: steps 10, 12 and 19 run `jobwatch.propose proposal` without `--issued-at`, so a rerun stamps a new issue time and rewrites the proposal, whose fingerprint would then no longer match the student's decision, and step 11 appends a line to `proposals/decisions.jsonl`. Rerun an offline step only in a copy of the folder: `d=$(mktemp -d) && git archive HEAD | tar -x -C "$d"`, then work in `$d`.
 
 1. R3, live: the three boards ([log](evidence/live/2026-12-11-R3-live-1.txt))
 
@@ -87,7 +87,7 @@ Each command is copied from its log, where the output follows it. The live runs 
    python3 -B -m jobwatch.lookup run --run-id 2026-12-11-lookups-1 --approve 2026-12-11-lookups-1:32
    ```
 
-4. the eval candidates, before any label or verdict ([log](evidence/eval/2026-12-11-select-candidates.txt))
+4. the eval candidates, before the labels and before this run's verdicts ([log](evidence/eval/2026-12-11-select-candidates.txt))
 
    ```bash
    sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -I checks/select_eval_candidates.py --capture runs/2026-12-11-live-1 --lookups runs/2026-12-11-lookups-1 --earlier runs/2026-11-24-js3-corpus --seed 20261210 --out eval
@@ -195,6 +195,12 @@ Each command is copied from its log, where the output follows it. The live runs 
    sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -B -m jobwatch.lookup plan-batch --run-id 2026-12-11-recheck-1 --queue proposals/queue-2026-12-11-live-1.json --batch 1
    ```
 
+   The log's next line describes an inline script that was not saved. This command repeats its comparison, read-only: R6's plan has the same addresses as R5's, in the same order.
+
+   ```bash
+   python3 -I -c "import json; u = [[i['url'] for i in json.load(open(f'runs/{r}/plan.json'))['items']] for r in ('2026-12-11-shortlist-1', '2026-12-11-recheck-1')]; print(len(u[0]), len(u[1]), u[0] == u[1])"
+   ```
+
 22. R6, live: the recheck ([log](evidence/live/2026-12-11-R6-recheck-1.txt))
 
    ```bash
@@ -239,7 +245,7 @@ Every test run, RED and GREEN, and every statement sweep: [evidence/test-runs/RE
 | The gate | P-2026-12-11-1 escalated; P-2026-12-11-2 approved and published once; a reused decision ID refused | [approved/P-2026-12-11-2.md](approved/P-2026-12-11-2.md) |
 | The controlled failure | triggered; the lookup check caught it and the gate did not; rebuilt, rechecked and approved anew | [packet/evidence.md](packet/evidence.md) |
 | R6 | 8 lookups, all open again; every posting unchanged against both proposals | [log](evidence/live/2026-12-11-R6-recheck-1.txt) |
-| The report | v0 frozen, traced (37 of 45), the orphan removed; v1 traced 51 of 51 | [CLAIMS.md](CLAIMS.md) |
+| The report | v0 frozen, traced (37 of 45), the orphan removed; v1 traced 51 of 51; v2, after the review, 56 of 56 | [CLAIMS.md](CLAIMS.md) |
 
 ## Where things are
 
@@ -261,6 +267,4 @@ Every test run, RED and GREEN, and every statement sweep: [evidence/test-runs/RE
 
 ## What is the student's
 
-Done: APPROVAL.md, REGISTER.md, the gate test written before any gate code (`tests/test_gate_student.py`), the failure prediction, the recovery review (`failure/RECOVERY.md`), the audit predictions and the choice of reviewer (`packet/audit-note.md`), the confirmation of the changed `packet/brief.md`, the transfer reflection with the decision (`packet/transfer-reflection.md`), the 12 labels, the approvals of R1 to R6, the gate decisions and Frictional entries 1 to 5.
-
-Still to come: the audit note's rulings on the review's 14 findings and the Gap Account, then the sign-off, which closes the audit note (Chapter 15).
+Done: APPROVAL.md, REGISTER.md, the gate test written before any gate code (`tests/test_gate_student.py`), the failure prediction, the recovery review (`failure/RECOVERY.md`), the audit predictions and the choice of reviewer (`packet/audit-note.md`), the confirmation of the changed `packet/brief.md`, the transfer reflection with the decision (`packet/transfer-reflection.md`), the 12 labels, the approvals of R1 to R6, the gate decisions, Frictional entries 1 to 5, and the audit note's rulings on the review's 14 findings, its Gap Account and the sign-off. From JS2: `tests/test_review_empty_board.py`.

@@ -1,6 +1,6 @@
 {
  "report": "REPORT.md",
- "version": "v1",
+ "version": "v2",
  "claims": [
   {
    "id": "C01",
@@ -185,7 +185,7 @@
   },
   {
    "id": "C05",
-   "claim": "The run ended \"incomplete\" on purpose: no approval was given to save the memory, so the memory file was not written.",
+   "claim": "The run ended \"incomplete\" on purpose: no approval was given to save the memory, so the memory file, `state/state.json`, was not written.",
    "records": [
     {
      "path": "runs/2026-12-11-live-1/trace.json",
@@ -204,6 +204,11 @@
      "path": "evidence/live/2026-12-11-R3-live-1.txt",
      "contains": "state advanced: False",
      "sha256": "0f11e1516efd2b50aa35f2ab6db44dee81474ebd67a846896ab72064c1ed5831"
+    },
+    {
+     "path": "jobwatch/policy.py",
+     "contains": "Creating or replacing state/state.json",
+     "sha256": "2a2e01b7a6a1133462c5d54c3430df3ff05d692a77ac7d9686cea974782676dc"
     }
    ]
   },
@@ -275,7 +280,7 @@
   },
   {
    "id": "C08",
-   "claim": "The 30 postings that the memory remembered and the capture no longer listed each answered 404.",
+   "claim": "The 30 postings that the replay memory remembered and the capture no longer listed each answered 404.",
    "records": [
     {
      "path": "eval/results.json",
@@ -307,6 +312,32 @@
      ],
      "value": 404,
      "sha256": "dd58e4b7b8a30c06f044828ad632dbf138678f511273fcf5a7bee5290c8c175a"
+    },
+    {
+     "path": "evidence/live/2026-12-11-R4-plan.txt",
+     "contains": "--memory replay/state/state.json",
+     "sha256": "9b478242df190ed3c47ed16a2a03e4d8ed34f6998f98f1ac2459e3d5a9526845"
+    }
+   ]
+  },
+  {
+   "id": "C52",
+   "claim": "That memory, `replay/state/state.json`, holds two runs, `SEEDED-1-2026-11-08` and `SEEDED-2-2026-11-24`, both labelled SEEDED.",
+   "records": [
+    {
+     "path": "replay/state/state.json",
+     "contains": "\"run_id\": \"SEEDED-1-2026-11-08\"",
+     "sha256": "dc40d7b9d7bffe47f876f81ebd017fce6d2b343087e0ef033aa081deb9307a88"
+    },
+    {
+     "path": "replay/state/state.json",
+     "contains": "\"run_id\": \"SEEDED-2-2026-11-24\"",
+     "sha256": "dc40d7b9d7bffe47f876f81ebd017fce6d2b343087e0ef033aa081deb9307a88"
+    },
+    {
+     "path": "replay/state/state.json",
+     "contains": "\"label\": \"SEEDED\"",
+     "sha256": "dc40d7b9d7bffe47f876f81ebd017fce6d2b343087e0ef033aa081deb9307a88"
     }
    ]
   },
@@ -486,7 +517,7 @@
   },
   {
    "id": "C15",
-   "claim": "The challenge set is 12 postings that the student labelled keep or skip before any verdict was computed on them.",
+   "claim": "The challenge set is 12 postings that the student labelled keep or skip before this run's verdicts: the labels were saved at 10:52:22 and the screen ran at 10:56:08.",
    "records": [
     {
      "path": "eval/labels.json",
@@ -519,6 +550,43 @@
      "path": "evidence/filter/2026-12-11-screen-live-1-v0.2.txt",
      "contains": "eval/labels.json # the student's labels, committed before this run",
      "sha256": "01bf8282622362f74364d80ab0e29cfc0ea8a7795692225e1f8786c21a3ccf79"
+    }
+   ]
+  },
+  {
+   "id": "C53",
+   "claim": "Two things on record could have shaped the labels: JS3's audit of the Nov 24 capture (`audit/v0.1/`) already held the v0.1 filter's verdicts on 10 of the 12, and the candidate sheet's appendix gave the group each posting was picked for, which all 12 labels match.",
+   "records": [
+    {
+     "path": "evidence/eval/2026-12-11-labels-vs-earlier-verdicts.txt",
+     "contains": "candidates with a v0.1 verdict in audit/v0.1/audit.jsonl: 10 of 12 (3 kept, 7 rejected)",
+     "sha256": "865140104c8cb7b2026f9aa4171082748ea1eac83d776f5ae2a87a28a579a5c7"
+    },
+    {
+     "path": "evidence/eval/2026-12-11-labels-vs-earlier-verdicts.txt",
+     "contains": "labels that match the group each was picked for (keep -> keep, any other group -> skip): 12 of 12",
+     "sha256": "865140104c8cb7b2026f9aa4171082748ea1eac83d776f5ae2a87a28a579a5c7"
+    },
+    {
+     "path": "audit/v0.1/audit.jsonl",
+     "contains": "\"fate\": \"kept\", \"filter_version\": \"v0.1\", \"key\": \"4613568008\"",
+     "sha256": "a6c18ef7a1f23d552328c6b3e8cd5efe72698405db655092cc5452867daa514f"
+    },
+    {
+     "path": "eval/CANDIDATES.md",
+     "contains": "## Appendix: what each was picked for",
+     "sha256": "55b49445d960a60264967af075cdcaa68b8536d89562cf9272ea13009074d80b"
+    }
+   ]
+  },
+  {
+   "id": "C54",
+   "claim": "The student says they opened neither before labelling (`packet/audit-note.md`).",
+   "records": [
+    {
+     "path": "evidence/packet/2026-12-11-rulings-gap-signoff-as-pasted.txt",
+     "contains": "Finding 2 No. I opened neither `audit/v0.1/` nor the candidate appendix before labelling.",
+     "sha256": "abc9dc33747ffbd50719e94f98fede3e9f2506c7396e380810b457df80b0855c"
     }
    ]
   },
@@ -629,7 +697,7 @@
     {
      "path": "evidence/test-runs/2026-12-11-postingchecks-RED.txt",
      "contains": "tests.test_postingchecks -v # before jobwatch/postingchecks.py exists",
-     "sha256": "2819bb2c8034e18e75bff5126973ce165c80c032d9890db3f83e52d92a5ca923"
+     "sha256": "d2bbd7b97c911bc1ea67742f79f79ed085b86f94800a0d5f0263387e3f882f92"
     },
     {
      "path": "eval/RESULTS.md",
@@ -806,7 +874,7 @@
   },
   {
    "id": "C24",
-   "claim": "The 30 postings the agent did not skip form the queue, in the filter's rank order, in batches of 8",
+   "claim": "The 30 postings of the capture that the agent did not skip, 29 escalated and 1 kept, form the queue, in the filter's rank order, in 4 batches of up to 8",
    "records": [
     {
      "path": "proposals/queue-2026-12-11-live-1.json",
@@ -834,6 +902,28 @@
      "path": "jobwatch/propose.py",
      "contains": "the queue of postings the agent does not skip, in the filter's rank order",
      "sha256": "db80292b54dc9dea85de235a03da59aa43c72851b4567966dcf2025abbb82851"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "rows",
+      0,
+      "escalated"
+     ],
+     "value": 29,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
+    },
+    {
+     "path": "eval/results.json",
+     "field": [
+      "run",
+      "rows",
+      0,
+      "kept"
+     ],
+     "value": 1,
+     "sha256": "caeec978848db0b8a07dd2be5844522134bf886d3a89b17f9c71cd0740b4d8d2"
     }
    ]
   },
@@ -1115,35 +1205,43 @@
   },
   {
    "id": "C33",
-   "claim": "A second decision under the ID D-2026-12-11-2 was refused: a decision ID is single-use.",
+   "claim": "A second decision under the ID D-2026-12-11-2, a refusal, was turned away: a decision ID is single-use, and the approval stood.",
    "records": [
     {
      "path": "evidence/live/2026-12-11-decisions-as-pasted.txt",
      "contains": "refused: proposals/decisions/D-2026-12-11-2.json exists; a decision ID is single-use",
-     "sha256": "753e1b8ae8a7ca25386b1bc25480db0a87eeba61e029d1ae2d8d75924c39d67c"
+     "sha256": "f083c6a791075d8b03157a81337c5c816c646102e03833ccbbd03da18c8e21d9"
+    },
+    {
+     "path": "evidence/live/2026-12-11-decisions-as-pasted.txt",
+     "contains": "--decision-id D-2026-12-11-2 --verdict refuse",
+     "sha256": "f083c6a791075d8b03157a81337c5c816c646102e03833ccbbd03da18c8e21d9"
+    },
+    {
+     "path": "proposals/decisions.jsonl",
+     "contains": "\"outcome\": \"APPROVED\", \"proposal_fingerprint\": \"dff876248fc99739d9b16b11d2399dcb331bab6a1e58d3f05796e58bc492c81b\"",
+     "sha256": "b7ac11e28edf0e8279d0ec0961766427f65800d4e500c8f656c71d7cfb039b29"
     }
    ]
   },
   {
    "id": "C34",
-   "claim": "The one approved posting was live when it was approved",
+   "claim": "The one approved posting had a successful lookup within the approval window",
    "records": [
     {
      "path": "proposals/P-2026-12-11-2.json",
-     "field": [
-      "items",
-      0,
-      "checks",
-      "live",
-      "status"
-     ],
-     "value": "live",
+     "contains": "\"status\": \"live\", \"checked_at\": \"2026-12-11T16:27:45Z\"",
      "sha256": "d8dd653db7cf6181b9515fa957bb1d0db252627f18a76702681ec43ff676c1e2"
     },
     {
      "path": "proposals/decisions.jsonl",
      "contains": "\"outcome\": \"APPROVED\", \"proposal_fingerprint\": \"dff876248fc99739d9b16b11d2399dcb331bab6a1e58d3f05796e58bc492c81b\"",
      "sha256": "b7ac11e28edf0e8279d0ec0961766427f65800d4e500c8f656c71d7cfb039b29"
+    },
+    {
+     "path": "jobwatch/gate.py",
+     "contains": "LIVENESS_LIMIT = dt.timedelta(hours=6)",
+     "sha256": "5e89ec19900683d28aeb12872b5945f455b0077e8880d25c3880f990563a4fe2"
     }
    ]
   },
@@ -1358,7 +1456,7 @@
   },
   {
    "id": "C39",
-   "claim": "Before any live request, the student predicted (`failure/PREDICTION.md`, committed at 09:42:07) that a lookup could record a posting as open on a valid answer for a different posting, and that comparing the planned ID with the ID inside the saved answer would catch it.",
+   "claim": "Before any live request, the student predicted (`failure/PREDICTION.md`, committed at 09:42:07) that the shortlist \"can mark a posting as open when it picks up a valid HTTP 200 response for a different posting\", and that comparing the planned ID with the ID inside the saved answer would catch it.",
    "records": [
     {
      "path": "approvals/APPROVALS.md",
@@ -1400,7 +1498,7 @@
   },
   {
    "id": "C41",
-   "claim": "The saved answer for Databricks 8546367002 was replaced by R4's answer for Databricks 8324875002, the trace was given that answer's SHA-256, and the record still said open.",
+   "claim": "The saved answer for Databricks 8546367002 was replaced by R4's answer for Databricks 8324875002, the trace was given that answer's SHA-256, and the trigger left the record's outcome as open.",
    "records": [
     {
      "path": "evidence/failure/2026-12-11-trigger.txt",
@@ -1416,6 +1514,53 @@
      ],
      "value": "open",
      "sha256": "45658980d6e72d61982c76ad5fb06802ef050d94a1b717b16dba1d1089b0650d"
+    },
+    {
+     "path": "failure/trigger.py",
+     "contains": "outcome=\"open\"",
+     "sha256": "8904b1f5a40cea95aeef8a4ef08134e65852d6661260b2d2f68cac6dfbbe482a"
+    }
+   ]
+  },
+  {
+   "id": "C55",
+   "claim": "The agent's own lookup would not have written that outcome: it records a 200 answer that names another posting as unverified.",
+   "records": [
+    {
+     "path": "jobwatch/lookup.py",
+     "contains": "unverified: the answer names posting",
+     "sha256": "91a19d054c6ba8cdfc5bc2c1ad227e25be389530e63d9c0efe991d60fcb8676f"
+    },
+    {
+     "path": "tests/test_lookup.py",
+     "contains": "def test_a_200_whose_id_differs_from_the_key_is_unverified",
+     "sha256": "91a391eafaad845d81e34d9a122417e6c25cb2c0fe672b32b2ac651132d98d65"
+    },
+    {
+     "path": "evidence/test-runs/2026-12-11-pause-GREEN.txt",
+     "contains": "test_a_200_whose_id_differs_from_the_key_is_unverified (tests.test_lookup.RunTest.test_a_200_whose_id_differs_from_the_key_is_unverified) ... ok",
+     "sha256": "0fd672f05577381440718aee71d577b2997cff21ae0481e55e0ee89360f7de30"
+    }
+   ]
+  },
+  {
+   "id": "C56",
+   "claim": "What the planted record tests is a change made after the run to a saved answer and its trace together: the proposal's liveness check reads the trace's outcome and does not reopen the saved answer.",
+   "records": [
+    {
+     "path": "jobwatch/postingchecks.py",
+     "contains": "Liveness takes the lookup run's recorded outcome",
+     "sha256": "db0f503a724ac050bc689924df38340c83310da0d7416572d333e32fbf8d10a7"
+    },
+    {
+     "path": "jobwatch/postingchecks.py",
+     "contains": "It does not reopen the saved answer.",
+     "sha256": "db0f503a724ac050bc689924df38340c83310da0d7416572d333e32fbf8d10a7"
+    },
+    {
+     "path": "evidence/failure/2026-12-11-trigger.txt",
+     "contains": "proposal P-PLANTED-2026-12-11-1: the agent's live check says live, checked 2026-12-11T16:27:45Z, evidence failure/planted/runs/PLANTED-2026-12-11-shortlist-1/raw/",
+     "sha256": "fa0e3d445ce5c3a54dc3bcaf46caa29368c79afe9277360cb0b60abd1a88800f"
     }
    ]
   },
@@ -1591,7 +1736,7 @@
     {
      "path": "evidence/failure/2026-12-11-recovery-decision-as-pasted.txt",
      "contains": "gate P-PLANTED-2026-12-11-2: APPROVED",
-     "sha256": "28e9ada539b74fbc600a3521375b6b6afb523c3f09ee0cd952b69f6e43565f0b"
+     "sha256": "4c8783cee5bf1b688228434f88dd8060d613e5d2662e143590af41d22e696f4f"
     },
     {
      "path": "failure/planted/approved/P-PLANTED-2026-12-11-2.md",

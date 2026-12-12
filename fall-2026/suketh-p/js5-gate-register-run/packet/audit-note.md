@@ -168,8 +168,8 @@ FINDINGS, MOST SERIOUS FIRST
   - data-boundary.md L31: "everything in it is public or synthetic". REGISTER.md L14 calls evidence/ "redacted verification records".
   - data-boundary.md L13 says the decisions were "typed by the student in the chat".
 - What the record shows:
-  - Both *-as-pasted decision logs carry the shell prompt "(base) sukethreddyprodutoor@MacBook-Pro-2 ...": evidence/live L1, L13 and L18; evidence/failure L1.
-  - 19 RED logs in evidence/test-runs/ carry /Users/sukethreddyprodutoor/... paths. That makes 21 files in evidence/.
+  - Both *-as-pasted decision logs carry the shell prompt "(base) <user>@<host> ...": evidence/live L1, L13 and L18; evidence/failure L1.
+  - 19 RED logs in evidence/test-runs/ carry ~/... paths. That makes 21 files in evidence/.
   - The decisions were typed in a terminal, not the chat. data-boundary L20 and the as-pasted files say so.
 
 14. Logged commands that can't be rerun, and an incomplete inventory. Severity: low.
@@ -221,6 +221,25 @@ NOT CHECKED
 - The student's own documents, beyond what the findings needed. Chapters 13 and 14, only in part.
 - Code correctness beyond the paths cited.
 - Side note: checks/__pycache__/claim_graph.cpython-312.pyc (dated 17:04, git-ignored, not mine) is on disk. A Canvas zip made from the working folder rather than from git would include it.
+
+## What Claude Code changed after the rulings
+
+*Claude Code wrote this section on 2026-12-11. The student ruled all 14 findings genuine; their rulings, Gap Account and sign-off follow, as pasted at 19:11:28 EST ([as pasted](../evidence/packet/2026-12-11-rulings-gap-signoff-as-pasted.txt)). REPORT.md is now version 2: v1 is kept as `claims/REPORT-v1.txt`, and [CLAIMS.md](../CLAIMS.md) lists each changed claim ([the check](../evidence/claims/2026-12-11-graph-v2-check.txt): 56 of 56 supported).*
+
+1. REPORT.md quotes the prediction and says the trigger, not the agent, left the record open, and that the agent's lookup records such an answer as unverified; evidence.md's casebook entry and pre-mortem.md say the same.
+2. REPORT.md, plan.md, evidence.md and README.md narrow "before any verdict" to this run's verdicts and disclose JS3's earlier verdicts and the sheet's groups ([the cross-check](../evidence/eval/2026-12-11-labels-vs-earlier-verdicts.txt)); REPORT.md gives the student's answer.
+3. README.md and action-surface-map.md say which steps ran under `sandbox-exec`, and that the packet checks read the course's validator outside the folder.
+4. artifact.md, SOURCES.md and README.md credit the student with `tests/test_review_empty_board.py` and list the rest of the student's work.
+5. gates.md and action-surface-map.md say what the code checks and what it cannot tell, quote gate.py's caveat, and give R3's budget of 4 against the approved 3.
+6. REPORT.md, gates.md and plan.md: the queue is the capture's 30 postings not skipped, 29 escalated and 1 kept, in 4 batches of up to 8.
+7. data-boundary.md lists the agent's write paths, as action-surface-map.md does.
+8. README.md warns that the offline steps rewrite pinned records and gives a copy to rerun them in; evidence.md and CLAIMS.md agree.
+9. REPORT.md and data-boundary.md name `state/state.json` and the replay memory, `replay/state/state.json`, whose runs are labelled SEEDED.
+10. artifact.md adds the student and course, the code estimate and a PEP 8 declaration ([the count](../evidence/packet/2026-12-11-code-estimate-and-style.txt)); the six drafts say they came after the run; plan.md adds that row and the lookups' own stops.
+11. REPORT.md, gates.md, action-surface-map.md and CLAIMS.md: rollback is by hand, and the reused decision ID was turned away before the gate ran.
+12. REPORT.md uses the student's wording, "a successful lookup within the approval window"; gates.md, pre-mortem.md, plan.md and SOURCES.md narrow "reviewed" and "all match".
+13. The student's user and computer names are redacted in 24 files, this one included, and the v2 graph's hashes refreshed; data-boundary.md and SOURCES.md say so. Earlier commits of the branch still hold them.
+14. plan.md's time rule and its 09:27:17 row, data-boundary.md's inventory, and a README command that repeats the R5 and R6 plan comparison.
 
 ## Rulings
 

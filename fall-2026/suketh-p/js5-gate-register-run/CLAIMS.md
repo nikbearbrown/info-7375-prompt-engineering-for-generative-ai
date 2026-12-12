@@ -7,7 +7,8 @@ How it was made:
 1. Claude Code drafted REPORT.md version 0 from the saved records and froze it in its own commit (`e5d13aaa`, 13:34:40 EST) before building the graph. [claims/REPORT-v0.md](claims/REPORT-v0.md) is a byte-identical copy: `git show e5d13aaa:./REPORT.md | cmp - claims/REPORT-v0.md` prints nothing.
 2. Claude Code split v0 into 45 claims and listed, for each, the saved records that support it ([claims/graph-v0.json](claims/graph-v0.json), commit `02560a85`). Where it found no record, the claim got none, and the check marks it UNSUPPORTED.
 3. [checks/claim_graph.py](checks/claim_graph.py) checked v0: 37 supported, 8 not supported.
-4. REPORT.md version 1 removes the orphan claim, corrects the other seven, and adds what happened after v0: R6, the recheck and the recovery. [claims/graph.json](claims/graph.json) traces its 51 claims, and the check finds all 51 supported.
+4. REPORT.md version 1 removes the orphan claim, corrects the other seven, and adds what happened after v0: R6, the recheck and the recovery. [claims/graph-v1.json](claims/graph-v1.json) traces its 51 claims, and the check finds all 51 supported.
+5. A read-only review of v1 followed (`packet/audit-note.md`), and the student ruled on each of its findings. REPORT.md version 2 corrects the claims the rulings found wrong or broader than their records. v1 is frozen as [claims/REPORT-v1.txt](claims/REPORT-v1.txt); [claims/graph.json](claims/graph.json) now traces v2's 56 claims, and the check finds all 56 supported.
 
 ## Run the check
 
@@ -18,6 +19,10 @@ python3 -I checks/claim_graph.py claims/graph.json
 ```
 
 ```bash
+python3 -I checks/claim_graph.py claims/graph-v1.json
+```
+
+```bash
 python3 -I checks/claim_graph.py claims/graph-v0.json
 ```
 
@@ -25,7 +30,7 @@ python3 -I checks/claim_graph.py claims/graph-v0.json
 python3 -I checks/claim_graph.py claims/graph.json --mermaid
 ```
 
-On today's files the v0 check gives 36 supported and 9 not supported, not 37 and 8: one of its files has changed since. "After v1: two files that changed", below, says which, and how to rerun it on the files it was traced on.
+On today's files the v0 check gives 35 supported and 10 not supported, not 37 and 8: two of its files have changed since. "After v1: two files that changed", below, says which, and how to rerun it on the files it was traced on.
 
 Each record names a file and the SHA-256 of that file as saved. Then it gives either a field and its value, which the check reads from the file again (`"measure": "length"` counts the items there), or a phrase the file must contain. The check marks a claim:
 
@@ -42,7 +47,8 @@ A number is stated when it appears whole ("1,547" states 1547); any other value,
 | Report | Graph | Claims | Supported | Not supported | Log |
 |---|---|---|---|---|---|
 | v0, `claims/REPORT-v0.md` | `claims/graph-v0.json` | 45 | 37 | 8: 2 UNSUPPORTED, 6 MISMATCH | [2026-12-11-graph-v0-check.txt](evidence/claims/2026-12-11-graph-v0-check.txt), exit 1 |
-| v1, `REPORT.md` | `claims/graph.json` | 51 | 51 | 0 | [2026-12-11-graph-v1-check.txt](evidence/claims/2026-12-11-graph-v1-check.txt), exit 0; after one record moved, [2026-12-11-graph-recheck.txt](evidence/claims/2026-12-11-graph-recheck.txt), exit 0 |
+| v1, `claims/REPORT-v1.txt` | `claims/graph-v1.json` | 51 | 51 | 0 | [2026-12-11-graph-v1-check.txt](evidence/claims/2026-12-11-graph-v1-check.txt), exit 0; after one record moved, [2026-12-11-graph-recheck.txt](evidence/claims/2026-12-11-graph-recheck.txt), exit 0 |
+| v2, `REPORT.md` | `claims/graph.json` | 56 | 56 | 0 | [2026-12-11-graph-v2-check.txt](evidence/claims/2026-12-11-graph-v2-check.txt), exit 0 |
 
 v1's graph has 193 records in 52 files: 80 read a field, 113 look for a phrase. The two kinds of claim the brief names are there: the skip rate is C16 (the challenge set, 8 of 12) and C22 (the whole run, 1,547 of 1,830, 84.5%); liveness is C34 and C35 (the approved posting was live when it was approved) and C37 and C38 (R6 found every posting unchanged).
 
@@ -89,33 +95,52 @@ v1's rule for times follows from these four: EST only where a log's own date lin
 - C45 to C47: v0 C41 described the recovery before it happened ("The recovery is the student's: a check by hand of the planted run, then a rebuild with matching evidence, the check rerun, and a fresh decision"). v1 says the recovery followed the student's prediction (C45, traced to the prediction, the hold, the rebuild's check and the decision) and what happened (C46, C47). v1 does not claim the student's check by hand: when v1 was written, no saved record showed it. The student's own account came after, in [failure/RECOVERY.md](failure/RECOVERY.md).
 - C50: v0 C44 said "the student reads the hedged passages by hand". Its record is a rule the student wrote in `APPROVAL.md`, so v1 says what the rule says: "under APPROVAL.md the student reviews the full wording of each hedged passage".
 
+## Changes in v2, after the review
+
+The read-only review (`packet/audit-note.md`) found claims of v1 that were wrong or broader than their records, and the student ruled on each finding. v2 changes these claims, keeping v1's numbers; its new claims are numbered from C52. v2's graph has 215 records in 63 files: 81 read a field, 134 look for a phrase.
+
+| v1 | The review's finding | v2 |
+|---|---|---|
+| C39 "that a lookup could record a posting as open on a valid answer for a different posting" | 1: the paraphrase made the predicted failure the lookup's | C39 quotes the prediction's own words |
+| C41 "and the record still said open" | 1: the trigger, not the agent, left the record open; the agent's lookup records an answer naming another posting as unverified | C41 "the trigger left the record's outcome as open", also traced to `failure/trigger.py`; new C55, the lookup's own ID check, traced to `jobwatch/lookup.py` and its test; new C56, what the planted record tests |
+| C15 "before any verdict was computed on them" | 2: JS3's audit already held v0.1 verdicts on 10 of the 12 | C15 "before this run's verdicts: the labels were saved at 10:52:22 and the screen ran at 10:56:08"; new C53, the earlier verdicts and the groups, traced to `evidence/eval/2026-12-11-labels-vs-earlier-verdicts.txt` |
+| C24 "The 30 postings the agent did not skip ... in batches of 8" | 6: 283 postings were not skipped; the 30 are the capture's, in batches of up to 8 | C24 "The 30 postings of the capture that the agent did not skip, 29 escalated and 1 kept, ... in 4 batches of up to 8" |
+| C05 "the memory file", C08 "the memory" | 9: two different files, and the replay memory's runs are labelled SEEDED | C05 names `state/state.json`; C08 says "the replay memory"; new C52 names that file and its two SEEDED runs |
+| C33 "A second decision ... was refused" | 11: `jobwatch.decide` turned it away before the gate ran | C33 "a refusal, was turned away: a decision ID is single-use, and the approval stood" |
+| C34 "was live when it was approved" | 12: the record is a 200 at 16:27:45Z and a decision at 16:37:09Z, not a check at the moment of approval | C34 "had a successful lookup within the approval window", the wording the student's Frictional entry 5 proposed |
+Finding 13's redaction (the student's user and computer names, taken out of the logs on 2026-12-11) changed three files that v1's graph pins, for C19, C33 and C47, and one more that v0's pins, for its C32. v2's graph names their new SHA-256. The frozen graphs keep the hashes they were traced on, so on today's files v1's check gives 48 supported and 3 not supported, and v0's 35 and 10. On the files of `725e87de`, before the redaction, v1's gives 51 of 51:
+
+```bash
+d=$(mktemp -d) && git archive 725e87de | tar -x -C "$d" && (cd "$d" && python3 -I checks/claim_graph.py claims/graph.json); rm -rf "$d"
+```
+
 ## After v1: two files that changed
 
 Each record names its file's SHA-256, so a later change to the file breaks the record. That happened twice after the traces ([log](evidence/claims/2026-12-11-graph-recheck.txt)):
 
 - **v1 C19.** One of its records was a row of the test-run index, `evidence/test-runs/README.md`. The index gained two rows for the PAUSE fix in `053a84f4`, and the check found C19 BROKEN: 50 of 51 supported. The record now names the log that row described, [2026-12-11-postingchecks-RED.txt](evidence/test-runs/2026-12-11-postingchecks-RED.txt), which is not edited after it is saved, and the check finds all 51 supported again. No record of v1 names the index now.
-- **v0 C40.** Its records name `failure/planted/proposals/decisions.jsonl`, which gained a line when the student approved the rebuilt proposal (`2fc886d6`), after v0 was traced. v0's graph is kept as it was traced, so on today's files its check finds C40 BROKEN as well: 36 supported, 9 not supported. On the files of `02560a85`, where it was traced, it gives 37 and 8:
+- **v0 C40.** Its records name `failure/planted/proposals/decisions.jsonl`, which gained a line when the student approved the rebuilt proposal (`2fc886d6`), after v0 was traced. v0's graph is kept as it was traced, so on today's files its check finds C40 BROKEN as well, and since the redaction (finding 13) its C32: 35 supported, 10 not supported. On the files of `02560a85`, where it was traced, it gives 37 and 8:
 
 ```bash
 d=$(mktemp -d) && git archive 02560a85 | tar -x -C "$d" && (cd "$d" && python3 -I checks/claim_graph.py claims/graph-v0.json); rm -rf "$d"
 ```
 
-The same would happen to v1's six records that name `proposals/decisions.jsonl` if the gate ran again: `jobwatch.decide` appends every outcome to that file, `--check` included. The README does not list it among the commands to rerun.
+The same would happen to v1's six records that name `proposals/decisions.jsonl` if the gate ran again: `jobwatch.decide` appends every gate outcome to that file, `--check` included; a decision ID already used is turned away before the gate runs, and nothing is appended. The README warns against rerunning it in this folder.
 
 ## What the check shows, and what it does not
 
 - A supported claim traces to files that exist with the SHA-256 the graph names, and every value read from a field is stated in the claim's own words. If a record's file changes, the check reports BROKEN.
-- A phrase record shows only that the file contains the phrase. The check does not compare the claim's wording with the phrase. 18 of v1's 51 claims rest on phrase records alone: C02, C07, C14, C17, C19, C27, C29, C32, C33, C36, C39, C40, C42, C44, C45, C49, C50 and C51. v0 C41 and C44 passed the check and were still reworded, for the reasons above: reading each claim against its records found them, not the check.
+- A phrase record shows only that the file contains the phrase. The check does not compare the claim's wording with the phrase. 18 of v1's 51 claims rest on phrase records alone: C02, C07, C14, C17, C19, C27, C29, C32, C33, C36, C39, C40, C42, C44, C45, C49, C50 and C51. In v2, 24 of 56 do: C02, C07, C52, C14, C53, C54, C17, C19, C27, C29, C32, C33, C34, C36, C39, C40, C55, C56, C42, C44, C45, C49, C50 and C51. v0 C41 and C44 passed the check and were still reworded, for the reasons above: reading each claim against its records found them, not the check.
 - Claude Code wrote the report, chose every record and wrote the check. The trace shows where each claim comes from; it is not an independent review. The audit note (`packet/audit-note.md`) is where a reviewer and the student read it.
 - A record is what a run or a log saved, not the world. A 404 says the board no longer served a posting at that address at that time, not that the job was filled; the report says so under "What this run does not show".
 - Not traced: the report's header (its statements about the report itself, such as the freeze commit, which the `git show` line above checks), the file pointers in parentheses, and the list of what the run does not show, apart from the facts after each colon (C48 to C51).
 
-## The graph of v1
+## The graph of v2
 
 The output of `python3 -I checks/claim_graph.py claims/graph.json --mermaid`, unchanged: each claim points to its records.
 
 <details>
-<summary>All 51 claims and their 193 records (Mermaid)</summary>
+<summary>All 56 claims and their 215 records (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -147,10 +172,11 @@ flowchart LR
   C04 --> C04R2["runs/2026-12-11-live-1/raw/greenhouse-databricks.body.gz<br>jobs (count) = 809"]
   C04 --> C04R3["runs/2026-12-11-live-1/raw/ashby-linear.body.gz<br>jobs (count) = 31"]
   C04 --> C04R4["eval/results.json<br>run/rows/0/evaluated = 1547"]
-  C05["C05: The run ended #quot;incomplete#quot; on purpose: no approval was given to save the memory, so the memory file was not written."]
+  C05["C05: The run ended #quot;incomplete#quot; on purpose: no approval was given to save the memory, so the memory file, `state/state.json`, was not written."]
   C05 --> C05R1["runs/2026-12-11-live-1/trace.json<br>status = incomplete"]
   C05 --> C05R2["runs/2026-12-11-live-1/trace.json<br>contains the state was not saved: no approval was given for this run"]
   C05 --> C05R3["evidence/live/2026-12-11-R3-live-1.txt<br>contains state advanced: False"]
+  C05 --> C05R4["jobwatch/policy.py<br>contains Creating or replacing state/state.json"]
   C06["C06: R4, `2026-12-11-lookups-1`, 09:43:15 to 09:43:46: 32 lookups, each at one posting's own address."]
   C06 --> C06R1["evidence/live/2026-12-11-R4-lookups-1.txt<br>contains $ date: 2026-12-11 09:43:15 EST"]
   C06 --> C06R2["evidence/live/2026-12-11-R4-lookups-1.txt<br>contains $ date (end): 2026-12-11 09:43:46 EST"]
@@ -163,11 +189,16 @@ flowchart LR
   C07 --> C07R4["runs/2026-12-11-live-1/raw/greenhouse-databricks.body.gz<br>contains #quot;id#quot;:8324875002"]
   C07 --> C07R5["evidence/live/2026-12-11-lookup-check-R4-R5.txt<br>contains greenhouse/anthropic 5409055008: planned https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5409055008; HTTP 200; the saved answer names posting 5409055008"]
   C07 --> C07R6["evidence/live/2026-12-11-lookup-check-R4-R5.txt<br>contains greenhouse/databricks 8324875002: planned https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8324875002; HTTP 200; the saved answer names posting 8324875002"]
-  C08["C08: The 30 postings that the memory remembered and the capture no longer listed each answered 404."]
+  C08["C08: The 30 postings that the replay memory remembered and the capture no longer listed each answered 404."]
   C08 --> C08R1["eval/results.json<br>run/rows/1/evaluated = 30"]
   C08 --> C08R2["evidence/live/2026-12-11-R4-lookups-1.txt<br>contains greenhouse/anthropic remembered-missing not found 15"]
   C08 --> C08R3["evidence/live/2026-12-11-R4-lookups-1.txt<br>contains greenhouse/databricks remembered-missing not found 15"]
   C08 --> C08R4["runs/2026-12-11-lookups-1/trace.json<br>items/0/status = 404"]
+  C08 --> C08R5["evidence/live/2026-12-11-R4-plan.txt<br>contains --memory replay/state/state.json"]
+  C52["C52: That memory, `replay/state/state.json`, holds two runs, `SEEDED-1-2026-11-08` and `SEEDED-2-2026-11-24`, both labelled SEEDED."]
+  C52 --> C52R1["replay/state/state.json<br>contains #quot;run_id#quot;: #quot;SEEDED-1-2026-11-08#quot;"]
+  C52 --> C52R2["replay/state/state.json<br>contains #quot;run_id#quot;: #quot;SEEDED-2-2026-11-24#quot;"]
+  C52 --> C52R3["replay/state/state.json<br>contains #quot;label#quot;: #quot;SEEDED#quot;"]
   C09["C09: R5, `2026-12-11-shortlist-1`, from 11:27:38 (its trace runs from 2026-12-11T16:27:38Z to 2026-12-11T16:27:46Z): the 8 postings of the queue's first batch, each looked up at its own address."]
   C09 --> C09R1["evidence/live/2026-12-11-R5-shortlist-1.txt<br>contains $ date: 2026-12-11 11:27:38 EST"]
   C09 --> C09R2["runs/2026-12-11-shortlist-1/trace.json<br>started_at = 2026-12-11T16:27:38Z"]
@@ -194,12 +225,19 @@ flowchart LR
   C13 --> C13R3["evidence/live/2026-12-11-lookup-check-R6.txt<br>contains PASS: every recorded outcome in runs/2026-12-11-recheck-1 agrees with its plan and its saved answer"]
   C14["C14: R1 and R2, approved for 2026-12-10, did not run: the student's failure prediction had not arrived, and no request was to run before it."]
   C14 --> C14R1["approvals/APPROVALS.md<br>contains R1 and R2 needed the student's failure prediction first, and it had not arrived by midnight, so they did not run on Dec 10."]
-  C15["C15: The challenge set is 12 postings that the student labelled keep or skip before any verdict was computed on them."]
+  C15["C15: The challenge set is 12 postings that the student labelled keep or skip before this run's verdicts: the labels were saved at 10:52:22 and the screen ran at 10:56:08."]
   C15 --> C15R1["eval/labels.json<br>labels (count) = 12"]
   C15 --> C15R2["eval/labels.json<br>labelled_by = the student"]
   C15 --> C15R3["evidence/eval/2026-12-11-labels-json.txt<br>contains $ date: 2026-12-11 10:52:22 EST"]
   C15 --> C15R4["evidence/filter/2026-12-11-screen-live-1-v0.2.txt<br>contains $ date: 2026-12-11 10:56:08 EST"]
   C15 --> C15R5["evidence/filter/2026-12-11-screen-live-1-v0.2.txt<br>contains eval/labels.json # the student's labels, committed before this run"]
+  C53["C53: Two things on record could have shaped the labels: JS3's audit of the Nov 24 capture (`audit/v0.1/`) already held the v0.1 filter's verdicts on 10 of the 12, and the candidate sheet's appendix gave the group each posting was picked for, which all 12 labels match."]
+  C53 --> C53R1["evidence/eval/2026-12-11-labels-vs-earlier-verdicts.txt<br>contains candidates with a v0.1 verdict in audit/v0.1/audit.jsonl: 10 of 12 (3 kept, 7 rejected)"]
+  C53 --> C53R2["evidence/eval/2026-12-11-labels-vs-earlier-verdicts.txt<br>contains labels that match the group each was picked for (keep -> keep, any other group -> skip): 12 of 12"]
+  C53 --> C53R3["audit/v0.1/audit.jsonl<br>contains #quot;fate#quot;: #quot;kept#quot;, #quot;filter_version#quot;: #quot;v0.1#quot;, #quot;key#quot;: #quot;4613568008#quot;"]
+  C53 --> C53R4["eval/CANDIDATES.md<br>contains ## Appendix: what each was picked for"]
+  C54["C54: The student says they opened neither before labelling (`packet/audit-note.md`)."]
+  C54 --> C54R1["evidence/packet/2026-12-11-rulings-gap-signoff-as-pasted.txt<br>contains Finding 2 No. I opened neither `audit/v0.1/` nor the candidate appendix before labelling."]
   C16["C16: The agent skipped 8 of the 12 (66.7%) and escalated the other 4 to the student."]
   C16 --> C16R1["eval/results.json<br>challenge/counts/skipped = 8"]
   C16 --> C16R2["eval/results.json<br>challenge/counts/evaluated = 12"]
@@ -236,11 +274,13 @@ flowchart LR
   C23["C23: The 253 deferred postings are remembered ones that were not looked up."]
   C23 --> C23R1["eval/results.json<br>run/rows/2/deferred = 253"]
   C23 --> C23R2["eval/RESULTS.md<br>contains | remembered, not in the capture, not looked up | 253 | 0 | 0 | 253 | 0 | 0 of 253 (0.0%) |"]
-  C24["C24: The 30 postings the agent did not skip form the queue, in the filter's rank order, in batches of 8"]
+  C24["C24: The 30 postings of the capture that the agent did not skip, 29 escalated and 1 kept, form the queue, in the filter's rank order, in 4 batches of up to 8"]
   C24 --> C24R1["proposals/queue-2026-12-11-live-1.json<br>items (count) = 30"]
   C24 --> C24R2["proposals/queue-2026-12-11-live-1.json<br>batch_size = 8"]
   C24 --> C24R3["evidence/live/2026-12-11-R5-plan.txt<br>contains queue: 30 postings the agent does not skip, in 4 batches of up to 8"]
   C24 --> C24R4["jobwatch/propose.py<br>contains the queue of postings the agent does not skip, in the filter's rank order"]
+  C24 --> C24R5["eval/results.json<br>run/rows/0/escalated = 29"]
+  C24 --> C24R6["eval/results.json<br>run/rows/0/kept = 1"]
   C25["C25: Proposal P-2026-12-11-1 put the first batch of 8 to the gate."]
   C25 --> C25R1["proposals/P-2026-12-11-1.json<br>batch/size = 8"]
   C25 --> C25R2["evidence/live/2026-12-11-proposal-1-gate-check.txt<br>contains gate P-2026-12-11-1: ESCALATED"]
@@ -276,11 +316,14 @@ flowchart LR
   C32["C32: The gate approved it and published `approved/P-2026-12-11-2.md`, once."]
   C32 --> C32R1["proposals/decisions.jsonl<br>contains #quot;outcome#quot;: #quot;APPROVED#quot;, #quot;proposal_fingerprint#quot;: #quot;dff876248fc99739d9b16b11d2399dcb331bab6a1e58d3f05796e58bc492c81b#quot;, #quot;proposal_id#quot;: #quot;P-2026-12-11-2#quot;, #quot;published#quot;: #quot;approved/P-2026-12-11-2.md#quot;"]
   C32 --> C32R2["approved/P-2026-12-11-2.md<br>contains # Approved list P-2026-12-11-2"]
-  C33["C33: A second decision under the ID D-2026-12-11-2 was refused: a decision ID is single-use."]
+  C33["C33: A second decision under the ID D-2026-12-11-2, a refusal, was turned away: a decision ID is single-use, and the approval stood."]
   C33 --> C33R1["evidence/live/2026-12-11-decisions-as-pasted.txt<br>contains refused: proposals/decisions/D-2026-12-11-2.json exists; a decision ID is single-use"]
-  C34["C34: The one approved posting was live when it was approved"]
-  C34 --> C34R1["proposals/P-2026-12-11-2.json<br>items/0/checks/live/status = live"]
+  C33 --> C33R2["evidence/live/2026-12-11-decisions-as-pasted.txt<br>contains --decision-id D-2026-12-11-2 --verdict refuse"]
+  C33 --> C33R3["proposals/decisions.jsonl<br>contains #quot;outcome#quot;: #quot;APPROVED#quot;, #quot;proposal_fingerprint#quot;: #quot;dff876248fc99739d9b16b11d2399dcb331bab6a1e58d3f05796e58bc492c81b#quot;"]
+  C34["C34: The one approved posting had a successful lookup within the approval window"]
+  C34 --> C34R1["proposals/P-2026-12-11-2.json<br>contains #quot;status#quot;: #quot;live#quot;, #quot;checked_at#quot;: #quot;2026-12-11T16:27:45Z#quot;"]
   C34 --> C34R2["proposals/decisions.jsonl<br>contains #quot;outcome#quot;: #quot;APPROVED#quot;, #quot;proposal_fingerprint#quot;: #quot;dff876248fc99739d9b16b11d2399dcb331bab6a1e58d3f05796e58bc492c81b#quot;"]
+  C34 --> C34R3["jobwatch/gate.py<br>contains LIVENESS_LIMIT = dt.timedelta(hours=6)"]
   C35["C35: it answered 200 at its own address at 2026-12-11T16:27:45Z, and the decision at 2026-12-11T16:37:09Z came inside the 6-hour limit."]
   C35 --> C35R1["runs/2026-12-11-shortlist-1/trace.json<br>items/7/status = 200"]
   C35 --> C35R2["proposals/P-2026-12-11-2.json<br>items/0/checks/live/checked_at = 2026-12-11T16:27:45Z"]
@@ -309,7 +352,7 @@ flowchart LR
   C38["C38: The approved posting answered at 2026-12-11T21:06:51Z, so no revised proposal goes back to the student."]
   C38 --> C38R1["proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-2.json<br>items/0/checked_at = 2026-12-11T21:06:51Z"]
   C38 --> C38R2["proposals/rechecks/2026-12-11-recheck-1--P-2026-12-11-2.json<br>contains #quot;next#quot;: #quot;every posting came back unchanged: the proposal, as fingerprinted, still describes them#quot;"]
-  C39["C39: Before any live request, the student predicted (`failure/PREDICTION.md`, committed at 09:42:07) that a lookup could record a posting as open on a valid answer for a different posting, and that comparing the planned ID with the ID inside the saved answer would catch it."]
+  C39["C39: Before any live request, the student predicted (`failure/PREDICTION.md`, committed at 09:42:07) that the shortlist #quot;can mark a posting as open when it picks up a valid HTTP 200 response for a different posting#quot;, and that comparing the planned ID with the ID inside the saved answer would catch it."]
   C39 --> C39R1["approvals/APPROVALS.md<br>contains after the student's prediction was committed (`7e6fbb72`, 09:42:07 EST)"]
   C39 --> C39R2["evidence/live/2026-12-11-R3-live-1.txt<br>contains $ date: 2026-12-11 09:42:38 EST"]
   C39 --> C39R3["failure/PREDICTION.md<br>contains I expect the shortlist can mark a posting as open when it picks up a valid HTTP 200 response for a different posting."]
@@ -317,9 +360,18 @@ flowchart LR
   C40["C40: At 11:44:15 the failure was triggered on purpose, in a labelled copy of R5 (`failure/planted/`)."]
   C40 --> C40R1["evidence/failure/2026-12-11-trigger.txt<br>contains $ date: 2026-12-11 11:44:15 EST"]
   C40 --> C40R2["evidence/failure/2026-12-11-trigger.txt<br>contains # PLANTED: the predicted failure, triggered on purpose, offline"]
-  C41["C41: The saved answer for Databricks 8546367002 was replaced by R4's answer for Databricks 8324875002, the trace was given that answer's SHA-256, and the record still said open."]
+  C41["C41: The saved answer for Databricks 8546367002 was replaced by R4's answer for Databricks 8324875002, the trace was given that answer's SHA-256, and the trigger left the record's outcome as open."]
   C41 --> C41R1["evidence/failure/2026-12-11-trigger.txt<br>contains PLANTED greenhouse/databricks 8546367002: answer c545631910d6… replaced by 5ae10726b994… (8324875002's own, from runs/2026-12-11-lookups-1/raw/greenhouse-databricks-8324875002.body.gz); outcome left as open"]
   C41 --> C41R2["failure/planted/runs/PLANTED-2026-12-11-shortlist-1/trace.json<br>items/7/outcome = open"]
+  C41 --> C41R3["failure/trigger.py<br>contains outcome=#quot;open#quot;"]
+  C55["C55: The agent's own lookup would not have written that outcome: it records a 200 answer that names another posting as unverified."]
+  C55 --> C55R1["jobwatch/lookup.py<br>contains unverified: the answer names posting"]
+  C55 --> C55R2["tests/test_lookup.py<br>contains def test_a_200_whose_id_differs_from_the_key_is_unverified"]
+  C55 --> C55R3["evidence/test-runs/2026-12-11-pause-GREEN.txt<br>contains test_a_200_whose_id_differs_from_the_key_is_unverified (tests.test_lookup.RunTest.test_a_200_whose_id_differs_from_the_key_is_unverified) ... ok"]
+  C56["C56: What the planted record tests is a change made after the run to a saved answer and its trace together: the proposal's liveness check reads the trace's outcome and does not reopen the saved answer."]
+  C56 --> C56R1["jobwatch/postingchecks.py<br>contains Liveness takes the lookup run's recorded outcome"]
+  C56 --> C56R2["jobwatch/postingchecks.py<br>contains It does not reopen the saved answer."]
+  C56 --> C56R3["evidence/failure/2026-12-11-trigger.txt<br>contains proposal P-PLANTED-2026-12-11-1: the agent's live check says live, checked 2026-12-11T16:27:45Z, evidence failure/planted/runs/PLANTED-2026-12-11-shortlist-1/raw/"]
   C42["C42: The lookup check (`checks/lookup_check.py`, which imports nothing from the agent) flagged the record, named both postings, and failed with exit 1."]
   C42 --> C42R1["evidence/failure/2026-12-11-trigger.txt<br>contains FLAG greenhouse/databricks 8546367002: recorded open, but the saved answer names posting 8324875002"]
   C42 --> C42R2["evidence/failure/2026-12-11-trigger.txt<br>contains FAIL: 1 recorded outcome(s) in failure/planted/runs/PLANTED-2026-12-11-shortlist-1 not supported by the plan and the saved answers exit=1"]

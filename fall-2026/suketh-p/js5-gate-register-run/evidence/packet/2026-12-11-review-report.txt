@@ -140,8 +140,8 @@ FINDINGS, MOST SERIOUS FIRST
   - data-boundary.md L31: "everything in it is public or synthetic". REGISTER.md L14 calls evidence/ "redacted verification records".
   - data-boundary.md L13 says the decisions were "typed by the student in the chat".
 - What the record shows:
-  - Both *-as-pasted decision logs carry the shell prompt "(base) sukethreddyprodutoor@MacBook-Pro-2 ...": evidence/live L1, L13 and L18; evidence/failure L1.
-  - 19 RED logs in evidence/test-runs/ carry /Users/sukethreddyprodutoor/... paths. That makes 21 files in evidence/.
+  - Both *-as-pasted decision logs carry the shell prompt "(base) <user>@<host> ...": evidence/live L1, L13 and L18; evidence/failure L1.
+  - 19 RED logs in evidence/test-runs/ carry ~/... paths. That makes 21 files in evidence/.
   - The decisions were typed in a terminal, not the chat. data-boundary L20 and the as-pasted files say so.
 
 14. Logged commands that can't be rerun, and an incomplete inventory. Severity: low.

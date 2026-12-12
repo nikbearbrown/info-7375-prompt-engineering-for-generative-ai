@@ -16,7 +16,7 @@ test_fewer_than_40_characters_fails (tests.test_validate_packet.ValidatePacketTe
 FAIL: test_a_complete_packet_passes_but_still_needs_a_person (tests.test_validate_packet.ValidatePacketTest.test_a_complete_packet_passes_but_still_needs_a_person)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 40, in test_a_complete_packet_passes_but_still_needs_a_person
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 40, in test_a_complete_packet_passes_but_still_needs_a_person
     self.assertEqual(code, 0, out)
 AssertionError: 2 != 0 : 
 
@@ -24,15 +24,15 @@ AssertionError: 2 != 0 :
 FAIL: test_a_folder_that_does_not_exist_is_a_usage_error (tests.test_validate_packet.ValidatePacketTest.test_a_folder_that_does_not_exist_is_a_usage_error)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 101, in test_a_folder_that_does_not_exist_is_a_usage_error
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 101, in test_a_folder_that_does_not_exist_is_a_usage_error
     self.assertIn("usage:", err)
-AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/validate_packet.py': [Errno 2] No such file or directory\n"
+AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/validate_packet.py': [Errno 2] No such file or directory\n"
 
 ======================================================================
 FAIL: test_a_heading_followed_by_its_own_subsection_is_not_empty (tests.test_validate_packet.ValidatePacketTest.test_a_heading_followed_by_its_own_subsection_is_not_empty)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 83, in test_a_heading_followed_by_its_own_subsection_is_not_empty
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 83, in test_a_heading_followed_by_its_own_subsection_is_not_empty
     self.assertEqual(code, 0, out)
 AssertionError: 2 != 0 : 
 
@@ -40,7 +40,7 @@ AssertionError: 2 != 0 :
 FAIL: test_a_heading_with_nothing_under_it_fails (tests.test_validate_packet.ValidatePacketTest.test_a_heading_with_nothing_under_it_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 70, in test_a_heading_with_nothing_under_it_fails
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 70, in test_a_heading_with_nothing_under_it_fails
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -48,7 +48,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_last_heading_with_nothing_under_it_fails (tests.test_validate_packet.ValidatePacketTest.test_a_last_heading_with_nothing_under_it_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 77, in test_a_last_heading_with_nothing_under_it_fails
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 77, in test_a_last_heading_with_nothing_under_it_fails
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -56,7 +56,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_long_meaningless_file_passes_because_the_check_reads_only_structure (tests.test_validate_packet.ValidatePacketTest.test_a_long_meaningless_file_passes_because_the_check_reads_only_structure)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 95, in test_a_long_meaningless_file_passes_because_the_check_reads_only_structure
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 95, in test_a_long_meaningless_file_passes_because_the_check_reads_only_structure
     self.assertEqual(code, 0, out)
 AssertionError: 2 != 0 : 
 
@@ -64,7 +64,7 @@ AssertionError: 2 != 0 :
 FAIL: test_a_missing_artifact_fails (tests.test_validate_packet.ValidatePacketTest.test_a_missing_artifact_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 47, in test_a_missing_artifact_fails
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 47, in test_a_missing_artifact_fails
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -72,7 +72,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_symbolic_link_out_of_the_packet_fails (tests.test_validate_packet.ValidatePacketTest.test_a_symbolic_link_out_of_the_packet_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 63, in test_a_symbolic_link_out_of_the_packet_fails
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 63, in test_a_symbolic_link_out_of_the_packet_fails
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -80,7 +80,7 @@ AssertionError: 2 != 1 :
 FAIL: test_comment_lines_in_a_code_block_are_not_headings (tests.test_validate_packet.ValidatePacketTest.test_comment_lines_in_a_code_block_are_not_headings)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 90, in test_comment_lines_in_a_code_block_are_not_headings
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 90, in test_comment_lines_in_a_code_block_are_not_headings
     self.assertEqual(code, 0, out)
 AssertionError: 2 != 0 : 
 
@@ -88,7 +88,7 @@ AssertionError: 2 != 0 :
 FAIL: test_fewer_than_40_characters_fails (tests.test_validate_packet.ValidatePacketTest.test_fewer_than_40_characters_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 54, in test_fewer_than_40_characters_fails
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_validate_packet.py", line 54, in test_fewer_than_40_characters_fails
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 

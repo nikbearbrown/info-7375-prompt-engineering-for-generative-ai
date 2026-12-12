@@ -39,9 +39,18 @@ What the run shows, claim by claim, and what it does not show: [REPORT.md](../RE
 
 ## Who wrote what
 
-- Claude Code wrote the Python in this folder, both JS5's and what JS5 inherited from JS1 to JS4, and every test except one. In JS5 it also wrote the logs, REPORT.md, CLAIMS.md and these packet drafts. The tools and sources are listed in [SOURCES.md](../SOURCES.md).
-- The student wrote `tests/test_gate_student.py`, before any gate code; APPROVAL.md; REGISTER.md; the failure prediction; the 12 eval labels; the replies approving R1 to R6; the gate decisions; FILTER.md's rules, in JS3; and FRICTIONAL.md.
-- Still to come from the student: the audit note's rulings on the review's findings and the Gap Account, then the sign-off.
+- Claude Code wrote the Python in this folder, both JS5's and what JS5 inherited from JS1 to JS4, and every test except two, which the student wrote: `tests/test_gate_student.py`, in JS5, and `tests/test_review_empty_board.py`, in JS2 ([JS2's SOURCES.md](https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai/blob/9c1db189e1d5bff23827971314e870ecd8fb1bc7/fall-2026/suketh-p/js2-loop-tools-diff/SOURCES.md)). In JS5 it also wrote the logs, REPORT.md, CLAIMS.md and these packet drafts. The tools and sources are listed in [SOURCES.md](../SOURCES.md).
+- The student wrote `tests/test_gate_student.py`, before any gate code; `tests/test_review_empty_board.py`, in JS2; APPROVAL.md; REGISTER.md; the failure prediction; the recovery review, `failure/RECOVERY.md`; the audit predictions and the choice of reviewer, in `packet/audit-note.md`; the confirmation of the changed brief; the transfer reflection with the decision, `packet/transfer-reflection.md`; the 12 eval labels; the replies approving R1 to R6; the gate decisions; FILTER.md's rules, in JS3; and FRICTIONAL.md.
+- The student also wrote the audit note's rulings on the review's findings, the Gap Account and the sign-off.
+
+## Student, course and code
+
+- Suketh Reddy Produtoor (GitHub `sukethrp`), INFO 7375, Assignment 10.
+- Code, in lines of the 115 Python files in this folder (17,800 lines): the student wrote 157, in `tests/test_gate_student.py` and `tests/test_review_empty_board.py`; Claude Code wrote the other 17,643. No external code is copied in. The code uses Python's standard library only, and Claude Code's packet checks import the course's reference validator from the course repository when they run ([the count](../evidence/packet/2026-12-11-code-estimate-and-style.txt)).
+
+## Style
+
+PEP 8, except line length, which the code does not keep to 79 characters. pycodestyle 2.11.1 with its defaults reports 4,576 issues, 4,542 of them lines over 79 characters; with `--max-line-length=120` it reports 170, of which 136 are lines over 120 characters and the rest other layout issues (several statements on one line, continuation-line indents, blank lines). The code is left as it ran in JS5 ([the check](../evidence/packet/2026-12-11-code-estimate-and-style.txt)).
 
 ## License
 

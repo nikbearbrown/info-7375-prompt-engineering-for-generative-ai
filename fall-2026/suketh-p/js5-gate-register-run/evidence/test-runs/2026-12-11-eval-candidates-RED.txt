@@ -12,7 +12,7 @@ test_the_selector_imports_only_the_standard_library_and_never_jobwatch (tests.te
 ERROR: test_the_selector_imports_only_the_standard_library_and_never_jobwatch (tests.test_select_eval_candidates.SelectorTest.test_the_selector_imports_only_the_standard_library_and_never_jobwatch)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 97, in test_the_selector_imports_only_the_standard_library_and_never_jobwatch
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 97, in test_the_selector_imports_only_the_standard_library_and_never_jobwatch
     for node in ast.walk(ast.parse(SELECTOR.read_text(encoding="utf-8"))):
                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1027, in read_text
@@ -21,65 +21,65 @@ Traceback (most recent call last):
   File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1013, in open
     return io.open(self, mode, buffering, encoding, errors, newline)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/select_eval_candidates.py'
+FileNotFoundError: [Errno 2] No such file or directory: '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/select_eval_candidates.py'
 
 ======================================================================
 FAIL: test_a_group_with_fewer_cases_records_its_actual_count (tests.test_select_eval_candidates.SelectorTest.test_a_group_with_fewer_cases_records_its_actual_count)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 127, in test_a_group_with_fewer_cases_records_its_actual_count
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 127, in test_a_group_with_fewer_cases_records_its_actual_count
     stdout, candidates = self.select()
                          ^^^^^^^^^^^^^
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 85, in select
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 85, in select
     self.assertEqual(done.returncode, 0, done.stderr)
-AssertionError: 2 != 0 : /opt/anaconda3/bin/python3: can't open file '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/select_eval_candidates.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/select_eval_candidates.py': [Errno 2] No such file or directory
 
 
 ======================================================================
 FAIL: test_each_candidate_carries_its_source_and_the_passages_to_read (tests.test_select_eval_candidates.SelectorTest.test_each_candidate_carries_its_source_and_the_passages_to_read)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 143, in test_each_candidate_carries_its_source_and_the_passages_to_read
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 143, in test_each_candidate_carries_its_source_and_the_passages_to_read
     _, candidates = self.select()
                     ^^^^^^^^^^^^^
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 85, in select
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 85, in select
     self.assertEqual(done.returncode, 0, done.stderr)
-AssertionError: 2 != 0 : /opt/anaconda3/bin/python3: can't open file '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/select_eval_candidates.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/select_eval_candidates.py': [Errno 2] No such file or directory
 
 
 ======================================================================
 FAIL: test_each_group_gets_its_own_cases_up_to_the_student_s_count (tests.test_select_eval_candidates.SelectorTest.test_each_group_gets_its_own_cases_up_to_the_student_s_count)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 111, in test_each_group_gets_its_own_cases_up_to_the_student_s_count
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 111, in test_each_group_gets_its_own_cases_up_to_the_student_s_count
     _, candidates = self.select()
                     ^^^^^^^^^^^^^
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 85, in select
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 85, in select
     self.assertEqual(done.returncode, 0, done.stderr)
-AssertionError: 2 != 0 : /opt/anaconda3/bin/python3: can't open file '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/select_eval_candidates.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/select_eval_candidates.py': [Errno 2] No such file or directory
 
 
 ======================================================================
 FAIL: test_the_label_sheet_shows_the_groups_only_in_its_appendix (tests.test_select_eval_candidates.SelectorTest.test_the_label_sheet_shows_the_groups_only_in_its_appendix)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 161, in test_the_label_sheet_shows_the_groups_only_in_its_appendix
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 161, in test_the_label_sheet_shows_the_groups_only_in_its_appendix
     _, candidates = self.select()
                     ^^^^^^^^^^^^^
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 85, in select
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 85, in select
     self.assertEqual(done.returncode, 0, done.stderr)
-AssertionError: 2 != 0 : /opt/anaconda3/bin/python3: can't open file '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/select_eval_candidates.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/select_eval_candidates.py': [Errno 2] No such file or directory
 
 
 ======================================================================
 FAIL: test_the_same_inputs_give_the_same_candidates_and_ids (tests.test_select_eval_candidates.SelectorTest.test_the_same_inputs_give_the_same_candidates_and_ids)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 134, in test_the_same_inputs_give_the_same_candidates_and_ids
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 134, in test_the_same_inputs_give_the_same_candidates_and_ids
     self.select()
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 85, in select
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 85, in select
     self.assertEqual(done.returncode, 0, done.stderr)
-AssertionError: 2 != 0 : /opt/anaconda3/bin/python3: can't open file '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/select_eval_candidates.py': [Errno 2] No such file or directory
+AssertionError: 2 != 0 : /opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/select_eval_candidates.py': [Errno 2] No such file or directory
 
 
 ----------------------------------------------------------------------

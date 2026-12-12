@@ -12,7 +12,7 @@ test_the_selector_imports_only_the_standard_library_and_never_jobwatch (tests.te
 ERROR: test_each_candidate_carries_its_source_and_the_passages_to_read (tests.test_select_eval_candidates.SelectorTest.test_each_candidate_carries_its_source_and_the_passages_to_read)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 159, in test_each_candidate_carries_its_source_and_the_passages_to_read
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_select_eval_candidates.py", line 159, in test_each_candidate_carries_its_source_and_the_passages_to_read
     self.assertEqual(by_key["8"]["passages"]["topic"], ["You will touch machine learning once."])
                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
 KeyError: 'topic'

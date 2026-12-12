@@ -1,6 +1,6 @@
 # Brief · Job-Search Agent 5
 
-*Claude Code drafted this brief on 2026-12-11 from the records it links to. It is the student's to confirm or correct; the last section says where that stands.*
+*Claude Code drafted this brief on 2026-12-11 from the records it links to, after the run: it was first committed at 17:07:36 EST (`450749ec`), and Chapter 15 asks for it before Claude executes anything. It is the student's to confirm or correct; the last section says where that stands.*
 
 ## The task
 

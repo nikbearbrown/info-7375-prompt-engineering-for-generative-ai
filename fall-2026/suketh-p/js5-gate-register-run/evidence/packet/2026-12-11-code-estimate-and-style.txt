@@ -1,0 +1,18 @@
+$ date: 2026-12-11 19:13:52 EST
+$ python3 --version: Python 3.12.7
+$ sandbox-exec -p "(version 1)(allow default)(deny network*)" python3 -B -I evidence/packet/code_count.py   # lines of Python by who wrote them, and pycodestyle at 79 and 120 characters; writes nothing
+Python files in this folder: 115
+lines in them: 17800
+  tests/test_gate_student.py: 56 lines
+  tests/test_review_empty_board.py: 101 lines
+the student's two test files: 157 lines
+the rest, Claude Code's: 17643 lines
+pycodestyle version: 2.11.1
+pycodestyle, defaults: 4576 issues
+  of them E501 (over 79): 4542
+  by code: E127 4, E128 8, E225 1, E302 3, E303 2, E305 1, E501 4542, E701 6, E702 8, E731 1
+pycodestyle, --max-line-length=120: 170 issues
+  of them E501 (over 120): 136
+  by code: E127 4, E128 8, E225 1, E302 3, E303 2, E305 1, E501 136, E701 6, E702 8, E731 1
+exit=0
+$ finished: 2026-12-11 19:13:54 EST

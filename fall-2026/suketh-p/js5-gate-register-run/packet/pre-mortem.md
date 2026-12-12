@@ -1,6 +1,6 @@
 # Pre-mortem · Job-Search Agent 5
 
-*Claude Code drafted this index on 2026-12-11. The predictions are the student's, in the files linked; this page adds only what the records show happened.*
+*Claude Code drafted this index on 2026-12-11, after the run: it was first committed at 17:07:36 EST (`450749ec`), and Chapter 15 asks for it before Claude executes anything. The predictions are the student's, in the files linked; this page adds only what the records show happened.*
 
 ## The failure the student predicted for JS5
 
@@ -15,12 +15,12 @@ The student's prediction is [failure/PREDICTION.md](../failure/PREDICTION.md), c
 
 | The prediction | What the records show | Record |
 |---|---|---|
-| a valid 200 answer for another posting, recorded as open | triggered at 11:44:15 EST on a labelled copy of R5: the saved answer for Databricks 8546367002 replaced by R4's answer for Databricks 8324875002, with that answer's own SHA-256; the record still said open | [the trigger log](../evidence/failure/2026-12-11-trigger.txt) |
+| a valid 200 answer for another posting, recorded as open | triggered at 11:44:15 EST on a labelled copy of R5: the saved answer for Databricks 8546367002 replaced by R4's answer for Databricks 8324875002, with that answer's own SHA-256; the trigger left the record's outcome as open, as the prediction's trigger said it would ("deliberately record that posting as open"). The agent's own lookup would have recorded that answer as unverified, not open ([jobwatch/lookup.py](../jobwatch/lookup.py)) | [the trigger log](../evidence/failure/2026-12-11-trigger.txt) |
 | the ID comparison catches it | `checks/lookup_check.py`, which imports nothing from the agent, flagged the record, named both IDs and failed with exit 1 | the trigger log |
 | hold, rebuild with matching evidence, rerun the check, then a fresh decision | the planted proposal was deferred; at 16:02:45 EST it was rebuilt from R5's own answer, and the check passed; the student approved the rebuilt proposal (D-PLANTED-2026-12-11-2, decided at 2026-12-11T21:24:17Z) | [the rebuild log](../evidence/failure/2026-12-11-rebuild.txt), [the decision as pasted](../evidence/failure/2026-12-11-recovery-decision-as-pasted.txt) |
 | not in the prediction | the gate did not catch the planted record: it deferred the proposal only because no decision had been made and the silence on sponsorship was not acknowledged | the trigger log |
 
-The student's own account of the check by hand and of the recovery decision is [failure/RECOVERY.md](../failure/RECOVERY.md): first `a40fa584`, then the student's revised text in `9b021024`. Claude Code checked each version's statements against the records, 21 in the first and 17 in the revised one, and all match ([first](../evidence/failure/2026-12-11-recovery-facts.txt), [revised](../evidence/failure/2026-12-11-recovery-facts-revised.txt)).
+The student's own account of the check by hand and of the recovery decision is [failure/RECOVERY.md](../failure/RECOVERY.md): first `a40fa584`, then the student's revised text in `9b021024`. Claude Code checked each version's statements against the records, 21 in the first and 17 in the revised one, and all match ([first](../evidence/failure/2026-12-11-recovery-facts.txt), [revised](../evidence/failure/2026-12-11-recovery-facts-revised.txt)). Three in each only check that a cited file exists, and first-person statements were matched on their facts: the records cannot show that the check by hand took place.
 
 ## JS4's pre-mortem, and what JS5 did with its last line
 

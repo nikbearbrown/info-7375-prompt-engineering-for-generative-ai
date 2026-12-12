@@ -1,6 +1,6 @@
 # Data boundary · Job-Search Agent 5
 
-*Claude Code drafted this page on 2026-12-11. The rules are the student's, in [REGISTER.md](../REGISTER.md#data-and-retention); this page shows where they apply in this folder and what the records show.*
+*Claude Code drafted this page on 2026-12-11, after the run: it was first committed at 17:07:36 EST (`450749ec`), and Chapter 15 asks for it before Claude executes anything. The rules are the student's, in [REGISTER.md](../REGISTER.md#data-and-retention); this page shows where they apply in this folder and what the records show.*
 
 ## What comes in, and its class
 
@@ -8,9 +8,11 @@
 |---|---|---|---|
 | The three boards' public listings | Public | R3: one HTTPS GET per board, 1,547 postings | [R3's log](../evidence/live/2026-12-11-R3-live-1.txt) |
 | Single Greenhouse postings, each at its own address | Public | R4 (32 requests), R5 (8) and R6 (8) | [R4's log](../evidence/live/2026-12-11-R4-lookups-1.txt), [R5's log](../evidence/live/2026-12-11-R5-shortlist-1.txt), [R6's log](../evidence/live/2026-12-11-R6-recheck-1.txt) |
-| The Nov 8 and Nov 24 captures and the JS4 memory | Public | copied from JS4 (commit `75a49e4a`) when JS5 started, in `runs/`, `state/` and `replay/` | commit `54df5207` |
+| The Nov 8 and Nov 24 captures, the memory file `state/state.json`, and JS4's replay memory `replay/state/state.json`, whose two runs are labelled SEEDED | Public | copied from JS4 (commit `75a49e4a`) when JS5 started, in `runs/`, `state/` and `replay/` | commit `54df5207` |
 | Alex Morgan's profile | Synthetic | from the earlier assignments, marked fictional | [persona/alex_morgan.json](../persona/alex_morgan.json) |
-| The student's labels, approvals, decisions and prediction | Public (labels, proposals and approval receipts) | typed by the student in the chat, then saved here as pasted | [eval/labels.json](../eval/labels.json), [approvals/APPROVALS.md](../approvals/APPROVALS.md), [the decisions](../evidence/live/2026-12-11-decisions-as-pasted.txt), [failure/PREDICTION.md](../failure/PREDICTION.md) |
+| Other records inherited from JS3: the student's labels (`labels/`), the v0.1 shortlist with the model output JS3 saved (`shortlist/v0.1/`, including `claude/`), and the audit of the Nov 24 capture (`audit/v0.1/`) | Public | copied from JS4 when JS5 started | commit `54df5207` |
+| Constructed test cases and scripted interactions (`fixtures/`, `transcripts/scripts/`) | Synthetic | copied from JS4 when JS5 started | commit `54df5207` |
+| The student's labels, approvals, decisions and prediction | Public (labels, proposals and approval receipts) | the labels, approvals and prediction typed by the student in the chat; the decisions typed in the student's terminal and pasted into the chat; each saved here as pasted | [eval/labels.json](../eval/labels.json), [approvals/APPROVALS.md](../approvals/APPROVALS.md), [the decisions](../evidence/live/2026-12-11-decisions-as-pasted.txt), [failure/PREDICTION.md](../failure/PREDICTION.md) |
 
 ## What stays out
 
@@ -21,14 +23,14 @@ REGISTER.md keeps the real résumé, the application tracker, credentials, immig
 
 ## Access, retention and deletion
 
-- Access: the files are on the student's machine and, once pushed, in the student's public GitHub fork. The agent itself reads only the persona, the memory and saved run evidence, and writes only inside its run's folder ([action-surface-map.md](action-surface-map.md)).
+- Access: the files are on the student's machine and, once pushed, in the student's public GitHub fork. The agent itself reads the persona, the memory, saved run evidence and the files each offline step names. A live run writes only inside its own folder, `runs/ID/`; the offline steps also write the audit, the eval results, the queue and proposals, the decisions, the recheck receipts and, on APPROVED only, the list in `approved/` ([action-surface-map.md](action-surface-map.md)).
 - Retention and deletion, by REGISTER.md's table: public run evidence for 180 days from capture, other public project evidence for 180 days from submission, synthetic fixtures and the code for 365 days from submission, full approval conversations for 30 days after final grading in a local private folder, and the real résumé and the like for 0 days ([REGISTER.md](../REGISTER.md)).
 
 ## What goes out
 
 - Requests: HTTPS GET to the allow-listed addresses only. Each carries two headers, `Accept: application/json` and a `User-Agent` that names the course project ([jobwatch/net.py](../jobwatch/net.py)), and nothing about the persona or the student.
 - Nothing is sent to an employer or a person. The approved list is a local file, and it says "The agent applies to nothing." ([approved/P-2026-12-11-2.md](../approved/P-2026-12-11-2.md)).
-- Pushing this folder to GitHub publishes it. By REGISTER.md's classes, everything in it is public or synthetic. The push waits for the student's go-ahead.
+- Pushing this folder to GitHub publishes it. By REGISTER.md's classes, everything in it is public or synthetic. The logs also carried details of the student's machine, which REGISTER.md does not class: the macOS user name, in 24 files. It was in home-folder paths in 19 test-run logs and in the review's brief, and in the shell prompt, with the computer's name, in the two decision logs saved as pasted; the review's report quotes that prompt, and so does `packet/audit-note.md`. At the student's request (their ruling on the review's finding 13), Claude Code redacted them on 2026-12-11 before the push: the paths now begin with `~`, and the prompt reads `<user>@<host>`. Earlier commits of this branch still hold them, as JS4's logs, already pushed, do. The student gave the go-ahead to push on 2026-12-11.
 
 ## What the records show at the boundary
 

@@ -39,7 +39,7 @@ test_the_last_line_counts_claims_not_problems (tests.test_claim_graph.ClaimGraph
 FAIL: test_a_changed_file_breaks_the_claim (tests.test_claim_graph.ClaimGraphTest.test_a_changed_file_breaks_the_claim)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 81, in test_a_changed_file_breaks_the_claim
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 81, in test_a_changed_file_breaks_the_claim
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -47,7 +47,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_claim_that_is_not_in_the_report_is_flagged (tests.test_claim_graph.ClaimGraphTest.test_a_claim_that_is_not_in_the_report_is_flagged)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 203, in test_a_claim_that_is_not_in_the_report_is_flagged
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 203, in test_a_claim_that_is_not_in_the_report_is_flagged
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -55,7 +55,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_claim_whose_record_gives_its_number_is_supported (tests.test_claim_graph.ClaimGraphTest.test_a_claim_whose_record_gives_its_number_is_supported)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 67, in test_a_claim_whose_record_gives_its_number_is_supported
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 67, in test_a_claim_whose_record_gives_its_number_is_supported
     self.assertEqual(code, 0, out)
 AssertionError: 2 != 0 : 
 
@@ -63,7 +63,7 @@ AssertionError: 2 != 0 :
 FAIL: test_a_claim_with_no_records_is_unsupported (tests.test_claim_graph.ClaimGraphTest.test_a_claim_with_no_records_is_unsupported)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 73, in test_a_claim_with_no_records_is_unsupported
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 73, in test_a_claim_with_no_records_is_unsupported
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -71,7 +71,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_count_is_recomputed_from_a_gzipped_raw_body (tests.test_claim_graph.ClaimGraphTest.test_a_count_is_recomputed_from_a_gzipped_raw_body)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 173, in test_a_count_is_recomputed_from_a_gzipped_raw_body
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 173, in test_a_count_is_recomputed_from_a_gzipped_raw_body
     self.assertEqual(code, 0, out)
 AssertionError: 2 != 0 : 
 
@@ -79,7 +79,7 @@ AssertionError: 2 != 0 :
 FAIL: test_a_decimal_is_read_whole (tests.test_claim_graph.ClaimGraphTest.test_a_decimal_is_read_whole)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 139, in test_a_decimal_is_read_whole
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 139, in test_a_decimal_is_read_whole
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -87,7 +87,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_digit_inside_a_name_does_not_state_a_number (tests.test_claim_graph.ClaimGraphTest.test_a_digit_inside_a_name_does_not_state_a_number)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 128, in test_a_digit_inside_a_name_does_not_state_a_number
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 128, in test_a_digit_inside_a_name_does_not_state_a_number
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -95,7 +95,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_field_the_record_lacks_breaks_the_claim (tests.test_claim_graph.ClaimGraphTest.test_a_field_the_record_lacks_breaks_the_claim) (field=('events', 5, 'count'))
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 99, in test_a_field_the_record_lacks_breaks_the_claim
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 99, in test_a_field_the_record_lacks_breaks_the_claim
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -103,7 +103,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_field_the_record_lacks_breaks_the_claim (tests.test_claim_graph.ClaimGraphTest.test_a_field_the_record_lacks_breaks_the_claim) (field=('events', 0, 'total'))
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 99, in test_a_field_the_record_lacks_breaks_the_claim
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 99, in test_a_field_the_record_lacks_breaks_the_claim
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -111,7 +111,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_field_the_record_lacks_breaks_the_claim (tests.test_claim_graph.ClaimGraphTest.test_a_field_the_record_lacks_breaks_the_claim) (field=('events', 0, 'count', 'x'))
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 99, in test_a_field_the_record_lacks_breaks_the_claim
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 99, in test_a_field_the_record_lacks_breaks_the_claim
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -119,47 +119,47 @@ AssertionError: 2 != 1 :
 FAIL: test_a_graph_file_that_does_not_exist_is_a_usage_error (tests.test_claim_graph.ClaimGraphTest.test_a_graph_file_that_does_not_exist_is_a_usage_error)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 238, in test_a_graph_file_that_does_not_exist_is_a_usage_error
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 238, in test_a_graph_file_that_does_not_exist_is_a_usage_error
     self.assertIn("usage:", err)
-AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/claim_graph.py': [Errno 2] No such file or directory\n"
+AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/claim_graph.py': [Errno 2] No such file or directory\n"
 
 ======================================================================
 FAIL: test_a_graph_that_cannot_be_read_is_a_usage_error (tests.test_claim_graph.ClaimGraphTest.test_a_graph_that_cannot_be_read_is_a_usage_error) (graph='not json')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 247, in test_a_graph_that_cannot_be_read_is_a_usage_error
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 247, in test_a_graph_that_cannot_be_read_is_a_usage_error
     self.assertIn("usage:", err)
-AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/claim_graph.py': [Errno 2] No such file or directory\n"
+AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/claim_graph.py': [Errno 2] No such file or directory\n"
 
 ======================================================================
 FAIL: test_a_graph_that_cannot_be_read_is_a_usage_error (tests.test_claim_graph.ClaimGraphTest.test_a_graph_that_cannot_be_read_is_a_usage_error) (graph='[]')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 247, in test_a_graph_that_cannot_be_read_is_a_usage_error
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 247, in test_a_graph_that_cannot_be_read_is_a_usage_error
     self.assertIn("usage:", err)
-AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/claim_graph.py': [Errno 2] No such file or directory\n"
+AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/claim_graph.py': [Errno 2] No such file or directory\n"
 
 ======================================================================
 FAIL: test_a_graph_that_cannot_be_read_is_a_usage_error (tests.test_claim_graph.ClaimGraphTest.test_a_graph_that_cannot_be_read_is_a_usage_error) (graph='{"report": "REPORT.md"}')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 247, in test_a_graph_that_cannot_be_read_is_a_usage_error
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 247, in test_a_graph_that_cannot_be_read_is_a_usage_error
     self.assertIn("usage:", err)
-AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/claim_graph.py': [Errno 2] No such file or directory\n"
+AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/claim_graph.py': [Errno 2] No such file or directory\n"
 
 ======================================================================
 FAIL: test_a_graph_that_cannot_be_read_is_a_usage_error (tests.test_claim_graph.ClaimGraphTest.test_a_graph_that_cannot_be_read_is_a_usage_error) (graph='{"report": "MISSING.md", "claims": []}')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 247, in test_a_graph_that_cannot_be_read_is_a_usage_error
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 247, in test_a_graph_that_cannot_be_read_is_a_usage_error
     self.assertIn("usage:", err)
-AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/claim_graph.py': [Errno 2] No such file or directory\n"
+AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/claim_graph.py': [Errno 2] No such file or directory\n"
 
 ======================================================================
 FAIL: test_a_missing_file_breaks_the_claim (tests.test_claim_graph.ClaimGraphTest.test_a_missing_file_breaks_the_claim)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 89, in test_a_missing_file_breaks_the_claim
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 89, in test_a_missing_file_breaks_the_claim
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -167,7 +167,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_number_the_claim_does_not_state_is_a_mismatch (tests.test_claim_graph.ClaimGraphTest.test_a_number_the_claim_does_not_state_is_a_mismatch)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 114, in test_a_number_the_claim_does_not_state_is_a_mismatch
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 114, in test_a_number_the_claim_does_not_state_is_a_mismatch
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -175,7 +175,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_number_written_with_thousands_commas_matches (tests.test_claim_graph.ClaimGraphTest.test_a_number_written_with_thousands_commas_matches)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 122, in test_a_number_written_with_thousands_commas_matches
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 122, in test_a_number_written_with_thousands_commas_matches
     self.assertEqual(code, 0, out)
 AssertionError: 2 != 0 : 
 
@@ -183,7 +183,7 @@ AssertionError: 2 != 0 :
 FAIL: test_a_phrase_the_text_record_lacks_is_a_mismatch (tests.test_claim_graph.ClaimGraphTest.test_a_phrase_the_text_record_lacks_is_a_mismatch)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 187, in test_a_phrase_the_text_record_lacks_is_a_mismatch
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 187, in test_a_phrase_the_text_record_lacks_is_a_mismatch
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -191,7 +191,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_recomputed_number_that_differs_from_the_graph_is_a_mismatch (tests.test_claim_graph.ClaimGraphTest.test_a_recomputed_number_that_differs_from_the_graph_is_a_mismatch)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 106, in test_a_recomputed_number_that_differs_from_the_graph_is_a_mismatch
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 106, in test_a_recomputed_number_that_differs_from_the_graph_is_a_mismatch
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -199,7 +199,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_text_record_supports_a_claim_by_containing_a_phrase (tests.test_claim_graph.ClaimGraphTest.test_a_text_record_supports_a_claim_by_containing_a_phrase)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 180, in test_a_text_record_supports_a_claim_by_containing_a_phrase
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 180, in test_a_text_record_supports_a_claim_by_containing_a_phrase
     self.assertEqual(code, 0, out)
 AssertionError: 2 != 0 : 
 
@@ -207,7 +207,7 @@ AssertionError: 2 != 0 :
 FAIL: test_a_word_is_stated_only_as_a_whole_word (tests.test_claim_graph.ClaimGraphTest.test_a_word_is_stated_only_as_a_whole_word) (value='complete', claim='The run ended incomplete, by design.')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 165, in test_a_word_is_stated_only_as_a_whole_word
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 165, in test_a_word_is_stated_only_as_a_whole_word
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -215,7 +215,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_word_is_stated_only_as_a_whole_word (tests.test_claim_graph.ClaimGraphTest.test_a_word_is_stated_only_as_a_whole_word) (value='incomplete', claim="The run's incompleteness was by design.")
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 165, in test_a_word_is_stated_only_as_a_whole_word
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 165, in test_a_word_is_stated_only_as_a_whole_word
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 
@@ -223,7 +223,7 @@ AssertionError: 2 != 1 :
 FAIL: test_a_word_value_must_be_stated_in_the_claim (tests.test_claim_graph.ClaimGraphTest.test_a_word_value_must_be_stated_in_the_claim)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 148, in test_a_word_value_must_be_stated_in_the_claim
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 148, in test_a_word_value_must_be_stated_in_the_claim
     self.assertEqual(code, 0, out)
 AssertionError: 2 != 0 : 
 
@@ -231,7 +231,7 @@ AssertionError: 2 != 0 :
 FAIL: test_line_breaks_in_the_report_and_in_a_text_record_do_not_matter (tests.test_claim_graph.ClaimGraphTest.test_line_breaks_in_the_report_and_in_a_text_record_do_not_matter)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 197, in test_line_breaks_in_the_report_and_in_a_text_record_do_not_matter
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 197, in test_line_breaks_in_the_report_and_in_a_text_record_do_not_matter
     self.assertEqual(code, 0, out)
 AssertionError: 2 != 0 : 
 
@@ -239,7 +239,7 @@ AssertionError: 2 != 0 :
 FAIL: test_mermaid_draws_each_claim_and_its_records (tests.test_claim_graph.ClaimGraphTest.test_mermaid_draws_each_claim_and_its_records)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 225, in test_mermaid_draws_each_claim_and_its_records
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 225, in test_mermaid_draws_each_claim_and_its_records
     self.assertEqual(code, 0, out)
 AssertionError: 2 != 0 : 
 
@@ -247,23 +247,23 @@ AssertionError: 2 != 0 :
 FAIL: test_the_graph_file_must_be_the_one_argument (tests.test_claim_graph.ClaimGraphTest.test_the_graph_file_must_be_the_one_argument) (args=())
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 255, in test_the_graph_file_must_be_the_one_argument
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 255, in test_the_graph_file_must_be_the_one_argument
     self.assertIn("usage:", err)
-AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/claim_graph.py': [Errno 2] No such file or directory\n"
+AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/claim_graph.py': [Errno 2] No such file or directory\n"
 
 ======================================================================
 FAIL: test_the_graph_file_must_be_the_one_argument (tests.test_claim_graph.ClaimGraphTest.test_the_graph_file_must_be_the_one_argument) (args=('claims/graph.json', 'claims/graph.json'))
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 255, in test_the_graph_file_must_be_the_one_argument
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 255, in test_the_graph_file_must_be_the_one_argument
     self.assertIn("usage:", err)
-AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/claim_graph.py': [Errno 2] No such file or directory\n"
+AssertionError: 'usage:' not found in "/opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/checks/claim_graph.py': [Errno 2] No such file or directory\n"
 
 ======================================================================
 FAIL: test_the_last_line_counts_claims_not_problems (tests.test_claim_graph.ClaimGraphTest.test_the_last_line_counts_claims_not_problems)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 211, in test_the_last_line_counts_claims_not_problems
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_claim_graph.py", line 211, in test_the_last_line_counts_claims_not_problems
     self.assertEqual(code, 1, out)
 AssertionError: 2 != 1 : 
 

@@ -38,13 +38,13 @@ argparse.ArgumentError: argument command: invalid choice: 'plan-batch' (choose f
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 66, in test_a_linear_posting_in_the_batch_is_left_out
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 66, in test_a_linear_posting_in_the_batch_is_left_out
     code, out = self.main("plan-batch", "--run-id", "S1", "--queue", "proposals/queue.json", "--batch", "1")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 41, in main
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 41, in main
     code = lookup.main(list(argv), root=self.root, **options)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 324, in main
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 324, in main
     args = _parser().parse_args(argv)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/anaconda3/lib/python3.12/argparse.py", line 1895, in parse_args
@@ -82,13 +82,13 @@ argparse.ArgumentError: argument command: invalid choice: 'plan-batch' (choose f
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 72, in test_a_missing_batch_or_an_existing_plan_is_refused
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 72, in test_a_missing_batch_or_an_existing_plan_is_refused
     code, out = self.main("plan-batch", "--run-id", "S3", "--queue", "proposals/queue.json", "--batch", "3")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 41, in main
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 41, in main
     code = lookup.main(list(argv), root=self.root, **options)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 324, in main
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 324, in main
     args = _parser().parse_args(argv)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/anaconda3/lib/python3.12/argparse.py", line 1895, in parse_args
@@ -126,13 +126,13 @@ argparse.ArgumentError: argument command: invalid choice: 'plan-batch' (choose f
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 48, in test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 48, in test_each_greenhouse_posting_of_the_batch_is_planned_in_queue_order
     code, out = self.main("plan-batch", "--run-id", "S2", "--queue", "proposals/queue.json", "--batch", "2")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 41, in main
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 41, in main
     code = lookup.main(list(argv), root=self.root, **options)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 324, in main
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 324, in main
     args = _parser().parse_args(argv)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/anaconda3/lib/python3.12/argparse.py", line 1895, in parse_args
@@ -170,12 +170,12 @@ argparse.ArgumentError: argument command: invalid choice: 'plan-batch' (choose f
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 82, in test_the_run_command_makes_the_batch_lookups_under_the_approval
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 82, in test_the_run_command_makes_the_batch_lookups_under_the_approval
     self.main("plan-batch", "--run-id", "S2", "--queue", "proposals/queue.json", "--batch", "2")
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 41, in main
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup_batch.py", line 41, in main
     code = lookup.main(list(argv), root=self.root, **options)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 324, in main
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/lookup.py", line 324, in main
     args = _parser().parse_args(argv)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/anaconda3/lib/python3.12/argparse.py", line 1895, in parse_args

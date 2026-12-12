@@ -22,6 +22,11 @@
   },
   {
    "in": "action-surface-map.md",
+   "to": "../evidence/packet/2026-12-11-packet-checks-after-review.txt",
+   "says": "sys.path.insert(0, '../../../lessons/15-supervised-capstone/code')"
+  },
+  {
+   "in": "action-surface-map.md",
    "to": "../evidence/live/2026-12-11-R3-live-1.txt",
    "says": "$ python3 -B -m jobwatch run --run-id 2026-12-11-live-1"
   },
@@ -67,8 +72,18 @@
   },
   {
    "in": "artifact.md",
+   "to": "https://github.com/sukethrp/info-7375-prompt-engineering-for-generative-ai/blob/9c1db189e1d5bff23827971314e870ecd8fb1bc7/fall-2026/suketh-p/js2-loop-tools-diff/SOURCES.md",
+   "says": "The student, who answered \"I wrote it myself\""
+  },
+  {
+   "in": "artifact.md",
    "to": "../SOURCES.md",
    "says": "# Sources · Job-Search Agent 5"
+  },
+  {
+   "in": "artifact.md",
+   "to": "../evidence/packet/2026-12-11-code-estimate-and-style.txt",
+   "says": "pycodestyle version: 2.11.1"
   },
   {
    "in": "artifact.md",
@@ -99,6 +114,31 @@
    "in": "audit-note.md",
    "to": "action-surface-map.md",
    "says": "## What it reads"
+  },
+  {
+   "in": "audit-note.md",
+   "to": "../evidence/packet/2026-12-11-rulings-gap-signoff-as-pasted.txt",
+   "says": "Finding 2 No. I opened neither"
+  },
+  {
+   "in": "audit-note.md",
+   "to": "../CLAIMS.md",
+   "says": "## Changes in v2, after the review"
+  },
+  {
+   "in": "audit-note.md",
+   "to": "../evidence/claims/2026-12-11-graph-v2-check.txt",
+   "says": "claims: 56 supported, 0 not supported"
+  },
+  {
+   "in": "audit-note.md",
+   "to": "../evidence/eval/2026-12-11-labels-vs-earlier-verdicts.txt",
+   "says": "labels that match the group each was picked for (keep -> keep, any other group -> skip): 12 of 12"
+  },
+  {
+   "in": "audit-note.md",
+   "to": "../evidence/packet/2026-12-11-code-estimate-and-style.txt",
+   "says": "pycodestyle version: 2.11.1"
   },
   {
    "in": "brief.md",
@@ -307,6 +347,11 @@
   },
   {
    "in": "evidence.md",
+   "to": "../evidence/eval/2026-12-11-labels-vs-earlier-verdicts.txt",
+   "says": "labels that match the group each was picked for (keep -> keep, any other group -> skip): 12 of 12"
+  },
+  {
+   "in": "evidence.md",
    "to": "../CLAIMS.md",
    "says": "the check finds all 51 supported"
   },
@@ -344,6 +389,11 @@
    "in": "evidence.md",
    "to": "../failure/trigger.py",
    "says": "PLANTED: the controlled failure the student predicted in failure/PREDICTION.md, triggered on purpose."
+  },
+  {
+   "in": "evidence.md",
+   "to": "../jobwatch/lookup.py",
+   "says": "unverified: the answer names posting"
   },
   {
    "in": "evidence.md",
@@ -402,6 +452,11 @@
   },
   {
    "in": "gates.md",
+   "to": "../evidence/live/2026-12-11-decisions-as-pasted.txt",
+   "says": "gate P-2026-12-11-2: APPROVED"
+  },
+  {
+   "in": "gates.md",
    "to": "../proposals/decisions.jsonl",
    "says": "\"decision_id\": \"D-2026-12-11-2\", \"gate_ran_at\": \"2026-12-11T16:37:09Z\", \"outcome\": \"APPROVED\""
   },
@@ -419,11 +474,6 @@
    "in": "gates.md",
    "to": "../evidence/live/2026-12-11-proposal-1-gate-check.txt",
    "says": "gate P-2026-12-11-1: ESCALATED"
-  },
-  {
-   "in": "gates.md",
-   "to": "../evidence/live/2026-12-11-decisions-as-pasted.txt",
-   "says": "gate P-2026-12-11-2: APPROVED"
   },
   {
    "in": "gates.md",
@@ -474,6 +524,11 @@
    "in": "plan.md",
    "to": "../approvals/APPROVALS.md",
    "says": "The two requests, word for word:"
+  },
+  {
+   "in": "plan.md",
+   "to": "../evidence/test-runs/2026-12-11-gate-student-RED.txt",
+   "says": "$ date: 2026-12-11 09:27:17 EST"
   },
   {
    "in": "plan.md",
@@ -627,13 +682,43 @@
   },
   {
    "in": "plan.md",
+   "to": "../evidence/packet/2026-12-11-rulings-gap-signoff-as-pasted.txt",
+   "says": "Finding 2 No. I opened neither"
+  },
+  {
+   "in": "plan.md",
+   "to": "../evidence/eval/2026-12-11-labels-vs-earlier-verdicts.txt",
+   "says": "labels that match the group each was picked for (keep -> keep, any other group -> skip): 12 of 12"
+  },
+  {
+   "in": "plan.md",
+   "to": "../evidence/packet/2026-12-11-code-estimate-and-style.txt",
+   "says": "pycodestyle version: 2.11.1"
+  },
+  {
+   "in": "plan.md",
+   "to": "../evidence/claims/2026-12-11-graph-v2-check.txt",
+   "says": "claims: 56 supported, 0 not supported"
+  },
+  {
+   "in": "plan.md",
    "to": "gates.md",
    "says": "## What the gate decided in JS5"
+  },
+  {
+   "in": "plan.md",
+   "to": "../jobwatch/lookup.py",
+   "says": "checks every address against the rule above and the approval before the first request"
   },
   {
    "in": "pre-mortem.md",
    "to": "../failure/PREDICTION.md",
    "says": "I expect the shortlist can mark a posting as open when it picks up a valid HTTP 200 response for a different posting."
+  },
+  {
+   "in": "pre-mortem.md",
+   "to": "../jobwatch/lookup.py",
+   "says": "unverified: the answer names posting"
   },
   {
    "in": "pre-mortem.md",

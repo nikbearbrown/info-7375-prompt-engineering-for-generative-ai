@@ -18,10 +18,10 @@ test_without_a_decision_the_gate_waits_for_the_approver (tests.test_decide.Decid
 ERROR: test_root_runs_the_gate_in_another_folder_such_as_the_planted_one (tests.test_decide.DecideTest.test_root_runs_the_gate_in_another_folder_such_as_the_planted_one)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_decide.py", line 87, in test_root_runs_the_gate_in_another_folder_such_as_the_planted_one
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_decide.py", line 87, in test_root_runs_the_gate_in_another_folder_such_as_the_planted_one
     code = decide.main(["--root", str(planted), "--proposal", "proposals/P-T.json", *self.decision_args()],
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/decide.py", line 34, in main
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/jobwatch/decide.py", line 34, in main
     args = parser.parse_args(argv)
            ^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/anaconda3/lib/python3.12/argparse.py", line 1899, in parse_args

@@ -56,7 +56,7 @@ test_verify_checks_each_raw_body_against_its_recorded_hash (tests.test_cli.CliTe
 FAIL: test_a_pause_file_stops_the_run_before_any_request (tests.test_lookup.RunTest.test_a_pause_file_stops_the_run_before_any_request)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup.py", line 274, in test_a_pause_file_stops_the_run_before_any_request
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_lookup.py", line 274, in test_a_pause_file_stops_the_run_before_any_request
     self.assertEqual(result["status"], "refused")
 AssertionError: 'incomplete' != 'refused'
 - incomplete
@@ -67,7 +67,7 @@ AssertionError: 'incomplete' != 'refused'
 FAIL: test_a_pause_file_stops_a_board_run_before_any_request (tests.test_cli.CliTest.test_a_pause_file_stops_a_board_run_before_any_request)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_cli.py", line 57, in test_a_pause_file_stops_a_board_run_before_any_request
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/js5-gate-register-run/tests/test_cli.py", line 57, in test_a_pause_file_stops_a_board_run_before_any_request
     self.assertEqual(code, 1, out)
 AssertionError: 0 != 1 : run R1: finished — every board was usable
   greenhouse/anthropic                     usable                 jobs=1 baseline
