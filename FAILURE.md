@@ -133,3 +133,37 @@ Only the timeout value is staged. It is set through a SEEDED option on the gate 
 - The gate releases anything during the deferral, including the postings that answered 200.
 - The gate answers refuse, or any record marks the timed-out posting as gone or dead. That would mean "no answer" was treated as "no".
 - The retry without the SEEDED option is refused as "a different proposal", or needs a new approval, even though nothing in the proposal changed.
+
+## 5. What happened (2026-12-12), against my prediction
+
+| Step | When (UTC) | Record |
+|---|---|---|
+| A fresh snapshot and proposal `68b1cf50…`: the same 8 postings as the final 2026-12-10 release | 22:28:33 | `snapshot/2026-12-12/`, `out/2026-12-12/proposal.json` |
+| My approval, in my own terminal | 22:30:08 | `out/2026-12-12/approvals.jsonl` |
+| **The trigger (SEEDED):** `greenhouse:samsara:7922530` looked up with a 0.001 s timeout | 22:30:25 | `out/seeded/timeout/gate_log.jsonl`, `lookups_release.jsonl` |
+| **My recovery:** the gate re-run without the SEEDED option, by me in my own terminal | 22:39:06 | `out/2026-12-12/gate_log.jsonl`, `lookups_release.jsonl`, `approved_shortlist_68b1cf50.md` |
+
+**My comparison, line by line:**
+
+| My prediction | Where I looked | Held, didn't hold, or partly? Why? |
+|---|---|---|
+| The gate answers defer | the trigger's gate log: answer | Held. out/seeded/timeout/gate_log.jsonl records "answer": "defer" at 22:30:25 UTC. That was 17 seconds after my approval at 22:30:08, on the same proposal (68b1cf50…). |
+| The reason reads like "liveness cannot tell for: <key>; look again later" | the trigger's gate log: reasons | Held, word for word. The reason is "liveness cannot tell for: greenhouse:samsara:7922530; look again later". |
+| It releases nothing, not even the 200s, and writes no approved_shortlist | released, and the files in out/seeded/timeout/ | Held. "released": [], although the other 7 postings answered 200 in the same run. out/seeded/timeout/ holds only gate_log.jsonl and lookups_release.jsonl, and no approved_shortlist_*.md. |
+| A SEEDED line, then status null and outcome "cannot tell" | the trigger's lookups_release.jsonl | Held. The first line is the SEEDED note: "looked up with a timeout of 0.001 s instead of the normal one". The next record for greenhouse:samsara:7922530 has "status": null, "body_sha256": null and "outcome": "cannot tell". The gate log also records "seeded_timeout": {"greenhouse:samsara:7922530": 0.001}. |
+| 3 timeouts: the first try plus 2 retries, with waits of 2 s and 4 s | the three attempts: their outcome and their times | **Partly held.** There were 3 attempts at 17:30:25, 17:30:27 and 17:30:31 Eastern, so the waits were 2 s and 4 s, as JS2's retry rule says. But each attempt is labeled "connection", not "timeout". My fetcher (jsagent/net.py:96) labels a failure "timeout" only if it is a TimeoutError. On the Python I run (3.9.6), a socket timeout is not a TimeoutError, so real timeouts are recorded as "connection". The gate behaved the same either way, because both kinds are retried and both end as "cannot tell". But the record can't show that these were timeouts. I didn't predict this bug. |
+| Not marked gone; approvals.jsonl unchanged | per_posting, and the sha256 before and after | Held. per_posting shows greenhouse:samsara:7922530: "cannot tell", not "gone", and the other 7 are "live". out/2026-12-12/approvals.jsonl is the same git blob (43ff0eb8…) at my approval commit b12a728, after the trigger fa79494, and after the recovery 7b2abb7. It still holds one line, and its sha256 is 0d3f2a4a…. The trigger wrote nothing to it. |
+| Recovery: same fingerprint, the same yes still counts, no new approval | my recovery's gate log and approvals file | Held. I re-ran the gate without the SEEDED option at 22:39:06 UTC, about 9 minutes after the deferral and well inside the 48 hours. out/2026-12-12/gate_log.jsonl shows the same fingerprint, 68b1cf50…. The approvals file still has only my one approval from 22:30:08; I didn't enter a new one. |
+| If every posting answers 200, the gate releases | my terminal output | Held. My recovery release is recorded as "answer": "release" with all 8 postings released and "reasons": []. out/2026-12-12/lookups_release.jsonl shows status 200 for all 8, including greenhouse:samsara:7922530. The gate wrote out/2026-12-12/approved_shortlist_68b1cf50.md. |
+| Proved wrong if: something is released during the deferral | the trigger's released | Didn't happen. The trigger's released is empty. |
+| Proved wrong if: refused, or marked gone or dead | the trigger's answer and per_posting | Didn't happen. The answer was "defer", not "refuse". The posting is "cannot tell" in per_posting, and nothing in the trigger's records calls it gone or dead. |
+| Proved wrong if: the retry is refused as "a different proposal" or needs a new approval | my recovery | Didn't happen. The recovery released on the same fingerprint and the same approval, with no reasons and no new approval. |
+
+**What I didn't predict:** the timeout label (the "3 timeouts" row above).
+
+**Checked by Claude:** a local reproduction on `/usr/bin/python3` 3.9.6, with no network, confirms the cause. A 0.001 s timeout raises
+`socket.timeout`, which is not a `TimeoutError` on this Python, so `jsagent/net.py` records it as "connection".
+
+**What this does not show:**
+- a board timing out on its own; only the timeout value was staged, although the requests, the timeouts and the retries were real
+- what happens after 48 hours: my recovery came about 9 minutes after the deferral
