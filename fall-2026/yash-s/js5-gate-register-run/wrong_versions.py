@@ -1,0 +1,118 @@
+"""Deliberately wrong implementations, each planted in a COPY; the tests must catch every one.
+
+    python3 wrong_versions.py
+
+For each wrong version: copy the code, tests, config and APPROVAL.md into a temporary folder (with
+links to the sibling JS2, JS3 and JS4 folders, which are only read), change one file in exactly the
+way described, run the whole suite there, and report which tests failed. A wrong version counts
+as caught only if at least one test fails. A baseline with no change runs first and must pass.
+The real files are never changed. Offline: no request is made.
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+WRONG_VERSIONS = [
+    ("WV1", "The fingerprint covers posting IDs only", "fingerprint.py",
+     [("def proposal_fingerprint(proposal):\n    return fingerprint(proposal)",
+       "def proposal_fingerprint(proposal):\n    return fingerprint([i[\"key\"] for i in proposal[\"items\"]])")]),
+    ("WV2", "Approval expiry ignores the proposal's expiry (24 h after approval only)", "gate.py",
+     [("if now >= min(approved_at + datetime.timedelta(hours=APPROVAL_HOURS), prop_expires):",
+       "if now >= approved_at + datetime.timedelta(hours=APPROVAL_HOURS):")]),
+    ("WV3", "P1: the approver is not checked by the gate", "gate.py",
+     [("    if rec.get(\"approver\") not in cfg[\"approvers\"]:\n        fails.append(", "    if False:\n        fails.append(")]),
+    ("WV4", "P2: the --confirm prefix is not checked by the gate", "gate.py",
+     [("    elif rec.get(\"confirm\") != fp_now[:12]:", "    elif False:")]),
+    ("WV5", "P5: a batch of 11 is accepted", "gate.py", [("MAX_BATCH = 10", "MAX_BATCH = 11")]),
+    ("WV6", "P7: an inconclusive liveness check is reported as removed (refused)", "gate.py",
+     [("        elif result == \"removed\":", "        elif result in (\"removed\", \"inconclusive\"):")]),
+    ("WV7", "P7: an OpenAI item missing from its listing is treated as removed", "gate.py",
+     [("            out[it[\"key\"]] = (\"inconclusive\", f\"{why}; OpenAI has no lookup endpoint on the allow-list\")",
+       "            out[it[\"key\"]] = (\"removed\", f\"{why}; OpenAI has no lookup endpoint on the allow-list\")")]),
+    ("WV8", "Fail-open: the gate's apply does not check the pause", "gate.py",
+     [("    \"\"\"P1-P7 for every proposed item; add the ones that pass. Returns a summary dict.\"\"\"\n    PAUSE.require_not_paused(root)\n",
+       "    \"\"\"P1-P7 for every proposed item; add the ones that pass. Returns a summary dict.\"\"\"\n")]),
+    ("WV9", "Fail-open: an unreadable pause state counts as running", "pause.py",
+     [("    if s != \"running\":\n        raise Paused(", "    if False:\n        raise Paused(")]),
+    ("WV10", "A revocation is ignored by apply", "gate.py",
+     [("        if e[\"proposal_id\"] == proposal_id and e[\"approval_n\"] in revocations:", "        if False:")]),
+    ("WV11", "A deferred item with no decision is treated as approved", "gate.py",
+     [("        return \"pending\", \"no approval record covers it yet\", None",
+       "        return \"approved\", \"no decision needed\", {\"rec\": {\"n\": 0}, \"file\": \"none\", \"sha256\": \"\"}")]),
+    ("WV12", "A review item is labeled confirmed on the shortlist", "gate.py",
+     [("\"key\": it[\"key\"], \"category\": it[\"category\"], \"item_fingerprint\"", "\"key\": it[\"key\"], \"category\": \"confirmed\", \"item_fingerprint\"")]),
+    ("WV13", "Uncertain authorization is proposed instead of escalated", "proposal.py",
+     [("        if not res:\n            return dict(base, outcome=\"escalate\"", "        if False:\n            return dict(base, outcome=\"escalate\"")]),
+    ("WV14", "Explicit citizenship or clearance wording is not skipped", "proposal.py",
+     [("    m = AUTH_EXPLICIT.search(text)\n    if m:", "    m = AUTH_EXPLICIT.search(text)\n    if False:")]),
+    ("WV15", "The proposal step gains a path to approval records", "proposal.py",
+     [("import fingerprint as FP\n", "import fingerprint as FP\nimport approve  # noqa: F401\n")]),
+    ("WV16", "A live run may start on a folder other than this project", "run_js5.py",
+     [("    if Path(root).resolve() != HERE:                        # never start live workers on any other folder",
+       "    if False:")]),
+]
+
+
+def copy_project(dest):
+    for f in HERE.glob("*.py"):
+        if f.name != Path(__file__).name:
+            shutil.copy2(f, dest / f.name)
+    shutil.copytree(HERE / "tests", dest / "tests", ignore=shutil.ignore_patterns("__pycache__"))
+    (dest / "config").mkdir()
+    shutil.copy2(HERE / "config" / "gate.json", dest / "config" / "gate.json")
+    shutil.copy2(HERE / "APPROVAL.md", dest / "APPROVAL.md")
+
+
+def run_tests(folder):
+    env = {"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"}
+    proc = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=folder,
+                          capture_output=True, text=True, env=env)
+    out = proc.stdout + proc.stderr
+    failed = sorted(set(re.findall(r"^(FAIL|ERROR): (\S+) \(([^)]+)\)", out, re.M)))
+    ran = re.search(r"Ran (\d+) tests?", out)
+    names = [f"{kind} {w if w.endswith('.' + t) else w + '.' + t}" for kind, t, w in failed]
+    return proc.returncode, int(ran.group(1)) if ran else 0, names, out
+
+
+def main():
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in ("js2-loop-tools-diff", "js3-filter-tool-score", "js4-plan-evidence-memory"):
+            os.symlink(HERE.parent / name, Path(tmp) / name, target_is_directory=True)
+        base = Path(tmp) / "baseline"
+        base.mkdir()
+        copy_project(base)
+        code, ran, failed, out = run_tests(base)
+        print(f"baseline (no change): {ran} tests, {'all pass' if code == 0 else f'{len(failed)} FAILED'}")
+        if code != 0:
+            print(out)
+            return 1
+        caught_all = True
+        for key, label, fname, edits in WRONG_VERSIONS:
+            folder = Path(tmp) / key
+            folder.mkdir()
+            copy_project(folder)
+            src = (folder / fname).read_text(encoding="utf-8")
+            for old, new in edits:
+                if src.count(old) != 1:
+                    print(f"{key}: could not plant (expected text found {src.count(old)} times)")
+                    return 1
+                src = src.replace(old, new)
+            (folder / fname).write_text(src, encoding="utf-8")
+            code, ran, failed, _ = run_tests(folder)
+            caught = code != 0 and bool(failed)
+            caught_all = caught_all and caught
+            print(f"\n{key}: {label}\n  {'CAUGHT' if caught else 'NOT CAUGHT'} - {len(failed)} of {ran} tests failed")
+            for n in failed:
+                print(f"    {n}")
+        print(f"\n{len(WRONG_VERSIONS) if caught_all else 'NOT all'} of {len(WRONG_VERSIONS)} wrong versions caught")
+        return 0 if caught_all else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
