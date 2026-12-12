@@ -1,4 +1,4 @@
-"""python -m agent5 propose | review | approve | refuse | defer | escalate | revoke | evaluate
+"""python -m agent5 propose | review | approve | apply | refuse | defer | escalate | revoke | evaluate
 
 Offline only: every command reads saved files and writes only under approved/ (or prints).
 Times default to the current UTC time read here, at the command, and are passed into the gate.
@@ -64,34 +64,52 @@ def cmd_review(a):
             print(f"  {k}")
 
 
-# --- approve -------------------------------------------------------------------------------------
+# --- approve (record only) and apply (the effect boundary) ------------------------------------------
 def cmd_approve(a):
-    """Record the decision against the batch as reviewed, then rebuild the proposal from the current memory
-    at the effect boundary, take its batch the same way, and write approved/<id>.md only if the gate's
-    check passes there. The deferred entries are never part of the approval."""
+    """Record my decision against the batch as I reviewed it: approved/decisions/<id>.json, bound to the
+    batch fingerprint I was shown and the prefix I typed. Writes no approved/<id>.md; apply does that."""
+    if not gate.safe_id(a.decision_id):
+        sys.exit(f"not recorded: decision_id {a.decision_id!r} is not a safe file name")
     shown_proposal = _load(a.proposal)
     shown = attention.batch(shown_proposal, a.budget)
     now = _now(a.now)
     decision = {"decision_id": a.decision_id, "approved": True, "approver": a.approver,
                 "typed_prefix": a.typed_prefix, "fingerprint": gate.fingerprint(shown),
-                "recorded_at": now.isoformat(), "proposal_file": str(a.proposal)}
-    if not gate.safe_id(a.decision_id):
-        sys.exit(f"refused: decision_id {a.decision_id!r} is not a safe file name")
+                "recorded_at": now.isoformat(), "proposal_file": str(a.proposal),
+                "run_id": shown_proposal["run_id"], "created_at": shown_proposal["created_at"],
+                "budget": a.budget, "batch_keys": [e["key"] for e in shown["entries"]]}
     rec = gate.approved_dir(a.root) / "decisions" / f"{a.decision_id}.json"
-    rec.parent.mkdir(parents=True, exist_ok=True)
     try:
         gate.consume(rec, json.dumps(decision, indent=2, sort_keys=True) + "\n")
     except FileExistsError:
-        sys.exit(f"refused: a decision {a.decision_id!r} is already recorded")
-    run = proposal_mod.run_info(Path(a.root) / "runs" / shown["run_id"])
+        sys.exit(f"not recorded: a decision {a.decision_id!r} is already recorded")
+    _print({"outcome": "decision recorded (nothing applied yet)", "decision": str(rec.relative_to(a.root)),
+            "fingerprint": decision["fingerprint"], "batch_keys": decision["batch_keys"]})
+
+
+def cmd_apply(a):
+    """At the effect boundary: rebuild the batch from CURRENT memory and the decision's run, then let the
+    gate write approved/<id>.md or refuse with its reasons."""
+    if not gate.safe_id(a.decision):
+        sys.exit(f"refused: decision {a.decision!r} is not a safe file name")
+    rec = gate.approved_dir(a.root) / "decisions" / f"{a.decision}.json"
+    if not rec.is_file():
+        sys.exit(f"refused: no recorded decision {a.decision!r} (run approve first)")
+    decision = _load(rec)
+    now = _now(a.now)
+    run = proposal_mod.run_info(Path(a.root) / "runs" / decision["run_id"])
     fresh = attention.batch(
-        proposal_mod.build(_load(Path(a.root) / a.memory), run, datetime.fromisoformat(shown["created_at"])), a.budget)
+        proposal_mod.build(_load(Path(a.root) / a.memory), run, datetime.fromisoformat(decision["created_at"])),
+        decision["budget"])
     try:
         path = gate.write_approved(a.root, fresh, decision, now)
     except gate.GateRefused as e:
-        _print({"outcome": "refused by the gate", "reasons": e.reasons, "decision": str(rec.relative_to(a.root))})
+        _print({"outcome": "refused by the gate", "reasons": e.reasons, "decision": str(rec.relative_to(a.root)),
+                "fresh_fingerprint": gate.fingerprint(fresh), "recorded_fingerprint": decision.get("fingerprint"),
+                "fresh_batch_keys": [x["key"] for x in fresh["entries"]], "at": now.isoformat()})
         sys.exit(1)
-    _print({"outcome": "approved", "file": str(Path(path).relative_to(a.root)), "fingerprint": decision["fingerprint"]})
+    _print({"outcome": "approved", "file": str(Path(path).relative_to(a.root)),
+            "fingerprint": decision["fingerprint"], "at": now.isoformat()})
 
 
 # --- refuse / defer / escalate / revoke ------------------------------------------------------------
@@ -200,15 +218,20 @@ def main(argv=None):
     p.add_argument("--budget", type=int, default=attention.BUDGET)
     p.set_defaults(fn=cmd_review)
 
-    p = sub.add_parser("approve", help="record a decision and write approved/<id>.md if the gate passes")
+    p = sub.add_parser("approve", help="record my decision on the reviewed batch (writes no shortlist)")
     p.add_argument("--proposal", required=True)
     p.add_argument("--decision-id", required=True)
     p.add_argument("--approver", required=True)
     p.add_argument("--typed-prefix", required=True)
     p.add_argument("--budget", type=int, default=attention.BUDGET)
-    p.add_argument("--memory", default="memory/memory.json")
     p.add_argument("--now")
     p.set_defaults(fn=cmd_approve)
+
+    p = sub.add_parser("apply", help="run the gate at the effect boundary for a recorded decision")
+    p.add_argument("--decision", required=True)
+    p.add_argument("--memory", default="memory/memory.json")
+    p.add_argument("--now")
+    p.set_defaults(fn=cmd_apply)
 
     for name, fields in (("refuse", (("--reason", True), ("--entries", False))),
                          ("defer", (("--condition", True), ("--checker", True), ("--by", True))),
