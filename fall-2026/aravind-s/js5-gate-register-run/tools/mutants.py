@@ -8,7 +8,8 @@ FILTER.md v1.0's wrong versions (Section 4, W1 to W7) and further mistakes in th
 v1.0's wrong versions (Section 8, W1 to W12) and further mistakes in the approval gate. The copy lives in a temporary folder, so the
 repo itself is never touched. A mutant is "caught" when a test fails.
 
-Usage (from the repo root):  python3 tools/mutants.py   (add --baseline-only to check just the unbroken copy)
+Usage (from the repo root):  python3 tools/mutants.py   (add --baseline-only to check just the unbroken copy, or
+--only=TEXT to plant only the mistakes whose label holds TEXT, such as --only="JS5 1.3"; --only may be given twice)
 Exit 0 when every mutant is caught, 1 when one survives, 2 when the unbroken copy fails or a
 mutant's target text is not found exactly once.
 
@@ -552,6 +553,13 @@ def main() -> int:
             print("unbroken copy passes" if baseline.returncode == 0 else
                   "the unbroken copy FAILS its tests:\n" + baseline.stderr[-3000:])
             return 0 if baseline.returncode == 0 else 2
+        only = [arg.split("=", 1)[1] for arg in sys.argv[1:] if arg.startswith("--only=")]
+        chosen = [m for m in MUTANTS if not only or any(text in m[0] for text in only)]
+        if not chosen:
+            print(f"no planted mistake's label holds {only}")
+            return 2
+        if only:
+            print(f"only the {len(chosen)} of {len(MUTANTS)} planted mistakes whose label holds {only}")
         for label, file, old, new in MUTANTS:
             text = (work / file).read_text(encoding="utf-8")
             if text.count(old) != 1:
@@ -564,7 +572,7 @@ def main() -> int:
             return 2
         print("unbroken copy passes")
         survived = []
-        for label, file, old, new in MUTANTS:
+        for label, file, old, new in chosen:
             path = work / file
             original = path.read_text(encoding="utf-8")
             path.write_text(original.replace(old, new), encoding="utf-8")
@@ -578,7 +586,7 @@ def main() -> int:
             print(f"{'caught  ' if caught else 'SURVIVED'}  {label}   {detail}")
             if not caught:
                 survived.append(label)
-        print(f"\n{len(MUTANTS) - len(survived)} of {len(MUTANTS)} planted mistakes caught")
+        print(f"\n{len(chosen) - len(survived)} of {len(chosen)} planted mistakes caught")
         return 1 if survived else 0
     finally:
         shutil.rmtree(work, ignore_errors=True)

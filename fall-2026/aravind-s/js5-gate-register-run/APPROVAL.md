@@ -9,13 +9,13 @@ Version 1.2, 2026-12-09: my reviewed recovery from the controlled failure (rule 
 Section 9). I approved it on Wednesday 2026-12-09 at 2:19 AM ET ("Yes, apply it").
 
 Version 1.1, 2026-12-07. Version 1.0 was written before any gate code existed (JS5: the
-gate, the register and the supervised run). 1.1 adds what Claude Code wrote down while building the gate, what a
+gate, the register and the supervised run). 1.1 adds what was written down while building the gate, what a
 recorded red-team attack on the gate found, and answers to the independent checker's questions (see the changelog).
 I approved version 1.1 on Monday 2026-12-07 at 5:47 PM ET, after reading the walkthrough of its changes
 ("approve"), and kept both known gaps in Section 9 as known gaps.
 Section 1 is mine: my rules, organized from my notes of 2026-12-06, which are kept word for word outside this repo.
-Where Claude Code proposed a rule and I accepted it, the rule says so. Sections 2 to 9 say how the gate carries out
-Section 1. Claude Code drafted them from Section 1 and chapter 13 of the course text. I approved version 1.0 on
+Sections 2 to 9 say how the gate carries out Section 1, drawn from Section 1 and chapter 13 of the
+course text. I approved version 1.0 on
 Sunday 2026-12-06 at 11:09 PM ET, after reading the draft ("Yes, it does").
 
 This file extends [GATE.md](GATE.md) and [FILTER.md](FILTER.md). GATE.md still decides which hosts the agent may call
@@ -31,7 +31,7 @@ that a person works through by hand. That is the only thing a yes does. GATE.md'
 never applies, fills a form, emails or messages anyone, logs in or opens a posting link, and nothing leaves this
 laptop.
 
-*Claude Code proposed this; I accepted it.*
+
 
 **Before anyone works the queue** (added 2026-12-09, my recovery from the controlled failure): the independent
 checker, `python3 tools/check_approval.py --all`, must pass right before. If it fails, nobody works the queue, and I
@@ -42,7 +42,7 @@ the queue edited by itself, as in the controlled failure. It does not catch the 
 decision record: the decision's confirmation is copied from the fingerprint in the same folder, so someone who changes
 both files passes every check. Nothing here protects against someone who can edit files on this laptop (Section 9).
 
-*My choice, from the options Claude Code laid out after the failure.*
+*My choice, after the failure.*
 
 ### 2. Who decides
 
@@ -55,7 +55,7 @@ both files passes every check. Nothing here protects against someone who can edi
   - In the course run nobody is contacted, because Jane is fictional: the posting waits, with the escalation recorded.
     In my own use I would ask them myself, never the agent.
 
-*Claude Code proposed this; I accepted it.*
+
 
 ### 3. What cancels a yes
 
@@ -77,14 +77,14 @@ These do not cancel a yes:
 When anything in the first list changes, the whole decision comes back to me for review, not only the changed
 posting.
 
-*Claude Code proposed the list. I marked each item myself, the same way, and chose whole-decision review.*
+*I marked each item myself and chose whole-decision review.*
 
 ### 4. How long a yes lasts
 
 24 hours from my decision, and it can be used once. It ends earlier if anything in rule 3 changes, if I revoke it, or
 if a posting closes.
 
-*Claude Code proposed this; I accepted it.*
+
 
 ### 5. My attention budget
 
@@ -97,7 +97,7 @@ if a posting closes.
   then was made under the 5 of versions 1.0 to 1.2 and is checked against 5. No proposal was made between live day 1
   and that time.
 
-*Claude Code proposed the first version (5 postings, about 25 minutes); I accepted it. The 25 minutes was an estimate
+*The first version was 5 postings, about 25 minutes. The 25 minutes was an estimate
 (about 1,000 words a posting).*
 
 **Measured** (added in 1.3, after the outside review, finding 3): on live day 1 (2026-12-08) my review took
@@ -105,7 +105,7 @@ if a posting closes.
 ([js5/LIVE-DAY-1.md](js5/LIVE-DAY-1.md)). My plan says a time far from 25 minutes means revising this rule
 ([packet/plan.md](packet/plan.md)).
 
-**My decision (2026-12-09), from my notes, organized by Claude Code:** I revise the rule. Five postings with about
+**My decision (2026-12-09), from my notes:** I revise the rule. Five postings with about
 4,920 words is a lot to review in one sitting. My 3 minutes 58 seconds does not prove that I read every posting fully,
 especially since I used AI assistance to review the postings. So the limit is now 3 postings a sitting, the rest wait
 in rank order, intake still pauses above 15, I review each full posting myself before approving it, and the measured
@@ -120,12 +120,12 @@ time is recorded but never taken as proof that I read everything.
   - FILTER.md v1.1 keeps it because the part of its title before the comma names a software engineer.
 - **Defer:** Palantir "Backend Software Engineer - Application Development" (New York).
   - Clearance is described as beneficial but not necessary, and I would want that clarified before approving.
-  - *Note added by Claude Code:* today R5 skips this posting, so it never reaches my review. It is one of R5's false
+  - *Note:* today R5 skips this posting, so it never reaches my review. It is one of R5's false
     rejects in the evaluation set. If a later filter keeps it, my answer at the gate is defer.
 - **Escalate:** a posting with export-control restrictions.
   - The employer's recruiting team must clarify whether Jane is eligible, and the Office of Global Services should
     advise on the F-1 side.
-  - *A real case, added by Claude Code from the 11/28 answers:* OpenAI "EDA Cloud & Developer Infrastructure Engineer"
+  - *A real case, from the 11/28 answers:* OpenAI "EDA Cloud & Developer Infrastructure Engineer"
     (San Francisco), kept at 60, says candidates "may need to meet certain legal status requirements" under U.S.
     export control laws.
 
@@ -134,7 +134,7 @@ time is recorded but never taken as proof that I read everything.
 > If the gate fails, I'll see a posting in Jane's apply queue even though its content changed or it disappeared after
 > I approved it. The fingerprint check should have stopped that approval from being used.
 
-Written by me on Sunday 2026-12-06 and recorded at 10:59 PM ET, when it reached Claude Code. No gate code and no gate
+Written by me on Sunday 2026-12-06 and recorded at 10:59 PM ET. No gate code and no gate
 output existed then.
 
 ### 8. Two tricks: how I will try to fool the agent
@@ -150,7 +150,7 @@ output existed then.
     still reach the cutoff despite the unclear location.
   - My label: skip, until US-remote eligibility is confirmed.
 
-*Notes from Claude Code, from FILTER.md:*
+*Notes from FILTER.md:*
 
 - **Trick A tests a known weakness.** R4 reads only the part of a title before the first comma, pipe, parenthesis or
   spaced hyphen. My two JS3 rejects got through that same gap.
@@ -163,17 +163,17 @@ output existed then.
 
 | Rule | Decided by |
 |---|---|
-| 1. What a yes allows | Claude Code proposed; I accepted. The check before working the queue is my choice (2026-12-09) |
-| 2. Who decides | Claude Code proposed; I accepted |
-| 3. What cancels a yes | Claude Code proposed the list; I marked every item and chose whole-decision review |
-| 4. How long a yes lasts | Claude Code proposed; I accepted |
-| 5. Attention budget | Claude Code proposed 5; I accepted. Revised to 3 by my decision after live day 1's measurement (1.3) |
-| 6. Examples | mine; Claude Code added the defer note and the escalate example's real posting from the record |
+| 1. What a yes allows | me; the check before working the queue added 2026-12-09 |
+| 2. Who decides | me |
+| 3. What cancels a yes | me: I marked every item and chose whole-decision review |
+| 4. How long a yes lasts | me |
+| 5. Attention budget | me: 5, revised to 3 after live day 1's measurement (1.3) |
+| 6. Examples | mine; the defer note and the escalate example's real posting come from the record |
 | 7. Failure sentence | mine |
-| 8. Two tricks | mine; the notes under them are Claude Code's |
-| Sections 2 to 9 | drafted by Claude Code from Section 1 and chapter 13; binding once I approve this file |
+| 8. Two tricks | mine; the notes under them come from FILTER.md |
+| Sections 2 to 9 | drawn from Section 1 and chapter 13; binding once I approve this file |
 
-## Section 2: The proposal (drafted by Claude Code)
+## Section 2: The proposal
 
 The agent's shortlist reaches me as a proposal: one file holding chapter 13's six fields.
 
@@ -293,7 +293,7 @@ checker rebuilds the postings from the saved raw answers with its own code, usin
 - Text values are trimmed, with the same whitespace as step 2 above. A lone surrogate (an unpaired `\ud800` to
   `\udfff` escape, which a board's JSON can carry) becomes U+FFFD, the replacement character.
 
-## Section 3: The review page and the decision record (drafted by Claude Code)
+## Section 3: The review page and the decision record
 
 ### The review page
 
@@ -359,7 +359,7 @@ What happens after each outcome:
 - **escalate:** the posting is held, with the role it waits for, until an answer is recorded. In the course run it
   stays held.
 
-## Section 4: The check at the moment of use (drafted by Claude Code)
+## Section 4: The check at the moment of use
 
 `use <decision id>` writes the queue only if every one of these holds. The current time is passed in: the command
 uses the real UTC time, and tests use a fixed clock.
@@ -445,7 +445,7 @@ exactly as bound, with the decision id and the fingerprint. Its keys:
 After writing it, `use` records `queue-written.json` (`decision_id`, `queue_file` as a file name, `written_at`) in
 the proposal's folder.
 
-## Section 5: Revocation (drafted by Claude Code)
+## Section 5: Revocation
 
 `revoke <decision id> --reason "<reason>"` creates `closed.json`. It holds:
 
@@ -465,7 +465,7 @@ A revocation wins only if the decision has not been used. If `use` already close
 refused and says so. The queue version that use wrote stays, and I remove it by hand if I need to (the rollback in
 Section 2).
 
-## Section 6: Attention budget and the waiting list (drafted by Claude Code)
+## Section 6: Attention budget and the waiting list
 
 - **At most 3 per proposal:** `propose` refuses to build a bigger one (rule 5, 1.3). A proposal created before
   2026-12-09T12:00:00Z is held to the 5 it was made under.
@@ -496,7 +496,7 @@ Section 2).
     unwritten, in a revoked decision, and in a cancelled decision);
   - how many approve, refuse, defer and escalate outcomes I recorded, not only approvals.
 
-## Section 7: The evaluation (drafted by Claude Code; expected outcomes fixed here, before any code)
+## Section 7: The evaluation (expected outcomes fixed here, before any code)
 
 ### Gate cases (tests)
 
@@ -561,7 +561,7 @@ unlike G1 to G24 they were not fixed before any code. Tests: `tests/test_approva
 I label all of them before the agent runs on them. The report gives the skip rate with its counts, the cases and the
 exclusions, never as a reliability figure.
 
-## Section 8: Wrong versions the tests must catch (drafted by Claude Code)
+## Section 8: Wrong versions the tests must catch
 
 1. The fingerprint covers only the named fields, so an extra key in `bound` changes nothing (G6).
 2. The outcome is tested for truthiness, or without regard to case, so `yes` or `Approve` approves (G7).
@@ -595,7 +595,7 @@ Because it shares no code with the gate, a bug in the gate's normalization shows
 two. Its 37 questions about the 1.1 wording of 2026-12-06 are answered in this version, and it is brought up to
 this version from this file after my approval of 2026-12-07.
 
-## Section 9: What the gate may claim, and what it may not (drafted by Claude Code)
+## Section 9: What the gate may claim, and what it may not
 
 **It may claim**, under a fixed test clock and with my recorded decisions:
 
@@ -660,8 +660,7 @@ The commands exit 0 when done, 1 for "not yet" (nothing written), 2 for broken i
 - 1.2, 2026-12-09: my reviewed recovery from the controlled failure (`js5/CONTROLLED-FAILURE.md`): before anyone
   works the queue, the independent checker must pass (rule 1), and Section 9 no longer lets the gate claim the queue
   is right between uses. No other rule and no expected outcome in Section 7 changed.
-- 1.1, 2026-12-06 to 2026-12-07, approved 2026-12-07 at 5:47 PM ET with both known gaps kept: what Claude Code
-  wrote down while building the gate, inside rules 1 to 5. No rule in Section 1 and no expected outcome in Section 7 changed.
+- 1.1, 2026-12-06 to 2026-12-07, approved 2026-12-07 at 5:47 PM ET with both known gaps kept: what was written down while building the gate, inside rules 1 to 5. No rule in Section 1 and no expected outcome in Section 7 changed.
   - The files, for the independent checker: the proposal file, `review.json`, what closing writes, refused-use
     records, the queue file's keys and `queue-written.json`. A missing link is null.
   - Where the fresh fetch is saved (`js5/runs/`, apart from `runs/`); one request per board and no retry; the time

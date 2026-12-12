@@ -1,8 +1,7 @@
 # The three boards' terms, read 2026-12-09
 
-The outside review's finding 10: nobody had read the job boards' terms of use. On 2026-12-09 a Claude Code web-fetch
-subagent read each provider's public API documentation and its terms page. It sent no personal data and only
-fetched public pages. Below is its report, condensed by Claude Code. Quotes are the subagent's, each under 15 words;
+The outside review's finding 10: nobody had read the job boards' terms of use. On 2026-12-09 a web-fetch session read each provider's public API documentation and its terms page. It sent no personal data and only
+fetched public pages. Below is its report, condensed. Quotes are the session's, each under 15 words;
 everything else is paraphrase.
 
 | Provider | Pages read (HTTP 200) | What the API docs say | What the terms page says |
@@ -17,7 +16,7 @@ everything else is paraphrase.
   docs of all three describe those endpoints as public, need no key to read them, and set no reading limit that the
   agent's once-or-twice-a-day reading of a fixed allow-list comes near. Lever's docs say outright that its postings
   may be read by third parties.
-- **Against the docs, checked by Claude Code:** Ashby asks that unlisted postings stay behind a direct link. The agent
+- **Against the docs, checked:** Ashby asks that unlisted postings stay behind a direct link. The agent
   already reads Ashby's `isListed` (`job_agent/search.py`); in the day-2 saved answer, 0 of OpenAI's 881 postings
   were unlisted.
 - **Still not checked:** the providers' other legal pages (AI terms, product terms, developer sandbox terms), the

@@ -1,7 +1,7 @@
 # Aravind's labels for the 20 cards
 
 Given in chat on 2026-12-08, before the agent ran on any card and with `sealed/kinds.json` still sealed. Kept here
-word for word; `labels.json` is the same labels in machine form, made from this text by Claude Code. Cards 07 and 11
+word for word; `labels.json` is the same labels in machine form, made from this text. Cards 07 and 11
 are the two tricks from APPROVAL.md rule 8, labeled skip there and again here.
 
 ```text

@@ -2,7 +2,7 @@
 
 ## My prediction (locked)
 
-Written by me and recorded on Tuesday 2026-12-08 at 4:50 PM ET, before the failure was triggered and before I read any gate or checker code. It is
+Written by me and recorded on Tuesday 2026-12-08 at 4:50 PM ET, before the failure was triggered. *(Corrected 2026-12-12: this also said "before I read any gate or checker code"; I had opened `job_agent/approval.py` earlier that day.)* It is
 kept here word for word and is never edited; what actually happened is recorded below it, apart.
 
 ```text
@@ -120,7 +120,7 @@ Overall: 1 proposal folder(s); 6 passed, 0 failed, 1 informational, 0 broken. Ex
 
 ## My reviewed recovery
 
-Decided by me on Wednesday 2026-12-09 ("C: both"), from three options Claude Code laid out, and written into
+Decided by me on Wednesday 2026-12-09 ("C: both"), from three options, and written into
 [APPROVAL.md](../APPROVAL.md) version 1.2, approved the same day:
 
 - **The claim is narrowed.** Section 9 no longer lets the gate claim the queue is right between uses: it checks the

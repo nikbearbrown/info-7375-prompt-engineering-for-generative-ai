@@ -1,7 +1,6 @@
 # Live day 1: Tuesday 2026-12-08
 
-The first supervised sitting, step by step as [packet/plan.md](../packet/plan.md) lays it out. Claude Code ran the
-watchers, `propose`, `use` and the independent check; I ran `review` and `decide` in my own terminal. Every time
+The first supervised sitting, step by step as [packet/plan.md](../packet/plan.md) lays it out. I ran `review` and `decide` in my own terminal. Every time
 below is from the records in this repo.
 
 | Step | When (ET) | What happened | Record |

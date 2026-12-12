@@ -1,6 +1,6 @@
 # Job-Search Agent 5: the final report
 
-What the gate, the register and the supervised run showed, in past tense, as of 2026-12-09. Every claim below has an
+What the gate, the register and the supervised run showed, in past tense, as of 2026-12-09; C17 was added on 2026-12-11. Every claim below has an
 id. [CLAIM-GRAPH.md](CLAIM-GRAPH.md) traces each one to the record that supports it, and `python3 tools/claim_graph.py`
 re-checks every trace: it fails if a claim here has no record, if a record is missing, or if the quoted text is not in
 it. One claim was removed because no record supported it; the graph shows it and why.
@@ -27,9 +27,12 @@ it. One claim was removed because no record supported it; the graph shows it and
 - **C11.** My prediction, locked before the run, held: the gate still reported the decision used while the independent checker failed the queue check and named the posting I had deferred.
 - **C12.** After the queue file was restored, the checker passed again, and my reviewed recovery became APPROVAL.md 1.2.
 
-## Day 2 and the tests
+## Day 3
 
 - **C17.** A real yes left unused (live day 3, 2026-12-09) was refused as expired when used on 2026-12-11, and nothing was written to Jane's queue.
+
+## Day 2 and the tests
+
 - **C13.** On 2026-12-09 at 2:12 AM ET, all 4 queued postings were still listed on OpenAI's board, every bound field unchanged.
 - **C14.** The planted-mistake run caught 179 of 179 mistakes put into a copy of the repo: each one made at least one test fail.
 

@@ -11,7 +11,10 @@ GitHub slugs headings. Links inside code blocks and inline code are skipped. Web
 fetched.
 
 What it cannot check: that the target says what the link says. Chapter 15 calls a link a claim; this tool proves only
-that the target is there. Whether it says what the link claims was read by hand (packet/evidence.md says by whom).
+that the target is there. Whether a link's target says what the link claims was read by hand for a dated sample
+(packet/evidence.md, "Links opened and read", says by whom and when).
+
+Without git (an unpacked zip, for example) it checks every .md file under the repo's folder instead of the tracked ones.
 
 Exit 0: every inside link resolves. Exit 1: at least one does not.
 """
@@ -27,9 +30,18 @@ LINK = re.compile(r"(?<!!)\[(?:[^\]\[]|\[[^\]]*\])*\]\(([^)\s]+)(?:\s+\"[^\"]*\"
 FENCE = re.compile(r"^\s*(```|~~~)")
 
 
+SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules"}
+
+
 def tracked_markdown(prefixes: list) -> list:
-    names = subprocess.run(["git", "ls-files", "*.md"], cwd=REPO, capture_output=True, text=True,
-                           check=True).stdout.split()
+    try:
+        names = subprocess.run(["git", "ls-files", "-z", "*.md"], cwd=REPO, capture_output=True, text=True,
+                               check=True).stdout.split("\0")
+        names = [n for n in names if n]
+    except (OSError, subprocess.CalledProcessError):
+        # No git here (an unpacked zip): every .md file under the folder, outside caches.
+        names = sorted(path.relative_to(REPO).as_posix() for path in REPO.rglob("*.md")
+                       if not SKIP_DIRS.intersection(path.relative_to(REPO).parts))
     return [REPO / n for n in names if not prefixes or any(n.startswith(p) for p in prefixes)]
 
 

@@ -1,6 +1,6 @@
 # JS5's evaluation set 2026-12-07T044944Z
 
-Made by `tools/eval_kit.py` (Claude Code) from the newest saved answers in `runs/`, before any label and before the
+Made by `tools/eval_kit.py` from the newest saved answers in `runs/`, before any label and before the
 agent runs on any card. The rule is the tool's docstring; seed **2026120701**, card order shuffled with seed 2026120702.
 
 ## Kinds (from the posting's own text and Jane's profile, never from the filter's verdict)

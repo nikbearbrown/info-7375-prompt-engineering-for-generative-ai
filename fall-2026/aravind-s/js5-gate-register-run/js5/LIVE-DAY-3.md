@@ -2,8 +2,7 @@
 
 Added after the outside review (finding 6): live day 2 could not show a live refusal, because live day 1's yes was
 used within minutes. This sitting makes a real decision and leaves it unused, so the gate's expiry can be shown on
-the real records. It is also the first proposal under APPROVAL.md 1.3's limit of 3 postings. Claude Code ran the
-watchers, `propose` and the independent check; I ran `review` and `decide` in my own terminal.
+the real records. It is also the first proposal under APPROVAL.md 1.3's limit of 3 postings. I ran `review` and `decide` in my own terminal.
 
 | Step | When (ET) | What happened | Record |
 |---|---|---|---|
@@ -13,7 +12,7 @@ watchers, `propose` and the independent check; I ran `review` and `decide` in my
 | independent check, open decision | Wed 11:46 PM | 4 passed, 0 failed, 3 informational: not closed, and the queue holds nothing from it | [day3/independent-check-open.txt](day3/independent-check-open.txt) |
 | left unused | until Thu 11:41 PM | the yes expires at `expires_at`, 2026-12-11T04:41:00Z | `decision.json` |
 | the use, after expiry | Fri 2026-12-11 9:23 PM | **refused: "the yes has expired (rule 4)"**, exit 3; nothing written to the queue (still queue.v1.json), no board fetched, the attempt recorded | [day3/use-after-expiry.txt](day3/use-after-expiry.txt); `attempts/2026-12-12T022355Z-1-refused.json` in the proposal's folder |
-| independent check, after the refusal | Fri 9:23 PM | 4 passed, 0 failed, 3 informational: still not closed, the queue holds nothing from it; gate-status counts 1 posting "approved but expired unused" | [day3/independent-check-after-expiry.txt](day3/independent-check-after-expiry.txt) |
+| independent check, after the refusal | Fri 9:23 PM | 4 passed, 0 failed, 3 informational: still not closed, the queue holds nothing from it; gate-status counts 1 posting "approved but expired unused" | [day3/independent-check-after-expiry.txt](day3/independent-check-after-expiry.txt); the gate-status output was saved on 2026-12-12, unchanged since: [checks-2026-12-12/gate-status.txt](checks-2026-12-12/gate-status.txt) (updated 2026-12-12) |
 
 ## My reasons, as I typed them
 

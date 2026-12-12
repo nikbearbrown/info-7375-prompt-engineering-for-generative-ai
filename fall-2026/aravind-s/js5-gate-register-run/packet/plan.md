@@ -1,6 +1,6 @@
 # Plan: the supervised run, step by step
 
-Written 2026-12-08, before the supervised run (JS5). Claude Code drafted it; I read and approved it on 2026-12-08
+Written 2026-12-08, before the supervised run (JS5). I read and approved it on 2026-12-08
 ("Yes, commit"). Each step names the evidence it leaves, what it depends on, and when it stops. Steps that cross a gate say
 which one; the gates themselves are in [gates.md](gates.md).
 

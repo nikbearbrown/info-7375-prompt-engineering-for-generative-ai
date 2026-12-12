@@ -1,8 +1,8 @@
 # Pre-mortem: how this will fail, before it runs
 
-Written 2026-12-08, before the supervised run (JS5). The lead entry is my failure sentence, word for word. Claude Code
-drafted the other entries from the gate's red-team record, APPROVAL.md and REGISTER.md; I read and approved them on 2026-12-08
-("Yes, commit"). Every entry has its detection, its owner, the response, and the risk that is left.
+Written 2026-12-08, before the supervised run (JS5). The lead entry is my failure sentence, word for word. The other entries come from the gate's red-team record, APPROVAL.md and REGISTER.md; I read and approved them on 2026-12-08
+("Yes, commit"). Every entry has its detection, its owner, the response, and the risk that is left. *Updated
+2026-12-09* (`a951aac`): one pointer, to where the controlled failure's result is recorded.
 
 ## The lead entry: my failure sentence
 

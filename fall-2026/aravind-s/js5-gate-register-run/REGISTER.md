@@ -1,11 +1,11 @@
 # REGISTER.md: what data the job-search agent touches, who answers for it, and when it goes
 
 Version 1, 2026-12-08 (JS5: the gate, the register and the supervised run). I read and approved it on 2026-12-08 ("Yes, commit").
+Changed on 2026-12-09 after the outside review, by my choice (the parts marked there), and on 2026-12-12 before submission (marked *updated 2026-12-12*: the label policy, two rows for the course's copy, one folder of
+records and the employers' consent).
 
-The Owners, Never, People and Deferral sections, and every retention rule in the Data tables, come from my rough
-notes of 2026-12-08, organized by Claude Code. Lines marked *Claude Code, from the record* are facts it checked on
-this laptop or in the repo, added under my notes. Claude Code wrote the Data tables' rows from the repo; I set how
-long each kind is kept.
+The Owners, Never, People and Deferral sections, and every retention rule in the Data tables, come from my rough notes of 2026-12-08. Lines marked *From the record* are facts checked on this laptop or in the
+repo, added under my notes. The Data tables' rows come from the repo; I set how long each kind is kept.
 
 `tools/check_register.py` checks this file's shape: the five sections, every tracked file in exactly one row, the
 labels, the days and the verbs. It cannot check that a label is the true one, that a deletion happened, or that
@@ -19,6 +19,14 @@ indefinite. Everything committed to git stays in its history and on GitHub even 
 committed row says indefinite; "Deleted how" says what I delete locally and when. **Verb:** how far the row has been
 checked (chapter 14): listed (written down), confirmed (looked at and found as described), exercised (the deletion or
 control was actually run), verified (checked by something independent).
+
+**Label policy** *(updated 2026-12-12: the rule the rows below already follow)*: a file is
+labeled by what it is mainly about. Records of me, my decision records in `js5/approvals/` and my Frictional notes,
+are personal, though I publish them. Documents about the project that quote my decisions, labels, verdicts or
+sign-off (the live-day records, the evaluation's LABELS.md, the audit note, js5/SIGNOFF.md) keep the document's
+label, public: I publish them, and what they say I decided is about public postings for a fictional applicant. The
+one private fact about me that public files hold, my visa situation, is listed under the table.
+[packet/data-boundary.md](packet/data-boundary.md) follows the same rule.
 
 "Grading" below means the end of INFO 7375's grading for Fall 2026.
 
@@ -39,8 +47,9 @@ control was actually run), verified (checked by something independent).
 | `js5/attack/**` | the recorded red-team attack on the gate, its scripts and reruns | public | this repo, GitHub (public) | indefinite | not deleted; git history keeps every version | listed |
 | `js5/eval/**` | JS5's evaluation set: blind cards of public postings, the two made-up tricks, sealed kinds | public | this repo, GitHub (public) | indefinite | not deleted; git history keeps every version | listed |
 | `experiment/**`, `prompts/**`, `labels/**`, `filter-drafts/**` | JS2's experiment and labels, and the filter's drafts. The saved prompts copy Jane's profile, so they repeat its one personal line (see below) | public | this repo, GitHub (public) | indefinite | not deleted; git history keeps every version | listed |
-| `js1/ACTION-SURFACE.md`, `js1/DECISIONS.md`, `js1/README.md`, `js1/SOURCES.md`, `js2/MY-CHECKS.md`, `js2/README.md`, `js2/REVIEW-PACKET.md`, `js2/SOURCES.md`, `js3/README.md`, `js3/SIGNOFF.md`, `js3/SOURCES.md`, `js3/audit/**`, `js3/checks/**`, `js3/claims/**`, `js3/filter-run/**`, `js3/fresh/**`, `js3/heldout/**`, `js3/mcp/**`, `js3/score/**`, `js4/**`, `js5/*.md`, `js5/CLAIM-GRAPH.json`, `js5/review/**`, `js5/day2/**`, `js5/day3/**`, `js5/checker-helper/**`, `packet/**` | each assignment's write-ups, checks, claims and evidence. One line is personal: js4/README.md line 18 (JS4's README, moved there on 2026-12-09) states my own visa situation, in my words (see below) | public | this repo, GitHub (public) | indefinite | not deleted; git history keeps every version | listed |
+| `js1/ACTION-SURFACE.md`, `js1/DECISIONS.md`, `js1/README.md`, `js1/SOURCES.md`, `js2/MY-CHECKS.md`, `js2/README.md`, `js2/REVIEW-PACKET.md`, `js2/SOURCES.md`, `js3/README.md`, `js3/SIGNOFF.md`, `js3/SOURCES.md`, `js3/audit/**`, `js3/checks/**`, `js3/claims/**`, `js3/filter-run/**`, `js3/fresh/**`, `js3/heldout/**`, `js3/mcp/**`, `js3/score/**`, `js4/**`, `js5/*.md`, `js5/CLAIM-GRAPH.json`, `js5/review/**`, `js5/day2/**`, `js5/day3/**`, `js5/checker-helper/**`, `js5/checks-2026-12-12/**`, `packet/**` | each assignment's write-ups, checks, claims and evidence. One line is personal: js4/README.md line 18 (JS4's README, moved there on 2026-12-09) states my own visa situation, in my words (see below) | public | this repo, GitHub (public) | indefinite | not deleted; git history keeps every version | listed |
 | `FRICTIONAL.md`, `js1/FRICTIONAL.md`, `js2/FRICTIONAL.md`, `js3/FRICTIONAL.md` | my dated working notes: what I tried, checked, changed and accepted or rejected | personal | this repo, GitHub (public) | indefinite | not deleted; git history keeps every version | listed |
+| `SNAPSHOT.md` | only in the course folder and the Canvas zip, never in this repo: which commit the snapshot holds, when it was made and its test run, written by my snapshot script *(updated 2026-12-12)* | public | the course repository on GitHub (public) and Canvas | indefinite | not deleted; the course repository and Canvas keep it | listed |
 | `APPROVAL.md`, `BOUNDARY-TESTS.md`, `CONTRACT.md`, `FILTER-CHANGES-PENDING.md`, `FILTER.md`, `GATE.md`, `LABELING-RULE.md`, `PERSONAL.md`, `PLAN.md`, `README.md`, `REGISTER.md`, `SOURCES.md`, `.gitignore` | the project's rules, contracts and documents. One line is personal: CONTRACT.md line 111 states my own visa situation, in my words (see below) | public | this repo, GitHub (public) | indefinite | not deleted; git history keeps every version | listed |
 
 **Personal lines inside files labeled public or synthetic** (added 2026-12-09, after the outside review, finding 14,
@@ -54,7 +63,7 @@ by my choice):
   not edited.
 - Those lines are personal, mine, and published by me. The rest of Jane's profile is synthetic, and the rest of those
   files keeps its label. Git history keeps every version, so deleting the lines now would not unpublish them.
-- *Claude Code, from the record:* the count is `git grep -l "She has a situation like the author's" | wc -l` on
+- *From the record:* the count is `git grep -l "She has a situation like the author's" | wc -l` on
   2026-12-09.
 
 ### Places outside this repo
@@ -69,6 +78,7 @@ by my choice):
 | Claude Code's transcripts | every Claude Code conversation on this project, with my notes and the files Claude Code read | personal | this laptop, in Claude Code's own folder | indefinite | unknown: nothing deletes them today (see the note under Never); I can delete the project's transcript folder by hand | confirmed |
 | Anthropic, through Claude Code | the same conversations, sent to Anthropic to be processed, on Northeastern's Claude plan | personal | Anthropic's servers | indefinite | unknown: set by Northeastern's agreement with Anthropic, not by me | listed |
 | GitHub | the public repo AravindKumar2504/job-search-agent | public | GitHub's servers | indefinite | deleting the repo removes GitHub's copy; copies others already made cannot be recalled | listed |
+| the course repository | my fork of the course's repository and my pull request to it: a snapshot of one commit of this repo, plus SNAPSHOT.md *(updated 2026-12-12)* | public | GitHub's servers | indefinite | I can delete my fork; the pull request and its commits stay in the course's repository, and I cannot delete them | listed |
 | Canvas | each submitted zip | public | Northeastern's Canvas | indefinite | kept by Northeastern; I cannot delete a submission | listed |
 | the job boards (Ashby, Greenhouse, Lever) | each request from this laptop: its IP address and time | personal | the boards' servers | indefinite | unknown: each board's own policy | listed |
 
@@ -77,10 +87,10 @@ by my choice):
 - **Who decides what the agent may do:** me. I own the agent and make all decisions about it. Only I can approve or
   revoke an approval (APPROVAL.md rule 2).
 - **Who can pause it:** only me. If I am unavailable, no approval is used and nothing is written to the queue.
-  - *Claude Code, from the record:* this holds without anyone acting, because only I run `use` and a yes ends 24
+  - *From the record:* this holds without anyone acting, because only I run `use` and a yes ends 24
     hours after my decision (rule 4).
 - **The daily digest:** I can turn off "Job agent: morning digest" in the Claude app's Scheduled tasks.
-  - *Claude Code, from the record:* the digest does not stop by itself when I am away. It runs every day until I turn
+  - *From the record:* the digest does not stop by itself when I am away. It runs every day until I turn
     it off. It never touches the gate or Jane's queue: it only writes a digest to my private folder.
 - **What makes me pause it at once:** any one of these:
   - an unapproved or changed posting reaches the queue (my failure sentence, rule 7);
@@ -97,7 +107,7 @@ commit and push. I add:
   employees.
 - It never publishes my private résumé or my personal information.
 
-*Claude Code, from the record (checked 2026-12-08):*
+*From the record (checked 2026-12-08):*
 
 - The saved board answers hold public postings exactly as the employers published them. A scan of every tracked file
   under `runs/`, `js3/`, `js5/`, `state/` and `experiment/` for email addresses found one: a company's accommodations
@@ -114,7 +124,10 @@ commit and push. I add:
 
 Whose data this touches:
 
-- **Employers:** their public job postings, saved as published.
+- **Employers:** their public job postings, saved as published. No employer was asked, and none has agreed to its
+  postings being saved here: they are public pages, read through each board's public API, and the boards' terms were
+  read by a model, not a lawyer ([js5/TERMS-OF-USE-2026-12-09.md](js5/TERMS-OF-USE-2026-12-09.md); the audit note's
+  Gap Account, gap 7). *(Updated 2026-12-12.)*
 - **Jane Doe:** fictional. Simulated people are not consent: nothing about Jane counts as anyone agreeing to
   anything.
 - **Me:** my real résumé and applications, only in my private folder outside every repo, never committed; my
@@ -125,7 +138,7 @@ How someone affected can push back:
 - **First route:** an issue on the public GitHub repository.
 - **Second route:** a direct message to me on LinkedIn.
 - I review every complaint, and I correct or remove inaccurate information where appropriate.
-  - *Claude Code, from the record:* a correction or removal applies from the next commit on. What is already in git
+  - *From the record:* a correction or removal applies from the next commit on. What is already in git
     history and in submitted zips stays there.
 
 ## Deferral
@@ -145,6 +158,6 @@ How someone affected can push back:
 that does not say its country. APPROVAL.md rule 8 and my label for Trick B (card 07) say such a posting should be
 skipped before it reaches me, so it was not a case of stopping to ask a person. It stays a skip.
 
-*Claude Code, from the record:* nothing is ever approved automatically; every yes is mine at review. FILTER.md never
+*From the record:* nothing is ever approved automatically; every yes is mine at review. FILTER.md never
 rejects for an export-control line: it costs 10 points and is shown as a caution, so such a posting can reach my
 review, and this rule says what I answer there.

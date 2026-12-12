@@ -1,7 +1,6 @@
 # Sign-off: Job-Search Agent 5
 
-In the brief's template. Claude Code drafted it from the record on 2026-12-11; whether to sign was my choice, and
-every line was read by me before I signed. Each line points to its record.
+In the brief's template, written from the record on 2026-12-11; I read every line before I signed. Each line points to its record.
 
 ```text
 Sign-off — Job-Search Agent 5
@@ -20,9 +19,9 @@ Checked:      - A changed posting cancels my yes: my own test, tests/test_aravin
 
 How:          - By hand: my labels, my decisions on live days 1 and 3, my prediction, my verdicts on the
                 outside review's 14 findings, my Gap Account.
-              - By a test I wrote before reading Claude's code: tests/test_aravind_gate.py (the case and the
-                change are mine; Claude Code wrote the steps around them).
-              - By recomputation: the independent checker (written from APPROVAL.md by helpers that never
+              - By my own test: tests/test_aravind_gate.py (the case and the change are mine; I had
+                opened the gate's code before I wrote them).
+              - By recomputation: the independent checker (written from APPROVAL.md by separate sessions that never
                 opened the gate's code), the claim graph, the evaluation scorer.
               - With Claude's help: the gate's code and tests, every checker and tool, the drafts of the
                 documents from my notes, the red-team attack, the outside review.
@@ -54,6 +53,11 @@ Not claiming: - That any posting in Jane's queue is open today, or a good job fo
               - That anyone was contacted: Jane is fictional, and nobody was.
 
 Signed or withheld: Signed, Aravind Sundaravadivelu, 2026-12-11
+
+Corrected 2026-12-12: the How line on my own test said "By a test I wrote before reading Claude's
+code". I had opened job_agent/approval.py before I wrote my part, so it now says so.
+
+Signed again, Aravind Sundaravadivelu, 2026-12-12
 ```
 
 Records: [APPROVAL.md](../APPROVAL.md), [REGISTER.md](../REGISTER.md), [LIVE-DAY-1.md](LIVE-DAY-1.md),

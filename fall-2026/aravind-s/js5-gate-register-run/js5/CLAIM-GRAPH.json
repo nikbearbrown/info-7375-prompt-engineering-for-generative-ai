@@ -214,6 +214,22 @@
     {
      "file": "js5/CONTROLLED-FAILURE.md",
      "quote": "| My prediction | held on all three points"
+    },
+    {
+     "command": [
+      "python3",
+      "-I",
+      "tools/controlled_failure.py"
+     ],
+     "expect": "lever:palantir:cd2423c6-da68-430c-8be5-0ae7eea36497 is in queue.v1.json's added list but was not approved in this decision"
+    },
+    {
+     "command": [
+      "python3",
+      "-I",
+      "tools/controlled_failure.py"
+     ],
+     "expect": "Its status report counts 4 postings in the queue, from its own decision records"
     }
    ]
   },

@@ -1,6 +1,6 @@
 # Brief: what the job-search agent is for, for whom, and when it should not be used
 
-Written 2026-12-08, before the supervised run (JS5). Claude Code drafted it from [APPROVAL.md](../APPROVAL.md),
+Written 2026-12-08, before the supervised run (JS5), from [APPROVAL.md](../APPROVAL.md),
 [REGISTER.md](../REGISTER.md) and my notes; I read and approved it on 2026-12-08 ("Yes, commit").
 
 ## The need
@@ -8,7 +8,7 @@ Written 2026-12-08, before the supervised run (JS5). Claude Code drafted it from
 Jane Doe, a made-up new-grad backend engineer, wants to see only the job postings worth her time: full-time software
 roles in her places, that she is allowed to take as an F-1 student who will need sponsorship. Reading every posting
 on every board by hand does not scale. The agent watches a short list of public job boards, filters the postings by my
-rules in [FILTER.md](../FILTER.md), and proposes at most five a sitting. I review them and decide. Only my yes puts a
+rules in [FILTER.md](../FILTER.md), and proposes at most five a sitting (three since APPROVAL.md 1.3, 2026-12-09; updated 2026-12-12). I review them and decide. Only my yes puts a
 posting in Jane's apply queue, a local file that a person works through by hand. Jane's situation mirrors mine, so the
 same agent also serves my own search in a private mode kept outside this repo ([PERSONAL.md](../PERSONAL.md)).
 

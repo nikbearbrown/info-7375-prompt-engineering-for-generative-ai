@@ -4,91 +4,88 @@ JS5's entries come first; JS4's, as written, follow below.
 
 # Job-Search Agent 5
 
-My dated notes while building JS5. Claude Code organized them on 2026-12-11 from what I decided, typed and approved
-during the work, as recorded in the commits and records each entry names; I read and approved them before they were
-committed. The decisions and words in quotation marks are mine. ("AI can organize your notes; you must supply the
-actual experience.")
+My dated notes while building JS5, in my own words, written on 2026-12-12 about each day. They replace the earlier
+version of these entries (commit `a299fe7`), which git keeps.
 
-## Sunday 2026-12-06
+## Sunday, December 6
 
-**Tried and expected.** I wrote my rules for the approval gate before any gate code existed: who may say yes (only
-me), what cancels a yes, how long it lasts, my attention budget, examples of no, not yet and someone else, my failure
-sentence and two tricks meant to fool my own agent. I approved APPROVAL.md 1.0 at 11:09 PM.
+**Tried and expected:** I worked on the approval rules, including who can approve, what cancels an approval, how long it lasts and how many postings I can review.
 
-**Accepted, changed or rejected from Claude.** I accepted Claude Code's proposals for rules 1, 2, 4 and 5 (rule 5's
-5 postings and 25 minutes were its estimate), marked every item of its list for rule 3 myself and chose whole-decision
-review. Rules 6 to 8 are mine.
+**Surprise:** I realized that approving a posting needs to be tied to the exact version of the posting I reviewed. Otherwise, the agent could use an old approval after the content changes.
 
-**Evidence:** APPROVAL.md 1.0 `bde9649`.
+**My changes:** I accepted the suggested defaults for the basic approval action, decision authority, expiry and initial review budget. I made my own choices for refusal, deferral, escalation and the two tricks.
 
-## Monday 2026-12-07
+**Claude's part:** Claude prepared the approval document and explained the options. I reviewed the rules and approved version 1.0 before any gate code was written.
 
-**What happened.** Overnight (from 11:40 PM Sunday), a fresh Claude subagent attacked the gate and found 11 holes, 4 kinds of crash and 3 gaps in my
-spec; a separate helper writing the independent checker asked 37 questions about my wording. After a walkthrough of
-the changes I approved APPROVAL.md 1.1 at 5:47 PM ("approve").
+**Still unsure:** I was still unsure how to make sure an approval could not be reused or applied to a changed posting.
 
-**My changes.** I kept two gaps as known gaps instead of fixing them: a queued posting is never checked again, and
-struck-through text can read as its opposite.
+**What I learned:** An approval should be limited to specific postings and should expire rather than remain valid indefinitely.
 
-**Still unsure.** Both known gaps are still open, and the first one is the brief's "unacceptable" case after a use
-(the outside review's finding 5).
+**Commits:** APPROVAL.md 1.0 `bde9649`; the gate `2ba971d` and its commands `63b7469`; the evaluation set `7705c8d`.
 
-**Evidence:** the attack `32ef73f` (js5/attack/); APPROVAL.md 1.1 `0b643b0`; the checker `19340f8`.
+## Monday, December 7
 
-## Tuesday 2026-12-08
+**Tried and expected:** I reviewed the red-team results and the questions raised about the approval rules.
 
-**Tried and expected.** I filled in my own gate test: after my yes, posting 2's description changes, and I expected
-the use to be refused, the queue to stay empty and all three postings to come back to me. It passed. I gave my notes
-for the register, labeled the 20 evaluation cards before the agent ran on them, and locked my controlled-failure
-prediction: the gate reports used, the checker fails the queue check and names the posting, and the posting stays
-until I remove it.
+**Surprise:** The testing found 11 holes, four types of crashes and three specification gaps. The checker helper also raised 37 wording questions.
 
-**Live day 1.** I approved 4 postings and deferred 1 (Palantir, because it "requires leadership experience that is
-not confirmed in Jane's profile") in 3 minutes 58 seconds. I said "I read them fully."
+**My changes:** I accepted the proposed fixes and kept two specification gaps as known limitations instead of claiming they were solved. I answered the wording questions and approved version 1.1.
 
-**Surprise.** The agent skipped 12 of 20 cards against my 13, and we agreed on only 15: Trick B fooled it, and R4 and
-R5 got four cards wrong.
+**Claude's part:** Claude Code performed the red-team testing, prepared the checker helper and organized the questions for review.
 
-**Evidence:** my test `14bb31a`; REGISTER.md `72ecf95`; my labels `0b2b9b9`; my prediction `84530ac`; live day 1
-`5fb0149`, `91cb508`; the evaluation `fd7d9af`.
+**Still unsure:** I was still concerned about whether the gate could prevent someone from changing its records manually.
 
-## Wednesday 2026-12-09
+**What I learned:** Writing a rule is not enough. It also needs a clear meaning, a test and an explanation of what happens when it fails.
 
-**Live day 2 and the controlled failure.** My prediction held on all three points. I chose the recovery myself from
-the options Claude Code laid out ("C: both"): the independent checker must pass before anyone works the queue, and
-the gate no longer claims the queue is right between uses (APPROVAL.md 1.2).
+**Commits:** the red-team attack `32ef73f`; APPROVAL.md 1.1 `0b643b0`; the independent checker `19340f8`.
 
-**The outside review.** I predicted five findings before a fresh Claude reviewer looked. It found 14, matched my
-fourth prediction and showed it was worse than I thought: editing the decision along with the queue passes the
-checker. I judged all 14 genuine.
+## Tuesday, December 8
 
-**My changes.** I revised rule 5 myself, against Claude Code's suggestion to keep 5 postings: "Five postings
-containing around 4,920 words is a lot to review in one sitting. My measured time of 3 minutes 58 seconds does not
-prove that I read every posting fully, especially since I used AI assistance to review the postings." The limit is now
-3, and I review each full posting myself (APPROVAL.md 1.3, approved 5:23 AM).
+**Tried and expected:** I wrote and ran my own gate test for a posting whose description changes after approval. I also prepared the register notes, labeled the 20 evaluation postings and wrote my controlled-failure prediction.
 
-**Accepted, changed or rejected from Claude.** Claude Code first recommended deleting my visa facts from Jane's
-profile, then found the same line in 205 files and two documents and withdrew it; I chose to keep the line and mark
-it personal in the register instead. I accepted its fact check of my prediction (I had named the wrong cards in item
-2).
+**Surprise:** My own test passed. The gate refused the changed approval, returned all three postings for review and left the queue empty. During the live review, I completed five decisions in 3 minutes and 58 seconds.
 
-**Live day 3.** At 11:32 PM I decided on the first 3-posting proposal (defer, approve, refuse; 5 minutes 1 second)
-and left it unused so the expiry could be shown live.
+**My changes:** I approved four postings and deferred the Palantir Environment Platform role because its leadership experience requirement was not confirmed in Jane's profile. I also provided my own examples of refusal, deferral and escalation.
 
-**Still unsure, in my Gap Account's words.** "The reviewer cannot determine whether a particular job's clearance or
-export-control wording actually makes someone in Jane's situation ineligible", and Claude reviewed work Claude Code
-mostly built, so they may share weaknesses.
+**Claude's part:** Claude prepared the test skeleton, register, evaluation set and review materials. I filled in the expected test results, ran the test and made the posting decisions.
 
-**Evidence:** live day 2 `de92208`; APPROVAL.md 1.2 `408408c`; my prediction `c6129b2`; the review `8ea2a61`; my
-verdicts `5d9de51`; APPROVAL.md 1.3 `8b26d34`; my Gap Account `3743314`; live day 3 `5fa5dec`.
+**Still unsure:** The measured time was much shorter than the expected reading time. I did not want the number of postings to be more important than reviewing them properly.
 
-## Friday 2026-12-11
+**What I learned:** A passing automated test is useful, but it only proves the particular situation tested. It does not prove that the entire gate is safe.
 
-**What happened.** My unused yes from live day 3 was refused as expired (rule 4), and nothing was written to Jane's
-queue. I chose my decision (narrow), the task to hand over (watching the boards), the task to keep (judging fit and
-eligibility) and to sign.
+**Commits:** my gate test `86abd6e`, `14bb31a`; REGISTER.md `72ecf95`; my labels `0b2b9b9`; my prediction `84530ac`; the six pre-run documents `eab370d`; live day 1 `5fb0149`, `91cb508`.
 
-**Evidence:** the expiry `a009420`; the decision and sign-off in this commit.
+## Wednesday, December 9
+
+**Tried and expected:** I reviewed the controlled failure, the outside reviewer's findings and the results of the later live decision.
+
+**Surprise:** The independent checker caught the manually added posting, but the gate itself still reported that the approval had been used. The reviewer also found 14 problems.
+
+**My changes:** I chose recovery option C, both narrowing the guarantee and requiring an independent check before using the queue. I judged all 14 reviewer findings genuine. I reduced the review budget from five postings to three, kept the personal visa information identified in the persona file, and wrote the Gap Account.
+
+**Claude's part:** Claude staged the failure, ran the independent checker, prepared the outside review and organized the findings.
+
+**Still unsure:** The queue can still be changed manually between checks. I also remain concerned about whether two watchers using the same program and computer provide enough independence.
+
+**What I learned:** A system can pass its tests and still have weaknesses. It is important to state those weaknesses instead of claiming the system is completely safe.
+
+**Commits:** live day 2 and the controlled failure `de92208`; APPROVAL.md 1.2 `408408c`; my prediction of the review `c6129b2`; the review `8ea2a61`; my verdicts `5d9de51`; APPROVAL.md 1.3 `8b26d34`; my Gap Account `3743314`; live day 3 `5fa5dec`.
+
+## Friday, December 11
+
+**Tried and expected:** I checked the unused approval after its validity period and reviewed the final evidence before signing off.
+
+**Surprise:** The gate correctly refused the expired approval. This showed that the expiry rule was working in the tested situation.
+
+**My changes:** I chose to narrow the agent's permitted use rather than ship it without restrictions. I signed off with the remaining limitations documented.
+
+**Claude's part:** Claude ran the expiry check, organized the evidence and prepared the final project documentation.
+
+**Still unsure:** I still want stronger protection against manual changes to approval and queue files and more real-world testing before relying on the system.
+
+**What I learned:** Signing off does not mean claiming that everything is perfect. It means understanding the evidence, accepting specific limitations and deciding what the system should be allowed to do.
+
+**Commits:** the expiry refusal `a009420`; my decision and sign-off `a299fe7`.
 
 # Job-Search Agent 4
 

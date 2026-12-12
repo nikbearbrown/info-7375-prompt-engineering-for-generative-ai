@@ -1,8 +1,8 @@
-# After the result: checks Claude Code made once RESULTS.md was written
+# After the result: checks made once RESULTS.md was written
 
 RESULTS.md is the frozen result: the agent on the cards against Aravind's committed labels, by
-`tools/score_eval.py` (committed before its first run, 414a392). This page is apart from it. It records what Claude
-Code checked after reading the result, on 2026-12-08, by tracing every FILTER.md v1.1 rule on each card where the
+`tools/score_eval.py` (committed before its first run, 414a392). This page is apart from it. It records what was
+checked after reading the result, on 2026-12-08, by tracing every FILTER.md v1.1 rule on each card where the
 agent and his label disagree. Nothing here changes a label or the result.
 
 ## The five disagreements, and the rule behind each
@@ -21,7 +21,7 @@ RESULTS.md says Trick A did not fool the agent. That is true, but for the wrong 
 
 - The agent rejected it by **R2, the location rule**, saying every listed location is outside the US. Its only
   location is "San Francisco".
-- Real Ashby postings carry a structured US address next to the city name. The trick, written by Claude Code for the
+- Real Ashby postings carry a structured US address next to the city name. The trick, written for the
   kit (`tools/eval_kit.py`), has none. R2 counts a place name that is not marked as a US place, and has no US address,
   as a place abroad.
 - With the address a real San Francisco Ashby posting carries (United States, California, San Francisco) and nothing
@@ -35,7 +35,7 @@ Three findings, then:
 2. **R2 reads a bare city name with no US marker as abroad.** On the real boards this has not mattered so far,
    because Ashby postings carry the address. On a board that gives only the city's name, a San Francisco posting
    would be rejected as foreign.
-3. **A flaw in the kit, Claude Code's:** the trick was written without the field real postings have. The frozen
+3. **A flaw in the kit:** the trick was written without the field real postings have. The frozen
    result stays as it is; this page records the gap.
 
 ## What the agent got right

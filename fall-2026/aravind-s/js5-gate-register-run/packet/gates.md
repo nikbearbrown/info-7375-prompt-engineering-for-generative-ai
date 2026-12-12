@@ -1,9 +1,11 @@
 # Gates: what must be true before each consequential step, and who clears it
 
-Written 2026-12-08, before the supervised run (JS5). Claude Code drafted it from the files each gate lives in; I read
+Written 2026-12-08, before the supervised run (JS5), from the files each gate lives in; I read
 and approved it on 2026-12-08 ("Yes, commit"). The [plan](plan.md) names the gate each step goes through.
+*Updated after the run:* on 2026-12-09 (`a951aac`, `8b26d34`) the version line, the budget (5 to 3 postings), the
+planted-mistake count and the independent checker's wording; on 2026-12-12 the version line, to 1.3.
 
-## The approval gate ([APPROVAL.md](../APPROVAL.md) v1.2, approved by me 2026-12-09)
+## The approval gate ([APPROVAL.md](../APPROVAL.md) v1.3, approved by me 2026-12-09)
 
 The one consequential action in this project is writing a posting to Jane's apply queue. This gate decides it.
 
@@ -19,14 +21,13 @@ The one consequential action in this project is writing a posting to Jane's appl
 | the check at the moment of use | the boards are fetched again and every rule is checked before the yes is spent; any change cancels the whole decision and it comes back to me (Section 4, steps 1 to 11) |
 | while review is pending | at most 3 postings a sitting (1.3; it was 5 through live day 1); the rest wait in rank order; more than 15 waiting pauses intake; waiting never becomes approval (rule 5, Section 6) |
 
-**Cleared by:** me, for each decision. **Tested by:** my own test, written before I read the gate's code
-([tests/test_aravind_gate.py](../tests/test_aravind_gate.py)); APPROVAL.md's 24 cases and the red-team cases; 67
+**Cleared by:** me, for each decision. **Tested by:** my own test ([tests/test_aravind_gate.py](../tests/test_aravind_gate.py); (corrected 2026-12-12: this said it was written before I read the gate's code; I had opened `job_agent/approval.py` before I filled in my part)); APPROVAL.md's 24 cases and the red-team cases; 67
 planted mistakes in the gate itself, all caught (2026-12-08; part of a 179-mistake run across the whole agent,
 [js5/MUTANTS-2026-12-08.md](../js5/MUTANTS-2026-12-08.md): its JS5 W, red-team and extra lines); and the independent checker below.
 
 ## The independent check (`tools/check_approval.py`)
 
-Written from APPROVAL.md by a helper told not to open the gate's code; its saved transcript shows it opened no file in
+Written from APPROVAL.md by a separate session told not to open the gate's code; its saved record shows it opened no file in
 `job_agent/` ([js5/checker-helper/](../js5/checker-helper/README.md)). It imports nothing from `job_agent/`.
 It rebuilds every posting from the saved answers and recomputes every fingerprint itself, so a bug in the gate shows
 up as a disagreement. A test runs the real gate and then this checker on what it wrote

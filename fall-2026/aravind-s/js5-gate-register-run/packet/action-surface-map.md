@@ -1,8 +1,8 @@
 # Action-surface map: what the workflow can do, and what it is allowed to do
 
-Written 2026-12-08, before the supervised run (JS5). Claude Code drafted it from the code's permission checks,
+Written 2026-12-08, before the supervised run (JS5), from the code's permission checks,
 [GATE.md](../GATE.md), [APPROVAL.md](../APPROVAL.md) and [REGISTER.md](../REGISTER.md); I read and approved it on
-2026-12-08 ("Yes, commit"). **Capability** is what the software or person could technically do; **authority** is what the rules
+2026-12-08 ("Yes, commit"); *updated 2026-12-09* (`8b26d34`): `propose`'s limit, 3 postings since APPROVAL.md 1.3. **Capability** is what the software or person could technically do; **authority** is what the rules
 allow, and who allows it. Every action is bounded by the [data boundary](data-boundary.md): no source or destination
 outside it exists for the agent.
 

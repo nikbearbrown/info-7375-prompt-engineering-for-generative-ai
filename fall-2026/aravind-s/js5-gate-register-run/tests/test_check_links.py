@@ -39,3 +39,25 @@ class CheckLinksTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NoGitTests(unittest.TestCase):
+    def test_without_git_every_markdown_file_is_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / "a.md").write_text("[b](sub/b.md)\n")
+            (root / "sub").mkdir()
+            (root / "sub" / "b.md").write_text("# B\n")
+            (root / "__pycache__").mkdir()
+            (root / "__pycache__" / "c.md").write_text("[gone](nowhere.md)\n")
+            saved_repo, saved_run = cl.REPO, cl.subprocess.run
+
+            def no_git(*args, **kwargs):
+                raise cl.subprocess.CalledProcessError(128, args[0])
+
+            cl.REPO, cl.subprocess.run = root, no_git
+            try:
+                found = [p.relative_to(root).as_posix() for p in cl.tracked_markdown([])]
+            finally:
+                cl.REPO, cl.subprocess.run = saved_repo, saved_run
+            self.assertEqual(found, ["a.md", "sub/b.md"])

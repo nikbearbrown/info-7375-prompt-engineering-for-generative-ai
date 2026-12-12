@@ -1,4 +1,4 @@
-"""Aravind's own gate test (JS5), written before reading the gate's code.
+"""Aravind's own gate test (JS5).
 
 My case, in my words (2026-12-08):
   a. Rule 3, what cancels a yes.
@@ -7,7 +7,7 @@ My case, in my words (2026-12-08):
   What must happen: the approval must be refused, the whole decision must return to me for review, and nothing should
   be added to Jane's apply queue.
 
-Claude Code made this file with the steps filled in and my two parts left empty (marked MY PART). The postings are
+My two parts are marked MY PART; I had opened the gate's code before I filled them in (corrected 2026-12-12). The postings are
 made up, the clock is fixed, and every folder is temporary: no network, no repo files touched.
 Run from the repo root:  python3 -m unittest tests.test_aravind_gate
 """

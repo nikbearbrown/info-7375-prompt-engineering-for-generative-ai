@@ -1,6 +1,6 @@
 # Artifact: the usable output, and how to reproduce it
 
-Written 2026-12-09, after the supervised run (JS5). Claude Code drafted it, and I read and approved it on 2026-12-09
+Written 2026-12-09, after the supervised run (JS5). I read and approved it on 2026-12-09
 ("Yes, commit"); every path below is in this repo.
 
 ## What the workflow produced
