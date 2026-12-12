@@ -1,0 +1,168 @@
+{
+  "checker": "tools/check_claims.py",
+  "run_id": "2026-12-09T071256.203816Z-W2",
+  "results": [
+    {
+      "claim": "board status",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": "read",
+      "found": {
+        "trace_status": "read",
+        "attempt": 1,
+        "http_status": 200,
+        "readable": true,
+        "postings": 345,
+        "untitled": 0
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "read: HTTP 200, JSON, 345 postings, each with an id (attempt 1)",
+      "source": "runs/2026-12-09T071256.203816Z-W2/boards/greenhouse-verkada/attempt-1.json.gz"
+    },
+    {
+      "claim": "counts.postings",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": 345,
+      "found": 345,
+      "result": "pass",
+      "blocking": true,
+      "why": "the saved answer lists 345 postings",
+      "source": "runs/2026-12-09T071256.203816Z-W2/boards/greenhouse-verkada/attempt-1.json.gz"
+    },
+    {
+      "claim": "counts.new",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": 2,
+      "found": 2,
+      "result": "pass",
+      "blocking": true,
+      "why": "2 ids in the answer are not seen in memory version 3",
+      "source": "runs/2026-12-09T071256.203816Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v3.json"
+    },
+    {
+      "claim": "counts.gone",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": 0,
+      "found": 0,
+      "result": "pass",
+      "blocking": true,
+      "why": "0 ids listed in memory version 3 are not in the answer",
+      "source": "runs/2026-12-09T071256.203816Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and state/greenhouse-verkada.v3.json"
+    },
+    {
+      "claim": "counts.kept+rejected+cannot_tell",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": {
+        "kept": 6,
+        "rejected": 339,
+        "cannot_tell": 0
+      },
+      "found": {
+        "kept": 6,
+        "rejected": 339,
+        "cannot_tell": 0,
+        "sum": 345,
+        "other_fates": 0,
+        "postings_in_answer": 345
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "a copying check only (the checker cannot re-run FILTER.md, so a wrong verdict passes): the summary's 6 kept, 339 rejected and 0 cannot tell match verdicts.json and add up to 345",
+      "source": "runs/2026-12-09T071256.203816Z-W2/verdicts.json"
+    },
+    {
+      "claim": "board status",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": "read",
+      "found": {
+        "trace_status": "read",
+        "attempt": 1,
+        "http_status": 200,
+        "readable": true,
+        "postings": 308,
+        "untitled": 0
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "read: HTTP 200, JSON, 308 postings, each with an id (attempt 1)",
+      "source": "runs/2026-12-09T071256.203816Z-W2/boards/lever-palantir/attempt-1.json.gz"
+    },
+    {
+      "claim": "counts.postings",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": 308,
+      "found": 308,
+      "result": "pass",
+      "blocking": true,
+      "why": "the saved answer lists 308 postings",
+      "source": "runs/2026-12-09T071256.203816Z-W2/boards/lever-palantir/attempt-1.json.gz"
+    },
+    {
+      "claim": "counts.new",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": 1,
+      "found": 1,
+      "result": "pass",
+      "blocking": true,
+      "why": "1 ids in the answer are not seen in memory version 3",
+      "source": "runs/2026-12-09T071256.203816Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v3.json"
+    },
+    {
+      "claim": "counts.gone",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": 0,
+      "found": 0,
+      "result": "pass",
+      "blocking": true,
+      "why": "0 ids listed in memory version 3 are not in the answer",
+      "source": "runs/2026-12-09T071256.203816Z-W2/boards/lever-palantir/attempt-1.json.gz and state/lever-palantir.v3.json"
+    },
+    {
+      "claim": "counts.kept+rejected+cannot_tell",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": {
+        "kept": 7,
+        "rejected": 301,
+        "cannot_tell": 0
+      },
+      "found": {
+        "kept": 7,
+        "rejected": 301,
+        "cannot_tell": 0,
+        "sum": 308,
+        "other_fates": 0,
+        "postings_in_answer": 308
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "a copying check only (the checker cannot re-run FILTER.md, so a wrong verdict passes): the summary's 7 kept, 301 rejected and 0 cannot tell match verdicts.json and add up to 308",
+      "source": "runs/2026-12-09T071256.203816Z-W2/verdicts.json"
+    },
+    {
+      "claim": "board status",
+      "board": "greenhouse-no-such-board-js2-test",
+      "posting_id": null,
+      "claimed": "unverified",
+      "found": {
+        "trace_status": "unverified",
+        "attempt": null
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "the trace agrees (the board answered HTTP 404, not 200); a board not read writes nothing, so its answer is not needed here",
+      "source": "runs/2026-12-09T071256.203816Z-W2/trace.jsonl"
+    }
+  ],
+  "blocking_failed": 0,
+  "blocking_not_checked": 0
+}
