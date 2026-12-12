@@ -216,6 +216,16 @@ def _require_him(who):
         raise ValueError(f"only {APPROVER!r} may decide; got {who!r}")
 
 
+def _check_entries(proposal, entries):
+    """defer --entries (audit B3, 2026-12-12): a non-empty list of keys, every one an entry of the proposal."""
+    if not (isinstance(entries, list) and entries and all(isinstance(k, str) and k for k in entries)):
+        raise ValueError("entries must be a non-empty list of posting keys")
+    known = {e.get("key") for e in proposal.get("entries", [])}
+    unknown = [k for k in entries if k not in known]
+    if unknown:
+        raise ValueError(f"not entries of this proposal: {', '.join(unknown)}")
+
+
 def record(root, outcome, proposal, now, budget=attention.BUDGET, **details):
     """Refuse, defer or escalate: a recorded outcome with time, who decided (decided_by, only "Nishant U"),
     the whole-proposal fingerprint and the reviewed batch's fingerprint. Not an error."""
@@ -226,6 +236,8 @@ def record(root, outcome, proposal, now, budget=attention.BUDGET, **details):
     missing = [k for k in REQUIRED[outcome] if not (isinstance(details.get(k), str) and details[k].strip())]
     if missing:
         raise ValueError(f"{outcome} needs {', '.join(missing)}")
+    if outcome == "defer" and "entries" in details:
+        _check_entries(proposal, details["entries"])
     batch = attention.batch(proposal, budget)
     rec = {"outcome": outcome, "at": now.isoformat(), "fingerprint": fingerprint(proposal),
            "batch_fingerprint": fingerprint(batch), "batch_keys": [e["key"] for e in batch["entries"]], **details}

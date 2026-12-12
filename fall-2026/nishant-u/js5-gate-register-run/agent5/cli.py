@@ -265,7 +265,7 @@ def main(argv=None):
     p.set_defaults(fn=cmd_apply)
 
     for name, fields in (("refuse", (("--reason", True), ("--entries", False))),
-                         ("defer", (("--condition", True), ("--checker", True), ("--by-date", True))),
+                         ("defer", (("--condition", True), ("--checker", True), ("--by-date", True), ("--entries", False))),
                          ("escalate", (("--to", True), ("--question", True)))):
         p = sub.add_parser(name, help=f"record a {name} outcome")
         p.add_argument("--proposal", required=True)
