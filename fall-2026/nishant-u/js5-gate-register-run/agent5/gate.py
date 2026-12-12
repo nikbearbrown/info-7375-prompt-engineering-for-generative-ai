@@ -12,6 +12,8 @@ import threading
 from datetime import datetime
 from pathlib import Path
 
+from agent5 import attention
+
 APPROVER = "Nishant U"
 PREFIX_LEN = 12
 SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
@@ -194,26 +196,44 @@ def write_approved(root, proposal, decision, now):
 
 
 # --- the other outcomes --------------------------------------------------------------------------
-def record(root, outcome, proposal, now, **details):
-    """Refuse, defer or escalate: a recorded outcome with time and fingerprint, not an error."""
+def _require_him(who):
+    if not (isinstance(who, str) and who == APPROVER):
+        raise ValueError(f"only {APPROVER!r} may decide; got {who!r}")
+
+
+def record(root, outcome, proposal, now, budget=attention.BUDGET, **details):
+    """Refuse, defer or escalate: a recorded outcome with time, who decided (decided_by, only "Nishant U"),
+    the whole-proposal fingerprint and the reviewed batch's fingerprint. Not an error."""
     _aware(now)
     if outcome not in REQUIRED:
         raise ValueError(f"unknown outcome {outcome!r}; expected one of {sorted(REQUIRED)}")
+    _require_him(details.get("decided_by"))
     missing = [k for k in REQUIRED[outcome] if not (isinstance(details.get(k), str) and details[k].strip())]
     if missing:
         raise ValueError(f"{outcome} needs {', '.join(missing)}")
-    rec = {"outcome": outcome, "at": now.isoformat(), "fingerprint": fingerprint(proposal), **details}
+    batch = attention.batch(proposal, budget)
+    rec = {"outcome": outcome, "at": now.isoformat(), "fingerprint": fingerprint(proposal),
+           "batch_fingerprint": fingerprint(batch), "batch_keys": [e["key"] for e in batch["entries"]], **details}
     _append(root, rec)
     return rec
 
 
 def revoke(root, decision_id, by, reason, now):
+    """Withdraw a decision. Only "Nishant U" may revoke. Carries the decision's fingerprints when its
+    record exists in approved/decisions/."""
     _aware(now)
     if not safe_id(decision_id):
         raise ValueError(f"not a decision id: {decision_id!r}")
-    for name, value in (("by", by), ("reason", reason)):
-        if not (isinstance(value, str) and value.strip()):
-            raise ValueError(f"revoke needs {name}")
-    rec = {"outcome": "revoke", "at": now.isoformat(), "decision_id": decision_id, "by": by, "reason": reason}
+    _require_him(by)
+    if not (isinstance(reason, str) and reason.strip()):
+        raise ValueError("revoke needs reason")
+    rec = {"outcome": "revoke", "at": now.isoformat(), "decision_id": decision_id, "by": by, "decided_by": by,
+           "reason": reason}
+    dpath = approved_dir(root) / "decisions" / f"{decision_id}.json"
+    if dpath.is_file():
+        d = json.loads(dpath.read_text(encoding="utf-8"))
+        rec["batch_fingerprint"] = d.get("fingerprint")
+        if d.get("proposal_fingerprint"):
+            rec["fingerprint"] = d["proposal_fingerprint"]
     _append(root, rec)
     return rec

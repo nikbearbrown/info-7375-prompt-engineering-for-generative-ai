@@ -76,6 +76,7 @@ def cmd_approve(a):
     now = _now(a.now)
     decision = {"decision_id": a.decision_id, "approved": True, "approver": a.approver,
                 "typed_prefix": a.typed_prefix, "fingerprint": gate.fingerprint(shown),
+                "proposal_fingerprint": gate.fingerprint(shown_proposal),
                 "recorded_at": now.isoformat(), "proposal_file": str(a.proposal),
                 "run_id": shown_proposal["run_id"], "created_at": shown_proposal["created_at"],
                 "budget": a.budget, "batch_keys": [e["key"] for e in shown["entries"]]}
@@ -115,9 +116,13 @@ def cmd_apply(a):
 
 # --- refuse / defer / escalate / revoke ------------------------------------------------------------
 def cmd_outcome(a):
-    details = {k: v for k, v in vars(a).items() if k in ("reason", "entries", "condition", "checker", "by", "to", "question") and v}
+    """refuse / defer / escalate, recorded with who decided (--by, only "Nishant U") and both fingerprints.
+    defer's "by when" date is --by-date; it is stored as the record's "by" field."""
+    names = {"reason": "reason", "entries": "entries", "condition": "condition", "checker": "checker",
+             "by_date": "by", "to": "to", "question": "question"}
+    details = {field: getattr(a, arg) for arg, field in names.items() if getattr(a, arg, None)}
     try:
-        _print(gate.record(a.root, a.cmd, _load(a.proposal), _now(a.now), **details))
+        _print(gate.record(a.root, a.cmd, _load(a.proposal), _now(a.now), decided_by=a.by, **details))
     except ValueError as e:
         sys.exit(f"not recorded: {e}")
 
@@ -249,7 +254,7 @@ def main(argv=None):
     p.set_defaults(fn=cmd_apply)
 
     for name, fields in (("refuse", (("--reason", True), ("--entries", False))),
-                         ("defer", (("--condition", True), ("--checker", True), ("--by", True))),
+                         ("defer", (("--condition", True), ("--checker", True), ("--by-date", True))),
                          ("escalate", (("--to", True), ("--question", True)))):
         p = sub.add_parser(name, help=f"record a {name} outcome")
         p.add_argument("--proposal", required=True)
@@ -258,6 +263,7 @@ def main(argv=None):
                 p.add_argument(flag, nargs="*")
             else:
                 p.add_argument(flag, required=required)
+        p.add_argument("--by", required=True, help='who decided: only "Nishant U" is accepted')
         p.add_argument("--now")
         p.set_defaults(fn=cmd_outcome)
 
