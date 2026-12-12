@@ -44,7 +44,7 @@ class Lookups:
         self.fetcher = None if dry else net.LiveFetcher(policy.load_allowlist(), budgets["max_redirect_hops"],
                                                         on_hop=lambda *x: None, before_wait=lambda s: None)
 
-    def __call__(self, key):
+    def __call__(self, key, timeout=None):
         if key in self.seen:
             return self.seen[key]
         prov, board, pid = key.split(":", 2)
@@ -55,7 +55,7 @@ class Lookups:
         elif not self.counter.can(1):
             rec.update(status=None, outcome="cannot tell", note="request budget reached")
         else:
-            res = collect.get_with_retries(self.fetcher, url, self.timeout, time.sleep, self.counter, max_retries=self.retries["left"])
+            res = collect.get_with_retries(self.fetcher, url, self.timeout if timeout is None else timeout, time.sleep, self.counter, max_retries=self.retries["left"])
             self.retries["left"] -= max(0, len(res.attempts) - 1)
             r = res.response
             rec.update(status=r.status if r else None, attempts=res.attempts,
