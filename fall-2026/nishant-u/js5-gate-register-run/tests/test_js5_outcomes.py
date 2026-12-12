@@ -1,13 +1,14 @@
 """APPROVAL.md "Outcomes": refuse, defer and escalate are recorded outcomes with time and fingerprint,
-not errors. CONSTRUCTED proposals; the details are fixture text, not anyone's real decision."""
+not errors. CONSTRUCTED proposals; the details are fixture text, not anyone's real decision.
+Since 2026-12-12 (Nishant U) every outcome also records who decided, as decided_by."""
 import unittest
 
 from tests.js5_helpers import CREATED, gate, proposal, read_lines, tmp
 
-REFUSE = {"reason": "E7 is a known false accept", "entries": ["greenhouse:faire:9000000101"]}
-DEFER = {"condition": "per-job liveness checks pending for these postings", "checker": "Nishant U",
+REFUSE = {"decided_by": "Nishant U", "reason": "E7 is a known false accept", "entries": ["greenhouse:faire:9000000101"]}
+DEFER = {"decided_by": "Nishant U", "condition": "per-job liveness checks pending for these postings", "checker": "Nishant U",
          "by": "2099-01-02"}
-ESCALATE = {"to": "school international-student adviser (DSO)",
+ESCALATE = {"decided_by": "Nishant U", "to": "school international-student adviser (DSO)",
             "question": "does this work-authorization wording rule out a student on F-1 OPT?"}
 
 
