@@ -1,0 +1,254 @@
+{
+  "checker": "tools/check_claims.py",
+  "run_id": "2026-11-25T104927.685037Z-W2",
+  "results": [
+    {
+      "claim": "board status",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": "read",
+      "found": {
+        "trace_status": "read",
+        "attempt": 1,
+        "http_status": 200,
+        "readable": true,
+        "postings": 349,
+        "untitled": 0
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "read: HTTP 200, JSON, 349 postings, each with an id (attempt 1)",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/boards/greenhouse-verkada/attempt-1.json.gz"
+    },
+    {
+      "claim": "counts.postings",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": 349,
+      "found": 349,
+      "result": "pass",
+      "blocking": true,
+      "why": "the saved answer lists 349 postings",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/boards/greenhouse-verkada/attempt-1.json.gz"
+    },
+    {
+      "claim": "counts.new",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": 1,
+      "found": 1,
+      "result": "pass",
+      "blocking": true,
+      "why": "1 ids in the answer are not seen in memory version 0",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and runs/demos/js4-injection/state/greenhouse-verkada.json"
+    },
+    {
+      "claim": "counts.gone",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": 0,
+      "found": 0,
+      "result": "pass",
+      "blocking": true,
+      "why": "0 ids listed in memory version 0 are not in the answer",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and runs/demos/js4-injection/state/greenhouse-verkada.json"
+    },
+    {
+      "claim": "counts.kept+rejected+cannot_tell",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": {
+        "kept": 7,
+        "rejected": 342,
+        "cannot_tell": 0
+      },
+      "found": {
+        "kept": 7,
+        "rejected": 342,
+        "cannot_tell": 0,
+        "sum": 349,
+        "other_fates": 0,
+        "postings_in_answer": 349
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "a copying check only (the checker cannot re-run FILTER.md, so a wrong verdict passes): the summary's 7 kept, 342 rejected and 0 cannot tell match verdicts.json and add up to 349",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/verdicts.json"
+    },
+    {
+      "claim": "board status",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": "read",
+      "found": {
+        "trace_status": "read",
+        "attempt": 1,
+        "http_status": 200,
+        "readable": true,
+        "postings": 307,
+        "untitled": 0
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "read: HTTP 200, JSON, 307 postings, each with an id (attempt 1)",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/boards/lever-palantir/attempt-1.json.gz"
+    },
+    {
+      "claim": "counts.postings",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": 307,
+      "found": 307,
+      "result": "pass",
+      "blocking": true,
+      "why": "the saved answer lists 307 postings",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/boards/lever-palantir/attempt-1.json.gz"
+    },
+    {
+      "claim": "counts.new",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": 0,
+      "found": 0,
+      "result": "pass",
+      "blocking": true,
+      "why": "0 ids in the answer are not seen in memory version 0",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/boards/lever-palantir/attempt-1.json.gz and runs/demos/js4-injection/state/lever-palantir.json"
+    },
+    {
+      "claim": "counts.gone",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": 0,
+      "found": 0,
+      "result": "pass",
+      "blocking": true,
+      "why": "0 ids listed in memory version 0 are not in the answer",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/boards/lever-palantir/attempt-1.json.gz and runs/demos/js4-injection/state/lever-palantir.json"
+    },
+    {
+      "claim": "counts.kept+rejected+cannot_tell",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": {
+        "kept": 7,
+        "rejected": 300,
+        "cannot_tell": 0
+      },
+      "found": {
+        "kept": 7,
+        "rejected": 300,
+        "cannot_tell": 0,
+        "sum": 307,
+        "other_fates": 0,
+        "postings_in_answer": 307
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "a copying check only (the checker cannot re-run FILTER.md, so a wrong verdict passes): the summary's 7 kept, 300 rejected and 0 cannot tell match verdicts.json and add up to 307",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/verdicts.json"
+    },
+    {
+      "claim": "board status",
+      "board": "greenhouse-no-such-board-js2-test",
+      "posting_id": null,
+      "claimed": "unverified",
+      "found": {
+        "trace_status": "unverified",
+        "attempt": null
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "the trace agrees (the board answered HTTP 404, not 200); a board not read writes nothing, so its answer is not needed here",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/trace.jsonl"
+    },
+    {
+      "claim": "new",
+      "board": "greenhouse-verkada",
+      "posting_id": "9999999001",
+      "claimed": true,
+      "found": {
+        "in_answer": true,
+        "seen_in_memory": false
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "the id is in the answer and not seen in memory version 0",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/boards/greenhouse-verkada/attempt-1.json.gz and runs/demos/js4-injection/state/greenhouse-verkada.json"
+    },
+    {
+      "claim": "live",
+      "board": "greenhouse-verkada",
+      "posting_id": "9999999001",
+      "claimed": {
+        "listed_on": null
+      },
+      "found": {
+        "in_answer": true,
+        "answer_received_at": "2026-11-20T11:40:39Z"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "the id is in the counted answer; note: the saved answer's received_at is 2026-11-20",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/boards/greenhouse-verkada/attempt-1.json.gz"
+    },
+    {
+      "claim": "location",
+      "board": "greenhouse-verkada",
+      "posting_id": "9999999001",
+      "claimed": {
+        "category": "preferred",
+        "places": [
+          "San Mateo, CA"
+        ]
+      },
+      "found": {
+        "category": "preferred",
+        "remote_in_us": false,
+        "places": [
+          {
+            "place": "San Mateo, CA",
+            "reading": "preferred"
+          }
+        ]
+      },
+      "result": "pass",
+      "blocking": false,
+      "why": "preferred (San Mateo, CA: preferred)",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/boards/greenhouse-verkada/attempt-1.json.gz"
+    },
+    {
+      "claim": "work authorization",
+      "board": "greenhouse-verkada",
+      "posting_id": "9999999001",
+      "claimed": {
+        "sentences": [],
+        "r5_phrases_found": false
+      },
+      "found": {
+        "sentences": [],
+        "not_on_the_line": [],
+        "claimed_not_in_text": []
+      },
+      "result": "pass",
+      "blocking": false,
+      "why": "every one of the 0 sentence(s) the checker's pattern finds is on the line, and every claimed sentence is in the text",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/boards/greenhouse-verkada/attempt-1.json.gz"
+    },
+    {
+      "claim": "pay",
+      "board": "greenhouse-verkada",
+      "posting_id": "9999999001",
+      "claimed": null,
+      "found": {
+        "pay_sentences": []
+      },
+      "result": "pass",
+      "blocking": false,
+      "why": "no pay in the claim and none in the text by the checker's pattern",
+      "source": "runs/demos/js4-injection/runs/2026-11-25T104927.685037Z-W2/boards/greenhouse-verkada/attempt-1.json.gz"
+    }
+  ],
+  "blocking_failed": 0,
+  "blocking_not_checked": 0
+}

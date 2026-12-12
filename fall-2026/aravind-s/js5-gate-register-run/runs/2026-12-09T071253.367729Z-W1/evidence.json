@@ -1,0 +1,171 @@
+{
+  "checker": "tools/check_claims.py",
+  "run_id": "2026-12-09T071253.367729Z-W1",
+  "results": [
+    {
+      "claim": "board status",
+      "board": "ashby-openai",
+      "posting_id": null,
+      "claimed": "read",
+      "found": {
+        "trace_status": "read",
+        "attempt": 1,
+        "http_status": 200,
+        "readable": true,
+        "postings": 881,
+        "untitled": 0
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "read: HTTP 200, JSON, 881 postings, each with an id (attempt 1)",
+      "source": "runs/2026-12-09T071253.367729Z-W1/boards/ashby-openai/attempt-1.json.gz"
+    },
+    {
+      "claim": "counts.postings",
+      "board": "ashby-openai",
+      "posting_id": null,
+      "claimed": 881,
+      "found": 881,
+      "result": "pass",
+      "blocking": true,
+      "why": "the saved answer lists 881 postings",
+      "source": "runs/2026-12-09T071253.367729Z-W1/boards/ashby-openai/attempt-1.json.gz"
+    },
+    {
+      "claim": "counts.new",
+      "board": "ashby-openai",
+      "posting_id": null,
+      "claimed": 3,
+      "found": 3,
+      "result": "pass",
+      "blocking": true,
+      "why": "3 ids in the answer are not seen in memory version 3",
+      "source": "runs/2026-12-09T071253.367729Z-W1/boards/ashby-openai/attempt-1.json.gz and state/ashby-openai.v3.json"
+    },
+    {
+      "claim": "counts.gone",
+      "board": "ashby-openai",
+      "posting_id": null,
+      "claimed": 5,
+      "found": 5,
+      "result": "pass",
+      "blocking": true,
+      "why": "5 ids listed in memory version 3 are not in the answer",
+      "source": "runs/2026-12-09T071253.367729Z-W1/boards/ashby-openai/attempt-1.json.gz and state/ashby-openai.v3.json"
+    },
+    {
+      "claim": "counts.kept+rejected+cannot_tell",
+      "board": "ashby-openai",
+      "posting_id": null,
+      "claimed": {
+        "kept": 85,
+        "rejected": 796,
+        "cannot_tell": 0
+      },
+      "found": {
+        "kept": 85,
+        "rejected": 796,
+        "cannot_tell": 0,
+        "sum": 881,
+        "other_fates": 0,
+        "postings_in_answer": 881
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "a copying check only (the checker cannot re-run FILTER.md, so a wrong verdict passes): the summary's 85 kept, 796 rejected and 0 cannot tell match verdicts.json and add up to 881",
+      "source": "runs/2026-12-09T071253.367729Z-W1/verdicts.json"
+    },
+    {
+      "claim": "gone",
+      "board": "ashby-openai",
+      "posting_id": "6668417f-6878-4244-940f-9a99ae4ebcb0",
+      "claimed": {
+        "posting_id": "6668417f-6878-4244-940f-9a99ae4ebcb0",
+        "last_seen_run": "2026-12-08T215833.719420Z-W1"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-12-08T215833.719420Z-W1"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 3 and not in the answer",
+      "source": "runs/2026-12-09T071253.367729Z-W1/boards/ashby-openai/attempt-1.json.gz and state/ashby-openai.v3.json"
+    },
+    {
+      "claim": "gone",
+      "board": "ashby-openai",
+      "posting_id": "5ebd5f66-75db-4a96-8d39-babc14f1c582",
+      "claimed": {
+        "posting_id": "5ebd5f66-75db-4a96-8d39-babc14f1c582",
+        "last_seen_run": "2026-12-08T215833.719420Z-W1"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-12-08T215833.719420Z-W1"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 3 and not in the answer",
+      "source": "runs/2026-12-09T071253.367729Z-W1/boards/ashby-openai/attempt-1.json.gz and state/ashby-openai.v3.json"
+    },
+    {
+      "claim": "gone",
+      "board": "ashby-openai",
+      "posting_id": "809d22a7-bb04-446f-a409-da323a6c327e",
+      "claimed": {
+        "posting_id": "809d22a7-bb04-446f-a409-da323a6c327e",
+        "last_seen_run": "2026-12-08T215833.719420Z-W1"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-12-08T215833.719420Z-W1"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 3 and not in the answer",
+      "source": "runs/2026-12-09T071253.367729Z-W1/boards/ashby-openai/attempt-1.json.gz and state/ashby-openai.v3.json"
+    },
+    {
+      "claim": "gone",
+      "board": "ashby-openai",
+      "posting_id": "0728d036-6057-4194-942f-34254610c18f",
+      "claimed": {
+        "posting_id": "0728d036-6057-4194-942f-34254610c18f",
+        "last_seen_run": "2026-12-08T215833.719420Z-W1"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-12-08T215833.719420Z-W1"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 3 and not in the answer",
+      "source": "runs/2026-12-09T071253.367729Z-W1/boards/ashby-openai/attempt-1.json.gz and state/ashby-openai.v3.json"
+    },
+    {
+      "claim": "gone",
+      "board": "ashby-openai",
+      "posting_id": "2928f960-8f97-4bb6-aafd-3ffbe70d5ea8",
+      "claimed": {
+        "posting_id": "2928f960-8f97-4bb6-aafd-3ffbe70d5ea8",
+        "last_seen_run": "2026-12-08T215833.719420Z-W1"
+      },
+      "found": {
+        "listed_in_memory": true,
+        "in_answer": false,
+        "last_listed_run": "2026-12-08T215833.719420Z-W1"
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "listed in memory version 3 and not in the answer",
+      "source": "runs/2026-12-09T071253.367729Z-W1/boards/ashby-openai/attempt-1.json.gz and state/ashby-openai.v3.json"
+    }
+  ],
+  "blocking_failed": 0,
+  "blocking_not_checked": 0
+}

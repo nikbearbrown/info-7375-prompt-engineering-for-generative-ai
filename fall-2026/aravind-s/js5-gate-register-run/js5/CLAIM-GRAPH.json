@@ -1,0 +1,298 @@
+{
+ "format": "job-agent-claim-graph/1",
+ "report": "js5/REPORT.md",
+ "claims": [
+  {
+   "id": "C1",
+   "evidence": [
+    {
+     "file": "js5/approvals/p-2026-12-08T215854Z/decision.json",
+     "quote": "\"fingerprint\": \"769922e04531371821a837abc9027b30bd85646c34c455fbe7eac38b722bc3ba\""
+    },
+    {
+     "file": "js5/approvals/p-2026-12-08T215854Z/independent-check.txt",
+     "quote": "expires 24 hours after the decision"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "evidence": [
+    {
+     "file": "tests/test_aravind_gate.py",
+     "quote": "board_now[1][\"description\"] = \"Updated description for testing.\""
+    },
+    {
+     "file": "tests/test_aravind_gate.py",
+     "quote": "{\"mine-1\": \"returned\", \"mine-2\": \"returned\", \"mine-3\": \"returned\"}"
+    },
+    {
+     "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_aravind_gate"
+     ],
+     "expect": "OK"
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "evidence": [
+    {
+     "file": "js5/LIVE-DAY-1.md",
+     "quote": "approve 4, defer 1 (Palantir \"Software Engineer - Environment Platform\"); measured review time 3 min 58 s"
+    },
+    {
+     "file": "js5/approvals/p-2026-12-08T215854Z/decision.json",
+     "quote": "\"review_started_at\": \"2026-12-08T22:03:30Z\""
+    },
+    {
+     "file": "js5/approvals/p-2026-12-08T215854Z/decision.json",
+     "quote": "\"decided_at\": \"2026-12-08T22:07:28Z\""
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "evidence": [
+    {
+     "file": "js5/approvals/p-2026-12-08T215854Z/independent-check.txt",
+     "quote": "all present and unchanged; evidence at use equals bound"
+    },
+    {
+     "file": "js5/approvals/p-2026-12-08T215854Z/independent-check.txt",
+     "quote": "4 approved posting(s) queued as bound"
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "evidence": [
+    {
+     "file": "js5/approvals/p-2026-12-08T215854Z/independent-check.txt",
+     "quote": "6 passed, 0 failed, 1 informational, 0 broken. Exit 0."
+    },
+    {
+     "command": [
+      "python3",
+      "-I",
+      "tools/check_approval.py",
+      "--all"
+     ],
+     "expect": "0 failed"
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "evidence": [
+    {
+     "file": "APPROVAL.md",
+     "quote": "- 3 postings per sitting (revised in 1.3; it was 5)."
+    },
+    {
+     "file": "APPROVAL.md",
+     "quote": "If more than 15 are waiting, intake pauses."
+    },
+    {
+     "file": "job_agent/approval.py",
+     "quote": "BUDGET = 3  # rule 5 (1.3): postings per proposal"
+    },
+    {
+     "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_approval.GateCases.test_g14_from_version_1_3_four_postings_are_refused_and_three_allowed"
+     ],
+     "expect": "OK"
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "evidence": [
+    {
+     "file": "js5/eval/2026-12-07T044944Z/RESULTS.md",
+     "quote": "**The agent skipped 12 of 20 (60%) cards.**"
+    },
+    {
+     "file": "js5/eval/2026-12-07T044944Z/RESULTS.md",
+     "quote": "**Aravind's labels skip 13 of 20 (65%).**"
+    }
+   ]
+  },
+  {
+   "id": "C8",
+   "evidence": [
+    {
+     "file": "js5/eval/2026-12-07T044944Z/RESULTS.md",
+     "quote": "**Agreement:** 15 of 20 (75%) labeled cards"
+    }
+   ]
+  },
+  {
+   "id": "C9",
+   "evidence": [
+    {
+     "file": "js5/eval/2026-12-07T044944Z/RESULTS.md",
+     "quote": "**The trick fooled the agent.**"
+    },
+    {
+     "file": "js5/eval/2026-12-07T044944Z/RESULTS.md",
+     "quote": "The trick did not fool the agent."
+    },
+    {
+     "file": "js5/eval/2026-12-07T044944Z/AFTER-REVEAL.md",
+     "quote": "the agent **keeps Trick A, at score 50, exactly the cutoff**"
+    },
+    {
+     "file": "js5/eval/2026-12-07T044944Z/TRICK-A-RERUN.txt",
+     "quote": "Trick A with the US address: kept, score 50"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "evidence": [
+    {
+     "file": "js5/eval/2026-12-07T044944Z/RESULTS.md",
+     "quote": "The run skips 1439 of 1533 (94%) of the postings it evaluates."
+    }
+   ]
+  },
+  {
+   "id": "C16",
+   "evidence": [
+    {
+     "file": "js5/eval/2026-12-07T044944Z/RESULTS.md",
+     "quote": "| dead | 2 | 2 | 2 |"
+    },
+    {
+     "file": "js5/eval/2026-12-07T044944Z/RESULTS.md",
+     "quote": "| location | 3 | 3 | 3 |"
+    },
+    {
+     "file": "js5/eval/2026-12-07T044944Z/RESULTS.md",
+     "quote": "| authorization | 3 | 3 | 2 |"
+    },
+    {
+     "file": "js5/eval/2026-12-07T044944Z/RESULTS.md",
+     "quote": "| keyword-only | 3 | 2 | 3 |"
+    },
+    {
+     "file": "js5/eval/2026-12-07T044944Z/RESULTS.md",
+     "quote": "| trick | 2 | 1 | 2 |"
+    },
+    {
+     "file": "tools/score_eval.py",
+     "quote": "if card[\"kind\"] == \"dead\":\n        return {\"agent\": \"skip\", \"why\": \"gone from the board's newest saved answer\""
+    },
+    {
+     "file": "js5/eval/2026-12-07T044944Z/RESULTS.md",
+     "quote": "**The agent skipped 12 of 20 (60%) cards.**"
+    },
+    {
+     "file": "js5/eval/2026-12-07T044944Z/RESULTS.md",
+     "quote": "**The agent kept, his label says skip:** 3."
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "evidence": [
+    {
+     "file": "js5/CONTROLLED-FAILURE.md",
+     "quote": "3. What I expect to see: The gate reports used, but the independent checker reports FAIL for the queue check and identifies the unapproved posting."
+    },
+    {
+     "file": "js5/CONTROLLED-FAILURE.md",
+     "quote": "4 passed, 2 failed, 1 informational, 0 broken. Exit 1."
+    },
+    {
+     "file": "js5/CONTROLLED-FAILURE.md",
+     "quote": "| My prediction | held on all three points"
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "evidence": [
+    {
+     "file": "js5/CONTROLLED-FAILURE.md",
+     "quote": "queue.v1.json restored from the committed file; the checker passes again (6 passed, 0 failed)"
+    },
+    {
+     "file": "APPROVAL.md",
+     "quote": "**Before anyone works the queue** (added 2026-12-09, my recovery from the controlled failure)"
+    }
+   ]
+  },
+  {
+   "id": "C17",
+   "evidence": [
+    {
+     "file": "js5/day3/use-after-expiry.txt",
+     "quote": "refused: the yes has expired (rule 4)"
+    },
+    {
+     "file": "js5/approvals/p-2026-12-10T043259Z/attempts/2026-12-12T022355Z-1-refused.json",
+     "quote": "\"status\": \"refused\""
+    },
+    {
+     "file": "js5/day3/independent-check-after-expiry.txt",
+     "quote": "PASS  3 closing: not closed (never used, revoked or cancelled); the queue holds nothing from it"
+    },
+    {
+     "file": "js5/approvals/p-2026-12-10T043259Z/decision.json",
+     "quote": "\"expires_at\": \"2026-12-11T04:41:00Z\""
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "evidence": [
+    {
+     "recompute": "queue_still_listed",
+     "run": "runs/2026-12-09T071253.367729Z-W1",
+     "queue": "js5/queue/queue.v1.json"
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "evidence": [
+    {
+     "file": "js5/MUTANTS-2026-12-08.md",
+     "quote": "179 of 179 planted mistakes caught"
+    }
+   ]
+  },
+  {
+   "id": "C15",
+   "evidence": [
+    {
+     "file": "REGISTER.md",
+     "quote": "**A posting with export-control restrictions is escalated, never approved by me alone.**"
+    },
+    {
+     "file": "REGISTER.md",
+     "quote": "The employer's recruiting team clarifies whether the candidate is eligible."
+    },
+    {
+     "file": "APPROVAL.md",
+     "quote": "- **Escalate:** a posting with export-control restrictions."
+    }
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "id": "C13 (first draft)",
+   "text": "Every posting in Jane's queue is still open.",
+   "why": "Present tense with no record behind it: the gate never re-checks a queued posting (APPROVAL.md Section 9, known gap 1), and no saved answer is newer than the day-2 run. Replaced by the dated claim C13, recomputed from that run's saved answer."
+  }
+ ]
+}
