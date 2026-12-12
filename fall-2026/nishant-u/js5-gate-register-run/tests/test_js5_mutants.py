@@ -1,5 +1,6 @@
 """Each APPROVAL.md wrong version is caught: the same check passes on the real gate and fails on the mutant.
 CONSTRUCTED proposals and SIMULATED decisions."""
+import shutil
 import tempfile
 import threading
 import unittest
@@ -10,8 +11,13 @@ from tests import js5_mutants
 from tests.js5_helpers import BEFORE_EXPIRY, CREATED, EXPIRES, changed, decision, gate, memory, mod, proposal, run_info
 
 
+_ROOTS = []
+
+
 def _root():
-    return Path(tempfile.mkdtemp())
+    d = Path(tempfile.mkdtemp())
+    _ROOTS.append(d)
+    return d
 
 
 def _refused(root, p, d, now=BEFORE_EXPIRY):
@@ -88,6 +94,10 @@ CASES = [
 
 
 class WrongVersionsAreCaught(unittest.TestCase):
+    def tearDown(self):
+        while _ROOTS:
+            shutil.rmtree(_ROOTS.pop(), ignore_errors=True)
+
     def test_each_check_passes_on_the_real_gate(self):
         for name, _, check in CASES:
             with self.subTest(name=name):

@@ -59,3 +59,6 @@ One honest review covers at most 8 entries (about 5 minutes each, reading the po
 4. Expiry checked against the machine clock at review time instead of a passed-in time at the effect boundary.
 5. An approval that still counts after a posting on the proposal changed.
 6. An approver other than "Nishant U" (e.g. "Claude") accepted.
+
+## Amendments
+- 2026-12-12, after the gate was built, before any approval: (1) the review order is round-robin across boards (faire, instacart, poshmark, in that order), then by key within each board, so no board is starved (the key-only order put all 8 shown entries on faire); (2) an approval covers only the batch of at most 8 entries I reviewed; the deferred entries are not approved and need their own review.

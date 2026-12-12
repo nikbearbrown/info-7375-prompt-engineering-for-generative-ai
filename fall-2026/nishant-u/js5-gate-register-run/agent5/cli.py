@@ -45,27 +45,32 @@ def cmd_propose(a):
 
 
 def cmd_review(a):
+    """Show the reviewed batch (at most the budget, round-robin order) and its fingerprint. A yes covers
+    this batch only (APPROVAL.md amendment, 2026-12-12); the deferred entries need their own review."""
     p = _load(a.proposal)
-    fp = gate.fingerprint(p)
     q = attention.queue(p["entries"], a.budget)
+    b = attention.batch(p, a.budget)
+    fp = gate.fingerprint(b)
     print(f"Proposal {a.proposal}\nRun {p['run_id']} ({p['run_date']}); scope {', '.join(p['scope']['boards'])}")
     print(f"Created {p['created_at']}; expires {p['expires_at']}")
-    print(f"Fingerprint {fp}\nTo approve, type these 12 characters: {fp[:12]}")
+    print(f"Batch fingerprint {fp}\nTo approve this batch, type these 12 characters: {fp[:12]}")
     print(f"Order: {q['order']}\nShown: {len(q['shown'])} of {len(p['entries'])} (budget {q['budget']})\n")
     for i, e in enumerate(q["shown"], 1):
         print(f"--- entry {i}: {e['key']}")
         print(json.dumps(e, indent=2, ensure_ascii=False))
     if q["deferred"]:
-        print(f"\nDeferred to a later review ({len(q['deferred'])}), by key:")
+        print(f"\nNot in this batch and not approved by a yes to it ({len(q['deferred'])}), by key:")
         for k in q["deferred"]:
             print(f"  {k}")
 
 
 # --- approve -------------------------------------------------------------------------------------
 def cmd_approve(a):
-    """Record the decision against the proposal as shown, then rebuild the proposal from the current
-    memory at the effect boundary and write approved/<id>.md only if the gate's check passes there."""
-    shown = _load(a.proposal)
+    """Record the decision against the batch as reviewed, then rebuild the proposal from the current memory
+    at the effect boundary, take its batch the same way, and write approved/<id>.md only if the gate's
+    check passes there. The deferred entries are never part of the approval."""
+    shown_proposal = _load(a.proposal)
+    shown = attention.batch(shown_proposal, a.budget)
     now = _now(a.now)
     decision = {"decision_id": a.decision_id, "approved": True, "approver": a.approver,
                 "typed_prefix": a.typed_prefix, "fingerprint": gate.fingerprint(shown),
@@ -79,7 +84,8 @@ def cmd_approve(a):
     except FileExistsError:
         sys.exit(f"refused: a decision {a.decision_id!r} is already recorded")
     run = proposal_mod.run_info(Path(a.root) / "runs" / shown["run_id"])
-    fresh = proposal_mod.build(_load(Path(a.root) / a.memory), run, datetime.fromisoformat(shown["created_at"]))
+    fresh = attention.batch(
+        proposal_mod.build(_load(Path(a.root) / a.memory), run, datetime.fromisoformat(shown["created_at"])), a.budget)
     try:
         path = gate.write_approved(a.root, fresh, decision, now)
     except gate.GateRefused as e:
@@ -195,6 +201,7 @@ def main(argv=None):
     p.add_argument("--decision-id", required=True)
     p.add_argument("--approver", required=True)
     p.add_argument("--typed-prefix", required=True)
+    p.add_argument("--budget", type=int, default=attention.BUDGET)
     p.add_argument("--memory", default="memory/memory.json")
     p.add_argument("--now")
     p.set_defaults(fn=cmd_approve)
