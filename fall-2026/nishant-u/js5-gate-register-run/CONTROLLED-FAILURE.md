@@ -7,3 +7,5 @@ Written by Nishant U on 2026-12-12, before the trigger. Drafted with Claude (cla
 - **If the prediction is wrong** (nothing changed in 13 days), I will say so, and trigger the same failure by an explicit, labeled change to one posting's record in a sandbox copy of memory.
 
 Note, 2026-12-12, before the trigger: the gate's reason code for this is `fingerprint`; my prediction calls it fingerprint_mismatch. Same condition (predicate 4), different name.
+
+Note, 2026-12-12, before the trigger: a live run updates last_seen on every posting it still sees, and last_seen is part of each batch entry, so apply will refuse with `fingerprint` even if no posting left its list. A refusal alone therefore does not confirm my prediction. The evidence for 'at least one posting left' is the new run's diff and per-job checks for the 8 batch keys; I will report those separately from the refusal.
