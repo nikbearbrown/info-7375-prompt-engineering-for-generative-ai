@@ -20,7 +20,7 @@ My prediction and how sure I am:
 
 The task: report which of the three Airbnb postings are new and relevant for Aarav, changing nothing outside `learning-artifacts/week-03/run/`.
 
-**Aarav Patel, a fictional persona** (`aarav-patel.resume.json`): MS Information Systems, Boston, open to remote, F-1 STEM OPT; experience titles “Software Engineer (Co-op)” and “Software Engineer”; skills TypeScript, Python, Java, SQL, Node.js, Kafka, Redis, PostgreSQL, AWS, Kubernetes, Docker, Helm; Rust and Terraform listed as familiar, not shipped.
+**Aarav Patel, a fictional persona** (`aarav-patel.resume.json`): MS Information Systems, Boston, open to remote, F-1 STEM OPT; experience titles “Software Engineer (Co-op)” and “Software Engineer”; skills TypeScript, Python, Java, SQL, Node.js, Kafka, Redis, MSSQL, PostgreSQL, AWS, Kubernetes, Docker, Helm, Fluent Bit, Jenkins; Rust and Terraform listed as familiar, not shipped.
 
 | Job id | Title | Location | Workplace | Rule (computed offline) |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ The command the agent surface runs (offline, with `--fixture`):
 1. Write the gate before anything runs: the outcome, the operations required and granted, what is refused, the authorized target folder, when it comes back to you, the evidence you will read, and a pass condition that can fail.
 2. Chat surface: paste the trimmed text of 8189374 from the board file into a Claude chat and ask Week 1's question. Record what it could read and write.
 3. Assistant surface: ask Claude Code to read the résumé and the board file and report, writing nothing. Record the operations it proposed and ran.
-4. Agent surface: list `learning-artifacts/week-03/run/` (empty), have Claude Code run the command with the prompt below, then list it again.
+4. Agent surface: create `learning-artifacts/week-03/run/` yourself (`mkdir -p learning-artifacts/week-03/run`) and list it (empty), have Claude Code run the command with the prompt below, then list it again.
 5. Empty the state file's seen ids (a seeded second run, labelled as such) and run the script again; record its counts.
 6. Classify each surface's observed events with `classify()` and compute `missing()` for a read-and-write task, from `lessons/03-chat-assistant-agent/code/main.py`; fill the comparison table.
 

@@ -28,9 +28,9 @@ The report makes claims about each posting (new, location, skill hits) with the 
 
 Three tool_use blocks for the lesson dispatcher: `tu-1` add {a: 3.0, b: 0.5}; `tu-2` lookup_posting {id: 8189374}; `tu-3` add {a: true, b: 1}.
 
-**Tools and access:** Claude Code on your Northeastern account, opened in this course repository; the Reallocation Engine cloned beside it (`../the-reallocation-engine`) at commit `522711d`, public and MIT-licensed; the case data in `fixtures/job-search-agent/`; the lesson's offline Python program. Standard library only. No API key and no network: every input is a saved file.
+**Tools and access:** Claude Code on your Northeastern account, opened in this course repository; the Reallocation Engine cloned beside it (`../the-reallocation-engine`) at commit `522711d`, public and MIT-licensed (get it once with `git clone https://github.com/nikbearbrown/the-reallocation-engine.git ../the-reallocation-engine`, then `git -C ../the-reallocation-engine checkout 522711d`); the case data in `fixtures/job-search-agent/`; the lesson's offline Python program. Standard library only. No API key and no network: every input is a saved file.
 
-**Host and fallback:** Run it in Claude Code through Northeastern (claude.northeastern.edu). Enrolled students receive Claude Code through Northeastern; public readers need their own Claude Code account. Students never need an API key; direct API calls are optional and labelled. If the host is unavailable: run the lesson's offline Python reference program (python3 code/main.py), which needs no account or key, and mark the step that uses The Reallocation Engine **not run**. Prepared data never counts as a live result.
+**Host and fallback:** Run it in Claude Code through Northeastern (claude.northeastern.edu). Enrolled students receive Claude Code through Northeastern; public readers need their own Claude Code account. Students never need an API key; direct API calls are optional and labelled. If the host is unavailable: run the lesson's offline Python reference program (from the course root, python3 lessons/NN-lesson-name/code/main.py), which needs no account or key, and mark the step that uses The Reallocation Engine **not run**. Prepared data never counts as a live result.
 
 **Work it live:**
 
@@ -47,7 +47,7 @@ Three tool_use blocks for the lesson dispatcher: `tu-1` add {a: 3.0, b: 0.5}; `t
 ```text
 Work in the INFO 7375 course repository. The case data is in fixtures/job-search-agent/ (its README explains every file). Aarav Patel is a fictional persona.
 Read fixtures/job-search-agent/airbnb-board-2026-09-16.json and lessons/11-tool-use-and-verification/code/main.py.
-For job 8189374, print: the location name; the Workplace Type metadata value; whether the words Python, Kotlin or Swift appear as whole words in the ad text with HTML removed; and the word count of that text.
+For job 8189374, print: the location name; the Workplace Type metadata value; whether the words Python, Kotlin or Swift appear as whole words in the ad text with HTML removed; and the word count of that text, split on whitespace.
 Then call results() on these three blocks and print the output:
 tu-1 add {"a": 3.0, "b": 0.5}; tu-2 lookup_posting {"id": 8189374}; tu-3 add {"a": true, "b": 1}.
 Report the outputs only. Don't say what they mean; I will.

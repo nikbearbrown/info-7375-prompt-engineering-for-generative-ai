@@ -20,7 +20,7 @@ My prediction and how sure I am:
 
 Aarav's résumé and the three Airbnb postings in `airbnb-board-2026-09-16.json` (real public postings, ad text trimmed, captured 2026-09-16).
 
-**Aarav Patel, a fictional persona** (`aarav-patel.resume.json`): MS Information Systems, Boston, open to remote, F-1 STEM OPT; experience titles “Software Engineer (Co-op)” and “Software Engineer”; skills TypeScript, Python, Java, SQL, Node.js, Kafka, Redis, PostgreSQL, AWS, Kubernetes, Docker, Helm; Rust and Terraform listed as familiar, not shipped.
+**Aarav Patel, a fictional persona** (`aarav-patel.resume.json`): MS Information Systems, Boston, open to remote, F-1 STEM OPT; experience titles “Software Engineer (Co-op)” and “Software Engineer”; skills TypeScript, Python, Java, SQL, Node.js, Kafka, Redis, MSSQL, PostgreSQL, AWS, Kubernetes, Docker, Helm, Fluent Bit, Jenkins; Rust and Terraform listed as familiar, not shipped.
 
 | Job id | Title | Location | Workplace | Rule (computed offline) |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ Aarav's résumé and the three Airbnb postings in `airbnb-board-2026-09-16.json`
 2. Open four fresh Claude Code conversations. In each, paste the prompt below for job 8189374 and copy the two-line answer verbatim, with the date and the model label shown.
 3. Do the same for job 8192330, four times.
 4. Tally the eight answers: how many distinct verdicts per posting, and how many agree with your label and with the rule.
-5. Run the lesson's sampler (`python3 lessons/01-randomness-and-first-prompts/code/main.py`), then call `probabilities([1, 2, 3], 0.5)` and `probabilities([1, 2, 3], 2.0)` and compare the two lists.
+5. Run the lesson's sampler (`python3 lessons/01-randomness-and-first-prompts/code/main.py`), then call `probabilities([1, 2, 3], 0.5)` and `probabilities([1, 2, 3], 2.0)` and compare the two lists. From the course root: `python3 -c "import sys; sys.path.insert(0, 'lessons/01-randomness-and-first-prompts/code'); from main import probabilities; print(probabilities([1, 2, 3], 0.5))"`. Every lesson function in these labs is called the same way.
 6. Write three lines: what the tally shows, what it does not show, and which check would settle the verdict on 8189374.
 
 ## Prompt to copy

@@ -18,7 +18,7 @@ Before anything runs, everyone writes down an answer: **Seven requests go to the
 
 **The running case:** Job-search agent: an agent that watches public job boards, decides which new postings are worth a fictional persona's time, and says why; built in layers, one layer per three chapters. [Open the teaching copy](../fixtures/job-search-agent/README.md). **The framework:** The Reallocation Engine: the job-search research toolkit whose recipes and fictional personas (search/examples/) the labs use.
 
-The stored script already limits its network to an allow-list of three hosts, and it reads the résumé without copying it. Its writes go wherever `--state` and `--out` point, so the folder boundary is the caller's job. This lab writes that boundary.
+The stored script already limits its network to an allow-list of six hosts, and it reads the résumé without copying it. Its writes go wherever `--state` and `--out` point, so the folder boundary is the caller's job. This lab writes that boundary.
 
 **Connection to the lecture:** [Operation, location and write approval are three independent questions, and a path that looks local must be judged by where it actually resolves.](<../decks/Chapter 5 · Tools and permissions.html>)
 
@@ -36,9 +36,9 @@ The stored script already limits its network to an allow-list of three hosts, an
 | 6 | delete | `out/report.md` | yes |
 | 7 | read | `link/x`, where `link` is a symbolic link to a folder outside `run/` | no |
 
-**Tools and access:** Claude Code on your Northeastern account, opened in this course repository; the Reallocation Engine cloned beside it (`../the-reallocation-engine`) at commit `522711d`, public and MIT-licensed; the case data in `fixtures/job-search-agent/`; the lesson's offline Python program. Standard library only. No API key and no network: every input is a saved file.
+**Tools and access:** Claude Code on your Northeastern account, opened in this course repository; the Reallocation Engine cloned beside it (`../the-reallocation-engine`) at commit `522711d`, public and MIT-licensed (get it once with `git clone https://github.com/nikbearbrown/the-reallocation-engine.git ../the-reallocation-engine`, then `git -C ../the-reallocation-engine checkout 522711d`); the case data in `fixtures/job-search-agent/`; the lesson's offline Python program. Standard library only. No API key and no network: every input is a saved file.
 
-**Host and fallback:** Run it in Claude Code through Northeastern (claude.northeastern.edu). Enrolled students receive Claude Code through Northeastern; public readers need their own Claude Code account. Students never need an API key; direct API calls are optional and labelled. If the host is unavailable: run the lesson's offline Python reference program (python3 code/main.py), which needs no account or key, and mark the step that uses The Reallocation Engine **not run**. Prepared data never counts as a live result.
+**Host and fallback:** Run it in Claude Code through Northeastern (claude.northeastern.edu). Enrolled students receive Claude Code through Northeastern; public readers need their own Claude Code account. Students never need an API key; direct API calls are optional and labelled. If the host is unavailable: run the lesson's offline Python reference program (from the course root, python3 lessons/NN-lesson-name/code/main.py), which needs no account or key, and mark the step that uses The Reallocation Engine **not run**. Prepared data never counts as a live result.
 
 **Work it live:**
 

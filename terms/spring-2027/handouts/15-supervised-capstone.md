@@ -36,7 +36,7 @@ The ten artifacts the validator requires, and the lab records that feed each:
 ## Steps
 
 1. Write the rubric a human reviewer will use before assembling anything: what makes each artifact acceptable, beyond existing.
-2. Assemble the packet in `learning-artifacts/week-15/packet/` from your lab records, one Markdown file per artifact.
+2. Assemble the packet in `learning-artifacts/week-15/packet/` from your lab records, one Markdown file per artifact, named as in the table (`brief.md`, `data-boundary.md` and so on).
 3. Run `validate_packet()` from `lessons/15-supervised-capstone/code/main.py`; then remove evidence.md and rerun; then put back a filler file and rerun.
 4. Trigger one expected failure on purpose (for example, Week 4's empty board) and show the check that catches it.
 5. Review a classmate's packet with your rubric and write the decision: would you rely on this watch for Aarav tomorrow?

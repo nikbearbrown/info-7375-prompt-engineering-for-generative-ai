@@ -35,7 +35,7 @@ Three tool_use blocks for the lesson dispatcher: `tu-1` add {a: 3.0, b: 0.5}; `t
 ```text
 Work in the INFO 7375 course repository. The case data is in fixtures/job-search-agent/ (its README explains every file). Aarav Patel is a fictional persona.
 Read fixtures/job-search-agent/airbnb-board-2026-09-16.json and lessons/11-tool-use-and-verification/code/main.py.
-For job 8189374, print: the location name; the Workplace Type metadata value; whether the words Python, Kotlin or Swift appear as whole words in the ad text with HTML removed; and the word count of that text.
+For job 8189374, print: the location name; the Workplace Type metadata value; whether the words Python, Kotlin or Swift appear as whole words in the ad text with HTML removed; and the word count of that text, split on whitespace.
 Then call results() on these three blocks and print the output:
 tu-1 add {"a": 3.0, "b": 0.5}; tu-2 lookup_posting {"id": 8189374}; tu-3 add {"a": true, "b": 1}.
 Report the outputs only. Don't say what they mean; I will.
