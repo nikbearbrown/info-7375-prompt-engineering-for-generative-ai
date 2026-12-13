@@ -1,7 +1,7 @@
 # FRICTIONAL — honest log
 
 > **DRAFT for Ethan to replace with his own.** Claude wrote this on 2026-12-12 from the session record, in the order things happened,
-> including §13. Ethan's requests are paraphrased; the facts, numbers and commits are real. It was not written as things happened.
+> including §14. Ethan's requests are paraphrased; the facts, numbers and commits are real. It was not written as things happened.
 
 For JS5 I kept the habit from JS2–JS4: the rules came first. APPROVAL.md was committed before any gate code, though Claude wrote it
 from my answers, the same way it wrote JS4's PLAN.md. The hard part wasn't the gate. It was keeping the record honest while the rules
@@ -147,7 +147,7 @@ myself: narrow, with what I would and wouldn't use it for, the evidence for each
 the sign-off's "By hand" part myself, and changed one of its sentences when I realized I had compared my prediction against records
 Claude pasted into the chat, not files I opened. I read the rest of the sign-off and agreed with it.
 
-## 11b. Checking my work against the brief
+## 12. Checking my work against the brief
 
 I went through the brief step by step with Claude. Step 1 was met, but APPROVAL.md said the gate's answers were logged in
 `approvals.jsonl`, when they are in `gate_log.jsonl`; that was corrected and logged in its decisions table. I also had the one-posting
@@ -158,7 +158,7 @@ description was updated to the fixed version, and the Dec 12 state of Spotify an
 institutional policy was checked removed. For Step 3, I chose to disclose in this log, rather than in AUDIT.md, that my audit
 predictions were picked from Claude's options, and had the packet's artifact and transfer-reflection pages brought up to date.
 
-## 12. What I accepted, modified and rejected from Claude
+## 13. What I accepted, modified and rejected from Claude
 
 **Accepted**, mostly after asking why: the 48-hour expiry and the attention budget of 10; stale approval as the first failure; the
 escalate-or-skip clarification; the review's verdicts beyond the four I checked on Dec 10, until I checked them myself on Dec 11; the
@@ -184,7 +184,7 @@ counted 6 approvals instead of 5 (by Claude, while updating the decision draft);
 drafts, and APPROVAL.md naming the wrong log file (by Claude, re-reading them against the records and the brief); and a timeout label
 wrong since JS2 (by my second controlled failure).
 
-## 13. What I learned
+## 14. What I learned
 
 A yes is only as good as what it is bound to and the attention behind it. The fingerprint and the scope made sure my approval couldn't
 carry over to a changed shortlist, changed rules or a changed filter, and that worked every time. But four of my five approvals took
@@ -204,7 +204,7 @@ v0.1" before any gate code; each "Test first" commit before the code it tests; t
 prediction committed before its trigger; the v1.1 and v1.5 changes; the review fixes; and my own edits, the commits without a Claude
 co-author. There are 269 tests, and the packet's 42 links all say what they claim. The evidence is in `out/`, `snapshot/2026-12-10/`, `snapshot/2026-12-12/` and `eval/`.
 
-## 14. Known limits (found during JS5, deliberately not fixed)
+## 15. Known limits (found during JS5, deliberately not fixed)
 
 An approval record proves a typed name, not who typed it or how carefully. Keyword stuffing and citizenship in unusual words still fool
 the agent, and the part-time student role still passes the filter. 3 of 10 boards returned nothing on both run days. The scope names
