@@ -88,10 +88,10 @@ python3 tools/fool_agent.py  # three constructed attempts to fool the filter
 | `67fe359` → `6d43333` | 03:41 | **findings #3 and #4, which I chose to fix:** tests first (4 fail), then the fix: a "live" claim must state its time, and a record older than 2 hours is contradicted. 18/18, 10/10 |
 | `610eab1` | 03:43 | **my re-runs:** final report 12/12 ("live as of 03:11 IST"); failure still caught; recovery 12/12 |
 | `6f48394` | 03:48 | **my brief, decision (NARROW), transfer reflection and sign-off** |
-| `d16fa06` | 03:57 | a strict self-audit (by a separate Claude Code agent); Claude Code's fixes: labels, the planted orphan named, SOURCES discloses the steering |
+| `d16fa06` | 03:58 | a strict self-audit (by a separate Claude Code agent); Claude Code's fixes: labels, the planted orphan named, SOURCES discloses the steering |
 | `30057d3` → `f24dcec` | 04:11 | **my answers after the self-audit:** my plan (04) and premortem (06), both written after the runs and labelled so; my review of the recovery; register changes; what NARROW means; prediction vs findings; sign-off |
 | `5782c1e` → `6b1d5c9` | 04:18–04:19 | **I tried to fool my agent:** 3 constructed postings and my predictions, committed before I ran them; 0 of 3 fooled it, and 2 of my predictions were wrong |
-| `3667c5c` → `0913b42` | 04:23–04:30 | **my last fixes:** honest deletion in the register, my 03:00 approval in "Cleared by", a concrete Gap Account, FRICTIONAL sitting 7 |
+| `3667c5c` → `0913b42` | 04:23–04:29 | **my last fixes:** honest deletion in the register, my 03:00 approval in "Cleared by", a concrete Gap Account, FRICTIONAL sitting 7 |
 | *(final)* | | commit hashes updated after rebasing onto the class repo; the hash named in Canvas |
 
 ## Where each requirement is
