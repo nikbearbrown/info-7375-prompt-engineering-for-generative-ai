@@ -6,7 +6,11 @@ The failure predicted in [pre-mortem.md](pre-mortem.md) was triggered and caught
 
 ## Prediction (before the review)
 
-_(Lavanya writes this.)_
+Written by me and committed before the reviewer was started.
+
+* The reviewer may find that the privacy rule says the agent should not store other people’s personal data, but the current code saves postings unredacted.
+* The reviewer may find that the gate’s live check confirms a posting exists without checking whether its full text still matches the saved version.
+* The reviewer may find that a posting can be recommended despite missing the new-grad or Boston/remote criteria.
 
 ## Review run
 
