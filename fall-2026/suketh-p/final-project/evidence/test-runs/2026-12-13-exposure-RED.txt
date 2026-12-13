@@ -1,0 +1,20 @@
+$ python3 -B -W error -m unittest tests.test_fp_exposure
+E
+======================================================================
+ERROR: test_fp_exposure (unittest.loader._FailedTest.test_fp_exposure)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_fp_exposure
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_exposure.py", line 18, in <module>
+    from fineprint.exposure import seen
+ModuleNotFoundError: No module named 'fineprint.exposure'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1
