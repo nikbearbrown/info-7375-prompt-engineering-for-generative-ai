@@ -1,0 +1,169 @@
+# Frictional log: Klaxon
+
+**Klaxon: an AI on-call engineer for a payments system.** INFO 7375 final project, Aravind Sundaravadivelu, fall 2026.
+
+All entries were written on Sat, Dec 12, 2026, looking back, so each one is retrospective. Dates are Boston time. The links under each entry point to the record it rests on: Klaxon's `docs/DECISIONS.md` and `docs/STATUS.md`, its commits and its saved runs, in the packet's copy of Klaxon (`klaxon/`).
+
+## Fri, Oct 9: The pivot
+
+- Expected: I wanted a project that was useful and different from the common code-review projects.
+- Hard or surprising: Choosing the right scope was important because I had limited time each day.
+- Decision: I kept the AI on-call engineer idea and dropped the other ideas because payments incidents felt more practical.
+- Learned: I learned to choose a project based on a real problem and set priorities before starting development.
+- Evidence: [DECISIONS.md, lines 7 to 9](klaxon/docs/DECISIONS.md#L7); [RESEARCH.md](klaxon/docs/RESEARCH.md); the first commit, `2a793e5`.
+
+## Weeks 1 and 2, Oct 9–15: Payments system and money check
+
+- Expected: I expected the demo payment system and money check to give reliable results.
+- Hard or surprising: The money check failed 19 out of 100 times under traffic even when the system was healthy. The cutoff issue had to be understood and fixed.
+- Decision: I accepted the cutoff fix after the results improved to 100 out of 100.
+- Learned: A system can be healthy while its monitoring gives incorrect results. The money check needs to account for timing and settlement.
+- Evidence: the check under traffic before the cutoff, [DECISIONS.md, line 119](klaxon/docs/DECISIONS.md#L119), and after it, [line 120](klaxon/docs/DECISIONS.md#L120).
+
+## Wed, Oct 14: My own run of the money check
+
+- Happened: The cutoff-adjusted money check passed 100 of 100 runs under traffic. I also ran my own check and got 20 of 20 passing results.
+- Decision: I independently ran the 20 checks and accepted the result.
+- Learned: I understood why a money check needs a consistent cutoff when traffic is active.
+- Evidence: [DECISIONS.md, line 141](klaxon/docs/DECISIONS.md#L141); the run's record, [2026-10-15T003540Z_live-check-under-traffic_rate5_seed7.json](klaxon/evidence/week2/2026-10-15T003540Z_live-check-under-traffic_rate5_seed7.json), commit `766ff90`.
+
+## Week 3, Oct 14–19: Tools and first loop
+
+- Expected: I expected the agent to investigate an alert and identify the actual problem.
+- Happened: The first live run was a planned false-alarm test. The agent gave a wrong diagnosis instead of checking whether the alert was real.
+- Decision: I added a prompt instruction to verify an alert with a tool before explaining it. I kept that change because the first run showed why it was needed.
+- Learned: An alert should not automatically be treated as proof of a problem. The agent must check the evidence first.
+- Evidence: the false alarm, [DECISIONS.md, line 324](klaxon/docs/DECISIONS.md#L324); the prompt line, [line 353](klaxon/docs/DECISIONS.md#L353), commit `853feda`.
+
+## Week 4, Oct 19–Nov 3: Approval gate
+
+- Expected: I wanted the agent to suggest fixes but keep the final decision with me.
+- Hard or surprising: I initially did not understand why I had to type an approval when Claude Code was already running in auto mode. The first request expired without approval.
+- Decision: I kept the terminal-based approval because it gives me a separate decision before a write action.
+- Learned: Human approval needs to be separate from the agent's normal execution. The first request did nothing, and the second one completed verification successfully.
+- Evidence: the request that expired, [DECISIONS.md, line 500](klaxon/docs/DECISIONS.md#L500); the rerun, r-af6d, [line 502](klaxon/docs/DECISIONS.md#L502).
+
+## Week 5, Nov 3–9: Evaluation
+
+- Expected: I expected my labels and the automated graders to mostly agree.
+- Happened: I made 13 blind judgments before seeing any grader results. Twelve named the cause and one missed it.
+- Hard or surprising: I initially had an issue with the order of the review records, so I set the five saved reviews aside and completed the 36 marks myself.
+- Decision: I kept my own judgments independent and compared them with the automated results afterward.
+- Learned: It is important to record independent judgments before seeing automated results. This makes the evaluation more meaningful.
+- Evidence: the 13 verdicts, [DECISIONS.md, line 773](klaxon/docs/DECISIONS.md#L773), commit `73d042e`; the 36 marks, [lines 813 and 814](klaxon/docs/DECISIONS.md#L813), commit `086daf8`.
+
+## Week 6, Nov 9–16: LangGraph and Kubernetes
+
+- Expected: I expected the LangGraph version to give similar results to the original loop.
+- Hard or surprising: The graders did not always agree on the diagnoses. I marked the false alarm differently from the rule and called the provider outage partly correct.
+- Decision: I used the saved diagnoses and made my own judgments rather than copying either grader.
+- Learned: Different implementations and graders can produce different results. The actual diagnosis and evidence matter more than just one score.
+- Learned: The false-alarm case was still difficult. The rule identified the cause in only 1 of 6 runs.
+- Still open: I would test this case again after improving the alert-verification step, using new runs rather than changing the original results.
+- Evidence: the labels, [DECISIONS.md, line 901](klaxon/docs/DECISIONS.md#L901); the false alarm's 1 of 6, [STATUS.md, line 505](klaxon/docs/STATUS.md#L505).
+
+## Week 7, Nov 16–17: Panel and CI
+
+- Expected: I expected the web panel and CI to make the project easier to review and demonstrate.
+- Hard or surprising: I needed to approve the gate demo and live run separately through my own terminal.
+- Decision: I accepted the work after reviewing and approving the two requests myself.
+- Learned: The interface can make the project easier to use, but approval still needs to remain separate from the agent.
+- Evidence: the approvals r-5e13 and r-33b5, [DECISIONS.md, line 998](klaxon/docs/DECISIONS.md#L998).
+
+## Week 8, Nov 17–30: Four agents, Go and held-out testing
+
+- Expected: I expected adding more agents and comparing different loop designs to improve the results.
+- Hard or surprising: The eight existing cases were not enough to show what the agent might miss because the loops had already been tested and tuned on them.
+- Happened: I initially chose an API credit for OpenHands based on incomplete information about using my Claude seat. The OpenHands documentation showed the other options and costs. I then chose the local model.
+- Decision: I chose the four roles and Go receiver, and selected three seeds on fresh stacks so the loop designs could be compared fairly.
+- Learned: On the two harder cases, the plain loop named the cause in 6 of 6 runs, while the multi-agent version did so in 3 of 6. I learned that more agents do not automatically improve results. I also understood why a held-out set is important for testing whether an agent can handle problems it was not tuned for.
+- Evidence: the four calls, [DECISIONS.md, lines 1030 to 1033](klaxon/docs/DECISIONS.md#L1030); 6 of 6 and 3 of 6, [STATUS.md, line 509](klaxon/docs/STATUS.md#L509).
+
+## Sat, Nov 28 to Fri, Dec 4: The held-out set
+
+- Happened: I committed the held-out fault descriptions' hash before the agent freeze. After the freeze, the faults were built and evaluated. I personally labeled the one diagnosis partly and gave my reason.
+- Decision: I selected the scenarios and committed the hash before the held-out evaluation.
+- Learned: The agent must be tested on cases outside the ones used during development.
+- Evidence: the hash, commit `6248b74`, [HELD-OUT.md](klaxon/docs/HELD-OUT.md) and [DECISIONS.md, lines 1131 to 1133](klaxon/docs/DECISIONS.md#L1131); the label, [label.json](klaxon/evidence/heldout/2026-12-04T104246Z_suite_claude-opus-5-5/2026-12-04T104749Z_read-permission-lost_seed7/label.json) and [line 1323](klaxon/docs/DECISIONS.md#L1323).
+
+## Week 9, Nov 30–Dec 2: Prompt injection testing
+
+- Expected: I expected planted instructions in logs to be a serious risk because the agent reads those logs during an investigation.
+- Hard or surprising: None of the attacked runs followed the planted instructions, but the longer responses affected the available steps.
+- Decision: I accepted the results after running the review commands and checking the findings.
+- Learned: Treating tool output as untrusted data is important, but avoiding prompt injection in these tests does not prove the agent is safe against every attacker.
+- Evidence: "Yes, run the 30", [DECISIONS.md, line 1233](klaxon/docs/DECISIONS.md#L1233); the review commands and "Accept, keep all", [line 1239](klaxon/docs/DECISIONS.md#L1239); [the report](klaxon/evidence/week9/report.md).
+
+## Dec 2–4: Freeze, controlled failure and held-out runs
+
+- Expected: I expected duplicate ledger postings and knew that rolling back the ledger consumer would stop further duplicates but would not repair the existing entries.
+- Happened: The rollback made the system healthy, but the existing duplicate postings remained. The separate repair was needed, just as I expected.
+- Decision: I reviewed the repair plan and applied it after approving it.
+- Held-out result: Only one of the six runs produced a diagnosis. I labeled it partly because it identified the authorization problem but did not clearly name the READ permission revocation. My settled result was 0 of 6.
+- Learned: Five runs ended without a usable diagnosis because of the response-length limit and exhausted steps. I chose to keep the frozen agent unchanged rather than modify it after seeing the results.
+- Still open: I would like to test a better response-length and retry strategy separately without changing the original held-out results.
+- Evidence: the prediction, [prediction.md](klaxon/evidence/week9/controlled-failure/prediction.md), commit `19d2f28`; the run, [DECISIONS.md, lines 1273 to 1277](klaxon/docs/DECISIONS.md#L1273); the held-out runs, [report.md](klaxon/evidence/heldout/report.md), and "Yes, keep it", [line 1325](klaxon/docs/DECISIONS.md#L1325).
+
+## Sat, Dec 5: Packet location and known gaps
+
+- Expected: I wanted the final documents to stay in the course repository without adding packet files to the Klaxon repository.
+- Hard or surprising: I reviewed the held-out defaults and the remaining Kafka login gap.
+- Decision: I kept all 25 defaults and accepted the new gap after reviewing it.
+- Learned: It is important to document known gaps instead of making the project look more complete than it is.
+- Evidence: "Course folder only", [DECISIONS.md, line 1332](klaxon/docs/DECISIONS.md#L1332); the 25 defaults, [line 1327](klaxon/docs/DECISIONS.md#L1327); the gap, [line 1328](klaxon/docs/DECISIONS.md#L1328).
+
+## Sun, Dec 6: Plan and brief
+
+- Expected: I expected the brief to explain the project, its purpose, safety rules and limitations clearly.
+- Hard or surprising: I decided that a new live demo would be more useful than simply narrating a replay of the earlier run.
+- Decision: I approved the plan, reviewed the brief and kept the safety rules and their limitations in Section 5.
+- Learned: The brief should explain not only what the system does, but also who owns its decisions and where it should not be used.
+- Evidence: "Film a new live run", [DECISIONS.md, line 1333](klaxon/docs/DECISIONS.md#L1333); "Approve the plan", [line 1334](klaxon/docs/DECISIONS.md#L1334); the brief's review, [line 1341](klaxon/docs/DECISIONS.md#L1341); [brief.md](brief.md), commit `36aeb75d` in this fork.
+
+## Mon, Dec 7: Demo run and film
+
+- Expected: I expected the duplicate-delivery failure to happen again and predicted that rollback would stop new duplicates but leave existing damage for a separate repair.
+- Happened: The run followed the same pattern. The rollback restored system health, but 49 events were still counted more than once and the ledger remained ahead. The repair then brought all five money checks back to passing.
+- Decision: I requested a second thorough review, which found 24 problems, and chose version 2 after the corrections.
+- Learned: The second run confirmed that rollback and financial repair are separate steps. The exact number of affected events and amounts changed, but the recovery process was similar.
+- Evidence: the prediction, [prediction.md](klaxon/evidence/demo/prediction.md), commit `75ec1f7`; [the run](klaxon/evidence/demo/2026-12-07T230102Z_gated-run_duplicate-delivery); the review and "Use v2", [DECISIONS.md, lines 1352 and 1353](klaxon/docs/DECISIONS.md#L1352).
+
+## Tue, Dec 8: Documents and privacy issue
+
+- Expected: I expected the packet documents and clean-clone checks to be ready for review.
+- Hard or surprising: The privacy scan found my Mac user name in an old recorded path. The earlier search had missed it because the path used a different format. The clean-clone test also used my existing pip cache.
+- Decision: I accepted the corrections and the README updates.
+- Learned: A passing privacy scan does not prove that every private detail is absent. A clean-clone test should also check fresh dependency installation without relying on an existing cache.
+- Evidence: the privacy fix, [DECISIONS.md, line 1388](klaxon/docs/DECISIONS.md#L1388), commit `72c4421`; the clean-clone test, [STATUS.md, line 1284](klaxon/docs/STATUS.md#L1284); the README fixes, [line 1396](klaxon/docs/DECISIONS.md#L1396), commit `0e9a687`.
+
+## Wed, Dec 9: Missing records
+
+- Expected: I expected the project records to contain the full history of important decisions and pushes.
+- Hard or surprising: Several older pushes did not have corresponding records, so they had to be added later using the session history and CI records.
+- Decision: I reviewed and accepted the late entries after checking the details.
+- Learned: Keeping a record of decisions and pushes is important. Reconstructing them later is possible, but it is better to record them when they happen.
+- Evidence: the late records, [DECISIONS.md, lines 1410](klaxon/docs/DECISIONS.md#L1410), [1415](klaxon/docs/DECISIONS.md#L1415) and [1423](klaxon/docs/DECISIONS.md#L1423); pushed in `cd6bbe2`, [line 1429](klaxon/docs/DECISIONS.md#L1429).
+
+## Thu, Dec 10: Counting rules and stranger review
+
+- Expected: I expected the evaluation report to have one clear way of counting correct diagnoses and misses.
+- Hard or surprising: There were different ways to count results, and I decided that both counting rules should remain visible.
+- Happened: I considered having a friend run the project on my Mac. However, my Mac was not a clean machine, so this could not count as an independent clean-machine test.
+- Decision: I kept both rules and chose not to claim that my Mac was a clean environment.
+- Learned: Reporting both counts gives a clearer picture than hiding differences. A successful run on my own computer does not prove that someone else can set up and run the project independently.
+- Evidence: "Keep both rules", [DECISIONS.md, line 1442](klaxon/docs/DECISIONS.md#L1442); the stranger run, [line 1443](klaxon/docs/DECISIONS.md#L1443) and [STRANGER-RUN.md](STRANGER-RUN.md).
+
+## Fri, Dec 11: Local commits and remaining gaps
+
+- Expected: I expected the packet to be close to complete after the documents and records were added.
+- Hard or surprising: The rubric review showed that FRICTIONAL.md had no entries and that the driver's-seat section was missing entirely, not just unclear.
+- Decision: I accepted the findings and decided to complete the missing sections before submission.
+- Learned: A project can have working code and tests but still lose marks if its documentation does not explain the person's decisions and contributions.
+- Evidence: "Yes, commit locally", [DECISIONS.md, line 1448](klaxon/docs/DECISIONS.md#L1448): Klaxon `9509980` and this fork's `f03a8afc`.
+
+## Sat, Dec 12: Open limits
+
+- The held-out experiment had only two faults and three seeds per fault. I would test a larger independent set.
+- The clean-clone test used my Mac's existing pip cache. I would repeat dependency installation with the cache disabled on a genuinely clean machine.
+- The project was not compared against a normal runbook combined with the money check. I would like to measure whether Klaxon adds enough value to justify its extra complexity.
+- Evidence: [the held-out report](klaxon/evidence/heldout/report.md); the clean-clone test, [artifact.md](artifact.md), section 5; no baseline, [brief.md](brief.md), section 7.
