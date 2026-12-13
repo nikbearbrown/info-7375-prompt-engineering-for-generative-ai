@@ -106,5 +106,4 @@ Ethan Gomes · INFO 7375 · 2026-12-12
 - that the second was a board timing out on its own: only its timeout value was SEEDED
 - that either prediction was made blind (AUDIT.md, Gap Account)
 
-**Signed or withheld:** ⟨ETHAN: "Signed, Ethan Gomes, <date>" or "Withheld, Ethan Gomes, <date>: <why>". Withholding is an honest
-result if the record doesn't support signing.⟩
+**Signed or withheld:** Signed, Ethan Gomes, 2026-12-12
