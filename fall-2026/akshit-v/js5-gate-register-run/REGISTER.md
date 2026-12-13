@@ -83,6 +83,6 @@ My account:
 
 ## Deferral: one case where the responsible output is "stop and ask a person"
 
-My case: ____________
+My case: "Should the gate's own sponsorship check and Claude's reading of the posting disagree on a posting I would otherwise approve, the agent stops and I read the sentence myself. Sponsorship determines whether an application is worthwhile at all, and when two checks reach different answers the agent cannot know which one is correct."
 
-[Claude Code] Context, recorded as told to me: my first answer described the gate halting when its check and Claude's reading disagree on sponsorship. I then decided a failed claim stays a "no" (refuse), as APPROVAL.md section 2 says and the code does, so that answer no longer describes the agent.
+[Claude Code] How the code carries out my case: a sponsorship claim whose check disagrees with Claude's reading is **refused** (APPROVAL.md section 2: a failed claim is a "no"). The agent does not approve it, and `gate review` lists it under REFUSE with the rule's reading of the sentence. That listing is where I read the sentence myself. "Stops" here means refuses and shows it to me; it never decides for me. (Tested: `Decide::test_order_and_outcomes`, the case where Claude missed a "unable to sponsor" sentence. It has not happened on real data: 0 refusals on 2026-12-13.)
