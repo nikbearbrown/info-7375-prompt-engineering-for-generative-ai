@@ -1,0 +1,211 @@
+[
+ {
+  "type": "still_listed",
+  "statement": "The job is still listed on its board.",
+  "value": true,
+  "route": "list response today (P2), as read by jsagent/providers.py",
+  "quotes": [
+   {
+    "field": "id",
+    "quote": "0c7c2e26-0a98-42cf-a47c-9a3999fb513b"
+   }
+  ],
+  "posting": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+  "id": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#still_listed"
+ },
+ {
+  "type": "new",
+  "statement": "The job is new since the notes were written.",
+  "value": false,
+  "route": "today's ids minus the notes' ids for this board (P3)",
+  "quotes": [
+   {
+    "field": "id",
+    "quote": "0c7c2e26-0a98-42cf-a47c-9a3999fb513b"
+   }
+  ],
+  "posting": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+  "id": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#new"
+ },
+ {
+  "type": "location",
+  "statement": "Alex can do this job from Boston without moving.",
+  "value": {
+   "label": "supported",
+   "conflict": false
+  },
+  "route": "filter v1.1 rule 3 (js3/filtering.py) via js3/claims.py",
+  "quotes": [
+   {
+    "field": "location",
+    "quote": "North America"
+   },
+   {
+    "field": "offices",
+    "quote": "North America"
+   },
+   {
+    "field": "offices",
+    "quote": "Remote"
+   },
+   {
+    "field": "content",
+    "quote": "For US-based candidates, the expected cash compensation range for this role is $174,000—$245,000."
+   }
+  ],
+  "supporting": [
+   {
+    "field": "location",
+    "quote": "North America"
+   },
+   {
+    "field": "offices",
+    "quote": "North America"
+   },
+   {
+    "field": "offices",
+    "quote": "Remote"
+   },
+   {
+    "field": "content",
+    "quote": "For US-based candidates, the expected cash compensation range for this role is $174,000—$245,000."
+   }
+  ],
+  "contradicting": [],
+  "posting": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+  "id": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#location"
+ },
+ {
+  "type": "sponsorship",
+  "statement": "The posting says nothing about work authorization or sponsorship.",
+  "value": {
+   "stated": false
+  },
+  "route": "sponsorship-term sentence search over the parsed ad, outside the benefits text",
+  "quotes": [],
+  "searched_terms": [
+   "sponsor",
+   "sponsorship",
+   "visa",
+   "H-1B",
+   "H1B",
+   "work authorization",
+   "authorized to work",
+   "employment authorization"
+  ],
+  "posting": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+  "id": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#sponsorship"
+ },
+ {
+  "type": "pay",
+  "statement": "The posting states a pay range.",
+  "value": {
+   "min": 174000.0,
+   "max": 245000.0,
+   "currency": "USD",
+   "period": null
+  },
+  "route": "JS3's pay sentence (js3/claims.PAY_RE) and this module's number reading",
+  "quotes": [
+   {
+    "field": "content",
+    "quote": "For US-based candidates, the expected cash compensation range for this role is $174,000—$245,000."
+   }
+  ],
+  "posting": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+  "id": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#pay"
+ },
+ {
+  "type": "still_listed",
+  "statement": "The job is still listed on its board.",
+  "value": true,
+  "route": "list response today (P2), as read by jsagent/providers.py",
+  "quotes": [
+   {
+    "field": "id",
+    "quote": "00000000-0000-4000-8000-00000000f00d"
+   }
+  ],
+  "posting": "lever:oscarhealth-doesnotexist:00000000-0000-4000-8000-00000000f00d",
+  "id": "lever:oscarhealth-doesnotexist:00000000-0000-4000-8000-00000000f00d#still_listed"
+ },
+ {
+  "type": "new",
+  "statement": "The job is new since the notes were written.",
+  "value": true,
+  "route": "today's ids minus the notes' ids for this board (P3)",
+  "quotes": [
+   {
+    "field": "id",
+    "quote": "00000000-0000-4000-8000-00000000f00d"
+   }
+  ],
+  "posting": "lever:oscarhealth-doesnotexist:00000000-0000-4000-8000-00000000f00d",
+  "id": "lever:oscarhealth-doesnotexist:00000000-0000-4000-8000-00000000f00d#new"
+ },
+ {
+  "type": "location",
+  "statement": "Alex can do this job from Boston without moving.",
+  "value": {
+   "label": "supported",
+   "conflict": false
+  },
+  "route": "filter v1.1 rule 3 (js3/filtering.py) via js3/claims.py",
+  "quotes": [
+   {
+    "field": "location",
+    "quote": "Boston, MA"
+   },
+   {
+    "field": "offices",
+    "quote": "Boston, MA"
+   }
+  ],
+  "supporting": [
+   {
+    "field": "location",
+    "quote": "Boston, MA"
+   },
+   {
+    "field": "offices",
+    "quote": "Boston, MA"
+   }
+  ],
+  "contradicting": [],
+  "posting": "lever:oscarhealth-doesnotexist:00000000-0000-4000-8000-00000000f00d",
+  "id": "lever:oscarhealth-doesnotexist:00000000-0000-4000-8000-00000000f00d#location"
+ },
+ {
+  "type": "sponsorship",
+  "statement": "The posting says nothing about work authorization or sponsorship.",
+  "value": {
+   "stated": false
+  },
+  "route": "sponsorship-term sentence search over the parsed ad, outside the benefits text",
+  "quotes": [],
+  "searched_terms": [
+   "sponsor",
+   "sponsorship",
+   "visa",
+   "H-1B",
+   "H1B",
+   "work authorization",
+   "authorized to work",
+   "employment authorization"
+  ],
+  "posting": "lever:oscarhealth-doesnotexist:00000000-0000-4000-8000-00000000f00d",
+  "id": "lever:oscarhealth-doesnotexist:00000000-0000-4000-8000-00000000f00d#sponsorship"
+ },
+ {
+  "type": "pay",
+  "statement": "The posting states no pay.",
+  "value": null,
+  "route": "JS3's pay sentence (js3/claims.PAY_RE)",
+  "quotes": [],
+  "searched_terms": [
+   "PAY_RE"
+  ],
+  "posting": "lever:oscarhealth-doesnotexist:00000000-0000-4000-8000-00000000f00d",
+  "id": "lever:oscarhealth-doesnotexist:00000000-0000-4000-8000-00000000f00d#pay"
+ }
+]

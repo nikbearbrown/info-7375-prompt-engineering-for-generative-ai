@@ -1,0 +1,149 @@
+test_replaying_2026_11_25_after_day_2_reverts_nothing (tests.test_js4_review_fixes.Finding1OlderObservations.test_replaying_2026_11_25_after_day_2_reverts_nothing) ... FAIL
+test_the_store_refuses_an_older_observation_replacing_a_newer_one (tests.test_js4_review_fixes.Finding1OlderObservations.test_the_store_refuses_an_older_observation_replacing_a_newer_one) ... FAIL
+test_E9_fails_on_the_T2_version_even_with_a_compare_record (tests.test_js4_review_fixes.Finding2And10WhatVerifySees.test_E9_fails_on_the_T2_version_even_with_a_compare_record) ... FAIL
+test_a_version_that_drops_undeclared_facts_fails_verify (tests.test_js4_review_fixes.Finding2And10WhatVerifySees.test_a_version_that_drops_undeclared_facts_fails_verify)
+T2's lost update: v0002 lost A's 302 postings without listing them in `changed`. ... FAIL
+test_an_edit_to_the_newest_version_fails_verify (tests.test_js4_review_fixes.Finding2And10WhatVerifySees.test_an_edit_to_the_newest_version_fails_verify) ... FAIL
+test_a_fresh_is_not_true_entry_changed_or_dropped_is_caught (tests.test_js4_review_fixes.Finding3CheckReportCoverage.test_a_fresh_is_not_true_entry_changed_or_dropped_is_caught) ... FAIL
+test_a_planted_lookup_count_is_caught (tests.test_js4_review_fixes.Finding3CheckReportCoverage.test_a_planted_lookup_count_is_caught) ... FAIL
+test_a_planted_pay_number_is_caught (tests.test_js4_review_fixes.Finding3CheckReportCoverage.test_a_planted_pay_number_is_caught) ... FAIL
+test_the_real_day_2_report_still_passes (tests.test_js4_review_fixes.Finding3CheckReportCoverage.test_the_real_day_2_report_still_passes) ... ok
+test_a_restriction_elsewhere_fails_even_with_remote_or_us_in_the_same_sentence (tests.test_js4_review_fixes.Finding4LocationInOneSentence.test_a_restriction_elsewhere_fails_even_with_remote_or_us_in_the_same_sentence) ... FAIL
+test_boston_named_with_another_place_still_passes (tests.test_js4_review_fixes.Finding4LocationInOneSentence.test_boston_named_with_another_place_still_passes) ... ok
+test_a_fabricated_quote_with_an_empty_quote_problems_field_fails_E5 (tests.test_js4_review_fixes.Finding7E5ReadsTheBytes.test_a_fabricated_quote_with_an_empty_quote_problems_field_fails_E5) ... FAIL
+test_E7_needs_a_status_and_body_or_an_error_on_every_line (tests.test_js4_review_fixes.Finding9PlanAndCode.test_E7_needs_a_status_and_body_or_an_error_on_every_line) ... FAIL
+test_P0_refuses_a_step_with_a_permission_that_is_not_granted (tests.test_js4_review_fixes.Finding9PlanAndCode.test_P0_refuses_a_step_with_a_permission_that_is_not_granted) ... ERROR
+
+======================================================================
+ERROR: test_P0_refuses_a_step_with_a_permission_that_is_not_granted (tests.test_js4_review_fixes.Finding9PlanAndCode.test_P0_refuses_a_step_with_a_permission_that_is_not_granted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/tests/test_js4_review_fixes.py", line 175, in test_P0_refuses_a_step_with_a_permission_that_is_not_granted
+    self.assertEqual(plan.check_permissions(p), [])
+                     ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'js4.plan' has no attribute 'check_permissions'
+
+======================================================================
+FAIL: test_replaying_2026_11_25_after_day_2_reverts_nothing (tests.test_js4_review_fixes.Finding1OlderObservations.test_replaying_2026_11_25_after_day_2_reverts_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/tests/test_js4_review_fixes.py", line 62, in test_replaying_2026_11_25_after_day_2_reverts_nothing
+    self.assertEqual(reverted, [], r.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['greenhouse:klaviyo:7685123003', 'greenho[942 chars]c49'] != []
+
+First list contains 26 additional elements.
+First extra element 0:
+'greenhouse:klaviyo:7685123003'
+
+Diff is 1072 characters long. Set self.maxDiff to None to see it. : run replay-after-day2 (SEEDED): exit incomplete; notes final v0006; check-report passed
+  watcher A: written, wrote v0005, loop exit finished
+  watcher B: written, wrote v0006, loop exit incomplete
+  oscar                      A ok       fetched 178  new 0  not listed 6  gone 0  returned 3
+  klaviyo                    A ok       fetched 124  new 0  not listed 5  gone 0  returned 4
+  palantir                   B ok       fetched 305  new 0  not listed 1  gone 0  returned 7
+  linear                     B ok       fetched 30  new 0  not listed 0  gone 0  returned 0
+  oscarhealth-doesnotexist   B failed   fetched None  new None  not listed None  gone 0  returned None
+  whoop                      B empty    fetched 0  new None  not listed None  gone 0  returned None
+  kept postings: 5; fresh-is-not-true cases: 0; flagged texts: 0
+  report: runs/replay-after-day2/report.md
+
+
+======================================================================
+FAIL: test_the_store_refuses_an_older_observation_replacing_a_newer_one (tests.test_js4_review_fixes.Finding1OlderObservations.test_the_store_refuses_an_older_observation_replacing_a_newer_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/tests/test_js4_review_fixes.py", line 41, in test_the_store_refuses_an_older_observation_replacing_a_newer_one
+    with self.assertRaises(store.BadProposal) as e:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: BadProposal not raised
+
+======================================================================
+FAIL: test_E9_fails_on_the_T2_version_even_with_a_compare_record (tests.test_js4_review_fixes.Finding2And10WhatVerifySees.test_E9_fails_on_the_T2_version_even_with_a_compare_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/tests/test_js4_review_fixes.py", line 82, in test_E9_fails_on_the_T2_version_even_with_a_compare_record
+    self.assertNotEqual(edges.E9(tmp, "B", HERE), [])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] == []
+
+======================================================================
+FAIL: test_a_version_that_drops_undeclared_facts_fails_verify (tests.test_js4_review_fixes.Finding2And10WhatVerifySees.test_a_version_that_drops_undeclared_facts_fails_verify)
+T2's lost update: v0002 lost A's 302 postings without listing them in `changed`.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/tests/test_js4_review_fixes.py", line 71, in test_a_version_that_drops_undeclared_facts_fails_verify
+    self.assertTrue(any("v0002" in p and "not in its changed list" in p for p in problems), problems)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_an_edit_to_the_newest_version_fails_verify (tests.test_js4_review_fixes.Finding2And10WhatVerifySees.test_an_edit_to_the_newest_version_fails_verify)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/tests/test_js4_review_fixes.py", line 93, in test_an_edit_to_the_newest_version_fails_verify
+    self.assertTrue(any("v0001" in x and "attempt record" in x for x in s.verify()), s.verify())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_a_fresh_is_not_true_entry_changed_or_dropped_is_caught (tests.test_js4_review_fixes.Finding3CheckReportCoverage.test_a_fresh_is_not_true_entry_changed_or_dropped_is_caught)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/tests/test_js4_review_fixes.py", line 127, in test_a_fresh_is_not_true_entry_changed_or_dropped_is_caught
+    self.assertTrue(any("fresh" in f for f in self.planted(edit)))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_a_planted_lookup_count_is_caught (tests.test_js4_review_fixes.Finding3CheckReportCoverage.test_a_planted_lookup_count_is_caught)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/tests/test_js4_review_fixes.py", line 121, in test_a_planted_lookup_count_is_caught
+    self.assertTrue(any("lookups" in f for f in self.planted(edit)))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_a_planted_pay_number_is_caught (tests.test_js4_review_fixes.Finding3CheckReportCoverage.test_a_planted_pay_number_is_caught)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/tests/test_js4_review_fixes.py", line 115, in test_a_planted_pay_number_is_caught
+    self.assertTrue(any("pay" in f for f in self.planted(edit)))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_a_restriction_elsewhere_fails_even_with_remote_or_us_in_the_same_sentence (tests.test_js4_review_fixes.Finding4LocationInOneSentence.test_a_restriction_elsewhere_fails_even_with_remote_or_us_in_the_same_sentence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/tests/test_js4_review_fixes.py", line 143, in test_a_restriction_elsewhere_fails_even_with_remote_or_us_in_the_same_sentence
+    self.assertEqual(checks.verify(c, ctx(job))["result"], "failed", s)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'verified' != 'failed'
+- verified
++ failed
+ : This is a remote role, but you must reside within commuting distance of NYC.
+
+======================================================================
+FAIL: test_a_fabricated_quote_with_an_empty_quote_problems_field_fails_E5 (tests.test_js4_review_fixes.Finding7E5ReadsTheBytes.test_a_fabricated_quote_with_an_empty_quote_problems_field_fails_E5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/tests/test_js4_review_fixes.py", line 167, in test_a_fabricated_quote_with_an_empty_quote_problems_field_fails_E5
+    self.assertNotEqual(edges.E5(tmp, "A", HERE), [])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] == []
+
+======================================================================
+FAIL: test_E7_needs_a_status_and_body_or_an_error_on_every_line (tests.test_js4_review_fixes.Finding9PlanAndCode.test_E7_needs_a_status_and_body_or_an_error_on_every_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js4/fall-2026/shreyash-y/js4-plan-evidence-memory/tests/test_js4_review_fixes.py", line 187, in test_E7_needs_a_status_and_body_or_an_error_on_every_line
+    self.assertNotEqual(edges.E7(tmp, "B", HERE), [])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] == []
+
+----------------------------------------------------------------------
+Ran 14 tests in 6.174s
+
+FAILED (failures=11, errors=1)
