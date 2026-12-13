@@ -2,10 +2,11 @@
 
 **Author:** Prasad Shinde · **Written:** 2026-12-12, before the final's build.
 The final starts from JS5's commit c292bad (FINAL-CP1 13e0645a), cut to 137 files (FINAL-CP2 161a2f59). CONTRACT.md carries forward unchanged; this file is the final's contract, so the 126 KB CONTRACT.md gains no more amendments. 7 working days left; Sun Dec 20 is buffer.
+Added 2026-12-13: the factual lines in §§2, 3 and 6 come from Claude's (Claude.ai) notes of 2026-12-12, checked by me against the folder before committing.
 
 ## §1 Scope freeze
 The final adds exactly: approval only on the command line, never through MCP; stale-write rejection between two live writers; the sealed-set evaluation; the prefers/requires example; packet claims that cite persona fields; the README; numbers anyone can recompute; labeled test fixtures; the decision log; the demo; STRANGER-RUN.md.
-It does not add, and doesn't claim: submitting anything, emailing anyone, a real résumé, or a model call inside the agent. Film item 6 (compare one posting across approaches) is out; the evaluation already compares rules-only against rules-plus-judge across the sealed set.
+It does not add, and doesn't claim: submitting anything, emailing anyone, a real résumé, or a model call inside the agent. Film item 6 (compare one posting across approaches) is out: related work is covered in the packet's brief from the film's research, and the remaining days go to the evaluation; a same-posting comparison against other tools is named as future work.
 
 ## §2 The gate inside MCP
 Today tools/mcp_server.py offers one tool, score_posting (FILTER v2); its server name is still "js3-filter-tool-score", and it writes only its own transcript. Test F5 shows "approve" is an unknown tool. Test F4 pins the server's hash (df5649ee…) and forbids importing tools.gate, tools.approve or tools.propose.
@@ -21,16 +22,17 @@ A packet holds: the posting's board, id, title, location and URL; the evidence l
 Code checks: the cited field exists, and any value quoted from it matches resume_persona.json exactly. Only I judge: whether the claim is a fair reading of that field.
 "Handoff" means exactly: the approved packet's bytes are copied to outbox/<fingerprint>.md and a receipt line is appended to outbox/receipts.tsv. Nothing leaves this folder; I take it from the outbox myself.
 A changed field blocks handoff and leaves a receipt showing the field, its approved and presented values, both fingerprints, and the time — the JS5 receipt shape (APPROVAL.md §4).
+outbox/ is written only by the handoff command; it joins approvals.tsv on GATE.md §5's never-write list for the agent and the MCP server, and appears on the action-surface map.
 
 ## §4 Two live writers
 Stale-write rejection: agent/memory.py, lines 253 and 262. JS4 showed it only in seeded runs and lost 0.5 for that.
-"Live" means: two agent processes running at once, both having read state version 4, each attempting its state write. I expect: the first write lands as version 5; the second is rejected as stale, its run ends incomplete, and no partial state or notes entry from it survives.
+Live' means two agent processes running at once, both having read the same state version, each attempting its state write. I expect: the first write lands as the next version; the second is rejected as stale, its run ends incomplete, and no partial state or notes entry from it survives. The demo prints the state version each run read; if the two runs did not overlap, the demo is rerun, not reported.
 
 ## §5 Evaluation
 The pool is the 20 sealed postings, defined before labeling. Both the labeling tool and the judge-chat tool need a "final" mode. Hand-verdict rules: FILTER.md §5, version 2.1 (which clarified that years under "Preferred qualifications" don't count against a posting, SEAL.md §10). A posting I cannot label is marked unclear, counted in every denominator, and never counted as a fit or a miss; no posting is excluded after labeling begins.
 Baseline: rules only. Full: rules plus the judge, which sees every posting the rules kept and every posting in the rejection sample, so a rules-miss the judge catches is measurable. The judge prompt is frozen as v1 and saved in eval/ before labeling begins; any change after that is v2 and the evaluation restarts. Judge chats as JS1 ran them: a fresh incognito chat per posting, replies saved byte for byte (save_reply.py), scored by the §6 validator (score_replies.py).
 I report fits missed and non-fits kept, for baseline and full, with every denominator shown — of 20, of fits, of non-fits. If the pool shows no fits, I report that the pool shows none, and the kept-counts and trap results carry the evaluation.
-Rejection sample: 15 random rows, seed and ids saved, drawn from postings whose bodies are committed; plus 5 risky cases, postings the rules rejected on exactly one condition.
+Rejection sample: up to 15 random rows drawn from the sealed postings the rules rejected, seed and ids saved, or all of them if fewer exist; plus up to 5 risky cases from the same pool, postings the rules rejected on exactly one condition.
 At least five failure cases, including the professor's two (prefers vs. requires; the stale-approval swap), plus a Staff-title false friend, hidden instructions in posting text, and an empty board reported as empty — each with its right answer written before it runs.
 
 ## §6 The seal
@@ -38,8 +40,8 @@ final_heldout_ids.tsv: SHA-256 62174255dd3f66f80568af2a846f374d9d9494f439b4a3d3c
 The chat rule is the same as SEAL.md §8's rule for JS3's set: nothing from the set is pasted into any chat until the labels' hash is committed. The refusals (MCP server and gate) are lifted for the evaluation command only, only after the labels' hash is committed.
 
 ## §7 Environment
-Python: the check is fixed so 3.11 works (DECISIONS.md D3); the README claim follows the fix and its test.
-tools/seal_draw.py reads ../js1-contract-and-watch/ and ../js2-loop-tools-diff/. The README declares the sibling folders with exact paths; the demo and tests run without them on shipped constructed data.
+Python: the check will be fixed so 3.11 works (DECISIONS.md D3); the README claim follows the fix and its test.
+tools/seal_draw.py reads ../js1-contract-and-watch/ and ../js2-loop-tools-diff/. The README declares the sibling folders with exact paths; the tests run without them — checked at 255b1d98 with no sibling folders present, all 693 pass — and the demo will run without them on shipped constructed data.
 
 ## §8 Who does what
 I write: the contract, the expected outcomes, the premortem, the blind labels, the decision log, the audit-note rulings and Gap Account, the decision and transfer reflection, STRANGER-RUN.md, the sign-off and FRICTIONAL.md.

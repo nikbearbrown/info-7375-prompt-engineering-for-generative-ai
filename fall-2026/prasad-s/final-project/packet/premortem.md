@@ -1,4 +1,5 @@
 # premortem — packet
+Added 2026-12-13: candidate failures and their evidence from Claude's notes of 2026-12-12; the pick is mine.
 
 It's Dec 20 and the final failed. The failure: a packet claim cites a real persona field but says something false. The persona has seven fields — name, email, phone, target_titles, skills, locations, max_years_required — no work authorization, no experience. Code checks that the cited field exists and that quoted values match; it cannot check that the claim is a fair reading of the field. A claim like "authorized to work in the US" citing locations, or "three years of product experience" citing max_years_required, passes every code check and reads well. That is the one failure in the new parts that no test catches by construction.
 

@@ -1,13 +1,14 @@
 # DECISIONS.md
+Added 2026-12-13: options and evidence from Claude's notes of 2026-12-12; the choices and reasons are mine.
 
 ## D0 — 2026-12-12 — copy from the commit, not the disk
-The final-project folder was created with `git archive` from JS5's commit c292bad, not copied from disk. A disk copy would have brought in .DS_Store and the ignored board files. The staged tree 8afe833c equals c292bad's JS5 tree (FINAL-CP1, commit 13e0645a), which proves the copy is exact.
+The final-project folder was created with `git archive` from JS5's commit c292bad, not copied from disk. A disk copy would have brought in .DS_Store and the ignored board files. The staged tree 8afe833c equals c292bad's JS5 tree (FINAL-CP1, commit 13e0645a), which proves the copy is exact. Copying from the commit was Claude's recommendation.
 
 ## D1 — 2026-12-12 — the cut (FINAL-CP2)
 Options: A, leave the JS4/JS5 records in JS5's folder and link to them by permalink; B, one history/ folder inside the final; C, keep everything.
 Evidence: no test needs the records — only GATE.md §2 is checked by a test. The cut took the folder from 367 to 137 files and from 14.5 to 5.1 MB. Comments in the code cite the specs, so the specs stay. A grader's agent reads the README and follows links.
 A was Claude's recommendation; I chose it. Trade-off: the zip no longer contains JS5's records.
-A over B because the records are already graded where they sit in JS5's folder; copying them into a history/ folder duplicates 230 files to save a grader one click, and the README's permalinks make that click reliable. I'd switch if a link target couldn't be pinned to a commit.
+A over B because the records are already submitted where they sit in JS5's folder; copying them into a history/ folder duplicates 230 files to save a grader one click, and the README's permalinks make that click reliable. I'd switch if a link target couldn't be pinned to a commit.
 Commit 161a2f59; 230 files removed; 693 tests OK.
 
 ## D2 — 2026-12-12 — keep state version 4 and notes.md
@@ -17,6 +18,6 @@ Claude's recommendation; I chose it.
 Continuity is the claim: the loop has memory across assignments, and resetting it would hide the thing JS4 built. I'd switch if the stranger run couldn't be made deterministic with v4 shipped.
 
 ## D3 — 2026-12-12 — the Python claim
-Facts: 3.11.18 fails one test (test_hand_and_heldout_cannot_be_combined). 3.12.16 and 3.13.18 pass on Linux; 3.13.17 and 3.16.0a1 pass on my Mac. 3.9.6 gives 41 errors and 1 failure. The likely cause is a change to Python's argument parser in 3.12.
+Facts: 3.11.18 fails one test (test_hand_and_heldout_cannot_be_combined). 3.12.16 and 3.13.18 pass on Linux; 3.13.17 and 3.16.0a1 pass on my Mac. 3.9.6 gives 41 errors and 1 failure. The likely cause is a change to Python's argument parser in 3.12. The 3.11 failure came from Claude's experiment in a Linux scratch copy.
 Options: (a) say "3.12 or later"; (b) add an explicit check so 3.11 works — a small build and a test.
 I chose (b). A stranger on 3.11 shouldn't fail a demo over an argument-parser change; the fix is small and gets a test.
