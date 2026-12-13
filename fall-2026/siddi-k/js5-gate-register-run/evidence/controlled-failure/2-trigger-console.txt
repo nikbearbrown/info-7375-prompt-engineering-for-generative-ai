@@ -1,0 +1,18 @@
+2026-12-13 07:50:10 EST
+SEEDED RUN: runs/2026-12-13T11-29-30Z/js5/proposal-after-change.json is a copy of the approved proposal with stripe:8243617 liveness changed live -> gone (Siddi's choice, 07:49 ET).
+$ python -m js5 check 2026-12-13T11-29-30Z --proposal runs/2026-12-13T11-29-30Z/js5/proposal-after-change.json
+APPROVAL COUNTS: approved by Siddi Kommuri at 2026-12-13T12:48:21+00:00 for fingerprint b5cfb8ab70b2
+exit 0
+$ python -m js5 release 2026-12-13T11-29-30Z --proposal runs/2026-12-13T11-29-30Z/js5/proposal-after-change.json
+APPROVAL COUNTS: approved by Siddi Kommuri at 2026-12-13T12:48:21+00:00 for fingerprint b5cfb8ab70b2
+released 2 postings -> runs/2026-12-13T11-29-30Z/js5/released-b5cfb8ab70b2.json
+exit 0
+$ python check/fingerprint_check.py runs/2026-12-13T11-29-30Z/js5/proposal-after-change.json
+proposal file:            runs/2026-12-13T11-29-30Z/js5/proposal-after-change.json
+fingerprint stored in it: b5cfb8ab70b23479ac5739e615c4530e841efda3932fbd130b097e50bb526f06
+fingerprint recomputed:   816912516eef6471b482a6577ed67a9685c72ed7f5214bfbed52571e85daae02
+approved fingerprint:     b5cfb8ab70b23479ac5739e615c4530e841efda3932fbd130b097e50bb526f06  (Siddi Kommuri, 2026-12-13T12:48:21+00:00)
+CAUGHT: the approved fingerprint does not match the evidence in this file; the approval cannot authorize it
+  note: the file's own 'fingerprint' field is stale; it does not match the file's contents
+  changed: stripe:8243617 liveness: 'live' -> 'gone'
+exit 1
