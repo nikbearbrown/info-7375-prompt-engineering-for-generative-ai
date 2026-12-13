@@ -9,6 +9,7 @@
 - run_seeded: SEEDED postings written to fool the agent, run offline through the same filter and authorization verdict.
 """
 import re
+from pathlib import Path
 
 from . import filter as flt, gate, snapshot
 
@@ -67,12 +68,17 @@ def pool_skip_rate(snap_dir, proposal):
             "by_stage": by}
 
 
+def snapshot_label(d):
+    """The snapshot a verdict came from, by name, never as a local absolute path."""
+    return f"snapshot/{Path(d).name}"
+
+
 def evaluate_set(entries, snap_dirs, lookup):
     """snap_dirs: newest first; each posting is judged from the newest snapshot that still lists it."""
     index = {}
     for d in reversed(list(snap_dirs)):
         for p, r in results(d):
-            index[key(p)] = (p, r, str(d))
+            index[key(p)] = (p, r, snapshot_label(d))
     out, not_skipped, by_cat = [], [], {}
     for e in entries:
         k = e["key"]
