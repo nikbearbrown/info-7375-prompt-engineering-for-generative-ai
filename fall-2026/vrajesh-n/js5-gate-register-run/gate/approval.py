@@ -103,7 +103,8 @@ def revoke(root, fp, who, now):
 
 
 def _sources(root, p):
-    """Independent re-read of each item against its raw file (earlybird.verify readers, not the proposal builder)."""
+    """Re-read each item against its raw file. This catches tampering and non-determinism. It is NOT independent of the rule:
+    it re-judges with the same rule.judge and claims.label_claims the proposal builder used, so a bug in R1-R5 passes here."""
     refuse, escalate = [], []
     cache = {}
     resume = load_resume(Path(root) / "data" / "resume" / f"{p['scope']['persona']}.example.json")
@@ -170,6 +171,19 @@ def decide(root, p, rec, rechecks, now):
             refuse.append(f"scope: {item_key(it)} is on a board outside the approved scope")
     if now >= _parse(p["expires_at"]):
         refuse.append(f"expired at {p['expires_at']}")
+    elif (_parse(p["expires_at"]) - now).total_seconds() > lim["expiry_hours"] * 3600:
+        refuse.append(f"expiry {p['expires_at']} is further out than the {lim['expiry_hours']}-hour limit")
+    day = p["scope"].get("day", "")
+    try:
+        age = (now.date() - datetime.strptime(day, "%Y-%m-%d").date()).days
+    except ValueError:
+        age = None
+        refuse.append(f"scope.day {day!r} is not a date")
+    if age is not None and age > lim["max_snapshot_age_days"]:
+        refuse.append(f"stale: the listings are from {day}, {age} days old; the limit is {lim['max_snapshot_age_days']}")
+    for it in p["items"]:
+        if f"/raw/{day}/" not in "/" + it["source"]["path"].replace("\\", "/"):
+            refuse.append(f"scope.day {day} does not match the source path of {item_key(it)}: {it['source']['path']}")
 
     accepted = set()
     if rec is None:
@@ -177,6 +191,10 @@ def decide(root, p, rec, rechecks, now):
     else:
         if rec.get("approver") not in approvers(root):
             refuse.append(f"approver {rec.get('approver')!r} is not allowed to approve")
+        if rec.get("schema") != "js5-approval/1":
+            refuse.append(f"approval record schema {rec.get('schema')!r} is not one this gate knows")
+        if rec.get("decision") != "approve":
+            refuse.append(f"approval record decision is {rec.get('decision')!r}, not 'approve'")
         if rec.get("fingerprint") != fp:
             refuse.append("fingerprint mismatch: the proposal is not the one that was approved")
         revoked = root / "approvals" / "revoked.json"

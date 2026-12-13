@@ -56,12 +56,24 @@ def c7():
 
 
 def c8():
-    t = T("review/6-green-final.txt")
-    return "Ran 40 tests" in t and t.rstrip().endswith("OK")
+    t = T("review/8-green-after-audit.txt")
+    return "Ran 48 tests" in t and t.rstrip().endswith("OK")
 
 
 def c9():
-    return "16 of 16 mutations caught" in T("review/5-mutation-checks.txt")
+    return "24 of 24 mutations caught" in T("review/5-mutation-checks.txt")
+
+
+def c13():
+    t = T("review/8-green-after-audit.txt")
+    names = ("test_a_snapshot_older_than_the_limit", "test_scope_day_must_match", "test_an_expiry_further_out_than_the_limit")
+    return all(re.search(n + r".*\.\.\. ok", t) for n in names) and '"max_snapshot_age_days": 14' in T("gate/limits.json")
+
+
+def c14():
+    rows = [r for r in J("results/eval-results.json") if r["group"] in "ABCDEF"]
+    fooled = [r["id"] for r in rows if r["final"] == "keep"]
+    return len(rows) == 44 and len(fooled) == 10 and "B-06" in fooled
 
 
 def c11():
@@ -69,7 +81,7 @@ def c11():
 
 
 def c12():
-    t = T("review/6-green-final.txt")
+    t = T("review/8-green-after-audit.txt")
     return all(re.search(name + r".*\.\.\. ok", t) for name in ("test_changing_one_posting_changes_the_fingerprint", "test_one_posting_changed_after_the_yes_is_refused"))
 
 
@@ -82,10 +94,12 @@ CLAIMS = [
     ("C6", "gate REFUSED the stale shortlist, the old approval did not cover the recovery, a new approval and recheck gave APPROVED (stand-in approvals)",
      ["controlled-failure/failure-record.txt", "controlled-failure/trigger.py"], c6),
     ("C7", "8 of 10 real shortlist items live on 2026-12-13, 2 not rechecked", ["results/live-recheck-real-shortlist.txt"], c7),
-    ("C8", "40 gate tests pass", ["review/6-green-final.txt", "tests/test_gate.py"], c8),
-    ("C9", "16 of 16 mutations caught", ["review/5-mutation-checks.txt", "scripts/mutation_check.py"], c9),
+    ("C8", "48 gate tests pass", ["review/8-green-after-audit.txt", "tests/test_gate.py"], c8),
+    ("C9", "24 of 24 mutations caught", ["review/5-mutation-checks.txt", "scripts/mutation_check.py"], c9),
     ("C11", "the predicted 2 to 4 dead postings was wrong: 1 found", ["controlled-failure/PREDICTION.md", "controlled-failure/failure-record.txt"], c11),
-    ("C12", "one changed posting changes the fingerprint and voids the approval", ["review/6-green-final.txt", "tests/test_gate.py"], c12),
+    ("C12", "one changed posting changes the fingerprint and voids the approval", ["review/8-green-after-audit.txt", "tests/test_gate.py"], c12),
+    ("C13", "after the review, the gate refuses listings older than 14 days, a scope.day that does not match its sources, and an expiry beyond 24 hours", ["review/8-green-after-audit.txt", "gate/limits.json"], c13),
+    ("C14", "10 of 44 traps fooled the rule (B-06, group E, three fictional phrasings), not only the 6 in group E", ["results/eval-results.json"], c14),
     ("O1", "REMOVED: 'every shortlisted job is live'", [], None),
 ]
 

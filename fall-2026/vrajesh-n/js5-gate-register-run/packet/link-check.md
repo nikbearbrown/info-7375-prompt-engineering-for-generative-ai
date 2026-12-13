@@ -16,7 +16,7 @@
 | 04-plan.md | Red before code | `../review/1-red-before-code.txt` | "No module named 'gate'" | ok |
 | 05-gates.md | Approval predicate | `../APPROVAL.md` | "The approval predicate: when a yes counts" | ok |
 | 05-gates.md | The verifier, JS4 | `../../js4-plan-evidence-memory/earlybird/verify.py` | "imports nothing" | ok |
-| 05-gates.md | Gate tests | `../tests/test_gate.py` | "test_precedence_a_dead_posting_beats_a_deferral" | ok |
+| 05-gates.md | Gate tests | `../tests/test_gate.py` | "test_an_escalation_beats_a_deferral" | ok |
 | 06-premortem.md | JS4 premortem as written | `../../js4-plan-evidence-memory/PLAN.md` | "the two workers will lose each other's notes" | ok |
 | 06-premortem.md | JS4 premortem triggered | `../../js4-plan-evidence-memory/results/premortem-triggered.txt` | "LOST UPDATE" | ok |
 | 06-premortem.md | JS5 prediction, committed before the trigger | `../controlled-failure/PREDICTION.md` | "I expect 2 to 4 of the 10 to answer 404" | ok |
@@ -24,7 +24,7 @@
 | 07-evidence.md | JS4 evidence matrix | `../../js4-plan-evidence-memory/evidence-matrix.md` | "Tool evidence matrix" | ok |
 | 07-evidence.md | Evaluation results | `../results/eval-results.md` | "Items the agent kept but should have skipped" | ok |
 | 07-evidence.md | Claim graph | `../claim-graph.md` | "UNSUPPORTED" | ok |
-| 07-evidence.md | Mutation checks | `../review/5-mutation-checks.txt` | "16 of 16 mutations caught" | ok |
+| 07-evidence.md | Mutation checks | `../review/5-mutation-checks.txt` | "24 of 24 mutations caught" | ok |
 | 08-artifact.md | The proposal and its report | `../proposals/proposal-2026-12-05.json` | "not_reviewed" | ok |
 | 08-artifact.md | Live recheck of the real shortlist | `../results/live-recheck-real-shortlist.txt` | "'live': 8" | ok |
 

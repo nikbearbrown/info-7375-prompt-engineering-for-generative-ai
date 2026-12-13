@@ -81,3 +81,14 @@ Apply, email, message, log in; accept an approval from anyone not in `approvers.
 1. **Expiry of 24 hours and 10 items.** Keep, or change? Both are limits only you can set.
 2. **Escalation target.** You chose "a named TA or classmate". Name the role (not private details) and tell me how they agreed. Until that is recorded in REGISTER.md, the gate treats ESCALATED as "stop and hand off in writing to Vrajesh" and does not claim a second person was involved.
 3. **Accepting "not rechecked" items.** Should you ever be allowed to approve an Ashby posting that could not be rechecked, or should the gate always defer those? (Recommended: allow, but only with a written per-item acceptance in the approval record.)
+
+## 9. Amendments after the independent review (2026-12-13)
+
+Sections 1 to 8 above are the v1 committed before any gate code (`e97c862c`) and are left as written. These changes came later, from `audit/reviewer-findings.md` and from building the gate:
+
+- **Precedence.** When several things are true the answer is REFUSED, then ESCALATED, then DEFERRED, then APPROVED. A proposal over the attention limit is REFUSED, not trimmed by the gate (the builder does the trimming).
+- **Predicate 4 (scope and day), now enforced.** v1 promised "the board day equals `scope.day`" but the first build checked only the board list. The gate now also refuses when `scope.day` does not match the day in every item's source path, and when the listings are more than 14 days old at decision time (`max_snapshot_age_days` in `gate/limits.json`; 14 is a declared limit, not a measured one). The first build did not catch a 42-day-old snapshot stamped with a fresh date; only the live check did.
+- **Expiry.** An expiry more than 24 hours out at decision time is refused, so a far-future expiry cannot be slipped in.
+- **Approval record.** `schema` must be `js5-approval/1` and `decision` must be `approve`, on top of the self-hash.
+- **Attention budget.** 10 items and "about 2 minutes each" in section 6 are an assumption I declared, not a measurement.
+- **Not enforced.** "Only a person can approve" is a terminal check plus a name list. There is no signature, so anyone who can write files in this folder can write an approval record. The gate's re-read of each posting reuses the rule code that built the proposal; only the live lookup is independent of it.

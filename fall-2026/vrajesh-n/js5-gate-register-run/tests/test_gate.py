@@ -198,6 +198,50 @@ class Predicate(Base):
         self.assertTrue(any("attention" in r for r in d["reasons"]))
 
 
+class Staleness(Base):
+    """Added after the independent review (audit finding 8): APPROVAL.md promised a day check the first build did not make."""
+    go = Predicate.go
+
+    def test_a_snapshot_older_than_the_limit_is_refused_even_when_the_proposal_is_new(self):
+        import shutil
+        old = "2026-10-20"
+        shutil.copytree(self.root / "data" / "raw" / DAY, self.root / "data" / "raw" / old)
+        p = proposal.build(self.root, old, T0)["proposal"]       # a new proposal over a 54-day-old listing
+        _, _, d = self.go(p=p)
+        self.assertEqual(d["answer"], "REFUSED")
+        self.assertTrue(any("stale" in r for r in d["reasons"]), d["reasons"])
+
+    def test_scope_day_must_match_the_day_of_every_source_file(self):
+        p = self.build()["proposal"]
+        p["scope"]["day"] = "2026-12-12"
+        _, _, d = self.go(p=p)
+        self.assertEqual(d["answer"], "REFUSED")
+        self.assertTrue(any("scope.day" in r for r in d["reasons"]), d["reasons"])
+
+    def test_an_expiry_further_out_than_the_limit_is_refused(self):
+        p = self.build()["proposal"]
+        p["expires_at"] = "2026-12-23T15:00:00Z"
+        _, _, d = self.go(p=p)
+        self.assertEqual(d["answer"], "REFUSED")
+        self.assertTrue(any("expiry" in r for r in d["reasons"]), d["reasons"])
+
+    def test_a_record_that_is_not_an_approve_decision_is_refused_even_with_a_valid_hash(self):
+        def change(p, rec):
+            rec["decision"] = "deny"
+            rec["record_sha256"] = approval.record_hash(rec)
+        _, _, d = self.go(edit=change)
+        self.assertEqual(d["answer"], "REFUSED")
+        self.assertTrue(any("decision" in r for r in d["reasons"]), d["reasons"])
+
+    def test_a_record_with_an_unknown_schema_is_refused(self):
+        def change(p, rec):
+            rec["schema"] = "something-else/9"
+            rec["record_sha256"] = approval.record_hash(rec)
+        _, _, d = self.go(edit=change)
+        self.assertEqual(d["answer"], "REFUSED")
+        self.assertTrue(any("schema" in r for r in d["reasons"]), d["reasons"])
+
+
 class Recheck(Base):
     def test_a_dead_posting_is_refused(self):
         p = self.build()["proposal"]
@@ -318,6 +362,40 @@ class Escalation(Base):
         routes[GH_ONE.format("acme", p["items"][0]["id"])] = 404
         rec = approval.approve(self.root, p, ME, now=T0)
         self.assertEqual(approval.decide(self.root, p, rec, self.check(p, FakeNet(routes)), T0)["answer"], "REFUSED")
+
+
+class Precedence(Base):
+    """Dedicated precedence tests (audit finding 9: M5 was only caught incidentally). REFUSED > ESCALATED > DEFERRED."""
+
+    def cannot_tell_world(self):
+        raw = self.root / "data" / "raw" / DAY / "greenhouse_acme.json"
+        raw.write_bytes(gh_board([gh_job(1, text=""), gh_job(2), gh_job(3)]))
+        return self.build()["proposal"]
+
+    def test_a_dead_posting_beats_an_escalation(self):
+        p = self.cannot_tell_world()
+        routes = {}
+        for it in p["items"]:
+            routes.update(one_ok(self.root, it["id"]))
+        routes[GH_ONE.format("acme", p["items"][1]["id"])] = 404
+        rec = approval.approve(self.root, p, ME, now=T0)
+        d = approval.decide(self.root, p, rec, self.check(p, FakeNet(routes)), T0)
+        self.assertEqual(d["answer"], "REFUSED")
+        self.assertTrue(any("cannot_tell" in r for r in d["reasons"]), "the escalation is still listed")
+
+    def test_an_escalation_beats_a_deferral(self):
+        p = self.cannot_tell_world()
+        d = approval.decide(self.root, p, None, self.check(p, self.live_ok(p)), T0)    # no approval yet = a deferral too
+        self.assertEqual(d["answer"], "ESCALATED")
+
+    def test_an_email_in_the_title_is_escalated_even_when_everything_else_passes(self):
+        raw = self.root / "data" / "raw" / DAY / "greenhouse_acme.json"
+        raw.write_bytes(gh_board([gh_job(1, title="Software Engineer jane.doe@realmail.com"), gh_job(2), gh_job(3)]))
+        p = self.build()["proposal"]
+        rec = approval.approve(self.root, p, ME, now=T0)
+        d = approval.decide(self.root, p, rec, self.check(p, self.live_ok(p)), T0)
+        self.assertEqual(d["answer"], "ESCALATED")
+        self.assertTrue(any("personal contact data" in r for r in d["reasons"]))
 
 
 class AttentionBudget(Base):

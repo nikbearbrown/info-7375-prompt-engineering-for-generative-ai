@@ -13,7 +13,7 @@
 | `config/boards.json` | **public** | Names of the 10 boards (one is a deliberate typo that answers 404) | same | with the project | delete the file |
 | `data/resume/rohan-desai.example.json` | **synthetic** | The fictional persona Rohan Desai (MS student, needs sponsorship). Invented; says so in the file | same | with the project | delete the file |
 | `proposals/*.json`, `results/*`, `reports/*`, `eval/*`, `controlled-failure/*` | **synthetic** (derived) | Outputs computed from the public and synthetic inputs above. They contain quoted posting text, which is public | same | with the project | delete the folders |
-| `approvals/*.json`, `controlled-failure/standin-approvals/*.json` | **synthetic** | Approval records. The ones in this submission were written by scripts as **stand-ins**, not by a person approving; they name the approver `Vrajesh Mathurbhai Nasit`, which is the course submitter's name | same | with the project | delete the files |
+| `controlled-failure/standin-approvals/*.json` (a real `approvals/` folder is created only when a person runs `approve`; none exists in this submission) | **synthetic** | Approval records. The ones in this submission were written by scripts as **stand-ins**, not by a person approving; they name the approver `Vrajesh Mathurbhai Nasit`, which is the course submitter's name | same | with the project | delete the files |
 | `eval/skip-set.json` fictional items F-01 to F-07 | **synthetic** | Seven invented postings (company "Example Corp") | same | with the project | delete |
 | **Vrajesh's real résumé, contacts, tracker, conversation transcripts** | **personal** | Real, about Vrajesh | **only on his machine; not in this folder, not on GitHub, not in the zip** | his choice | his choice |
 
@@ -24,7 +24,7 @@ Saved postings contain 4 company mailboxes (`accommodations@palantir.com`, `acco
 | Question | Answer |
 |---|---|
 | Who decides what the agent may do | Vrajesh Mathurbhai Nasit, alone. The permitted actions are in `earlybird/policy.py` (GET to three public hosts, writes only under `data/raw`, `data/state`, `reports`) and the gate's limits in `gate/limits.json` |
-| Who may approve a shortlist | Only a name in `config/approvers.json`. Today: Vrajesh. Claude, the agent and the workers cannot |
+| Who may approve a shortlist | Only a name in `config/approvers.json`. Today: Vrajesh. Claude, the agent and the workers are not meant to: `approve` refuses without a real console. That is a convention plus a terminal check, not a signature; a script with file access can write a record (the stand-ins in `controlled-failure/` were written that way) |
 | Who can pause it | Vrajesh. `python -m gate pause` writes a `PAUSE` file; while it exists every approval stops counting (tested: `test_pause_file_stops_a_standing_approval`). Deleting the file resumes it, so anyone with write access to the folder can also remove it: this is a convenience brake, not access control |
 | Who can change the limits (10 items, 24 hours, 10 lookups) or the approver list | Only a reviewed commit by Vrajesh. The running agent (the `earlybird` code) has no write access to `config/` or `gate/`: `policy.py` allows its writes only under three data folders |
 
