@@ -1,6 +1,6 @@
 # Fine Print's interface, for the student's contract tests
 
-Claude Code wrote this page on 2026-12-13, before any of these modules existed and before the student's contract and tests. It lists only the functions those tests are expected to call, with the shapes they take and return. The rules behind each answer (which categories count, what a silent posting leads to, how authorization wording is read, which JS5 gate rules carry over) are the student's, in `CONTRACT.md`. The modules will be written to this page after the student's tests are committed and seen failing.
+Claude Code wrote this page on 2026-12-13, before any of these modules existed and before the student's contract and tests. **Changed the same day, after the student's rules arrived at 13:21 EST:** the nine categories of the student's rule 1, the keys of each record's `value`, the shape of Alex's background, the fixed abstention reasons and flags, rule 3's preference check, and the gate's rule 11 limits. Before the change, the page listed six default categories and left the `value` keys to the contract. No module existed at either version. The page lists only the functions those tests are expected to call, with the shapes they take and return. The rules behind each answer (which categories count, what a silent posting leads to, how authorization wording is read, which JS5 gate rules carry over) are the student's, in `CONTRACT.md`. The modules will be written to this page after the student's tests are committed and seen failing.
 
 Everything here is offline: no function on this page opens a connection, and a test never needs Claude. Where the loop would ask Claude, a test passes its own function that returns a reply.
 
@@ -25,31 +25,54 @@ verdict = gate.decide(proposal, fingerprint=..., verdicts=..., acknowledged=(), 
 
 **A record** is what Claude proposes for one category. It is a dict:
 - `kind`: `"record"`;
-- `category`: one of the categories in `CONTRACT.md` (the default list is `experience`, `education`, `early_career`, `work_authorization`, `sponsorship`, `location`);
+- `category`: one of the nine in the student's rule 1, in this order: `experience`, `education`, `graduation_window`, `work_authorization`, `citizenship`, `clearance`, `sponsorship`, `location`, `start_date`;
 - `claim`: one sentence;
 - `quote`: the exact text it rests on;
 - `source_field`: `"title"`, `"location"` or `"description"`;
 - `strength`: `"required"`, `"preferred"`, `"either_or"` or `"not_stated"`;
-- `alternatives`: a list of strings, one per path, for `either_or` (otherwise empty);
-- `value`: a dict whose keys come from `CONTRACT.md`, for example `{"years_min": 3}` or `{"degree": "MS"}`.
+- `alternatives`: for `either_or`, a list of paths. Each path is a dict with any of the keys `degree`, `field`, `years` and `basis` from the table below, for example `[{"degree": "MS", "field": "Computer Science", "years": 2}, {"degree": "PhD"}]`. Otherwise the list is empty;
+- `value`: a dict whose keys depend on the category, as in the table below. It is empty for `either_or`.
 
-**An abstention** is a dict: `kind` `"abstain"`, `category`, `reason`. For sponsorship the reason is exactly `I cannot tell whether this role offers sponsorship.`
+| Category | `value` keys |
+|---|---|
+| `experience` | `years` (a number); `basis`: `"full-time"` (co-ops and internships do not count), `"any"` (the posting counts them) or `"unclear"`; `field` (the kind of experience, as the posting words it) |
+| `education` | `degree`: `"BS"`, `"MS"` or `"PhD"`; `field` (as worded); `or_equivalent`: `true` when the posting accepts equivalent experience instead |
+| `graduation_window` | `earliest`, `latest`: `"YYYY-MM"` or `null` |
+| `work_authorization` | `requires`: `"us_work_authorization"` |
+| `citizenship` | `requires`: `"us_citizen"` or `"us_citizen_or_permanent_resident"` |
+| `clearance` | `requires`: `"active"` or `"able_to_obtain"` |
+| `sponsorship` | `policy`: `"none_now_or_future"`, `"none_at_hire"` or `"offered"` |
+| `location` | `country`: `"US"`, `"non-US"` or `null` (not said, as in "remote" with no country); `setting`: `"onsite"`, `"hybrid"`, `"remote"` or `null` |
+| `start_date` | `date`: `"YYYY-MM-DD"` or `"YYYY-MM"`; `fixed`: `true` when the posting fixes the date |
 
-**Alex's background** is the `background` dict the student writes into `persona/alex_morgan.json`. A test may pass its own dict.
+**An abstention** is a dict: `kind` `"abstain"`, `category`, `reason`. Two reasons are fixed. `not stated` means the posting says nothing on the category. For sponsorship, when the posting says nothing, the reason is exactly `I cannot tell whether this role offers sponsorship.` (rule 5). Any other reason means the wording is unclear.
+
+**Alex's background** is the `background` dict in `persona/alex_morgan.json`. Its values are the student's. A test may pass its own dict with these keys:
+
+| Key | Shape |
+|---|---|
+| `degree` | `{"level": "MS", "field": ..., "graduation": "YYYY-MM"}` |
+| `experience` | `{"full_time_months": n, "coop_months": n, "fields": [...]}` |
+| `location` | `{"lives_in": ..., "country": "US", "relocate": ..., "settings": ["onsite", "hybrid", "remote"]}` |
+| `citizenship` | `{"us_citizen": bool, "permanent_resident": bool}` |
+| `clearance` | `{"active": bool}` |
+| `work_authorization` | `{"status": ..., "opt_start": "YYYY-MM-DD", "opt_end": "YYYY-MM-DD", "stem_opt_eligible": bool}` |
+| `sponsorship` | `{"needed_at_start": bool, "needed_later": bool}` |
+| `earliest_start` | `"YYYY-MM-DD"` |
 
 ## What each call does
 
 **`checks.check_record(record, posting)`** returns `{"ok": bool, "reasons": [...], "flags": [...]}`.
 - `ok` is `False` when the quote is not in the named field, character for character after the HTML is turned into text and runs of whitespace are made one space (JS3's quote check, `jobwatch/evidence.py`). One reason then starts with `quote not found`.
-- `ok` is `False` when a number in `value` does not appear in the quote. The reason starts with `number not in quote`.
-- A quote with "preferred", "nice to have", "bonus" or "plus" recorded as `required` stays `ok` but gets the flag `preferred wording recorded as required`.
+- `ok` is `False` when `value["years"]`, or the `years` of any path in `alternatives`, does not appear in the quote as a number. The reason starts with `number not in quote`.
+- Rule 3: when the word "preferred" is in the quote's sentence, or in the nearest heading above the quote in the posting, and the record says `required`, `ok` stays `True` and the record gets the flag `preferred wording recorded as required`. `decide` never rules Alex out on a record with that flag.
 
 **`decide.decide(resolved, background, *, unresolved=(), ended_by="resolved")`** returns `{"outcome": ..., "reasons": [...], "flags": [...]}`.
 - `resolved` maps each category to a record that passed `check_record`, or to an abstention.
-- `unresolved` lists categories with neither. `ended_by` is how the posting's loop ended: `"resolved"`, `"escalated"`, `"budget-exhausted"`, `"model-error"` or `"refused"`.
+- `unresolved` lists categories with neither. A category in neither counts as `not stated`. `ended_by` is how the posting's loop ended: `"resolved"`, `"escalated"`, `"budget-exhausted"`, `"model-error"` or `"refused"`.
 - `outcome` is `"worth a look"`, `"ruled out"` or `"needs a person"`. Only this function decides it; nothing Claude writes is an outcome.
-- Every abstention appears in `flags`, for example `sponsorship: I cannot tell`.
-- What leads to each outcome is `CONTRACT.md`'s. The design's starting point: a `required` record Alex's background does not meet rules Alex out; an `either_or` record is met when any one path is met; a `preferred` record never rules Alex out; an escalation, a budget stop or an unresolved category means a person decides.
+- Every abstention whose reason is not `not stated` appears in `flags` as `"<category>: <reason>"`, for example `sponsorship: I cannot tell whether this role offers sponsorship.`
+- What leads to each outcome is the student's: rules 2 to 9 of `CONTRACT.md`. An escalation, a budget stop, a model error or an unresolved category means a person decides.
 
 **`policy.check_action(action, state, approval=None)`** returns `None` when the action may run and raises `PolicyDenied` when it may not. `PolicyDenied.rule` names the rule:
 - `action` is one record, abstention, or one of `{"kind": "lookup", "url": ...}`, `{"kind": "escalate", "reason": ...}`, `{"kind": "finish"}`.
@@ -71,7 +94,8 @@ verdict = gate.decide(proposal, fingerprint=..., verdicts=..., acknowledged=(), 
 
 **`gate.decide(proposal, *, fingerprint, verdicts, acknowledged=(), approver, now, root)`** returns `{"accepted": bool, "shortlisted": [...], "deferred": [...], "refused": [...], "reasons": [...]}`.
 - `verdicts` maps `"board key"` to `"approve"`, `"refuse"` or `"defer"`.
-- `acknowledged` lists the `"board key"` postings whose silent sponsorship the approver accepts as unknown.
+- `acknowledged` lists the `"board key"` postings whose unknown sponsorship the approver accepts: silent (rule 5) or unknown for later (rule 8). An approved posting with unknown sponsorship that is not acknowledged is not shortlisted.
+- Rule 11's limits: `approver` must be the sole approver the contract names; a proposal more than 24 hours after `issued_at` is refused (`proposal expired`); an approved posting whose open-status evidence is more than 6 hours before `now` is not shortlisted (`open-status check too old`).
 - When `fingerprint` is not the page's SHA-256 as it is now, `accepted` is `False`, nothing is shortlisted, and one reason starts with `fingerprint differs`.
 - Only an accepted decision writes `shortlist/shortlist.json` under `root`; a test passes a temporary folder. Every decision is appended to `proposals/decisions.jsonl` under `root`.
 
