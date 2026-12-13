@@ -47,6 +47,9 @@ python -B scripts/check_links.py                         # every packet link ope
 | — | TRIGGERED → the gate said **no**; **my refuse** 14:09:15 UTC; restore; **my re-approve** 14:10:12 UTC → **cleared** | | `5745bc3` |
 | 09:11 | **claim graph**: draft with an orphan, then the orphan removed | 12/12 supported | `97cb413`, `33ebf1c` |
 | 09:13–09:31 | the packet; REGISTER.md | | `523032f`, `93b69aa` |
+| 10:55 | **my audit prediction**, committed before the review | | `9b03bb2` |
+| 11:00 | **audit review** by a fresh Claude session | 10 findings + 4 smaller | `15d04f4` |
+| 11:28– | **my judgments and Gap Account**; fixes after the review, each marked in place | findings 1, 2, 3, 5, 7, 8, 9, 10 and the deletion date | `53a1c1b`, `739fdb6`, `80a6c2c`, `b0f4655` |
 
 ## Results (each traced in `claims/GRAPH.md`)
 - The live run evaluated **558** postings (C1) and skipped **99.3%** (C2). **4** reached the shortlist (C3), all at Figma.
@@ -94,7 +97,7 @@ python -B scripts/check_links.py                         # every packet link ope
 |---|---|---|---|
 | APPROVAL.md decisions | me | 2026-12-13, committed 13:48 | `81dc409` |
 | approval of proposal `20261213T135509Z` | **Akshit Verma**, typed in my terminal | 14:02:12 (approve), 14:09:15 (refuse, changed proposal), 14:10:12 (re-approve) | `out/approvals/20261213T135509Z.jsonl` |
-| the audit review | a fresh Claude session; findings judged by me | _(after the review)_ | `review/`, packet/09 |
+| the audit review | a fresh Claude session (`claude -p`, no tools, packet only), 16:00 UTC; **each finding judged by me** | prediction `9b03bb2` before the review; judgments `53a1c1b` | `review/claude_review_20261213T160006Z.md`, packet/09 |
 
 **Not checked:**
 - **The live check on a kept Lever posting:** no Lever posting was kept on 2026-12-13, so the TA's "live check on kept Greenhouse and Lever postings" was met for Greenhouse only.
