@@ -44,3 +44,19 @@ Evidence: the sponsorship fix `0f6c6078` (F3); the R5 decision `6f7353a0`; `eval
 
 Evidence: the first two `approved` events (19:13:11Z, 19:20:56Z) and the third (23:05:41Z, with `entry` and `tty`) in
 `approvals/gate-log.jsonl`; my F12 correction `d7c858ae`; the interactive-only change `b64f0c50`.
+
+## 2026-12-13, decisions and unresolved limitations (typed in chat shortly before 18:32 ET, pasted verbatim by Claude Code)
+
+> I decided not to fix P4 and E6 just to improve the evaluation score. The salary issue and the Engineer II restriction are genuine limitations that should remain visible. I also noticed that the liveness budget of two does not fully support my review budget of five. These are reasons why I chose Narrow instead of Ship.
+
+Evidence: `eval/RESULT-v3.md` (P4 kept, E6 skipped); `config/budgets.json` (`"liveness": {"initial": 2, ...}`) and
+APPROVAL.md A6 (five); the PLANTED attention demo `evidence/attention-overflow-8-2026-12-13T22-16-23Z/`; the decision in
+`packet/transfer-reflection.md`.
+
+## 2026-12-13, approval and accountability (typed in chat shortly before 18:32 ET, pasted verbatim by Claude Code)
+
+> During the F12 review, I initially mixed up assistance with wording, ownership of decisions and execution of commands. I learned that these need to be recorded separately. I made the approval decisions, reviewed the statements and later completed the interactive approval myself. The record should accurately distinguish my contribution from the assistance I received.
+
+Evidence: my F12 ruling and its correction `d7c858ae` (`packet/audit-note.md` §3); the approvals at 19:13:11Z and
+19:20:56Z (commands run by Claude Code) and 23:05:41Z (typed by me) in `approvals/gate-log.jsonl`; the "Who acted"
+column in `packet/plan.md`.
