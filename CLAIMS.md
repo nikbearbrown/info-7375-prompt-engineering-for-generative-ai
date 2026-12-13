@@ -7,7 +7,7 @@ the record that supports it, using the registry in that script. It also flags an
 number, or with every, all, none, never, always, only or each. A report is **clean** only when every claim is supported and nothing
 is unmarked.
 
-## The graph (final report, `out/claims/graph_v11.json`: clean, 20 of 20 supported)
+## The graph (final report, `out/claims/graph_final.json`: clean, 20 of 20 supported)
 
 The final report describes the final run: FILTER v1.5 and the v1.1 gate rules (`out/2026-12-10-v1.5/`). C8–C11 and C14 are events from
 the first run, under the v1.0 rules (`out/2026-12-10/`, `out/seeded/`), and the report says so.
@@ -23,7 +23,7 @@ the first run, under the v1.0 rules (`out/2026-12-10/`, `out/seeded/`), and the 
 - **v5 adds C18:** all four approval times, so none of them appears only in AUDIT.md.
 - `graph_v6.json` is v5 rebuilt after the audit update (no claim changed).
 - **v7 adds C19–C21:** the second controlled failure (FAILURE.md §4–§5), from the 2026-12-12 records.
-- `graph_v8.json`–`graph_v11.json` rebuild v7 after later document edits; v11 runs after the checker learned to skip the byline. No claim changed.
+- `graph_v8.json`–`graph_v11.json` rebuild v7 after later document edits; v11 runs after the checker learned to skip the byline, and `graph_final.json` on the signed version. No claim changed.
 
 ```mermaid
 flowchart LR
@@ -70,7 +70,7 @@ flowchart LR
 | **C19** On 2026-12-12, in a second SEEDED test, one posting's release-time lookup was given a 0.001 s timeout; after 3 attempts the gate answered defer and released nothing, although the other 7 postings answered 200. | `out/seeded/timeout/gate_log.jsonl + lookups_release.jsonl` | `{"answer": "defer", "released": [], "seeded_timeout": {"greenhouse:samsara:7922530": 0.001}, "attempts": 3, "others_live": 7}` | supported |
 | **C20** About 9 minutes later I re-ran the gate myself without the SEEDED option, and it released all 8 on the same proposal and my one approval. | `out/2026-12-12/gate_log.jsonl + approvals.jsonl, out/seeded/timeout/gate_log.jsonl` | `{"minutes_after_defer": 8.7, "released": 8, "same_fingerprint": true, "approvals": 1}` | supported |
 | **C21** Those 3 attempts were recorded as "connection", not "timeout"; after a test-first fix, the same trigger recorded all 3 as "timeout". | `out/seeded/timeout/ and out/seeded/timeout_after_fix/ lookups; git commits e8d739b, 9d1ecdb` | `{"before_fix": ["connection", "connection", "connection"], "after_fix": ["timeout", "timeout", "timeout"], "test_commit_before_fix": true}` | supported |
-| **C12** The full test suite passes. | `the test suite, run now` | `{"ran": "Ran 270 tests in 0.723s", "ok": true}` | supported |
+| **C12** The full test suite passes. | `the test suite, run now` | `{"ran": "Ran 272 tests in 0.740s", "ok": true}` | supported |
 
 ## The orphan claims removed
 
