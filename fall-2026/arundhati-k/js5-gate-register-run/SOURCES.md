@@ -29,7 +29,7 @@
 
 ## Other AI tools
 - **ChatGPT** (2026-12-11): helped me draft and organize the workplace review text in
-  `evidence/workplace/REVIEW-arundhati-2026-12-11.md`. **[ARUNDHATI — which parts were my decision and which were ChatGPT's wording]**
+  `evidence/workplace/REVIEW-arundhati-2026-12-11.md`. The workplace review decisions were mine; I reviewed the findings and decided what to accept, modify, or defer.
 - **ChatGPT** (2026-12-11): the three review predictions in `packet/audit-note.md` §1 — I wrote them; ChatGPT edited
   the wording (my words in chat: "wrote them; ChatGPT edited the wording"). Committed (`a7104187`) before any review ran.
 - **ChatGPT** (2026-12-11): found the Northeastern data-classification sources for REGISTER.md (links carried
@@ -41,7 +41,7 @@
   (labels, retention, §2–5); the decisions in REGISTER are mine. (Answered "Yes" for each in a list I pasted 2026-12-13.)
 - APPROVAL reasons (§1–7): **yes, ChatGPT helped** (Arundhati, 2026-12-13: "yes to all"; this
   replaces the "No evidence of ChatGPT assistance" line in the list I pasted earlier).
-- **[ARUNDHATI]** anything else ChatGPT (or another tool) helped with — which file, what it did
+- In general (my words, 2026-12-13): I did the work and made the decisions myself. ChatGPT helped me where needed with organizing, clarifying, and polishing some of the wording, but the actual experiences, decisions, testing, and final choices were mine.
 
 ## What I did
 I reviewed the workplace classification results, checked the remaining disagreement, and considered the review recommendations. I made the final decisions on what to retain, change, and document based on the evidence.
