@@ -24,13 +24,13 @@ I completed the register and decided to keep the data until grading is complete.
 
 ## Sitting 4 (2026-12-14): review and improvements
 
-I read the review and compared the findings with my predictions and the facts the reviewer could not see. I accepted the genuine findings and marked some as partly genuine. I chose to fix findings #3 and #4 because an old live record should not be trusted and the report should mention when the job was checked.
+I read the review and compared the findings with my predictions and the facts the reviewer could not see. I accepted the genuine findings and marked some as partly genuine. I chose to fix findings #3 and #4 because an old live record should not be trusted and the report should mention when the job was checked. I judged 6 findings as genuine and 4 as partly genuine. I had not thought about how an old live-check record could make the report misleading even if the job was active when it was first checked.
 
 *[Commits, added by Claude Code: my review prediction `36231c6` (before the review); the review `dd4bb49`; my judgments `de44047`; tests for #3/#4 `67fe359`, the fix `6d43333`, my re-runs `610eab1`.]*
 
 ## Sitting 5 (2026-12-14): final decision and sign-off
 
-I decided to NARROW the agent because it can save me time but still makes mistakes when filtering jobs and checking requirements. I would use it to collect and organize job postings, but I would make the final decisions myself. I signed off on this limited use and listed the things that were not checked.
+I decided to NARROW the agent because it can save me time but still makes mistakes when filtering jobs and checking requirements. I would use it to collect and organize job postings, but I would make the final decisions myself. I signed off on this limited use and listed the things that were not checked. The agent kept two FP&A Analyst jobs that I had marked as skip, and the gate refused the original three-job shortlist. This showed me why human review is still necessary and why I chose NARROW.
 
 *[Commit, added by Claude Code: my brief, decision and sign-off `6f48394`.]*
 
