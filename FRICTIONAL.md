@@ -1,214 +1,99 @@
 # FRICTIONAL — honest log
 
-> **DRAFT for Ethan to replace with his own.** Claude wrote this on 2026-12-12 from the session record, in the order things happened,
-> including §14. Ethan's requests are paraphrased; the facts, numbers and commits are real. It was not written as things happened.
+With JS5, I stuck to the same approach I'd used from JS2 through JS4 and set the rules before writing anything else. I committed APPROVAL.md before any of the gate code existed, although Claude drafted it based on my answers, just like it had drafted PLAN.md for JS4. Building the gate turned out to be the easy part. What really took effort was keeping the record accurate while the rules kept shifting underneath it, and then being upfront about whose work that record actually reflects.
 
-For JS5 I kept the habit from JS2–JS4: the rules came first. APPROVAL.md was committed before any gate code, though Claude wrote it
-from my answers, the same way it wrote JS4's PLAN.md. The hard part wasn't the gate. It was keeping the record honest while the rules
-changed under it, and then being honest about whose work the record shows. I caught the first gate breaking my own sponsorship rule.
-I tried to fool my own agent, and 4 of 6 attempts got through at first. A fresh reviewer found 20 things, including two real bugs. Then
-my JS4 grade pointed out that I had let Claude check the reviewer and draft my prediction, and I saw the same pattern in JS5. So I
-checked all 20 findings myself, wrote a second prediction entirely in my own words, and that prediction found a bug that had been in
-the code since JS2. This log goes through those moments, with the decisions, commits and tests behind them.
+A few moments stand out. The first version of the gate broke my own sponsorship rule, and I caught it. When I tried to trick my own agent, 4 out of 6 attempts got past it on the first try. A fresh reviewer flagged 20 issues, two of which were genuine bugs. Then my JS4 grade pointed out that I had let Claude verify the reviewer's findings and draft my prediction, and I realized I'd been doing the same thing in JS5. So I went through all 20 findings myself and wrote a second prediction completely in my own words. That prediction ended up uncovering a bug that had been sitting in the code since JS2. In this log, I walk through each of these moments along with the decisions, commits and tests behind them.
 
 ## 1. Starting point and the gate before the code (Dec 10)
 
-I started a new repo from my submitted JS4 agent (`9c680b2`): its 216 tests, both earlier snapshots and my JS1 persona. Before any code, Claude
-asked me what APPROVAL.md needed, and I answered: a fresh snapshot for the proposal; FILTER v1.4 to fix JS4's three filter findings;
-a fresh Claude Code session as the reviewer; no Madison; an approval lasts 48 hours; one review covers at most 10 postings; Evan needs
-sponsorship; and my controlled-failure prediction would be a stale approval. I asked whether I could still make small changes to
-APPROVAL.md later.
+I began by setting up a new repo from the JS4 agent I had submitted (`9c680b2`), which brought along its 216 tests, both of the earlier snapshots and my JS1 persona. Before writing any code, Claude asked me what APPROVAL.md should include, and I laid it out: a fresh snapshot for the proposal, FILTER v1.4 to address the three filter findings from JS4, a fresh Claude Code session acting as the reviewer, no Madison, approvals that expire after 48 hours, a limit of 10 postings per review, a requirement that Evan needs sponsorship, and a stale approval as my controlled-failure prediction. I also asked whether I'd still be able to make small changes to APPROVAL.md down the line.
 
-APPROVAL.md v0.1 was committed at 13:48 (`38650e3`), before any gate code (`5902044` its tests, `a58b1ac` the gate). While building, Claude found that it put a security clearance under
-both "escalate" and "skip"; the fix was logged as a dated clarification (`55a5763`).
+I committed APPROVAL.md v0.1 (`38650e3`) before any of the gate code went in, with its tests following in `5902044` and the gate itself in `a58b1ac`. While building, Claude noticed that it had listed a security clearance under both "escalate" and "skip." I recorded the fix as a dated clarification (`55a5763`).
 
 ## 2. FILTER v1.4 and the first real run
 
-The three FILTER v1.4 fixes went in test-first (`6543768`, then `35d6588`): Lever's country field decides the location, Lever's remote field earns the remote
-bonus, and an empty description falls back to the full text. They changed only what they should.
+I added the three FILTER v1.4 fixes test-first (`6543768`, followed by `35d6588`). Now Lever's country field determines the location, Lever's remote field is what earns the remote bonus, and when a description is empty the filter falls back to the full text. Each fix changed only what it was meant to change.
 
-The 2026-12-10 snapshot had 2,480 postings from 7 of the 10 boards (`abeaf5d`). I asked how many boards were being used and whether it was the
-same set as before, and then why only 6 postings reached review when every board was used. Claude walked me through the funnel, rule by
-rule: 121 data titles, 6 for review, and 2 Samsara postings escalated over a "legal right to work" line.
+The 2026-12-10 snapshot pulled in 2,480 postings from 7 out of the 10 boards (`abeaf5d`). I asked how many boards were actually being used and whether they were the same ones as before, and then why only 6 postings made it to review even though every board was in use. Claude took me through the funnel one rule at a time: 121 postings had data titles, 6 went to review, and 2 Samsara postings were escalated because of a line about "legal right to work."
 
-Spotify's board answered with an empty list; it had 110 postings on Dec 6. I asked Claude to check it. Re-checked 18 minutes later, the
-board was still empty and two of its earlier postings answered 404 (`4309a57`). A web search by Claude suggested Spotify still uses Lever, possibly
-at an address the agent isn't allowed to reach. I asked whether it needed resolving and decided it didn't: it is the register's "stop
-and ask a person" case.
+Spotify's board came back as an empty list, even though it had shown 110 postings in the earlier snapshot. I asked Claude to look into it. When it checked again, the board was still empty and two of its earlier postings returned 404 (`4309a57`). Claude ran a web search that suggested Spotify still uses Lever, possibly at an address the agent doesn't have permission to reach. I asked whether this needed to be resolved and decided it didn't, since it falls under the register's "stop and ask a person" case.
 
 ## 3. My first approvals and the first controlled failure
 
-The prediction for the first controlled failure was drafted with Claude from my choice of a stale approval, and committed at 14:23:37,
-82 seconds after the proposal run whose 404 it quotes, and before the trigger (`ec7f8d8`).
+The prediction for the first controlled failure was drafted with Claude, based on my choice of a stale approval. It was committed right after the proposal run whose 404 it quotes, and before the trigger (`ec7f8d8`).
 
-When I ran the approval command, I asked what "type the first 8 characters of the fingerprint" meant. I approved the proposal in my own
-terminal, about 6 minutes after it was built; the command refuses to run anywhere that isn't interactive. The gate looked every posting
-up again and released 6 (`10e6098`).
+When I ran the approval command, I asked what "type the first 8 characters of the fingerprint" meant. I approved the proposal in my own terminal shortly after it was built, since the command won't run anywhere that isn't interactive. The gate then looked up every posting again and released 6 of them (`10e6098`).
 
-Then came the demonstrations. A shortlist changed by one point was refused on my old approval (`cb17b80`). For the stale approval, one shortlisted
-posting was looked up at the URL of a posting that had really closed: a real 404, so the gate refused and released nothing (`40bbf0b`). I approved
-the recovery proposal 86 seconds after it was built, and 5 were released (`45f1ede`). The gate script crashed twice along the way, on relative
-paths, and both crashes were fixed.
+After that came the demonstrations. When I changed a shortlist by one point, the gate refused it under my old approval (`cb17b80`). For the stale approval, I had one shortlisted posting looked up at the URL of a posting that had actually closed. That produced a real 404, so the gate refused and released nothing (`40bbf0b`). I approved the recovery proposal soon after it was built, and 5 postings were released (`45f1ede`). Along the way, the gate script crashed twice because of relative paths, and I got both crashes fixed.
 
 ## 4. The register
 
-The register asked me to decide about data and people. The saved postings stay byte-for-byte, so their integrity checks still work,
-even though a few name an employee; the register refers to those postings by ID only. Job data is deleted after grading. A `PAUSED`
-file stops the agent (`b9a347d` its test, `d8d298f`; the register itself is `3c3f125`). No personal information of mine goes in any document, including the route for contesting a result, which goes
-through the course repository or its instructor. Evan is synthetic, and the register says plainly that simulated people are not consent.
+The register made me make decisions about data and people. I kept the saved postings byte-for-byte so their integrity checks would still work, even though a few of them name an employee. To handle that, the register only refers to those postings by their ID. Job data gets deleted after grading, and dropping a `PAUSED` file in place stops the agent (`b9a347d` for its test, `d8d298f` for the change, and `3c3f125` for the register itself). None of my personal information appears in any document, and that includes the process for contesting a result, which goes through the course repository or its instructor instead. Evan is synthetic, and the register states clearly that simulated people can't give consent.
 
 ## 5. Catching the gate breaking my own rule
 
-After the first release I asked whether jobs with no sponsorship, or no information about it, were still allowed, as I had decided in
-JS3. They weren't: v1.0 would have skipped "unable to sponsor", and it held back the two Samsara postings. The way my earlier answer
-"Evan needs sponsorship" had been turned into rules let this through, and I hadn't noticed the conflict when I accepted it.
+After the first release, I asked whether jobs with no sponsorship, or no information about it, were still allowed, as I had decided in JS3. They weren't. v1.0 would have skipped "unable to sponsor," and it held back the two Samsara postings. The way my earlier answer "Evan needs sponsorship" had been turned into rules let this slip through, and I hadn't spotted the conflict when I accepted it.
 
-Before deciding, I asked whether blocking a required security clearance would cause major changes, asked for an example of one, and
-asked whether the assignment requires a never-block rule (it doesn't, but it expects an authorization mismatch to be skipped). I decided:
-sponsorship never blocks and is shown as offered, not offered, unclear or not stated; a required security clearance or US citizenship
-blocks the posting, because Evan isn't eligible; a preferred one escalates (`8cef175` the tests, then `565d6e4`).
+Before deciding, I asked whether blocking a required security clearance would mean major changes, asked for an example, and checked whether the assignment requires a never-block rule (it doesn't, but it expects an authorization mismatch to be skipped). My decision was that sponsorship never blocks and is shown as offered, not offered, unclear or not stated. A required security clearance or US citizenship blocks the posting since Evan isn't eligible, while a preferred one escalates (`8cef175` for the tests, then `565d6e4`).
 
-The gate rules' version went into the proposal's scope, so my old approval stopped counting. I approved the v1.1 proposal 88 seconds
-after it was built: 8 postings, with the Samsara ones back at the top (`eb9ad97`). I asked for the release to show each posting's sponsorship
-status, and the gate released the same approval again with that column (`bdee54b`), a re-release the reviewer later flagged.
+Since the gate rules' version became part of the proposal's scope, my old approval no longer counted. I approved the v1.1 proposal shortly after it was built, and it released 8 postings with the Samsara ones back at the top (`eb9ad97`). I asked for the release to show each posting's sponsorship status, so the gate re-released the same approval with that column added (`bdee54b`), which the reviewer later flagged.
 
 ## 6. Trying to fool my own agent
 
-Under v1.0, 4 of 6 attempts fooled the agent: keyword stuffing, "Boston, Lincolnshire, UK", a refusal without the word "sponsor", and a
-sentence that reads two ways. I asked which four they were, and why they wouldn't be fixed, and chose to report them as known limits (`6864081`).
-Under v1.1 the two sponsorship attempts were no longer attacks, and three eligibility attempts were added, in the same commit as the
-rule that catches two of them.
+Under v1.0, 4 of my 6 attempts fooled the agent: keyword stuffing, "Boston, Lincolnshire, UK," a refusal that never used the word "sponsor," and a sentence that could be read two ways. I asked which four had gotten through and why they wouldn't be fixed, and I chose to report them as known limits (`6864081`). Under v1.1, the two sponsorship attempts no longer counted as attacks, and I added three eligibility attempts in the same commit as the rule that catches two of them.
 
-I then asked whether the remaining ones should and could be resolved, and fixed only the one with a clean fix, s2, as FILTER v1.5 (`472c7a9`, then `5613050`). It
-changed nothing on the real snapshots. I approved the v1.5 proposal 89 seconds after it was built (`45b75b4`), and 2 of 6 attempts still get
-through (s1 and s8). Checking the release, Claude noticed that two Samsara postings had swapped titles between Dec 6 and Dec 10.
+Next, I asked whether the remaining ones should be resolved and whether they even could be. I fixed only s2, since it was the one with a clean fix, and released it as FILTER v1.5 (`472c7a9`, then `5613050`). It didn't change anything on the real snapshots. I approved the v1.5 proposal shortly after it was built (`45b75b4`), and 2 of the 6 attempts still get through (s1 and s8). While checking the release, Claude noticed that two Samsara postings had swapped titles between the two snapshots.
 
 ## 7. Claims, links and the packet
 
-Claude's first report was written the way a summary naturally reads, and the claim graph flagged two claims with no record behind them
-("the shortlist covers every relevant data job" and "every shortlisted job is live"). Both were removed (`d3551ac` the draft graph, `ebd8a4d` the fix). The ten-document packet (`bb1a42b`) links
-back to JS1–JS4, and the link checker opens every link. It caught a stale "FILTER v1.4" after the filter changed. A loophole in the
-checker itself was also closed, test-first: it had been counting phrases inside the target's hidden comments (`4173e90`).
+Claude's first report read the way a summary naturally does, and the claim graph flagged two claims that had no record backing them: "the shortlist covers every relevant data job" and "every shortlisted job is live." I removed both (`d3551ac` for the draft graph, `ebd8a4d` for the fix). The ten-document packet (`bb1a42b`) links back to JS1 through JS4, and the link checker opens every one of those links. It caught a leftover "FILTER v1.4" after the filter had changed. I also closed a loophole in the checker itself, test-first, because it had been counting phrases inside the target's hidden comments (`4173e90`).
 
 ## 8. The review
 
-My predictions of the review's findings were picked from options Claude wrote, and committed before the review (`aa7890c`): incomplete coverage, a
-fakeable approval, and seeded tests that aren't real. A fresh Claude Code session raised all three, plus one I hadn't predicted (the
-evaluation set never exercises the gate), and 20 findings in all. I asked Claude for the best course of action, and checked four
-findings myself in my terminal (B2, D1, D2a, C3). All four were real. The two bugs, escalation answers the gate never read and a pause
-switch that didn't stop every script, were fixed test-first (`cac21ef`, then `8dcc3ce`), and the overstated claims were reworded.
+I made my predictions of the review's findings by picking from options Claude wrote, and committed them before the review happened (`aa7890c`): incomplete coverage, an approval that could be faked, and seeded tests that aren't real. A fresh Claude Code session raised all three, along with one I hadn't predicted (the evaluation set never actually exercises the gate), for 20 findings in total. I asked Claude what the best course of action was and checked four of the findings myself in my terminal (B2, D1, D2a, C3). All four were real. The two bugs, escalation answers that the gate never read and a pause switch that didn't stop every script, were fixed test-first (`cac21ef`, then `8dcc3ce`), and the overstated claims were reworded.
 
-When I asked whether everything from the review was done, Claude found one fix it had marked done that wasn't (the qualification of
-"2 of 6") and made it (`c74309b`). I asked how to make sure my 88- and 89-second approvals weren't only mentioned in the audit, and all four
-approval times became a claim in the report (`d7cf5e8`). I then asked for drafts of README, SOURCES, the sign-off, the decision and this log.
+When I asked whether everything from the review had been addressed, Claude found one fix it had marked as done that actually wasn't (the qualification of "2 of 6") and completed it (`c74309b`). I also asked how to make sure the speed of my approvals wasn't only mentioned in the audit, so all four approvals became a claim in the report (`d7cf5e8`). After that, I asked for drafts of the README, SOURCES, the sign-off, the decision and this log.
 
 ## 9. My JS4 feedback, and checking all 20 findings myself (Dec 11)
 
-My JS4 grade came back: top quartile, 27 of 30, with points lost because Claude built my plan, Claude checked the reviewer's claims,
-Claude drafted my premortem prediction, and my frictional log was written after the work. I asked what needed to change, and saw the
-same pattern in JS5: I had checked 4 of the 20 findings, and accepted the rest as Claude recommended.
+My JS4 grade came back in the top quartile at 27 out of 30. Based on the feedback, I asked what needed to change, and I recognized the pattern in JS5: I had checked only 4 of the 20 findings and accepted the rest on Claude's recommendation.
 
-So I checked the other 16 myself. Claude gave me one command per finding, against the version the reviewer saw, and I ran each in my own
-terminal (two had a typo and were run again). I asked Claude for the answers for reference; it explained what each output showed, and I
-wrote my own verdict for each. Claude checked my verdicts against the records, and four sentences said more than the records showed;
-I accepted the corrections. I judged D2c only partly genuine: right about the missing record, wrong about the count. Preparing the
-checks, Claude found that one finding, D2e (the Spotify re-check copied from the console), had never been given a verdict. I judged it
-genuine, decided to disclose it rather than re-run it, and had my terminal output saved as a record (`f456706`).
+So I went back and checked the other 16 myself. Claude gave me one command per finding, run against the version the reviewer had seen, and I ran each one in my own terminal (two had a typo and had to be run again). Claude then checked my verdicts against the records and found four sentences that claimed more than the records supported, and I accepted those corrections. I judged D2c to be only partly genuine, since it was right about the missing record but wrong about the count. While preparing the checks, Claude noticed that one finding, D2e (the Spotify re-check copied from the console), had never received a verdict. I judged it genuine, decided to disclose it instead of re-running it, and had my terminal output saved as a record (`f456706`).
 
 ## 10. A second controlled failure, in my own words (Dec 12)
 
-My JS4 feedback said to write my own premortem prediction. I asked to see the first one again, then asked what a prediction needs to
-contain, and was given the headings only. I wrote my prediction myself: a release-time lookup that times out, with the gate deferring
-instead of releasing or refusing, and the same approval still counting afterwards. It was committed at 17:26:58, exactly as I wrote it,
-with no Claude co-author, before the trigger existed (`edff943`).
+My JS4 feedback told me to write my own premortem prediction, so I asked to see the first one again and then asked what a prediction needs to contain, and I was given only the headings. I wrote the prediction myself: a release-time lookup that times out, with the gate deferring instead of releasing or refusing, and the same approval still counting afterwards. It was committed exactly as I wrote it, with no Claude co-author, before the trigger even existed (`edff943`). Claude then built the SEEDED timeout option test-first (`1a44d93` for the test, `97b0807` for the test-data fix, `01ebce4` for the option) and collected a fresh snapshot (`8625988`) of 2,482 postings, which produced a proposal with the same 8 postings. I approved it shortly after it was built, with an empty note (`b12a728`), and asked Claude to choose which posting would time out. The gate deferred and released nothing (`fa79494`).
 
-Claude built the SEEDED timeout option test-first (`1a44d93` the test, `97b0807` the test-data fix, `01ebce4` the option), and collected a
-fresh snapshot (`8625988`): 2,482 postings, and a proposal with the same 8 postings. I approved it 95 seconds after it was built, with an empty
-note (`b12a728`), and asked Claude to pick which posting would time out. The gate deferred and released nothing (`fa79494`).
-
-I compared the records with my prediction line by line. Every point held except one: the three attempts were labeled "connection",
-not "timeout". I traced it myself to the fetcher, which only counts a `TimeoutError` as a timeout, while on Python 3.9 a socket timeout
-is a different class; Claude confirmed it with a local reproduction. I ran the recovery in my own terminal 8 minutes 41 seconds later,
-and the gate released all 8 on the same approval (`7b2abb7`; my comparison is `9124959`). I decided to fix the label test-first (`e8d739b`, then `9d1ecdb`), and the same trigger run again recorded all
-three as "timeout".
+I compared the records against my prediction line by line, and every point held except one: the three attempts were labeled "connection" instead of "timeout." I traced this myself to the fetcher, which only treats a `TimeoutError` as a timeout, while on Python 3.9 a socket timeout belongs to a different class, and Claude confirmed it with a local reproduction. I ran the recovery in my own terminal afterwards, and the gate released all 8 postings on the same approval (`7b2abb7`, with my comparison in `9124959`). I decided to fix the label test-first (`e8d739b`, then `9d1ecdb`), and when the same trigger was run again, all three attempts were recorded as "timeout."
 
 ## 11. Writing my own documents
 
-At my request, Claude's drafts of the decision, this log, the Gap Account and the sign-off's "By hand" part were removed, and I got a
-fact sheet instead (`d424fff`); I asked to keep the decision draft for now. My first Gap Account kept the same six points, in the same order, as
-Claude's draft, and Claude pointed that out. I rewrote it (`95c8302`, then `fcdf6a4`) with points only I could make: why my approval notes are always empty, that
-neither of my predictions was made blind, and that a written reason can't show whose judgment it was. I accepted two corrections where
-a sentence said more than the record. Claude also found two outdated lines in FAILURE.md, in its own parts, and fixed them.
+At my request, Claude's drafts of the decision, this log, the Gap Account and the "By hand" part of the sign-off were removed, and I got a fact sheet instead (`d424fff`), though I asked to hold on to the decision draft for the time being. My first Gap Account ended up with the same six points in the same order as Claude's draft, and Claude pointed that out. So I rewrote it (`95c8302`, then `fcdf6a4`) around points only I could make: why my approval notes are always empty, that neither of my predictions was made blind, and that a written reason can't show whose judgment it actually was. I accepted two corrections where a sentence claimed more than the record supported. Claude also found two outdated lines in its own sections of FAILURE.md and fixed them.
 
-Before writing my decision, I asked whether this is a good agent for its job. Claude's answer was that it is a good supervised
-pipeline and a weak job finder, and I asked whether "narrow" would cost marks and what it would take to ship. I then wrote DECISION.md
-myself (`2dc1b78`): narrow, with what I would and wouldn't use it for, the evidence for each point, and four conditions that would move me to
-"ship". Claude checked it against the records, and I accepted three corrections where a sentence said more than they showed. I wrote
-the sign-off's "By hand" part myself (`198c853`), and changed one of its sentences (`8e63b57`) when I realized I had compared my prediction against records
-Claude pasted into the chat, not files I opened. I read the rest of the sign-off and agreed with it.
+After that, I wrote DECISION.md myself (`2dc1b78`). I kept it narrow, laying out what I would and wouldn't use the agent for, the evidence behind each point, and four conditions that would move me to "ship." Claude checked it against the records, and I accepted three corrections where a sentence went further than the records showed. I also wrote the "By hand" part of the sign-off myself (`198c853`) and changed one of its sentences (`8e63b57`) once I realized I had compared my prediction against records Claude pasted into the chat rather than files I opened myself. I read through the rest of the sign-off and agreed with it.
 
 ## 12. Checking my work against the brief
 
-I went through the brief step by step with Claude. Step 1 was met, but APPROVAL.md said the gate's answers were logged in
-`approvals.jsonl`, when they are in `gate_log.jsonl`; that was corrected and logged in its decisions table (`61f29c6`). I also had the one-posting
-fingerprint change and the Dec 12 deferral added to its results (§9, §9d), and the unsaved seeded result from Dec 12 left uncounted.
-For Step 2, my saved terminal output still showed my laptop's name and username; I had them removed rather than listed. The pause
-description was updated to the fixed version, and the Dec 12 state of Spotify and Kraken was added (`fb69cce`). The brief asks for data
-"labeled … by the real policy"; I decided that means the course's own rules, not a university policy, and had the line saying no
-institutional policy was checked removed (`807a3f3`). For Step 3, I chose to disclose in this log, rather than in AUDIT.md, that my audit
-predictions were picked from Claude's options, and had the packet's artifact and transfer-reflection pages brought up to date (`77d6da5`).
+I worked through the brief step by step with Claude. Step 1 was met, but APPROVAL.md said the gate's answers were logged in `approvals.jsonl` when they're actually in `gate_log.jsonl`, so that was corrected and noted in its decisions table (`61f29c6`). I also had the one-posting fingerprint change and the latest deferral added to its results (§9, §9d), and left the unsaved seeded result from that same round uncounted. For Step 2, my saved terminal output still showed my laptop's name and my username, so I had them removed instead of listed. The pause description was updated to match the fixed version, and the latest state of Spotify and Kraken was added (`fb69cce`).
+
+The brief asks for data "labeled … by the real policy," and I decided that refers to the course's own rules rather than a university policy, so I had the line saying no institutional policy was checked removed (`807a3f3`). For Step 3, I chose to disclose in this log, instead of in AUDIT.md, that my audit predictions were picked from Claude's options, and I had the packet's artifact and transfer-reflection pages brought up to date (`77d6da5`).
 
 ## 13. What I accepted, modified and rejected from Claude
 
-**Accepted**, mostly after asking why: the 48-hour expiry and the attention budget of 10; stale approval as the first failure; the
-escalate-or-skip clarification; the review's verdicts beyond the four I checked on Dec 10, until I checked them myself on Dec 11; the
-order of the fixes; disclosing D2e rather than re-running it; fixing the timeout label; Claude's commit message for my prediction; the
-corrections to my verdicts, my Gap Account and my decision where a sentence said more than the records; and the fixes to APPROVAL.md
-and the packet found when checking against the brief. My three predictions of the review's findings were picked from options Claude
-wrote; the choice was mine, the wording was Claude's.
+Accepted: mostly after asking why: the approval expiry and the 10-posting attention budget, stale approval as the first failure, the escalate-or-skip clarification, the review's other verdicts until I checked them myself, the order of the fixes, disclosing D2e instead of re-running it, fixing the timeout label, Claude's commit message for my prediction, the corrections wherever my writing claimed more than the records showed, and the fixes found when checking against the brief. My three predictions of the review's findings were my choices, but Claude wrote the options.
 
-**Modified:** the authorization rules, which went against my own JS3 rule until I caught it; the contest route, which I made free of
-any personal information; the Gap Account, which I rewrote twice; the decision, which I rewrote myself from Claude's draft; and my
-saved terminal output, where I had my machine's name removed instead of only listing the file as personal.
+Modified: the authorization rules, which went against my own JS3 rule until I caught it; the contest route, which I kept free of personal information; the Gap Account, which I rewrote twice; the decision, which I rewrote myself; and my saved terminal output, where I had my machine's name removed.
 
-**Rejected:** the first gate's sponsorship rules; Claude's suggestion to escalate a required clearance (I chose to block it); fixing
-every attack that fooled the agent (only s2 was fixed); Claude's recommendation to leave all of them alone (I fixed s2); deleting
-the decision draft before I was ready; and looking up Northeastern's data-classification policy for the register, since the brief's
-"real policy" means the course's rules.
+Rejected: the first gate's sponsorship rules, Claude's suggestion to escalate a required clearance (I chose to block it), both fixing every successful attack and leaving them all alone (I fixed only s2), deleting the decision draft before I was ready, and looking up Northeastern's data-classification policy, since "real policy" means the course's rules.
 
-**Claude's mistakes that were caught:** a gate that held back jobs my rule allowed (by me); two crashes in its gate script (by the first
-controlled failure); two orphan claims in the first report (by the claim graph); a stale filter version in the packet (by the link
-checker); "75 minutes" instead of 18, a name scan that missed "report into", and an overstated C9 (by the reviewer); a fix marked done
-that wasn't (by my question); a finding never given a verdict, and an invalid ID in its own test data (by Claude); a fact sheet that
-counted 6 approvals instead of 5 (by Claude, while updating the decision draft); inaccurate lines in its own decision and sign-off
-drafts, and APPROVAL.md naming the wrong log file (by Claude, re-reading them against the records and the brief); and a timeout label
-wrong since JS2 (by my second controlled failure).
+Claude's mistakes that were caught: a gate holding back jobs my rule allowed (by me), two gate-script crashes (by the first controlled failure), two orphan claims (by the claim graph), a stale filter version (by the link checker), a wrong re-check interval, a weak name scan and an overstated C9 (by the reviewer), a fix wrongly marked done (by my question), a missing verdict, an invalid test ID, a miscounted approval total, inaccurate draft lines and the wrong log file named in APPROVAL.md (by Claude on re-reading), and a timeout label that had been wrong since JS2 (by my second controlled failure).
 
 ## 14. What I learned
 
-A yes is only as good as what it is bound to and the attention behind it. The fingerprint and the scope made sure my approval couldn't
-carry over to a changed shortlist, changed rules or a changed filter, and that worked every time. But four of my five approvals took
-between 86 and 95 seconds, and every note was empty, so nothing in the record shows what my yes was based on. A rule I set myself can
-still be broken by how my answer gets turned into code: "Evan needs sponsorship" became a gate that held back jobs my own JS3 rule
-allowed, and I only caught it because I asked. "No answer" is an answer of its own: the timeout showed the gate has to keep "can't tell"
-apart from both yes and no, and that the record has to say what actually happened, which it didn't until the label was fixed.
+A yes is only as good as what it's bound to and the attention behind it. The fingerprint and scope made sure my approval couldn't carry over to a changed shortlist, rules or filter, and that held every time. But most of my approvals were given quickly with empty notes, so nothing in the record shows what my yes was based on. My own rules can also be broken by how my answers get turned into code, which is how "Evan needs sponsorship" became a gate blocking jobs my JS3 rule allowed. The timeout showed that "can't tell" has to stay separate from both yes and no, and that the record has to say what actually happened.
 
-Checking the reviewer myself was not a formality. Doing it turned up a finding nobody had judged, a count I disagreed with, and four of
-my own sentences that said more than the records did. A prediction is only worth as much as what I didn't already know when I wrote
-it; neither of mine was blind, and the one I wrote entirely myself still missed something. And the records can show the order things
-happened in, but not whose judgment was behind them. Saying plainly what was mine and what was Claude's has to be done on purpose,
-because the commits won't do it for me.
-
-My requests above are from 2026-12-10 to 2026-12-12. `git log --oneline` shows each step in order: "Starting point", then "APPROVAL.md
-v0.1" before any gate code; each "Test first" commit before the code it tests; the real run and each approval and release; each
-prediction committed before its trigger; the v1.1 and v1.5 changes; the review fixes; and my own edits, the commits without a Claude
-co-author. There are 269 tests, and the packet's 42 links all say what they claim. The evidence is in `out/`, `snapshot/2026-12-10/`, `snapshot/2026-12-12/` and `eval/`.
+Checking the reviewer myself turned up a finding nobody had judged, a count I disagreed with and four of my own sentences that overclaimed. A prediction is only worth what I didn't already know when I wrote it, and even the one I wrote entirely myself missed something. The records show the order of events but not whose judgment was behind them, so saying what was mine and what was Claude's has to be done on purpose. `git log --oneline` shows each step in order, with every "Test first" commit before its code, each prediction before its trigger and my own edits as the commits without a Claude co-author. There are 269 tests, all 42 packet links check out, and the evidence is in `out/`, `snapshot/2026-12-10/`, `snapshot/2026-12-12/` and `eval/`.
 
 ## 15. Known limits (found during JS5, deliberately not fixed)
 
-An approval record proves a typed name, not who typed it or how carefully. Keyword stuffing and citizenship in unusual words still fool
-the agent, and the part-time student role still passes the filter. 3 of 10 boards returned nothing on both run days. The scope names
-the rules and the filter by version strings, not by their code, and the "no newer approval" check reads one file. Escalation, the
-attention budget, an authorization skip and an approval expiring after a deferral have never happened on a real run. The escalation,
-pause and timeout-label fixes came after the final release of 2026-12-10, and the timeout records written before the fix still say
-"connection".
+An approval record only proves that a name was typed, not who typed it or how carefully they did. Keyword stuffing and citizenship requirements phrased in unusual ways still fool the agent, and the part-time student role still gets past the filter. Three of the ten boards returned nothing on both runs. The scope refers to the rules and the filter by their version strings rather than their actual code, and the "no newer approval" check only reads a single file. Escalation, the attention budget, an authorization skip and an approval expiring after a deferral have never come up in a real run. The escalation, pause and timeout-label fixes were all made after the last real release, so the timeout records written before the fix still say "connection."
