@@ -1,5 +1,7 @@
 # 9. Audit note
 
+Ethan Gomes · INFO 7375 · 2026-12-12
+
 The audit note covers four things:
 - what I predicted a reviewer would find
 - what a fresh Claude Code session found

@@ -1,5 +1,7 @@
 # Sources
 
+Ethan Gomes · INFO 7375 · 2026-12-12
+
 ## Data
 - **The Greenhouse Job Board API**, public and read-only, for samsara, databricks, toast, klaviyo, datadog and the deliberate 404 board
   `samsara-does-not-exist`:

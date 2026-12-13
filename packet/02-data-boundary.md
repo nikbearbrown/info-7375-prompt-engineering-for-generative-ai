@@ -1,5 +1,7 @@
 # 2. Data boundary
 
+Ethan Gomes · INFO 7375 · 2026-12-12
+
 **What it may touch, and how each item is labeled,** is in [REGISTER.md §1](../REGISTER.md) <!-- says: "the raw Greenhouse and Lever API responses" -->: job postings (public),
 Evan (synthetic), my labels and approvals (personal), and git metadata (personal, and public once pushed).
 

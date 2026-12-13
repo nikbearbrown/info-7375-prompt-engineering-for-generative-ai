@@ -1,5 +1,7 @@
 # 7. Evidence
 
+Ethan Gomes · INFO 7375 · 2026-12-12
+
 - **Every claim in the final report, traced to its record:** [CLAIMS.md](../CLAIMS.md) <!-- says: "No record could support it" -->.
 - **The gate's results:** the skip rate, the evaluation set, and the attempts to fool it ([APPROVAL.md §9](../APPROVAL.md) <!-- says: "**2 reached the shortlist**" -->).
 - **The checks behind each claim the agent relies on** (live, new, location, sponsorship, pay), and how each fails differently from

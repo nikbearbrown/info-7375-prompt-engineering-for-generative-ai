@@ -1,5 +1,7 @@
 # 8. Artifact
 
+Ethan Gomes · INFO 7375 · 2026-12-12
+
 **What the agent produces for me** is the released shortlist:
 [`approved_shortlist_ded878e9.md`](../out/2026-12-10-v1.5/approved_shortlist_ded878e9.md) <!-- says: "| Score | Sponsorship | Link |" -->.
 It holds 8 postings, released on 2026-12-10 under FILTER v1.5 and the v1.1 rules, after my approval and a fresh liveness check. Each shows its

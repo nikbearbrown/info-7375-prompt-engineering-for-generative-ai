@@ -1,5 +1,7 @@
 # 6. Premortem
 
+Ethan Gomes · INFO 7375 · 2026-12-12
+
 Each premortem was predicted first, then triggered on purpose:
 
 | Premortem | Prediction | Result |

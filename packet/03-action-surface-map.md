@@ -1,5 +1,7 @@
 # 3. Action-surface map
 
+Ethan Gomes · INFO 7375 · 2026-12-12
+
 | Action | Allowed? | Where it is enforced |
 |---|---|---|
 | HTTPS GET to the two board hosts | Yes, within budgets | [JS2 GATE §5](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/main/fall-2026/ethan-g/js2-loop-tools-diff/GATE.md) <!-- says: "Allow HTTPS only, on port 443" -->, `jsagent/policy.py` |

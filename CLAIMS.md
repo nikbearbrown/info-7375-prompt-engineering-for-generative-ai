@@ -1,5 +1,7 @@
 # CLAIMS.md — the claim-to-evidence graph
 
+Ethan Gomes · INFO 7375 · 2026-12-12
+
 Every claim in [REPORT.md](REPORT.md) ends with a marker (`[C1]` … `[C12]`). `scripts/js5_claim_graph.py` recomputes each claim from
 the record that supports it, using the registry in that script. It also flags any factual sentence that has no marker: one with a
 number, or with every, all, none, never, always, only or each. A report is **clean** only when every claim is supported and nothing

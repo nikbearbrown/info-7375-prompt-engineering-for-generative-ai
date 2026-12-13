@@ -1,5 +1,7 @@
 # Final report — the supervised run, 2026-12-10
 
+Ethan Gomes · INFO 7375 · 2026-12-12
+
 On 2026-12-10 the agent asked 10 configured boards and 7 answered with postings, 2,480 in all; Spotify's answered with an empty list, and Kraken's board and the deliberate test board answered 404. [C1]
 Of the 121 postings with a data-related title, it skipped 93%, every one of them by the filter carried over from JS3 and JS4; the gate itself skipped none. [C2]
 An approval of the final proposal (FILTER v1.5) was recorded in my name, from an interactive terminal; the record cannot prove who typed it. [C4]

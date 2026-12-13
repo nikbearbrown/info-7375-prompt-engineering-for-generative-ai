@@ -1,5 +1,7 @@
 # 1. Brief
 
+Ethan Gomes · INFO 7375 · 2026-12-12
+
 **What the agent is for.** It watches public job boards for data-engineering roles that fit **Evan Gordon**, a fictional persona,
 and proposes a shortlist that a person must approve before it counts. It never applies.
 
