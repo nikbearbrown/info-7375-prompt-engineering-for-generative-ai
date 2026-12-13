@@ -33,7 +33,7 @@ MUTATIONS = [
     ("M16 proposal: no cut at the attention limit", "gate/proposal.py", "items, rest = candidates[:limit], candidates[limit:]", "items, rest = candidates, []"),
     # added after the independent review (audit finding 9): scope/day, staleness, record fields, the escalation paths
     ("M17 approval: no staleness limit on the listings", "gate/approval.py", 'if age is not None and age > lim["max_snapshot_age_days"]:', "if False:"),
-    ("M18 approval: scope.day not matched to source paths", "gate/approval.py", 'if f"/raw/{day}/" not in', "if False and f'/raw/{day}/' not in"),
+    ("M18 approval: scope.day not matched to source paths", "gate/approval.py", "if f.parent != day_dir:", "if False:"),
     ("M19 approval: no cap on how far out the expiry is", "gate/approval.py", 'elif (_parse(p["expires_at"]) - now).total_seconds() > lim["expiry_hours"] * 3600:', "elif False:"),
     ("M20 approval: record schema not checked", "gate/approval.py", 'if rec.get("schema") != "js5-approval/1":', "if False:"),
     ("M21 approval: record decision not checked", "gate/approval.py", 'if rec.get("decision") != "approve":', "if False:"),

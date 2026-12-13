@@ -4,7 +4,7 @@
 > **"How" (by hand), "Not claiming", "Why I sign", the decision, and "Signed or withheld" are left empty on purpose: they are his to write.**
 
 ## Checked: which properties, by which of the tests (named)
-`python -m unittest discover -s . -p "test_gate.py"` runs 48 tests (`review/8-green-after-audit.txt`); `python scripts/mutation_check.py` breaks the gate 24 ways in a copy and requires the suite to fail each time: 24 of 24 (`review/5-mutation-checks.txt`).
+`python -m unittest discover -s . -p "test_gate.py"` runs 49 tests (`review/8-green-after-audit.txt`); `python scripts/mutation_check.py` breaks the gate 24 ways in a copy and requires the suite to fail each time: 24 of 24 (`review/5-mutation-checks.txt`).
 
 | Property | Test or evidence |
 |---|---|

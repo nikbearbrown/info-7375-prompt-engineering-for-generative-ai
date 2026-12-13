@@ -57,7 +57,7 @@ def c7():
 
 def c8():
     t = T("review/8-green-after-audit.txt")
-    return "Ran 48 tests" in t and t.rstrip().endswith("OK")
+    return "Ran 49 tests" in t and t.rstrip().endswith("OK")
 
 
 def c9():
@@ -94,7 +94,7 @@ CLAIMS = [
     ("C6", "gate REFUSED the stale shortlist, the old approval did not cover the recovery, a new approval and recheck gave APPROVED (stand-in approvals)",
      ["controlled-failure/failure-record.txt", "controlled-failure/trigger.py"], c6),
     ("C7", "8 of 10 real shortlist items live on 2026-12-13, 2 not rechecked", ["results/live-recheck-real-shortlist.txt"], c7),
-    ("C8", "48 gate tests pass", ["review/8-green-after-audit.txt", "tests/test_gate.py"], c8),
+    ("C8", "49 gate tests pass", ["review/8-green-after-audit.txt", "tests/test_gate.py"], c8),
     ("C9", "24 of 24 mutations caught", ["review/5-mutation-checks.txt", "scripts/mutation_check.py"], c9),
     ("C11", "the predicted 2 to 4 dead postings was wrong: 1 found", ["controlled-failure/PREDICTION.md", "controlled-failure/failure-record.txt"], c11),
     ("C12", "one changed posting changes the fingerprint and voids the approval", ["review/8-green-after-audit.txt", "tests/test_gate.py"], c12),

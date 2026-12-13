@@ -45,10 +45,11 @@ test_no_endpoint_board_is_not_rechecked_and_defers_unless_accepted_by_name (test
 test_a_record_that_is_not_an_approve_decision_is_refused_even_with_a_valid_hash (tests.test_gate.Staleness.test_a_record_that_is_not_an_approve_decision_is_refused_even_with_a_valid_hash) ... ok
 test_a_record_with_an_unknown_schema_is_refused (tests.test_gate.Staleness.test_a_record_with_an_unknown_schema_is_refused) ... ok
 test_a_snapshot_older_than_the_limit_is_refused_even_when_the_proposal_is_new (tests.test_gate.Staleness.test_a_snapshot_older_than_the_limit_is_refused_even_when_the_proposal_is_new) ... ok
+test_a_source_path_that_only_contains_the_day_but_points_elsewhere_is_refused (tests.test_gate.Staleness.test_a_source_path_that_only_contains_the_day_but_points_elsewhere_is_refused) ... ok
 test_an_expiry_further_out_than_the_limit_is_refused (tests.test_gate.Staleness.test_an_expiry_further_out_than_the_limit_is_refused) ... ok
 test_scope_day_must_match_the_day_of_every_source_file (tests.test_gate.Staleness.test_scope_day_must_match_the_day_of_every_source_file) ... ok
 
 ----------------------------------------------------------------------
-Ran 48 tests in 12.500s
+Ran 49 tests in 4.058s
 
 OK

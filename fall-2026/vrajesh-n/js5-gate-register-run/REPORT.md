@@ -23,7 +23,7 @@ Seeded and stand-in items are labeled. Claude drafted this report; Vrajesh has n
 - Of the 10 items on the real shortlist, 8 answered live on 2026-12-13; the 2 Ashby postings have no lookup endpoint and could not be rechecked. [C7]
 
 **The code and its tests.**
-- The gate has 48 tests, all passing. [C8]
+- The gate has 49 tests, all passing. [C8]
 - 24 deliberate breakages of the gate code were each caught by at least one test. Claude chose the breakages, so this measures the tests against Claude's own list. [C9]
 - The gate's re-read of each posting uses the same rule and claim-labeling code that built the proposal. It catches tampering and a changed file, not a bug in the rules. Only the live lookup uses a different source of truth.
 - "Only a person can approve" is a convention enforced by a terminal check and a name list, not by a signature: anyone who can write files here can write an approval record.

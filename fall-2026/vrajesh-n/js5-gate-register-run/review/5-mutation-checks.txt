@@ -16,7 +16,7 @@ M14 cli: approve without a terminal: CAUGHT by 2 test(s): test_approve_refuses_w
 M15 quotes: an empty quote counts as found: CAUGHT by 1 test(s): test_empty_or_tiny_quotes_are_not_found
 M16 proposal: no cut at the attention limit: CAUGHT by 1 test(s): test_a_longer_queue_is_cut_and_the_rest_is_listed_never_approved
 M17 approval: no staleness limit on the listings: CAUGHT by 1 test(s): test_a_snapshot_older_than_the_limit_is_refused_even_when_the_proposal_is_new
-M18 approval: scope.day not matched to source paths: CAUGHT by 1 test(s): test_scope_day_must_match_the_day_of_every_source_file
+M18 approval: scope.day not matched to source paths: CAUGHT by 2 test(s): test_a_source_path_that_only_contains_the_day_but_points_elsewhere_is_refused, test_scope_day_must_match_the_day_of_every_source_file
 M19 approval: no cap on how far out the expiry is: CAUGHT by 1 test(s): test_an_expiry_further_out_than_the_limit_is_refused
 M20 approval: record schema not checked: CAUGHT by 1 test(s): test_a_record_with_an_unknown_schema_is_refused
 M21 approval: record decision not checked: CAUGHT by 1 test(s): test_a_record_that_is_not_an_approve_decision_is_refused_even_with_a_valid_hash

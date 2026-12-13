@@ -181,8 +181,10 @@ def decide(root, p, rec, rechecks, now):
         refuse.append(f"scope.day {day!r} is not a date")
     if age is not None and age > lim["max_snapshot_age_days"]:
         refuse.append(f"stale: the listings are from {day}, {age} days old; the limit is {lim['max_snapshot_age_days']}")
+    day_dir = (root / "data" / "raw" / day).resolve()
     for it in p["items"]:
-        if f"/raw/{day}/" not in "/" + it["source"]["path"].replace("\\", "/"):
+        f = (root / it["source"]["path"]).resolve()      # resolves "..": the file must really sit directly in that day's folder
+        if f.parent != day_dir:
             refuse.append(f"scope.day {day} does not match the source path of {item_key(it)}: {it['source']['path']}")
 
     accepted = set()

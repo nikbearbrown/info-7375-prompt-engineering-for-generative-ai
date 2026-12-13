@@ -218,6 +218,17 @@ class Staleness(Base):
         self.assertEqual(d["answer"], "REFUSED")
         self.assertTrue(any("scope.day" in r for r in d["reasons"]), d["reasons"])
 
+    def test_a_source_path_that_only_contains_the_day_but_points_elsewhere_is_refused(self):
+        import shutil
+        old = "2026-10-20"
+        shutil.copytree(self.root / "data" / "raw" / DAY, self.root / "data" / "raw" / old)
+        p = self.build()["proposal"]
+        for it in p["items"]:        # still names today's folder first, then walks into the old one
+            it["source"]["path"] = f"data/raw/{DAY}/../{old}/greenhouse_acme.json"
+        _, _, d = self.go(p=p)
+        self.assertEqual(d["answer"], "REFUSED")
+        self.assertTrue(any("scope.day" in r for r in d["reasons"]), d["reasons"])
+
     def test_an_expiry_further_out_than_the_limit_is_refused(self):
         p = self.build()["proposal"]
         p["expires_at"] = "2026-12-23T15:00:00Z"

@@ -8,7 +8,7 @@ Python 3.13.3 on Windows 11, standard library only, no install step. The folder 
 ## Run it (from this folder)
 
 ```
-python -m unittest discover -s . -p "test_gate.py"                  # 48 tests, no network
+python -m unittest discover -s . -p "test_gate.py"                  # 49 tests, no network
 python -m gate propose --day 2026-12-05 --out proposals/proposal-2026-12-05.json   # builds the shortlist and its fingerprint
 python eval/build_skip_set.py                                         # builds eval/skip-set.json (needs data/raw/2026-12-05 and the JS4 folder next to this one)
 python eval/run_eval.py results/eval-results.md                       # NETWORK: GET lookups for the dead postings
@@ -29,7 +29,7 @@ python -m gate pause                                                  # writes P
 | Evaluation set (44 traps, 6 controls) | Real postings chosen by fixed rules or by Claude (group E), plus 7 fictional postings | group A recheck **live**; group F **fictional, seeded** |
 | Controlled failure | A proposal from the saved **2026-11-01** snapshot stamped as fresh, then a live recheck | **seeded input, stand-in approvals, live lookups** |
 | Live recheck of the real shortlist | 10 lookups on 2026-12-13 | live |
-| 48 tests, 24 mutations | unit tests with a fake network; mutations in a temp copy | no network |
+| 49 tests, 24 mutations | unit tests with a fake network; mutations in a temp copy | no network |
 
 **No person approved a real shortlist in this submission.** Every approval record that exists was written by a script as a stand-in. The real proposal expired 24 hours after it was made.
 
@@ -40,7 +40,7 @@ python -m gate pause                                                  # writes P
 | `APPROVAL.md` | What a yes means. Written (and committed alone, `e97c862c`) before any gate code |
 | `REGISTER.md` | Data, owners, the never-list, people and consent, a stop-and-ask case |
 | `gate/` | `proposal.py` (build, canonical form, fingerprint), `recheck.py` (the independent live check), `approval.py` (predicate and answers), `__main__.py` (CLI) |
-| `tests/test_gate.py` | 48 tests; red first (`review/1-red-before-code.txt`), green (`review/8-green-after-audit.txt`); 5 of them added after the review (`review/7-red-after-audit.txt` is their red run) |
+| `tests/test_gate.py` | 49 tests; red first (`review/1-red-before-code.txt`), green (`review/8-green-after-audit.txt`); 6 of them added after the review (`review/7-red-after-audit.txt` is their red run) |
 | `eval/` | Predictions (`predictions.md`, written first), builder, runner, the set |
 | `controlled-failure/` | `PREDICTION.md` (written first), `trigger.py`, the record, the stand-in approval files |
 | `REPORT.md`, `claim-graph.md`, `claims/removed-orphan.md` | The final report, every claim traced to a record, and the one claim removed |

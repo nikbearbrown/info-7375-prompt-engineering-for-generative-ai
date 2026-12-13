@@ -11,7 +11,7 @@ Recomputed by `python scripts/claim_graph.py claim-graph.md`. A claim is SUPPORT
 | C5 | 6 of 6 group-E postings kept (agent fooled) | `results/eval-results.json`<br>`eval/skip-set.json (evidence quotes)` | SUPPORTED |
 | C6 | gate REFUSED the stale shortlist, the old approval did not cover the recovery, a new approval and recheck gave APPROVED (stand-in approvals) | `controlled-failure/failure-record.txt`<br>`controlled-failure/trigger.py` | SUPPORTED |
 | C7 | 8 of 10 real shortlist items live on 2026-12-13, 2 not rechecked | `results/live-recheck-real-shortlist.txt` | SUPPORTED |
-| C8 | 48 gate tests pass | `review/8-green-after-audit.txt`<br>`tests/test_gate.py` | SUPPORTED |
+| C8 | 49 gate tests pass | `review/8-green-after-audit.txt`<br>`tests/test_gate.py` | SUPPORTED |
 | C9 | 24 of 24 mutations caught | `review/5-mutation-checks.txt`<br>`scripts/mutation_check.py` | SUPPORTED |
 | C11 | the predicted 2 to 4 dead postings was wrong: 1 found | `controlled-failure/PREDICTION.md`<br>`controlled-failure/failure-record.txt` | SUPPORTED |
 | C12 | one changed posting changes the fingerprint and voids the approval | `review/8-green-after-audit.txt`<br>`tests/test_gate.py` | SUPPORTED |
