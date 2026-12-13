@@ -40,6 +40,14 @@ The self-audit showed that some of my answers needed more explanation and that m
 
 Identity verification, work authorization checks, personal data detection and complete enforcement of privacy rules are still unresolved. I decided to keep the agent limited to collecting and organizing jobs with human review.
 
+*[Commits, added by Claude Code: my post-audit answers `30057d3`; my review of the recovery `f24dcec`.]*
+
 
 ## Sitting 7 (2026-12-14): trying to fool my agent, and final fixes
+I tried three fake job postings using misleading experience requirements, an unusual job title and a misleading location. None fooled the agent, and two of my predictions were wrong. I learned that the filter performed better than I expected, but the FP&A Analyst results show that it can still make mistakes.
 
+I changed Claude's suggestion of asking the international student office because Nadia is fictional, and I should decide based on her defined profile.
+
+The typed-name approval does not verify identity, and the citizenship fix might still miss a genuine requirement. These issues are still unresolved.
+
+*[Commits, added by Claude Code: my fool-the-agent predictions `5782c1e` (before running), my run `6b1d5c9`; my register fixes `3667c5c`; my sign-off changes `62d8a96`; my Gap Account `96c5d62`.]*
