@@ -15,3 +15,11 @@ Evidence: predicted 55–70 hubspotjobs and 10–20 gone; the run found 51 and 3
 
 Evidence: the fix is commit `7ef88450`; the two `shown` events (19:20:04Z and 19:20:14Z) and the rest of the run are
 in `approvals/gate-log.jsonl`; record in `CONTROLLED-FAILURE.md`.
+
+## 2026-12-13, correction after the review (finding F15)
+
+> I initially confused the 35 postings that were not observed with confirmed removals. Only two returned a 404, which taught me that a missing posting does not necessarily mean it is closed.
+
+Evidence: the run report says "not observed (needs recheck)" for 12 + 23 postings and shows 2 individual 404s
+(`runs/2026-12-13T18-56-41Z-live/report.md`); review finding F15 in `review/2026-12-13-claude-review/reply.md`. My
+first entry above is left unchanged.

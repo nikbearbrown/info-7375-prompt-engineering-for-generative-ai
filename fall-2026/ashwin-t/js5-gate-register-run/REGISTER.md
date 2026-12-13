@@ -4,7 +4,53 @@
 before 14:07 ET and pasted verbatim by Claude Code (the commit time of this file is the record). The headings, and
 the file list Claude Code gave me to classify, are Claude Code's. Written before the supervised run.
 
-## R1. Data
+## Version 2 (after review findings F11 and F14)
+
+R1, R4 and R5 below are my own words, typed in chat on 2026-12-13 shortly before 14:48 ET and pasted verbatim by
+Claude Code, after the Claude review (F11: R5 contradicted G2; F14: labels, retention, missing files, no contest
+channel). R2 and R3 are unchanged from version 1. Version 1 is kept below, unchanged.
+
+### R1. Data
+
+I will keep the following records until 30 days after grading:
+
+| File or folder                    | Classification                 |
+| --------------------------------- | ------------------------------ |
+| Raw Greenhouse responses          | Public                         |
+| `state/memory.json`               | Public                         |
+| `historical/`                     | Public                         |
+| `shared/notes.json`               | Public                         |
+| `config/boards.json`              | Public                         |
+| `config/filter.json`              | Synthetic                      |
+| `config/budgets.json`             | Synthetic                      |
+| `approvals/`                      | Personal                       |
+| `failure/`                        | Synthetic and personal         |
+| `evidence/`                       | Public, synthetic and personal |
+| `eval/`                           | Public, synthetic and personal |
+| `review/`                         | Synthetic and personal         |
+| `claims/`                         | Public, synthetic and personal |
+| `MY-WORDS.md` and `FRICTIONAL.md` | Personal                       |
+| Chat transcripts                  | Personal                       |
+
+The project files are stored in the project directory, and my private transcripts stay on my Mac. After the retention period, I will delete unnecessary local records and request removal of repository records where required. I understand that deleting a committed file does not remove its Git history.
+
+### R2, R3
+
+Unchanged: see version 1 below.
+
+### R4. People
+
+If someone finds an incorrect result, they can raise a GitHub issue identifying the affected posting without sharing personal information. I will review the evidence and correct or remove the result if necessary.
+
+### R5. Deferral
+
+If a posting mentions two conflicting locations, I would stop and ask a person to verify which location is correct before including it. Unknown sponsorship can still be reported without making any eligibility claims.
+
+---
+
+## Version 1 (2026-12-13, committed `15cf41ca`; superseded where version 2 differs)
+
+### R1. Data
 
 | Source                                      | Classification | Storage, retention and deletion                                           |
 | ------------------------------------------- | -------------- | ------------------------------------------------------------------------- |
@@ -19,18 +65,18 @@ the file list Claude Code gave me to classify, are Claude Code's. Written before
 
 I would retain assignment evidence through grading and review. Repository files can be removed through Git, although deleting a file does not remove historical commits or external copies.
 
-## R2. Owners
+### R2. Owners
 
 I decide the agent's permissions and remain its only approver. I can pause execution, revoke approval or refuse release. The agent must also stop automatically when required checks fail.
 
-## R3. Never
+### R3. Never
 
 The agent must never apply for jobs, send emails or messages, log into accounts, collect private applicant data, access unauthorized boards or release an unapproved shortlist.
 
-## R4. People
+### R4. People
 
 The project uses my own decisions, public employer postings and the fictional persona Supriya Sharma. I consent to including my assignment decisions. Supriya is fictional, so no real consent exists. Public availability does not imply employer consent. Anyone affected can raise a concern with me, and I would review, correct or remove the disputed result.
 
-## R5. Deferral
+### R5. Deferral
 
 If Klaviyo's sponsorship information is insufficient, the agent must not assume eligibility. It should refer the question to a recruiter for confirmation and leave any contact decision to a person.
