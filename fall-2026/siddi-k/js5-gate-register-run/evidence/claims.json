@@ -1,9 +1,9 @@
 {
- "_comment": "Claims made in packet/evidence.md (the final report), each with the record that supports it. Compiled by Claude from the records; C18 is Siddi's statement of 07:46 ET (evidence/review/2026-12-13T11-29-30Z-siddi-review.md).",
+ "_comment": "Claims made in packet/evidence.md (the final report), word for word, each with the record that supports it. Compiled by Claude from the records. Removed C18 is Siddi's statement of 07:46 ET (evidence/review/2026-12-13T11-29-30Z-siddi-review.md).",
  "claims": [
   {
    "id": "C1",
-   "text": "The supervised run 2026-12-13T11-29-30Z evaluated 14 candidates at the gate.",
+   "text": "The supervised run evaluated 14 candidates at the gate.",
    "check": {
     "type": "json_value",
     "record": "runs/2026-12-13T11-29-30Z/js5/proposal.json",
@@ -33,7 +33,7 @@
   },
   {
    "id": "C4",
-   "text": "It deferred 9 (4 Notion liveness unknown, 5 split verdicts); with C3 that is 12 of 14 skipped (86%).",
+   "text": "It deferred 9 (4 Notion postings whose liveness cannot be confirmed, 5 split verdicts); with C3 that is 12 of 14 skipped (86%).",
    "check": {
     "type": "json_value",
     "record": "runs/2026-12-13T11-29-30Z/js5/proposal.json",
@@ -57,7 +57,7 @@
   },
   {
    "id": "C6",
-   "text": "Siddi Kommuri approved the real proposal, fingerprint b5cfb8ab..., at 12:48:21Z.",
+   "text": "Siddi Kommuri approved the real proposal, fingerprint b5cfb8ab…, at 12:48:21Z (07:48 ET).",
    "check": {
     "type": "jsonl_count",
     "record": "evidence/approvals/approvals.jsonl",
@@ -137,7 +137,7 @@
   },
   {
    "id": "C14",
-   "text": "The rules filter kept SYN-04, the data-entry job (it was deferred, not refused).",
+   "text": "The rules filter kept SYN-04, the data-entry job; it was deferred, not refused.",
    "check": {
     "type": "json_count",
     "record": "evidence/evalset/siddi-set-2026-12-13/results.json",
@@ -161,7 +161,7 @@
   },
   {
    "id": "C16",
-   "text": "The latest saved test run ran 32 tests ...",
+   "text": "The latest saved test run ran 32 tests",
    "check": {
     "type": "contains",
     "record": "evidence/tests-latest.txt",
@@ -170,7 +170,7 @@
   },
   {
    "id": "C16b",
-   "text": "... and all of them passed.",
+   "text": "and all of them passed.",
    "check": {
     "type": "contains",
     "record": "evidence/tests-latest.txt",
