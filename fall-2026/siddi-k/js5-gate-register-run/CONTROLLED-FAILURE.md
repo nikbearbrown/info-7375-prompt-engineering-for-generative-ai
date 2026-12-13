@@ -12,3 +12,15 @@
 * The independent check that should catch it: I will use a separate Python test to independently calculate the SHA-256 fingerprint of the modified proposal and compare it against the original approved fingerprint.
 * What "caught" will look like in the records: I expect the original and recalculated fingerprints to differ. The independent test should identify the mismatch and confirm that the original approval cannot authorize the modified proposal.
 * How I will decide on the recovery once it's caught: I will inspect the changed posting and its evidence, decide whether it should remain in the shortlist, and require a fresh approval for the updated proposal before allowing the supervised run to continue.
+
+## The trigger, chosen by Siddi (07:49 ET, after approving)
+
+Siddi approved today's real proposal at 12:48:21Z (07:48:21 ET; `evidence/approvals/approvals.jsonl`). The
+baseline on the unchanged proposal is in `evidence/controlled-failure/1-baseline-console.txt`: the gate's check
+counted the approval, release wrote both postings, and the independent check passed.
+
+Siddi's choice of change, verbatim (07:49 ET):
+
+> My suggestion is to take the Radar posting and change its liveness status from live to gone while keeping the original approval fingerprint unchanged.
+>
+> I think this is a meaningful test because even a highly relevant job should not be released if it is no longer available. The gate should reject the modified proposal, and if it doesn't, the independent check should catch the mismatch
