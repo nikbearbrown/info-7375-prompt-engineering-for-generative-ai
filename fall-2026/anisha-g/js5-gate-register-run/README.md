@@ -10,7 +10,9 @@
   - my expected gate answers (`eval/gate_scenarios.md`), which became the tests' expected values;
   - `REGISTER.md`;
   - `FAILURE_PREDICTION.md`;
-  - my review prediction, judgments and Gap Account (`packet/09-audit-note.md`);
+  - my review prediction, judgments, Gap Account and prediction-vs-findings (`packet/09-audit-note.md`);
+  - after a self-audit: my plan (`packet/04-plan.md`) and premortem (`packet/06-premortem.md`), both written after the runs and labelled so; my review of the recovery (FAILURE_PREDICTION.md §6); my register changes (REGISTER.md §6); what NARROW means;
+  - my attempts to fool my own agent (`eval/fool_attempts.md`);
   - the brief (`packet/01-brief.md`) and the decision and transfer reflection (`packet/10-transfer-reflection.md`);
   - `FRICTIONAL.md`, after each sitting;
   - the sign-off below.
@@ -92,7 +94,7 @@ claude -p "$(cat review/prompt.txt)" --model opus --output-format json --tools "
 |---|---|
 | The gate: proposal, predicate, fingerprint, refuse/defer/escalate, evaluation set, skip rate, attention budget | [APPROVAL.md](APPROVAL.md), [eval/](eval/), [js5/gate.py](js5/gate.py), [tests/](tests/), [out/eval/result.md](out/eval/result.md), `out/dec13/gate_decision*.json`, [out/dec13/change_one_posting.json](out/dec13/change_one_posting.json) |
 | The register | [REGISTER.md](REGISTER.md) |
-| The controlled failure | [FAILURE_PREDICTION.md](FAILURE_PREDICTION.md), [tools/trigger_failure.py](tools/trigger_failure.py), [out/failure/](out/failure/), my review in [FRICTIONAL.md](FRICTIONAL.md) Sitting 3 |
+| The controlled failure | [FAILURE_PREDICTION.md](FAILURE_PREDICTION.md), [tools/trigger_failure.py](tools/trigger_failure.py), [out/failure/](out/failure/), my review of the recovery in [FAILURE_PREDICTION.md](FAILURE_PREDICTION.md) §6 (written 04:11, after a self-audit question) and [FRICTIONAL.md](FRICTIONAL.md) Sitting 3 |
 | The claim-to-evidence graph, with the orphan removed | [out/claims/graph.md](out/claims/graph.md), [out/draft/claims_draft/graph.md](out/draft/claims_draft/graph.md) |
 | The ten-document packet, links checked | [packet/](packet/), [out/packet_links.md](out/packet_links.md) |
 | The audit note and Gap Account | [packet/09-audit-note.md](packet/09-audit-note.md), [review/](review/) |

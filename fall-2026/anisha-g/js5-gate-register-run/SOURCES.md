@@ -64,7 +64,15 @@ My answers are typed by me, but several questions came with examples, and some o
 - **FAILURE_PREDICTION.md:** it offered a menu of 5 failures (a–e) and the example "a count of 1 mismatch". I chose (d), and predicted one mismatch.
 - **The audit note:** Claude Code added "facts the reviewer could not see" for findings #1, #3, #4, #5, #8 and #10 before I judged them. My "partly genuine" verdicts use those facts.
 - **The decision and sign-off:** Claude Code's chat message listed the evidence I could cite, and example text for "Cleared by" ("You cleared the narrowed shortlist at 03:11 IST; the gate refused the 3-job one; nobody cleared any escalation").
-- **Not steered:** my 20 labels and their reasons; my 12 expected answers; REGISTER.md §2–§5; my audit predictions; my 10 judgments and the Gap Account (written with the facts above in front of me); my brief; my decision and transfer answers; FRICTIONAL.
+- **After the self-audit (2026-12-14, ~04:00), the questions were leading.** They named the problem I was asked to answer:
+  - FAILURE_PREDICTION §6: "Is that consistent with your rule or not?";
+  - REGISTER §6 a–d: the review findings, restated;
+  - 09 §5: Claude Code's chat listed which findings I had predicted;
+  - "What NARROW means";
+  - 04 and 06;
+  - the sign-off: Claude Code suggested naming the test files and what "How" should say.
+- **My 10 judgments and the Gap Account** were written with Claude Code's "facts the reviewer could not see" in front of me.
+- **Not steered by examples:** my 20 labels and their reasons; my 12 expected answers; REGISTER.md §2–§4 (first version); my audit predictions (09 §1); my brief; my decision and transfer answers; FRICTIONAL.
 
 ## Ideas from the course
 Chapters 13–15: approval bound to an exact proposal, an evaluation set that can embarrass the proposal, the AI-use register, the controlled failure, claim-to-evidence, the ten-document packet, and the Gap Account.

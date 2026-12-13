@@ -1,6 +1,8 @@
 # 04 · Plan
 
 ## My plan (written by me)
+*Label added by Claude Code: written on 2026-12-14 at about 04:05 IST, **after** all the runs, in answer to a self-audit. It describes the order I followed. My rules written **before** the gate were [APPROVAL.md](../APPROVAL.md), which says: "This file is committed before any gate code exists".*
+
 *In 5–7 short steps, in your own words: the order you decided the work must follow and why. For example, what had to be written or frozen before what was built or run.*
 
 **My plan:**

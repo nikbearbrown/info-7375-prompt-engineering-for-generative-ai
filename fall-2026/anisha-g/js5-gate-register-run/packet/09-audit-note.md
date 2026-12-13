@@ -66,3 +66,5 @@ I predicted the problems with keyword matching, the small evaluation set, work a
 I missed the problems with old live records, approval reuse, identity verification, the fictional persona, policy enforcement and independent verification.
 
 This showed me that I was focusing more on whether the agent selected the right jobs and less on whether its approvals, evidence and safety rules were reliable. The review helped me identify weaknesses that I had not considered before.
+
+*Links (added by Claude Code):* the findings I chose to fix, tests first [tests/test_claimcheck.py](../tests/test_claimcheck.py), which says: "Review findings #3 and #4"; the decision these judgments fed [10-transfer-reflection.md](10-transfer-reflection.md), which says: "NARROW".

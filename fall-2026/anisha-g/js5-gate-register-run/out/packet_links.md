@@ -1,9 +1,12 @@
 # Packet link check
 
-49 links, 0 failing.
+61 links, 0 failing.
 
 | Document | Link | Phrase the target must contain | Result |
 |---|---|---|---|
+| 01-brief.md | [APPROVAL.md](../APPROVAL.md) | Only I should be allowed to approve | OK: says it |
+| 01-brief.md | [03-action-surface-map.md](03-action-surface-map.md) | Action-surface map | OK: says it |
+| 01-brief.md | [10-transfer-reflection.md](10-transfer-reflection.md) | NARROW | OK: says it |
 | 02-data-boundary.md | [REGISTER.md §1](../REGISTER.md) | Label _(me)_ | OK: says it |
 | 02-data-boundary.md | [.gitignore](../.gitignore) | data/*/raw/ | OK: says it |
 | 02-data-boundary.md | [REGISTER.md](../REGISTER.md) | My laptop only (`~/.claude/`), never in this folder | OK: says it |
@@ -22,6 +25,7 @@
 | 03-action-surface-map.md | [js4/policy.py](../js4/policy.py) | only GET (read-only) is allowed | OK: says it |
 | 03-action-surface-map.md | [REGISTER.md](../REGISTER.md) | Names of people inside posting texts were not checked | OK: says it |
 | 04-plan.md | [APPROVAL.md](../APPROVAL.md) | This file is committed before any gate code exists | OK: says it |
+| 04-plan.md | [APPROVAL.md](../APPROVAL.md) | This file is committed before any gate code exists | OK: says it |
 | 04-plan.md | [eval/gate_scenarios.md](../eval/gate_scenarios.md) | written BEFORE any gate code or test exists | OK: says it |
 | 04-plan.md | [the JS4 PLAN.md](../../js4-plan-evidence-memory/PLAN.md) | Job-Search Agent 4 | OK: says it |
 | 04-plan.md | [the JS4 README](../../js4-plan-evidence-memory/README.md) | PLAN.md §1–11, PREMORTEM.md and the 2026-11-27 write-ups were written by Claude Code | OK: says it |
@@ -34,9 +38,11 @@
 | 05-gates.md | [out/dec13/change_one_posting.json](../out/dec13/change_one_posting.json) | location changed to 'Remote' (constructed) | OK: says it |
 | 05-gates.md | [tests/test_gate_regression.py](../tests/test_gate_regression.py) | equal-opportunity sentence | OK: says it |
 | 05-gates.md | [state/approvals.jsonl](../state/approvals.jsonl) | "approver": "Anisha" | OK: says it |
+| 06-premortem.md | [FAILURE_PREDICTION.md](../FAILURE_PREDICTION.md) | This file is committed before anything is triggered | OK: says it |
 | 06-premortem.md | [FAILURE_PREDICTION.md](../FAILURE_PREDICTION.md) | I expect the final report might say all shortlisted jobs are live even when one is closed | OK: says it |
 | 06-premortem.md | [out/failure/claims/graph.md](../out/failure/claims/graph.md) | CONTRADICTED | OK: says it |
 | 06-premortem.md | [out/failure/recovered/claims/graph.md](../out/failure/recovered/claims/graph.md) | SUPPORTED | OK: says it |
+| 06-premortem.md | [FAILURE_PREDICTION.md](../FAILURE_PREDICTION.md) | My review of the recovery | OK: says it |
 | 06-premortem.md | [FRICTIONAL.md](../FRICTIONAL.md) | Sitting 3 | OK: says it |
 | 06-premortem.md | [the JS4 PREMORTEM.md](../../js4-plan-evidence-memory/PREMORTEM.md) | Shared memory will fail by a lost update | OK: says it |
 | 07-evidence.md | [out/claims/graph.md](../out/claims/graph.md) | Claim-to-evidence graph | OK: says it |
@@ -53,3 +59,9 @@
 | 08-artifact.md | [REGISTER.md §3](../REGISTER.md) | send emails or messages | OK: says it |
 | 09-audit-note.md | [review/prompt.txt](../review/prompt.txt) | Be a hard, specific reviewer | OK: says it |
 | 09-audit-note.md | [review/claude-review-2026-12-14.md](../review/claude-review-2026-12-14.md) | The gate was never run on the agent's live-run shortlist | OK: says it |
+| 09-audit-note.md | [tests/test_claimcheck.py](../tests/test_claimcheck.py) | Review findings #3 and #4 | OK: says it |
+| 09-audit-note.md | [10-transfer-reflection.md](10-transfer-reflection.md) | NARROW | OK: says it |
+| 10-transfer-reflection.md | [out/eval/result.md](../out/eval/result.md) | Agent skip rate | OK: says it |
+| 10-transfer-reflection.md | [out/dec13/gate_decision.json](../out/dec13/gate_decision.json) | REFUSE | OK: says it |
+| 10-transfer-reflection.md | [out/failure/claims/graph.md](../out/failure/claims/graph.md) | CONTRADICTED | OK: says it |
+| 10-transfer-reflection.md | [09-audit-note.md](09-audit-note.md) | My judgments | OK: says it |
