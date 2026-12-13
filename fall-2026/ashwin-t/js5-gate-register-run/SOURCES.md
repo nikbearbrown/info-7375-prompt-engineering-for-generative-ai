@@ -70,7 +70,8 @@ Who checked what. Ashwin's own checks are listed first; the two reviews are kept
 | Full test suite: 73 tests OK, exit 0 (Python 3.9.6) | Ashwin, in his own terminal | `6fa98d85` | `evidence/tests-run-by-ashwin-2026-12-13/output.txt` |
 | Full test suite: 75 tests OK, exit 0 (Python 3.9.6) | Ashwin, in his own terminal | `e351de9f` | `evidence/tests-run-by-ashwin-2026-12-13-final/output.txt` |
 | Full test suite: 85 tests OK, exit 0 (Python 3.9.6) | Ashwin, in his own terminal | `907231c5` | `evidence/tests-run-by-ashwin-2026-12-13-final-2/output.txt` |
-| Final full test suite: 86 tests OK, exit 0 (Python 3.9.6) | Ashwin, in his own terminal | `03cade4e` | `evidence/tests-run-by-ashwin-2026-12-13-final-3/output.txt` |
+| Full test suite: 86 tests OK, exit 0 (Python 3.9.6) | Ashwin, in his own terminal | `03cade4e` | `evidence/tests-run-by-ashwin-2026-12-13-final-3/output.txt` |
+| Final full test suite: 92 tests OK, exit 0 (Python 3.9.6) | Ashwin, in his own terminal | `b908de36` | `evidence/tests-run-by-ashwin-2026-12-13-final-4/output.txt` |
 | Link reads (five targets, opened himself) and sign-off | Ashwin | 2026-12-13, about 17:00 ET | `packet/LINKS-READ.md`, `SIGNOFF.md` |
 | Claude review: 15 findings | Claude (`claude-opus-5-5`), headless, read-only tools; started by Claude Code | `11ab4839` | `review/2026-12-13-claude-review/` (saved unedited) |
 | Independent tool-assisted verification, read-only | relayed to Claude Code by Ashwin on 2026-12-13; tool not named here | `56f280f9` | `review/2026-12-13-independent-verification/report.md` (the text as relayed) |
