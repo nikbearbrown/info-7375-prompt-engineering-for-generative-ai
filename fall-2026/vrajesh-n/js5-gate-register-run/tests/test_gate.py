@@ -128,6 +128,17 @@ class Predicate(Base):
         self.assertEqual(code, 5)
         self.assertFalse((self.root / "approvals").exists())
 
+    def test_approve_refuses_when_stdin_is_the_null_device(self):
+        """On Windows the NUL device answers isatty() True; a real console check is needed."""
+        import subprocess, sys
+        p = self.build()["proposal"]
+        f = self.root / "p.json"
+        f.write_text(json.dumps({"proposal": p}), encoding="utf-8")
+        r = subprocess.run([sys.executable, "-m", "gate", "approve", "--proposal", str(f), "--approver", ME], cwd=PROJECT,
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 5, r.stdout + r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+
     def test_one_posting_changed_after_the_yes_is_refused(self):
         def change(p, rec):
             p["items"][0]["title"] = "Software Engineer, Quietly Different"

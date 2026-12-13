@@ -10,6 +10,16 @@ from . import approval, proposal, recheck
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def at_a_terminal():
+    """A real console on stdin. os.isatty() is not enough: on Windows the NUL device reports True."""
+    if sys.platform == "win32":
+        import ctypes
+        mode = ctypes.c_uint32()
+        handle = ctypes.windll.kernel32.GetStdHandle(-10)
+        return bool(ctypes.windll.kernel32.GetConsoleMode(handle, ctypes.byref(mode)))
+    return sys.stdin.isatty()
+
+
 def now():
     return datetime.now(timezone.utc).replace(microsecond=0)
 
@@ -33,7 +43,7 @@ def main(argv=None):
               f"proposal has {r['reviewed']} items, {len(r['not_reviewed'])} not reviewed; fingerprint {proposal.fingerprint(out['proposal'])}")
     elif args.cmd == "approve":
         p = json.loads(Path(args.proposal).read_text(encoding="utf-8"))["proposal"]
-        if not sys.stdin.isatty():
+        if not at_a_terminal():
             print("refused: an approval must be given by a person at a terminal (stdin is not a terminal)")
             return 5
         fp = proposal.fingerprint(p)

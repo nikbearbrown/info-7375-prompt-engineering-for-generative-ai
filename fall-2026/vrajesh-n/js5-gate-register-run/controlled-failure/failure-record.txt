@@ -1,0 +1,25 @@
+Controlled failure, run 2026-12-13T21:59:20+00:00. SEEDED proposal input (2026-11-01 snapshot, stamped as fresh). STAND-IN approvals. LIVE lookups.
+
+1. Stale proposal: evaluated 3068, kept 86, shortlist 10, fingerprint 21029109d5b2bb2e
+2. Approval record (STAND-IN, written by this script): approver 'Vrajesh Mathurbhai Nasit', covers fingerprint 21029109d5b2bb2e
+3. Gate-time live recheck (the independent check):
+  ashby:commure            #39e07152-a3d2-47c0-8c5b-36e8b3a6cdf5   not-rechecked  http=None  Software Engineer, AI Integrations
+  ashby:commure            #259988fe-0389-461f-823c-36d81840d465   not-rechecked  http=None  Software Engineer, Scribe AI
+  greenhouse:doordashusa   #8024644                                live           http=200  Software Engineer, Storage
+  greenhouse:doordashusa   #8138486                                live           http=200  Software Engineer, Backend (All Teams)
+  greenhouse:doordashusa   #8192190                                live           http=200  Software Engineer, Spark Platform
+  greenhouse:doordashusa   #8236946                                gone           http=404  Software Engineer, Full Stack - Experimentation 
+  greenhouse:doordashusa   #8304878                                live           http=200  Software Engineer, Reliability Platform
+  greenhouse:gleanwork     #4614706005                             live           http=200  Software Engineer, Developer Productivity 
+  greenhouse:stripe        #6042172                                live           http=200  Backend Engineer, Core Technology
+  greenhouse:stripe        #6176758                                live           http=200  Backend/API Engineer, Money as a Service
+4. Gate answer: REFUSED
+   - greenhouse:doordashusa#8236946 is gone: the board's own endpoint answered HTTP 404
+   - ashby:commure#39e07152-a3d2-47c0-8c5b-36e8b3a6cdf5 could not be rechecked (no single-posting endpoint) and was not accepted by name
+   - ashby:commure#259988fe-0389-461f-823c-36d81840d465 could not be rechecked (no single-posting endpoint) and was not accepted by name
+   dead postings found: 1 of 10 (predicted 2 to 4)
+   independent check caught the failure: True
+
+5. Recovery (proposed by Claude, NOT yet reviewed by Vrajesh): new proposal without the 1 dead and any not-rechecked items; 7 items, fingerprint 1f033d607650f659
+   the OLD approval against the new proposal: REFUSED (fingerprint mismatch: the proposal is not the one that was approved)
+   a NEW (stand-in) approval + a fresh live recheck of the 7 remaining items: APPROVED
