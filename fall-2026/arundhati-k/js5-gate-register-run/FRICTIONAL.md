@@ -1,7 +1,6 @@
 # FRICTIONAL — Job-Search Agent 5 (honest log)
 
-Entries written 2026-12-13 about 2026-12-11 events. Claude Code wrote the prompts and supplied the "What I tried" facts
-from the records; the wording of the entries is mine.
+Entries written 2026-12-13 about 2026-12-11 events. Claude Code wrote the prompts and supplied the "What I tried" facts from the records. I made the decisions and reviewed the events myself. ChatGPT helped me organize and polish some of the wording.
 For each entry: what I tried · what happened · what I changed · what is unresolved · what I accepted / modified /
 rejected from Claude · pointer (file + commit / test / prompt).
 
