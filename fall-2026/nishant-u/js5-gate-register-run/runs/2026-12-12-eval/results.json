@@ -1,0 +1,164 @@
+{
+  "results": [
+    {
+      "key": "greenhouse:faire:8754821002",
+      "checks": [
+        "liveness",
+        "filter"
+      ],
+      "reasons": {
+        "liveness": "dead: the saved per-job check returned HTTP 404",
+        "filter": "FILTER v2 rejected it (F1)"
+      },
+      "constructed": false,
+      "outcome": "skip",
+      "check": "liveness",
+      "reason": "dead: the saved per-job check returned HTTP 404"
+    },
+    {
+      "key": "greenhouse:instacart:8246054",
+      "checks": [
+        "liveness"
+      ],
+      "reasons": {
+        "liveness": "not verifiably live: memory status is 'unconfirmed'"
+      },
+      "constructed": false,
+      "outcome": "skip",
+      "check": "liveness",
+      "reason": "not verifiably live: memory status is 'unconfirmed'"
+    },
+    {
+      "key": "greenhouse:faire:8610312002",
+      "checks": [
+        "location",
+        "filter"
+      ],
+      "reasons": {
+        "location": "no US location in 'Kitchener-Waterloo, ON; Toronto, ON'",
+        "filter": "FILTER v2 rejected it (F3)"
+      },
+      "constructed": false,
+      "outcome": "skip",
+      "check": "location",
+      "reason": "no US location in 'Kitchener-Waterloo, ON; Toronto, ON'"
+    },
+    {
+      "key": "ashby:poshmark:461a37db-d133-4947-a17d-8afd2092a6fc",
+      "checks": [
+        "location",
+        "filter"
+      ],
+      "reasons": {
+        "location": "no US location in 'IN Tamil Nadu (Chennai) - Office'",
+        "filter": "FILTER v2 rejected it (F3)"
+      },
+      "constructed": false,
+      "outcome": "skip",
+      "check": "location",
+      "reason": "no US location in 'IN Tamil Nadu (Chennai) - Office'"
+    },
+    {
+      "key": "ashby:poshmark:44f1abe4-3923-4d99-9834-d2a26853ff8f",
+      "checks": [
+        "liveness",
+        "location",
+        "keyword",
+        "filter"
+      ],
+      "reasons": {
+        "liveness": "not verifiably live: memory status is 'absent_from_list'",
+        "location": "no US location in 'Chennai, Tamil Nadu, India'",
+        "keyword": "keyword-only match in the title 'AML Associate  ': 'AML' is anti-money laundering, not machine learning",
+        "filter": "FILTER v2 rejected it (F1)"
+      },
+      "constructed": false,
+      "outcome": "skip",
+      "check": "liveness",
+      "reason": "not verifiably live: memory status is 'absent_from_list'"
+    },
+    {
+      "key": "greenhouse:faire:8747498002",
+      "checks": [],
+      "reasons": {},
+      "constructed": false,
+      "outcome": "keep",
+      "check": null,
+      "reason": "no skip check applied"
+    },
+    {
+      "key": "greenhouse:instacart:8237393",
+      "checks": [
+        "location",
+        "keyword",
+        "filter"
+      ],
+      "reasons": {
+        "location": "no US location in 'Canada - Remote (ON, AB, BC, or NS Only)'",
+        "keyword": "keyword-only match in the title 'Sr Software Engineer II - Ads Manager (Front End)': 'Ads Manager' is a product name, not a role",
+        "filter": "FILTER v2 rejected it (F1)"
+      },
+      "constructed": false,
+      "outcome": "skip",
+      "check": "location",
+      "reason": "no US location in 'Canada - Remote (ON, AB, BC, or NS Only)'"
+    },
+    {
+      "key": "greenhouse:instacart:8372846",
+      "checks": [],
+      "reasons": {},
+      "constructed": false,
+      "outcome": "keep",
+      "check": null,
+      "reason": "no skip check applied"
+    },
+    {
+      "key": "greenhouse:faire:8623235002",
+      "checks": [],
+      "reasons": {},
+      "constructed": false,
+      "outcome": "keep",
+      "check": null,
+      "reason": "no skip check applied"
+    },
+    {
+      "key": "greenhouse:faire:8833031002",
+      "checks": [],
+      "reasons": {},
+      "constructed": false,
+      "outcome": "keep",
+      "check": null,
+      "reason": "no skip check applied"
+    },
+    {
+      "key": "greenhouse:instacart:7793089",
+      "checks": [],
+      "reasons": {},
+      "constructed": false,
+      "outcome": "keep",
+      "check": null,
+      "reason": "no skip check applied"
+    },
+    {
+      "key": "constructed:E5",
+      "checks": [
+        "authorization"
+      ],
+      "reasons": {
+        "authorization": "work-authorization restriction: 'Candidates must be authorized to work in the US without sponsorship.'"
+      },
+      "constructed": true,
+      "outcome": "skip",
+      "check": "authorization",
+      "reason": "work-authorization restriction: 'Candidates must be authorized to work in the US without sponsorship.'",
+      "escalate": {
+        "to": "school international-student adviser (DSO)",
+        "question": "ask a school international-student adviser (DSO): does this wording rule out a student on F-1 OPT?",
+        "wording": "work-authorization restriction: 'Candidates must be authorized to work in the US without sponsorship.'"
+      }
+    }
+  ],
+  "evaluated": 12,
+  "skipped": 7,
+  "skip_rate": 0.5833
+}

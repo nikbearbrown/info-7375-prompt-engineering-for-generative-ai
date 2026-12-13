@@ -1,0 +1,80 @@
+# FRICTIONAL — Job-Search Agent 5 (nishant-u)
+
+JS4's log is in commit `fb983140` (this folder's first JS5 commit) and on branch
+`nishant-u-js4`.
+
+An honest log of what went wrong, what I checked, and what I accepted, changed or rejected.
+
+## 2026-12-12 — E1 couldn't show which check skipped it
+Before the evaluation run, Claude pointed out that E1 (faire:8754821002, the dead posting) is already
+rejected by FILTER v2. If E1 got skipped, the run couldn't show whether the filter or the dead-posting
+check did it. E2 is the entry that actually tests liveness.
+- **What I did:** I left E1 in the locked table, because changing it after locking would have been editing
+  the test to fit.
+- **What it led to:** the skip-precedence decision below.
+- **In the results:** most skips were over-determined. Only E2 (liveness) and E5 (authorization) were
+  skipped by an agent5 check alone ([EVALUATION.md](EVALUATION.md)).
+
+## 2026-12-12 — Skip precedence: record every check, report the first
+When several checks apply, the agent records all of them in a fixed order (liveness → authorization →
+location → keyword → filter) and reports the first as the primary reason. The test was committed first,
+failing (`b34e183f`).
+- **What it showed:** E6 was in the set for the "AML" false friend, but its primary reason came out as
+  liveness. The keyword check fired, but it has never been the only thing that skipped a real posting.
+
+## 2026-12-12 — Round-robin, before any approval
+The first review order was by key only, and it put all 8 shown entries on faire. I amended APPROVAL.md
+before any approval (`331b386f`):
+- the order is round-robin across faire, instacart and poshmark, then by key;
+- an approval covers only the batch I reviewed, not the deferred rest.
+
+## 2026-12-12 — I refused E10 from the first batch
+The first review batch (proposal `c89a63d6`) had faire:8623235002 as entry 8. That posting was never
+audited, and its own pay claim is contradicted: the agent said "not stated", and its checker found a "$"
+amount. I refused it at 15:21:59Z.
+- **The record predates `--by`:** my refusal has no `decided_by` field. I didn't rewrite it; the name is
+  only in its reason text.
+- **What changed afterwards:**
+  - refuse, defer, escalate and revoke now record who decided, and only "Nishant U" is accepted;
+  - proposals leave out refused keys and say why;
+  - `apply` rebuilds with the same refusals.
+- **The pay bug itself:** the producer needs "$" on both amounts. It is documented, not fixed.
+
+## 2026-12-12 — The controlled failure, and the two gaps it found
+I approved d-01 (8 postings, memory v6), ran the agent live (r7, memory v6 → v8), then ran `apply`. The
+gate refused with `fingerprint`, and faire:8610263002 had really left the list: its per-job GET returned
+404. My prediction held.
+- **The refusal proved little on its own.** Every other entry's `last_seen` had changed too, which I had
+  written down before the trigger.
+- **Gap 1:** the refusal was printed but not logged. `apply` now logs every outcome (`fefb1c76`). d-01's
+  refusal is not backfilled; its record is CONTROLLED-FAILURE.md and my terminal.
+- **Gap 2:** `apply` took body hashes from the old run, so all 8 rebuilt entries carried r6 hashes. This is
+  documented, not fixed.
+- **Recovery:** a new proposal from r7, my review, then d-02, which was approved and applied.
+
+## 2026-12-12 — My P3 prediction was wrong
+Before the audit I predicted the reviewer would say "a posting could change between review and approval
+without the gate noticing", and I called that a false positive. The reviewer was right (A2). `apply`
+rebuilds from local memory, not the boards, so if no run happens in between, a changed posting passes.
+The controlled failure caught a change only because I put a live run between approve and apply.
+
+## 2026-12-12 — My reviews leaned on summaries (A1)
+APPROVAL.md says one honest review is about 5 minutes per entry, reading the posting. My reviews took
+about 5 minutes for all 8 entries and relied partly on Claude's summaries in claude.ai. The only full
+description I read was cf124dba's. The claim that I read it is marked UNSUPPORTED in CLAIMS.md (C12a),
+because no file records it. That's why my decision is NARROW: I read every posting myself before it
+reaches my list.
+
+## 2026-12-12 — The email control
+The audit asked whether the Faire contact's address had leaked into notes. Claude's check found it only in
+10 verbatim raw files, not in notes or memory. But that was luck: the one posting with the address had
+been rejected by the filter, and nothing removed addresses. Notes now store posting text with every
+address replaced by "[email removed]" (tests `3afc4417`, code `2544fb32`). REGISTER's amendment lists
+where the address still is.
+
+## 2026-12-12 — The revoke and the defer
+- **The revoke:** d-01's batch includes a posting that is gone, and restoring memory v6 would have made it
+  match again. I revoked it at 16:16:16Z (A6).
+- **The defer:** for the 14 entries outside my review budget (including E7 and E9, known false accepts), the
+  `defer` command couldn't name them. It recorded only the reviewed batch's keys. `--entries` was added,
+  tests first (`f57e0834`, `53e09130`), and I recorded the defer at 16:31:23Z, due 2026-12-19.

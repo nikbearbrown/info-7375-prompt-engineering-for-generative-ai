@@ -1,0 +1,93 @@
+[
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315"
+    },
+    "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+    "observed_at": "2026-11-29T22:21:06+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r1-live",
+    "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-ASHBY"
+  },
+  {
+    "evidence": {
+      "field": "location",
+      "kind": "quote",
+      "quote": "US California (Redwood City) - Office"
+    },
+    "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+    "observed_at": "2026-11-29T22:21:06+00:00",
+    "reason": "'US California (Redwood City) - Office' is in location",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r1-live",
+    "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+    "type": "location",
+    "value": "US California (Redwood City) - Office",
+    "verdict": "verified",
+    "worker": "W-ASHBY"
+  },
+  {
+    "evidence": {
+      "field": "workplaceType",
+      "kind": "quote",
+      "quote": "Hybrid"
+    },
+    "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+    "observed_at": "2026-11-29T22:21:06+00:00",
+    "reason": "workplaceType is Hybrid",
+    "rule": "REM-workplaceType",
+    "run_id": "2026-11-29-r1-live",
+    "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+    "type": "remote",
+    "value": "hybrid",
+    "verdict": "verified",
+    "worker": "W-ASHBY"
+  },
+  {
+    "evidence": {
+      "field": "descriptionPlain",
+      "kind": "absent",
+      "terms": [
+        "sponsor",
+        "visa",
+        "H-1B",
+        "immigration"
+      ]
+    },
+    "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+    "observed_at": "2026-11-29T22:21:06+00:00",
+    "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in descriptionPlain",
+    "rule": "SP-absent",
+    "run_id": "2026-11-29-r1-live",
+    "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+    "type": "sponsorship",
+    "value": "not stated",
+    "verdict": "verified",
+    "worker": "W-ASHBY"
+  },
+  {
+    "evidence": {
+      "field": "descriptionPlain",
+      "kind": "absent",
+      "terms": [
+        "$"
+      ]
+    },
+    "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+    "observed_at": "2026-11-29T22:21:06+00:00",
+    "reason": "none of ['$'] in descriptionPlain",
+    "rule": "PAY-absent",
+    "run_id": "2026-11-29-r1-live",
+    "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+    "type": "pay",
+    "value": "not stated",
+    "verdict": "verified",
+    "worker": "W-ASHBY"
+  }
+]

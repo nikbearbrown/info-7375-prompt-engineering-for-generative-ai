@@ -1,0 +1,375 @@
+{
+  "claims": [
+    {
+      "evidence": {
+        "kind": "trace_ref",
+        "ref": "diff.json#new/greenhouse:instacart:8444149"
+      },
+      "key": "greenhouse:instacart:8444149",
+      "observed_at": "2026-12-12T15:31:05+00:00",
+      "run_id": "2026-12-12-r7-live",
+      "type": "new",
+      "value": true
+    },
+    {
+      "evidence": {
+        "field": "location.name",
+        "kind": "quote",
+        "quote": "United States - Remote"
+      },
+      "key": "greenhouse:instacart:8444149",
+      "observed_at": "2026-12-12T15:31:05+00:00",
+      "run_id": "2026-12-12-r7-live",
+      "type": "location",
+      "value": "United States - Remote"
+    },
+    {
+      "evidence": {
+        "field": "location.name",
+        "kind": "quote",
+        "quote": "Remote"
+      },
+      "key": "greenhouse:instacart:8444149",
+      "observed_at": "2026-12-12T15:31:05+00:00",
+      "run_id": "2026-12-12-r7-live",
+      "type": "remote",
+      "value": "remote"
+    },
+    {
+      "evidence": {
+        "field": "content",
+        "kind": "absent",
+        "terms": [
+          "sponsor",
+          "visa",
+          "H-1B",
+          "immigration"
+        ]
+      },
+      "key": "greenhouse:instacart:8444149",
+      "observed_at": "2026-12-12T15:31:05+00:00",
+      "run_id": "2026-12-12-r7-live",
+      "type": "sponsorship",
+      "value": "not stated"
+    },
+    {
+      "evidence": {
+        "field": "content",
+        "kind": "quote",
+        "quote": "$230,000 — $242,500"
+      },
+      "key": "greenhouse:instacart:8444149",
+      "observed_at": "2026-12-12T15:31:05+00:00",
+      "run_id": "2026-12-12-r7-live",
+      "type": "pay",
+      "value": {
+        "currency": "USD",
+        "max": 242500.0,
+        "min": 230000.0
+      }
+    }
+  ],
+  "dropped": [],
+  "verdicts": [
+    {
+      "key": "greenhouse:faire:8964438002",
+      "reason": "F1 [title]: no role word in 'Staff Software Engineer - Product Security'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8964441002",
+      "reason": "F1 [title]: no role word in 'Staff Software Engineer - Product Security'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8967003002",
+      "reason": "F1 [title]: no role word in 'Staff Detection and Response Engineer'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8970093002",
+      "reason": "F1 [title]: no role word in 'Staff Designer, Design Platform'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8970110002",
+      "reason": "F1 [title]: no role word in 'Design Engineer, Design Platform'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8972354002",
+      "reason": "F1 [title]: no role word in 'Scaled Success Manager'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8974053002",
+      "reason": "F1 [title]: no role word in 'Staff Product Manager, Ads Bidding'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8974215002",
+      "reason": "F1 [title]: no role word in 'Staff Security Engineer - Application Security'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8974216002",
+      "reason": "F1 [title]: no role word in 'Staff Security Engineer - Application Security'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8974236002",
+      "reason": "F1 [title]: no role word in 'Senior Security Engineer - Infrastructure Security'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8974238002",
+      "reason": "F1 [title]: no role word in 'Senior Security Engineer - Infrastructure Security'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8974243002",
+      "reason": "F1 [title]: no role word in 'Staff Technical Program Manager - Security'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8974244002",
+      "reason": "F1 [title]: no role word in 'Staff Technical Program Manager - Security'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8974618002",
+      "reason": "F1 [title]: no role word in 'Brand Operations, Process Area Supervisor'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8976175002",
+      "reason": "F1 [title]: no role word in 'Senior Product Engineer - Growth'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8976958002",
+      "reason": "F1 [title]: no role word in 'Senior Engineering Manager - Growth'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:faire:8977145002",
+      "reason": "F1 [title]: no role word in 'Director AGC, Head of Commercial'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:7272599",
+      "reason": "F1 [title]: no role word in 'Activation Sales Development Representative I'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8304832",
+      "reason": "F1 [title]: no role word in 'Social Content Producer'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8415368",
+      "reason": "F1 [title]: no role word in 'Senior Salesforce Developer'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8435070",
+      "reason": "F1 [title]: no role word in 'Software Engineer II, - Ads'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8439295",
+      "reason": "F1 [title]: no role word in 'Senior Credit and Collections Associate'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8443244",
+      "reason": "F1 [title]: no role word in 'Sales Executive II, Strategic'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8443378",
+      "reason": "F1 [title]: no role word in 'Software Engineer II - Core Experience, Growth'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8444141",
+      "reason": "F3 [location.name]: no US part in 'Canada - Remote (ON, AB, BC, or NS Only)'",
+      "rule": "F3",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8444149",
+      "reason": "accept: role word 'Data', no excluded word, US part 'United States - Remote', skills/practices Python, SQL, Databricks, Delta Lake, AWS",
+      "rule": null,
+      "verdict": "accept"
+    },
+    {
+      "key": "greenhouse:instacart:8444160",
+      "reason": "F1 [title]: no role word in 'Senior Technical Account Manager'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8447856",
+      "reason": "F3 [location.name]: no US part in 'Canada - Remote (ON, AB, BC, or NS Only)'",
+      "rule": "F3",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8448088",
+      "reason": "F1 [title]: no role word in 'Retail Partner Lead'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8448090",
+      "reason": "F1 [title]: no role word in 'Retail Partner Lead'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8448620",
+      "reason": "F1 [title]: no role word in 'Sr. MarTech Platform Strategist, Integrated Programs'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8448622",
+      "reason": "F1 [title]: no role word in 'Sr. MarTech Platform Strategist, Integrated Programs'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8458413",
+      "reason": "F2 [title]: excluded word 'Manager' in 'Engineering Manager - Data Infrastructure, Data Foundations / Data Governance Team'",
+      "rule": "F2",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8458414",
+      "reason": "F2 [title]: excluded word 'Manager' in 'Engineering Manager - Data Infrastructure, Data Foundations / Data Governance Team'",
+      "rule": "F2",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8460520",
+      "reason": "F1 [title]: no role word in 'Manager, Workforce Planning'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8460522",
+      "reason": "F1 [title]: no role word in 'Manager, Workforce Planning'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8464663",
+      "reason": "F1 [title]: no role word in 'Manager, Policy Communications (West, Canada & Social Impact)'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8465037",
+      "reason": "F1 [title]: no role word in 'Counsel, Digital Media & Ads'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8465233",
+      "reason": "F1 [title]: no role word in 'Government Affairs Manager I, Northeast Region'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8465330",
+      "reason": "F1 [title]: no role word in 'Corporate Legal Manager'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8465676",
+      "reason": "F1 [title]: no role word in 'Senior Manager, Integrated Growth Marketing: GTM Lead'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8465746",
+      "reason": "F1 [title]: no role word in 'Senior Manager, Integrated Growth Marketing: GTM Lead'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8469344",
+      "reason": "F1 [title]: no role word in 'Applied AI Lead'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8469346",
+      "reason": "F1 [title]: no role word in 'Applied AI Lead'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8469590",
+      "reason": "F1 [title]: no role word in 'Manager, Policy Communications (West, Canada & Social Impact)'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8469950",
+      "reason": "F1 [title]: no role word in 'Senior Solutions Architect'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8470855",
+      "reason": "F1 [title]: no role word in 'IP Counsel'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8474576",
+      "reason": "F1 [title]: no role word in 'Senior AI Applications Engineer, Finance'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8474578",
+      "reason": "F1 [title]: no role word in 'Senior AI Applications Engineer, Finance'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "greenhouse:instacart:8474614",
+      "reason": "F1 [title]: no role word in 'Senior Sales Executive, Off-Platform'",
+      "rule": "F1",
+      "verdict": "reject"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "claims": [
+    {
+      "evidence": {
+        "kind": "trace_ref",
+        "ref": "diff.json#new/ashby:poshmark:cf124dba-3990-4b1b-bdd3-f7db31b1a011"
+      },
+      "key": "ashby:poshmark:cf124dba-3990-4b1b-bdd3-f7db31b1a011",
+      "observed_at": "2026-12-12T15:31:07+00:00",
+      "run_id": "2026-12-12-r7-live",
+      "type": "new",
+      "value": true
+    },
+    {
+      "evidence": {
+        "field": "location",
+        "kind": "quote",
+        "quote": "US California (Redwood City) - Office"
+      },
+      "key": "ashby:poshmark:cf124dba-3990-4b1b-bdd3-f7db31b1a011",
+      "observed_at": "2026-12-12T15:31:07+00:00",
+      "run_id": "2026-12-12-r7-live",
+      "type": "location",
+      "value": "US California (Redwood City) - Office"
+    },
+    {
+      "evidence": {
+        "field": "workplaceType",
+        "kind": "quote",
+        "quote": "Hybrid"
+      },
+      "key": "ashby:poshmark:cf124dba-3990-4b1b-bdd3-f7db31b1a011",
+      "observed_at": "2026-12-12T15:31:07+00:00",
+      "run_id": "2026-12-12-r7-live",
+      "type": "remote",
+      "value": "hybrid"
+    },
+    {
+      "evidence": {
+        "field": "descriptionPlain",
+        "kind": "absent",
+        "terms": [
+          "sponsor",
+          "visa",
+          "H-1B",
+          "immigration"
+        ]
+      },
+      "key": "ashby:poshmark:cf124dba-3990-4b1b-bdd3-f7db31b1a011",
+      "observed_at": "2026-12-12T15:31:07+00:00",
+      "run_id": "2026-12-12-r7-live",
+      "type": "sponsorship",
+      "value": "not stated"
+    },
+    {
+      "evidence": {
+        "field": "descriptionPlain",
+        "kind": "absent",
+        "terms": [
+          "$"
+        ]
+      },
+      "key": "ashby:poshmark:cf124dba-3990-4b1b-bdd3-f7db31b1a011",
+      "observed_at": "2026-12-12T15:31:07+00:00",
+      "run_id": "2026-12-12-r7-live",
+      "type": "pay",
+      "value": "not stated"
+    }
+  ],
+  "dropped": [],
+  "verdicts": [
+    {
+      "key": "ashby:poshmark:2655e8ca-b0d3-4b3e-987f-0e83b915ef8c",
+      "reason": "F3 [location]: no US part in 'Redwood City, California, USA'",
+      "rule": "F3",
+      "verdict": "reject"
+    },
+    {
+      "key": "ashby:poshmark:269acf15-39a4-4836-9f20-d69be3ccec32",
+      "reason": "F1 [title]: no role word in 'Senior Manager, Marketing Operations'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "ashby:poshmark:31b3fa44-6f92-438c-a323-0b086aeca688",
+      "reason": "F1 [title]: no role word in 'Product Photographer'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "ashby:poshmark:33ccf65f-8b3a-4c9a-b7fa-b7cf7a943209",
+      "reason": "F1 [title]: no role word in 'Authentication Associate'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "ashby:poshmark:4f5618e2-7921-4ab4-9eb4-c255d60009e8",
+      "reason": "F1 [title]: no role word in 'Senior Community Associate - Live Chat'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "ashby:poshmark:8ac2e615-cabd-4c13-91f5-cf2cd2bd0c4d",
+      "reason": "F1 [title]: no role word in 'Sr. Manager, Lifecycle Marketing'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "ashby:poshmark:a9078d0f-6d63-42c9-b5d0-f1d6f9c1ab5e",
+      "reason": "F1 [title]: no role word in 'Senior Manager, Brand & Integrated Marketing'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "ashby:poshmark:b0d65559-3991-4f20-9f01-dfb001aa6799",
+      "reason": "F1 [title]: no role word in 'Listing Specialist'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "ashby:poshmark:cf124dba-3990-4b1b-bdd3-f7db31b1a011",
+      "reason": "accept: role word 'Scientist', no excluded word, US part 'US California (Redwood City) - Office', skills/practices Python, SQL, A/B testing",
+      "rule": null,
+      "verdict": "accept"
+    }
+  ]
+}
