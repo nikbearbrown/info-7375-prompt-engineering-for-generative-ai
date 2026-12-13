@@ -46,3 +46,10 @@ deferred rather than refused) was not answered in this message.
 > I no longer think 60–75% should be treated as a strict healthy range. The 86% and 98% skip rates don't necessarily mean the agent is performing poorly. What matters more is why postings are being skipped and whether suitable jobs are being missed.
 >
 > The 100% evaluation skip rate is encouraging, but all five postings were deliberately selected to be skipped. It doesn't prove that the agent consistently keeps suitable postings. I would retain the original range as a reference point rather than a target and investigate excessive deferrals and false negatives separately.
+
+## Re-run on filter v1.2 (09:39 ET, commit 46280164; `../siddi-set-2026-12-13-filter-v1.2/`)
+
+Same five items; Claude judged each afresh. stripe:8415333 is now rejected by the rules filter too (G3: 5 years >
+cap 4), so both judges reject it as well as the liveness rule. SYN-04 is still kept by the rules filter (v1.2 changes
+only the years gate, not the score from skills named in the text) and still DEFERRED as a split verdict. Result
+unchanged: 5 of 5 skipped, 0 proposed. Impact of v1.2 on all 1,121 saved postings: `evidence/filter-v1.2/impact.txt`.
