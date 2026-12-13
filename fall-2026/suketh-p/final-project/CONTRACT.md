@@ -1,6 +1,6 @@
 # Fine Print · the student's contract
 
-The student's twelve rules (section 5, "My rules for Fine Print") and five contract test cases (section 7), from their message received on 2026-12-13 at 13:21:43 EST. The words are the student's, curly quotes and spellings included, except for two changes the student approved (below). Claude Code added only this header, the note and the headings, and laid the test cases out as a table.
+The student's twelve rules (section 5, "My rules for Fine Print") and five contract test cases (section 7), from their message received on 2026-12-13 at 13:21:43 EST. The words are the student's, curly quotes and spellings included, except for two changes the student approved (below). Claude Code added only this header, the note and the headings, and laid the test cases out as a table. The last section, added later the same day, puts Claude Code's questions in italics beside the student's answers.
 
 **Alex's numbers (Claude Code, 2026-12-13).** The student wrote these for the background they first gave, which came from their résumé. They then chose a made-up background (`persona/alex_background.json`, 14:03 EST): 24 months full time and a 12-month co-op, 36 months in all. The student approved the changes that follow ("Yes, change them", received by 14:06 EST):
 - rule 2: "those six months" became "those twelve months";
@@ -32,3 +32,17 @@ Rule 2 as first written is in commit `bdaab510`.
 | An otherwise suitable posting says nothing about sponsorship | Worth a look, with sponsorship shown as unknown. |
 | The posting explicitly excludes sponsorship now and in the future | Ruled out, even if Alex can start on OPT. |
 | A reviewed posting changes its location from Boston to London after the review page is generated | The old fingerprint fails and the gate publishes nothing. |
+
+## The student's answers on fields, label cells and clearance
+
+Received on 2026-12-13 by 15:23 EST, in reply to Claude Code's questions 2, 3 and 8. Each question is Claude Code's, in italics; the answer after it is the student's, word for word.
+
+**Degree and experience.** *For each posting wording: does Alex meet it, not meet it, or does it need a person?*
+- *2a. "Computer Science, Engineering, or a related field."* Meets. For ML and data roles, I’ll count Information Systems as a related field when the posting explicitly allows one.
+- *2b. "Computer Science or Statistics", with no "related field".* Doesn’t meet. The posting limits the degree to Computer Science or Statistics. Alex’s degree is in Information Systems.
+- *2c. Years of experience in a field Alex's file doesn't name, such as "software engineering".* Needs a person. If the posting asks for experience in a field Alex’s profile doesn’t name, I’ll check whether the work Alex did and the time spent on it meet that requirement.
+- *2d. "Computer Science or equivalent practical experience."* Needs a person. Alex can qualify through the practical experience route if the posting gives criteria that Alex meets. If it leaves “equivalent” undefined, send it to me.
+
+**Label cells.** *Claude Code's proposal: for a topic a posting doesn't mention, write `not_stated` in its strength cell and leave its meets cell empty; when a posting says nothing about sponsorship, write `can't tell` in the meets cell, as rule 5 says.* OK. For a topic the posting doesn’t mention, use `not_stated` and leave the `meets` cell blank. For silent sponsorship, use `not_stated` and `can't tell`.
+
+**Clearance.** *A posting might say the person must be able to obtain a security clearance, rather than already hold one. Should Fine Print rule Alex out, or send it to the student?* Clearance. Needs a person. Send it to me when the posting says Alex must be able to obtain a clearance. Rule Alex out when the posting explicitly requires an active clearance or US citizenship.
