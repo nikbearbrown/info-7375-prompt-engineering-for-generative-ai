@@ -155,7 +155,8 @@ def _exposure(args, *, root, **_):
             raise Refused(f"{label}: no .md, .html or .tsv file in that folder; check the extraction")
     items, _boards = corpus.load(capture_dir)
     keys = {(item.board, item.key) for item in items}
-    document = exposure.seen_list(capture_rel, keys, paths, commits)
+    trace_sha256 = hashlib.sha256((capture_dir / "trace.json").read_bytes()).hexdigest()
+    document = exposure.seen_list(capture_rel, keys, paths, commits, trace_sha256)
     _write_new(out_path, _json_bytes(document))
     read = sum(f["documents"] for f in document["folders"])
     print(f"exposure {capture_rel}: {document['seen_count']} of {len(keys)} postings are named in {read} documents; "
