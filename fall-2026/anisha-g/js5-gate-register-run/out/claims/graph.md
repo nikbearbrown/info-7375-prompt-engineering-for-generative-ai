@@ -8,7 +8,7 @@
 | **C4** The agent kept 2 postings I said it must skip (the two 'FP&A Analyst' jobs). | **SUPPORTED** | `out/eval/result.json` | 2 kept-but-must-skip |
 | **C5** The gate refused the agent's 3-posting shortlist. | **SUPPORTED** | `out/dec13/gate_decision.json` | decision REFUSE, approver Anisha |
 | **C6** The narrowed 1-posting shortlist was approved by Anisha, and the gate said APPROVE. | **SUPPORTED** | `out/dec13/gate_decision_narrowed.json` | decision APPROVE, approver Anisha |
-| **C7** Every shortlisted job is live (1 of 1, checked by direct GET at approval). | **SUPPORTED** | `out/dec13/live_at_approval_narrowed.json` | every shortlisted id has a live record |
+| **C7** Every shortlisted job was live as of 2026-12-14T03:11:16+05:30 (1 of 1, direct GET at my approval; my rule trusts this for 2 hours). | **SUPPORTED** | `out/dec13/live_at_approval_narrowed.json` | every shortlisted id has a live record; oldest 2026-12-14T03:11:16+05:30, within 2 h at 2026-12-14T03:42:58+05:30 |
 | **C8** The approval expires 24 hours after it was given. | **SUPPORTED** | `out/dec13/gate_decision_narrowed.json` | expires_at - approved_at = 24 h |
 | **C9** Changing one posting's location after approval cancels the approval; adding only spaces does not. | **SUPPORTED** | `out/dec13/change_one_posting.json` | location -> REFUSE, spaces -> APPROVE |
 | **C10** All 14 gate tests pass, and the test files are unchanged since frozen. | **SUPPORTED** | `logs/05_after_fix.txt` | all expected lines present |
@@ -23,7 +23,7 @@ graph LR
   C4["C4: The agent kept 2 postings I said it must…"] -->|SUPPORTED| RC4["out/eval/result.json"]
   C5["C5: The gate refused the agent's 3-posting s…"] -->|SUPPORTED| RC5["out/dec13/gate_decision.json"]
   C6["C6: The narrowed 1-posting shortlist was app…"] -->|SUPPORTED| RC6["out/dec13/gate_decision_narrowed.json"]
-  C7["C7: Every shortlisted job is live (1 of 1, c…"] -->|SUPPORTED| RC7["out/dec13/live_at_approval_narrowed.json"]
+  C7["C7: Every shortlisted job was live as of 202…"] -->|SUPPORTED| RC7["out/dec13/live_at_approval_narrowed.json"]
   C8["C8: The approval expires 24 hours after it w…"] -->|SUPPORTED| RC8["out/dec13/gate_decision_narrowed.json"]
   C9["C9: Changing one posting's location after ap…"] -->|SUPPORTED| RC9["out/dec13/change_one_posting.json"]
   C10["C10: All 14 gate tests pass, and the test fil…"] -->|SUPPORTED| RC10["logs/05_after_fix.txt"]

@@ -6,7 +6,7 @@
 - **C4** The agent kept 2 postings I said it must skip (the two 'FP&A Analyst' jobs).
 - **C5** The gate refused the agent's 3-posting shortlist.
 - **C6** The narrowed 1-posting shortlist was approved by Anisha, and the gate said APPROVE.
-- **C7** Every shortlisted job is live (1 of 1, checked by direct GET at approval).
+- **C7** Every shortlisted job was live as of 2026-12-14T03:11:16+05:30 (1 of 1, direct GET at my approval; my rule trusts this for 2 hours).
 - **C8** The approval expires 24 hours after it was given.
 - **C9** Changing one posting's location after approval cancels the approval; adding only spaces does not.
 - **C10** All 14 gate tests pass, and the test files are unchanged since frozen.
