@@ -6,6 +6,11 @@
 
 **My prediction:**
 
+- I think the reviewer will find that the agent relies too much on keywords because it kept two finance analyst jobs that I marked as skip.
+- The work authorization check might still give false alarms in other situations.
+- Testing only 20 job postings might not cover all possible cases.
+- The reviewer might find that personal data was not fully checked because we checked for email addresses but not people's names in the postings.
+
 ## 2. The review
 *Filled after the review runs: the reviewer, the date, the exact prompt and the raw reply are in `review/`.*
 

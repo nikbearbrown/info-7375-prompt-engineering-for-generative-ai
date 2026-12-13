@@ -1,6 +1,6 @@
 # Packet link check
 
-44 links, 1 failing.
+44 links, 0 failing.
 
 | Document | Link | Phrase the target must contain | Result |
 |---|---|---|---|
@@ -35,7 +35,7 @@
 | 06-premortem.md | [FAILURE_PREDICTION.md](../FAILURE_PREDICTION.md) | I expect the final report might say all shortlisted jobs are live even when one is closed | OK: says it |
 | 06-premortem.md | [out/failure/claims/graph.md](../out/failure/claims/graph.md) | CONTRADICTED | OK: says it |
 | 06-premortem.md | [out/failure/recovered/claims/graph.md](../out/failure/recovered/claims/graph.md) | SUPPORTED | OK: says it |
-| 06-premortem.md | [FRICTIONAL.md](../FRICTIONAL.md) | Sitting 3 | **FAIL**: phrase not found: ['Sitting 3'] |
+| 06-premortem.md | [FRICTIONAL.md](../FRICTIONAL.md) | Sitting 3 | OK: says it |
 | 06-premortem.md | [the JS4 PREMORTEM.md](../../js4-plan-evidence-memory/PREMORTEM.md) | Shared memory will fail by a lost update | OK: says it |
 | 07-evidence.md | [out/claims/graph.md](../out/claims/graph.md) | Claim-to-evidence graph | OK: says it |
 | 07-evidence.md | [out/draft/claims_draft/graph.md](../out/draft/claims_draft/graph.md) | The approved job is a good fit for Nadia's skills | OK: says it |

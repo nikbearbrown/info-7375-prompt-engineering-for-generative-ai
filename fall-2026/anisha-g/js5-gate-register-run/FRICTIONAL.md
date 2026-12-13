@@ -15,3 +15,7 @@ The agent skipped 85% of jobs and I skipped 90%, with 17 out of 20 matching deci
 The narrowed approval gave APPROVE for the Stripe job. I checked that changing the location or adding a requirement cancelled the approval, but adding extra spaces and line breaks did not.
 
 *[Commits, added by Claude Code: my runs `07bb0ce`; my #12 answer `ecf08af`; the fix `9a0e037`; narrowed approval `92da884`; changed-posting check `1096a24`.]*
+
+## Sitting 3 (2026-12-14)
+
+I completed the register and decided to keep the data until grading is complete. I predicted that the checker would catch an incorrect claim in the report. The broken shortlist was refused, and after removing the closed job, the corrected report had zero mismatches. I accept the recovery because the original approved shortlist and fingerprint were restored. Claude also missed the fixtures folder during setup, which caused the run to stop.
