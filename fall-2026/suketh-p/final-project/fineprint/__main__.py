@@ -253,7 +253,8 @@ def _parser():
     pick.add_argument("--seen", default="eval/seen-keys.json", help="the exposure command's list for that capture")
     pick.add_argument("--seed", required=True, help="the seed, any text; it is recorded in the sample")
     pick.add_argument("--fallback", required=True, choices=sample.FALLBACKS,
-                      help="if the keep pool is short: fill it from the reject pool (role-level) or not (none)")
+                      help="if the keep pool is short: fill it with postings that pass the role and level rules "
+                           "(role-level) or not (none)")
     pick.add_argument("--variant", default="variants/v0.2-experience-minimum.json", help="the filter variant")
     pick.add_argument("--out-dir", default="eval", help="where sample.json and SAMPLE.md go (new files)")
     pick.set_defaults(handler=_sample)
