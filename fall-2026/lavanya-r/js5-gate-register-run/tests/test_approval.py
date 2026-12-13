@@ -181,16 +181,48 @@ class TestGate(unittest.TestCase):
                           description="Build ML. Visa sponsorship is available for this role."))
         self.assertEqual(r["decision"], "approve", r)
 
-    def test_precedence_refuse_beats_escalate_beats_defer(self):
+    def test_refused_posting_is_dropped_not_the_whole_list(self):
+        # review finding 9: "no for that posting", not for the whole list
         p = proposal([item(1, **auth("Visa sponsorship may be available.")),
                       item(2, status="unknown"),
                       item(3, **auth("Permanent residents only."))])
         r = self.check(p=p, ap=A.make_approval(p, "Lavanya R", APPROVED))
-        self.assertEqual(r["decision"], "refuse")
+        self.assertEqual(r["decision"], "escalate")
+        self.assertEqual(r["refused_items"], ["https://example.test/jobs/3"])
+        self.assertEqual([i["decision"] for i in r["items"]],
+                         ["escalate", "defer", "refuse"])
         p = proposal([item(1, **auth("Visa sponsorship may be available.")),
                       item(2, status="unknown")])
         r = self.check(p=p, ap=A.make_approval(p, "Lavanya R", APPROVED))
         self.assertEqual(r["decision"], "escalate")
+
+    def test_eight_items_one_citizens_only_refuses_only_that_one(self):
+        items = [item(n) for n in range(1, 9)]
+        items[4] = item(5, **auth("U.S. citizens only."))
+        p = proposal(items)
+        r = self.check(p=p, ap=A.make_approval(p, "Lavanya R", APPROVED))
+        self.assertEqual(r["decision"], "approve", r)
+        self.assertEqual(r["refused_items"], ["https://example.test/jobs/5"])
+        self.assertEqual(sum(i["decision"] == "approve" for i in r["items"]), 7)
+
+    def test_every_item_refused_refuses(self):
+        p = proposal([item(1, status="closed"), item(2, **auth("No sponsorship."))])
+        r = self.check(p=p, ap=A.make_approval(p, "Lavanya R", APPROVED))
+        self.assertEqual(r["decision"], "refuse")
+
+    def test_expired_approval_with_clean_items_defers(self):
+        r = self.check(now="2026-12-15T00:00:00Z")
+        self.assertEqual(r["decision"], "defer")
+        self.assertEqual({i["decision"] for i in r["items"]}, {"approve"})
+
+    def test_expired_approval_with_escalating_item_keeps_both_reasons(self):
+        p = proposal([item(1, authorization_text="", description="Build ML.")])
+        ap = A.make_approval(p, "Lavanya R", APPROVED)
+        r = self.check(p=p, ap=ap, now="2026-12-15T00:00:00Z")
+        self.assertEqual(r["decision"], "escalate")
+        joined = " ".join(r["reasons"])
+        self.assertIn("expired", joined)
+        self.assertIn("does not mention sponsorship", joined)
 
     def test_proposal_level_defer_reason_kept_under_refuse(self):
         p = proposal([item(1, status="closed")])
@@ -246,3 +278,55 @@ class TestCLI(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+CFG2 = dict(CFG, refuse_phrases=CFG["refuse_phrases"] + [
+    "U.S. citizenship", "US citizenship", "must be a U.S. citizen"],
+    target_locations=["Boston"],
+    remote_country_markers=["United States", "USA", "US", "U.S."])
+
+
+class TestReviewFixes(unittest.TestCase):
+    """Review findings 2 and 4 (packet/review/review-2026-12-13.md)."""
+
+    def kinds(self, **kw):
+        return [k for k, _ in A.item_findings(item(1, **kw), CFG2)]
+
+    def test_seattle_sponsoring_posting_is_refused_for_location(self):
+        f = A.item_findings(item(1, location="Seattle, WA"), CFG2)
+        self.assertEqual([k for k, _ in f], ["refuse"])
+        self.assertIn("outside Boston", f[0][1])
+
+    def test_boston_passes(self):
+        self.assertEqual(self.kinds(location="Boston, MA"), [])
+
+    def test_remote_united_states_passes(self):
+        self.assertEqual(self.kinds(location="Remote - United States"), [])
+
+    def test_remote_outside_us_refused(self):
+        self.assertEqual(self.kinds(location="Remote - Canada"), ["refuse"])
+
+    def test_workplace_type_remote_with_us_city_passes(self):
+        self.assertEqual(self.kinds(location="Seattle, WA",
+                                    workplace_type="Remote"), [])
+
+    def test_hybrid_mountain_view_is_refused(self):
+        self.assertEqual(self.kinds(location="Mountain View; San Francisco",
+                                    workplace_type="Hybrid"), ["refuse"])
+
+    def test_us_citizenship_required_refuses(self):
+        t = ("U.S. citizenship and eligibility for a U.S. government secret "
+             "clearance are required.")
+        self.assertEqual(self.kinds(**auth(t)), ["refuse"])
+        self.assertEqual(self.kinds(**auth("Must be a U.S. citizen.")), ["refuse"])
+
+    def test_negated_yes_phrase_is_not_a_yes(self):
+        k = self.kinds(**auth("We cannot promise we will sponsor; this role is not eligible."))
+        self.assertEqual(k, ["escalate"])
+
+    def test_plain_yes_still_a_yes(self):
+        self.assertEqual(self.kinds(**auth("We will sponsor.")), [])
+
+    def test_no_targets_in_config_means_no_location_rule(self):
+        self.assertEqual([k for k, _ in A.item_findings(
+            item(1, location="Seattle, WA"), CFG)], [])

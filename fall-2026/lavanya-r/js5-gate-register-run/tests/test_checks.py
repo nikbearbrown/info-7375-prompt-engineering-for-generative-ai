@@ -94,3 +94,24 @@ class TestAshbyWorkplaceType(unittest.TestCase):
     def test_no_workplace_type_falls_back_to_old_rule(self):
         self.assertTrue(checks.c3(claim("remote", "hybrid"), self.PA, {})[0]
                         .startswith("unchecked"))
+
+
+class TestC4Citizenship(unittest.TestCase):
+    """Review finding 4: a citizenship/clearance quote supports does_not_offer."""
+    TEXT = ("Build data systems for government customers. U.S. citizenship and "
+            "eligibility for a U.S. government secret clearance are required.")
+
+    def p(self):
+        return {"ats": "greenhouse", "locations": ["Virginia"], "text": self.TEXT,
+                "fields": ["content"]}
+
+    def test_citizenship_quote_checks_does_not_offer(self):
+        c = claim("sponsorship", "does_not_offer",
+                  "U.S. citizenship and eligibility for a U.S. government secret "
+                  "clearance are required.")
+        self.assertEqual(checks.c4(c, self.p())[0], "checked")
+
+    def test_other_quote_without_sponsor_word_still_withdrawn(self):
+        c = claim("sponsorship", "does_not_offer",
+                  "Build data systems for government customers.")
+        self.assertEqual(checks.c4(c, self.p())[0], "withdrawn")

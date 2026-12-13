@@ -25,6 +25,9 @@ Each item has the fields agent/approval.py fingerprints:
     description         the plain text the filter reads (corpus "text")
     reason              worker A's score and matched words, plus worker B's
                         verdict and reason
+    workplace_type      Ashby / Lever structured workplaceType (Remote,
+                        Hybrid, OnSite) or None; used by the gate's location
+                        rule, NOT fingerprinted (review finding 2)
 """
 
 import argparse
@@ -159,6 +162,8 @@ def build_items(keys, posts, raws, notes, run, liveness, config):
             "authorization_text": authorization_text(p["text"], config),
             "description": p["text"],
             "reason": reason(notes, k, run),
+            "workplace_type": (raws.get(k) or {}).get("workplaceType")
+                              if p["ats"] in ("ashby", "lever") else None,
             "key": k,
         })
     return items

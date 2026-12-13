@@ -33,7 +33,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from agent import approval, corpus, net, providers  # noqa: E402
+from agent import approval, corpus, net, propose, providers  # noqa: E402
 from agent.policy import Policy  # noqa: E402
 
 PROPOSAL = "out/proposal/2026-12-13.json"
@@ -104,12 +104,8 @@ def recover(policy):
         cur = copy.deepcopy(stale)
         cur["description"] = now[0]["text"]
         cfg = approval.load_config()
-        lists = [p for k in ("refuse_phrases", "yes_phrases",
-                             "escalate_phrases", "defer_phrases")
-                 for p in cfg.get(k, [])]
-        cur["authorization_text"] = " ".join(
-            s for s in cur["description"].replace("\n", " ").split(". ")
-            if approval._phrase_hit(s, lists))
+        cur["authorization_text"] = propose.authorization_text(
+            cur["description"], cfg)
         diff = "".join(difflib.unified_diff(
             stale["description"].splitlines(True),
             cur["description"].splitlines(True),

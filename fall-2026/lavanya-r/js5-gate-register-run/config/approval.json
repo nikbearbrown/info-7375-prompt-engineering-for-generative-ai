@@ -1,10 +1,38 @@
 {
-  "_comment": "APPROVAL.md as data. APPROVAL.md is the source; only Lavanya changes these, by a dated edit to APPROVAL.md. owner/expiry_hours: sections 1-2; max_items: sections 1 and 6. The four phrase lists quote her wording in sections 4-5: refuse = 'No' ('must be U.S. citizens', 'will not sponsor') and section 5's no-phrases ('U.S. citizen only', 'permanent residents only', 'no sponsorship', 'must not require sponsorship') plus her test-set wording ('U.S. citizens only', 'We do not provide visa sponsorship'); yes = section 5's 'clear yeses'; escalate = section 4 'Ask someone else' ('visa sponsorship may be available'); defer = section 4 'Not yet' ('U.S. work authorization required'). A posting with none of these phrases also escalates (section 4: 'if the posting doesn't mention sponsorship').",
+  "_comment": "APPROVAL.md as data. APPROVAL.md is the source; only Lavanya changes these, by a dated edit to APPROVAL.md. owner/expiry_hours: sections 1-2; max_items: sections 1 and 6. The four phrase lists quote her wording in sections 4-5: refuse = 'No' ('must be U.S. citizens', 'will not sponsor') and section 5's no-phrases ('U.S. citizen only', 'permanent residents only', 'no sponsorship', 'must not require sponsorship') plus her test-set wording ('U.S. citizens only', 'We do not provide visa sponsorship'); yes = section 5's 'clear yeses'; escalate = section 4 'Ask someone else' ('visa sponsorship may be available'); defer = section 4 'Not yet' ('U.S. work authorization required'). A posting with none of these phrases also escalates (section 4: 'if the posting doesn't mention sponsorship'). Added 2026-12-13 after review finding 4, per Lavanya's judgment (packet/audit-note.md): refuse phrases 'U.S. citizenship', 'US citizenship', 'must be a U.S. citizen'; a yes phrase preceded within 4 words by a negation (not, cannot, can't, won't, no, unable, never) does not count as a yes. Added after review finding 2: target_locations and remote_country_markers are APPROVAL.md sections 1 and 5 ('Boston or remote within the US'); a posting whose location names no target location and is not remote within the US is refused.",
   "owner": "Lavanya R",
   "expiry_hours": 24,
   "max_items": 8,
-  "refuse_phrases": ["U.S. citizen only", "U.S. citizens only", "must be U.S. citizens", "permanent residents only", "no sponsorship", "must not require sponsorship", "will not sponsor", "do not provide visa sponsorship"],
-  "yes_phrases": ["will sponsor", "visa sponsorship is available for this role"],
-  "escalate_phrases": ["visa sponsorship may be available"],
-  "defer_phrases": ["U.S. work authorization required"]
+  "refuse_phrases": [
+    "U.S. citizen only",
+    "U.S. citizens only",
+    "must be U.S. citizens",
+    "permanent residents only",
+    "no sponsorship",
+    "must not require sponsorship",
+    "will not sponsor",
+    "do not provide visa sponsorship",
+    "U.S. citizenship",
+    "US citizenship",
+    "must be a U.S. citizen"
+  ],
+  "yes_phrases": [
+    "will sponsor",
+    "visa sponsorship is available for this role"
+  ],
+  "escalate_phrases": [
+    "visa sponsorship may be available"
+  ],
+  "defer_phrases": [
+    "U.S. work authorization required"
+  ],
+  "target_locations": [
+    "Boston"
+  ],
+  "remote_country_markers": [
+    "United States",
+    "USA",
+    "US",
+    "U.S."
+  ]
 }

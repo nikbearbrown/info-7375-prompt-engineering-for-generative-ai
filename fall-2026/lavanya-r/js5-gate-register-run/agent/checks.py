@@ -122,6 +122,10 @@ def c3(claim, p, raw_job):
     return "unchecked: no source to look up", f"value {val!r}"
 
 
+CITIZENSHIP_WORDS = ("citizenship", "citizen", "clearance",
+                     "permanent resident")
+
+
 def c4(claim, p):
     text = evidence.posting_text(p).lower()
     present = [w for w in SPONSOR_WORDS if w in text]
@@ -133,6 +137,12 @@ def c4(claim, p):
     if not q or q not in evidence.posting_text(p):
         return "withdrawn", "quote not found in the posting"
     if not any(w in q.lower() for w in SPONSOR_WORDS):
+        # JS5 (review finding 4): a citizenship / clearance requirement
+        # means no sponsorship, so it supports a "does_not_offer" claim.
+        if claim["value"] == "does_not_offer" and any(
+                w in q.lower() for w in CITIZENSHIP_WORDS):
+            return ("checked", "quote found; it states a citizenship or "
+                    "clearance requirement, which means no sponsorship")
         return "withdrawn", "quote has no sponsorship word"
     return "checked", "quote found and contains a sponsorship word"
 
