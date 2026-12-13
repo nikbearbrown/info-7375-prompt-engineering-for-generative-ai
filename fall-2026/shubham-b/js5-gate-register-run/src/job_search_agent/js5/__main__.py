@@ -193,7 +193,7 @@ def cmd_approve(root: Path, path: Path) -> int:
             "decision": "APPROVE",
             "actor": "human",
             "approver": OWNER,
-            "terminal": {"tty": _tty(), "login": _login()},
+            "terminal": {"tty": _tty()},  # no OS login: REGISTER.md §1 minimisation
             "decided_at_utc": iso(now),
             "expires_at_utc": iso(now + gate.APPROVAL_TTL),
             "reason": reason,
@@ -231,7 +231,7 @@ def cmd_decide(
             "decision": action.upper(),
             "actor": "human",
             "approver": OWNER,
-            "terminal": {"tty": _tty(), "login": _login()},
+            "terminal": {"tty": _tty()},  # no OS login: REGISTER.md §1 minimisation
             "posting_key": key,
             "decided_at_utc": iso(now_utc()),
             "expires_at_utc": None,
@@ -248,13 +248,6 @@ def cmd_decide(
 def _tty() -> str | None:
     try:
         return os.ttyname(0)
-    except OSError:
-        return None
-
-
-def _login() -> str | None:
-    try:
-        return os.getlogin()
     except OSError:
         return None
 

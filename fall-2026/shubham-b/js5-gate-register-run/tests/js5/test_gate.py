@@ -355,6 +355,20 @@ def test_decision_log_is_hash_chained(tmp_path: Path, at_terminal: list[str]) ->
     assert json.loads(lines[0])["prev_record_sha256"] == hashlib.sha256(b"").hexdigest()
 
 
+def test_owner_records_carry_no_os_login(
+    tmp_path: Path, at_terminal: list[str]
+) -> None:
+    """(Claude) REGISTER.md §1: APPROVE and decide records keep tty, never login."""
+    prop = proposal([posting()])
+    approve_ok(tmp_path, prop, at_terminal)
+    path = tmp_path / gate.DATA / "proposals" / f"{prop['content']['proposal_id']}.json"
+    assert cli.cmd_decide(tmp_path, path, "revoke", "changed my mind", None) == 0
+    owner = [d for d in decisions(tmp_path) if d["actor"] == "human"]
+    assert len(owner) == 2
+    assert all(set(d["terminal"]) == {"tty"} for d in owner)
+    assert "login" not in (tmp_path / gate.DECISIONS).read_text()
+
+
 # ---- the real C5 rules (Claude)
 
 
