@@ -73,6 +73,7 @@ result first. Rerunning `eval` (v1) in a copy uses today's fixed gate, so it doe
 | 19:48 | evaluation v2 (after fixes F1–F9) | Claude Code | judged 9/12 skipped; P2 now refused | `eval/RESULT-v2.md` |
 | 19:51 | evaluation v3 (my R5 decision) | Claude Code | P1 now deferred | `eval/RESULT-v3.md` |
 | 21:04:59 | full test suite at `6fa98d85` | Ashwin | 73 tests OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-13/output.txt` |
+| 22:02:28 | final full test suite at `e351de9f` | Ashwin | 75 tests OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-13-final/output.txt` |
 
 Also: at about 19:19 Claude Code ran `gate show RUN_ID` (a placeholder) once to test a fix; the "not yet" line it
 appended to the uncommitted gate log was removed before commit `7ef88450` (disclosed in that commit message).

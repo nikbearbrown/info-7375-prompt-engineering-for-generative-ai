@@ -67,6 +67,7 @@ Who checked what. Ashwin's own checks are listed first; the two reviews are kept
 | Review of the recovery, evaluation findings | Ashwin | `951b9e6c` | `CONTROLLED-FAILURE.md` "My review of the recovery", `eval/MY-FINDINGS.md` |
 | Rulings on the 15 Claude review findings | Ashwin | `cfc5249f` | `packet/audit-note.md` §3 |
 | Full test suite: 73 tests OK, exit 0 (Python 3.9.6) | Ashwin, in his own terminal | `6fa98d85` | `evidence/tests-run-by-ashwin-2026-12-13/output.txt` |
+| Final full test suite: 75 tests OK, exit 0 (Python 3.9.6) | Ashwin, in his own terminal | `e351de9f` | `evidence/tests-run-by-ashwin-2026-12-13-final/output.txt` |
 | Link reads (five targets, opened himself) and sign-off | Ashwin | 2026-12-13, about 17:00 ET | `packet/LINKS-READ.md`, `SIGNOFF.md` |
 | Claude review: 15 findings | Claude (`claude-opus-5-5`), headless, read-only tools; started by Claude Code | `11ab4839` | `review/2026-12-13-claude-review/` (saved unedited) |
 | Independent tool-assisted verification, read-only | relayed to Claude Code by Ashwin on 2026-12-13; tool not named here | `56f280f9` | not saved in this folder |
