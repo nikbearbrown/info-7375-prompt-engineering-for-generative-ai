@@ -2,8 +2,9 @@
 
 A board is an applicant-tracking system and the employer's slug on it. Its endpoint is the
 board's whole public job list, the two endpoints JS2 to JS5 used (JS5 jobwatch/boards.py at
-41098bdf): Greenhouse with content=true, and Ashby's posting API. CAPTURE_BOARDS starts as the
-three JS boards; the list the student approves replaces it in the capture-request commit.
+41098bdf): Greenhouse with content=true, and Ashby's posting API. CAPTURE_BOARDS is capture
+request C1's nine boards (approvals/REQUEST-C1.md), approved by the student on 2026-12-13
+(approvals/APPROVALS.md): the three JS boards, then the six from the November film's appendix.
 
 The slug becomes part of a URL and of a file name (raw/<ats>-<slug>.body.gz), so it is limited
 to letters, digits, '.', '_' and '-' and must start with a letter or digit."""
@@ -44,4 +45,10 @@ CAPTURE_BOARDS = (
     Board(GREENHOUSE, "anthropic"),
     Board(GREENHOUSE, "databricks"),
     Board(ASHBY, "linear"),
+    Board(GREENHOUSE, "stripe"),
+    Board(GREENHOUSE, "figma"),
+    Board(GREENHOUSE, "hubspotjobs"),
+    Board(GREENHOUSE, "realtimeboardglobal"),
+    Board(ASHBY, "openai"),
+    Board(ASHBY, "notion"),
 )
