@@ -329,7 +329,9 @@ class PrescreenTests(GateTestBase):
         self.assertEqual(result["result"], "REFUSE")
 
     def test_t10_sponsorship_posting_is_escalate(self):
-        result = self.screen(normalize(CONSTRUCTED_VISA))
+        result = gate_mod("proposal").prescreen(
+            normalize(CONSTRUCTED_VISA),
+            self.snapshot | {CONSTRUCTED_VISA["id"]}, GATE_CFG)
         self.assert_all_checks_recorded(result)
         self.assertEqual(result["checks"]["G4"]["result"], "ESCALATE")
         self.assertEqual(result["result"], "ESCALATE")
@@ -352,7 +354,9 @@ class PrescreenTests(GateTestBase):
         self.assertIn("dead", dead["checks"]["G1"]["reason"])
 
     def test_g2_location_pass_escalate_refuse(self):
-        boston = self.screen(normalize(CONSTRUCTED_BOSTON))
+        boston = gate_mod("proposal").prescreen(
+            normalize(CONSTRUCTED_BOSTON),
+            self.snapshot | {CONSTRUCTED_BOSTON["id"]}, GATE_CFG)
         self.assertEqual(boston["checks"]["G2"]["result"], "pass")
         self.assertEqual(boston["result"], "pass")
         us = self.screen(self.dec6[US_NOT_BOSTON_ID])
@@ -402,12 +406,12 @@ class Section10Tests(GateTestBase):
         built, path = self.real()
         over = DEC6_OVER_BUDGET[1]
         base = {pid: ("refuse", "not a fit") for pid in DEC6_IN_BUDGET}
-        deferred = dict(base, **{over: ("defer", "over attention budget")})
+        deferred = {**base, over: ("defer", "over attention budget")}
         ok = self.check(approval_for(built, deferred, DEC6_IN_BUDGET), path)
         self.assertTrue(ok["counts"], ok)
         for other in ("refuse", "escalate"):
             with self.subTest(decision=other):
-                bad = dict(base, **{over: (other, "reason")})
+                bad = {**base, over: (other, "reason")}
                 result = self.check(
                     approval_for(built, bad, DEC6_IN_BUDGET), path)
                 self.assertFalse(result["counts"])
@@ -518,6 +522,73 @@ class Section10Items5To7Tests(GateTestBase):
                                      expires)
         self.assertFalse(result["counts"])
         self.assertEqual(failed_numbers(result), [3])
+
+
+# --- Section 10 items 8-9 (commit ac8f6968) ---------------------------------
+
+class Section10Items8To9Tests(GateTestBase):
+
+    def base_decisions(self):
+        return {pid: ("refuse", "not a fit") for pid in DEC6_IN_BUDGET}
+
+    def test_s10_8_whitespace_only_reason_fails_predicate_6(self):
+        built, path = self.real()
+        decisions = {**self.base_decisions(),
+                     US_NOT_BOSTON_ID: ("escalate", "   ")}
+        result = self.check(approval_for(built, decisions, DEC6_IN_BUDGET),
+                            path)
+        self.assertFalse(result["counts"])
+        self.assertEqual(failed_numbers(result), [6])
+
+    def test_s10_9_unknown_decision_value_fails_predicate_6(self):
+        built, path = self.real()
+        decisions = {**self.base_decisions(),
+                     US_NOT_BOSTON_ID: ("maybe", "unsure")}
+        result = self.check(approval_for(built, decisions, DEC6_IN_BUDGET),
+                            path)
+        self.assertFalse(result["counts"])
+        self.assertEqual(failed_numbers(result), [6])
+
+    def test_s10_9_refuse_on_id_not_in_proposal_fails_predicate_6(self):
+        built, path = self.real()
+        absent = 9999999999
+        self.assertNotIn(absent, [i["id"] for i in built["items"]])
+        decisions = {**self.base_decisions(),
+                     absent: ("refuse", "not a fit")}
+        result = self.check(approval_for(built, decisions, DEC6_IN_BUDGET),
+                            path)
+        self.assertFalse(result["counts"])
+        self.assertEqual(failed_numbers(result), [6])
+
+
+# --- Section 10 item 11: eval runs filter v1.1, then the pre-screen ---------
+
+class EvalPipelineTests(unittest.TestCase):
+
+    def load_run_eval(self):
+        """tools/ is not a package: load run_eval.py by its path."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "js5_run_eval", REPO / "tools" / "run_eval.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_s10_11_fellow_is_refuse_at_stage_filter(self):
+        run_eval = self.load_run_eval()
+        eval_items = json.loads(
+            (REPO / "eval" / "EVAL_SET.json").read_text("utf-8"))["items"]
+        fellow = [i for i in eval_items if i["id"] == "4660340005"]
+        self.assertEqual(len(fellow), 1)
+        rows = run_eval.evaluate(fellow, GATE_CFG)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["agent"], "REFUSE")
+        self.assertEqual(rows[0]["stage"], "filter")
+        # A kept posting still reaches the pre-screen.
+        kept = [i for i in eval_items if i["id"] == str(US_NOT_BOSTON_ID)]
+        row = run_eval.evaluate(kept, GATE_CFG)[0]
+        self.assertEqual((row["agent"], row["stage"]),
+                         ("ESCALATE", "prescreen"))
 
 
 # --- T12: independence of the verifier ---------------------------------------
