@@ -21,4 +21,30 @@ command. No classmate or TA reviewed this folder.
 
 ## 3. My rulings on each finding
 
-To come (my words).
+My words, typed in chat on 2026-12-13 shortly before 14:31 ET and pasted verbatim by Claude Code, after reading
+the review. Claude Code had given me a one-line summary of each finding and one fact (F10: the change demo was
+committed after the reviewed commit).
+
+| Finding | Ruling  | Reason and decision                                                                                                                                                                                    |
+| ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| F1      | Genuine | A failed live check must invalidate the existing approval. **Fix now.**                                                                                                                                |
+| F2      | Genuine | The liveness limit conflicts with my five-posting review budget. Support up to five within the request budget and defer anything unchecked. **Fix now.**                                               |
+| F3      | Genuine | Explicit sponsorship restrictions should block approval, while unknown sponsorship should trigger an escalation flag. **Fix now.**                                                                     |
+| F4      | Genuine | Evidence files could change without invalidating approval. Include all gate-critical inputs in the integrity checks. **Fix now.**                                                                      |
+| F5      | Genuine | Showing the same proposal again should not extend its expiry. **Fix now.**                                                                                                                             |
+| F6      | Genuine | Both the approved date and board scope must be enforced. **Fix now.**                                                                                                                                  |
+| F7      | Genuine | Tests should verify actual behavior rather than give misleading confidence. **Fix now.**                                                                                                               |
+| F8      | Genuine | The evaluation should be self-contained and distinguish agent decisions from script-level exclusions. **Fix now.**                                                                                     |
+| F9      | Genuine | The documentation overstates independence. The fresh request is separate, but the gate still reads shared records. **Fix now.**                                                                        |
+| F10     | Genuine | The planted demo demonstrates a simulated change, not a real posting changing. Reference the newer demo and **leave live change verification as a known gap.**                                         |
+| F11     | Genuine | My register contradicts G2. Unknown sponsorship can be reported, but eligibility cannot be confirmed without human review. **Fix now.**                                                                |
+| F12     | Genuine | The approval record does not independently authenticate me. Disclose that Claude executed the commands and that ChatGPT helped draft the statements. **Leave authentication as a known gap.**          |
+| F13     | Genuine | The evaluation lacks salary manipulation coverage and mixes different rejection mechanisms. Add the missing case and report separate results without overwriting the original evaluation. **Fix now.** |
+| F14     | Genuine | The register needs clearer classifications, retention periods, complete file coverage and a defined contest process. **Fix now.**                                                                      |
+| F15     | Genuine | The README misstates the starting memory, and not observed does not necessarily mean closed. **Fix now.**                                                                                              |
+
+Preserve the original supervised run, evaluation results and reviewer findings. Record all corrections separately and rerun the affected tests and evaluations so the original failures remain visible.
+
+## 4. Corrections
+
+To come (each fix with its commit; the original records stay unchanged).
