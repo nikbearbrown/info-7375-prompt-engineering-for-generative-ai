@@ -1,0 +1,156 @@
+"""The record check: quote, numbers, and rule 3 (plan Tasks 2 and 3), written before fineprint/text.py
+and fineprint/checks.py existed.
+
+Every posting here is SIMULATED, written for the test, and every record is CONSTRUCTED; none is
+Claude output. Greenhouse escapes its HTML, so some descriptions are escaped the way it does."""
+
+import unittest
+
+from fineprint import checks, text
+from fineprint.checks import FLAG_PREFERRED, FLAG_US_LISTED, check_record, numbers_in, us_place_in
+from jobwatch.evidence import plain
+from tests.helpers import esc
+
+PASSED = {"ok": True, "reasons": [], "flags": []}
+
+
+def posting(description, *, title="Machine Learning Engineer", location="Remote"):
+    return {"board": "greenhouse/simulated", "key": "101", "title": title, "location": location,
+            "description": description, "captured_at": "2026-12-13T18:00:00Z"}
+
+
+def record(quote, *, category="experience", strength="required", value=None, source_field="description",
+           alternatives=()):
+    return {"kind": "record", "category": category, "claim": "One sentence.", "quote": quote,
+            "source_field": source_field, "strength": strength, "alternatives": list(alternatives),
+            "value": {"years": 3} if value is None else value}
+
+
+class QuoteTest(unittest.TestCase):
+    def test_exact_quote_passes(self):
+        sentence = "3+ years of experience in machine learning."
+        self.assertEqual(check_record(record(sentence), posting(f"<p>{sentence}</p>")), PASSED)
+
+    def test_one_word_changed_is_refused(self):
+        # Deliberate failure case 1: a quote with one word changed.
+        result = check_record(record("5+ years of experience in machine learning.", value={"years": 5}),
+                              posting("<p>3+ years of experience in machine learning.</p>"))
+        self.assertFalse(result["ok"])
+        self.assertTrue(result["reasons"][0].startswith("quote not found"), result)
+        self.assertEqual(result["flags"], [])
+
+    def test_quote_across_markup_and_entities(self):
+        description = "&lt;p&gt;&lt;strong&gt;3+ years&lt;/strong&gt; of experience&amp;nbsp;required&lt;/p&gt;"
+        self.assertTrue(check_record(record("3+ years of experience required"), posting(description))["ok"])
+
+    def test_quote_must_be_in_the_named_field(self):
+        job = posting("<p>Build models.</p>", title="Machine Learning Engineer, New Grad")
+        title = record("Machine Learning Engineer, New Grad", category="education", value={})
+        self.assertFalse(check_record(title, job)["ok"])
+        self.assertTrue(check_record({**title, "source_field": "title"}, job)["ok"])
+
+    def test_years_must_appear_in_the_quote(self):
+        three = posting("<p>3+ years of experience.</p><p>Five years of experience with Go.</p>")
+        result = check_record(record("3+ years of experience", value={"years": 5}), three)
+        self.assertFalse(result["ok"])
+        self.assertTrue(any(reason.startswith("number not in quote") for reason in result["reasons"]), result)
+        self.assertTrue(check_record(record("Five years of experience with Go.", value={"years": 5}), three)["ok"])
+
+        path = record("An MS with relevant experience, or a PhD.", category="education", strength="either_or",
+                      value={}, alternatives=[{"degree": "MS", "years": 2}, {"degree": "PhD"}])
+        result = check_record(path, posting("<p>An MS with relevant experience, or a PhD.</p>"))
+        self.assertFalse(result["ok"])
+        self.assertTrue(any(reason.startswith("number not in quote") for reason in result["reasons"]), result)
+
+    def test_malformed_record_is_refused_not_raised(self):
+        broken = {k: v for k, v in record("3+ years of experience.").items() if k != "quote"}
+        result = check_record(broken, posting("<p>3+ years of experience.</p>"))
+        self.assertFalse(result["ok"])
+        self.assertTrue(any(reason.startswith("malformed:") for reason in result["reasons"]), result)
+        abstention = {"kind": "abstain", "category": "experience", "reason": "not stated"}
+        self.assertFalse(check_record(abstention, posting("<p>Build models.</p>"))["ok"])
+
+
+class SentenceTest(unittest.TestCase):
+    def test_preferred_in_the_sentence_flags_required(self):
+        # Deliberate failure case 2: "5+ years preferred" recorded as required.
+        job = posting("<p>5+ years of experience preferred.</p>")
+        quote = "5+ years of experience preferred."
+        required = check_record(record(quote, value={"years": 5}), job)
+        self.assertEqual(required, {"ok": True, "reasons": [], "flags": [FLAG_PREFERRED]})
+        preferred = check_record(record(quote, value={"years": 5}, strength="preferred"), job)
+        self.assertEqual(preferred["flags"], [])
+
+        # the quote need not hold the word itself: it is enough that its sentence does
+        job = posting("<p>Requirements: Bachelor's degree. 5+ years of experience in Python is preferred.</p>")
+        self.assertEqual(check_record(record("5+ years of experience in Python", value={"years": 5}), job)["flags"],
+                         [FLAG_PREFERRED])
+
+    def test_preferred_in_another_bullet_does_not_flag(self):
+        job = posting("<ul><li>3 years of Python experience</li><li>Kubernetes preferred</li></ul>")
+        self.assertEqual(check_record(record("3 years of Python experience"), job)["flags"], [])
+
+    def test_preferred_in_another_sentence_does_not_flag(self):
+        job = posting(esc("<p>3+ years of Python experience required. Go is preferred.</p>"))
+        self.assertEqual(check_record(record("3+ years of Python experience required."), job)["flags"], [])
+
+    def test_a_decimal_point_does_not_end_a_sentence(self):
+        job = posting("<p>3 years of experience with Python 3.10 preferred.</p>")
+        self.assertEqual(check_record(record("3 years of experience with Python"), job)["flags"], [FLAG_PREFERRED])
+
+
+class LocationTest(unittest.TestCase):
+    def test_non_us_record_with_a_us_place_in_the_location_field_flags(self):
+        london = record("London, UK", category="location", value={"country": "non-US", "setting": None},
+                        source_field="location")
+        both = posting("<p>Build models.</p>", location="San Francisco, CA; London, UK")
+        self.assertEqual(check_record(london, both), {"ok": True, "reasons": [], "flags": [FLAG_US_LISTED]})
+        only_london = posting("<p>Build models.</p>", location="London, UK")
+        self.assertEqual(check_record(london, only_london), PASSED)
+
+    def test_us_place_in(self):
+        for place in ("San Francisco, CA; London, UK", "Remote - US", "Remote (USA)", "U.S. remote",
+                      "United States", "Austin, TX", "New York,NY", "Washington, DC"):
+            with self.subTest(place=place):
+                self.assertTrue(us_place_in(place))
+        for place in ("London, UK", "Toronto, ON", "Remote", "Paris, France", "remote, us", "Campus", "", None):
+            with self.subTest(place=place):
+                self.assertFalse(us_place_in(place))
+
+
+class NumbersTest(unittest.TestCase):
+    def test_numbers_in(self):
+        self.assertEqual(numbers_in("3+ years, or 2.5 with a PhD"), {3.0, 2.5})
+        self.assertEqual(numbers_in("Five to seven years; twenty people"), {5.0, 7.0, 20.0})
+        self.assertEqual(numbers_in("no numbers at all, someone"), set())
+        self.assertEqual(checks.RULE3_WORDS, ("preferred",))
+
+
+class TextTest(unittest.TestCase):
+    def test_blocks_one_per_element_and_line(self):
+        markup = esc("<h3>Requirements</h3><ul><li>Python</li><li><strong>Go</strong></li></ul><p>one<br>two</p>"
+                     "<div>Intro <p>inner</p> tail</div><p><b>All</b> <strong>bold</strong></p>")
+        self.assertEqual(text.blocks(markup), [
+            text.Block("Requirements", "h3", False), text.Block("Python", "li", False),
+            text.Block("Go", "li", True), text.Block("one", "p", False), text.Block("two", "p", False),
+            text.Block("Intro", "div", False), text.Block("inner", "p", False), text.Block("tail", "div", False),
+            text.Block("All bold", "p", True)])
+
+    def test_blocks_join_to_the_text_the_quote_check_reads(self):
+        for markup in ("&lt;p&gt;&lt;strong&gt;3+&lt;/strong&gt;years&amp;nbsp;of work&lt;/p&gt;",
+                       "<ul><li>A &amp;amp; B</li><li>C<br/>D</li></ul>plain tail",
+                       "No markup at all.", ""):
+            with self.subTest(markup=markup):
+                self.assertEqual(" ".join(block.text for block in text.blocks(markup)), plain(markup))
+
+    def test_find_block_and_sentence_of(self):
+        blocks = text.blocks("<p>About us.</p><ul><li>We value care. 3+ years required. Go preferred.</li></ul>")
+        self.assertEqual(text.find_block(blocks, "3+ years   required"), 1)
+        self.assertIsNone(text.find_block(blocks, "5+ years required"))
+        self.assertEqual(text.sentence_of(blocks[1].text, "3+ years required"), "3+ years required.")
+        self.assertEqual(text.sentence_of(blocks[1].text, "Go preferred."), "Go preferred.")
+        self.assertEqual(text.sentence_of("No full stop here", "full stop"), "No full stop here")
+
+
+if __name__ == "__main__":
+    unittest.main()
