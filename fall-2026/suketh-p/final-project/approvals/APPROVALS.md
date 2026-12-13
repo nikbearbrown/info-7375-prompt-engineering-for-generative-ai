@@ -23,3 +23,20 @@ Every live step and every gate decision needs the student's approval, given in t
 - Postings per board: Anthropic 718, Databricks 802, Linear 30, Stripe 731, Figma 147, HubSpot 51, Miro 11, OpenAI 904, Notion 172. That is 3,566 in all.
 - Record: `runs/2026-12-13-capture-1/` (results.md, trace.json, raw/) and the console output in `evidence/live/2026-12-13-capture-1-console.txt`.
 - No other request was sent, and no Claude call was made.
+
+**The sample drawn under it:** 2026-12-13, 13:51 EST, on commit `48a36e87`, with seed `20261213` and fallback `role-level` (`evidence/sample/2026-12-13-sample.txt`). The counts the reply asked for:
+- **Passed the full filter: 8** unseen postings, and all 8 are drawn as keeps.
+- **Came through the fallback: 22.** Of these, 5 were sent to review by the filter, and 17 were rejected for reasons other than role and level.
+- Rejects: 30. Each stratum is split in half between development and held-out (30 and 30).
+
+**How the fallback was read (Claude Code's reading, dated 2026-12-13).**
+- C1 says keeps come from postings the filter "keeps or sends to review", and that a shortfall is filled from "the same pool as the rejects".
+- The student's words differ. Section 2 says "If your filter keeps fewer than 30", and the reply says "pass the full filter" and "pass the engineering title and level rules".
+- The code follows the student's words. Only a posting the filter keeps is a keep. A posting sent to review passes the title and level rules but not the whole filter, so it can come in only through the fallback.
+- This was changed in `8c7adf0b`, before the draw.
+
+**Other facts about the sample.**
+- Postings with the same text on one board (103 groups, 264 postings) are drawn at most once per group.
+- By board, the 60 are OpenAI 36, Stripe 16, Figma 4, Notion 3 and Anthropic 1.
+- The 1,530 seen postings are all on the three boards captured before. That is why the sample comes almost entirely from the new boards, and mostly from OpenAI, the largest of them.
+- Record: `eval/sample.json` (SHA-256 `388aeff5634afde38e969a007328666bba530e5bb4602af0bb33a9a88f8b7c27`) and `eval/SAMPLE.md`, which gives counts only.
