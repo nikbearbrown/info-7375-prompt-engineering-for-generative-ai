@@ -66,33 +66,33 @@ python3 tools/fool_agent.py  # three constructed attempts to fool the filter
 ## What ran (2026-12-14 IST, which is 2026-12-13 evening ET, from `git log`)
 | Commit | IST | What |
 |---|---|---|
-| `5307b35` | 02:24 | the folder from JS4; **EMPTY** APPROVAL.md |
-| `a8f96c6` | 02:26 | **live run:** 5/5 boards ok; 1,717 listed, 233 new; 35 gone by HTTP 404; memory v3 → v4. The run's own shortlist (filter v1.2 on the **233 new** postings) was **empty**. The proposal my gate judged is filter v1.2's keeps over **all 1,717 listed** postings: 3 jobs (built by `js5/approve.py`). **The run stopped at its last step (S11)**: see `logs/run_dec13_STOPPED_AT_S11.txt` |
-| `a7e9214` | 02:40 | **my 20 blind labels, frozen by sha256** |
-| `df60179` | 02:48 | **my APPROVAL.md, before any gate code** |
-| `df8ba8f` | 02:55 | **my expected answers for 11 gate scenarios** |
-| `6a9a021` | 02:56 | tests from my answers (`logs/01`: 13/13 fail, no code yet) |
-| `b3d6407` | 02:58 | the gate: 13/13 pass; 9/9 wrong versions caught |
-| `07bb0ce` | 03:00 | **my runs:** evaluation (agent 85%, me 90%, 17/20 agree); approval: **REFUSE** |
-| `ecf08af` → `9a0e037` | 03:07 | **my answer for #12** (a false alarm my run found), then its test, then the fix: 14/14, 10/10 |
-| `92da884` | 03:11 | **my narrowed approval: APPROVE** |
-| `1096a24` | 03:12 | **my changed-posting check:** location or requirement changed → REFUSE; spaces only → APPROVE |
-| `5c8f47f` | 03:22 | **my REGISTER.md and FAILURE_PREDICTION.md, before the trigger** |
-| `ce063bd` | 03:24 | report, claim checker, trigger and recovery, built from my prediction |
-| `b661023` | 03:25 | **my runs:** the orphan claim (planted by Claude Code with `--draft`) flagged UNSUPPORTED and left out of the final report; failure triggered (1 mismatch, as I predicted); recovery |
-| `0fd7828` | 03:27 | every JS5 write now goes through the policy; outputs re-checked byte-identical |
-| `443db7a` | 03:29 | the S11 stop explained and its recount run on the saved files; the 10-document packet |
-| `36231c6` | 03:31 | **my review prediction, before the review** |
-| `dd4bb49` | 03:33 | the review (`claude -p`, opus, $0.393), saved raw |
-| `de44047` | 03:38 | **my judgments of the 10 findings and my Gap Account** |
-| `67fe359` → `6d43333` | 03:41 | **findings #3 and #4, which I chose to fix:** tests first (4 fail), then the fix: a "live" claim must state its time, and a record older than 2 hours is contradicted. 18/18, 10/10 |
-| `610eab1` | 03:43 | **my re-runs:** final report 12/12 ("live as of 03:11 IST"); failure still caught; recovery 12/12 |
-| `6f48394` | 03:48 | **my brief, decision (NARROW), transfer reflection and sign-off** |
-| `d16fa06` | 03:58 | a strict self-audit (by a separate Claude Code agent); Claude Code's fixes: labels, the planted orphan named, SOURCES discloses the steering |
-| `30057d3` → `f24dcec` | 04:11 | **my answers after the self-audit:** my plan (04) and premortem (06), both written after the runs and labelled so; my review of the recovery; register changes; what NARROW means; prediction vs findings; sign-off |
-| `5782c1e` → `6b1d5c9` | 04:18–04:19 | **I tried to fool my agent:** 3 constructed postings and my predictions, committed before I ran them; 0 of 3 fooled it, and 2 of my predictions were wrong |
-| `3667c5c` → `0913b42` | 04:23–04:29 | **my last fixes:** honest deletion in the register, my 03:00 approval in "Cleared by", a concrete Gap Account, FRICTIONAL sitting 7 |
-| *(final)* | | commit hashes updated after rebasing onto the class repo; the hash named in Canvas |
+| `b000b81` | 02:24 | the folder from JS4; **EMPTY** APPROVAL.md |
+| `e80bd05` | 02:26 | **live run:** 5/5 boards ok; 1,717 listed, 233 new; 35 gone by HTTP 404; memory v3 → v4. The run's own shortlist (filter v1.2 on the **233 new** postings) was **empty**. The proposal my gate judged is filter v1.2's keeps over **all 1,717 listed** postings: 3 jobs (built by `js5/approve.py`). **The run stopped at its last step (S11)**: see `logs/run_dec13_STOPPED_AT_S11.txt` |
+| `6645bcb` | 02:40 | **my 20 blind labels, frozen by sha256** |
+| `3d39dec` | 02:48 | **my APPROVAL.md, before any gate code** |
+| `2fcbd65` | 02:55 | **my expected answers for 11 gate scenarios** |
+| `5a225b4` | 02:56 | tests from my answers (`logs/01`: 13/13 fail, no code yet) |
+| `f1421b9` | 02:58 | the gate: 13/13 pass; 9/9 wrong versions caught |
+| `2bb5c0c` | 03:00 | **my runs:** evaluation (agent 85%, me 90%, 17/20 agree); approval: **REFUSE** |
+| `61a53cb` → `bde292e` | 03:07 | **my answer for #12** (a false alarm my run found), then its test, then the fix: 14/14, 10/10 |
+| `8699f18` | 03:11 | **my narrowed approval: APPROVE** |
+| `1143cb9` | 03:12 | **my changed-posting check:** location or requirement changed → REFUSE; spaces only → APPROVE |
+| `e49f6f5` | 03:22 | **my REGISTER.md and FAILURE_PREDICTION.md, before the trigger** |
+| `841a9e5` | 03:24 | report, claim checker, trigger and recovery, built from my prediction |
+| `879c109` | 03:25 | **my runs:** the orphan claim (planted by Claude Code with `--draft`) flagged UNSUPPORTED and left out of the final report; failure triggered (1 mismatch, as I predicted); recovery |
+| `7054acc` | 03:27 | every JS5 write now goes through the policy; outputs re-checked byte-identical |
+| `9e3a4ce` | 03:29 | the S11 stop explained and its recount run on the saved files; the 10-document packet |
+| `f81bb31` | 03:31 | **my review prediction, before the review** |
+| `4837b53` | 03:33 | the review (`claude -p`, opus, $0.393), saved raw |
+| `4f99b64` | 03:38 | **my judgments of the 10 findings and my Gap Account** |
+| `f8d421e` → `7cd5a53` | 03:41 | **findings #3 and #4, which I chose to fix:** tests first (4 fail), then the fix: a "live" claim must state its time, and a record older than 2 hours is contradicted. 18/18, 10/10 |
+| `d94aea4` | 03:43 | **my re-runs:** final report 12/12 ("live as of 03:11 IST"); failure still caught; recovery 12/12 |
+| `02bc359` | 03:48 | **my brief, decision (NARROW), transfer reflection and sign-off** |
+| `4110171` | 03:58 | a strict self-audit (by a separate Claude Code agent); Claude Code's fixes: labels, the planted orphan named, SOURCES discloses the steering |
+| `9c705fd` → `69ef3ae` | 04:11 | **my answers after the self-audit:** my plan (04) and premortem (06), both written after the runs and labelled so; my review of the recovery; register changes; what NARROW means; prediction vs findings; sign-off |
+| `6945522` → `ca8d9bc` | 04:18–04:19 | **I tried to fool my agent:** 3 constructed postings and my predictions, committed before I ran them; 0 of 3 fooled it, and 2 of my predictions were wrong |
+| `21f8f3a` → `edbb31a` | 04:23–04:29 | **my last fixes:** honest deletion in the register, my 03:00 approval in "Cleared by", a concrete Gap Account, FRICTIONAL sitting 7 |
+| *(final)* | | commit hashes updated after rebasing onto the class repo ([COMMIT_MAP.md](COMMIT_MAP.md) lists old → new); the hash named in Canvas |
 
 ## Where each requirement is
 | Brief | File |
