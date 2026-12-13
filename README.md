@@ -26,7 +26,7 @@ to v1.4 and v1.5 in this assignment.
 ## Exact commands (run from this folder)
 
 ```
-/usr/bin/python3 -B -m unittest discover -s tests          # 269 tests (216 inherited, 53 for JS5)
+/usr/bin/python3 -B -m unittest discover -s tests          # 270 tests (216 inherited, 54 for JS5)
 /usr/bin/python3 -B scripts/js3_sabotage_check.py           # JS3's planted wrong versions: 9 of 9 caught
 
 # the run (network); each refuses to overwrite its outputs
