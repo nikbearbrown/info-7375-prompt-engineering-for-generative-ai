@@ -88,19 +88,26 @@ def check_claim(claim: dict, run_dir: Path, baseline: dict) -> dict:
     return _result(claim, "insufficient", {"why": f"no check for kind {k}"}, "", "")
 
 
-def liveness_sample(claims: list, compared: dict) -> list:
-    """At most one id per board: the smallest shortlisted id, otherwise the smallest available id."""
-    picks = []
+REVIEW_LIMIT = 5  # APPROVAL.md A6: "I can realistically review five postings in one sitting."
+
+
+def liveness_sample(claims: list, compared: dict, limit: int = None) -> list:
+    """Ashwin's ruling F2: "Support up to five within the request budget and defer anything unchecked."
+    Kept postings first, in the filter's score order (G4), then, for a usable board with no kept posting, its
+    smallest available id (JS4's per-board sanity recheck). At most `limit` ids (the run passes
+    min(REVIEW_LIMIT, the liveness budget)); kept postings left unchecked are deferred by the gate."""
+    usable = {bk.split("/", 1)[1] for bk, b in compared["boards"].items() if b["usable"]}
+    kept = sorted((d for d in compared.get("decisions", []) if d["decision"] == "KEEP"
+                   and d["key"].split("/")[1] in usable), key=lambda d: (-(d["score"] or 0), d["key"]))
+    picks = [(d["key"].split("/")[1], d["key"].rsplit("/", 1)[1]) for d in kept]
     for bk, b in compared["boards"].items():
-        if not b["usable"]:
-            continue
         board = bk.split("/", 1)[1]
-        short = sorted((int(c["posting_key"].rsplit("/", 1)[1]) for c in claims
-                        if c["kind"] == "listed" and c["posting_key"].split("/")[1] == board))
+        if board not in usable or any(pb == board for pb, _ in picks):
+            continue
         avail = sorted(int(p["id"]) for p in compared["postings"] if p["board"] == board)
-        if short or avail:
-            picks.append((board, str((short or avail)[0])))
-    return picks
+        if avail:
+            picks.append((board, str(avail[0])))
+    return picks if limit is None else picks[:limit]
 
 
 def per_job(coord, board: str, job_id: str, category: str) -> dict:

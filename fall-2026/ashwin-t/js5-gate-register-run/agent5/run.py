@@ -140,7 +140,8 @@ def run(root: Path, mode: str = "live", transport=None, run_id: str = None, afte
     # ---- S4: checks ----------------------------------------------------------------------------------------
     checks = {c["claim_id"]: chk.check_claim(c, run_dir, snap) for c in compared["claims"]}
     liveness = []
-    for board, pid in chk.liveness_sample(compared["claims"], compared):
+    for board, pid in chk.liveness_sample(compared["claims"], compared,          # F2: kept postings first
+                                          limit=min(chk.REVIEW_LIMIT, budgets["liveness"]["initial"])):
         lv = chk.per_job(coord, board, pid, "liveness")
         liveness.append(lv)
         cid = f"{board}-{pid}-listed"

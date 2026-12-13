@@ -109,16 +109,22 @@ def build_proposal(root: Path, run_id: str):
                 jobs[f"{bk}/{j['id']}"] = (board, j)
     live = {f"greenhouse/{c['board']}/{c['id']}": c for c in checks.get("_liveness", [])}
     contradicted = {c["posting_key"] for c in checks["claims"].values() if c["result"] == "contradicted"}
-    reviewed, deferred = kept[:ATTENTION], [d["key"] for d in kept[ATTENTION:]]   # A6
-    items = []
-    for d in reviewed:
+    items, deferred, deferred_why = [], [], {}
+    for d in kept:
         board, job = jobs[d["key"]]
         it = item_from_job(job, board, _availability(live.get(d["key"])))
-        it.update(score=d["score"], gate=item_outcome(it, d["key"] in contradicted))
-        items.append(it)
+        if len(items) >= ATTENTION:                                   # A6: more than five, defer the rest
+            deferred.append(d["key"])
+            deferred_why[d["key"]] = "attention budget (A6)"
+        elif it["availability"] == "not-checked":                     # ruling F2: defer anything unchecked
+            deferred.append(d["key"])
+            deferred_why[d["key"]] = "availability not checked (F2)"
+        else:
+            it.update(score=d["score"], gate=item_outcome(it, d["key"] in contradicted))
+            items.append(it)
     dates = sorted({b["observed_utc"][:10] for b in status["boards"].values() if b.get("observed_utc")})
     scope = {"persona": PERSONA, "boards": manifest["boards"], "run_id": run_id, "collection_dates": dates}
-    proposal = {"scope": scope, "reviewed": items, "deferred": deferred}
+    proposal = {"scope": scope, "reviewed": items, "deferred": deferred, "deferred_why": deferred_why}
     return proposal, None
 
 
@@ -310,7 +316,7 @@ def render(doc: dict) -> str:
                   f"- External confirmation needed: {g['escalation']['to']}; nothing is contacted (G3)",
                   f"- Link: {it['url']}", ""]
     lines += ["## Deferred to another review (A6)", ""]
-    lines += [f"- {k}" for k in doc["deferred"]] or ["- none"]
+    lines += [f"- {k}: {doc.get('deferred_why', {}).get(k, 'attention budget (A6)')}" for k in doc["deferred"]] or ["- none"]
     lines += ["", "## To approve", "", "```bash",
               f'python3 -m agent5 gate approve {s["run_id"]} --approver "{APPROVER}" --fingerprint {doc["fingerprint"]} --statement "YOUR WORDS"',
               "```", ""]
