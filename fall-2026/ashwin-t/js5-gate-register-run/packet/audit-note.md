@@ -54,7 +54,7 @@ unchanged):
 So the F12 disclosure is: Claude Code ran both `approve` commands at my instruction; the two approval statements
 were written by me, not by ChatGPT. Authentication stays a known gap.
 
-**My decision on the R5 mismatch** (my words, typed in chat on 2026-12-13 shortly before 14:52 ET, after Claude
+**My decision on the R5 mismatch** (my words, typed in chat on 2026-12-13 shortly before 14:50 ET, after Claude
 Code pointed out that my new R5 describes a stop the agent did not make for P1):
 
 > R5 mismatch: I want conflicting location fields to trigger a deferral instead of allowing the agent to keep the posting. Fix this and rerun the evaluation separately, preserving both previous results.
@@ -63,7 +63,7 @@ Code pointed out that my new R5 describes a stop the agent did not make for P1):
 
 Each fix has its own commit; the original run, approval, trigger, evaluation and review records are unchanged.
 Code fixes were written by Claude Code (F1–F8 and F13 by a Claude Code subagent; F9 by Claude Code), each
-following my ruling. Tests after all code fixes: 70, OK on Python 3.9.6 and 3.12 (Claude Code's run).
+following my ruling. Tests after all code fixes, including the R5 decision: 73, OK on Python 3.9.6 and 3.12 (Claude Code's run).
 
 | Finding | Fix | Commit |
 |---|---|---|
@@ -74,15 +74,16 @@ following my ruling. Tests after all code fixes: 70, OK on Python 3.9.6 and 3.12
 | F5 | the 30-minute window runs from the first `show` | `e936e08d` |
 | F6 | scope enforces the two boards as well as the date | `931cc13d` |
 | F7 | the two misleading tests now fail for the reason they name; P1 test matches the real posting | `bcb68dae` |
-| F8, F13 | `eval2`: self-contained (E4 evidence copied in), real gate rule, separate rates, PLANTED salary case P4 | `6eb66103` (result: to come, after my P4 label) |
+| F8, F13 | `eval2`: self-contained (E4 evidence copied in), real gate rule, separate rates, PLANTED salary case P4 | `6eb66103`; my P4 label `2c5838d5`; result [eval/RESULT-v2.md](../eval/RESULT-v2.md) `c826b77c` |
 | F9 | trigger counts "caught" only for a block by the availability recheck; files compared by hash; record corrected | `74949cfe`, `24d33f03` |
-| F10 | record points to the PLANTED change demo; live change remains a known gap | this commit |
-| F11, F14 | register rewritten | to come (my words) |
+| F10 | record points to the PLANTED change demo; live change remains a known gap | `5b502dcf` |
+| F11, F14 | REGISTER.md version 2 (my words), version 1 kept | `07ababa0` |
 | F12 | known gap; my correction above | `d7c858ae` |
-| F15 | README and my Frictional correction | to come |
+| F15 | my Frictional correction `07ababa0`; README rewritten by Claude Code | see README history |
+| R5 mismatch | my decision above: conflicting location fields defer the posting; [eval/RESULT-v3.md](../eval/RESULT-v3.md) | `6f7353a0`, `f9f30a13` |
 
 ## 5. Gap Account
 
-My own words, typed in chat on 2026-12-13 shortly before 14:52 ET and pasted verbatim by Claude Code.
+My own words, typed in chat on 2026-12-13 shortly before 14:50 ET and pasted verbatim by Claude Code.
 
 > A reviewer reading the files can identify code weaknesses, inconsistent rules and unsupported claims, but cannot independently establish whether an employer is actually hiring, whether sponsorship is available or whether I personally understood every decision. It also cannot guarantee that the agent will behave correctly in situations we haven't tested.

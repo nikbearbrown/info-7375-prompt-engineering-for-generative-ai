@@ -54,5 +54,5 @@ graph LR
   C18["C18 unsupported"] --> NONE[no record]
 ```
 
-## Links: 66 relative links in the documents, 0 broken
+## Links: 74 relative links in the documents, 0 broken
 

@@ -1,6 +1,6 @@
 # 10. Transfer reflection and the decision
 
-My own words, typed in chat on 2026-12-13 shortly before 14:52 ET and pasted verbatim by Claude Code, after the
+My own words, typed in chat on 2026-12-13 shortly before 14:50 ET and pasted verbatim by Claude Code, after the
 supervised run, the review and evaluation v2 ([eval/RESULT-v2.md](../eval/RESULT-v2.md)).
 
 ## The decision: Narrow
