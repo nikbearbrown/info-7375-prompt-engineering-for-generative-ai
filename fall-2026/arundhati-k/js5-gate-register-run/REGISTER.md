@@ -19,6 +19,8 @@ One thing I noticed on the policy page was that personal information, including 
 
 I saw: Policy 702 states that confidential information should only be accessed, used, and shared internally on a need-to-know basis with authorized members of the university community for an approved purpose.
 
+I saw: Northeastern's Data Classification Matrix defines four risk levels: Critical Risk, High Risk, Limited Risk, and No Risk (Public), based on the potential harm caused by unauthorized disclosure, use, alteration, or loss of data.
+
 ## 1. Data
 
 | Source / file | What it is | Where it is stored | Label | Kept how long | Deleted how |
