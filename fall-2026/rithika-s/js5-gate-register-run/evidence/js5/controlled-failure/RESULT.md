@@ -71,3 +71,10 @@ produced. Fix: copied config/owners.json into the run root and ran the script ag
 Reviewed by Rithika Sankar Rajeswari on 2026-12-13: I read RUN2's output, confirmed the old approval
 no longer counts (gate [2, 7], verifier predicate 2 FAIL), and the refuse decision for 4534631005 and
 its reason are mine. The agent proposed nothing in the recovery; the script only recorded my decision.
+
+## Correction after audit finding 2 (2026-12-13)
+
+The line above says the refuse decision and its reason are mine. More exactly: the reason text was written into
+`tools/controlled_failure.py` by Claude (claude.ai chat) when it drafted the script, and I adopted it by reading
+RUN2 and committing. The record cannot prove who chose it; the script would write the same bytes for anyone.
+The approver name in that script is also a hardcoded string, not a checked identity (AUDIT.md, finding 2).

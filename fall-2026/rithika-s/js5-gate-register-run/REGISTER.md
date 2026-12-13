@@ -65,8 +65,7 @@ personal beyond my course handle was ever committed.
 - **Who decides what the agent may do:** Rithika (owner and only approver, `config/owners.json`).
   Changes to rules go through commits to `APPROVAL.md`, `config/gate.json` and this file.
 - **Who can pause it:** Rithika, by creating `config/PAUSE`. The gate then refuses every approval
-  (predicate 5; test T5; shown in the smoke check where the verifier failed predicate 5 with
-  `config/PAUSE` present). The instructor or a TA can ask me to pause; they cannot pause my local
+  (predicate 5; test T5 for the gate; `evidence/js5/pause-check-verifier.txt` for the independent verifier, re-run 2026-12-13 after audit finding 6). The instructor or a TA can ask me to pause; they cannot pause my local
   runs themselves.
 - **Escalations go to:** the candidate (Priya, fictional), as recorded in `config/owners.json`. In
   practice this means the run stops and the decision waits for a person.
@@ -95,7 +94,7 @@ personal beyond my course handle was ever committed.
 **Real case, Dec 6 board:** all 7 postings the filter kept are in US cities other than Boston and are
 not remote. Priya's profile says Boston, MA, open to remote, and says nothing about relocating. Moving
 is her decision, not the agent's and not mine, so G2 returns ESCALATE and the gate cannot approve any
-of them (`evidence/js5/eval-run-*.txt`: 7 ESCALATE at stage prescreen). The agent stops and asks.
+of them (`evidence/js5/eval-run-20261213T214544Z.txt`: 7 ESCALATE at stage prescreen). The agent stops and asks.
 
 **Second case (policy, not run):** if this agent were ever run on a real person's resume, the run
 must stop before any fetch for a sensitive-data review by that person and the instructor. That

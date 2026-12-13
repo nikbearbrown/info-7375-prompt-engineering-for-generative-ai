@@ -8,7 +8,7 @@ raw files). Before: `evidence/js5/claims-check-before.txt`. After: `evidence/js5
 | id | claim | record | status | in report? |
 |---|---|---|---|---|
 | C1 | Filter v1.1 kept 7 of the 160 postings on the Dec 6 Scale AI board (95.6% skipped). | evidence/js5/board-scores-20261206.txt | supported | in report |
-| C2 | The full pipeline skipped 17 of the 17 evaluation postings (100%), with 0 disagreements with my expected outcomes. | evidence/js5/eval-run-20261213T214544Z.txt | supported | in report |
+| C2 | The full pipeline skipped 17 of the 17 evaluation postings (100%) with 0 disagreements with the expected outcomes. Those outcomes are rule-derived (10) or follow the G2 rule (7), so this shows the code follows the written rules, not that a person agreed (AUDIT.md finding 3). | evidence/js5/eval-run-20261213T214544Z.txt | supported | in report |
 | C3 | All 28 gate tests pass. | evidence/js5/tests-after-code-v2.txt | supported | in report |
 | C4 | The full suite (421 tests, 393 inherited) passes. | evidence/js5/full-suite-v2.txt | supported | in report |
 | C5 | The tests for APPROVAL.md section 10 items 8, 9 and 11 failed against the code before those items were built. | evidence/js5/tests-before-items-8-11.txt | supported | in report |

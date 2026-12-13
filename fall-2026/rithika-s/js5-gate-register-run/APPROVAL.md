@@ -163,3 +163,18 @@ committed before any gate code.
     (a filter rejection is REFUSE, stage "filter"), then the pre-screen G1-G4 (stage
     "prescreen"). The first run, which skipped the filter, is kept as
     `evidence/js5/eval-run-*-prescreen-only.txt`.
+
+
+## 11. Gaps found by the audit (2026-12-13, after the gate was built)
+
+Recorded, not hidden, and not fixed in code before the deadline. Details in AUDIT.md.
+
+1. **The gate trusts the stored proposal file** (finding 1). It checks the fingerprint, but never rebuilds the
+   proposal from `source_raw`, so a hand-edited proposal written before approval is not detected.
+2. **No live check exists** (finding 5). G1 means "the id is in the scope snapshot", not "the posting is live now",
+   and nothing returns DEFER when a live check cannot run, because there is no live check. Section 4's wording
+   described a plan that was not built.
+3. **Expected outcomes in section 7 are mostly rule outputs** (finding 3). Ten were decided mechanically from
+   section 4 and the seven ESCALATEs follow G2. My own judgments are the fit labels (`rithika_read_fit`), which
+   the evaluation does not score.
+4. **Rule changes do not void approvals** (finding 7). The fingerprint does not include `config/gate.json`.
