@@ -3,6 +3,8 @@ before this code existed (commits e1e771bb and 2f877e83). Rule IDs are cited whe
 
   show     build the proposal from a run that passed its audit, fingerprint it, and start the 30-minute window
   approve  record Ashwin's yes to that exact fingerprint, inside the window
+  interactive_approve  the command-line approval: refuses unless run at an interactive terminal, then asks the
+           person to type their name, the fingerprint's first 12 characters, a statement and APPROVE
   release  independently recheck every approvable posting (G1), then write the released shortlist
 
 Every event is appended to approvals/gate-log.jsonl (append-only; never rewritten).
@@ -12,6 +14,9 @@ Nothing here applies, emails, messages or logs in. Escalations are recorded, nev
 from __future__ import annotations
 
 import json
+import os
+import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -262,7 +267,7 @@ def _first_shown(events: list, run_id: str, fp: str):
 
 
 def approve(root: Path, run_id: str, approver: str, fp: str, statement: str, now: datetime = None,
-            scope_date: str = SCOPE_DATE) -> int:
+            scope_date: str = SCOPE_DATE, extra: dict = None) -> int:
     root, now = Path(root), now or _now()
 
     def refuse(why, code=2, event="approve-refused"):
@@ -296,9 +301,73 @@ def approve(root: Path, run_id: str, approver: str, fp: str, statement: str, now
         return refuse("A4: every reviewed posting is refused")
     _log(root, {"event": "approved", "run_id": run_id, "fingerprint": fp, "approver": approver,
                 "statement": statement, "expires_utc": first["expires_utc"],
-                "note": "local record; not proof of identity"}, now)
+                "note": "local record; not proof of identity", **(extra or {})}, now)
     print(f"approved: {fp}\nvalid until {first['expires_utc']}; release must recheck availability (G1)")
     return 0
+
+
+NO_TERMINAL = ("R2/A2: an approval must be typed by a person at an interactive terminal; this process has no "
+               "terminal (an agent, a script or a pipe), so it cannot approve")
+
+
+def _tty_name():
+    try:
+        return os.ttyname(sys.stdin.fileno())
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def interactive_approve(root: Path, run_id: str, ask=input, is_tty=None, clock=time.monotonic,
+                        now: datetime = None, scope_date: str = SCOPE_DATE) -> int:
+    """The command-line approval (added after the review of who typed the approvals; the two Dec 13 approvals
+    before it were typed by Claude Code at Ashwin's instruction and stay as recorded).
+
+    What it checks: stdin and stdout are terminals, and the person types the fingerprint prefix shown, their
+    name, a statement and APPROVE. What it cannot check (tests/test_gate_interactive.py shows both): a program
+    can open a pseudo-terminal and type the answers, and any Python code can call approve() directly. It proves
+    a terminal, not a person."""
+    root = Path(root)
+    tty = is_tty() if is_tty else (sys.stdin.isatty() and sys.stdout.isatty())
+    if not tty:
+        _log(root, {"event": "approve-refused", "run_id": run_id, "why": NO_TERMINAL}, now or _now())
+        print(f"refused: {NO_TERMINAL}")
+        return 2
+    proposal, why = build_proposal(root, run_id)
+    if why:
+        _log(root, {"event": "approve-not-yet", "run_id": run_id, "why": why}, now or _now())
+        print(f"not yet: {why}")
+        return 3
+    fp = fingerprint(proposal)
+    print(f"Proposal for {PERSONA}, run {run_id} (full text: runs/{run_id}/gate-proposal.md)")
+    for it in proposal["reviewed"]:
+        print(f"  - {it['title']} | {it['location']} | {it['board']} {it['id']} | pay {_pay(it)} | "
+              f"sponsorship {_spons(it)} | availability {it['availability']} | gate: {it['gate']['outcome']}")
+    print(f"  deferred: {len(proposal['deferred'])}" + "".join(
+        f"\n    {k}: {proposal['deferred_why'][k]}" for k in proposal["deferred"]))
+    print(f"fingerprint {fp}\nNothing is applied for, emailed or messaged. Release rechecks every posting live.")
+    t0 = clock()
+    try:
+        name = ask("Your full name: ").strip()
+        typed = ask("Type the first 12 characters of the fingerprint above: ").strip()
+        if typed != fp[:12]:
+            _log(root, {"event": "approve-refused", "run_id": run_id, "fingerprint": fp, "approver": name,
+                        "why": f"A3: the typed fingerprint prefix {typed!r} is not the proposal shown"}, now or _now())
+            print("refused: the typed fingerprint prefix does not match the proposal shown (A3)")
+            return 2
+        statement = ask("Your approval statement, in your own words: ").strip()
+        confirm = ask("Type APPROVE to record this yes (anything else cancels): ").strip()
+    except EOFError:
+        confirm, statement = "", ""
+    if not statement or confirm != "APPROVE":
+        _log(root, {"event": "approve-cancelled", "run_id": run_id, "fingerprint": fp,
+                    "why": "no statement, or APPROVE was not typed"}, now or _now())
+        print("cancelled: nothing approved")
+        return 2
+    return approve(root, run_id, name, fp, statement, now=now, scope_date=scope_date,
+                   extra={"entry": "interactive terminal (stdin and stdout are terminals); proves a terminal, "
+                                   "not a person", "tty": _tty_name(),
+                          "seconds_from_prompt_to_APPROVE": round(clock() - t0, 1),
+                          "typed_fingerprint_prefix": typed})
 
 
 def valid_approvals(events: list, run_id: str, fp: str, now: datetime) -> list:
@@ -415,9 +484,9 @@ def render(doc: dict) -> str:
                   f"- Link: {it['url']}", ""]
     lines += ["## Deferred to another review (A6)", ""]
     lines += [f"- {k}: {doc.get('deferred_why', {}).get(k, 'attention budget (A6)')}" for k in doc["deferred"]] or ["- none"]
-    lines += ["", "## To approve", "", "```bash",
-              f'python3 -m agent5 gate approve {s["run_id"]} --approver "{APPROVER}" --fingerprint {doc["fingerprint"]} --statement "YOUR WORDS"',
-              "```", ""]
+    lines += ["", "## To approve", "", "Type this yourself at an interactive terminal; it asks for your name, the "
+              f"fingerprint's first 12 characters (`{doc['fingerprint'][:12]}`), your statement and APPROVE.", "",
+              "```bash", f'python3 -m agent5 gate approve {s["run_id"]}', "```", ""]
     return "\n".join(lines)
 
 

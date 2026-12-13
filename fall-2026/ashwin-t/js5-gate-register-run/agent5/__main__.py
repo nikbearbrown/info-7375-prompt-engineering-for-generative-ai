@@ -5,7 +5,7 @@
   python3 -m agent5 commit RUN_ID             S7b
   python3 -m agent5 planted-demo RUN_ID [--label L]  PLANTED errors on copies of a real run's report/claims (offline)
   python3 -m agent5 gate show RUN_ID          JS5 gate (APPROVAL.md): build, fingerprint and show the proposal
-  python3 -m agent5 gate approve RUN_ID --approver "NAME" --fingerprint FP --statement "TEXT"
+  python3 -m agent5 gate approve RUN_ID       interactive only: type it yourself at a terminal (refuses otherwise)
   python3 -m agent5 gate release RUN_ID       LIVE per-job recheck of approved postings, then release (G1)
   python3 -m agent5 eval RUN_ID               A5 evaluation set vs Ashwin's blind labels (offline)
   python3 -m agent5 eval2 RUN_ID              evaluation v2 after rulings F8/F13: self-contained, mechanisms apart, P4 (offline)
@@ -42,11 +42,7 @@ def main(argv=None) -> int:
     g = sub.add_parser("gate")
     gs = g.add_subparsers(dest="gcmd", required=True)
     gs.add_parser("show").add_argument("run_id")
-    ga = gs.add_parser("approve")
-    ga.add_argument("run_id")
-    ga.add_argument("--approver", required=True)
-    ga.add_argument("--fingerprint", required=True)
-    ga.add_argument("--statement", required=True)
+    gs.add_parser("approve").add_argument("run_id")   # interactive only (gate.interactive_approve)
     gs.add_parser("release").add_argument("run_id")
     sub.add_parser("eval").add_argument("run_id")
     sub.add_parser("eval2").add_argument("run_id")
@@ -78,7 +74,7 @@ def main(argv=None) -> int:
         if args.gcmd == "show":
             return gate.show(root, args.run_id)
         if args.gcmd == "approve":
-            return gate.approve(root, args.run_id, args.approver, args.fingerprint, args.statement)
+            return gate.interactive_approve(root, args.run_id)
         return gate.release(root, args.run_id)
     if args.cmd == "eval":
         from .evalset import run_eval
