@@ -1,0 +1,202 @@
+{
+ "totals": {
+  "claims": 16,
+  "postings": 4,
+  "checked": 13,
+  "withdrawn": 2,
+  "unchecked": 1
+ },
+ "results": [
+  {
+   "key": "greenhouse/databricks/8931449002",
+   "field": "location",
+   "value": "Maryland; Virginia; Washington, D.C.; Remote - Washington D.C.",
+   "quote": "Location: Maryland; Virginia; Washington, D.C.; Remote - Washington D.C.",
+   "status": "ok",
+   "check": "C3",
+   "looked_up": "ATS structured location fields",
+   "verdict": "checked",
+   "detail": "every part matches a structured location ['Maryland; Virginia; Washington, D.C.', 'Remote - Washington D.C.']"
+  },
+  {
+   "key": "greenhouse/databricks/8931449002",
+   "field": "remote",
+   "value": "remote",
+   "quote": "This role can be remote.",
+   "status": "ok",
+   "check": "C3",
+   "looked_up": "ATS structured location fields",
+   "verdict": "checked",
+   "detail": "structured: remote (a structured location says Remote)"
+  },
+  {
+   "key": "greenhouse/databricks/8931449002",
+   "field": "sponsorship",
+   "value": "does_not_offer",
+   "quote": "U.S. citizenship and eligibility for a U.S. government secret clearance are required",
+   "status": "ok",
+   "check": "C4",
+   "looked_up": "posting text",
+   "verdict": "withdrawn",
+   "detail": "quote has no sponsorship word"
+  },
+  {
+   "key": "greenhouse/databricks/8931449002",
+   "field": "pay",
+   "value": {
+    "min": 182000,
+    "max": 250208,
+    "currency": "USD",
+    "period": "year"
+   },
+   "quote": "$182,000 — $250,208 USD",
+   "status": "ok",
+   "check": "C5",
+   "looked_up": "posting text, numbers",
+   "verdict": "checked",
+   "detail": "min and max [182000, 250208] both appear in the posting"
+  },
+  {
+   "key": "lever/zoox/0bb7b3e0-d003-4c08-a00e-c21f6a697c6d",
+   "field": "location",
+   "value": "Foster City, CA",
+   "quote": "Location: Foster City, CA",
+   "status": "ok",
+   "check": "C3",
+   "looked_up": "ATS structured location fields",
+   "verdict": "checked",
+   "detail": "every part matches a structured location ['Foster City, CA']"
+  },
+  {
+   "key": "lever/zoox/0bb7b3e0-d003-4c08-a00e-c21f6a697c6d",
+   "field": "remote",
+   "value": "not_stated",
+   "quote": "",
+   "status": "ok",
+   "check": "C3",
+   "looked_up": "ATS structured location fields",
+   "verdict": "unchecked: no source to look up",
+   "detail": "value 'not_stated'"
+  },
+  {
+   "key": "lever/zoox/0bb7b3e0-d003-4c08-a00e-c21f6a697c6d",
+   "field": "sponsorship",
+   "value": "not_stated",
+   "quote": "",
+   "status": "ok",
+   "check": "C4",
+   "looked_up": "posting text",
+   "verdict": "checked",
+   "detail": "none of the sponsorship words occur"
+  },
+  {
+   "key": "lever/zoox/0bb7b3e0-d003-4c08-a00e-c21f6a697c6d",
+   "field": "pay",
+   "value": {
+    "min": 5500,
+    "max": 7500,
+    "currency": "USD",
+    "period": "month"
+   },
+   "quote": "The monthly salary range for this position is $5,500 to $7,500.",
+   "status": "ok",
+   "check": "C5",
+   "looked_up": "posting text, numbers",
+   "verdict": "checked",
+   "detail": "min and max [5500, 7500] both appear in the posting"
+  },
+  {
+   "key": "ashby/notion/6cc63b00-3a79-4f34-ae85-7b7283ecbf1d",
+   "field": "location",
+   "value": "San Francisco, California; New York, New York",
+   "quote": "Location: San Francisco, California; New York, New York",
+   "status": "ok",
+   "check": "C3",
+   "looked_up": "ATS structured location fields",
+   "verdict": "checked",
+   "detail": "every part matches a structured location ['San Francisco, California', 'New York, New York']"
+  },
+  {
+   "key": "ashby/notion/6cc63b00-3a79-4f34-ae85-7b7283ecbf1d",
+   "field": "remote",
+   "value": "hybrid",
+   "quote": "We work from our offices on Mondays, Tuesdays and Thursdays (our Anchor Days)",
+   "status": "ok",
+   "check": "C3",
+   "looked_up": "ATS structured location fields",
+   "verdict": "checked",
+   "detail": "Ashby workplaceType = Hybrid"
+  },
+  {
+   "key": "ashby/notion/6cc63b00-3a79-4f34-ae85-7b7283ecbf1d",
+   "field": "sponsorship",
+   "value": "not_stated",
+   "quote": "",
+   "status": "ok",
+   "check": "C4",
+   "looked_up": "posting text",
+   "verdict": "checked",
+   "detail": "none of the sponsorship words occur"
+  },
+  {
+   "key": "ashby/notion/6cc63b00-3a79-4f34-ae85-7b7283ecbf1d",
+   "field": "pay",
+   "value": {
+    "min": 230000,
+    "max": 280000,
+    "currency": "USD",
+    "period": "year"
+   },
+   "quote": "the estimated base salary range for this role is $230,000 - $280,000 per year",
+   "status": "ok",
+   "check": "C5",
+   "looked_up": "posting text, numbers",
+   "verdict": "checked",
+   "detail": "min and max [230000, 280000] both appear in the posting"
+  },
+  {
+   "key": "ashby/openai/5b9d3824-12a3-4574-9d85-932b690ad43f",
+   "field": "location",
+   "value": "Mountain View; San Francisco",
+   "quote": "Location: Mountain View; San Francisco",
+   "status": "ok",
+   "check": "C3",
+   "looked_up": "ATS structured location fields",
+   "verdict": "checked",
+   "detail": "every part matches a structured location ['Mountain View', 'San Francisco']"
+  },
+  {
+   "key": "ashby/openai/5b9d3824-12a3-4574-9d85-932b690ad43f",
+   "field": "remote",
+   "value": "not_stated",
+   "quote": "",
+   "status": "ok",
+   "check": "C3",
+   "looked_up": "ATS structured location fields",
+   "verdict": "withdrawn",
+   "detail": "claim says not stated, but Ashby workplaceType = Hybrid"
+  },
+  {
+   "key": "ashby/openai/5b9d3824-12a3-4574-9d85-932b690ad43f",
+   "field": "sponsorship",
+   "value": "not_stated",
+   "quote": "",
+   "status": "ok",
+   "check": "C4",
+   "looked_up": "posting text",
+   "verdict": "checked",
+   "detail": "none of the sponsorship words occur"
+  },
+  {
+   "key": "ashby/openai/5b9d3824-12a3-4574-9d85-932b690ad43f",
+   "field": "pay",
+   "value": "not_stated",
+   "quote": "",
+   "status": "ok",
+   "check": "C5",
+   "looked_up": "posting text, numbers",
+   "verdict": "checked",
+   "detail": "no $ amount anywhere in the posting"
+  }
+ ]
+}
