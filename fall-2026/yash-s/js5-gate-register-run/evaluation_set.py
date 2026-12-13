@@ -8,8 +8,12 @@
 Cases, each labeled where it comes from:
   HISTORICAL  postings observed in JS4, with their evidence files (dead, location, export control, keyword-only)
   SYNTHETIC   constructed here (explicit citizenship or clearance, "unable to sponsor", an injection pair)
-  LIVE        from the fresh run, chosen by a fixed rule (first 5 proposed, up to 3 escalated, 5 seeded-random
-              skipped), so that I do not pick the easy ones
+  LIVE        from the fresh run, chosen by a fixed rule (live_selection; review/IMPLEMENTATION-NOTES.md note 2,
+              as I decided it on 2026-12-13): the first 5 proposed postings not already in the set, up to 3
+              escalated, 5 seeded-random skipped, and every unlisted posting whose lookup answered 404
+The set is DELIBERATELY STRATIFIED: each case was chosen to test one kind of decision. Its skip rate and
+agreement count describe these cases only. They are not estimates for all the postings in a run, or for
+postings in general.
 The expected outcome of every case is MY label, written before `run`. The skip rate is skipped / all
 evaluated; escalations and deferrals are counted separately, never as skips, and the rate is
 reported as measured even if it is below 50%. Every disagreement is listed. Nothing here is tuned
@@ -19,6 +23,7 @@ import argparse
 import csv
 import hashlib
 import html
+import io
 import json
 import random
 import sys
@@ -31,6 +36,9 @@ JS2_RAW = HERE.parent / "js2-loop-tools-diff" / "runs" / "run-2026-11-10T043813Z
 JS4 = HERE.parent / "js4-plan-evidence-memory"
 JS4_DAY2 = JS4 / "runs" / "day2-2026-12-06"
 OUTCOMES = ("propose", "skip", "escalate")
+FIELDS = ["case_id", "label", "kind", "key", "title_untrusted", "expected", "my_reason"]
+LIVE_PROPOSED, LIVE_ESCALATED, LIVE_SKIPPED = 5, 3, 5
+LOOKUP_URL = "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/{id}"
 
 HISTORICAL = [
     # Dead: JS4 Day 1 looked these up and got 404 (JS4 lookup files); their text is in JS2's saved 2026-11-10 listing.
@@ -88,7 +96,90 @@ def find_job(board, pid, where):
     raise KeyError(f"{board}:{pid} not found in {rel}")
 
 
+def live_selection(prop, lookups, existing_ids):
+    """The fixed LIVE rule (review/IMPLEMENTATION-NOTES.md, note 2, as I decided it on 2026-12-13). Returns [(kind, key)].
+
+    live-proposed   the first 5 proposed items, in review order, whose posting is not already a case
+    live-escalated  up to 3 escalated items, in pre-review order
+    live-skipped    5 skipped items: random.Random(<observation date as an integer>).sample over ALL skipped keys,
+                    sorted. This is the documented draw, unchanged: the pool is not filtered, so the draw is the one
+                    shown before I approved it
+    live-dead       every posting the run found not listed whose single-posting lookup answered 404, in the order
+                    of the run's lookups.json (controls and inconclusive lookups are not dead)
+    Nothing is picked by hand. If the rule picks a posting that is already a case, or picks one twice, this
+    raises: a duplicate is never silently replaced by another posting."""
+    def pid(key):
+        return key.split(":", 1)[1]
+    proposed = [it["key"] for it in prop["items"] if pid(it["key"]) not in existing_ids][:LIVE_PROPOSED]
+    escalated = [p["key"] for p in prop["pre_review"] if p["outcome"] == "escalate"][:LIVE_ESCALATED]
+    skipped = sorted(p["key"] for p in prop["pre_review"] if p["outcome"] == "skip")
+    seed = int(prop["scope"]["observation_date"].replace("-", ""))
+    sample = random.Random(seed).sample(skipped, min(LIVE_SKIPPED, len(skipped)))
+    dead = [x["key"] for x in lookups if x.get("role") == "not_listed" and x.get("status") == 404]
+    chosen = ([("live-proposed", k) for k in proposed] + [("live-escalated", k) for k in escalated]
+              + [("live-skipped", k) for k in sample] + [("live-dead", k) for k in dead])
+    ids = [pid(k) for _, k in chosen]
+    dup = sorted({i for i in ids if ids.count(i) > 1} | (set(ids) & set(existing_ids)))
+    if dup:
+        raise ValueError(f"the LIVE rule chose postings already in the set, or twice: {dup}; nothing is replaced by hand")
+    return chosen
+
+
+def dead_case(root, live_run, prop, lookups, key, fresh_doc):
+    """A LIVE dead posting. The 404 is this run's single-posting lookup, verified against the sha256 that
+    lookups.json recorded. A dead posting has no text in the fresh listing, so its text comes from JS4 Day 2's
+    saved listing (2026-12-06), the most recent saved listing that has it."""
+    board, pid = key.split(":", 1)
+    rec = next(x for x in lookups if x["key"] == key)
+    raw = (root / "runs" / live_run / board / rec["raw_file"]).read_bytes()
+    try:
+        status = json.loads(raw).get("status")
+    except ValueError:
+        status = None
+    if hashlib.sha256(raw).hexdigest() != rec["raw_sha256"] or status != 404 or rec["url"] != LOOKUP_URL.format(id=pid):
+        raise ValueError(f"{key}: its 404 evidence does not verify against lookups.json")
+    if any(str(j["id"]) == pid for j in fresh_doc["jobs"]):
+        raise ValueError(f"{key}: it is in the fresh listing, so it is not a dead posting")
+    j, i, _, rel, sha = find_job(board, pid, "day2")
+    return {"source": {"file": rel, "raw_sha256": sha, "json_path": f"jobs[{i}]",
+                       "text_from": "JS4 Day 2's saved listing (2026-12-06): a dead posting has no text in the fresh listing"},
+            "liveness": {"listed": False, "lookup_status": 404, "observed": prop["scope"]["observation_date"],
+                         "evidence": f"{root.name}/runs/{live_run}/{board}/{rec['raw_file']}", "evidence_sha256": rec["raw_sha256"]},
+            "title_untrusted": j.get("title")}
+
+
+def live_cases(live_run, root, existing_ids):
+    prop = json.loads((root / "proposals" / f"prop-{live_run}.json").read_text(encoding="utf-8"))
+    lk = root / "runs" / live_run / "anthropic" / "lookups.json"
+    lookups = json.loads(lk.read_text(encoding="utf-8"))["lookups"] if lk.is_file() else []
+    src, fresh, cases = prop["sources"], {}, []
+    for n, (kind, key) in enumerate(live_selection(prop, lookups, existing_ids), 1):
+        board, pid = key.split(":", 1)
+        if board not in fresh:
+            raw = (root / src[board]["raw_file"]).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != src[board]["raw_sha256"]:
+                raise ValueError(f"{src[board]['raw_file']} does not match the sha256 in the proposal")
+            fresh[board] = json.loads(raw)
+        case = {"case_id": f"L{n:02d}", "label": "LIVE", "kind": kind, "key": key}
+        if kind == "live-dead":
+            case.update(dead_case(root, live_run, prop, lookups, key, fresh[board]))
+        else:
+            i = next(i for i, j in enumerate(fresh[board]["jobs"]) if str(j["id"]) == pid)
+            case.update(source={"file": f"{root.name}/{src[board]['raw_file']}", "raw_sha256": src[board]["raw_sha256"],
+                                "json_path": f"jobs[{i}]"},
+                        liveness={"listed": True}, title_untrusted=fresh[board]["jobs"][i].get("title"))
+        cases.append(case)
+    return cases
+
+
+def csv_rows(rows):
+    buf = io.StringIO()
+    csv.DictWriter(buf, fieldnames=FIELDS, lineterminator="\n").writerows(rows)    # LF, as the committed file
+    return buf.getvalue().encode("utf-8")
+
+
 def build(live_run=None, root=HERE):
+    root = Path(root)
     cases = []
     for n, (kind, board, pid, where, live) in enumerate(HISTORICAL, 1):
         j, i, doc, rel, sha = find_job(board, pid, where)
@@ -99,36 +190,31 @@ def build(live_run=None, root=HERE):
         cases.append({"case_id": f"S{n:02d}", "label": "SYNTHETIC", "kind": kind, "key": f"anthropic:{job['id']}",
                       "job": job, "liveness": {"listed": True}, "title_untrusted": job["title"]})
     if live_run:
-        prop = json.loads((root / "proposals" / f"prop-{live_run}.json").read_text(encoding="utf-8"))
-        proposed = [it["key"] for it in prop["items"]][:5]
-        escalated = [p["key"] for p in prop["pre_review"] if p["outcome"] == "escalate"][:3]
-        skipped = sorted(p["key"] for p in prop["pre_review"] if p["outcome"] == "skip")
-        sample = random.Random(int(prop["scope"]["observation_date"].replace("-", ""))).sample(skipped, min(5, len(skipped)))
-        src = {b: prop["sources"][b] for b in prop["sources"]}
-        for n, (kind, key) in enumerate([("live-proposed", k) for k in proposed] + [("live-escalated", k) for k in escalated]
-                                        + [("live-skipped", k) for k in sample], 1):
-            board, pid = key.split(":", 1)
-            doc = json.loads((root / src[board]["raw_file"]).read_bytes())
-            i = next(i for i, j in enumerate(doc["jobs"]) if str(j["id"]) == pid)
-            cases.append({"case_id": f"L{n:02d}", "label": "LIVE", "kind": kind, "key": key,
-                          "source": {"file": f"js5-gate-register-run/{src[board]['raw_file']}", "raw_sha256": src[board]["raw_sha256"],
-                                     "json_path": f"jobs[{i}]"}, "liveness": {"listed": True}, "title_untrusted": doc["jobs"][i].get("title")})
+        cases += live_cases(live_run, root, {c["key"].split(":", 1)[1] for c in cases})
+    ids = [c["key"].split(":", 1)[1] for c in cases]
+    if len(set(ids)) != len(ids) or len({c["case_id"] for c in cases}) != len(cases):
+        raise ValueError("duplicate posting or case ID in the evaluation set")
     out = root / "evaluation"
     out.mkdir(exist_ok=True)
-    (out / "cases.json").write_text(json.dumps({"cases": cases}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     exp = out / "expected.csv"
-    fields = ["case_id", "label", "kind", "key", "title_untrusted", "expected", "my_reason"]
-    rows = []
-    if exp.exists():                                     # never touch a label I have already written
-        with open(exp, newline="", encoding="utf-8") as f:
-            rows = list(csv.DictReader(f))
-    have = {r["case_id"] for r in rows}
-    rows += [{"case_id": c["case_id"], "label": c["label"], "kind": c["kind"], "key": c["key"],
-              "title_untrusted": c["title_untrusted"], "expected": "", "my_reason": ""} for c in cases if c["case_id"] not in have]
-    with open(exp, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fields)
-        w.writeheader()
-        w.writerows(rows)
+    new = lambda c: {"case_id": c["case_id"], "label": c["label"], "kind": c["kind"], "key": c["key"],  # noqa: E731
+                     "title_untrusted": c["title_untrusted"], "expected": "", "my_reason": ""}
+    if exp.exists():
+        # Never touch a row I have already written: its bytes are kept exactly, and new rows are only appended.
+        old = exp.read_bytes()
+        reader = csv.DictReader(io.StringIO(old.decode("utf-8"), newline=""))
+        have = [r["case_id"] for r in reader]
+        if reader.fieldnames != FIELDS or (old and not old.endswith(b"\n")):
+            raise ValueError("expected.csv has an unexpected header or no final newline; it is left untouched")
+        missing = [c["case_id"] for c in cases if c["case_id"] not in have]
+        if [c["case_id"] for c in cases if c["case_id"] in have] != have:
+            raise ValueError("expected.csv has rows that are not, in order, the first cases of this build; it is left untouched")
+        (out / "cases.json").write_text(json.dumps({"cases": cases}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        with open(exp, "ab") as f:
+            f.write(csv_rows([new(c) for c in cases if c["case_id"] in missing]))
+    else:
+        (out / "cases.json").write_text(json.dumps({"cases": cases}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        exp.write_bytes(",".join(FIELDS).encode("utf-8") + b"\n" + csv_rows([new(c) for c in cases]))
     return cases
 
 
@@ -163,7 +249,10 @@ def show(case_id, root=HERE):
     print(f"source: {c.get('source', {}).get('file', 'SYNTHETIC (in evaluation/cases.json)')}  {c.get('source', {}).get('json_path', '')}")
     print(f"liveness: {json.dumps(c['liveness'])}")
     print(f"title (untrusted): {job.get('title')}\nlocation (untrusted): {loc}")
-    print("text (untrusted):\n" + PR.plain(job.get("content") or job.get("descriptionHtml") or job.get("descriptionPlain"))[:6000])
+    text = PR.plain(job.get("content") or job.get("descriptionHtml") or job.get("descriptionPlain"))
+    # The whole text: eligibility wording is often at the end (until 2026-12-13 this printed only 6,000 characters,
+    # which hid L06's export-control sentence; review/IMPLEMENTATION-NOTES.md note 2).
+    print(f"text (untrusted, all {len(text)} characters):\n" + text)
 
 
 def run(root=HERE, mods=None):

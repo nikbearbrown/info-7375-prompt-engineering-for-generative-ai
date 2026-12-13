@@ -67,6 +67,8 @@ def copy_project(dest):
     (dest / "config").mkdir()
     shutil.copy2(HERE / "config" / "gate.json", dest / "config" / "gate.json")
     shutil.copy2(HERE / "APPROVAL.md", dest / "APPROVAL.md")
+    (dest / "evaluation").mkdir()                    # tests/test_evaluation.py reads my labeled rows from here (read-only)
+    shutil.copy2(HERE / "evaluation" / "expected.csv", dest / "evaluation" / "expected.csv")
 
 
 def run_tests(folder):

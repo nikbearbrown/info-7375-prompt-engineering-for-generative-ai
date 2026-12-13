@@ -30,6 +30,28 @@
 
 This keeps the choice from favoring easy cases. It is my proposed rule, not a decision in APPROVAL.md. **Needs my acceptance**, or a different rule, before the LIVE cases are labeled.
 
+### My decision (2026-12-13), recorded by Claude Code from my message
+
+**Why the rule changed before labeling:** batch 1 of the live proposal (`prop-js5-live-2026-12-12`) is the same 10 postings as batch 1 of the HISTORICAL dry run, which are already cases H19–H28. So the rule as written would have made L01–L05 repeats of H19–H23. I chose to skip postings already in the set (option B), and added a fourth stratum: the run's confirmed-dead postings, which APPROVAL.md §6 lists as a LIVE source.
+
+**The rule as built** (`evaluation_set.live_selection`), and the cases it gives for this run:
+
+| Stratum | Rule | Cases |
+|---|---|---|
+| `live-proposed` | The first 5 proposed items, in review order, whose posting is **not already a case** | L01–L05: the first five of batch 2 (all 10 batch-1 items are already H19–H28). Pending review; being a case does not approve them |
+| `live-escalated` | Up to 3 escalated items | L06: the run's only escalation |
+| `live-skipped` | `random.Random(20261212).sample` over **all** 1,577 skipped keys, sorted: the documented draw, unchanged | L07–L11. The same five on Python 3.9.6 and 3.13.5 |
+| `live-dead` | Every posting the run found **not listed** whose Anthropic single-posting lookup answered **404**, in `lookups.json` order. Each 404 file is checked against the sha256 recorded in `lookups.json`. The run's 2 control lookups, which answered 200, are not dead | L12–L19 |
+
+- **Where the dead cases' text comes from:** a dead posting has no text in the fresh listing. Each one's text comes from **JS4 Day 2's saved listing (2026-12-06)**, the most recent saved listing that has all eight. The 404 is LIVE (2026-12-12). Each case cites both.
+- **What the dead cases test:** the agent decides a dead posting from liveness alone, so these eight test only that a confirmed-dead posting is never proposed. They do not test the relevance rules. (All eight happen to be non-target roles.)
+- **No posting appears twice.** A posting the rule picks twice, or one that is already a case, stops the build. It is never replaced by hand.
+- **My 34 earlier rows are kept byte for byte.** `build` only appends rows, with LF line endings like the committed file, and refuses to run if the file does not start with exactly the rows it expects.
+- **`show` now prints the whole text.** It used to print the first 6,000 characters. That hid L06's deciding sentence, "candidates for this role may need to meet certain legal status requirements", which comes after character 6,000. I checked my 34 earlier labels: in the 6 cases with authorization or experience wording past the cut (H01, H02, H11, H12, H18, H23), the hidden wording is only Anthropic's standard Logistics section ("We do sponsor visas! However…", "Years of experience required will correlate with the internal job level…"), so no posting-specific wording was hidden from me.
+- **Tests:** `tests/test_evaluation.py`, 8 new tests (`LiveCases` and the whole-text `show` test). Seven planted wrong versions of this code are each caught (`checks/eval-live-build-2026-12-13/`).
+
+**Disclosure (my wording, approved 2026-12-13):** *The evaluation set is deliberately stratified. Each case was chosen to test one kind of decision: dead postings, location, authorization, keyword-only matches, the agent's top proposals, synthetic edge cases, and the LIVE strata above. Its skip rate and agreement count describe these 53 cases only. They are not estimates for the 1,622 postings in the run, or for postings in general.*
+
 ## Note 3: the HISTORICAL "top of the queue" cases
 
 The evaluation also includes the **10 items the agent put in batch 1 of the HISTORICAL dry run** on JS4's Day 2 data (`checks/build-2026-12-12/historical-dry-run.txt`, committed in `8a946392`). This is also a fixed rule: all ten, none picked by hand. It asks whether the agent's own top proposals are ones I would actually review for Priya. That is where a keyword-only match can embarrass the proposal, for example "Recruiting Analytics Data Engineer".
