@@ -1,0 +1,7 @@
+# 06 · Premortem
+*Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*
+
+- **This assignment's premortem is my controlled-failure prediction,** written before the trigger: [FAILURE_PREDICTION.md](../FAILURE_PREDICTION.md), which says: "I expect the final report might say all shortlisted jobs are live even when one is closed".
+- **What happened:** the stale report was caught, in [out/failure/claims/graph.md](../out/failure/claims/graph.md), which says: "CONTRADICTED".
+- **The recovery:** [out/failure/recovered/claims/graph.md](../out/failure/recovered/claims/graph.md), which says: "SUPPORTED". My review of it is in [FRICTIONAL.md](../FRICTIONAL.md), which says: "Sitting 3".
+- **From JS4:** [the JS4 PREMORTEM.md](../../js4-plan-evidence-memory/PREMORTEM.md), which says: "Shared memory will fail by a lost update". **That premortem was written by Claude Code.** This one is mine.
