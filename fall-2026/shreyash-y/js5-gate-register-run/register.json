@@ -1,0 +1,37 @@
+{
+  "version": "2026-12-13",
+  "written_by": "Claude Code, from Shreyash's answers in inputs/answers-round1-2026-12-13.md and inputs/answers-round1b-2026-12-13.md; REGISTER.md names the source of every value",
+  "purpose": "Find public job postings for the fictional persona Alex Morgan, check them, and, with Shreyash's recorded yes, add up to five to Alex's local tracker as 'to apply'. Nothing else.",
+  "owner": "Shreyash Yadav",
+  "approvers": ["Shreyash Yadav"],
+  "may_pause": ["Shreyash Yadav"],
+  "may_resume": ["Shreyash Yadav"],
+  "maintainer": null,
+  "incident_contact": "Shreyash Yadav",
+  "contest_route": null,
+  "escalation_contact": null,
+  "non_human_names": ["claude", "anthropic", "agent", "js5", "js4", "assistant", "bot", "gpt", "llm", "model",
+                      "automated", "tool", "script"],
+  "allowed_action": "add-to-tracker-as-to-apply",
+  "never": ["apply", "application", "submit", "email", "e-mail", "message", "contact", "reach out", "log in",
+            "login", "sign in", "scrape", "upload", "share", "bypass", "change approval", "edit approval",
+            "remove audit", "delete audit", "store personal"],
+  "serious_violations": [
+    "Any action on the never-list.",
+    "Claude, the agent or another tool acting as the approver.",
+    "Unauthorized changes to approval records, the single-use ledger or audit logs.",
+    "Any request to contact a host outside the allow-list."
+  ],
+  "allowed_hosts": ["boards-api.greenhouse.io", "api.lever.co", "api.ashbyhq.com"],
+  "attention_budget": 5,
+  "review_minutes": 15,
+  "proposal_window_hours": 2,
+  "approval_life_hours": 2,
+  "retention_days": {"raw-postings": 30, "run-outputs": 30, "approval-records": 90, "claude-transcripts": 90},
+  "data_classes": {
+    "public": "job postings as the three boards' public APIs served them (runs/), and each posting's own page",
+    "synthetic": "the Alex Morgan persona, seeded and planted postings, and every fixture in tests/",
+    "personal": "Shreyash's name and typed reasons in gate/ decision records; Claude transcripts, which stay outside this folder"
+  },
+  "evaluation": "evalset/ (Shreyash's eight cases and two controls) and tests/test_js5_*.py"
+}
