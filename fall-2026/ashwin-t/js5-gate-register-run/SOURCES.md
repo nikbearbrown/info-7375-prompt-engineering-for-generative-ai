@@ -41,7 +41,7 @@ they appear (`eval/`, `failure/`, `evidence/`).
 | `MY-WORDS.md` §1 (day prediction) | Ashwin, verbatim |
 | `APPROVAL.md` A1–A6, A7 (G1–G4) | Ashwin, verbatim; G1–G4 answer questions Claude Code asked (question text in brackets) |
 | `eval/LABELS.md` labels, `eval/LABELS-P4.md` | Ashwin, blind, verbatim; Claude Code chose the 14 candidates to fit his A5 categories and designed the planted copies P1–P4 |
-| `REGISTER.md` versions 1 and 2 | Ashwin, verbatim; Claude Code gave him the list of files to classify |
+| `REGISTER.md` versions 1 and 2, and the version 2 addition | Ashwin, verbatim; Claude Code gave him the list of files to classify |
 | `CONTROLLED-FAILURE.md` F1–F5 and "My review of the recovery" | Ashwin, verbatim |
 | `CONTROLLED-FAILURE.md` "What happened" and its corrections | Claude Code, from the saved records |
 | `eval/MY-FINDINGS.md` | Ashwin, verbatim |
@@ -67,7 +67,7 @@ Who checked what. Ashwin's own checks are listed first; the two reviews are kept
 | Review of the recovery, evaluation findings | Ashwin | `951b9e6c` | `CONTROLLED-FAILURE.md` "My review of the recovery", `eval/MY-FINDINGS.md` |
 | Rulings on the 15 Claude review findings | Ashwin | `cfc5249f` | `packet/audit-note.md` §3 |
 | Full test suite: 73 tests OK, exit 0 (Python 3.9.6) | Ashwin, in his own terminal | `6fa98d85` | `evidence/tests-run-by-ashwin-2026-12-13/output.txt` |
-| Link reads and sign-off | Ashwin | not yet done | `packet/LINKS-READ.md`, `SIGNOFF.md` |
+| Link reads (five targets, opened himself) and sign-off | Ashwin | 2026-12-13, about 17:00 ET | `packet/LINKS-READ.md`, `SIGNOFF.md` |
 | Claude review: 15 findings | Claude (`claude-opus-5-5`), headless, read-only tools; started by Claude Code | `11ab4839` | `review/2026-12-13-claude-review/` (saved unedited) |
 | Independent tool-assisted verification, read-only | relayed to Claude Code by Ashwin on 2026-12-13; tool not named here | `56f280f9` | not saved in this folder |
 | Test runs and the claim check during the build | Claude Code | throughout | commit messages, `claims/CHECK.md` |
