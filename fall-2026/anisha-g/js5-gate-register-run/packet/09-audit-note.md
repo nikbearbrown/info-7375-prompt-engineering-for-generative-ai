@@ -61,3 +61,8 @@ The reviewer can read my files and results, but it cannot know what I was thinki
 *Compare your §1 prediction with the 10 findings: which ones did you predict, which did you miss, and what does that tell you?*
 
 **My answer:**
+I predicted the problems with keyword matching, the small evaluation set, work authorization checks and personal data. These were related to findings #1, #2, #6 and #9.
+
+I missed the problems with old live records, approval reuse, identity verification, the fictional persona, policy enforcement and independent verification.
+
+This showed me that I was focusing more on whether the agent selected the right jobs and less on whether its approvals, evidence and safety rules were reliable. The review helped me identify weaknesses that I had not considered before.

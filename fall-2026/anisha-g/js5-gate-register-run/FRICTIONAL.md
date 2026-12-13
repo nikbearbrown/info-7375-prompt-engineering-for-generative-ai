@@ -37,3 +37,8 @@ I decided to NARROW the agent because it can save me time but still makes mistak
 ## Sitting 6 (2026-12-14): after the strict self-audit
 *In your own words: what the self-audit found; at least one thing you rejected or changed from Claude; that Claude Code's questions came with examples (SOURCES.md); and what is still unresolved (for example findings #5–#9).*
 
+The self-audit showed that some of my answers needed more explanation and that my deletion promise was not realistic because I do not control the instructor's GitHub repository. I changed my decision about work authorization because the student office cannot decide eligibility for a fictional person.
+
+ 
+Identity verification, work authorization checks, personal data detection and complete enforcement of privacy rules are still unresolved. I decided to keep the agent limited to collecting and organizing jobs with human review.
+

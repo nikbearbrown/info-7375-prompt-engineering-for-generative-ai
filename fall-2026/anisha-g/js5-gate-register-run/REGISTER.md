@@ -42,7 +42,7 @@ My name, decisions and conversation logs are my personal data, and I chose to in
 *Describe one real case where the responsible output is "stop and ask a person", not an answer. Who is that person?*
 
 **My answer:**
-If a job requires US work authorization without sponsorship and I do not know Nadia's eligibility, the agent should stop instead of assuming. I would ask the university's international student office for guidance.
+If a job requires US work authorization without sponsorship and Nadia's eligibility is unclear, the agent should stop and ask me. Since Nadia is fictional, I should review her defined profile and leave the decision pending if there is not enough information. The university's international student office can provide general guidance only.
 
 ## 6. Changes after the review (2026-12-14)
 *You judged review findings #7 (the student office cannot decide for fictional Nadia) and #9 (names in posting texts were not checked; rows missing) genuine. In your own words:*
@@ -52,3 +52,10 @@ If a job requires US work authorization without sponsorship and I do not know Na
 - *d) Anything else you would change in the register.*
 
 **My answer:**
+a) Someone affected can contact me through GitHub to request a review or correction. I would check the original posting and correct the result if needed. They should not share private information in a public issue.
+
+b) I can delete the files from my laptop and request removal from the instructor's GitHub repository. I cannot promise complete deletion from GitHub history because I do not control the repository or other people's copies.
+
+c) Since Nadia is fictional, I should make decisions based on her defined profile. If her work authorization is unclear, I should leave the job pending instead of assuming eligibility. The international student office can provide general guidance but cannot decide for a fictional person.
+
+d) I would update the register to include any missing files and check for people's names in the postings, not just email addresses. I would also mention that typing my name is not actual identity verification and that some privacy rules are not enforced by the code.

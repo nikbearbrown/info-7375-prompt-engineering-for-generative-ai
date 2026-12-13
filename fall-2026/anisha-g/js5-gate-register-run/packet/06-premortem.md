@@ -4,6 +4,11 @@
 *In your own words: before this assignment's runs, what did you fear could go wrong with relying on this agent, and why? Name 2–3 failures. Then say which one you chose to trigger (FAILURE_PREDICTION.md) and why that one.*
 
 **My premortem:**
+- I was worried that the agent might keep irrelevant jobs because it relies on keyword matching.
+- I was worried that a job could close after being checked, but the agent might still report it as live.
+- I was worried that the agent might misunderstand work authorization requirements and make a wrong decision.
+
+I chose failure (d) because a report could say that all shortlisted jobs are live even when one is closed. I wanted to check whether the claim checker could catch this mistake and whether the report could be corrected without breaking my approval rules.
 
 ## Facts and links (by Claude Code)
 *Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*

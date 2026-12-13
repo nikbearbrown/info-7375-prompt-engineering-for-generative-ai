@@ -4,6 +4,15 @@
 *In 5–7 short steps, in your own words: the order you decided the work must follow and why. For example, what had to be written or frozen before what was built or run.*
 
 **My plan:**
+1. Label the 20 job postings and freeze my answers before seeing the agent's decisions.
+2. Write my approval rules before building the gate so the agent follows my rules.
+3. Write my expected gate answers before Claude builds the tests and code.
+4. Run the tests and evaluation to check whether the agent follows my expectations.
+5. Check the approval results and complete the data register.
+6. Predict a failure before triggering it, then check the failure and recovery results.
+7. Review the weaknesses and make my final decision based on the evidence.
+
+I chose this order because I wanted to make my own decisions before seeing the agent's results and avoid changing my expectations afterwards.
 
 ## Facts and links (by Claude Code)
 *Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*

@@ -26,3 +26,4 @@ I would continue reading job descriptions, checking eligibility and work authori
 *Narrow to what, exactly? Which parts of the agent would you use, under which conditions, and which parts not at all?*
 
 **My answer:**
+I would only use the agent to collect, filter and organize jobs from the five approved job boards. I would treat the shortlist as a suggestion and review a maximum of five jobs at a time. I would check the original posting, confirm that the live check is less than two hours old and review any changes before approving it. I would not let the agent decide my work authorization eligibility, apply for jobs, contact recruiters or approve jobs on my behalf. If anything is unclear, I would leave the decision pending and review it myself.

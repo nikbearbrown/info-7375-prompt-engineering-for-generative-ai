@@ -104,19 +104,17 @@ claude -p "$(cat review/prompt.txt)" --model opus --output-format json --tools "
 *Written by me.*
 ```text
 Sign-off — Job-Search Agent 5
- 
+Checked: I checked scenarios 1–11 in tests/test_gate.py, scenario 12 in tests/test_gate_regression.py, and the four claim-check tests in tests/test_claimcheck.py. The final results were 18/18 tests passed and 10/10 wrong versions caught. I also checked the 20 blind labels, changed-posting results, claim-to-evidence graph, controlled failure and recovery.
 
-Checked: I checked the 12 gate scenarios through 14 tests, the 10 wrong versions, my 20 blind job labels, the changed-posting check, the claim-to-evidence check, and the controlled failure and recovery.
-
-How: I labelled the jobs and wrote my expected answers before seeing the results. Claude helped build and run the tests based on my answers. I compared the results with my predictions and reviewed the saved evidence.
+How: I wrote my job labels, approval rules, expected gate answers and failure prediction before seeing the results. Claude Code wrote the code and tests based on my expected answers. I reviewed the results, compared them with my predictions and checked the saved evidence. 
 
 Cleared by: I approved the narrowed Stripe Data Analyst Intern shortlist at 03:11 IST. The gate refused the original three-job shortlist. No escalation was cleared.
 
-Not checked: Identity verification of the approver, all possible work authorization requirements, personal names in job postings, and filter accuracy on a larger evaluation set.
+Not checked: Identity verification of the approver, all possible work authorization requirements, personal names in job postings, filter accuracy on a larger evaluation set, and complete enforcement of the privacy rules.
 
-Not claiming: I am not claiming that the agent finds every relevant job, understands every requirement, guarantees eligibility, or can make safe application decisions without human review.
+Not claiming: I am not claiming that the agent finds every relevant job, understands every requirement, guarantees eligibility or can make safe application decisions without human review.
 
-Signed or withheld: Signed, Anisha Gaikar, 2026-12-14. My decision is NARROW, with human review and approval required.
+Signed or withheld: Signed, Anisha Gaikar, 2026-12-14. My decision is NARROW. I would only use the agent to collect, filter and organize jobs, with human review and approval required.
 ```
 
 ## Privacy and boundaries
