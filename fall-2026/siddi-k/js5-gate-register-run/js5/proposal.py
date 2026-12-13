@@ -33,7 +33,7 @@ def _plain(p: dict) -> str:
 
 def candidates(run_id: str, claude_budget: int = 20, log=print) -> list[dict]:
     rd = policy.ROOT / "runs" / run_id
-    cfg = json.loads(policy.check_read("config/filter.v1.1.json").read_text(encoding="utf-8"))
+    cfg = json.loads(policy.check_read("config/filter.v1.2.json").read_text(encoding="utf-8"))
     persona = json.loads(policy.check_read("data/persona_resume.json").read_text(encoding="utf-8"))
     template = policy.check_read("prompts/judge_v1.md").read_text(encoding="utf-8")
     today = {memory.key(p): p for p in collect.load_postings(policy.ROOT / "data" / "collections" / run_id)}

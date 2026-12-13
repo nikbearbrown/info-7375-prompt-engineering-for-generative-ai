@@ -388,7 +388,7 @@ def main(run_id: str | None = None) -> dict:
     budgets = jload("config/budgets.json")
     run = Run(run_id or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%SZ"), budgets)
     run.log("run", "start", plan="PLAN.md v2", budgets=budgets)
-    cfg = jload("config/filter.v1.1.json")
+    cfg = jload("config/filter.v1.2.json")
     s1(run)
     pre = s0(run)
     summary, today = s2(run)

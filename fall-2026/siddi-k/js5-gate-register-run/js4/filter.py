@@ -12,17 +12,54 @@ YEARS_RE = re.compile(r"(?<!\d)(\d{1,2})\s*(?:\+|(?:-|–|to)\s*\d{1,2}\+?)?\s*y
 DEGREE_RE = re.compile(r"(?<![a-z0-9])(?:ms|m\.s\.|master's|masters|phd|ph\.d\.?|doctorate)(?![a-z0-9])")
 EXPERIENCE_RE = whole_word("experience")
 
+# Filter v1.2 (Siddi's decision after the JS5 evaluation set, evidence/evalset/siddi-set-2026-12-13/REPORT.md): an
+# experience requirement need not contain the word "experience" ("5+ years in an analytics engineering or data analyst
+# role" passed v1.1's G3). Used only when the config sets "years_without_experience_word": true, so v1.1 is unchanged.
+WORK_AFTER_RE = re.compile(
+    r"\s*(?:of\s+)?(?:(?:professional|industry|relevant|related|hands-on|practical|full-time|work|working)\b"
+    r"|as\s+(?:a|an)\b"
+    r"|(?:in|at|on|within|across)\s+(?:a|an|the|similar)?\s*[\w/&,'\- ]{0,70}?\b(?:roles?|positions?|capacity)\b"
+    r"|(?:building|developing|designing|writing|leading|managing|shipping|deploying|running|using|programming|"
+    r"coding|operating|analy[sz]ing|engineering)\b)", re.I)
+QUALIFIED_BEFORE_RE = re.compile(r"(?:at least|minimum(?: of)?|min\.?)\s*$", re.I)
+OR_MORE_AFTER_RE = re.compile(r"\s*or more\b", re.I)
+# Words that say the number is about the company, not the person (Siddi: "unrelated numbers, such as company age").
+COMPANY_AGE_RE = re.compile(r"\b(?:founded|ago|in business|anniversary|track record|history|we have|we've|"
+                            r"our company|the company)\b", re.I)
 
-def years_required(sentences: list[str]):
+
+def _counts_as_requirement(s: str, m: re.Match, broad: bool) -> bool:
+    if EXPERIENCE_RE.search(s):
+        return True                                        # v1.1's rule (JS1 CONTRACT.md "The rule" 2)
+    if not broad or COMPANY_AGE_RE.search(s):
+        return False
+    after = s[m.end():m.end() + 90]
+    if WORK_AFTER_RE.match(after):
+        return True
+    qualified = "+" in m.group(0) or QUALIFIED_BEFORE_RE.search(s[max(0, m.start() - 15):m.start()])
+    return bool(qualified or OR_MORE_AFTER_RE.match(after))
+
+
+def years_required(sentences: list[str], broad: bool = False):
+    """v1.1: the smallest number of years in a sentence that says "experience". v1.2 (broad) looks wider ONLY when v1.1
+    found nothing: with JS1's smallest-number rule, wider matching everywhere picked up sub-requirements ("2+ years
+    leading sales cycles" beside "8+ years of experience") and LOWERED the requirement for 12 saved postings, the
+    opposite of Siddi's intent (evidence/filter-v1.2/impact.txt, first attempt)."""
+    strict = _years_found(sentences, broad=False)
+    found = strict if (strict or not broad) else _years_found(sentences, broad=True)
+    return min(found, key=lambda x: x[0]) if found else (None, None)
+
+
+def _years_found(sentences: list[str], broad: bool) -> list[tuple[int, str]]:
     found = []
     for s in sentences:
-        if not EXPERIENCE_RE.search(s):
-            continue
         for m in YEARS_RE.finditer(s):
+            if not _counts_as_requirement(s, m, broad):
+                continue
             if DEGREE_RE.search(s[max(0, m.start() - 25):m.start()]):
                 continue
             found.append((int(m.group(1)), s))
-    return min(found, key=lambda x: x[0]) if found else (None, None)
+    return found
 
 
 def first_hit(words, text: str):
@@ -72,7 +109,7 @@ def evaluate(cfg: dict, posting: dict) -> dict:
     has_text = bool(sentences)
     excl = first_hit(cfg["title_exclusions"], t)
     senior = re.search(cfg["seniority_regex"], t)
-    years, years_sentence = years_required(sentences)
+    years, years_sentence = years_required(sentences, bool(cfg.get("years_without_experience_word")))
     place = posting_place(posting["location"], cfg.get("us_place_names", ()))
     gates = {
         "G1_title_exclusion": {"passed": excl is None, "hit": excl},

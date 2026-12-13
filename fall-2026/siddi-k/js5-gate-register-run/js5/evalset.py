@@ -1,5 +1,5 @@
 """The evaluation set (APPROVAL.md §5): postings Siddi chose because the agent should SKIP them. Each goes through the
-same checks as the supervised run: rules filter v1.1, one fresh Claude judgment (judge_v1), a live per-posting lookup,
+same checks as the supervised run: rules filter v1.2 (v1.1 before 2026-12-13 ~09:40 ET), one fresh Claude judgment (judge_v1), a live per-posting lookup,
 the work-authorization wording check, then the gate. A posting the gate would PROPOSE means the agent was fooled.
 
 config/evalset.json lists the items. A real item names a posting key; a synthetic item carries its own title, location
@@ -31,7 +31,7 @@ def _postings(run_ids: list[str]) -> dict:
 
 def run(out_name: str, log=print) -> dict:
     spec = json.loads(policy.check_read("config/evalset.json").read_text(encoding="utf-8"))
-    cfg = json.loads(policy.check_read("config/filter.v1.1.json").read_text(encoding="utf-8"))
+    cfg = json.loads(policy.check_read("config/filter.v1.2.json").read_text(encoding="utf-8"))
     gcfg = json.loads(policy.check_read("config/gate.json").read_text(encoding="utf-8"))
     persona = json.loads(policy.check_read("data/persona_resume.json").read_text(encoding="utf-8"))
     template = policy.check_read("prompts/judge_v1.md").read_text(encoding="utf-8")
