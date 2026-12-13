@@ -124,6 +124,15 @@ class Rules(unittest.TestCase):
         self.assertIsNone(el.SPONSOR_V2.search(s))
         self.assertEqual(el.check_sponsorship_v2({"value": "does_not_say", "quote": ""}, s)["status"], "verified")
 
+    def test_real_false_friends_found_before_the_run(self):
+        biz = ("Align with executives on business challenges and gain sponsorship for enterprise wide deployments "
+               "for a suite of products")                                    # real Figma AE sentence
+        runon = biz + " " + "x " * 600 + "This is not a remote role."     # Greenhouse text without sentence breaks
+        self.assertIsNone(el.sponsorship_rule_v2(biz))
+        self.assertIsNone(el.sponsorship_rule_v2(runon))
+        self.assertEqual(el.sponsorship_rule_v2("We are unable to sponsor H-1B visas."), "does_not_sponsor")
+        self.assertEqual(el.sponsorship_rule_v2("Visa sponsorship is available for this role."), "sponsors")
+
     def test_without_sponsorship_is_does_not_sponsor(self):
         s = "Candidates must be authorized to work in the US without the need for visa sponsorship now or in the future."
         self.assertEqual(ev.sponsorship_rule(s), "sponsors")             # JS4's rule is fooled: no "without"

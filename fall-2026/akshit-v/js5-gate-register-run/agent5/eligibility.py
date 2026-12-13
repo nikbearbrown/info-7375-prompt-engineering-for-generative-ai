@@ -35,13 +35,29 @@ CITIZEN_REQ = re.compile(
     re.I)
 CITIZEN_WORD = re.compile(r"citizen|clearance", re.I)   # the naive version, kept only to measure it
 
-# Sponsorship mentions, v2 (2026-12-13). JS4's R1 rule counted any "sponsor…" word, so "C-level sponsors"
-# (executive sponsors) read as a sponsorship statement. v2 requires immigration context.
-SPONSOR_V2 = re.compile(
-    r"\bsponsorship\b|\bsponsor(s|ed|ing)?\b[^.;]{0,40}\b(visas?|immigration|H-?1B|work authori[sz]ation|employment)\b"
-    r"|\b(visas?|immigration)\b[^.;]{0,40}\bsponsor|\bauthori[sz]ed to work\b|\bwork authori[sz]ation\b|\bright to work\b",
-    re.I)
-NEGATION_V2 = re.compile(r"\b(not|unable|cannot|can't|won't|no|without|never|does not|do not|will not)\b", re.I)
+# Sponsorship mentions, v2 (2026-12-13), measured on real postings before the live run:
+#  - JS4's R1 counted any "sponsor..." word: "C-level sponsors" (executive sponsors) read as a statement;
+#  - "gain sponsorship for enterprise wide deployments" (Figma AE postings) is business sponsorship;
+#  - Greenhouse text arrives without sentence breaks (one "sentence" was 1,572 characters), so a "not" 1,000
+#    characters away flipped the meaning. So: look only in a WINDOW around each match.
+WINDOW = 80
+SPONSOR_WORD = re.compile(r"\bsponsor(s|ed|ing|ship)?\b|\bauthori[sz]ed to work\b|\bwork authori[sz]ation\b|\bright to work\b", re.I)
+IMMIGRATION = re.compile(r"\b(visas?|immigration|H-?1B|green card|work authori[sz]ation|authori[sz]ed to work|right to work|"
+                         r"employment[- ]based|OPT|CPT)\b", re.I)
+NEGATION_V2 = re.compile(r"\b(not|unable|cannot|can't|won't|no|without|never)\b", re.I)
+
+
+def sponsorship_windows(text: str) -> list:
+    """Every window of +-WINDOW characters around a sponsor/authorization word that also has immigration context."""
+    out = []
+    for m in SPONSOR_WORD.finditer(text or ""):
+        w = text[max(0, m.start() - WINDOW):m.end() + WINDOW]
+        if IMMIGRATION.search(w):
+            out.append(w)
+    return out
+
+
+SPONSOR_V2 = type("SponsorV2", (), {"search": staticmethod(lambda s: (sponsorship_windows(s) or [None])[0])})()
 
 
 def us_norm(text: str) -> str:
@@ -70,13 +86,15 @@ def citizenship_requirement(text: str):
     return None
 
 
-def sponsorship_rule_v2(sentence: str):
-    if not SPONSOR_V2.search(sentence):
+def sponsorship_rule_v2(text: str):
+    """None if no window has immigration context; otherwise the meaning of the first such window."""
+    ws = sponsorship_windows(text)
+    if not ws:
         return None
-    if re.search(r"authori[sz]ed to work|work authori[sz]ation|right to work", sentence, re.I) and \
-            not re.search(r"sponsor", sentence, re.I):
+    w = ws[0]
+    if not re.search(r"sponsor", w, re.I):
         return "requires_authorization"
-    return "does_not_sponsor" if NEGATION_V2.search(sentence) else "sponsors"
+    return "does_not_sponsor" if NEGATION_V2.search(w) else "sponsors"
 
 
 def check_sponsorship_v2(claim: dict, text: str) -> dict:
