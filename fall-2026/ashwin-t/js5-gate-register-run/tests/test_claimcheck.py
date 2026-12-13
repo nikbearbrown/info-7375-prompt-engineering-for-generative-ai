@@ -35,6 +35,18 @@ class ClaimCheck(unittest.TestCase):
         self.write("126 observed", link="missing.md")
         self.assertEqual(run_check(self.root), 1)
 
+    def test_links_are_counted_project_wide_and_for_packet(self):
+        self.write("126 observed")
+        (self.root / "packet").mkdir()
+        (self.root / "packet/a.md").write_text("[up](../rec.md)\n")
+        (self.root / "deep/er").mkdir(parents=True)
+        (self.root / "deep/er/b.md").write_text("[gone](nothing.md)\n")
+        self.assertEqual(run_check(self.root), 1)
+        res = json.loads((self.root / "claims/check-result.json").read_text())
+        self.assertEqual(len(res["links"]), 3)
+        self.assertEqual([l["to"] for l in res["links"] if not l["resolves"]], ["nothing.md"])
+        self.assertIn("packet/ alone: 1 links, 0 broken", (self.root / "claims/CHECK.md").read_text())
+
 
 if __name__ == "__main__":
     unittest.main()

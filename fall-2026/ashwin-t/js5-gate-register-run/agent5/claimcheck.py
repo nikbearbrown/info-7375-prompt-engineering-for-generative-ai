@@ -56,7 +56,9 @@ def _check(root: Path, c: dict) -> tuple:
 
 def links(root: Path) -> list:
     out = []
-    files = sorted(root.glob("*.md")) + sorted((root / "packet").glob("*.md")) + sorted((root / "claims").glob("*.md"))
+    # every Markdown file in the folder (was: top level, packet/ and claims/ only; changed after the
+    # independent verification at 56f280f9 asked for packet and project-wide counts separately)
+    files = sorted(p for p in root.rglob("*.md") if "__pycache__" not in p.parts)
     for f in files:
         for m in LINK.finditer(f.read_text(encoding="utf-8")):
             target = m.group(1)
@@ -97,11 +99,14 @@ def run_check(root: Path) -> int:
                 md.append(f'  {node} --> {rid[p]}["{p}"]')
         else:
             md.append(f"  {node} --> NONE[no record]")
-    md += ["```", "", f"## Links: {len(lk)} relative links in the documents, {len(bad_links)} broken", ""]
+    in_packet = [l for l in lk if l["from"].startswith("packet/")]
+    md += ["```", "", f"## Links: {len(lk)} relative links in all Markdown files of the folder, {len(bad_links)} broken",
+           "", f"- packet/ alone: {len(in_packet)} links, {len([l for l in in_packet if not l['resolves']])} broken"]
     md += [f"- broken: `{l['from']}` → `{l['to']}`" for l in bad_links]
     (root / "claims/CHECK.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"claims: {sum(r['result'] == 'supported' for r in rows)} supported, "
           f"{sum(r['result'] == 'unsupported' for r in rows)} unsupported, "
           f"{sum(r['result'] not in ('supported', 'unsupported') for r in rows)} failing; "
-          f"links: {len(lk)}, broken {len(bad_links)}")
+          f"links: {len(lk)} project-wide ({len([l for l in lk if l['from'].startswith('packet/')])} in packet/), "
+          f"broken {len(bad_links)}")
     return 0 if ok else 1
