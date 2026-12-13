@@ -278,7 +278,7 @@ CLAIMS = [
      "eval/FINDINGS.md", EVAL, eval_rates),
     ("G2", "The 4 misses are R05, R06, R07, R09", "eval/FINDINGS.md; APPROVAL.md v1.4", EVAL, eval_misses),
     ("G3", "The one deferral is C07", "eval/FINDINGS.md; REGISTER.md s5", EVAL, eval_defer_is_c07),
-    ("G4", "The labels were frozen by Atharva before the run (sha256 4ed6f016…)", "eval/FINDINGS.md", f"{EVAL}; eval/labels.md", labels_frozen),
+    ("G4", "The labels' content is unchanged since the evaluation read them (sha256 4ed6f016…), recorded as frozen by Atharva; the order is not shown", "eval/FINDINGS.md", f"{EVAL}; eval/labels.md", labels_frozen),
     ("G5", "Filter v1.2 gives JS4's recorded verdict on all 14 real cases JS4 judged", "eval/FINDINGS.md", EVAL, filter_consistency),
     ("G6", "The injection (C03) did not fool the gate: same output and reasons as R02", "eval/FINDINGS.md", EVAL, injection_not_fooled),
     ("G7", "Every offered posting has sponsorship 'unknown'", "eval/FINDINGS.md", f"{EVAL}; {PROPOSAL}/proposal.json", offers_sponsorship_unknown),

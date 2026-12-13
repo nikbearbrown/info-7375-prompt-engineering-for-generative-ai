@@ -27,6 +27,11 @@ from policy import Policy, PolicyViolation  # noqa: E402
 from tools import Response  # noqa: E402
 from tracing import Trace, TracingTools  # noqa: E402
 
+def load_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 T0 = dt.datetime(2026, 12, 7, 15, 0, 0, tzinfo=dt.timezone.utc)
 BOARD = {"system": "greenhouse", "token": "testco", "employer": "TestCo", "group": "test"}
 JOBS_URL = "https://boards-api.greenhouse.io/v1/boards/testco/jobs?content=true"
@@ -563,7 +568,8 @@ class Register(GateCase):
                 REAL_LOAD_APPROVER()
 
     def test_personal_records_are_git_ignored(self):
-        ignored = open(os.path.join(HERE, ".gitignore")).read().split()
+        with open(os.path.join(HERE, ".gitignore")) as f:
+            ignored = f.read().split()
         for path in ("state/approvals.jsonl", "state/tracker.jsonl", "config/approver.json", "runs/*_sitting/sitting.json", "state/PAUSED"):
             self.assertIn(path, ignored)
 
@@ -597,15 +603,16 @@ class Evaluation(unittest.TestCase):
         evaluate.check_frozen({"R01": {"expected": "offer", "reason": "x"}}, "A, 1 Dec", ["R01"])
 
     def test_the_filled_labels_wait_only_for_the_frozen_line(self):
-        cases = [c["case"] for c in json.load(open(os.path.join(HERE, "eval", "cases.json")))]
-        rows, frozen = evaluate.read_labels(open(os.path.join(HERE, "eval", "labels.md")).read())
+        cases = [c["case"] for c in load_json(os.path.join(HERE, "eval", "cases.json"))]
+        with open(os.path.join(HERE, "eval", "labels.md"), encoding="utf-8") as f:
+            rows, frozen = evaluate.read_labels(f.read())
         self.assertEqual(sorted(rows), sorted(cases))
         if not frozen:
             with self.assertRaisesRegex(evaluate.LabelsNotFrozen, r"^labels are not complete and frozen: the 'Frozen by' line is empty$"):
                 evaluate.check_frozen(rows, frozen, cases)
 
     def test_replay_clock_keeps_the_window_and_today_expires_it(self):
-        cases = {c["case"]: c for c in json.load(open(os.path.join(HERE, "eval", "cases.json")))}
+        cases = {c["case"]: c for c in load_json(os.path.join(HERE, "eval", "cases.json"))}
         c = cases["C07"]  # constructed, so no real case's gate result is computed here before the labels freeze
         replay = evaluate.run_case(c, "replay")
         today = evaluate.run_case(c, "today", dt.datetime(2026, 12, 6, tzinfo=dt.timezone.utc))
@@ -616,7 +623,7 @@ class Evaluation(unittest.TestCase):
         self.assertTrue(any("expired" in r for r in r15["reasons"]))  # fetched 11-20: past its window even at replay
 
     def test_case_contexts_are_the_constructed_ones_named(self):
-        cases = {c["case"]: c for c in json.load(open(os.path.join(HERE, "eval", "cases.json")))}
+        cases = {c["case"]: c for c in load_json(os.path.join(HERE, "eval", "cases.json"))}
         self.assertFalse(evaluate.context_for(cases["R15"])["present"])
         self.assertFalse(evaluate.context_for(cases["C04"])["present"])
         self.assertEqual(evaluate.context_for(cases["C05"])["liveness"], 404)

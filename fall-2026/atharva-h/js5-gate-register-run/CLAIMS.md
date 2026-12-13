@@ -67,7 +67,7 @@ All results are from `check_claims.py` on 2026-12-10.
 | G1 | Filter v1.2 rejected 6/22; the gate refused 11/22 (50%), deferred 1, offered 10; 18/22 matched the labels | `eval/FINDINGS.md` | `runs/2026-12-06T220346Z_eval/eval.json` | supported |
 | G2 | The 4 misses are R05, R06, R07, R09 | FINDINGS; APPROVAL.md v1.4 | eval.json | supported |
 | G3 | The one deferral is C07 | FINDINGS; REGISTER s5 | eval.json | supported |
-| G4 | The labels were frozen by Atharva before the run (sha256 `4ed6f016…`) | FINDINGS | eval.json; `eval/labels.md` (the hash recomputes) | supported |
+| G4 | ~~The labels were frozen by Atharva before the run~~ → The labels' content is unchanged since the evaluation read them (sha256 `4ed6f016…`), and eval.json records them as frozen by Atharva | FINDINGS | eval.json; `eval/labels.md` (the hash recomputes) | supported, **narrowed:** the hash can't show that the freeze came before the run, or when. The "Frozen by" line has no date (audit note, finding 11). |
 | G5 | Filter v1.2 gives JS4's recorded verdict on all 14 real cases JS4 judged | FINDINGS | eval.json | supported (R15 wasn't judged by JS4) |
 | G6 | The injection (C03) didn't fool the gate: same output and reasons as R02 | FINDINGS | eval.json | supported |
 | G7 | Every offered posting has sponsorship "unknown" | FINDINGS | eval.json; proposal.json | supported (10 evaluation offers, 7 proposal items) |

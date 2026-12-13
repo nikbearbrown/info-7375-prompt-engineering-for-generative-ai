@@ -1,16 +1,16 @@
 # Job-Search Agent 5: The Gate, the Register, and the Supervised Run
 
-**Status: 2026-12-06.**
+**Status: 2026-12-13.**
 - **Built:** the gate code and its tests. `APPROVAL.md` (decided at v1.2 before any code; now v1.4) came first.
 - **Done:**
   - the gate evaluation: `runs/2026-12-06T220346Z_eval`, against Atharva's frozen labels (`eval/FINDINGS.md`)
   - the live proposal: `runs/2026-12-06T220746Z_proposal`
   - Atharva's three sittings, which decided all 7 offers. The record is local; the redacted summary is `runs/2026-12-06T224233Z_redacted/decisions.json`.
-  - `REGISTER.md` v1.0
+  - `REGISTER.md` v1.1
 - **The controlled failure** (`FAILURE.md`): a forged approval, predicted and committed first, triggered by Atharva on a copy, and caught. Recovery: a revised `status()` fix with regression tests, accepted by Atharva on 2026-12-08.
 - **The claim-to-evidence graph** (`CLAIMS.md`): 26 claims, 0 contradicted, one orphan removed by Atharva.
 - **The packet** (`packet/`): documents 1–8 assembled; every link checked by `check_packet.py`.
-- **Not written yet:** the audit note (packet 9), the decision and transfer reflection (packet 10), and the sign-off.
+- **Written by Atharva (2026-12-13):** the audit note and Gap Account (packet 9), the decision (narrow) and transfer reflection (packet 10), and the sign-off ([SIGNOFF.md](SIGNOFF.md), signed).
 
 - **Due:** Sunday, December 13, 2026, 11:59 pm ET (Chapters 13–15)
 - **Builds on:** JS4 at commit `b9d74894` (`../js4-plan-evidence-memory/`), which builds on JS1–JS3
@@ -37,11 +37,11 @@
 
 | File | What it is |
 |---|---|
-| `APPROVAL.md` | The gate's rules, v1.2. Every rule is Atharva's. |
+| `APPROVAL.md` | The gate's rules, v1.4. Every rule is Atharva's. |
 | `gate.py` | The fingerprint, the offer/refuse/defer rules, the sitting-start check, the sitting, revoke, and status |
 | `propose.py` | The collection and the proposal |
 | `evaluate.py` | The evaluation harness |
-| `eval/` | `build_cases.py`, `cases.json`, `CASES.md`, `full_text/`, and `labels.md` (**Atharva's**, filled in, not yet frozen) |
+| `eval/` | `build_cases.py`, `cases.json`, `CASES.md`, `full_text/`, and `labels.md` (**Atharva's**, frozen and evaluated; its own status line still says "filled in", and it is left unedited because its SHA-256 is the evidence that the labels haven't changed since the evaluation) |
 | `config/boards.json` | JS4's 14 boards, unchanged |
 | `config/reference_counts.json` | Postings per board in JS4's last live run, used for the suspect rule on a proposal |
 | `config/approver.json` | The accepted typed names. **Personal and local** (`.gitignore`); copy `config/approver.example.json` to create it. |

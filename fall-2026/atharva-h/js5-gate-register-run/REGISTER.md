@@ -107,6 +107,7 @@ Riley is fictional, so Riley is not an affected person.
 - **Evidence from the saved evaluation:** 4 of the gate's 10 offers were role-fit mismatches (R05, R06, R07, R09; `eval/FINDINGS.md`).
 - **Evidence from the live proposal:** a "4+ years" requirement got past both the filter and the gate (Coinbase; FRICTIONAL.md, 2026-12-06).
 - **The gate does not judge role fit.** That stays with the human review (APPROVAL.md v1.4).
+  - **But the live sittings show the human review didn't reliably catch it:** Atharva approved two postings that the evaluation labels had marked "refuse" (`packet/audit-note.md`, finding 3).
 - **The other direction:** a wrong refusal can also hide a useful posting from whoever uses the shortlist.
 
 ## 5. Deferral: "stop and ask a person"

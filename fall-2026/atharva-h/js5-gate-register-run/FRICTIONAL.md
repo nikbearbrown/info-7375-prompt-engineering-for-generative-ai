@@ -18,7 +18,7 @@
 - Said "Yes, build". Claude built the gate from APPROVAL.md v1.2:
   - `gate.py`, `propose.py`, and `evaluate.py`
   - 35 offline tests, all passing, with `-W error::ResourceWarning`
-  - Claude also broke the gate seven ways on purpose, and each break was caught by at least one test.
+  - Claude also broke the gate seven ways on purpose, and each break was caught by at least one test. **(Later removed as an unsupported orphan claim: the script and its output weren't saved. See `CLAIMS.md`, T2, and the audit note, finding 10.)**
 - **A test found a real inherited bug:**
   - **What happens:** JS3's loop, also in JS4, saves a retry's error response under the same filename. A board that answers 5xx twice trips the no-overwrite rule and stops the run.
   - **Where it's fixed:** JS5's copy of `loop.py`, the only change to inherited code. JS3 and JS4 are left as submitted.
@@ -143,3 +143,12 @@
 - **I wrote my audit-note predictions before any review:** about six findings, roughly four genuine and two false positives, with a prediction for each area and for what a file-only reviewer can't reach. They're in `packet/audit-note.md`, word for word.
 - **I chose a fresh Claude agent as the reviewer,** recorded as a model review. It gets the folder at a fixed commit plus the brief, and FRICTIONAL is included, but it must separate what's already disclosed from new findings. My personal records stay out.
 - **I asked Claude not to fix the stale README line I predicted,** so the review sees the folder as it was.
+- **The model review came back with 19 findings and 7 possible false positives,** far more than the six I predicted. I judged 16 genuine and 3 false positives (4, 18, 19). My reasons are in the audit note, in my words.
+  - **The one I least expected was finding 3:** my own live approvals included two postings I had labeled "refuse" in the evaluation (Datadog FP&A and Axios Salesforce BA). I can't call each approval a mistake, because "approve" only means "worth reading". But I also can't claim my review caught the role-fit misses, so I had the write-up changed to say that.
+  - **Finding 1 also matters for Riley:** common refusal wording like "without the need for employer sponsorship" reads as "unknown".
+- **I chose to fix only wording and small things tonight** (3, 6, 9, 10, 11, 14, 16(d)), and to leave the rest recorded as open rather than change gate logic on the due date. I kept `eval/labels.md` unedited even though its status line is stale, because its hash is my evidence that the labels didn't change.
+- **I wrote the Gap Account myself** (`packet/audit-note.md`, section 5). The part I couldn't resolve: I don't remember why I approved Datadog and Axios after labeling them "refuse", and nothing recorded explains it. I asked for finding 3 to stay genuine and for no reason to be invented.
+- **My decision is narrow** (`packet/transfer-reflection.md`). I wouldn't rely on this gate for my real search tomorrow: it missed real no-sponsorship wording, a changed proposal can extend its own expiry, and it refused 0 of my 7 live keeps. I'd use it only to collect public leads with saved source evidence, and check every one myself.
+- **I wrote the sign-off** (`SIGNOFF.md`) and said plainly that Claude wrote the tests and checkers, and that I didn't write a JS5 test before reading Claude's code. I ran the 69 tests, `check_claims.py`, and `check_packet.py` myself.
+  - **One wording change I asked Claude for:** my "Not claiming" ended with "I am not signing off on this gate for my real job search", which read like I was withholding while also signing. I had Claude reword it to say what the agent doesn't show, then signed the record.
+- **Still open when I submitted:** findings 1, 2, 5, 12, 13, 15, 16(a, b, c, e), and 17, plus the forged-refusal case. None of them were fixed in gate logic.

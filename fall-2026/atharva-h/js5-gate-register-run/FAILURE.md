@@ -34,7 +34,7 @@
 
 **What Claude read before the trigger, as context for the prediction:** `gate.status()` calls `authorizes()` on every approve line. `authorizes()` checks the decision, both fingerprints, the run and scope, expiry, versions, and revocation. It does not consult the tracker or the sitting record. `status()` lists an approve line with no tracker line separately, but doesn't change that line's `authorizes` value. This is what the prediction tests; it hasn't been observed yet.
 
-**The gate code under test:** `gate.py` with SHA-256 `473cb019121ed13c9dcd52c51ded0714d1e55a09bf227a9cfe533914d882deca` (gate v1.0, unchanged since the sittings).
+**The gate code under test:** `gate.py` with SHA-256 `473cb019121ed13c9dcd52c51ded0714d1e55a09bf227a9cfe533914d882deca` (gate v1.0). **Not unchanged since the sittings:** the `state/PAUSED` checks were added to `gate.py` after them. The decision rules and `GATE_VERSION` didn't change, but the sittings recorded no `gate.py` hash (audit note, finding 6).
 
 ## 2. The independent check: `crosscheck.py`
 

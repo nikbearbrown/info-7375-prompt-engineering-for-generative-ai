@@ -16,7 +16,7 @@
 | 6 | [premortem.md](premortem.md) | The failures predicted before they were tested, and what happened | assembled |
 | 7 | [evidence.md](evidence.md) | The records behind every claim | assembled |
 | 8 | [artifact.md](artifact.md) | What the agent produced | assembled |
-| 9 | [audit-note.md](audit-note.md) | The reviewer's findings, judged; the Gap Account | **Atharva's, not written yet** |
-| 10 | [transfer-reflection.md](transfer-reflection.md) | The decision, and what transfers | **Atharva's, not written yet** |
+| 9 | [audit-note.md](audit-note.md) | The reviewer's findings, judged; the Gap Account | **Atharva's, written 2026-12-13** |
+| 10 | [transfer-reflection.md](transfer-reflection.md) | The decision, and what transfers | **Atharva's, written 2026-12-13 (decision: narrow)** |
 
 **Who assembled what:** Claude assembled documents 1–8 from the existing work on 2026-12-10. Every judgment they report is quoted from, or linked to, the document where Atharva made it.
