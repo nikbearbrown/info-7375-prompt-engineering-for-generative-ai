@@ -58,8 +58,8 @@ Record both values in the evidence:
 
 | Proposal | Posting count | SHA-256 |
 |---|---:|---|
-| Original proposal | 22 | `[INSERT ACTUAL ORIGINAL FINGERPRINT]` |
-| Revised proposal | 20 | `[INSERT ACTUAL REVISED FINGERPRINT]` |
+| Original proposal | 22 | `d8294c13cb51ffbcbc3362191ca8d45d782dac9d1ab9fcb5f1e22b1cf4034d1a` |
+| Revised proposal | 20 | `2e953ff762994bff35c1e6d18a0c6c65c5988353a59a6d5ecfc674884f1512f1` |
 
 Do not approve the revised proposal until its fingerprint has been generated and checked. Any change to scope, run, expiry, posting membership, title, location, or decision score requires a new fingerprint.
 
