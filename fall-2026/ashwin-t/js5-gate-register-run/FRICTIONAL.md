@@ -23,3 +23,17 @@ in `approvals/gate-log.jsonl`; record in `CONTROLLED-FAILURE.md`.
 Evidence: the run report says "not observed (needs recheck)" for 12 + 23 postings and shows 2 individual 404s
 (`runs/2026-12-13T18-56-41Z-live/report.md`); review finding F15 in `review/2026-12-13-claude-review/reply.md`. My
 first entry above is left unchanged.
+
+## 2026-12-13, the interactive approval (runs `2026-12-13T22-20-40Z-live` and `2026-12-13T23-01-39Z-live`)
+
+> I initially entered only 10 of the required 12 fingerprint characters, then entered a name that did not match the configured approver. The proposal eventually expired. I accepted the interactive approval change because it reduced the risk of unintended approval. My second attempt succeeded after a fresh collection and approval.
+
+Evidence: the interactive-only change `b64f0c50`; the refusals at 22:22:55Z, 23:00:34Z and 23:01:17Z, and the approval at
+23:05:41Z, in `approvals/gate-log.jsonl`; runs committed in `5c811a21` and `ab075f24`.
+
+## 2026-12-13, evaluation limitations
+
+> I accepted the sponsorship fix and changed the conflicting location rule from KEEP to DEFER. P4 still passes despite the unrealistic salary, E6 is still rejected, and sponsorship remains unknown for the released posting. These limitations are why I chose Narrow rather than Ship.
+
+Evidence: the sponsorship fix `0f6c6078` (F3); the R5 decision `6f7353a0`; `eval/RESULT-v3.md` (P4 kept, E6 skipped);
+`runs/2026-12-13T23-01-39Z-live/released-shortlist.md` (sponsorship unknown).
