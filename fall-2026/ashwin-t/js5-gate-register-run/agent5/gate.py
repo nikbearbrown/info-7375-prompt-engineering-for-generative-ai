@@ -162,8 +162,13 @@ def overall(proposal: dict) -> str:
     return "approvable" if any(o == "approvable" for o in outs) else "nothing-to-approve"
 
 
+SCOPE_BOARDS = ("greenhouse/hubspotjobs", "greenhouse/klaviyo")   # A1: "from Klaviyo and HubSpot"
+
+
 def _in_scope(proposal: dict, scope_date: str) -> bool:
-    return proposal["scope"]["collection_dates"] == [scope_date]   # A1: one collection date, December 13
+    """A1, ruling F6: "Both the approved date and board scope must be enforced." """
+    return (proposal["scope"]["collection_dates"] == [scope_date]        # one collection date, December 13
+            and sorted(proposal["scope"]["boards"]) == list(SCOPE_BOARDS))
 
 
 def show(root: Path, run_id: str, now: datetime = None, scope_date: str = SCOPE_DATE) -> int:
@@ -176,8 +181,9 @@ def show(root: Path, run_id: str, now: datetime = None, scope_date: str = SCOPE_
     fp = fingerprint(proposal)
     if not _in_scope(proposal, scope_date):
         _log(root, {"event": "escalated", "run_id": run_id, "fingerprint": fp, "to": APPROVER,
-                    "why": f"outside the approved scope (A1/A4): collected {proposal['scope']['collection_dates']}"}, now)
-        print(f"escalated to {APPROVER}: outside the approved scope ({scope_date})")
+                    "why": f"outside the approved scope (A1/A4, F6): collected {proposal['scope']['collection_dates']} "
+                           f"from {proposal['scope']['boards']}"}, now)
+        print(f"escalated to {APPROVER}: outside the approved scope ({scope_date}; {', '.join(SCOPE_BOARDS)})")
         return 4
     first = _first_shown(_events(root), run_id, fp)
     # Ruling F5: "Showing the same proposal again should not extend its expiry." The window runs from the

@@ -133,6 +133,18 @@ class Gate(unittest.TestCase):
         self.assertEqual(self.approve("a-seeded", fp), 3)
         self.assertIn("legacy", self.log()[-1]["why"])
 
+    def test_F6_a_board_outside_the_approved_scope_is_escalated(self):
+        self.make("a-seeded")
+        fp = self.fp("a-seeded")
+        self.show("a-seeded")
+        p = self.root / "runs/a-seeded/manifest.json"
+        m = json.loads(p.read_text())
+        m["boards"] = ["greenhouse/klaviyo", "greenhouse/otherboard"]
+        p.write_text(json.dumps(m))
+        self.assertEqual(self.approve("a-seeded", fp), 4)
+        self.assertEqual(gate.show(self.root, "a-seeded", now=self.t0, scope_date=self.sd), 4)
+        self.assertIn("otherboard", self.log()[-1]["why"])
+
     def test_release_rechecks_and_refuses_a_changed_title(self):
         k, h = self.make("a-seeded")
         self.show("a-seeded")
