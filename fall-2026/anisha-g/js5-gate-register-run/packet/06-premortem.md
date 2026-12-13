@@ -1,4 +1,11 @@
 # 06 · Premortem
+
+## My premortem (written by me)
+*In your own words: before this assignment's runs, what did you fear could go wrong with relying on this agent, and why? Name 2–3 failures. Then say which one you chose to trigger (FAILURE_PREDICTION.md) and why that one.*
+
+**My premortem:**
+
+## Facts and links (by Claude Code)
 *Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*
 
 - **This assignment's premortem is my controlled-failure prediction,** written before the trigger: [FAILURE_PREDICTION.md](../FAILURE_PREDICTION.md), which says: "I expect the final report might say all shortlisted jobs are live even when one is closed".

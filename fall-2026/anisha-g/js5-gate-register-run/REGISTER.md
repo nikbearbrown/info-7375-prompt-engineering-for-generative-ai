@@ -43,3 +43,12 @@ My name, decisions and conversation logs are my personal data, and I chose to in
 
 **My answer:**
 If a job requires US work authorization without sponsorship and I do not know Nadia's eligibility, the agent should stop instead of assuming. I would ask the university's international student office for guidance.
+
+## 6. Changes after the review (2026-12-14)
+*You judged review findings #7 (the student office cannot decide for fictional Nadia) and #9 (names in posting texts were not checked; rows missing) genuine. In your own words:*
+- *a) How can someone affected (for example an employer, or a recruiter named in a posting) actually reach you to contest a result?*
+- *b) Deleting "including history" from the instructor's repo is not possible for you. What can you honestly promise instead?*
+- *c) For §5: Nadia is fictional, so who really decides her work-authorization questions?*
+- *d) Anything else you would change in the register.*
+
+**My answer:**

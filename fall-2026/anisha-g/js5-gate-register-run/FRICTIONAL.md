@@ -33,3 +33,7 @@ I read the review and compared the findings with my predictions and the facts th
 I decided to NARROW the agent because it can save me time but still makes mistakes when filtering jobs and checking requirements. I would use it to collect and organize job postings, but I would make the final decisions myself. I signed off on this limited use and listed the things that were not checked.
 
 *[Commit, added by Claude Code: my brief, decision and sign-off `6f48394`.]*
+
+## Sitting 6 (2026-12-14): after the strict self-audit
+*In your own words: what the self-audit found; at least one thing you rejected or changed from Claude; that Claude Code's questions came with examples (SOURCES.md); and what is still unresolved (for example findings #5–#9).*
+

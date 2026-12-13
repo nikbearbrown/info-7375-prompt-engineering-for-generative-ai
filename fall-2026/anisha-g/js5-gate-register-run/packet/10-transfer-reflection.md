@@ -21,3 +21,8 @@ I would give the agent the task of collecting and organizing job postings based 
 
 **My answer:**
 I would continue reading job descriptions, checking eligibility and work authorization requirements, and making final application decisions myself. The agent can misunderstand requirements or skip relevant jobs, so I want to develop my own judgment instead of completely depending on AI.
+
+## What NARROW means (written by me)
+*Narrow to what, exactly? Which parts of the agent would you use, under which conditions, and which parts not at all?*
+
+**My answer:**

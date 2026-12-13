@@ -1,4 +1,11 @@
 # 04 · Plan
+
+## My plan (written by me)
+*In 5–7 short steps, in your own words: the order you decided the work must follow and why. For example, what had to be written or frozen before what was built or run.*
+
+**My plan:**
+
+## Facts and links (by Claude Code)
 *Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*
 
 - **This assignment's plan is my approval rules,** written before the gate existed: [APPROVAL.md](../APPROVAL.md), which says: "This file is committed before any gate code exists".

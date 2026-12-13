@@ -56,3 +56,8 @@
 ## 4. Gap Account: what a reviewer of this kind could never reach
 *Filled after the review: what could Claude, reading my files, never see or know?*
 The reviewer can read my files and results, but it cannot know what I was thinking while making decisions or how much I actually understood. It cannot know why I accepted or rejected certain suggestions unless I wrote down my reasons. It also cannot know Nadia's actual needs because she is fictional.
+
+## 5. My prediction against the actual findings (written by me)
+*Compare your §1 prediction with the 10 findings: which ones did you predict, which did you miss, and what does that tell you?*
+
+**My answer:**

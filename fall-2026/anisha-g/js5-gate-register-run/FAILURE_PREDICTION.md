@@ -39,3 +39,8 @@ I expect the checker to find one mismatch and flag the claim that all jobs are l
 
 **My answer:**
 The agent should correct the report and remove the closed job from the shortlist. I will compare the corrected report with the records and check that the checker finds no mismatch. Any changed shortlist should need fresh approval.
+
+## 6. My review of the recovery (written after the trigger and the recovery)
+*In §5 you wrote: "Any changed shortlist should need fresh approval." The recovery reused your 03:11 approval, because the recovered shortlist has the same fingerprint as the one you approved. Is that consistent with your rule or not? What did you check before accepting it? What would you do differently?*
+
+**My review:**
