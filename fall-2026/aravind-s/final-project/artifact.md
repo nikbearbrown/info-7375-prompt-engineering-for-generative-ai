@@ -130,5 +130,5 @@ A friend of Aravind's will run Klaxon from the README on Aravind's Mac, in a fre
 **Draft notes (removed before the freeze):**
 - Aravind's review of this document is still to come.
 - The five README findings in section 5 were fixed at his word, in `0e9a687`.
-- His calls still open: where the film's link points; a license for Klaxon, or none. The stranger is set: a friend of his, on his Mac (2026-12-10). Section 6, and the line before section 5, were updated that day.
+- His calls on the film and the license were made on 2026-12-12: the film goes to Canvas with the submission, and Klaxon takes the MIT license. The stranger is set: a friend of his, on his Mac (2026-12-10). Section 6, and the line before section 5, were updated that day.
 - Line pointers are to `06f95af`, except the README's, which are to `0e9a687` (its fixes moved lines). Every link into `klaxon/` will be opened and checked at the freeze.

@@ -2,7 +2,7 @@
 
 **Klaxon: an AI on-call engineer for a payments system.** INFO 7375 final project, Aravind Sundaravadivelu, fall 2026.
 
-Draft, 2026-12-10, for Aravind's review. Drafted with Claude Code from the dated records cited below. His part is a review of this file and his call on a license for Klaxon (section 5). Both are still to come.
+Draft, 2026-12-10, for Aravind's review. Drafted with Claude Code from the dated records cited below. His part is a review of this file, still to come. He made the license call on 2026-12-12 (section 5).
 
 This file lists what Klaxon was built with, what Aravind did, what Claude contributed, and the licenses of the third-party parts. Section 3 is the packet's one statement of AI use.
 
@@ -150,15 +150,22 @@ OpenHands' Software Agent SDK 1.60.1 and its sandbox image ([requirements.txt](k
 
 ## 5. Klaxon's own license
 
-None. Klaxon's repository holds no license file at `cd6bbe2`. It went public on 2026-10-11 with no license, at his call. Without one, people may read the code but have no right to reuse it ([DECISIONS.md](klaxon/docs/DECISIONS.md#L57)). Whether to add one is still his call ([STATUS.md](klaxon/docs/STATUS.md#L1252)).
+MIT, at his call on 2026-12-12. Klaxon went public on 2026-10-11 with no license, at his call. Without one, people could read the code but had no right to reuse it ([DECISIONS.md](klaxon/docs/DECISIONS.md#L57)). Under MIT, anyone may reuse it if they keep his copyright line. The LICENSE file goes into Klaxon before the freeze tag, so the copy in `klaxon/` carries it.
 
-**His call:** to come. Aravind will write here whether Klaxon gets a license, and which.
+This course repository has an MIT license at its root, held by someone else. GitHub's terms say that content added to a repository with a license notice is licensed under the same terms ([GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), section D, "Contributions Under Repository License", read 2026-12-12). So the copy here is MIT either way.
+
+**His call (2026-12-12):** MIT.
+
+## 6. Style guide
+
+- **Python:** ruff, with the rule sets E, W, F, I, B and UP ([pyproject.toml](klaxon/pyproject.toml#L61)), run by `make lint` ([Makefile](klaxon/Makefile#L59)). E and W are pycodestyle's PEP 8 checks. The formatter's line length is 120 ([pyproject.toml](klaxon/pyproject.toml#L58)).
+- **Go:** `gofmt` and `go vet`, run by `make test-go` ([Makefile](klaxon/Makefile#L52)).
 
 ---
 
 **Draft notes (removed before the freeze):**
-- His part, still to come: a review of this file, and his call on a license (section 5).
+- His part, still to come: a review of this file. The license call was made on 2026-12-12 (section 5).
 - What is not verified is marked in each table. The Go modules could not be read: Go is not installed, and their cache is a Docker volume. Docker stayed off.
 - The Kokoro model's license comes from the toolkit's script, not from a license file of the model's own. The toolkit's notes call `kokoro_onnx` Apache-2.0; its installed license file says MIT. The table follows the installed file.
-- For his license call: the course's repository has an MIT license file at its root, held by someone else. Whether it covers this folder and its copy of Klaxon is not settled here.
+- Settled 2026-12-12: by GitHub's terms, the copy here is MIT either way (section 5). The LICENSE file must be in Klaxon before the freeze tag: check that the copy holds it. Section 6 was added that day, for the lesson's line on naming the license and style guide.
 - Links into `klaxon/` point to the copy added at the freeze (Dec 18). Each linked path and line exists at `cd6bbe2`. The course links are relative to this folder.

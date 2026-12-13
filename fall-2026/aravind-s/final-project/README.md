@@ -2,7 +2,7 @@
 
 INFO 7375 final project, Aravind Sundaravadivelu, fall 2026.
 
-Draft, 2026-12-10, for Aravind's review. Drafted with Claude Code from the dated records cited below. His part is to review it. Two calls in it stay his: where the film's link points, and a license.
+Draft, 2026-12-10, for Aravind's review. Drafted with Claude Code from the dated records cited below. His part is to review it. He made its two calls on 2026-12-12: the film goes to Canvas with the submission, and Klaxon takes the MIT license.
 
 ## 1. What it is
 
@@ -84,21 +84,23 @@ Beside them: [STRANGER-RUN.md](STRANGER-RUN.md) (the run is still to come), [SOU
 
 - **File:** `klaxon-demo-2026-12-07.mp4`, 4:02, 1920 by 1080. Not in GitHub.
 - **SHA-256:** `4f960fcb4be49c6d3dcd8d9dec1957b53e938033bb9bd03e3ddcf1f4bf0b0c84`
-- **Link:** will be added here. Where it points is Aravind's call.
+- **Where it is:** uploaded to Canvas with this submission, at Aravind's call (2026-12-12). It is not published anywhere else, so the SHA-256 above checks the uploaded file.
 - **What it is:** his screen recording of the demo run of 2026-12-07 ([evidence.md](evidence.md), section 5), with only the waits cut. An AI voice (Kokoro), disclosed in the film at his call ("AI voice, disclosed"), reads a script drafted from the run's record and checked by him. Soft English captions.
 
 ## 8. License and AI use
 
-**License.** Klaxon has no license today. Whether to add one is Aravind's call.
+**License.** MIT, at Aravind's call (2026-12-12). The LICENSE file goes into Klaxon before the freeze tag, so `klaxon/` carries it. This course repository is MIT too, so the copy here is MIT either way ([SOURCES.md](SOURCES.md), section 5).
+
+**Style guide.** ruff for Python, and `gofmt` with `go vet` for Go ([SOURCES.md](SOURCES.md), section 6).
 
 **AI use.** His decisions came first, and Claude Code wrote the code and the tests to fit them. [SOURCES.md](SOURCES.md) says what Claude contributed.
 
 ---
 
 **Draft notes (removed before the freeze):**
-- His review is still to come, with his two calls: the film's link and a license. The stranger run is set: a friend of his, on his Mac (2026-12-10).
+- His review is still to come. His two calls were made on 2026-12-12: Canvas for the film, MIT for Klaxon. The stranger run is set: a friend of his, on his Mac (2026-12-10).
 - Links into `klaxon/` point to the copy made at the freeze (Dec 18). Each path and `#L` anchor was read at `cd6bbe2` on 2026-12-10. If the copy is of a later commit, check them again.
 - The test counts and replays are from `06f95af` (2026-12-08). From there to `cd6bbe2`, only README.md and three files in `docs/` changed (`git diff --stat 06f95af cd6bbe2`).
 - The film's SHA-256, length (242.2 s) and size (1920 by 1080, 30 fps), and its English caption track, were checked on 2026-12-10 with `shasum -a 256` and `ffprobe` on the final file. What it shows is from its approved script (v2) and the run's record (Klaxon's STATUS.md, "The demo run").
-- No LICENSE or COPYING file is in Klaxon at `cd6bbe2` (`git ls-tree -r --name-only cd6bbe2`).
+- No LICENSE or COPYING file is in Klaxon at `cd6bbe2` (`git ls-tree -r --name-only cd6bbe2`). The MIT LICENSE file goes in before the freeze tag (his call, 2026-12-12): check that the copy holds it.
 - A contradiction between records: Klaxon's PLAN.md line 85 still says "the 5-minute demo in his own voice". DECISIONS.md line 1343 records his later call, "AI voice, disclosed".
