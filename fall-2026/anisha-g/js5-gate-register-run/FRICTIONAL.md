@@ -19,3 +19,17 @@ The narrowed approval gave APPROVE for the Stripe job. I checked that changing t
 ## Sitting 3 (2026-12-14)
 
 I completed the register and decided to keep the data until grading is complete. I predicted that the checker would catch an incorrect claim in the report. The broken shortlist was refused, and after removing the closed job, the corrected report had zero mismatches. I accept the recovery because the original approved shortlist and fingerprint were restored. Claude also missed the fixtures folder during setup, which caused the run to stop.
+
+*[Commits, added by Claude Code: my REGISTER and prediction `5c8f47f` (before the trigger); trigger and checker code `ce063bd`; my runs of the failure and recovery `b661023`.]*
+
+## Sitting 4 (2026-12-14): review and improvements
+
+I read the review and compared the findings with my predictions and the facts the reviewer could not see. I accepted the genuine findings and marked some as partly genuine . I chose to fix findings #3 and #4 because an old live record should not be trusted and the report should mention when the job was checked.
+
+*[Commits, added by Claude Code: my review prediction `36231c6` (before the review); the review `dd4bb49`; my judgments `de44047`; tests for #3/#4 `67fe359`, the fix `6d43333`, my re-runs `610eab1`.]*
+
+## Sitting 5 (2026-12-14): final decision and sign-off
+
+I decided to NARROW the agent because it can save me time but still makes mistakes when filtering jobs and checking requirements. I would use it to collect and organize job postings, but I would make the final decisions myself. I signed off on this limited use and listed the things that were not checked.
+
+*[Commit, added by Claude Code: my brief, decision and sign-off `6f48394`.]*
