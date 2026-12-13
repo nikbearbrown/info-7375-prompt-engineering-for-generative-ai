@@ -16,6 +16,7 @@ from . import filter as flt
 MARK = re.compile(r"\[(C\d+)\]")
 CLAIMISH = re.compile(r"\d|\b(every|all|none|never|always|only|each)\b", re.I)
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)(\s*<!--\s*says:\s*\"([^\"]+)\"\s*-->)?")
+BYLINE = re.compile(r"^Ethan Gomes \u00b7 INFO 7375( \u00b7 [^.!?]*)?$")   # the document byline: metadata, not a claim
 COURSE = re.compile(r"^https://github\.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/(?:blob|tree)/main/(.+)$")
 
 
@@ -26,7 +27,7 @@ def _prose(text):
         if s.startswith("```"):
             fence = not fence
             continue
-        if fence or not s or s.startswith(("#", "|", "<!--")):
+        if fence or not s or s.startswith(("#", "|", "<!--")) or BYLINE.match(s):
             continue
         yield s
 
