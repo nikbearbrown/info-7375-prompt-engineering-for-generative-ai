@@ -1,0 +1,254 @@
+{
+ "L01": {
+  "key": "fd123cca877ae7af",
+  "said": "Make-up Assignment 1, option 1. I'm Siddi Kommuri.",
+  "sent_to_voice": "Make-up Assignment 1, option 1. I'm Siddi Kommu-ree.",
+  "seconds": 3.947,
+  "sr": 24000
+ },
+ "L02": {
+  "key": "48aa268113adf006",
+  "said": "My topic is Chapter 8 of the course book, MCP from scratch. I compared it with the official MCP specification and a fresh Claude session, then ran the chapter's own server to check its claims.",
+  "sent_to_voice": "My topic is Chapter 8 of the course book, MCP from scratch. I compared it with the official MCP specification and a fresh Claude session, then ran the chapter's own server to check its claims.",
+  "seconds": 12.011,
+  "sr": 24000
+ },
+ "L03": {
+  "key": "bb9b986699c73424",
+  "said": "The chapter builds a tiny MCP server in seventy-two lines of Python. It keeps two flags, initialized and ready.",
+  "sent_to_voice": "The chapter builds a tiny MCP server in seventy-two lines of Python. It keeps two flags, initialized and ready.",
+  "seconds": 7.595,
+  "sr": 24000
+ },
+ "L04": {
+  "key": "758bd3568ceabba8",
+  "said": "A client sends initialize, gets a reply, then sends an initialized notification. Only then will the server list or call tools.",
+  "sent_to_voice": "A client sends initialize, gets a reply, then sends an initialized notification. Only then will the server list or call tools.",
+  "seconds": 7.915,
+  "sr": 24000
+ },
+ "L05": {
+  "key": "04de09deacd6c0fe",
+  "said": "It separates two kinds of failure: a protocol error with a code, and a tool result marked is-error true.",
+  "sent_to_voice": "It separates two kinds of failure: a protocol error with a code, and a tool result marked is-error true.",
+  "seconds": 6.251,
+  "sr": 24000
+ },
+ "L06": {
+  "key": "dcf89fb0bdd68692",
+  "said": "The real lesson is the subtitle: a tool can introduce itself perfectly and still deserve no trust.",
+  "sent_to_voice": "The real lesson is the subtitle: a tool can introduce itself perfectly and still deserve no trust.",
+  "seconds": 6.357,
+  "sr": 24000
+ },
+ "L07": {
+  "key": "3a32c838939b3474",
+  "said": "A clean handshake proves compatibility, not permission. So the chapter keeps four separate ledgers: protocol, capability, permission, and evidence.",
+  "sent_to_voice": "A clean handshake proves compatibility, not permission. So the chapter keeps four separate ledgers: protocol, capability, permission, and evidence.",
+  "seconds": 8.747,
+  "sr": 24000
+ },
+ "L08": {
+  "key": "9e9ef4022e0e1ebe",
+  "said": "One more fact from the repo: the chapter is labeled an AI draft, marked verified false, still waiting for human review.",
+  "sent_to_voice": "One more fact from the repo: the chapter is labeled an A-I draft, marked verified false, still waiting for human review.",
+  "seconds": 7.445,
+  "sr": 24000
+ },
+ "L09": {
+  "key": "645a17b58f998a27",
+  "said": "My outside sources: the MCP specification, both the November twenty twenty-five version the chapter cites and the current July twenty twenty-six version.",
+  "sent_to_voice": "My outside sources: the MCP specification, both the November twenty twenty-five version the chapter cites and the current July twenty twenty-six version.",
+  "seconds": 9.557,
+  "sr": 24000
+ },
+ "L10": {
+  "key": "e65fda07c09742bb",
+  "said": "A fresh Claude Sonnet session with no tools and two fixed prompts, shown here word for word.",
+  "sent_to_voice": "A fresh Claude Sonnet session with no tools and two fixed prompts, shown here word for word.",
+  "seconds": 5.632,
+  "sr": 24000
+ },
+ "L11": {
+  "key": "3a41d709654baf73",
+  "said": "And Invariant Labs' April twenty twenty-five report on tool poisoning.",
+  "sent_to_voice": "And Invariant Labs' April twenty twenty-five report on tool poisoning.",
+  "seconds": 4.864,
+  "sr": 24000
+ },
+ "L12": {
+  "key": "1d0f1486ef0032e1",
+  "said": "The demo. I ran the chapter's server unmodified. Its table and text make thirteen predictions. All thirteen held.",
+  "sent_to_voice": "The demo. I ran the chapter's server unmodified. Its table and text make thirteen predictions. All thirteen held.",
+  "seconds": 6.997,
+  "sr": 24000
+ },
+ "L13": {
+  "key": "9f1a9cee41e2c7a6",
+  "said": "Asking for tools too early gets error minus thirty-two thousand. After the handshake, looking up office returns five-oh-five A Dana Hall.",
+  "sent_to_voice": "Asking for tools too early gets error minus thirty-two thousand. After the handshake, looking up office returns five-oh-five eigh Dana Hall.",
+  "seconds": 8.64,
+  "sr": 24000
+ },
+ "L14": {
+  "key": "ca0638257cd1cf09",
+  "said": "A missing key comes back as a normal result with is-error true, not a protocol error.",
+  "sent_to_voice": "A missing key comes back as a normal result with is-error true, not a protocol error.",
+  "seconds": 5.291,
+  "sr": 24000
+ },
+ "L15": {
+  "key": "d6e0c2eb0879a004",
+  "said": "The chapter also admits its six tests are too weak: a server that skips the notification still passes.",
+  "sent_to_voice": "The chapter also admits its six tests are too weak: a server that skips the notification still passes.",
+  "seconds": 6.528,
+  "sr": 24000
+ },
+ "L16": {
+  "key": "036bbbd128a3213a",
+  "said": "I built that broken server. All six tests passed. The one extra test the chapter suggests caught it.",
+  "sent_to_voice": "I built that broken server. All six tests passed. The one extra test the chapter suggests caught it.",
+  "seconds": 6.123,
+  "sr": 24000
+ },
+ "L17": {
+  "key": "aff59b637db9e044",
+  "said": "Where the sources agree. On the old start-up order, the chapter, the November spec, and Claude describe the same steps.",
+  "sent_to_voice": "Where the sources agree. On the old start-up order, the chapter, the November spec, and Claude describe the same steps.",
+  "seconds": 6.997,
+  "sr": 24000
+ },
+ "L18": {
+  "key": "14b50a8714641640",
+  "said": "On errors, the spec draws the same two layers and even uses the same code for an unknown tool.",
+  "sent_to_voice": "On errors, the spec draws the same two layers and even uses the same code for an unknown tool.",
+  "seconds": 6.016,
+  "sr": 24000
+ },
+ "L19": {
+  "key": "3cffbf57d5f81830",
+  "said": "On trust, all three agree that a description is the server talking about itself.",
+  "sent_to_voice": "On trust, all three agree that a description is the server talking about itself.",
+  "seconds": 4.885,
+  "sr": 24000
+ },
+ "L20": {
+  "key": "39659ed91f46a73f",
+  "said": "The spec says annotations from untrusted servers must be treated as untrusted, and a human should be able to deny any tool call.",
+  "sent_to_voice": "The spec says annotations from untrusted servers must be treated as untrusted, and a human should be able to deny any tool call.",
+  "seconds": 7.787,
+  "sr": 24000
+ },
+ "L21": {
+  "key": "45c4189d0fdd32d5",
+  "said": "Where they differ. First, and biggest: the handshake is gone.",
+  "sent_to_voice": "Where they differ. First, and biggest: the handshake is gone.",
+  "seconds": 3.755,
+  "sr": 24000
+ },
+ "L22": {
+  "key": "610bd9f68245c904",
+  "said": "The current spec, released July twenty-eighth, made MCP stateless. It removed initialize and the initialized notification, and added a method called server discover.",
+  "sent_to_voice": "The current spec, released July twenty-eighth, made MCP stateless. It removed initialize and the initialized notification, and added a method called server discover.",
+  "seconds": 10.069,
+  "sr": 24000
+ },
+ "L23": {
+  "key": "e0963365e98adedd",
+  "said": "The chapter was rewritten in October, after that release, but teaches the old version without calling it legacy.",
+  "sent_to_voice": "The chapter was rewritten in October, after that release, but teaches the old version without calling it legacy.",
+  "seconds": 6.592,
+  "sr": 24000
+ },
+ "L24": {
+  "key": "8f41f7d5ebad0b07",
+  "said": "Claude described the old version too, but warned its knowledge might be out of date.",
+  "sent_to_voice": "Claude described the old version too, but warned its knowledge might be out of date.",
+  "seconds": 4.779,
+  "sr": 24000
+ },
+ "L25": {
+  "key": "64b5e94dfe1df948",
+  "said": "So I tested it. I sent the new spec's exact discover probe to the chapter's server.",
+  "sent_to_voice": "So I tested it. I sent the new spec's exact discover probe to the chapter's server.",
+  "seconds": 5.227,
+  "sr": 24000
+ },
+ "L26": {
+  "key": "cfc50272d68ce8ce",
+  "said": "It returned an error, which under the new rules marks it as legacy, so the client falls back to the old handshake, and the lookup still works.",
+  "sent_to_voice": "It returned an error, which under the new rules marks it as legacy, so the client falls back to the old handshake, and the lookup still works.",
+  "seconds": 7.488,
+  "sr": 24000
+ },
+ "L27": {
+  "key": "abd76cdb2ad8fd68",
+  "said": "The chapter's strict readiness check is what makes that clean.",
+  "sent_to_voice": "The chapter's strict readiness check is what makes that clean.",
+  "seconds": 3.819,
+  "sr": 24000
+ },
+ "L28": {
+  "key": "2b45c93642953494",
+  "said": "Second, scope. The chapter covers tools only. It never names read-only-hint, the spec's own flag for the read versus write question the chapter argues about.",
+  "sent_to_voice": "Second, scope. The chapter covers tools only. It never names read-only-hint, the spec's own flag for the read versus write question the chapter argues about.",
+  "seconds": 9.301,
+  "sr": 24000
+ },
+ "L29": {
+  "key": "2d6132d187b1d95a",
+  "said": "Third, the word authorization. In the chapter it means a person's decision. In the spec it means OAuth for HTTP servers.",
+  "sent_to_voice": "Third, the word authorization. In the chapter it means a person's decision. In the spec it means OAuth for HTTP servers.",
+  "seconds": 7.829,
+  "sr": 24000
+ },
+ "L30": {
+  "key": "30d3fc6bd4137d8c",
+  "said": "Fourth, Claude named attacks the chapter doesn't, like the rug pull, where a server changes a tool's description after you approve it.",
+  "sent_to_voice": "Fourth, Claude named attacks the chapter doesn't, like the rug pull, where a server changes a tool's description after you approve it.",
+  "seconds": 7.381,
+  "sr": 24000
+ },
+ "L31": {
+  "key": "ee69525c14adaf31",
+  "said": "Invariant Labs documented that in April twenty twenty-five.",
+  "sent_to_voice": "Invariant Labs documented that in April twenty twenty-five.",
+  "seconds": 4.203,
+  "sr": 24000
+ },
+ "L32": {
+  "key": "9ce0f1b12d20cb88",
+  "said": "Most accurate: The official MCP specification, because it is the authoritative, up-to-date source and covers the complete protocol, including the latest changes.",
+  "sent_to_voice": "Most accurate: The official MCP specification, because it is the authoritative, up-to-date source and covers the complete protocol, including the latest changes.",
+  "seconds": 9.792,
+  "sr": 24000
+ },
+ "L33": {
+  "key": "bbb00702dd0479ec",
+  "said": "Most useful: Chapter 8, because its four-ledger approach (protocol, capability, permission, and evidence) provides a practical way to evaluate whether an MCP server deserves trust. It is especially useful for learning and security analysis, even though some of its technical information is outdated.",
+  "sent_to_voice": "Most useful: Chapter 8, because its four-ledger approach (protocol, capability, permission, and evidence) provides a practical way to evaluate whether an MCP server deserves trust. It is especially useful for learning and security analysis, even though some of its technical information is outdated.",
+  "seconds": 17.109,
+  "sr": 24000
+ },
+ "L34": {
+  "key": "bc74331bafc89041",
+  "said": "Tell a classmate: Chapter 8 is a useful introduction to MCP trust and security, but be careful because its handshake explanation is outdated and the chapter is still marked as an unverified AI draft.",
+  "sent_to_voice": "Tell a classmate: Chapter 8 is a useful introduction to MCP trust and security, but be careful because its handshake explanation is outdated and the chapter is still marked as an unverified A-I draft.",
+  "seconds": 12.459,
+  "sr": 24000
+ },
+ "L35": {
+  "key": "1506065a49f6f29a",
+  "said": "Sources and AI use are on screen and in the README.",
+  "sent_to_voice": "Sources and A-I use are on screen and in the read me.",
+  "seconds": 3.797,
+  "sr": 24000
+ },
+ "L36": {
+  "key": "6f4a376685d8abee",
+  "said": "Claude helped me research, ran the demo, and drafted this script. I used ChatGPT to help evaluate the sources and prepare the video content. The voice is synthetic.",
+  "sent_to_voice": "Claude helped me research, ran the demo, and drafted this script. I used ChatGPT to help evaluate the sources and prepare the video content. The voice is synthetic.",
+  "seconds": 9.749,
+  "sr": 24000
+ }
+}
