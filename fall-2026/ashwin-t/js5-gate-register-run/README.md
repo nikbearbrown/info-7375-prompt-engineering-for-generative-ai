@@ -2,38 +2,100 @@
 
 **Student:** Ashwin Thankachan · INFO 7375, Fall 2026 · Assignment JS5 (due Sunday 2026-12-13 23:59 ET)
 
-> Work in progress. This README is filled in as each piece is written and run.
+A read-only job watch for the fictional persona Supriya Sharma. It collects two public Greenhouse boards, proposes a
+shortlist, and releases it only through an approval gate: my yes, bound to a fingerprint of the exact proposal,
+within 30 minutes, followed by a live recheck. It never applies, emails, messages or logs in.
 
-**Started from:** my JS4 agent, `fall-2026/ashwin-t/js4-plan-evidence-memory/` at commit `f0f08dda` (JS4 stays
-unchanged). Claude Code copied `agent4/` to `agent5/` on 2026-12-10 and renamed the package. Copied unchanged:
-`config/`, `FILTER.md` (filter v1.1), `historical/` (the labeled JS1 klaviyo ids of 2026-10-31), and the tests for
-the store, notes, checks and run. Left in JS4 because they read JS4's own run folders: the seeded race triggers,
-the seeded two-day replay, the injection demo and the JS1 import, with their tests (`test_replay.py`, two classes
-of `test_notes.py`). JS5 starts with **empty** memory and notes, so its two-day diff compares two JS5 collection
-days only.
+## Read first
 
-The persona is the fictional Supriya Sharma. No real résumé is used. The agent never applies, emails, messages or
-logs in. Its only network calls are GETs to `boards-api.greenhouse.io` for the boards in `config/boards.json`
-(allow-list in `agent5/config.py`).
+| Rubric item | Read | Whose words |
+|---|---|---|
+| **Gate (14)** | [APPROVAL.md](APPROVAL.md) (rules, written before the code) → [agent5/gate.py](agent5/gate.py) → [approvals/gate-log.jsonl](approvals/gate-log.jsonl) → skip rate: [eval/RESULT.md](eval/RESULT.md) (v1), [RESULT-v2.md](eval/RESULT-v2.md), [RESULT-v3.md](eval/RESULT-v3.md), my findings [eval/MY-FINDINGS.md](eval/MY-FINDINGS.md) → one posting changed: [change demo](evidence/fingerprint-change-8041054003-2026-12-13T19-25-20Z/change-result.json) | rules, labels, findings: mine |
+| **Register (10)** | [REGISTER.md](REGISTER.md) (version 2 on top, version 1 kept) | mine |
+| **Controlled failure (12)** | [CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md): prediction → SIMULATED trigger → caught → recovery → my review | prediction and review: mine |
+| **Claims, packet, audit (12)** | [claims/CHECK.md](claims/CHECK.md) → [packet/README.md](packet/README.md) (10 documents) → [packet/audit-note.md](packet/audit-note.md) (predictions, review, rulings, corrections, Gap Account) | predictions, rulings, Gap Account: mine |
+| **Decision and transfer (6)** | [packet/transfer-reflection.md](packet/transfer-reflection.md): **Narrow** | mine |
+| **Sign-off (6)** | [SIGNOFF.md](SIGNOFF.md) | mine |
+| **Frictional (10)** | [FRICTIONAL.md](FRICTIONAL.md) | mine |
+| Credit | [SOURCES.md](SOURCES.md) | Claude Code |
+
+## Starting point
+
+My JS4 agent (`../js4-plan-evidence-memory/` at `f0f08dda`, unchanged), copied to `agent5/` on 2026-12-10
+(`8c3f3c5a`). JS4's seeded demos stay in JS4. JS5's memory **starts from JS4's committed memory of the real
+2026-12-06 live run** (revision 1; [state/PROVENANCE.md](state/PROVENANCE.md)), so the earlier collection day is
+Dec 6 and the JS5 collection day is Dec 13. (An earlier version of this README said JS5 started with empty memory;
+that was wrong, review finding F15.)
 
 ## Language and toolchain
 
-- Python 3, standard library only. No model calls at runtime.
-- Development used Claude Code (Claude Opus 5.5, `claude-opus-5-5`). Who wrote what: `SOURCES.md` (to come).
+- Python 3, **standard library only**. Tests pass on Python 3.9.6 (`/usr/bin/python3`) and 3.12.
+- **No model calls at runtime** (`"runtime_model_calls": 0` in each run manifest). Network: GETs to
+  `boards-api.greenhouse.io` only, for the boards in `config/boards.json` (allow-list in `agent5/config.py`).
+- Development used Claude Code (Claude Opus 5.5). The review used one headless Claude call. Who wrote what: [SOURCES.md](SOURCES.md).
 
 ## Commands
 
-Run from this folder:
+Run from this folder (`cd fall-2026/ashwin-t/js5-gate-register-run`; from the zip, `cd js5-gate-register-run`).
 
-```bash
-cd "fall-2026/ashwin-t/js5-gate-register-run"
-```
+| Command | What it does | Exit codes |
+|---|---|---|
+| `python3 -m agent5 run` | **LIVE** collection, checks and audit (JS4's S1–S6); writes `runs/<UTC>-live/` | 0 awaiting approval · 1 partial · 3 run-fatal · 4 audit failed |
+| `python3 -m agent5 gate show RUN_ID` | build and fingerprint the proposal; starts the 30-minute window | 0 shown · 2 nothing to approve · 3 not yet · 4 out of scope |
+| `python3 -m agent5 gate approve RUN_ID --approver "Ashwin Thankachan" --fingerprint FP --statement "…"` | record a yes to that exact fingerprint | 0 approved · 2 refused · 3 not yet · 4 out of scope |
+| `python3 -m agent5 gate release RUN_ID` | **LIVE** per-job recheck of each approvable posting, then release | 0 released · 2 refused · 3 not yet |
+| `python3 -m agent5 failure-trigger RUN_ID` | **SIMULATED** 404 at the pre-release check, in a copy | 0 caught · 1 not caught · 2 refused |
+| `python3 -m agent5 change-demo RUN_ID` | **PLANTED** pay change in one posting, in a copy | 0 old yes refused · 1 not · 2 refused |
+| `python3 -m agent5 eval RUN_ID` / `eval2` / `eval3` | evaluation v1 / v2 / v3 against my blind labels (offline); each refuses to overwrite its own result | 0 · 2 refused |
+| `python3 -m agent5 claimcheck` | check every claim against its record, and every relative link | 0 all hold · 1 otherwise |
+| `python3 -m unittest -v` | the test suite (offline, fixtures only) | 73 tests |
 
-| Command | What it does |
+Saved runs cannot be repeated in place: `gate approve` on the saved runs now refuses (their 30-minute windows
+expired), and `eval`, `eval2`, `eval3` refuse because their results exist. To rerun, work in a copy and delete the
+result first. Rerunning `eval` (v1) in a copy uses today's fixed gate, so it does not reproduce the saved v1 numbers
+(Claude Code checked this in a scratch copy: P2 is now refused); the saved v1 records the code at `c694e370`.
+
+## What ran (2026-12-13, UTC)
+
+| When | What | Who ran it | Result | Record |
+|---|---|---|---|---|
+| 18:56:41 | **LIVE** collection (first JS5 run) | Ashwin | exit 0; klaviyo 126, hubspotjobs 51; 1 kept of 177 | `runs/2026-12-13T18-56-41Z-live/` |
+| before 19:08:35 (commit `c694e370`) | evaluation v1 | Claude Code (subagent) | 11/14 skipped; disagreements P1, P2, E6 | `eval/RESULT.md` |
+| 19:09:17 | gate show | Ashwin | `3236ffbc…`, approvable | `approvals/gate-log.jsonl` |
+| 19:13:11 | gate approve | Claude Code, at my instruction, my statement | approved | same |
+| 19:13:34 | **SIMULATED** 404 trigger | Ashwin | caught; release blocked | `failure/…/trigger-result.json` |
+| 19:14:09 | **LIVE** recovery collection | Ashwin | exit 0; same counts | `runs/2026-12-13T19-14-09Z-live/` |
+| 19:20:04, 19:20:14 | gate show (twice) | Ashwin | `fc3984e4…` | `approvals/gate-log.jsonl` |
+| 19:20:56 | gate approve | Claude Code, at my instruction, my statement | approved | same |
+| 19:21:31 | gate release (**LIVE** recheck) | Ashwin | HTTP 200, unchanged; 1 posting released | `runs/2026-12-13T19-14-09Z-live/released-shortlist.md` |
+| 19:24:59–19:28:26 | Claude review of the folder at `11ab4839` | Claude Code started it | 15 findings | `review/2026-12-13-claude-review/` |
+| 19:25:20 | **PLANTED** change demo | Claude Code | old yes refused at approve and release | `evidence/fingerprint-change-…/` |
+| 19:48 | evaluation v2 (after fixes F1–F9) | Claude Code | judged 9/12 skipped; P2 now refused | `eval/RESULT-v2.md` |
+| 19:51 | evaluation v3 (my R5 decision) | Claude Code | P1 now deferred | `eval/RESULT-v3.md` |
+| 21:04:59 | full test suite at `6fa98d85` | Ashwin | 73 tests OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-13/output.txt` |
+
+Also: at about 19:19 Claude Code ran `gate show RUN_ID` (a placeholder) once to test a fix; the "not yet" line it
+appended to the uncommitted gate log was removed before commit `7ef88450` (disclosed in that commit message).
+
+## Known gaps (not shown by this folder)
+
+- A real posting changing between approval and release was not observed (F10); only a PLANTED change.
+- Approvals are not authenticated; the gate checks a name (F12).
+- P4 (an implausible salary) is still kept; E6 ("Software Engineer II") is still skipped ([eval/RESULT-v3.md](eval/RESULT-v3.md)).
+- Sponsorship for the released posting is unknown; nobody was contacted.
+- The reviewer was Claude only; no classmate or TA reviewed this folder.
+
+## Folder map
+
+| Path | What |
 |---|---|
-| `python3 -m agent5 run` | S1–S6, **LIVE**: list GETs plus a few per-job rechecks; writes `runs/<UTC>-live/` |
-| `python3 -m unittest -v` | the test suite (offline, fixtures only) |
-
-## What ran
-
-Nothing yet.
+| `agent5/` | the agent: JS4's pipeline plus `gate.py`, `failure.py`, `evalset.py`, `evalset2.py`, `claimcheck.py` |
+| `tests/` | 73 offline tests |
+| `runs/` | the two live runs, gate proposals, the release |
+| `approvals/gate-log.jsonl` | append-only gate events |
+| `failure/`, `evidence/` | the SIMULATED trigger and the PLANTED change demo (each in its own copy), my test run |
+| `eval/` | labels (mine), inputs, results v1–v3, my findings |
+| `claims/` | the claim list, the check and graph |
+| `packet/` | the ten documents |
+| `review/` | the Claude review, unedited |
+| `state/`, `shared/`, `historical/`, `config/`, `FILTER.md` | memory, notes, JS1 ids, configuration, inherited filter |
