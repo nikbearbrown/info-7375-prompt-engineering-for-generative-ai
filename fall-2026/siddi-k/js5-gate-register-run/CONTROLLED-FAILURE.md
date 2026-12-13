@@ -54,3 +54,19 @@ after approval. Against the old gate the key one fails ("True is not false"; `3-
 > 2. The changed posting: I would refuse Radar in the seeded scenario. It doesn't matter how relevant the role is if the posting is gone. I would rebuild the proposal with only Revenue and review it again under the new fingerprint before approving it.
 >
 > 3. The overwritten release file: I'm fine with restoring the original release through the fixed gate, as long as the incorrect release is preserved as evidence. I don't want the recovery to hide the fact that the gate failed and overwrote a legitimate release.
+
+## Recovery carried out (07:54 ET)
+
+- Fix committed in 56078aae. Siddi reviewed the recompute fix (decision 1 above). The no-overwrite change Siddi asked
+  for was implemented by Claude at 07:54 (`write_new`, open mode "x"; each release is
+  `released-<fp12>-<UTC time>.json`) with one test; 18/18 tests pass.
+- Decision 3: the wrong release was not deleted. It is renamed in place to
+  `runs/2026-12-13T11-29-30Z/js5/released-b5cfb8ab70b2-WRONG-overwritten-by-seeded-failure.json` and copied in
+  `evidence/controlled-failure/2-wrong-release-b5cfb8ab70b2.json`; git keeps the legitimate 07:48 original at 20ca63f6.
+  The real, approved proposal was released again through the fixed gate:
+  `released-b5cfb8ab70b2-20261213T125437Z.json`, identical to the 07:48 original in every field but `released_at`
+  (`6-restore-release-console.txt`).
+- Decision 2 (SEEDED scenario): `python -m js5 rebuild` re-classified the seeded copy. Radar is refused ("confirmed
+  dead") by APPROVAL §4a; the shortlist is Revenue only; new fingerprint
+  `ff39ec647ee12c828b90f558098087b4323a1292122076cf9c877f2b1325ab7c`; Siddi's 12:48 approval does not count for it
+  (`7-rebuild-console.txt`). It waits for Siddi's own review and decision.
