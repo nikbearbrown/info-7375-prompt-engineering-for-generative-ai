@@ -56,4 +56,22 @@ were written by me, not by ChatGPT. Authentication stays a known gap.
 
 ## 4. Corrections
 
-To come (each fix with its commit; the original records stay unchanged).
+Each fix has its own commit; the original run, approval, trigger, evaluation and review records are unchanged.
+Code fixes were written by Claude Code (F1–F8 and F13 by a Claude Code subagent; F9 by Claude Code), each
+following my ruling. Tests after all code fixes: 70, OK on Python 3.9.6 and 3.12 (Claude Code's run).
+
+| Finding | Fix | Commit |
+|---|---|---|
+| F1 | a release attempt uses up the approval; a failed check cancels it | `ce32c952` |
+| F2 | kept postings rechecked first, up to five within the liveness budget; unchecked ones deferred | `08d857c7` |
+| F3 | an explicit sponsorship restriction refuses the posting (fixed phrase list); unknown sponsorship escalates | `0f6c6078` |
+| F4 | `show` hashes every gate-critical run file; `approve`/`release` refuse if one changed | `55430ab3` |
+| F5 | the 30-minute window runs from the first `show` | `e936e08d` |
+| F6 | scope enforces the two boards as well as the date | `931cc13d` |
+| F7 | the two misleading tests now fail for the reason they name; P1 test matches the real posting | `bcb68dae` |
+| F8, F13 | `eval2`: self-contained (E4 evidence copied in), real gate rule, separate rates, PLANTED salary case P4 | `6eb66103` (result: to come, after my P4 label) |
+| F9 | trigger counts "caught" only for a block by the availability recheck; files compared by hash; record corrected | `74949cfe`, `24d33f03` |
+| F10 | record points to the PLANTED change demo; live change remains a known gap | this commit |
+| F11, F14 | register rewritten | to come (my words) |
+| F12 | known gap; my correction above | `d7c858ae` |
+| F15 | README and my Frictional correction | to come |

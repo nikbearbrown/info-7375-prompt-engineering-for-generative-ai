@@ -24,9 +24,14 @@ supervised run. The question labels are Claude Code's.
 | Real approval | 19:13:11 | statement by Ashwin; command run by Claude Code at his instruction | approved `3236ffbc…` | `approvals/gate-log.jsonl` |
 | **SIMULATED** 404 trigger (F3) | 19:13:34 | Ashwin ran `failure-trigger` | fingerprint still matched the approval: **true**; pre-release recheck saw HTTP 404; release exit **2**, "changed ['availability']"; no released shortlist written; real gate log and run folder unchanged: **true**; caught: **true** | `failure/simulated-404-8041054003-2026-12-13T19-13-34Z/trigger-result.json` |
 | Recovery: fresh live collection (F4) | 19:14:09 | Ashwin ran `run` | exit 0, audit passed; klaviyo 126, hubspotjobs 51; 8041054003 kept, HTTP 200 | `runs/2026-12-13T19-14-09Z-live/` |
-| Recovery: new proposal shown | 19:20:04, again 19:20:14 | Ashwin ran `gate show` twice | new fingerprint `fc3984e4…` (the old yes does not carry over) | `approvals/gate-log.jsonl` |
+| Recovery: new proposal shown | 19:20:04, again 19:20:14 | Ashwin ran `gate show` twice | new fingerprint `fc3984e4…` (the old yes does not carry over)¹ | `approvals/gate-log.jsonl` |
 | Recovery: new approval | 19:20:56 | statement by Ashwin; command run by Claude Code at his instruction | approved `fc3984e4…` | `approvals/gate-log.jsonl` |
 | Recovery: live release (G1) | 19:21:31 | Ashwin ran `gate release` | per-job recheck HTTP 200, no field changed; 1 posting released | `runs/2026-12-13T19-14-09Z-live/released-shortlist.md`, `release-2026-12-13T19-21-31Z/` |
+
+¹ **Correction (F10):** the fingerprint changed because the run ID is part of the scope; the posting's own fields
+were identical in both runs. What happens when one posting changes is shown separately by the PLANTED change
+demo on this run's copy (`evidence/fingerprint-change-8041054003-2026-12-13T19-25-20Z/change-result.json`, claim
+C13). A real posting changing between approval and release was not observed (known gap).
 
 Against the F5 pass condition: a valid fingerprint (true), a failed availability check (HTTP 404, simulated), and a
 blocked release (exit 2, nothing written). ~~The check is the gate's per-job GET at release, which does not read the
