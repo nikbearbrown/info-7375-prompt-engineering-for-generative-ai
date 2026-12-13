@@ -1,0 +1,20 @@
+$ python3 -B -W error -m unittest tests.test_fp_tools
+E
+======================================================================
+ERROR: test_fp_tools (unittest.loader._FailedTest.test_fp_tools)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_fp_tools
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_tools.py", line 7, in <module>
+    from fineprint.tools import (ACTIONS, CATEGORIES, STRENGTHS, VALUE_KEYS, ReplyError, parse_reply,
+ModuleNotFoundError: No module named 'fineprint.tools'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1
