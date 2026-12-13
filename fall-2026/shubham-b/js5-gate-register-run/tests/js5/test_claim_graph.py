@@ -196,6 +196,23 @@ def test_file_committed_after_the_trigger_is_not_preregistered(tmp_path: Path) -
     )  # 21:30Z > 21:00Z
 
 
+def test_committed_file_is_read_relative_to_the_root(tmp_path: Path) -> None:
+    """(Claude, after review F1) ``rev:./path`` so the check works in the course repo,
+    where the folder is not the repository's top level."""
+    write(tmp_path, "NOTE.md", "note")
+    rec = write(tmp_path, "rec.json", {"triggered_at_utc": "2026-12-13T21:00:00Z"})
+    log = {"added": "aaaaaaa 2026-12-13T15:00:00-05:00", "last": "aaaaaaa x"}
+    seen: list[tuple[str, ...]] = []
+    inner = fake_git([], {**log, "show": "note"})
+
+    def git(*args: str) -> str:
+        seen.append(args)
+        return str(inner(*args))
+
+    cg.committed_before(tmp_path, {"file": "NOTE.md", "record": rec}, git)
+    assert ("show", "aaaaaaa:./NOTE.md") in seen
+
+
 def test_tag_citing_an_unsupported_claim_is_reported(tmp_path: Path) -> None:
     write(tmp_path, "packet/evidence.md", "We skip a lot [claim C-2] and [claim C-9].")
     g = graph(tmp_path, [claim("C-2", None, "every job is live", {}, [])], [])

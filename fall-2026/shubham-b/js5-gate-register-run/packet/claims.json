@@ -122,7 +122,7 @@
     },
     {
       "id": "C-07",
-      "text": "FAILURE_PREDICTION.md was committed in c850ab8 before the controlled failure was triggered, is unchanged since, and its SHA-256 is stamped in the failure record.",
+      "text": "FAILURE_PREDICTION.md was committed in 60b636a8 before the controlled failure was triggered, is unchanged since, and its SHA-256 is stamped in the failure record.",
       "check": "committed_before",
       "args": {
         "file": "FAILURE_PREDICTION.md",
@@ -130,7 +130,7 @@
         "record_sha": "prediction_sha256"
       },
       "expect": {
-        "added_in": "c850ab8",
+        "added_in": "60b636a",
         "before_trigger": "True",
         "unchanged_since": "True",
         "sha_in_record": "True"
@@ -161,15 +161,15 @@
     },
     {
       "id": "C-09",
-      "text": "The note for the isolated trigger was committed in f9ffec0 before that run started and is unchanged since.",
+      "text": "In the submitted history, the note for the isolated trigger was first committed in a508c5d, together with that run's results, so this history cannot show that the note was written before the run; it is unchanged since.",
       "check": "committed_before",
       "args": {
         "file": "docs/js5/ISOLATED_TRIGGER.md",
         "record": "data/js5/failure/2026-12-13T21-36-22Z/record.json"
       },
       "expect": {
-        "added_in": "f9ffec0",
-        "before_trigger": "True",
+        "added_in": "a508c5d",
+        "before_trigger": "False",
         "unchanged_since": "True"
       },
       "records": [

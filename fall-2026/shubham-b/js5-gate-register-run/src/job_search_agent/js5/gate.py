@@ -1,6 +1,6 @@
 """The JS5 approval gate, implemented to APPROVAL.md v0.4.
 
-(Shubham's spec, commit c850ab8.)
+(Shubham's spec, course commit 60b636a8.)
 
 Section numbers below are APPROVAL.md's. The gate never approves: it builds a
 fingerprinted proposal, issues REFUSE / DEFER / ESCALATE, and checks whether a recorded
@@ -267,7 +267,8 @@ def build_proposal(
         "fetch": {
             b: {
                 k: meta[b].get(k)
-                for k in ("fetched_at_utc", "status", "sha256", "complete")
+                for k in ("fetched_at_utc", "status", "sha256", "complete", "seeded")
+                if k != "seeded" or k in meta[b]  # only a planted fixture has it
             }
             for b in BOARDS
             if b in meta
@@ -334,9 +335,19 @@ def save_proposal(
 def render(proposal: dict[str, Any]) -> str:
     """The review page: every field the approver checks, UNKNOWNs and C4 disclosed."""
     c = proposal["content"]
+    seeded = any(f.get("seeded") for f in c["fetch"].values())
     lines = [
         f"# Proposal {c['proposal_id']}",
         "",
+        *(
+            [
+                "**SEEDED FIXTURE, not a live fetch:** a controlled-failure copy of a "
+                "live fetch with a posting planted in it.",
+                "",
+            ]
+            if seeded
+            else []
+        ),
         f"Fingerprint `{proposal['fingerprint']}` · created {c['created_at_utc']} · "
         f"filter v{c['filter_version']}",
         "",
@@ -384,7 +395,7 @@ def render(proposal: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-# ---------------------------------------------------------------- decision records (§9)
+# ---------------------------------------------------------------- decision records (§7)
 
 
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -443,8 +454,9 @@ def blockers(
 ) -> list[tuple[str, str]]:
     """Why APPROVE cannot be accepted now: (REFUSE|DEFER|ESCALATE, reason); [] if none.
 
-    Covers §2 items 3-12 and 14 before any approval exists; items 1, 2 and 13 are the
-    human's terminal confirmation in ``__main__.approve``.
+    Covers §2 items 3-9, 11, 12 and 14 before any approval exists; items 1, 2 and 13
+    are the human's terminal confirmation in ``__main__.approve``. Item 10 has no check
+    here: ``posting_content`` writes UNKNOWN for any field the board does not give.
     """
     c = proposal["content"]
     out: list[tuple[str, str]] = []
@@ -477,8 +489,65 @@ def blockers(
     later = newer_proposal(root, proposal)
     if later:
         out.append(("REFUSE", f"superseded by {later} (§2 item 14)"))
+    out += owner_holds(root, proposal)
     out += verification_blockers(root, proposal, now)
     return out
+
+
+def hold_records(
+    root: Path, proposal: dict[str, Any]
+) -> list[tuple[dict[str, Any], bool]]:
+    """The owner's REFUSE, DEFER and ESCALATE on this proposal, each with ``resolved``.
+
+    One on the whole proposal, or on a posting in it, holds the proposal (§2 item 11,
+    §3.4, §4). A posting in the NOT REVIEWED queue is not part of what is approved, so
+    a decision on it holds nothing. A later owner RESOLVE on the same posting (or the
+    whole proposal) resolves an ESCALATE or DEFER; a REFUSE is never resolved: the way
+    forward is a new proposal. The RESOLVE rule is the owner's decision of 2026-12-13,
+    after the review; APPROVAL.md v0.4 does not say how an escalation is resolved.
+    """
+    fp = proposal["fingerprint"]
+    keys = set(proposal["content"]["posting_keys"])
+    mine = [
+        d
+        for d in read_jsonl(root / DECISIONS)
+        if d["proposal_fingerprint"] == fp
+        and d["actor"] == "human"
+        and d.get("approver") == OWNER
+    ]
+    out = []
+    for i, d in enumerate(mine):
+        key = d.get("posting_key")
+        if d["decision"] not in ("REFUSE", "DEFER", "ESCALATE") or (
+            key is not None and key not in keys
+        ):
+            continue
+        resolved = d["decision"] != "REFUSE" and any(
+            r["decision"] == "RESOLVE" and r.get("posting_key") == key
+            for r in mine[i + 1 :]
+        )
+        out.append((d, resolved))
+    return out
+
+
+def owner_holds(
+    root: Path, proposal: dict[str, Any], since: str | None = None
+) -> list[tuple[str, str]]:
+    """Unresolved holds; with ``since``, also any hold recorded at or after it.
+
+    ``status`` passes the approval time: a hold that appeared after the approval ends
+    it even once resolved, so the owner must approve again.
+    """
+    return [
+        (
+            d["decision"],
+            f"owner {d['decision']} on {d.get('posting_key') or 'the whole proposal'} "
+            f"at {d['decided_at_utc']}"
+            f"{' (resolved later)' if resolved else ''}: {d['reason']} (§3.4, §4)",
+        )
+        for d, resolved in hold_records(root, proposal)
+        if not resolved or (since is not None and d["decided_at_utc"] >= since)
+    ]
 
 
 def verification_blockers(
@@ -525,7 +594,11 @@ def status(
         return "STALE", ["the content changed after it was fingerprinted (§3.4)"]
     mine = [d for d in read_jsonl(root / DECISIONS) if d["proposal_fingerprint"] == fp]
     approvals = [
-        d for d in mine if d["decision"] == "APPROVE" and d["actor"] == "human"
+        d
+        for d in mine
+        if d["decision"] == "APPROVE"
+        and d["actor"] == "human"
+        and d.get("approver") == OWNER  # §2 item 2: the owner is the only approver
     ]
     if not approvals:
         return "NO_APPROVAL", [f"no human APPROVE for fingerprint {fp[:12]}"]
@@ -539,7 +612,8 @@ def status(
         return "EXPIRED", [
             f"approved {a['decided_at_utc']}, expired {a['expires_at_utc']}"
         ]
-    reasons = [
+    holds = owner_holds(root, proposal, since=a["decided_at_utc"])
+    reasons = [f"{o}: {r}" for o, r in holds] + [
         f"{o}: {r}"
         for o, r in verification_blockers(root, proposal, now)
         if o == "REFUSE"  # a dead or changed posting invalidates; an old check does not

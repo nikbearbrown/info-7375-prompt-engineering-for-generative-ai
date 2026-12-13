@@ -369,6 +369,199 @@ def test_owner_records_carry_no_os_login(
     assert "login" not in (tmp_path / gate.DECISIONS).read_text()
 
 
+# ---- owner decisions hold the proposal; fixed after the 2026-12-13 review (Claude)
+
+
+def _path(root: Path, prop: dict[str, Any]) -> Path:
+    return root / gate.DATA / "proposals" / f"{prop['content']['proposal_id']}.json"
+
+
+def test_owner_refusal_of_a_proposed_posting_blocks_approval(
+    tmp_path: Path, at_terminal: list[str]
+) -> None:
+    """Review F2: a per-posting REFUSE must stop a later approve (APPROVAL.md §4.1)."""
+    prop = proposal([posting("ashby/ramp/x"), posting("greenhouse/stripe/2")])
+    path = save(tmp_path, prop)
+    verify(tmp_path, prop)
+    assert cli.cmd_decide(tmp_path, path, "refuse", "stale", "ashby/ramp/x") == 0
+    assert [o for o, _ in gate.blockers(tmp_path, prop, NOW)] == ["REFUSE"]
+    at_terminal += [prop["fingerprint"][:8], "ok"]
+    assert cli.cmd_approve(tmp_path, path) == 2
+    assert not [d for d in decisions(tmp_path) if d["decision"] == "APPROVE"]
+
+
+def test_owner_defer_blocks_approval(tmp_path: Path, at_terminal: list[str]) -> None:
+    prop = proposal([posting()])
+    path = save(tmp_path, prop)
+    verify(tmp_path, prop)
+    assert cli.cmd_decide(tmp_path, path, "defer", "need a day", None) == 0
+    assert [o for o, _ in gate.blockers(tmp_path, prop, NOW)] == ["DEFER"]
+
+
+def test_owner_escalation_after_approval_invalidates_it(
+    tmp_path: Path, at_terminal: list[str]
+) -> None:
+    """Review F2: §3.4 "An unresolved escalation appears" ends an approval."""
+    prop = proposal([posting()])
+    approve_ok(tmp_path, prop, at_terminal)
+    assert gate.status(tmp_path, prop, NOW)[0] == "VALID"
+    assert cli.cmd_decide(tmp_path, _path(tmp_path, prop), "escalate", "ask", None) == 0
+    state, reasons = gate.status(tmp_path, prop, NOW)
+    assert state == "INVALIDATED" and "ESCALATE" in reasons[0]
+
+
+def test_escalation_blocks_until_the_owner_resolves_it(
+    tmp_path: Path, at_terminal: list[str]
+) -> None:
+    """Owner's decision after review F2: ESCALATE blocks until an explicit RESOLVE."""
+    prop = proposal([posting("ashby/ramp/x")])
+    path = save(tmp_path, prop)
+    verify(tmp_path, prop)
+    assert cli.cmd_decide(tmp_path, path, "escalate", "ask", "ashby/ramp/x") == 0
+    assert [o for o, _ in gate.blockers(tmp_path, prop, NOW)] == ["ESCALATE"]
+    assert cli.cmd_decide(tmp_path, path, "resolve", "answered", None) == 2  # wrong key
+    assert cli.cmd_decide(tmp_path, path, "resolve", "answered", "ashby/ramp/x") == 0
+    assert gate.blockers(tmp_path, prop, NOW) == []
+    at_terminal += [prop["fingerprint"][:8], "ok"]
+    assert cli.cmd_approve(tmp_path, path) == 0
+
+
+def test_a_refusal_cannot_be_resolved(tmp_path: Path, at_terminal: list[str]) -> None:
+    prop = proposal([posting("ashby/ramp/x")])
+    path = save(tmp_path, prop)
+    assert cli.cmd_decide(tmp_path, path, "refuse", "no", "ashby/ramp/x") == 0
+    assert cli.cmd_decide(tmp_path, path, "resolve", "?", "ashby/ramp/x") == 2
+    assert [o for o, _ in gate.owner_holds(tmp_path, prop)] == ["REFUSE"]
+
+
+def test_escalation_after_approval_stays_invalidating_once_resolved(
+    tmp_path: Path, at_terminal: list[str]
+) -> None:
+    """A resolved hold doesn't revive the old approval: the owner approves again."""
+    prop = proposal([posting()])
+    approve_ok(tmp_path, prop, at_terminal)
+    path = _path(tmp_path, prop)
+    assert cli.cmd_decide(tmp_path, path, "escalate", "ask", None) == 0
+    assert cli.cmd_decide(tmp_path, path, "resolve", "answered", None) == 0
+    assert gate.status(tmp_path, prop, NOW)[0] == "INVALIDATED"
+
+
+def test_revoke_takes_no_key(tmp_path: Path, at_terminal: list[str]) -> None:
+    """Review F10(c): an approval covers the whole proposal; no per-posting revoke."""
+    prop = proposal([posting()])
+    approve_ok(tmp_path, prop, at_terminal)
+    path = _path(tmp_path, prop)
+    assert cli.cmd_decide(tmp_path, path, "revoke", "x", posting()["key"]) == 2
+    assert gate.status(tmp_path, prop, NOW)[0] == "VALID"
+
+
+def test_decision_on_a_queued_posting_holds_nothing(
+    tmp_path: Path, at_terminal: list[str]
+) -> None:
+    """A NOT REVIEWED posting is not part of what is approved."""
+    prop = proposal([posting()])
+    prop["queue_not_reviewed"] = [{"key": "ashby/ramp/queued"}]
+    path = save(tmp_path, prop)
+    assert cli.cmd_decide(tmp_path, path, "refuse", "stale", "ashby/ramp/queued") == 0
+    assert gate.owner_holds(tmp_path, prop) == []
+
+
+def test_gate_refusal_records_do_not_hold(
+    tmp_path: Path, at_terminal: list[str]
+) -> None:
+    """A failed attempt is logged by the gate, not the owner, so it blocks nothing."""
+    prop = proposal([posting()])
+    path = save(tmp_path, prop)
+    verify(tmp_path, prop)
+    at_terminal += ["wrong!!!"]
+    assert cli.cmd_approve(tmp_path, path) == 4
+    approve_ok(tmp_path, prop, at_terminal)
+    assert gate.status(tmp_path, prop, NOW)[0] == "VALID"
+
+
+def test_approve_record_from_anyone_but_the_owner_does_not_count(
+    tmp_path: Path,
+) -> None:
+    """Review F10(b): §2 item 2, the owner is the only approver."""
+    prop = proposal([posting()])
+    save(tmp_path, prop)
+    verify(tmp_path, prop)
+    gate.append_decision(
+        tmp_path,
+        {
+            "proposal_fingerprint": prop["fingerprint"],
+            "decision": "APPROVE",
+            "actor": "human",
+            "approver": "Someone Else",
+            "decided_at_utc": gate.iso(NOW),
+            "expires_at_utc": gate.iso(NOW + gate.APPROVAL_TTL),
+        },
+    )
+    assert gate.status(tmp_path, prop, NOW)[0] == "NO_APPROVAL"
+
+
+def test_blockers_are_rechecked_after_the_owner_types(
+    tmp_path: Path, at_terminal: list[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Review F10(a): a long pause can outlast the 1 h verification limit."""
+    prop = proposal([posting()])
+    path = save(tmp_path, prop)
+    verify(tmp_path, prop)
+    times = [NOW, NOW + timedelta(minutes=61)]
+    monkeypatch.setattr(cli, "now_utc", lambda: times.pop(0) if times[1:] else times[0])
+    at_terminal += [prop["fingerprint"][:8], "ok"]
+    assert cli.cmd_approve(tmp_path, path) == 2
+    assert not [d for d in decisions(tmp_path) if d["decision"] == "APPROVE"]
+
+
+def test_c3_contradicted_refuses(tmp_path: Path) -> None:
+    """Review F8: the C3 branch had no test."""
+    p = posting(c3="contradicted")
+    assert gate.gate_outcome(p)[0] == "REFUSE"
+    prop = proposal([p])
+    verify(tmp_path, prop)
+    assert [o for o, _ in gate.blockers(tmp_path, prop, NOW)] == ["REFUSE"]
+
+
+def test_planted_fixture_is_labelled_seeded_with_true_hashes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Review F6: a seeded proposal must say so and hash the bytes it was built from."""
+    latest = tmp_path / "run"
+    (latest / "raw").mkdir(parents=True)
+    meta = {}
+    for b in gate.BOARDS:
+        raw = latest / "raw" / (b.replace("/", "-") + ".json")
+        raw.write_text(json.dumps({"jobs": [{"id": "keep", "title": "x"}]}))
+        meta[b] = {"status": 200, "complete": True, "sha256": "0" * 64}
+        meta[b]["raw"] = raw.relative_to(tmp_path).as_posix()
+    (latest / "fetch.json").write_text(json.dumps(meta))
+    pid = cli.PLANTED_KEY.rsplit("/", 1)[1]
+
+    class Saved:
+        raw_rel = "saved.json"
+
+    monkeypatch.setattr(
+        cli,
+        "load_corpus",
+        lambda root: type("C", (), {"by_key": lambda s: {cli.PLANTED_KEY: Saved()}})(),
+    )
+    monkeypatch.setattr(gate, "original_job", lambda root, e: {"id": pid, "title": "x"})
+    fixture = tmp_path / "fixture"
+    assert cli.plant_fixture(tmp_path, latest, fixture, isolated=True) is not None
+    got = json.loads((fixture / "fetch.json").read_text())
+    for f in got.values():
+        assert f["seeded"] is True
+        assert (
+            f["sha256"]
+            == hashlib.sha256((tmp_path / f["raw"]).read_bytes()).hexdigest()
+        )
+    seeded = proposal([posting()])
+    seeded["content"]["fetch"]["ashby/ramp"]["seeded"] = True
+    assert "SEEDED FIXTURE" in gate.render(seeded)
+    assert "SEEDED FIXTURE" not in gate.render(proposal([posting()]))
+
+
 # ---- the real C5 rules (Claude)
 
 
@@ -474,6 +667,55 @@ def test_checker_reports_a_failed_board_as_incomplete() -> None:
     prop = proposal([posting("greenhouse/stripe/7")])
     rec = live.check_proposal(prop, lambda url: (None, None), gate.iso(NOW))
     assert rec["outcome"] == "incomplete" and not rec["boards_complete"]
+
+
+def _greenhouse(**job: Any) -> Any:
+    base = {"id": 7, "title": "Software Engineer", "location": {"name": "New York, NY"}}
+
+    def get(url: str) -> tuple[int | None, bytes | None]:
+        jobs = [] if "ashby" in url else [{**base, **job}]
+        return 200, json.dumps({"jobs": jobs}).encode()
+
+    return get
+
+
+def test_checker_reports_a_pay_change() -> None:
+    """Review F3: compensation is a material field (APPROVAL.md §3.4)."""
+    prop = proposal([posting("greenhouse/stripe/7")])
+    pay = [{"min_cents": 1, "max_cents": 2, "currency_type": "USD", "title": "Base"}]
+    rec = _checker().check_proposal(prop, _greenhouse(pay_input_ranges=pay), "now")
+    (row,) = rec["postings"]
+    assert [c["field"] for c in row["changed_fields"]] == ["compensation"]
+    assert rec["outcome"] == "contradicted"
+
+
+def test_checker_reports_new_no_sponsorship_text() -> None:
+    """Review F3: "we do not sponsor" added to an UNKNOWN posting is a change."""
+    prop = proposal([posting("greenhouse/stripe/7")])
+    text = "&lt;p&gt;We do not sponsor visas for this role.&lt;/p&gt;"
+    rec = _checker().check_proposal(prop, _greenhouse(content=text), "now")
+    (row,) = rec["postings"]
+    assert [c["field"] for c in row["changed_fields"]] == ["authorization"]
+
+
+@pytest.mark.parametrize("run", ["2026-12-13T04-33-08Z", "2026-12-13T21-17-31Z"])
+def test_checker_finds_no_change_in_the_runs_own_saved_fetch(run: str) -> None:
+    """(Claude) The checker's field rules agree with the agent's on all 38 real rows."""
+    live = _checker()
+    pid = "P-" + run.replace("-", "")  # 2026-12-13T21-17-31Z -> P-20261213T211731Z
+    prop = json.loads((REPO / f"data/js5/proposals/{pid}.json").read_text())
+    fetch = json.loads((REPO / f"data/js5/runs/{run}/fetch.json").read_text())
+    bodies = {
+        live.ENDPOINTS[b.split("/")[0]].format(token=b.split("/")[1]): (
+            REPO / f["raw"]
+        ).read_bytes()
+        for b, f in fetch.items()
+    }
+    rec = live.check_proposal(prop, lambda u: (200, bodies[u]), "now")
+    assert len(rec["postings"]) == 38
+    assert all(r["liveness"] == "listed" for r in rec["postings"])
+    assert [r for r in rec["postings"] if r["changed_fields"]] == []
+    assert rec["outcome"] == "ok"
 
 
 def test_eval_set_matches_approval_md() -> None:

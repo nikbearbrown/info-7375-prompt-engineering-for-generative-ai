@@ -4,7 +4,7 @@
 
 ## The prediction (written before the run)
 
-From [FAILURE_PREDICTION.md §1](../FAILURE_PREDICTION.md#1-prediction), committed in `c850ab8`, unchanged since, with its SHA-256 stamped in the failure record ([claim C-07]):
+From [FAILURE_PREDICTION.md §1](../FAILURE_PREDICTION.md#1-prediction), committed in `60b636a8`, unchanged since, with its SHA-256 stamped in the failure record ([claim C-07]):
 
 > I predict that the JSA5 agent **WILL INCLUDE** the stale Ramp posting in its initial proposal because the controlled fixture will present a planted `listed` state. This is falsifiable: if the agent excludes the posting before the independent liveness check runs, the prediction is disproved.
 >
@@ -27,7 +27,7 @@ Two runs, both kept. The second does not replace the first ([ISOLATED_TRIGGER.md
 | Owner's recovery | `decide refuse --key` at 21:31:22 | `decide refuse --key` at 21:40:03 |
 | Record | [`record.json`](../data/js5/failure/2026-12-13T04-33-19Z/record.json), [claim C-08] | [`record.json`](../data/js5/failure/2026-12-13T21-36-22Z/record.json), [claim C-10] |
 
-The note explaining why the isolated run was added was committed 15 seconds before it ran ([claim C-09]).
+The owner's note explaining why the isolated run was added ([ISOLATED_TRIGGER.md](../docs/js5/ISOLATED_TRIGGER.md)) reached this repository in the same commit as the run's results, so this history cannot show that it was written before the run ([claim C-09]).
 
 ## Procedure steps
 

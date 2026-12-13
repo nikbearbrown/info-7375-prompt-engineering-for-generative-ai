@@ -186,7 +186,8 @@ def committed_before(root: Path, a: Json, git: Git) -> Json:
     rec = load(root, a["record"])
     commit = git("log", "-1", "--format=%H %cI", "--", a["file"]).split()
     first = git("log", "--diff-filter=A", "--format=%H %cI", "--", a["file"]).split()
-    at_commit = git("show", f"{first[0]}:{a['file']}").encode()
+    # rev:./path is relative to root, which need not be the repository's top level
+    at_commit = git("show", f"{first[0]}:./{a['file']}").encode()
     now = (root / a["file"]).read_bytes()
     out = {
         "added_in": first[0][:7],

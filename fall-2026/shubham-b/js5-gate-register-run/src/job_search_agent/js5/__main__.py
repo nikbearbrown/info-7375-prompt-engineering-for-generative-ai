@@ -4,7 +4,8 @@
   status PROPOSAL          does a recorded human APPROVE still count?
   approve PROPOSAL         the owner's approval: interactive terminal only
                            (APPROVAL.md §2.3)
-  decide PROPOSAL ACTION   the owner's refuse / defer / escalate / revoke
+  decide PROPOSAL ACTION   the owner's refuse / defer / escalate / resolve /
+                           revoke
                            (terminal only)
   eval                     the APPROVAL.md §5 evaluation set -> skip rates
   trigger                  the FAILURE_PREDICTION.md controlled failure, steps 1-9
@@ -23,6 +24,7 @@ import shutil
 import subprocess
 import sys
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -158,18 +160,7 @@ def cmd_approve(root: Path, path: Path) -> int:
             "No approval recorded."
         )
         return 3
-    now = now_utc()
-    blocked = gate.blockers(root, proposal, now)
-    if blocked:
-        worst = next(
-            o
-            for o in ("REFUSE", "ESCALATE", "DEFER")
-            if any(b[0] == o for b in blocked)
-        )
-        _gate_record(root, proposal, worst, [f"{o}: {r}" for o, r in blocked])
-        print(f"{worst}: approval is not possible now. No approval recorded.")
-        for o, r in blocked:
-            print(f"  {o}: {r}")
+    if _blocked(root, proposal):
         return 2
     print(gate.render(proposal))
     print(f"Proposal {proposal['content']['proposal_id']}\nFingerprint {fp}")
@@ -184,6 +175,9 @@ def cmd_approve(root: Path, path: Path) -> int:
         print("Not approved: the confirmation did not match. No approval recorded.")
         return 4
     reason = input("Reason (one line): ").strip()
+    now = now_utc()  # after the owner typed: the record's time, and a recheck
+    if _blocked(root, proposal, now):
+        return 2
     found = gate.latest_verification(root, fp)
     rec = gate.append_decision(
         root,
@@ -207,10 +201,25 @@ def cmd_approve(root: Path, path: Path) -> int:
     return 0
 
 
+def _blocked(root: Path, proposal: dict[str, Any], now: datetime | None = None) -> bool:
+    """Records and prints the gate's refusal if anything blocks approval now."""
+    blocked = gate.blockers(root, proposal, now or now_utc())
+    if not blocked:
+        return False
+    worst = next(
+        o for o in ("REFUSE", "ESCALATE", "DEFER") if any(b[0] == o for b in blocked)
+    )
+    _gate_record(root, proposal, worst, [f"{o}: {r}" for o, r in blocked])
+    print(f"{worst}: approval is not possible now. No approval recorded.")
+    for o, r in blocked:
+        print(f"  {o}: {r}")
+    return True
+
+
 def cmd_decide(
     root: Path, path: Path, action: str, reason: str, key: str | None
 ) -> int:
-    """The owner's non-approval decision, recorded append-only (§2.2, §9)."""
+    """The owner's non-approval decision, recorded append-only (§2.2, §4, §7)."""
     proposal = _load(path)
     if not _interactive():
         print(
@@ -222,6 +231,23 @@ def cmd_decide(
         q["key"] for q in proposal["queue_not_reviewed"]
     ] + [g["key"] for g in proposal["gated"]]:
         print(f"Not recorded: {key} is not in this proposal.")
+        return 2
+    if (
+        action == "revoke" and key
+    ):  # review F10(c): an approval covers the whole proposal
+        print(
+            "Not recorded: an approval covers the whole proposal, so revoke takes no "
+            "--key. Use `decide refuse --key` to hold one posting."
+        )
+        return 2
+    if action == "resolve" and not any(
+        d.get("posting_key") == key and d["decision"] != "REFUSE" and not resolved
+        for d, resolved in gate.hold_records(root, proposal)
+    ):
+        print(
+            f"Not recorded: no open ESCALATE or DEFER on {key or 'the whole proposal'}"
+            " (a REFUSE is never resolved; make a new proposal)."
+        )
         return 2
     rec = gate.append_decision(
         root,
@@ -446,6 +472,10 @@ def plant_fixture(
         return None
     body["jobs"].append(dict(gate.original_job(root, saved)))  # as the board sent it
     ramp_raw.write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
+    for f in meta.values():  # review F6: say it is seeded; hash the bytes it now holds
+        f["seeded"] = True
+        if "raw" in f:
+            f["sha256"] = hashlib.sha256((root / f["raw"]).read_bytes()).hexdigest()
     (fixture / "fetch.json").write_text(
         json.dumps(meta, indent=2) + "\n", encoding="utf-8"
     )
@@ -461,7 +491,9 @@ def plant_fixture(
 def cmd_trigger(root: Path, isolated: bool = False) -> int:
     """FAILURE_PREDICTION.md §5 steps 1-9 on a copy; stops before the owner's review."""
     pred = root / PREDICTION
-    committed = _git(root, "rev-parse", f"HEAD:{PREDICTION}")
+    committed = _git(
+        root, "rev-parse", f"HEAD:./{PREDICTION}"
+    )  # ./ : works in a subfolder repo
     if not committed or committed != _git(root, "hash-object", PREDICTION):
         print(
             f"refusing: {PREDICTION} must be committed and unchanged before the trigger"
@@ -579,7 +611,9 @@ def main(argv: list[str] | None = None) -> int:
         sub.add_parser(name).add_argument("proposal", type=Path)
     d = sub.add_parser("decide")
     d.add_argument("proposal", type=Path)
-    d.add_argument("action", choices=["refuse", "defer", "escalate", "revoke"])
+    d.add_argument(
+        "action", choices=["refuse", "defer", "escalate", "resolve", "revoke"]
+    )
     d.add_argument("--reason", required=True)
     d.add_argument("--key", help="one posting key (default: the whole proposal)")
     sub.add_parser("eval")

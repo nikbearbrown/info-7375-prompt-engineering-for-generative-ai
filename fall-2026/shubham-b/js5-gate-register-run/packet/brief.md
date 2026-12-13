@@ -23,7 +23,7 @@ It never applies, emails, messages, logs in, or contacts an employer or recruite
 
 ## What was specified before any code
 
-[APPROVAL.md](../APPROVAL.md), [BRIEF.md](../BRIEF.md) and [FAILURE_PREDICTION.md](../FAILURE_PREDICTION.md) were written by the owner and committed in `c850ab8` before the gate code ([claim C-07] covers the prediction file). BRIEF.md calls itself a "pre-implementation brief": its "Implementation status" section describes the repository before the gate existed. What was built and how it ran is in [gates.md](gates.md), [plan.md](plan.md) and [evidence.md](evidence.md).
+[APPROVAL.md](../APPROVAL.md), [BRIEF.md](../BRIEF.md) and [FAILURE_PREDICTION.md](../FAILURE_PREDICTION.md) were written by the owner and committed in `60b636a8` before the gate code ([claim C-07] covers the prediction file). BRIEF.md calls itself a "pre-implementation brief": its "Implementation status" section describes the repository before the gate existed. APPROVAL.md and FAILURE_PREDICTION.md are kept frozen the same way: where they say the gate or the checker's `--proposal` mode does not exist yet, they describe the repository before it was built. What was built and how it ran is in [gates.md](gates.md), [plan.md](plan.md) and [evidence.md](evidence.md).
 
 ## The packet
 

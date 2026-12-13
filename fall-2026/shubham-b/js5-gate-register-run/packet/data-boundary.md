@@ -32,7 +32,7 @@ The owner's real résumé is not in the repository; `.gitignore` excludes `priva
 |---|---|---|
 | `data/js5/runs/<ts>/` | raw board responses | none possible: raw text can name recruiters; kept for reproducibility, deleted at course end |
 | `data/js5/proposals/` | titles, locations, short evidence quotes | quotes are truncated |
-| `data/js5/decisions.jsonl` | owner's name, decision, reason, tty | **no OS login**: dropped before the first approval at the register's request (`df8bde9`); [claim C-04] checks the record keeps only the tty |
+| `data/js5/decisions.jsonl` | owner's name, decision, reason, tty | **no OS login**: dropped before the first approval at the register's request (`49a00f99`); [claim C-04] checks the record keeps only the tty |
 | `data/js5/tests/pytest.xml` | test names, counts, time | **hostname removed** by the owner's instruction before commit |
 
 ## Never

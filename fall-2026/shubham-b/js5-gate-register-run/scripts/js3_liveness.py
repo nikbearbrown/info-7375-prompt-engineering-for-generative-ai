@@ -2,8 +2,10 @@
 
 Independent of the agent: it imports nothing from ``job_search_agent``. It reads the
 file it is given as plain JSON, makes one GET per board to the public list endpoint (the
-same allow-listed hosts as JS2), and compares posting IDs, titles and locations with
-what it read itself. It recomputes the proposal's fingerprint on its own.
+same allow-listed hosts as JS2), and compares posting IDs and the material fields of
+APPROVAL.md §3.4 (title, location, work arrangement, compensation, employment type and
+sponsorship text) with what it read itself. It recomputes the proposal's fingerprint on
+its own.
 
 Usage:
   uv run python scripts/js3_liveness.py
@@ -16,7 +18,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
+import re
 from collections import Counter
 from collections.abc import Callable
 from datetime import UTC, datetime
@@ -28,8 +32,11 @@ import httpx
 ROOT = Path(__file__).resolve().parents[1]
 UA = "job-search-agent/0.1 (discovery only; INFO 7375 coursework)"
 ENDPOINTS = {
-    "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{token}/jobs",
-    "ashby": "https://api.ashbyhq.com/posting-api/job-board/{token}",
+    # the agent's own list URLs: job text, pay and workplace fields included
+    "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{token}/jobs"
+    "?content=true&pay_transparency=true",
+    "ashby": "https://api.ashbyhq.com/posting-api/job-board/{token}"
+    "?includeCompensation=true",
 }
 ALLOWED_HOSTS = {"boards-api.greenhouse.io", "api.ashbyhq.com"}
 
@@ -82,6 +89,69 @@ def _location(provider: str, job: dict[str, Any]) -> str:
     return loc.strip() if isinstance(loc, str) and loc.strip() else "UNKNOWN"
 
 
+def _text(job: dict[str, Any], field: str) -> str:
+    v = job.get(field)
+    return v.strip() if isinstance(v, str) and v.strip() else "UNKNOWN"
+
+
+def _compensation(job: dict[str, Any]) -> str:
+    """Pay as the proposal states it: Ashby's summary, or Greenhouse's pay ranges."""
+    comp = job.get("compensation")
+    if isinstance(comp, dict):
+        text = comp.get("compensationTierSummary") or comp.get(
+            "scrapeableCompensationSalarySummary"
+        )
+        if isinstance(text, str) and text.strip():
+            return text.strip()
+    ranges = job.get("pay_input_ranges")
+    if isinstance(ranges, list) and ranges:
+        parts = [
+            f"{r.get('min_cents', 0) // 100}-{r.get('max_cents', 0) // 100} "
+            f"{r.get('currency_type', '')} ({r.get('title', '')})".strip()
+            for r in ranges
+            if isinstance(r, dict)
+        ]
+        return "; ".join(parts) or "UNKNOWN"
+    return "UNKNOWN"
+
+
+# Plain refusals of sponsorship. Deliberately narrower than the agent's C5 rule: a hit
+# on a posting the proposal marks UNKNOWN or SUPPORTED means its text changed (or the
+# two rules disagree), and either way the posting must be re-proposed, not approved.
+_NO_SPONSOR = re.compile(
+    r"\b(?:cannot|can ?not|can't|unable to|not able to|do not|does not|don't|"
+    r"doesn't|will not|won't) (?:currently )?(?:provide |offer )?(?:visa )?sponsor"
+    r"|\bno (?:visa )?sponsorship\b|\bsponsorship is not (?:currently )?"
+    r"(?:available|offered|provided)"
+)
+
+
+def _plain(job: dict[str, Any]) -> str:
+    body = job.get("descriptionPlain") or html.unescape(str(job.get("content") or ""))
+    return " ".join(re.sub(r"<[^>]+>", " ", str(body)).split()).lower()
+
+
+def _authorization_change(row: dict[str, Any], job: dict[str, Any]) -> str | None:
+    """What changed in the sponsorship evidence, or ``None``."""
+    auth = row.get("authorization")
+    if not isinstance(auth, dict):
+        return None
+    text = _plain(job)
+    quote = auth.get("quote")
+    if isinstance(quote, str) and quote.strip():
+        gone = [
+            q.strip()
+            for q in quote.split(" | ")
+            if " ".join(q.split()).lower().strip(" .…") not in text
+        ]
+        return f"quoted text no longer found: {gone[0]}" if gone else None
+    if auth.get("status") != "NO_SPONSORSHIP_STATED" and (
+        m := _NO_SPONSOR.search(text)
+    ):
+        return f"text now says: {m.group(0)}"
+    return None
+
+
 def fingerprint(content: object) -> str:
     """SHA-256 of the canonical JSON (sorted keys, compact, UTF-8), recomputed here."""
     text = json.dumps(
@@ -116,12 +186,23 @@ def check_proposal(proposal: dict[str, Any], get: Get, now: str) -> dict[str, An
         seen = {
             "title": str(job.get("title", "")).strip(),
             "location": _location(board.split("/")[0], job),
+            "work_arrangement": _text(job, "workplaceType"),
+            "compensation": _compensation(job),
+            "employment_type": _text(job, "employmentType"),
         }
         changed = [
             {"field": f, "proposal": r[f], "listed_now": v}
             for f, v in seen.items()
-            if r.get(f) != v
+            if f in r and r[f] != v  # older rows carry title and location only
         ]
+        if auth := _authorization_change(r, job):
+            changed.append(
+                {
+                    "field": "authorization",
+                    "proposal": r["authorization"].get("status"),
+                    "listed_now": auth,
+                }
+            )
         results.append(
             {"key": r["key"], "liveness": "listed", "changed_fields": changed}
         )
