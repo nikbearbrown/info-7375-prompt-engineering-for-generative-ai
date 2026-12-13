@@ -6,6 +6,7 @@ folders stand in for `git archive` extractions of the JS3 to JS5 folders, and th
 from the capture command with a fake transport (tests/fakes.py), so nothing is sent."""
 
 import contextlib
+import hashlib
 import io
 import json
 import tempfile
@@ -69,6 +70,13 @@ class SeenTest(unittest.TestCase):
         self.assertEqual(seen({"js3": js3}, {("ashby/acme", ASHBY_KEY), ("ashby/acme", other_key)}),
                          {("ashby/acme", ASHBY_KEY): ["js3/url.md", "js3/uuid.html"]})
 
+    def test_ashby_uuid_anywhere_in_the_key(self):
+        # Added after the review of 293bfeaa (Minor 6): a key whose UUID is not its last path part.
+        keys = {("ashby/acme", f"https://jobs.ashbyhq.com/acme/{UUID}?utm_source=board"),
+                ("ashby/acme", f"https://jobs.ashbyhq.com/acme/{OTHER_UUID}/application")}
+        js3 = self.folder("js3", {"a.md": f"Seen: {UUID.upper()} and {OTHER_UUID}.\n"})
+        self.assertEqual(sorted(seen({"js3": js3}, keys)), sorted(keys))
+
     def test_same_key_two_boards(self):
         # Claude Code's call: a bare number cannot say which board it meant, so it marks every
         # board's posting with that key, each listed as its own (board, key).
@@ -122,6 +130,15 @@ class CommandLineTest(unittest.TestCase):
         code, printed = self.run_main(*argv)                  # an existing list is never replaced
         self.assertEqual(code, 1)
         self.assertIn("eval/seen-keys.json already exists", printed)
+
+    def test_command_records_the_capture_trace_sha256(self):
+        # Added after the review of 293bfeaa (Minor 5): the list is tied to its capture by content.
+        code, printed = self.run_main("exposure", "--capture", "runs/R1", "--folder", f"js3={self.js3}",
+                                      "--commit", "js3=ae850602", "--out", "eval/seen-keys.json")
+        self.assertEqual(code, 0, printed)
+        data = json.loads((self.root / "eval" / "seen-keys.json").read_text(encoding="utf-8"))
+        trace = (self.root / "runs" / "R1" / "trace.json").read_bytes()
+        self.assertEqual(data["capture_trace_sha256"], hashlib.sha256(trace).hexdigest())
 
     def test_every_folder_needs_its_commit(self):
         code, printed = self.run_main("exposure", "--capture", "runs/R1", "--folder", f"js3={self.js3}",

@@ -23,3 +23,4 @@ Each log starts with the exact command, run from this folder, followed by its ou
 | [2026-12-13-categories-GREEN.txt](2026-12-13-categories-GREEN.txt) | The student's rule 1: the whole suite, after `labels/schema.json` lists the nine categories | 106 tests, OK |
 | [2026-12-13-lowercase-slug-RED.txt](2026-12-13-lowercase-slug-RED.txt) | Review Minor 3: `tests/test_fp_policy.py` refuses uppercase slugs, before `fineprint/boards.py` does | 2 failures, as expected |
 | [2026-12-13-lowercase-slug-GREEN.txt](2026-12-13-lowercase-slug-GREEN.txt) | Review Minor 3: the whole suite, after `fineprint/boards.py` allows lowercase slugs only | 106 tests, OK |
+| [2026-12-13-exposure-review-RED.txt](2026-12-13-exposure-review-RED.txt) | Review Minors 5 and 6: `tests/test_fp_exposure.py` wants a UUID found anywhere in an Ashby key and the capture's trace SHA-256 in the list, before `fineprint/exposure.py` does either | 1 failure, 1 error, as expected |
