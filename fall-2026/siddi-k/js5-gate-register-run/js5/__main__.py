@@ -53,6 +53,10 @@ def main(argv=None) -> int:
         s.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(prog="python -m js5")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("claims")
+    sub.add_parser("links")
+    e = sub.add_parser("evalset")
+    e.add_argument("name", help="output folder under evidence/evalset/")
     for name in ("propose", "show", "check", "release"):
         c = sub.add_parser(name)
         c.add_argument("run_id")
@@ -67,6 +71,25 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     cfg = _cfg()
 
+    if a.cmd == "links":
+        from . import links
+        rows = links.check()
+        bad = [r for r in rows if r["status"] in ("BROKEN", "MISMATCH", "UNCHECKED")]
+        for r in bad:
+            print(f"  {r['status']:9} {r['doc']}: [{r['text']}]({r['target']})  {r['detail']}")
+        print(f"{len(rows)} links, {len(bad)} not OK")
+        return 1 if bad else 0
+    if a.cmd == "claims":
+        from . import claims
+        rows = claims.build()
+        for r in rows:
+            print(f"  {r['status']:12} {r['id']:5} {r['text'][:70]}  ({r['detail']})")
+        return 0 if all(r["status"] == "SUPPORTED" for r in rows) else 1
+    if a.cmd == "evalset":
+        from . import evalset
+        r = evalset.run(a.name)
+        print(f"evaluation set: {r['evaluated']} evaluated, {r['skipped']} skipped, {r['fooled']} FOOLED the agent")
+        return 0
     if a.cmd == "propose":
         show(proposal.propose(a.run_id, cfg))
         return 0
