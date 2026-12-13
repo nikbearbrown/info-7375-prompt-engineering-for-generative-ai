@@ -55,3 +55,4 @@ I think I can properly review 5 jobs in one sitting. If there are more than 5, t
 *Review finding #7 (judged genuine): the international student office cannot decide for a fictional person. In your own words: who now decides a work-authorization question, what changed in REGISTER §5/§6, and that the gate code still labels its escalation "the university's international student office" (its test is frozen, so the code was not changed).*
 
 **My answer:**
+I should decide work authorization questions based on Nadia's defined profile and leave the job pending if her eligibility is unclear. I changed my decision in REGISTER §5 and §6 after accepting review finding #7 because the student office cannot decide eligibility for a fictional person. The gate code still mentions the university's international student office because its test is frozen, so the code was not changed.
