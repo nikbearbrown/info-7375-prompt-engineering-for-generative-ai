@@ -9,7 +9,9 @@ allow-listed host only; nothing sends, posts, logs in or contacts anyone.
 | `gate show RUN` | the run folder | `gate-proposal.md/.json`, a `shown` event | none | Ashwin starts it and reads the proposal |
 | `gate approve RUN …` | the run folder, the gate log | an `approved` (or refused) event | none | **only Ashwin** (A2), with his own statement |
 | `gate release RUN` | the approval, the run folder | `release-<utc>/`, `released-shortlist.md`, an event | one per-job GET per posting | Ashwin starts it |
-| `eval RUN` | the run, `eval/LABELS.md` | `eval/RESULT.*` | none | — |
+| `eval RUN` | the run, `eval/LABELS.md` | `eval/RESULT.*` (refuses if it exists) | none | — |
+| `eval2 RUN` | the run, `eval/LABELS.md`, `eval/LABELS-P4.md`, `eval/inputs/`, `eval/RESULT.json` (to compare) | `eval/RESULT-v2.*` (refuses if it exists) | none | — |
+| `eval3 RUN` | as `eval2`, plus `eval/RESULT-v2.json` (to compare) | `eval/RESULT-v3.*` (refuses if it exists) | none | — |
 | `failure-trigger RUN` | a copy of the run and log | `failure/…` (SIMULATED) | none (simulated transport) | Ashwin triggers it |
 | `change-demo RUN` | a copy of the run and log | `evidence/fingerprint-change-…` (PLANTED) | none | — |
 | `claimcheck` | `claims/claims.json`, the records, the documents | `claims/CHECK.md`, `check-result.json` | none | — |

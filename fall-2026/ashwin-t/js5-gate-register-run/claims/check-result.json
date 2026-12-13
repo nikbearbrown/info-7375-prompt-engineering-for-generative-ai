@@ -64,7 +64,7 @@
    "result": "supported"
   },
   {
-   "claim": "Ashwin approved the first proposal, fingerprint 3236ffbc..., at 19:13:11Z.",
+   "claim": "An approval of the first proposal, fingerprint 3236ffbc..., was recorded under the name Ashwin Thankachan at 19:13:11Z, with his statement. The record holds the name given to the command, not an authenticated identity (F12); Claude Code ran the command at Ashwin's instruction.",
    "detail": "1 matching event(s)",
    "id": "C8",
    "records": [
@@ -82,7 +82,7 @@
    "result": "supported"
   },
   {
-   "claim": "The trigger left the real gate log and run folder unchanged.",
+   "claim": "The trigger left the real gate log unchanged (same sha256) and the real run folder with the same number of files. The original trigger did not compare each file's content hash; that comparison was added later (F9, 74949cfe) and the saved trigger was not rerun with it.",
    "detail": "all found",
    "id": "C10",
    "records": [
@@ -632,6 +632,11 @@
    "from": "packet/transfer-reflection.md",
    "resolves": true,
    "to": "audit-note.md"
+  },
+  {
+   "from": "review/2026-12-13-claude-review/README.md",
+   "resolves": true,
+   "to": "../../packet/audit-note.md"
   }
  ],
  "ok": false,

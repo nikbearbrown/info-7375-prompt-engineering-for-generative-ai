@@ -5,7 +5,7 @@
   location, pay, sponsorship wording, description and availability (A3), no / not yet / escalate (A4, G3), the
   evaluation set (A5), the attention budget of five (A6).
 - **The code:** [agent5/gate.py](../agent5/gate.py) (`show`, `approve`, `release`); every rule cites its ID.
-- **The tests:** [tests/test_gate.py](../tests/test_gate.py) (10), [tests/test_failure.py](../tests/test_failure.py) (3).
+- **The tests:** [tests/test_gate.py](../tests/test_gate.py) (23), [tests/test_failure.py](../tests/test_failure.py) (4).
 - **The log:** [approvals/gate-log.jsonl](../approvals/gate-log.jsonl), append-only: every show, approval,
   refusal and release.
 - **What happens when one posting changes:** [the PLANTED change demo](../evidence/fingerprint-change-8041054003-2026-12-13T19-25-20Z/change-result.json):

@@ -11,9 +11,9 @@ Written by `python3 -m agent5 claimcheck` from `claims/claims.json`. Each suppor
 | C5 | The inherited filter kept 1 of 177 postings in the first JS5 run. | **supported** | `runs/2026-12-13T18-56-41Z-live/decisions.json` | 1 KEEP of 177 |
 | C6 | On the 14-item evaluation set the agent skipped 11 (78.6%); Ashwin's blind labels expected 12. | **supported** | `eval/RESULT.json` | all found |
 | C7 | The agent disagreed with Ashwin's labels on P1, P2 (kept, labeled SKIP) and E6 (skipped, labeled KEEP). | **supported** | `eval/RESULT.md` | all found |
-| C8 | Ashwin approved the first proposal, fingerprint 3236ffbc..., at 19:13:11Z. | **supported** | `approvals/gate-log.jsonl` | 1 matching event(s) |
+| C8 | An approval of the first proposal, fingerprint 3236ffbc..., was recorded under the name Ashwin Thankachan at 19:13:11Z, with his statement. The record holds the name given to the command, not an authenticated identity (F12); Claude Code ran the command at Ashwin's instruction. | **supported** | `approvals/gate-log.jsonl` | 1 matching event(s) |
 | C9 | The SIMULATED 404 at the pre-release check was caught: the fingerprint still matched, release exited 2, nothing was released. | **supported** | `failure/simulated-404-8041054003-2026-12-13T19-13-34Z/trigger-result.json` | all found |
-| C10 | The trigger left the real gate log and run folder unchanged. | **supported** | `failure/simulated-404-8041054003-2026-12-13T19-13-34Z/trigger-result.json` | all found |
+| C10 | The trigger left the real gate log unchanged (same sha256) and the real run folder with the same number of files. The original trigger did not compare each file's content hash; that comparison was added later (F9, 74949cfe) and the saved trigger was not rerun with it. | **supported** | `failure/simulated-404-8041054003-2026-12-13T19-13-34Z/trigger-result.json` | all found |
 | C11 | Recovery needed a new proposal (fingerprint fc3984e4...) and a new approval (19:20:56Z). | **supported** | `approvals/gate-log.jsonl` | 1 matching event(s) |
 | C12 | Every released posting was rechecked live at release (HTTP 200) and matched the approved proposal. | **supported** | `runs/2026-12-13T19-14-09Z-live/release-2026-12-13T19-21-31Z/release-result.json` | all found |
 | C13 | Changing one posting's pay text (PLANTED, in a copy) refused the old yes at approve and at release. | **supported** | `evidence/fingerprint-change-8041054003-2026-12-13T19-25-20Z/change-result.json` | all found |
@@ -54,6 +54,7 @@ graph LR
   C18["C18 unsupported"] --> NONE[no record]
 ```
 
-## Links: 94 relative links in the documents, 1 broken
+## Links: 95 relative links in all Markdown files of the folder, 1 broken
 
+- packet/ alone: 74 links, 0 broken
 - broken: `README.md` → `SIGNOFF.md`
