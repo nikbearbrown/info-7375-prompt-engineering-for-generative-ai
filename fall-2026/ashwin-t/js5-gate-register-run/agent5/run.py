@@ -38,6 +38,11 @@ def run(root: Path, mode: str = "live", transport=None, run_id: str = None, afte
     namespace = namespace or mode
     run_id = run_id or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%SZ") + f"-{mode}"
     run_dir = root / "runs" / run_id
+    from .pause import paused
+    if paused(root):                                  # REGISTER.md R2: a paused agent makes no request at all
+        p = paused(root)
+        print(f"refused: paused since {p['paused_utc']} by {p['by']} ({p['reason']}); `resume` first (R2)")
+        return 5
     if run_dir.exists():
         raise SystemExit(f"run folder {run_dir} already exists")
     run_dir.mkdir(parents=True)

@@ -269,12 +269,15 @@ def _first_shown(events: list, run_id: str, fp: str):
 def approve(root: Path, run_id: str, approver: str, fp: str, statement: str, now: datetime = None,
             scope_date: str = SCOPE_DATE, extra: dict = None) -> int:
     root, now = Path(root), now or _now()
+    from .pause import paused
 
     def refuse(why, code=2, event="approve-refused"):
         _log(root, {"event": event, "run_id": run_id, "fingerprint": fp, "approver": approver, "why": why}, now)
         print(f"{'not yet' if code == 3 else 'refused'}: {why}")
         return code
 
+    if paused(root):
+        return refuse("R2: the agent is paused; `resume` first")
     if approver != APPROVER:
         return refuse(f"A2: only {APPROVER} can approve")
     proposal, why = build_proposal(root, run_id)
@@ -393,6 +396,11 @@ def valid_approvals(events: list, run_id: str, fp: str, now: datetime) -> list:
 def release(root: Path, run_id: str, transport=live_transport, now: datetime = None, clock=None, sleep=None,
             scope_date: str = SCOPE_DATE) -> int:
     root, now = Path(root), now or _now()
+    from .pause import paused
+    if paused(root):          # R2: before any request; logged as release-paused, so the approval is not used up
+        _log(root, {"event": "release-paused", "run_id": run_id, "why": "R2: the agent is paused"}, now)
+        print("refused: the agent is paused (R2); `resume` first")
+        return 2
     proposal, why = build_proposal(root, run_id)
     if why:
         _log(root, {"event": "release-not-yet", "run_id": run_id, "why": why}, now)

@@ -14,6 +14,8 @@
   python3 -m agent5 eval3 RUN_ID              evaluation v3: v2 plus Ashwin's R5 decision (conflicting locations deferred)
   python3 -m agent5 attention-demo RUN_ID     PLANTED long queue in a copy: five reviewed, the rest deferred (A6)
   python3 -m agent5 skip-split RUN_ID         filter skips and gate skips counted apart, plus a gate sweep (offline)
+  python3 -m agent5 pause --by NAME --reason TEXT   R2: stop run, approve and release until resumed (anyone)
+  python3 -m agent5 resume                    R2: interactive only, Ashwin types his name and RESUME
   python3 -m agent5 claimcheck                check every claim in claims/claims.json against its record, and every link (offline)
 
 Started from JS4's agent4 at commit f0f08dda. JS4's seeded demos (race triggers, seeded two-day replay, injection
@@ -54,6 +56,10 @@ def main(argv=None) -> int:
     sub.add_parser("eval3").add_argument("run_id")
     sub.add_parser("attention-demo").add_argument("run_id")
     sub.add_parser("skip-split").add_argument("run_id")
+    pz = sub.add_parser("pause")
+    pz.add_argument("--by", required=True)
+    pz.add_argument("--reason", required=True)
+    sub.add_parser("resume")
     args = ap.parse_args(argv)
     root = PROJECT_ROOT
     if args.cmd == "run":
@@ -98,6 +104,12 @@ def main(argv=None) -> int:
     if args.cmd == "attention-demo":
         from .failure import attention_demo
         return attention_demo(root, args.run_id)
+    if args.cmd == "pause":
+        from .pause import pause
+        return pause(root, args.by, args.reason)
+    if args.cmd == "resume":
+        from .pause import resume
+        return resume(root)
     if args.cmd == "skip-split":
         from .skipsplit import run_split
         return run_split(root, args.run_id)
