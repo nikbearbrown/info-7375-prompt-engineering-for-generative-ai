@@ -6,12 +6,12 @@ Evidence to point to: the controlled recovery ([CONTROLLED-FAILURE.md §4](../CO
 
 ## Decision (ship / narrow / defer / stop)
 
-_(Lavanya writes this.)_
+I’d use the agent to collect and summarize public postings, but I wouldn’t rely on it to decide which ones are eligible or worth applying to. The filter kept a citizenship-only posting, and the closed posting slipped through both the filter and the gate; overall, the gate raised skips from 3/10 to only 5/10. I also had to catch by hand that the OpenAI role was hybrid in San Francisco or Mountain View and described a founding, experienced engineer role, despite being approved.
 
 ## One task I will delegate more readily
 
-_(Lavanya writes this.)_
+Collect public postings and make a table of titles, locations, and stated requirements. That saves time while leaving the fit decision with me.
 
 ## One capability I will keep practicing
 
-_(Lavanya writes this.)_
+Checking the current employer posting and judging location, experience, and sponsorship fit. Those details can decide whether an application makes sense, and the run showed me the agent can miss them.
