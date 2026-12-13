@@ -41,7 +41,8 @@ they appear (`eval/`, `failure/`, `evidence/`).
 | `MY-WORDS.md` §1 (day prediction) | Ashwin, verbatim |
 | `APPROVAL.md` A1–A6, A7 (G1–G4) | Ashwin, verbatim; G1–G4 answer questions Claude Code asked (question text in brackets) |
 | `eval/LABELS.md` labels, `eval/LABELS-P4.md` | Ashwin, blind, verbatim; Claude Code chose the 14 candidates to fit his A5 categories and designed the planted copies P1–P4 |
-| `REGISTER.md` versions 1 and 2, and the version 2 addition | Ashwin, verbatim; Claude Code gave him the list of files to classify |
+| `eval/v4/LABELS-v4.md` (the 10 postings and their labels) | Ashwin, verbatim; on 2026-12-13 he stated in chat that he chose the postings and wrote the labels himself ("I chose them myself"). Claude Code generated `eval/v4/CANDIDATES.md` (all 177 postings, without the agent's decisions) and ran v4 after the labels were committed |
+| `REGISTER.md` versions 1, 2 and 3 (with its added rows) | Ashwin, verbatim; Claude Code gave him the list of files to classify |
 | `CONTROLLED-FAILURE.md` F1–F5 and "My review of the recovery" | Ashwin, verbatim |
 | `CONTROLLED-FAILURE.md` "What happened" and its corrections | Claude Code, from the saved records |
 | `eval/MY-FINDINGS.md` | Ashwin, verbatim |
