@@ -403,4 +403,73 @@ A disagreement between the independent check and the agent is not a reason to re
 
 ## 19. Amendments
 
-None yet.
+Changes after v1.1, dated. Sections 1 to 18 stay as reviewed.
+
+A1, 2026-12-12: the drill posting.
+- Section 9 named greenhouse:pinterest:7838591. In a rehearsal on a scratch copy (evidence/js5/dev-drill-rehearsal.txt), triage escalated it before review: its text asks for in-person collaboration about 1-2 times a week. An escalated posting never reaches review or release, so the independent check would never see it.
+- The drill uses lever:spotify:ced2c220-6b5c-4e74-8e06-37d50985097c (Backend Engineer - Data Infrastructure) instead. In the rehearsal it was in batch 1 with C1 supported.
+- Disclosed: the dev check at 2026-12-12T18:17:01Z (evidence/js5/dev-recheck-day2-postings.json) had already seen it closed, so the catch is not blind. The drill tests that release stops it, not whether it is closed.
+- My failure prediction (PREDICTIONS.md section 2) named the Pinterest posting. The mechanism is the same: C1 trusts the replayed list, and only the independent check can stop the posting.
+- The drill memory is memory/drill-<id>/, seeded by JS4's I0, not an empty folder under drills/<id>/memory: the JS4 write policy allows writes only under memory/, and seeding starts the drill from the same Day 0 state as JS4. The live memory files are not touched.
+- Approved by me on 2026-12-12.
+
+A2, 2026-12-13: the inherited run diagram.
+- The JS4 agent runs unchanged inside P4 and the drill, with JS4's run plan (plan.json: 14 steps, 26 edges).
+- The inherited test tests/test_js4_plan.py checks that the first diagram in PLAN.md has exactly plan.json's edges. The JS4 drawing is copied here unchanged from JS4's PLAN.md (commit f7b22a6), so that test runs unchanged.
+
+```mermaid
+graph TD
+  I0 -.once, before Day 1.-> S1
+  S0 --> O
+  O --> S1
+  O --> S2
+  S1 --> S3
+  S1 --> S6
+  S1 --> S8
+  S2 --> S3
+  S2 --> S4
+  S2 --> S6
+  S2 --> S7
+  S2 --> S8
+  S3 --> S5
+  S3 --> S7
+  S3 --> S8
+  S4 --> S5
+  S4 --> S6
+  S5 --> S7
+  S5 --> S8
+  S6 --> S7
+  S7 --> S8
+  S8 --> S9
+  S8 --> S10
+  S9 --> S10
+  S9 --> S11
+  S10 --> S11
+```
+
+A3, 2026-12-12: the evaluation set as committed (evalset/cases.json, commit 33030649) differs from section 8.
+- figma 5802956004 (the support role) is expected keep, not skip. Its requirements (AI agents with tools and APIs; Python or TypeScript) fit Rohan's résumé, and my JS3 label was yes.
+- pinterest 7697137 is not the travel case. On Day 2 its text reads as office visits 1-2 times a quarter (the "4 to 8 times a year" of my JS4 decision), which triage files under the office rule. It is expected skip: a machine learning role, and my JS3 label was no. The travel case is ramp b614563f.
+- The must-keep control is figma 5691911004. spotify ced2c220 closed and is the drill posting (A1). ramp 4859cd5e is expected skip: it requires Swift and SwiftUI.
+- The weak-keyword-overlap cases are two real postings my JS3 label kept and filter v1.1 skips (ramp f5b60cf1 and pinterest 8227344), not a planted one. pinterest 8227344 is expected escalate: it asks for the office 1-2 times a month.
+- Added: a planted relocation case (P06). The sponsorship case stays planted (P05): the one real restriction found is on a closed posting (7838591).
+- Not in the set: a "remote in Canada only" posting (R03, Toronto only, covers a non-US posting); and the "200 but closed" answer, which is tested in tests/test_js5_parts.py (IndependentCheck), because the set runs the filter and triage only.
+- Each case, its expected result and who decided it are in evalset/cases.json and evalset/check-sheet.md.
+
+A4, 2026-12-13: gaps found by a fresh check of v1.1 against the reviews.
+A fresh Claude Code subagent compared every accepted review point with this plan: 25 of 40 were fully in v1.1, 15 only partly, and it found five places where v1.1 contradicts itself. The fixes:
+- Expiry (Claude 2; section 9 against section 6). The proposal step, not triage, marks an expired proposal EXPIRED and offers no batch. Review refuses an expired proposal, and release checks expiry again in the predicate.
+- C1 to C6 (Claude 8; section 5 against sections 1 and 3). A proposal fingerprints every check written for each posting, C1 to C5. C6 checks the run summary's counts, not a posting, so it is not in a proposal.
+- Ashby (Claude 3; section 2 against sections 10 and 12). For Ashby, "still open" means still in a fresh board list with the same title and location: list-only, never a check of the posting itself. The claims graph labels it list-only.
+- The drill and L1 (section 4 against section 9). The drill needs only P3. Its unchanged control needs an L1 batch, so the control runs after L1.
+- Defer and escalate in the register (section 11 against section 6). The brief's "stop and ask a person" takes both forms. REGISTER.md section 7 gives one of each: escalate (ramp b614563f, travel) and defer (spotify 1ee5dcb7, country field CA).
+- Tests by name (ChatGPT 1 and 3), all in tests/test_js5_gate.py: changed salary or location (my test 1), an unauthorized approver (my test 3), a changed proposal expiry (my test 5), expiry exact to the second, scope and revocation, and the one-use marker surviving a restart.
+- Who can change approval records (Claude 9, ChatGPT 2). Not restricted: Claude Code can write any file in this folder, including config/approvers.json. APPROVAL.md section 11 now says so, and REGISTER.md has a "Who can read and write" part. The audit's Gap Account will list it.
+- The register (ChatGPT 9). REGISTER.md already has rows for the PLANTED evaluation cases and for credentials.
+- The evaluation report (ChatGPT 8). evalset/results.md names each false accept and false reject. The set was not changed after the run.
+- The ten documents (ChatGPT 16). Before the link check, P11 checks that all ten packet files exist and are not empty.
+- The sign-off (ChatGPT 20). SIGNOFF.md will list at least three things that were not checked, say how each check was done (test, script or by hand), and name who cleared each gate.
+- Historical facts (ChatGPT 25). The Dec 5 absence: evidence/raw/20261205T231819Z-A-greenhouse-pinterest-a1.json does not contain 7838591. The 404: evidence/raw/20261205T231819Z-A-lookup-greenhouse-pinterest-7838591.json. The 42 of 646: memory/state.v5.json. "Ranks second" no longer matters, because the drill uses another posting (A1).
+- Links (Claude 12). The script checks every link. My by-hand sample will be recorded with its date.
+- The chapter 13 sentence (Claude 6) is PREDICTIONS.md section 3, committed in 9b1993f6.
+- The cut list. Drill stage 1 and the second route of the independent check are built and tested (tests/test_js5_parts.py), so they are no longer on it.
