@@ -1,6 +1,6 @@
 {
   "schema": "js5.claim-graph/1",
-  "head": "650d49a",
+  "head": "a5ee0d7e",
   "counts": {
     "supported": 14,
     "removed": 1
@@ -154,7 +154,7 @@
     },
     {
       "id": "C-07",
-      "text": "FAILURE_PREDICTION.md was committed in c850ab8 before the controlled failure was triggered, is unchanged since, and its SHA-256 is stamped in the failure record.",
+      "text": "FAILURE_PREDICTION.md was committed in 60b636a8 before the controlled failure was triggered, is unchanged since, and its SHA-256 is stamped in the failure record.",
       "records": [
         "FAILURE_PREDICTION.md",
         "data/js5/failure/2026-12-13T04-33-19Z/record.json"
@@ -162,9 +162,9 @@
       "status": "supported",
       "why": "",
       "recomputed": {
-        "added_in": "c850ab8",
+        "added_in": "60b636a",
         "before_trigger": "True",
-        "lead_seconds": "7869",
+        "lead_seconds": "7858",
         "unchanged_since": "True",
         "sha_in_record": "True"
       },
@@ -199,7 +199,7 @@
     },
     {
       "id": "C-09",
-      "text": "The note for the isolated trigger was committed in f9ffec0 before that run started and is unchanged since.",
+      "text": "In the submitted history, the note for the isolated trigger was first committed in a508c5d, together with that run's results, so this history cannot show that the note was written before the run; it is unchanged since.",
       "records": [
         "docs/js5/ISOLATED_TRIGGER.md",
         "data/js5/failure/2026-12-13T21-36-22Z/record.json"
@@ -207,9 +207,9 @@
       "status": "supported",
       "why": "",
       "recomputed": {
-        "added_in": "f9ffec0",
-        "before_trigger": "True",
-        "lead_seconds": "15",
+        "added_in": "a508c5d",
+        "before_trigger": "False",
+        "lead_seconds": "-256",
         "unchanged_since": "True"
       },
       "cited_in": [
