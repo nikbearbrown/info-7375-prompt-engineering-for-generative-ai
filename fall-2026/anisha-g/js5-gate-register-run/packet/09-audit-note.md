@@ -20,7 +20,28 @@
 - **No classmate or TA reviewed this packet.**
 
 ## 3. My judgment of each finding
-*Filled after the review: for each finding, genuine or false positive, and why, in my words.*
+### Facts the reviewer could not see (Claude Code, checked 2026-12-14; for me to use, not judgments)
+- **#1 Where the proposal came from:** `js5/approve.py` builds it from filter v1.2's keeps over **all 1,717 postings listed** on 2026-12-13, not only the new ones. "[S6] kept 0" counted the 233 *new* postings only. The 20 candidates were built to include the filter's 3 keeps (`eval/candidates.md`: "Picked by a fixed rule"). The must-skip list covers only those 20 postings.
+- **#2 The sampling rule exists:** it is in `eval/candidates.md` (the 3 keeps, the 9 highest-scoring rejects, 5 at random with seed 20261213, 3 gone), not in APPROVAL.md.
+- **#3 Where `out/failure/live_records.json` came from:** it is a copy of two real records from my runs: Stripe 8194291, HTTP 200 at 03:11 IST (my narrowed approval), and Stripe 5601879, HTTP 404 at 02:24 IST (the live run). The checker does **not** look at how old a record is.
+- **#4:** my Sitting 3 entry has no commit hashes. The prediction was committed in `5c8f47f`, before the trigger in `ce063bd`.
+- **#5:** `approve()` accepts any name typed on the command line; there is no login. Anyone who can run commands in this folder could type "Anisha".
+- **#8:** `js4/policy.py` (not shown to the reviewer) refuses every method except GET, every host except the 2 job boards, and any path with apply / login / signin / message / email, before any request is made. Nothing in code stops "storing another person's data". `ids[:5]` is in filter-score order (highest first), because the proposal is sorted by score.
+- **#10:** the git history shows my labels (`a7e9214`) were committed **before** the evaluation run that showed the agent's decisions (`07bb0ce`).
+
+### My judgments
+*For each finding: **genuine** or **false positive**, and why, in my words. A finding can be partly genuine.*
+
+1.
+2.
+3.
+4.
+5.
+6.
+7.
+8.
+9.
+10.
 
 ## 4. Gap Account: what a reviewer of this kind could never reach
 *Filled after the review: what could Claude, reading my files, never see or know?*
