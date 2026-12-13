@@ -14,6 +14,8 @@ Written by me and committed before the reviewer was started.
 
 ## Review run
 
+A fresh Claude subagent reviewed the folder read-only on 2026-12-13 (about 4:20 PM ET), with only the brief and the folder, after my prediction above was committed (`0da6363`). Its full, unedited report: [review/review-2026-12-13.md](review/review-2026-12-13.md).
+
 ## Findings and my judgment (genuine / false positive)
 
 _(Lavanya writes this.)_
