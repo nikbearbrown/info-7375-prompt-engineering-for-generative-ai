@@ -24,7 +24,7 @@ I completed the register and decided to keep the data until grading is complete.
 
 ## Sitting 4 (2026-12-14): review and improvements
 
-I read the review and compared the findings with my predictions and the facts the reviewer could not see. I accepted the genuine findings and marked some as partly genuine . I chose to fix findings #3 and #4 because an old live record should not be trusted and the report should mention when the job was checked.
+I read the review and compared the findings with my predictions and the facts the reviewer could not see. I accepted the genuine findings and marked some as partly genuine. I chose to fix findings #3 and #4 because an old live record should not be trusted and the report should mention when the job was checked.
 
 *[Commits, added by Claude Code: my review prediction `36231c6` (before the review); the review `dd4bb49`; my judgments `de44047`; tests for #3/#4 `67fe359`, the fix `6d43333`, my re-runs `610eab1`.]*
 

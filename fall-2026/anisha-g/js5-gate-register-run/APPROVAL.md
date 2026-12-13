@@ -51,3 +51,7 @@ I think jobs containing words like "analyst" or "data" can fool the agent even w
 
 **My answer:**
 I think I can properly review 5 jobs in one sitting. If there are more than 5, the agent should show the most relevant ones first and keep the remaining jobs pending for the next review. It should not automatically approve them.
+## 7. Addendum after the review (2026-12-14, written after the gate was built)
+*Review finding #7 (judged genuine): the international student office cannot decide for a fictional person. In your own words: who now decides a work-authorization question, what changed in REGISTER §5/§6, and that the gate code still labels its escalation "the university's international student office" (its test is frozen, so the code was not changed).*
+
+**My answer:**

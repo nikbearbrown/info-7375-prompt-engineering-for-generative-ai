@@ -113,7 +113,7 @@ python3 tools/fool_agent.py  # three constructed attempts to fool the filter
 ```text
 Sign-off — Job-Search Agent 5
 
-Checked: I checked scenarios 1–11 in tests/test_gate.py, scenario 12 in tests/test_gate_regression.py, and the four claim-check tests in tests/test_claimcheck.py. The final results were 18/18 tests passed and 10/10 wrong versions caught. I also checked the 20 blind labels, changed-posting results, claim-to-evidence graph, controlled failure and recovery.I also reviewed three constructed attempts to fool the agent. None fooled it, and two of my three predictions were wrong.
+Checked: I checked scenarios 1–11 in tests/test_gate.py, scenario 12 in tests/test_gate_regression.py, and the four claim-check tests in tests/test_claimcheck.py. The final results were 18/18 tests passed and 10/10 wrong versions caught. I also checked the 20 blind labels, changed-posting results, claim-to-evidence graph, controlled failure and recovery. I also reviewed three constructed attempts to fool the agent. None fooled it, and two of my three predictions were wrong.
 
 How: I wrote my job labels, approval rules, expected gate answers and failure prediction before seeing the results. Claude Code wrote the code and tests based on my expected answers. I reviewed the results, compared them with my predictions and checked the saved evidence. I did not write the test code myself. I wrote the expected answers before the test code existed, and Claude Code built the tests based on those answers.
 
