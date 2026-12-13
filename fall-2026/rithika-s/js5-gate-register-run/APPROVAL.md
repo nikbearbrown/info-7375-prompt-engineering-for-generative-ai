@@ -178,3 +178,20 @@ Recorded, not hidden, and not fixed in code before the deadline. Details in AUDI
    section 4 and the seven ESCALATEs follow G2. My own judgments are the fit labels (`rithika_read_fit`), which
    the evaluation does not score.
 4. **Rule changes do not void approvals** (finding 7). The fingerprint does not include `config/gate.json`.
+
+## 12. What I found when I tried to fool my own agent
+
+1. **A posting that only matches keywords got through the filter.** 4735665005 "Machine Learning Research Intern
+   (Summer 2027)" scored 5 on title keywords and was kept (`evidence/js5/eval-candidates-20261206.txt`). Only the
+   gate stops it (G2 ESCALATE, and over budget, so DEFER). The filter alone would have shortlisted an internship.
+2. **An authorization rule that looks right would have refused everything.** "citizenship" is in all 160 Dec 6
+   postings, because it is in the equal-opportunity sentence (`evidence/js5/eeo-citizenship-context.txt`). I dropped
+   that rule before writing any code.
+3. **A substring match fooled the location rule.** "USA" matches inside "Jerusalem", so a substring G2 would have
+   escalated a non-US posting. Now it matches whole words only (section 10 item 5; test_s10_5).
+4. **A board field claimed something false.** Ashby marks Hybrid roles `isRemote: true`. Trusting it would have shown
+   45 "remote" roles on the OpenAI board; the strict probe found 0 (`evidence/js5/openai-strict-remote-probe-20261208.txt`).
+5. **Running the pre-screen without the filter let a fellowship and a manager role through as ESCALATE**
+   (`evidence/js5/eval-run-20261208T175309Z-prescreen-only.txt`). The full pipeline refuses them (section 10 item 11).
+6. **What I could not make it do:** approve a real posting. The real board had 0 Boston or remote roles, so every
+   approval shown is on SIMULATED or CONSTRUCTED data.
