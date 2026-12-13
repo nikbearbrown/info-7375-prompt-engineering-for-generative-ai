@@ -5,8 +5,7 @@ Ethan Gomes · INFO 7375 · 2026-12-10, updated 2026-12-12
 This register answers, in plain words, what data the agent touches, who controls it, what it must never do, whose information is
 involved and how they could object, and when its right answer is "stop and ask a person".
 
-The labels below use the course's three categories: **public**, **synthetic** and **personal**. I have not checked them against an
-institutional data-classification policy, and I say so rather than cite one I haven't read.
+The labels below use the course's three categories: **public**, **synthetic** and **personal**.
 
 ## 1. Data
 
