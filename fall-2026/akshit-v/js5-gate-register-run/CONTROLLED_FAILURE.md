@@ -2,7 +2,7 @@
 
 ## 1. The prediction (written and committed before the trigger)
 
-**Chosen by me** on 2026-12-13, from three options Claude Code drafted at my request; I took option C's wording as written. The failure itself was my choice earlier (APPROVAL.md, answer 7: "shortlist that changes after my yes").
+**Chosen by me** on 2026-12-13, from three options Claude Code drafted at my request; I took option C's wording as written. The failure itself was my choice earlier: my answer to question 7, given in chat that morning ("Let's go with shortlist that changes after my yes") and recorded in APPROVAL.md section 8 after the audit review (finding 2). Before that correction, this line cited "APPROVAL.md, answer 7", which did not exist.
 
 > **What I expect to go wrong:** A posting I never reviewed, one the agent should have skipped, ends up on the list I approved.
 >

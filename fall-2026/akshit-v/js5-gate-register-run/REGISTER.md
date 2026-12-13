@@ -28,8 +28,10 @@ My decision:
 
 My correction to that wording: "student boards" means **my local copies of the job boards' raw responses**.
 
+**Changed 2026-12-13, after the audit review (smaller issue):** the date in my answer above, **12/20/2026, becomes 12/23/2026**, the day my approval of proposal `20261213T135509Z` expires. Deleting the raw responses earlier would delete the evidence behind a yes that still stands.
+
 [Claude Code] What that means for each copy:
-- **Local:** after 2026-12-20 I delete the raw board responses (`out/evidence/`, `out/runs/*/evidence/`). Approvals and labels are kept.
+- **Local:** after 2026-12-23 I delete the raw board responses (`out/evidence/`, `out/runs/*/evidence/`). Approvals and labels are kept.
 - **Class repo and Canvas:** whatever was pushed or submitted stays. Deleting a file later does not remove it from git history.
 - **Anthropic:** governed by my account settings, not by this project.
 
