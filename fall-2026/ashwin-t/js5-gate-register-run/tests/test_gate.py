@@ -120,14 +120,44 @@ class Gate(unittest.TestCase):
         self.approve("a-seeded", self.fp("a-seeded"))
         full = {job_url("klaviyo", str(j["id"])): (200, json.dumps(j).encode()) for j in k}
         self.assertEqual(gate.release(self.root, "a-seeded", transport(k, h, full),
-                                      now=self.t0 + timedelta(minutes=40), sleep=lambda s: None,
-                                      scope_date=self.sd), 2)                 # approval expired: no release
-        self.assertEqual(gate.release(self.root, "a-seeded", transport(k, h, full),
                                       now=self.t0 + timedelta(minutes=2), sleep=lambda s: None,
                                       scope_date=self.sd), 0)
         md = (self.root / "runs/a-seeded/released-shortlist.md").read_text()
         self.assertIn("greenhouse/klaviyo/8000", md)
         self.assertIn("Nothing was applied for, emailed or contacted", md)
+
+    def test_release_after_expiry_is_refused(self):
+        k, h = self.make("a-seeded")
+        self.show("a-seeded")
+        self.approve("a-seeded", self.fp("a-seeded"))
+        full = {job_url("klaviyo", str(j["id"])): (200, json.dumps(j).encode()) for j in k}
+        self.assertEqual(gate.release(self.root, "a-seeded", transport(k, h, full),
+                                      now=self.t0 + timedelta(minutes=40), sleep=lambda s: None,
+                                      scope_date=self.sd), 2)                 # approval expired: no release
+
+    def test_F1_a_failed_release_check_uses_up_the_approval(self):
+        k, h = self.make("a-seeded")
+        self.show("a-seeded")
+        self.approve("a-seeded", self.fp("a-seeded"))
+        t404 = transport(k, h, {job_url("klaviyo", "8000"): (404, b'{"status":404}')})
+        self.assertEqual(gate.release(self.root, "a-seeded", t404, now=self.t0 + timedelta(minutes=2),
+                                      sleep=lambda s: None, scope_date=self.sd), 2)
+        full = {job_url("klaviyo", str(j["id"])): (200, json.dumps(j).encode()) for j in k}
+        self.assertEqual(gate.release(self.root, "a-seeded", transport(k, h, full),
+                                      now=self.t0 + timedelta(minutes=3), sleep=lambda s: None,
+                                      scope_date=self.sd), 2)                 # the old yes no longer counts
+        self.assertIn("F1", self.log()[-1]["why"])
+        self.assertFalse((self.root / "runs/a-seeded/released-shortlist.md").exists())
+
+    def test_F1_one_approval_releases_once(self):
+        k, h = self.make("a-seeded")
+        self.show("a-seeded")
+        self.approve("a-seeded", self.fp("a-seeded"))
+        full = {job_url("klaviyo", str(j["id"])): (200, json.dumps(j).encode()) for j in k}
+        rel = lambda m: gate.release(self.root, "a-seeded", transport(k, h, full),
+                                     now=self.t0 + timedelta(minutes=m), sleep=lambda s: None, scope_date=self.sd)
+        self.assertEqual(rel(2), 0)
+        self.assertEqual(rel(3), 2)
 
     def test_attention_budget_reviews_five_and_defers_the_rest(self):
         k = [job(8000 + i, "Software Engineer", KEEP_CONTENT) for i in range(7)] + [job(100)]

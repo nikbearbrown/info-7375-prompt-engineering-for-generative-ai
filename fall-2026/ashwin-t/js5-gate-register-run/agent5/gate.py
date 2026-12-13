@@ -203,6 +203,23 @@ def approve(root: Path, run_id: str, approver: str, fp: str, statement: str, now
     return 0
 
 
+def valid_approvals(events: list, run_id: str, fp: str, now: datetime) -> list:
+    """Approvals that still count. Ashwin's ruling F1 (audit note): "A failed live check must invalidate the
+    existing approval." An approval stops counting once any later release attempt for the same run and
+    fingerprint ends (`release-refused` or `released`): one approval, one release."""
+    out = []
+    for i, e in enumerate(events):
+        if e["event"] != "approved" or e["run_id"] != run_id or e["fingerprint"] != fp:
+            continue
+        if now > _parse(e["expires_utc"]):
+            continue
+        if any(x["event"] in ("release-refused", "released") and x.get("run_id") == run_id
+               and x.get("fingerprint") == fp for x in events[i + 1:]):
+            continue
+        out.append(e)
+    return out
+
+
 def release(root: Path, run_id: str, transport=live_transport, now: datetime = None, clock=None, sleep=None,
             scope_date: str = SCOPE_DATE) -> int:
     root, now = Path(root), now or _now()
@@ -212,12 +229,12 @@ def release(root: Path, run_id: str, transport=live_transport, now: datetime = N
         print(f"not yet: {why}")
         return 3
     fp = fingerprint(proposal)
-    ok = [e for e in _events(root) if e["event"] == "approved" and e["run_id"] == run_id
-          and e["fingerprint"] == fp and now <= _parse(e["expires_utc"])]
+    ok = valid_approvals(_events(root), run_id, fp, now)
     if not ok:
         _log(root, {"event": "release-refused", "run_id": run_id, "fingerprint": fp,
-                    "why": "no unexpired approval for this exact proposal"}, now)
-        print("refused: no unexpired approval for this exact proposal (A2)")
+                    "why": "no valid approval for this exact proposal (expired, or used up by an earlier "
+                           "release attempt, F1)"}, now)
+        print("refused: no valid approval for this exact proposal (A2; expired or used up, F1)")
         return 2
     # G1: an independent per-job recheck of every approvable posting, whatever the approval time.
     out_dir = root / "runs" / run_id / f"release-{_iso(now).replace(':', '-')}"
