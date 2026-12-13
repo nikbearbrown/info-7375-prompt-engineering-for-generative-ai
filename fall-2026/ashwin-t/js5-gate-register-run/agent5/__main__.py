@@ -12,6 +12,7 @@
   python3 -m agent5 failure-trigger RUN_ID    SIMULATED 404 at the pre-release check, in a copy (CONTROLLED-FAILURE.md F3)
   python3 -m agent5 change-demo RUN_ID        PLANTED pay change in one posting, in a copy: the old yes is refused (A3)
   python3 -m agent5 eval3 RUN_ID              evaluation v3: v2 plus Ashwin's R5 decision (conflicting locations deferred)
+  python3 -m agent5 eval4                     evaluation v4: Ashwin's blind labels on postings he chose (offline)
   python3 -m agent5 attention-demo RUN_ID     PLANTED long queue in a copy: five reviewed, the rest deferred (A6)
   python3 -m agent5 skip-split RUN_ID         filter skips and gate skips counted apart, plus a gate sweep (offline)
   python3 -m agent5 pause --by NAME --reason TEXT   R2: stop run, approve and release until resumed (anyone)
@@ -56,6 +57,7 @@ def main(argv=None) -> int:
     sub.add_parser("eval3").add_argument("run_id")
     sub.add_parser("attention-demo").add_argument("run_id")
     sub.add_parser("skip-split").add_argument("run_id")
+    sub.add_parser("eval4")
     pz = sub.add_parser("pause")
     pz.add_argument("--by", required=True)
     pz.add_argument("--reason", required=True)
@@ -110,6 +112,9 @@ def main(argv=None) -> int:
     if args.cmd == "resume":
         from .pause import resume
         return resume(root)
+    if args.cmd == "eval4":
+        from .evalset4 import run_eval4
+        return run_eval4(root)
     if args.cmd == "skip-split":
         from .skipsplit import run_split
         return run_split(root, args.run_id)
