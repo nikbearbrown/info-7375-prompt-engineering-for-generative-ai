@@ -1,18 +1,30 @@
-# SOURCES.md
+# SOURCES.md: what came from where
 
-## Starting point
-- My JS3 agent, commit `5dbeea1` (built on my JS2 and JS1). The fictional persona Priya Nair is from the course's Reallocation Engine repo.
-- Inherited from JS3: `agent/`, `js3/`, `mcp/`, tests (259), labels, `GATE.md` (JS2), and the Nov 10 frozen snapshots with `CORPUS.sha256`.
+## Claude, by interface and date (named per the course AI policy)
 
-## Data
-- Scale AI's public Greenhouse job board API (`boards-api.greenhouse.io`), the only allow-listed host. Read-only. No login, no applications.
+| Contribution | Who | Date | What I did with it |
+|---|---|---|---|
+| APPROVAL.md sections 1-9 draft, config/gate.json, config/owners.json | Claude (claude.ai chat) | 2026-12-06 to 12-08 | Read, corrected (G2/G4 to the profile, a65005e3), committed |
+| APPROVAL.md section 10 items 1-11 | my answers to Claude Code's questions, worded with Claude (claude.ai) | 2026-12-08 | Decided each; committed before the matching code |
+| prompts/js5-build-gate.md (build prompt) | Claude (claude.ai) | 2026-12-08 | Committed before sending (201b428c) |
+| tests/test_js5_gate.py, js5/, checks/verify_approval.py, tools/run_eval.py | Claude Code | 2026-12-08 | Reviewed diffs, checked removed test lines were setup only, ran suites myself |
+| The 7 fit labels in eval/EVAL_SET.json | drafted by Claude (claude.ai) | 2026-12-08 | Reviewed 2026-12-13; kept 5, changed 2 after checking resume dates |
+| tools/score_board.py, tools/eval_candidates.py, probes | Claude (claude.ai) | 2026-12-06 to 12-08 | Ran them; outputs in evidence/js5/ |
+| tools/controlled_failure.py, PREDICTION.md, RESULT.md | Claude (claude.ai) | 2026-12-13 | Adopted the prediction before the run; the recovery reason was Claude's wording (RESULT.md correction) |
+| REGISTER.md (inventory generated from files) | Claude (claude.ai) | 2026-12-13 | Read and committed |
+| claims/claims.json, tools/check_claims.py, CLAIMS.md | Claude (claude.ai) | 2026-12-13 | Ran before and after removing the orphan claim |
+| packet/, tools/check_links.py, DECISION.md | Claude (claude.ai) | 2026-12-13 | Chose the decision (narrow); ran the checker and its negative run |
+| Audit review | Claude Code CLI 2.1.332, `claude -p`, read-only tools | 2026-12-13 22:09 UTC | Saved exactly as received; I judged every finding |
+| AUDIT.md, README.md, FRICTIONAL.md drafts | Claude (claude.ai) | 2026-12-13 | Read, edited where needed, committed |
 
-## AI contributions
-- **Claude (claude.ai chat, Opus 5.5)**: planned the steps; drafted PLAN.md v1 and v2 from my decisions; drafted PREMORTEM.md; wrote the terminal commands, the Claude Code build prompt, and drafts of EVIDENCE.md, SIGNOFF.md, README.md and FRICTIONAL.md, including the three reflection lines in FRICTIONAL.md, which I checked against my own thinking. I reviewed and edited them; the decisions, the verdicts on the review, and the signature are mine.
-- **Claude (a separate claude.ai chat, Opus 5.5, 2026-12-06)**: first reviewer of PLAN.md v1 (`reviews/plan-review-claude-2026-12-06.md`). I checked each criticism myself (PLAN.md section 6).
-- **Claude Code 2.1.332 (Opus 5.5, Northeastern Enterprise seat)**: wrote all of `js4/`, the JS4 tests, `config/js4_budgets.json` and `config/injection_patterns.json`, following my prompt and decisions. Part of stages 4–7 ran in auto mode, and one edit to `js4/checks.py` was made by a Bash script without my approval; I reviewed that edit with `git diff` (SIGNOFF.md). I approved, ran and committed everything else.
-- **Claude via `claude -p`, inside the agent**: Worker B's judgments and the summary in the LIVE run (11 calls, 2026-12-06). Its outputs are data that my checks verified, not instructions.
-- Other AI tools: None.
+All Claude responses quoted in evidence/ are responses I actually received, with their dates.
 
-## Software
-- Python 3.14.10 standard library only; uv for the virtual environment; git; jq and curl for my independent checks.
+## Other sources
+
+- Persona files `data/profile.example.yml`, `data/resume.example.json`: my repo `rithika-sr/the-reallocation-engine`
+  (example persona Priya Nair, fictional).
+- Job data: public Greenhouse (`boards-api.greenhouse.io`) and Ashby (`api.ashbyhq.com`) job-board APIs.
+- Earlier layers JS1-JS4 (my own work, with their own SOURCES in `js4-inherited/` and `js2-inherited/`).
+- Course brief and week 15 page: `assignments/assignment-js5-the-gate-the-register-and-the-supervised-run.md`,
+  `assignments/15-supervised-capstone.md`.
+- Collaborators: none.

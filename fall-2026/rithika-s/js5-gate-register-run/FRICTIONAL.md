@@ -1,29 +1,53 @@
-# FRICTIONAL.md
+# FRICTIONAL.md: honest log, JS5
 
-## 2026-12-05
-- Set up the environment and started from my JS3 code. The default `python3` was 3.9.6 and the course needs 3.11+. On 3.12, one inherited test (`test_runtime_imports_exclude_network_and_process_modules`) failed: it saw `urllib` imported. I checked whether `pathlib` loads `urllib.parse` on 3.12 (True) and on 3.14 (False), then used 3.14, and all 259 tests passed.
-- Copying JS3 without its `out/` folder and top-level docs broke 7 tests, because they read `GATE.md` and the frozen Nov 10 snapshots. I restored only those.
+Drafted by Claude (claude.ai) from this session's record and the commit history; read and committed by me.
+Each entry says what happened, what I learned, and the commit or file that shows it.
 
-## 2026-12-06
-- Wrote PLAN.md and had it reviewed by Claude in a separate chat. It found 18 problems. I accepted most, rejected #14 with git evidence, and chose #9 as the counterexample: my v1 rule would have emptied memory in seeded mode and made the whole board look new.
-- What surprised me most was #9. I thought "only write facts that passed a check" was the careful rule, but after the seeded run it would have made the whole board look new. A rule that sounds safe can still break the memory.
-- Checking review point #6 taught me something. My code passes `--tools ""` to `claude -p`. One probe reply said its only tools were Claude Docs tools; a second printed text shaped like Write and Bash tool calls. No file was created, and Claude Code's startup record showed no tools and no MCP servers. I went with the startup record and added `--strict-mcp-config` anyway.
-- I used to take Claude's description of its own tools at face value. The same command gave two different stories, and both were wrong, so now I check the startup record or the actual behavior instead.
-- Saving the review to a file failed three times. Each time I copied a command to run, the review on my clipboard was replaced, so `pbpaste` saved nothing. I caught it with `wc -l` (2 lines, then 0) and fixed it before any run.
-- Claude Code built JS4 in three stages. It stopped to flag five conflicts with my path policy, and I logged my decisions in PLAN.md section 7. Part of stages 4–7 ran in auto mode, and one edit was made without my approval. I reviewed that diff; it only added failure details.
-- `python3 -m js4.demo_premortem --help` ran the demo instead of printing help. The results matched my premortem, so I kept them and noted the bug.
-- Ran the SEEDED Nov 10 replay and the LIVE run, then checked them without my own code: jq gave the same 160 / 20 new / 29 gone, and Greenhouse's API returned 404 for a posting my memory had as live.
-- All 28 live claims passed. I almost read that as "the checks work." Then I saw that the summary made no per-posting "new" claim, so C2 never ran on real data, and that the checks only cover the claims Claude chose to make.
-- With another day, I would make the summary claim each new posting separately so C2 runs on real data, and compare Worker B's 10 verdicts with my own labels.
-- Still unresolved: content changes on the same posting id, and whether Worker B's verdicts agree with my own labels.
+## 2026-12-06 (scaffold and probe)
 
-## What I accepted, modified or rejected from Claude
-- Accepted from Claude Code: moving notes to `out/state/notes.json` instead of widening the path policy; reading `CORPUS.sha256` read-only as JS3 does; writing demo output to `out/evidence/` so I copy what I submit.
-- Modified: I kept C4/C7 strict but asked for a note when a quote would match after a second unescape. I kept JS4's Claude budgets in a new `config/js4_budgets.json` because a test ties `budgets.json` to GATE.md.
-- Rejected: changing `agent/policy.py`; hard-coding the corpus hash; letting the demo write straight into `evidence/` outside the policy. From the plan review I rejected #14 (git showed the manifest predates JS4) and the temp-directory part of #6.
-- Rejected from Claude chat: its first conclusion that MCP connectors still loaded under `--tools ""`. The startup record showed none, so I corrected PLAN.md and logged it in section 7.
+- Copied JS4 into this folder; 393 inherited tests passed (dde7865f).
+- The board-scoring script failed with `No module named 'js4'` until I ran it with `PYTHONPATH=.`.
+- My first grep for the dead posting used quoted ids and found 0 in both files; unquoted it found 1 in Nov 10 and
+  0 in Dec 6. A search that finds nothing is not proof of absence until the search itself is checked.
+- "citizenship" appeared in all 160 postings because it is in the equal-opportunity sentence. A citizenship rule
+  would have refused everything (`evidence/js5/eeo-citizenship-context.txt`); I dropped it before any code.
 
-## Traceability (commits, prompts, tests)
-- Plan v1 as reviewed `5476ea8`; plan v2 + premortem `06fa3f7`; full review text `83b18f3`; build `8c77202`, `a2230fe`, `4bfcb99`; runs and evidence `9517050`; docs `79eaa09`. Full list: `evidence/git-timeline.txt`.
-- Prompts: the plan-review prompt and response are in `reviews/`; the Claude prompt versions used in the live run (`js4-judge-b-v1`, `js4-summary-v1`) are recorded in the notes and the trace.
-- Tests: the premortem case is `tests/test_js4_notes.py`; the planted error is in `tests/test_js4_checks.py`; the suite was 393/393 before each run commit.
+## 2026-12-08 (spec, tests, build)
+
+- dd8eeda7 said Priya's profile "states no location preference". That was wrong: the patch ran in the same paste
+  as the profile fetch, before I had read the profile. Corrected in a65005e3 (Boston or remote; needs sponsorship).
+- I ran the live OpenAI fetch before reviewing the strict-remote probe. It found 0 Boston or remote roles, the same
+  as the stale file, so it cost little, but the order was wrong.
+- Ashby's `isRemote: true` was set on Hybrid roles; I had to filter on `workplaceType` instead.
+- df9d2515's message says "eval set complete" but the label script had stopped at its assert; that commit only
+  added the readout. I noted it in a later message instead of rewriting history.
+- A confirm script ran by mistake and changed decided_by to a false "reviewed" claim; I restored the file with
+  git checkout before committing (still 7 DRAFT rows).
+- I once sent Claude Code a message with a literal "<paste the hash>" placeholder; it used the real hash from git log.
+- Claude Code asked 4 questions before coding and raised 4 more during it; I fixed each in APPROVAL.md section 10
+  before the matching code. I rejected one of its readings (the budget failure belongs to predicate 6, not 7) and
+  overruled its plan to check reasons only in the CLI (reasons are part of predicate 6, b9a94ed8).
+- Three tests failed because of test setup, not the gate (constructed ids not in the snapshot; dict(**int_key)).
+  I had them fixed in setup lines only and checked that no assertion changed.
+- The first eval run disagreed on 2 postings because the pre-screen did not re-run filter R4. I kept that run as
+  evidence (prescreen-only) and specified the full pipeline (section 10 item 11).
+
+## 2026-12-13 (deadline day)
+
+- I had closed the terminals for 5 days. Claude Code's Dec 8 report was never saved, so I recreated the key
+  evidence myself: the new tests failing against the old code, by git stash (tests-before-items-8-11.txt).
+- Reviewing the fit labels against the resume (one 8-month co-op), I changed two "unsure" labels to "not fit".
+- Controlled failure run 1: the gate matched my prediction, but the verifier could not run because the harness
+  never copied owners.json into the run root. I kept run 1 and re-ran; run 2 matched every prediction.
+- A paste broke because a block contained triple backticks; the terminal hung at a heredoc prompt and nothing
+  was written. Ctrl+C and a rewritten block fixed it.
+- The audit reviewer found 8 problems; I predicted one of them (G1 is not liveness). The 3 high-severity ones
+  (forged proposal file, approver identity, an evaluation that checks the rules against themselves) I did not
+  predict. One was a claim of mine with no record (the pause smoke check); I re-ran it and saved it.
+- The review run showed my `~/.claude/settings.json` did not load (`sessionUrl` should be a boolean). I never
+  answered Claude Code's Dec 8 question about it. Unresolved; it did not affect the read-only flags.
+
+## Unresolved
+
+- No live check; the gate trusts the proposal file; approver identity is a string; rule changes do not void
+  approvals (APPROVAL.md section 11). The JS5 suite has not run on Python 3.11.
