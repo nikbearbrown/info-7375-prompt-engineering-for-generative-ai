@@ -54,7 +54,7 @@ graph LR
   C18["C18 unsupported"] --> NONE[no record]
 ```
 
-## Links: 95 relative links in all Markdown files of the folder, 1 broken
+## Links: 96 relative links in all Markdown files of the folder, 1 broken
 
 - packet/ alone: 74 links, 0 broken
 - broken: `README.md` → `SIGNOFF.md`

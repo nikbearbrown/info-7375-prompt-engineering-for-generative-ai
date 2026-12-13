@@ -83,7 +83,8 @@ appended to the uncommitted gate log was removed before commit `7ef88450` (discl
 - Approvals are not authenticated; the gate checks a name (F12).
 - P4 (an implausible salary) is still kept; E6 ("Software Engineer II") is still skipped ([eval/RESULT-v3.md](eval/RESULT-v3.md)).
 - Sponsorship for the released posting is unknown; nobody was contacted.
-- The reviewer was Claude only; no classmate or TA reviewed this folder.
+- Reviews: the Claude review at `11ab4839` (saved in `review/`) and an independent tool-assisted verification at
+  `56f280f9` (not saved here; see [SOURCES.md](SOURCES.md) "Checks and reviews"); no classmate or TA reviewed this folder.
 
 ## Folder map
 
