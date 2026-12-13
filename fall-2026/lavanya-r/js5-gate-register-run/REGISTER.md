@@ -45,3 +45,10 @@ If a posting says only “U.S. work authorization required,” the gate returns 
 If the posting does not mention sponsorship, or says sponsorship “may be available,” the gate flags “ask someone else.” It remains “not yet” until Priya gets an answer from the recruiter. The agent does not draft or send that question.
 
 If the posting clearly says the employer will not sponsor, the gate returns “no” for Priya.
+
+## Corrections after review finding 10
+
+_Written by Claude at my request, 2026-12-13._
+
+- **Allow-list:** the code (`agent/policy.py`) enforces the allow-list by **host** (`boards-api.greenhouse.io`, `api.lever.co`, `api.ashbyhq.com`, https GET only), not by company. Only the six boards in `config/boards.json` were fetched, but a different board on those three hosts would not be refused.
+- **Where Claude’s replies and posting text are also stored:** `out/claims-wide/` and `out/injection/` (Claude replies), and copies of posting text in `out/proposal/`, `out/controlled-failure/`, `out/liveness/` and `memory/`. The same public-repository and Git-history rules in section 1 apply to them.

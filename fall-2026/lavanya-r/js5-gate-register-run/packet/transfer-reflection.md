@@ -6,11 +6,11 @@ Evidence to point to: the controlled recovery ([CONTROLLED-FAILURE.md §4](../CO
 
 ## Decision (ship / narrow / defer / stop)
 
-Decision: defer. The citizenship-only posting passed the filter, the closed posting slipped through both layers, and the gate approved a hybrid founding-engineer role outside my new-grad/location criteria. The 50% skip result also came from a gate metric added after the 30% filter result, and the reviewer found that approval and location rules aren’t reliably enforced.
+Decision: defer. The citizenship-only posting passed the filter, the closed posting slipped through both layers, and the filter and Claude shortlisted a hybrid founding-engineer role outside my new-grad/location criteria. The 50% skip result also came from a gate metric added after the 30% filter result, and the reviewer found that approval and location rules aren’t reliably enforced.
 
 Before the review (commit `d212613`), my answer read:
 
-I’d use the agent to collect and summarize public postings, but I wouldn’t rely on it to decide which ones are eligible or worth applying to. The filter kept a citizenship-only posting, and the closed posting slipped through both the filter and the gate; overall, the gate raised skips from 3/10 to only 5/10. I also had to catch by hand that the OpenAI role was hybrid in San Francisco or Mountain View and described a founding, experienced engineer role, despite being approved.
+I’d use the agent to collect and summarize public postings, but I wouldn’t rely on it to decide which ones are eligible or worth applying to. The filter kept a citizenship-only posting, and the closed posting slipped through both the filter and the gate; overall, the gate raised skips from 3/10 to only 5/10. I also had to catch by hand that the OpenAI role was hybrid in San Francisco or Mountain View and described a founding, experienced engineer role, despite being shortlisted.
 
 ## One task I will delegate more readily
 
@@ -19,3 +19,5 @@ Collect public postings and make a table of titles, locations, and stated requir
 ## One capability I will keep practicing
 
 Checking the current employer posting and judging location, experience, and sponsorship fit. Those details can decide whether an application makes sense, and the run showed me the agent can miss them.
+
+_Correction (2026-12-13, made by Claude at my request): “approved” changed to “shortlisted” in two places. Nothing was approved; the gate said “ask someone else” for this posting before the review fixes and “no” after them ([artifact.md](artifact.md))._
