@@ -60,4 +60,4 @@ This work showed those checks are mechanical, repeatable and worth automating, a
 - when a quick yes is really a yes
 
 The two problems I found by reading postings myself in JS4, the rule I caught being broken in JS5, and the finding nobody had judged
-until I checked the review myself, were things no check was looking for.
+(which only came to light when I set out to check the review myself), were things no check was looking for.
