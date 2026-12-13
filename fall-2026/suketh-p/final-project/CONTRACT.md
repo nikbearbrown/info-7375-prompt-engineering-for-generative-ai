@@ -2,7 +2,7 @@
 
 The student's twelve rules, word for word: section 5, "My rules for Fine Print", of their message received on 2026-12-13 at 13:21:43 EST. Claude Code added only this header and the note under it. The rules are unchanged, curly quotes and spellings included.
 
-**A note on Alex's numbers (Claude Code, 2026-12-13, 14:10 EST).** The student wrote these rules for the background they first gave, which came from their résumé. They then chose a made-up background (`persona/alex_background.json`): 24 months full time and a 12-month co-op, 36 months in all. Rules 2 and 4 hold for it as written, except rule 2's "those six months", which meant the co-op. Under the made-up background it would read "those twelve months". That word change waits for the student.
+**A note on Alex's numbers (Claude Code, 2026-12-13, 14:04 EST).** The student wrote these rules for the background they first gave, which came from their résumé. They then chose a made-up background (`persona/alex_background.json`): 24 months full time and a 12-month co-op, 36 months in all. Rules 2 and 4 hold for it as written, except rule 2's "those six months", which meant the co-op. Under the made-up background it would read "those twelve months". That word change waits for the student.
 
 ## My rules for Fine Print
 
