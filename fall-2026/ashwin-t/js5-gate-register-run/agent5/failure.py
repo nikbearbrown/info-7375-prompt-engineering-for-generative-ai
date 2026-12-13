@@ -85,3 +85,56 @@ def trigger(root: Path, run_id: str, board: str = "klaviyo", job_id: str = "8041
                      indent=1))
     print(f"record: {out / 'trigger-result.json'}")
     return 0 if result["caught"] else 1
+
+
+CHANGE_LABEL = "PLANTED (not a live observation): one posting's pay text changed in a copy of a real run's list response"
+
+
+def change_demo(root: Path, run_id: str, board: str = "klaviyo", job_id: str = "8041054003",
+                old: str = "$116,000", new: str = "$126,000", now=None, scope_date: str = gate.SCOPE_DATE) -> int:
+    """APPROVAL.md A3 on real data: change one posting in a copy and show the old yes no longer counts.
+    Exit 0 if the old approval was refused for approve and release in the copy, 1 otherwise, 2 refused to run."""
+    root = Path(root)
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%SZ")
+    out = root / "evidence" / f"fingerprint-change-{job_id}-{stamp}"
+    approvals = [e for e in gate._events(root) if e["event"] == "approved" and e["run_id"] == run_id]
+    if out.exists() or not approvals:
+        print("refused: output exists or no real approval for this run")
+        return 2
+    real_log_hash = file_hash(root / gate.LOG)
+    proj = out / "project"
+    (proj / "runs").mkdir(parents=True)
+    shutil.copytree(root / "runs" / run_id, proj / "runs" / run_id)
+    shutil.copytree(root / "config", proj / "config")
+    shutil.copy(root / "FILTER.md", proj / "FILTER.md")
+    (proj / "approvals").mkdir()
+    shutil.copy(root / gate.LOG, proj / gate.LOG)
+    before = gate.build_proposal(proj, run_id)[0]
+    fp_before = gate.fingerprint(before)
+    raw = proj / "runs" / run_id / "raw" / f"list__greenhouse__{board}__attempt-1.json"
+    doc = json.loads(raw.read_bytes())
+    job = next(j for j in doc["jobs"] if str(j["id"]) == job_id)
+    if old not in job["content"]:
+        print(f"refused: {old!r} not in the posting's content")
+        return 2
+    job["content"] = job["content"].replace(old, new, 1)
+    raw.write_bytes(json.dumps(doc).encode("utf-8"))
+    after = gate.build_proposal(proj, run_id)[0]
+    fp_after = gate.fingerprint(after)
+    changed = [f for f in gate.A3_FIELDS if before["reviewed"][0].get(f) != after["reviewed"][0].get(f)]
+    approved_fp = approvals[-1]["fingerprint"]
+    a_code = gate.approve(proj, run_id, gate.APPROVER, approved_fp, "PLANTED demo: the old yes, replayed",
+                          now=now, scope_date=scope_date)
+    r_code = gate.release(proj, run_id, transport=simulated_404(board, "0"), now=now, sleep=lambda s: None,
+                          scope_date=scope_date)
+    res = {"label": CHANGE_LABEL, "run_id": run_id, "posting": f"greenhouse/{board}/{job_id}",
+           "change": {"field": "content (pay text)", "old": old, "new": new},
+           "a3_fields_changed": changed, "fingerprint_before": fp_before, "fingerprint_after": fp_after,
+           "approved_fingerprint": approved_fp, "approve_with_old_yes_exit": a_code, "release_exit": r_code,
+           "copy_gate_events": gate._events(proj)[len(gate._events(root)):],
+           "real_gate_log_unchanged": file_hash(root / gate.LOG) == real_log_hash,
+           "old_yes_refused": a_code == 2 and r_code == 2}
+    write_json(out / "change-result.json", res)
+    print(json.dumps({k: res[k] for k in ("label", "a3_fields_changed", "approve_with_old_yes_exit", "release_exit",
+                                          "real_gate_log_unchanged", "old_yes_refused")}, indent=1))
+    return 0 if res["old_yes_refused"] else 1

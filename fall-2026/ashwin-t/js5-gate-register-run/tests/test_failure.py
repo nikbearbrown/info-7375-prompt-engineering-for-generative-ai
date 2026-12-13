@@ -32,6 +32,21 @@ class Trigger(unittest.TestCase):
         self.assertEqual(file_hash(self.root / gate.LOG), log_before)
         self.assertFalse((self.root / "runs/f-seeded/released-shortlist.md").exists())
 
+    def test_changed_pay_in_one_posting_refuses_the_old_yes(self):
+        self.make("c-seeded")
+        fp = self.fp("c-seeded")
+        self.show("c-seeded")
+        self.approve("c-seeded", fp)
+        code = failure.change_demo(self.root, "c-seeded", job_id="8000", old="$120,000", new="$130,000",
+                                   now=self.t0 + timedelta(minutes=2), scope_date=self.sd)
+        self.assertEqual(code, 0)
+        res = json.loads(next((self.root / "evidence").iterdir()).joinpath("change-result.json").read_text())
+        self.assertIn("PLANTED", res["label"])
+        self.assertEqual(res["a3_fields_changed"], ["pay", "description_sha256"])
+        self.assertNotEqual(res["fingerprint_before"], res["fingerprint_after"])
+        self.assertEqual((res["approve_with_old_yes_exit"], res["release_exit"]), (2, 2))
+        self.assertTrue(res["real_gate_log_unchanged"])
+
     def test_refuses_without_a_gate_log(self):
         self.make("g-seeded")
         self.assertEqual(failure.trigger(self.root, "g-seeded", job_id="8000", scope_date=self.sd), 2)

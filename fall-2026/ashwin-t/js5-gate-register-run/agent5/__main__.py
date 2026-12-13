@@ -9,6 +9,7 @@
   python3 -m agent5 gate release RUN_ID       LIVE per-job recheck of approved postings, then release (G1)
   python3 -m agent5 eval RUN_ID               A5 evaluation set vs Ashwin's blind labels (offline)
   python3 -m agent5 failure-trigger RUN_ID    SIMULATED 404 at the pre-release check, in a copy (CONTROLLED-FAILURE.md F3)
+  python3 -m agent5 change-demo RUN_ID        PLANTED pay change in one posting, in a copy: the old yes is refused (A3)
 
 Started from JS4's agent4 at commit f0f08dda. JS4's seeded demos (race triggers, seeded two-day replay, injection
 demo, JS1 import) read JS4's own run folders and stay in ../js4-plan-evidence-memory/.
@@ -46,6 +47,7 @@ def main(argv=None) -> int:
     gs.add_parser("release").add_argument("run_id")
     sub.add_parser("eval").add_argument("run_id")
     sub.add_parser("failure-trigger").add_argument("run_id")
+    sub.add_parser("change-demo").add_argument("run_id")
     args = ap.parse_args(argv)
     root = PROJECT_ROOT
     if args.cmd == "run":
@@ -78,6 +80,9 @@ def main(argv=None) -> int:
     if args.cmd == "failure-trigger":
         from .failure import trigger
         return trigger(root, args.run_id)
+    if args.cmd == "change-demo":
+        from .failure import change_demo
+        return change_demo(root, args.run_id)
     return 2
 
 
