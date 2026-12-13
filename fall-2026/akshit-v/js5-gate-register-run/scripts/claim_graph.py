@@ -16,7 +16,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def follow(obj, path):
-    for k in path:
+    for i, k in enumerate(path):
+        if k == "*":                       # every element: the claim must hold for all of them
+            return [follow(x, path[i + 1:]) for x in obj]
         if isinstance(obj, list) and isinstance(k, int):
             obj = obj[k]
         elif isinstance(obj, dict) and k in obj:
