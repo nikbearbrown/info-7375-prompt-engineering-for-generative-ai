@@ -397,6 +397,49 @@
   ]
  },
  {
+  "id": "C14",
+  "text": "With a real approval on record, changing one word in one posting made the gate say \"not yet\" and name the changed posting and field.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "out/fingerprint-demo/approvals/ecf924e1c513.json",
+    "locator": {
+     "type": "json_key",
+     "value": "approver",
+     "equals": "Lavanya R"
+    },
+    "supports": "approval recorded by Lavanya R"
+   },
+   {
+    "path": "out/fingerprint-demo/check-unchanged.json",
+    "locator": {
+     "type": "json_key",
+     "value": "decision",
+     "equals": "approve"
+    },
+    "supports": "unchanged proposal approved"
+   },
+   {
+    "path": "out/fingerprint-demo/check-changed.json",
+    "locator": {
+     "type": "json_key",
+     "value": "decision",
+     "equals": "defer"
+    },
+    "supports": "changed proposal: not yet"
+   },
+   {
+    "path": "out/fingerprint-demo/check-changed.json",
+    "locator": {
+     "type": "json_key",
+     "value": "changed.0.fields.0",
+     "equals": "description"
+    },
+    "supports": "changed field named"
+   }
+  ]
+ },
+ {
   "id": "C11",
   "text": "Every shortlisted job was confirmed live by a direct page check.",
   "status": "removed",

@@ -49,7 +49,7 @@ python3 -B -m unittest discover -s tests -t . -v
 python3 -B -m agent.approval check --proposal out/proposal/2026-12-13.json
 ```
 
-**3. Approve (only on a real terminal, only the owner).** Shows the shortlist and fingerprint and asks for its first 8 characters; the CLI refuses when stdin is not a terminal. **Limit (review finding 5):** this guards only the CLI. A script that calls `approval.make_approval(...)` directly, or writes a JSON file into `approvals/`, is not stopped, and the approver name is free text. No real approval was recorded in JS5 (I declined today's shortlist), so fingerprint binding is shown by the tests, not by a real approval.
+**3. Approve (only on a real terminal, only the owner).** Shows the shortlist and fingerprint and asks for its first 8 characters; the CLI refuses when stdin is not a terminal. **Limit (review finding 5):** this guards only the CLI. A script that calls `approval.make_approval(...)` directly, or writes a JSON file into `approvals/`, is not stopped, and the approver name is free text. I declined today's real shortlist, so no approval exists for it. **Added after the review:** I recorded one real approval at my terminal on a labelled demo proposal of 2 SEEDED postings (step 7b below), so fingerprint binding is now shown with a real approval as well as by the tests.
 ```bash
 python3 -B -m agent.approval approve --proposal out/proposal/2026-12-13.json --approver "Lavanya R"
 ```
@@ -81,6 +81,17 @@ python3 -B demos/controlled_failure.py trigger
 ```
 ```bash
 python3 -B demos/controlled_failure.py recover
+```
+
+**7b. Fingerprint change with a real approval (SEEDED demo, offline).** `prepare` builds a demo proposal from seed-07 and seed-08 of `eval/set.json` (both labelled fit) in `out/fingerprint-demo/`. I approved it at my terminal (`out/fingerprint-demo/approvals/ecf924e1c513.json`, 2026-12-13T22:08:37Z, expires 24 h later). `change` checks the unchanged proposal against that approval, then changes one word in posting 2's description ("new graduates" → "experienced engineers") and checks again. After the approval expires, the first check says "not yet" (expired) instead of approve.
+```bash
+python3 -B demos/fingerprint_change.py prepare
+```
+```bash
+python3 -B -m agent.approval approve --proposal out/fingerprint-demo/demo-proposal.json --approver "Lavanya R" --dir out/fingerprint-demo/approvals
+```
+```bash
+python3 -B demos/fingerprint_change.py change
 ```
 
 **8. The live day from zero (network + Claude).** As run on 2026-12-13; needs a clean tree (the JS4 gate), and rewrites `runs/`, `memory/` and `out/`.
@@ -117,6 +128,7 @@ python3 -B -m agent.propose --run runs/2026-12-13T202124Z-live --boards-config c
 | Controlled failure (SEEDED trigger) | the agent read a stale copy as live and approvable; my hand check of the live page caught it; recovery restored today's fingerprint | `CONTROLLED-FAILURE.md`, `out/controlled-failure/` |
 | "hybrid" claim check (JS4 gap) | Ashby's `workplaceType` is now read; Claude's "remote: not stated" on the shortlisted posting is withdrawn (it is Hybrid) | `out/recheck/summary-checked.md` |
 | Claims widened (JS4 gap) | Claude's claims on all 4 worker-A-kept postings, not just the shortlisted one: 16 claims, 14 checked, 1 withdrawn (OpenAI "remote: not stated"; Ashby says Hybrid), 1 unchecked (4 Claude calls; 22 of 40 used). Before the review fix to C4 it read 13/2/1: Claude's correct "does not offer" on a citizenship-only Databricks posting had been wrongly withdrawn | `out/claims-wide/checked.md`, `logs/js5-03-claims-wide.log` |
+| Fingerprint change, real approval (SEEDED demo) | I approved the 2-posting demo proposal at my terminal (fingerprint `ecf924e1…`). Unchanged: **approve** (exit 0). After one word in posting 2's description changed: **not yet** (exit 4), "shortlist changed since approval: #1 seeded://eval/seed-08 (description)". This matches my APPROVAL.md §3 prediction | `out/fingerprint-demo/check-unchanged.json`, `out/fingerprint-demo/check-changed.json` |
 | Fixes after the review | location rule, citizenship wording, negated "will sponsor", per-posting refusal, "not yet" for expired/changed approvals, C4 citizenship quotes (findings 2, 4, 9) | commit `adf49d9`, [packet/audit-note.md](packet/audit-note.md) |
 | Tests | 311 pass, offline | `python3 -B -m unittest discover -s tests -t .` |
 
