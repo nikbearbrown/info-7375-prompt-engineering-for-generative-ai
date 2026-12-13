@@ -47,7 +47,11 @@ def _judge(flt: Filter, job: dict, board: str, availability: str, contradicted: 
     if availability == "not-checked":                        # the gate defers unchecked postings (ruling F2)
         return {"verdict": "DEFER", "mechanism": "gate", "reasons": list(dec["reasons"]) +
                 ["gate: deferred, availability not checked (F2)"], "pay": item["pay"]}
-    g = item_outcome(item, contradicted)
+    from .gate import location_conflict
+    g = item_outcome(item, contradicted, location_conflict(job, board) if VERSION["n"] >= 3 else None)
+    if g["outcome"] == "defer":                                 # R5 decision (evaluation v3): a person verifies
+        return {"verdict": "DEFER", "mechanism": "gate", "reasons": list(dec["reasons"]) + [f"gate defer: {g['why']}"],
+                "pay": item["pay"], "sponsorship": item["sponsorship"]}
     verdict = "KEEP" if g["outcome"] == "approvable" else "SKIP"
     reasons = list(dec["reasons"]) + [f"gate {g['outcome']}: {g['why']}"]
     if g["escalation"]["needed"]:
@@ -155,18 +159,41 @@ def render2(res: dict) -> str:
     return "\n".join(lines)
 
 
-def run_eval2(root: Path, run_id: str) -> int:
+VERSION = {"n": 2}
+
+
+def run_eval2(root: Path, run_id: str, version: int = 2) -> int:
+    """version 2: after rulings F8/F13. version 3: plus Ashwin's R5 decision (conflicting locations are deferred).
+    Each version writes its own files and never overwrites an earlier result."""
     root = Path(root)
+    out = root / f"eval/RESULT-v{version}.json"
+    if out.exists():
+        print(f"refused: {out.relative_to(root)} exists; earlier results are never overwritten")
+        return 2
+    VERSION["n"] = version
     for need in ("eval/LABELS.md", "eval/LABELS-P4.md", E4_INPUT):
         if not (root / need).exists():
             print(f"refused: {need} is missing" + (" (Ashwin writes P4's blind label first)" if "P4" in need else ""))
             return 2
     res = evaluate2(root, run_id)
-    write_json(root / "eval/RESULT-v2.json", res)
-    (root / "eval/RESULT-v2.md").write_text(render2(res), encoding="utf-8")
+    res["version"] = version
+    if version >= 3:
+        prev = json.loads((root / "eval/RESULT-v2.json").read_text())["items"]
+        res["changed_since_v2"] = [{"id": e, "v2": prev[e]["verdict"], "v3": r["verdict"]}
+                                   for e, r in res["items"].items() if e in prev and prev[e]["verdict"] != r["verdict"]]
+    md = render2(res)
+    if version >= 3:
+        md = md.replace("# Evaluation v2", "# Evaluation v3").replace(
+            "Written by `python3 -m agent5 eval2` after Ashwin's rulings F8 and F13.",
+            "Written by `python3 -m agent5 eval3`: v2 plus Ashwin's R5 decision (conflicting location fields are "
+            "deferred to a person). v1 and v2 are unchanged in `eval/RESULT.md` and `eval/RESULT-v2.md`.")
+        md += "- Verdicts that changed since v2: " + (", ".join(f"{c['id']} {c['v2']} → {c['v3']}"
+                                                            for c in res["changed_since_v2"]) or "none") + ".\n"
+    write_json(out, res)
+    (root / f"eval/RESULT-v{version}.md").write_text(md, encoding="utf-8")
     j = res["judged"]
     print(f"judged: skipped {j['skips']}/{j['n']}; excluded before judgment: "
           f"{res['excluded_before_judgment']['skips']}/{res['excluded_before_judgment']['n']}; agree "
           f"{res['agree']}/{res['n']}; changed since v1: {res['changed_since_v1']}\n"
-          "wrote eval/RESULT-v2.md and eval/RESULT-v2.json")
+          f"wrote eval/RESULT-v{version}.md and .json")
     return 0

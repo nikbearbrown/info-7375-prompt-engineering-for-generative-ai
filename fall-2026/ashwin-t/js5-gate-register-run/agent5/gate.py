@@ -88,7 +88,28 @@ def sponsorship_restriction(sentences: list) -> list:
     return [ph for ph in RESTRICTION_PHRASES if ph in text]
 
 
-def item_outcome(item: dict, contradicted: bool) -> dict:
+_FILTER = None
+
+
+def location_conflict(job: dict, board: str):
+    """Ashwin's R5 decision (2026-12-13): "I want conflicting location fields to trigger a deferral instead of
+    allowing the agent to keep the posting." A conflict here is mechanical: among the posting's location fields
+    (location.name and offices[].name, as the inherited filter reads them), at least one is US-eligible and at least
+    one is outside the US. A posting that truly lists both places is deferred too. Returns a description or None."""
+    global _FILTER
+    from .filter import Filter, load_config
+    from .greenhouse import normalize
+    if _FILTER is None:
+        _FILTER = Filter(load_config())
+    alts = _FILTER.location(normalize(job, board))["alternatives"]
+    ok = [a for a in alts if a["score"]]
+    out = [a for a in alts if a["kind"] == "outside-us"]
+    if ok and out:
+        return "; ".join(f"{a['field']}={a['value']!r} ({a['kind']})" for a in ok + out)
+    return None
+
+
+def item_outcome(item: dict, contradicted: bool, conflict: str = None) -> dict:
     """A4 no / not yet, plus the G2/G3 sponsorship escalation, for one reviewed posting."""
     found = sponsorship_restriction(item["sponsorship"])
     if found:                                                   # F3: explicit restriction, no escalation needed
@@ -102,6 +123,9 @@ def item_outcome(item: dict, contradicted: bool) -> dict:
         return {"outcome": "refuse", "why": "A4 no: the posting is closed (HTTP 404)", "escalation": esc}
     if contradicted:
         return {"outcome": "refuse", "why": "A4 no: a check on this posting is contradicted by evidence", "escalation": esc}
+    if conflict:                                                # R5 decision: defer, a person verifies the location
+        return {"outcome": "defer", "why": f"R5: conflicting location fields, a person verifies: {conflict}",
+                "escalation": dict(esc, needed=True, to=APPROVER, why="conflicting location fields (R5)")}
     if item["availability"] != "live":
         return {"outcome": "not-yet", "why": "A4 not yet: availability was not verified", "escalation": esc}
     return {"outcome": "approvable", "why": "live, no contradicted check", "escalation": esc}
@@ -139,6 +163,9 @@ def build_proposal(root: Path, run_id: str):
         elif it["availability"] == "not-checked":                     # ruling F2: defer anything unchecked
             deferred.append(d["key"])
             deferred_why[d["key"]] = "availability not checked (F2)"
+        elif location_conflict(job, board):                           # R5 decision: defer conflicting locations
+            deferred.append(d["key"])
+            deferred_why[d["key"]] = f"conflicting location fields (R5): {location_conflict(job, board)}"
         else:
             it.update(score=d["score"], gate=item_outcome(it, d["key"] in contradicted))
             items.append(it)

@@ -11,6 +11,7 @@
   python3 -m agent5 eval2 RUN_ID              evaluation v2 after rulings F8/F13: self-contained, mechanisms apart, P4 (offline)
   python3 -m agent5 failure-trigger RUN_ID    SIMULATED 404 at the pre-release check, in a copy (CONTROLLED-FAILURE.md F3)
   python3 -m agent5 change-demo RUN_ID        PLANTED pay change in one posting, in a copy: the old yes is refused (A3)
+  python3 -m agent5 eval3 RUN_ID              evaluation v3: v2 plus Ashwin's R5 decision (conflicting locations deferred)
   python3 -m agent5 claimcheck                check every claim in claims/claims.json against its record, and every link (offline)
 
 Started from JS4's agent4 at commit f0f08dda. JS4's seeded demos (race triggers, seeded two-day replay, injection
@@ -52,6 +53,7 @@ def main(argv=None) -> int:
     sub.add_parser("failure-trigger").add_argument("run_id")
     sub.add_parser("change-demo").add_argument("run_id")
     sub.add_parser("claimcheck")
+    sub.add_parser("eval3").add_argument("run_id")
     args = ap.parse_args(argv)
     root = PROJECT_ROOT
     if args.cmd == "run":
@@ -90,6 +92,9 @@ def main(argv=None) -> int:
     if args.cmd == "change-demo":
         from .failure import change_demo
         return change_demo(root, args.run_id)
+    if args.cmd == "eval3":
+        from .evalset2 import run_eval2
+        return run_eval2(root, args.run_id, version=3)
     if args.cmd == "claimcheck":
         from .claimcheck import run_check
         return run_check(root)

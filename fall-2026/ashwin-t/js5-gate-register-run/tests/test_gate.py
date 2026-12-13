@@ -290,3 +290,31 @@ class Gate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LocationConflict(unittest.TestCase):
+    """Ashwin's R5 decision: conflicting location fields are deferred to a person, never approvable."""
+
+    def test_us_and_outside_us_fields_conflict(self):
+        j = job(1, "Software Engineer", KEEP_CONTENT, loc="London, UK")
+        j["offices"] = [{"name": "Boston"}]
+        self.assertIn("outside-us", gate.location_conflict(j, "klaviyo"))
+        it = gate.item_from_job(j, "klaviyo", "live")
+        self.assertEqual(gate.item_outcome(it, False, gate.location_conflict(j, "klaviyo"))["outcome"], "defer")
+
+    def test_agreeing_fields_are_no_conflict(self):
+        j = job(2, "Software Engineer", KEEP_CONTENT, loc="Boston, MA")
+        j["offices"] = [{"name": "Boston"}]
+        self.assertIsNone(gate.location_conflict(j, "klaviyo"))
+
+
+class RealRunsUnchanged(unittest.TestCase):
+    """The fixes must not change what the real supervised run approved: same fingerprints from the same files."""
+
+    def test_real_fingerprints(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent
+        for rid, fp in (("2026-12-13T18-56-41Z-live", "3236ffbce16edfd030e66ef9d6a80705a6db988793e9892802a6346c40fc8c0d"),
+                        ("2026-12-13T19-14-09Z-live", "fc3984e45cb191e895adcb1c5ac1a7ece23e547f8957fe7e35adcc4683f28d8a")):
+            if (root / "runs" / rid).exists():
+                self.assertEqual(gate.fingerprint(gate.build_proposal(root, rid)[0]), fp)
