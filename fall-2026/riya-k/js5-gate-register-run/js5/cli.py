@@ -96,6 +96,17 @@ def cmd_propose(a):
     print(json.dumps(summary, indent=1))
 
 
+def cmd_sheet(a):
+    """Rebuild ONLY the review page for a frozen proposal (FINDINGS F6). The proposal and fingerprint are untouched."""
+    run_dir = RUNS / a.run
+    proposal = json.loads((run_dir / "proposal.json").read_text())
+    with gzip.open(run_dir / "evaluated.jsonl.gz", "rt") as f:
+        evaluated = [json.loads(x) for x in f]
+    _, postings = evaluate_run(run_dir)
+    (run_dir / "review-sheet.html").write_text(sheet.build(proposal, evaluated, postings))
+    print(f"rebuilt review-sheet.html for {a.run}, fingerprint {gate.fingerprint(proposal)}")
+
+
 def cmd_recheck(a):
     run_dir = RUNS / a.run
     proposal = json.loads((run_dir / "proposal.json").read_text())
@@ -155,6 +166,8 @@ def main(argv=None):
     f.add_argument("--label", default="live")
     p = sub.add_parser("propose")
     p.add_argument("--run", required=True)
+    sh = sub.add_parser("sheet")
+    sh.add_argument("--run", required=True)
     r = sub.add_parser("recheck")
     r.add_argument("--run", required=True)
     g = r.add_mutually_exclusive_group(required=True)
@@ -170,7 +183,7 @@ def main(argv=None):
     v.add_argument("--why", required=True)
     sub.add_parser("eval")
     a = ap.parse_args(argv)
-    {"fetch": cmd_fetch, "propose": cmd_propose, "recheck": cmd_recheck, "apply": cmd_apply,
+    {"fetch": cmd_fetch, "propose": cmd_propose, "sheet": cmd_sheet, "recheck": cmd_recheck, "apply": cmd_apply,
      "revoke": cmd_revoke, "eval": cmd_eval}[a.cmd](a)
 
 
