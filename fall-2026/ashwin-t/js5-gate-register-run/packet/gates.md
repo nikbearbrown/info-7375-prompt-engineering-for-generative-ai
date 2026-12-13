@@ -34,6 +34,10 @@
   deferred (75.0%; P1 deferred); closed or unlisted 3 of 3; combined 12 of 15 (80.0%); agreement with my blind
   labels 12 of 15. Still wrong: P4 (an implausible salary) kept; E6 ("Software Engineer II") skipped; P1 deferred
   where I labeled SKIP.
+- **Evaluation v4, postings I chose:** 10 real postings from the latest run, my blind labels committed first
+  ([LABELS-v4.md](../eval/v4/LABELS-v4.md)): the agent skipped 10 of 10, my labels 9 of 10; agreement 9 of 10. The one
+  disagreement, #45 "Solutions Architect" (Cambridge), I labeled KEEP and the filter skipped on its title
+  ([RESULT-v4.md](../eval/v4/RESULT-v4.md)).
 - **Skip rate, live runs, filter and gate apart:** all four Dec 13 runs: the filter skipped 176 of 177 (153 no
   qualifying role phrase, 20 seniority terms, 3 title levels), the gate 0 of the 1 kept; the gate's content rules
   (sponsorship restriction, conflicting locations) match 0 of all 177 postings (skip split:
