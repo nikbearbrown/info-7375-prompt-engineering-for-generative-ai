@@ -36,8 +36,11 @@
   `utm_source=chatgpt.com`) and wrote the one-line public-vs-personal summary I pasted.
 - **ChatGPT** (2026-12-11): helped with the Gap Account in `packet/audit-note.md` §4 (my words in chat: "yes ChatGPT
   helped with the Gap Account").
-- **[ARUNDHATI — confirm yes/no]** ChatGPT also helped with: the "initial assessment" table of findings (audit-note §3),
-  the §4 draft classification table, the Prediction 3 "keep" reply, the APPROVAL reasons, the Revisions paragraph.
+- **ChatGPT** (2026-12-11): also helped with the "initial assessment" table of findings (audit-note §3), the §4 draft
+  classification table, the Prediction 3 "keep" reply, the APPROVAL Revisions paragraph, and the REGISTER.md text
+  (labels, retention, §2–5); the decisions in REGISTER are mine. (Answered "Yes" for each in a list I pasted 2026-12-13.)
+- APPROVAL reasons (§1–7): **[ARUNDHATI — the list I pasted said "No evidence of ChatGPT assistance"; confirm: did
+  ChatGPT help write them, yes or no?]**
 - **[ARUNDHATI]** anything else ChatGPT (or another tool) helped with — which file, what it did
 
 ## What I did

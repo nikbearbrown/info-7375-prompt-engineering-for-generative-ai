@@ -135,6 +135,10 @@ I will inspect the original posting and decide whether the job should be classif
 
 Until I make that decision, the posting remains deferred and must not receive approval based on the uncertain classification.
 
+**Not yet enforced in code** (added 2026-12-13, my choice; wording by Claude): an `unknown` or `fail` workplace result is
+shown in the evidence (`jsagent5/workplace.py`), but triage does not route it to defer — today only a missing pay range
+defers (`jsagent5/gate.py` `triage`). So the rule above is an operating rule, not a code safeguard.
+
 **Another important stop condition:** If a previously approved job posting disappears and the live recheck returns 404, JS5 must block the action. An earlier approval cannot override the failed live check.
 
 **Final responsibility:** The agent can collect, classify, evaluate and propose. I remain responsible for reviewing uncertain results and making approval decisions.
