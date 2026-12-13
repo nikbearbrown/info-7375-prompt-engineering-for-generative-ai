@@ -40,7 +40,7 @@
 
 ## Exact commands (inside this folder)
 ```bash
-python3 -m unittest discover -s tests -t .              # 14 gate tests, expected values = my answers
+python3 -m unittest discover -s tests -t .              # 18 tests: 14 for the gate (expected values = my answers), 4 for the claim check
 shasum -a 256 -c tests.frozen.sha256                    # test files unchanged since frozen
 python3 tools/run_wrong_versions.py                     # 10 deliberate bugs in the gate; each must fail a test
 
@@ -81,7 +81,11 @@ claude -p "$(cat review/prompt.txt)" --model opus --output-format json --tools "
 | `443db7a` | 03:29 | the S11 stop explained and its recount run on the saved files; the 10-document packet |
 | `36231c6` | 03:31 | **my review prediction, before the review** |
 | `dd4bb49` | 03:33 | the review (`claude -p`, opus, $0.393), saved raw |
-| *(final)* | | my judgments, Gap Account, brief, decision, sign-off. The hash goes in Canvas |
+| `de44047` | 03:38 | **my judgments of the 10 findings and my Gap Account** |
+| `67fe359` → `6d43333` | 03:41 | **findings #3 and #4, which I chose to fix:** tests first (4 fail), then the fix: a "live" claim must state its time, and a record older than 2 hours is contradicted. 18/18, 10/10 |
+| `610eab1` | 03:43 | **my re-runs:** final report 12/12 ("live as of 03:11 IST"); failure still caught; recovery 12/12 |
+| `6f48394` | 03:48 | **my brief, decision (NARROW), transfer reflection and sign-off** |
+| *(final)* | | my last FRICTIONAL entries, a fresh-clone check, hashes updated after rebasing onto the class repo. The hash goes in Canvas |
 
 ## Where each requirement is
 | Brief | File |
