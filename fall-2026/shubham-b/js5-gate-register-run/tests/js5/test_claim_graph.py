@@ -206,3 +206,16 @@ def test_claim_graph_imports_only_the_standard_library() -> None:
     src = (REPO / "scripts/claim_graph.py").read_text().splitlines()
     imports = [x for x in src if x.startswith(("import ", "from "))]
     assert not [x for x in imports if "job_search_agent" in x]
+
+
+def test_junit_record_counts_and_a_failure_is_not_all_passed(tmp_path: Path) -> None:
+    xml = (
+        '<testsuites><testsuite tests="1223" failures="{f}" errors="0" '
+        'time="31.481"/></testsuites>'
+    )
+    write(tmp_path, "ok.xml", xml.format(f=0))
+    write(tmp_path, "bad.xml", xml.format(f=1))
+    ok = cg.junit_summary(tmp_path, {"junit": "ok.xml"}, fake_git([]))
+    bad = cg.junit_summary(tmp_path, {"junit": "bad.xml"}, fake_git([]))
+    assert (ok["tests"], ok["all_passed"], ok["seconds"]) == ("1,223", "True", "31.48")
+    assert bad["all_passed"] == "False"

@@ -1,9 +1,9 @@
 {
   "schema": "js5.claim-graph/1",
-  "head": "df3b965",
+  "head": "7879d27",
   "counts": {
-    "supported": 10,
-    "unsupported": 3
+    "supported": 12,
+    "removed": 1
   },
   "claims": [
     {
@@ -68,7 +68,10 @@
         "changed": "0",
         "verified_at": "2026-12-13T21:18:14Z",
         "fingerprint_matches": "True",
-        "outcome": "ok"
+        "outcome": "ok",
+        "n_listed": "10",
+        "all_listed": "True",
+        "verified_time": "21:18:14"
       },
       "cited_in": []
     },
@@ -200,26 +203,52 @@
     },
     {
       "id": "C-11",
-      "text": "The full test suite passed: 1,215 tests.",
-      "records": [],
-      "status": "unsupported",
-      "why": "no record backs this claim",
+      "text": "The full test suite passed: 1,223 tests.",
+      "records": [
+        "data/js5/tests/pytest.xml"
+      ],
+      "status": "supported",
+      "why": "",
+      "recomputed": {
+        "tests": "1,223",
+        "all_passed": "True",
+        "skipped": "0",
+        "seconds": "31.48",
+        "run_at": "2026-12-13T16:52:24.831645-05:00"
+      },
       "cited_in": []
     },
     {
       "id": "C-12",
       "text": "An approval attempted from Claude Code's non-interactive shell was refused and recorded nothing.",
       "records": [],
-      "status": "unsupported",
-      "why": "no record backs this claim",
+      "status": "removed",
+      "removed": {
+        "by": "Shubham Bagwe",
+        "on": "2026-12-13",
+        "why": "The event occurred in Claude's scratch folder and has no committed project record. I am removing it rather than presenting an unverifiable event as evidence."
+      },
       "cited_in": []
     },
     {
       "id": "C-13",
-      "text": "Every shortlisted job is live.",
-      "records": [],
-      "status": "unsupported",
-      "why": "no record backs this claim",
+      "text": "All 10 postings in proposal P-20261213T211731Z were independently verified as listed at 21:18:14 UTC on December 13, 2026.",
+      "records": [
+        "data/js5/proposals/P-20261213T211731Z.json",
+        "data/js5/verifications/c6d420b16a68/2026-12-13T21-18-14+00-00.json"
+      ],
+      "status": "supported",
+      "why": "",
+      "recomputed": {
+        "listed": "10/10",
+        "changed": "0",
+        "verified_at": "2026-12-13T21:18:14Z",
+        "fingerprint_matches": "True",
+        "outcome": "ok",
+        "n_listed": "10",
+        "all_listed": "True",
+        "verified_time": "21:18:14"
+      },
       "cited_in": []
     }
   ],

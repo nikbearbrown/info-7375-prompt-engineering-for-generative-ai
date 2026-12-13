@@ -28,6 +28,7 @@ import json
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET  # noqa: N817
 from collections.abc import Callable
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -116,6 +117,9 @@ def proposal_listed(root: Path, a: Json, git: Git) -> Json:
             fp == prop["fingerprint"] == ver["fingerprint_recomputed"]
         ),
         "outcome": ver["outcome"],
+        "n_listed": str(len(listed)),
+        "all_listed": str(len(listed) == len(keys)),
+        "verified_time": ver["verified_at_utc"][11:19],
     }
 
 
@@ -231,6 +235,23 @@ def failure_run(root: Path, a: Json, git: Git) -> Json:
     }
 
 
+def junit_summary(root: Path, a: Json, git: Git) -> Json:
+    """Counts from a saved pytest JUnit XML file (the test run's own record)."""
+    tree = ET.parse(root / a["junit"])  # noqa: S314 - our own committed file
+    suite = tree.getroot().find("testsuite")
+    if suite is None:
+        raise ValueError("no <testsuite> in the JUnit file")
+    n = int(suite.get("tests", "0"))
+    bad = sum(int(suite.get(k, "0")) for k in ("failures", "errors"))
+    return {
+        "tests": f"{n:,}",
+        "all_passed": str(n > 0 and bad == 0),
+        "skipped": suite.get("skipped", "0"),
+        "seconds": f"{float(suite.get('time', '0')):.2f}",
+        "run_at": suite.get("timestamp", ""),
+    }
+
+
 CHECKS: dict[str, Callable[[Path, Json, Git], Json]] = {
     f.__name__: f
     for f in (
@@ -241,6 +262,7 @@ CHECKS: dict[str, Callable[[Path, Json, Git], Json]] = {
         eval_summary,
         committed_before,
         failure_run,
+        junit_summary,
     )
 }
 
@@ -261,7 +283,13 @@ def judge(root: Path, claim: Json, tracked: set[str], git: Git) -> Json:
         return {**node, "status": "unsupported", "why": f"not committed: {untracked}"}
     try:
         got = CHECKS[claim["check"]](root, claim.get("args", {}), git)
-    except (OSError, KeyError, ValueError, subprocess.CalledProcessError) as e:
+    except (
+        OSError,
+        KeyError,
+        ValueError,
+        ET.ParseError,
+        subprocess.CalledProcessError,
+    ) as e:
         return {**node, "status": "unsupported", "why": f"record unreadable: {e!r}"}
     want = claim["expect"]
     wrong = {k: got.get(k) for k in want if got.get(k) != want[k]}
