@@ -16,6 +16,19 @@ from jobwatch.errors import PolicyDenied
 from tests.fakes import ANTHROPIC_URL, DATABRICKS_URL, LINEAR_URL
 
 APPROVED = (ANTHROPIC_URL, DATABRICKS_URL, LINEAR_URL)
+# Capture request C1's nine addresses, in its order (approvals/REQUEST-C1.md), approved by the
+# student on 2026-12-13 (approvals/APPROVALS.md).
+C1_URLS = (
+    "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",
+    "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true",
+    "https://api.ashbyhq.com/posting-api/job-board/linear",
+    "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+    "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=true",
+    "https://boards-api.greenhouse.io/v1/boards/hubspotjobs/jobs?content=true",
+    "https://boards-api.greenhouse.io/v1/boards/realtimeboardglobal/jobs?content=true",
+    "https://api.ashbyhq.com/posting-api/job-board/openai",
+    "https://api.ashbyhq.com/posting-api/job-board/notion",
+)
 
 
 class PolicyTestCase(unittest.TestCase):
@@ -116,7 +129,7 @@ class BoardTest(unittest.TestCase):
                          "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true")
         self.assertEqual(Board("ashby", "linear").url, "https://api.ashbyhq.com/posting-api/job-board/linear")
         self.assertEqual(Board("greenhouse", "anthropic").name, "greenhouse/anthropic")
-        self.assertEqual([b.url for b in CAPTURE_BOARDS], [ANTHROPIC_URL, DATABRICKS_URL, LINEAR_URL])
+        self.assertEqual([b.url for b in CAPTURE_BOARDS], list(C1_URLS))
         for ats, slug in (("lever", "x"), ("greenhouse", "a/b"), ("greenhouse", "../x"), ("ashby", "")):
             with self.subTest(ats=ats, slug=slug):
                 with self.assertRaises(ValueError):

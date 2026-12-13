@@ -17,3 +17,4 @@ Each log starts with the exact command, run from this folder, followed by its ou
 | [2026-12-13-transport-GREEN.txt](2026-12-13-transport-GREEN.txt) | Task 7: the whole suite, after the model transport, saved replies and replay | 100 tests, OK |
 | [2026-12-13-labelpage-RED.txt](2026-12-13-labelpage-RED.txt) | Task 8: `tests/test_fp_labelpage.py`, before `fineprint/labelpage.py` and `labels/schema.json` existed | 1 error (ModuleNotFoundError), as expected |
 | [2026-12-13-labelpage-GREEN.txt](2026-12-13-labelpage-GREEN.txt) | Task 8: the whole suite, after the blind labelling page and the label template | 106 tests, OK |
+| [2026-12-13-c1-boards-RED.txt](2026-12-13-c1-boards-RED.txt) | C1: `tests/test_fp_policy.py` expects the nine C1 addresses, before `fineprint/boards.py` lists them | 1 failure (the lists differ), as expected |
