@@ -1,0 +1,16 @@
+started 2026-12-13T18:37:45Z (13:37:45 EST)
+$ python3 -B -m fineprint collect --run-id 2026-12-13-capture-1 --approve 2026-12-13-capture-1:9
+collect 2026-12-13-capture-1: finished: every board was usable
+  greenhouse/anthropic             usable         HTTP 200  718 postings
+  greenhouse/databricks            usable         HTTP 200  802 postings
+  ashby/linear                     usable         HTTP 200  30 postings
+  greenhouse/stripe                usable         HTTP 200  731 postings
+  greenhouse/figma                 usable         HTTP 200  147 postings
+  greenhouse/hubspotjobs           usable         HTTP 200  51 postings
+  greenhouse/realtimeboardglobal   usable         HTTP 200  11 postings
+  ashby/openai                     usable         HTTP 200  904 postings
+  ashby/notion                     usable         HTTP 200  172 postings
+  used 9 of 9 approved requests, 12.06 s
+  evidence: runs/2026-12-13-capture-1/results.md, runs/2026-12-13-capture-1/trace.json, runs/2026-12-13-capture-1/raw/
+exit=0
+ended 2026-12-13T18:37:57Z (13:37:57 EST)

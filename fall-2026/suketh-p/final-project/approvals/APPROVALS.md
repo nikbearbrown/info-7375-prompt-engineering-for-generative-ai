@@ -18,4 +18,8 @@ Every live step and every gate decision needs the student's approval, given in t
 - C1's other parts are Claude Code's, stated in C1: the run ID, the time limits, the seed, and which earlier folders count as seen.
 - The reply does not cover any other request, a lookup of any posting's own page, or any Claude call.
 
-**Ran:** not yet. The run waits for the fixes from the code review of the capture command.
+**Ran:** 2026-12-13, 13:37:45 to 13:37:57 EST, on commit `fdc54122`, with the command C1 names. The review of the capture command found nothing critical. Its one fix for the capture, lowercase slugs, was in before the run.
+- All nine boards answered HTTP 200 with a job list: 9 of 9 approved requests, in 12.06 s.
+- Postings per board: Anthropic 718, Databricks 802, Linear 30, Stripe 731, Figma 147, HubSpot 51, Miro 11, OpenAI 904, Notion 172. That is 3,566 in all.
+- Record: `runs/2026-12-13-capture-1/` (results.md, trace.json, raw/) and the console output in `evidence/live/2026-12-13-capture-1-console.txt`.
+- No other request was sent, and no Claude call was made.
