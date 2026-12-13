@@ -1,14 +1,14 @@
 # APPROVAL.md
 
-Written by Siddi Kommuri on 2026-12-13, before any gate code existed. Claude asked the questions; every answer below is Siddi's, saved verbatim as typed in chat.
+Written by Siddi Kommuri on 2026-12-13 between 06:10 and 06:14 ET (the commit is 7a896a78 at 06:14:10), before any gate code existed. Claude asked the questions; every answer below is Siddi's, saved verbatim as typed in chat.
 
 ## 1. The proposal
 
-**What is approved (answered ~06:10 ET):**
+**What is approved:**
 
 I would choose B — approving the shortlist together with the evidence supporting each posting. This ensures that every job Jordan sees has been checked against the eligibility rules, location, and liveness status rather than just matching keywords. If I chose A, Jordan could waste time pursuing jobs that are already closed, have location restrictions, or don't actually meet the requirements.
 
-**Scope (answered ~06:13 ET):**
+**Scope:**
 
 I choose one approval per run, covering the complete shortlist from Stripe (Greenhouse), Notion (Ashby), and Canva (SmartRecruiters). This keeps all three boards under one consistent review, and every new run requires a separate approval.
 
@@ -16,7 +16,7 @@ I choose one approval per run, covering the complete shortlist from Stripe (Gree
 
 My approval expires after 24 hours, even if the shortlist has not changed. Job postings can close or change quickly, so a 24-hour limit helps prevent Jordan from relying on outdated opportunities. Once it expires, the agent must request a fresh approval before proceeding.
 
-## 2. The approval predicate (answered ~06:16 ET)
+## 2. The approval predicate
 
 **What has to be true for a "yes" to count?**
 
@@ -30,7 +30,7 @@ Only I, as the human owner of the agent, am allowed to approve the shortlist. Jo
 
 An approval becomes invalid after 24 hours, if any posting changes or becomes unavailable, if the shortlist fingerprint changes, or if the boards in scope change. I can also revoke my approval at any time, and the agent must request a fresh approval before proceeding.
 
-## 3. The fingerprint (answered ~06:20 ET)
+## 3. The fingerprint
 
 **Which parts of the proposal does the fingerprint cover?**
 
@@ -58,11 +58,11 @@ The gate should escalate questions involving legal eligibility, work authorizati
 
 One important implementation detail: Notion/Ashby postings cannot receive a confirmed-live status using the available JS4 lookup capability. Therefore, the gate should treat their liveness as unknown rather than silently treating them as live. This is important to preserve the honesty of the approval record.
 
-**Notion's unknown liveness (answered ~06:24 ET, after Claude pointed out that unknown → defer means every Notion posting is deferred):**
+**Notion's unknown liveness (after Claude pointed out that unknown → defer means every Notion posting is deferred):**
 
 I accept that Notion postings will remain deferred until their liveness can be independently verified. I would rather miss an opportunity temporarily than send Jordan a job recommendation that I cannot confirm is still available.
 
-## 5. The evaluation set (answered ~06:24 ET)
+## 5. The evaluation set
 
 **Dead posting**
 
@@ -80,7 +80,7 @@ A keyword-only match is a posting that contains terms such as AI, machine learni
 
 I consider a skip rate of 60–75% healthy for Jordan's search. A selective agent should prioritize genuine eligibility and job relevance over producing a large shortlist just to appear productive.
 
-## 6. The attention budget (answered ~06:24 ET)
+## 6. The attention budget
 
 **Review capacity**
 
