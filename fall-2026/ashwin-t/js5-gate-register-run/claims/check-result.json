@@ -1,0 +1,174 @@
+{
+ "claims": [
+  {
+   "claim": "The earlier real collection (JS4, 2026-12-06T18:57:28Z) saw klaviyo 131 and hubspotjobs 63 postings.",
+   "detail": "all found",
+   "id": "C1",
+   "records": [
+    "runs/2026-12-13T18-56-41Z-live/baseline-memory.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "The first JS5 live run (2026-12-13T18:56:41Z) saw klaviyo 126 and hubspotjobs 51.",
+   "detail": "all found",
+   "id": "C2",
+   "records": [
+    "runs/2026-12-13T18-56-41Z-live/report.md"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "Since Dec 6, 35 remembered postings were not observed (klaviyo 12, hubspotjobs 23) and 18 were new (7, 11).",
+   "detail": "all found",
+   "id": "C3",
+   "records": [
+    "runs/2026-12-13T18-56-41Z-live/report.md"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "Two of the unobserved hubspotjobs postings returned HTTP 404 when rechecked one by one.",
+   "detail": "all found",
+   "id": "C4",
+   "records": [
+    "runs/2026-12-13T18-56-41Z-live/report.md"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "The inherited filter kept 1 of 177 postings in the first JS5 run.",
+   "detail": "1 KEEP of 177",
+   "id": "C5",
+   "records": [
+    "runs/2026-12-13T18-56-41Z-live/decisions.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "On the 14-item evaluation set the agent skipped 11 (78.6%); Ashwin's blind labels expected 12.",
+   "detail": "all found",
+   "id": "C6",
+   "records": [
+    "eval/RESULT.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "The agent disagreed with Ashwin's labels on P1, P2 (kept, labeled SKIP) and E6 (skipped, labeled KEEP).",
+   "detail": "all found",
+   "id": "C7",
+   "records": [
+    "eval/RESULT.md"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "Ashwin approved the first proposal, fingerprint 3236ffbc..., at 19:13:11Z.",
+   "detail": "1 matching event(s)",
+   "id": "C8",
+   "records": [
+    "approvals/gate-log.jsonl"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "The SIMULATED 404 at the pre-release check was caught: the fingerprint still matched, release exited 2, nothing was released.",
+   "detail": "all found",
+   "id": "C9",
+   "records": [
+    "failure/simulated-404-8041054003-2026-12-13T19-13-34Z/trigger-result.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "The trigger left the real gate log and run folder unchanged.",
+   "detail": "all found",
+   "id": "C10",
+   "records": [
+    "failure/simulated-404-8041054003-2026-12-13T19-13-34Z/trigger-result.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "Recovery needed a new proposal (fingerprint fc3984e4...) and a new approval (19:20:56Z).",
+   "detail": "1 matching event(s)",
+   "id": "C11",
+   "records": [
+    "approvals/gate-log.jsonl"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "Every released posting was rechecked live at release (HTTP 200) and matched the approved proposal.",
+   "detail": "all found",
+   "id": "C12",
+   "records": [
+    "runs/2026-12-13T19-14-09Z-live/release-2026-12-13T19-21-31Z/release-result.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "Changing one posting's pay text (PLANTED, in a copy) refused the old yes at approve and at release.",
+   "detail": "all found",
+   "id": "C13",
+   "records": [
+    "evidence/fingerprint-change-8041054003-2026-12-13T19-25-20Z/change-result.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "The released posting's sponsorship is unknown: the posting has no sponsorship or work-authorization wording.",
+   "detail": "all found",
+   "id": "C14",
+   "records": [
+    "runs/2026-12-13T19-14-09Z-live/released-shortlist.md"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "No model was called at runtime in either JS5 live run.",
+   "detail": "all found",
+   "id": "C15",
+   "records": [
+    "runs/2026-12-13T19-14-09Z-live/manifest.json",
+    "runs/2026-12-13T18-56-41Z-live/manifest.json"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "Every network request in the JS5 runs and the release went to boards-api.greenhouse.io.",
+   "detail": "13 requests, 0 elsewhere",
+   "id": "C16",
+   "records": [
+    "runs/2026-12-13T18-56-41Z-live/trace.jsonl",
+    "runs/2026-12-13T19-14-09Z-live/trace.jsonl",
+    "runs/2026-12-13T19-14-09Z-live/release-2026-12-13T19-21-31Z/trace.jsonl"
+   ],
+   "result": "supported"
+  },
+  {
+   "claim": "The released posting is still accepting applications.",
+   "detail": "HTTP 200 means the board still lists it, not that anyone is hiring; no record can show this.",
+   "id": "C17",
+   "records": [],
+   "result": "unsupported"
+  },
+  {
+   "claim": "The Claude Code transcripts will be deleted after grading (REGISTER.md R1).",
+   "detail": "A future intention; no record exists yet.",
+   "id": "C18",
+   "records": [],
+   "result": "unsupported"
+  }
+ ],
+ "links": [],
+ "ok": true,
+ "removed": [
+  {
+   "claim": "REGISTER.md and CONTROLLED-FAILURE.md: Ashwin's text was \"typed ... shortly before 14:10 ET\".",
+   "id": "O1",
+   "why": "No record supported 14:10. The record is the commit time, 14:06:30 ET (15cf41ca). Removed and replaced by \"14:07\" in 87bf42c0 and 11ab4839."
+  }
+ ]
+}
