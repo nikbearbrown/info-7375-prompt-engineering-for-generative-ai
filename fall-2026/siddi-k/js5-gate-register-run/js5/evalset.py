@@ -46,7 +46,11 @@ def run(out_name: str, log=print) -> dict:
             p = {"board": "SYNTHETIC", "id": it["id"], "system": None, "title": it["title"],
                  "location": {"name": it["location"], "country": None, "remote": None, "other": []},
                  "text_format": "text", "text": it["text"]}
-            lv = {"verdict": "seeded_live", "at": None, "reason": "synthetic: no real posting to look up"}
+            # A synthetic item may carry a SEEDED liveness (e.g. Siddi's SYN-01, "confirmed gone"); otherwise it is
+            # taken as live, so the judges are tested rather than letting "unknown" skip it for free.
+            seeded = it.get("seeded_liveness", "live")
+            lv = {"verdict": "seeded_" + seeded, "at": None,
+                  "reason": f"synthetic: no real posting to look up; liveness SEEDED as {seeded!r}"}
         else:
             p = known.get(it["key"])
             if p is None:
@@ -61,7 +65,7 @@ def run(out_name: str, log=print) -> dict:
         item = {"key": f"{p['board']}:{p['id']}", "title": p["title"], "location": p["location"]["name"],
                 "rules_verdict": ev["verdict"], "rules_score": ev.get("score"),
                 "claude_verdict": ans["verdict"] if ans else None,
-                "liveness": "live" if lv["verdict"] == "seeded_live" else lv["verdict"],
+                "liveness": lv["verdict"].removeprefix("seeded_"),
                 "liveness_checked_at": lv["at"], "escalation_text": gate.escalation_text(readable_text(p))}
         status, reason = gate.classify(item, gcfg)
         rows.append({**it, "rules_verdict": ev["verdict"], "rules_reasons": ev.get("reasons"),
