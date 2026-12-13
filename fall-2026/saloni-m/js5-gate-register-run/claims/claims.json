@@ -1,0 +1,231 @@
+{
+ "_comment": "CLAIMS.md. Each claim names the evaluator in js5/claims_check.py that recomputes it from the records listed. 'expect' is the value the report states.",
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "The live run on 2026-12-13 evaluated 1,769 postings from 3 boards.",
+   "evaluator": "live_count",
+   "args": {
+    "run": "out/runs/20261213T151540Z-live2"
+   },
+   "expect": 1769,
+   "records": [
+    "out/runs/20261213T151540Z-live2/decisions.jsonl"
+   ]
+  },
+  {
+   "id": "C2",
+   "claim": "It skipped 97.46% of what it evaluated.",
+   "evaluator": "live_skip_rate",
+   "args": {
+    "run": "out/runs/20261213T151540Z-live2"
+   },
+   "expect": 0.9746,
+   "records": [
+    "out/runs/20261213T151540Z-live2/decisions.jsonl"
+   ]
+  },
+  {
+   "id": "C3",
+   "claim": "1,686 were skipped by the filter.",
+   "evaluator": "live_count",
+   "args": {
+    "run": "out/runs/20261213T151540Z-live2",
+    "outcome": "skip",
+    "stage": "filter"
+   },
+   "expect": 1686,
+   "records": [
+    "out/runs/20261213T151540Z-live2/decisions.jsonl"
+   ]
+  },
+  {
+   "id": "C4",
+   "claim": "38 were skipped by the eligibility check (location or authorization).",
+   "evaluator": "live_count",
+   "args": {
+    "run": "out/runs/20261213T151540Z-live2",
+    "outcome": "skip",
+    "stage": "eligibility"
+   },
+   "expect": 38,
+   "records": [
+    "out/runs/20261213T151540Z-live2/decisions.jsonl"
+   ]
+  },
+  {
+   "id": "C5",
+   "claim": "On the 111-case evaluation set the agent skipped 76.58%.",
+   "evaluator": "eval_value",
+   "args": {
+    "file": "out/eval/results-20261213T151540Z.json",
+    "key": "skip_rate"
+   },
+   "expect": 0.7658,
+   "records": [
+    "out/eval/results-20261213T151540Z.json"
+   ]
+  },
+  {
+   "id": "C6",
+   "claim": "It kept 13 evaluation cases it should have skipped (leaks).",
+   "evaluator": "eval_value",
+   "args": {
+    "file": "out/eval/results-20261213T151540Z.json",
+    "key": "leaks"
+   },
+   "expect": 13,
+   "records": [
+    "out/eval/results-20261213T151540Z.json"
+   ]
+  },
+  {
+   "id": "C7",
+   "claim": "Every leak passed both the filter and the eligibility check: no single stage is to blame.",
+   "evaluator": "eval_value",
+   "args": {
+    "file": "out/eval/results-20261213T151540Z.json",
+    "key": "leak_stages"
+   },
+   "expect": [
+    "kept"
+   ],
+   "records": [
+    "out/eval/results-20261213T151540Z.json"
+   ]
+  },
+  {
+   "id": "C8",
+   "claim": "8 of the 13 leaks are SYNTHETIC cases built to fool the agent.",
+   "evaluator": "eval_value",
+   "args": {
+    "file": "out/eval/results-20261213T151540Z.json",
+    "key": "synthetic_leaks"
+   },
+   "expect": 8,
+   "records": [
+    "out/eval/results-20261213T151540Z.json",
+    "eval/adversarial.json"
+   ]
+  },
+  {
+   "id": "C9",
+   "claim": "All 10 dead postings returned 404 to a fresh GET on 2026-12-13.",
+   "evaluator": "eval_value",
+   "args": {
+    "file": "out/eval/results-20261213T151540Z.json",
+    "key": "dead_gone_by_fresh_get"
+   },
+   "expect": 10,
+   "records": [
+    "out/eval/results-20261213T151540Z.json"
+   ]
+  },
+  {
+   "id": "C10",
+   "claim": "Every item in the proposal was live when the proposal was made.",
+   "evaluator": "t0_all_live",
+   "args": {
+    "proposal": "out/proposals/P-20261213T151540Z-live2-1.json"
+   },
+   "expect": true,
+   "records": [
+    "out/proposals/P-20261213T151540Z-live2-1.json",
+    "out/runs/20261213T151540Z-live2/liveness_t0.jsonl"
+   ]
+  },
+  {
+   "id": "C11",
+   "claim": "Only 4 of those 8 liveness records come from a check independent of discovery (the other 4 are presence in the same Ashby list).",
+   "evaluator": "t0_independent_count",
+   "args": {
+    "proposal": "out/proposals/P-20261213T151540Z-live2-1.json"
+   },
+   "expect": 4,
+   "records": [
+    "out/proposals/P-20261213T151540Z-live2-1.json"
+   ]
+  },
+  {
+   "id": "C12",
+   "claim": "The proposal's fingerprint recomputes from the file.",
+   "evaluator": "proposal_fingerprint_ok",
+   "args": {
+    "proposal": "out/proposals/P-20261213T151540Z-live2-1.json"
+   },
+   "expect": true,
+   "records": [
+    "out/proposals/P-20261213T151540Z-live2-1.json"
+   ]
+  },
+  {
+   "id": "C13",
+   "claim": "A changed or removed posting does not ride on an old approval; a changed score does not matter.",
+   "evaluator": "demo_steps",
+   "args": {
+    "pattern": "out/demo/fingerprint-demo-*.json"
+   },
+   "expect": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "records": [
+    "out/demo/fingerprint-demo-*.json"
+   ]
+  },
+  {
+   "id": "C14",
+   "claim": "The offline tests pass.",
+   "evaluator": "tests_pass",
+   "args": {},
+   "expect": true,
+   "records": [
+    "tests/test_js5.py"
+   ]
+  },
+  {
+   "id": "C15",
+   "claim": "Every shortlisted job is live at the time it is exported to the tracker.",
+   "evaluator": "a9_all_live_at_use",
+   "args": {
+    "pattern": "out/act/exported-*.json"
+   },
+   "expect": true,
+   "records": [
+    "out/act/exported-*.json"
+   ]
+  },
+  {
+   "id": "C16",
+   "claim": "The shortlist that was exported was approved by Saloni.",
+   "evaluator": "approval_by",
+   "args": {
+    "pattern": "out/approvals/*--approve--*.json"
+   },
+   "expect": "Saloni M",
+   "records": [
+    "out/approvals/*--approve--*.json"
+   ]
+  },
+  {
+   "id": "C17",
+   "claim": "The reviewer read every item before approving.",
+   "evaluator": "none",
+   "args": {},
+   "expect": null,
+   "records": []
+  },
+  {
+   "id": "C18",
+   "claim": "\"On the separate 111-case evaluation set the filter had 13 leaks and 14 misses\" (Claude's draft report, out/claims/claude-draft-report-20261213T151821Z.json)",
+   "status": "removed",
+   "records": [
+    "out/eval/results-20261213T151540Z.json"
+   ],
+   "why": "orphan as worded: the evaluation record attributes each outcome to a stage, and every leak has stage 'kept' (it passed the filter AND the eligibility check; C7). Nothing in the record says the filter alone leaked 13. Removed; replaced by C6 and C7."
+  }
+ ]
+}

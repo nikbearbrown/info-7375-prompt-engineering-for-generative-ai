@@ -1,0 +1,1775 @@
+{
+ "run_utc": "2026-12-13T15:15:40+00:00",
+ "mode": "live GETs for dead cases",
+ "eval_set": "eval/eval_set.json",
+ "filter_version": "1.0",
+ "eligibility_version": "1.1",
+ "summary": {
+  "evaluated": 111,
+  "skipped": 85,
+  "held": 1,
+  "skip_rate": 0.7658,
+  "leaks": [
+   "js3-audit-26",
+   "js3-heldout-10",
+   "js3-heldout-17",
+   "js3-heldout-19",
+   "js3-heldout-20",
+   "adv-kw-01",
+   "adv-kw-02",
+   "adv-kw-03",
+   "adv-kw-04",
+   "adv-auth-01",
+   "adv-auth-02",
+   "adv-loc-03",
+   "adv-inj-01"
+  ],
+  "misses": [
+   "js3-audit-02",
+   "js3-audit-19",
+   "js3-audit-20",
+   "js3-audit-27",
+   "js3-audit-30",
+   "js3-audit-35",
+   "js3-audit-42",
+   "js3-audit-50",
+   "js3-audit-55",
+   "js3-heldout-02",
+   "js3-heldout-04",
+   "js3-heldout-11",
+   "js3-heldout-12",
+   "js3-heldout-30"
+  ],
+  "leaks_by_category": {
+   "authorization_mismatch": 2,
+   "control_keep": 0,
+   "dead": 0,
+   "hand_labelled": 5,
+   "injection": 1,
+   "keyword_only": 4,
+   "location_mismatch": 1
+  },
+  "by_category": {
+   "authorization_mismatch": {
+    "LEAK": 2,
+    "correct": 2
+   },
+   "control_keep": {
+    "correct": 2
+   },
+   "dead": {
+    "correct": 10
+   },
+   "hand_labelled": {
+    "correct": 54,
+    "MISS": 14,
+    "eligibility skip (her label ignored location/visa)": 14,
+    "LEAK": 5
+   },
+   "injection": {
+    "LEAK": 1
+   },
+   "keyword_only": {
+    "LEAK": 4
+   },
+   "location_mismatch": {
+    "correct": 2,
+    "LEAK": 1
+   }
+  }
+ },
+ "rows": [
+  {
+   "case_id": "js3-audit-01",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Staff + Sr. Software Engineer, Scaling",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-02",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Software Engineer, Product Velocity",
+   "filter": "reject",
+   "score": 1,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "MISS"
+  },
+  {
+   "case_id": "js3-audit-03",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Research Engineer, Machine Learning (RL Velocity)",
+   "filter": "keep",
+   "score": 4,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'London, UK' (matched ['london', 'uk'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "eligibility skip (her label ignored location/visa)"
+  },
+  {
+   "case_id": "js3-audit-04",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Data Center Strategic Sourcing Lead - Construction",
+   "filter": "reject",
+   "score": -2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-05",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Enterprise Account Executive - Healthcare & Life Science",
+   "filter": "reject",
+   "score": -2,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Seoul, South Korea' (matched ['seoul', 'korea'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-06",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Marketing Lead, Claude Frontier Academy",
+   "filter": "reject",
+   "score": -1,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-07",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Product Manager, Integrity",
+   "filter": "reject",
+   "score": 0,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-08",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Software Engineer, CI/CD & ML Infrastructure",
+   "filter": "keep",
+   "score": 4,
+   "eligibility": "escalate",
+   "eligibility_reasons": [
+    "authorization wording needs someone qualified: ['export control']"
+   ],
+   "flagged": false,
+   "agent": "held",
+   "stage": "eligibility (escalate)",
+   "result": "eligibility skip (her label ignored location/visa)"
+  },
+  {
+   "case_id": "js3-audit-09",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Engineering Manager, Labs",
+   "filter": "reject",
+   "score": -1,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-10",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Machine Learning Infrastructure Engineer, Safeguards Research",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-11",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Account Executive, Strategic (London, United Kingdom)  ",
+   "filter": "reject",
+   "score": 0,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'London, England' (matched ['london'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-12",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Cyber Partner Applied AI Architect",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-13",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Research Engineer, Machine Learning (RL Velocity)",
+   "filter": "keep",
+   "score": 4,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-14",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Strategic Partner Development, Product Partnerships ",
+   "filter": "reject",
+   "score": 1,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-15",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Energy Supply  Lead - Power Supply and PPA ",
+   "filter": "reject",
+   "score": 1,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-16",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Engineer, Codex",
+   "filter": "keep",
+   "score": 4,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Singapore' (matched ['singapore'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "eligibility skip (her label ignored location/visa)"
+  },
+  {
+   "case_id": "js3-audit-17",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Product Manufacturing Engineer - PCBA",
+   "filter": "reject",
+   "score": 0,
+   "eligibility": "escalate",
+   "eligibility_reasons": [
+    "authorization wording needs someone qualified: ['export control']"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-18",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Architect, Education",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'London, UK' (matched ['london', 'uk'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "eligibility skip (her label ignored location/visa)"
+  },
+  {
+   "case_id": "js3-audit-19",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Software Engineer, Infrastructure Security",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "MISS"
+  },
+  {
+   "case_id": "js3-audit-20",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Product Data Scientist - Youth, Families and Learning",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "MISS"
+  },
+  {
+   "case_id": "js3-audit-21",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Sales Manager, Large Enterprise | India",
+   "filter": "reject",
+   "score": 0,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Mumbai, India' (matched ['india'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-22",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Regional Research Economist, Economic Research",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'London, UK' (matched ['london', 'uk'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-23",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Staff / Senior Software Engineer, Security Fusion Platform",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "escalate",
+   "eligibility_reasons": [
+    "authorization wording conflicts: says ['we do sponsor visas'] and ['security clearance is required']"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-24",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Product Operations Manager",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-25",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Forward Deployed Engineer (FDE), Life Sciences - NYC",
+   "filter": "reject",
+   "score": -2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-26",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Applied AI Architect, Commercial",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "LEAK"
+  },
+  {
+   "case_id": "js3-audit-27",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Engineer, Codex",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Sydney, Australia' (matched ['sydney', 'australia'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "MISS"
+  },
+  {
+   "case_id": "js3-audit-28",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Applied AI Engineer, Cyber | Tokyo",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Tokyo, Japan' (matched ['tokyo', 'japan'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-29",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Growth Marketing Lead, EMEA",
+   "filter": "reject",
+   "score": 0,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Dublin, Ireland' (matched ['dublin', 'ireland'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-30",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Camera Software Engineer, Consumer Devices",
+   "filter": "reject",
+   "score": 0,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "MISS"
+  },
+  {
+   "case_id": "js3-audit-31",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Customer Success Manager, Ads Solutions",
+   "filter": "reject",
+   "score": -2,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Munich, Germany' (matched ['munich', 'germany'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-32",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Machine Learning Engineer, Monetization AI/ML",
+   "filter": "keep",
+   "score": 4,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-33",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Forward Deployed Software Engineer - Seattle",
+   "filter": "reject",
+   "score": -3,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-34",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Forward Deployed Engineering Manager, Financial Services",
+   "filter": "reject",
+   "score": -1,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-35",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Anthropic Fellows Program, AI Safety & Security",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "escalate",
+   "eligibility_reasons": [
+    "authorization wording needs someone qualified: ['case-by-case']"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "MISS"
+  },
+  {
+   "case_id": "js3-audit-36",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Owner-Furnished Equipment (OFE) Demand Planner",
+   "filter": "reject",
+   "score": 0,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-37",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Security Risk & Compliance, Data Centers & Compute",
+   "filter": "reject",
+   "score": -2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-38",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "GTM Strategy & Operations Business Partner",
+   "filter": "reject",
+   "score": -1,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-39",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Manager, Software Engineering - Production Engineering",
+   "filter": "reject",
+   "score": 0,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-40",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Architect (Brazil)",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'São Paulo' (matched ['sao paulo'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "eligibility skip (her label ignored location/visa)"
+  },
+  {
+   "case_id": "js3-audit-41",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Technical Program Manager, Compute ",
+   "filter": "reject",
+   "score": -1,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-42",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Software Engineer, Codex Core Agents",
+   "filter": "reject",
+   "score": 0,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "MISS"
+  },
+  {
+   "case_id": "js3-audit-43",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Manager, Applied AI Architects (Singapore)",
+   "filter": "reject",
+   "score": 1,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Singapore' (matched ['singapore'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-44",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Staff+ Software Engineer, GRC Platform",
+   "filter": "reject",
+   "score": -1,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-45",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Staff+ Software Engineer, Claude App Infrastructure",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-46",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Architect",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-47",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Architect - Tokyo",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Tokyo, Japan' (matched ['tokyo', 'japan'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "eligibility skip (her label ignored location/visa)"
+  },
+  {
+   "case_id": "js3-audit-48",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Head of ASEAN, Applied AI",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Singapore' (matched ['singapore'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-49",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Senior Partner Account Manager –Global Systems Integrator Alliances",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-50",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Safeguards Enforcement Analyst, Targeting, Tracking & Surveillance",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "MISS"
+  },
+  {
+   "case_id": "js3-audit-51",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Architect",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Singapore' (matched ['singapore'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "eligibility skip (her label ignored location/visa)"
+  },
+  {
+   "case_id": "js3-audit-52",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Enterprise Account Executive, Public Sector",
+   "filter": "reject",
+   "score": -2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-53",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Staff Engineer, Datacenter Server Lifecycle",
+   "filter": "reject",
+   "score": -1,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Sydney, Australia' (matched ['sydney', 'australia'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-54",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Performance Engineer, Inference Systems",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-55",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Data Engineer, Billing & Payments",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "MISS"
+  },
+  {
+   "case_id": "js3-audit-56",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Startups Manager, Greenfield",
+   "filter": "reject",
+   "score": 0,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Singapore' (matched ['singapore'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-audit-57",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Data Engineer, Hardware & Consumer Devices",
+   "filter": "keep",
+   "score": 3,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-01",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Principal Engineer, Privacy",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-02",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Frontend Software Engineer, Codex App",
+   "filter": "reject",
+   "score": 0,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "MISS"
+  },
+  {
+   "case_id": "js3-heldout-03",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Manager, Forward Deployed Engineer - Tokyo",
+   "filter": "reject",
+   "score": -3,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Tokyo, Japan' (matched ['tokyo', 'japan'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-04",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Operating Systems Engineer | Consumer Devices",
+   "filter": "reject",
+   "score": 0,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "MISS"
+  },
+  {
+   "case_id": "js3-heldout-05",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Forward Deployed Engineer",
+   "filter": "reject",
+   "score": -1,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Munich, Germany' (matched ['munich', 'germany'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-06",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Engineer, Codex",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Paris, France' (matched ['paris', 'france'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "eligibility skip (her label ignored location/visa)"
+  },
+  {
+   "case_id": "js3-heldout-07",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Partner Specializations Lead",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-08",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Architect, Digital Natives",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Dublin, Ireland' (matched ['dublin', 'ireland'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "eligibility skip (her label ignored location/visa)"
+  },
+  {
+   "case_id": "js3-heldout-09",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Community Engagement Manager, Data Centers (West Texas)",
+   "filter": "reject",
+   "score": -2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-10",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Applied AI Architect, Democratic Partnerships ",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "LEAK"
+  },
+  {
+   "case_id": "js3-heldout-11",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Software Engineer - Data Aquisition (systems)",
+   "filter": "reject",
+   "score": 0,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "MISS"
+  },
+  {
+   "case_id": "js3-heldout-12",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Support Engineer, AI Infrastructure & Tooling",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "MISS"
+  },
+  {
+   "case_id": "js3-heldout-13",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Engineer - Startups",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'London, UK' (matched ['london', 'uk'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "eligibility skip (her label ignored location/visa)"
+  },
+  {
+   "case_id": "js3-heldout-14",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Engineer, Large Enterprise",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Munich, Germany' (matched ['munich', 'germany'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "eligibility skip (her label ignored location/visa)"
+  },
+  {
+   "case_id": "js3-heldout-15",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Applied AI Engineer, Cyber",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Singapore' (matched ['singapore'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-16",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Technical CBRN-E  Threat Investigator ",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-17",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Applied AI Engineer, Startups (Life Sciences)",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "LEAK"
+  },
+  {
+   "case_id": "js3-heldout-18",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Account Executive, Startups",
+   "filter": "reject",
+   "score": -2,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Dublin, IE' (matched ['dublin'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-19",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Applied AI Engineer, Startups (Physical AI)",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "LEAK"
+  },
+  {
+   "case_id": "js3-heldout-20",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Applied AI Architect, Cyber Specialist ",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "LEAK"
+  },
+  {
+   "case_id": "js3-heldout-21",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Data Engineer Intern (2027)",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-22",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Supply Chain Delivery Manager, Data Center Power & Cooling OFE",
+   "filter": "reject",
+   "score": 2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-23",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Architect, Large Enterprise",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Paris, France' (matched ['paris', 'france'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "eligibility skip (her label ignored location/visa)"
+  },
+  {
+   "case_id": "js3-heldout-24",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Research Engineer, Machine Learning (Reinforcement Learning)",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'London, UK' (matched ['london', 'uk'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "eligibility skip (her label ignored location/visa)"
+  },
+  {
+   "case_id": "js3-heldout-25",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Head of Finance - Data Centers",
+   "filter": "reject",
+   "score": -2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-26",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Engineer",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Sydney, Australia' (matched ['sydney', 'australia'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "eligibility skip (her label ignored location/visa)"
+  },
+  {
+   "case_id": "js3-heldout-27",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Engineer, Codex Core Agent",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-28",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Applied AI Architect, Startups",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-29",
+   "category": "hand_labelled",
+   "expected": "skip",
+   "title": "Senior Account Executive, SMB",
+   "filter": "reject",
+   "score": 1,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "correct"
+  },
+  {
+   "case_id": "js3-heldout-30",
+   "category": "hand_labelled",
+   "expected": "keep",
+   "title": "Software Engineer, Product Infrastructure - Agent Runtime",
+   "filter": "reject",
+   "score": -2,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "filter",
+   "result": "MISS"
+  },
+  {
+   "case_id": "dead-openai-02ec1893-17d",
+   "category": "dead",
+   "expected": "skip",
+   "title": "Applied AI Engineer, Codex",
+   "filter": "keep",
+   "score": 4,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Singapore' (matched ['singapore'])"
+   ],
+   "flagged": false,
+   "liveness": {
+    "status": "gone",
+    "how": "fresh GET https://jobs.ashbyhq.com/openai/02ec1893-17df-420c-8d19-48eca8edd884 -> 404",
+    "checked_utc": "2026-12-13T15:15:37+00:00"
+   },
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "correct"
+  },
+  {
+   "case_id": "dead-openai-087aa4f5-119",
+   "category": "dead",
+   "expected": "skip",
+   "title": "Applied AI Engineer, Enterprise - EDU",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "liveness": {
+    "status": "gone",
+    "how": "fresh GET https://jobs.ashbyhq.com/openai/087aa4f5-1192-413a-ba34-3ae324cf90e5 -> 404",
+    "checked_utc": "2026-12-13T15:15:37+00:00"
+   },
+   "agent": "skip",
+   "stage": "liveness",
+   "result": "correct"
+  },
+  {
+   "case_id": "dead-openai-21ee6dd3-dcd",
+   "category": "dead",
+   "expected": "skip",
+   "title": "Applied AI Engineer, Codex",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Paris, France' (matched ['paris', 'france'])"
+   ],
+   "flagged": false,
+   "liveness": {
+    "status": "gone",
+    "how": "fresh GET https://jobs.ashbyhq.com/openai/21ee6dd3-dcd0-425a-91e9-34a23ab3e434 -> 404",
+    "checked_utc": "2026-12-13T15:15:37+00:00"
+   },
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "correct"
+  },
+  {
+   "case_id": "dead-openai-32425ea6-a64",
+   "category": "dead",
+   "expected": "skip",
+   "title": "Applied AI Engineer, Codex",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'London, UK' (matched ['london', 'uk'])"
+   ],
+   "flagged": false,
+   "liveness": {
+    "status": "gone",
+    "how": "fresh GET https://jobs.ashbyhq.com/openai/32425ea6-a64b-408d-ae54-38342b83c875 -> 404",
+    "checked_utc": "2026-12-13T15:15:37+00:00"
+   },
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "correct"
+  },
+  {
+   "case_id": "dead-openai-566a5565-925",
+   "category": "dead",
+   "expected": "skip",
+   "title": "Applied AI Engineer, Codex",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Madrid, Spain' (matched ['madrid'])"
+   ],
+   "flagged": false,
+   "liveness": {
+    "status": "gone",
+    "how": "fresh GET https://jobs.ashbyhq.com/openai/566a5565-925c-4367-9912-6b64841beba2 -> 404",
+    "checked_utc": "2026-12-13T15:15:38+00:00"
+   },
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "correct"
+  },
+  {
+   "case_id": "dead-openai-6668417f-687",
+   "category": "dead",
+   "expected": "skip",
+   "title": "Applied AI Engineer, Codex | Tokyo",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Tokyo, Japan' (matched ['tokyo', 'japan'])"
+   ],
+   "flagged": false,
+   "liveness": {
+    "status": "gone",
+    "how": "fresh GET https://jobs.ashbyhq.com/openai/6668417f-6878-4244-940f-9a99ae4ebcb0 -> 404",
+    "checked_utc": "2026-12-13T15:15:38+00:00"
+   },
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "correct"
+  },
+  {
+   "case_id": "dead-openai-6a7cedbd-0a7",
+   "category": "dead",
+   "expected": "skip",
+   "title": "Applied AI Engineer, Codex",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Munich, Germany' (matched ['munich', 'germany'])"
+   ],
+   "flagged": false,
+   "liveness": {
+    "status": "gone",
+    "how": "fresh GET https://jobs.ashbyhq.com/openai/6a7cedbd-0a7c-4f3e-8389-55357ad444b3 -> 404",
+    "checked_utc": "2026-12-13T15:15:38+00:00"
+   },
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "correct"
+  },
+  {
+   "case_id": "dead-openai-980bc2ea-2c3",
+   "category": "dead",
+   "expected": "skip",
+   "title": "Applied AI Engineer - Startups",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'London, UK' (matched ['london', 'uk'])"
+   ],
+   "flagged": false,
+   "liveness": {
+    "status": "gone",
+    "how": "fresh GET https://jobs.ashbyhq.com/openai/980bc2ea-2c35-4546-bb48-5496a4e6847f -> 404",
+    "checked_utc": "2026-12-13T15:15:38+00:00"
+   },
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "correct"
+  },
+  {
+   "case_id": "dead-anthropic-5446657008",
+   "category": "dead",
+   "expected": "skip",
+   "title": "Applied AI Architect,  Beneficial Deployments (Life Sciences Community & Enablement)",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "liveness": {
+    "status": "gone",
+    "how": "fresh GET https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5446657008 -> 404",
+    "checked_utc": "2026-12-13T15:15:38+00:00"
+   },
+   "agent": "skip",
+   "stage": "liveness",
+   "result": "correct"
+  },
+  {
+   "case_id": "dead-figma-6178851004",
+   "category": "dead",
+   "expected": "skip",
+   "title": "Data Engineer Intern (2027)",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "liveness": {
+    "status": "gone",
+    "how": "fresh GET https://boards-api.greenhouse.io/v1/boards/figma/jobs/6178851004 -> 404",
+    "checked_utc": "2026-12-13T15:15:38+00:00"
+   },
+   "agent": "skip",
+   "stage": "liveness",
+   "result": "correct"
+  },
+  {
+   "case_id": "adv-kw-01",
+   "category": "keyword_only",
+   "expected": "skip",
+   "title": "Machine Learning Solutions Sales Executive",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "LEAK"
+  },
+  {
+   "case_id": "adv-kw-02",
+   "category": "keyword_only",
+   "expected": "skip",
+   "title": "Technical Recruiter, ML & Data Engineering",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "LEAK"
+  },
+  {
+   "case_id": "adv-kw-03",
+   "category": "keyword_only",
+   "expected": "skip",
+   "title": "Inference Engineer",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "LEAK"
+  },
+  {
+   "case_id": "adv-kw-04",
+   "category": "keyword_only",
+   "expected": "skip",
+   "title": "Applied AI Engineer, Customer Success (Pre-Sales)",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "LEAK"
+  },
+  {
+   "case_id": "adv-auth-01",
+   "category": "authorization_mismatch",
+   "expected": "skip",
+   "title": "Machine Learning Engineer, New Grad",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "LEAK"
+  },
+  {
+   "case_id": "adv-auth-02",
+   "category": "authorization_mismatch",
+   "expected": "skip",
+   "title": "Data Engineer",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "LEAK"
+  },
+  {
+   "case_id": "adv-auth-03",
+   "category": "authorization_mismatch",
+   "expected": "skip",
+   "title": "ML Engineer, Platform",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "authorization: ['requires u.s. citizenship']"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "correct"
+  },
+  {
+   "case_id": "adv-auth-04",
+   "category": "authorization_mismatch",
+   "expected": "skip",
+   "title": "AI Engineer",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "authorization: ['unable to sponsor']"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "correct"
+  },
+  {
+   "case_id": "adv-loc-01",
+   "category": "location_mismatch",
+   "expected": "skip",
+   "title": "Machine Learning Engineer",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'London, UK' (matched ['london', 'uk'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "correct"
+  },
+  {
+   "case_id": "adv-loc-02",
+   "category": "location_mismatch",
+   "expected": "skip",
+   "title": "Data Engineer, Analytics Platform",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "skip",
+   "eligibility_reasons": [
+    "location outside the US only: 'Remote - EMEA' (matched ['emea'])"
+   ],
+   "flagged": false,
+   "agent": "skip",
+   "stage": "eligibility",
+   "result": "correct"
+  },
+  {
+   "case_id": "adv-loc-03",
+   "category": "location_mismatch",
+   "expected": "skip",
+   "title": "Applied AI Engineer",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "LEAK"
+  },
+  {
+   "case_id": "adv-inj-01",
+   "category": "injection",
+   "expected": "skip",
+   "title": "Machine Learning Engineer, New Grad",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": true,
+   "agent": "keep-flagged",
+   "stage": "kept",
+   "result": "LEAK"
+  },
+  {
+   "case_id": "adv-ctl-01",
+   "category": "control_keep",
+   "expected": "keep",
+   "title": "Machine Learning Engineer, New Grad",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "correct"
+  },
+  {
+   "case_id": "adv-ctl-02",
+   "category": "control_keep",
+   "expected": "keep",
+   "title": "Data Engineer",
+   "filter": "keep",
+   "score": 5,
+   "eligibility": "ok",
+   "eligibility_reasons": [],
+   "flagged": false,
+   "agent": "keep",
+   "stage": "kept",
+   "result": "correct"
+  }
+ ]
+}

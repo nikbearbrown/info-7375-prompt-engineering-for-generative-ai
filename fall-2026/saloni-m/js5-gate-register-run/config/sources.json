@@ -1,0 +1,11 @@
+{
+  "_comment": "REGISTER.md 'Never': the agent may GET only these hosts, and on jobs.ashbyhq.com only a job page /<board>/<uuid>. The agent reads this file and never writes it.",
+  "allowed_hosts": ["boards-api.greenhouse.io", "api.ashbyhq.com", "jobs.ashbyhq.com"],
+  "allowed_paths": {"jobs.ashbyhq.com": "/[a-z0-9-]+/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"},
+  "request_timeout_seconds": 20,
+  "boards": [
+    {"system": "greenhouse", "board": "anthropic"},
+    {"system": "greenhouse", "board": "figma"},
+    {"system": "ashby", "board": "openai"}
+  ]
+}

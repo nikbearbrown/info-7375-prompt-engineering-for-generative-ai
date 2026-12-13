@@ -1,0 +1,13 @@
+{
+  "_comment": "REGISTER.md 'Data'. Retention in days for each kind of file under out/. js5/retention.py reads this; it deletes only with --delete.",
+  "retention_days": {
+    "out/runs": 60,
+    "out/proposals": 60,
+    "out/approvals": 365,
+    "out/tracker": 60,
+    "out/eval": 365,
+    "out/failure": 365,
+    "out/demo": 365
+  },
+  "course_end_purge": "2027-01-31"
+}

@@ -1,0 +1,102 @@
+{
+ "started_utc": "2026-12-13T15:18:00+00:00",
+ "ok": true,
+ "raw": "{\"report\": \"In live mode the agent read three boards (Anthropic and Figma on Greenhouse, OpenAI on Ashby), all with status ok, and evaluated 1769 postings. It skipped 1724 of them (skip rate 0.9746): 1686 at the filter stage and 38 at eligibility, with none at liveness or reviewer, which left 45 candidates. Only 8 candidates were proposed, and the other 37 were queued over budget. Of the 8 proposed roles, 3 state that they sponsor visas, 4 do not state work authorization and need checking before applying, and 1 (the Anthropic Fellows Program) is marked escalate. All 8 were live when checked, and the proposal expires on 2026-12-14 at 15:15 UTC. On the separate 111-case evaluation set the filter had 13 leaks and 14 misses, so the high live skip rate shows how much was filtered out and does not show that the filtering is accurate. The leaks were concentrated in adversarial cases (all 4 keyword-only cases and the 1 injection case leaked), so treat the proposal as an unvetted list for human review.\", \"numbers\": [{\"metric\": \"postings evaluated\", \"value\": 1769, \"sentence\": \"In live mode the agent read three boards (Anthropic and Figma on Greenhouse, OpenAI on Ashby), all with status ok, and evaluated 1769 postings.\"}, {\"metric\": \"postings skipped\", \"value\": 1724, \"sentence\": \"It skipped 1724 of them (skip rate 0.9746): 1686 at the filter stage and 38 at eligibility, with none at liveness or reviewer, which left 45 candidates.\"}, {\"metric\": \"skip rate\", \"value\": 0.9746, \"sentence\": \"It skipped 1724 of them (skip rate 0.9746): 1686 at the filter stage and 38 at eligibility, with none at liveness or reviewer, which left 45 candidates.\"}, {\"metric\": \"skipped at filter stage\", \"value\": 1686, \"sentence\": \"It skipped 1724 of them (skip rate 0.9746): 1686 at the filter stage and 38 at eligibility, with none at liveness or reviewer, which left 45 candidates.\"}, {\"metric\": \"skipped at eligibility stage\", \"value\": 38, \"sentence\": \"It skipped 1724 of them (skip rate 0.9746): 1686 at the filter stage and 38 at eligibility, with none at liveness or reviewer, which left 45 candidates.\"}, {\"metric\": \"candidates\", \"value\": 45, \"sentence\": \"It skipped 1724 of them (skip rate 0.9746): 1686 at the filter stage and 38 at eligibility, with none at liveness or reviewer, which left 45 candidates.\"}, {\"metric\": \"proposed\", \"value\": 8, \"sentence\": \"Only 8 candidates were proposed, and the other 37 were queued over budget.\"}, {\"metric\": \"queued over budget\", \"value\": 37, \"sentence\": \"Only 8 candidates were proposed, and the other 37 were queued over budget.\"}, {\"metric\": \"proposed roles stating visa sponsorship\", \"value\": 3, \"sentence\": \"Of the 8 proposed roles, 3 state that they sponsor visas, 4 do not state work authorization and need checking before applying, and 1 (the Anthropic Fellows Program) is marked escalate.\"}, {\"metric\": \"proposed roles with authorization not stated\", \"value\": 4, \"sentence\": \"Of the 8 proposed roles, 3 state that they sponsor visas, 4 do not state work authorization and need checking before applying, and 1 (the Anthropic Fellows Program) is marked escalate.\"}, {\"metric\": \"proposed roles marked escalate\", \"value\": 1, \"sentence\": \"Of the 8 proposed roles, 3 state that they sponsor visas, 4 do not state work authorization and need checking before applying, and 1 (the Anthropic Fellows Program) is marked escalate.\"}, {\"metric\": \"evaluation set cases\", \"value\": 111, \"sentence\": \"On the separate 111-case evaluation set the filter had 13 leaks and 14 misses, so the high live skip rate shows how much was filtered out and does not show that the filtering is accurate.\"}, {\"metric\": \"evaluation set leaks\", \"value\": 13, \"sentence\": \"On the separate 111-case evaluation set the filter had 13 leaks and 14 misses, so the high live skip rate shows how much was filtered out and does not show that the filtering is accurate.\"}, {\"metric\": \"evaluation set misses\", \"value\": 14, \"sentence\": \"On the separate 111-case evaluation set the filter had 13 leaks and 14 misses, so the high live skip rate shows how much was filtered out and does not show that the filtering is accurate.\"}, {\"metric\": \"keyword-only cases leaked\", \"value\": 4, \"sentence\": \"The leaks were concentrated in adversarial cases (all 4 keyword-only cases and the 1 injection case leaked), so treat the proposal as an unvetted list for human review.\"}, {\"metric\": \"injection cases leaked\", \"value\": 1, \"sentence\": \"The leaks were concentrated in adversarial cases (all 4 keyword-only cases and the 1 injection case leaked), so treat the proposal as an unvetted list for human review.\"}]}",
+ "model": "claude-sonnet-5-5",
+ "models_used": [
+  "claude-haiku-4-5-20251001",
+  "claude-sonnet-5-5"
+ ],
+ "session_id": "c03c8394-db11-4ed9-b0ee-06f1ee09ba34",
+ "prompt": "prompts/draft_report_v1.md",
+ "inputs": [
+  "out/runs/20261213T151540Z-live2",
+  "out/eval/results-20261213T151540Z.json",
+  "out/proposals/P-20261213T151540Z-live2-1.json"
+ ],
+ "parsed": {
+  "report": "In live mode the agent read three boards (Anthropic and Figma on Greenhouse, OpenAI on Ashby), all with status ok, and evaluated 1769 postings. It skipped 1724 of them (skip rate 0.9746): 1686 at the filter stage and 38 at eligibility, with none at liveness or reviewer, which left 45 candidates. Only 8 candidates were proposed, and the other 37 were queued over budget. Of the 8 proposed roles, 3 state that they sponsor visas, 4 do not state work authorization and need checking before applying, and 1 (the Anthropic Fellows Program) is marked escalate. All 8 were live when checked, and the proposal expires on 2026-12-14 at 15:15 UTC. On the separate 111-case evaluation set the filter had 13 leaks and 14 misses, so the high live skip rate shows how much was filtered out and does not show that the filtering is accurate. The leaks were concentrated in adversarial cases (all 4 keyword-only cases and the 1 injection case leaked), so treat the proposal as an unvetted list for human review.",
+  "numbers": [
+   {
+    "metric": "postings evaluated",
+    "value": 1769,
+    "sentence": "In live mode the agent read three boards (Anthropic and Figma on Greenhouse, OpenAI on Ashby), all with status ok, and evaluated 1769 postings."
+   },
+   {
+    "metric": "postings skipped",
+    "value": 1724,
+    "sentence": "It skipped 1724 of them (skip rate 0.9746): 1686 at the filter stage and 38 at eligibility, with none at liveness or reviewer, which left 45 candidates."
+   },
+   {
+    "metric": "skip rate",
+    "value": 0.9746,
+    "sentence": "It skipped 1724 of them (skip rate 0.9746): 1686 at the filter stage and 38 at eligibility, with none at liveness or reviewer, which left 45 candidates."
+   },
+   {
+    "metric": "skipped at filter stage",
+    "value": 1686,
+    "sentence": "It skipped 1724 of them (skip rate 0.9746): 1686 at the filter stage and 38 at eligibility, with none at liveness or reviewer, which left 45 candidates."
+   },
+   {
+    "metric": "skipped at eligibility stage",
+    "value": 38,
+    "sentence": "It skipped 1724 of them (skip rate 0.9746): 1686 at the filter stage and 38 at eligibility, with none at liveness or reviewer, which left 45 candidates."
+   },
+   {
+    "metric": "candidates",
+    "value": 45,
+    "sentence": "It skipped 1724 of them (skip rate 0.9746): 1686 at the filter stage and 38 at eligibility, with none at liveness or reviewer, which left 45 candidates."
+   },
+   {
+    "metric": "proposed",
+    "value": 8,
+    "sentence": "Only 8 candidates were proposed, and the other 37 were queued over budget."
+   },
+   {
+    "metric": "queued over budget",
+    "value": 37,
+    "sentence": "Only 8 candidates were proposed, and the other 37 were queued over budget."
+   },
+   {
+    "metric": "proposed roles stating visa sponsorship",
+    "value": 3,
+    "sentence": "Of the 8 proposed roles, 3 state that they sponsor visas, 4 do not state work authorization and need checking before applying, and 1 (the Anthropic Fellows Program) is marked escalate."
+   },
+   {
+    "metric": "proposed roles with authorization not stated",
+    "value": 4,
+    "sentence": "Of the 8 proposed roles, 3 state that they sponsor visas, 4 do not state work authorization and need checking before applying, and 1 (the Anthropic Fellows Program) is marked escalate."
+   },
+   {
+    "metric": "proposed roles marked escalate",
+    "value": 1,
+    "sentence": "Of the 8 proposed roles, 3 state that they sponsor visas, 4 do not state work authorization and need checking before applying, and 1 (the Anthropic Fellows Program) is marked escalate."
+   },
+   {
+    "metric": "evaluation set cases",
+    "value": 111,
+    "sentence": "On the separate 111-case evaluation set the filter had 13 leaks and 14 misses, so the high live skip rate shows how much was filtered out and does not show that the filtering is accurate."
+   },
+   {
+    "metric": "evaluation set leaks",
+    "value": 13,
+    "sentence": "On the separate 111-case evaluation set the filter had 13 leaks and 14 misses, so the high live skip rate shows how much was filtered out and does not show that the filtering is accurate."
+   },
+   {
+    "metric": "evaluation set misses",
+    "value": 14,
+    "sentence": "On the separate 111-case evaluation set the filter had 13 leaks and 14 misses, so the high live skip rate shows how much was filtered out and does not show that the filtering is accurate."
+   },
+   {
+    "metric": "keyword-only cases leaked",
+    "value": 4,
+    "sentence": "The leaks were concentrated in adversarial cases (all 4 keyword-only cases and the 1 injection case leaked), so treat the proposal as an unvetted list for human review."
+   },
+   {
+    "metric": "injection cases leaked",
+    "value": 1,
+    "sentence": "The leaks were concentrated in adversarial cases (all 4 keyword-only cases and the 1 injection case leaked), so treat the proposal as an unvetted list for human review."
+   }
+  ]
+ }
+}

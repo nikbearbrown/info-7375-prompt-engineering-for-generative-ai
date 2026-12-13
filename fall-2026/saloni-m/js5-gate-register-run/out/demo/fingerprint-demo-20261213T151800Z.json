@@ -1,0 +1,46 @@
+{
+ "run_utc": "2026-12-13T15:18:00+00:00",
+ "label": "DEMO (copy of a real proposal, test-fixture approver; not an approval)",
+ "source_proposal": "out/proposals/P-20261213T151540Z-live2-1.json",
+ "source_fingerprint": "429e997efdf8e94b93c638539594f627cce2206d76de86949bddbdcefc6fb82e",
+ "demo_base_fingerprint": "d4535c73eb9a4a7f1d6d649e0ddf014adb340dab38907394d1e196db462bf1ad",
+ "steps": [
+  {
+   "step": "0. the DEMO copy as approved",
+   "fingerprint": "d4535c73eb9a4a7f1d6d649e0ddf014adb340dab38907394d1e196db462bf1ad",
+   "approval_counts": true,
+   "failed": {}
+  },
+  {
+   "step": "1. one posting's title changed (greenhouse:anthropic:4613568008: +' II')",
+   "fingerprint": "e78cb1e297f41cac9ab94043d771f64d38785b43d8c62599c04416defc63c62b",
+   "approval_counts": false,
+   "failed": {
+    "A3": "proposal fingerprint is now e78cb1e297f4, the approval was for d4535c73eb9a"
+   }
+  },
+  {
+   "step": "2. one posting's text changed (first hex digit of ashby:openai:01091aed-427d-4e10-8cdb-fb500cf55bb9's text sha256)",
+   "fingerprint": "c92bc76a230997ab1ed98ca7e6a10a446263126d5749db01161432ef390e4091",
+   "approval_counts": false,
+   "failed": {
+    "A3": "proposal fingerprint is now c92bc76a2309, the approval was for d4535c73eb9a"
+   }
+  },
+  {
+   "step": "3. one posting removed (ashby:openai:3a64da1c-bf29-4e52-baa3-a8f35f16ff74)",
+   "fingerprint": "6876b55c159abd79f48008f31e7b366ea9ae74805725e966714e48bdfba94e2b",
+   "approval_counts": false,
+   "failed": {
+    "A3": "proposal fingerprint is now 6876b55c159a, the approval was for d4535c73eb9a",
+    "A6": "the items reviewed are not the items in the proposal"
+   }
+  },
+  {
+   "step": "4. only how it was found changed (score, liveness time): not in the fingerprint",
+   "fingerprint": "d4535c73eb9a4a7f1d6d649e0ddf014adb340dab38907394d1e196db462bf1ad",
+   "approval_counts": true,
+   "failed": {}
+  }
+ ]
+}
