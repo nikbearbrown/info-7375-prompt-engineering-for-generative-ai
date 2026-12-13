@@ -76,3 +76,21 @@ after approval. Against the old gate the key one fails ("True is not false"; `3-
 > approve — I would approve the rebuilt Revenue-only proposal because its evidence remains unchanged, both evaluators consider it relevant, and Radar has been correctly removed under the liveness rule.
 
 Siddi records it themself with `python -m js5 decide ... --proposal runs/2026-12-13T11-29-30Z/js5/proposal-after-change-rebuilt.json`.
+
+## Fresh approval and release (08:54 ET)
+
+- Siddi ran `decide ... approve --proposal runs/2026-12-13T11-29-30Z/js5/proposal-after-change-rebuilt.json` in their
+  own PowerShell and pasted the output: recorded at 2026-12-13T13:54:11+00:00 for fingerprint `ff39ec647ee1…`.
+- On the rebuilt (SEEDED) proposal: the gate's check counts the approval; release wrote
+  `released-ff39ec647ee1-20261213T135441Z.json` with Revenue only; the independent check PASSED
+  (`8-fresh-approval-console.txt`). The recovery Siddi set out is complete.
+
+## New problem found after recovery (08:54 ET, not predicted)
+
+The independent check now reports a FALSE ALARM on the real, approved proposal. `python -m js5 check` still counts
+Siddi's 12:48 approval for `runs/2026-12-13T11-29-30Z/js5/proposal.json` (correct), but
+`check/fingerprint_check.py` prints "CAUGHT" for the same file, comparing it with `ff39ec647ee1…` and reporting
+"changed: stripe:8243617 liveness: 'gone' -> 'live'". Cause: the check compares a file with the NEWEST approval for
+its run id, and the seeded scenario reused the real run id, so the run now has two approvals (APPROVAL §1b planned one
+approval per run). `evidence/approvals/approvals.jsonl` also now holds a seeded-scenario approval next to the real one;
+only its `proposal_file` name shows which is which. Not fixed yet: waiting for Siddi's decision.
