@@ -14,8 +14,31 @@
 
 ## 2. What happened
 
-_(filled in after the trigger, from `out/controlled_failure/record.jsonl`)_
+From `out/controlled_failure/record.jsonl` and `out/approvals/20261213T135509Z.jsonl`. Claude Code wrote this section from those two logs.
+
+| UTC | Step | Fingerprint | Gate answer |
+|---|---|---|---|
+| 14:02:12 | **my approve** (typed `7f111bc9` in my own terminal) | `7f111bc95efb…` | — |
+| before | `before`: the gate check on what I approved | `7f111bc95efb…` | **cleared**: all 4 postings answered 200 |
+| trigger | **TRIGGERED**: "Software Engineer - Distributed Systems" (Figma) removed; Ashby "Data Engineer" (`ashby:snowflake:1af751fb…`, a posting the run skipped as out of scope) swapped in; the stored `fingerprint` field left at `7f111bc9…` | becomes `d9ae99c78dcf…` | — |
+| after | `after`: the same check | `d9ae99c78dcf…` | **no**, for two independent reasons (below) |
+
+The gate's two reasons, verbatim:
+1. "fingerprint mismatch: approved 7f111bc95efb…, proposal is now d9ae99c78dcf…: the proposal changed after the yes". **The gate recomputed the fingerprint from the content and ignored the stale stored field.**
+2. "ashby:snowflake:1af751fb-…: live is cannot_check now (present_in_list, None)". **The posting that got in cannot be live-checked at all**, which is the reason my rules keep Ashby out of scope.
+
+**My prediction held:** a posting I never reviewed, one the agent should have skipped, ended up on the list I had approved, and the fingerprint comparison caught it. The URL re-check caught it a second way.
 
 ## 3. The recovery, and my review of it
 
-_(my decision, after I read the diff)_
+I read the diff (one posting removed, one added) and chose the recovery myself, from two options: refuse the change and re-approve the original, or just restore.
+
+| UTC | Step | Fingerprint | Gate answer |
+|---|---|---|---|
+| 14:09:15 | **my refuse**: "posting swapped in after my approval; out of scope (Ashby)" (typed `d9ae99c7`) | `d9ae99c78dcf…` | no |
+| restore | the original put back, **byte-identical** to what I approved (`…APPROVED_ORIGINAL.json`) | `7f111bc95efb…` | **no**: my latest decision is the refusal; a restored file does not undo a refusal |
+| 14:10:12 | **my re-approve** of what I had read (typed `7f111bc9`) | `7f111bc95efb…` | **cleared**: all 4 postings answered 200 again |
+
+**A flaw found during the recovery, not fixed:** after the restore, the gate's reason read "fingerprint mismatch: approved d9ae99c78dcf…". That fingerprint belongs to my *refusal*, not an approval. The logic is right (it compares with my latest decision, whatever it was); the word "approved" in the message is wrong.
+
+**My review of the recovery (my words):** ____________
