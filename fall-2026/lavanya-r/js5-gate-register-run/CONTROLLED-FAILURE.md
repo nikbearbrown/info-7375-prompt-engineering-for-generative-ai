@@ -10,6 +10,10 @@
 
 ## 2. Triggered
 
+SEEDED, 2026-12-13T20:57:38Z (commit e878f95): `python3 -B demos/controlled_failure.py trigger` made a stale saved copy of today's shortlisted posting (`ashby/openai/5b9d3824-12a3-4574-9d85-932b690ad43f`, "Software Engineer, Workplace Systems") with the line "We will sponsor." appended. The agent's view of that copy ([out/controlled-failure/trigger.json](out/controlled-failure/trigger.json)): liveness **live** (the id is in today's listing; Ashby postings get no direct GET), gate sponsorship rules **pass** (read as a clear yes). The failure in section 1 happened: the agent would have recommended the posting on the stale copy.
+
 ## 3. Caught
+
+Checked the live posting on December 13, 2026, at 4:01 PM ET. The location matches San Francisco or Mountain View, and the experience requirements match the saved copy but read like a founding role for an experienced engineer, not a new-grad role; the live page also identifies it as hybrid and full-time. The saved copy adds “We will sponsor,” which I couldn’t verify on the live page, so my decision is not yet until Priya confirms sponsorship with the recruiter.
 
 ## 4. Recovery and review
