@@ -134,3 +134,12 @@
 - **Asked why Claude recommended correcting R1, then decided to correct it.** The register is meant to be an accurate inventory of the data it keeps about people, and the old number counted three work-arrangement tags as if they were recruiter identifiers.
   - **What changed:** REGISTER.md v1.1 now says 111 tags, 30 distinct, and states how they were counted and that some short tags may still not be people.
   - **The result:** `check_claims.py` reports no contradicted claims: 20 supported, 3 supported only from my local records, 2 unsupported but labeled, and 1 removed. It exits 0.
+- **The packet** (`packet/`): Claude assembled documents 1–8 from JS1–JS5. Each is short, and it links to the work that already does that job.
+  - **How the links are checked:** `check_packet.py` opens every link target and confirms the quoted text is in it. On its first run it caught one wrong quote of Claude's (`eval.md` says "frozen by Atharva Hambir", not "Frozen by"), which Claude fixed. Now 79 links, 64 quoted, 0 failing.
+  - **Its limit:** the checker confirms the words are there, not that they support the sentence around the link.
+  - **Left for me:** the audit note (9) and the decision and transfer reflection (10).
+
+## 2026-12-13
+- **I wrote my audit-note predictions before any review:** about six findings, roughly four genuine and two false positives, with a prediction for each area and for what a file-only reviewer can't reach. They're in `packet/audit-note.md`, word for word.
+- **I chose a fresh Claude agent as the reviewer,** recorded as a model review. It gets the folder at a fixed commit plus the brief, and FRICTIONAL is included, but it must separate what's already disclosed from new findings. My personal records stay out.
+- **I asked Claude not to fix the stale README line I predicted,** so the review sees the folder as it was.

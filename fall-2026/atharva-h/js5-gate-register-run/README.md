@@ -8,7 +8,9 @@
   - Atharva's three sittings, which decided all 7 offers. The record is local; the redacted summary is `runs/2026-12-06T224233Z_redacted/decisions.json`.
   - `REGISTER.md` v1.0
 - **The controlled failure** (`FAILURE.md`): a forged approval, predicted and committed first, triggered by Atharva on a copy, and caught. Recovery: a revised `status()` fix with regression tests, accepted by Atharva on 2026-12-08.
-- **Not written yet:** the claim graph, the packet, the audit note, the decision, and the sign-off.
+- **The claim-to-evidence graph** (`CLAIMS.md`): 26 claims, 0 contradicted, one orphan removed by Atharva.
+- **The packet** (`packet/`): documents 1–8 assembled; every link checked by `check_packet.py`.
+- **Not written yet:** the audit note (packet 9), the decision and transfer reflection (packet 10), and the sign-off.
 
 - **Due:** Sunday, December 13, 2026, 11:59 pm ET (Chapters 13–15)
 - **Builds on:** JS4 at commit `b9d74894` (`../js4-plan-evidence-memory/`), which builds on JS1–JS3
@@ -46,6 +48,8 @@
 | `tests/test_gate.py` | The tests |
 | `state/approvals.jsonl`, `state/tracker.jsonl` | Written only by an interactive sitting. **Personal and local** (`.gitignore`; REGISTER.md). |
 | `REGISTER.md` | The AI-use register |
+| `CLAIMS.md`, `check_claims.py` | The claim-to-evidence graph, and the script that recomputes each claim from its record |
+| `packet/`, `check_packet.py` | The ten-document packet (Chapter 15), and the script that opens every link and checks its quote |
 | `redact.py` | Writes the publishable decision summary to `runs/<UTC>_redacted/` |
 | `FAILURE.md`, `crosscheck.py`, `failure.py`, `failure_evidence/` | The controlled failure: prediction, independent check, trigger tooling, and the saved outputs. `failure_workspace/` (the copy) is **local** (`.gitignore`). |
 | `state/PAUSED` | Create it (any content) to pause: nothing is collected and nothing enters the tracker until it is deleted |
