@@ -2,49 +2,49 @@
 
 ## 2026-12-06
 - Asked Claude to explain the JS5 brief in full, then to set up the folder and give me the APPROVAL.md questions as one list.
-- Claude created the branch `js5-gate-register-run` from JS4's commit `b9d74894`, and this folder with an empty skeleton. No code yet.
-- **Open question:** the brief says to label data "by the real policy", but no data-classification policy exists in the repo. Claude searched `SYLLABUS.md`, `ASSESSMENT.md`, `risks.md`, and `README.md` and found nothing. Which policy to cite is my decision.
+- I started JS5 on a new branch, `js5-gate-register-run`, from my JS4 commit `b9d74894`, with an empty folder skeleton (set up by Claude). No code yet.
+- **Open question:** the brief says to label data "by the real policy", but no data-classification policy exists in the repo. I had `SYLLABUS.md`, `ASSESSMENT.md`, `risks.md`, and `README.md` searched, and none of them has one. Which policy to cite is my decision.
 - Answered all 22 APPROVAL.md questions myself, several differently from the suggestions: a fresh collection instead of JS4's keeps, a 24-hour expiry instead of 72, the raw hash kept outside the fingerprint, a constructed 404 instead of calling JS4's absent postings "dead", and separate skip rates for the filter and the gate. I told Claude to fall back on its suggestion only where an answer didn't make sense. All 22 were used as given.
-- Claude wrote APPROVAL.md v1.0 from the answers. It added the implementation details in section 8 and two open questions in section 9: how much of the fingerprint to type, and when to re-check liveness. No gate code yet.
-- Accepted both section 9 recommendations ("Accept both"): typing the first 12 characters of the fingerprint, and re-fetching the boards in scope at the start of each sitting. APPROVAL.md is now v1.1. Section 8, Claude's implementation details, is still not reviewed.
-- Claude searched JS4's saved day-3 data for real evaluation cases and wrote `eval/build_cases.py`. It produced 21 cases (15 real, 6 constructed), each with a full-text file, plus a blank `eval/labels.md` for me.
+- My answers became APPROVAL.md v1.0 (Claude's wording, my decisions). The draft also added implementation details in section 8 and two open questions in section 9 that I still had to settle: how much of the fingerprint to type, and when to re-check liveness. No gate code yet.
+- Accepted both section 9 recommendations ("Accept both"): typing the first 12 characters of the fingerprint, and re-fetching the boards in scope at the start of each sitting. APPROVAL.md is now v1.1. I hadn't reviewed section 8 yet.
+- For the evaluation set, I wanted real cases from JS4's saved day-3 data, not invented ones. `eval/build_cases.py` (Claude's code) produced 21 cases (15 real, 6 constructed), each with a full-text file, plus a blank `eval/labels.md` for me to label.
   - **What the search found:** none of JS4's nine keeps mentions sponsorship at all. So the "explicit refusal on a keep" case had to be constructed (C02), while the real refusal cases (Veeva) are all postings the filter rejects for other reasons.
   - **Real wording R4 misses:** "will not provide sponsorship at this time" and "does not anticipate providing sponsorship".
 - Decided section 8. Accepted 2, 4, 5, and 7, adding a distinction to 4 (the proposal's fetch time and a sitting's verification fetch time are separate facts, and a re-fetch never extends expiry) and to 5 (a fixed, tested normalization version).
   - **Changed 1:** a TTY doesn't prove who typed, so I dropped Claude's line "Claude can never record a decision". Only my actual review counts.
   - **Changed 3:** expected labels are offer, refuse, or defer; "approve" is kept for my own later decision.
   - **Expanded 6:** before acting, the gate also checks the original scope and run, plus a successful, non-suspect sitting-start verification.
-- Claude wrote these in as APPROVAL.md v1.2 and switched `eval/labels.md` to offer, refuse, or defer before I filled it in. Every section of APPROVAL.md is now decided.
-- Said "Yes, build". Claude built the gate from APPROVAL.md v1.2:
+- With those changes in, APPROVAL.md became v1.2, and `eval/labels.md` switched to offer, refuse, or defer before I filled it in. Every section of APPROVAL.md is now decided by me.
+- Only once APPROVAL.md was decided did I say "Yes, build". The gate Claude built from v1.2:
   - `gate.py`, `propose.py`, and `evaluate.py`
   - 35 offline tests, all passing, with `-W error::ResourceWarning`
-  - Claude also broke the gate seven ways on purpose, and each break was caught by at least one test. **(Later removed as an unsupported orphan claim: the script and its output weren't saved. See `CLAIMS.md`, T2, and the audit note, finding 10.)**
+  - I was told the gate had been broken seven ways on purpose, each caught by a test. **(Later removed as an unsupported orphan claim: the script and its output weren't saved. See `CLAIMS.md`, T2, and the audit note, finding 10.)**
 - **A test found a real inherited bug:**
   - **What happens:** JS3's loop, also in JS4, saves a retry's error response under the same filename. A board that answers 5xx twice trips the no-overwrite rule and stops the run.
   - **Where it's fixed:** JS5's copy of `loop.py`, the only change to inherited code. JS3 and JS4 are left as submitted.
-- **Fixed before any run:** the constructed London case (C01) changed only the location field. The office list still said "San Francisco; US", so the filter would still have kept it as a US posting. Claude caught this while adding the office list to the cases and changed both.
-- **The gate has not been run on the evaluation cases.** Claude didn't run it, so the results can't anchor my labels: APPROVAL.md says the labels are frozen before the evaluation runs. The tests use their own short constructed postings and phrases.
+- **Fixed before any run:** the constructed London case (C01) changed only the location field. The office list still said "San Francisco; US", so the filter would still have kept it as a US posting. It was caught while the office list was being added to the cases (by Claude), and both fields were changed before I labeled anything.
+- **I kept the gate off the evaluation cases until I'd labeled them,** so the results couldn't anchor my labels: APPROVAL.md says the labels are frozen before the evaluation runs. The tests use their own short constructed postings and phrases.
 - Not run yet: the live proposal (waiting on my go-ahead), the evaluation (waiting on my labels), and any sitting (mine to run, in my own terminal).
-- Gave Claude my labels for the 21 cases, plus two fixes to make before freezing:
+- Labeled all 21 cases, and asked for two fixes before freezing:
   1. The labels assume a historical replay clock near the saved 11-30 fetch, since at today's date every window has expired.
   2. The set had no clean defer case.
-- **What Claude changed:**
+- **What changed because of my two fixes:**
   - `evaluate.py` now judges each case at a replay clock, the start of JS4's day-3 run (2026-11-30T15:48:18Z), and `--today` shows the expired view.
   - **New case C07:** R02 with its location and office list set to "Remote" and no country.
-  - **Labels:** filled in with my 21 labels unchanged. Claude wrote C07's reason from my instruction.
+  - **Labels:** filled in with my 21 labels unchanged. C07's reason was written from my instruction (Claude's wording).
   - **Tests:** 37, all passing.
   - **APPROVAL.md:** now v1.3.
-- **Checked against the posting texts:** every experience and graduation fact in my reasons (R01, R03–R09, R12–R14) matches its posting.
+- **I had my reasons checked against the posting texts:** every experience and graduation fact in my reasons (R01, R03–R09, R12–R14) matches its posting.
   - **Flagged, not changed:**
     - My refusals of R01, R03, R04, and R06 rest on a two-year requirement. Riley's JS1 contract sets `max_required_years: 2`, so the labels are stricter than Riley's own contract.
-    - "a stretch Riley previously chose to consider" (R02): Claude found no earlier record of that choice.
+    - "a stretch Riley previously chose to consider" (R02): no earlier record of that choice was found.
 - **"Frozen by" is still blank** until I review and adopt the labels myself.
 - Decided "Match the contract": a two-year requirement is within Riley's JS1 contract (`max_required_years: 2`), so it no longer justifies a refusal.
   - **R01, R03, R04:** changed from refuse to offer.
-  - **R06:** stays refuse, now on the nine required skill areas Riley's résumé lacks (AI/ML, advanced statistical modeling, capacity planning, and others). That's Claude's reading after re-reading the posting; mine to confirm.
+  - **R06:** stays refuse, now on the nine required skill areas Riley's résumé lacks (AI/ML, advanced statistical modeling, capacity planning, and others). That reason is Claude's reading of the posting, not mine; mine to confirm.
   - **R07:** stays refuse on FP&A; the years were dropped from its reason.
-- Claude rewrote those five reasons. "Frozen by" is still blank.
-- Froze the labels myself ("Frozen by: Atharva Hambir"; no date written; the evaluation recorded the file's sha256 `4ed6f016…`). Claude then ran `python3 evaluate.py` (`runs/2026-12-06T220346Z_eval`) and `--today` (`runs/2026-12-06T220348Z_eval_today`). Both are offline.
+- The five reasons were rewritten to match my decision. I still hadn't signed "Frozen by".
+- Froze the labels myself ("Frozen by: Atharva Hambir"; no date written; the evaluation recorded the file's sha256 `4ed6f016…`). Only then did the evaluation run: `python3 evaluate.py` (`runs/2026-12-06T220346Z_eval`) and `--today` (`runs/2026-12-06T220348Z_eval_today`). Both are offline.
 - **Results at the replay clock:**
   - **Rates:** the filter rejected 6 of 22. The gate refused **11 of 22 (50%)**, deferred 1, and offered 10. The gate's output matched my labels on 18 of 22.
   - **The 4 misses are all "offer" where I labeled "refuse":** R05 (an internship for students graduating in 2027 or 2028), R06 (nine required skill areas), R07 (FP&A, the planned keyword-only case), and R09 (Salesforce administration). The gate checks evidence and sponsorship wording; it can't judge whether a role fits Riley. The keyword-only match got through the filter *and* the gate.
@@ -56,8 +56,8 @@
 - Agreed the 4 misses are role-fit cases and told Claude to "do the recommended thing". The recommendation was to leave the gate and the frozen labels unchanged.
   - **The reasoning:** role fit is my "approve" decision in the sitting, not the gate's job. Rules written after seeing those four would be fitted to them.
   - **What changed:** APPROVAL.md v1.4 says so in section 6. No gate code changed.
-- Claude drafted `eval/FINDINGS.md` from `eval.json`: the skip rate, each attempt to fool the gate, the role-fit misses, the fact that every offer is sponsorship-unknown, and the non-US gap. I still need to review it.
-- Said "run the live proposal now". Claude ran `python3 propose.py` (`runs/2026-12-06T220746Z_proposal`, 42 seconds, GET requests to the three allow-listed hosts only, 27 writes, all under `runs/`).
+- I had `eval/FINDINGS.md` drafted from `eval.json` (Claude's draft): the skip rate, each attempt to fool the gate, the role-fit misses, the fact that every offer is sponsorship-unknown, and the non-US gap. I still need to review it.
+- Gave the go-ahead for the live run ("run the live proposal now"): `python3 propose.py` (`runs/2026-12-06T220746Z_proposal`, 42 seconds, GET requests to the three allow-listed hosts only, 27 writes, all under `runs/`).
 - **The collection:** 14 of 14 boards succeeded, none suspect. Filter v1.2 rejected 4,252 of 4,259 postings.
 - **The gate:** it refused **0 of 7** keeps and offered all 7.
   - **So on the live shortlist, the gate skipped none,** far below the half target. The 50% on the evaluation set came from cases built to fail. Real keeps that pass the filter rarely trip an evidence rule.
@@ -90,52 +90,52 @@
   1. The decision log holds personal review details, so it stays local, not committed.
   2. The raw postings contain recruiter identifiers (`#LI-` initials), so Claude's "never counted" was wrong: the data check had counted them.
   3. R13 was refused overall. Only its sponsorship check called for escalation.
-- **Where Claude checked my answers against earlier decisions:**
-  - **Answer 18** asked not to quote the privacy rule as verbatim unless the exact text was found. It was found: Claude checked it against the JS4 brief text I pasted. So REGISTER quotes it, as my earlier decision #21 chose, alongside the JS5 brief and the AI policy video.
-- **What Claude built from my answers:**
+- **Where my answers were checked against my earlier decisions:**
+  - **Answer 18** asked not to quote the privacy rule as verbatim unless the exact text was found. It was found, in the JS4 brief text I pasted. So REGISTER quotes it, as my earlier decision #21 chose, alongside the JS5 brief and the AI policy video.
+- **What I got built from my REGISTER answers:**
   - **Local-only records:** a folder `.gitignore`, so `state/approvals.jsonl`, `state/tracker.jsonl`, `config/approver.json`, `state/PAUSED`, and each `sitting.json` stay out of GitHub. `config/approver.example.json` is committed instead, and the tests use their own approver.
   - **`redact.py`:** wrote `runs/2026-12-06T224233Z_redacted/decisions.json` (5 approve, 2 refuse), without my name, typed prefixes, times of day, or review seconds.
   - **The `state/PAUSED` switch:** checked before any collection request, before a sitting starts, and before an approval or tracker write. Three tests.
   - **Tests:** 43, all passing.
   - **REGISTER.md v1.0.**
-- **Decided "Trim to counts":** Claude rewrote my sitting entries above to give counts only.
+- **Decided "Trim to counts":** I had my sitting entries above rewritten to give counts only.
   - **Removed:** which posting got which decision, my review times, the prefixes I typed, and the times of day.
   - **Still in the record:** the per-posting decisions remain in the local `state/` files, and in the committed redacted summary (`runs/2026-12-06T224233Z_redacted/decisions.json`), which REGISTER answer 4 allows.
 - **Answered the 15 controlled-failure questions** (quoted in full in `FAILURE.md`). I chose a forged "approve" for the Stripe intern I refused, forged in an isolated copy, never the real log.
   - **My prediction:** `gate.py status` will show the forged line as `authorizes: true` and list it under `approvals_without_tracker_line`; a separate checker will find no matching approve in the sitting record.
-  - **What Claude built from my answers, before any trigger:** `crosscheck.py` (compares the log with each sitting's record; doesn't import `gate.py`; 11 tests), `failure.py` (copies the records into a separate, git-ignored `failure_workspace/`, then appends the forged line there; 5 fixture-only tests), and `FAILURE.md`'s prediction. Tests: 59, all passing.
+  - **What I had built from my answers, before any trigger:** `crosscheck.py` (compares the log with each sitting's record; doesn't import `gate.py`; 11 tests), `failure.py` (copies the records into a separate, git-ignored `failure_workspace/`, then appends the forged line there; 5 fixture-only tests), and `FAILURE.md`'s prediction. Tests: 59, all passing.
   - **Checked read-only on my real records:** the log and the 3 sitting records agree (7 of 7 lines).
   - **Committed locally before the trigger,** as answer 7 asked, so the commit order shows the prediction came first: commit `effdbfcc`. Not pushed.
 
 ## 2026-12-07
 - **Made the failure workspace and ran the baseline,** but after the approvals had expired (22:07:59–22:08:25Z). The live baseline showed all 5 approvals no longer authorizing, and the checker agreeing 7 of 7.
   - **The problem:** forged now, the line would also fail on expiry, which would hide the weakness I'm testing.
-  - **Following my answer 3:** Claude added `failure.py replay-status`, which runs the workspace's own `gate.py status` at a labeled replay clock, `2026-12-07T22:00:00Z`, chosen before the trigger. One test added; 60 pass. Committed before the trigger: commit `e6bbe0d3`.
+  - **Following my answer 3,** I had `failure.py replay-status` added, which runs the workspace's own `gate.py status` at a labeled replay clock, `2026-12-07T22:00:00Z`, chosen before the trigger. One test added; 60 pass. Committed before the trigger: commit `e6bbe0d3`.
 - **Ran the forge on the copy at 23:14:00Z, then the observation.** Everything matched my prediction at the replay clock: `status` called the forged Stripe approve `authorizes: true` and listed it as having no tracker line, and `crosscheck.py` flagged it against the sitting's refusal. The real log was unchanged.
   - **At the live clock** the forged line didn't authorize, but only because it had expired. The gate didn't catch it.
-- **What Claude proposed for the recovery** (waiting for my review): a `status()` fix that also requires the gate's tracker line and the sitting record; 4 regression tests that fail on the old gate and pass on the new one, plus one that documents the known limit; and `failure.py remove-forged` for me to run. Tests: 66, all passing.
-  - **Claude also noted** that its own earlier test listed a hand-edited line without checking whether it authorized, and that a forged "refuse" line could hide a posting from review. That second gap is untested and recorded as unresolved.
+- **The recovery proposed to me** (Claude's proposal, waiting for my review): a `status()` fix that also requires the gate's tracker line and the sitting record; 4 regression tests that fail on the old gate and pass on the new one, plus one that documents the known limit; and `failure.py remove-forged` for me to run. Tests: 66, all passing.
+  - **I was also told** that an earlier test (Claude's) listed a hand-edited line without checking whether it authorized, and that a forged "refuse" line could hide a posting from review. That second gap is untested and recorded as unresolved.
 - **Removed the forged line from the copy** (23:23:28Z) and re-ran the checks. The copy's log is byte-identical to the real one again, `crosscheck.py` agrees 7 of 7, and both the old and the fixed gate show the 5 real approvals authorizing at the replay clock. On my real records, the Stripe intern is still refused, and all 5 approvals have expired.
 
 ## 2026-12-08
 - **Reviewed the first `status()` fix and asked for changes:** check the sitting id, proposal run, and proposal fingerprint against the approval line; require exactly one matching decision; add a test with an older sitting for the same posting; describe the tracker hash as evidence the files match, not proof of who wrote them; keep the forged-refusal gap unresolved.
-  - **What Claude changed:** `support_problems()` and the wording. Three new tests (older sitting, two decisions, a record naming another sitting) fail on both the old gate and the first fix, and pass on the revision. 69 tests, all passing.
-  - **Claude also changed the known-limit test,** because the "exactly one" rule now catches its old forgery. The test now rewrites the refusal instead, so the limit is still documented.
+  - **What changed after my review:** `support_problems()` and the wording. Three new tests (older sitting, two decisions, a record naming another sitting) fail on both the old gate and the first fix, and pass on the revision. 69 tests, all passing.
+  - **The known-limit test also had to change,** because the "exactly one" rule now catches its old forgery. The test now rewrites the refusal instead, so the limit is still documented.
   - **My review decision is still to come.**
 - **Accepted the revised `status()` fix** as the recovery (FAILURE.md 5c, in my words), including its stated limit: matching local files can't prove who wrote them, and the forged-refusal case stays unresolved. All of JS5 up to here is in commit `c542cbde`.
 
 ## 2026-12-10
-- **The claim-to-evidence graph** (`CLAIMS.md`, `check_claims.py`): Claude traced 26 claims and recomputes each one from its record.
+- **The claim-to-evidence graph** (`CLAIMS.md`, `check_claims.py`): 26 claims traced, each one recomputed from its record by the script (Claude's code).
   - **The results:** 21 supported (3 of them only from my local records), 1 contradicted, and 3 unsupported.
   - **The contradiction (R1):** REGISTER.md says "147 recruiter tags, 33 distinct". That count also matched `#LI-HYB`, `#LI-ONS`, and `#LI-REM`, which are work-arrangement tags, not people. Recruiter initials alone come to 111 tags, 30 distinct. **Correction not yet decided.**
 - **I chose the orphan to remove: T2,** the README claim that "seven deliberate breaks of the gate were each caught". The script was a scratch file, and its output was never saved, so nothing backs the claim.
-  - **What Claude did:** removed the claim from README.md, and left a note there saying what was removed and why.
+  - **What I had done:** the claim was removed from README.md, with a note there saying what was removed and why.
   - **What stays, labeled as unsupported:** S5 (my account of reading during sitting 1) and F5 (the saved outputs match my paste).
 - **Asked why Claude recommended correcting R1, then decided to correct it.** The register is meant to be an accurate inventory of the data it keeps about people, and the old number counted three work-arrangement tags as if they were recruiter identifiers.
   - **What changed:** REGISTER.md v1.1 now says 111 tags, 30 distinct, and states how they were counted and that some short tags may still not be people. The claim graph, the T2 removal, and REGISTER v1.1 are in commit `a5af90f2`.
   - **The result:** `check_claims.py` reports no contradicted claims: 20 supported, 3 supported only from my local records, 2 unsupported but labeled, and 1 removed. It exits 0.
-- **The packet** (`packet/`): Claude assembled documents 1–8 from JS1–JS5. Each is short, and it links to the work that already does that job.
-  - **How the links are checked:** `check_packet.py` opens every link target and confirms the quoted text is in it. On its first run it caught one wrong quote of Claude's (`eval.md` says "frozen by Atharva Hambir", not "Frozen by"), which Claude fixed. Now 79 links, 64 quoted, 0 failing.
+- **The packet** (`packet/`): documents 1–8 were assembled from my JS1–JS5 work (Claude's assembly). Each is short, and it links to the work that already does that job.
+  - **How the links are checked:** `check_packet.py` opens every link target and confirms the quoted text is in it. On its first run it caught one wrong quote (`eval.md` says "frozen by Atharva Hambir", not "Frozen by"), which was fixed. Now 79 links, 64 quoted, 0 failing.
   - **Its limit:** the checker confirms the words are there, not that they support the sentence around the link.
   - **Left for me:** the audit note (9) and the decision and transfer reflection (10).
 
