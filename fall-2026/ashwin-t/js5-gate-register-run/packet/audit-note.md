@@ -14,4 +14,11 @@ I expect the reviewer to identify:
 
 ## 2. The review
 
-Not yet run.
+Claude (`claude-opus-5-5`, a fresh headless call with read-only tools) reviewed a copy of this folder at commit
+`11ab4839`, without this file, on 2026-12-13 19:24:59–19:28:26 UTC. Its 15 findings, F1–F15, are saved unchanged
+in [review/2026-12-13-claude-review/reply.md](../review/2026-12-13-claude-review/reply.md), with the prompt and
+command. No classmate or TA reviewed this folder.
+
+## 3. My rulings on each finding
+
+To come (my words).
