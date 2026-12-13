@@ -100,7 +100,8 @@
 **Not claiming:**
 - that the shortlist is complete, or that its 8 postings are right for Evan
 - that an approval record proves who approved, or how carefully
-- that the agent can't be fooled: 2 of 6 attempts got through, and the 6 were written alongside the rules
+- that the agent can't be fooled: 2 of 6 attempts got through, and 2 of the 6 were written in the same change as the rule that
+  catches them
 - that the escalation, pause and timeout-label fixes were part of the final release of 2026-12-10
 - that the first controlled failure was a posting closing on its own: it was SEEDED, by a substituted URL
 - that the second was a board timing out on its own: only its timeout value was SEEDED
