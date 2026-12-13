@@ -50,7 +50,7 @@ python3 -m js5.evaluate --run dec13                     # the agent against my f
 python3 -m js5.approve --run dec13 --approver Anisha    # proposal, live check now, approval, gate decision
 python3 -m js5.approve --run dec13 --approver Anisha --only greenhouse:stripe:8194291   # my narrowed proposal
 python3 tools/change_one_posting.py                     # what one changed posting does to my approval (copies)
-python3 -m js5.report --run dec13 --draft && python3 -m js5.claimcheck   # the draft report: the orphan claim
+python3 -m js5.report --run dec13 --draft && python3 -m js5.claimcheck   # the draft report, with an orphan claim planted by Claude Code
 python3 -m js5.report --run dec13 && python3 -m js5.claimcheck           # the final report: claim-to-evidence graph
 python3 tools/trigger_failure.py                        # my controlled failure (constructed, copies only)
 python3 tools/recover_failure.py                        # my recovery
@@ -64,7 +64,7 @@ claude -p "$(cat review/prompt.txt)" --model opus --output-format json --tools "
 | Commit | IST | What |
 |---|---|---|
 | `5307b35` | 02:24 | the folder from JS4; **EMPTY** APPROVAL.md |
-| `a8f96c6` | 02:26 | **live run:** 5/5 boards ok; 1,717 listed, 233 new; 35 gone by HTTP 404; memory v3 → v4. Filter v1.2 keeps 3 of 1,717, which is the proposal. **The run stopped at its last step (S11)**: see `logs/run_dec13_STOPPED_AT_S11.txt` |
+| `a8f96c6` | 02:26 | **live run:** 5/5 boards ok; 1,717 listed, 233 new; 35 gone by HTTP 404; memory v3 → v4. The run's own shortlist (filter v1.2 on the **233 new** postings) was **empty**. The proposal my gate judged is filter v1.2's keeps over **all 1,717 listed** postings: 3 jobs (built by `js5/approve.py`). **The run stopped at its last step (S11)**: see `logs/run_dec13_STOPPED_AT_S11.txt` |
 | `a7e9214` | 02:40 | **my 20 blind labels, frozen by sha256** |
 | `df60179` | 02:48 | **my APPROVAL.md, before any gate code** |
 | `df8ba8f` | 02:55 | **my expected answers for 11 gate scenarios** |
@@ -76,7 +76,7 @@ claude -p "$(cat review/prompt.txt)" --model opus --output-format json --tools "
 | `1096a24` | 03:12 | **my changed-posting check:** location or requirement changed → REFUSE; spaces only → APPROVE |
 | `5c8f47f` | 03:22 | **my REGISTER.md and FAILURE_PREDICTION.md, before the trigger** |
 | `ce063bd` | 03:24 | report, claim checker, trigger and recovery, built from my prediction |
-| `b661023` | 03:25 | **my runs:** orphan claim found and removed; failure triggered (1 mismatch, as I predicted); recovery |
+| `b661023` | 03:25 | **my runs:** the orphan claim (planted by Claude Code with `--draft`) flagged UNSUPPORTED and left out of the final report; failure triggered (1 mismatch, as I predicted); recovery |
 | `0fd7828` | 03:27 | every JS5 write now goes through the policy; outputs re-checked byte-identical |
 | `443db7a` | 03:29 | the S11 stop explained and its recount run on the saved files; the 10-document packet |
 | `36231c6` | 03:31 | **my review prediction, before the review** |

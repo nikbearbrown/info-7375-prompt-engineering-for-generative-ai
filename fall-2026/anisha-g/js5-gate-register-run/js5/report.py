@@ -1,7 +1,8 @@
 """The final report: each sentence is a CLAIM that names the record meant to support it and the value it states.
 The report does not check itself; js5/claimcheck.py (separate code) reads the records and decides.
 Usage: python3 -m js5.report --run dec13 [--draft]   ->  out/report/report.json, out/report/report.md
-  --draft also includes one claim with no record behind it (the orphan the checker must flag; I remove it)."""
+  --draft also includes one claim with no record behind it. It was PLANTED by Claude Code, so the checker has an orphan
+  to flag; Anisha's final report (without --draft) leaves it out."""
 import argparse, json, sys
 from pathlib import Path
 from js5 import io

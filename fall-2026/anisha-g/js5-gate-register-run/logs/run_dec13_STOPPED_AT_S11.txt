@@ -8,7 +8,7 @@ What is certain, from the files the run left:
 - In js4/run.py, the line right after writing digest.json reads fixtures/digest_planted.json. This JS5 folder had no fixtures/
   folder: Claude Code did not copy it from JS4 when setting up the folder. So the run almost certainly stopped there with a
   missing-file error. The error text itself was not seen: Claude Code had filtered the run's console output to lines starting
-  with "[S", which hid the error, and did not notice it was missing until the packet's link check on 2026-12-14 ~03:45 IST.
+  with "[S", which hid the error, and did not notice it was missing until the packet's link check on 2026-12-14 at about 03:28 IST, just before commit 443db7a.
 
 The console lines Claude Code did see (filtered, as printed at the time; S1, S2 and the workers' lines were filtered out):
 [S3] greenhouse:klaviyo     ok     http=200 n=126 raw_items=126 remembered_live=124 -> ok

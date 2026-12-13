@@ -50,5 +50,21 @@ I did not use the Reallocation Engine or Madison.
 
 No `claude -p` call was made by the agent itself in JS5 (the live run used `--no-claude`).
 
+## How Claude Code's questions may have steered my answers
+*Written by Claude Code, so a reader can judge how much of each answer is mine.*
+
+My answers are typed by me, but several questions came with examples, and some of my answers follow them:
+- **APPROVAL.md:**
+  - §1 said "(Think: postings close within days.)";
+  - §2 listed example conditions (re-checked live within some hours, nothing from the must-skip list, the fingerprint matching);
+  - §3 listed example fingerprint fields (id, title, location, pay, full text, run date, scope).
+- **The §4 escalation target:** when Claude Code pointed out that "ask me" is not "someone else", it suggested in chat "a university international student office, an immigration adviser, or the employer's recruiter". I chose the first.
+- **The evaluation sheet:** it gave example reasons ("dead, wrong country, needs work authorization she lacks, too senior, only keyword match"). Claude Code chose the 20 candidates by a fixed rule; I did not construct postings to fool the agent.
+- **The gate scenarios:** the 12 situations were written by Claude Code; the expected answers are mine.
+- **FAILURE_PREDICTION.md:** it offered a menu of 5 failures (a–e) and the example "a count of 1 mismatch". I chose (d), and predicted one mismatch.
+- **The audit note:** Claude Code added "facts the reviewer could not see" for findings #1, #3, #4, #5, #8 and #10 before I judged them. My "partly genuine" verdicts use those facts.
+- **The decision and sign-off:** Claude Code's chat message listed the evidence I could cite, and example text for "Cleared by" ("You cleared the narrowed shortlist at 03:11 IST; the gate refused the 3-job one; nobody cleared any escalation").
+- **Not steered:** my 20 labels and their reasons; my 12 expected answers; REGISTER.md §2–§5; my audit predictions; my 10 judgments and the Gap Account (written with the facts above in front of me); my brief; my decision and transfer answers; FRICTIONAL.
+
 ## Ideas from the course
 Chapters 13–15: approval bound to an exact proposal, an evaluation set that can embarrass the proposal, the AI-use register, the controlled failure, claim-to-evidence, the ten-document packet, and the Gap Account.

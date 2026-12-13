@@ -1,6 +1,6 @@
 # Packet link check
 
-46 links, 0 failing.
+49 links, 0 failing.
 
 | Document | Link | Phrase the target must contain | Result |
 |---|---|---|---|
@@ -19,6 +19,8 @@
 | 03-action-surface-map.md | [js5/gate.py](../js5/gate.py) | APPROVERS = {"Anisha"} | OK: says it |
 | 03-action-surface-map.md | [js5/gate.py](../js5/gate.py) | EXPIRY = timedelta(hours=24); BUDGET = 5 | OK: says it |
 | 03-action-surface-map.md | [REGISTER.md §3](../REGISTER.md) | The agent should never apply for jobs | OK: says it |
+| 03-action-surface-map.md | [js4/policy.py](../js4/policy.py) | only GET (read-only) is allowed | OK: says it |
+| 03-action-surface-map.md | [REGISTER.md](../REGISTER.md) | Names of people inside posting texts were not checked | OK: says it |
 | 04-plan.md | [APPROVAL.md](../APPROVAL.md) | This file is committed before any gate code exists | OK: says it |
 | 04-plan.md | [eval/gate_scenarios.md](../eval/gate_scenarios.md) | written BEFORE any gate code or test exists | OK: says it |
 | 04-plan.md | [the JS4 PLAN.md](../../js4-plan-evidence-memory/PLAN.md) | Job-Search Agent 4 | OK: says it |
@@ -47,6 +49,7 @@
 | 08-artifact.md | [out/dec13/proposal.json](../out/dec13/proposal.json) | FP&A Analyst, Cloud Finance | OK: says it |
 | 08-artifact.md | [out/dec13/proposal_narrowed.json](../out/dec13/proposal_narrowed.json) | Data Analyst, Intern | OK: says it |
 | 08-artifact.md | [out/report/report.md](../out/report/report.md) | Every shortlisted job was live as of | OK: says it |
+| 08-artifact.md | [js4/policy.py](../js4/policy.py) | only GET (read-only) is allowed | OK: says it |
 | 08-artifact.md | [REGISTER.md §3](../REGISTER.md) | send emails or messages | OK: says it |
 | 09-audit-note.md | [review/prompt.txt](../review/prompt.txt) | Be a hard, specific reviewer | OK: says it |
 | 09-audit-note.md | [review/claude-review-2026-12-14.md](../review/claude-review-2026-12-14.md) | The gate was never run on the agent's live-run shortlist | OK: says it |
