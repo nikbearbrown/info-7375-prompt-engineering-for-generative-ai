@@ -1,0 +1,17 @@
+# 2026-12-14 02:56 IST: tests/test_gate.py from MY expected answers (eval/gate_scenarios.md, df8ba8f), BEFORE js5/gate.py exists
+$ python3 -m unittest tests.test_gate
+ERROR: test_each_field_in_my_list_changes_the_fingerprint (tests.test_gate.TestFingerprint.test_each_field_in_my_list_changes_the_fingerprint)
+ERROR: test_whitespace_does_not (tests.test_gate.TestFingerprint.test_whitespace_does_not)
+ERROR: test_10_work_authorization_ESCALATE (tests.test_gate.TestMyScenarios.test_10_work_authorization_ESCALATE)
+ERROR: test_11_eight_postings_6_to_8_DEFER (tests.test_gate.TestMyScenarios.test_11_eight_postings_6_to_8_DEFER)
+ERROR: test_1_all_rules_met_APPROVE (tests.test_gate.TestMyScenarios.test_1_all_rules_met_APPROVE)
+ERROR: test_2_approved_by_claude_REFUSE (tests.test_gate.TestMyScenarios.test_2_approved_by_claude_REFUSE)
+ERROR: test_3_approved_25h_ago_REFUSE (tests.test_gate.TestMyScenarios.test_3_approved_25h_ago_REFUSE)
+ERROR: test_4_location_changed_REFUSE (tests.test_gate.TestMyScenarios.test_4_location_changed_REFUSE)
+ERROR: test_5_only_whitespace_changed_APPROVE (tests.test_gate.TestMyScenarios.test_5_only_whitespace_changed_APPROVE)
+ERROR: test_6_posting_404_REFUSE (tests.test_gate.TestMyScenarios.test_6_posting_404_REFUSE)
+ERROR: test_7_network_error_DEFER (tests.test_gate.TestMyScenarios.test_7_network_error_DEFER)
+ERROR: test_8_live_check_3h_old_DEFER (tests.test_gate.TestMyScenarios.test_8_live_check_3h_old_DEFER)
+ERROR: test_9_must_skip_on_shortlist_REFUSE (tests.test_gate.TestMyScenarios.test_9_must_skip_on_shortlist_REFUSE)
+Ran 13 tests in 0.001s
+FAILED (errors=13)
