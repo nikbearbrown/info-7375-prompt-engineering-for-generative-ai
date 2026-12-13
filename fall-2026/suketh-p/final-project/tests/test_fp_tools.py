@@ -78,7 +78,7 @@ class ShapeTest(unittest.TestCase):
             "a lookup without url": {"kind": "lookup"},
             "an action that is not a dict": "record experience",
             # a string where a list belongs, and other wrong types
-            "alternatives as a string": record("education", {}, strength="either_or", alternatives="MS or PhD"),
+            "alternatives as a string": {**record("education", {}, strength="either_or"), "alternatives": "MS or PhD"},
             "value as a list": record(value=[3]),
             "years as text": record(value={"years": "3"}),
             "years true": record(value={"years": True}),
