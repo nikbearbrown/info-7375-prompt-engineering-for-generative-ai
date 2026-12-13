@@ -58,6 +58,7 @@ python3 tools/trigger_failure.py                        # my controlled failure 
 python3 tools/recover_failure.py                        # my recovery
 python3 tools/check_links.py                            # every packet link opened and checked
 claude -p "$(cat review/prompt.txt)" --model opus --output-format json --tools ""   # the review (run once)
+python3 tools/fool_agent.py  # three constructed attempts to fool the filter
 ```
 - **Commands that write `state/` or `out/` have already been run.** Running `js5.approve` again appends a new approval with a new time.
 - **The live checks are time-sensitive:** my rule trusts one for 2 hours, so a re-run later gives DEFER. That is correct behaviour, not a bug.
@@ -101,16 +102,18 @@ claude -p "$(cat review/prompt.txt)" --model opus --output-format json --tools "
 | The decision and transfer reflection | [packet/10-transfer-reflection.md](packet/10-transfer-reflection.md) |
 | Sign-off | below |
 | Sources, honest log | [SOURCES.md](SOURCES.md), [FRICTIONAL.md](FRICTIONAL.md) |
+| Trying to fool my own agent | [eval/fool_attempts.md](eval/fool_attempts.md), [out/fool/result.md](out/fool/result.md) |
 
 ## Sign-off: Job-Search Agent 5
 *Written by me.*
 ```text
 Sign-off — Job-Search Agent 5
-Checked: I checked scenarios 1–11 in tests/test_gate.py, scenario 12 in tests/test_gate_regression.py, and the four claim-check tests in tests/test_claimcheck.py. The final results were 18/18 tests passed and 10/10 wrong versions caught. I also checked the 20 blind labels, changed-posting results, claim-to-evidence graph, controlled failure and recovery.
 
-How: I wrote my job labels, approval rules, expected gate answers and failure prediction before seeing the results. Claude Code wrote the code and tests based on my expected answers. I reviewed the results, compared them with my predictions and checked the saved evidence. 
+Checked: I checked scenarios 1–11 in tests/test_gate.py, scenario 12 in tests/test_gate_regression.py, and the four claim-check tests in tests/test_claimcheck.py. The final results were 18/18 tests passed and 10/10 wrong versions caught. I also checked the 20 blind labels, changed-posting results, claim-to-evidence graph, controlled failure and recovery.I also reviewed three constructed attempts to fool the agent. None fooled it, and two of my three predictions were wrong.
 
-Cleared by: I approved the narrowed Stripe Data Analyst Intern shortlist at 03:11 IST. The gate refused the original three-job shortlist. No escalation was cleared.
+How: I wrote my job labels, approval rules, expected gate answers and failure prediction before seeing the results. Claude Code wrote the code and tests based on my expected answers. I reviewed the results, compared them with my predictions and checked the saved evidence. I did not write the test code myself. I wrote the expected answers before the test code existed, and Claude Code built the tests based on those answers.
+
+Cleared by: I approved the narrowed Stripe Data Analyst Intern shortlist at 03:11 IST. The gate refused the original three-job shortlist. No escalation was cleared. At 03:00 IST, I first approved the agent's three-job shortlist, but the gate refused it because two jobs were on my must-skip list.
 
 Not checked: Identity verification of the approver, all possible work authorization requirements, personal names in job postings, filter accuracy on a larger evaluation set, and complete enforcement of the privacy rules.
 
