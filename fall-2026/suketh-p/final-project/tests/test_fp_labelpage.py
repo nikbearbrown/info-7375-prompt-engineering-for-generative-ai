@@ -134,8 +134,8 @@ class CommandLineTest(unittest.TestCase):
             (self.root / folder).mkdir()
             shutil.copy(ROOT / folder / name, self.root / folder)
         jobs = ([gh_job(100 + n, "Machine Learning Engineer", "San Francisco, CA", f"<h3>About</h3><p>Team {n}.</p>")
-                 for n in range(4)] + [gh_job(200 + n, "Software Engineer", "New York, NY", "<p>Python.</p>")
-                                       for n in range(4)])
+                 for n in range(4)] + [gh_job(200 + n, "Software Engineer", "New York, NY", f"<p>Python. Posting {n}.</p>")
+                                       for n in range(4)])                # each its own text: no twins
         clock = FakeClock()
         result = collect("R1", [Board("greenhouse", "anthropic")], self.root, NetworkApproval.parse("R1:1"),
                          get=FakeTransport(clock, {ANTHROPIC_URL: Reply(body=greenhouse(*jobs))}), clock=clock,

@@ -179,13 +179,17 @@ def _sample(args, *, root, **_):
     if seen_list.get("capture") != capture_rel:
         raise Refused(f"{seen_rel} was made from {seen_list.get('capture')}, not {capture_rel}; "
                       f"run the exposure command on {capture_rel} first")
+    trace_sha256 = hashlib.sha256((capture_dir / "trace.json").read_bytes()).hexdigest()
+    if seen_list.get("capture_trace_sha256") != trace_sha256:
+        raise Refused(f"{seen_rel} does not name this capture's trace.json by its SHA-256; "
+                      f"run the exposure command on {capture_rel} again")
     drawn = sample.draw(variants.rescore(items, spec), exposure.seen_pairs(seen_list), args.seed,
-                        fallback=args.fallback)
+                        fallback=args.fallback, groups=sample.twin_groups(items))
     inputs = {"capture": {"folder": capture_rel, "trace": _file_entry(root, f"{capture_rel}/trace.json"),
                           "raw": [_file_entry(root, f"{capture_rel}/{b['raw']}") for b in boards if b.get("raw")]},
               "variant": _file_entry(root, variant_rel), "seen": _file_entry(root, seen_rel)}
     document = sample.document(inputs=inputs, seed=args.seed, fallback=args.fallback, keeps=30, rejects=30,
-                               drawn=drawn)
+                               drawn=drawn, seen_folders=seen_list.get("folders", []))
     data = _json_bytes(document)
     _write_new(sample_path, data)
     _write_new(summary_path, sample.summary_md(document, hashlib.sha256(data).hexdigest()).encode("utf-8"))
