@@ -1,3 +1,5 @@
+> **Job-Search Agent 5 (the gate, the register and the supervised run) is in [`js5-gate-register-run/`](js5-gate-register-run/README.md).** Start with its README, which links all ten documents. This folder holds the whole project because the JS5 source checks read `state/js4/` and `evidence/js4/` beside it. The JS4 README below is unchanged.
+
 # Job-Search Agent 4 — The Plan, the Evidence, and the Memory
 
 INFO7375 · Revan C. · plan in [PLAN.md](PLAN.md) · Chapters 10–12

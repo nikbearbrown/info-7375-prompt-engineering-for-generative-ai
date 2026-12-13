@@ -819,3 +819,22 @@ shows U1; the packet review's time is corrected to 04:17-04:23 UTC.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
+
+## `6770ac4` — 2026-12-13 17:47:22Z
+
+```
+Update COMMIT_LOG.md through the JS5 commits, for the class folder
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
+
+## `55b2c4e` — 2026-12-13 17:52:31Z
+
+```
+Root README: point to the JS5 packet in js5-gate-register-run/
+
+The submission folder renders the root README, which was still JS4's. A short
+pointer at the top sends readers to the JS5 README; the JS4 text is unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
