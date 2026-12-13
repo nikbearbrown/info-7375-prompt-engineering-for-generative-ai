@@ -22,3 +22,17 @@ the brief's template.
 **Signed or withheld:** I choose to sign off only on the limited, supervised use of the agent for collecting and shortlisting jobs for manual review.
 
 **Ashwin Thankachan — December 13, 2026**
+
+## Corrections, after the typed approval
+
+My own words, typed in chat on 2026-12-13 shortly before 18:12 ET and pasted verbatim by Claude Code. They replace the matching lines above, which are kept unchanged.
+
+**Cleared by:** I completed the latest interactive approval in my terminal. The gate checked the approver name, fingerprint, expiry and final posting availability before releasing the shortlist.
+
+**How:** I performed the supervised run and interactive approval. Claude implemented the code and regression tests.
+
+**Not checked:** Whether the terminal user can be independently authenticated. Interactive approval provides execution evidence but does not establish identity.
+
+**Not claiming:** I am not claiming that the agent guarantees job availability, salary accuracy, sponsorship eligibility or complete job suitability.
+
+**Signed:** Ashwin Thankachan — December 13, 2026.

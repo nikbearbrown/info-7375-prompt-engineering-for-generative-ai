@@ -56,6 +56,6 @@ graph LR
   C18["C18 unsupported"] --> NONE[no record]
 ```
 
-## Links: 104 relative links in all Markdown files of the folder, 0 broken
+## Links: 106 relative links in all Markdown files of the folder, 0 broken
 
-- packet/ alone: 80 links, 0 broken
+- packet/ alone: 82 links, 0 broken
