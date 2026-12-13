@@ -54,6 +54,11 @@ unchanged):
 So the F12 disclosure is: Claude Code ran both `approve` commands at my instruction; the two approval statements
 were written by me, not by ChatGPT. Authentication stays a known gap.
 
+**My decision on the R5 mismatch** (my words, typed in chat on 2026-12-13 shortly before 14:52 ET, after Claude
+Code pointed out that my new R5 describes a stop the agent did not make for P1):
+
+> R5 mismatch: I want conflicting location fields to trigger a deferral instead of allowing the agent to keep the posting. Fix this and rerun the evaluation separately, preserving both previous results.
+
 ## 4. Corrections
 
 Each fix has its own commit; the original run, approval, trigger, evaluation and review records are unchanged.
@@ -75,3 +80,9 @@ following my ruling. Tests after all code fixes: 70, OK on Python 3.9.6 and 3.12
 | F11, F14 | register rewritten | to come (my words) |
 | F12 | known gap; my correction above | `d7c858ae` |
 | F15 | README and my Frictional correction | to come |
+
+## 5. Gap Account
+
+My own words, typed in chat on 2026-12-13 shortly before 14:52 ET and pasted verbatim by Claude Code.
+
+> A reviewer reading the files can identify code weaknesses, inconsistent rules and unsupported claims, but cannot independently establish whether an employer is actually hiring, whether sponsorship is available or whether I personally understood every decision. It also cannot guarantee that the agent will behave correctly in situations we haven't tested.
