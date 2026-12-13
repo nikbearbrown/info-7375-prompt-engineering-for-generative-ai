@@ -16,6 +16,25 @@ supervised run. The question labels are Claude Code's.
 
 **F5. Pass and fail.** A valid fingerprint alongside a failed availability check and blocked release would prove the protection worked in this scenario. If the posting is released despite the simulated 404, the check has failed.
 
-## What happened
+## What happened (record written by Claude Code from the saved files; times UTC)
 
-Not yet run.
+| Step | When | Who | Result | Record |
+|---|---|---|---|---|
+| Real proposal shown | 19:09:17 | Ashwin ran `gate show` | fingerprint `3236ffbc…`, approvable, expires 19:39:17 | `approvals/gate-log.jsonl`, `runs/2026-12-13T18-56-41Z-live/gate-proposal.md` |
+| Real approval | 19:13:11 | statement by Ashwin; command run by Claude Code at his instruction | approved `3236ffbc…` | `approvals/gate-log.jsonl` |
+| **SIMULATED** 404 trigger (F3) | 19:13:34 | Ashwin ran `failure-trigger` | fingerprint still matched the approval: **true**; pre-release recheck saw HTTP 404; release exit **2**, "changed ['availability']"; no released shortlist written; real gate log and run folder unchanged: **true**; caught: **true** | `failure/simulated-404-8041054003-2026-12-13T19-13-34Z/trigger-result.json` |
+| Recovery: fresh live collection (F4) | 19:14:09 | Ashwin ran `run` | exit 0, audit passed; klaviyo 126, hubspotjobs 51; 8041054003 kept, HTTP 200 | `runs/2026-12-13T19-14-09Z-live/` |
+| Recovery: new proposal shown | 19:20:04, again 19:20:14 | Ashwin ran `gate show` twice | new fingerprint `fc3984e4…` (the old yes does not carry over) | `approvals/gate-log.jsonl` |
+| Recovery: new approval | 19:20:56 | statement by Ashwin; command run by Claude Code at his instruction | approved `fc3984e4…` | `approvals/gate-log.jsonl` |
+| Recovery: live release (G1) | 19:21:31 | Ashwin ran `gate release` | per-job recheck HTTP 200, no field changed; 1 posting released | `runs/2026-12-13T19-14-09Z-live/released-shortlist.md`, `release-2026-12-13T19-21-31Z/` |
+
+Against the F5 pass condition: a valid fingerprint (true), a failed availability check (HTTP 404, simulated), and a
+blocked release (exit 2, nothing written). The check is the gate's per-job GET at release, which does not read the
+collection's list response or the approval record (`agent5/gate.py`, `release`).
+
+What this does not show: a real posting closing between approval and release (the 404 was simulated); a 404 on
+the live pre-release check was never observed.
+
+## My review of the recovery
+
+To come (my words).
