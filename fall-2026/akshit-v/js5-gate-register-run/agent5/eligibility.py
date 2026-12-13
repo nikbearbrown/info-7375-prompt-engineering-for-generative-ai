@@ -135,6 +135,10 @@ def decide(posting: dict, raw: dict, filter_result: dict, live: dict | None, rea
 
     if posting["board"] not in SCOPE:
         return done("skip", "APPROVAL 1/5: scope", "Ashby postings never qualify: no per-posting live check exists")
+    if filter_result.get("verdict") == "cannot_tell":
+        # Found by the evaluation set, run 1 (2026-12-13): this used to fall through to "skip", which is JS3's wrong
+        # version WV3 ("missing data = not relevant"). Too little text is a cannot_check, and that is "not yet".
+        return done("defer", "APPROVAL 4: filter cannot tell (too little text)", filter_result.get("because", "")[:120])
     if filter_result.get("verdict") != "keep":
         return done("skip", "APPROVAL 5: filter v1.2", f"not kept by filter v1.2 ({filter_result.get('because', '')[:80]})")
     where, loc_ev = us_location(posting, raw)

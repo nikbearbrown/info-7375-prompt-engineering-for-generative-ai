@@ -89,7 +89,7 @@ def main() -> int:
            "decisions_as_expected": sum(r["decision_as_expected"] for r in results),
            "components_passed": sum(x["pass"] for r in results for x in r["components"].values()),
            "components_total": sum(len(r["components"]) for r in results), "results": results}
-    policy.write_bytes(ROOT / "out" / "eval" / "results.json", (json.dumps(rec, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
+    policy.write_bytes(ROOT / "out" / "eval" / (sys.argv[1] if len(sys.argv) > 1 else "results.json"), (json.dumps(rec, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
     print(f"\nskip rate on the evaluation set: {skipped}/{len(results)} = {rec['skip_rate']:.0%}; decisions as expected "
           f"{rec['decisions_as_expected']}/{len(results)}; component checks passed {rec['components_passed']}/{rec['components_total']}; "
           f"Claude sessions {sessions}")

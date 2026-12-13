@@ -172,6 +172,8 @@ class Decide(unittest.TestCase):
         r = el.decide(self.post(text=no_sp), {}, keep, live, self.reading("does_not_say"))      # Claude missed it
         self.assertEqual(r["decision"], "refuse")
         self.assertEqual(el.decide(self.post(), {}, keep, live, self.reading())["decision"], "eligible")
+        short = el.decide(self.post(text="Data role."), {}, {"verdict": "cannot_tell", "score": 0}, live, None)
+        self.assertEqual(short["decision"], "defer")            # never "skip": that would be JS3's WV3
 
 
 if __name__ == "__main__":
