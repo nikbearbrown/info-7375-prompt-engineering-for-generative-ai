@@ -47,7 +47,7 @@ verdict = gate.decide(proposal, fingerprint=..., verdicts=..., acknowledged=(), 
 
 **An abstention** is a dict: `kind` `"abstain"`, `category`, `reason`. Two reasons are fixed. `not stated` means the posting says nothing on the category. For sponsorship, when the posting says nothing, the reason is exactly `I cannot tell whether this role offers sponsorship.` (rule 5). Any other reason means the wording is unclear.
 
-**Alex's background** is the `background` dict in `persona/alex_morgan.json`. Its values are the student's. A test may pass its own dict with these keys:
+**Alex's background** is the `background` dict in `persona/alex_background.json`. **Changed 2026-12-13, 14:05 EST:** it was to be a section of `persona/alex_morgan.json`, but that file is carried from JS5 byte for byte, so the background is a file of its own. Each value names its source in `sources`: the student's own assumptions, kept as they wrote them, or values Claude Code made up on the student's instruction ("Make them up") in place of details from their résumé. A test may pass its own dict with these keys:
 
 | Key | Shape |
 |---|---|
