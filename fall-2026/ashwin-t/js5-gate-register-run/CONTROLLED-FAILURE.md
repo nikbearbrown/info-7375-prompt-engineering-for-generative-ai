@@ -37,7 +37,7 @@ the live pre-release check was never observed.
 
 ## My review of the recovery
 
-My own words, typed in chat on 2026-12-13 shortly before 14:24 ET (this file's commit time) and pasted verbatim by Claude Code, after I had
+My own words, typed in chat on 2026-12-13 shortly before 14:24 ET (the time of the commit that added this text) and pasted verbatim by Claude Code, after I had
 read the trigger record and the released shortlist.
 
 > The recovery followed my F4 plan: the simulated failure blocked release, a fresh collection generated a new fingerprint, and a new approval was required before release. The live recheck passed, but sponsorship remains unconfirmed. This demonstrates recovery for the tested failure, not every possible failure.

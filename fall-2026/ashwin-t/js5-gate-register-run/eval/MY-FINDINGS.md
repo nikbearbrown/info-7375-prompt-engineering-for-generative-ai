@@ -1,6 +1,6 @@
 # What I found when I tried to fool my agent
 
-My own words, typed in chat on 2026-12-13 shortly before 14:24 ET (this file's commit time) and pasted verbatim by Claude Code, after reading
+My own words, typed in chat on 2026-12-13 shortly before 14:24 ET (the time of the commit that added this text) and pasted verbatim by Claude Code, after reading
 `eval/RESULT.md` (agent 11/14 skipped; disagreements P1, P2, E6). The facts I was answering are in `RESULT.md`.
 
 * P1: The conflicting location fields exposed a filtering weakness. I would require manual review when location fields disagree.

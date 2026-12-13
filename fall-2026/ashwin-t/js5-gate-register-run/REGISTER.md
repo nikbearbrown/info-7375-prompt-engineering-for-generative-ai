@@ -1,7 +1,7 @@
 # REGISTER.md: the AI-use register for my job-search agent
 
 **Author:** Ashwin Thankachan. R1–R5 are my own words, typed by me in the Claude Code chat on 2026-12-13 shortly
-before 14:10 ET and pasted verbatim by Claude Code (the commit time of this file is the record). The headings, and
+before 14:07 ET and pasted verbatim by Claude Code (the commit time of this file is the record). The headings, and
 the file list Claude Code gave me to classify, are Claude Code's. Written before the supervised run.
 
 ## R1. Data
