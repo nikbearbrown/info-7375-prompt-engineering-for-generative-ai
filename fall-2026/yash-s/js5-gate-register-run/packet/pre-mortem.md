@@ -28,9 +28,65 @@ Each failure has a detector, the person who responds, the response, and what rem
 
 ## The controlled failure I will trigger
 
-**[YASH: choose one failure above, or another you expect, and write before any trigger:**
-- **what you expect to happen;**
-- **which independent check should catch it, and why that check fails differently from what produced the failure;**
-- **what a reviewed recovery would look like.**
+*Written on 2026-12-12 at about 19:15 ET, before any trigger. I selected the scenario and reviewed the policy; Claude Code helped draft the wording. **Everything in this section is a prediction. No failure has been triggered.** Actual results will be recorded later, in a separate, dated "Results" subsection, without changing this prediction.*
 
-**Commit this section on its own before plan step G10. Suggested candidates: PM1 (a changed posting after approval, caught by the gate's fingerprint recomputation) or PM3 (a posting dying after approval, caught by the P7 liveness check).]**
+### The scenario (PM1)
+
+A posting in an approved proposal changes after my approval, and the old "yes" is offered for the changed version.
+
+### How it will be triggered: a SYNTHETIC mutation, on copies
+
+- **When:** after my real review of batch 1 (plan G8), using my **genuine** approval record. Claude Code never writes an approval for me.
+- **What is copied:** the live proposal `proposals/prop-<run>.json`, my approval record `approvals/prop-<run>.1.json` and `config/gate.json`, into **two** copies under `demo/controlled-failure/`, each starting with an empty shortlist:
+  - **the mutated copy:** exactly one field is changed. `quoted_untrusted.location` of the **first batch-1 item I approved** becomes `"London, UK"`. Every other byte stays the same.
+  - **the paired control:** the same files, unchanged.
+- **The same conditions for both:**
+  - a fixed, recorded evaluation time strictly inside my approval's validity window (for example one hour after `approved_at`, and before both P4 limits), so expiry cannot be the cause;
+  - SYNTHETIC liveness answers from a fake network that lists the approved postings. **No request leaves the machine.**
+- **Untouched:** the real `proposals/`, `approvals/` and `shortlist/`. Their sha256s are recorded before and after.
+- **If I approve no item in batch 1,** this scenario cannot run as written. I will record that, and choose again in a dated entry, before any trigger.
+
+### What I predict
+
+1. **The mutated copy fails P2.** Its recomputed fingerprint differs from the `proposal_fingerprint` in my approval record, so **no item my approval covers can be added**: no shortlist version is written in that copy.
+2. **The control passes the applicable checks.** The items I approved pass P1–P6, are found live in the SYNTHETIC answers (P7), and are added to the control's shortlist. So the refusal in the mutated copy comes from the change, not from timing or setup.
+3. **No real request** is made by either copy, and the real records do not change.
+
+**What will be recorded, not assumed:** the gate's actual refusal reasons for each item, the number of liveness requests in each copy (I expect 0 in the mutated copy, since nothing should get past P1–P6), and the files each copy writes or does not write. I do not assume the exact wording of any message.
+
+### The detectors
+
+- **The gate's P2 check** (`gate.py`). It recomputes the proposal's fingerprint from the file on disk at the moment it acts, and compares it with the fingerprint captured in my approval when I confirmed it.
+- **An independent fingerprint checker, to be built before the trigger.** It will use Python's standard library only, and will **not** import `fingerprint.py`, `approve.py` or `gate.py`. It will:
+  - compute the canonical SHA-256 itself (UTF-8, keys sorted, no insignificant whitespace, as APPROVAL.md §2 defines it);
+  - confirm that the **control** proposal's fingerprint equals the one in my approval record;
+  - confirm that the **mutated** proposal's fingerprint differs from it, while the approval record still names the original fingerprint;
+  - confirm that the two proposals differ in exactly one field (the changed location), and that my approval record is byte-identical to the real one.
+- **Why these fail differently from what produced the failure:** the mutation changes the proposal's content but cannot change the fingerprint recorded in my approval. The gate never trusts a stored fingerprint. The independent checker shares no code with the gate or the approval step.
+- **What they still share:** the same author (Claude Code) and the same written definition of the canonical form. A misreading of APPROVAL.md §2 could affect both.
+
+### Evidence that would confirm or disprove my prediction
+
+- **Confirms:**
+  - the independent checker reports that the control matches my approval's fingerprint, that the mutated copy does not, and that exactly one field differs;
+  - the gate refuses every approved item in the mutated copy for a P2 reason and writes no shortlist version there;
+  - the control adds those items;
+  - the real records' sha256s are unchanged.
+- **Disproves:**
+  - any approved item added from the mutated copy;
+  - an approved item in the mutated copy refused for a reason other than P2 (for example expiry);
+  - the control refused as well;
+  - any real request made;
+  - more than one field differing;
+  - a real record changed.
+
+### Recovery, and who authorizes it
+
+- **The refusal of the old approval stands.** Nothing is restored, re-approved or re-proposed automatically.
+- **The changed item:** its only location would be London, UK, outside the US. I expect it to be excluded under the US-only location policy. A new run would skip it before review (JS3 v1.2: every location part outside the US is rejected), and if it reached me, I would not approve it.
+- **Any new proposal** has its own new fingerprint and needs a **fresh human decision** from me, recorded by my own command. **Only I authorize a recovery** (P1). Claude Code may run the demonstration, but never records my decision.
+- **The recovery counts as reviewed** when the records show my decision on the changed version, or my recorded reason for not approving it, and the gate acting on that and nothing else.
+
+### Results
+
+None yet. **No failure has been triggered as of December 12, 2026, at 7:15 PM ET.**
