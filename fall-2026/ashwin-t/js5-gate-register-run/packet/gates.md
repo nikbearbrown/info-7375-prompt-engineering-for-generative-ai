@@ -5,7 +5,7 @@
   location, pay, sponsorship wording, description and availability (A3), no / not yet / escalate (A4, G3), the
   evaluation set (A5), the attention budget of five (A6).
 - **The code:** [agent5/gate.py](../agent5/gate.py) (`show`, `approve`, `release`); every rule cites its ID.
-- **The tests:** [tests/test_gate.py](../tests/test_gate.py) (23), [tests/test_gate_interactive.py](../tests/test_gate_interactive.py) (7),
+- **The tests:** [tests/test_gate.py](../tests/test_gate.py) (23), [tests/test_gate_interactive.py](../tests/test_gate_interactive.py) (8),
   [tests/test_failure.py](../tests/test_failure.py) (5), [tests/test_skipsplit.py](../tests/test_skipsplit.py) (2).
 - **Who can approve (changed on 2026-12-13, `b64f0c50`):** `gate approve` now refuses unless it runs at an
   interactive terminal, then asks the person to type their name, the fingerprint's first 12 characters, a
@@ -25,17 +25,21 @@
   my real yes was refused at approve and at release (claim C13).
 - **No / not yet / someone else:** closed or contradicted postings are refused; unchecked availability or a failed
   audit is "not yet"; sponsorship questions are escalated to "employer or recruiter" and recorded, never sent (G3).
-  The live runs exercised "not yet" for a missing run (`7ef88450`) and the escalation on the real posting; "no"
-  was exercised by the simulated 404 and the tests.
+  The live runs exercised "not yet" for a missing run (`7ef88450`, and again for a typed placeholder at
+  22:20:49Z) and the escalation on the real posting. "No" was exercised by the simulated 404, the tests and, on a
+  real proposal, by my three refused approval attempts (22:22:55Z too-short prefix, 23:00:34Z another name,
+  23:01:17Z expired); no reviewed posting was refused on its content in a live run.
 - **Skip rate, evaluation set:** v1 11 of 14 (78.6%) ([eval/RESULT.md](../eval/RESULT.md), kept unchanged).
   v3, the latest ([eval/RESULT-v3.md](../eval/RESULT-v3.md)): judged by the filter and gate 9 of 12 skipped or
   deferred (75.0%; P1 deferred); closed or unlisted 3 of 3; combined 12 of 15 (80.0%); agreement with my blind
   labels 12 of 15. Still wrong: P4 (an implausible salary) kept; E6 ("Software Engineer II") skipped; P1 deferred
   where I labeled SKIP.
-- **Skip rate, live runs, filter and gate apart:** both Dec 13 runs: the filter skipped 176 of 177 (153 no
+- **Skip rate, live runs, filter and gate apart:** all four Dec 13 runs: the filter skipped 176 of 177 (153 no
   qualifying role phrase, 20 seniority terms, 3 title levels), the gate 0 of the 1 kept; the gate's content rules
-  (sponsorship restriction, conflicting locations) match 0 of all 177 postings
-  ([skip split](../evidence/skip-split-2026-12-13T19-14-09Z-live.md)). On real data every skip came from the filter.
+  (sponsorship restriction, conflicting locations) match 0 of all 177 postings (skip split:
+  [18:56](../evidence/skip-split-2026-12-13T18-56-41Z-live.md), [19:14](../evidence/skip-split-2026-12-13T19-14-09Z-live.md),
+  [22:20](../evidence/skip-split-2026-12-13T22-20-40Z-live.md), [23:01](../evidence/skip-split-2026-12-13T23-01-39Z-live.md)).
+  On real data every skip came from the filter.
 - **Attention budget (A6):** real runs never reach five: the liveness budget rechecks at most two kept postings,
   and the rest are deferred (F2). A **PLANTED** queue of nine (eight copies of the real kept posting, marked live
   without any request, in a copy of the recovery run): five reviewed, four deferred for attention

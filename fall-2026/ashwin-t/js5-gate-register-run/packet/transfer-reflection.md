@@ -16,8 +16,8 @@ My own words, typed in chat on 2026-12-13 shortly before 18:12 ET and pasted ver
 
 > The latest run reported that 176 of 177 postings were skipped by the filter and none were skipped by the gate. This showed me that filtering determines most of what reaches human review, so a reliable approval gate cannot compensate for every filtering mistake. I would delegate collection, comparison and evidence organization more readily, but continue practicing job suitability assessment and final verification myself.
 
-Record: [the skip split](../evidence/skip-split-2026-12-13T19-14-09Z-live.md) (both earlier Dec 13 runs; the two later
-runs have the same counts, 1 kept of 177).
+Record: the skip split of the latest run, [2026-12-13T23-01-39Z-live](../evidence/skip-split-2026-12-13T23-01-39Z-live.md)
+(written after this text was typed; the three earlier Dec 13 runs give the same counts).
 
 ## The evidence the decision rests on
 
