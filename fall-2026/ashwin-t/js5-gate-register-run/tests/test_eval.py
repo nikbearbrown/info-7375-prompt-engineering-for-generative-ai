@@ -61,5 +61,21 @@ class EvalV1NoOverwrite(unittest.TestCase):
             self.assertFalse((root / "eval/RESULT.md").exists())
 
 
+class EvalV2V3NoOverwrite(unittest.TestCase):
+    def test_v2_and_v3_refuse_when_their_result_exists(self):
+        import io, tempfile
+        from contextlib import redirect_stdout
+        from pathlib import Path
+        from agent5.evalset2 import run_eval2
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "eval").mkdir()
+            for v in (2, 3):
+                (root / f"eval/RESULT-v{v}.json").write_text('{"saved": true}', encoding="utf-8")
+                with redirect_stdout(io.StringIO()):
+                    self.assertEqual(run_eval2(root, "any-run", version=v), 2)
+                self.assertEqual((root / f"eval/RESULT-v{v}.json").read_text(encoding="utf-8"), '{"saved": true}')
+
+
 if __name__ == "__main__":
     unittest.main()
