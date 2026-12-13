@@ -1,6 +1,6 @@
 # Packet link check
 
-44 links, 0 failing.
+46 links, 0 failing.
 
 | Document | Link | Phrase the target must contain | Result |
 |---|---|---|---|
@@ -48,3 +48,5 @@
 | 08-artifact.md | [out/dec13/proposal_narrowed.json](../out/dec13/proposal_narrowed.json) | Data Analyst, Intern | OK: says it |
 | 08-artifact.md | [out/report/report.md](../out/report/report.md) | Every shortlisted job is live | OK: says it |
 | 08-artifact.md | [REGISTER.md §3](../REGISTER.md) | send emails or messages | OK: says it |
+| 09-audit-note.md | [review/prompt.txt](../review/prompt.txt) | Be a hard, specific reviewer | OK: says it |
+| 09-audit-note.md | [review/claude-review-2026-12-14.md](../review/claude-review-2026-12-14.md) | The gate was never run on the agent's live-run shortlist | OK: says it |
