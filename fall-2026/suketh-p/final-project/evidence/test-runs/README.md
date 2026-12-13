@@ -1,6 +1,6 @@
 # Test runs
 
-Each log starts with the exact command, run from this folder, followed by its output as printed. RED logs are runs of tests written before the code they test; each was saved and committed before that code existed. Written by Claude Code.
+Each log starts with the exact command, run from this folder, followed by its output as printed. RED logs are runs of tests written before the code they test; each was saved and committed before that code existed. Written by Claude Code. Paths under the home folder are shown as `~`. Six RED logs (c1-boards, categories, lowercase-slug, exposure-review, sample-review, strength-spelling) were first committed with the full path, which names the computer's user account; Claude Code replaced it with `~` on 2026-12-13 in a later commit, and the earlier commits are unchanged.
 
 | Log | Step | Result |
 |---|---|---|
