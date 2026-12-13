@@ -55,7 +55,7 @@
 
 ## 4. Gap Account: what a reviewer of this kind could never reach
 *Filled after the review: what could Claude, reading my files, never see or know?*
-The reviewer can read my files and results, but it cannot know what I was thinking while making decisions or how much I actually understood. It cannot know why I accepted or rejected certain suggestions unless I wrote down my reasons. It also cannot know Nadia's actual needs because she is fictional.
+The reviewer can read my files and results, but it cannot know what I was thinking while making decisions or how much I actually understood. It cannot know why I accepted or rejected certain suggestions unless I wrote down my reasons. It also cannot know Nadia's actual needs because she is fictional. A reviewer cannot know if the Stripe job is still live because the saved files only show its status at 03:11 IST. The hash shows when my 20 labels were frozen, but it cannot prove what I had seen before writing them. The reviewer also cannot verify whether I actually typed my name to approve the shortlist or someone else did.
 
 ## 5. My prediction against the actual findings (written by me)
 *Compare your §1 prediction with the 10 findings: which ones did you predict, which did you miss, and what does that tell you?*
