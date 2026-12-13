@@ -85,9 +85,7 @@ def cmd_decide(args):
     if prop is None:
         print(f"no single frozen proposal starts with {args.proposal!r}", file=sys.stderr)
         return 2
-    print(proposal.render_markdown(prop, {"counts": {"evaluated": "-", "offered": len(prop["items"]), "skipped": "-",
-                                                     "held": "-", "escalated": "-", "pending_over_budget": "-"},
-                                          "queue": []}, fp))
+    print(proposal.render_markdown(prop, {"counts": {"offered": len(prop["items"])}, "queue": []}, fp))
     print("The postings not offered, with reasons, are in gate/review/.")
     name = _ask("Your full name: ")
     if gate.non_human(name, reg) or name not in reg["approvers"]:

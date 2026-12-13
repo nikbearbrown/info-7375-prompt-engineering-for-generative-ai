@@ -201,7 +201,11 @@ def build_from_run(root, run_id, built_at, lookup, register, scope_boards, filte
              "filter": "v1.1 + js5 stage checks S1-S5"}
     prop = assemble(items, scope=scope, built_at=built_at, register=register, persona_sha256=persona_sha,
                     evidence=evidence)
-    counts = {"evaluated": len(evaluated), "offered": len(items),
+    v11_lines = [json.loads(x) for f in sorted(run.glob("*/filter.jsonl")) for x in f.read_text().splitlines() if x.strip()]
+    v11_count = {v: sum(1 for l in v11_lines if l.get("verdict") == v) for v in ("Relevant", "Not Relevant", "I cannot tell")}
+    counts = {"v11_evaluated": len(v11_lines), "v11_skipped": v11_count["Not Relevant"],
+              "v11_unsure": v11_count["I cannot tell"], "v11_kept": v11_count["Relevant"],
+              "evaluated": len(evaluated), "offered": len(items),
               "skipped": sum(1 for q in queue if q["outcome"] == "skip"),
               "held": sum(1 for q in queue if q["outcome"] == "hold"),
               "escalated": sum(1 for q in queue if q["outcome"] == "escalate"),
@@ -245,9 +249,16 @@ def render_markdown(prop, queue, fp):
               f"- Own page (asked {it['own_page_status']}): {it['url']}",
               f"- posting_sha256: `{it['posting_sha256']}`", ""]
     c = queue["counts"]
-    L += ["## Not offered", "",
-          f"Evaluated {c['evaluated']}: offered {c['offered']}, skipped {c['skipped']}, held {c['held']}, "
-          f"escalated {c['escalated']}, pending over budget {c['pending_over_budget']}.", ""]
+    L += ["## Not offered", ""]
+    if "v11_evaluated" in c:
+        skipped_all = c["v11_skipped"] + c["skipped"]
+        L += [f"Filter v1.1 evaluated {c['v11_evaluated']} postings in this run: it skipped {c['v11_skipped']}, was "
+              f"unsure of {c['v11_unsure']} and kept {c['v11_kept']}. Of the {c['evaluated']} kept, the stage checks and "
+              f"the claims offered {c['offered']}, skipped {c['skipped']}, held {c['held']}, escalated {c['escalated']}; "
+              f"{c['pending_over_budget']} wait over budget. Skip rate: {skipped_all} of {c['v11_evaluated']} "
+              f"({100 * skipped_all / max(1, c['v11_evaluated']):.1f}%).", ""]
+    else:
+        L += [f"Offered {c['offered']}.", ""]
     for q in queue["queue"]:
         L.append(f"- **{q['outcome']}** {q['title']} (`{q['key']}`): {q['reason']}")
     return "\n".join(L) + "\n"
