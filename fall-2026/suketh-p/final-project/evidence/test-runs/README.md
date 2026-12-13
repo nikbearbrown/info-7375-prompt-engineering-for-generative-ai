@@ -13,3 +13,5 @@ Each log starts with the exact command, run from this folder, followed by its ou
 | [2026-12-13-exposure-GREEN.txt](2026-12-13-exposure-GREEN.txt) | Task 5: the whole suite, after the seen-postings list | 82 tests, OK |
 | [2026-12-13-sample-RED.txt](2026-12-13-sample-RED.txt) | Task 6: `tests/test_fp_sample.py`, before `fineprint/sample.py` existed | 1 error (ModuleNotFoundError), as expected |
 | [2026-12-13-sample-GREEN.txt](2026-12-13-sample-GREEN.txt) | Task 6: the whole suite, after the seeded sample and the split | 92 tests, OK |
+| [2026-12-13-transport-RED.txt](2026-12-13-transport-RED.txt) | Task 7: `tests/test_fp_transport.py`, before `fineprint/transport.py` existed | 1 error (ModuleNotFoundError), as expected |
+| [2026-12-13-transport-GREEN.txt](2026-12-13-transport-GREEN.txt) | Task 7: the whole suite, after the model transport, saved replies and replay | 100 tests, OK |
