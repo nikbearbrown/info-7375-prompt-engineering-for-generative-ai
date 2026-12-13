@@ -57,26 +57,53 @@ class Gate(unittest.TestCase):
         self.assertIn("nothing is contacted (G3)", md)
         self.assertEqual(self.log()[-1]["event"], "shown")
 
+    def _edit_posting(self, rid, fn):
+        """Edit job 8000 in the SAME run's saved list response (as failure.change_demo does on a copy)."""
+        p = self.root / "runs" / rid / "raw/list__greenhouse__klaviyo__attempt-1.json"
+        doc = json.loads(p.read_bytes())
+        fn(next(j for j in doc["jobs"] if j["id"] == 8000))
+        p.write_bytes(json.dumps(doc).encode())
+
     def test_each_A3_field_changes_the_fingerprint(self):
+        """Ruling F7: one run, one field changed at a time in its saved bytes; the run_id never changes."""
         self.make("a-seeded")
-        p, _ = gate.build_proposal(self.root, "a-seeded")
-        base = gate.fingerprint(p)
-        for f, v in (("title", "X"), ("location", "London, UK"), ("pay", []), ("sponsorship", ["no visas."]),
-                     ("description_sha256", "0" * 64), ("availability", "closed")):
-            q = copy.deepcopy(p)
-            q["reviewed"][0][f] = v
-            self.assertNotEqual(gate.fingerprint(q), base, f)
+        raw = self.root / "runs/a-seeded/raw/list__greenhouse__klaviyo__attempt-1.json"
+        chk = self.root / "runs/a-seeded/checks.json"
+        saved = (raw.read_bytes(), chk.read_bytes())
+        base, _ = gate.build_proposal(self.root, "a-seeded")
+        esc = lambda t: t.replace("<", "&lt;").replace(">", "&gt;")
+        edits = {
+            "title": lambda j: j.update(title="Software Engineer, Payments"),
+            "location": lambda j: j.update(location={"name": "Cambridge, MA"}),
+            "pay": lambda j: j.update(content=j["content"].replace("$120,000", "$125,000")),
+            "sponsorship": lambda j: j.update(content=j["content"] + esc("<p>Visa sponsorship is available.</p>")),
+            "description_sha256": lambda j: j.update(content=j["content"] + esc("<p>Extra line.</p>")),
+        }
+        for field, fn in edits.items():
+            self._edit_posting("a-seeded", fn)
+            q, _ = gate.build_proposal(self.root, "a-seeded")
+            self.assertEqual(q["scope"]["run_id"], base["scope"]["run_id"])
+            self.assertNotEqual(q["reviewed"][0][field], base["reviewed"][0][field], field)
+            self.assertNotEqual(gate.fingerprint(q), gate.fingerprint(base), field)
+            raw.write_bytes(saved[0])
+        c = json.loads(chk.read_text())
+        next(x for x in c["_liveness"] if x["id"] == "8000")["http_status"] = 404
+        chk.write_text(json.dumps(c))
+        q, _ = gate.build_proposal(self.root, "a-seeded")
+        self.assertEqual(q["reviewed"][0]["availability"], "closed")
+        self.assertNotEqual(gate.fingerprint(q), gate.fingerprint(base), "availability")
+        chk.write_bytes(saved[1])
+        self.assertEqual(gate.fingerprint(gate.build_proposal(self.root, "a-seeded")[0]), gate.fingerprint(base))
 
     def test_one_changed_posting_cannot_ride_an_old_yes(self):
-        k, h = self.make("a-seeded")
+        """Ruling F7: the same run, only one posting's title changed after the yes."""
+        self.make("a-seeded")
         self.show("a-seeded")
         old = self.fp("a-seeded")
         self.assertEqual(self.approve("a-seeded", old), 0)
-        k2 = [dict(j, title="Software Engineer, Payments") if j["id"] == 8000 else j for j in k]
-        self.make("b-seeded", k2, h)                                          # the same shortlist, one title changed
-        self.show("b-seeded", at=2)
-        self.assertNotEqual(self.fp("b-seeded"), old)
-        self.assertEqual(self.approve("b-seeded", old, at=3), 2)
+        self._edit_posting("a-seeded", lambda j: j.update(title="Software Engineer, Payments"))
+        self.assertNotEqual(self.fp("a-seeded"), old)
+        self.assertEqual(self.approve("a-seeded", old, at=3), 2)
         self.assertIn("A3", self.log()[-1]["why"])
 
     def test_wrong_approver_and_unshown_proposal_are_refused(self):

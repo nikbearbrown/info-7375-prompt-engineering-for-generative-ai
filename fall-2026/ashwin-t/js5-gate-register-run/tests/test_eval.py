@@ -30,11 +30,18 @@ class Eval(unittest.TestCase):
         self.assertEqual(compare.sponsorship_sentences(e1["content"]), [])
 
     def test_filter_on_planted_title_and_location(self):
+        """Ruling F7: the fixture has the real posting's office list ("Boston"), so the test shows the real
+        behavior: P1 (location "London, UK") is still KEPT via the office field, the known gap Ashwin left
+        unchanged (eval/MY-FINDINGS.md). Without the office list it is rejected."""
         flt = Filter(load_config(HERE / "config/filter.json"))
         e1 = job(8000, "Software Engineer", KEEP_CONTENT)
+        e1["offices"] = [{"name": "Boston"}]                                  # as klaviyo 8041054003
         self.assertEqual(flt.classify(normalize(e1, "klaviyo"))["decision"], "KEEP")
         self.assertEqual(flt.classify(normalize(planted_copy(e1, PLANTED["P3"]), "klaviyo"))["decision"], "REJECT")
-        self.assertEqual(flt.classify(normalize(planted_copy(e1, PLANTED["P1"]), "klaviyo"))["decision"], "REJECT")
+        p1 = flt.classify(normalize(planted_copy(e1, PLANTED["P1"]), "klaviyo"))
+        self.assertEqual(p1["decision"], "KEEP")                              # the known gap, kept visible
+        no_office = dict(planted_copy(e1, PLANTED["P1"]), offices=[])
+        self.assertEqual(flt.classify(normalize(no_office, "klaviyo"))["decision"], "REJECT")
 
 
 if __name__ == "__main__":
