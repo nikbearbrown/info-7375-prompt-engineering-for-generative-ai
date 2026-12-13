@@ -23,6 +23,13 @@ from .net import Response
 LABEL = "SIMULATED (not a live observation): HTTP 404 injected for one posting at the pre-release check"
 
 
+def _snapshot(root: Path, run_id: str) -> dict:
+    """F9 fix: sha256 of the real gate log and of every file in the real run folder (not only a file count)."""
+    run_dir = root / "runs" / run_id
+    return {"gate_log_sha256": file_hash(root / gate.LOG),
+            "run_dir_sha256": {str(p.relative_to(run_dir)): file_hash(p) for p in sorted(run_dir.rglob("*")) if p.is_file()}}
+
+
 def simulated_404(board: str, job_id: str):
     target = job_url(board, job_id)
     calls = []
@@ -49,7 +56,7 @@ def trigger(root: Path, run_id: str, board: str = "klaviyo", job_id: str = "8041
     if not real_log.exists():
         print("refused: no gate log; Ashwin must show and approve the real proposal first")
         return 2
-    before = {"gate_log_sha256": file_hash(real_log), "run_dir_files": len(list((root / "runs" / run_id).rglob("*")))}
+    before = _snapshot(root, run_id)
     proj = out / "project"
     (proj / "runs").mkdir(parents=True)
     shutil.copytree(root / "runs" / run_id, proj / "runs" / run_id)
@@ -68,7 +75,7 @@ def trigger(root: Path, run_id: str, board: str = "klaviyo", job_id: str = "8041
     rel = json.loads((rel_dirs[-1] / "release-result.json").read_text()) if rel_dirs and \
         (rel_dirs[-1] / "release-result.json").exists() else None
     tail = [e for e in gate._events(proj)][len(gate._events(root)):]
-    after = {"gate_log_sha256": file_hash(real_log), "run_dir_files": len(list((root / "runs" / run_id).rglob("*")))}
+    after = _snapshot(root, run_id)
     released = (proj / "runs" / run_id / "released-shortlist.md").exists()
     result = {
         "label": LABEL, "run_id": run_id, "posting": f"greenhouse/{board}/{job_id}",
@@ -77,7 +84,12 @@ def trigger(root: Path, run_id: str, board: str = "klaviyo", job_id: str = "8041
         "release_exit_code": code, "released_shortlist_written": released,
         "transport_calls": transport.calls, "release_result": rel, "new_gate_events_in_copy": tail,
         "real_project_untouched": before == after, "real_before": before, "real_after": after,
-        "caught": code == 2 and not released,
+        # F9 fix (Ashwin's ruling): "caught" only when the block came from the availability recheck of this
+        # posting, not from any other refusal (e.g., no approval).
+        "blocked_by_availability": bool(rel) and any(
+            c["key"] == f"greenhouse/{board}/{job_id}" and "availability" in c["fields"] for c in rel["changes"]),
+        "caught": code == 2 and not released and bool(rel) and any(
+            c["key"] == f"greenhouse/{board}/{job_id}" and "availability" in c["fields"] for c in rel["changes"]),
     }
     write_json(out / "trigger-result.json", result)
     print(json.dumps({k: result[k] for k in ("label", "fingerprint_still_matches_approval", "release_exit_code",

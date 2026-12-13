@@ -29,6 +29,8 @@ class Trigger(unittest.TestCase):
         self.assertFalse(res["released_shortlist_written"])
         self.assertEqual(res["release_result"]["changes"][0]["fields"], ["availability"])
         self.assertTrue(res["real_project_untouched"])
+        self.assertTrue(res["blocked_by_availability"])
+        self.assertIn("gate-proposal.json", res["real_before"]["run_dir_sha256"])  # every file hashed (F9)
         self.assertEqual(file_hash(self.root / gate.LOG), log_before)
         self.assertFalse((self.root / "runs/f-seeded/released-shortlist.md").exists())
 
@@ -46,6 +48,19 @@ class Trigger(unittest.TestCase):
         self.assertNotEqual(res["fingerprint_before"], res["fingerprint_after"])
         self.assertEqual((res["approve_with_old_yes_exit"], res["release_exit"]), (2, 2))
         self.assertTrue(res["real_gate_log_unchanged"])
+
+    def test_a_refusal_for_another_reason_is_not_counted_as_caught(self):
+        self.make("n-seeded")
+        fp = self.fp("n-seeded")
+        self.show("n-seeded")
+        self.approve("n-seeded", fp)
+        # 40 minutes later the approval has expired: release is refused, but not by the availability check (F9)
+        code = failure.trigger(self.root, "n-seeded", job_id="8000", now=self.t0 + timedelta(minutes=40),
+                               scope_date=self.sd)
+        self.assertEqual(code, 1)
+        res = json.loads(next((self.root / "failure").iterdir()).joinpath("trigger-result.json").read_text())
+        self.assertFalse(res["caught"])
+        self.assertEqual(res["release_exit_code"], 2)
 
     def test_refuses_without_a_gate_log(self):
         self.make("g-seeded")
