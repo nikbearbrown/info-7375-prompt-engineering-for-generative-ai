@@ -57,6 +57,22 @@ listed the tracked files the table above did not clearly cover.
 
 The classifications apply to the contents of individual files. Personal decisions and approval records remain personal even when included alongside public posting data. The existing Git history and deletion limitations still apply.
 
+### Final rows
+
+My own words, typed in chat on 2026-12-13 shortly before 18:38 ET and pasted verbatim by Claude Code, after Claude Code's
+check found the skip-split files uncovered and noted that the demo and failure folders hold copies of real runs.
+
+| File or record                                                      | Classification | Storage        | Retention             | Deletion                              |
+| ------------------------------------------------------------------- | -------------- | -------------- | --------------------- | ------------------------------------- |
+| `evidence/skip-split-*.md/.json`                                    | Public         | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| Original public posting data copied into `evidence/` and `failure/` | Public         | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| Deliberately modified postings and simulated responses              | Synthetic      | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+
+I want the original posting data to remain classified as Public even when it is copied into a simulated failure or planted demonstration. Only the deliberately modified data should be classified as Synthetic.
+
+Coverage (checked by Claude Code against `git ls-files` at this commit's parent, 2026-12-13): all 319 tracked files
+fall under a row of version 3.
+
 ### Owners, pause and resume
 
 I decide what the agent is allowed to do. Anyone with access to the agent can pause it because stopping an unsafe operation should not require my permission. Only I should resume it through the terminal by typing `RESUME`.
