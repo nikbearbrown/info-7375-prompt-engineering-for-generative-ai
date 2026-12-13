@@ -4,6 +4,32 @@
 before 14:07 ET and pasted verbatim by Claude Code (the commit time of this file is the record). The headings, and
 the file list Claude Code gave me to classify, are Claude Code's. Written before the supervised run.
 
+## Version 2, second addition: one classification per file type
+
+My own words, typed in chat on 2026-12-13 shortly before 18:12 ET and pasted verbatim by Claude Code. Where this table differs from the first addition below (`CONTROLLED-FAILURE.md` was
+"Synthetic and personal", `SOURCES.md` "Public and personal"), this one is the later. The first addition is kept
+unchanged.
+
+| File                               | Classification |
+| ---------------------------------- | -------------- |
+| `APPROVAL.md`                      | Personal       |
+| `REGISTER.md`                      | Personal       |
+| `CONTROLLED-FAILURE.md`            | Synthetic      |
+| `README.md`                        | Public         |
+| `SOURCES.md`                       | Personal       |
+| `SIGNOFF.md`                       | Personal       |
+| `FILTER.md`                        | Synthetic      |
+| `state/PROVENANCE.md`              | Public         |
+| `agent5/` source code              | Public         |
+| Test fixtures                      | Synthetic      |
+| Test source code                   | Public         |
+| Live posting records               | Public         |
+| Simulated posting records          | Synthetic      |
+| Approval records                   | Personal       |
+| Personal reflections and decisions | Personal       |
+
+I retain these records until 30 days after grading under my existing retention policy. Mixed directories must be classified individually according to their contents, rather than assigning one classification to the entire directory.
+
 ## Version 2 addition: the remaining classifications (after the verification at `56f280f9`)
 
 Below are my own words, typed in chat on 2026-12-13 shortly before 17:00 ET and pasted verbatim by Claude Code,
