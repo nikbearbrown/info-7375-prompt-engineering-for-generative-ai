@@ -94,3 +94,15 @@ Siddi's 12:48 approval for `runs/2026-12-13T11-29-30Z/js5/proposal.json` (correc
 its run id, and the seeded scenario reused the real run id, so the run now has two approvals (APPROVAL §1b planned one
 approval per run). `evidence/approvals/approvals.jsonl` also now holds a seeded-scenario approval next to the real one;
 only its `proposal_file` name shows which is which. Not fixed yet: waiting for Siddi's decision.
+
+## Siddi's decision on the false alarm, verbatim (09:04 ET)
+
+> I would fix the independent check rather than leave the false alarm unresolved. It should identify the approval associated with the specific proposal, not simply use the newest approval for the run. I would also explicitly separate real and seeded approvals instead of relying on filenames to distinguish them.
+> I would add tests to confirm that:
+>
+> * The original real proposal passes.
+> * The rebuilt Revenue-only seeded proposal passes.
+> * The tampered proposal still fails.
+> * A seeded approval cannot authorize a real proposal.
+>
+> I would keep the false alarm documented in the audit note. I didn't anticipate that having two approvals under the same run ID would cause the independent check to fail. It shows that even the verification mechanism needs its own testing.
