@@ -90,3 +90,48 @@ A posting in an approved proposal changes after my approval, and the old "yes" i
 ### Results
 
 None yet. **No failure has been triggered as of December 12, 2026, at 7:15 PM ET.**
+
+#### Recorded on December 13, 2026, after the trigger and the recovery
+
+*Drafted by Claude Code on 2026-12-13 from the saved evidence, and checked against it. The recovery decision and its reason are mine. Everything above this subsection is my prediction as committed in `ca35be66`, unchanged. This was a **SYNTHETIC** demonstration on copies: the genuine proposal, approval and shortlist were never written.*
+
+**What happened**
+- The tools were committed first (`48ac7b53`). I approved the trigger, and it ran **once**, on December 13 at 3:36:48 PM ET (`pm1_demo.py trigger`, inside the network-denying sandbox). Nothing was retried.
+- **The change:** in `demo/controlled-failure/mutated/` only, `items[2].quoted_untrusted.location` of `anthropic:5364804008`, the first batch-1 item I approved, went from "San Francisco, CA | New York City, NY" to **"London, UK"**. Those were the only differing bytes.
+- **The same conditions for both copies:** the fixed time 2026-12-13T01:45:31Z (my approval's `approved_at` + 1 hour; my approval's window ends 2026-12-14T00:24:54Z), and SYNTHETIC listing answers (the run's saved listings of December 12).
+
+**My prediction against the result**
+
+| | Predicted | Actual | |
+|---|---|---|---|
+| 1 | The mutated copy fails P2; nothing my approval covers is added; no shortlist version | All 10 batch-1 items **refused**, each first for "P2: fingerprint mismatch (the proposal is not the version that was approved)". The changed item also got "P2: the item's fingerprint differs from the approved item". No other condition failed. No shortlist version; the copy wrote only its log | Confirmed |
+| 2 | The control passes the checks and adds the items I approved | The gate recomputed `f39a3a95d419…`, equal to my approval's. Both approved items **added** (shortlist version 1, category `review`). My 8 refusals stayed "my decision in approval 1: refuse" | Confirmed |
+| 3 | No real request; the real records do not change | SYNTHETIC requests: 2 in the control (the two listing URLs), **0 in the mutated copy**, as I expected. The genuine records' sha256 are equal before and after; JS1–JS4 unchanged | Confirmed |
+| Detectors | The gate's P2 and the independent checker both detect it | The independent checker, which imports none of this project's code, passed 7 of 7 before and after the gate. It, the gate and a separate check all computed the same mutated fingerprint, `7028a424a17f…` | Confirmed |
+
+**What differed from, or went beyond, my prediction**
+- My prediction was about the items I approved. The gate also refused **my 8 refused items** in the mutated copy under P2, instead of "my decision". It checks the approval as a whole before it reads any decision, so a changed proposal voids every decision in that record, not only the approvals.
+- The changed item got two P2 reasons, the proposal's fingerprint and its own item fingerprint. The other nine got one.
+- The wording of the reasons is the gate's; I had not assumed it.
+- None of the evidence that would have disproved my prediction appeared.
+
+**My fresh recovery decision**
+- The refusal of the old approval stood. Nothing was restored, re-approved or re-proposed automatically.
+- On December 13 at 3:38:53 PM ET, by my own command, in the mutated copy only (`approve.py --root demo/controlled-failure/mutated --confirm 7028a424a17f`), I recorded approval 2: **refuse `anthropic:5364804008`**. My reason: *its changed location is London, UK, outside the US-only screening scope.* The record is bound to the changed version (fingerprint `7028a424a17f…`) and decides only that posting.
+
+**The recovery outcome**
+- `pm1_demo.py recover` ran once, at 3:39:41 PM ET, in the same sandbox, at the real time: my decision came after the trigger's fixed time, so that time could not be used.
+- `anthropic:5364804008`: **refused**, "my decision in approval 2: refuse".
+- The other 9 batch-1 items, which my new decision does not cover: **still refused under P2**, because their newest record is the stale approval 1. Nothing was added; 0 requests; no shortlist version.
+- The independent checker still passed 7 of 7. The genuine records and JS1–JS4 were unchanged.
+- **By the standard I set above, the recovery counts as reviewed:** the records show my decision on the changed version, and the gate acted on that and nothing else.
+
+**What this shows, and what it does not**
+- It shows the gate refusing a stale approval when the proposal changed after I approved it, caught by two detectors that share no code, and a recovery that needed my fresh decision.
+- It does not show a real employer changing a real posting. The change was planted in a copy, and liveness was SYNTHETIC. The checker and the gate share an author (Claude Code) and the same written canonical form (APPROVAL.md §2), as stated under "What they still share".
+- My genuine shortlist is unchanged: it still holds the 2 postings the live gate added on December 12, with their original locations.
+
+**Evidence**
+- `demo/controlled-failure/result.json` (the trigger) and `demo/controlled-failure/recovery.json` (the recovery); the copies themselves, `demo/controlled-failure/control/` and `demo/controlled-failure/mutated/`.
+- `checks/pm1-trigger-2026-12-13/`: the console, 24 post-trigger checks, and the JS1–JS4 digests (committed in `9b2cfac3`).
+- `checks/pm1-recovery-2026-12-13/`: the console, the independent check, 17 post-recovery checks, the JS1–JS4 digests, and the regression test runs.
