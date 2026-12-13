@@ -57,3 +57,12 @@ unchanged: 5 of 5 skipped, 0 proposed. Impact of v1.2 on all 1,121 saved posting
 ## Siddi on SYN-04, verbatim (09:50 ET; typed directly)
 
 > I see SYN-04 as a partial success. The agent prevented an irrelevant job from reaching the shortlist, but the rules filter was fooled by technical keywords without understanding the actual responsibilities. Deferring it was the right decision under my split-verdict rule, but it still wastes one of my 10 review slots on a job that should have been refused.
+
+## Correction by Claude (10:03 ET)
+
+"It would use attention budget" (above, 09:18 ET) and Claude's message to Siddi at 09:18 ("it would take one of your
+10 review slots") were wrong about the code. `gate.build_proposal` applies the attention budget of 10 only to
+PROPOSED postings; a deferred posting such as SYN-04 is not counted against it and no command brings it back for a
+decision. The independent reviewer found this (evidence/audit/reviewer-findings.md, finding 2). Siddi's SYN-04 reading
+above relied on Claude's statement and is left as written. A deferred split verdict still needs a person's look under
+REGISTER.md §6, but the gate neither counts nor routes it.
