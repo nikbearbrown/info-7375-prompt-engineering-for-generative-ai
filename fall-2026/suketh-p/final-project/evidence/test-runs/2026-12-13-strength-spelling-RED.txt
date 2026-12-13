@@ -4,7 +4,7 @@ $ python3 -B -W error -m unittest tests.test_fp_labelpage
 FAIL: test_schema_drives_columns (tests.test_fp_labelpage.LabelPageTest.test_schema_drives_columns)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_labelpage.py", line 121, in test_schema_drives_columns
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_labelpage.py", line 121, in test_schema_drives_columns
     self.assertEqual({c["suffix"]: c["values"] for c in SCHEMA["category_columns"]},
 AssertionError: {'str[36 chars]ither/or', 'not stated'], 'alex_meets': ['yes'[17 chars]ll"]} != {'str[36 chars]ither_or', 'not_stated'], 'alex_meets': ['yes'[17 chars]ll"]}
   {'alex_meets': ['yes', 'no', "can't tell"],
@@ -20,7 +20,7 @@ FAIL: test_strength_values_are_the_interface_tokens (tests.test_fp_labelpage.Lab
 The student's labels are compared with Fine Print's records by code, so a label's strength
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_labelpage.py", line 116, in test_strength_values_are_the_interface_tokens
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_labelpage.py", line 116, in test_strength_values_are_the_interface_tokens
     self.assertEqual(strength["values"], re.findall(r'`"([^"]+)"`', line))
 AssertionError: Lists differ: ['required', 'preferred', 'either/or', 'not stated'] != ['required', 'preferred', 'either_or', 'not_stated']
 

@@ -4,7 +4,7 @@ $ python3 -B -W error -m unittest tests.test_fp_policy
 FAIL: test_board_urls (tests.test_fp_policy.BoardTest.test_board_urls)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_policy.py", line 132, in test_board_urls
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_policy.py", line 132, in test_board_urls
     self.assertEqual([b.url for b in CAPTURE_BOARDS], list(C1_URLS))
 AssertionError: Lists differ: ['htt[194 chars]near'] != ['htt[194 chars]near', 'https://boards-api.greenhouse.io/v1/bo[368 chars]ion']
 

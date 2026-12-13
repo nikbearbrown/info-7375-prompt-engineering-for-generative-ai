@@ -4,7 +4,7 @@ E..F....
 ERROR: test_command_records_the_capture_trace_sha256 (tests.test_fp_exposure.CommandLineTest.test_command_records_the_capture_trace_sha256)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_exposure.py", line 141, in test_command_records_the_capture_trace_sha256
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_exposure.py", line 141, in test_command_records_the_capture_trace_sha256
     self.assertEqual(data["capture_trace_sha256"], hashlib.sha256(trace).hexdigest())
                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
 KeyError: 'capture_trace_sha256'
@@ -13,7 +13,7 @@ KeyError: 'capture_trace_sha256'
 FAIL: test_ashby_uuid_anywhere_in_the_key (tests.test_fp_exposure.SeenTest.test_ashby_uuid_anywhere_in_the_key)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/sukethreddyprodutoor/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_exposure.py", line 78, in test_ashby_uuid_anywhere_in_the_key
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_exposure.py", line 78, in test_ashby_uuid_anywhere_in_the_key
     self.assertEqual(sorted(seen({"js3": js3}, keys)), sorted(keys))
 AssertionError: Lists differ: [] != [('ashby/acme', 'https://jobs.ashbyhq.com/[154 chars]rd')]
 
