@@ -1,0 +1,15 @@
+{"seq": 1, "dir": "client -> server", "raw": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}", "note": "too early: before initialize"}
+{"seq": 2, "dir": "server -> client", "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"error\": {\"code\": -32000, \"message\": \"Initialize and notify before using tools\"}}", "line_ending": "CRLF"}
+{"seq": 3, "dir": "client -> server", "raw": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"makeup-demo-client\",\"version\":\"0.1\"}}}", "note": "legacy handshake step 1"}
+{"seq": 4, "dir": "server -> client", "raw": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"info7375-readonly\", \"version\": \"1.0.0\"}}}", "line_ending": "CRLF"}
+{"seq": 5, "dir": "client -> server", "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}", "note": "legacy handshake step 2 (a notification: expect no reply)"}
+{"seq": 6, "dir": "server -> client", "raw": null, "note": "no reply"}
+{"seq": 7, "dir": "client -> server", "raw": "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/list\"}", "note": "discovery"}
+{"seq": 8, "dir": "server -> client", "raw": "{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"tools\": [{\"name\": \"lookup\", \"description\": \"Read a public course fixture\", \"inputSchema\": {\"type\": \"object\", \"properties\": {\"key\": {\"type\": \"string\"}}, \"required\": [\"key\"], \"additionalProperties\": false}}]}}", "line_ending": "CRLF"}
+{"seq": 9, "dir": "client -> server", "raw": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"lookup\",\"arguments\":{\"key\":\"office\"}}}", "note": "a hit"}
+{"seq": 10, "dir": "server -> client", "raw": "{\"jsonrpc\": \"2.0\", \"id\": 4, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"505A Dana Hall\"}], \"isError\": false}}", "line_ending": "CRLF"}
+{"seq": 11, "dir": "client -> server", "raw": "{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"tools/call\",\"params\":{\"name\":\"lookup\",\"arguments\":{\"key\":\"parking\"}}}", "note": "a miss"}
+{"seq": 12, "dir": "server -> client", "raw": "{\"jsonrpc\": \"2.0\", \"id\": 5, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"Record not found\"}], \"isError\": true}}", "line_ending": "CRLF"}
+{"seq": 13, "dir": "client -> server", "raw": "{", "note": "not JSON at all"}
+{"seq": 14, "dir": "server -> client", "raw": "{\"jsonrpc\": \"2.0\", \"id\": null, \"error\": {\"code\": -32700, \"message\": \"Parse error\"}}", "line_ending": "CRLF"}
+{"seq": 15, "dir": "client", "raw": null, "note": "closed stdin; server exit code 0; stderr bytes 0"}

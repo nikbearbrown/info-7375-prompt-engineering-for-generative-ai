@@ -26,7 +26,7 @@ The greenhouse-watch skill can already watch one board: it reads a saved respons
 
 **Starting data, supplied here:** The task: report which of the three Airbnb postings are new and relevant for Aarav, changing nothing outside `learning-artifacts/week-03/run/`.
 
-**Aarav Patel, a fictional persona** (`aarav-patel.resume.json`): MS Information Systems, Boston, open to remote, F-1 STEM OPT; experience titles “Software Engineer (Co-op)” and “Software Engineer”; skills TypeScript, Python, Java, SQL, Node.js, Kafka, Redis, PostgreSQL, AWS, Kubernetes, Docker, Helm; Rust and Terraform listed as familiar, not shipped.
+**Aarav Patel, a fictional persona** (`aarav-patel.resume.json`): MS Information Systems, Boston, open to remote, F-1 STEM OPT; experience titles “Software Engineer (Co-op)” and “Software Engineer”; skills TypeScript, Python, Java, SQL, Node.js, Kafka, Redis, MSSQL, PostgreSQL, AWS, Kubernetes, Docker, Helm, Fluent Bit, Jenkins; Rust and Terraform listed as familiar, not shipped.
 
 | Job id | Title | Location | Workplace | Rule (computed offline) |
 |---|---|---|---|---|
@@ -38,16 +38,16 @@ The command the agent surface runs (offline, with `--fixture`):
 
 `python3 ../the-reallocation-engine/.claude/skills/greenhouse-watch/scripts/greenhouse_watch.py --board airbnb --resume fixtures/job-search-agent/aarav-patel.resume.json --state learning-artifacts/week-03/run/state.json --out learning-artifacts/week-03/run/out --fixture fixtures/job-search-agent/airbnb-board-2026-09-16.json`
 
-**Tools and access:** Claude Code on your Northeastern account, opened in this course repository; the Reallocation Engine cloned beside it (`../the-reallocation-engine`) at commit `522711d`, public and MIT-licensed; the case data in `fixtures/job-search-agent/`; the lesson's offline Python program. Standard library only. No API key and no network: every input is a saved file.
+**Tools and access:** Claude Code on your Northeastern account, opened in this course repository; the Reallocation Engine cloned beside it (`../the-reallocation-engine`) at commit `522711d`, public and MIT-licensed (get it once with `git clone https://github.com/nikbearbrown/the-reallocation-engine.git ../the-reallocation-engine`, then `git -C ../the-reallocation-engine checkout 522711d`); the case data in `fixtures/job-search-agent/`; the lesson's offline Python program. Standard library only. No API key and no network: every input is a saved file.
 
-**Host and fallback:** Run it in Claude Code through Northeastern (claude.northeastern.edu). Enrolled students receive Claude Code through Northeastern; public readers need their own Claude Code account. Students never need an API key; direct API calls are optional and labelled. If the host is unavailable: run the lesson's offline Python reference program (python3 code/main.py), which needs no account or key, and mark the step that uses The Reallocation Engine **not run**. Prepared data never counts as a live result.
+**Host and fallback:** Run it in Claude Code through Northeastern (claude.northeastern.edu). Enrolled students receive Claude Code through Northeastern; public readers need their own Claude Code account. Students never need an API key; direct API calls are optional and labelled. If the host is unavailable: run the lesson's offline Python reference program (from the course root, python3 lessons/NN-lesson-name/code/main.py), which needs no account or key, and mark the step that uses The Reallocation Engine **not run**. Prepared data never counts as a live result.
 
 **Work it live:**
 
 1. Write the gate before anything runs: the outcome, the operations required and granted, what is refused, the authorized target folder, when it comes back to you, the evidence you will read, and a pass condition that can fail.
 2. Chat surface: paste the trimmed text of 8189374 from the board file into a Claude chat and ask Week 1's question. Record what it could read and write.
 3. Assistant surface: ask Claude Code to read the résumé and the board file and report, writing nothing. Record the operations it proposed and ran.
-4. Agent surface: list `learning-artifacts/week-03/run/` (empty), have Claude Code run the command with the prompt below, then list it again.
+4. Agent surface: create `learning-artifacts/week-03/run/` yourself (`mkdir -p learning-artifacts/week-03/run`) and list it (empty), have Claude Code run the command with the prompt below, then list it again.
 5. Empty the state file's seen ids (a seeded second run, labelled as such) and run the script again; record its counts.
 6. Classify each surface's observed events with `classify()` and compute `missing()` for a read-and-write task, from `lessons/03-chat-assistant-agent/code/main.py`; fill the comparison table.
 

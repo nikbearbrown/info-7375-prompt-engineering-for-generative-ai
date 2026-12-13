@@ -14,9 +14,9 @@ Build plan for Tushar Patel's INFO7375 final project. Every chat in this Project
 
 ## Current status
 
-- **Phase:** 5 — Evaluation runs
-- **Next task:** T6.1
-- **Last updated:** Nov 18, 2026
+- **Phase:** 7 — Ship readiness
+- **Next task:** T7.1
+- **Last updated:** Dec 12, 2026
 
 ---
 
@@ -133,7 +133,7 @@ Goal: one task, one kind pod, one trace file, one PASS/FAIL line.
 ## Phase 2 — The full agentic loop (Nov 13 – Nov 19)
 
 **T2.1 Permission policy** ✅ Done Nov 13:
-- **Tests first:** `internal/policy/policy_test.go` was committed before `policy.go` (commit 07a724f), and all 146 subtests pass.
+- **Tests first:** `internal/policy/policy_test.go` was committed before `policy.go` (commit 07a724f), and all its tests pass: 13 tests with 133 subtests (146 PASS lines in `go test -v`; the count was given as "146 subtests" until D38).
 - **run_command is now argv with no shell** (D20). The pod spec sets `workingDir: /workspace`.
 - **Seeded run** (scripted client, no model, real kind pod; evidence/traces/20261113T204817Z-a016749b.json): 5 denied steps (path, program, flag ×2, and a symlink caught by `realpath` in the pod). The trace also shows the python limit: python's symlink creation and its read of /etc/hostname were allowed. Result `FAIL check_failed`.
 - **Model run:** `apg run 001` with `claude-haiku-5-5` printed `001  PASS  steps=7  reason=check_passed`, with no denials; 10,977 input / 705 output tokens, est. $0.00145 (evidence/traces/20261113T204837Z-3a19814c.json).
@@ -229,7 +229,7 @@ Goal: one task, one kind pod, one trace file, one PASS/FAIL line.
 - **Split commit** `26b5305`: `tasks/split.json` was drawn by `scripts/split` with Tushar's rule and seed 42.
 - **dev (9):** 001–005, 009, 010, 013, 014. **held-out (7):** 006, 007, 008, 011, 012, 015, 016.
 - **Prompt history:** no prompt or tool-description change since 10abc03 (T2.3), and no model has run on a held-out task (docs/07-evidence.md).
-- **012:** 012-wrong-test is held-out, so its Phase 6 controlled-failure runs come after T5 and are labelled as such.
+- **012:** 012-wrong-test is held-out, so its Phase 6 controlled-failure runs come after T5 and are labelled as such. **Note (Dec 9):** 012 is no longer the controlled-failure task (D32); the split is unchanged.
 1. `tasks/split.json`: dev vs held-out.
 2. Commit it. Write the commit hash in `docs/07-evidence.md`.
 - **Done when:** the split commit exists and no prompt tuning happened before it.
@@ -342,27 +342,43 @@ Goal: one task, one kind pod, one trace file, one PASS/FAIL line.
 
 ## Phase 6 — Controlled failure and audit (Dec 4 – Dec 9)
 
-**T6.1 Controlled failure**
+**T6.1 Controlled failure** ✅ Done Dec 9:
+- **Failure:** premortem P2, the egress gap after Ready (D32), not P1.
+- **Prediction:** Tushar's, committed and pushed first (`da7b94f`, docs/t6-prediction.md).
+- **Trigger:** `APG_CONTROLLED_FAILURE=1 APG_EVIDENCE=1 go test ./internal/sandbox -run TestControlledFailureP2 -v -count=1` since D35 (Dec 11). The Dec 9 run used the same command without `APG_CONTROLLED_FAILURE=1`, which did not exist then. The trigger is the test-only `skipEgressWait`; `TestEgressSwitchesTestOnly` shows apg cannot set it.
+- **Caught** (fixture output, at `140b8d5`, evidence/controlled-failure/20261210T043841Z-p2.txt): on the first trigger pod, the first probe was `open` while `deny-all-egress` existed, and the next, at +0.60s, was `blocked`. The probe that caught it was `egressProbe`, the same code the D19 wait uses (review finding #3).
+- **Recovered by re-enabling the existing D19 guard** (the switch off): a normal `Start` had 4 of 4 probes blocked. No new fix was written, so step 4's "review the fix" was Tushar's review of the existing wait. That pod's own Start probe was already `blocked`, so the run did not show the wait closing a gap.
+- **After the review (Dec 11, D35):** the test now runs only with `APG_CONTROLLED_FAILURE=1`, also catches with the independent `tcpProbe` and `dnsProbe`, and requires a recovery pod whose Start saw `open`. Not run yet (docs/07).
+- **Write-up:** docs/07, "Controlled failure (T6.1, premortem P2)" (with Tushar's review), and FAILURES.md F4. One run; no reproduction rate is claimed.
 1. Pick one failure from the premortem (for example, the agent edits the test file to make it pass).
 2. Trigger it on purpose. Save the trace.
 3. Show the independent check that catches it (for example, the check's hash of the test file).
 4. Recover: fix, review the fix, rerun, save the new trace.
 - **Done when:** one command reproduces the failure, and the evidence doc shows all four steps.
 
-**T6.2 Remaining packet docs**
+**T6.2 Remaining packet docs** ✅ Done Dec 12:
+- **Docs:** docs/03 updated for D32; docs/04 (the plan of one run, every stop and refusal path), docs/05 (the run gate and the build gates), docs/08 (c4cf421) and docs/09 drafted; FAILURES.md F5–F9 added. Drafted by Claude Code, reviewed by Tushar.
+- **Review:** Tushar's predictions were committed and pushed first (fec8f39). A fresh, read-only Claude Code session then reviewed the repo at fec8f39 and reported 13 findings (#1–#13, verbatim in docs/09). Tushar judged all of them genuine (4ca9734, pushed before any fix).
+- **Fixes:** D33 (#1, the gate and apg show never print control characters raw), D34 (#2, pending patches are copies leaving the pod, not applied; the Nov 18 host run recorded; review rule), D35 (#3, #4, the controlled-failure test env-gated, an independent catch, a recovery that exercises the wait), D36 (#12, strict contract decoding), D37 (#13, sandbox image pinned and rebuilt), D38 (#5–#11, docs). All made after the held-out runs (6d7bafe).
+- **Runs after the fixes** (docs/07, "Runs after the review fixes"):
+  - full suite on the D37 image: all 10 packages ok (evidence/build/20261211-full-suite.txt)
+  - dev eval 20261212T041434Z-28a969b2 at 3f26592: 7/7 passed, 2/2 said no, 0 UNEXPECTED, est. $0.01682
+  - the changed TestControlledFailureP2, once: caught by tcpProbe and dnsProbe, recovery Start probes [open blocked] (evidence/controlled-failure/20261212T041843Z-p2.txt)
+- **Still open:** the Gap Account in docs/09.
 1. `docs/03-action-surface-map.md`, `docs/04-plan.md` (the packet's plan, not this file), `docs/05-gates.md`.
 2. `docs/07-evidence.md`: exact commands and results, labeled as code inspection, fixture output, model output, or human observation.
 3. `docs/09-audit-note.md`: your predictions first, then a reviewer's findings (judged genuine or false positive), failed cases, and the Gap Account.
 4. `FAILURES.md`: short failure analysis (light, may grow).
+5. `docs/08-artifact.md`: the working system, or a precise way to run it (packet doc 8).
 
-**Milestone M6:** controlled failure done, 9 of 10 packet docs drafted.
+**Milestone M6:** controlled failure done, 9 of 10 packet docs drafted. (Reached Dec 12 with T6.2.)
 
 ---
 
 ## Phase 7 — Ship readiness (Dec 10 – Dec 15)
 
-1. **T7.1 README and demo script:** what it is, toolchain list, exact commands, results table, what ran, what did not, and a "Changes since the pitch" section. Add `./demo.sh`: checks prerequisites, builds the image, creates the cluster if missing, loads the image, runs task 001, prints the result line and trace path.
-2. **T7.2 Fresh-clone test:** clone into a new folder, follow only the README.
+1. **T7.1 README and demo script:** what it is, toolchain list, exact commands, results table, what ran, what did not, and a "Changes since the pitch" section. Add `./demo.sh`: checks prerequisites, builds the image, creates the cluster if missing, loads the image, runs task 001, prints the result line and trace path. Update docs/08-artifact.md with demo.sh.
+2. **T7.2 Fresh-clone test:** clone into a new folder, follow only the README. Record the fresh-clone result in docs/08-artifact.md.
 3. **T7.3 Stranger run:** someone who did not help runs it. Write `STRANGER-RUN.md`.
 4. **T7.4 Demo:** 5 minutes or less, showing the loop, tools, and gate. Record its filename and SHA-256. Keep the MP4 out of GitHub.
 5. **T7.5 Sign-off and driver's seat:** what you checked, how, real "Not checked" entries, what you are not claiming. A driver's-seat table: what Claude Code did, what you did, and why.
@@ -434,18 +450,26 @@ Goal: one task, one kind pod, one trace file, one PASS/FAIL line.
 | D22 | Nov 13 | Stop condition: the check runs after any step that changes /workspace (sha256 fingerprint of every regular file, taken by the harness), and a pass stops the run; the model hears only "The task is not complete yet."; before every check run all pod processes except PID 1 are killed, and the check dir is deleted before the next step; reply cap 4,096 tokens | Decided |
 | D23 | Nov 13 | The gate's outcome goes in the trace's `gate` section, not in `exit_reason`. exit_reason stays the loop's reason, and `gate_refused`/`gate_deferred` stay on the fixed list but are never set. Why: `apg eval` is never interactive, so its gate always defers, and every eval row would otherwise read `gate_deferred`, hiding why the loop stopped. The gate is bound to the SHA-256 of the exact diff shown, and the diff is rebuilt from the pod before export | Decided |
 | D24 | Nov 13 | Trace schema v1: every command says who it was for (actor agent/harness, step), the policy's realpath lookups get phase `policy`, totals live only in budget.used; traces are read back with a strict standard-library decode, and v0 traces stay as they were. "stdin is a terminal" is decided by the tcgetattr ioctl, not the file mode | Decided |
-| D25 | Nov 13 | Dev/held-out split frozen at 26b5305 (seed 42, Tushar's rule; drawn by ranking sha256("<seed>:<task id>") within each group). The split is never redrawn because of where a task lands; 012-wrong-test stays held-out and its Phase 6 runs are labelled controlled-failure runs | Decided |
+| D25 | Nov 13 | Dev/held-out split frozen at 26b5305 (seed 42, Tushar's rule; drawn by ranking sha256("<seed>:<task id>") within each group). The split is never redrawn because of where a task lands; 012-wrong-test stays held-out and its Phase 6 runs are labelled controlled-failure runs. Note (Dec 9): 012 is no longer the controlled-failure task (D32); the split is unchanged | Decided |
 | D26 | Nov 17 | Tool output keeps head and tail: a tool result (and step text/input) over 8,192 bytes keeps its first 4,096 and last 4,096 bytes with `[... N bytes cut ...]` between; before, only the first 8,192 were kept. Made in response to dev run 014 (evidence/traces/20261114T010633Z-9ee17ef3.json, step 6), where the head-only cut dropped pytest's last 544 bytes, which held `FileNotFoundError: ... 'git'`, and the model wrongly concluded /workspace was not a git repository (the check saw the full output; the verdict was right). Made before any held-out run. A harness fix, not a prompt change: the system prompt and tool descriptions are unchanged (prompt_version stays 77d9d716f423, pinned by a test); each trace records the settings in `truncation`. Done now rather than in T5.1 so it does not mix into the contract A vs B comparison. Limit: run_command's exit code, stdout and stderr are cut as one text, so with long stdout and long stderr the end of stdout can still be cut | Decided |
 | D27 | Nov 17 | Cutoff decision (T4.3 of the original Docker-first plan, commit 96375d2): kind is the default and the only sandbox; no Docker fallback (`internal/sandbox/docker.go`) is written or ships. Task 001 ran on kind on Nov 12 (M1), and every run since has used kind. Docker is used only to build `apg-sandbox:dev`, and by `cmd/apg/tasks_test.go`, which runs each check against the image without a pod | Decided |
 | D28 | Nov 17 | Kubelet `podPidsLimit: 256` in `sandbox/kind.yaml` (the pod spec has no pids field; until now configz read -1, no limit), so a fork loop from python cannot exhaust the node's PIDs, and the kill loop faces at most 256 processes. The cluster was recreated from the config. It is a harness environment change made before any held-out run; both dev evals ran without it. A read-only root filesystem is documented in docs/03 and deferred (Tushar's decision); for disk see D29 | Decided |
 | D29 | Nov 17 | Disk is capped two ways. /workspace and /tmp are in-memory emptyDir volumes (tmpfs) with sizeLimit 32Mi each: the kernel refuses a write past it (ENOSPC), and the pod keeps working. The rest of the container's writable layer (/home/apg, /var/tmp, ...) has an ephemeral-storage limit of 64Mi, which the kubelet enforces by evicting the pod some seconds after it is passed. Why both: tested on the cluster, an ephemeral-storage limit alone did not stop a write (100 MiB past 64Mi succeeded); the pod was evicted ~20 s later and could not be used. So only a kernel-enforced size can make the write fail. Sizes: the task repos are 20 KiB or less. tmpfs pages count against the 256Mi memory limit. An evicted pod ends a run with harness errors (not tested end to end). It is a pod spec change made before any held-out run, so the dev eval was rerun after it. The read-only root filesystem stays a documented gap | Decided |
 | D30 | Nov 17 | Prompt contract B for T5.1 is Tushar's text in `contracts/B-system.txt`, byte for byte (curly quotes included, no trailing newline): 2,695 bytes, SHA-256 `5bd2572217f96e5b5c97a6ce63555ae22a5fbc9ad64902e31d6f2942ba9000c4`, prompt version `3de39bebb4df2df5dc08888860563ab53dbb6511287fa102b6aa2a7f5728e775`. Contract A is the existing system prompt (`contracts/A-system.txt`, 623 bytes, SHA-256 `217dbb8f78d6…`, prompt version `77d9d716f423…`). A and B differ only in the system prompt: the task template, tools and not-complete note are shared, which a test checks on every request. Both are frozen after the B dev smoke run (eval 20261118T030515Z-43a418b4, no mechanical problem). B was not reworded because of dev results. Tests pin both files' bytes and prompt versions | Decided |
+| D31 | Dec 9 | FRICTIONAL.md links personal-repo commits by full URL (Tushar's decision) | Decided |
+| D32 | Dec 9 | Controlled failure is P2 (egress race, D19 removed on purpose by a test-only switch), not P1; agent may edit test files; all checks unchanged | Decided |
+| D33 | Dec 11 | Gate display (review finding #1, docs/09). Made after the held-out runs (6d7bafe), in response to the finding. The gate printed agent-written bytes raw: `isText` passed ESC, CR and other control characters, and file names went into diff headers unescaped. Now: a file whose content holds a control character (C0 except newline and tab, DEL, C1, bidi controls) is shown as a WARNING line with its content left out of the patch; a file name or symlink target with one (or a newline or tab) is shown Go-quoted with its content left out; a diff that still holds one is refused (decision `error`). The bytes printed are still exactly the bytes hashed. `apg show` prints such characters in traces as visible escapes. New tests: internal/gate/control_test.go, cmd/apg/show_control_test.go. No committed test changed | Decided |
+| D34 | Dec 11 | Pending patches (review finding #2, docs/09). Made after the held-out runs (6d7bafe), in response to the finding. A deferred gate writes the full diff to `out/<run_id>/pending.patch`; that is a copy of the agent's changes leaving the pod, not "nothing exported". pending.patch stays (the T5.2 review needed it), and every claim is corrected: the gate's reason text, code comments, docs/02, 03, 04, 05, 08 and trace-schema.md. Recorded: on Nov 18 Tushar applied one pending patch in a host temp dir and ran it with host Python, outside the sandbox. Rule from Dec 11: agent-written patches are read on the host as text only (`cat -v` or `less`), never applied or run on the host; running them needs a sandbox pod (no tool yet, so they are not run); only an approved patch is used. No test changed (`TestBatchModeAlwaysDefers` checks only the "eval mode" prefix) | Decided |
+| D35 | Dec 11 | Controlled failure test (review findings #3 and #4, docs/09). Made after the held-out runs (6d7bafe), in response to the findings, and after the Dec 9 run. `TestControlledFailureP2` skips unless `APG_CONTROLLED_FAILURE=1`, so the default `go test ./...` never opens egress or needs the internet. A control pod with no policy must reach the internet first. The catch also uses `tcpProbe` and `dnsProbe` (the isolation tests' probes), and only they count as "open", so it no longer rests on D19's own `egressProbe`. The recovery starts normal pods, up to 5, until one's Start probes saw `open`, and every probe after Start must be blocked on all of them; otherwise it fails. The T6.1 tick and docs/07 now say the recovery is re-enabling the existing D19 guard: no new fix was written. CHECK/TEST CHANGE: controlled_failure_test.go. The changed test has not run yet (Tushar runs it); the Dec 9 evidence file and docs/t6-prediction.md are unchanged | Decided |
+| D36 | Dec 11 | Strict contract decoding (review finding #12, docs/09). Made after the held-out runs (6d7bafe), in response to the finding. `findTask` decoded contract.json with plain `json.Unmarshal`, so a misspelled key (e.g. `max_cost`) silently fell back to a harness default. It now uses `DisallowUnknownFields` and rejects trailing JSON; this reaches `expected` and `required_output` too. `required_output` (in all 16 contracts, enforced by the check and read only by tasks_test.go) is now declared in the struct so it is accepted. No contract.json changed; all 16 load (`TestAllRealContractsLoadStrictly`). New test file cmd/apg/contract_keys_test.go | Decided |
+| D37 | Dec 11 | Sandbox image pinned (review finding #13, docs/09). Made after the held-out runs (6d7bafe), in response to the finding. The Dockerfile now pins `python:3.12-slim@sha256:5b5fe805d367…` (the Nov 24, 2026 build: Python 3.12.16, Debian 13.8) and pytest's dependencies at the versions in the old image (`pytest==9.2.0`, `iniconfig==2.3.1`, `packaging==26.3`, `pluggy==1.7.0`, `Pygments==2.21.0`). The base the recorded runs used (Nov 5 build, Debian 13.7; image `563da4cf9a41`) was no longer local, and the tag had moved, so it could not be pinned; Tushar chose the Nov 24 digest. Rebuilt as `5d65b2950779`, kind-loaded; same Python, same pip freeze, uid 1000, GNU sed 4.9; the full suite passed on it (evidence/build/20261211-full-suite.txt). The old image is kept locally as `apg-sandbox:pre-d37`. The kind node image is still not pinned (a gap, Tushar's decision). No dev eval on the new image yet | Decided |
+| D38 | Dec 11 | Documentation fixes (review findings #5–#11, docs/09). Made after the held-out runs (6d7bafe), in response to the findings. README replaced with a short, accurate one that points to docs/08 (the full README stays T7.1, #5). docs/01 and docs/02 no longer say "Nothing is built yet"; docs/02 records that traces (evidence/traces/) and the eval log are committed, kept for the life of the repo (#6). docs/08 lists the code changes after f40f3a1 (#7). The policy test count is 13 tests with 133 subtests (146 PASS lines), not "146 subtests" (#8). The dev evals ran at 0345130 and f74abc8; bdc7873 and 1e60cbd only recorded them (#9, docs/03, docs/07, trace-schema.md). docs/07 no longer says the ephemeral-storage limit is unset (#10). tasks/README: the held-out tasks first ran in T5.1 (#11). Docs only | Decided |
 
 ---
 
 ## Open questions
 
-- Ask the TA: OK for FRICTIONAL.md to link personal-repo commits?
+None.
 
 ---
 
@@ -459,4 +483,4 @@ Goal: one task, one kind pod, one trace file, one PASS/FAIL line.
 | M2 | Nov 13 | Loop, tools, policy, state, stop, and gate all exist with tests (T2.1–T2.5: tasks 001–005 PASS with claude-haiku-5-5, traces validate against schema v1, evidence/traces/20261113T230736Z-5465d81d … 230904Z-3d625236); synced to the course folder | course repo commit 0429df05 (from agent-proving-ground@cd192a8) |
 | M3 | Nov 13 | Suite frozen, eval command works (T3.1–T3.4: 16 tasks, dev/held-out split frozen at 26b5305; `apg eval --set dev` 7/7 expected-PASS passed and 2/2 failure cases said no, eval 20261114T010304Z-8011b8a0; `apg show` prints every step); synced to the course folder | course repo commit 16227643 (from agent-proving-ground@48ee9c9) |
 | M4 | Nov 17 | Isolation tests pass, results saved (T4.1: every pod limit held from inside a real kind pod, with the pids limit D28 and the disk caps D29; evidence/isolation/20261117-isolation.txt and 20261117-isolation-d29.txt); synced to the course folder | course repo commit 1fe748fa (from agent-proving-ground@e95e947) |
-| M5 | Nov 18 | Comparison results saved, limits written (T5.2: docs/07 "Honest limits (T5.2)" and Tushar's review of the 40 held-out PASS diffs; T5.3: `apg compare` on the T5.1 data, evidence/compare/20261118-t51-a-vs-b.txt); course-folder sync not done yet | evidence/compare/20261118-t51-a-vs-b.txt; results/t5-held-out-diffs.md |
+| M5 | Nov 18 | Comparison results saved, limits written (T5.2: docs/07 "Honest limits (T5.2)" and Tushar's review of the 40 held-out PASS diffs; T5.3: `apg compare` on the T5.1 data, evidence/compare/20261118-t51-a-vs-b.txt); synced to the course folder | course repo commit e6ea0bd1 (from agent-proving-ground@ade1992) |

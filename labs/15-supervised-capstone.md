@@ -39,14 +39,14 @@ Weeks 1–14 each left a record about the same case: labels, a contract, a gate 
 | audit-note | Weeks 6 and 9 |
 | transfer-reflection | written today |
 
-**Tools and access:** Claude Code on your Northeastern account, opened in this course repository; the Reallocation Engine cloned beside it (`../the-reallocation-engine`) at commit `522711d`, public and MIT-licensed; the case data in `fixtures/job-search-agent/`; the lesson's offline Python program. Standard library only. No API key and no network: every input is a saved file.
+**Tools and access:** Claude Code on your Northeastern account, opened in this course repository; the Reallocation Engine cloned beside it (`../the-reallocation-engine`) at commit `522711d`, public and MIT-licensed (get it once with `git clone https://github.com/nikbearbrown/the-reallocation-engine.git ../the-reallocation-engine`, then `git -C ../the-reallocation-engine checkout 522711d`); the case data in `fixtures/job-search-agent/`; the lesson's offline Python program. Standard library only. No API key and no network: every input is a saved file.
 
-**Host and fallback:** Run it in Claude Code through Northeastern (claude.northeastern.edu). Enrolled students receive Claude Code through Northeastern; public readers need their own Claude Code account. Students never need an API key; direct API calls are optional and labelled. If the host is unavailable: run the lesson's offline Python reference program (python3 code/main.py), which needs no account or key, and mark the step that uses The Reallocation Engine **not run**. Prepared data never counts as a live result.
+**Host and fallback:** Run it in Claude Code through Northeastern (claude.northeastern.edu). Enrolled students receive Claude Code through Northeastern; public readers need their own Claude Code account. Students never need an API key; direct API calls are optional and labelled. If the host is unavailable: run the lesson's offline Python reference program (from the course root, python3 lessons/NN-lesson-name/code/main.py), which needs no account or key, and mark the step that uses The Reallocation Engine **not run**. Prepared data never counts as a live result.
 
 **Work it live:**
 
 1. Write the rubric a human reviewer will use before assembling anything: what makes each artifact acceptable, beyond existing.
-2. Assemble the packet in `learning-artifacts/week-15/packet/` from your lab records, one Markdown file per artifact.
+2. Assemble the packet in `learning-artifacts/week-15/packet/` from your lab records, one Markdown file per artifact, named as in the table (`brief.md`, `data-boundary.md` and so on).
 3. Run `validate_packet()` from `lessons/15-supervised-capstone/code/main.py`; then remove evidence.md and rerun; then put back a filler file and rerun.
 4. Trigger one expected failure on purpose (for example, Week 4's empty board) and show the check that catches it.
 5. Review a classmate's packet with your rubric and write the decision: would you rely on this watch for Aarav tomorrow?

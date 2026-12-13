@@ -28,9 +28,9 @@ The skill stops at a human gate: it writes a report, and its card script records
 
 The changed proposal: reason “record Aarav's keep list: 7818982, 6448191”. The approver is the instructor playing the fictional Aarav, and every record says so.
 
-**Tools and access:** Claude Code on your Northeastern account, opened in this course repository; the Reallocation Engine cloned beside it (`../the-reallocation-engine`) at commit `522711d`, public and MIT-licensed; the case data in `fixtures/job-search-agent/`; the lesson's offline Python program. Standard library only. No API key and no network: every input is a saved file.
+**Tools and access:** Claude Code on your Northeastern account, opened in this course repository; the Reallocation Engine cloned beside it (`../the-reallocation-engine`) at commit `522711d`, public and MIT-licensed (get it once with `git clone https://github.com/nikbearbrown/the-reallocation-engine.git ../the-reallocation-engine`, then `git -C ../the-reallocation-engine checkout 522711d`); the case data in `fixtures/job-search-agent/`; the lesson's offline Python program. Standard library only. No API key and no network: every input is a saved file.
 
-**Host and fallback:** Run it in Claude Code through Northeastern (claude.northeastern.edu). Enrolled students receive Claude Code through Northeastern; public readers need their own Claude Code account. Students never need an API key; direct API calls are optional and labelled. If the host is unavailable: run the lesson's offline Python reference program (python3 code/main.py), which needs no account or key, and mark the step that uses The Reallocation Engine **not run**. Prepared data never counts as a live result.
+**Host and fallback:** Run it in Claude Code through Northeastern (claude.northeastern.edu). Enrolled students receive Claude Code through Northeastern; public readers need their own Claude Code account. Students never need an API key; direct API calls are optional and labelled. If the host is unavailable: run the lesson's offline Python reference program (from the course root, python3 lessons/NN-lesson-name/code/main.py), which needs no account or key, and mark the step that uses The Reallocation Engine **not run**. Prepared data never counts as a live result.
 
 **Work it live:**
 

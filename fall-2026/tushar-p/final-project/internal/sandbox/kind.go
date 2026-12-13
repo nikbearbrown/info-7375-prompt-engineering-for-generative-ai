@@ -43,6 +43,14 @@ type Kind struct {
 	// egress test uses it for a control pod that is supposed to reach the
 	// internet.
 	skipEgressPolicy bool
+
+	// skipEgressWait keeps the NetworkPolicy but makes Start return as soon
+	// as the pod is Ready, without waitEgressBlocked. That reopens the gap
+	// D19 closes (egress is open for about 1-2 s after Ready), on purpose:
+	// it is the trigger for the T6.1 controlled failure (premortem P2,
+	// D32). Like skipEgressPolicy it is unexported, so cmd/apg cannot set
+	// it, and only tests set it (TestEgressSwitchesTestOnly checks this).
+	skipEgressWait bool
 }
 
 // This line does not run anything: it makes the compiler check that *Kind
@@ -71,8 +79,9 @@ func NewKind() (*Kind, error) {
 func (k *Kind) PodName() string { return k.pod }
 
 // Start applies the namespace, the NetworkPolicy, and the pod, waits for
-// the pod to be Ready, then waits until egress is actually blocked. If any
-// step after apply fails, it deletes the pod.
+// the pod to be Ready, then waits until egress is actually blocked (only a
+// test can skip that wait: skipEgressWait). If any step after apply fails,
+// it deletes the pod.
 func (k *Kind) Start(ctx context.Context) ([]Result, error) {
 	m, err := json.Marshal(k.manifest())
 	if err != nil {
@@ -105,7 +114,7 @@ func (k *Kind) Start(ctx context.Context) ([]Result, error) {
 		return fail(fmt.Errorf("wait for pod: %w", err))
 	}
 
-	if !k.skipEgressPolicy {
+	if !k.skipEgressPolicy && !k.skipEgressWait {
 		probes, err := k.waitEgressBlocked(ctx, 30*time.Second)
 		results = append(results, probes...) // probes... spreads the slice
 		if err != nil {

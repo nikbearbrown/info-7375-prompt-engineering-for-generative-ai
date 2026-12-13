@@ -34,11 +34,11 @@ The watch runs once on one board and exits with a code: 0 for a run, 2 for bad i
 | P4 | lookup `airbnb`, then nothing more |
 | P5 | write `airbnb`, then finish “state updated” |
 
-Three edge cases for the stored script, run offline: an empty board (`{"jobs":[]}`) after a baseline; a response with no `jobs` list; a résumé with no education, experience or skills.
+Three edge cases for the stored script, run offline: an empty board (`{"jobs":[]}`) after a baseline; a response with no `jobs` list; a résumé with its education, experience and skills fields removed.
 
-**Tools and access:** Claude Code on your Northeastern account, opened in this course repository; the Reallocation Engine cloned beside it (`../the-reallocation-engine`) at commit `522711d`, public and MIT-licensed; the case data in `fixtures/job-search-agent/`; the lesson's offline Python program. Standard library only. No API key and no network: every input is a saved file.
+**Tools and access:** Claude Code on your Northeastern account, opened in this course repository; the Reallocation Engine cloned beside it (`../the-reallocation-engine`) at commit `522711d`, public and MIT-licensed (get it once with `git clone https://github.com/nikbearbrown/the-reallocation-engine.git ../the-reallocation-engine`, then `git -C ../the-reallocation-engine checkout 522711d`); the case data in `fixtures/job-search-agent/`; the lesson's offline Python program. Standard library only. No API key and no network: every input is a saved file.
 
-**Host and fallback:** Run it in Claude Code through Northeastern (claude.northeastern.edu). Enrolled students receive Claude Code through Northeastern; public readers need their own Claude Code account. Students never need an API key; direct API calls are optional and labelled. If the host is unavailable: run the lesson's offline Python reference program (python3 code/main.py), which needs no account or key, and mark the step that uses The Reallocation Engine **not run**. Prepared data never counts as a live result.
+**Host and fallback:** Run it in Claude Code through Northeastern (claude.northeastern.edu). Enrolled students receive Claude Code through Northeastern; public readers need their own Claude Code account. Students never need an API key; direct API calls are optional and labelled. If the host is unavailable: run the lesson's offline Python reference program (from the course root, python3 lessons/NN-lesson-name/code/main.py), which needs no account or key, and mark the step that uses The Reallocation Engine **not run**. Prepared data never counts as a live result.
 
 **Work it live:**
 

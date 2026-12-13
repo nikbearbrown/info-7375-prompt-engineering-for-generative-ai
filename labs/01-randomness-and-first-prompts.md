@@ -26,7 +26,7 @@ The engine's greenhouse-watch skill already judges these three postings by its w
 
 **Starting data, supplied here:** Aarav's résumé and the three Airbnb postings in `airbnb-board-2026-09-16.json` (real public postings, ad text trimmed, captured 2026-09-16).
 
-**Aarav Patel, a fictional persona** (`aarav-patel.resume.json`): MS Information Systems, Boston, open to remote, F-1 STEM OPT; experience titles “Software Engineer (Co-op)” and “Software Engineer”; skills TypeScript, Python, Java, SQL, Node.js, Kafka, Redis, PostgreSQL, AWS, Kubernetes, Docker, Helm; Rust and Terraform listed as familiar, not shipped.
+**Aarav Patel, a fictional persona** (`aarav-patel.resume.json`): MS Information Systems, Boston, open to remote, F-1 STEM OPT; experience titles “Software Engineer (Co-op)” and “Software Engineer”; skills TypeScript, Python, Java, SQL, Node.js, Kafka, Redis, MSSQL, PostgreSQL, AWS, Kubernetes, Docker, Helm, Fluent Bit, Jenkins; Rust and Terraform listed as familiar, not shipped.
 
 | Job id | Title | Location | Workplace | Rule (computed offline) |
 |---|---|---|---|---|
@@ -34,9 +34,9 @@ The engine's greenhouse-watch skill already judges these three postings by its w
 | 8192330 | Internal Communications Lead | United States | Remote | score −1.0, skipped |
 | 8184174 | Account Manager | London, United Kingdom | Hybrid | score −1.0, skipped |
 
-**Tools and access:** Claude Code on your Northeastern account, opened in this course repository; the Reallocation Engine cloned beside it (`../the-reallocation-engine`) at commit `522711d`, public and MIT-licensed; the case data in `fixtures/job-search-agent/`; the lesson's offline Python program. Standard library only. No API key and no network: every input is a saved file.
+**Tools and access:** Claude Code on your Northeastern account, opened in this course repository; the Reallocation Engine cloned beside it (`../the-reallocation-engine`) at commit `522711d`, public and MIT-licensed (get it once with `git clone https://github.com/nikbearbrown/the-reallocation-engine.git ../the-reallocation-engine`, then `git -C ../the-reallocation-engine checkout 522711d`); the case data in `fixtures/job-search-agent/`; the lesson's offline Python program. Standard library only. No API key and no network: every input is a saved file.
 
-**Host and fallback:** Run it in Claude Code through Northeastern (claude.northeastern.edu). Enrolled students receive Claude Code through Northeastern; public readers need their own Claude Code account. Students never need an API key; direct API calls are optional and labelled. If the host is unavailable: run the lesson's offline Python reference program (python3 code/main.py), which needs no account or key, and mark the step that uses The Reallocation Engine **not run**. Prepared data never counts as a live result.
+**Host and fallback:** Run it in Claude Code through Northeastern (claude.northeastern.edu). Enrolled students receive Claude Code through Northeastern; public readers need their own Claude Code account. Students never need an API key; direct API calls are optional and labelled. If the host is unavailable: run the lesson's offline Python reference program (from the course root, python3 lessons/NN-lesson-name/code/main.py), which needs no account or key, and mark the step that uses The Reallocation Engine **not run**. Prepared data never counts as a live result.
 
 **Work it live:**
 
@@ -44,7 +44,7 @@ The engine's greenhouse-watch skill already judges these three postings by its w
 2. Open four fresh Claude Code conversations. In each, paste the prompt below for job 8189374 and copy the two-line answer verbatim, with the date and the model label shown.
 3. Do the same for job 8192330, four times.
 4. Tally the eight answers: how many distinct verdicts per posting, and how many agree with your label and with the rule.
-5. Run the lesson's sampler (`python3 lessons/01-randomness-and-first-prompts/code/main.py`), then call `probabilities([1, 2, 3], 0.5)` and `probabilities([1, 2, 3], 2.0)` and compare the two lists.
+5. Run the lesson's sampler (`python3 lessons/01-randomness-and-first-prompts/code/main.py`), then call `probabilities([1, 2, 3], 0.5)` and `probabilities([1, 2, 3], 2.0)` and compare the two lists. From the course root: `python3 -c "import sys; sys.path.insert(0, 'lessons/01-randomness-and-first-prompts/code'); from main import probabilities; print(probabilities([1, 2, 3], 0.5))"`. Every lesson function in these labs is called the same way.
 6. Write three lines: what the tally shows, what it does not show, and which check would settle the verdict on 8189374.
 
 **What to record:** Your three labels and the time you wrote them; for each of the eight asks, the job id, the conversation number, the verdict and reason verbatim, the date and the model label shown; the tally; the two probability lists; your three-line conclusion.

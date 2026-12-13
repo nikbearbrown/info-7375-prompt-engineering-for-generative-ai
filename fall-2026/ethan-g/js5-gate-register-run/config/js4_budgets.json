@@ -1,0 +1,14 @@
+{
+  "s2_max_requests": 30,
+  "s6_max_lookups": 40,
+  "s6_max_retries_total": 20,
+  "s6_max_requests": 60,
+  "worst_case_action_s": 51,
+  "offline_reserve_s": 60,
+  "mass_change_fraction": 0.8,
+  "stale_rereads_per_write": 2,
+  "lock_wait_s": 30,
+  "lookup_seed": 7375,
+  "lookup_groups": ["day1_shortlist", "day2_newly_kept", "dropped_labeled", "dropped_data_title"],
+  "note": "PLAN.md section 10. Only Ethan changes this file, with a dated row in PLAN.md section 12 in the same commit (test_js4_budgets_match_plan)."
+}
