@@ -3,7 +3,7 @@
 ## Prediction (written before anything was triggered)
 
 **Author:** Ashwin Thankachan. F1–F5 are my own words, typed in the Claude Code chat on 2026-12-13 shortly before
-14:10 ET and pasted verbatim by Claude Code. They are committed before the trigger code exists and before the
+14:07 ET and pasted verbatim by Claude Code. They are committed before the trigger code exists and before the
 supervised run. The question labels are Claude Code's.
 
 **F1. The failure I expect.** I expect an approved Klaviyo posting to become unavailable before release while the saved proposal and approval fingerprint still match.
