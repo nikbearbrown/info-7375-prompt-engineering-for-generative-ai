@@ -53,3 +53,7 @@ Same five items; Claude judged each afresh. stripe:8415333 is now rejected by th
 cap 4), so both judges reject it as well as the liveness rule. SYN-04 is still kept by the rules filter (v1.2 changes
 only the years gate, not the score from skills named in the text) and still DEFERRED as a split verdict. Result
 unchanged: 5 of 5 skipped, 0 proposed. Impact of v1.2 on all 1,121 saved postings: `evidence/filter-v1.2/impact.txt`.
+
+## Siddi on SYN-04, verbatim (09:50 ET; typed directly)
+
+> I see SYN-04 as a partial success. The agent prevented an irrelevant job from reaching the shortlist, but the rules filter was fooled by technical keywords without understanding the actual responsibilities. Deferring it was the right decision under my split-verdict rule, but it still wastes one of my 10 review slots on a job that should have been refused.
