@@ -99,6 +99,50 @@ class SentenceTest(unittest.TestCase):
         self.assertEqual(check_record(record("3 years of experience with Python"), job)["flags"], [FLAG_PREFERRED])
 
 
+class HeadingTest(unittest.TestCase):
+    """Rule 3's heading half (plan Task 3), the "Nice to have" version the student chose for Q2."""
+
+    BULLET = "<ul><li>5 years of production ML experience</li></ul>"
+    QUOTE = "5 years of production ML experience"
+
+    def flags(self, description, strength="required"):
+        result = check_record(record(self.QUOTE, value={"years": 5}, strength=strength), posting(description))
+        self.assertTrue(result["ok"], result)
+        return result["flags"]
+
+    def test_preferred_heading_flags_required(self):
+        self.assertEqual(self.flags("<h3>Preferred qualifications</h3>" + self.BULLET), [FLAG_PREFERRED])
+        self.assertEqual(self.flags(esc("<h3>Preferred qualifications</h3>" + self.BULLET)), [FLAG_PREFERRED])
+        self.assertEqual(self.flags("<h3>Preferred qualifications</h3>" + self.BULLET, "preferred"), [])
+
+    def test_heading_forms(self):
+        for heading in ("<p><strong>Preferred qualifications</strong></p>", "<p>Preferred:</p>",
+                        "<h2>PREFERRED</h2>", "<p><b>What we'd like to see (preferred):</b></p>"):
+            with self.subTest(heading=heading):
+                self.assertEqual(self.flags(heading + self.BULLET), [FLAG_PREFERRED])
+
+    def test_nearest_heading_wins(self):
+        description = "<h3>Preferred qualifications</h3><ul><li>Kubernetes.</li></ul><h3>Requirements</h3>" + self.BULLET
+        self.assertEqual(self.flags(description), [])
+        self.assertEqual(self.flags("<h3>Requirements</h3><p>Preferred:</p>" + self.BULLET), [FLAG_PREFERRED])
+
+    def test_nice_to_have_heading_is_not_named_by_rule_3(self):
+        # Only in the "Nice to have" version. Rule 3 names the word "preferred" alone, so this is the
+        # heading the student's premortem expects to slip through; Task 14's recovery reverses this test.
+        description = ("<h3>Minimum qualifications</h3><ul><li>Strong Python and SQL.</li></ul>"
+                       "<h3>Nice to have</h3>" + self.BULLET)
+        self.assertEqual(self.flags(description), [])
+
+    def test_what_counts_as_a_heading(self):
+        blocks = text.blocks("<h4>About</h4><p>We build things.</p><p><strong>Benefits</strong></p>"
+                             "<p>Requirements:</p><p>Here are the nine things that we look for in you:</p>"
+                             "<ul><li>Python.</li></ul>")
+        self.assertEqual([text.is_heading(block) for block in blocks], [True, False, True, True, False, False])
+        self.assertEqual(text.heading_above(blocks, 5), "Requirements:")
+        self.assertEqual(text.heading_above(blocks, 1), "About")
+        self.assertIsNone(text.heading_above(blocks, 0))
+
+
 class LocationTest(unittest.TestCase):
     def test_non_us_record_with_a_us_place_in_the_location_field_flags(self):
         london = record("London, UK", category="location", value={"country": "non-US", "setting": None},
