@@ -16,6 +16,7 @@ from js5.proposal import IN_BUDGET, PASS, TIME_FORMAT, fingerprint
 APPROVED, REFUSED = "APPROVED", "REFUSED"
 APPROVE = "approve"
 NEEDS_REASON = ("refuse", "defer", "escalate")
+DECISIONS = (APPROVE,) + NEEDS_REASON
 MAX_REVIEWED = 5
 DEFAULT_PAUSE_FILE = "config/PAUSE"
 REVOCATIONS = Path("out") / "js5" / "revocations"
@@ -37,7 +38,7 @@ def revocation_path(fp, root):
 
 
 def _predicate_6(approval, items):
-    """Section 3 item 6 with section 10 items 1, 2 and 6."""
+    """Section 3 item 6 with section 10 items 1, 2, 6, 8 and 9."""
     problems = []
     in_budget = {pid for pid, item in items.items()
                  if item.get("budget_status") == IN_BUDGET}
@@ -56,14 +57,20 @@ def _predicate_6(approval, items):
         pid = _as_id(key)
         kind = decision.get("decision") if isinstance(decision, dict) \
             else None
+        if kind not in DECISIONS:  # section 10 item 9
+            problems.append(f"{key} has decision {kind!r}, not one of "
+                            f"{', '.join(DECISIONS)}")
+        if pid not in items:  # section 10 item 9
+            problems.append(f"{key} has a decision but is not in the "
+                            "proposal")
         if kind == APPROVE and pid not in reviewed:
             problems.append(f"{key} approved but not in reviewed_ids")
         if pid in items and pid not in in_budget and kind != "defer":
             problems.append(f"{key} is over the attention budget; only "
                             f"defer is allowed, got {kind!r}")
-        if kind in NEEDS_REASON:
+        if kind in NEEDS_REASON:  # section 10 items 6 and 8
             reason = decision.get("reason")
-            if not isinstance(reason, str) or reason == "":
+            if not isinstance(reason, str) or not reason.strip():
                 problems.append(f"{key} {kind} has no reason")
     return problems
 

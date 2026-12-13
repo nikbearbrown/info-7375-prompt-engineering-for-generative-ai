@@ -1,16 +1,17 @@
-"""Run the JS5 pre-screen over eval/EVAL_SET.json (APPROVAL.md section 7).
+"""Run the JS5 pipeline over eval/EVAL_SET.json (APPROVAL.md sections 7, 10.11).
 
   python3 tools/run_eval.py [--out-dir evidence/js5]
 
-Snapshot ids for G1 are the ids in the Dec 6 raw file (the proposal scope).
-Each item's posting is read from its own source_raw. Prints a per-item table,
-the skip rate (REFUSE + DEFER + ESCALATE) / evaluated, and every
-disagreement with Rithika's expected outcome BY ID. Writes the same text to
-<out-dir>/eval-run-<UTC>.txt.
+Each item goes through the whole pipeline, in order:
+  1. filter v1.1 (js4.workers.worker_a). A rejection is REFUSE, stage
+     "filter", and the pre-screen does not run.
+  2. the pre-screen G1-G4 (js5.proposal.prescreen), stage "prescreen".
 
-The pre-screen does not run the filter, so items whose expected outcome
-rests on a filter rule (fellow, manager, sales titles) can disagree. That is
-reported, not hidden.
+Snapshot ids for G1 are the ids in the Dec 6 raw file (the proposal scope).
+Each item's posting is read from its own source_raw. Prints a per-item table
+with a stage column, the skip rate (REFUSE + DEFER + ESCALATE) / evaluated,
+and every disagreement with Rithika's expected outcome BY ID. Writes the same
+text to <out-dir>/eval-run-<UTC>.txt.
 """
 
 import argparse
@@ -23,13 +24,15 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from js4 import postings  # noqa: E402
-from js5.proposal import PASS, prescreen  # noqa: E402
+from js4 import postings, workers  # noqa: E402
+from js5.proposal import PASS, REFUSE, prescreen  # noqa: E402
 
 SCOPE_RAW = "out/raw/20261206T213058Z-live_scaleai.json"
 EVAL_SET = ROOT / "eval" / "EVAL_SET.json"
 GATE_CFG = ROOT / "config" / "gate.json"
 OUTCOMES = ("pass", "REFUSE", "DEFER", "ESCALATE")
+RUN_ID = "js5-eval"
+FILTER, PRESCREEN = "filter", "prescreen"
 
 
 def load_postings(rel, cache):
@@ -39,7 +42,26 @@ def load_postings(rel, cache):
     return cache[rel]
 
 
-def evaluate(eval_items, gate_cfg):
+def evaluate_posting(posting, snapshot_ids, filt, gate_cfg):
+    """Return (outcome, stage, why): filter v1.1 first, then G1-G4."""
+    entry = workers.worker_a({posting["id"]: posting}, [posting["id"]],
+                             RUN_ID, filt)[0]
+    if entry["decision"] == "rejected":
+        fired = ",".join(entry["fired"]) or "none"
+        return REFUSE, FILTER, (f"filter v{entry['config_version']} "
+                                f"rejected: {entry['reasons']} "
+                                f"(fired {fired})")
+    result = prescreen(posting, snapshot_ids, gate_cfg)
+    why = "; ".join(f"{k} {v['result']}"
+                    for k, v in result["checks"].items()
+                    if v["result"] != PASS)
+    if entry["decision"] != "kept":
+        why = f"filter {entry['decision']}; " + (why or "all checks pass")
+    return result["result"], PRESCREEN, why or "all checks pass"
+
+
+def evaluate(eval_items, gate_cfg, filt=None):
+    filt = filt or workers.load_filter()
     cache = {}
     snapshot_ids = set(load_postings(SCOPE_RAW, cache))
     rows = []
@@ -47,18 +69,15 @@ def evaluate(eval_items, gate_cfg):
         pid = int(item["id"])
         posting = load_postings(item["source_raw"], cache).get(pid)
         if posting is None:
-            rows.append({"id": pid, "agent": "MISSING",
+            rows.append({"id": pid, "agent": "MISSING", "stage": "-",
                          "expected": item["expected_outcome"],
                          "why": f"not in {item['source_raw']}",
                          "title": item.get("title", "")})
             continue
-        result = prescreen(posting, snapshot_ids, gate_cfg)
-        why = "; ".join(f"{k} {v['result']}"
-                        for k, v in result["checks"].items()
-                        if v["result"] != PASS)
-        rows.append({"id": pid, "agent": result["result"],
-                     "expected": item["expected_outcome"],
-                     "why": why or "all checks pass",
+        outcome, stage, why = evaluate_posting(posting, snapshot_ids, filt,
+                                               gate_cfg)
+        rows.append({"id": pid, "agent": outcome, "stage": stage,
+                     "expected": item["expected_outcome"], "why": why,
                      "title": posting["title"]})
     return rows
 
@@ -66,13 +85,13 @@ def evaluate(eval_items, gate_cfg):
 def report(rows, now):
     lines = [f"JS5 eval run {now} | eval set {EVAL_SET.relative_to(ROOT)} | "
              f"G1 snapshot {SCOPE_RAW}", "",
-             "id         | agent    | expected | agree | failed checks | "
+             "id         | stage     | agent    | expected | agree | why | "
              "title"]
     for row in rows:
         agree = "yes" if row["agent"] == row["expected"] else "NO"
-        lines.append(f"{row['id']} | {row['agent']:<8} | "
-                     f"{row['expected']:<8} | {agree:<5} | {row['why']} | "
-                     f"{row['title']}")
+        lines.append(f"{row['id']} | {row['stage']:<9} | "
+                     f"{row['agent']:<8} | {row['expected']:<8} | "
+                     f"{agree:<5} | {row['why']} | {row['title']}")
     evaluated = [r for r in rows if r["agent"] in OUTCOMES]
     skipped = [r for r in evaluated if r["agent"] != PASS]
     counts = {o: sum(r["agent"] == o for r in evaluated) for o in OUTCOMES}
@@ -84,8 +103,9 @@ def report(rows, now):
     disagreements = [r for r in rows if r["agent"] != r["expected"]]
     lines += ["", f"disagreements: {len(disagreements)} of {len(rows)}"]
     for row in disagreements:
-        lines.append(f"  {row['id']}: agent {row['agent']}, expected "
-                     f"{row['expected']} ({row['why']}) {row['title']}")
+        lines.append(f"  {row['id']}: agent {row['agent']} at stage "
+                     f"{row['stage']}, expected {row['expected']} "
+                     f"({row['why']}) {row['title']}")
     return "\n".join(lines) + "\n"
 
 
