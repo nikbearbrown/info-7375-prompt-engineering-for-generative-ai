@@ -107,18 +107,26 @@ class LabelPageTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     build(sample_of([("L09", posting(9))]), items_by_id, SCHEMA, self.base / "other")
 
+    def test_strength_values_are_the_interface_tokens(self):
+        """The student's labels are compared with Fine Print's records by code, so a label's strength
+        is spelled as INTERFACE.md spells a record's (review of 293bfeaa, Minor 9)."""
+        line = next(line for line in (ROOT / "INTERFACE.md").read_text(encoding="utf-8").splitlines()
+                    if line.startswith("- `strength`:"))
+        strength = next(c for c in SCHEMA["category_columns"] if c["suffix"] == "strength")
+        self.assertEqual(strength["values"], re.findall(r'`"([^"]+)"`', line))
+
     def test_schema_drives_columns(self):
         self.assertEqual({c["name"]: c["values"] for c in SCHEMA["posting_columns"]},
                          {"decision": ["worth a look", "ruled out", "needs a person"], "reason": None})
         self.assertEqual({c["suffix"]: c["values"] for c in SCHEMA["category_columns"]},
-                         {"strength": ["required", "preferred", "either/or", "not stated"],
+                         {"strength": ["required", "preferred", "either_or", "not_stated"],
                           "alex_meets": ["yes", "no", "can't tell"]})
         schema = copy.deepcopy(SCHEMA)
         schema["categories"].append({"name": "security_clearance", "meaning": "A clearance the role asks for."})
         page, template = self.build([("L01", posting(1))], schema)
         header = template.splitlines()[0].split("\t")
         self.assertEqual(header, DEFAULT_COLUMNS + ["security_clearance_strength", "security_clearance_alex_meets"])
-        for shown in header + ["A clearance the role asks for.", "worth a look", "either/or", "can't tell"]:
+        for shown in header + ["A clearance the role asks for.", "worth a look", "either_or", "can't tell"]:
             with self.subTest(shown=shown):
                 self.assertIn(html.escape(shown), page)          # the legend comes from the schema
 
