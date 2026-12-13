@@ -37,3 +37,10 @@ Evidence: the interactive-only change `b64f0c50`; the refusals at 22:22:55Z, 23:
 
 Evidence: the sponsorship fix `0f6c6078` (F3); the R5 decision `6f7353a0`; `eval/RESULT-v3.md` (P4 kept, E6 skipped);
 `runs/2026-12-13T23-01-39Z-live/released-shortlist.md` (sponsorship unknown).
+
+## 2026-12-13, approval attribution (finding F12; typed in chat shortly before 18:15 ET, pasted verbatim by Claude Code)
+
+> I approved the first two proposals and asked Claude to execute the commands. For the third proposal, I completed the approval myself directly in my terminal. This gave me a better understanding of how the fingerprint, expiry and approval checks work in practice.
+
+Evidence: the first two `approved` events (19:13:11Z, 19:20:56Z) and the third (23:05:41Z, with `entry` and `tty`) in
+`approvals/gate-log.jsonl`; my F12 correction `d7c858ae`; the interactive-only change `b64f0c50`.
