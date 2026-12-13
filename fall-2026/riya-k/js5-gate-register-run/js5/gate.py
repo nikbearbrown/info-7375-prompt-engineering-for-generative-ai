@@ -13,6 +13,7 @@ from pathlib import Path
 APPROVER = "Riya Kapadnis"           # APPROVAL.md §3 rule 2: the only person who can approve
 EXPIRY = timedelta(hours=24)         # §1: my decision
 BUDGET = 10                          # §6: items one review can honestly cover (an assumption until measured)
+RECHECK_MAX_AGE = timedelta(minutes=10)  # v1.1, FINDINGS F9: a re-check older than this at the write does not count
 DECISIONS = ("approve", "refuse", "defer")
 ITEM_VERDICTS = ("keep", "drop", "defer", "escalate")
 ITEM_FIELDS = ("board", "id", "title", "location", "url", "score", "content_sha256")
@@ -169,6 +170,14 @@ def check(proposal, decision, recheck, now, revoked=(), used_dir=None):
             at = parse_time(recheck["checked_at"])
             if not (parse_time(proposal["created_at"]) <= at < parse_time(proposal["expires_at"]) and at <= now):
                 refuse(f"re-check at {recheck['checked_at']} is outside the 24 hours")
+            # v1.1 (review finding #1, FINDINGS F9): the re-check must be LIVE (except inside a SEEDED run), taken
+            # AFTER the decision, and at most RECHECK_MAX_AGE old at the write. The caller can no longer pick an old one.
+            if recheck.get("mode") != "live" and "SEEDED" not in proposal["run_id"]:
+                refuse(f"re-check is not live ({recheck.get('mode')!r})")
+            if at < parse_time(decision.get("decided_at")):
+                refuse(f"re-check at {recheck['checked_at']} is older than the decision")
+            if now - at > RECHECK_MAX_AGE:
+                refuse(f"re-check at {recheck['checked_at']} is more than {RECHECK_MAX_AGE} old at the write")
         except GateError as e:
             refuse(str(e))
         changed = [c for c in changed_items(proposal, recheck) if verdicts.get(c["key"]) == "keep"]

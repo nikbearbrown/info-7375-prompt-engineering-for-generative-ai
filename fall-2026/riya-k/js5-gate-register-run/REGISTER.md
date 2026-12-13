@@ -63,6 +63,12 @@ the shortlist, and lists it for OGS on the review sheet. Reason: a wrong guess e
 puts her on a job that will reject her for her visa status, and neither the agent nor I can read the company's
 intent. Eval case **S1** (SEEDED) tests it.
 
+**Status, corrected 2026-12-13 after the Claude review (finding #2): this deferral is designed but has failed every
+time it was tested.** The agent kept S1 (FINDINGS F2), escalated nothing in the eval or the live run
+(`held_for_ogs: 0`), and kept the SEEDED "not eligible for visa sponsorship" posting (F7). The two items "held for
+OGS" in the live run were escalated **by me** in my review, not by the agent. Until the phrase gaps are fixed, the
+stop-and-ask happens only if I read the sponsorship lines myself.
+
 ## Sign-off for this register
 
 Checked by me: Riya Kapadnis, 2026-12-13 (I read it and answered "OK as written" in my session; the retention dates and the delete-on-request rule are my choices)

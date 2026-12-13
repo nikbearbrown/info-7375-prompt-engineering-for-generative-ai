@@ -33,16 +33,16 @@ def decide(p, **over):
     return d
 
 
-def rc(p, at=T0 + timedelta(minutes=40), change=None, gone=None):
+def rc(p, at=T0 + timedelta(minutes=40), change=None, gone=None, mode="live"):
     items = {gate.item_key(i): {"status": "listed", "content_sha256": i["content_sha256"]} for i in p["items"]}
     if change:
         items[change]["content_sha256"] = "c" * 64
     if gone:
         items[gone] = {"status": "not listed", "content_sha256": None}
-    return {"proposal_fingerprint": gate.fingerprint(p), "checked_at": gate.iso(at), "items": items}
+    return {"proposal_fingerprint": gate.fingerprint(p), "checked_at": gate.iso(at), "mode": mode, "items": items}
 
 
-NOW = T0 + timedelta(hours=1)
+NOW = T0 + timedelta(minutes=45)
 
 
 class Fingerprint(unittest.TestCase):
@@ -111,8 +111,9 @@ class Predicate(unittest.TestCase):
         """Wrong version 3: at exactly expires_at it is expired; one second before it is not."""
         p = make()
         exp = gate.parse_time(p["expires_at"])
-        self.assertEqual(gate.check(p, decide(p), rc(p), exp - timedelta(seconds=1))["outcome"], "approve")
-        self.assertEqual(gate.check(p, decide(p), rc(p), exp)["outcome"], "refuse")
+        late = rc(p, at=exp - timedelta(seconds=2))
+        self.assertEqual(gate.check(p, decide(p), late, exp - timedelta(seconds=1))["outcome"], "approve")
+        self.assertEqual(gate.check(p, decide(p), late, exp)["outcome"], "refuse")
 
     def test_naive_time_is_refused(self):
         with self.assertRaises(gate.GateError):
@@ -134,6 +135,29 @@ class Predicate(unittest.TestCase):
         d = decide(p)
         d["items"][gate.item_key(p["items"][0])] = None
         self.assertEqual(gate.check(p, d, rc(p), NOW)["outcome"], "refuse")
+
+
+class RecheckV11(unittest.TestCase):
+    """Review finding #1 (FINDINGS F9): the caller must not be able to pick an old, saved, or pre-decision re-check."""
+
+    def test_saved_recheck_refused_for_real_run(self):
+        p = make()
+        self.assertEqual(gate.check(p, decide(p), rc(p, mode="saved bodies: x"), NOW)["outcome"], "refuse")
+
+    def test_recheck_before_decision_refused(self):
+        p = make()
+        self.assertEqual(gate.check(p, decide(p), rc(p, at=T0 + timedelta(minutes=20)), NOW)["outcome"], "refuse")
+
+    def test_stale_recheck_refused(self):
+        p = make()
+        self.assertEqual(gate.check(p, decide(p), rc(p), T0 + timedelta(minutes=51))["outcome"], "refuse")
+        self.assertEqual(gate.check(p, decide(p), rc(p), T0 + timedelta(minutes=50))["outcome"], "approve")
+
+    def test_this_runs_real_write_shape_still_allowed_under_v11(self):
+        """The real 22:18:47 write used a live re-check 3 min 51 s old taken after the decision: v1.1 still allows it.
+        The 22:15:08 SEEDED re-check is not live: v1.1 refuses a real run against it."""
+        p = make()
+        self.assertEqual(gate.check(p, decide(p), rc(p, at=T0 + timedelta(minutes=41)), T0 + timedelta(minutes=44, seconds=51))["outcome"], "approve")
 
 
 class Budget(unittest.TestCase):

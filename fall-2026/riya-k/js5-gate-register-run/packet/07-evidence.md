@@ -50,6 +50,8 @@ Toolchain: Python 3.13.7 (standard library only), Claude Code 2.1.345. Run from 
 
 ## 4. What this evidence does not cover
 
-Only the reviewed 10 are re-checked; the 33 deferred and 31 "defer" (can't tell) postings were not reviewed. The skip
+Only the reviewed 10 are re-checked; the 33 deferred and 31 "defer" (can't tell) postings were not reviewed, **and
+nothing carries them to a next review** (review finding #4): a new run re-ranks from scratch and does not remember my
+drops or defers. APPROVAL §6's "wait for the next review" is not implemented. The skip
 rate counts filter rules, not correctness: the eval set (21 cases) is the only correctness measure, and my labels on
 it are themselves questioned (F4). No OGS person was contacted.
