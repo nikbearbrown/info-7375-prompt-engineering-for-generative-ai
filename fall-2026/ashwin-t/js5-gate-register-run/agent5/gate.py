@@ -90,6 +90,8 @@ def item_outcome(item: dict, contradicted: bool) -> dict:
 def build_proposal(root: Path, run_id: str):
     """Returns (proposal, None) or (None, why-not-yet). The proposal holds only facts read from the run folder."""
     run_dir = Path(root) / "runs" / run_id
+    if not (run_dir / "status.json").exists():
+        return None, f"no run folder runs/{run_id} with a status.json"
     got, why = _verify(run_dir)                       # A2: the run's audit passed and its files are unchanged
     if why:
         return None, why
