@@ -15,3 +15,5 @@ Each log starts with the exact command, run from this folder, followed by its ou
 | [2026-12-13-sample-GREEN.txt](2026-12-13-sample-GREEN.txt) | Task 6: the whole suite, after the seeded sample and the split | 92 tests, OK |
 | [2026-12-13-transport-RED.txt](2026-12-13-transport-RED.txt) | Task 7: `tests/test_fp_transport.py`, before `fineprint/transport.py` existed | 1 error (ModuleNotFoundError), as expected |
 | [2026-12-13-transport-GREEN.txt](2026-12-13-transport-GREEN.txt) | Task 7: the whole suite, after the model transport, saved replies and replay | 100 tests, OK |
+| [2026-12-13-labelpage-RED.txt](2026-12-13-labelpage-RED.txt) | Task 8: `tests/test_fp_labelpage.py`, before `fineprint/labelpage.py` and `labels/schema.json` existed | 1 error (ModuleNotFoundError), as expected |
+| [2026-12-13-labelpage-GREEN.txt](2026-12-13-labelpage-GREEN.txt) | Task 8: the whole suite, after the blind labelling page and the label template | 106 tests, OK |

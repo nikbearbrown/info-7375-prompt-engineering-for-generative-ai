@@ -1,0 +1,21 @@
+{
+  "schema": "fineprint-label-schema/1",
+  "written_by": "Claude Code, 2026-12-13: the design's default label schema (DESIGN.md 5.2). The student's contract may change it before any posting is labelled.",
+  "id_column": "label_id",
+  "posting_columns": [
+    {"name": "decision", "values": ["worth a look", "ruled out", "needs a person"], "meaning": "Your decision for Alex on this posting."},
+    {"name": "reason", "values": null, "meaning": "One line: what decides it."}
+  ],
+  "categories": [
+    {"name": "experience", "meaning": "Years or kind of work experience asked for."},
+    {"name": "education", "meaning": "A degree or field of study asked for."},
+    {"name": "early_career", "meaning": "Whether new graduates or early-career applicants are welcome."},
+    {"name": "work_authorization", "meaning": "Authorization to work in the US, citizenship, or a security clearance."},
+    {"name": "sponsorship", "meaning": "Whether the employer sponsors a visa, now or later."},
+    {"name": "location", "meaning": "Where the work is done, and any on-site or relocation rule."}
+  ],
+  "category_columns": [
+    {"suffix": "strength", "values": ["required", "preferred", "either/or", "not stated"], "meaning": "How the posting states it."},
+    {"suffix": "alex_meets", "values": ["yes", "no", "can't tell"], "meaning": "Whether Alex's documented background meets it."}
+  ]
+}

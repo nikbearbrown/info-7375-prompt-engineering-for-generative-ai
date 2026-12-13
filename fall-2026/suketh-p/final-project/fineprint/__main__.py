@@ -5,6 +5,7 @@
                                    --out eval/seen-keys.json
   python3 -B -m fineprint sample --capture runs/ID --seen eval/seen-keys.json --seed SEED \\
                                  --fallback role-level|none [--out-dir eval]
+  python3 -B -m fineprint label-page --sample eval/sample.json [--schema labels/schema.json] [--out-dir labels]
 
 collect is the only command that touches the network, and only inside the approval it is given.
 Exit codes: collect 0 finished, 1 error, 3 incomplete, 4 budget-exhausted (JS5's); the other
@@ -19,7 +20,7 @@ import sys
 import time
 from pathlib import Path, PurePosixPath
 
-from fineprint import collect, exposure, sample
+from fineprint import collect, exposure, labelpage, sample
 from fineprint.boards import CAPTURE_BOARDS
 from fineprint.policy import NetworkApproval
 from jobwatch import corpus, net, variants
@@ -193,6 +194,35 @@ def _sample(args, *, root, **_):
     return 0
 
 
+def _label_page(args, *, root, **_):
+    sample_rel, sample_path = _existing_file(root, args.sample, "--sample")
+    _schema_rel, schema_path = _existing_file(root, args.schema, "--schema")
+    page_rel, page_path = _new_output(root, f"{args.out_dir}/{labelpage.PAGE}", "--out-dir")
+    template_rel, _template_path = _new_output(root, f"{args.out_dir}/{labelpage.TEMPLATE}", "--out-dir")
+    try:
+        drawn = json.loads(sample_path.read_bytes())
+        schema = json.loads(schema_path.read_bytes())
+        capture = drawn["inputs"]["capture"]
+        inputs = [capture["trace"], *capture["raw"]]
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise Refused(f"{sample_rel} or the schema could not be read: {error}") from None
+    for entry in inputs:                     # the page shows exactly the capture the sample was drawn from
+        rel, path = _inside(root, entry["path"], f"{sample_rel} input")
+        if not path.is_file() or _file_entry(root, rel)["sha256"] != entry["sha256"]:
+            raise Refused(f"{rel} is missing or is not the file {sample_rel} was drawn from (its SHA-256 differs)")
+    _capture_rel, capture_dir = _capture(root, capture["folder"])
+    try:
+        items, _boards = corpus.load(capture_dir)
+        by_pair = {(item.board, item.key): item for item in items}
+        items_by_id = {member["label_id"]: by_pair[(member["board"], member["key"])] for member in drawn["items"]
+                       if (member["board"], member["key"]) in by_pair}
+        labelpage.build(drawn, items_by_id, schema, page_path.parent)
+    except (corpus.CorpusError, ValueError, KeyError) as error:
+        raise Refused(f"the page could not be built: {error}") from None
+    print(f"label-page: {len(items_by_id)} postings from {sample_rel}; wrote {page_rel} and {template_rel}")
+    return 0
+
+
 def _parser():
     parser = argparse.ArgumentParser(prog="python3 -B -m fineprint",
                                      description="Fine Print: capture, sampling and labelling tools.")
@@ -222,6 +252,12 @@ def _parser():
     pick.add_argument("--variant", default="variants/v0.2-experience-minimum.json", help="the filter variant")
     pick.add_argument("--out-dir", default="eval", help="where sample.json and SAMPLE.md go (new files)")
     pick.set_defaults(handler=_sample)
+
+    page = commands.add_parser("label-page", help="build the blind labelling page and the label template")
+    page.add_argument("--sample", default="eval/sample.json", help="the sample command's sample.json")
+    page.add_argument("--schema", default="labels/schema.json", help="the label columns")
+    page.add_argument("--out-dir", default="labels", help=f"where {labelpage.PAGE} and {labelpage.TEMPLATE} go")
+    page.set_defaults(handler=_label_page)
     return parser
 
 
