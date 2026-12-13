@@ -31,6 +31,16 @@ class TestClaims(unittest.TestCase):
         self.assertFalse(g["clean"])
 
 
+class TestBylineIsNotAClaim(unittest.TestCase):
+    """The document byline (author, course, date) is metadata, not a claim; a sentence with a number is still a claim."""
+
+    def test_byline_is_skipped_but_a_numbered_sentence_is_not(self):
+        text = "# Report\n\nEthan Gomes \u00b7 INFO 7375 \u00b7 2026-12-12\n\nIt skipped 93% of 121 postings.\n"
+        _, unmarked = cg.parse_report(text)
+        self.assertNotIn("Ethan Gomes \u00b7 INFO 7375 \u00b7 2026-12-12", unmarked)
+        self.assertIn("It skipped 93% of 121 postings.", unmarked)
+
+
 class TestLinks(unittest.TestCase):
     def test_a_link_must_open_and_say_what_it_claims(self):
         with tempfile.TemporaryDirectory() as t:
