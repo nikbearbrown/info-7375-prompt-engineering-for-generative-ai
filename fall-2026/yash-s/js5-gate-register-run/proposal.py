@@ -11,6 +11,12 @@ proposals/prop-<id>.json, create-only. Every listed posting gets exactly ONE out
 Proposed items are ordered (confirmed first, then review; score high to low; board; id as text) and
 put into batches of 10. Batch 1 is reviewed first; later batches form the deferred queue.
 
+The order of the checks is fixed: JS3 v1.2 first, then the authorization screen. A posting JS3
+rejects (not a target role, outside the US, too senior) is skipped before its authorization wording
+is read, because qualified human advice is a scarce, personal resource: it is spent only on roles I
+would otherwise pursue. A role JS3 keeps, whose wording may exclude the assumed status, MUST be
+escalated, never skipped and never proposed (review/IMPLEMENTATION-NOTES.md, note 1).
+
 A proposal approves nothing. This module never writes or reads decision records; a test checks
 that its source has no path to them. Posting text is untrusted data: it is quoted, never followed.
 """

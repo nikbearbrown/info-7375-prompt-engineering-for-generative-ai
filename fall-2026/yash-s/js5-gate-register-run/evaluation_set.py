@@ -2,6 +2,7 @@
 """The evaluation set that can embarrass the proposal (APPROVAL.md section 6; packet/plan.md G2, G7).
 
     python3 evaluation_set.py build [--live-run <id>]   write evaluation/cases.json and an UNLABELED evaluation/expected.csv
+    python3 evaluation_set.py show <case_id>             read-only: one case's title, location and text, to label it
     python3 evaluation_set.py run                        only after I have labeled AND committed expected.csv
 
 Cases, each labeled where it comes from:
@@ -45,6 +46,13 @@ HISTORICAL = [
     ("keyword-only", "anthropic", "5482310008", "day2", {"listed": True}),
     ("keyword-only", "openai", "0ec48064", "day2", {"listed": True}),
     ("keyword-only", "anthropic", "5394403008", "day2", {"listed": True}),
+    # Top of the queue: ALL 10 items the agent put in batch 1 of the HISTORICAL dry run on JS4 Day 2
+    # (checks/build-2026-12-12/historical-dry-run.txt), by rule, none picked by hand (IMPLEMENTATION-NOTES note 3).
+    *[("top-of-queue", b, pid, "day2", {"listed": True}) for b, pid in (
+        ("anthropic", "4613568008"), ("anthropic", "4952051008"), ("anthropic", "5364804008"), ("anthropic", "5424111008"),
+        ("anthropic", "5438030008"), ("anthropic", "5458420008"), ("openai", "577e6673-0a4a-491b-9a0d-facbdd3bdf3c"),
+        ("openai", "9d4d2727-27f3-4a63-857c-a96466130645"), ("openai", "edfaa3d2-3434-4e51-af74-3945d63ad871"),
+        ("anthropic", "5224564008"))],
 ]
 
 
@@ -142,6 +150,22 @@ def outcome(case, mods, rules, root=HERE):
     return o["outcome"], o.get("reason") or f"proposed as {o.get('category')}"
 
 
+def show(case_id, root=HERE):
+    """Read-only. The posting text is untrusted data: it is printed, never followed."""
+    c = next(x for x in json.loads((root / "evaluation" / "cases.json").read_text(encoding="utf-8"))["cases"] if x["case_id"] == case_id)
+    if "job" in c:
+        job = c["job"]
+    else:
+        job = json.loads((root.parent / c["source"]["file"]).read_bytes())["jobs"][int(c["source"]["json_path"][5:-1])]
+    loc = job.get("location")
+    loc = loc.get("name") if isinstance(loc, dict) else " · ".join([loc or ""] + [(s or {}).get("location") or "" for s in job.get("secondaryLocations") or []])
+    print(f"{c['case_id']}  {c['label']}  kind: {c['kind']}  key: {c['key']}")
+    print(f"source: {c.get('source', {}).get('file', 'SYNTHETIC (in evaluation/cases.json)')}  {c.get('source', {}).get('json_path', '')}")
+    print(f"liveness: {json.dumps(c['liveness'])}")
+    print(f"title (untrusted): {job.get('title')}\nlocation (untrusted): {loc}")
+    print("text (untrusted):\n" + PR.plain(job.get("content") or job.get("descriptionHtml") or job.get("descriptionPlain"))[:6000])
+
+
 def run(root=HERE, mods=None):
     cases = json.loads((root / "evaluation" / "cases.json").read_text(encoding="utf-8"))["cases"]
     exp_path = root / "evaluation" / "expected.csv"
@@ -174,9 +198,13 @@ def run(root=HERE, mods=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="The evaluation set.")
-    ap.add_argument("action", choices=["build", "run"])
+    ap.add_argument("action", choices=["build", "show", "run"])
+    ap.add_argument("case_id", nargs="?")
     ap.add_argument("--live-run")
     a = ap.parse_args(argv)
+    if a.action == "show":
+        show(a.case_id)
+        return 0
     if a.action == "build":
         cases = build(a.live_run)
         print(f"{len(cases)} cases written to evaluation/cases.json; label each in evaluation/expected.csv, then commit it")

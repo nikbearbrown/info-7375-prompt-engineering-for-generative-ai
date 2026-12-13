@@ -70,7 +70,10 @@ def copy_project(dest):
 
 
 def run_tests(folder):
-    env = {"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"}
+    # The network guard is loaded by EVERY Python process in the copy, including workers a broken
+    # copy might start; each blocked attempt is logged to JS5_NETGUARD_LOG.
+    env = {"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin", "PYTHONPATH": str(folder / "tests" / "netguard"),
+           "JS5_NETGUARD_LOG": str(folder.parent / "netguard.log")}
     proc = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=folder,
                           capture_output=True, text=True, env=env)
     out = proc.stdout + proc.stderr
@@ -111,7 +114,14 @@ def main():
             for n in failed:
                 print(f"    {n}")
         print(f"\n{len(WRONG_VERSIONS) if caught_all else 'NOT all'} of {len(WRONG_VERSIONS)} wrong versions caught")
-        return 0 if caught_all else 1
+        log = Path(tmp) / "netguard.log"
+        attempts = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
+        external = [a for a in attempts if "127.0.0.1" not in a]
+        print(f"network guard: {len(attempts)} blocked connection attempts in all copies, "
+              f"{len(external)} to anything other than 127.0.0.1 (the guard's own self-tests use 127.0.0.1)")
+        for a in external:
+            print(f"  BLOCKED: {a}")
+        return 0 if caught_all and not external else 1
 
 
 if __name__ == "__main__":

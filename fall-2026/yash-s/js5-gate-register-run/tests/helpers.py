@@ -10,6 +10,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import importlib.util  # noqa: E402
+
+# Load tests/netguard/sitecustomize.py under its own name, so another sitecustomize already loaded by this
+# Python cannot stand in for it. From here on, every socket in this test process is blocked.
+_spec = importlib.util.spec_from_file_location("js5_netguard", Path(__file__).resolve().parent / "netguard" / "sitecustomize.py")
+NETGUARD = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(NETGUARD)
+
 import proposal as PR  # noqa: E402
 
 UTC = datetime.timezone.utc
