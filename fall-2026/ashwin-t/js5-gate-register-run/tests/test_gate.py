@@ -104,6 +104,35 @@ class Gate(unittest.TestCase):
         self.assertIn("first shown", self.log()[-1]["why"])
         self.assertEqual(self.show("a-seeded", at=40), 2)                     # expired: nothing to approve
 
+    def test_F4_an_input_edited_after_show_blocks_approve_and_release(self):
+        k, h = self.make("a-seeded")
+        fp = self.fp("a-seeded")
+        self.show("a-seeded")
+        self.assertIn("decisions.json", self.log()[-1]["inputs_sha256"])
+        p = self.root / "runs/a-seeded/decisions.json"
+        original = p.read_bytes()
+        p.write_bytes(original.replace(b'"score": 8', b'"score": 9'))
+        self.assertEqual(self.approve("a-seeded", fp), 3)
+        self.assertIn("decisions.json", self.log()[-1]["why"])
+        p.write_bytes(original)
+        self.assertEqual(self.approve("a-seeded", fp, at=2), 0)
+        p.write_bytes(original + b" ")
+        full = {job_url("klaviyo", str(j["id"])): (200, json.dumps(j).encode()) for j in k}
+        self.assertEqual(gate.release(self.root, "a-seeded", transport(k, h, full),
+                                      now=self.t0 + timedelta(minutes=3), sleep=lambda s: None,
+                                      scope_date=self.sd), 2)
+        self.assertIn("F4", self.log()[-1]["why"])
+
+    def test_F4_a_legacy_show_without_input_hashes_is_not_yet(self):
+        self.make("a-seeded")
+        fp = self.fp("a-seeded")
+        self.show("a-seeded")
+        lines = (self.root / gate.LOG).read_text().splitlines()
+        ev = json.loads(lines[-1]); ev.pop("inputs_sha256")
+        (self.root / gate.LOG).write_text(json.dumps(ev) + "\n")
+        self.assertEqual(self.approve("a-seeded", fp), 3)
+        self.assertIn("legacy", self.log()[-1]["why"])
+
     def test_release_rechecks_and_refuses_a_changed_title(self):
         k, h = self.make("a-seeded")
         self.show("a-seeded")

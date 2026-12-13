@@ -17,7 +17,7 @@ from pathlib import Path
 
 from . import compare
 from .approve import _verify
-from .canon import append_jsonl, bytes_hash, doc_hash, write_json
+from .canon import append_jsonl, bytes_hash, doc_hash, file_hash, write_json
 from .config import job_url, load_budgets
 from .net import Coordinator, live_transport
 
@@ -190,7 +190,8 @@ def show(root: Path, run_id: str, now: datetime = None, scope_date: str = SCOPE_
     (run_dir / "gate-proposal.md").write_text(render(doc), encoding="utf-8")
     _log(root, {"event": "shown", "run_id": run_id, "fingerprint": fp, "overall": doc["overall"],
                 "expires_utc": doc["expires_utc"], "reviewed": [i["key"] for i in proposal["reviewed"]],
-                "deferred": proposal["deferred"], "reshow_of": first["utc"] if first else None}, now)
+                "deferred": proposal["deferred"], "reshow_of": first["utc"] if first else None,
+                "inputs_sha256": gate_inputs(root, run_id)}, now)
     print(f"shown: runs/{run_id}/gate-proposal.md\nfingerprint {fp}\noverall {doc['overall']}; "
           f"expires {doc['expires_utc']}" + (f" (first shown {first['utc']}; re-showing does not extend it, F5)"
                                              if first else ""))
@@ -198,6 +199,28 @@ def show(root: Path, run_id: str, now: datetime = None, scope_date: str = SCOPE_
         print("expired: this proposal can no longer be approved; a fresh collection is needed")
         return 2
     return 0 if doc["overall"] != "nothing-to-approve" else 2
+
+
+GATE_INPUTS = ("status.json", "manifest.json", "decisions.json", "checks.json", "hashes.json")
+
+
+def gate_inputs(root: Path, run_id: str) -> dict:
+    """Ruling F4: "Include all gate-critical inputs in the integrity checks." sha256 of every run file the
+    proposal is built from: the five JSON files above and each usable board's raw list response."""
+    run_dir = Path(root) / "runs" / run_id
+    files = list(GATE_INPUTS)
+    status = json.loads((run_dir / "status.json").read_text())
+    files += sorted(b["source_raw"] for b in status["boards"].values() if b.get("usable") and b.get("source_raw"))
+    return {f: (file_hash(run_dir / f) if (run_dir / f).exists() else None) for f in files}
+
+
+def inputs_problem(root: Path, run_id: str, first: dict):
+    """None when the files match the first show's hashes; otherwise why not (F4)."""
+    if "inputs_sha256" not in first:
+        return "shown before input hashing existed (legacy show, F4); a fresh collection and show are needed"
+    now = gate_inputs(root, run_id)
+    changed = sorted(f for f in set(now) | set(first["inputs_sha256"]) if now.get(f) != first["inputs_sha256"].get(f))
+    return f"run files changed since the proposal was first shown (F4): {changed}" if changed else None
 
 
 def _first_shown(events: list, run_id: str, fp: str):
@@ -230,6 +253,9 @@ def approve(root: Path, run_id: str, approver: str, fp: str, statement: str, now
     expires = _parse(first["expires_utc"])                              # F5: from the first show
     if now > expires:
         return refuse(f"A2/G1: expired at {first['expires_utc']} (30 minutes after it was first shown)")
+    bad = inputs_problem(root, run_id, first)                           # F4
+    if bad:
+        return refuse(bad, 3, "approve-not-yet")
     state = overall(proposal)
     if state == "not-yet":
         return refuse("A4: a reviewed posting's availability is not verified", 3, "approve-not-yet")
@@ -274,6 +300,11 @@ def release(root: Path, run_id: str, transport=live_transport, now: datetime = N
                     "why": "no valid approval for this exact proposal (expired, or used up by an earlier "
                            "release attempt, F1)"}, now)
         print("refused: no valid approval for this exact proposal (A2; expired or used up, F1)")
+        return 2
+    bad = inputs_problem(root, run_id, _first_shown(_events(root), run_id, fp))     # F4
+    if bad:   # a changed input invalidates the approval (logged as release-refused, so F1 uses it up)
+        _log(root, {"event": "release-refused", "run_id": run_id, "fingerprint": fp, "why": bad}, now)
+        print(f"refused: {bad}")
         return 2
     # G1: an independent per-job recheck of every approvable posting, whatever the approval time.
     out_dir = root / "runs" / run_id / f"release-{_iso(now).replace(':', '-')}"
