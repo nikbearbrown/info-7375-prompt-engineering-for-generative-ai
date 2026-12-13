@@ -32,6 +32,7 @@
 ### My judgments
 *For each finding: **genuine** or **false positive**, and why, in my words. A finding can be partly genuine.*
 
+
 1. Partly genuine, the proposal came from all 1,717 postings, but the must-skip check only covers the 20 jobs I labelled.
 
 2. Genuine, 20 postings are a small sample and skipping everything would give 90% agreement.
@@ -51,6 +52,10 @@
 9. Genuine, we checked email addresses but not people's names, and the register may be incomplete.
 
 10. Partly genuine, checking saved logs is not the same as running the tests again, but the commit history confirms that my labels were frozen before the evaluation.
+
+## 4. Gap Account: what a reviewer of this kind could never reach
+
+The reviewer can read my files and results, but it cannot know what I was thinking while making decisions or how much I actually understood. It cannot know why I accepted or rejected certain suggestions unless I wrote down my reasons. It also cannot know Nadia's actual needs because she is fictional.
 
 ## 4. Gap Account: what a reviewer of this kind could never reach
 *Filled after the review: what could Claude, reading my files, never see or know?*
