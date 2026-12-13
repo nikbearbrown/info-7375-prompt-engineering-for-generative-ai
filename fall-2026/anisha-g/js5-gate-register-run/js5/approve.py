@@ -12,7 +12,7 @@ from js4.filter import load_filter, evaluate
 from js4.policy import Policy
 from js4.fetch import make_fetch
 from js4 import liveness
-from js5 import gate, labels
+from js5 import gate, labels, io
 
 
 
@@ -39,20 +39,20 @@ def main(argv=None):
     tag = "_narrowed" if a.only else ""
     prop = build(a.run, a.only); prop["fingerprint"] = gate.fingerprint(prop)
     Path(f"out/{a.run}").mkdir(parents=True, exist_ok=True)
-    Path(f"out/{a.run}/proposal{tag}.json").write_text(json.dumps(prop, indent=1, ensure_ascii=False))
+    io.write(f"out/{a.run}/proposal{tag}.json", json.dumps(prop, indent=1, ensure_ascii=False))
     print(f"PROPOSAL ({a.run}, {prop['run_date']}, {len(prop['scope'])} boards): {len(prop['postings'])} postings, fingerprint {prop['fingerprint'][:16]}…")
     for p in prop["postings"]: print(f"  - {p['title']} | {p['location']} | {p['id']}")
     pol = Policy(Path(".")); lc = liveness.check_all([p["id"] for p in prop["postings"]], make_fetch(pol, follow_redirects=False), 30)
     live = {x["id"]: x for x in lc}
-    Path(f"out/{a.run}/live_at_approval{tag}.json").write_text(json.dumps(lc, indent=1))
+    io.write(f"out/{a.run}/live_at_approval{tag}.json", json.dumps(lc, indent=1))
     for x in lc: print(f"  live check {x['id']}: HTTP {x['http']} -> {x['result']} at {x['at']}")
     now = datetime.now().astimezone().isoformat(timespec="seconds")
     appr = gate.approve(prop, a.approver, now)
-    with open("state/approvals.jsonl", "a") as f: f.write(json.dumps({**appr, "proposal_file": f"out/{a.run}/proposal{tag}.json"}) + "\n")
+    io.append("state/approvals.jsonl", json.dumps({**appr, "proposal_file": f"out/{a.run}/proposal{tag}.json"}) + "\n")
     rows, h = labels.load(); must_skip = {r["id"] for r in rows if r["must_skip"]}
     dec = gate.decide(prop, appr, live, must_skip, now)
     dec.update({"approval": appr, "must_skip_source": f"eval/candidates.md sha256 {h}"})
-    Path(f"out/{a.run}/gate_decision{tag}.json").write_text(json.dumps(dec, indent=1, ensure_ascii=False))
+    io.write(f"out/{a.run}/gate_decision{tag}.json", json.dumps(dec, indent=1, ensure_ascii=False))
     print(f"APPROVAL recorded: approver '{a.approver}' at {now}, expires {appr['expires_at']}")
     print(f"GATE DECISION: {dec['decision']}")
     for k, v in dec["reasons"].items():

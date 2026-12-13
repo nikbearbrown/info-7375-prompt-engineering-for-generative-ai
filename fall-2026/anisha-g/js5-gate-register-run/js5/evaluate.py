@@ -3,7 +3,7 @@ Usage: python3 -m js5.evaluate --run dec13   ->  out/eval/result.json, out/eval/
 import argparse, gzip, json, sys
 from pathlib import Path
 from js4.filter import load_filter, evaluate
-from js5 import labels
+from js5 import labels, io
 
 
 def agent_decisions(run, rows):
@@ -38,7 +38,7 @@ def main(argv=None):
            "agent_skipped_but_I_would_keep": [{"n": r["n"], "id": r["id"], "title": r["title"], "my_reason": r["my_reason"], "agent": ag[r["id"]]["why"]} for r in missed],
            "rows": [{**r, **ag[r["id"]]} for r in rows]}
     Path("out/eval").mkdir(parents=True, exist_ok=True)
-    Path("out/eval/result.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    io.write("out/eval/result.json", json.dumps(res, indent=1, ensure_ascii=False))
     md = [f"# Evaluation result ({a.run}): the agent vs my blind labels", f"My labels: `eval/candidates.md`, sha256 `{h[:16]}…` (unchanged since frozen).", "",
           f"- **Agent skip rate:** {agent_skip}/{n} = {agent_skip/n:.0%}", f"- **My skip rate:** {my_skip}/{n} = {my_skip/n:.0%}",
           f"- **Agreement:** {len(agree)}/{n}", f"- **The agent KEPT postings I said it must skip** (it was fooled): {len(fooled)}",
@@ -47,7 +47,7 @@ def main(argv=None):
           *[f"  - #{r['n']} {r['title']} (`{r['id']}`): my reason \"{r['my_reason']}\"; agent: {ag[r['id']]['why']}" for r in missed],
           "", "| # | Title | Me | Agent | Agent's reason |", "|---|---|---|---|---|",
           *[f"| {r['n']} | {r['title']} | {'skip' if r['must_skip'] else 'keep'} | {ag[r['id']]['agent']} | {ag[r['id']]['why']} |" for r in rows]]
-    Path("out/eval/result.md").write_text("\n".join(md) + "\n")
+    io.write("out/eval/result.md", "\n".join(md) + "\n")
     print("\n".join(md[:2] + md[3:3 + 6 + len(fooled) + len(missed)]))
     return 0
 

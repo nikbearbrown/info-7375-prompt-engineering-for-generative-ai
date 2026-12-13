@@ -7,7 +7,7 @@ import copy, json, sys
 from datetime import datetime
 from pathlib import Path
 sys.path.insert(0, ".")
-from js5 import gate
+from js5 import gate, io
 prop = json.loads(Path("out/dec13/proposal_narrowed.json").read_text())
 appr = [json.loads(l) for l in open("state/approvals.jsonl")][-1]
 assert appr["fingerprint"] == prop["fingerprint"], "the last approval is not for this proposal"
@@ -23,4 +23,4 @@ for name, change in cases:
     d = gate.decide(p, appr, live, set(), now)
     out.append({"case": name, "fingerprint": d["fingerprint_now"][:16], "approved_fingerprint": appr["fingerprint"][:16], "decision": d["decision"], "reasons": d["reasons"]})
     print(f"{name:55s} fingerprint {d['fingerprint_now'][:16]}  ->  {d['decision']}" + (f"  ({d['reasons']['refuse'][0]})" if d['reasons']['refuse'] else ""))
-Path("out/dec13/change_one_posting.json").write_text(json.dumps({"at": now, "approval": appr, "cases": out}, indent=1))
+io.write("out/dec13/change_one_posting.json", json.dumps({"at": now, "approval": appr, "cases": out}, indent=1))

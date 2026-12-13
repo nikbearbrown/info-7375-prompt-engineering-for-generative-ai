@@ -4,6 +4,7 @@ Usage: python3 -m js5.report --run dec13 [--draft]   ->  out/report/report.json,
   --draft also includes one claim with no record behind it (the orphan the checker must flag; I remove it)."""
 import argparse, json, sys
 from pathlib import Path
+from js5 import io
 
 
 def claims(run, draft=False):
@@ -35,8 +36,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--run", required=True); ap.add_argument("--draft", action="store_true")
     ap.add_argument("--out", default="out/report"); a = ap.parse_args(argv)
     cs = claims(a.run, a.draft); Path(a.out).mkdir(parents=True, exist_ok=True)
-    Path(a.out, "report.json").write_text(json.dumps(cs, indent=1, ensure_ascii=False))
-    Path(a.out, "report.md").write_text("# Final report (JS5)\n\n" + "\n".join(f"- **{c['id']}** {c['text']}" for c in cs) + "\n")
+    io.write(Path(a.out, "report.json"), json.dumps(cs, indent=1, ensure_ascii=False))
+    io.write(Path(a.out, "report.md"), "# Final report (JS5)\n\n" + "\n".join(f"- **{c['id']}** {c['text']}" for c in cs) + "\n")
     print(f"{len(cs)} claims -> {a.out}/report.json"); return 0
 
 

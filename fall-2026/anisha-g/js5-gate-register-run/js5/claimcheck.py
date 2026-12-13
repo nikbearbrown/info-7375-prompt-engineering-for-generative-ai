@@ -4,6 +4,7 @@ Usage: python3 -m js5.claimcheck [--report out/report/report.json] [--out out/cl
 import argparse, gzip, hashlib, json, re, sys
 from datetime import datetime
 from pathlib import Path
+from js5 import io
 
 
 def J(p): return json.loads(Path(p).read_text())
@@ -56,7 +57,7 @@ def main(argv=None):
     a = ap.parse_args(argv); cs = J(a.report); res = []
     for c in cs:
         v, rec, why = check(c); res.append({"id": c["id"], "claim": c["text"], "verdict": v, "record": rec, "recomputed": why})
-    Path(a.out).mkdir(parents=True, exist_ok=True); Path(a.out, "graph.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    Path(a.out).mkdir(parents=True, exist_ok=True); io.write(Path(a.out, "graph.json"), json.dumps(res, indent=1, ensure_ascii=False))
     lines = [f"# Claim-to-evidence graph (`{a.report}`)", "", "| Claim | Verdict | Record | Recomputed from the record |", "|---|---|---|---|"]
     lines += [f"| **{r['id']}** {r['claim']} | **{r['verdict']}** | {('`' + r['record'] + '`') if r['record'] else '—'} | {r['recomputed']} |" for r in res]
     lines += ["", "```mermaid", "graph LR"]
@@ -64,7 +65,7 @@ def main(argv=None):
         node = f"{r['id']}[\"{r['id']}: {r['claim'][:40].replace(chr(34), '')}…\"]"
         lines.append(f"  {node} -->|{r['verdict']}| R{r['id']}[\"{(r['record'] or 'NO RECORD').replace(chr(34), '')}\"]")
     lines += ["```"]
-    Path(a.out, "graph.md").write_text("\n".join(lines) + "\n")
+    io.write(Path(a.out, "graph.md"), "\n".join(lines) + "\n")
     for r in res: print(f"{r['id']:4s} {r['verdict']:13s} {r['claim'][:70]:70s} <- {r['record'] or 'NO RECORD'}: {r['recomputed']}")
     bad = [r for r in res if r["verdict"] != "SUPPORTED"]
     print(f"\n{len(res) - len(bad)} supported, {sum(r['verdict'] == 'CONTRADICTED' for r in res)} contradicted, {sum(r['verdict'] == 'UNSUPPORTED' for r in res)} unsupported")
