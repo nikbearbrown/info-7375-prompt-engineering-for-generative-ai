@@ -1,0 +1,41 @@
+{
+ "combined": {
+  "skip_rate": 0.994,
+  "skipped": 176,
+  "skipped_by_filter": 176,
+  "skipped_by_gate": 0
+ },
+ "evaluated": 177,
+ "filter": {
+  "kept": 1,
+  "skipped": 176,
+  "skipped_by_first_reason": {
+   "title contains excluded seniority term": 20,
+   "title has no qualifying role phrase": 153,
+   "title level": 3
+  }
+ },
+ "gate_on_kept": {
+  "outcomes": {
+   "approvable": 1,
+   "deferred": 0
+  },
+  "proposal": "gate-proposal.json",
+  "reviewed_or_deferred": 1,
+  "skipped": 0
+ },
+ "not_swept": "liveness (one live request per posting; the run rechecked only kept postings)",
+ "run_id": "2026-12-13T19-14-09Z-live",
+ "sweep_all_postings": {
+  "defer: conflicting location fields (R5)": {
+   "count": 0,
+   "keys": [],
+   "of_which_filter_kept": 0
+  },
+  "refuse: explicit sponsorship restriction (F3)": {
+   "count": 0,
+   "keys": [],
+   "of_which_filter_kept": 0
+  }
+ }
+}
