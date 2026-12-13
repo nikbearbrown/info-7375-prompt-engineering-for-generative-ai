@@ -1,0 +1,20 @@
+$ python3 -B -W error -m unittest tests.test_fp_sample
+E
+======================================================================
+ERROR: test_fp_sample (unittest.loader._FailedTest.test_fp_sample)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_fp_sample
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_sample.py", line 21, in <module>
+    from fineprint.sample import draw
+ModuleNotFoundError: No module named 'fineprint.sample'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1
