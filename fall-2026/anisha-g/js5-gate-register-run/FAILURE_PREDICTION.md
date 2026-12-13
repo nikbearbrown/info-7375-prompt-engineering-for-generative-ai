@@ -44,4 +44,4 @@ The agent should correct the report and remove the closed job from the shortlist
 *In §5 you wrote: "Any changed shortlist should need fresh approval." The recovery reused your 03:11 approval, because the recovered shortlist has the same fingerprint as the one you approved. Is that consistent with your rule or not? What did you check before accepting it? What would you do differently?*
 
 **My review:**
-I think reusing the old approval was consistent with my rule because the recovered shortlist was exactly the same as the original approved shortlist and had
+I think reusing the old approval was consistent with my rule because the recovered shortlist was exactly the same as the original approved shortlist and had the same fingerprint. Before accepting the recovery, I checked that the closed job was removed, the corrected report had zero mismatches and the gate returned APPROVE. Next time, I would also explicitly check that the approval has not expired and the live-check record is less than two hours old before reusing an approval.
