@@ -44,7 +44,7 @@ repo, the code, the tests and every run output, and it edited no files. Its repl
 - **four on 2026-12-10, right after the review** (B2, D1, D2a, C3)
 - **the other 16 on 2026-12-11**, by commands that show each file as the reviewer saw it (commit `45b75b4`)
 
-The output of the 2026-12-11 checks is saved word for word, with only my email removed:
+The output of the 2026-12-11 checks is saved word for word, with only my email and my machine's name removed:
 `out/audit/ethan_checks_2026-12-11.txt`.
 
 **What was mine and what was Claude's:**

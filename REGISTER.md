@@ -1,6 +1,6 @@
 # REGISTER.md — the AI-use register for my job-search agent
 
-Ethan Gomes · INFO 7375 · 2026-12-10
+Ethan Gomes · INFO 7375 · 2026-12-10, updated 2026-12-12
 
 This register answers, in plain words, what data the agent touches, who controls it, what it must never do, whose information is
 involved and how they could object, and when its right answer is "stop and ask a person".
@@ -17,6 +17,7 @@ institutional data-classification policy, and I say so rather than cite one I ha
 | **Derived results**: the proposal, the evaluation and skip rate, the gate log, the released shortlists, under `out/` | Public-derived: titles, locations, scores and quoted sentences from public postings | This repo | Until grading | As above |
 | **The persona Evan Gordon**: `persona/evan-gordon.resume.json` | **Synthetic.** A fictional person: an `example.com` email, a 555 phone number, fictional employers. My real résumé is never used | This repo | Until grading | As above |
 | **My labels**: `labels/labels.csv` (72 postings, from JS3) | **Personal:** my own judgments about public postings | This repo | Until grading | As above |
+| **My review checks**: `out/audit/ethan_checks_2026-12-11.txt` (my terminal output, with my email and my machine's name removed) | **Personal:** my commands and what they showed, as my record of checking the review | This repo | Until grading | As above |
 | **Approvals**: `out/2026-12-10/approvals.jsonl`, `out/2026-12-10-v1.1/approvals.jsonl`, `out/2026-12-10-v1.5/approvals.jsonl`, `out/seeded/stale/approvals.jsonl`, `out/2026-12-12/approvals.jsonl` | **Personal:** my name, my decisions and their times | This repo | Until grading | As above |
 | **Git commit metadata** | **Personal:** my name and university email, recorded by git on every commit | This repo's history, and the public course repository once pushed | Indefinitely once pushed: git history isn't easily erased | Locally by deleting the repo. For the course repo, only through the instructor. I accept this as the cost of submitting through GitHub |
 | **The SEEDED fixtures**: `eval/seeded_fool.json`, `out/seeded/` | **Synthetic:** postings I made up to test the agent | This repo | Until grading | As above |
@@ -33,8 +34,11 @@ institutional data-classification policy, and I say so rather than cite one I ha
 - **What Claude Code may do:** build and test the agent, and run it when I ask. It cannot approve a proposal: the approval command
   refuses a non-interactive terminal. It also cannot change a ceiling or the allow-list.
 - **Who can pause it:** I can, by creating a file named `PAUSED` in the repo, which says why.
-  - Every script that collects, looks postings up, approves or releases then refuses to start (`jsagent/pause.py`, tested in
-    `tests/test_js5_pause.py`). Removing the file resumes it.
+  - The check is in two places. The network fetcher itself (`jsagent/net.py`) refuses every request while the file exists, so no
+    script, old or new, can reach a job board (`TestPauseStopsTheNetworkItself`). And the JS5 scripts that propose, approve or
+    release refuse to start (`jsagent/pause.py`, `test_paused_file_stops_the_agent`). Removing the file resumes it.
+  - The first version only had the second check, so older scripts could still make requests while paused. The review found that
+    (finding D1, AUDIT.md), and the fetcher check was added after the final release of 2026-12-10.
   - Anyone with access to the repo can pause it the same way. That is deliberate: stopping should be easier than starting.
   - The agent never runs on a schedule, so it also does nothing unless someone starts it.
 
@@ -96,6 +100,9 @@ for example opening Spotify's careers site in a browser. Adding another host wou
 also need a new snapshot, proposal and approval.
 
 **Until then:** the approved scope records Spotify as "0 postings, needs review", and Spotify's jobs are simply not covered.
+
+**On 2026-12-12 both were unchanged:** Spotify's board was still empty and Kraken's still answered 404 (the scope of
+`out/2026-12-12/proposal.json`). The case persisted, and still waits for a person.
 
 **A third board that returned nothing: Kraken.** Kraken's Lever board answered 404 on 2026-12-06 and again on 2026-12-10; on
 2026-11-25 it was live but empty. The agent records it as "not observed", never as "no jobs", and Kraken's jobs are not covered. The
