@@ -10,7 +10,7 @@ Budgets: at most 10 postings per review; board fetch at most 2 h old and indepen
 
 ## The run as it happened (2026-12-13, UTC)
 
-Shubham Bagwe ran most of the supervised-run commands below in his own terminal. Only the `approve` and `decide` records name who acted (the owner, with his terminal's tty); the `eval`, `propose`, `trigger` and test-run records carry no actor, so this packet does not say who ran each of those. Claude also ran read-only `status` checks between 21:22 and 21:35 UTC; `status` writes nothing.
+Shubham Bagwe ran most of the supervised-run commands below in his own terminal. Only the `approve` and `decide` records name who acted (the owner, with his terminal's tty); the `eval`, `propose`, `trigger` and test-run records carry no actor, so this packet does not say who ran each of those. Claude also ran read-only `status` checks during the run; `status` writes nothing, so those checks left no record.
 
 | Time (UTC) | Step | Record |
 |---|---|---|

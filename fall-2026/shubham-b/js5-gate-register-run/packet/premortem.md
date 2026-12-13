@@ -21,9 +21,9 @@ Two runs, both kept. The second does not replace the first ([ISOLATED_TRIGGER.md
 | | Pre-registered run, 04:33:19 UTC | Isolated run, 21:36:22 UTC |
 |---|---|---|
 | Fixture | planted into a copy of the full 04:33 fetch | planted into a copy of the 21:17 fetch with every other posting removed |
-| Where the agent put the posting | NOT REVIEWED queue (ranked below the top 10) | in the proposal |
+| Where the agent put the posting | NOT REVIEWED queue, not the proposal ([claim C-08]) | in the proposal ([claim C-10]) |
 | Independent checker | posting `missing`; outcome `ok` | posting `missing`; outcome `contradicted` |
-| Gate | allowed approval (of the other 10) | blocked: REFUSE, "not listed now" |
+| Gate | allowed approval ([claim C-08]) | blocked: REFUSE, "not listed now" ([claim C-10]) |
 | Owner's recovery | `decide refuse --key` at 21:31:22 | `decide refuse --key` at 21:40:03 |
 | Record | [`record.json`](../data/js5/failure/2026-12-13T04-33-19Z/record.json), [claim C-08] | [`record.json`](../data/js5/failure/2026-12-13T21-36-22Z/record.json), [claim C-10] |
 
