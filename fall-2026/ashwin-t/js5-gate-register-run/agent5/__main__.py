@@ -8,6 +8,7 @@
   python3 -m agent5 gate approve RUN_ID --approver "NAME" --fingerprint FP --statement "TEXT"
   python3 -m agent5 gate release RUN_ID       LIVE per-job recheck of approved postings, then release (G1)
   python3 -m agent5 eval RUN_ID               A5 evaluation set vs Ashwin's blind labels (offline)
+  python3 -m agent5 eval2 RUN_ID              evaluation v2 after rulings F8/F13: self-contained, mechanisms apart, P4 (offline)
   python3 -m agent5 failure-trigger RUN_ID    SIMULATED 404 at the pre-release check, in a copy (CONTROLLED-FAILURE.md F3)
   python3 -m agent5 change-demo RUN_ID        PLANTED pay change in one posting, in a copy: the old yes is refused (A3)
   python3 -m agent5 claimcheck                check every claim in claims/claims.json against its record, and every link (offline)
@@ -47,6 +48,7 @@ def main(argv=None) -> int:
     ga.add_argument("--statement", required=True)
     gs.add_parser("release").add_argument("run_id")
     sub.add_parser("eval").add_argument("run_id")
+    sub.add_parser("eval2").add_argument("run_id")
     sub.add_parser("failure-trigger").add_argument("run_id")
     sub.add_parser("change-demo").add_argument("run_id")
     sub.add_parser("claimcheck")
@@ -79,6 +81,9 @@ def main(argv=None) -> int:
     if args.cmd == "eval":
         from .evalset import run_eval
         return run_eval(root, args.run_id)
+    if args.cmd == "eval2":
+        from .evalset2 import run_eval2
+        return run_eval2(root, args.run_id)
     if args.cmd == "failure-trigger":
         from .failure import trigger
         return trigger(root, args.run_id)
