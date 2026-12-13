@@ -29,8 +29,16 @@ supervised run. The question labels are Claude Code's.
 | Recovery: live release (G1) | 19:21:31 | Ashwin ran `gate release` | per-job recheck HTTP 200, no field changed; 1 posting released | `runs/2026-12-13T19-14-09Z-live/released-shortlist.md`, `release-2026-12-13T19-21-31Z/` |
 
 Against the F5 pass condition: a valid fingerprint (true), a failed availability check (HTTP 404, simulated), and a
-blocked release (exit 2, nothing written). The check is the gate's per-job GET at release, which does not read the
-collection's list response or the approval record (`agent5/gate.py`, `release`).
+blocked release (exit 2, nothing written). ~~The check is the gate's per-job GET at release, which does not read the
+collection's list response or the approval record (`agent5/gate.py`, `release`).~~
+
+**Correction (review finding F9, ruled genuine by Ashwin):** the struck sentence overstated independence. What is
+separate is the **fresh per-job request** at release: its answer comes from Greenhouse now, not from the collection.
+But `release` does read the shared records: it rebuilds the proposal from the collection's raw list to compare
+against, and reads the approval events from the gate log. Also, the original trigger counted any exit 2 as
+"caught"; since `fix(js5): F9` it counts only a block by the availability recheck, and compares the real files by
+hash. The saved trigger record above was made before that fix; its release result does show the block came from
+`availability` (`release_result.changes`).
 
 What this does not show: a real posting closing between approval and release (the 404 was simulated); a 404 on
 the live pre-release check was never observed.
