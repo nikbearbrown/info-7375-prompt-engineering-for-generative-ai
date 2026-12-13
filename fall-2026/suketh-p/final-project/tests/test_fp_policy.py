@@ -130,7 +130,10 @@ class BoardTest(unittest.TestCase):
         self.assertEqual(Board("ashby", "linear").url, "https://api.ashbyhq.com/posting-api/job-board/linear")
         self.assertEqual(Board("greenhouse", "anthropic").name, "greenhouse/anthropic")
         self.assertEqual([b.url for b in CAPTURE_BOARDS], list(C1_URLS))
-        for ats, slug in (("lever", "x"), ("greenhouse", "a/b"), ("greenhouse", "../x"), ("ashby", "")):
+        # "Acme" and "acme" would share one raw file on a case-insensitive disk (the review of 293bfeaa,
+        # Minor 3), so a slug must be lowercase.
+        for ats, slug in (("lever", "x"), ("greenhouse", "a/b"), ("greenhouse", "../x"), ("ashby", ""),
+                          ("greenhouse", "Anthropic"), ("ashby", "Linear")):
             with self.subTest(ats=ats, slug=slug):
                 with self.assertRaises(ValueError):
                     Board(ats, slug)
