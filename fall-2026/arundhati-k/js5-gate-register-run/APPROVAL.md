@@ -87,3 +87,7 @@ I structured the pipeline so that job collection, classification, independent va
 > `jsagent5/workplace.py` · independent validation `jsagent4/checks.py` + C-WORKPLACE · proposal `jsagent5/proposal.py` +
 > `gate.make_proposal` · approval `run.py decide` → `approvals/approvals.jsonl` · action `run.py act` (G1–G5, URLs only).
 > Commits: workplace `36397b55`, kept negative case `8fa8ba98`, API finding `f9c0b339`.
+
+### 2026-12-13 — status note (Claude, at Arundhati's request to re-check the assignment)
+The "Status: DRAFT, nothing built or run" line at the top describes this file when it was committed before the gate code
+(`3f6c3e4e`); per the rule above it is not edited. Since then the gate was built and run — see README "What ran".

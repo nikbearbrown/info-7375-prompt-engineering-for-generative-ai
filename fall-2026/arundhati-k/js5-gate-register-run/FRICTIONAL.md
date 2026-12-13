@@ -4,6 +4,8 @@ Entries are dated, written on the day, in my own words. Claude Code wrote only t
 For each entry: what I tried · what happened · what I changed · what is unresolved · what I accepted / modified /
 rejected from Claude · pointer (file + commit / test / prompt).
 
+> Times in the entry headers are US Eastern (commit time); README's "What ran" table uses UTC (+5 h). Note by Claude, 2026-12-13.
+
 ### 2026-12-11 14:34 — commit 5357d6de — Typing the fingerprint at the wrong place
 
 - What I tried: (facts filled by Claude from the records) I typed 7e13f1dd in chat / the shell instead of at the decide prompt; one attempt was REFUSED for a wrong prefix.
