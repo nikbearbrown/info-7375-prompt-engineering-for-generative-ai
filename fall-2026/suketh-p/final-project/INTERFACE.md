@@ -66,6 +66,11 @@ verdict = gate.decide(proposal, fingerprint=..., verdicts=..., acknowledged=(), 
 - `ok` is `False` when the quote is not in the named field, character for character after the HTML is turned into text and runs of whitespace are made one space (JS3's quote check, `jobwatch/evidence.py`). One reason then starts with `quote not found`.
 - `ok` is `False` when `value["years"]`, or the `years` of any path in `alternatives`, does not appear in the quote as a number. The reason starts with `number not in quote`.
 - Rule 3: when the word "preferred" is in the quote's sentence, or in the nearest heading above the quote in the posting, and the record says `required`, `ok` stays `True` and the record gets the flag `preferred wording recorded as required`. `decide` never rules Alex out on a record with that flag.
+- **Added 2026-12-13, 15:50 EST (Phase 2, Task 2):**
+  - A number counts when the quote writes it as digits or as a word from one to twenty, so "five years" is 5.
+  - The quote's sentence is read within the quote's block: a paragraph, list item, heading or table cell, or a line between `<br>` tags. So one bullet's "preferred" does not reach the next.
+  - A sentence ends at ".", "!" or "?" followed by a space or by the end of its block, so "Python 3.10" does not end one.
+  - A `non-US` location record also gets the flag `location: recorded non-US, but the location field names a US place` when the posting's location field names a US place: "United States", "USA", "U.S." or "US" as a whole word, or a state's two-letter code after a comma (", CA"). `ok` stays `True`.
 
 **`decide.decide(resolved, background, *, unresolved=(), ended_by="resolved")`** returns `{"outcome": ..., "reasons": [...], "flags": [...]}`.
 - `resolved` maps each category to a record that passed `check_record`, or to an abstention.

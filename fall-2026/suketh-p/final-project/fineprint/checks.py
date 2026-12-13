@@ -1,0 +1,110 @@
+"""The record check (INTERFACE.md, checks.check_record; Phase 2 plan, Task 2).
+
+A record Claude proposes counts only when it passes all of these, checked by code:
+
+- Its shape is the menu's (fineprint/tools.py). A malformed record is refused with its problems.
+- Its quote is in the named field of the posting, character for character after the HTML is
+  turned into text and runs of whitespace are made one space: JS3's quote check,
+  jobwatch.evidence.plain and quote_found, carried unchanged. Otherwise "quote not found".
+- Every number of years it gives (value["years"], or the years of any either_or path) appears in
+  its quote, as digits or as a word from one to twenty. Otherwise "number not in quote".
+
+A record that passes may still carry flags, for decide (fineprint/decide.py) to read:
+
+- Rule 3, the student's: "A preference can never rule Alex out. That applies when the word
+  "preferred" appears in the sentence or in the heading above it." A required record whose
+  quote's sentence has a word of RULE3_WORDS (whole words, case ignored) gets FLAG_PREFERRED. The
+  sentence is read within the quote's block (fineprint/text.py), so a "preferred" in one bullet
+  never reaches the next. RULE3_WORDS is rule 3's one word; the student's premortem expects a
+  "Nice to have" heading to slip past it.
+- A non-US location record gets FLAG_US_LISTED when the posting's location field names a US place
+  (the main session's review of the plan, focus 6): INTERFACE.md's country is one value, so a
+  reply could quote the London half of "San Francisco, CA; London, UK". A false alarm only sends
+  the posting to a person.
+
+The check never decides anything about Alex: that is decide's work, by the student's rules."""
+
+import re
+
+from fineprint.text import blocks, find_block, sentence_of, spanned_text
+from fineprint.tools import shape_problems
+from jobwatch.evidence import plain, quote_found
+from jobwatch.location import US_STATES
+
+FLAG_PREFERRED = "preferred wording recorded as required"
+FLAG_US_LISTED = "location: recorded non-US, but the location field names a US place"
+RULE3_WORDS = ("preferred",)
+
+NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+                "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+                "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20}
+_DIGITS = re.compile(r"[0-9]+(?:\.[0-9]+)?")
+_WORDS = re.compile(r"(?<![A-Za-z])(" + "|".join(NUMBER_WORDS) + r")(?![A-Za-z])", re.I)
+# "United States", "USA", "U.S." or "US" as a whole word, case kept; or a US state's two-letter
+# code (the carried jobwatch/location.py list, which adds DC) after a comma.
+_US_WORDS = re.compile(r"(?<![A-Za-z0-9])(?:United States|USA|U\.S\.?|US)(?![A-Za-z0-9])")
+_US_STATE_CODE = re.compile(r",\s*(?:" + "|".join(sorted(code.upper() for code in US_STATES.values()))
+                            + r")(?![A-Za-z0-9])")
+
+
+def numbers_in(text):
+    """{float}: the numbers written in the text, as digits (with an optional decimal part) or as
+    the whole words one to twenty."""
+    text = str(text or "")
+    found = {float(match) for match in _DIGITS.findall(text)}
+    found |= {float(NUMBER_WORDS[word.lower()]) for word in _WORDS.findall(text)}
+    return found
+
+
+def us_place_in(location):
+    """True when a location field names a US place."""
+    location = location if isinstance(location, str) else ""
+    return bool(_US_WORDS.search(location) or _US_STATE_CODE.search(location))
+
+
+def has_rule3_word(text):
+    """True when a word (or phrase) of RULE3_WORDS is in the text, as whole words, case ignored."""
+    return any(re.search(r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])", text, re.I) for word in RULE3_WORDS)
+
+
+def rule3_wording(markup, quote):
+    """True when rule 3 applies to the quote: its sentence has a word of RULE3_WORDS."""
+    posting_blocks = blocks(markup)
+    index = find_block(posting_blocks, quote)
+    if index is None:
+        return False
+    return has_rule3_word(sentence_of(spanned_text(posting_blocks, index, quote), quote))
+
+
+def _years(record):
+    if record["strength"] == "either_or":
+        return [path["years"] for path in record["alternatives"] if "years" in path]
+    return [record["value"]["years"]] if "years" in record["value"] else []
+
+
+def check_record(record, posting):
+    """{"ok": bool, "reasons": [...], "flags": [...]} for one proposed record."""
+    problems = shape_problems(record)
+    if not problems and record.get("kind") != "record":
+        problems = [f"malformed: check_record checks records, not a {record.get('kind')!r} action"]
+    if problems:
+        return {"ok": False, "reasons": problems, "flags": []}
+    field = record["source_field"]
+    markup = posting.get(field) if isinstance(posting, dict) else None
+    markup = markup if isinstance(markup, str) else ""
+    reasons = []
+    if not quote_found(plain(markup), record["quote"]):
+        reasons.append(f"quote not found in the posting's {field}: copy the words exactly as the {field} has them")
+    in_quote = numbers_in(record["quote"])
+    for years in _years(record):
+        if float(years) not in in_quote:
+            reasons.append(f"number not in quote: {years:g} years is not written in the quote")
+    if reasons:
+        return {"ok": False, "reasons": reasons, "flags": []}
+    flags = []
+    if record["strength"] == "required" and rule3_wording(markup, record["quote"]):
+        flags.append(FLAG_PREFERRED)
+    if (record["category"] == "location" and record["value"].get("country") == "non-US"
+            and us_place_in(posting.get("location"))):
+        flags.append(FLAG_US_LISTED)
+    return {"ok": True, "reasons": [], "flags": flags}

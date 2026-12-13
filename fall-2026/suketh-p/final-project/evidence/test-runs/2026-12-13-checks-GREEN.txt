@@ -1,0 +1,226 @@
+$ python3 --version; python3.10 --version; python3.13 --version; python3.14 --version
+Python 3.12.7
+Python 3.10.19
+Python 3.13.3
+Python 3.14.6
+exit=0
+
+$ python3 -B -W error -m unittest
+EEEEE................................................................................................................................................
+======================================================================
+ERROR: test_location_change_invalidates_approval (tests.test_contract_student.ContractStudentTests.test_location_change_invalidates_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 108, in test_location_change_invalidates_approval
+    from fineprint import gate
+ImportError: cannot import name 'gate' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_no_future_sponsorship_rules_alex_out (tests.test_contract_student.ContractStudentTests.test_no_future_sponsorship_rules_alex_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 84, in test_no_future_sponsorship_rules_alex_out
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_one_complete_degree_path_is_enough (tests.test_contract_student.ContractStudentTests.test_one_complete_degree_path_is_enough)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 47, in test_one_complete_degree_path_is_enough
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_silent_sponsorship_stays_unknown (tests.test_contract_student.ContractStudentTests.test_silent_sponsorship_stays_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 69, in test_silent_sponsorship_stays_unknown
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_three_years_preferred_or_required (tests.test_contract_student.ContractStudentTests.test_three_years_preferred_or_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 26, in test_three_years_preferred_or_required
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+----------------------------------------------------------------------
+Ran 149 tests in 3.327s
+
+FAILED (errors=5)
+exit=1
+
+$ python3.10 -B -W error -m unittest
+EEEEE................................................................................................................................................
+======================================================================
+ERROR: test_location_change_invalidates_approval (tests.test_contract_student.ContractStudentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 108, in test_location_change_invalidates_approval
+    from fineprint import gate
+ImportError: cannot import name 'gate' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_no_future_sponsorship_rules_alex_out (tests.test_contract_student.ContractStudentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 84, in test_no_future_sponsorship_rules_alex_out
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_one_complete_degree_path_is_enough (tests.test_contract_student.ContractStudentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 47, in test_one_complete_degree_path_is_enough
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_silent_sponsorship_stays_unknown (tests.test_contract_student.ContractStudentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 69, in test_silent_sponsorship_stays_unknown
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_three_years_preferred_or_required (tests.test_contract_student.ContractStudentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 26, in test_three_years_preferred_or_required
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+----------------------------------------------------------------------
+Ran 149 tests in 3.770s
+
+FAILED (errors=5)
+exit=1
+
+$ python3.13 -B -W error -m unittest
+EEEEE................................................................................................................................................
+======================================================================
+ERROR: test_location_change_invalidates_approval (tests.test_contract_student.ContractStudentTests.test_location_change_invalidates_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 108, in test_location_change_invalidates_approval
+    from fineprint import gate
+ImportError: cannot import name 'gate' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_no_future_sponsorship_rules_alex_out (tests.test_contract_student.ContractStudentTests.test_no_future_sponsorship_rules_alex_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 84, in test_no_future_sponsorship_rules_alex_out
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_one_complete_degree_path_is_enough (tests.test_contract_student.ContractStudentTests.test_one_complete_degree_path_is_enough)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 47, in test_one_complete_degree_path_is_enough
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_silent_sponsorship_stays_unknown (tests.test_contract_student.ContractStudentTests.test_silent_sponsorship_stays_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 69, in test_silent_sponsorship_stays_unknown
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_three_years_preferred_or_required (tests.test_contract_student.ContractStudentTests.test_three_years_preferred_or_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 26, in test_three_years_preferred_or_required
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+----------------------------------------------------------------------
+Ran 149 tests in 3.712s
+
+FAILED (errors=5)
+exit=1
+
+$ python3.14 -B -W error -m unittest
+EEEEE................................................................................................................................................
+======================================================================
+ERROR: test_location_change_invalidates_approval (tests.test_contract_student.ContractStudentTests.test_location_change_invalidates_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 108, in test_location_change_invalidates_approval
+    from fineprint import gate
+ImportError: cannot import name 'gate' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_no_future_sponsorship_rules_alex_out (tests.test_contract_student.ContractStudentTests.test_no_future_sponsorship_rules_alex_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 84, in test_no_future_sponsorship_rules_alex_out
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_one_complete_degree_path_is_enough (tests.test_contract_student.ContractStudentTests.test_one_complete_degree_path_is_enough)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 47, in test_one_complete_degree_path_is_enough
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_silent_sponsorship_stays_unknown (tests.test_contract_student.ContractStudentTests.test_silent_sponsorship_stays_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 69, in test_silent_sponsorship_stays_unknown
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+======================================================================
+ERROR: test_three_years_preferred_or_required (tests.test_contract_student.ContractStudentTests.test_three_years_preferred_or_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_contract_student.py", line 26, in test_three_years_preferred_or_required
+    from fineprint import decide
+ImportError: cannot import name 'decide' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+----------------------------------------------------------------------
+Ran 149 tests in 3.705s
+
+FAILED (errors=5)
+exit=1
+
+$ python3 -B -I scripts/check_carried.py
+identical        jobwatch/__init__.py
+identical        jobwatch/errors.py
+identical        jobwatch/normalize.py
+identical        jobwatch/board.py
+identical        jobwatch/ats.py
+identical        jobwatch/net.py
+identical        jobwatch/screen.py
+identical        jobwatch/experience.py
+identical        jobwatch/location.py
+identical        jobwatch/variants.py
+identical        jobwatch/corpus.py
+identical        jobwatch/evidence.py
+identical        jobwatch/data/iso3166.tab
+identical        variants/v0.2-experience-minimum.json
+identical        persona/alex_morgan.json
+identical        tests/__init__.py
+identical        tests/fakes.py
+identical        tests/helpers.py
+identical        tests/test_evidence.py
+identical        tests/test_net.py
+identical        tests/test_net_socket.py
+identical        tests/test_normalize.py
+identical        tests/test_screen.py
+identical        tests/test_variants.py
+24 of 24 checks passed
+exit=0
