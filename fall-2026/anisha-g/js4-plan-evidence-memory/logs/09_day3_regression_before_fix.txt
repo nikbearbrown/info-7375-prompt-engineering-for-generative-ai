@@ -1,0 +1,6 @@
+# 2026-11-30 15:22:19 ET: day-3 regression test, BEFORE the fix
+$ python3 -m unittest tests.test_regression_day3
+ERROR: test_already_gone_is_not_budget_unchecked (tests.test_regression_day3.TestUncheckedLabel.test_already_gone_is_not_budget_unchecked)
+ERROR: test_nothing_unchecked_when_budget_suffices (tests.test_regression_day3.TestUncheckedLabel.test_nothing_unchecked_when_budget_suffices)
+Ran 2 tests in 0.000s
+FAILED (errors=2)

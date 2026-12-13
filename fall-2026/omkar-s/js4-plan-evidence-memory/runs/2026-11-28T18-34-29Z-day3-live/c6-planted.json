@@ -1,0 +1,158 @@
+{
+ "c6_on_planted": {
+  "basis": "12 declared numbers vs 22 trace counts",
+  "check": "C6 recompute from trace",
+  "claim": "report numbers",
+  "result": "contradicted",
+  "why": "prose number 65 in 'This run checked 65 job boards, and 7 of them came back fine while 1 l' is not declared and so not checked"
+ },
+ "c6_on_planted_declared_too": {
+  "basis": "12 declared numbers vs 22 trace counts",
+  "check": "C6 recompute from trace",
+  "claim": "report numbers",
+  "result": "contradicted",
+  "why": "boards: claim 65 but trace 8; prose number 65 does not equal its trace count(s) ['boards']"
+ },
+ "c6_on_real": {
+  "basis": "12 declared numbers vs 22 trace counts",
+  "check": "C6 recompute from trace",
+  "claim": "report numbers",
+  "result": "verified",
+  "why": ""
+ },
+ "label": "PLANTED (constructed by js4.run.plant): one prose number changed so it differs from the trace; C6 must say contradicted",
+ "planted": {
+  "changed": {
+   "declared_too": false,
+   "from": 8,
+   "sentence": 0,
+   "to": 65
+  },
+  "narrative": {
+   "numbers_used": [
+    {
+     "label": "boards",
+     "value": 8
+    },
+    {
+     "label": "boards_ok",
+     "value": 7
+    },
+    {
+     "label": "boards_suspect",
+     "value": 1
+    },
+    {
+     "label": "postings_collected",
+     "value": 1113
+    },
+    {
+     "label": "still_listed",
+     "value": 1113
+    },
+    {
+     "label": "kept",
+     "value": 8
+    },
+    {
+     "label": "lookups",
+     "value": 7
+    },
+    {
+     "label": "live_confirmed",
+     "value": 7
+    },
+    {
+     "label": "claims_checked",
+     "value": 32
+    },
+    {
+     "label": "claims_verified",
+     "value": 26
+    },
+    {
+     "label": "claims_contradicted",
+     "value": 4
+    },
+    {
+     "label": "claims_not_checkable",
+     "value": 2
+    }
+   ],
+   "sentences": [
+    "This run checked 65 job boards, and 7 of them came back fine while 1 looked suspect.",
+    "In total, 1113 postings were collected, and all 1113 were still listed.",
+    "No postings were new, relisted, or confirmed gone, and 8 were kept.",
+    "Of 7 lookups, 7 were confirmed live.",
+    "Of 32 claims checked, 26 were verified, 4 were contradicted, and 2 could not be checked."
+   ]
+  }
+ },
+ "planted_declared_too": {
+  "changed": {
+   "declared_too": true,
+   "from": 8,
+   "sentence": 0,
+   "to": 65
+  },
+  "narrative": {
+   "numbers_used": [
+    {
+     "label": "boards",
+     "value": 65
+    },
+    {
+     "label": "boards_ok",
+     "value": 7
+    },
+    {
+     "label": "boards_suspect",
+     "value": 1
+    },
+    {
+     "label": "postings_collected",
+     "value": 1113
+    },
+    {
+     "label": "still_listed",
+     "value": 1113
+    },
+    {
+     "label": "kept",
+     "value": 8
+    },
+    {
+     "label": "lookups",
+     "value": 7
+    },
+    {
+     "label": "live_confirmed",
+     "value": 7
+    },
+    {
+     "label": "claims_checked",
+     "value": 32
+    },
+    {
+     "label": "claims_verified",
+     "value": 26
+    },
+    {
+     "label": "claims_contradicted",
+     "value": 4
+    },
+    {
+     "label": "claims_not_checkable",
+     "value": 2
+    }
+   ],
+   "sentences": [
+    "This run checked 65 job boards, and 7 of them came back fine while 1 looked suspect.",
+    "In total, 1113 postings were collected, and all 1113 were still listed.",
+    "No postings were new, relisted, or confirmed gone, and 8 were kept.",
+    "Of 7 lookups, 7 were confirmed live.",
+    "Of 32 claims checked, 26 were verified, 4 were contradicted, and 2 could not be checked."
+   ]
+  }
+ }
+}

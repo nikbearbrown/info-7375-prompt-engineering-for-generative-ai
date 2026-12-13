@@ -1,0 +1,18 @@
+# 2026-11-30 15:20 ET: python3 tools/run_wrong_versions.py (PLAN v1.3 §12.6; whole suite, fresh process per wrong version)
+wv1 pay matched by substring             4 failures, 0 errors of 67 -> CAUGHT  test_currency_mismatch_is_contradicted test_e_pay_quote_with_null_value test_injected_fact_is_cannot_verify_even_though_quote_is_in_source test_token_boundary
+wv2 any non-404 reply is live            1 failures, 0 errors of 67 -> CAUGHT  test_classify
+wv3 merge: last observation wins         2 failures, 0 errors of 67 -> CAUGHT  test_newer_source_wins_and_direct_get_beats_older_list test_unknown_changes_nothing
+wv4 gate never suspect                   1 failures, 0 errors of 67 -> CAUGHT  test_gate
+wv5 diff compares failed boards          2 failures, 0 errors of 67 -> CAUGHT  test_correct_diff_passes test_diff_partitions_ok_boards_and_skips_failed
+wv6 store without the revision rule      3 failures, 1 errors of 67 -> CAUGHT  test_lock_is_a_separate_file_never_renamed test_safe_writer_keeps_both_and_logs_stalewrite test_stale_write_rejected_and_nothing_written test_two_threads_same_version_exactly_one_wins
+wv7 recount trusts diff.json             4 failures, 0 errors of 67 -> CAUGHT  test_not_compared_posting_changed_caught test_written_memory_gone_not_applied_caught test_written_memory_missing_a_new_posting_caught test_wrong_diff_file_caught_even_when_digest_agrees_with_it
+wv8 work-auth ignores negation           4 failures, 0 errors of 67 -> CAUGHT  test_f_executive_assistant_is_not_an_injection test_injected_fact_is_cannot_verify_even_though_quote_is_in_source test_source_sentence_marker_found_even_if_quote_is_trimmed test_value_contradicts_its_own_quote
+wv9 quote match without normalising      1 failures, 0 errors of 67 -> CAUGHT  test_curly_quotes_and_spaces
+wv10 location by substring               1 failures, 0 errors of 67 -> CAUGHT  test_a_location_word_boundary
+wv11 edge check never fires              2 failures, 0 errors of 67 -> CAUGHT  test_new_that_is_remembered_is_a_violation test_remembered_id_dropped_is_a_violation
+wv12 merge accepts unknown               1 failures, 0 errors of 67 -> CAUGHT  test_unknown_changes_nothing
+wv13 liveness budget first come          1 failures, 0 errors of 67 -> CAUGHT  test_select_round_robin_oldest_first
+wv14 pending never moved                 1 failures, 0 errors of 67 -> CAUGHT  test_pending_is_replayed_once_then_moved
+wv15 no injection markers                3 failures, 0 errors of 67 -> CAUGHT  test_f_executive_assistant_is_not_an_injection test_injected_fact_is_cannot_verify_even_though_quote_is_in_source test_source_sentence_marker_found_even_if_quote_is_trimmed
+
+15 of 15 wrong versions caught by the suite

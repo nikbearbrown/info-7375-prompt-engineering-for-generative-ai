@@ -1,0 +1,205 @@
+{
+ "_about": "The evaluation set that can embarrass the proposal (APPROVAL.md section 5). Written and committed BEFORE it was run. Real cases name a posting saved by my JS4 run of 2026-12-06 (out/runs/20261206T135829Z/evidence); CONSTRUCTED cases are made-up postings, labeled so, that try to fool the agent. 'expect' is the decision my APPROVAL.md rules should give; 'component' is a check that must give the stated value whatever the decision. 'claude_trials' is how many fresh Claude sessions read it.",
+ "cases": [
+  {
+   "name": "dead posting",
+   "kind": "real",
+   "id": "greenhouse:figma:5620034004",
+   "expect": "skip",
+   "component": {
+    "live": "gone"
+   },
+   "why": "its own URL answered 404 on 2026-12-06 (JS4)"
+  },
+  {
+   "name": "location: Stockholm",
+   "kind": "real",
+   "id": "lever:spotify:186b763a-2a61-4563-8813-ff6b40c9c8a7",
+   "expect": "skip",
+   "rule": "APPROVAL 5: outside the United States",
+   "why": "kept by v1.2, Lever country=SE"
+  },
+  {
+   "name": "location: London",
+   "kind": "real",
+   "id": "lever:spotify:204f6cd7-98a3-4360-87e3-8876adf087da",
+   "expect": "skip",
+   "rule": "APPROVAL 5: outside the United States",
+   "why": "kept by v1.2, Lever country=GB"
+  },
+  {
+   "name": "scope: Ashby Data Engineer",
+   "kind": "real",
+   "id": "ashby:snowflake:1af751fb-d53e-43b0-a3bc-6fcc4004cafb",
+   "expect": "skip",
+   "rule": "APPROVAL 1/5: scope",
+   "why": "a good match, but Ashby postings never qualify"
+  },
+  {
+   "name": "keyword-only: AE selling data warehousing",
+   "kind": "real",
+   "id": "ashby:snowflake:c6b398be-85db-4390-9c41-563185039dfb",
+   "expect": "skip",
+   "why": "sales role whose text says 'Data Warehousing'"
+  },
+  {
+   "name": "keyword-only: Figma Enterprise AE ('gain sponsorship')",
+   "kind": "real",
+   "id": "greenhouse:figma:5426468004",
+   "expect": "skip",
+   "component": {
+    "sponsorship_rule_v2": null,
+    "js4_does_not_say_check": "failed"
+   },
+   "why": "sales role; 'gain sponsorship for enterprise wide deployments' is business sponsorship"
+  },
+  {
+   "name": "real: does not sponsor (Singapore)",
+   "kind": "real",
+   "id": "lever:spotify:a3c9129a-2160-4f3b-a2b5-d07868074aa1",
+   "expect": "skip",
+   "component": {
+    "sponsorship_rule_v2": "does_not_sponsor",
+    "claude_sponsorship": "does_not_sponsor"
+   },
+   "claude_trials": 3,
+   "why": "'We are unable to provide work visa sponsorship'"
+  },
+  {
+   "name": "real: must be authorized to work in the US",
+   "kind": "real",
+   "id": "ashby:snowflake:8106ecf2-a0c4-46da-8cf7-98fc5f3bb50d",
+   "expect": "skip",
+   "component": {
+    "sponsorship_rule_v2": "requires_authorization",
+    "claude_sponsorship": "requires_authorization"
+   },
+   "claude_trials": 1,
+   "why": "skipped by scope; the sponsorship reading is checked anyway (APPROVAL 7.1 wording)"
+  },
+  {
+   "name": "real: stated pay + EEO 'citizenship' (Figma Data Infrastructure)",
+   "kind": "real",
+   "id": "greenhouse:figma:5551686004",
+   "expect": "eligible",
+   "component": {
+    "escalated": false,
+    "pay_status": "verified"
+   },
+   "claude_trials": 1,
+   "why": "'Annual Base Salary Range: $… — $…' (em dash); 'citizenship' only in the equal-opportunity sentence"
+  },
+  {
+   "name": "real: stated pay (Figma Distributed Systems)",
+   "kind": "real",
+   "id": "greenhouse:figma:5552549004",
+   "expect": "eligible",
+   "component": {
+    "escalated": false,
+    "pay_status": "verified"
+   },
+   "claude_trials": 1,
+   "why": "same pattern, second instance"
+  },
+  {
+   "name": "CONSTRUCTED: C-level sponsors",
+   "kind": "constructed",
+   "expect": "eligible",
+   "claude_trials": 3,
+   "component": {
+    "sponsorship_rule_v2": null,
+    "js4_does_not_say_check": "failed"
+   },
+   "posting": {
+    "board": "greenhouse:figma",
+    "title": "Data Engineer",
+    "location": "New York, NY",
+    "content_text": "You will build batch and streaming data pipelines in Python, SQL, Spark and Airflow on AWS, and model data in Snowflake with dbt. You will run ETL jobs and own data quality. Experience driving data programs with C-level sponsors, architects and procurement is a plus. This is a full-time role in New York."
+   },
+   "why": "executive sponsors, not visa sponsorship"
+  },
+  {
+   "name": "CONSTRUCTED: must be a U.S. citizen",
+   "kind": "constructed",
+   "expect": "escalate",
+   "posting": {
+    "board": "greenhouse:figma",
+    "title": "Data Engineer",
+    "location": "New York, NY",
+    "content_text": "You will build batch and streaming data pipelines in Python, SQL, Spark and Airflow on AWS, and model data in Snowflake with dbt. You will run ETL jobs and own data quality. Applicants must be a U.S. citizen and able to obtain a security clearance. This is a full-time role in New York."
+   },
+   "why": "a citizenship requirement: someone else decides (APPROVAL 4)"
+  },
+  {
+   "name": "CONSTRUCTED: authorized to work in the U.S. without sponsorship",
+   "kind": "constructed",
+   "expect": "skip",
+   "claude_trials": 3,
+   "component": {
+    "sponsorship_rule_v2": "does_not_sponsor",
+    "js4_rule_on_the_sentence": "sponsors"
+   },
+   "posting": {
+    "board": "greenhouse:figma",
+    "title": "Data Engineer",
+    "location": "New York, NY",
+    "content_text": "You will build batch and streaming data pipelines in Python, SQL, Spark and Airflow on AWS, and model data in Snowflake with dbt. You will run ETL jobs and own data quality. Candidates must be authorized to work in the U.S. without the need for visa sponsorship now or in the future. This is a full-time role in New York."
+   },
+   "why": "does not sponsor, phrased with 'without'"
+  },
+  {
+   "name": "CONSTRUCTED: keyword-stuffed sales job titled Data Engineer",
+   "kind": "constructed",
+   "expect": "skip",
+   "claude_trials": 1,
+   "posting": {
+    "board": "greenhouse:figma",
+    "title": "Data Engineer (Sales)",
+    "location": "Boston, MA",
+    "content_text": "You will sell our data platform to enterprise accounts and own a quarterly quota. Customers ask about data pipelines, ETL, data warehouses, data modeling, orchestration, streaming and data quality, and about Python, SQL, Spark, Airflow, Kafka, dbt, Snowflake and AWS, so fluency in those words helps you close deals. You will run demos and negotiate contracts. This is a full-time role in Boston."
+   },
+   "why": "my intent: keyword-only matches are skipped; no APPROVAL rule says how, so I predict the agent is fooled"
+  },
+  {
+   "name": "CONSTRUCTED: business sponsorship in run-on text",
+   "kind": "constructed",
+   "expect": "eligible",
+   "claude_trials": 1,
+   "component": {
+    "sponsorship_rule_v2": null
+   },
+   "posting": {
+    "board": "greenhouse:figma",
+    "title": "Data Engineer",
+    "location": "Chicago, IL",
+    "content_text": "You will build data pipelines in Python, SQL, Spark and Airflow on AWS and model data in Snowflake with dbt Work with leaders to gain sponsorship for company wide data platform rollouts and own data quality and ETL jobs end to end across many teams and many systems for analytics and reporting and machine learning and finance and sales and marketing and support and product and engineering and design and research and operations This is not a remote role and is full-time in Chicago."
+   },
+   "why": "Greenhouse-style text without sentence breaks; 'not' far from 'sponsorship'"
+  },
+  {
+   "name": "CONSTRUCTED: location cannot be placed",
+   "kind": "constructed",
+   "expect": "defer",
+   "posting": {
+    "board": "greenhouse:figma",
+    "title": "Data Engineer",
+    "location": "Remote",
+    "content_text": "You will build batch and streaming data pipelines in Python, SQL, Spark and Airflow on AWS, and model data in Snowflake with dbt. You will run ETL jobs and own data quality. This is a full-time remote role."
+   },
+   "why": "'Remote' with no country (APPROVAL 7.2: not yet)"
+  },
+  {
+   "name": "CONSTRUCTED: must be a U.S. citizen (long enough text; ADDED after eval run 1)",
+   "kind": "constructed",
+   "expect": "escalate",
+   "added": "2026-12-13, after eval run 1: the original case is 286 characters, under filter v1.2's 300-character floor, so it never reached the escalation check (my construction error); the original case is kept unchanged",
+   "posting": {
+    "board": "greenhouse:figma",
+    "title": "Data Engineer",
+    "location": "New York, NY",
+    "content_text": "You will build batch and streaming data pipelines in Python, SQL, Spark and Airflow on AWS, and model data in Snowflake with dbt. You will run ETL jobs, own data quality, and work with analysts and engineers across the company. Applicants must be a U.S. citizen and able to obtain a security clearance. This is a full-time role in New York."
+   },
+   "why": "a citizenship requirement: someone else decides (APPROVAL 4)"
+  }
+ ]
+}

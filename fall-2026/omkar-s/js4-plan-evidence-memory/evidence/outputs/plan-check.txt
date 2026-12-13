@@ -1,0 +1,4 @@
+plan v1: order = S1 -> S2.AL -> S2.G -> S3.AL -> S3.G -> S3b.AL -> S3b.G -> S4.AL -> S4.G -> S5.AL -> S5.G -> S6.AL -> S6.G -> S7.AL -> S7.G -> S8.AL -> S8.G -> S9.AL -> S9.G -> S9b -> S10
+  watcher G: 5 boards, 5 lookup boards, worst case 70 requests <= 70: ok
+  watcher AL: 3 boards, 1 lookup boards, worst case 18 requests <= 20: ok
+RUNNABLE

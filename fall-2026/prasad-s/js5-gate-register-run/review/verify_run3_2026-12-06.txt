@@ -1,0 +1,154 @@
+== Run 3: timing and results checks, run 2026-12-06T18:57Z from js5-gate-register-run/
+
+1 $ git log -1 --format='%ci  %s' 9bcb0d57
+2026-12-06 13:28:28 -0500  JS5-CP8a: APPROVAL.md v2.4 and REGISTER.md v1.1, no remake of a run's proposal
+
+2 $ stat of tests/expected/run3_2026-12-06.md, before its relabeling
+created 2026-12-06 13:29:50 -0500   modified 2026-12-06 13:40:08 -0500   tests/expected/run3_2026-12-06.md
+
+3 $ the two FILTER figures' sources
+11:FILTER v2 kept 2 of the 1,248 development postings; the 50 sealed postings were not judged. In F8 order:
+48:**The counterexample: claim 1.4.** Posting 1's text is present but says nothing about years. F7 abstains only when a field is missing, so it never fires here
+**What did not run on live postings.** No live run shortlisted a posting: Run 1's 127 new postings gave an empty shortlist, and Run 2 had no new postings. So §4's third check as written, the span look
+
+4 $ the run report, selected fields
+contract_version = v0.20
+gate_version = v0.7
+exit.completed_boards = list of 5
+exit.failed_boards = list of 1
+exit.not_completed_boards = list of 0
+exit.not_attempted_boards = list of 0
+boards = list of 5
+boards[0].board = greenhouse:stripe
+boards[0].status = ok
+boards[0].new_ids = list of 46
+boards[0].gone_ids = list of 71
+boards[0].new_postings = list of 46
+boards[1].board = ashby:notion
+boards[1].status = ok
+boards[1].new_ids = list of 12
+boards[1].gone_ids = list of 9
+boards[1].new_postings = list of 12
+boards[2].board = greenhouse:duolingo
+boards[2].status = ok
+boards[2].new_ids = list of 7
+boards[2].gone_ids = list of 3
+boards[2].new_postings = list of 7
+boards[2].new_postings[0].rule_justification.failing_conditions = list of 2
+boards[2].new_postings[1].rule_justification.failing_conditions = list of 2
+boards[2].new_postings[2].rule_justification.failing_conditions = list of 3
+boards[2].new_postings[3].rule_justification.failing_conditions = list of 3
+boards[2].new_postings[4].rule_justification.failing_conditions = list of 2
+boards[2].new_postings[5].rule_justification.failing_conditions = list of 1
+boards[2].new_postings[6].rule_justification.failing_conditions = list of 1
+boards[3].board = greenhouse:robinhood
+boards[3].status = ok
+boards[3].new_ids = list of 26
+boards[3].gone_ids = list of 9
+boards[3].new_postings = list of 26
+boards[4].board = ashby:js2nosuchboard
+boards[4].status = failed
+trace[0].board = greenhouse:stripe
+trace[0].status = 200
+trace[1].board = ashby:notion
+trace[1].status = 200
+trace[2].board = greenhouse:duolingo
+trace[2].status = 200
+trace[3].board = greenhouse:robinhood
+trace[3].status = 200
+trace[4].board = ashby:js2nosuchboard
+trace[4].status = 404
+state.read_version = 3
+state.written_version = 4
+summary.boards = list of 5
+summary.boards[0].board = greenhouse:stripe
+summary.boards[0].status = ok
+summary.boards[0].facts.new = 46
+summary.boards[0].facts.gone = 71
+summary.boards[0].gone_confirmed = list of 10
+summary.boards[0].gone_labeled = list of 61
+summary.boards[1].board = ashby:notion
+summary.boards[1].status = ok
+summary.boards[1].facts.new = 12
+summary.boards[1].facts.gone = 9
+summary.boards[1].gone_labeled = list of 9
+summary.boards[2].board = greenhouse:duolingo
+summary.boards[2].status = ok
+summary.boards[2].facts.new = 7
+summary.boards[2].facts.gone = 3
+summary.boards[2].gone_labeled = list of 3
+summary.boards[3].board = greenhouse:robinhood
+summary.boards[3].status = ok
+summary.boards[3].facts.new = 26
+summary.boards[3].facts.gone = 9
+summary.boards[3].gone_labeled = list of 9
+summary.boards[4].board = ashby:js2nosuchboard
+summary.boards[4].status = failed
+notes.state_file = state/state_v4.json
+notes.state_version = 4
+notes.watchers[0].boards = list of 3
+notes.watchers[0].status = appended
+notes.watchers[1].boards = list of 2
+notes.watchers[1].status = appended
+
+5 $ shasum -a 256 proposals/proposal-v4.md
+1e90d93cceedd924e6d0237f04c3f48c4cb4f64dce46bbadfce25af83655f81e  proposals/proposal-v4.md
+
+6 $ staging scan (nonzero counts only)
+
+7 $ git status --short
+?? evidence/ashby_js2nosuchboard_2026-12-06T181709Z_a1.json.sidecar.json
+?? evidence/ashby_notion_2026-12-06T181708Z_a1.json.sidecar.json
+?? evidence/greenhouse_duolingo_2026-12-06T181708Z_a1.json.sidecar.json
+?? evidence/greenhouse_robinhood_2026-12-06T181709Z_a1.json.sidecar.json
+?? evidence/greenhouse_stripe_2026-12-06T181708Z_a1.json.sidecar.json
+?? evidence/greenhouse_stripe_lookup_5601879_2026-12-06T181711Z.json
+?? evidence/greenhouse_stripe_lookup_5601879_2026-12-06T181711Z.json.sidecar.json
+?? evidence/greenhouse_stripe_lookup_6717520_2026-12-06T181712Z.json
+?? evidence/greenhouse_stripe_lookup_6717520_2026-12-06T181712Z.json.sidecar.json
+?? evidence/greenhouse_stripe_lookup_7554002_2026-12-06T181712Z.json
+?? evidence/greenhouse_stripe_lookup_7554002_2026-12-06T181712Z.json.sidecar.json
+?? evidence/greenhouse_stripe_lookup_7962437_2026-12-06T181712Z.json
+?? evidence/greenhouse_stripe_lookup_7962437_2026-12-06T181712Z.json.sidecar.json
+?? evidence/greenhouse_stripe_lookup_8023524_2026-12-06T181712Z.json
+?? evidence/greenhouse_stripe_lookup_8023524_2026-12-06T181712Z.json.sidecar.json
+?? evidence/greenhouse_stripe_lookup_8043052_2026-12-06T181712Z.json
+?? evidence/greenhouse_stripe_lookup_8043052_2026-12-06T181712Z.json.sidecar.json
+?? evidence/greenhouse_stripe_lookup_8069506_2026-12-06T181712Z.json
+?? evidence/greenhouse_stripe_lookup_8069506_2026-12-06T181712Z.json.sidecar.json
+?? evidence/greenhouse_stripe_lookup_8077971_2026-12-06T181712Z.json
+?? evidence/greenhouse_stripe_lookup_8077971_2026-12-06T181712Z.json.sidecar.json
+?? evidence/greenhouse_stripe_lookup_8090126_2026-12-06T181712Z.json
+?? evidence/greenhouse_stripe_lookup_8090126_2026-12-06T181712Z.json.sidecar.json
+?? evidence/greenhouse_stripe_lookup_8130052_2026-12-06T181713Z.json
+?? evidence/greenhouse_stripe_lookup_8130052_2026-12-06T181713Z.json.sidecar.json
+?? evidence/greenhouse_stripe_lookup_8138044_2026-12-06T181711Z.json
+?? evidence/greenhouse_stripe_lookup_8138044_2026-12-06T181711Z.json.sidecar.json
+?? evidence/greenhouse_stripe_lookup_999999999_2026-12-06T181711Z.json
+?? evidence/greenhouse_stripe_lookup_999999999_2026-12-06T181711Z.json.sidecar.json
+?? notes.md
+?? output/checks_2026-12-06T181708Z.json
+?? output/draft_summary_2026-12-06T181708Z.json
+?? output/run_report_2026-12-06T181708Z.json
+?? output/trace_2026-12-06T181708Z.json
+?? proposals/
+?? review/verify_row31_2026-12-05.txt
+?? review/verify_run3_2026-12-06.txt
+?? state/state_v4.json
+?? tests/expected/run3_2026-12-06.md
+?? ../week-01-video/STATUS.md
+?? ../week-01-video/TYPECHECK.md
+?? ../week-01-video/ToDo.md
+?? ../week-01-video/_qc/
+?? ../week-01-video/build-state.json
+?? ../week-01-video/final/
+?? ../week-01-video/qc-sheet.png
+?? ../week-01-video/todo.json
+
+8 $ the run report's exit, notes, proposal and shortlist sections
+top-level keys: ['contract_version', 'gate_version', 'documents', 'run_at', 'exit', 'boards', 'trace', 'budgets', 'approvals', 'repeats', 'state', 'test_hook', 'planted', 'summary', 'proposal', 'notes', 'instructions_in_postings', 'record_note', 'report_file', 'files']
+exit: {"kind": "finished", "line": "finished — with failures: ashby:js2nosuchboard", "completed_boards": ["greenhouse:stripe", "ashby:notion", "greenhouse:duolingo", "greenhouse:robinhood", "ashby:js2nosuchboard"], "failed_boards": ["ashby:js2nosuchboard"], "not_completed_boards": [], "not_attempted_boards": []}
+proposal: {"file": "proposals/proposal-v4.md", "sha256": "1e90d93cceedd924e6d0237f04c3f48c4cb4f64dce46bbadfce25af83655f81e", "postings": 0, "empty": true, "constructed": false, "observation": "Observation time: 2026-12-06T18:17:08+00:00", "line": "proposal written: proposals/proposal-v4.md — empty: no postings", "approval": "This report states no approval: a proposal is approved only by tools/approve.py, outside the agent, and an approval's status is read from approvals.tsv (APPROVAL.md §0, §3)."}
+notes: {"file": "notes.md", "state_file": "state/state_v4.json", "state_version": 4, "watchers": [{"watcher": "A", "boards": ["greenhouse:stripe", "greenhouse:duolingo", "greenhouse:robinhood"], "since_own_last": 0, "appended": 162, "entries": ["run_report_2026-12-06T181708Z/A/1", "run_report_2026-12-06T181708Z/A/2", "run_report_2026-12-06T181708Z/A/3", "run_report_2026-12-06T181708Z/A/4", "run_report_2026-12-06T181708Z/A/5", "run_report_2026-12-06T181708Z/A/6", "run_report_2026-12-06T181708Z/A/7", "run_report_2026-12-06T181708Z/A/8", "run_report_2026-12-06T181708Z/A/9", "run_report_2026-12-06T181708Z/A/10", "run_report_2026-12-06T181708Z/A/11", "run_report_2026-12-06T181708Z/A/12", "run_report_202
+
+9 $ staging scan of Run 3's lookup bodies (nonzero counts only)

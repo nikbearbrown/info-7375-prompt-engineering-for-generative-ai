@@ -1,0 +1,36 @@
+{
+ "run_id": "20261130T200933Z-day1-live",
+ "note": "PLANTED errors on copies; the real report is unchanged",
+ "plants": [
+  {
+   "plant": "P1 summary total_new changed 411 -> 99",
+   "check": "C-TRACE",
+   "caught": true,
+   "mismatches": [
+    {
+     "field": "total_new",
+     "summary": 99,
+     "recount": 411
+    }
+   ],
+   "control_unplanted": []
+  },
+  {
+   "plant": "P2 quote 'do sponsor' -> 'do not sponsor'",
+   "check": "C-QUOTE",
+   "posting": "5456619008",
+   "board": "greenhouse:anthropic",
+   "real_verdict": "pass",
+   "planted_verdict": "fail",
+   "caught": true,
+   "planted_quote": "may require more time in our offices. Visa sponsorship: We do not sponsor visas! However, we aren't able to successfully sponsor visa"
+  },
+  {
+   "plant": "P3 'new' computed against v4 (written) instead of v2 (read)",
+   "check": "C-NEW",
+   "wrong_claims": 411,
+   "caught": 411,
+   "real_new_claims": 411
+  }
+ ]
+}

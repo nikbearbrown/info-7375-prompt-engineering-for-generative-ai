@@ -1,0 +1,33 @@
+{
+  "plan_version": "v0",
+  "_comment": "Machine-readable copy of PLAN.md sections 2-6 (v0). Steps are per watcher unless 'once' is true; inputs named 'external:' must exist on disk before the run.",
+  "watchers": {
+    "G":  {"ats": ["greenhouse"]},
+    "AL": {"ats": ["ashby", "lever"]}
+  },
+  "steps": [
+    {"id": "S1", "name": "preflight", "once": true, "after": [],
+     "inputs": ["external:config/sources.json", "external:config/budgets.json", "external:filter/filter-v1.6.json", "external:persona/aarav-patel.example.json", "external:plan/plan.json"],
+     "outputs": ["preflight"], "permissions": ["read"]},
+    {"id": "S2", "name": "read_memory", "after": ["S1"], "inputs": ["preflight", "external:state/seen-postings.json"],
+     "outputs": ["snapshot", "base_version"], "permissions": ["read:state"]},
+    {"id": "S3", "name": "collect", "after": ["S2"], "inputs": ["preflight"],
+     "outputs": ["raw", "corpus", "source_status"], "permissions": ["net:get:own_ats", "write:runs"]},
+    {"id": "S4", "name": "filter", "after": ["S3"], "inputs": ["corpus"],
+     "outputs": ["records"], "permissions": ["write:runs"]},
+    {"id": "S5", "name": "diff", "after": ["S4"], "inputs": ["snapshot", "corpus"],
+     "outputs": ["diff"], "permissions": ["write:runs"]},
+    {"id": "S6", "name": "liveness", "after": ["S5"], "inputs": ["diff", "records"],
+     "outputs": ["liveness"], "permissions": ["net:get:own_ats", "write:runs"]},
+    {"id": "S7", "name": "summarize", "after": ["S6"], "inputs": ["records", "liveness"],
+     "outputs": ["summaries"], "permissions": ["claude:call", "write:runs"]},
+    {"id": "S8", "name": "verify", "after": ["S7"], "inputs": ["summaries", "raw", "liveness", "diff"],
+     "outputs": ["checks"], "permissions": ["write:runs"]},
+    {"id": "S9", "name": "write_memory", "after": ["S8"], "inputs": ["base_version", "diff", "liveness", "checks"],
+     "outputs": ["memory_write"], "permissions": ["write:state"]},
+    {"id": "S10", "name": "report", "once": true, "after": ["S9"], "inputs": ["checks", "memory_write"],
+     "outputs": ["report"], "permissions": ["write:runs"]}
+  ],
+  "budgets": {"max_requests": 60, "max_seconds": 300, "max_retries_per_source": 1, "max_claude_calls": 15, "max_claude_usd": 1.0},
+  "budget_owner": "Omkar (edits config/budgets.json by hand; the agent cannot write config/)"
+}

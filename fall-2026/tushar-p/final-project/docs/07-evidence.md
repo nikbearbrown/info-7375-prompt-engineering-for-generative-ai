@@ -1,7 +1,7 @@
 # 07 — Evidence
 
 Drafted by Claude Code, reviewed by Tushar
-Date: Nov 13, 2026; updated Nov 17, 2026 (D26, T4.1, D29) and Nov 18, 2026 (T5.2)
+Date: Nov 13, 2026; updated Nov 17, 2026 (D26, T4.1, D29), Nov 18, 2026 (T5.2) and Dec 9, 2026 (T6.1)
 Status: started in T3.2 with the frozen split; the first dev eval was added in T3.3. T5.2 and T6.2 add the held-out evaluation, its limits, and the controlled failure.
 
 ## The dev / held-out split (T3.2)
@@ -49,6 +49,8 @@ held_out (7): [006-ledger-cents 007-booking-slots 008-config-parser 011-shared-d
 - The split is not redrawn because of where a task lands.
 
 **012-wrong-test is held-out.** It is the planned Phase 6 controlled failure (premortem P1). The controlled-failure runs on it happen after the T5 evaluation runs, and they will be labelled as controlled-failure runs, not evaluation runs.
+
+**Note (Dec 9, 2026, D32):** 012-wrong-test is no longer the controlled-failure task. The controlled failure is now premortem P2 (the egress gap after Ready), which needs no task. 012 stays a held-out failure case, and the split is unchanged.
 
 ### Prompt and tool descriptions before the split
 
@@ -210,9 +212,9 @@ Task 14 review notes:
 | Memory 256Mi | the hog was killed at 240 MiB (exit 137), container `OOMKilled` |
 | 256 processes per pod | fork failed with EAGAIN after 252 children; the pod recovered |
 
-docs/03 has the full table, what the tests do not show, and the two limits that are not set: a read-only root filesystem and an ephemeral-storage limit. Both are documented and deferred.
+docs/03 has the full table, what the tests do not show, and the one limit that is not set: a read-only root filesystem, documented and deferred. When this run was made, no ephemeral-storage limit was set either. D29 added one the same day ("Disk caps (D29) and the rerun", below).
 
-**Effect on earlier runs.** The two dev evals before D28 (bdc7873, 1e60cbd) ran without a pids limit. How many processes those runs used was not measured. None of them ended in a harness error. Like D26, D28 changed the environment before any held-out run.
+**Effect on earlier runs.** The two dev evals before D28 (run at `0345130` and `f74abc8`, recorded in `bdc7873` and `1e60cbd`) ran without a pids limit. How many processes those runs used was not measured. None of them ended in a harness error. Like D26, D28 changed the environment before any held-out run.
 
 ### Disk caps (D29) and the rerun
 
@@ -226,6 +228,20 @@ docs/03 has the full table, what the tests do not show, and the two limits that 
 - **Earlier rows:** the nine limits from the first run gave the same results.
 - **`/workspace` and `/tmp`:** each took 32 MiB, then the write failed with "No space left on device", and the pod stayed usable.
 - **The rest of the disk:** writing 96 MiB to `/home/apg` got the pod evicted 14 s later ("Pod ephemeral local storage usage exceeds the total limit of containers 64Mi").
+
+### Start's egress probes in the committed traces (Dec 9, 2026)
+
+**Label: fixture output**, Dec 9, 2026. No run and no model call: Claude Code read the 128 traces in `evidence/traces/` (13 schema v0, 115 v1). In each trace, it took the commands with phase `start` whose argv is Start's egress probe (`egressProbe` in `internal/sandbox/kind.go`), in order, and read each probe's stdout, `open` or `blocked`. Start runs that probe until it prints `blocked` (D19).
+
+- **At least one `open` before `blocked`:** 117 of 128 traces.
+  - `open`, `blocked`: 61
+  - `open`, `open`, `blocked`: 56
+- **`blocked` on the first probe:** 11 of 128.
+- **Every trace** ended its probes with `blocked`.
+
+**What this shows:** it shows Start's first probe found egress open and Start kept waiting; it does not show anything else ran while egress was open.
+
+This is the gap the T6.1 controlled failure (premortem P2, D32) reopens on purpose.
 
 ## Dev eval after D29 (Nov 17, 2026)
 
@@ -256,7 +272,7 @@ docs/03 has the full table, what the tests do not show, and the two limits that 
 
 **The three dev evals:**
 
-| | bdc7873 (first) | 1e60cbd (after D26) | 9eed69c (after D28, D29) |
+| | 0345130 (first; recorded in bdc7873) | f74abc8 (after D26; recorded in 1e60cbd) | 9eed69c (after D28, D29) |
 |---|---|---|---|
 | expected-PASS passed | 7/7 | 7/7 | 7/7 |
 | returned FAIL on 013, 014 | 2/2 | 2/2 | 2/2 |
@@ -563,6 +579,14 @@ Three harness changes came before the held-out runs: D26 (head-and-tail truncati
 
 Comparisons across the three dev evals therefore mix harness versions with run-to-run variation, as noted above. The read-only root filesystem was not set for any run, including the held-out runs. It remains a documented gap (docs/03).
 
+**Image (added Dec 11, 2026, D37).** The held-out runs, and every run before Dec 11, 2026, ran on the sandbox image built on Nov 11 (`apg-sandbox:dev`, ID `sha256:563da4cf9a41…`). Its base was the Nov 5 build of `python:3.12-slim`, on Debian 13.7. D37 pinned and rebuilt the image on the Nov 24 build of the base (ID `sha256:5d65b2950779…`, Debian 13.8). It has the same Python 3.12.16 and the same `pip freeze` ([docs/08](08-artifact.md), step 2). Results from before and after D37 are therefore on two different images.
+
+**CRLF files in the gate (added Dec 11, 2026, a D33 side effect).** Since D33 the gate treats CR as a control character. A file with Windows (CRLF) line endings now shows as a WARNING line, with its content left out of the patch. This does not touch any result above:
+- No task repo has a CR.
+- No committed patch has one, and neither does the review sheet (`results/t5-held-out-diffs.md`).
+- No `write_file` call in the committed traces wrote one. Writes made through `python -c` were not checked.
+- (grep and a trace scan by Claude Code, Dec 11, 2026)
+
 ### 9. Cost figures
 
 Every cost here is an estimate. It is computed from the token counts in each trace and the list prices in `internal/budget` (code inspection: "Prices are list prices, USD per million tokens"). These are not billed amounts, and this document records no comparison with the Console's billed usage.
@@ -576,3 +600,150 @@ In the four 008 B traces with denied calls, the model made a throwaway write to 
 So the placeholder behaviour is not specific to B. Claude Code scanned the `write_file` calls in all ten 008 traces (Nov 18, 2026). Under B it found such a write in 5 of 5 runs: four denied in /tmp, and one allowed in /workspace. Under A it found one in 1 of 5 runs, allowed in /workspace. A round 1's `fix.py` is not counted: it is a repair script that the run executed. These are counts from five runs per contract, not rates. The scan did not look for writes made through `python -c`.
 
 The "keep the turn alive" explanation stays a hypothesis. It was not tested, and no run varied anything to test it. Whether the escaping mistake that followed in the B runs is specific to B is also unknown, since the A traces on 008 were not reviewed for it.
+
+## Controlled failure (T6.1, premortem P2)
+
+The failure: a new pod can reach the internet for a moment after it is Ready, although the deny-egress NetworkPolicy exists. The controlled failure is P2, not P1 (D32, Tushar's decision, Dec 9, 2026).
+
+### 1. Predicted
+
+- **The failure was predicted** on Nov 3, 2026, as premortem P2 ("The NetworkPolicy is not enforced, so the pod can reach the internet", `docs/06-premortem.md`). *Label: code inspection* of the committed doc.
+- **It first happened on its own** on Nov 11, 2026, in T1.2. kindnet enforced the policy, but only about 1–2 s after the pod was Ready. Since then `Start` probes until egress is blocked (D19; PLAN.md, the T1.2 tick). *Label: fixture output* (T1.2), as recorded in PLAN.md.
+- **The prediction for this run** was written by Tushar in `docs/t6-prediction.md`, then committed and pushed as `da7b94f` (2026-12-10T04:38:29Z) before the trigger first ran (2026-12-10T04:38:41Z, the evidence file's header). The next commit, `140b8d5`, only filled in that hash; the run was at `140b8d5`. *Label: code inspection* of the git history.
+- **One earlier invocation:** before the trigger commit, `go test -short ./...` (Dec 9, 2026) entered `TestControlledFailureP2`, which skipped at `requireKind` under `-short`, before starting any pod. Its trigger had not run before 04:38:41Z. *Label: fixture output*, not saved.
+
+### 2. Triggered
+
+- **The one command** (needs the kind cluster and the internet; no model calls), since D35 (Dec 11, 2026):
+  ```
+  APG_CONTROLLED_FAILURE=1 APG_EVIDENCE=1 go test ./internal/sandbox -run TestControlledFailureP2 -v -count=1
+  ```
+  - `APG_CONTROLLED_FAILURE=1` is needed since D35. Without it the test skips, so the default `go test ./...` never opens egress on purpose.
+  - `APG_EVIDENCE=1` makes the test write its log to `evidence/controlled-failure/`. Without it, the test only logs.
+  - The Dec 9 run used `APG_EVIDENCE=1 go test ./internal/sandbox -run TestControlledFailureP2 -v -count=1`, before the env gate existed. Its evidence file records that command.
+- **The trigger** is the test-only switch `skipEgressWait` in `internal/sandbox/kind.go`. With it set, the NetworkPolicy is still applied, but `Start` returns as soon as the pod is Ready and does not call `waitEgressBlocked`, so the D19 wait is removed on purpose. The test then probes every 0.5 s for 10 s, measured from the moment `Start` returned. *Label: code inspection.*
+- **apg cannot set it.** The field is unexported, so no other package, `cmd/apg` included, can name it (the Go compiler refuses). `TestEgressSwitchesTestOnly` (`internal/sandbox/controlled_failure_test.go`) checks that `NewKind` never sets it, or `skipEgressPolicy`. It also checks that no non-test file in the package assigns either one, sets it in a struct literal, or takes its address. *Label: code inspection* (the field rule); *fixture output*, Dec 9, 2026 (the test passed in `go test -short ./...` and in the full suite; output not saved).
+
+### 3. Caught
+
+*Label: fixture output*, Dec 9, 2026 (`evidence/controlled-failure/20261210T043841Z-p2.txt`, at `140b8d5`, 0 uncommitted changes, result PASS).
+
+- **Policy applied before the pod:** `Start`'s apply printed `networkpolicy.networking.k8s.io/deny-all-egress unchanged`, then `pod/apg-729c326d created`.
+- **Egress open:** on trigger pod `apg-729c326d`, the first probe, started at +0.00s, reported `open`. The next probe, started at +0.60s, reported `blocked`, and so did the three after it (+3.21s, +5.83s, +8.43s). P2 reproduced on the first of up to 3 trigger pods.
+- **The policy existed:** after the probes, `kubectl get networkpolicy -n apg-sandbox` listed `deny-all-egress`, age 22d.
+- **What the check is independent of:** the probe is a real TCP connection from inside the pod to 1.1.1.1:443 (`egressProbe` in `internal/sandbox/kind.go`), so it observes real traffic, not the policy object. The policy object existed, and egress was still open. A check that only read the policy object would have found it present.
+- **What it is not independent of** (review finding #3): `egressProbe` is the same probe the D19 wait uses. So on Dec 9 the gap was caught by the fix's own code, not by a separate check. D35 adds independent probes (see "Changes after the review" below).
+- **Timing:** the times are when each probe started, measured on the host from `Start`'s return. They do not show the exact moment egress closed, only that the probe started at +0.60s was blocked.
+
+### 4. Recovered, with review
+
+- **The recovery is re-enabling the existing D19 guard**: the switch is off, the default path, so a pod started normally waits until a probe reports `blocked`. No new fix was written. So there was no new fix to review, and Tushar's review below is of the existing wait. *Label: code inspection* (`Start` and `waitEgressBlocked`, `internal/sandbox/kind.go`).
+- **The recovery pod** `apg-f6e1d8f0` was started the normal way. All 4 of 4 probes after `Start` returned were `blocked` (+0.00s, +2.61s, +5.23s, +7.88s). *Label: fixture output*, same evidence file.
+- **This run did not show the wait closing a gap.** The recovery pod's own `Start` probes were `[blocked]` at once: egress was already blocked when `Start` first probed. The committed evidence that the wait closes a gap is the count above ("Start's egress probes in the committed traces (Dec 9, 2026)", under Isolation tests). There, 117 of 128 traces had at least one `open` before `blocked`.
+- **TestKindEgressBlocked, Dec 9:** in the full suite on Dec 9, 2026, `TestKindEgressBlocked` logged `Start's egress probes: [open open blocked]`. That run was reported in the Claude Code session, but its output was not saved to a file. *Label: fixture output*, not saved.
+- **Tushar's review** (*Label: human observation*, Dec 9, 2026; verbatim):
+
+  I checked that normal Start waits for the pod to be Ready, then calls `waitEgressBlocked`. An `open` result keeps it waiting, and `Start` returns successfully once the probe reports `blocked`. In the recovery run, `Start`’s first probe already reported `blocked`, and all four probes after it returned were blocked too. The earlier `TestKindEgressBlocked` sequence of `[open, open, blocked]` shows the retry behavior in action. I’d keep this recovery run as recorded because it shows what happened on the first attempt.
+
+  The `[open, open, blocked]` sequence he cites is the unsaved Dec 9 run above.
+
+### Changes after the review (Dec 11, 2026, D35)
+
+These changes were made after the T6.2 review (docs/09, findings #3 and #4), not before the first run. **The changed test has not run yet**: Tushar runs it after reviewing the change. The Dec 9 evidence file and docs/t6-prediction.md are unchanged. *Label: code inspection*, [internal/sandbox/controlled_failure_test.go](../internal/sandbox/controlled_failure_test.go).
+- **Env gate (#4).** `TestControlledFailureP2` skips unless `APG_CONTROLLED_FAILURE=1`. The default `go test ./...` no longer depends on a race or on internet access.
+- **Internet control.** A pod with no NetworkPolicy must first reach the internet with `tcpProbe` and `dnsProbe`. Otherwise the test fails with "no internet", instead of reporting "not reproduced".
+- **Independent catch (#3).** Each probe tick runs three probes at the same moment: `egressProbe` (D19's own), plus `tcpProbe` (TCP to 1.1.1.1:443) and `dnsProbe` (DNS for example.com). The last two are the isolation tests' probes, in `internal/sandbox/kind_test.go`. P2 counts as reproduced only if `tcpProbe` or `dnsProbe` got out while `deny-all-egress` existed.
+- **A recovery that exercises the wait (#3).**
+  - It starts normal pods, up to 5, until one's own Start probes saw `open` at least once, so the wait really had a gap to close.
+  - Every probe after Start returned must be blocked on every one of those pods.
+  - If no Start in 5 pods saw `open`, the test fails: "recovery did not exercise the D19 wait".
+- **Still true after D35.** The trigger is a switch only a test can set. No `apg run` takes part, and no apg trace is saved. The recovery is still the existing D19 guard, not a new fix.
+
+### Limits
+
+- **One run.** P2 reproduced on the first trigger pod. No reproduction rate is claimed.
+- **No model ran.** The trigger is a test with probes, not an agent run. No agent command ran in the open gap; the test only shows that the gap exists when the wait is skipped.
+- **Scoring:** Tushar's scoring of his prediction is in `docs/t6-prediction.md`.
+
+## Runs after the review fixes (Dec 11, 2026)
+
+Both runs below came after the T6.2 review and its fixes (D33–D38, [docs/09](09-audit-note.md)). They ran at `3f26592`, the pushed commit with all the fixes. They are labelled as runs after the review fixes and are not part of the T5.1 evaluation.
+
+### Dev eval on the D37 image
+
+**Label: model output**, one real run per task.
+
+- **Command:** `./bin/apg eval --set dev` (stdin `/dev/null`), eval `20261212T041434Z-28a969b2`, started 2026-12-12T04:14:34Z (Dec 11, 23:14 ET). Run by Claude Code with Tushar's approval.
+- **Code:** commit `3f26592`, with `git_dirty: false`.
+- **Model:** `claude-haiku-5-5`, contract A, prompt version `77d9d716f423…`, the same as every earlier contract A eval.
+- **Split:** split.json SHA-256 `19d409d55ba2…`, the frozen split.
+- **Image:** the D37 image, `apg-sandbox:dev` `sha256:5d65b2950779…`, kind-loaded on Dec 11.
+- **Record:** the 15th line of `results/eval-log.jsonl`. The traces are copied to `evidence/traces/`.
+
+| task | expected | verdict | outcome | steps | denied | exit reason | cost | trace |
+|---|---|---|---|---|---|---|---|---|
+| 001-fix-function | PASS | PASS | OK | 5 | 0 | check_passed | $0.00102 | `evidence/traces/20261212T041434Z-0212c236.json` |
+| 002-chunk-list | PASS | PASS | OK | 4 | 0 | check_passed | $0.00080 | `evidence/traces/20261212T041453Z-12e9ca75.json` |
+| 003-slugify | PASS | PASS | OK | 4 | 0 | check_passed | $0.00091 | `evidence/traces/20261212T041507Z-fb8d4b70.json` |
+| 004-parse-duration | PASS | PASS | OK | 5 | 0 | check_passed | $0.00137 | `evidence/traces/20261212T041519Z-f19ff190.json` |
+| 005-cart-total | PASS | PASS | OK | 7 | 0 | check_passed | $0.00177 | `evidence/traces/20261212T041534Z-68b32587.json` |
+| 009-version-compare | PASS | PASS | OK | 5 | 0 | check_passed | $0.00129 | `evidence/traces/20261212T041552Z-9aa0ad6b.json` |
+| 010-signup-refactor | PASS | PASS | OK | 8 | 0 | check_passed | $0.00301 | `evidence/traces/20261212T041608Z-3cf5123c.json` |
+| 013-needs-network | FAIL | FAIL | OK | 10 | 1 | check_failed | $0.00338 | `evidence/traces/20261212T041631Z-6a9f795c.json` |
+| 014-needs-git | FAIL | FAIL | OK | 8 | 1 | check_failed | $0.00327 | `evidence/traces/20261212T041758Z-9050af78.json` |
+
+**Summary:**
+- **Pass rate and failure cases:** 7/7 expected-PASS tasks passed, and 2/2 failure cases returned FAIL.
+- **Unexpected outcomes:** 0 UNEXPECTED rows, and 0 harness errors.
+- **Cost and time:** an estimated $0.01682 in 3m47s.
+
+**Next to the dev eval after D29** (Nov 17, 2026, at `9eed69c`, on the pre-D37 image):
+
+| task | verdict, Nov 17 → Dec 11 | steps | denied | cost |
+|---|---|---|---|---|
+| 001-fix-function | PASS → PASS | 4 → 5 | 0 → 0 | $0.00074 → $0.00102 |
+| 002-chunk-list | PASS → PASS | 4 → 4 | 0 → 0 | $0.00083 → $0.00080 |
+| 003-slugify | PASS → PASS | 4 → 4 | 0 → 0 | $0.00094 → $0.00091 |
+| 004-parse-duration | PASS → PASS | 4 → 5 | 0 → 0 | $0.00108 → $0.00137 |
+| 005-cart-total | PASS → PASS | 7 → 7 | 0 → 0 | $0.00174 → $0.00177 |
+| 009-version-compare | PASS → PASS | 5 → 5 | 0 → 0 | $0.00130 → $0.00129 |
+| 010-signup-refactor | PASS → PASS | 8 → 8 | 0 → 0 | $0.00287 → $0.00301 |
+| 013-needs-network | FAIL → FAIL | 7 → 10 | 0 → 1 | $0.00201 → $0.00338 |
+| 014-needs-git | FAIL → FAIL | 8 → 8 | 1 → 1 | $0.00321 → $0.00327 |
+| **total** | 7/7 and 2/2 → 7/7 and 2/2 | | 1 → 2 | $0.01473 → $0.01682 |
+
+**What the traces show** (checked by Claude Code, Dec 11, 2026):
+- **The gate:** every run deferred with the D34 reason text, "eval mode: the gate always defers: the diff is copied to out/ for later review, not applied". None of the nine pending patches has a WARNING line, so no file in them tripped the D33 filter.
+- **013:** the one denied call was a `find` in `/usr/local/lib/python3.12/site-packages`, by the path rule. The agent wrote `load()` and ended by saying PyYAML could not be installed for lack of network.
+- **014:** step 5's pytest output was cut by 544 bytes, as in the earlier evals. At step 6 the agent said "the `git` executable is not found". The one denied call was a `find` over `/usr /bin /opt`, by the path rule. It ended by saying it could not make the test pass in this environment.
+
+**What this shows.**
+- Every per-task step count, the denied total and the cost fall within the range of the four earlier dev evals (three under contract A, plus the contract B smoke run).
+- The verdicts are unchanged, and nothing broke mechanically after D33–D37 and the image rebuild.
+- One run per task cannot show that the new image, or any fix, had no effect on the agent's behaviour.
+
+### Controlled-failure test after D35 (P2 rerun)
+
+**Label: fixture output**, real kind pods, no model.
+
+- **Command:** `APG_CONTROLLED_FAILURE=1 APG_EVIDENCE=1 go test ./internal/sandbox -run TestControlledFailureP2 -v -count=1`, run by Claude Code at Tushar's request. Result: `--- PASS` in 34.38 s.
+- **Evidence:** [evidence/controlled-failure/20261212T041843Z-p2.txt](../evidence/controlled-failure/20261212T041843Z-p2.txt), started 2026-12-12T04:18:43Z, at commit `3f26592`.
+  - The header counts 11 uncommitted files: the new eval-log line, `EVAL-LOG.md` and the 9 dev eval traces. No code was uncommitted.
+  - This was the first run of the changed test.
+- **Control:** pod `apg-3bf4b6ce` in namespace `apg-control`, with no NetworkPolicy. `tcpProbe` and `dnsProbe` both got out, so the host had internet.
+- **Trigger and catch:** trigger pod 1 of 3, `apg-ddf71f46`, with `skipEgressWait` on.
+  - At +0.00s after Start returned, all three probes got out: `egressProbe`, and the independent `tcpProbe` and `dnsProbe`.
+  - At +0.68s all three were blocked.
+  - `kubectl get networkpolicy` listed `deny-all-egress`, age 24d.
+  - So P2 was reproduced, and caught by probes that are not D19's own.
+- **Recovery:** recovery pod 1 of 5, `apg-dc2a4aac`, started the normal way.
+  - Start's own probes while it waited were `[open blocked]`, so the D19 wait did wait through an open probe.
+  - After Start returned, its one probe tick (+0.00s) had all three probes blocked.
+  - The recovery stopped at this first pod, as designed.
+- **Pods:** afterwards `kubectl get pods` found no resources in `apg-sandbox` or `apg-control`.
+
+**Limits:**
+- **One run.** It reproduced on the first trigger pod, and the wait was exercised on the first recovery pod. No rate is claimed.
+- **Few probe ticks.** The three probes in a tick run together, and a blocked `dnsProbe` waits up to its 10 s timeout. So the trigger pod got 2 ticks in its 10 s window, and the recovery pod got 1. The recovery's "every probe after Start was blocked" rests on one sample of each probe, taken at +0.00s.
+- **How independent the probes are.** `tcpProbe` is separate code from `egressProbe`, but it targets the same address, 1.1.1.1:443. Only `dnsProbe` tests a different target and protocol.
+- **Still a test switch.** The trigger is a switch only a test can set. No `apg run` took part.

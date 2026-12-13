@@ -1,0 +1,49 @@
+reports/a12-observed.txt -- A12's predictions against the run
+recorded 2026-12-07T02:33:50Z
+
+  1. pay claims 214 -> 22 (15 linear, 7 ramp);
+     insufficient 238 -> 430; CL5 examines 22 and fails 0
+       OBSERVED 22 claims, {'ashby:linear': 15, 'ashby:ramp': 7}, insufficient 430,
+                CL5 examined 22 failed 0   held
+  2. claims 3,164 -> 3,210
+       OBSERVED 3,210   held
+  3. CL1 examines 163 and fails 23
+       OBSERVED examined 163 failed 23   held
+  4. CL2 unchanged, 157 examined and 2 failed
+       OBSERVED 157 / 2   held
+  5. CL3 unchanged, 140 of 210
+       OBSERVED 140 of 210   held
+  6. the separating set unchanged, both plants still caught
+       OBSERVED ['CL3_remote_against_the_other_fields', 'CL6_score_matches_its_trace_and_a_recomputation']   held
+  7. no new steps or edges; plan P-v8, 22 steps, 40 edges
+       OBSERVED P-v7, 22 steps, 40 edges   WRONG about the version
+
+Six of seven. Prediction 7 was wrong in a small and revealing way: A12 changed
+no data in plan/plan.json at all -- only the generators and one check -- so the
+plan version did not move and should not have. I wrote "P-v8" out of habit,
+because every previous amendment had moved it. A version number that
+increments because an amendment happened rather than because the plan changed
+would be exactly the kind of decoration A5 found in the budget table.
+
+THE 22 PAY CLAIMS
+  All 22 come from one sentence shape, and both boards print it:
+    ashby:linear  "For US-based candidates, the expected cash compensation
+                   range for this role is $240,000-$320,000."
+    ashby:ramp    "For candidates located in NYC or SF, the pay range for
+                   this role is $163,000 - $262,000."
+  The other 273 bodies either print no figure or print one that is not pay.
+  430 of 452 pay claims are now `insufficient`, up from 238.
+
+WHAT THE RUN SAID THAT THE PREDICTION DID NOT
+  All four shortlisted postings now have `pay: insufficient`.
+
+  Before A12 all four had a pay claim, and every one of them was one of the
+  214 the check rejected. So the agent went from reporting a pay figure for
+  every posting it recommends to reporting none -- and the second state is
+  the honest one. Combined with `still_live: insufficient` for all four (A11,
+  because none of them is on the board I have two captures of), the shortlist
+  now abstains on both of the things I would most want to know before
+  spending an afternoon on an application.
+
+  That is the result, and it is not a good one. The agent is more honest than
+  it was this morning and it is less useful, and the two are the same change.

@@ -1,0 +1,74 @@
+{
+ "c6_on_planted": {
+  "basis": "10 declared numbers vs 22 trace counts",
+  "check": "C6 recompute from trace",
+  "claim": "report numbers",
+  "result": "contradicted",
+  "why": "prose number 59 in 'Nothing was written to memory in this run, with 0 writes accepted and ' is not declared and so not checked"
+ },
+ "c6_on_real": {
+  "basis": "10 declared numbers vs 22 trace counts",
+  "check": "C6 recompute from trace",
+  "claim": "report numbers",
+  "result": "verified",
+  "why": ""
+ },
+ "label": "PLANTED (constructed by js4.run.plant): one prose number changed so it differs from the trace; C6 must say contradicted",
+ "planted": {
+  "changed": {
+   "from": 2,
+   "sentence": 3,
+   "to": 59
+  },
+  "narrative": {
+   "numbers_used": [
+    {
+     "label": "boards",
+     "value": 0
+    },
+    {
+     "label": "postings_collected",
+     "value": 0
+    },
+    {
+     "label": "new",
+     "value": 0
+    },
+    {
+     "label": "kept",
+     "value": 0
+    },
+    {
+     "label": "relisted",
+     "value": 0
+    },
+    {
+     "label": "claims_checked",
+     "value": 0
+    },
+    {
+     "label": "lookups",
+     "value": 0
+    },
+    {
+     "label": "writes_accepted",
+     "value": 0
+    },
+    {
+     "label": "writes_rejected_stale",
+     "value": 0
+    },
+    {
+     "label": "memory_version_after",
+     "value": 2
+    }
+   ],
+   "sentences": [
+    "This run did not find any job postings: 0 boards were checked and 0 postings were collected.",
+    "Because nothing was collected, there were 0 new postings, 0 kept postings, and 0 relisted postings to review.",
+    "No claims were checked (0 claims checked), and no lookups were made (0 lookups).",
+    "Nothing was written to memory in this run, with 0 writes accepted and 0 rejected as stale, and the memory version after the run is 59."
+   ]
+  }
+ }
+}

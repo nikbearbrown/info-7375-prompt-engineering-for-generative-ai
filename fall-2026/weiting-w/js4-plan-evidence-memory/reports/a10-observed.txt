@@ -1,0 +1,40 @@
+reports/a10-observed.txt -- A10's predictions against git
+recorded 2026-12-07T02:15:44Z
+
+  1. between one and three commits moved a budget      OBSERVED 1      held
+  2. the test passes                                   OBSERVED passes held
+  3. no behaviour changes, no budget value moves        OBSERVED none   held
+
+The single commit that moved a budget is
+
+    the commit whose subject is
+      "JS4: amendment A6 -- the document and the prediction, before the code"
+              bytes_read     33554432 -> 134217728
+              subprocesses   4 -> 12
+
+    (named by subject, not by hash: JS2's README named six hashes that had
+     never reached GitHub, and nothing in this folder names one -- README.md
+     says why. `python3 -m pytest tests/test_budgets.py -k budget_change -q`
+     and reports/commit-boundaries.txt both print the real hash in whatever
+     clone you are reading.)
+
+and the prediction that covers it is reports/a5-predicted-effect.txt, which
+is present in that commit's tree and names both budgets by name. So the test
+passes.
+
+It passes while pointing at the mess. A5's budgets landed in A6's document
+commit, which is FRICTIONAL.md section 12's finding, and this test reached it
+from a completely different direction -- it was looking for budget changes
+without predictions, and what it found was a budget change in the wrong
+commit with the right prediction. Two independent routes to the same defect
+is better evidence than either on its own.
+
+Two notes on what the test does NOT establish:
+
+  * It checks that a prediction naming the budget exists at or before the
+    commit, not that the prediction is correct or that I read it. A
+    predicted-effect file naming every budget would satisfy it.
+  * It skips the commit that CREATED the budgets block, because there is no
+    parent version to compare against. The gate commit's budgets are in
+    PLAN.md section 4 and were part of the frozen plan, which is the right
+    place for them, but nothing here checks that.

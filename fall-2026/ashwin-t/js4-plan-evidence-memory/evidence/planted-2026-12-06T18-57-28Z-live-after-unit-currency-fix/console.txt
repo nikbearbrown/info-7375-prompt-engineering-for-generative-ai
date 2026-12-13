@@ -1,0 +1,13 @@
+# Planted-error demo after the unit/currency fix (4ab6c4e2), run by Ashwin in the Claude Code desktop app's bash
+# input on 2026-12-06. Output verbatim.
+# Command: cd ".../fall-2026/ashwin-t/js4-plan-evidence-memory" && python3 -m agent4 planted-demo 2026-12-06T18-57-28Z-live --label after-unit-currency-fix; echo "exit=$?"
+control (unmodified report): audit passed=True
+count-131-shown-as-99: line 7; audit passed=False; caught=True; displayed counts differ from the raw recount
+pay-174000-shown-as-184000: line 19; audit passed=False; caught=True; displayed pay amount not in the source's compensation text; displayed pay range not found as a range in the source text
+unit-invented-per-year: line 19; audit passed=False; caught=True; 'per year' shown but the source's pay clause does not say so
+currency-usd-shown-as-cad: line 19; audit passed=False; caught=True; currency 'CAD' shown but the source's pay clause does not say so
+sponsorship-insufficient-upgraded-to-supported: line 20; audit passed=False; caught=True; qualifier 'supported' but S4 recorded 'insufficient'
+absence-404-shown-as-200: line 24; audit passed=False; caught=True; absence line differs from memory/trace; qualifier 'supported' but recheck recorded 'contradicted'
+producer-pay-claim-max-184000: S4 control=supported, planted=contradicted; caught=True
+caught 7 of 7 planted errors; control passed=True
+exit=0

@@ -1,0 +1,17 @@
+Seeded run (b): the stale-write rejection. Result, point by point against review/run_b_prediction.txt (committed in JS4-CP13a, 4ca483e4, before the run).
+Run at 2026-11-28T01:18:38Z in the throwaway copy ~/js4-throwaway/run_b, with the command the prediction gives; exit code 3. Its state before the run was Run 0's state_v1.json, unchanged: SHA-256 7959ddf19642d0a27f93023d06c4025643e28b814455d40830e76de5f5632af3, the same as state/state_v1.json in this folder, so version 1 is not copied again. The run's other files are in evidence/seeded/run_b/; the report is output/run_report_2026-11-28T011838Z.json.
+
+1. Held. Budgets: requests 0 of 10, lookups 0 of 12; boards 5 of 5, every one seeded.
+2. Held. greenhouse:stripe 779, ashby:notion 164, greenhouse:duolingo 59 and greenhouse:robinhood 163 fetched, each with 0 new, every id still live, 0 gone, all checked; ashby:js2nosuchboard failed.
+3. Held. state/state_v2.json: version 2, built from version 1, run "test hook: second-write-before-s7 (seeded run)", no report file, and boards identical to version 1's.
+4. Held. The console's first line is "stale write rejected: read version 1, file at version 2". The state folder holds state_v1.json and state_v2.json only, and version 2 is the hook's.
+5. Held. The exit line is "incomplete — a required write was refused: stale write rejected: read version 1, file at version 2". Every board was accounted for: completed_boards lists all five, and not_completed_boards and not_attempted_boards are empty, as GATE.md v0.6 §1 says of a stale write.
+6. Held. The report's state field: read state/state_v1.json, read version 1, written null, written version null, rejected "stale write rejected: read version 1, file at version 2", and rejected_lists naming the evidence file. Its test_hook field: second-write-before-s7, used, wrote state/state_v2.json.
+7. Held. evidence/state_rejected_2026-11-28T011838Z.json holds boards, file_version, read_version and rejected, and none of the posting fields title, content, location, descriptionPlain, absolute_url or jobUrl.
+8. Held. Memory stays at the hook's version 2: version 2's run is the hook, not this run's report, and no later version exists. As the prediction says, this run observed nothing version 1 did not already hold, so the proof is provenance, not a difference in ids; the premortem trigger (c) is where the difference shows.
+
+Found, and not in the prediction: the exit code is 3. The prediction named no number.
+
+Verdict: a write that read version 1 after another writer had claimed version 2 was rejected, nothing was merged or overwritten, the run said so in its first line and in its exit, and its lists were kept as evidence.
+
+Drafted by Claude (Claude.ai) in the review chat at my request, from the run's files; I checked each point against them.

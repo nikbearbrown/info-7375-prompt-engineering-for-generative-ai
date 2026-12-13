@@ -1,0 +1,80 @@
+S0 plan check, run 20261207T015823Z, 2026-12-07T01:58:23Z
+ok    26 edges join 14 known steps
+ok    no cycle; one executable order: I0 S0 O S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11
+ok    I0 input config/day0.json exists
+ok    S0 input plan.json exists
+ok    S0 input config/budgets.json exists
+ok    S0 input config/hosts.json exists
+ok    S0 input config/claude.json exists
+ok    S0 input config/watchers.json exists
+ok    O input S0 has an edge S0 -> O
+ok    O input config/watchers.json exists
+ok    S1 input O has an edge O -> S1
+ok    S2 input O has an edge O -> S2
+ok    S2 input config/boards.json exists
+ok    S3 input S1 has an edge S1 -> S3
+ok    S3 input S2 has an edge S2 -> S3
+ok    S4 input S2 has an edge S2 -> S4
+ok    S5 input S3 has an edge S3 -> S5
+ok    S5 input S4 has an edge S4 -> S5
+ok    S6 input S1 has an edge S1 -> S6
+ok    S6 input S2 has an edge S2 -> S6
+ok    S6 input S4 has an edge S4 -> S6
+ok    S7 input S2 has an edge S2 -> S7
+ok    S7 input S3 has an edge S3 -> S7
+ok    S7 input S5 has an edge S5 -> S7
+ok    S7 input S6 has an edge S6 -> S7
+ok    S8 input S1 has an edge S1 -> S8
+ok    S8 input S2 has an edge S2 -> S8
+ok    S8 input S3 has an edge S3 -> S8
+ok    S8 input S5 has an edge S5 -> S8
+ok    S8 input S7 has an edge S7 -> S8
+ok    S9 input S8 has an edge S8 -> S9
+ok    S10 input S8 has an edge S8 -> S10
+ok    S10 input S9 has an edge S9 -> S10
+ok    S11 input S9 has an edge S9 -> S11
+ok    S11 input S10 has an edge S10 -> S11
+ok    I0 writes memory/, which the policy allows
+ok    S0 writes runs/, which the policy allows
+ok    O writes runs/, which the policy allows
+ok    S2 host boards-api.greenhouse.io is on the allow-list
+ok    S2 host api.lever.co is on the allow-list
+ok    S2 host api.ashbyhq.com is on the allow-list
+ok    S2 writes evidence/, which the policy allows
+ok    S2 writes runs/, which the policy allows
+ok    S5 host boards-api.greenhouse.io is on the allow-list
+ok    S5 host api.lever.co is on the allow-list
+ok    S5 writes evidence/, which the policy allows
+ok    S5 writes runs/, which the policy allows
+ok    S6 writes runs/, which the policy allows
+ok    S7 writes runs/, which the policy allows
+ok    S8 writes memory/, which the policy allows
+ok    S8 writes runs/, which the policy allows
+ok    S9 writes runs/, which the policy allows
+ok    S10 writes runs/, which the policy allows
+ok    S11 writes runs/, which the policy allows
+ok    O budget watcher_deadline_seconds = 1000
+ok    O budget kill_grace_seconds = 60
+ok    S2 budget list_timeout_seconds = 15
+ok    S2 budget retry_wait_seconds = 2
+ok    S5 budget lookups_per_watcher = 20
+ok    S5 budget lookup_timeout_seconds = 20
+ok    S6 budget claude_calls_per_watcher = 4
+ok    S6 budget claude_timeout_seconds = 120
+ok    S9 budget claude_summary_calls = 1
+ok    S9 budget claude_timeout_seconds = 120
+ok    Claude calls planned 9 <= 9 allowed per run
+ok    S6 plans 4 calls per watcher, as budgeted
+ok    worst case per watcher 976 s fits the 1000 s deadline
+ok    watcher A board greenhouse:pinterest is in config/boards.json
+ok    board greenhouse:pinterest belongs to watcher A only
+ok    watcher A board greenhouse:figma is in config/boards.json
+ok    board greenhouse:figma belongs to watcher A only
+ok    watcher B board lever:spotify is in config/boards.json
+ok    board lever:spotify belongs to watcher B only
+ok    watcher B board ashby:ramp is in config/boards.json
+ok    board ashby:ramp belongs to watcher B only
+ok    watcher B board lever:no-such-board is in config/boards.json
+ok    board lever:no-such-board belongs to watcher B only
+ok    memory has versions up to v3 (input of S1)
+pass

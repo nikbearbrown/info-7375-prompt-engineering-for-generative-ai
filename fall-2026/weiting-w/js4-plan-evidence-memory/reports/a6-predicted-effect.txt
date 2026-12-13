@@ -1,0 +1,82 @@
+A6 -- a key a later day stops producing must be retracted, not carried forward
+
+Written before the code for this amendment moved. PLAN.md section 15.
+
+recorded 2026-12-07T00:28:27Z
+
+HOW IT WAS FOUND
+  Not by the premortem and not by a condition. By a test I wrote to pin a
+  number I expected to see:
+
+    tests/test_run_results.py::test_the_gate_that_disappeared_between_the_two_days
+
+  F-v1 had four gates, including G3_job_family, which stopped 26 postings.
+  JS3's amendment A1 replaced G3 with a denylist, so F-v2 has no G3 and
+  evidence/summary.json carries no gate/G3_job_family. I expected the
+  two-day diff to list that key as removed. It lists it as UNCHANGED, with
+  the value 26.
+
+THE DEFECT
+  memory/store.py's `latest()` returns the newest fact for each key at or
+  below a version. A key that version 2 does not write keeps version 1's
+  value, forever, with no marker. So day 2's snapshot states
+
+      gate/G3_job_family = 26        source: replayed, observed 2026-11-11
+
+  and by the store's own rules that is the current value. It is also false:
+  F-v2 does not have that gate and nothing stopped 26 postings at it. The
+  store has no way to say "this key no longer applies", so it says the last
+  thing it heard.
+
+  This is the same family as PLAN.md 10.4 and worse. Section 10.4 is about a
+  value that is true of an old world and may be false of this one; the store
+  handles that, by refusing to call it current. This is a value that is
+  false of BOTH worlds and the store calls it current without hesitating,
+  because `max_age_days` measures the age of the observation and not whether
+  the thing observed still exists.
+
+  Wrong version P-W4 said "a memory store that always answers" and I built
+  the version of it I had not thought of.
+
+THE CHANGE
+  M2 compares the keys day 1 wrote against the keys day 2 produces, and for
+  every key day 1 had and day 2 does not, writes an explicit retraction:
+
+      {"key": "gate/G3_job_family", "value": None, "source": "derived",
+        "note": "F-v2 has no such gate; JS3's amendment A1 replaced it"}
+
+  `None` is the right value and not a zero, for exactly the reason JS3's
+  wrong version W1 gives: a thing that does not exist did not score zero.
+  M3 reports retractions in their own section, and `store.current()` on a
+  retracted key returns a fact whose value is None, which a caller cannot
+  mistake for a count.
+
+  Deliberately NOT done: deleting the day-1 fact. The log is append-only and
+  version 1 really did say 26. A store that edited its own history to look
+  consistent would be a worse store than one that carries a stale key.
+
+PREDICTED EFFECT, exactly
+  1. M2 writes one more fact than before: 74 -> 75.
+  2. The retracted key is exactly ["gate/G3_job_family"]. Day 1 wrote four
+     gate keys and day 2 produces three.
+  3. The diff moves: changes 7 -> 8,
+     unchanged 12 -> 11,
+     added 56 -> 56.
+  4. The new change is labelled rules-changed, because the capture hashes
+     are identical, which is correct and is the whole point: the gate
+     vanished because I changed the filter.
+  5. evidence/memory-diff.json gains a `retracted` list with one entry, and
+     reports/memory-diff.md gains a section naming it.
+  6. No condition fails. diff_labels_every_change still sees every change
+     labelled.
+
+HOW IT COULD BE WRONG
+  If more than one key turns out to be in day 1 and not day 2, prediction 2
+  is wrong and the extra keys are more interesting than this amendment.
+  I believe G3 is the only one because it is the only gate JS3's A1 removed,
+  but I have not enumerated day 1's keys against day 2's by hand -- the step
+  will do it, and if the answer is not 1 the prediction says so.
+
+PINNED BY
+  tests/test_run_results.py::test_the_gate_that_disappeared_between_the_two_days
+  tests/test_memory_store.py::test_a_retracted_key_is_not_carried_forward

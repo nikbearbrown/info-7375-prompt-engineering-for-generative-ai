@@ -134,7 +134,7 @@ Since D26 (Nov 17, 2026). Written by `runAgent` from `loop.OutputLimits()`. A st
 
 Each text sent to the model is cut once, as a whole. For `run_command`, that text is the exit code, stdout and stderr together. So if stdout and stderr are both long, the end of stdout can still fall in the cut.
 
-**Before D26** (every trace without `truncation`, including the first dev eval at bdc7873), strings over 8,192 bytes kept only their first 8,192 bytes, followed by `\n...[truncated N bytes]`. In dev run 014 (`evidence/traces/20261114T010633Z-9ee17ef3.json`, step 6), that cut hid pytest's final error from the model.
+**Before D26** (every trace without `truncation`, including the first dev eval, run at 0345130 and recorded in bdc7873), strings over 8,192 bytes kept only their first 8,192 bytes, followed by `\n...[truncated N bytes]`. In dev run 014 (`evidence/traces/20261114T010633Z-9ee17ef3.json`, step 6), that cut hid pytest's final error from the model.
 
 ## check
 
@@ -192,4 +192,4 @@ Written by the human gate (`internal/gate`, T2.4).
 | `diff_bytes` | int | yes | Length of that diff. |
 | `recheck_sha256` | string | no | After an approval: the SHA-256 of the diff rebuilt from the pod. It must equal `diff_sha256`, or the approval is void. |
 | `decided_at` | string (RFC 3339) | yes | When the decision was made. |
-| `exported_path` | string | no | `out/<run_id>/approved.patch` or `pending.patch`; omitted when nothing left the sandbox. |
+| `exported_path` | string | no | `out/<run_id>/approved.patch`, or `out/<run_id>/pending.patch`: a copy of the diff written for later review, never applied (D34). Omitted when no patch was written. |

@@ -1,0 +1,14 @@
+$ python3 tests/run_mutants.py   # Claude Code, finished 2026-11-28T17:15:07Z, on the final code (after checks v3)
+CONTROL (no change)                                                    PASSED
+M1 no version check (last writer wins)                                 KILLED (FAILED (failures=6))
+M2 coordinator retries at the fresh version even when keys overlap     KILLED (FAILED (failures=1, errors=2))
+M3 compare OUTSIDE the lock (read, then lock)                          KILLED (FAILED (errors=1))
+M4 absence from the list is written as gone                            KILLED (FAILED (failures=1))
+M5 no board health (an empty or shrunken board is diffed)              KILLED (FAILED (failures=1))
+M6 C4 does not look the quote up in the source                         KILLED (FAILED (failures=1, errors=1))
+M7 C6 ignores prose numbers that were not declared                     KILLED (FAILED (failures=1))
+M8 Claude replies with unknown keys are accepted                       KILLED (FAILED (failures=1))
+M9 the canary is not required to be caught                             KILLED (FAILED (failures=1))
+M10 per-posting lookups are retried                                    KILLED (FAILED (failures=1))
+M11 C2 'new' checked against memory itself (always verified)           KILLED (FAILED (failures=1))
+11/11 mutants killed

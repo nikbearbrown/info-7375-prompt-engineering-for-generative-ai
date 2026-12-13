@@ -1,0 +1,19 @@
+Seeded run (a): the planted error. Result, point by point against review/run_a_prediction.txt (committed in JS4-CP12a, 4b89c918, before the run).
+Run at 2026-11-28T00:22:02Z in the throwaway copy ~/js4-throwaway/run_a, with the command the prediction gives. Exit line: "finished — with failures: ashby:js2nosuchboard". The run's files are in evidence/seeded/run_a/, copied from the throwaway copy; the report is output/run_report_2026-11-28T002202Z.json.
+
+1. Held. Budgets: requests 0 of 10, lookups 0 of 12; boards 5 of 5, every one seeded.
+2. Held. The exit line is "finished — with failures: ashby:js2nosuchboard", and failed_boards is ["ashby:js2nosuchboard"].
+3. Held. greenhouse:duolingo: fetched 59, still live 17, gone 0, and 42 new in both the recount and the trace. greenhouse:stripe 779, ashby:notion 164 and greenhouse:robinhood 163 fetched, each with 0 new, every id still live, and 0 gone.
+4. Held. The two drafts differ in three places only (a diff of the two files): the run name; greenhouse:duolingo's new count, 42 in the honest draft and 99 in the planted copy; and the planted copy's marker, which holds "constructed", the board, the count's name and 99, and not the honest number.
+5. Held. The checks file holds exactly one contradicted result: the claim "greenhouse:duolingo: new = 99", check "recount", detail "99 claimed, 42 recounted from the saved files, 42 in the trace". Every other result: 183 supported and 42 unchecked.
+6. Held. The console and the report list the claim as withdrawn (99 claimed, 42 found), and the report's "planted" field shows the step applied, naming the honest draft and the planted file.
+7. Held. State: read version 1, written version 2, nothing rejected. greenhouse:duolingo has 59 ids in version 2, and the word "plant" occurs 0 times in state_v2.json.
+8. Held for the state; partly untested in the summary. The 42 liveness claims, all on greenhouse:duolingo, are unchecked, and state version 2 labels the 1001 Greenhouse ids unchecked and the 164 Notion ids list-only. Notion had no new posting, so the summary made no Notion liveness claim to label.
+
+Found, and not in the prediction:
+- The console's withdrawn line prints the board key twice: "WITHDRAWN greenhouse:duolingo: greenhouse:duolingo: new = 99 (claimed 99, found 42)". It is cosmetic, and the report's values are right. Left as found, for the next build.
+- The shortlist was empty: none of the 42 new greenhouse:duolingo postings passed FILTER v2.1, so this run exercised no shortlist-line check and no quote check. Run (a) was for the planted error; those checks wait for the live runs.
+
+Verdict: the planted number was caught by a check that reads the saved files rather than the claim, the claim was withdrawn, and nothing from it reached memory. EVIDENCE_MATRIX.md §5 will cite this file.
+
+Drafted by Claude (Claude.ai) in the review chat at my request, from the run's files; I checked each point against them.

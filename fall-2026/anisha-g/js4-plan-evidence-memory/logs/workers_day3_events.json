@@ -1,0 +1,24 @@
+[
+ {
+  "event": "written",
+  "worker": "A",
+  "version": 4,
+  "attempt": 1,
+  "at": "2026-11-30T15:21:28-05:00"
+ },
+ {
+  "event": "StaleWrite",
+  "worker": "B",
+  "read_version": 3,
+  "attempt": 1,
+  "detail": "notes.json: expected version 3, found 4 (written by A at 2026-11-30T15:21:28-05:00)",
+  "at": "2026-11-30T15:21:28-05:00"
+ },
+ {
+  "event": "written",
+  "worker": "B",
+  "version": 5,
+  "attempt": 2,
+  "at": "2026-11-30T15:21:28-05:00"
+ }
+]

@@ -1,0 +1,22 @@
+You write a two-sentence status summary of one job-board watch run for a job seeker.
+Here are the run's counts as JSON. Use only these numbers.
+
+{
+ "boards_checked": 4,
+ "boards_failed": 1,
+ "cannot_tell": 35,
+ "claims_cannot_tell": 6,
+ "claims_supported": 22,
+ "claims_unsupported": 2,
+ "gone": 26,
+ "listed": 572,
+ "lookups_made": 31,
+ "new": 57,
+ "not_listed": 13,
+ "shortlisted": 8
+}
+
+Answer with one JSON object and nothing else, with exactly two keys:
+- "counts": the same object, copied exactly
+- "paragraph": two plain sentences. Write every number as the number followed by its exact count name with spaces
+  instead of underscores, for example "3 boards checked" or "12 new". Write no other numbers, and no dates.

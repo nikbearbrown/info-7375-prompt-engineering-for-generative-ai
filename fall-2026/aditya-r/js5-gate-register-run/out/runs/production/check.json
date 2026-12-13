@@ -1,0 +1,332 @@
+{
+ "checker": "js5/checker.py (standard library only; shares no code with the generator)",
+ "proposal_fingerprint": "da9e85621a96d7ed8f01dc75eb8766dd115697f45192a9b481a2534bafefef8e",
+ "results": [
+  {
+   "claim": "fingerprint",
+   "detail": "fingerprint.txt equals the checker's own recomputation",
+   "item": "proposal",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "capture bytes",
+   "detail": "body sha256 a01a051fb2c89eb5… (sidecar a01a051fb2c89eb5…, proposal a01a051fb2c89eb5…)",
+   "item": "raw/live/20261206T205449Z_live_W-GH_greenhouse_databricks.json.gz",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "capture bytes",
+   "detail": "body sha256 aec4a287eba9ab04… (sidecar aec4a287eba9ab04…, proposal aec4a287eba9ab04…)",
+   "item": "raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "capture bytes",
+   "detail": "body sha256 22ceced960bff049… (sidecar 22ceced960bff049…, proposal 22ceced960bff049…)",
+   "item": "raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "title",
+   "detail": "raw 'AI Engineer, Internal Tools'",
+   "item": "greenhouse:figma:6233043004",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "location",
+   "detail": "raw 'San Francisco, CA • New York, NY • United States'",
+   "item": "greenhouse:figma:6233043004",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "workplace",
+   "detail": "a remote cue and no non-remote cue in the raw record",
+   "item": "greenhouse:figma:6233043004",
+   "raw": {
+    "isRemote": null,
+    "location": "San Francisco, CA • New York, NY • United States",
+    "strong_non_remote": [],
+    "weak_non_remote": [],
+    "workplaceType": null
+   },
+   "verdict": "OK"
+  },
+  {
+   "claim": "authorization",
+   "detail": "the checker's broader scan also found no authorization sentence",
+   "item": "greenhouse:figma:6233043004",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "level",
+   "detail": "every quote verified verbatim (any failure is listed separately)",
+   "item": "greenhouse:figma:6233043004",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "pay",
+   "detail": "quote matches the raw text only when whitespace is ignored (the generator's rendering added spaces): $153,000 — $296,000 USD",
+   "item": "greenhouse:figma:6233043004",
+   "raw": null,
+   "verdict": "NEEDS_HUMAN_READ"
+  },
+  {
+   "claim": "pay",
+   "detail": "every quote verified verbatim (any failure is listed separately)",
+   "item": "greenhouse:figma:6233043004",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "observation",
+   "detail": "id present in raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz observed 2026-12-06T20:54:52Z",
+   "item": "greenhouse:figma:6233043004",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "title",
+   "detail": "raw 'Software Engineer - Machine Learning'",
+   "item": "greenhouse:figma:5551532004",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "location",
+   "detail": "raw 'San Francisco, CA • New York, NY • United States'",
+   "item": "greenhouse:figma:5551532004",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "workplace",
+   "detail": "a remote cue and no non-remote cue in the raw record",
+   "item": "greenhouse:figma:5551532004",
+   "raw": {
+    "isRemote": null,
+    "location": "San Francisco, CA • New York, NY • United States",
+    "strong_non_remote": [],
+    "weak_non_remote": [],
+    "workplaceType": null
+   },
+   "verdict": "OK"
+  },
+  {
+   "claim": "authorization",
+   "detail": "the checker's broader scan also found no authorization sentence",
+   "item": "greenhouse:figma:5551532004",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "level",
+   "detail": "every quote verified verbatim (any failure is listed separately)",
+   "item": "greenhouse:figma:5551532004",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "pay",
+   "detail": "quote matches the raw text only when whitespace is ignored (the generator's rendering added spaces): $153,000 — $376,000 USD",
+   "item": "greenhouse:figma:5551532004",
+   "raw": null,
+   "verdict": "NEEDS_HUMAN_READ"
+  },
+  {
+   "claim": "pay",
+   "detail": "every quote verified verbatim (any failure is listed separately)",
+   "item": "greenhouse:figma:5551532004",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "observation",
+   "detail": "id present in raw/live/20261206T205449Z_live_W-GH_greenhouse_figma.json.gz observed 2026-12-06T20:54:52Z",
+   "item": "greenhouse:figma:5551532004",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "title",
+   "detail": "raw 'Software Engineer, Early Career (AI)'",
+   "item": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "location",
+   "detail": "raw 'San Francisco, California'",
+   "item": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "workplace",
+   "detail": "both remote and non-remote signals are in the raw record",
+   "item": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+   "raw": {
+    "isRemote": true,
+    "location": "San Francisco, California",
+    "strong_non_remote": [
+     "workplaceType=Hybrid",
+     "#LI-Onsite"
+    ],
+    "weak_non_remote": [],
+    "workplaceType": "Hybrid"
+   },
+   "verdict": "OK"
+  },
+  {
+   "claim": "authorization",
+   "detail": "the checker's broader scan also found no authorization sentence",
+   "item": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "level",
+   "detail": "every quote verified verbatim (any failure is listed separately)",
+   "item": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "pay",
+   "detail": "every quote verified verbatim (any failure is listed separately)",
+   "item": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "observation",
+   "detail": "id present in raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz observed 2026-12-06T20:54:51Z",
+   "item": "ashby:notion:85947779-6b87-466a-98bc-30a640448c28",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "title",
+   "detail": "raw 'Software Engineer, New Grad (Dec 2026)'",
+   "item": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "location",
+   "detail": "raw 'San Francisco, California'",
+   "item": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "workplace",
+   "detail": "both remote and non-remote signals are in the raw record",
+   "item": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+   "raw": {
+    "isRemote": true,
+    "location": "San Francisco, California",
+    "strong_non_remote": [
+     "workplaceType=Hybrid",
+     "#LI-Onsite"
+    ],
+    "weak_non_remote": [],
+    "workplaceType": "Hybrid"
+   },
+   "verdict": "OK"
+  },
+  {
+   "claim": "authorization",
+   "detail": "the checker's broader scan also found no authorization sentence",
+   "item": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "level",
+   "detail": "every quote verified verbatim (any failure is listed separately)",
+   "item": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "pay",
+   "detail": "every quote verified verbatim (any failure is listed separately)",
+   "item": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "observation",
+   "detail": "id present in raw/live/20261206T205449Z_live_W-AB_ashby_notion.json.gz observed 2026-12-06T20:54:51Z",
+   "item": "ashby:notion:e32799d2-8ef8-4803-8189-c72514afa816",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "DEAD",
+   "detail": "present in scope: False; per-job status: 404; board verified complete: True",
+   "item": "greenhouse:databricks:6865698002",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "DEAD",
+   "detail": "present in scope: False; per-job status: None; board verified complete: True",
+   "item": "greenhouse:databricks:6865704002",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "DEAD",
+   "detail": "present in scope: False; per-job status: None; board verified complete: True",
+   "item": "greenhouse:databricks:6866549002",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "DEAD",
+   "detail": "present in scope: False; per-job status: None; board verified complete: True",
+   "item": "greenhouse:databricks:6886281002",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "DEAD",
+   "detail": "present in scope: False; per-job status: 404; board verified complete: True",
+   "item": "greenhouse:databricks:8878946002",
+   "raw": null,
+   "verdict": "OK"
+  },
+  {
+   "claim": "partition of the postings in scope",
+   "detail": {
+    "covered": 2,
+    "duplicates": 0,
+    "earlier_batches": 0,
+    "filter_rejected": 1140,
+    "in_scope_raw": 1154,
+    "missing": [],
+    "needs_a_person": 2,
+    "not_in_scope": [],
+    "overflow": 0,
+    "skipped_in_scope": 10
+   },
+   "item": "proposal",
+   "raw": null,
+   "verdict": "OK"
+  }
+ ],
+ "status": "PASS_WITH_FLAGS",
+ "summary": {
+  "NEEDS_HUMAN_READ": 2,
+  "OK": 38
+ }
+}

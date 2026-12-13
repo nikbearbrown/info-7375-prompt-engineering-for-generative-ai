@@ -1,0 +1,17 @@
+[ok] Copies -> S2: 14 copies match their originals
+[ok] S1 -> S4, S7: Day 1 hashes and counts: greenhouse/anthropic 677, lever/palantir 304, ashby/linear 33
+[ok] S2, run-level: exit incomplete; every ok body hashes to the trace; usable: ashby/linear, greenhouse/anthropic, lever/palantir
+[ok] S2, board-level: greenhouse/js2-deliberately-missing-board: not checked (not_found); memory unchanged
+S3: parser counts equal the checker's for every usable board
+[ok] S4 -> S5, S6: greenhouse/anthropic new 152 gone 163 still 514; lever/palantir new 22 gone 24 still 280; ashby/linear new 1 gone 4 still 29; excluded: greenhouse/js2-deliberately-missing-board (Day 1: no usable saved response (JS2's Day 1 data has only the three real boards); Day 2: failed (not_found), HTTP 404)
+[ok] S5 -> S10, S11: memory writes v0->v1 (Day 1), v1->v2 (Day 2)
+S6: 57 kept postings -> 45 shortlisted jobs, 225 claims
+[ok] S6 -> S7: every pointer resolves
+[ok] S7 -> S10, S11: every claim has a verdict, every supported one has evidence
+[ok] S7: planted claim X7b: fixture: not supported; real-data: not supported (lever/palantir/ab7e3425-81d5-4705-a7b5-cd60c8a45cdb, [135000, 200000] -> [135000, 210000])
+S8 Worker A: 45 notes; not scored: none
+S9 Worker B: {'accepted': 45, 'rejected': 0, 'not_run': 0}; 45 calls, 75.586 s on the S9 clock
+[ok] S8, S9 -> S10, S11: notes v0 -> v90, 90 accepted writes
+S10: summary.md written
+[ok] S10 -> S11: summary accepted by S11 (58 numbers)
+[ok] S11: planted summary X7: refused; it names new.greenhouse/anthropic (planted 209, true 152)

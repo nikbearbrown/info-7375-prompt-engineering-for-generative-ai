@@ -1,0 +1,24 @@
+{"detail": "memory version 0, 0 records, 0 without provenance", "edge": "S2->S3", "ok": true, "step": "edge", "utc": "2026-11-28T16:56:57Z", "watcher": "AL"}
+{"base_version": 0, "records": 0, "step": "S2", "utc": "2026-11-28T16:56:57Z", "watcher": "AL"}
+{"attempts": 0, "board": "ashby:linear", "count": 33, "http": 200, "observed_utc": "2026-11-17T06:16:31Z", "reason": "", "sha256": "ac2e34215a8b41df85b357494c444e8df2505cc8d762cfd6951d7f9bd2e3d35a", "status": "ok", "step": "S3", "utc": "2026-11-28T16:56:57Z", "watcher": "AL"}
+{"attempts": 0, "board": "ashby:webflow", "count": 28, "http": 200, "observed_utc": "2026-11-17T06:16:31Z", "reason": "", "sha256": "797cbe343992c7acb9bac2bfa95c6d8bf5ebcbff34b96f6e220f3e74211e6c72", "status": "ok", "step": "S3", "utc": "2026-11-28T16:56:57Z", "watcher": "AL"}
+{"attempts": 0, "board": "lever:spotify", "count": 88, "http": 200, "observed_utc": "2026-11-17T06:16:31Z", "reason": "", "sha256": "049f2b93f06a43f468f0818ab28fe3835a599d96170b7f0890dadff97ef85f3d", "status": "ok", "step": "S3", "utc": "2026-11-28T16:56:57Z", "watcher": "AL"}
+{"detail": "ashby:linear: http 200, saved bytes hash/count match", "edge": "S3->S3b", "ok": true, "step": "edge", "utc": "2026-11-28T16:56:57Z", "watcher": "AL"}
+{"detail": "ashby:webflow: http 200, saved bytes hash/count match", "edge": "S3->S3b", "ok": true, "step": "edge", "utc": "2026-11-28T16:56:57Z", "watcher": "AL"}
+{"detail": "lever:spotify: http 200, saved bytes hash/count match", "edge": "S3->S3b", "ok": true, "step": "edge", "utc": "2026-11-28T16:56:57Z", "watcher": "AL"}
+{"detail": "ashby:linear: ok: first complete look: 33 postings", "edge": "S3b->S4", "ok": true, "step": "edge", "utc": "2026-11-28T16:56:57Z", "watcher": "AL"}
+{"detail": "ashby:webflow: ok: first complete look: 28 postings", "edge": "S3b->S4", "ok": true, "step": "edge", "utc": "2026-11-28T16:56:57Z", "watcher": "AL"}
+{"detail": "lever:spotify: ok: first complete look: 88 postings", "edge": "S3b->S4", "ok": true, "step": "edge", "utc": "2026-11-28T16:56:57Z", "watcher": "AL"}
+{"detail": "ashby:linear: 33 records for 33 postings; points sum to score: True", "edge": "S4->S5", "ok": true, "step": "edge", "utc": "2026-11-28T16:56:57Z", "watcher": "AL"}
+{"detail": "ashby:webflow: 28 records for 28 postings; points sum to score: True", "edge": "S4->S5", "ok": true, "step": "edge", "utc": "2026-11-28T16:56:57Z", "watcher": "AL"}
+{"detail": "lever:spotify: 88 records for 88 postings; points sum to score: True", "edge": "S4->S5", "ok": true, "step": "edge", "utc": "2026-11-28T16:56:58Z", "watcher": "AL"}
+{"filter": "1.6", "kept": 2, "records": 149, "step": "S4", "utc": "2026-11-28T16:56:58Z", "watcher": "AL"}
+{"detail": "ashby:linear: new 0 + first observed 33 + relisted 0 + still 0 = 33; not listed 0", "edge": "S5->S6", "ok": true, "step": "edge", "utc": "2026-11-28T16:56:58Z", "watcher": "AL"}
+{"detail": "ashby:webflow: new 0 + first observed 28 + relisted 0 + still 0 = 28; not listed 0", "edge": "S5->S6", "ok": true, "step": "edge", "utc": "2026-11-28T16:56:58Z", "watcher": "AL"}
+{"detail": "lever:spotify: new 0 + first observed 88 + relisted 0 + still 0 = 88; not listed 0", "edge": "S5->S6", "ok": true, "step": "edge", "utc": "2026-11-28T16:56:58Z", "watcher": "AL"}
+{"skipped": "seeded day: no live lookup against saved lists (PLAN §2)", "step": "S6", "utc": "2026-11-28T16:56:58Z", "watcher": "AL"}
+{"detail": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b: summary valid", "edge": "S7->S8", "ok": true, "step": "edge", "utc": "2026-11-28T16:57:03Z", "watcher": "AL"}
+{"detail": "lever:spotify:9899871a-4307-4367-9f74-039569d7a650: summary valid", "edge": "S7->S8", "ok": true, "step": "edge", "utc": "2026-11-28T16:57:07Z", "watcher": "AL"}
+{"detail": "10 claim verdicts, one per claim: True; canary results ['contradicted', 'contradicted']", "edge": "S8->S9", "ok": true, "step": "edge", "utc": "2026-11-28T16:57:07Z", "watcher": "AL"}
+{"base_version": 0, "step": "S9", "upserts": 160, "utc": "2026-11-28T16:57:07Z", "watcher": "AL"}
+{"result": "accepted", "step": "S9", "utc": "2026-11-28T16:57:07Z", "version": 1, "watcher": "AL"}

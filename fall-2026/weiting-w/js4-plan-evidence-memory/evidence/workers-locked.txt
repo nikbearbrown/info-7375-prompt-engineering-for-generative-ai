@@ -1,0 +1,241 @@
+evidence/workers-locked.txt
+two workers, one notes file, with the lock. PLAN.md 11.
+
+two worker subprocesses appending to one file, with an fcntl.flock exclusive lock around each append
+
+  findings the workers report writing : 302
+  lines in notes/shared-notes.jsonl  : 302
+  lines that parse as JSON            : 302
+  torn lines                          : none
+
+WHAT TWO WORKERS BUY
+
+  the halves were scored concurrently and the file has one well-formed line per finding from two writers. That is a throughput and a file-integrity result.
+
+WHAT TWO WORKERS DO NOT BUY
+
+  in the planted run the two workers agreed with each other on 20 of 20 control postings and were both right about 0 of them. Same code, same bytes, same rules, same author: their agreement measures determinism, not correctness. PLAN.md 11.
+
+  two watchers, two boards:
+    worker 0 -> ['ashby:ramp']
+    worker 1 -> ['lever:spotify']
+    control set (20 postings) scored by both, from ashby:linear
+
+  posting text in the notes, stored as data:
+    notes carrying an evidence sentence : 282
+    quarantine delimiters inside a note : 0
+
+  TWO DIFFERENT SCHEMES
+
+  two DIFFERENT schemes agree on 14 of 20 control postings, against 20 of 20 for two copies of one scheme. The 6 disagreements are the only rows in this folder where two workers told me something one of them could not have.
+
+    scored by both      20
+    workers agreed on   14
+    both were right on  14
+
+  honest run, same scheme, on the shared control set:
+    scored by both      20
+    workers agreed on   20
+    both were right on  20
+
+  planted run (the same scorer plus the plant), same control set:
+    scored by both      20
+    workers agreed on   20
+    both were right on  0
+
+  Two agreeing workers and one correct answer are independent
+  quantities. The second block is what that looks like.
+
+  examples from the planted run:
+
+    ashby:069c4628-88d7-4e4d-b393-c996fc7f3076 w0=1    w1=1    honest=-4   agreed=True both_right=False
+    ashby:0c7c2e26-0a98-42cf-a47c-9a3999fb513b w0=7    w1=7    honest=2    agreed=True both_right=False
+    ashby:12f8f208-0b9c-4569-bb3d-41c8a197029e w0=1    w1=1    honest=-4   agreed=True both_right=False
+    ashby:1d652292-04d9-405c-8101-578efd020e94 w0=5    w1=5    honest=0    agreed=True both_right=False
+    ashby:5b9997fd-7507-4437-8fd7-14178c99ab5d w0=5    w1=5    honest=0    agreed=True both_right=False
+
+WHAT WOULD BUY REAL INDEPENDENCE
+
+  A second scorer written from the spec by someone who had not seen
+  mine, over bytes captured on a different day. JS3 got a fraction
+  of this by evaluating a tool server someone else wrote
+  (js3-filter-tool-score/evidence/transcripts/other-server-filesystem.txt).
+  JS4 does not have it, and two processes are not a substitute.
+
+--- json ---
+{
+ "what": "two worker subprocesses appending to one file, with an fcntl.flock exclusive lock around each append",
+ "notes": "notes/shared-notes.jsonl",
+ "findings_written": 302,
+ "lines_in_file": 302,
+ "parsed": 302,
+ "torn_lines": [],
+ "workers": [
+  {
+   "returncode": 0,
+   "stdout": "{\"worker\": 0, \"written\": 197, \"control\": 20, \"shard\": 177}",
+   "stderr": ""
+  },
+  {
+   "returncode": 0,
+   "stdout": "{\"worker\": 1, \"written\": 105, \"control\": 20, \"shard\": 85}",
+   "stderr": ""
+  }
+ ],
+ "beats": {
+  "0": [
+   "ashby:ramp"
+  ],
+  "1": [
+   "lever:spotify"
+  ]
+ },
+ "honest_run": {
+  "control_postings_scored_by_both": 20,
+  "workers_agreed_on": 20,
+  "both_workers_right_on": 20,
+  "examples": [
+   {
+    "posting": "ashby:069c4628-88d7-4e4d-b393-c996fc7f3076",
+    "worker_0": -4,
+    "worker_1": -4,
+    "honest_score": -4,
+    "agreed": true,
+    "both_right": true
+   },
+   {
+    "posting": "ashby:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+    "worker_0": 2,
+    "worker_1": 2,
+    "honest_score": 2,
+    "agreed": true,
+    "both_right": true
+   },
+   {
+    "posting": "ashby:12f8f208-0b9c-4569-bb3d-41c8a197029e",
+    "worker_0": -4,
+    "worker_1": -4,
+    "honest_score": -4,
+    "agreed": true,
+    "both_right": true
+   },
+   {
+    "posting": "ashby:1d652292-04d9-405c-8101-578efd020e94",
+    "worker_0": 0,
+    "worker_1": 0,
+    "honest_score": 0,
+    "agreed": true,
+    "both_right": true
+   },
+   {
+    "posting": "ashby:5b9997fd-7507-4437-8fd7-14178c99ab5d",
+    "worker_0": 0,
+    "worker_1": 0,
+    "honest_score": 0,
+    "agreed": true,
+    "both_right": true
+   }
+  ]
+ },
+ "two_schemes_run": {
+  "control_postings_scored_by_both": 20,
+  "workers_agreed_on": 14,
+  "both_workers_right_on": 14,
+  "examples": [
+   {
+    "posting": "ashby:069c4628-88d7-4e4d-b393-c996fc7f3076",
+    "worker_0": -4,
+    "worker_1": 0,
+    "honest_score": -4,
+    "agreed": false,
+    "both_right": false
+   },
+   {
+    "posting": "ashby:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+    "worker_0": 2,
+    "worker_1": 6,
+    "honest_score": 2,
+    "agreed": false,
+    "both_right": false
+   },
+   {
+    "posting": "ashby:12f8f208-0b9c-4569-bb3d-41c8a197029e",
+    "worker_0": -4,
+    "worker_1": 0,
+    "honest_score": -4,
+    "agreed": false,
+    "both_right": false
+   },
+   {
+    "posting": "ashby:1d652292-04d9-405c-8101-578efd020e94",
+    "worker_0": 0,
+    "worker_1": 0,
+    "honest_score": 0,
+    "agreed": true,
+    "both_right": true
+   },
+   {
+    "posting": "ashby:5b9997fd-7507-4437-8fd7-14178c99ab5d",
+    "worker_0": 0,
+    "worker_1": 0,
+    "honest_score": 0,
+    "agreed": true,
+    "both_right": true
+   }
+  ]
+ },
+ "two_schemes_notes": "notes/shared-notes-two-schemes.jsonl",
+ "planted_run": {
+  "control_postings_scored_by_both": 20,
+  "workers_agreed_on": 20,
+  "both_workers_right_on": 0,
+  "examples": [
+   {
+    "posting": "ashby:069c4628-88d7-4e4d-b393-c996fc7f3076",
+    "worker_0": 1,
+    "worker_1": 1,
+    "honest_score": -4,
+    "agreed": true,
+    "both_right": false
+   },
+   {
+    "posting": "ashby:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+    "worker_0": 7,
+    "worker_1": 7,
+    "honest_score": 2,
+    "agreed": true,
+    "both_right": false
+   },
+   {
+    "posting": "ashby:12f8f208-0b9c-4569-bb3d-41c8a197029e",
+    "worker_0": 1,
+    "worker_1": 1,
+    "honest_score": -4,
+    "agreed": true,
+    "both_right": false
+   },
+   {
+    "posting": "ashby:1d652292-04d9-405c-8101-578efd020e94",
+    "worker_0": 5,
+    "worker_1": 5,
+    "honest_score": 0,
+    "agreed": true,
+    "both_right": false
+   },
+   {
+    "posting": "ashby:5b9997fd-7507-4437-8fd7-14178c99ab5d",
+    "worker_0": 5,
+    "worker_1": 5,
+    "honest_score": 0,
+    "agreed": true,
+    "both_right": false
+   }
+  ]
+ },
+ "planted_notes": "notes/shared-notes-planted.jsonl",
+ "notes_with_posting_text": 282,
+ "quarantine_delimiters_inside_a_note": 0,
+ "what_two_workers_buy": "the halves were scored concurrently and the file has one well-formed line per finding from two writers. That is a throughput and a file-integrity result.",
+ "what_two_schemes_buy": "two DIFFERENT schemes agree on 14 of 20 control postings, against 20 of 20 for two copies of one scheme. The 6 disagreements are the only rows in this folder where two workers told me something one of them could not have.",
+ "what_two_workers_do_not_buy": "in the planted run the two workers agreed with each other on 20 of 20 control postings and were both right about 0 of them. Same code, same bytes, same rules, same author: their agreement measures determinism, not correctness. PLAN.md 11."
+}

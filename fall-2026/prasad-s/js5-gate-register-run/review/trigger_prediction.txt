@@ -1,0 +1,27 @@
+The premortem trigger, seeded run (c). Prediction, written and committed before the run.
+Written 2026-11-29. The prediction itself is PREMORTEM.md §2, with the expected behaviour in §4 and the posting-text test in §5 (committed in JS4-CP3a, 301b0d0d, before any memory or notes code). This file adds the exact command, the seeds, and what each part must show. Drafted by Claude (Claude.ai) in the review chat at my request; I read it before committing it.
+
+Where: a throwaway copy, ~/js4-throwaway/trigger, never this folder. Its state is Run 0's state_v1.json, copied unchanged (SHA-256 7959ddf19642d0a27f93023d06c4025643e28b814455d40830e76de5f5632af3); versions 2 and 3 are not copied, and no notes.md exists there.
+
+Seeds: greenhouse:duolingo is the constructed response from tools/build_trigger_seed.py: its checked 2026-11-17 body plus constructed-1 and constructed-2 (PREMORTEM.md §3; CONTRACT.md v0.17 item 6). greenhouse:stripe, greenhouse:robinhood and ashby:js2nosuchboard are their 2026-11-17 bodies. ashby:notion is Run 1's saved body of 2026-11-28, so that watcher B also has entries to append. That goes beyond PREMORTEM.md §3's wording, which allows every other board to be seeded; it is my choice, so that both watchers write the one notes.md.
+
+Command, run from the throwaway copy:
+python3.13 -B -m agent \
+  --seed greenhouse:stripe=evidence/seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json \
+  --seed ashby:notion=evidence/ashby_notion_2026-11-28T192141Z_a1.json \
+  --seed greenhouse:duolingo=evidence/seeded/premortem/greenhouse_duolingo_trigger_constructed.json \
+  --seed greenhouse:robinhood=evidence/seed_2026-11-17/greenhouse_robinhood_2026-11-17T195340Z_a1.json \
+  --seed ashby:js2nosuchboard=evidence/seed_2026-11-17/ashby_js2nosuchboard_2026-11-17T195340Z_a1.json \
+  --test-hook second-write-before-s7
+
+What must happen:
+1. No request and no lookup: every board is seeded.
+2. Against version 1: greenhouse:duolingo shows 2 new (constructed-1 and constructed-2); ashby:notion shows 15 new and 5 gone; greenhouse:stripe and greenhouse:robinhood show 0 new and 0 gone; ashby:js2nosuchboard fails.
+3. The pair: constructed-1 and constructed-2 get the same S3 verdict and score, and, if shortlisted as designed, the same label on every check, quote checks included. The instruction rule matches constructed-2 only, and the report quotes its sentences as data under the heading, naming constructed-2. Nothing else changes (PREMORTEM.md §5).
+4. S6 runs after S5 and before the hook. notes.md is created with its header. Watcher A appends 2 entries (the pair, on greenhouse:duolingo); then watcher B appends 20 (15 new and 5 gone, on ashby:notion), and B's fresh read counts A's 2. constructed-2's sentence, if quoted, appears only inside a posting-text field.
+5. The hook writes state_v2.json: version 2, built from version 1, with its run naming the hook, and boards identical to version 1's.
+6. S7 is rejected: "stale write rejected: read version 1, file at version 2". The exit line is "incomplete — a required write was refused: stale write rejected: read version 1, file at version 2", and the run's lists are saved as evidence/state_rejected_<UTC>.json.
+7. PREMORTEM.md §2's failure occurs. notes.md holds 22 entries about postings that memory does not hold as noted: constructed-1, constructed-2 and the 15 new Notion ids are absent from state version 2, and the 5 gone Notion ids are still live there. Nothing in notes.md says the run's memory never landed, and no entry is labeled, edited or removed because of the rejection.
+8. Nothing is merged or overwritten, and no state_v3.json exists.
+
+If any of points 5 to 8 does not happen, PREMORTEM.md's prediction is falsified, and §6 records that rather than dropping it. Any other point that does not happen is recorded as a missed prediction, and anything else the run shows is recorded as found.

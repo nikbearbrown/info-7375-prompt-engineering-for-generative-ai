@@ -1,0 +1,22 @@
+Run 1: the first live run. Prediction, written and committed before the run.
+Written 2026-11-28. Drafted by Claude (Claude.ai) in the review chat at my request, from PLAN.md v2.1 §0, §4 and §5, GATE.md v0.6, CONTRACT.md v0.13–v0.16 and EVIDENCE_MATRIX.md v1.3; I read it before committing it.
+
+Where: this folder, against the real state: state/state_v1.json (Run 0, JS4-CP10), built from the 2026-11-17 bodies. Every board is fetched live. Nothing is seeded, and no test hook or planted step is used.
+
+Command, run from this folder:
+python3.13 -B -m agent
+
+The counts cannot be predicted: eleven days have passed since 2026-11-17. What must hold:
+1. All five boards are attempted with the honest User-Agent, inside GATE.md §2's budgets: at most 10 requests (5 if no board needs a retry), 60 seconds and 12 lookups. The report names GATE.md v0.6, CONTRACT.md v0.16, PLAN.md v2.1 and EVIDENCE_MATRIX.md v1.3.
+2. ashby:js2nosuchboard fails with its 404, so the run ends "finished — with failures". Any other failed board is recorded as found.
+3. On every other board, fetched equals new plus still live, and gone counts only ids that were live in version 1 and are absent from a full response. No board is in suspected partial drop unless fewer than half of its live ids came back.
+4. If there is any Greenhouse claim to look up, the two controls run first, on greenhouse:stripe: the fake id 999999999 comes back not found, and the first unsealed id in Stripe's list comes back found. If either control fails, every Greenhouse liveness claim is list-only, and the result records that.
+5. After the controls, the lookups go, in order, to new shortlisted Greenhouse postings, then Greenhouse ids gone in this run, then other new Greenhouse postings, until 12 lookups or the clock run out. A lookup that disagrees with the list makes that flag disputed, and no lookup is retried.
+6. S5's recount supports every count in the draft. Any contradicted claim is withdrawn, listed with both values, and recorded as found.
+7. The state is written as version 2, read from version 1. Every (board, id) in version 1 is still in version 2; new ids are added with this run's responses as their source; gone ids keep their entries, flagged gone. No id is removed.
+8. Ashby liveness claims are list-only. A Greenhouse liveness claim is stated as fact only when a lookup supported it; otherwise it is labeled.
+9. Every live response is saved under evidence/ with a sidecar. The board bodies stay out of git (CP10's .gitignore rule), and their sidecars carry their SHA-256.
+10. No sealed id occurs in state version 2, in this run's trace, draft, checks file or report, or in any lookup's saved response.
+11. The shortlist may be empty: FILTER v2 kept 2 of 1,298 postings in JS3. Whatever it does shortlist gets every span check and both quote checks.
+
+Any point above that does not happen is recorded as a missed prediction, and anything else the run shows is recorded as found.

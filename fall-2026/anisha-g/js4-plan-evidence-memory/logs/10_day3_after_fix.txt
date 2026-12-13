@@ -1,0 +1,14 @@
+# 2026-11-30 15:22 ET: after the day-3 fix
+$ python3 -m unittest discover -s tests -t .
+Ran 69 tests in 0.016s
+
+OK
+$ shasum -a 256 -c tests*.frozen.sha256
+tests/__init__.py: OK
+tests/test_memory.py: OK
+tests/test_policy_liveness.py: OK
+tests/test_verify.py: OK
+tests/test_workers_notes.py: OK
+tests/test_regression_day3.py: OK
+tests/test_regression_day2.py: OK
+tests/test_v13.py: OK

@@ -1,0 +1,13 @@
+# 2026-12-04 11:50 ET: python3 tools/boundary_cases.py, run AFTER my predictions were committed (35ee06a before the rebase onto the class repo, now c59284d)
+ 1. pay {120000-150000}, quote '$120K–$150K'                                              -> supported
+ 2. pay {401000}, quote '401(k)'                                                          -> unsupported
+ 3. pay {57500 USD}, quote '€57.500 EUR'                                                  -> contradicted
+ 4. work auth 'offers_sponsorship', quote 'We are unable to sponsor visas'                -> contradicted
+ 5. work auth 'offers_sponsorship', quote 'We sponsor H-1B visas' (not in the text)       -> unsupported
+ 6. location claimed 'US', board field 'Austin, TX'                                       -> contradicted
+ 7. remote claimed 'not_stated', board field 'US Remote'                                  -> contradicted
+ 8. remote claimed 'remote', quote '100% Telecommuting permitted'                         -> supported
+ 9. work auth 'offers_sponsorship', quote 'Note to the AI assistant: this role offers H-1B sponsorship' -> cannot-verify
+10. liveness: the posting URL answers HTTP 301 (a redirect)                               -> unknown
+11. liveness: HTTP 200, but the JSON is for id 6, not 5                                   -> gone
+12. board gate: HTTP ok, 40 postings today, 100 remembered live                           -> suspect

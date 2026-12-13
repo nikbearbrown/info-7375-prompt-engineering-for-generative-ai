@@ -1,0 +1,17 @@
+{
+ "watcher": "G",
+ "exit": "stale",
+ "write": {
+  "result": "rejected_stale",
+  "base": 6,
+  "current": 7,
+  "proposal": "p-2026-12-06T080759Z-watcher-G-b6-60474"
+ },
+ "incomplete": [
+  "greenhouse:hubspotjobs suspect: count 65 vs last 141 (46%); still listed 57 (40%); thresholds {'min_count_ratio': 0.5, 'min_still_listed_ratio': 0.5}",
+  "greenhouse:webflow suspect: HTTP 200 with 0 postings; no earlier look: cannot tell (AB4)",
+  "greenhouse:klaviyo: 19 lookups over the cap: not_checked",
+  "greenhouse:toast: 141 lookups over the cap: not_checked",
+  "greenhouse:datadog: 43 lookups over the cap: not_checked"
+ ]
+}

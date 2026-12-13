@@ -1,0 +1,16 @@
+1. Fresh is not true: memory said Stripe 5601879 (Data Scientist) was listed on 11-08.
+   Check said: contradicted (absent from list and detail returned HTTP 404)
+   Raw detail response today: 404 {"status":404,"error":"Job not found"}
+   Is 5601879 in today's Stripe list? False
+
+2. Control: Stripe 5416444. Check said: supported (listed at fetched_at; control returned the same ID)
+   Raw detail response: 200 id in body: 5416444
+
+3. Pay, Stripe 8421452. Check said: insufficient (no dollar range in raw posting text) Raw text:
+   rastructure-as-code (Terraform); Python; and Databases including Postgres and AWS Aurora. Salary: $193,149.00 - $285,600.00/yr. This salary range represents the base salary range for the
+
+4. Remote, OpenAI 26cfb873. Check said: insufficient (workplaceType and isRemote disagree) Raw fields:
+   workplaceType = 'Hybrid'  isRemote = True
+
+5. Work authorization: JS4 phrase list hit in 'Support Delivery Lead, Government'. Raw text:
+   mployees. To comply with a U.S. government contract, applicants for this position must be U.S. citizens, U.S. nationals, or U.S. persons (i.e., U.S. lawful permanent residents, refugees, and as

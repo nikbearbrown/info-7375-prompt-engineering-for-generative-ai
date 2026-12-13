@@ -1,0 +1,7 @@
+$ python3 -m js4.memory log    # run 2026-11-28T17:51:48Z
+2026-11-28T16:57:07Z  watcher-AL         read v0 current v0  accepted        1
+2026-11-28T16:57:31Z  watcher-G          read v0 current v1  rejected_stale  p-2026-11-28T165731Z-watcher-G-b0-65614
+2026-11-28T16:57:32Z  coordinator-S9b    read v1 current v1  accepted        2
+2026-11-28T17:01:38Z  watcher-AL         read v2 current v2  accepted        3
+2026-11-28T17:01:59Z  watcher-G          read v2 current v3  rejected_stale  p-2026-11-28T170159Z-watcher-G-b2-66164
+2026-11-28T17:01:59Z  coordinator-S9b    read v3 current v3  accepted        4

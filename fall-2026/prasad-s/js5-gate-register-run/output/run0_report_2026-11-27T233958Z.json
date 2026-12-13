@@ -1,0 +1,63 @@
+{
+  "run": "run0 (seeded, 2026-11-17 bodies)",
+  "run_at": "2026-11-27T23:39:58+00:00",
+  "requests": 0,
+  "checked": [
+    "ashby_js2nosuchboard_2026-11-17T195340Z_a1.json",
+    "ashby_js2nosuchboard_2026-11-17T195340Z_a1.json.sidecar.json",
+    "ashby_notion_2026-11-17T195340Z_a1.json",
+    "ashby_notion_2026-11-17T195340Z_a1.json.sidecar.json",
+    "greenhouse_duolingo_2026-11-17T195340Z_a1.json",
+    "greenhouse_duolingo_2026-11-17T195340Z_a1.json.sidecar.json",
+    "greenhouse_robinhood_2026-11-17T195340Z_a1.json",
+    "greenhouse_robinhood_2026-11-17T195340Z_a1.json.sidecar.json",
+    "greenhouse_stripe_2026-11-17T195339Z_a1.json",
+    "greenhouse_stripe_2026-11-17T195339Z_a1.json.sidecar.json"
+  ],
+  "boards": [
+    {
+      "board": "ashby:js2nosuchboard",
+      "file": "seed_2026-11-17/ashby_js2nosuchboard_2026-11-17T195340Z_a1.json",
+      "status": 404,
+      "result": "failed",
+      "reason": "HTTP 404 in the 2026-11-17 run: no section"
+    },
+    {
+      "board": "ashby:notion",
+      "file": "seed_2026-11-17/ashby_notion_2026-11-17T195340Z_a1.json",
+      "status": 200,
+      "result": "ok",
+      "fetched": 164,
+      "baseline": true
+    },
+    {
+      "board": "greenhouse:duolingo",
+      "file": "seed_2026-11-17/greenhouse_duolingo_2026-11-17T195340Z_a1.json",
+      "status": 200,
+      "result": "ok",
+      "fetched": 59,
+      "baseline": true
+    },
+    {
+      "board": "greenhouse:robinhood",
+      "file": "seed_2026-11-17/greenhouse_robinhood_2026-11-17T195340Z_a1.json",
+      "status": 200,
+      "result": "ok",
+      "fetched": 163,
+      "baseline": true
+    },
+    {
+      "board": "greenhouse:stripe",
+      "file": "seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json",
+      "status": 200,
+      "result": "ok",
+      "fetched": 779,
+      "baseline": true
+    }
+  ],
+  "state": {
+    "read_version": 0,
+    "written": "state/state_v1.json"
+  },
+  "report_file": "output/run0_report_2026-11-27T233958Z.json"
+}
