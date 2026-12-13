@@ -4,7 +4,7 @@
 
 ## My prediction (before the review): what will a reviewer find?
 
-____________
+A reviewer will ask how much of the decision making was done by me. (Something which the TA also pointed out in JS4.) Whilst I have used verbatim my ‘controlled failure’ prediction (from the choices given by Claude), decisions (both in APPROVAL.md and in the register) are my own – even when Claude wrote them. Again however, it is difficult to check this solely from looking at the packet.
 
 ## The reviewer and the findings
 
