@@ -12,7 +12,11 @@ check reads, so a quote found there can always be placed in a block.
 - find_block() is the block where a quote starts; sentence_of() reads the quote's sentence
   within its block. A sentence ends at ".", "!" or "?" followed by a space or by the end of the
   block (Claude Code's reading: so "3.5 years" and "Python 3.10" do not end one), and always at
-  the end of its block, so a "preferred" in one bullet never reaches the next."""
+  the end of its block, so a "preferred" in one bullet never reaches the next.
+- is_heading() and heading_above() (Task 3): a heading is an h1-h6 block, a block whose text is
+  all bold, or a block of at most 8 words ending in ":". A section title a board writes as plain
+  text, without bold or a colon, is not seen as a heading (the same limit as the carried
+  jobwatch/experience.py reader)."""
 
 import bisect
 import re
@@ -27,6 +31,7 @@ BOUNDARY_TAGS = BLOCK_TAGS | BREAK_TAGS | frozenset("ul ol dl tr table section a
                                                     "blockquote".split())
 HEADING_TAGS = frozenset("h1 h2 h3 h4 h5 h6".split())
 BOLD_TAGS = frozenset(("strong", "b"))
+HEADING_MAX_WORDS = 8
 _SENTENCE_END = re.compile(r"[.!?](?=\s|$)")
 
 
@@ -138,3 +143,18 @@ def sentence_of(block_text, quote):
         start = end.end()
     found = _SENTENCE_END.search(text, at + len(wanted) - 1)
     return text[start:found.end() if found else len(text)].strip()
+
+
+def is_heading(block):
+    """True for an h1-h6 block, a block whose text is all bold, and a block of at most 8 words
+    ending in ":"."""
+    return (block.tag in HEADING_TAGS or block.bold
+            or (block.text.endswith(":") and len(block.text.split()) <= HEADING_MAX_WORDS))
+
+
+def heading_above(blocks_, index):
+    """The text of the nearest heading before the block at `index`, or None."""
+    for block in reversed(blocks_[:index]):
+        if is_heading(block):
+            return block.text
+    return None

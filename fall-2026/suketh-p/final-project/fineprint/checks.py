@@ -12,11 +12,12 @@ A record Claude proposes counts only when it passes all of these, checked by cod
 A record that passes may still carry flags, for decide (fineprint/decide.py) to read:
 
 - Rule 3, the student's: "A preference can never rule Alex out. That applies when the word
-  "preferred" appears in the sentence or in the heading above it." A required record whose
-  quote's sentence has a word of RULE3_WORDS (whole words, case ignored) gets FLAG_PREFERRED. The
-  sentence is read within the quote's block (fineprint/text.py), so a "preferred" in one bullet
-  never reaches the next. RULE3_WORDS is rule 3's one word; the student's premortem expects a
-  "Nice to have" heading to slip past it.
+  "preferred" appears in the sentence or in the heading above it." A required record gets
+  FLAG_PREFERRED when a word of RULE3_WORDS (whole words, case ignored) is in its quote's sentence
+  or in the nearest heading above its quote (fineprint/text.py, is_heading). The sentence is read
+  within the quote's block, so a "preferred" in one bullet never reaches the next. RULE3_WORDS is
+  rule 3's one word, as the student wrote it: this is the "Nice to have" version of Task 3, so a
+  "Nice to have" heading slips past it, as the student's premortem predicts.
 - A non-US location record gets FLAG_US_LISTED when the posting's location field names a US place
   (the main session's review of the plan, focus 6): INTERFACE.md's country is one value, so a
   reply could quote the London half of "San Francisco, CA; London, UK". A false alarm only sends
@@ -26,7 +27,7 @@ The check never decides anything about Alex: that is decide's work, by the stude
 
 import re
 
-from fineprint.text import blocks, find_block, sentence_of, spanned_text
+from fineprint.text import blocks, find_block, heading_above, sentence_of, spanned_text
 from fineprint.tools import shape_problems
 from jobwatch.evidence import plain, quote_found
 from jobwatch.location import US_STATES
@@ -68,12 +69,16 @@ def has_rule3_word(text):
 
 
 def rule3_wording(markup, quote):
-    """True when rule 3 applies to the quote: its sentence has a word of RULE3_WORDS."""
+    """True when rule 3 applies to the quote: a word of RULE3_WORDS is in its sentence or in the
+    nearest heading above it."""
     posting_blocks = blocks(markup)
     index = find_block(posting_blocks, quote)
     if index is None:
         return False
-    return has_rule3_word(sentence_of(spanned_text(posting_blocks, index, quote), quote))
+    if has_rule3_word(sentence_of(spanned_text(posting_blocks, index, quote), quote)):
+        return True
+    heading = heading_above(posting_blocks, index)
+    return heading is not None and has_rule3_word(heading)
 
 
 def _years(record):
