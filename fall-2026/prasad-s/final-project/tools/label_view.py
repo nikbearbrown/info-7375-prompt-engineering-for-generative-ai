@@ -1,32 +1,49 @@
-"""JS3 labeling viewer: JS3's held-out postings, one at a time, for hand labels.
+"""Labeling viewer: a sealed set's postings, one at a time, for hand labels.
 
 FILTER.md v1 §2 (the posting's own text) and §5 (hand verdicts); SEAL.md v1.3
-§§1, 6, 7, 8. Run from the JS3 folder:
+§§1, 6, 7, 8 and the 2026-12-13 amendment; FINAL_CONTRACT.md §5, §6. Run from
+the project folder:
 
-    python3.13 tools/label_view.py list
-    python3.13 tools/label_view.py show N
-    python3.13 tools/label_view.py template > PATH
-    python3.13 tools/label_view.py check PATH
+    python3.13 tools/label_view.py [--set js3|final] list
+    python3.13 tools/label_view.py [--set js3|final] show N
+    python3.13 tools/label_view.py [--set js3|final] template > PATH
+    python3.13 tools/label_view.py [--set js3|final] check PATH
 
-show prints a posting's board key and id, then its title, location and text,
-cleaned as FILTER.md F1 says, and nothing else: no rule verdict, score,
-condition, skill match, highlight, group, rank, URL, date, department or
-compensation. Only JS3's held-out set can be shown: since SEAL.md §8 that is
-vault/js3_heldout_ids_v2.tsv. The final's set never is (SEAL.md §1, §7), and
-neither is the exposed set, vault/js3_heldout_ids.tsv (the first JS3 set,
-retired by §8). Every command reads all three files and refuses if any two
-share a posting. The tool never writes a file.
+--set comes before the command. Without it, or with --set js3, the tool is
+JS3's viewer, unchanged: the set shown is JS3's held-out set, since SEAL.md §8
+vault/js3_heldout_ids_v2.tsv (30 postings, positions 1-30).
+
+--set final is the final's mode (SEAL.md amendment 2026-12-13, which allows
+the final's set to be opened once, for labeling). Before it reads anything
+else, it checks vault/final_heldout_ids.tsv against the SHA-256 recorded in
+vault/final_heldout_ids.sha256 (one line, "<sha256>  vault/final_heldout_ids.tsv")
+and, on a mismatch, every command prints one fixed refusal line and exits 1.
+The set shown is the final's set (20 postings, positions 1-20, rank order
+across both groups); JS3's set and the exposed set are never shown in it.
+template and check use JS3 mode's file format and verdict words; check also
+refuses a posting named on two lines.
+
+In either mode, show prints a posting's board key and id, then its title,
+location and text, cleaned as FILTER.md F1 says, and nothing else: no rule
+verdict, score, condition, skill match, highlight, group, rank, URL, date,
+department or compensation. The exposed set, vault/js3_heldout_ids.tsv (the
+first JS3 set, retired by §8), is never shown, and in JS3 mode neither is the
+final's set (SEAL.md §1, §7). Every command reads all three set files, checks
+every rank, and refuses if any two share a posting. The tool never writes a
+file.
 
 No message contains a posting id, a board key next to a position, or a
 repeated argument: error and check messages get pasted into chats, and
-SEAL.md v1.5 §8 keeps the v2 set out of them. Ids appear only in list's
-output, in show's posting lines, and in template's rows (the labels file
-itself, which stays in ~/js3-vault/).
+SEAL.md v1.5 §8 keeps the sealed sets out of them. check names lines and
+positions only, never a cell. Ids appear only in list's output, in show's
+posting lines, and in template's rows (the labels file itself, which stays
+in ~/js3-vault/ or, for the final, ~/final-vault/).
 
 Standard library only.
 """
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -47,6 +64,13 @@ VERDICTS = ("worth", "not_worth", "unclear")  # FILTER.md §5
 PARTS = ("role", "level", "location")  # FILTER.md §5, "How the three parts combine"
 MISSING = "(missing)"
 WRAP = 100
+
+# Final mode (SEAL.md amendment 2026-12-13; FINAL_CONTRACT.md §5, §6).
+FINAL_SIZE = 20  # SEAL.md §4: the final's set is 15 product + 5 other
+FINAL_HASH_FILE = "final_heldout_ids.sha256"
+SEAL_MISMATCH = (f"refused: {seal_draw.VAULT}/{seal_draw.FINAL_FILE} does not match "
+                 f"{seal_draw.VAULT}/{FINAL_HASH_FILE}; final mode does not run")
+_HASH_LINE = re.compile(r"([0-9a-f]{64})  (\S+)")
 
 _TAG = re.compile(r"<[^>]*>")
 _WHITESPACE = re.compile(r"\s+")
@@ -134,6 +158,67 @@ def position_of(arg, js3, final, exposed):
                     f"the final's set or the exposed set")
 
 
+# ---------------------------------------------------------------- final mode: the seal and the set
+
+def check_final_seal(root):
+    """Refuse unless vault/final_heldout_ids.tsv hashes to the value in vault/final_heldout_ids.sha256.
+
+    Runs before anything else in final mode. The hash file must be one line in
+    shasum's format naming exactly the sealed file. A mismatch, or a sealed
+    file that cannot be read, gives the one fixed SEAL_MISMATCH line.
+    """
+    vault = Path(root) / seal_draw.VAULT
+    shown_hash = f"{seal_draw.VAULT}/{FINAL_HASH_FILE}"
+    sealed_name = f"{seal_draw.VAULT}/{seal_draw.FINAL_FILE}"
+    try:
+        lines = (vault / FINAL_HASH_FILE).read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError) as exc:
+        raise ViewError(f"refused: cannot read {shown_hash} ({type(exc).__name__}); final mode does not run") from exc
+    match = _HASH_LINE.fullmatch(lines[0]) if len(lines) == 1 else None
+    if match is None or match.group(2) != sealed_name:
+        raise ViewError(f"refused: {shown_hash} is not one line \"<sha256>  {sealed_name}\"; final mode does not run")
+    try:
+        actual = hashlib.sha256((vault / seal_draw.FINAL_FILE).read_bytes()).hexdigest()
+    except OSError as exc:
+        raise ViewError(SEAL_MISMATCH) from exc
+    if actual != match.group(1):
+        raise ViewError(SEAL_MISMATCH)
+
+
+def load_final_sets(root):
+    """(the final's set as [(board, id)] in position order, JS3's set, the exposed set), the last two as {(board, id)}.
+
+    The seal check comes first. Then every guard of load_sets runs unchanged
+    (headers, recomputed ranks, JS3's set size, no posting in two sets), and
+    the final's set must hold FINAL_SIZE postings. Positions follow the rank
+    column, lowest first, across both groups, as in JS3 mode.
+    """
+    check_final_seal(root)
+    js3, _final, exposed = load_sets(root)
+    name = f"{seal_draw.VAULT}/{seal_draw.FINAL_FILE}"
+    final_rows = read_seal_file(Path(root) / seal_draw.VAULT / seal_draw.FINAL_FILE, name)
+    if len(final_rows) != FINAL_SIZE:
+        raise ViewError(f"{name} holds {len(final_rows)} postings; SEAL.md §4 says {FINAL_SIZE}")
+    return [(b, i) for _, b, i in sorted(final_rows)], set(js3), exposed
+
+
+def final_position_of(arg, final, js3, exposed):
+    """In final mode, show takes a position 1-20 and nothing else. A refusal never repeats the argument."""
+    if _DIGITS.fullmatch(arg) and 1 <= int(arg) <= FINAL_SIZE:
+        return int(arg)
+    if any(arg == posting_id for _, posting_id in js3):
+        raise ViewError(f"refused: the argument is an id in JS3's set, which is not shown in final mode; "
+                        f"show takes a position 1-{FINAL_SIZE} (see list)")
+    if any(arg == posting_id for _, posting_id in exposed):
+        raise ViewError(f"refused: the argument is an id in the exposed set, the first JS3 set, retired by "
+                        f"SEAL.md §8; show takes a position 1-{FINAL_SIZE} (see list)")
+    if any(arg == posting_id for _, posting_id in final):
+        raise ViewError(f"refused: the argument is an id in the final's set; show takes a position "
+                        f"1-{FINAL_SIZE} (see list), not an id")
+    raise ViewError(f"refused: the argument is not a position 1-{FINAL_SIZE}, and not an id in the final's set, "
+                    f"JS3's set or the exposed set")
+
+
 # ---------------------------------------------------------------- the posting's own text (FILTER.md §2, F1)
 
 def _ats(board):
@@ -181,13 +266,14 @@ def clean_text(board, job):
     return _collapse(job.get("descriptionPlain"))  # §4 step 4 only
 
 
-def find_job(root, corpus, board, posting_id):
+def find_job(root, corpus, board, posting_id, set_name="JS3's set"):
     """The copy of (board, id) from the latest corpus file that has it (FILTER.md §3).
 
     Files are taken in UTC order, stable on CORPUS order, and a later copy
     replaces an earlier one, as in seal_draw.load_corpus. Every corpus file is
     read and checked with seal_draw.read_corpus_file, so a missing or
-    unparseable file stops the run and is named (FILTER.md §3).
+    unparseable file stops the run and is named (FILTER.md §3). set_name only
+    words the refusal for a posting that is in no corpus file.
     """
     latest = None
     for entry_board, rel, _utc in sorted(corpus, key=lambda entry: entry[2]):
@@ -201,7 +287,7 @@ def find_job(root, corpus, board, posting_id):
             if job_id == posting_id:
                 latest = job
     if latest is None:
-        raise ViewError("a posting in JS3's set is not in the corpus")
+        raise ViewError(f"a posting in {set_name} is not in the corpus")
     return latest
 
 
@@ -226,13 +312,33 @@ def show_lines(board, posting_id, job):
 
 # ---------------------------------------------------------------- labels file (FILTER.md §5)
 
+_EXPOSED_ROW = "names an id in the exposed set (the first JS3 set, SEAL.md §8)"
+
+
 def check_labels(text, js3, final, exposed):
-    """Every problem in a filled labels file. A problem never quotes a cell."""
+    """Every problem in a filled labels file for JS3's set. A problem never quotes a cell."""
+    return _label_problems(text, js3, SET_SIZE, "JS3's set",
+                           ((final, "names an id in the final's set"), (exposed, _EXPOSED_ROW)),
+                           repeated_posting=False)
+
+
+def check_final_labels(text, final, js3, exposed):
+    """Every problem in a filled labels file for the final's set: JS3 mode's checks, plus a posting
+    named on two lines. A problem names lines and positions only, never a cell."""
+    return _label_problems(text, final, FINAL_SIZE, "the final's set",
+                           ((js3, "names an id in JS3's set"), (exposed, _EXPOSED_ROW)),
+                           repeated_posting=True)
+
+
+def _label_problems(text, shown, size, set_name, others, repeated_posting):
+    """shown is the set being labeled, in position order, and size its positions' upper bound; others are
+    (set, problem) for the other two sets. Every position 1..len(shown) needs a row."""
     problems = []
     lines = [line.rstrip("\r") for line in text.split("\n")]
     if lines[0] != "\t".join(LABEL_HEADER):
         problems.append("line 1: the header is not " + ", ".join(LABEL_HEADER))
     first_line = {}
+    posting_line = {}
     for number, line in enumerate(lines[1:], start=2):
         if line == "":
             continue
@@ -243,8 +349,8 @@ def check_labels(text, js3, final, exposed):
                             f"(a tab inside evidence makes extra columns)")
             continue
         position, board, posting_id, verdict, parts, evidence = cells
-        if not (_DIGITS.fullmatch(position) and 1 <= int(position) <= SET_SIZE):
-            problems.append(f"{where}: position is not a whole number 1-{SET_SIZE}")
+        if not (_DIGITS.fullmatch(position) and 1 <= int(position) <= size):
+            problems.append(f"{where}: position is not a whole number 1-{size}")
         else:
             p = int(position)
             where = f"line {number} (position {p})"
@@ -252,13 +358,18 @@ def check_labels(text, js3, final, exposed):
                 problems.append(f"{where}: position {p} is already on line {first_line[p]}")
             else:
                 first_line[p] = number
-            if (board, posting_id) != js3[p - 1]:
-                if (board, posting_id) in final:
-                    problems.append(f"{where}: names an id in the final's set")
-                elif (board, posting_id) in exposed:
-                    problems.append(f"{where}: names an id in the exposed set (the first JS3 set, SEAL.md §8)")
+            if (board, posting_id) != shown[p - 1]:
+                other = next((problem for keys, problem in others if (board, posting_id) in keys), None)
+                if other is not None:
+                    problems.append(f"{where}: {other}")
                 else:
-                    problems.append(f"{where}: board_key and id do not match JS3's set at this position")
+                    problems.append(f"{where}: board_key and id do not match {set_name} at this position")
+        if repeated_posting:
+            key = (board, posting_id)
+            if key in posting_line:
+                problems.append(f"{where}: this posting is already on line {posting_line[key]}")
+            else:
+                posting_line[key] = number
         if verdict not in VERDICTS:
             problems.append(f"{where}: verdict is not one of {', '.join(VERDICTS)}")
         elif verdict == "worth":
@@ -273,7 +384,7 @@ def check_labels(text, js3, final, exposed):
                 problems.append(f"{where}: parts lists a part twice")
         if not evidence.strip():
             problems.append(f"{where}: evidence is empty")
-    for p in range(1, len(js3) + 1):
+    for p in range(1, len(shown) + 1):
         if p not in first_line:
             problems.append(f"position {p}: no row")
     return problems
@@ -310,6 +421,38 @@ def cmd_check(root, path, out):
     return 1 if problems else 0
 
 
+def _read_labels(path):
+    try:
+        return Path(path).read_text(encoding="utf-8-sig")  # read only; a spreadsheet's BOM is allowed
+    except (OSError, UnicodeDecodeError) as exc:
+        raise ViewError(f"cannot read the labels file ({type(exc).__name__})") from exc  # PATH is not repeated
+
+
+def cmd_final_list(root, out):
+    final, _, _ = load_final_sets(root)
+    out.write("".join(f"{p}\t{board}\t{posting_id}\n" for p, (board, posting_id) in enumerate(final, start=1)))
+
+
+def cmd_final_show(root, corpus, arg, out):
+    final, js3, exposed = load_final_sets(root)
+    board, posting_id = final[final_position_of(arg, final, js3, exposed) - 1]
+    job = find_job(root, corpus, board, posting_id, set_name="the final's set")
+    out.write("\n".join(show_lines(board, posting_id, job)) + "\n")
+
+
+def cmd_final_template(root, out):
+    final, _, _ = load_final_sets(root)
+    rows = [f"{p}\t{board}\t{posting_id}\t\t\t" for p, (board, posting_id) in enumerate(final, start=1)]
+    out.write("\n".join(["\t".join(LABEL_HEADER)] + rows) + "\n")
+
+
+def cmd_final_check(root, path, out):
+    final, js3, exposed = load_final_sets(root)
+    problems = check_final_labels(_read_labels(path), final, js3, exposed)
+    out.write("ok\n" if not problems else "\n".join(problems) + "\n")
+    return 1 if problems else 0
+
+
 class _UsageError(Exception):
     pass
 
@@ -324,18 +467,23 @@ class _Parser(argparse.ArgumentParser):
         raise _UsageError()
 
 
-USAGE = "label_view.py list | show N | template | check PATH"
+USAGE = "label_view.py list | show N | template | check PATH"  # unchanged: a JS3 test pins it
+SETS = ("js3", "final")
 
 
 def main(argv=None, root=seal_draw.JS3_ROOT, corpus=seal_draw.CORPUS, out=None, err=None):
     out = out or sys.stdout
     err = err or sys.stderr
-    parser = _Parser(prog="label_view.py",
-                     description="Show JS3's held-out postings for hand labels (FILTER.md §5).")
+    parser = _Parser(prog="label_view.py", allow_abbrev=False,
+                     description="Show a sealed set's postings for hand labels (FILTER.md §5): JS3's held-out "
+                                 "set by default, the final's set with --set final.")
+    parser.add_argument("--set", dest="which", choices=SETS, default="js3",
+                        help="js3 (default): JS3's held-out set, positions 1-30; final: the final's set, "
+                             "positions 1-20, after its SHA-256 check. Comes before the command.")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("list", help="positions 1-30 with board key and id, in rank order")
+    sub.add_parser("list", help="positions with board key and id, in rank order")
     show = sub.add_parser("show", help="one posting's board key, id, title, location and text")
-    show.add_argument("position", metavar="N", help="a position 1-30 from list")
+    show.add_argument("position", metavar="N", help="a position from list (1-30, or 1-20 with --set final)")
     sub.add_parser("template", help="print an empty labels TSV to stdout; never writes a file")
     check = sub.add_parser("check", help="validate a filled labels file; never changes it")
     check.add_argument("path", metavar="PATH")
@@ -345,7 +493,16 @@ def main(argv=None, root=seal_draw.JS3_ROOT, corpus=seal_draw.CORPUS, out=None, 
         err.write(f"error: not a valid command line; usage: {USAGE}\n")
         return 2
     try:
-        if args.command == "list":
+        if args.which == "final":
+            if args.command == "list":
+                cmd_final_list(root, out)
+            elif args.command == "show":
+                cmd_final_show(root, corpus, args.position, out)
+            elif args.command == "template":
+                cmd_final_template(root, out)
+            else:
+                return cmd_final_check(root, args.path, out)
+        elif args.command == "list":
             cmd_list(root, out)
         elif args.command == "show":
             cmd_show(root, corpus, args.position, out)

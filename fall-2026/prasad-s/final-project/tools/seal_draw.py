@@ -1,9 +1,11 @@
-"""JS3 seal tooling: the counts step, the draw and the replacement draw (SEAL.md v1.3; FILTER.md v1 §3).
+"""JS3 seal tooling: the counts step, the draw, the replacement draw and the read-only check
+(SEAL.md v1.3 and its 2026-12-13 amendment; FILTER.md v1 §3; FINAL_CONTRACT.md §6).
 
-Run from the JS3 folder:
+Run from the project folder:
     python3.13 tools/seal_draw.py counts
     python3.13 tools/seal_draw.py draw --final P O --js3 P O
     python3.13 tools/seal_draw.py replace-js3 --final P O --exposed P O --js3 P O
+    python3.13 tools/seal_draw.py verify
 
 P and O are the numbers of "product" and "other" postings in a set.
 
@@ -15,6 +17,14 @@ replace-js3 (SEAL.md §8) re-derives the final's set and the exposed set (the
 first JS3 set, retired) from the same ranking, checks them against the
 committed vault files byte for byte, and writes the next ranks after the
 exposed set in each group to vault/js3_heldout_ids_v2.tsv.
+
+verify (the final project) re-derives all three set files from the seed, the
+corpus and the seen list, with the sizes SEAL.md §4 and §8 fixed (VERIFY_SIZES),
+using the same code that wrote them, and compares each with the committed
+file in vault/ byte for byte. It writes nothing and takes no arguments. It
+prints "ok", or the name of each file that differs or cannot be read, one per
+line, and exits 1 then; never a line number, an id or a title. If the corpus
+or the seen list cannot be read, it stops with an error naming that file.
 
 Standard library only.
 """
@@ -42,6 +52,10 @@ VAULT = "vault"
 FINAL_FILE = "final_heldout_ids.tsv"
 JS3_FILE = "js3_heldout_ids.tsv"  # the first JS3 set; since SEAL.md v1.3 §8, the exposed set
 JS3_V2_FILE = "js3_heldout_ids_v2.tsv"  # SEAL.md §8: JS3's held-out set from now on
+
+# verify's sizes, (product, other), as drawn: SEAL.md §4 (draw --final 15 5 --js3 22 8) and
+# §8 (replace-js3 --final 15 5 --exposed 22 8 --js3 22 8).
+VERIFY_SIZES = {"final": (15, 5), "exposed": (22, 8), "js3_v2": (22, 8)}
 SEAL_HEADER = ("board_key", "id", "group", "rank")
 
 J1 = "../js1-contract-and-watch/"
@@ -527,6 +541,32 @@ def cmd_replace_js3(root, corpus, sources, named, final, exposed, js3, out):
               f"{product - sealed_product}\n")
 
 
+# ---------------------------------------------------------------- read-only check (final project)
+
+def differing_files(vault, expected):
+    """The vault/<name> of each file that is not byte for byte its expected rows. Reads only."""
+    differing = []
+    for file_name, rows in expected:
+        try:
+            actual = (Path(vault) / file_name).read_bytes()
+        except OSError:
+            actual = None
+        if actual != set_text(rows).encode("utf-8"):
+            differing.append(f"{VAULT}/{file_name}")
+    return differing
+
+
+def cmd_verify(root, corpus, sources, named, out):
+    """Re-derive the three set files and compare them with vault/. Writes nothing; prints ok or file names."""
+    state = build(root, corpus, sources, named)
+    final_rows, exposed_rows, v2_rows = replacement_sets(
+        state["groups"], VERIFY_SIZES["final"], VERIFY_SIZES["exposed"], VERIFY_SIZES["js3_v2"])
+    differing = differing_files(Path(root) / VAULT, ((FINAL_FILE, final_rows), (JS3_FILE, exposed_rows),
+                                                     (JS3_V2_FILE, v2_rows)))
+    out.write("ok\n" if not differing else "\n".join(differing) + "\n")
+    return 1 if differing else 0
+
+
 # ---------------------------------------------------------------- command line
 
 def main(argv=None, root=JS3_ROOT, corpus=CORPUS, sources=SEEN_SOURCES, named=SEEN_NAMED,
@@ -534,7 +574,8 @@ def main(argv=None, root=JS3_ROOT, corpus=CORPUS, sources=SEEN_SOURCES, named=SE
     out = out or sys.stdout
     err = err or sys.stderr
     parser = argparse.ArgumentParser(prog="seal_draw.py",
-                                     description="JS3 seal: counts, the draw, the replacement draw (SEAL.md v1.3).")
+                                     description="JS3 seal: counts, the draw, the replacement draw, and a "
+                                                 "read-only check of the three set files (SEAL.md v1.3).")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("counts", help="print counts only; write vault/corpus_manifest.tsv, seen_ids.tsv, counts.txt")
     draw = sub.add_parser("draw", help="write vault/final_heldout_ids.tsv and vault/js3_heldout_ids.tsv")
@@ -545,10 +586,14 @@ def main(argv=None, root=JS3_ROOT, corpus=CORPUS, sources=SEEN_SOURCES, named=SE
     replace.add_argument("--final", nargs=2, type=int, required=True, metavar=("P", "O"))
     replace.add_argument("--exposed", nargs=2, type=int, required=True, metavar=("P", "O"))
     replace.add_argument("--js3", nargs=2, type=int, required=True, metavar=("P", "O"))
+    sub.add_parser("verify", help="re-derive the three set files and compare them with vault/ byte for byte; "
+                                  "writes nothing; prints ok or each differing file's name")
     args = parser.parse_args(argv)
     try:
         if args.command == "counts":
             cmd_counts(root, corpus, sources, named, sums_dirs, out)
+        elif args.command == "verify":
+            return cmd_verify(root, corpus, sources, named, out)
         elif args.command == "draw":
             cmd_draw(root, corpus, sources, named, tuple(args.final), tuple(args.js3), out)
         else:
