@@ -3,6 +3,8 @@
   python3 -B -m fineprint collect --run-id ID --approve ID:MAX
   python3 -B -m fineprint exposure --capture runs/ID --folder LABEL=PATH --commit LABEL=COMMIT ... \\
                                    --out eval/seen-keys.json
+  python3 -B -m fineprint sample --capture runs/ID --seen eval/seen-keys.json --seed SEED \\
+                                 --fallback role-level|none [--out-dir eval]
 
 collect is the only command that touches the network, and only inside the approval it is given.
 Exit codes: collect 0 finished, 1 error, 3 incomplete, 4 budget-exhausted (JS5's); the other
@@ -10,16 +12,17 @@ commands 0 done, 1 refused; 2 is a usage error. Files are written only inside th
 and an existing output is never replaced."""
 
 import argparse
+import hashlib
 import json
 import re
 import sys
 import time
 from pathlib import Path, PurePosixPath
 
-from fineprint import collect, exposure
+from fineprint import collect, exposure, sample
 from fineprint.boards import CAPTURE_BOARDS
 from fineprint.policy import NetworkApproval
-from jobwatch import corpus, net
+from jobwatch import corpus, net, variants
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 EXIT_CODES = {"finished": 0, "error": 1, "incomplete": 3, "budget-exhausted": 4}
@@ -78,6 +81,18 @@ def _capture(root, text):
     if not (folder / "trace.json").is_file():
         raise Refused(f"{rel}: no trace.json there, so it is not a capture")
     return rel, folder
+
+
+def _existing_file(root, text, what):
+    rel, path = _inside(root, text, what)
+    if not path.is_file():
+        raise Refused(f"{what} {rel}: no such file")
+    return rel, path
+
+
+def _file_entry(root, rel):
+    """{"path", "sha256"} of a file inside the project, so a reader can check it."""
+    return {"path": rel, "sha256": hashlib.sha256((Path(root) / rel).read_bytes()).hexdigest()}
 
 
 def _new_output(root, text, what="--out"):
@@ -147,6 +162,37 @@ def _exposure(args, *, root, **_):
     return 0
 
 
+def _sample(args, *, root, **_):
+    capture_rel, capture_dir = _capture(root, args.capture)
+    seen_rel, seen_path = _existing_file(root, args.seen, "--seen")
+    variant_rel, variant_path = _existing_file(root, args.variant, "--variant")
+    sample_rel, sample_path = _new_output(root, f"{args.out_dir}/sample.json", "--out-dir")
+    summary_rel, summary_path = _new_output(root, f"{args.out_dir}/SAMPLE.md", "--out-dir")
+    try:
+        seen_list = json.loads(seen_path.read_bytes())
+        spec = variants.load(variant_path)
+        items, boards = corpus.load(capture_dir)
+    except (OSError, ValueError, KeyError, corpus.CorpusError) as error:
+        raise Refused(f"an input could not be read: {error}") from None
+    if seen_list.get("capture") != capture_rel:
+        raise Refused(f"{seen_rel} was made from {seen_list.get('capture')}, not {capture_rel}; "
+                      f"run the exposure command on {capture_rel} first")
+    drawn = sample.draw(variants.rescore(items, spec), exposure.seen_pairs(seen_list), args.seed,
+                        fallback=args.fallback)
+    inputs = {"capture": {"folder": capture_rel, "trace": _file_entry(root, f"{capture_rel}/trace.json"),
+                          "raw": [_file_entry(root, f"{capture_rel}/{b['raw']}") for b in boards if b.get("raw")]},
+              "variant": _file_entry(root, variant_rel), "seen": _file_entry(root, seen_rel)}
+    document = sample.document(inputs=inputs, seed=args.seed, fallback=args.fallback, keeps=30, rejects=30,
+                               drawn=drawn)
+    data = _json_bytes(document)
+    _write_new(sample_path, data)
+    _write_new(summary_path, sample.summary_md(document, hashlib.sha256(data).hexdigest()).encode("utf-8"))
+    count = drawn["counts"]["drawn"]
+    print(f"sample {capture_rel}: drew {len(drawn['items'])} postings (keep {count['keep']}, fill {count['fill']}, "
+          f"reject {count['reject']}); wrote {sample_rel} and {summary_rel}")
+    return 0
+
+
 def _parser():
     parser = argparse.ArgumentParser(prog="python3 -B -m fineprint",
                                      description="Fine Print: capture, sampling and labelling tools.")
@@ -166,6 +212,16 @@ def _parser():
                       help="the commit that folder was extracted from, for example js3=ae850602")
     seen.add_argument("--out", default="eval/seen-keys.json", help="where to write the list (a new file)")
     seen.set_defaults(handler=_exposure)
+
+    pick = commands.add_parser("sample", help="draw the seeded sample and its development / held-out split")
+    pick.add_argument("--capture", required=True, help="the capture's folder, for example runs/ID")
+    pick.add_argument("--seen", default="eval/seen-keys.json", help="the exposure command's list for that capture")
+    pick.add_argument("--seed", required=True, help="the seed, any text; it is recorded in the sample")
+    pick.add_argument("--fallback", required=True, choices=sample.FALLBACKS,
+                      help="if the keep pool is short: fill it from the reject pool (role-level) or not (none)")
+    pick.add_argument("--variant", default="variants/v0.2-experience-minimum.json", help="the filter variant")
+    pick.add_argument("--out-dir", default="eval", help="where sample.json and SAMPLE.md go (new files)")
+    pick.set_defaults(handler=_sample)
     return parser
 
 
