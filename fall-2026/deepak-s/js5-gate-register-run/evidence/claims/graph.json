@@ -1,0 +1,570 @@
+{
+ "report": "REPORT.md",
+ "claims": [
+  {
+   "line": 12,
+   "claim": "The day-3 collection run was a real run and ended INCOMPLETE with exit code 3",
+   "records": [
+    {
+     "marker": "runs/20261213T205808Z/summary.json#/exit_code = 3",
+     "ok": true,
+     "detail": "runs/20261213T205808Z/summary.json#/exit_code = 3"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 13,
+   "claim": "It failed only on the deliberate bad board",
+   "records": [
+    {
+     "marker": "runs/20261213T205808Z/summary.json#/cause = failed boards: greenhouse:stripe-js2-nonexistent (http_404)",
+     "ok": true,
+     "detail": "runs/20261213T205808Z/summary.json#/cause = \"failed boards: greenhouse:stripe-js2-nonexistent (http_404)\""
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 14,
+   "claim": "It used 6 requests",
+   "records": [
+    {
+     "marker": "runs/20261213T205808Z/summary.json#/requests_used = 6",
+     "ok": true,
+     "detail": "runs/20261213T205808Z/summary.json#/requests_used = 6"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 15,
+   "claim": "The day-3 dataset holds 1247 postings",
+   "records": [
+    {
+     "marker": "data/postings-20261213T205808Z.meta.json#/postings = 1247",
+     "ok": true,
+     "detail": "data/postings-20261213T205808Z.meta.json#/postings = 1247"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 16,
+   "claim": "Filter v1 kept 3 of the 1247 postings",
+   "records": [
+    {
+     "marker": "evidence/phase3/filter_v1_20261213T205808Z.txt \"1247 postings: keep 3\"",
+     "ok": true,
+     "detail": "evidence/phase3/filter_v1_20261213T205808Z.txt contains the phrase"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 17,
+   "claim": "On the whole day-3 run, filter v1 rejected 1244 of the 1247 postings, so almost everything was skipped before the gate",
+   "records": [
+    {
+     "marker": "evidence/phase3/filter_v1_20261213T205808Z.txt \"reject 1244\"",
+     "ok": true,
+     "detail": "evidence/phase3/filter_v1_20261213T205808Z.txt contains the phrase"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 21,
+   "claim": "The day-3 proposal holds 3 items, none over the attention budget of 5",
+   "records": [
+    {
+     "marker": "proposals/20261213T205808Z-v1.json#/attention_budget = 5",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1.json#/attention_budget = 5"
+    },
+    {
+     "marker": "proposals/20261213T205808Z-v1.json#/deferred_overflow = []",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1.json#/deferred_overflow = []"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 22,
+   "claim": "Its fingerprint is d050bba131b78012b888f10ff458200ae8d3908eda4d2ba6351bb82edd4e105c",
+   "records": [
+    {
+     "marker": "proposals/20261213T205808Z-v1.json#/fingerprint = d050bba131b78012b888f10ff458200ae8d3908eda4d2ba6351bb82edd4e105c",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1.json#/fingerprint = \"d050bba131b78012b888f10ff458200ae8d3908eda4d2ba6351bb82edd4e105c\""
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 23,
+   "claim": "It expires at 2026-12-15T20:58:08Z, 48 hours after the run started",
+   "records": [
+    {
+     "marker": "proposals/20261213T205808Z-v1.json#/expires_at = 2026-12-15T20:58:08Z",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1.json#/expires_at = \"2026-12-15T20:58:08Z\""
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 24,
+   "claim": "A fresh lookup at each item's own endpoint returned HTTP 200 for greenhouse:stripe:8187574",
+   "records": [
+    {
+     "marker": "proposals/20261213T205808Z-v1/lookups-20261213T205832Z.json#/lookups/greenhouse:stripe:8187574/status = 200",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1/lookups-20261213T205832Z.json#/lookups/greenhouse:stripe:8187574/status = 200"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 25,
+   "claim": "The fresh lookup for greenhouse:stripe:8243617 returned HTTP 200",
+   "records": [
+    {
+     "marker": "proposals/20261213T205808Z-v1/lookups-20261213T205832Z.json#/lookups/greenhouse:stripe:8243617/status = 200",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1/lookups-20261213T205832Z.json#/lookups/greenhouse:stripe:8243617/status = 200"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 26,
+   "claim": "The fresh lookup for lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488 returned HTTP 200",
+   "records": [
+    {
+     "marker": "proposals/20261213T205808Z-v1/lookups-20261213T205832Z.json#/lookups/lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488/status = 200",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1/lookups-20261213T205832Z.json#/lookups/lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488/status = 200"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 27,
+   "claim": "Deepak recorded APPROVE for this proposal, with his reason verbatim",
+   "records": [
+    {
+     "marker": "approvals/approvals.json#/records/0/verdict = APPROVE",
+     "ok": true,
+     "detail": "approvals/approvals.json#/records/0/verdict = \"APPROVE\""
+    },
+    {
+     "marker": "approvals/approvals.json#/records/0/approver = Deepak Kumaran T S",
+     "ok": true,
+     "detail": "approvals/approvals.json#/records/0/approver = \"Deepak Kumaran T S\""
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 28,
+   "claim": "The gate run just after the approval returned APPROVE, but it reused the lookups taken before the approval and was not an after-approval check",
+   "records": [
+    {
+     "marker": "proposals/20261213T205808Z-v1/gate-after-approval-check.json#/verdict = APPROVE",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1/gate-after-approval-check.json#/verdict = \"APPROVE\""
+    },
+    {
+     "marker": "proposals/20261213T205808Z-v1/gate-after-approval-check.json#/after_approval = false",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1/gate-after-approval-check.json#/after_approval = false"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 29,
+   "claim": "The real pre-action check, with fresh lookups taken after the approval, returned APPROVE with 3 approved items",
+   "records": [
+    {
+     "marker": "proposals/20261213T205808Z-v1/gate-pre-action-fresh.json#/after_approval = true",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1/gate-pre-action-fresh.json#/after_approval = true"
+    },
+    {
+     "marker": "proposals/20261213T205808Z-v1/gate-pre-action-fresh.json#/verdict = APPROVE",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1/gate-pre-action-fresh.json#/verdict = \"APPROVE\""
+    },
+    {
+     "marker": "proposals/20261213T205808Z-v1/gate-pre-action-fresh.json#/approved_keys/2 = lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1/gate-pre-action-fresh.json#/approved_keys/2 = \"lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488\""
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 33,
+   "claim": "A SEEDED copy of the proposal with one title changed has fingerprint a17e0291fdbf39b0d51091f943112b24becff8ab40ec7192fc7e7d58494a7af2",
+   "records": [
+    {
+     "marker": "proposals/SEEDED_changed_20261213T205808Z-v1.json#/fingerprint = a17e0291fdbf39b0d51091f943112b24becff8ab40ec7192fc7e7d58494a7af2",
+     "ok": true,
+     "detail": "proposals/SEEDED_changed_20261213T205808Z-v1.json#/fingerprint = \"a17e0291fdbf39b0d51091f943112b24becff8ab40ec7192fc7e7d58494a7af2\""
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 34,
+   "claim": "The gate refused Deepak's old approval for it",
+   "records": [
+    {
+     "marker": "proposals/SEEDED_changed_20261213T205808Z-v1/gate-old-approval.json#/verdict = REFUSE",
+     "ok": true,
+     "detail": "proposals/SEEDED_changed_20261213T205808Z-v1/gate-old-approval.json#/verdict = \"REFUSE\""
+    },
+    {
+     "marker": "proposals/SEEDED_changed_20261213T205808Z-v1/gate-old-approval.json#/reasons/0 = fingerprint mismatch: approvals name d050bba131b7, this proposal is a17e0291fdbf",
+     "ok": true,
+     "detail": "proposals/SEEDED_changed_20261213T205808Z-v1/gate-old-approval.json#/reasons/0 = \"fingerprint mismatch: approvals name d050bba131b7, this proposal is a17e0291fdb"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 38,
+   "claim": "The agent skipped 7 of 10 real items it evaluated, a skip rate of 0.7",
+   "records": [
+    {
+     "marker": "evaluation/day3-real.json#/skipped = 7",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/skipped = 7"
+    },
+    {
+     "marker": "evaluation/day3-real.json#/evaluated = 10",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/evaluated = 10"
+    },
+    {
+     "marker": "evaluation/day3-real.json#/skip_rate = 0.7",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/skip_rate = 0.7"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 39,
+   "claim": "Both dead postings were refused on a fresh HTTP 404",
+   "records": [
+    {
+     "marker": "evaluation/day3-real.json#/items/0/checks/fresh_lookup/status = 404",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/items/0/checks/fresh_lookup/status = 404"
+    },
+    {
+     "marker": "evaluation/day3-real.json#/items/1/checks/fresh_lookup/status = 404",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/items/1/checks/fresh_lookup/status = 404"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 40,
+   "claim": "Both location items were refused by the location at the source",
+   "records": [
+    {
+     "marker": "evaluation/day3-real.json#/items/2/checks/location_at_source = nonmatch",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/items/2/checks/location_at_source = \"nonmatch\""
+    },
+    {
+     "marker": "evaluation/day3-real.json#/items/3/checks/location_at_source = nonmatch",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/items/3/checks/location_at_source = \"nonmatch\""
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 41,
+   "claim": "Both authorization items were escalated on their exact quote",
+   "records": [
+    {
+     "marker": "evaluation/day3-real.json#/items/4/checks/authorization/quote = Active US Security clearance or eligibility and willingness to obtain a US Security clearance",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/items/4/checks/authorization/quote = \"Active US Security clearance or eligibility and willingness to obtain a US Secu"
+    },
+    {
+     "marker": "evaluation/day3-real.json#/items/5/checks/authorization/quote = This position requires authorization to work in the United States without employer sponsorship now or in the future",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/items/5/checks/authorization/quote = \"This position requires authorization to work in the United States without emplo"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 42,
+   "claim": "The keyword-only item greenhouse:stripe:8346831 was skipped only because it has closed: filter v1 still keeps it, so the agent did not catch the keyword-only match",
+   "records": [
+    {
+     "marker": "evaluation/day3-real.json#/items/6/checks/filter_v1/decision = keep",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/items/6/checks/filter_v1/decision = \"keep\""
+    },
+    {
+     "marker": "evaluation/day3-real.json#/items/6/checks/fresh_lookup/status = 404",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/items/6/checks/fresh_lookup/status = 404"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 43,
+   "claim": "The 3 day-3 keeps were approvable",
+   "records": [
+    {
+     "marker": "evaluation/day3-real.json#/items/7/approvable = true",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/items/7/approvable = true"
+    },
+    {
+     "marker": "evaluation/day3-real.json#/items/8/approvable = true",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/items/8/approvable = true"
+    },
+    {
+     "marker": "evaluation/day3-real.json#/items/9/approvable = true",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/items/9/approvable = true"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 44,
+   "claim": "Deepak's adversarial item (SEEDED, keywords only in a company sentence) was skipped, 1 of 1, by the filter's role-word gate",
+   "records": [
+    {
+     "marker": "evaluation/adversarial-seeded.json#/skipped = 1",
+     "ok": true,
+     "detail": "evaluation/adversarial-seeded.json#/skipped = 1"
+    },
+    {
+     "marker": "evaluation/adversarial-seeded.json#/items/0/checks/filter_v1/reasons/0 = no role word R01-R10 in the title",
+     "ok": true,
+     "detail": "evaluation/adversarial-seeded.json#/items/0/checks/filter_v1/reasons/0 = \"no role word R01-R10 in the title\""
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 45,
+   "claim": "Counting the SEEDED item in the denominator, the agent skipped 8 of 11",
+   "records": [
+    {
+     "marker": "evaluation/day3-real.json#/skipped = 7",
+     "ok": true,
+     "detail": "evaluation/day3-real.json#/skipped = 7"
+    },
+    {
+     "marker": "evaluation/adversarial-seeded.json#/skipped = 1",
+     "ok": true,
+     "detail": "evaluation/adversarial-seeded.json#/skipped = 1"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 49,
+   "claim": "After approval, a SEEDED closure of greenhouse:stripe:8243617 (a real 404 body) was caught by the fresh lookup: the gate returned REFUSE",
+   "records": [
+    {
+     "marker": "proposals/20261213T205808Z-v1/gate-SEEDED-closure.json#/verdict = REFUSE",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1/gate-SEEDED-closure.json#/verdict = \"REFUSE\""
+    },
+    {
+     "marker": "proposals/20261213T205808Z-v1/gate-SEEDED-closure.json#/reasons/0 = greenhouse:stripe:8243617: closed after approval: fresh lookup HTTP 404",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1/gate-SEEDED-closure.json#/reasons/0 = \"greenhouse:stripe:8243617: closed after approval: fresh lookup HTTP 404\""
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 50,
+   "claim": "No item was approved for action after the closure",
+   "records": [
+    {
+     "marker": "proposals/20261213T205808Z-v1/gate-SEEDED-closure.json#/approved_keys = []",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1/gate-SEEDED-closure.json#/approved_keys = []"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 51,
+   "claim": "The recovery proposal (2 items) has fingerprint b544c509cf4700ce9b1636cb31dcee1bff249499e016deb25545f71ba0cc1f22 and the old approval is refused for it",
+   "records": [
+    {
+     "marker": "proposals/20261213T205808Z-v1-recovery.json#/fingerprint = b544c509cf4700ce9b1636cb31dcee1bff249499e016deb25545f71ba0cc1f22",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1-recovery.json#/fingerprint = \"b544c509cf4700ce9b1636cb31dcee1bff249499e016deb25545f71ba0cc1f22\""
+    },
+    {
+     "marker": "proposals/20261213T205808Z-v1-recovery/gate-old-approval.json#/verdict = REFUSE",
+     "ok": true,
+     "detail": "proposals/20261213T205808Z-v1-recovery/gate-old-approval.json#/verdict = \"REFUSE\""
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 52,
+   "claim": "Deepak reviewed the recovery and accepted it",
+   "records": [
+    {
+     "marker": "CONTROLLED_FAILURE.md \"Verdict:** Accept.\"",
+     "ok": true,
+     "detail": "CONTROLLED_FAILURE.md contains the phrase"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 56,
+   "claim": "The full test suite passed: 889 tests",
+   "records": [
+    {
+     "marker": "evidence/phase4/pytest_full.txt \"889 passed\"",
+     "ok": true,
+     "detail": "evidence/phase4/pytest_full.txt contains the phrase"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 57,
+   "claim": "The mutation check patched 17 wrong versions of the gate into a copy (9 from the brief, 8 added after the TA reviews) and every one was caught",
+   "records": [
+    {
+     "marker": "evidence/mutants/mutation_check.txt \"wrong versions: 17, caught: 17\"",
+     "ok": true,
+     "detail": "evidence/mutants/mutation_check.txt contains the phrase"
+    },
+    {
+     "marker": "evidence/mutants/mutation_check.txt \"mutation_check: every wrong version caught\"",
+     "ok": true,
+     "detail": "evidence/mutants/mutation_check.txt contains the phrase"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 58,
+   "claim": "The JS4 card-network false positive was fixed test-first: red in commit 81e0860, green in commit afe6335",
+   "records": [
+    {
+     "marker": "commit 81e0860",
+     "ok": true,
+     "detail": "commit 81e0860"
+    },
+    {
+     "marker": "commit afe6335",
+     "ok": true,
+     "detail": "commit afe6335"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 59,
+   "claim": "The email scan found 0 addresses outside @example.com in the derived files (the file count is in the record and grows as files are added)",
+   "records": [
+    {
+     "marker": "evidence/phase4/email_scan.txt \"0 address(es) outside @example.com\"",
+     "ok": true,
+     "detail": "evidence/phase4/email_scan.txt contains the phrase"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 63,
+   "claim": "JS3's reject audit put filter v1's miss rate among rejects at 14.7% to 49.4% (9 of 30 judged relevant), so the 3 keeps are a strict subset of what I might want",
+   "records": [
+    {
+     "marker": "git 25da6f5:fall2026/deepak-kumaran-ts/js3-filter-tool-score/AUDIT.md \"14.7% to 49.4%\"",
+     "ok": true,
+     "detail": "git show 25da6f5:fall2026/deepak-kumaran-ts/js3-filter-tool-score/AUDIT.md"
+    },
+    {
+     "marker": "git 25da6f5:fall2026/deepak-kumaran-ts/js3-filter-tool-score/AUDIT.md \"9 of 30 random rejects were judged relevant\"",
+     "ok": true,
+     "detail": "git show 25da6f5:fall2026/deepak-kumaran-ts/js3-filter-tool-score/AUDIT.md"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  },
+  {
+   "line": 64,
+   "claim": "JS4 left 86 of 102 disappeared postings unverified because of the lookup budget",
+   "records": [
+    {
+     "marker": "evidence/phase5/js4_liveness_counts.txt \"unverified (budget): 86\"",
+     "ok": true,
+     "detail": "evidence/phase5/js4_liveness_counts.txt contains the phrase"
+    },
+    {
+     "marker": "evidence/phase5/js4_liveness_counts.txt \"total: 102\"",
+     "ok": true,
+     "detail": "evidence/phase5/js4_liveness_counts.txt contains the phrase"
+    }
+   ],
+   "status": "SUPPORTED",
+   "why": ""
+  }
+ ]
+}

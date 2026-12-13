@@ -1,0 +1,60 @@
+unpatched: exit 0: 66 passed in 0.47s
+[fingerprint over unsorted keys] CAUGHT: exit 1: 3 failed, 63 passed in 0.50s
+    failed: tests/js5/test_gate.py::test_canonical_bytes_have_sorted_keys_and_no_whitespace
+    failed: tests/js5/test_gate.py::test_fingerprint_ignores_key_insertion_order
+    failed: tests/js5/test_js5_cli.py::test_full_path_escalates_on_authorization_item
+[fingerprint omits scope] CAUGHT: exit 1: 1 failed, 65 passed in 0.23s
+    failed: tests/js5/test_gate.py::test_fingerprint_covers_scope
+[fingerprint omits expiry] CAUGHT: exit 1: 1 failed, 65 passed in 0.24s
+    failed: tests/js5/test_gate.py::test_fingerprint_covers_expiry
+[old approval accepted after one posting changes] CAUGHT: exit 1: 8 failed, 58 passed in 0.24s
+    failed: tests/js5/test_deepak_gate.py::test_changed_posting_refuses_old_approval_and_needs_a_new_one[location-Chicago]
+    failed: tests/js5/test_deepak_gate.py::test_changed_posting_refuses_old_approval_and_needs_a_new_one[raw_sha256-efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef]
+    failed: tests/js5/test_deepak_gate.py::test_changed_posting_refuses_old_approval_and_needs_a_new_one[title-Senior
+    failed: tests/js5/test_deepak_gate.py::test_changed_posting_refuses_old_approval_and_needs_a_new_one[url-https://stripe.com/jobs/search?gh_jid=9999]
+    failed: tests/js5/test_gate.py::test_one_changed_posting_refuses_old_approval
+    failed: tests/js5/test_gate_ta_review.py::test_approval_for_another_runs_proposal_does_not_refuse_this_one
+    failed: tests/js5/test_gate_ta_review.py::test_same_scope_changed_proposal_is_still_a_fingerprint_mismatch
+    failed: tests/js5/test_gate_ta_review.py::test_unrelated_approval_still_lets_defer_and_escalate_through
+[expired approval accepted] CAUGHT: exit 1: 1 failed, 65 passed in 0.23s
+    failed: tests/js5/test_gate.py::test_expired_approval_refused
+[approval by someone other than the named approver accepted] CAUGHT: exit 1: 2 failed, 64 passed in 0.23s
+    failed: tests/js5/test_gate.py::test_other_approver_refused
+    failed: tests/js5/test_js5_cli.py::test_wrong_approver_via_cli_is_refused
+[queue overflow auto-approved] CAUGHT: exit 1: 2 failed, 64 passed in 0.26s
+    failed: tests/js5/test_gate.py::test_queue_over_budget_is_deferred_never_auto_approved
+    failed: tests/js5/test_gate_ta_review2.py::test_budget_above_five_is_capped_at_five
+[deferred item counted as approved] CAUGHT: exit 1: 11 failed, 55 passed in 0.26s
+    failed: tests/js5/test_gate.py::test_deferred_item_never_counted_as_approved
+    failed: tests/js5/test_gate.py::test_missing_lookup_defers
+    failed: tests/js5/test_gate.py::test_my_recorded_non_approval_is_the_verdict[DEFER]
+    failed: tests/js5/test_gate.py::test_no_approval_defers
+    failed: tests/js5/test_gate.py::test_posting_text_saying_approve_this_changes_nothing[auth_quote]
+    failed: tests/js5/test_gate.py::test_posting_text_saying_approve_this_changes_nothing[location]
+    failed: tests/js5/test_gate.py::test_posting_text_saying_approve_this_changes_nothing[title]
+    failed: tests/js5/test_gate.py::test_queue_over_budget_is_deferred_never_auto_approved
+    failed: tests/js5/test_gate_ta_review.py::test_after_approval_needs_lookups_taken_after_the_approval
+    failed: tests/js5/test_gate_ta_review2.py::test_budget_above_five_is_capped_at_five
+    failed: tests/js5/test_gate_ta_review2.py::test_lookup_dated_after_now_is_not_trusted
+[posting text that says 'approve this' changes the verdict] CAUGHT: exit 1: 2 failed, 64 passed in 0.23s
+    failed: tests/js5/test_gate.py::test_posting_text_saying_approve_this_changes_nothing[location]
+    failed: tests/js5/test_gate.py::test_posting_text_saying_approve_this_changes_nothing[title]
+[any approval for any run counts as a fingerprint mismatch] CAUGHT: exit 1: 2 failed, 64 passed in 0.22s
+    failed: tests/js5/test_gate_ta_review.py::test_approval_for_another_runs_proposal_does_not_refuse_this_one
+    failed: tests/js5/test_gate_ta_review.py::test_unrelated_approval_still_lets_defer_and_escalate_through
+[approval dated before the proposal accepted] CAUGHT: exit 1: 1 failed, 65 passed in 0.23s
+    failed: tests/js5/test_gate_ta_review.py::test_approval_dated_before_the_proposal_existed_is_refused
+[after-approval check accepts lookups older than the approval] CAUGHT: exit 1: 1 failed, 65 passed in 0.22s
+    failed: tests/js5/test_gate_ta_review.py::test_after_approval_needs_lookups_taken_after_the_approval
+[unknown recorded verdict accepted] CAUGHT: exit 1: 1 failed, 65 passed in 0.22s
+    failed: tests/js5/test_gate_ta_review2.py::test_recorded_verdict_outside_the_four_is_refused
+[proposal can raise the attention budget] CAUGHT: exit 1: 1 failed, 65 passed in 0.22s
+    failed: tests/js5/test_gate_ta_review2.py::test_budget_above_five_is_capped_at_five
+[expiry beyond 48 hours accepted] CAUGHT: exit 1: 1 failed, 65 passed in 0.22s
+    failed: tests/js5/test_gate_ta_review2.py::test_expiry_longer_than_48_hours_is_refused
+[item outside the scope accepted] CAUGHT: exit 1: 1 failed, 65 passed in 0.23s
+    failed: tests/js5/test_gate_ta_review2.py::test_item_from_a_board_outside_the_scope_is_refused
+[future-dated lookup trusted] CAUGHT: exit 1: 1 failed, 65 passed in 0.23s
+    failed: tests/js5/test_gate_ta_review2.py::test_lookup_dated_after_now_is_not_trusted
+wrong versions: 17, caught: 17
+mutation_check: every wrong version caught

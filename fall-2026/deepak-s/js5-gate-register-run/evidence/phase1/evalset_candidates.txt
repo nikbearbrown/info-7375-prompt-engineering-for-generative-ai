@@ -1,0 +1,47 @@
+[dead] greenhouse:stripe:5601879
+  source: data/postings-20261125T200226Z.jsonl
+  title: 'Data Scientist'  location: 'N/A'  url: https://stripe.com/jobs/search?gh_jid=5601879
+  filter v1: reject score=None reasons=['known nonmatching location (no L01-L05)', 'E01: minimum required experience 8 years (> 5)']
+  JS4 day-2 liveness: gone (404) http_status=404 url=https://boards-api.greenhouse.io/v1/boards/stripe/jobs/5601879
+  in day-2 dataset: False
+
+[dead] lever:palantir:12d13a31-5764-4678-8835-809f0deae49b
+  source: data/postings-20261125T200226Z.jsonl
+  title: 'Industrial Security Specialist'  location: 'New York, NY'  url: https://jobs.lever.co/palantir/12d13a31-5764-4678-8835-809f0deae49b
+  filter v1: reject score=None reasons=['no role word R01-R10 in the title']
+  JS4 day-2 liveness: gone (404) http_status=404 url=https://api.lever.co/v0/postings/palantir/12d13a31-5764-4678-8835-809f0deae49b
+  in day-2 dataset: False
+
+[location] greenhouse:stripe:8144196
+  source: data/postings-20261206T190004Z.jsonl
+  title: 'AI Engineer'  location: 'Chicago'  url: https://stripe.com/jobs/search?gh_jid=8144196
+  filter v1: reject score=None reasons=['known nonmatching location (no L01-L05)']
+  in day-2 dataset: True
+
+[location] lever:palantir:ff1029bd-bb6d-4d78-a03e-5f9744d0b798
+  source: data/postings-20261206T190004Z.jsonl
+  title: 'Forward Deployed AI Engineer'  location: 'London, United Kingdom'  url: https://jobs.lever.co/palantir/ff1029bd-bb6d-4d78-a03e-5f9744d0b798
+  filter v1: reject score=None reasons=['known nonmatching location (no L01-L05)']
+  in day-2 dataset: True
+
+[authorization] lever:palantir:0a838e66-1ab0-4fc4-b4d3-4671c0352278
+  source: data/postings-20261206T190004Z.jsonl
+  title: 'Software Engineer, New Grad - Defense'  location: 'New York, NY'  url: https://jobs.lever.co/palantir/0a838e66-1ab0-4fc4-b4d3-4671c0352278
+  filter v1: reject score=None reasons=['no role word R01-R10 in the title']
+  in day-2 dataset: True
+  quote: 'Active US Security clearance or eligibility and willingness to obtain a US Security clearance'
+
+[authorization] ashby:notion:00f42dd8-c3b3-45cf-829e-550b675b3dd8
+  source: data/postings-20261206T190004Z.jsonl
+  title: 'Mid-Market Solutions Consultant, New York'  location: 'New York, New York'  url: https://jobs.ashbyhq.com/notion/00f42dd8-c3b3-45cf-829e-550b675b3dd8
+  filter v1: reject score=None reasons=['no role word R01-R10 in the title']
+  in day-2 dataset: True
+  quote: 'This position requires authorization to work in the United States without employer sponsorship now or in the future'
+
+[keyword-only] greenhouse:stripe:8346831
+  source: data/postings-20261206T190004Z.jsonl
+  title: 'Data Scientist, FX Quantitative Research'  location: 'New York, NY'  url: https://stripe.com/jobs/search?gh_jid=8346831
+  filter v1: keep score=10 reasons=['score 10 >= T=8']
+  in day-2 dataset: True
+  quote: "Use AI tools (code assistants, LLM-based agents) to speed up modeling, analysis, and automation, while maintaining rigor, validation, and auditability Raise the technical bar for FX quantitative work within Data Science: methodology standards, model validation, documentation, and mentoring other data scientists Who you are We're looking for someone who meets the minimum requirements to be considered for the role"
+

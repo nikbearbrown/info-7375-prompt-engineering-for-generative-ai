@@ -1,0 +1,28 @@
+== per-posting captures
+01-greenhouse-stripe-8405746: location.name='Dublin' offices[].name=['Ireland Locations'] metadata=None pay regex in content=False auth regex in content=False
+02-greenhouse-stripe-5416444: location.name='Canada' offices[].name=['Canada Locations'] metadata=None pay regex in content=False auth regex in content=False
+03-lever-palantir-4a9e0649: categories.location='Washington, D.C.' categories.allLocations=['Washington, D.C.'] workplaceType='hybrid' country='US'
+   pay regex in additionalPlain: 'ary\n\xa0\nThe estimated salary range for this position is estimated to be $93,000 - $160,000/year. Total compensation for this posi'
+04-lever-palantir-5168e8fd: categories.location='London, United Kingdom' categories.allLocations=['London, United Kingdom'] workplaceType='hybrid' country='GB'
+06-greenhouse-stripe-6606581: error body {"status": 404, "error": "Job not found"}
+07-lever-palantir-2aa14e4f: error body {"ok": false, "error": "Document not found"}
+== Ashby list with includeCompensation=true (05-ashby-linear-list-comp)
+jobs=30; keys present only with includeCompensation: ['compensation', 'shouldDisplayCompensationOnJobPostings']
+compensation keys: ['compensationTierSummary', 'compensationTiers', 'scrapeableCompensationSalarySummary', 'summaryComponents']
+compensation.compensationTierSummary non-null: 10 of 30; shouldDisplayCompensationOnJobPostings true: 12
+   e.g. 12f8f208-0b9c-4569-bb3d-41c8a197029e compensationTierSummary='$240K – $320K • Offers Equity' summaryComponents[Salary]=[{'compensationType': 'Salary', 'interval': '1 YEAR', 'currencyCode': 'USD', 'minValue': 240000, 'maxValue': 320000}]
+isRemote true: 30; workplaceType values: ['Hybrid', 'Remote']; isRemote true and workplaceType 'Hybrid': 2
+auth regex matches in descriptionPlain: 6 in 4 jobs
+   1d652292-04d9-405c-8101-578efd020e94: ' creators and collaborate on content that feels authentic rather than sponsored\n\n - Work with our video team to produce technical'
+   62a4524c-75da-499e-b150-7f68ce9f2da3: ' creators and collaborate on content that feels authentic rather than sponsored\n\n - Work with our video team to produce technical'
+   4c4f5bf5-0628-4145-b211-eb533edab8d1: ', and hand follow-ups to Sales afterward\n\n - Evaluate conferences and sponsorship offers by audience quality, account coverage, and'
+   4c4f5bf5-0628-4145-b211-eb533edab8d1: 'ormat events end to end, plus experience planning around conferences: sponsorships, side events, and customer meetings\n\n - Experienc'
+   af8d37e8-624a-4f2c-af53-c599b97192a3: ', and hand follow-ups to Sales afterward\n\n - Evaluate conferences and sponsorship offers by audience quality, account coverage, and'
+   af8d37e8-624a-4f2c-af53-c599b97192a3: 'ormat events end to end, plus experience planning around conferences: sponsorships, side events, and customer meetings\n\n - Experienc'
+== day-1 run (runs/20261125T200226Z), naive regex counts
+greenhouse stripe: jobs=772; pay regex in content: 23; auth regex in content: 22; metadata non-null: 0
+   pay e.g. 8188088: 'the most strategically important products in Stripe’s portfolio. Revenue suite Product Sales is tasked with attacking a $100B market opportunity for back office finance autom'
+   auth e.g. 8319488: 'Who you are  \n You’re a consultative salesperson who builds executive sponsorship and turns existing customer relationships into lo'
+   auth e.g. 8395417: 'complex stakeholder ecosystems, building consensus between commercial sponsors, technical teams, control functions, and executiv'
+   auth e.g. 8203216: 'lly better. \n You have experience developing original editorial work, sponsored media, advertising, creative partnerships, or oth'
+lever palantir: postings=305; salaryRange key present: 0; workplaceType values: ['hybrid', 'onsite', 'remote']
