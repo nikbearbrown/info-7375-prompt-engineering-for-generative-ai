@@ -4,6 +4,49 @@
 before 14:07 ET and pasted verbatim by Claude Code (the commit time of this file is the record). The headings, and
 the file list Claude Code gave me to classify, are Claude Code's. Written before the supervised run.
 
+## Version 3: storage, retention, deletion, and pause (latest)
+
+My own words, typed in chat on 2026-12-13 shortly before 18:35 ET and pasted verbatim by Claude Code. Earlier versions
+are kept below, unchanged. R3 (never), R4 (people, consent and contest) and R5 (deferral) stand as written in
+versions 1 and 2.
+
+### Storage, retention and deletion
+
+I follow the course AI policy and the JS5 privacy and data boundaries. My records are classified and managed as follows:
+
+| File or record                     | Classification | Storage        | Retention             | Deletion                              |
+| ---------------------------------- | -------------- | -------------- | --------------------- | ------------------------------------- |
+| `APPROVAL.md`                      | Personal       | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `REGISTER.md`                      | Personal       | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `CONTROLLED-FAILURE.md`            | Synthetic      | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `README.md`                        | Public         | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `SOURCES.md`                       | Personal       | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `SIGNOFF.md`                       | Personal       | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `FILTER.md`                        | Synthetic      | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `state/PROVENANCE.md`              | Public         | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `agent5/` source code              | Public         | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| Test source code                   | Public         | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| Test fixtures                      | Synthetic      | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| Live posting records               | Public         | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| Simulated posting records          | Synthetic      | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| Approval records                   | Personal       | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| Personal reflections and decisions | Personal       | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| Private chat transcripts           | Personal       | Mac only       | 30 days after grading | Manually delete local transcripts     |
+| `PAUSED.json`                      | Personal       | Mac only       | Until resumed         | Removed by the resume command         |
+
+For committed records, I will request repository removal where necessary. I understand that deleting a file does not remove its Git history or copies already downloaded by others.
+
+### Owners, pause and resume
+
+I decide what the agent is allowed to do. Anyone with access to the agent can pause it because stopping an unsafe operation should not require my permission. Only I should resume it through the terminal by typing `RESUME`.
+
+An existing approval can remain valid after resuming, provided its fingerprint, original expiry, scope and required checks still hold. Pausing must not extend the approval window. I accept the current implementation and do not require further changes.
+
+The terminal confirmation provides evidence of an interaction but does not independently authenticate my identity.
+
+Implementation (pointer added by Claude Code): [agent5/pause.py](agent5/pause.py), tests in
+[tests/test_pause.py](tests/test_pause.py); a pause never changes an approval's expiry, which runs from the first show.
+
 ## Version 2, second addition: one classification per file type
 
 My own words, typed in chat on 2026-12-13 shortly before 18:12 ET and pasted verbatim by Claude Code. Where this table differs from the first addition below (`CONTROLLED-FAILURE.md` was
