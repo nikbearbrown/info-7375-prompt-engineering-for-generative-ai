@@ -31,3 +31,18 @@ brief asks for at least half; Siddi's APPROVAL.md range was 60–75%.
    "5+ years in an analytics engineering or data analyst role"; G3 only counts years in a sentence that also matches
    the experience pattern, so it found no requirement (`years_required: None`) and passed, against a cap of 4. Claude
    caught it ("requires 5+ years … a big seniority gap"). JS4 kept this posting on day 1 for the same reason. Not fixed.
+
+## Siddi's reading, verbatim (09:36 ET)
+
+Answers to Claude's questions 2 (the years-gate blind spot) and 3 (the healthy skip-rate range); question 1 (SYN-04
+deferred rather than refused) was not answered in this message.
+
+> . Years-gate blind spot
+>
+> I would fix this because it's a genuine weakness that has existed since JS4. The filter shouldn't depend on the word "experience" to recognize an experience requirement. I would expand the pattern to recognize phrases like "5+ years in an analytics engineering role" and add regression tests for different ways employers express experience requirements. I would also test that unrelated numbers, such as company age, don't trigger a rejection.
+>
+> 3. Healthy skip-rate range
+>
+> I no longer think 60–75% should be treated as a strict healthy range. The 86% and 98% skip rates don't necessarily mean the agent is performing poorly. What matters more is why postings are being skipped and whether suitable jobs are being missed.
+>
+> The 100% evaluation skip rate is encouraging, but all five postings were deliberately selected to be skipped. It doesn't prove that the agent consistently keeps suitable postings. I would retain the original range as a reference point rather than a target and investigate excessive deferrals and false negatives separately.
