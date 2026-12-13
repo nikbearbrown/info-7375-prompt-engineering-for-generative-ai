@@ -10,6 +10,15 @@ I would narrow the agent's use to collecting, comparing and shortlisting jobs fo
 - Delegate more: Collecting postings, comparing changes and organizing evidence.
 - Keep practicing myself: Evaluating job suitability, verifying uncertain information and making final decisions.
 
+## Update, after the skip split and the typed approval
+
+My own words, typed in chat on 2026-12-13 shortly before 18:12 ET and pasted verbatim by Claude Code. The decision above is unchanged.
+
+> The latest run reported that 176 of 177 postings were skipped by the filter and none were skipped by the gate. This showed me that filtering determines most of what reaches human review, so a reliable approval gate cannot compensate for every filtering mistake. I would delegate collection, comparison and evidence organization more readily, but continue practicing job suitability assessment and final verification myself.
+
+Record: [the skip split](../evidence/skip-split-2026-12-13T19-14-09Z-live.md) (both earlier Dec 13 runs; the two later
+runs have the same counts, 1 kept of 177).
+
 ## The evidence the decision rests on
 
 Pointers added by Claude Code: the controlled failure and recovery ([CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md));

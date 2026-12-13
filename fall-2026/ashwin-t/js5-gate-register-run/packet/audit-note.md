@@ -87,3 +87,11 @@ following my ruling. Tests after all code fixes, including the R5 decision: 73, 
 My own words, typed in chat on 2026-12-13 shortly before 14:50 ET and pasted verbatim by Claude Code.
 
 > A reviewer reading the files can identify code weaknesses, inconsistent rules and unsupported claims, but cannot independently establish whether an employer is actually hiring, whether sponsorship is available or whether I personally understood every decision. It also cannot guarantee that the agent will behave correctly in situations we haven't tested.
+
+### Addition, after the typed approval
+
+My own words, typed in chat on 2026-12-13 shortly before 18:12 ET and pasted verbatim by Claude Code.
+
+> The final interactive approval took 125.8 seconds after the prompt. A reviewer can verify the recorded duration but cannot establish how much of that time I spent reading, what I understood or whether I considered every risk. A terminal record demonstrates an interaction, not the quality of human judgment.
+
+Record: the `approved` event at 23:05:41Z in [approvals/gate-log.jsonl](../approvals/gate-log.jsonl) (`seconds_from_prompt_to_APPROVE`).
