@@ -1,0 +1,460 @@
+{
+ "run": "2026-12-06T223135-replay-day1",
+ "mode": "replay",
+ "snapshot": "runs/2026-11-20T213031-live",
+ "plan_sha256": "6f40ddeb881dc4f5908a4eac881e04b64bb695d1cd9196ffdc69202d378b6be6",
+ "filter_version": "1.2",
+ "boards": {
+  "greenhouse:anthropic": {
+   "status": "ok",
+   "raw_sha256": "55ae6729c9c0e92d1af14ec7ef684421b692b117afde28d8d2661df042e3b690",
+   "parsed": 634,
+   "raw_count": 634,
+   "keys_unique": true,
+   "today": 634,
+   "new": 634,
+   "gone_candidates": 0,
+   "new_kept": 48,
+   "gone": 0,
+   "liveness_lookups": 0
+  },
+  "ashby:notion": {
+   "status": "ok",
+   "raw_sha256": "17b10f5c326f329473b75cff44af282f1feebf4a076b991fbf1c9cca6f597c49",
+   "parsed": 170,
+   "raw_count": 170,
+   "keys_unique": true,
+   "today": 170,
+   "new": 170,
+   "gone_candidates": 0,
+   "new_kept": 8,
+   "gone": 0,
+   "liveness_lookups": 0
+  },
+  "ashby:perplexity": {
+   "status": "ok",
+   "raw_sha256": "af80166ec841554411fcec8c684acd59bab94193a125e0280aafa2203b24a46c",
+   "parsed": 151,
+   "raw_count": 151,
+   "keys_unique": true,
+   "today": 151,
+   "new": 151,
+   "gone_candidates": 0,
+   "new_kept": 29,
+   "gone": 0,
+   "liveness_lookups": 0
+  }
+ },
+ "writes": {
+  "A": {
+   "status": "written",
+   "version_after": 1
+  },
+  "B": {
+   "status": "written after merge",
+   "rejected": {
+    "base": 0,
+    "current": 1
+   },
+   "version_after": 2
+  }
+ },
+ "claims": {
+  "greenhouse:anthropic:4017331008": {
+   "source": "Claude claude-sonnet-5-5 at 2026-12-06T22:31:38-05:00",
+   "raw_reply": "{\"location\": {\"value\": \"remote\", \"quote\": \"Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA | New York City, NY\"}, \"sponsorship\": {\"value\": \"yes\", \"quote\": \"Visa sponsorship: We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.\"}, \"pay\": {\"value\": \"$350,000-$850,000 USD\", \"quote\": \"Annual Salary: $350,000 — $850,000 USD\"}, \"experience_years\": {\"value\": \"not stated\", \"quote\": \"\"}}",
+   "prompt_sha256": "7445ff0eb34903088ca7d44b522f0d98c1ebe160a8bf412bf68128fd95bbc5ad",
+   "checked": {
+    "location": {
+     "value": "remote",
+     "quote": "Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA | New York City, NY",
+     "check": "structured location field",
+     "source_says": "Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA | New York City, NY",
+     "status": "verified",
+     "quote_found": true
+    },
+    "sponsorship": {
+     "value": "yes",
+     "quote": "Visa sponsorship: We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "check": "sponsorship sentence reader",
+     "source_says": "conflicting",
+     "status": "contradicted",
+     "quote_found": true
+    },
+    "pay": {
+     "value": "$350,000-$850,000 USD",
+     "quote": "Annual Salary: $350,000 — $850,000 USD",
+     "check": "pay regex over source text",
+     "source_says": "$350,000-$850,000",
+     "status": "verified",
+     "quote_found": true
+    },
+    "experience_years": {
+     "value": "not stated",
+     "quote": "",
+     "check": "FILTER.md R17 years reader (code)",
+     "source_says": "not stated",
+     "status": "verified",
+     "quote_found": true
+    }
+   }
+  },
+  "greenhouse:anthropic:4610158008": {
+   "source": "Claude claude-sonnet-5-5 at 2026-12-06T22:31:38-05:00",
+   "raw_reply": "{\"location\": {\"value\": \"other\", \"quote\": \"London, UK\"},\n  \"sponsorship\": {\"value\": \"yes\", \"quote\": \"We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.\"},\n  \"pay\": {\"value\": \"£260,000 — £370,000 GBP\", \"quote\": \"Annual Salary: £260,000 — £370,000 GBP\"},\n  \"experience_years\": {\"value\": \"not stated\", \"quote\": \"Years of experience required will correlate with the internal job level requirements for the position\"}}",
+   "prompt_sha256": "77322e9b7abe9b132349105bac95bb76a35165b081042efe4225e11618989d57",
+   "checked": {
+    "location": {
+     "value": "other",
+     "quote": "London, UK",
+     "check": "structured location field",
+     "source_says": "London, UK",
+     "status": "verified",
+     "quote_found": true
+    },
+    "sponsorship": {
+     "value": "yes",
+     "quote": "We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "check": "sponsorship sentence reader",
+     "source_says": "conflicting",
+     "status": "contradicted",
+     "quote_found": true
+    },
+    "pay": {
+     "value": "£260,000 — £370,000 GBP",
+     "quote": "Annual Salary: £260,000 — £370,000 GBP",
+     "check": "pay regex over source text",
+     "source_says": "not stated",
+     "status": "contradicted",
+     "quote_found": true
+    },
+    "experience_years": {
+     "value": "not stated",
+     "quote": "Years of experience required will correlate with the internal job level requirements for the position",
+     "check": "FILTER.md R17 years reader (code)",
+     "source_says": "not stated",
+     "status": "verified",
+     "quote_found": true
+    }
+   }
+  },
+  "greenhouse:anthropic:4613568008": {
+   "source": "Claude claude-sonnet-5-5 at 2026-12-06T22:31:38-05:00",
+   "raw_reply": "{\"location\": {\"value\": \"other\", \"quote\": \"San Francisco, CA | New York City, NY\"}, \"sponsorship\": {\"value\": \"yes\", \"quote\": \"Visa sponsorship: We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.\"}, \"pay\": {\"value\": \"$500,000 — $850,000 USD\", \"quote\": \"Annual Salary: $500,000 — $850,000 USD\"}, \"experience_years\": {\"value\": \"not stated\", \"quote\": \"Minimum years of experience: Years of experience required will correlate with the internal job level requirements for the position\"}}",
+   "prompt_sha256": "ead1622dea392a602ee6c5fc2ef9fcd9cb280323451a5c5a801371eab40b0c2a",
+   "checked": {
+    "location": {
+     "value": "other",
+     "quote": "San Francisco, CA | New York City, NY",
+     "check": "structured location field",
+     "source_says": "San Francisco, CA | New York City, NY",
+     "status": "verified",
+     "quote_found": true
+    },
+    "sponsorship": {
+     "value": "yes",
+     "quote": "Visa sponsorship: We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "check": "sponsorship sentence reader",
+     "source_says": "conflicting",
+     "status": "contradicted",
+     "quote_found": true
+    },
+    "pay": {
+     "value": "$500,000 — $850,000 USD",
+     "quote": "Annual Salary: $500,000 — $850,000 USD",
+     "check": "pay regex over source text",
+     "source_says": "$500,000-$850,000",
+     "status": "verified",
+     "quote_found": true
+    },
+    "experience_years": {
+     "value": "not stated",
+     "quote": "Minimum years of experience: Years of experience required will correlate with the internal job level requirements for the position",
+     "check": "FILTER.md R17 years reader (code)",
+     "source_says": "not stated",
+     "status": "verified",
+     "quote_found": true
+    }
+   }
+  },
+  "greenhouse:anthropic:4613592008": {
+   "source": "Claude claude-sonnet-5-5 at 2026-12-06T22:31:38-05:00",
+   "raw_reply": "{\"location\": {\"value\": \"other\", \"quote\": \"San Francisco, CA | New York City, NY | Seattle, WA\"}, \"sponsorship\": {\"value\": \"yes\", \"quote\": \"We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.\"}, \"pay\": {\"value\": \"$350,000-$500,000\", \"quote\": \"Annual Salary: $350,000 — $500,000 USD\"}, \"experience_years\": {\"value\": \"not stated\", \"quote\": \"\"}}",
+   "prompt_sha256": "aa2cf47682feac0cc2556c415a7fb49acda3f534ee3a6525cf4a3b33eefebf23",
+   "checked": {
+    "location": {
+     "value": "other",
+     "quote": "San Francisco, CA | New York City, NY | Seattle, WA",
+     "check": "structured location field",
+     "source_says": "San Francisco, CA | New York City, NY | Seattle, WA",
+     "status": "verified",
+     "quote_found": true
+    },
+    "sponsorship": {
+     "value": "yes",
+     "quote": "We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "check": "sponsorship sentence reader",
+     "source_says": "conflicting",
+     "status": "contradicted",
+     "quote_found": true
+    },
+    "pay": {
+     "value": "$350,000-$500,000",
+     "quote": "Annual Salary: $350,000 — $500,000 USD",
+     "check": "pay regex over source text",
+     "source_says": "$350,000-$500,000",
+     "status": "verified",
+     "quote_found": true
+    },
+    "experience_years": {
+     "value": "not stated",
+     "quote": "",
+     "check": "FILTER.md R17 years reader (code)",
+     "source_says": "not stated",
+     "status": "verified",
+     "quote_found": true
+    }
+   }
+  },
+  "greenhouse:anthropic:4631822008": {
+   "source": "Claude claude-sonnet-5-5 at 2026-12-06T22:31:44-05:00",
+   "raw_reply": "{\"location\": {\"value\": \"other\", \"quote\": \"San Francisco, CA\"},\n  \"sponsorship\": {\"value\": \"yes\", \"quote\": \"We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.\"},\n  \"pay\": {\"value\": \"$350,000 — $500,000 USD\", \"quote\": \"Annual Salary: $350,000 — $500,000 USD\"},\n  \"experience_years\": {\"value\": \"not stated\", \"quote\": \"\"}}",
+   "prompt_sha256": "6b04c14b3c14bd8b0188c98426c21f6f53062b47ff4b03872bb622f789aeff80",
+   "checked": {
+    "location": {
+     "value": "other",
+     "quote": "San Francisco, CA",
+     "check": "structured location field",
+     "source_says": "San Francisco, CA",
+     "status": "verified",
+     "quote_found": true
+    },
+    "sponsorship": {
+     "value": "yes",
+     "quote": "We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "check": "sponsorship sentence reader",
+     "source_says": "conflicting",
+     "status": "contradicted",
+     "quote_found": true
+    },
+    "pay": {
+     "value": "$350,000 — $500,000 USD",
+     "quote": "Annual Salary: $350,000 — $500,000 USD",
+     "check": "pay regex over source text",
+     "source_says": "$350,000-$500,000",
+     "status": "verified",
+     "quote_found": true
+    },
+    "experience_years": {
+     "value": "not stated",
+     "quote": "",
+     "check": "FILTER.md R17 years reader (code)",
+     "source_says": "not stated",
+     "status": "verified",
+     "quote_found": true
+    }
+   }
+  },
+  "greenhouse:anthropic:4949336008": {
+   "source": "Claude claude-sonnet-5-5 at 2026-12-06T22:31:44-05:00",
+   "raw_reply": "{\"location\": {\"value\": \"other\", \"quote\": \"San Francisco, CA | New York City, NY\"},\n  \"sponsorship\": {\"value\": \"yes\", \"quote\": \"Visa sponsorship: We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.\"},\n  \"pay\": {\"value\": \"$350,000-$500,000 USD\", \"quote\": \"Annual Salary: $350,000 — $500,000 USD\"},\n  \"experience_years\": {\"value\": 4, \"quote\": \"Have 4+ years of experience in ML engineering, research engineering, or applied research, in academia or industry\"}}",
+   "prompt_sha256": "ac81bbca0f5432d4542b844d6dab2f7aa8fa46ca6cb44529dc388d2a43bf7fde",
+   "checked": {
+    "location": {
+     "value": "other",
+     "quote": "San Francisco, CA | New York City, NY",
+     "check": "structured location field",
+     "source_says": "San Francisco, CA | New York City, NY",
+     "status": "verified",
+     "quote_found": true
+    },
+    "sponsorship": {
+     "value": "yes",
+     "quote": "Visa sponsorship: We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "check": "sponsorship sentence reader",
+     "source_says": "conflicting",
+     "status": "contradicted",
+     "quote_found": true
+    },
+    "pay": {
+     "value": "$350,000-$500,000 USD",
+     "quote": "Annual Salary: $350,000 — $500,000 USD",
+     "check": "pay regex over source text",
+     "source_says": "$350,000-$500,000",
+     "status": "verified",
+     "quote_found": true
+    },
+    "experience_years": {
+     "value": 4,
+     "quote": "Have 4+ years of experience in ML engineering, research engineering, or applied research, in academia or industry",
+     "check": "FILTER.md R17 years reader (code)",
+     "source_says": 4,
+     "status": "verified",
+     "quote_found": true
+    }
+   }
+  },
+  "greenhouse:anthropic:4952051008": {
+   "source": "Claude claude-sonnet-5-5 at 2026-12-06T22:31:44-05:00",
+   "raw_reply": "{\"location\": {\"value\": \"other\", \"quote\": \"San Francisco, CA | New York City, NY | Seattle, WA\"}, \"sponsorship\": {\"value\": \"yes\", \"quote\": \"Visa sponsorship: We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.\"}, \"pay\": {\"value\": \"$500,000 — $850,000 USD\", \"quote\": \"Annual Salary: $500,000 — $850,000 USD\"}, \"experience_years\": {\"value\": \"not stated\", \"quote\": \"Minimum years of experience: Years of experience required will correlate with the internal job level requirements for the position\"}}",
+   "prompt_sha256": "e06d612573053aa3b619dbe39157cf548c8ee38ef774c5c89e55802ed12a1143",
+   "checked": {
+    "location": {
+     "value": "other",
+     "quote": "San Francisco, CA | New York City, NY | Seattle, WA",
+     "check": "structured location field",
+     "source_says": "San Francisco, CA | New York City, NY | Seattle, WA",
+     "status": "verified",
+     "quote_found": true
+    },
+    "sponsorship": {
+     "value": "yes",
+     "quote": "Visa sponsorship: We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "check": "sponsorship sentence reader",
+     "source_says": "conflicting",
+     "status": "contradicted",
+     "quote_found": true
+    },
+    "pay": {
+     "value": "$500,000 — $850,000 USD",
+     "quote": "Annual Salary: $500,000 — $850,000 USD",
+     "check": "pay regex over source text",
+     "source_says": "$500,000-$850,000",
+     "status": "verified",
+     "quote_found": true
+    },
+    "experience_years": {
+     "value": "not stated",
+     "quote": "Minimum years of experience: Years of experience required will correlate with the internal job level requirements for the position",
+     "check": "FILTER.md R17 years reader (code)",
+     "source_says": "not stated",
+     "status": "verified",
+     "quote_found": true
+    }
+   }
+  },
+  "greenhouse:anthropic:4973067008": {
+   "source": "Claude claude-sonnet-5-5 at 2026-12-06T22:31:44-05:00",
+   "raw_reply": "{\"location\": {\"value\": \"other\", \"quote\": \"San Francisco, CA\"}, \"sponsorship\": {\"value\": \"yes\", \"quote\": \"Visa sponsorship: We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.\"}, \"pay\": {\"value\": \"$500,000 — $850,000 USD\", \"quote\": \"Annual Salary: $500,000 — $850,000 USD\"}, \"experience_years\": {\"value\": 5, \"quote\": \"5+ YOE outside of internships\"}}",
+   "prompt_sha256": "b8915f6a123466a28071458e35d5cc9b1e1d204576cdd4b6a8b647eb58376a90",
+   "checked": {
+    "location": {
+     "value": "other",
+     "quote": "San Francisco, CA",
+     "check": "structured location field",
+     "source_says": "San Francisco, CA",
+     "status": "verified",
+     "quote_found": true
+    },
+    "sponsorship": {
+     "value": "yes",
+     "quote": "Visa sponsorship: We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "check": "sponsorship sentence reader",
+     "source_says": "conflicting",
+     "status": "contradicted",
+     "quote_found": true
+    },
+    "pay": {
+     "value": "$500,000 — $850,000 USD",
+     "quote": "Annual Salary: $500,000 — $850,000 USD",
+     "check": "pay regex over source text",
+     "source_says": "$500,000-$850,000",
+     "status": "verified",
+     "quote_found": true
+    },
+    "experience_years": {
+     "value": 5,
+     "quote": "5+ YOE outside of internships",
+     "check": "FILTER.md R17 years reader (code)",
+     "source_says": "not stated",
+     "status": "contradicted",
+     "quote_found": true
+    }
+   }
+  },
+  "greenhouse:anthropic:5057647008": {
+   "source": "Claude claude-sonnet-5-5 at 2026-12-06T22:31:50-05:00",
+   "raw_reply": "{\"location\": {\"value\": \"other\", \"quote\": \"San Francisco, CA | New York City, NY\"}, \"sponsorship\": {\"value\": \"yes\", \"quote\": \"We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.\"}, \"pay\": {\"value\": \"$200,000 — $320,000 USD\", \"quote\": \"Annual Salary: $200,000 — $320,000 USD\"}, \"experience_years\": {\"value\": 4, \"quote\": \"4+ years of experience in technical roles such as Forward Deployed Engineer, Product Engineer, Software Engineer, or Technical Product Manager\"}}",
+   "prompt_sha256": "3bc7475ada6f747ba7bc33674652b92eb0e408b403e311751bea414474b0796b",
+   "checked": {
+    "location": {
+     "value": "other",
+     "quote": "San Francisco, CA | New York City, NY",
+     "check": "structured location field",
+     "source_says": "San Francisco, CA | New York City, NY",
+     "status": "verified",
+     "quote_found": true
+    },
+    "sponsorship": {
+     "value": "yes",
+     "quote": "We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "check": "sponsorship sentence reader",
+     "source_says": "conflicting",
+     "status": "contradicted",
+     "quote_found": true
+    },
+    "pay": {
+     "value": "$200,000 — $320,000 USD",
+     "quote": "Annual Salary: $200,000 — $320,000 USD",
+     "check": "pay regex over source text",
+     "source_says": "$200,000-$320,000",
+     "status": "verified",
+     "quote_found": true
+    },
+    "experience_years": {
+     "value": 4,
+     "quote": "4+ years of experience in technical roles such as Forward Deployed Engineer, Product Engineer, Software Engineer, or Technical Product Manager",
+     "check": "FILTER.md R17 years reader (code)",
+     "source_says": 4,
+     "status": "verified",
+     "quote_found": true
+    }
+   }
+  },
+  "greenhouse:anthropic:5065894008": {
+   "source": "Claude claude-sonnet-5-5 at 2026-12-06T22:31:50-05:00",
+   "raw_reply": "{\"location\": {\"value\": \"other\", \"quote\": \"San Francisco, CA | New York City, NY | Seattle, WA\"}, \"sponsorship\": {\"value\": \"yes\", \"quote\": \"Visa sponsorship: We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.\"}, \"pay\": {\"value\": \"$320,000-$485,000\", \"quote\": \"Annual Salary: $320,000 — $485,000 USD\"}, \"experience_years\": {\"value\": \"not stated\", \"quote\": \"\"}}",
+   "prompt_sha256": "a4fbd125ff4021726fe07f9715b9c71f72022772bad97c6e0ac4c89695521120",
+   "checked": {
+    "location": {
+     "value": "other",
+     "quote": "San Francisco, CA | New York City, NY | Seattle, WA",
+     "check": "structured location field",
+     "source_says": "San Francisco, CA | New York City, NY | Seattle, WA",
+     "status": "verified",
+     "quote_found": true
+    },
+    "sponsorship": {
+     "value": "yes",
+     "quote": "Visa sponsorship: We do sponsor visas! However, we aren't able to successfully sponsor visas for every role and every candidate.",
+     "check": "sponsorship sentence reader",
+     "source_says": "conflicting",
+     "status": "contradicted",
+     "quote_found": true
+    },
+    "pay": {
+     "value": "$320,000-$485,000",
+     "quote": "Annual Salary: $320,000 — $485,000 USD",
+     "check": "pay regex over source text",
+     "source_says": "$320,000-$485,000",
+     "status": "verified",
+     "quote_found": true
+    },
+    "experience_years": {
+     "value": "not stated",
+     "quote": "",
+     "check": "FILTER.md R17 years reader (code)",
+     "source_says": "not stated",
+     "status": "verified",
+     "quote_found": true
+    }
+   }
+  }
+ },
+ "requests": {
+  "A": 0,
+  "B": 0
+ },
+ "notes_version_before": 0,
+ "notes_version_after": 2
+}

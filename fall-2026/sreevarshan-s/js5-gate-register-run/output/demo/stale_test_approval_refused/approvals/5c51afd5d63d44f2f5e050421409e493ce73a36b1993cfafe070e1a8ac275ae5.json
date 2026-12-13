@@ -1,0 +1,45 @@
+{
+  "_comment": "TEST FIXTURE: synthetic approval record, not a human approval",
+  "fingerprint": "5c51afd5d63d44f2f5e050421409e493ce73a36b1993cfafe070e1a8ac275ae5",
+  "decision": "approve",
+  "reviewer": "TEST-FIXTURE-NOT-A-HUMAN",
+  "approved_at": "2026-12-01T12:30:00Z",
+  "expires_at": "2026-12-02T12:00:00Z",
+  "source_snapshot": {
+    "files": {
+      "inputs/js3/claim_labels.json": "d7d442e0d8296c6629d2edc33abc1cea12cfe280217aa5b1141202d2f67d6d8f",
+      "inputs/js3/filter_results_passed.json": "f45519600a4526c2f6e5854148550a9c953b93eb528408c7235dbe940e87bf0c",
+      "inputs/js3/scorer.py": "6f069bc75be1d9ea3e15d305a691dc3c7f9348e529e8220140cc89cb6cbdffee",
+      "inputs/js4/liveness_results.json": "28cb4a759e0405d8c43cc1ce6faae77611e5e227e2041e196f7d33056c0987b5",
+      "inputs/candidate_scope.json": "24dcd7243867f4833d8367601e6f25eacefbacc305a23702543fdc84b9ea3d32",
+      "inputs/js2_raw/20261106T191045895303Z-greenhouse-databricks.json": "4ae5c5d53be864f7a192a13c0cefc9dfcee4a664144e982d9b2fb89a33d50ce5",
+      "inputs/js2_raw/20261106T191046089299Z-greenhouse-stripe.json": "7bf2ff42a899c897677b33e20a31a2e05e8dc28e224c7fc422a8c69ae6d3ea87",
+      "inputs/js2_raw/20261106T191046946413Z-lever-spotify.json": "0df5fc233d0ee0923b8e1a2a514be5fba0b45d2d062b89fcd574b5d6eac0fc80"
+    },
+    "liveness_started_at": "2026-11-30T16:59:42Z"
+  },
+  "postings": [
+    [
+      "stripe",
+      "8224915"
+    ],
+    [
+      "stripe",
+      "8243617"
+    ]
+  ],
+  "acknowledged_flags": {
+    "stripe:8224915": [
+      "clearance_unverified",
+      "sponsorship_unverified"
+    ],
+    "stripe:8243617": [
+      "clearance_unverified",
+      "gone_twin",
+      "sponsorship_unverified"
+    ]
+  },
+  "question": null,
+  "recorded_by": "TEST fixture (not a human)",
+  "fixture": true
+}

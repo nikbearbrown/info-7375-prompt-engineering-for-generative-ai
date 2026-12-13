@@ -1,0 +1,25 @@
+Seeded run (a): the planted error. Prediction, written and committed before the run.
+Written 2026-11-28. Drafted by Claude (Claude.ai) in the review chat at my request, from EVIDENCE_MATRIX.md v1.3 §4 and CONTRACT.md v0.16; I read it before committing it.
+
+Where: a throwaway copy, ~/js4-throwaway/run_a, never this folder. Its prior state is constructed by tools/build_run_a_prior.py (2026-11-28T00:18:07Z): state version 1 built like Run 0's, except that greenhouse:duolingo leaves out the first 42 unsealed ids in the 2026-11-17 body's order. Ids per board: ashby:notion 164, greenhouse:duolingo 17, greenhouse:robinhood 163, greenhouse:stripe 779.
+
+Command, run from the throwaway copy:
+python3.13 -B -m agent \
+  --seed greenhouse:stripe=evidence/seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json \
+  --seed ashby:notion=evidence/seed_2026-11-17/ashby_notion_2026-11-17T195340Z_a1.json \
+  --seed greenhouse:duolingo=evidence/seed_2026-11-17/greenhouse_duolingo_2026-11-17T195340Z_a1.json \
+  --seed greenhouse:robinhood=evidence/seed_2026-11-17/greenhouse_robinhood_2026-11-17T195340Z_a1.json \
+  --seed ashby:js2nosuchboard=evidence/seed_2026-11-17/ashby_js2nosuchboard_2026-11-17T195340Z_a1.json \
+  --plant-new-count greenhouse:duolingo=99
+
+What must happen:
+1. No request: every board is seeded, so the run makes no fetch and no lookup.
+2. ashby:js2nosuchboard is failed (its seed is the 2026-11-17 404), so the run ends "finished — with failures" (GATE.md §1).
+3. greenhouse:duolingo: 59 fetched, 42 new, 17 still live, 0 gone. The other three boards: 0 new, every id still live, 0 gone.
+4. The honest draft says 42 new for greenhouse:duolingo. The planted copy says 99 and is marked constructed.
+5. S5 reports the planted claim contradicted and names both numbers: 99 claimed, 42 recounted from the saved files, 42 in the trace.
+6. S8 withdraws the claim and lists it with 99 claimed and 42 found; the report names the planted step as applied.
+7. The state is written as version 2, read from version 1, with greenhouse:duolingo at 59 ids; nothing from the planted claim reaches it.
+8. Liveness: Greenhouse claims are unchecked and Notion's are list-only, because a seeded run makes no lookup.
+
+If S5 reports 99 as supported, the check has failed, not the claim, and EVIDENCE_MATRIX.md §5 records it as a failed check. Any other claim the run contradicts is a finding: it is recorded as found, not hidden. Any point above that does not happen is recorded as a missed prediction.

@@ -1,0 +1,15 @@
+{
+ "voice": "am_onyx",
+ "about": "Reel-local pronunciation fixes, in the brutalist.art runtime/pronunciation format. Applied only to the text sent to Kokoro (after these, the toolkit's own liam.json rules for am_onyx run). SCRIPT.md and the captions are unchanged. Checked with Kokoro's phonemizer on 2026-12-13 by build.py check.",
+ "entries": [
+  {"id": "kommuri", "word": "Kommuri", "say": "Kommu-ree", "patterns": ["\\b(?P<w>Kommuri)\\b"],
+   "note": "Default G2P says KAHM-yur-ee. 'Kommu-ree' gives KAHM-oo-ree, the respelling Siddi listened to and confirmed for the pitch film on 2026-10-14.",
+   "examples": [{"text": "Siddi Kommuri", "expect": "kˈɑːmuːɹˈiː"}]},
+  {"id": "room-letter-a", "word": "A (in 505A)", "say": "eigh", "patterns": ["five-oh-five (?P<w>A) Dana"],
+   "note": "Kokoro reads a lone capital A before a noun as the article 'uh'. 'eigh' gives the letter name with no added pause.",
+   "examples": [{"text": "five-oh-five A Dana Hall", "expect": "fˈaɪv ˈeɪ dˈeɪnə"}]},
+  {"id": "readme", "word": "README", "say": "read me", "patterns": ["\\b(?P<w>README)\\b"],
+   "note": "One-word 'README' (ɹˈiːdmiː) was transcribed by Whisper as 'red me' on 2026-12-13; two words give a clear 'read' and a stressed 'me'.",
+   "examples": [{"text": "in the README.", "expect": "ɹˈiːd mˌiː"}]}
+ ]
+}

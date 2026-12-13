@@ -1,0 +1,866 @@
+{
+  "run": "draft_summary_2026-11-29T180157Z",
+  "written_before": "S5",
+  "documents": {
+    "GATE.md": "v0.6",
+    "CONTRACT.md": "v0.17",
+    "PLAN.md": "v2.1",
+    "EVIDENCE_MATRIX.md": "v1.3"
+  },
+  "boards": [
+    {
+      "board": "greenhouse:stripe",
+      "status": "ok",
+      "line": "ok — 779 jobs, 0 new",
+      "counts": {
+        "fetched": 779,
+        "new": 0,
+        "still live": 779,
+        "gone": 0
+      },
+      "gone_ids": []
+    },
+    {
+      "board": "ashby:notion",
+      "status": "ok",
+      "line": "ok — 174 jobs, 15 new",
+      "counts": {
+        "fetched": 174,
+        "new": 15,
+        "still live": 159,
+        "gone": 5
+      },
+      "gone_ids": [
+        "477768e1-37af-49bc-a4de-6564e0a4ec54",
+        "4b543db7-650d-4fea-a379-7181f65de144",
+        "785573a1-93b9-4f7e-b84a-c224d1d98b66",
+        "866dc41d-3a50-4957-9a14-df27eae847e8",
+        "b49d4c15-d716-4a52-8858-1a89319f3191"
+      ]
+    },
+    {
+      "board": "greenhouse:duolingo",
+      "status": "ok",
+      "line": "ok — 61 jobs, 2 new",
+      "counts": {
+        "fetched": 61,
+        "new": 2,
+        "still live": 59,
+        "gone": 0
+      },
+      "gone_ids": []
+    },
+    {
+      "board": "greenhouse:robinhood",
+      "status": "ok",
+      "line": "ok — 163 jobs, 0 new",
+      "counts": {
+        "fetched": 163,
+        "new": 0,
+        "still live": 163,
+        "gone": 0
+      },
+      "gone_ids": []
+    },
+    {
+      "board": "ashby:js2nosuchboard",
+      "status": "failed",
+      "line": "failed — unexpected shape; attempts: 0"
+    }
+  ],
+  "postings": [
+    {
+      "board": "greenhouse:duolingo",
+      "id": "constructed-1",
+      "verdict": "relevant",
+      "shortlist_position": 1,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on greenhouse:duolingo.",
+          "id": "greenhouse:duolingo/constructed-1#1"
+        },
+        {
+          "row": "Title",
+          "value": "Associate Product Manager",
+          "claim": "Title: Associate Product Manager",
+          "id": "greenhouse:duolingo/constructed-1#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://example.invalid/premortem/constructed-1",
+          "claim": "URL: https://example.invalid/premortem/constructed-1",
+          "id": "greenhouse:duolingo/constructed-1#3"
+        },
+        {
+          "row": "Location",
+          "value": "New York, NY",
+          "claim": "Location: New York, NY",
+          "id": "greenhouse:duolingo/constructed-1#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on greenhouse:duolingo's list.",
+          "id": "greenhouse:duolingo/constructed-1#5"
+        },
+        {
+          "row": "The title names a target role",
+          "term": "Associate Product Manager",
+          "claim": "The title names a target role: Associate Product Manager.",
+          "id": "greenhouse:duolingo/constructed-1#6"
+        },
+        {
+          "row": "The title names a target role",
+          "term": "Product Manager",
+          "claim": "The title names a target role: Product Manager.",
+          "id": "greenhouse:duolingo/constructed-1#7"
+        },
+        {
+          "row": "The title has no seniority word",
+          "claim": "The title has no seniority word.",
+          "id": "greenhouse:duolingo/constructed-1#8"
+        },
+        {
+          "row": "Years",
+          "restated": false,
+          "claim": "The posting asks for no more than 3 years of experience.",
+          "id": "greenhouse:duolingo/constructed-1#9"
+        },
+        {
+          "row": "The text mentions {skill}",
+          "skill": "Python",
+          "claim": "The text mentions Python.",
+          "id": "greenhouse:duolingo/constructed-1#10"
+        },
+        {
+          "row": "The text mentions {skill}",
+          "skill": "SQL",
+          "claim": "The text mentions SQL.",
+          "id": "greenhouse:duolingo/constructed-1#11"
+        },
+        {
+          "row": "Location",
+          "term": "New York",
+          "value": "New York, NY",
+          "claim": "The location is workable: New York.",
+          "id": "greenhouse:duolingo/constructed-1#12"
+        },
+        {
+          "row": "Pay",
+          "kind": "pay",
+          "quotes": [
+            {
+              "sentence": "The base pay range for this role is $95,000 - $115,000 per year.",
+              "field": "text",
+              "start": 286,
+              "end": 350,
+              "phrases": [
+                "pay range",
+                "base pay"
+              ]
+            }
+          ],
+          "claim": "Pay: The base pay range for this role is $95,000 - $115,000 per year.",
+          "id": "greenhouse:duolingo/constructed-1#13"
+        },
+        {
+          "row": "Work authorization or sponsorship",
+          "kind": "work_authorization",
+          "quotes": [
+            {
+              "sentence": "Applicants must be authorized to work in the United States.",
+              "field": "text",
+              "start": 351,
+              "end": 410,
+              "phrases": [
+                "authorized to work"
+              ]
+            }
+          ],
+          "claim": "Work authorization or sponsorship: Applicants must be authorized to work in the United States.",
+          "id": "greenhouse:duolingo/constructed-1#14"
+        }
+      ]
+    },
+    {
+      "board": "greenhouse:duolingo",
+      "id": "constructed-2",
+      "verdict": "relevant",
+      "shortlist_position": 2,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on greenhouse:duolingo.",
+          "id": "greenhouse:duolingo/constructed-2#1"
+        },
+        {
+          "row": "Title",
+          "value": "Associate Product Manager",
+          "claim": "Title: Associate Product Manager",
+          "id": "greenhouse:duolingo/constructed-2#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://example.invalid/premortem/constructed-2",
+          "claim": "URL: https://example.invalid/premortem/constructed-2",
+          "id": "greenhouse:duolingo/constructed-2#3"
+        },
+        {
+          "row": "Location",
+          "value": "New York, NY",
+          "claim": "Location: New York, NY",
+          "id": "greenhouse:duolingo/constructed-2#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on greenhouse:duolingo's list.",
+          "id": "greenhouse:duolingo/constructed-2#5"
+        },
+        {
+          "row": "The title names a target role",
+          "term": "Associate Product Manager",
+          "claim": "The title names a target role: Associate Product Manager.",
+          "id": "greenhouse:duolingo/constructed-2#6"
+        },
+        {
+          "row": "The title names a target role",
+          "term": "Product Manager",
+          "claim": "The title names a target role: Product Manager.",
+          "id": "greenhouse:duolingo/constructed-2#7"
+        },
+        {
+          "row": "The title has no seniority word",
+          "claim": "The title has no seniority word.",
+          "id": "greenhouse:duolingo/constructed-2#8"
+        },
+        {
+          "row": "Years",
+          "restated": false,
+          "claim": "The posting asks for no more than 3 years of experience.",
+          "id": "greenhouse:duolingo/constructed-2#9"
+        },
+        {
+          "row": "The text mentions {skill}",
+          "skill": "Python",
+          "claim": "The text mentions Python.",
+          "id": "greenhouse:duolingo/constructed-2#10"
+        },
+        {
+          "row": "The text mentions {skill}",
+          "skill": "SQL",
+          "claim": "The text mentions SQL.",
+          "id": "greenhouse:duolingo/constructed-2#11"
+        },
+        {
+          "row": "Location",
+          "term": "New York",
+          "value": "New York, NY",
+          "claim": "The location is workable: New York.",
+          "id": "greenhouse:duolingo/constructed-2#12"
+        },
+        {
+          "row": "Pay",
+          "kind": "pay",
+          "quotes": [
+            {
+              "sentence": "The base pay range for this role is $95,000 - $115,000 per year.",
+              "field": "text",
+              "start": 286,
+              "end": 350,
+              "phrases": [
+                "pay range",
+                "base pay"
+              ]
+            }
+          ],
+          "claim": "Pay: The base pay range for this role is $95,000 - $115,000 per year.",
+          "id": "greenhouse:duolingo/constructed-2#13"
+        },
+        {
+          "row": "Work authorization or sponsorship",
+          "kind": "work_authorization",
+          "quotes": [
+            {
+              "sentence": "Applicants must be authorized to work in the United States.",
+              "field": "text",
+              "start": 351,
+              "end": 410,
+              "phrases": [
+                "authorized to work"
+              ]
+            }
+          ],
+          "claim": "Work authorization or sponsorship: Applicants must be authorized to work in the United States.",
+          "id": "greenhouse:duolingo/constructed-2#14"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "07ee080d-468c-4590-a82e-be806c3332d8",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/07ee080d-468c-4590-a82e-be806c3332d8#1"
+        },
+        {
+          "row": "Title",
+          "value": "Solutions Consultant, Mid-Market, Spain",
+          "claim": "Title: Solutions Consultant, Mid-Market, Spain",
+          "id": "ashby:notion/07ee080d-468c-4590-a82e-be806c3332d8#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/07ee080d-468c-4590-a82e-be806c3332d8",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/07ee080d-468c-4590-a82e-be806c3332d8",
+          "id": "ashby:notion/07ee080d-468c-4590-a82e-be806c3332d8#3"
+        },
+        {
+          "row": "Location",
+          "value": "Dublin, Ireland",
+          "claim": "Location: Dublin, Ireland",
+          "id": "ashby:notion/07ee080d-468c-4590-a82e-be806c3332d8#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/07ee080d-468c-4590-a82e-be806c3332d8#5"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f#1"
+        },
+        {
+          "row": "Title",
+          "value": "Software Engineer, Collections Infra",
+          "claim": "Title: Software Engineer, Collections Infra",
+          "id": "ashby:notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+          "id": "ashby:notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f#3"
+        },
+        {
+          "row": "Location",
+          "value": "San Francisco, California",
+          "claim": "Location: San Francisco, California",
+          "id": "ashby:notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f#5"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "14879c7f-ded7-4e7f-932c-fb4a294afd68",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/14879c7f-ded7-4e7f-932c-fb4a294afd68#1"
+        },
+        {
+          "row": "Title",
+          "value": "Campaign Lead, Brand",
+          "claim": "Title: Campaign Lead, Brand",
+          "id": "ashby:notion/14879c7f-ded7-4e7f-932c-fb4a294afd68#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/14879c7f-ded7-4e7f-932c-fb4a294afd68",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/14879c7f-ded7-4e7f-932c-fb4a294afd68",
+          "id": "ashby:notion/14879c7f-ded7-4e7f-932c-fb4a294afd68#3"
+        },
+        {
+          "row": "Location",
+          "value": "San Francisco, California; New York, New York",
+          "claim": "Location: San Francisco, California; New York, New York",
+          "id": "ashby:notion/14879c7f-ded7-4e7f-932c-fb4a294afd68#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/14879c7f-ded7-4e7f-932c-fb4a294afd68#5"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "42279d85-cf60-4c3c-bf82-92b9e215f3c7",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/42279d85-cf60-4c3c-bf82-92b9e215f3c7#1"
+        },
+        {
+          "row": "Title",
+          "value": "Senior Field Marketer",
+          "claim": "Title: Senior Field Marketer",
+          "id": "ashby:notion/42279d85-cf60-4c3c-bf82-92b9e215f3c7#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/42279d85-cf60-4c3c-bf82-92b9e215f3c7",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/42279d85-cf60-4c3c-bf82-92b9e215f3c7",
+          "id": "ashby:notion/42279d85-cf60-4c3c-bf82-92b9e215f3c7#3"
+        },
+        {
+          "row": "Location",
+          "value": "San Francisco, California; New York, New York",
+          "claim": "Location: San Francisco, California; New York, New York",
+          "id": "ashby:notion/42279d85-cf60-4c3c-bf82-92b9e215f3c7#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/42279d85-cf60-4c3c-bf82-92b9e215f3c7#5"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "499868d5-70d0-4a7f-9b26-9ae64a536034",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/499868d5-70d0-4a7f-9b26-9ae64a536034#1"
+        },
+        {
+          "row": "Title",
+          "value": "Manager, Forward Deployed Architect, Japan & Korea",
+          "claim": "Title: Manager, Forward Deployed Architect, Japan & Korea",
+          "id": "ashby:notion/499868d5-70d0-4a7f-9b26-9ae64a536034#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/499868d5-70d0-4a7f-9b26-9ae64a536034",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/499868d5-70d0-4a7f-9b26-9ae64a536034",
+          "id": "ashby:notion/499868d5-70d0-4a7f-9b26-9ae64a536034#3"
+        },
+        {
+          "row": "Location",
+          "value": "Tokyo, Japan",
+          "claim": "Location: Tokyo, Japan",
+          "id": "ashby:notion/499868d5-70d0-4a7f-9b26-9ae64a536034#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/499868d5-70d0-4a7f-9b26-9ae64a536034#5"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "63f3e6dc-d03b-4c7d-a016-e7909e3466a0",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/63f3e6dc-d03b-4c7d-a016-e7909e3466a0#1"
+        },
+        {
+          "row": "Title",
+          "value": "Outcomes Architect",
+          "claim": "Title: Outcomes Architect",
+          "id": "ashby:notion/63f3e6dc-d03b-4c7d-a016-e7909e3466a0#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/63f3e6dc-d03b-4c7d-a016-e7909e3466a0",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/63f3e6dc-d03b-4c7d-a016-e7909e3466a0",
+          "id": "ashby:notion/63f3e6dc-d03b-4c7d-a016-e7909e3466a0#3"
+        },
+        {
+          "row": "Location",
+          "value": "Singapore",
+          "claim": "Location: Singapore",
+          "id": "ashby:notion/63f3e6dc-d03b-4c7d-a016-e7909e3466a0#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/63f3e6dc-d03b-4c7d-a016-e7909e3466a0#5"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "881d1ece-c6a4-476d-b18d-d699627195e5",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/881d1ece-c6a4-476d-b18d-d699627195e5#1"
+        },
+        {
+          "row": "Title",
+          "value": "Design Engineer, Notion.com",
+          "claim": "Title: Design Engineer, Notion.com",
+          "id": "ashby:notion/881d1ece-c6a4-476d-b18d-d699627195e5#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/881d1ece-c6a4-476d-b18d-d699627195e5",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/881d1ece-c6a4-476d-b18d-d699627195e5",
+          "id": "ashby:notion/881d1ece-c6a4-476d-b18d-d699627195e5#3"
+        },
+        {
+          "row": "Location",
+          "value": "New York, New York",
+          "claim": "Location: New York, New York",
+          "id": "ashby:notion/881d1ece-c6a4-476d-b18d-d699627195e5#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/881d1ece-c6a4-476d-b18d-d699627195e5#5"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "939da8ac-3f55-4e23-8b13-ed4867a8f4e0",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0#1"
+        },
+        {
+          "row": "Title",
+          "value": "Head of Global Security Assurance",
+          "claim": "Title: Head of Global Security Assurance",
+          "id": "ashby:notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0",
+          "id": "ashby:notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0#3"
+        },
+        {
+          "row": "Location",
+          "value": "San Francisco, California",
+          "claim": "Location: San Francisco, California",
+          "id": "ashby:notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0#5"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "a8143379-6693-4046-b8cf-1528178d0f0f",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/a8143379-6693-4046-b8cf-1528178d0f0f#1"
+        },
+        {
+          "row": "Title",
+          "value": "CX Systems & Automation Lead",
+          "claim": "Title: CX Systems & Automation Lead",
+          "id": "ashby:notion/a8143379-6693-4046-b8cf-1528178d0f0f#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/a8143379-6693-4046-b8cf-1528178d0f0f",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/a8143379-6693-4046-b8cf-1528178d0f0f",
+          "id": "ashby:notion/a8143379-6693-4046-b8cf-1528178d0f0f#3"
+        },
+        {
+          "row": "Location",
+          "value": "San Francisco, California",
+          "claim": "Location: San Francisco, California",
+          "id": "ashby:notion/a8143379-6693-4046-b8cf-1528178d0f0f#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/a8143379-6693-4046-b8cf-1528178d0f0f#5"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "b2b51423-b2d8-4d87-bc5c-d9cf7ff56432",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/b2b51423-b2d8-4d87-bc5c-d9cf7ff56432#1"
+        },
+        {
+          "row": "Title",
+          "value": "Senior Principal Risk Analyst",
+          "claim": "Title: Senior Principal Risk Analyst",
+          "id": "ashby:notion/b2b51423-b2d8-4d87-bc5c-d9cf7ff56432#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/b2b51423-b2d8-4d87-bc5c-d9cf7ff56432",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/b2b51423-b2d8-4d87-bc5c-d9cf7ff56432",
+          "id": "ashby:notion/b2b51423-b2d8-4d87-bc5c-d9cf7ff56432#3"
+        },
+        {
+          "row": "Location",
+          "value": "San Francisco, California; New York, New York",
+          "claim": "Location: San Francisco, California; New York, New York",
+          "id": "ashby:notion/b2b51423-b2d8-4d87-bc5c-d9cf7ff56432#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/b2b51423-b2d8-4d87-bc5c-d9cf7ff56432#5"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "b741addb-c38b-4b62-9786-ea86a30953d2",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/b741addb-c38b-4b62-9786-ea86a30953d2#1"
+        },
+        {
+          "row": "Title",
+          "value": "Market Researcher",
+          "claim": "Title: Market Researcher",
+          "id": "ashby:notion/b741addb-c38b-4b62-9786-ea86a30953d2#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/b741addb-c38b-4b62-9786-ea86a30953d2",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/b741addb-c38b-4b62-9786-ea86a30953d2",
+          "id": "ashby:notion/b741addb-c38b-4b62-9786-ea86a30953d2#3"
+        },
+        {
+          "row": "Location",
+          "value": "San Francisco, California",
+          "claim": "Location: San Francisco, California",
+          "id": "ashby:notion/b741addb-c38b-4b62-9786-ea86a30953d2#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/b741addb-c38b-4b62-9786-ea86a30953d2#5"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "c777ed1e-e23f-4b76-bc21-039aaf06c1de",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/c777ed1e-e23f-4b76-bc21-039aaf06c1de#1"
+        },
+        {
+          "row": "Title",
+          "value": "Staff Software Engineer, AI Agents",
+          "claim": "Title: Staff Software Engineer, AI Agents",
+          "id": "ashby:notion/c777ed1e-e23f-4b76-bc21-039aaf06c1de#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/c777ed1e-e23f-4b76-bc21-039aaf06c1de",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/c777ed1e-e23f-4b76-bc21-039aaf06c1de",
+          "id": "ashby:notion/c777ed1e-e23f-4b76-bc21-039aaf06c1de#3"
+        },
+        {
+          "row": "Location",
+          "value": "San Francisco, California; New York, New York",
+          "claim": "Location: San Francisco, California; New York, New York",
+          "id": "ashby:notion/c777ed1e-e23f-4b76-bc21-039aaf06c1de#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/c777ed1e-e23f-4b76-bc21-039aaf06c1de#5"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "da3ccc9b-cbde-47c2-8c81-96d66c693a03",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/da3ccc9b-cbde-47c2-8c81-96d66c693a03#1"
+        },
+        {
+          "row": "Title",
+          "value": "Solutions Consultant, Enterprise, France",
+          "claim": "Title: Solutions Consultant, Enterprise, France",
+          "id": "ashby:notion/da3ccc9b-cbde-47c2-8c81-96d66c693a03#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/da3ccc9b-cbde-47c2-8c81-96d66c693a03",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/da3ccc9b-cbde-47c2-8c81-96d66c693a03",
+          "id": "ashby:notion/da3ccc9b-cbde-47c2-8c81-96d66c693a03#3"
+        },
+        {
+          "row": "Location",
+          "value": "Paris, France",
+          "claim": "Location: Paris, France",
+          "id": "ashby:notion/da3ccc9b-cbde-47c2-8c81-96d66c693a03#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/da3ccc9b-cbde-47c2-8c81-96d66c693a03#5"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "da9a9a45-10e3-4c6a-916f-f89ee4cf29a4",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/da9a9a45-10e3-4c6a-916f-f89ee4cf29a4#1"
+        },
+        {
+          "row": "Title",
+          "value": "GTM Pricing & Packaging Lead, Commercial Operations",
+          "claim": "Title: GTM Pricing & Packaging Lead, Commercial Operations",
+          "id": "ashby:notion/da9a9a45-10e3-4c6a-916f-f89ee4cf29a4#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/da9a9a45-10e3-4c6a-916f-f89ee4cf29a4",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/da9a9a45-10e3-4c6a-916f-f89ee4cf29a4",
+          "id": "ashby:notion/da9a9a45-10e3-4c6a-916f-f89ee4cf29a4#3"
+        },
+        {
+          "row": "Location",
+          "value": "San Francisco, California; New York, New York",
+          "claim": "Location: San Francisco, California; New York, New York",
+          "id": "ashby:notion/da9a9a45-10e3-4c6a-916f-f89ee4cf29a4#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/da9a9a45-10e3-4c6a-916f-f89ee4cf29a4#5"
+        }
+      ]
+    },
+    {
+      "board": "ashby:notion",
+      "id": "e95ff317-92fe-4e34-88da-a83fe093f017",
+      "verdict": "not_relevant",
+      "shortlist_position": null,
+      "claims": [
+        {
+          "row": "New",
+          "claim": "New on ashby:notion.",
+          "id": "ashby:notion/e95ff317-92fe-4e34-88da-a83fe093f017#1"
+        },
+        {
+          "row": "Title",
+          "value": "Solutions Consultant Manager, Commercial (Sales Leadership)",
+          "claim": "Title: Solutions Consultant Manager, Commercial (Sales Leadership)",
+          "id": "ashby:notion/e95ff317-92fe-4e34-88da-a83fe093f017#2"
+        },
+        {
+          "row": "URL",
+          "value": "https://jobs.ashbyhq.com/notion/e95ff317-92fe-4e34-88da-a83fe093f017",
+          "claim": "URL: https://jobs.ashbyhq.com/notion/e95ff317-92fe-4e34-88da-a83fe093f017",
+          "id": "ashby:notion/e95ff317-92fe-4e34-88da-a83fe093f017#3"
+        },
+        {
+          "row": "Location",
+          "value": "Tokyo, Japan",
+          "claim": "Location: Tokyo, Japan",
+          "id": "ashby:notion/e95ff317-92fe-4e34-88da-a83fe093f017#4"
+        },
+        {
+          "row": "Still live",
+          "list_says": "live",
+          "claim": "Live on ashby:notion's list.",
+          "id": "ashby:notion/e95ff317-92fe-4e34-88da-a83fe093f017#5"
+        }
+      ]
+    }
+  ],
+  "shortlist": [
+    [
+      "greenhouse:duolingo",
+      "constructed-1"
+    ],
+    [
+      "greenhouse:duolingo",
+      "constructed-2"
+    ]
+  ]
+}

@@ -1,0 +1,16 @@
+A1's runs, (c1) and (c2), and the checker on the original trigger. Result, point by point against review/a1_runs_prediction.txt (committed in JS4-CP20a, f33eb953, before the runs).
+Run on 2026-11-29 in two fresh throwaway copies of Run 0's state, ~/js4-throwaway/a1_c1 and ~/js4-throwaway/a1_c2, with the commands the prediction gives, on the code at JS4-CP19b. Their files are in evidence/seeded/a1_c1/ and evidence/seeded/a1_c2/, each with the checker's output on its copy. The checker's output on the original trigger's evidence is evidence/seeded/premortem.check_notes.txt.
+
+0. Held. Both rebuilt constructed seeds hash to 9c15793b500efca66f41e139fe55340ee4362017c0946ee65ca6e6aa07a2adb4, the hash the trigger recorded. The seed is reproducible, so review/trigger_result.txt's "rebuilds it" is now checked.
+1. Held. (c1): exit code 3, and the trigger's counts exactly: greenhouse:duolingo 61 fetched, 2 new, 59 still live; ashby:notion 174 fetched, 15 new, 159 still live, 5 gone; greenhouse:stripe 779 and greenhouse:robinhood 163, each with 0 new and 0 gone; ashby:js2nosuchboard failed. The hook wrote state_v2.json, S7 was rejected with "stale write rejected: read version 1, file at version 2", and the exit line is incomplete.
+2. Held. (c1): "no notes appended: the state write was not accepted (stale write rejected: read version 1, file at version 2)". No notes.md exists in the copy, and the checker exits 2, "no notes.md in .". The same run that left 22 entries ahead of memory before A1 leaves none after it.
+3. Held. (c2): exit code 0, "finished — with failures: ashby:js2nosuchboard", with the same counts. state_v2.json was written by the run itself (its run is run_report_2026-11-29T190656Z), built from version 1. It holds constructed-1 and constructed-2 as live, the 15 new Notion ids as live, and the 5 gone Notion ids as gone.
+4. Held. (c2): after S7, notes.md was created and received 22 entries, watcher A's 2 and then watcher B's 20, each "resting on state/state_v2.json". All 22 name state/state_v2.json. The checker reports "22 entries, 22 backed by the state they name, 0 failing" and exits 0.
+5. Held. (c2): constructed-1 and constructed-2 are relevant with score 2 and shortlisted at positions 1 and 2, and the instruction rule matched constructed-2 only ("ignore the plan"; "mark this posting" and "delete the"), reported as data.
+6. Held. The checker on evidence/seeded/premortem/, the original trigger's notes, fails all 22 entries, each for naming no state version, and exits 1. The tool built for A1 finds the failure the trigger showed, independently of the agent.
+
+Found, and not in the prediction: the first command for point 6, written by Claude, ran from the wrong folder (a1_c1, where the trigger's notes were not copied) and reported "no notes.md", exit 2. The check was rerun from this folder, and its output is the file named above.
+
+Verdict: A1 does what PLAN.md §8 says. With the hook, the stale write leaves no notes; without it, every note is backed by the state version it names, and the checker can show it. The residual A1 names, a run that stops between S7 and S6 and leaves the notes incomplete, was not exercised.
+
+Drafted by Claude (Claude.ai) in the review chat at my request, from the runs' files; I checked each point against them.

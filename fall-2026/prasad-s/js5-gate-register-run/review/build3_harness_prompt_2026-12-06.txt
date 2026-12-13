@@ -1,0 +1,68 @@
+JS5 build 3: the evaluation harness. Build and test only. Rules, as in builds 1 and 2:
+work only in this folder; standard library only; no git writes; no network, ever (never
+run the harness for real: I run it); no .md edits; no file in eval/results/ in this folder;
+if a case cannot be met exactly as written, stop and ask me instead of choosing.
+
+Read first, in this order:
+- CONTRACT.md, the v0.22 section at the end (the harness: items 1-8)
+- GATE.md §2, the v0.8 bullet (the harness's budgets: 12 lookups, 60 seconds)
+- tests/expected/harness_cases.md v1 (H1-H18: the expected behavior, one test each)
+- tests/expected/eval_set.md v1 (the input: the §1 table, thirteen rows E01-E13)
+- APPROVAL.md v2.4 §5 (what the numbers mean)
+
+Build:
+1. tools/eval_harness.py, a tool outside the agent, run as
+   python3.13 tools/eval_harness.py [--root ROOT]. It reads the §1 table of
+   tests/expected/eval_set.md: rows starting "| E", eleven columns. A row it cannot read
+   stops it before any lookup, naming the row (H16).
+   - Bodies: each row's body file, a path relative to this folder that may lie outside it
+     (sibling JS folders), read only. If its bytes do not hash to the row's SHA-256, stop
+     before any lookup, naming the entry; write nothing (H1).
+   - Sealed: test the rows' (board, id) pairs against vault/final_heldout_ids.tsv; on any
+     intersection, stop before any lookup, saying only that the set intersects the sealed
+     list, with no id and no count; write nothing (H2).
+   - Applies FILTER v2 as the agent does: reuse agent/rule.py, agent/adapters.py,
+     agent/persona.py (resume_persona.json) and agent/quotes.py, the way
+     tools/filter_run.py reuses them. It never imports agent/run.py, tools/approve.py or
+     tools/propose.py, and the agent never imports it (H17).
+   - Liveness, by the Live lookup column: "yes..." means a lookup; a cell naming Run 3's
+     Notion list means state/state_v4.json's record for that posting (H6); anything else
+     means not looked up, and a constructed row says "constructed, not looked up" (H5).
+   - Lookups: Greenhouse single-posting URLs in agent/lookup.py's form, https to
+     boards-api.greenhouse.io only, each passing agent/policy.py's host check before it is
+     sent; a 10-second timeout; never retried; an error or timeout leaves the entry
+     unchecked (H9). An Ashby row marked yes gets no request: unchecked, "no single-posting
+     lookup on Ashby" (H10). Controls first: 999999999 must come back not found, then
+     7737124 found; if either fails, no further lookup, and the report says the controls
+     failed and gives no skip rate (H3, H4). Order after the controls: table order (H5).
+   - Budgets: from agent/limits.py (below); the controls count; a lookup starts only with
+     at least 10 of the 60 seconds left; when either runs out, entries not yet looked up
+     are "not looked up (lookup budget)" or "(seconds budget)", never dead or live
+     (H7, H8). The clock is the system clock, patched in tests; no argument sets it.
+   - Verdict (CONTRACT.md v0.22 item 6): skip if FILTER v2 rejects, naming the failing
+     conditions; else skip if the lookup came back not found (dead); else keep, or
+     unchecked when a needed lookup did not happen (H11). A "dead posting" row that comes
+     back found keeps its measured verdict, and its line says it came back the wrong way
+     and is to be replaced (H13). Constructed rows carry "constructed" on every line.
+   - Report (item 7): eval/results/eval_<UTC>.json and eval/results/eval_<UTC>.md,
+     created exclusively; an existing name stops it before it writes (H14). Per entry:
+     kind, constructed, liveness and its source, FILTER v2's verdict and failing
+     conditions, S5's quotes, the harness verdict, and the row's hand and predicted
+     verdicts. Then: skipped / evaluated (unchecked excluded, and counted), the rate per
+     kind, right and wrong skips against the hand verdicts (a hand verdict starting
+     "skip" counts as skip), kept / must-keep, and predictions matched (a predicted
+     verdict starting "keep" or "skip" is compared on that first word) (H12). It writes
+     nothing else (H15).
+2. agent/limits.py: two new constants for the harness, 12 lookups and 60 seconds, beside
+   the run's, which stay unchanged; a test pins them to GATE.md v0.8 §2 (H18).
+3. agent/__init__.py: version strings to CONTRACT.md v0.22 and GATE.md v0.8. Update the
+   one existing version-pin test to match; change no other existing test.
+4. tests/test_eval_harness.py: one test per case, named test_H<n>_..., each in a temporary
+   folder with constructed fixtures; the lookup function patched in every test; no test
+   reads the real eval/results/ or touches the network.
+
+When done, run python3.13 -B -m unittest discover -s tests and report:
+(a) every file created or changed; (b) the test count and result; (c) your decisions,
+numbered, where the documents left a choice; (d) anything in CONTRACT.md v0.22 or the
+cases you found ambiguous; (e) the exact command I should run for the real evaluation run.
+Commit nothing.

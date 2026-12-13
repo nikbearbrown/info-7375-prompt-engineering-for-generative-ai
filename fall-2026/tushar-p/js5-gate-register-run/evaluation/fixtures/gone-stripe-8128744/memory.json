@@ -1,0 +1,221 @@
+{
+  "_synthetic_label": "SYNTHETIC CONTROLLED FIXTURE. Status store derived from saved JS4 memory v3 (../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json) entry greenhouse/stripe/8128744. Alteration: the real day-2 'live' status moved to history; a SYNTHETIC newer status 'gone' added, backed by a synthetic lookup whose body is the real 404 response bytes of lookup 5601879 (../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/5601879/attempt-1.raw). Purpose: isolate the confirmed-gone check on an otherwise eligible posting.",
+  "boards": {
+    "greenhouse/stripe": {
+      "accepted_listing_count": {
+        "evidence": "runs/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+        "observed_at": "2026-12-04T17:51:13.541801Z",
+        "source": "listing:run-20261204T175113Z-77684b",
+        "value": 749
+      },
+      "last_listing": {
+        "evidence": "runs/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+        "observed_at": "2026-12-04T17:51:13.541801Z",
+        "reasons": [],
+        "source": "listing:run-20261204T175113Z-77684b",
+        "value": "accepted"
+      },
+      "provider": "greenhouse",
+      "token": "stripe"
+    }
+  },
+  "format": "js4-memory/1",
+  "postings": {
+    "greenhouse/stripe/8128744": {
+      "board": "stripe",
+      "facts": {
+        "absolute_url": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "https://stripe.com/jobs/search?gh_jid=8128744"
+        },
+        "location": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": {
+            "name": "San Francisco, Seattle, New York"
+          }
+        },
+        "offices": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": [
+            {
+              "child_ids": [
+                89623,
+                249942,
+                249943,
+                230657,
+                433358,
+                61413,
+                80440,
+                344486,
+                83778,
+                61414,
+                83767,
+                83768,
+                83776,
+                83769,
+                83770,
+                83771,
+                83772,
+                83773,
+                83774,
+                89624,
+                83789,
+                83775,
+                83777,
+                83779,
+                83780,
+                83820,
+                83781,
+                83782,
+                83783,
+                83784,
+                83785,
+                83786,
+                83787,
+                83821,
+                83788,
+                83790,
+                83791,
+                83792,
+                83793,
+                83794,
+                83854,
+                83861,
+                83795,
+                83796,
+                83797,
+                83831,
+                83798,
+                83799,
+                83856,
+                83800,
+                83801,
+                83819,
+                83802,
+                83850,
+                83803,
+                83804,
+                83805,
+                83806,
+                83807,
+                83808,
+                83809,
+                83810,
+                83811,
+                83812,
+                83813,
+                83815,
+                83817,
+                83822,
+                83824,
+                83846,
+                83825,
+                83829,
+                83830,
+                65238,
+                83834,
+                83849,
+                83859,
+                83835,
+                83836,
+                83837,
+                83839,
+                83840,
+                83841,
+                83842,
+                83843,
+                83844,
+                83847,
+                83848,
+                83851,
+                83852,
+                83853,
+                83855,
+                83857,
+                83858,
+                83860,
+                83862,
+                83814,
+                83818,
+                83823,
+                83826,
+                83827,
+                83828,
+                83832,
+                83833,
+                83816,
+                85342,
+                83838,
+                83845,
+                223073,
+                265365,
+                16654
+              ],
+              "id": 65234,
+              "location": null,
+              "name": "US",
+              "parent_id": 673
+            }
+          ]
+        },
+        "title": {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "Software Engineer, New Grad"
+        }
+      },
+      "first_seen": {
+        "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+        "observed_at": "2026-11-22T04:28:28Z",
+        "source": "import:JS3",
+        "value": "2026-11-22T04:28:28Z"
+      },
+      "history": [
+        {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "field": "last_seen",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "2026-11-22T04:28:28Z"
+        },
+        {
+          "evidence": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+          "field": "status",
+          "note": "listed at that time; not a current observation",
+          "observed_at": "2026-11-22T04:28:28Z",
+          "source": "import:JS3",
+          "value": "live"
+        },
+        {
+          "evidence": "runs/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+          "field": "status",
+          "observed_at": "2026-12-04T17:51:13.541801Z",
+          "source": "listing:run-20261204T175113Z-77684b",
+          "value": "live"
+        }
+      ],
+      "last_seen": {
+        "evidence": "runs/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+        "observed_at": "2026-12-04T17:51:13.541801Z",
+        "source": "listing:run-20261204T175113Z-77684b",
+        "value": "2026-12-04T17:51:13.541801Z"
+      },
+      "posting_id": 8128744,
+      "provider": "greenhouse",
+      "status": {
+        "evidence": "lookups/greenhouse/stripe/8128744/attempt-1.meta.json",
+        "note": "SYNTHETIC: HTTP 404 from the single-job lookup",
+        "observed_at": "2026-12-04T17:51:20.000000Z",
+        "source": "lookup:SYNTHETIC-fixture",
+        "value": "gone"
+      }
+    }
+  }
+}

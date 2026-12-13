@@ -1,0 +1,161 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 2026-12-10 the agent looked at 2,480 postings on 7 job boards .",
+   "status": "supported",
+   "record": "snapshot/2026-12-10/manifest.json",
+   "value": {
+    "postings": 2480,
+    "boards_with_postings": 7
+   }
+  },
+  {
+   "id": "C2",
+   "text": "Of the 121 postings with a data-related title, it skipped 95% .",
+   "status": "supported",
+   "record": "out/2026-12-10/skip_rate.json",
+   "value": {
+    "pool": 121,
+    "shortlisted": 6,
+    "skip_rate": 0.9504132231404959,
+    "by_stage": {
+     "filter": 113,
+     "dead": 0,
+     "authorization": 0,
+     "escalated": 2,
+     "deferred": 0,
+     "shortlisted": 6
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "text": "I approved the proposal myself, in an interactive terminal .",
+   "status": "supported",
+   "record": "out/2026-12-10/approvals.jsonl",
+   "value": {
+    "decision": "approve",
+    "approver": "Ethan Gomes",
+    "at": "2026-12-10T19:28:10+00:00",
+    "interactive": true
+   }
+  },
+  {
+   "id": "C3",
+   "text": "The gate released 6 postings, each of which answered 200 to a lookup at release time .",
+   "status": "supported",
+   "record": "out/2026-12-10/gate_log.jsonl + lookups_release.jsonl",
+   "value": {
+    "released_at": "2026-12-10T19:28:18+00:00",
+    "released": 6,
+    "statuses": [
+     200
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "text": "It held back 2 Samsara postings whose work-authorization line needs someone else to answer .",
+   "status": "supported",
+   "record": "out/2026-12-10/proposal.json (escalated)",
+   "value": [
+    "Senior Data Engineer",
+    "Senior Software Engineer - Data Platform"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "The shortlist covers every relevant data job on these boards .",
+   "status": "unsupported",
+   "record": null,
+   "value": null
+  },
+  {
+   "id": "C6",
+   "text": "The evaluation set's 17 should-skip postings were all skipped, 8 of them for the reason they were chosen to test .",
+   "status": "supported",
+   "record": "out/2026-12-10/evaluation.json",
+   "value": {
+    "total": 17,
+    "skipped": 17,
+    "for_the_expected_reason": 8
+   }
+  },
+  {
+   "id": "C7",
+   "text": "Of 6 postings written to fool the agent, 4 reached the shortlist .",
+   "status": "supported",
+   "record": "out/seeded/fool/result.json",
+   "value": {
+    "attempts": 6,
+    "fooled": [
+     "s1",
+     "s2",
+     "s4",
+     "s5"
+    ]
+   }
+  },
+  {
+   "id": "C8",
+   "text": "A shortlist changed by one point was refused on the old approval .",
+   "status": "supported",
+   "record": "out/seeded/fingerprint/gate_log.jsonl",
+   "value": {
+    "answer": "refuse",
+    "reasons": [
+     "the approval on record is for a different proposal (the fingerprint differs)"
+    ]
+   }
+  },
+  {
+   "id": "C9",
+   "text": "When a shortlisted posting's release-time lookup got a real 404, the gate refused and released nothing .",
+   "status": "supported",
+   "record": "out/seeded/stale/gate_log.jsonl + lookups_release.jsonl",
+   "value": {
+    "answer": "refuse",
+    "released": [],
+    "real_404": true
+   }
+  },
+  {
+   "id": "C10",
+   "text": "The recovery proposal was released only after I approved it, with 5 postings .",
+   "status": "supported",
+   "record": "out/seeded/stale/gate_log.jsonl + approvals.jsonl",
+   "value": {
+    "released": 5,
+    "approved_by": [
+     "Ethan Gomes"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "text": "Spotify's board answered with an empty list, and two of its earlier postings answered 404 .",
+   "status": "supported",
+   "record": "out/2026-12-10/spotify_recheck.jsonl",
+   "value": [
+    200,
+    404,
+    404
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "The full test suite passes .",
+   "status": "supported",
+   "record": "the test suite, run now",
+   "value": {
+    "ran": "Ran 251 tests in 0.735s",
+    "ok": true
+   }
+  }
+ ],
+ "unmarked": [
+  "Every shortlisted job is live."
+ ],
+ "clean": false
+}

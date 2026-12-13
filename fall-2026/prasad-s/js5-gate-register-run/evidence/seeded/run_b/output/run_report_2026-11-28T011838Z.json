@@ -1,0 +1,238 @@
+{
+  "contract_version": "v0.16",
+  "gate_version": "v0.6",
+  "documents": {
+    "GATE.md": "v0.6",
+    "CONTRACT.md": "v0.16",
+    "PLAN.md": "v2.1",
+    "EVIDENCE_MATRIX.md": "v1.3"
+  },
+  "run_at": "2026-11-28T01:18:38+00:00",
+  "exit": {
+    "kind": "incomplete",
+    "line": "incomplete — a required write was refused: stale write rejected: read version 1, file at version 2",
+    "completed_boards": [
+      "greenhouse:stripe",
+      "ashby:notion",
+      "greenhouse:duolingo",
+      "greenhouse:robinhood",
+      "ashby:js2nosuchboard"
+    ],
+    "failed_boards": [
+      "ashby:js2nosuchboard"
+    ],
+    "not_completed_boards": [],
+    "not_attempted_boards": []
+  },
+  "boards": [
+    {
+      "board": "greenhouse:stripe",
+      "mode": "seeded",
+      "source": {
+        "file": "seed_2026-11-17/greenhouse_stripe_2026-11-17T195339Z_a1.json",
+        "bytes": 6191025,
+        "sha256": "67cf03ace3b95b145c0a1bc649f2c37e32395ca04f3bd034c8f3f94ca1884a98",
+        "at": "2026-11-17T19:53:39+00:00",
+        "at_from": "sidecar"
+      },
+      "attempts": 0,
+      "status": "ok",
+      "jobs_fetched": 779,
+      "new_ids": [],
+      "already_seen": 779,
+      "baseline": false,
+      "gone_ids": [],
+      "new_postings": [],
+      "line": "ok — 779 jobs, 0 new"
+    },
+    {
+      "board": "ashby:notion",
+      "mode": "seeded",
+      "source": {
+        "file": "seed_2026-11-17/ashby_notion_2026-11-17T195340Z_a1.json",
+        "bytes": 3062227,
+        "sha256": "ab416a8f2cd0c0abc86e7d81830b7e048cbc795b1b6b2f568a78862685147ac4",
+        "at": "2026-11-17T19:53:40+00:00",
+        "at_from": "sidecar"
+      },
+      "attempts": 0,
+      "status": "ok",
+      "jobs_fetched": 164,
+      "new_ids": [],
+      "already_seen": 164,
+      "baseline": false,
+      "gone_ids": [],
+      "new_postings": [],
+      "line": "ok — 164 jobs, 0 new"
+    },
+    {
+      "board": "greenhouse:duolingo",
+      "mode": "seeded",
+      "source": {
+        "file": "seed_2026-11-17/greenhouse_duolingo_2026-11-17T195340Z_a1.json",
+        "bytes": 710578,
+        "sha256": "682a19dcacf85aa13bd8a2263c9106f19351dca4ace8e68c9b7ab5131da555f3",
+        "at": "2026-11-17T19:53:40+00:00",
+        "at_from": "sidecar"
+      },
+      "attempts": 0,
+      "status": "ok",
+      "jobs_fetched": 59,
+      "new_ids": [],
+      "already_seen": 59,
+      "baseline": false,
+      "gone_ids": [],
+      "new_postings": [],
+      "line": "ok — 59 jobs, 0 new"
+    },
+    {
+      "board": "greenhouse:robinhood",
+      "mode": "seeded",
+      "source": {
+        "file": "seed_2026-11-17/greenhouse_robinhood_2026-11-17T195340Z_a1.json",
+        "bytes": 2130228,
+        "sha256": "16c2884823d8d3016d9ca1f8a3e58fe0e32e76288db7a6fc90c0873a3616318a",
+        "at": "2026-11-17T19:53:40+00:00",
+        "at_from": "sidecar"
+      },
+      "attempts": 0,
+      "status": "ok",
+      "jobs_fetched": 163,
+      "new_ids": [],
+      "already_seen": 163,
+      "baseline": false,
+      "gone_ids": [],
+      "new_postings": [],
+      "line": "ok — 163 jobs, 0 new"
+    },
+    {
+      "board": "ashby:js2nosuchboard",
+      "mode": "seeded",
+      "source": {
+        "file": "seed_2026-11-17/ashby_js2nosuchboard_2026-11-17T195340Z_a1.json",
+        "bytes": 9,
+        "sha256": "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5",
+        "at": "2026-11-17T19:53:40+00:00",
+        "at_from": "sidecar"
+      },
+      "attempts": 0,
+      "detail": "body is not JSON: Expecting value: line 1 column 1 (char 0)",
+      "status": "failed",
+      "reason": "unexpected shape",
+      "line": "failed — unexpected shape; attempts: 0"
+    }
+  ],
+  "trace": [],
+  "budgets": {
+    "boards": {
+      "used": 5,
+      "max": 5
+    },
+    "requests": {
+      "used": 0,
+      "max": 10
+    },
+    "seconds": {
+      "used": 0.079,
+      "max": 60
+    },
+    "lookups": {
+      "used": 0,
+      "max": 12
+    }
+  },
+  "approvals": [],
+  "repeats": [],
+  "state": {
+    "read": "state/state_v1.json",
+    "read_version": 1,
+    "written": null,
+    "written_version": null,
+    "rejected": "stale write rejected: read version 1, file at version 2",
+    "rejected_lists": "evidence/state_rejected_2026-11-28T011838Z.json"
+  },
+  "test_hook": {
+    "name": "second-write-before-s7",
+    "used": true,
+    "wrote": "state/state_v2.json"
+  },
+  "planted": null,
+  "summary": {
+    "documents": {
+      "GATE.md": "v0.6",
+      "CONTRACT.md": "v0.16",
+      "PLAN.md": "v2.1",
+      "EVIDENCE_MATRIX.md": "v1.3"
+    },
+    "draft_file": "output/draft_summary_2026-11-28T011838Z.json",
+    "checks_file": "output/checks_2026-11-28T011838Z.json",
+    "rule": "Only claims S5 supported are stated as facts; every other claim carries its label (EVIDENCE_MATRIX.md v1.3 §3), and a contradicted claim is withdrawn with both values.",
+    "planted": null,
+    "boards": [
+      {
+        "board": "greenhouse:stripe",
+        "status": "ok",
+        "facts": {
+          "fetched": 779,
+          "new": 0,
+          "still live": 779,
+          "gone": 0
+        },
+        "labeled": [],
+        "withdrawn": []
+      },
+      {
+        "board": "ashby:notion",
+        "status": "ok",
+        "facts": {
+          "fetched": 164,
+          "new": 0,
+          "still live": 164,
+          "gone": 0
+        },
+        "labeled": [],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:duolingo",
+        "status": "ok",
+        "facts": {
+          "fetched": 59,
+          "new": 0,
+          "still live": 59,
+          "gone": 0
+        },
+        "labeled": [],
+        "withdrawn": []
+      },
+      {
+        "board": "greenhouse:robinhood",
+        "status": "ok",
+        "facts": {
+          "fetched": 163,
+          "new": 0,
+          "still live": 163,
+          "gone": 0
+        },
+        "labeled": [],
+        "withdrawn": []
+      },
+      {
+        "board": "ashby:js2nosuchboard",
+        "status": "failed",
+        "facts": {},
+        "labeled": [],
+        "withdrawn": []
+      }
+    ],
+    "postings": [],
+    "withdrawn": []
+  },
+  "record_note": "report['boards'] and its JS2 records are the run's record of what S1 and S2 observed, not checked claims. The agent's statements are in report['summary'], where only what S5 supported is stated as fact.",
+  "report_file": "output/run_report_2026-11-28T011838Z.json",
+  "files": {
+    "trace": "output/trace_2026-11-28T011838Z.json",
+    "draft_summary": "output/draft_summary_2026-11-28T011838Z.json",
+    "checks": "output/checks_2026-11-28T011838Z.json"
+  }
+}

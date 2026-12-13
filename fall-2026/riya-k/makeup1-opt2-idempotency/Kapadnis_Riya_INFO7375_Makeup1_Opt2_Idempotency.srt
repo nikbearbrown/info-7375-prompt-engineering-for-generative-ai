@@ -1,0 +1,184 @@
+1
+00:00:00,000 --> 00:00:04,017
+Makeup Assignment 1, Option 2. I'm Riya Kapadnis.
+
+2
+00:00:04,366 --> 00:00:13,585
+My topic is idempotency keys, from the Fall 2026 exam folder: practice exam two, case six, called Retries are safe.
+
+3
+00:00:13,933 --> 00:00:19,343
+I compare what the course repo says with what ChatGPT and Stripe's own documentation say.
+
+4
+00:00:20,233 --> 00:00:25,295
+In the case, an agent makes an invoice tool retry three times when the network times out.
+
+5
+00:00:25,633 --> 00:00:29,882
+Its test uses a fake server that saves the invoice and then loses the reply.
+
+6
+00:00:30,233 --> 00:00:35,225
+The test only checks that an invoice id came back, and the agent says retries are safe.
+
+7
+00:00:36,133 --> 00:00:42,495
+Here is the bug as a picture. The app asks the billing service to create an invoice, and invoice 101 is made.
+
+8
+00:00:42,833 --> 00:00:47,129
+But the reply gets lost on the way back, so the app only sees a timeout.
+
+9
+00:00:47,466 --> 00:00:53,852
+The app thinks it failed and retries. The service makes invoice 102, and the customer is billed twice.
+
+10
+00:00:54,766 --> 00:01:01,755
+Now with an idempotency key. The app sends a key with the request, and invoice 101 is made and saved under that key.
+
+11
+00:01:02,100 --> 00:01:05,838
+The reply is lost again, so the app retries with the same key.
+
+12
+00:01:06,200 --> 00:01:12,817
+The service sees the key, creates nothing new, and returns invoice 101. One invoice, billed once.
+
+13
+00:01:13,733 --> 00:01:20,002
+The answer key says the flaw is that the first call already made the invoice, so the retry makes a second one.
+
+14
+00:01:20,366 --> 00:01:27,959
+The exact term is idempotency key: one key per real request, sent on every retry, so the service does it only once.
+
+15
+00:01:28,300 --> 00:01:34,267
+The right evidence is to count the invoices and expect exactly one. Backoff or more retries earn zero.
+
+16
+00:01:35,166 --> 00:01:41,854
+Chapter twelve adds an agent point. Catching a stale memory write does not undo an email or a charge that already happened.
+
+17
+00:01:42,200 --> 00:01:47,029
+So tools that change the world need idempotency keys at the point where the action happens.
+
+18
+00:01:47,366 --> 00:01:49,897
+It also warns that a key can be scoped wrongly.
+
+19
+00:01:50,800 --> 00:01:53,841
+I asked ChatGPT three questions myself.
+
+20
+00:01:54,200 --> 00:02:02,025
+It explained that a timeout does not mean the server failed, only that the reply didn't arrive, so the same key must be reused on every retry.
+
+21
+00:02:02,366 --> 00:02:10,609
+It said reading data is safe to retry, but creating payments, invoices or emails is not, and that backoff alone doesn't fix duplicates.
+
+22
+00:02:11,500 --> 00:02:16,631
+The second source is Stripe's own API documentation, which Claude found and read for me.
+
+23
+00:02:16,966 --> 00:02:22,144
+Stripe saves the first response for a key and returns it on retries, even if it was an error.
+
+24
+00:02:22,500 --> 00:02:27,956
+Keys can be removed after twenty four hours, and reusing a key with different details gives an error.
+
+25
+00:02:28,866 --> 00:02:35,345
+Where they agree: every source says to reuse one key for one real request, and that a timeout is not proof of failure.
+
+26
+00:02:35,700 --> 00:02:39,856
+The repo and ChatGPT both say backoff doesn't stop duplicates.
+
+27
+00:02:40,200 --> 00:02:46,144
+Claude checked ChatGPT's twenty four hour and parameter claims against Stripe's page, and they match.
+
+28
+00:02:47,033 --> 00:02:52,397
+Where they differ: the repo is about auditing. It asks what evidence would prove retries are safe.
+
+29
+00:02:52,733 --> 00:02:57,098
+ChatGPT explains how to build it, but gives no test and no proof.
+
+30
+00:02:57,433 --> 00:03:02,773
+Stripe gives the real limits that neither of the others mentions, like keys expiring after a day.
+
+31
+00:03:03,666 --> 00:03:10,121
+I found chatgpt more helpful because it explained in detail to me how to do the job rather than just telling me what to do.
+
+32
+00:03:10,466 --> 00:03:15,691
+But chatgpt did not give any tests like the one in the repo about how to prove that retries are safe.
+
+33
+00:03:16,600 --> 00:03:25,470
+Here is a likely exam question in the same pattern, written by Claude for this video. An agent retries sending a reminder email and claims nobody gets two.
+
+34
+00:03:25,833 --> 00:03:32,752
+The flaw: the email can be sent and the reply lost, so the retry sends it again. The term is idempotency key.
+
+35
+00:03:33,100 --> 00:03:43,270
+The check: a fake mail server that accepts and then drops the reply, and count exactly one email. The fix: one key per customer and reminder, sent on every retry.
+
+36
+00:03:44,166 --> 00:03:46,581
+Bonus. Questions I'm comfortable with.
+
+37
+00:03:46,933 --> 00:03:50,416
+path check, because i only had to notice the start course
+
+38
+00:03:50,766 --> 00:03:54,272
+sentinel value, because i practiced the not found case
+
+39
+00:03:54,633 --> 00:03:58,371
+idempotency key, because i researched it with chatgpt today
+
+40
+00:03:58,733 --> 00:04:00,683
+And questions I'd rather not see.
+
+41
+00:04:01,033 --> 00:04:04,353
+race condition, because i dont understand two threads
+
+42
+00:04:04,700 --> 00:04:09,227
+tutor effect, because i dont understand association vs intervention
+
+43
+00:04:09,566 --> 00:04:13,119
+approved proposal, because content binding confuses me
+
+44
+00:04:14,033 --> 00:04:22,067
+What I learned: a retry is only safe if repeating it cannot repeat the effect, and the proof is counting the records, not checking a reply.
+
+45
+00:04:22,433 --> 00:04:28,075
+Sources are the course repo, ChatGPT with my prompts, and Stripe's documentation.
+
+46
+00:04:28,433 --> 00:04:39,114
+I used ChatGPT for research. Claude Code found the Stripe docs, wrote the narration and the practice question, and built this video. The judgment and bonus list are in my own words.
+
