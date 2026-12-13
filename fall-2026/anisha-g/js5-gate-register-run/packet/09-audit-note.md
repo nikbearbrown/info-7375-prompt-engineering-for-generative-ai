@@ -33,26 +33,25 @@
 *For each finding: **genuine** or **false positive**, and why, in my words. A finding can be partly genuine.*
 
 
-1. Partly genuine, the proposal came from all 1,717 postings, but the must-skip check only covers the 20 jobs I labelled.
+1. Partly genuine, the proposal came from all 1,717 postings, but the must-skip check only covers the 20 jobs I labelled. This means other unsuitable jobs could still pass the gate.
 
-2. Genuine, 20 postings are a small sample and skipping everything would give 90% agreement.
+2. Genuine, 20 postings are a small sample and skipping everything would give 90% agreement. I would need to test more varied jobs before trusting the filter's accuracy.
 
-3. Genuine, the checker should also check how old the live record is.
+3. Genuine, the checker should also check how old the live record is. A job that was active earlier might already be closed when I review it.
 
-4. Partly genuine, the recovered shortlist was the same as the original approved list, but the live claim should include the time.
+4. Partly genuine, the recovered shortlist was the same as the original approved list, but the live claim should include the time. I should check that the original approval and live records are still valid before reusing them.
 
-5. Genuine, anyone can type my name because there is no identity verification.
+5. Genuine, anyone can type my name because there is no identity verification. A real version of this agent would need a way to verify who is approving the jobs.
 
-6. Genuine, the citizenship fix could miss a real work authorization requirement.
+6. Genuine, the citizenship fix could miss a real work authorization requirement. I would still need to read the original job requirements before making a decision.
 
-7. Genuine, Nadia is fictional, so the student office can only provide general guidance.
+7. Genuine, Nadia is fictional, so the student office can only provide general guidance. I should decide based on her defined profile and leave the job pending if I am unsure.
 
-8. Partly genuine, the policy blocks apply, login, messaging and email, but there is no code to prevent storing another person's data.
+8. Partly genuine, the policy blocks apply, login, messaging and email, but there is no code to prevent storing another person's data. This means some privacy rules still depend on me checking the data manually.
 
-9. Genuine, we checked email addresses but not people's names, and the register may be incomplete.
+9. Genuine, we checked email addresses but not people's names, and the register may be incomplete. I should check for other personal details and make sure all stored files are included in the register.
 
-10. Partly genuine, checking saved logs is not the same as running the tests again, but the commit history confirms that my labels were frozen before the evaluation.
-
+10. Partly genuine, checking saved logs is not the same as running the tests again, but the commit history confirms that my labels were frozen before the evaluation. Running the tests independently would give stronger evidence that the results can be reproduced.
 ## 4. Gap Account: what a reviewer of this kind could never reach
 *Filled after the review: what could Claude, reading my files, never see or know?*
 The reviewer can read my files and results, but it cannot know what I was thinking while making decisions or how much I actually understood. It cannot know why I accepted or rejected certain suggestions unless I wrote down my reasons. It also cannot know Nadia's actual needs because she is fictional. A reviewer cannot know if the Stripe job is still live because the saved files only show its status at 03:11 IST. The hash shows when my 20 labels were frozen, but it cannot prove what I had seen before writing them. The reviewer also cannot verify whether I actually typed my name to approve the shortlist or someone else did.
