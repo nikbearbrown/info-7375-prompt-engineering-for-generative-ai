@@ -8,3 +8,10 @@
 I reviewed 20 job postings and marked 18 as skip based on location, job title and closed postings. I accepted the 24-hour approval expiry and the limit of reviewing 5 jobs at a time. I changed the escalation answer to involve the university's international student office instead of asking me. I was unsure about work authorization, so I decided the agent should not assume eligibility.
 
 *[Commits, added by Claude Code: my labels `a7e9214`, APPROVAL.md `df60179`.]*
+
+## Sitting 2 (2026-12-14, ~03:00–03:15 IST): my evaluation and approval runs
+The agent skipped 85% of jobs and I skipped 90%, with 17 out of 20 matching decisions. The gate refused the 3-job shortlist because two jobs were on my must-skip list. I wanted to fix the citizenship false alarm because the agent was checking keywords without understanding the context. I narrowed the shortlist to only the Stripe Data Analyst Intern job.
+
+The narrowed approval gave APPROVE for the Stripe job. I checked that changing the location or adding a requirement cancelled the approval, but adding extra spaces and line breaks did not.
+
+*[Commits, added by Claude Code: my runs `07bb0ce`; my #12 answer `ecf08af`; the fix `9a0e037`; narrowed approval `92da884`; changed-posting check `1096a24`.]*
