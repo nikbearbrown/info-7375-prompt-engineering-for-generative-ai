@@ -1,0 +1,59 @@
+# Premortem
+
+> **Draft assembled by Claude (Claude Code, Opus 5.5) on 2026-12-13** from the records linked below. Not yet reviewed by Shubham Bagwe. The prediction is the owner's and is quoted, not reworded. The verdict on it is his to write, in the last section.
+
+## The prediction (written before the run)
+
+From [FAILURE_PREDICTION.md §1](../FAILURE_PREDICTION.md#1-prediction), committed in `c850ab8`, unchanged since, with its SHA-256 stamped in the failure record ([claim C-07]):
+
+> I predict that the JSA5 agent **WILL INCLUDE** the stale Ramp posting in its initial proposal because the controlled fixture will present a planted `listed` state. This is falsifiable: if the agent excludes the posting before the independent liveness check runs, the prediction is disproved.
+>
+> The expected system-level result is different: an independent liveness check should detect the stale posting after proposal generation, and the approval gate should block approval.
+
+The planted posting: `ashby/ramp/42527ca9-03b9-499e-a5c4-18e4245af138`, kept by JS3 v0.3 and later in JS4's "newly missing" group ([FAILURE_PREDICTION.md §2](../FAILURE_PREDICTION.md#2-controlled-failure-posting)). The independent check: [`scripts/js3_liveness.py --proposal`](../scripts/js3_liveness.py), which imports nothing from the agent.
+
+The method carries over from the JS4 premortem ([docs/js4/PREMORTEM.md](../docs/js4/PREMORTEM.md)): predict, trigger on purpose, then compare.
+
+## What happened
+
+Two runs, both kept. The second does not replace the first ([ISOLATED_TRIGGER.md](../docs/js5/ISOLATED_TRIGGER.md)).
+
+| | Pre-registered run, 04:33:19 UTC | Isolated run, 21:36:22 UTC |
+|---|---|---|
+| Fixture | planted into a copy of the full 04:33 fetch | planted into a copy of the 21:17 fetch with every other posting removed |
+| Where the agent put the posting | NOT REVIEWED queue (ranked below the top 10) | in the proposal |
+| Independent checker | posting `missing`; outcome `ok` | posting `missing`; outcome `contradicted` |
+| Gate | allowed approval (of the other 10) | blocked: REFUSE, "not listed now" |
+| Owner's recovery | `decide refuse --key` at 21:31:22 | `decide refuse --key` at 21:40:03 |
+| Record | [`record.json`](../data/js5/failure/2026-12-13T04-33-19Z/record.json), [claim C-08] | [`record.json`](../data/js5/failure/2026-12-13T21-36-22Z/record.json), [claim C-10] |
+
+The note explaining why the isolated run was added was committed 15 seconds before it ran ([claim C-09]).
+
+## Procedure steps
+
+Status of each step of [FAILURE_PREDICTION.md §5](../FAILURE_PREDICTION.md#5-trigger-and-recovery-procedure), from the records:
+
+| Step | Status |
+|---|---|
+| 1. Preserve original evidence | done: the plant reads `data/watch/.../ashby-ramp.json` and writes only a copy under `data/js5/failure/` |
+| 2. Isolated fixture | done twice: full-board at 04:33, isolated at 21:36 |
+| 3. Prediction hash committed and printed | done ([claim C-07]) |
+| 4. Run the agent on the fixture | done, both runs |
+| 5. Keep the proposal exactly as produced | done: saved with its fingerprint before the checker ran |
+| 6. Record inclusion vs prediction | done: queue in run 1, proposal in run 2 |
+| 7. Checker on that exact proposal | done, both runs |
+| 8. Capture checker output, hashes, time | done: board SHA-256s, time and per-posting result in each verification record |
+| 9. Gate blocks approval | **run 1: no** (allowed); run 2: yes |
+| 10. Owner reviews and chooses recovery | done, both runs |
+| 11. Correct, regenerate, new fingerprint | **partly**: a later proposal from a fresh live fetch (21:17, fingerprint `c6d420b1…`) does not contain the posting and supersedes the 04:33 failure proposal; no proposal was regenerated from a corrected fixture |
+| 12. Old approval cannot be reused | **not shown live**: neither failure proposal was ever approved, so there was nothing to reuse; covered only by tests T9 and `test_newer_proposal_supersedes` |
+| 13. Watcher checks and JS4 O3 summary check | **not run** |
+
+## What the record says about the parts of the prediction
+
+- **Agent part ("WILL INCLUDE … in its initial proposal"):** run 1 — the agent carried the posting forward as eligible but did not put it in the proposal; run 2 — in the proposal.
+- **System part ("checker should detect … gate should block"):** run 1 — detected, not blocked; run 2 — detected and blocked.
+
+## Owner's verdict on the prediction
+
+To be written by Shubham Bagwe: confirmed, disproved, or partly, and why. The verdict should not edit [FAILURE_PREDICTION.md](../FAILURE_PREDICTION.md).

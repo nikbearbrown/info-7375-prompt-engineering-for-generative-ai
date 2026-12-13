@@ -1,8 +1,8 @@
 {
   "schema": "js5.claim-graph/1",
-  "head": "7879d27",
+  "head": "650d49a",
   "counts": {
-    "supported": 12,
+    "supported": 14,
     "removed": 1
   },
   "claims": [
@@ -28,7 +28,11 @@
         "skip_rate": "96.5%",
         "stats_agree": "True"
       },
-      "cited_in": []
+      "cited_in": [
+        "packet/evidence.md",
+        "packet/gates.md",
+        "packet/plan.md"
+      ]
     },
     {
       "id": "C-02",
@@ -52,7 +56,11 @@
         "skip_rate": "96.5%",
         "stats_agree": "True"
       },
-      "cited_in": []
+      "cited_in": [
+        "packet/artifact.md",
+        "packet/gates.md",
+        "packet/plan.md"
+      ]
     },
     {
       "id": "C-03",
@@ -73,7 +81,10 @@
         "all_listed": "True",
         "verified_time": "21:18:14"
       },
-      "cited_in": []
+      "cited_in": [
+        "packet/gates.md",
+        "packet/plan.md"
+      ]
     },
     {
       "id": "C-04",
@@ -95,7 +106,12 @@
         "within_2h_of_fetch": "True",
         "expires_after_24h": "True"
       },
-      "cited_in": []
+      "cited_in": [
+        "packet/artifact.md",
+        "packet/data-boundary.md",
+        "packet/gates.md",
+        "packet/plan.md"
+      ]
     },
     {
       "id": "C-05",
@@ -110,7 +126,9 @@
         "human": "3",
         "intact": "True"
       },
-      "cited_in": []
+      "cited_in": [
+        "packet/gates.md"
+      ]
     },
     {
       "id": "C-06",
@@ -128,7 +146,11 @@
         "predictions_held": "5/5",
         "false_positives": "2"
       },
-      "cited_in": []
+      "cited_in": [
+        "packet/evidence.md",
+        "packet/gates.md",
+        "packet/plan.md"
+      ]
     },
     {
       "id": "C-07",
@@ -146,7 +168,12 @@
         "unchanged_since": "True",
         "sha_in_record": "True"
       },
-      "cited_in": []
+      "cited_in": [
+        "packet/brief.md",
+        "packet/gates.md",
+        "packet/plan.md",
+        "packet/premortem.md"
+      ]
     },
     {
       "id": "C-08",
@@ -164,7 +191,11 @@
         "gate": "allowed",
         "owner_refused_after": "True"
       },
-      "cited_in": []
+      "cited_in": [
+        "packet/gates.md",
+        "packet/plan.md",
+        "packet/premortem.md"
+      ]
     },
     {
       "id": "C-09",
@@ -181,7 +212,10 @@
         "lead_seconds": "15",
         "unchanged_since": "True"
       },
-      "cited_in": []
+      "cited_in": [
+        "packet/plan.md",
+        "packet/premortem.md"
+      ]
     },
     {
       "id": "C-10",
@@ -199,7 +233,11 @@
         "gate": "blocked",
         "owner_refused_after": "True"
       },
-      "cited_in": []
+      "cited_in": [
+        "packet/gates.md",
+        "packet/plan.md",
+        "packet/premortem.md"
+      ]
     },
     {
       "id": "C-11",
@@ -216,7 +254,11 @@
         "seconds": "31.48",
         "run_at": "2026-12-13T16:52:24.831645-05:00"
       },
-      "cited_in": []
+      "cited_in": [
+        "packet/evidence.md",
+        "packet/gates.md",
+        "packet/plan.md"
+      ]
     },
     {
       "id": "C-12",
@@ -249,7 +291,48 @@
         "all_listed": "True",
         "verified_time": "21:18:14"
       },
-      "cited_in": []
+      "cited_in": [
+        "packet/artifact.md"
+      ]
+    },
+    {
+      "id": "C-14",
+      "text": "Of the 10 postings in the approved proposal, 6 have a contradicted C4 experience claim and 10 have sponsorship (C5) UNKNOWN.",
+      "records": [
+        "data/js5/proposals/P-20261213T211731Z.json"
+      ],
+      "status": "supported",
+      "why": "",
+      "recomputed": {
+        "postings": "10",
+        "c4_contradicted": "6",
+        "c5_unknown": "10"
+      },
+      "cited_in": [
+        "packet/artifact.md"
+      ]
+    },
+    {
+      "id": "C-15",
+      "text": "The approved proposal includes ashby/ramp/7bfa613e-151c-469b-9973-c89ee3d14838, the §5.5 hard negative that the evaluation set expects to SKIP.",
+      "records": [
+        "data/js5/proposals/P-20261213T211731Z.json",
+        "data/js5/eval_set.json"
+      ],
+      "status": "supported",
+      "why": "",
+      "recomputed": {
+        "postings": "10",
+        "c4_contradicted": "6",
+        "c5_unknown": "10",
+        "in_proposal": "True",
+        "eval_section": "§5.5",
+        "eval_expected": "SKIP"
+      },
+      "cited_in": [
+        "packet/artifact.md",
+        "packet/evidence.md"
+      ]
     }
   ],
   "citations_not_supported": {}

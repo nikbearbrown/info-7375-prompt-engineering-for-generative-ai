@@ -241,6 +241,41 @@
         "all_listed": "True",
         "verified_time": "21:18:14"
       }
+    },
+    {
+      "id": "C-14",
+      "text": "Of the 10 postings in the approved proposal, 6 have a contradicted C4 experience claim and 10 have sponsorship (C5) UNKNOWN.",
+      "check": "proposal_labels",
+      "records": [
+        "data/js5/proposals/P-20261213T211731Z.json"
+      ],
+      "args": {
+        "proposal": "data/js5/proposals/P-20261213T211731Z.json"
+      },
+      "expect": {
+        "postings": "10",
+        "c4_contradicted": "6",
+        "c5_unknown": "10"
+      }
+    },
+    {
+      "id": "C-15",
+      "text": "The approved proposal includes ashby/ramp/7bfa613e-151c-469b-9973-c89ee3d14838, the §5.5 hard negative that the evaluation set expects to SKIP.",
+      "check": "proposal_labels",
+      "records": [
+        "data/js5/proposals/P-20261213T211731Z.json",
+        "data/js5/eval_set.json"
+      ],
+      "args": {
+        "proposal": "data/js5/proposals/P-20261213T211731Z.json",
+        "key": "ashby/ramp/7bfa613e-151c-469b-9973-c89ee3d14838",
+        "eval_set": "data/js5/eval_set.json"
+      },
+      "expect": {
+        "in_proposal": "True",
+        "eval_section": "§5.5",
+        "eval_expected": "SKIP"
+      }
     }
   ]
 }

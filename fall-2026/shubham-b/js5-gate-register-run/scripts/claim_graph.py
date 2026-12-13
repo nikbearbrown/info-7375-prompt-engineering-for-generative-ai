@@ -252,6 +252,30 @@ def junit_summary(root: Path, a: Json, git: Git) -> Json:
     }
 
 
+def proposal_labels(root: Path, a: Json, git: Git) -> Json:
+    """Claim labels counted over the proposal's postings; one key's eval case."""
+    postings = load(root, a["proposal"])["content"]["postings"]
+    c4 = sum(
+        c["claim_id"] == "C4" and c["label"] == "contradicted"
+        for p in postings
+        for c in p["claims"]
+    )
+    out = {
+        "postings": str(len(postings)),
+        "c4_contradicted": str(c4),
+        "c5_unknown": str(
+            sum(p["authorization"]["status"] == "UNKNOWN" for p in postings)
+        ),
+    }
+    if a.get("key"):
+        cases = load(root, a["eval_set"])["cases"]
+        case: Json = next((c for c in cases if c["key"] == a["key"]), {})
+        out["in_proposal"] = str(any(p["key"] == a["key"] for p in postings))
+        out["eval_section"] = case.get("section", "")
+        out["eval_expected"] = case.get("expected", "")
+    return out
+
+
 CHECKS: dict[str, Callable[[Path, Json, Git], Json]] = {
     f.__name__: f
     for f in (
@@ -263,6 +287,7 @@ CHECKS: dict[str, Callable[[Path, Json, Git], Json]] = {
         committed_before,
         failure_run,
         junit_summary,
+        proposal_labels,
     )
 }
 
