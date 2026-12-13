@@ -105,12 +105,12 @@
   - **My prediction:** `gate.py status` will show the forged line as `authorizes: true` and list it under `approvals_without_tracker_line`; a separate checker will find no matching approve in the sitting record.
   - **What Claude built from my answers, before any trigger:** `crosscheck.py` (compares the log with each sitting's record; doesn't import `gate.py`; 11 tests), `failure.py` (copies the records into a separate, git-ignored `failure_workspace/`, then appends the forged line there; 5 fixture-only tests), and `FAILURE.md`'s prediction. Tests: 59, all passing.
   - **Checked read-only on my real records:** the log and the 3 sitting records agree (7 of 7 lines).
-  - **Committed locally before the trigger,** as answer 7 asked, so the commit order shows the prediction came first. Not pushed.
+  - **Committed locally before the trigger,** as answer 7 asked, so the commit order shows the prediction came first: commit `effdbfcc`. Not pushed.
 
 ## 2026-12-07
 - **Made the failure workspace and ran the baseline,** but after the approvals had expired (22:07:59–22:08:25Z). The live baseline showed all 5 approvals no longer authorizing, and the checker agreeing 7 of 7.
   - **The problem:** forged now, the line would also fail on expiry, which would hide the weakness I'm testing.
-  - **Following my answer 3:** Claude added `failure.py replay-status`, which runs the workspace's own `gate.py status` at a labeled replay clock, `2026-12-07T22:00:00Z`, chosen before the trigger. One test added; 60 pass. Committed before the trigger.
+  - **Following my answer 3:** Claude added `failure.py replay-status`, which runs the workspace's own `gate.py status` at a labeled replay clock, `2026-12-07T22:00:00Z`, chosen before the trigger. One test added; 60 pass. Committed before the trigger: commit `e6bbe0d3`.
 - **Ran the forge on the copy at 23:14:00Z, then the observation.** Everything matched my prediction at the replay clock: `status` called the forged Stripe approve `authorizes: true` and listed it as having no tracker line, and `crosscheck.py` flagged it against the sitting's refusal. The real log was unchanged.
   - **At the live clock** the forged line didn't authorize, but only because it had expired. The gate didn't catch it.
 - **What Claude proposed for the recovery** (waiting for my review): a `status()` fix that also requires the gate's tracker line and the sitting record; 4 regression tests that fail on the old gate and pass on the new one, plus one that documents the known limit; and `failure.py remove-forged` for me to run. Tests: 66, all passing.
@@ -122,7 +122,7 @@
   - **What Claude changed:** `support_problems()` and the wording. Three new tests (older sitting, two decisions, a record naming another sitting) fail on both the old gate and the first fix, and pass on the revision. 69 tests, all passing.
   - **Claude also changed the known-limit test,** because the "exactly one" rule now catches its old forgery. The test now rewrites the refusal instead, so the limit is still documented.
   - **My review decision is still to come.**
-- **Accepted the revised `status()` fix** as the recovery (FAILURE.md 5c, in my words), including its stated limit: matching local files can't prove who wrote them, and the forged-refusal case stays unresolved.
+- **Accepted the revised `status()` fix** as the recovery (FAILURE.md 5c, in my words), including its stated limit: matching local files can't prove who wrote them, and the forged-refusal case stays unresolved. All of JS5 up to here is in commit `c542cbde`.
 
 ## 2026-12-10
 - **The claim-to-evidence graph** (`CLAIMS.md`, `check_claims.py`): Claude traced 26 claims and recomputes each one from its record.
@@ -132,7 +132,7 @@
   - **What Claude did:** removed the claim from README.md, and left a note there saying what was removed and why.
   - **What stays, labeled as unsupported:** S5 (my account of reading during sitting 1) and F5 (the saved outputs match my paste).
 - **Asked why Claude recommended correcting R1, then decided to correct it.** The register is meant to be an accurate inventory of the data it keeps about people, and the old number counted three work-arrangement tags as if they were recruiter identifiers.
-  - **What changed:** REGISTER.md v1.1 now says 111 tags, 30 distinct, and states how they were counted and that some short tags may still not be people.
+  - **What changed:** REGISTER.md v1.1 now says 111 tags, 30 distinct, and states how they were counted and that some short tags may still not be people. The claim graph, the T2 removal, and REGISTER v1.1 are in commit `a5af90f2`.
   - **The result:** `check_claims.py` reports no contradicted claims: 20 supported, 3 supported only from my local records, 2 unsupported but labeled, and 1 removed. It exits 0.
 - **The packet** (`packet/`): Claude assembled documents 1–8 from JS1–JS5. Each is short, and it links to the work that already does that job.
   - **How the links are checked:** `check_packet.py` opens every link target and confirms the quoted text is in it. On its first run it caught one wrong quote of Claude's (`eval.md` says "frozen by Atharva Hambir", not "Frozen by"), which Claude fixed. Now 79 links, 64 quoted, 0 failing.
@@ -140,7 +140,7 @@
   - **Left for me:** the audit note (9) and the decision and transfer reflection (10).
 
 ## 2026-12-13
-- **I wrote my audit-note predictions before any review:** about six findings, roughly four genuine and two false positives, with a prediction for each area and for what a file-only reviewer can't reach. They're in `packet/audit-note.md`, word for word.
+- **I wrote my audit-note predictions before any review:** about six findings, roughly four genuine and two false positives, with a prediction for each area and for what a file-only reviewer can't reach. They're in `packet/audit-note.md`, word for word, committed in `f70af789` before the review started.
 - **I chose a fresh Claude agent as the reviewer,** recorded as a model review. It gets the folder at a fixed commit plus the brief, and FRICTIONAL is included, but it must separate what's already disclosed from new findings. My personal records stay out.
 - **I asked Claude not to fix the stale README line I predicted,** so the review sees the folder as it was.
 - **The model review came back with 19 findings and 7 possible false positives,** far more than the six I predicted. I judged 16 genuine and 3 false positives (4, 18, 19). My reasons are in the audit note, in my words.
@@ -152,3 +152,12 @@
 - **I wrote the sign-off** (`SIGNOFF.md`) and said plainly that Claude wrote the tests and checkers, and that I didn't write a JS5 test before reading Claude's code. I ran the 69 tests, `check_claims.py`, and `check_packet.py` myself.
   - **One wording change I asked Claude for:** my "Not claiming" ended with "I am not signing off on this gate for my real job search", which read like I was withholding while also signing. I had Claude reword it to say what the agent doesn't show, then signed the record.
 - **Still open when I submitted:** findings 1, 2, 5, 12, 13, 15, 16(a, b, c, e), and 17, plus the forged-refusal case. None of them were fixed in gate logic.
+- **I reviewed `eval/FINDINGS.md`,** which Claude drafted on 12-06. That closes the open item from that day.
+- **The review, my verdicts, the Gap Account, my decision, and the sign-off are in commit `4065dadf`.**
+
+## What I learned (2026-12-13, my own words)
+1. **Six predicted, 19 found:** I expected the reviewer to find mostly limits I already knew. It found 19 findings, and I judged 16 genuine. My tests and my familiarity with the project did not expose several basic problems, including missed sponsorship wording and editable expiry. I need an independent review earlier, before I rely on a passing test suite.
+2. **My approvals versus my labels:** I approved Datadog and Axios after labeling those same postings “refuse,” and I do not remember why. Having a human gate did not make my decisions consistent. I should record a brief reason against the full posting at the time of each decision and defer when I cannot explain a change in judgment. I will not invent reasons afterward.
+3. **50% versus 0 of 7:** The 50% result described the combined filter and gate on a selected set built to expose failures. The gate itself refused none of the seven live keeps. Constructed failure cases showed that particular rules worked; they did not predict performance on live postings. Next time I will report selected, held-out, and live results separately.
+4. **What approval meant:** Reusing one prefix showed that the gate could reject a mistyped confirmation, but being handed the correct prefixes later did not prove I had read the postings. Asking Claude to write my decisions would have made the log claim authority it did not have; its refusal kept that boundary. An approval must be my decision about the specific item I saw, with a reason I can explain, not just a correctly typed prefix or a line in a file.
+5. **What I would change in JS6:** I would write the failure prediction and independent check before the supervised run, reserve real held-out cases, and review common employer wording before fixing the rules. I would derive and verify expiry from the original fetch time, test edited and rehashed proposals and forged refusals, and record the code hash with each run. I would make each human decision record a short reason and allow a retry or deferral when the confirmation goes wrong. Changes after evaluation would get a new version and a fresh evaluation, not a revised score on the old cases.
