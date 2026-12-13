@@ -45,6 +45,15 @@ committed after the reviewed commit).
 
 Preserve the original supervised run, evaluation results and reviewer findings. Record all corrections separately and rerun the affected tests and evaluations so the original failures remain visible.
 
+**Correction to my F12 ruling** (my words, typed in chat on 2026-12-13 after Claude Code pointed out that F12
+contradicted my answer that every text listed in SOURCES.md was mine alone; pasted verbatim, the ruling above is left
+unchanged):
+
+> Yes please correct it i wrote it not chatgpt
+
+So the F12 disclosure is: Claude Code ran both `approve` commands at my instruction; the two approval statements
+were written by me, not by ChatGPT. Authentication stays a known gap.
+
 ## 4. Corrections
 
 To come (each fix with its commit; the original records stay unchanged).
