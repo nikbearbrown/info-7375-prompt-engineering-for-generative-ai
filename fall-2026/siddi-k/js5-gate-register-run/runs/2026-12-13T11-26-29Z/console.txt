@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Suhas Kommuri\Documents\GitHub\course\fall-2026\siddi-k\js5-gate-register-run\js4\__main__.py", line 21, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\Suhas Kommuri\Documents\GitHub\course\fall-2026\siddi-k\js5-gate-register-run\js4\__main__.py", line 15, in main
+    out = run.main()
+  File "C:\Users\Suhas Kommuri\Documents\GitHub\course\fall-2026\siddi-k\js5-gate-register-run\js4\run.py", line 390, in main
+    live = s4(run, d, summary, today, day1, results["a"], results["b"], cfg)
+  File "C:\Users\Suhas Kommuri\Documents\GitHub\course\fall-2026\siddi-k\js5-gate-register-run\js4\run.py", line 190, in s4
+    recs = liveness.check([today_by.get(k) or day1_by[k] for k in order], on_list, run.dir,
+                                              ~~~~~~~^^^
+KeyError: 'stripe:8421102'
