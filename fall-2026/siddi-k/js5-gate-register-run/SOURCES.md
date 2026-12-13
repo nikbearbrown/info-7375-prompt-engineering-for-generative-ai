@@ -35,3 +35,12 @@
 - The JS5 brief: https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/main/assignments/assignment-js5-the-gate-the-register-and-the-supervised-run.md
 - AI policy video, as the course requires on every graded brief:
   [AI Policy for Professor Bear's Courses | Using AI Responsibly in Class](https://youtu.be/8Ut0Cdl6vMw?si=9w3aEpt1ZyAR4Kiz)
+
+**Siddi's clarification (10:10 ET, pasted, verbatim):**
+> Does "approval reasoning" mean the 07:46 answer?
+>
+> Yes. It includes the 07:46 approval reasoning about Radar's ML relevance, Revenue's analytical responsibilities and the location discrepancy. It also includes ChatGPT's later recommendation to approve the rebuilt Revenue-only seeded proposal.
+
+So both approval notes in `evidence/approvals/approvals.jsonl` (12:48:21Z and 13:54:11Z) rest on reasoning ChatGPT
+assisted with; Siddi ran both `decide` commands (`evidence/review/2026-12-13T11-29-30Z-siddi-review.md`,
+`CONTROLLED-FAILURE.md`).
