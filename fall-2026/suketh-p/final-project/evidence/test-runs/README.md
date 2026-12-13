@@ -20,3 +20,4 @@ Each log starts with the exact command, run from this folder, followed by its ou
 | [2026-12-13-c1-boards-RED.txt](2026-12-13-c1-boards-RED.txt) | C1: `tests/test_fp_policy.py` expects the nine C1 addresses, before `fineprint/boards.py` lists them | 1 failure (the lists differ), as expected |
 | [2026-12-13-c1-boards-GREEN.txt](2026-12-13-c1-boards-GREEN.txt) | C1: the whole suite, after `fineprint/boards.py` lists the nine boards | 106 tests, OK |
 | [2026-12-13-categories-RED.txt](2026-12-13-categories-RED.txt) | The student's rule 1: `tests/test_fp_labelpage.py` expects the nine categories, before `labels/schema.json` has them | 2 failures, as expected |
+| [2026-12-13-categories-GREEN.txt](2026-12-13-categories-GREEN.txt) | The student's rule 1: the whole suite, after `labels/schema.json` lists the nine categories | 106 tests, OK |
