@@ -23,14 +23,44 @@
 > the fix (`evidence/review/02`, `04`); reviewed the workplace survey (`evidence/workplace/REVIEW-…`).
 > Gates G1–G7 are cleared by code at `act` time. The only human gate is the `decide` step, and only arundhati-k can pass it.
 
-**Checked:** which properties, by which of my own tests (name them) [ARUNDHATI]
+## Sign-off — Job-Search Agent 5
 
-**How:** by hand / by a test I wrote before reading Claude's code / by recomputation / with Claude's help (say which parts) [ARUNDHATI]
+**Checked:**
+I personally checked the following:
 
-**Cleared by:** who cleared which gate [ARUNDHATI]
+1. Approval and deferral decisions: approved `7e13f1dd` and deferred `42d3d934` at my own terminal.
+2. Live posting verification: manually opened postings `8421434` and `8039548` in Safari to check the controlled-failure behavior (field 5).
+3. Review findings: ran `repro_findings.py` before and after the fix to check whether the reported issues could be reproduced.
+4. Workplace classification: reviewed the workplace survey and its remaining disagreement.
+5. Approval behavior: reviewed the recorded approval decisions in `approvals/approvals.jsonl`.
 
-**Not checked:** at least three real items [ARUNDHATI]
+**How:**
+I performed the terminal approval and deferral checks, opened the job postings manually in Safari, and ran the reproduction script before and after the fix.
+Claude wrote the automated tests in `tests/` before the corresponding implementation. The tests initially failed and subsequently passed. All 64 tests passed in log `09`. I used Claude's assistance for test creation, implementation, and evidence organization. I reviewed the results and performed the manual checks described above. I did not write the automated tests myself.
 
-**Not claiming:** what this agent does not show [ARUNDHATI]
+**Cleared by:**
 
-**Signed or withheld:** ____________ (name, date) [ARUNDHATI]
+* G1–G7: cleared by the code at `act` time.
+* Human approval: handled through the `decide` step. Only `arundhati-k` can provide this approval.
+* I personally performed the terminal approval and deferral checks recorded in `approvals/approvals.jsonl`.
+
+**Not checked:**
+
+1. I did not independently write or recreate all 64 automated tests.
+2. I did not independently verify every possible job-posting classification against its original source.
+3. I did not verify that every live job posting remains available after the recorded checks.
+4. I did not establish that the agent will make correct decisions for every possible real-world job posting.
+5. I did not independently verify every implementation detail written by Claude.
+
+**Not claiming:**
+
+* That I wrote the automated tests.
+* That passing all 64 tests proves the agent is completely error-free.
+* That every job classification is guaranteed to be correct.
+* That all job postings remain live and accessible.
+* That the agent makes final human approval decisions independently.
+* That all possible failure scenarios have been tested.
+
+**Signed or withheld:**
+Arundhati Kandelkar
+December 13, 2026
