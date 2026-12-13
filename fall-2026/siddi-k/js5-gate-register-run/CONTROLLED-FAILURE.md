@@ -106,3 +106,22 @@ only its `proposal_file` name shows which is which. Not fixed yet: waiting for S
 > * A seeded approval cannot authorize a real proposal.
 >
 > I would keep the false alarm documented in the audit note. I didn't anticipate that having two approvals under the same run ID would cause the independent check to fail. It shows that even the verification mechanism needs its own testing.
+
+## The independent check fixed, as Siddi decided (09:06 ET)
+
+Claude implemented Siddi's decision (`evidence/controlled-failure/check-fix.diff`):
+- **Which approval:** `check/fingerprint_check.py` now uses the approval FOR THIS PROPOSAL: same run, same proposal
+  creation time (`proposal_created_at` in new records; `created_at` in the approved snapshot for the two older
+  records), and same kind. It no longer takes the newest approval for the run. It still imports nothing from js4/js5.
+- **Real vs seeded, explicit:** new approval records carry `"seeded": true|false` and `proposal_created_at`. The two
+  existing records were NOT rewritten; their kind is read from the `_seeded_change` label inside the approved
+  snapshot, never from a file name. The gate refuses an approval of the wrong kind ("a seeded approval cannot
+  authorize a real proposal", and the reverse).
+- **Siddi's four tests** in `tests/test_fingerprint_check.py`, plus a replay of the false alarm and a test for the
+  older records: 24/24 tests pass (`9-tests-check-fix.txt`).
+- **On the real files** (`10-after-check-fix-console.txt`): the real proposal PASSES both the gate and the
+  independent check (the false alarm is gone); the rebuilt seeded proposal PASSES both; the tampered seeded copy
+  FAILS both, caught for two reasons (wrong kind of approval; fingerprint mismatch) with "changed: stripe:8243617
+  liveness: 'live' -> 'gone'".
+- One hard case the tests now cover: a seeded copy with NO evidence change has the same fingerprint and creation
+  time as the real proposal, so only the explicit kind keeps its approval from authorizing the real one.

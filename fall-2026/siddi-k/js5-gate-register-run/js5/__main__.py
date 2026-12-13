@@ -32,8 +32,15 @@ def _load(run_id: str, path: str | None) -> dict:
 
 
 def _records() -> list[dict]:
+    """The approval log as written. Records from before the `seeded` field existed (12:48Z and 13:54Z on 2026-12-13)
+    are not rewritten; their kind is read from the `_seeded_change` label inside the snapshot of what was approved."""
     p = policy.ROOT / APPROVALS
-    return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()] if p.exists() else []
+    recs = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()] if p.exists() else []
+    for r in recs:
+        if "seeded" not in r:
+            snap = policy.ROOT / "evidence" / "approvals" / f"{r['fingerprint']}.json"
+            r["seeded"] = gate.is_seeded(json.loads(snap.read_text(encoding="utf-8"))) if snap.exists() else None
+    return recs
 
 
 def write_new(path: Path, data: bytes) -> bool:

@@ -118,8 +118,16 @@ def record(decision: str, proposal: dict, approver: str, note: str = "", now: da
     if decision not in ("approve", "refuse", "defer", "escalate", "revoke"):
         raise ValueError(decision)
     now = now or _now()
+    # `seeded` and `proposal_created_at`: Siddi's decision after the 08:54 false alarm (CONTROLLED-FAILURE.md) to name
+    # the proposal an approval is for, and to mark seeded approvals explicitly instead of by file name.
     return {"decision": decision, "fingerprint": current_fingerprint(proposal), "run_id": proposal["run_id"],
-            "approver": approver, "at": _iso(now), "expires_at": _iso(now + EXPIRY), "note": note}
+            "approver": approver, "at": _iso(now), "expires_at": _iso(now + EXPIRY), "note": note,
+            "seeded": is_seeded(proposal), "proposal_created_at": proposal.get("created_at")}
+
+
+def is_seeded(proposal: dict) -> bool:
+    """A seeded (simulated) proposal carries an explicit `_seeded_change` label; a real one does not."""
+    return "_seeded_change" in proposal
 
 
 def approval_counts(records: list[dict], proposal: dict, allowed: list[str], now: datetime | None = None,
@@ -141,6 +149,11 @@ def approval_counts(records: list[dict], proposal: dict, allowed: list[str], now
             why.append("fingerprint does not match the current shortlist and evidence"
                        + (" (the file's stored fingerprint is stale: its evidence changed after it was built)"
                           if stale else ""))
+        if r.get("seeded") is None:
+            why.append("the approval does not say whether it was for a seeded or a real proposal")
+        elif bool(r["seeded"]) != is_seeded(proposal):
+            why.append("a seeded approval cannot authorize a real proposal" if r["seeded"]
+                       else "a real approval cannot authorize a seeded proposal")
         if r["fingerprint"] in revoked:
             why.append("approval was revoked")
         if now >= datetime.fromisoformat(r["at"]) + EXPIRY:
