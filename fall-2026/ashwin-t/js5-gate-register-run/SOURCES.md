@@ -1,0 +1,63 @@
+# SOURCES: Job-Search Agent 5
+
+Exact credit for data, code and words in this folder, as recorded in the files and the git history (checked
+2026-12-13).
+
+## Data
+
+| Source | What | When observed | Where |
+|---|---|---|---|
+| Greenhouse Job Board API, list endpoint `https://boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true` | klaviyo and hubspotjobs board lists | live, 2026-12-13 18:56:41 and 19:14:09 UTC | `runs/2026-12-13T18-56-41Z-live/raw/list__*`, `runs/2026-12-13T19-14-09Z-live/raw/list__*` |
+| Greenhouse per-job endpoint `https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{id}` | liveness and absence rechecks; the release recheck | live, 2026-12-13 | `runs/*/raw/job__*`, `runs/2026-12-13T19-14-09Z-live/release-2026-12-13T19-21-31Z/raw/` |
+| My JS4 memory (earlier assignment) | the committed memory of the real JS4 live run of 2026-12-06 | 2026-12-06 18:57:28 UTC | `state/` (byte copy, `state/PROVENANCE.md`) |
+| My JS4 Dec 6 recheck of klaviyo 7517734003 | one HTTP 404 check, for evaluation item E4 | 2026-12-06 18:57:30 UTC | `eval/inputs/js4-dec6-7517734003.json` (copied with its sha256 and source path) |
+| My JS1 klaviyo ids | 156 ids, historical memory | 2026-10-31 | `historical/` (copied from JS4, which copied it from JS1) |
+| My JS3 filter v1.1 | the inherited filter, unchanged | approved 2026-11-25 | `config/filter.json`, `FILTER.md` (copied from JS4) |
+
+The persona Supriya Sharma is fictional. No real résumé is used. PLANTED and SIMULATED items are labeled where
+they appear (`eval/`, `failure/`, `evidence/`).
+
+## Code
+
+- **Starting point:** my JS4 agent (`../js4-plan-evidence-memory/agent4/` at `f0f08dda`), copied to `agent5/` by
+  Claude Code on 2026-12-10 (`8c3f3c5a`). JS4's code was written by Claude Code (see JS4's SOURCES.md), with
+  `fetch.py`, `filter.py` and `textnorm.py` carried from JS1–JS3.
+- **New in JS5, written by Claude Code** (Claude Opus 5.5, `claude-opus-5-5`) at Ashwin's request, each following
+  rules Ashwin wrote first:
+  - by a Claude Code subagent: `agent5/gate.py`, `agent5/evalset.py`, `tests/test_gate.py`, `tests/test_eval.py`
+    (from APPROVAL.md A1–A7), and the review fixes F1–F8 and F13 (`agent5/evalset2.py`, changes to `gate.py`,
+    `checks.py` and tests), following Ashwin's rulings;
+  - by Claude Code itself: `agent5/failure.py` (from CONTROLLED-FAILURE.md F1–F5 and the change demo),
+    `agent5/claimcheck.py`, `tests/test_failure.py`, `tests/test_claimcheck.py`, the F9 fix, the R5 location
+    deferral, `__main__.py` changes, and small fixes (`f1176bef`, `7ef88450`).
+- **Ashwin did not write code or tests.** He ran the suite himself on 2026-12-13 at `6fa98d85` (73 tests, OK;
+  `evidence/tests-run-by-ashwin-2026-12-13/output.txt`), and he ran the live collections, both `gate show`
+  commands, the SIMULATED trigger and the live release.
+
+## Words and judgments
+
+| File or part | Written by |
+|---|---|
+| `MY-WORDS.md` §1 (day prediction) | Ashwin, verbatim |
+| `APPROVAL.md` A1–A6, A7 (G1–G4) | Ashwin, verbatim; G1–G4 answer questions Claude Code asked (question text in brackets) |
+| `eval/LABELS.md` labels, `eval/LABELS-P4.md` | Ashwin, blind, verbatim; Claude Code chose the 14 candidates to fit his A5 categories and designed the planted copies P1–P4 |
+| `REGISTER.md` versions 1 and 2 | Ashwin, verbatim; Claude Code gave him the list of files to classify |
+| `CONTROLLED-FAILURE.md` F1–F5 and "My review of the recovery" | Ashwin, verbatim |
+| `CONTROLLED-FAILURE.md` "What happened" and its corrections | Claude Code, from the saved records |
+| `eval/MY-FINDINGS.md` | Ashwin, verbatim |
+| `packet/audit-note.md` §1 predictions, §3 rulings and the F12 correction, the R5 decision, §5 Gap Account | Ashwin, verbatim; Claude Code gave a one-line summary of each finding |
+| `packet/transfer-reflection.md` decision and transfer | Ashwin, verbatim |
+| Approval statements in `approvals/gate-log.jsonl` | Ashwin. Claude Code ran both `approve` commands at his instruction, with his statements unchanged |
+| `FRICTIONAL.md` entries | Ashwin, verbatim; Claude Code added only date lines and evidence pointers |
+| `SIGNOFF.md` | Ashwin |
+| `README.md`, `SOURCES.md`, `state/PROVENANCE.md`, packet documents 1–8, `packet/README.md`, `packet/LINKS-READ.md` (Claude Code's part), `claims/claims.json`, `review/…/README.md`, the questions Claude Code asked | Claude Code |
+| `review/2026-12-13-claude-review/reply.md` | Claude (`claude-opus-5-5`), a fresh headless call with read-only tools, 2026-12-13 19:24:59–19:28:26 UTC; prompt by Claude Code; saved unedited |
+| Generated results (`eval/RESULT*.md`, `claims/CHECK.md`, run reports) | the agent's code |
+
+Ashwin stated on 2026-12-13 that every text of his listed above is his own, with no ChatGPT help ("All me"); his
+correction to the F12 ruling is quoted in `packet/audit-note.md`. No Codex was used in JS5.
+
+## Course material
+
+- The assignment brief: `assignments/assignment-js5-the-gate-the-register-and-the-supervised-run.md` in this repository.
+- The course AI policy and the policy video linked from the brief.
