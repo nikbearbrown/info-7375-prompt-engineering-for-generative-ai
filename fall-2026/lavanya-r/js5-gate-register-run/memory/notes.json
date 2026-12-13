@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 4,
  "notes": {
   "ashby/notion/0421eae1-7c22-4cd0-a040-53bb021d89b6": {
    "A": [
@@ -6179,6 +6179,5630 @@
       "rejected_by": [
        "R5"
       ]
+     }
+    }
+   ]
+  },
+  "ashby/notion/05e1df5d-7488-4770-a4a9-4d6eb3f1ef83": {
+   "A": [
+    {
+     "key": "ashby/notion/05e1df5d-7488-4770-a4a9-4d6eb3f1ef83",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 1",
+     "quote": "agents",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/notion/6cc63b00-3a79-4f34-ae85-7b7283ecbf1d": {
+   "A": [
+    {
+     "key": "ashby/notion/6cc63b00-3a79-4f34-ae85-7b7283ecbf1d",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "keep",
+     "reason": "score 5",
+     "quote": "AWS, Software Engineer, agents",
+     "source": {
+      "score": 5,
+      "rejected_by": []
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "ashby/notion/6cc63b00-3a79-4f34-ae85-7b7283ecbf1d",
+     "worker": "B",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 3,
+     "verdict": "cannot_tell",
+     "reason": "The posting states no years of experience or seniority level, so rule 1 can't be decided, although it expects prior experience building cloud security systems.",
+     "quote": "you've built and maintained systems to secure cloud architectures, ranging from secrets management to Identity and Access Management solutions",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/ashby__notion__6cc63b00-3a79-4f34-ae85-7b7283ecbf1d.json",
+      "started": "2026-12-13T20:22:02+00:00"
+     }
+    }
+   ]
+  },
+  "ashby/notion/76a87acc-4773-4dac-be09-72e140962089": {
+   "A": [
+    {
+     "key": "ashby/notion/76a87acc-4773-4dac-be09-72e140962089",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 2",
+     "quote": "Python, agents",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/notion/9f585733-0e7a-439a-86ee-3a5901e09046": {
+   "A": [
+    {
+     "key": "ashby/notion/9f585733-0e7a-439a-86ee-3a5901e09046",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 1",
+     "quote": "agents",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/notion/a44f0b68-2840-4fe6-ab39-72fa3797ece4": {
+   "A": [
+    {
+     "key": "ashby/notion/a44f0b68-2840-4fe6-ab39-72fa3797ece4",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 3",
+     "quote": "Python, SQL, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/notion/dece89c1-a9b0-4dff-81ba-14f1b248a4de": {
+   "A": [
+    {
+     "key": "ashby/notion/dece89c1-a9b0-4dff-81ba-14f1b248a4de",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 2",
+     "quote": "SQL, agents",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/notion/f6181a34-210c-4b75-b7db-97042b76a8da": {
+   "A": [
+    {
+     "key": "ashby/notion/f6181a34-210c-4b75-b7db-97042b76a8da",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 4",
+     "quote": "Python, agents, evaluation, fine-tuning, machine learning",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/090d599d-20cc-4bf8-a3a7-aa3841f6d2e4": {
+   "A": [
+    {
+     "key": "ashby/openai/090d599d-20cc-4bf8-a3a7-aa3841f6d2e4",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/0db002fa-9475-4222-9741-b4186914e370": {
+   "A": [
+    {
+     "key": "ashby/openai/0db002fa-9475-4222-9741-b4186914e370",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/0f589a54-2a20-48ee-90ac-e89cd39606f4": {
+   "A": [
+    {
+     "key": "ashby/openai/0f589a54-2a20-48ee-90ac-e89cd39606f4",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/13aea5c2-b971-48a7-8e8a-c105afd6c2ef": {
+   "A": [
+    {
+     "key": "ashby/openai/13aea5c2-b971-48a7-8e8a-c105afd6c2ef",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/1b6a1087-e4fd-4cc3-8097-b3075511c184": {
+   "A": [
+    {
+     "key": "ashby/openai/1b6a1087-e4fd-4cc3-8097-b3075511c184",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/1d8af58f-db81-4d3b-966d-bb5a49282db0": {
+   "A": [
+    {
+     "key": "ashby/openai/1d8af58f-db81-4d3b-966d-bb5a49282db0",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 1",
+     "quote": "agents",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/1ebb467e-f9f9-40fd-8093-ae6572cbfb5f": {
+   "A": [
+    {
+     "key": "ashby/openai/1ebb467e-f9f9-40fd-8093-ae6572cbfb5f",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 2",
+     "quote": "Python, agents",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/201224fb-6d5f-4e3a-b183-25931d5c776d": {
+   "A": [
+    {
+     "key": "ashby/openai/201224fb-6d5f-4e3a-b183-25931d5c776d",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/285e9354-964d-4fb0-b186-43c13fa5f47a": {
+   "A": [
+    {
+     "key": "ashby/openai/285e9354-964d-4fb0-b186-43c13fa5f47a",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/28b365a3-e350-4d19-a273-3a692ea01f2f": {
+   "A": [
+    {
+     "key": "ashby/openai/28b365a3-e350-4d19-a273-3a692ea01f2f",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R2,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R2",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/2911d81b-c78a-4ba0-bab2-04bc78560c98": {
+   "A": [
+    {
+     "key": "ashby/openai/2911d81b-c78a-4ba0-bab2-04bc78560c98",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/2ff4d4f2-2794-487c-ae9e-2e8119229a99": {
+   "A": [
+    {
+     "key": "ashby/openai/2ff4d4f2-2794-487c-ae9e-2e8119229a99",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 3",
+     "quote": "Python, evaluation, machine learning",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "ashby/openai/2ff4d4f2-2794-487c-ae9e-2e8119229a99",
+     "worker": "B",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 3,
+     "verdict": "no",
+     "reason": "This is a life sciences research scientist role built around domain expertise and original biology or chemistry research, which the candidate lacks; her LLM evaluation and agent work overlaps only with secondary parts of the job.",
+     "quote": "You have deep expertise in a life sciences discipline and a record of original research or applied scientific work",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/ashby__openai__2ff4d4f2-2794-487c-ae9e-2e8119229a99.json",
+      "started": "2026-12-13T20:22:04+00:00"
+     }
+    }
+   ]
+  },
+  "ashby/openai/339fccac-b6ad-4663-b62f-ecaebd32fa8a": {
+   "A": [
+    {
+     "key": "ashby/openai/339fccac-b6ad-4663-b62f-ecaebd32fa8a",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/34fdab9b-0b07-44ae-a924-b700afdcde1d": {
+   "A": [
+    {
+     "key": "ashby/openai/34fdab9b-0b07-44ae-a924-b700afdcde1d",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/366523fa-d193-468d-8126-71c207694559": {
+   "A": [
+    {
+     "key": "ashby/openai/366523fa-d193-468d-8126-71c207694559",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 2",
+     "quote": "Python, SQL",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/37ee9010-079f-4932-9fc9-45cd9372b6dd": {
+   "A": [
+    {
+     "key": "ashby/openai/37ee9010-079f-4932-9fc9-45cd9372b6dd",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/38518a76-0273-42be-bc70-70e991fde976": {
+   "A": [
+    {
+     "key": "ashby/openai/38518a76-0273-42be-bc70-70e991fde976",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/3ba1a42d-bad4-4809-979e-c7eb772f5998": {
+   "A": [
+    {
+     "key": "ashby/openai/3ba1a42d-bad4-4809-979e-c7eb772f5998",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/402b4466-0318-4e4e-ae0e-16c12dc4d982": {
+   "A": [
+    {
+     "key": "ashby/openai/402b4466-0318-4e4e-ae0e-16c12dc4d982",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 3",
+     "quote": "Python, evaluation, machine learning",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/417f06ec-a0fb-4041-a9f4-5f312155ef4c": {
+   "A": [
+    {
+     "key": "ashby/openai/417f06ec-a0fb-4041-a9f4-5f312155ef4c",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/42adb9a6-d2c0-4cf6-b493-44adf04cbf73": {
+   "A": [
+    {
+     "key": "ashby/openai/42adb9a6-d2c0-4cf6-b493-44adf04cbf73",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/484da208-177b-4625-a490-01beb68bf63a": {
+   "A": [
+    {
+     "key": "ashby/openai/484da208-177b-4625-a490-01beb68bf63a",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 1",
+     "quote": "SQL",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/495e46c2-a621-46a8-b343-392c8e64bbf4": {
+   "A": [
+    {
+     "key": "ashby/openai/495e46c2-a621-46a8-b343-392c8e64bbf4",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/4dbef746-0bbc-44b6-bf99-fca3cafb4bd7": {
+   "A": [
+    {
+     "key": "ashby/openai/4dbef746-0bbc-44b6-bf99-fca3cafb4bd7",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/50f842ee-dcd1-4570-a9b6-bf52a9a1ad31": {
+   "A": [
+    {
+     "key": "ashby/openai/50f842ee-dcd1-4570-a9b6-bf52a9a1ad31",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 3",
+     "quote": "AI",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/537d8432-d351-4bc8-9243-d9c7a47e707c": {
+   "A": [
+    {
+     "key": "ashby/openai/537d8432-d351-4bc8-9243-d9c7a47e707c",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 3",
+     "quote": "Python, evaluation, machine learning",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/588ed38f-cdd8-49aa-9a1e-c4a44cf35285": {
+   "A": [
+    {
+     "key": "ashby/openai/588ed38f-cdd8-49aa-9a1e-c4a44cf35285",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/5a16b8f1-53a4-462b-af46-49872bf2549e": {
+   "A": [
+    {
+     "key": "ashby/openai/5a16b8f1-53a4-462b-af46-49872bf2549e",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/5b9d3824-12a3-4574-9d85-932b690ad43f": {
+   "A": [
+    {
+     "key": "ashby/openai/5b9d3824-12a3-4574-9d85-932b690ad43f",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "keep",
+     "reason": "score 5",
+     "quote": "Python, Software Engineer, evaluation",
+     "source": {
+      "score": 5,
+      "rejected_by": []
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "ashby/openai/5b9d3824-12a3-4574-9d85-932b690ad43f",
+     "worker": "B",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 3,
+     "verdict": "yes",
+     "reason": "The posting states no years-of-experience requirement and no senior, staff, lead or manager level; it is a full-time engineering role, and its AI workflow, eval and Python backend work overlaps her LangGraph agent, MLflow tracing and LLM A/B evaluation co-op work, though the 'founding' framing and 'strong production' expectations suggest it may favor more experienced candidates.",
+     "quote": "Practical AI systems experience or strong interest in evals, monitoring, MCP/tool use, structured outputs, and agentic workflows.",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/ashby__openai__5b9d3824-12a3-4574-9d85-932b690ad43f.json",
+      "started": "2026-12-13T20:22:02+00:00"
+     }
+    }
+   ]
+  },
+  "ashby/openai/651b99ff-75d5-4a4b-b58a-335dca20f5e0": {
+   "A": [
+    {
+     "key": "ashby/openai/651b99ff-75d5-4a4b-b58a-335dca20f5e0",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/6cf91ff5-a811-435c-bf93-f3d958896599": {
+   "A": [
+    {
+     "key": "ashby/openai/6cf91ff5-a811-435c-bf93-f3d958896599",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/7200090e-a3fe-49f4-8e02-f2df58d46d1a": {
+   "A": [
+    {
+     "key": "ashby/openai/7200090e-a3fe-49f4-8e02-f2df58d46d1a",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/722836d1-b1f6-429d-b11f-94138c9aba83": {
+   "A": [
+    {
+     "key": "ashby/openai/722836d1-b1f6-429d-b11f-94138c9aba83",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R2,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R2",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/72d52104-0c6c-4d2a-a2b3-4abbeb22e7fb": {
+   "A": [
+    {
+     "key": "ashby/openai/72d52104-0c6c-4d2a-a2b3-4abbeb22e7fb",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 4",
+     "quote": "AI, evaluation",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/76526c4a-9154-4c03-98ee-687fdae924b8": {
+   "A": [
+    {
+     "key": "ashby/openai/76526c4a-9154-4c03-98ee-687fdae924b8",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/77671f04-f14c-44e1-a3a6-e5ab6de27ee5": {
+   "A": [
+    {
+     "key": "ashby/openai/77671f04-f14c-44e1-a3a6-e5ab6de27ee5",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/87e74756-24cf-44c7-b850-cebc6c6022ea": {
+   "A": [
+    {
+     "key": "ashby/openai/87e74756-24cf-44c7-b850-cebc6c6022ea",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/87ff0e5a-efd2-41a6-bf23-775c87730a6c": {
+   "A": [
+    {
+     "key": "ashby/openai/87ff0e5a-efd2-41a6-bf23-775c87730a6c",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/92427d56-1621-4662-b71e-c1166f51e5ed": {
+   "A": [
+    {
+     "key": "ashby/openai/92427d56-1621-4662-b71e-c1166f51e5ed",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 3",
+     "quote": "Python, evaluation, machine learning",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/92762061-bc95-4569-b55e-8e019ec09018": {
+   "A": [
+    {
+     "key": "ashby/openai/92762061-bc95-4569-b55e-8e019ec09018",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 3",
+     "quote": "Python, evaluation, machine learning",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/95e2b31d-8b07-4b66-8e17-8204743447f2": {
+   "A": [
+    {
+     "key": "ashby/openai/95e2b31d-8b07-4b66-8e17-8204743447f2",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/9b921356-80ea-4513-a6ff-0227fec5f5b3": {
+   "A": [
+    {
+     "key": "ashby/openai/9b921356-80ea-4513-a6ff-0227fec5f5b3",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/a10e9a97-90e5-4dc0-8c0e-17e1cfbeb6f9": {
+   "A": [
+    {
+     "key": "ashby/openai/a10e9a97-90e5-4dc0-8c0e-17e1cfbeb6f9",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/a19c76b4-f4ed-424b-afb0-c711ed7d9e2d": {
+   "A": [
+    {
+     "key": "ashby/openai/a19c76b4-f4ed-424b-afb0-c711ed7d9e2d",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/a49e0044-d261-4286-a789-17ca09b3efab": {
+   "A": [
+    {
+     "key": "ashby/openai/a49e0044-d261-4286-a789-17ca09b3efab",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/a7c93962-2e9c-44ec-98b0-600a9ecff0da": {
+   "A": [
+    {
+     "key": "ashby/openai/a7c93962-2e9c-44ec-98b0-600a9ecff0da",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/a87671c9-0960-4be9-a9be-028e41bfb60e": {
+   "A": [
+    {
+     "key": "ashby/openai/a87671c9-0960-4be9-a9be-028e41bfb60e",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 1",
+     "quote": "agents",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/ae81cdc5-29dc-4dce-ba23-6cd112fc2008": {
+   "A": [
+    {
+     "key": "ashby/openai/ae81cdc5-29dc-4dce-ba23-6cd112fc2008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/afbb911e-31db-4cfc-959a-87bbe8912f09": {
+   "A": [
+    {
+     "key": "ashby/openai/afbb911e-31db-4cfc-959a-87bbe8912f09",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 4",
+     "quote": "Software Engineer, inference",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/b18fb9e0-a892-4ae5-a828-92daaaf12a3c": {
+   "A": [
+    {
+     "key": "ashby/openai/b18fb9e0-a892-4ae5-a828-92daaaf12a3c",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 3",
+     "quote": "AI",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/b8e2e1ba-90b6-4d59-a145-69a3f9f6808a": {
+   "A": [
+    {
+     "key": "ashby/openai/b8e2e1ba-90b6-4d59-a145-69a3f9f6808a",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 3",
+     "quote": "Python, evaluation, machine learning",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/bf2f44ea-3ec6-4b16-9801-4d1dff922703": {
+   "A": [
+    {
+     "key": "ashby/openai/bf2f44ea-3ec6-4b16-9801-4d1dff922703",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/c33a5bc3-208f-4691-9c6d-8c672ea82fc8": {
+   "A": [
+    {
+     "key": "ashby/openai/c33a5bc3-208f-4691-9c6d-8c672ea82fc8",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2; score 1",
+     "quote": "agents",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R2"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/c3c752e9-e996-40b0-b0d3-be58aa209d26": {
+   "A": [
+    {
+     "key": "ashby/openai/c3c752e9-e996-40b0-b0d3-be58aa209d26",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/c551e10f-08b1-4f49-9a7b-cf45f14488ca": {
+   "A": [
+    {
+     "key": "ashby/openai/c551e10f-08b1-4f49-9a7b-cf45f14488ca",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/c7ac8c42-5718-492b-9e6e-bb6a05ee917a": {
+   "A": [
+    {
+     "key": "ashby/openai/c7ac8c42-5718-492b-9e6e-bb6a05ee917a",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/c8b47444-79af-4d42-bcda-8fc8b3d4bec9": {
+   "A": [
+    {
+     "key": "ashby/openai/c8b47444-79af-4d42-bcda-8fc8b3d4bec9",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/c97a63f4-bfa3-4e7d-801e-036fa82e3c9a": {
+   "A": [
+    {
+     "key": "ashby/openai/c97a63f4-bfa3-4e7d-801e-036fa82e3c9a",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 1",
+     "quote": "SQL",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/cbda9e12-7087-4829-aa4a-41c8550e9564": {
+   "A": [
+    {
+     "key": "ashby/openai/cbda9e12-7087-4829-aa4a-41c8550e9564",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/d2b97783-e212-4914-beda-5646c14581e1": {
+   "A": [
+    {
+     "key": "ashby/openai/d2b97783-e212-4914-beda-5646c14581e1",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 3",
+     "quote": "Python, evaluation, machine learning",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/d85faf51-0cdc-4538-8664-c0d215788b8c": {
+   "A": [
+    {
+     "key": "ashby/openai/d85faf51-0cdc-4538-8664-c0d215788b8c",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/da6cbe58-b388-4ea4-98e7-649b757fb5cd": {
+   "A": [
+    {
+     "key": "ashby/openai/da6cbe58-b388-4ea4-98e7-649b757fb5cd",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/dab4b0b9-4405-462a-950e-d125746198d6": {
+   "A": [
+    {
+     "key": "ashby/openai/dab4b0b9-4405-462a-950e-d125746198d6",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/db1aa8c9-0d5a-4584-9b14-29532c5d39d1": {
+   "A": [
+    {
+     "key": "ashby/openai/db1aa8c9-0d5a-4584-9b14-29532c5d39d1",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/dba4155b-700d-43da-b838-57e7d551f8c0": {
+   "A": [
+    {
+     "key": "ashby/openai/dba4155b-700d-43da-b838-57e7d551f8c0",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "ashby/openai/dba4155b-700d-43da-b838-57e7d551f8c0",
+     "worker": "B",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 3,
+     "verdict": "no",
+     "reason": "The posting requires 7+ years of experience in GTM strategy and operations, far exceeding the 3-year threshold, and it is a business operations role rather than an engineering, ML or data role.",
+     "quote": "Have 7+ years of experience in GTM strategy and operations",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/ashby__openai__dba4155b-700d-43da-b838-57e7d551f8c0.json",
+      "started": "2026-12-13T20:22:06+00:00"
+     }
+    }
+   ]
+  },
+  "ashby/openai/dce5cb86-31f1-4faa-8ed5-96fc52b0a324": {
+   "A": [
+    {
+     "key": "ashby/openai/dce5cb86-31f1-4faa-8ed5-96fc52b0a324",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2; score 1",
+     "quote": "machine learning",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R2"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/e4b8cbbd-0ae9-468c-9bb2-7c3cb7edd0ee": {
+   "A": [
+    {
+     "key": "ashby/openai/e4b8cbbd-0ae9-468c-9bb2-7c3cb7edd0ee",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/e4d3b6d8-3db2-46aa-becf-0ca92f1a8799": {
+   "A": [
+    {
+     "key": "ashby/openai/e4d3b6d8-3db2-46aa-becf-0ca92f1a8799",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 4",
+     "quote": "LLM, Python, SQL, agents",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/e578b71c-63e8-4130-b8a6-d2240551f290": {
+   "A": [
+    {
+     "key": "ashby/openai/e578b71c-63e8-4130-b8a6-d2240551f290",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R2,R3,R5; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R2",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/e90ef6c6-f010-431b-85f4-398cc49459e2": {
+   "A": [
+    {
+     "key": "ashby/openai/e90ef6c6-f010-431b-85f4-398cc49459e2",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 1",
+     "quote": "Python",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/ef488192-5cf6-4935-a7cf-9fda0c246638": {
+   "A": [
+    {
+     "key": "ashby/openai/ef488192-5cf6-4935-a7cf-9fda0c246638",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 2",
+     "quote": "Python, SQL",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/f6a06a20-116e-436c-b2e1-f479bad729c6": {
+   "A": [
+    {
+     "key": "ashby/openai/f6a06a20-116e-436c-b2e1-f479bad729c6",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/fab04f0a-42b2-4a96-9f03-db4819b5acd7": {
+   "A": [
+    {
+     "key": "ashby/openai/fab04f0a-42b2-4a96-9f03-db4819b5acd7",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 1",
+     "quote": "LLM",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/fd8dadd2-64c9-4465-8868-dc32cdc8271d": {
+   "A": [
+    {
+     "key": "ashby/openai/fd8dadd2-64c9-4465-8868-dc32cdc8271d",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 3",
+     "quote": "Python, evaluation, machine learning",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "ashby/openai/ffabb49d-c6cd-42c0-829f-d058ff314d47": {
+   "A": [
+    {
+     "key": "ashby/openai/ffabb49d-c6cd-42c0-829f-d058ff314d47",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/4595463008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/4595463008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 4",
+     "quote": "Python, Software Engineer",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5107489008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5107489008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 2",
+     "quote": "Python, SQL",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "greenhouse/anthropic/5107489008",
+     "worker": "B",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 3,
+     "verdict": "no",
+     "reason": "The posting requires 7+ years of experience for a Finance Lead role, which fails the 3-or-more-years and lead-level rule.",
+     "quote": "7+ years of experience in strategic finance, infrastructure investing, private equity, or investment banking",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/greenhouse__anthropic__5107489008.json",
+      "started": "2026-12-13T20:22:07+00:00"
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5152817008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5152817008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R2"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5238460008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5238460008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 3",
+     "quote": "Python, SQL, evaluation",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5264619008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5264619008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 2",
+     "quote": "Python, evaluation",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5302966008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5302966008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 4",
+     "quote": "LLM, Python, agents, evaluation",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5358096008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5358096008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 2",
+     "quote": "SQL, inference",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5358100008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5358100008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5390765008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5390765008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 7",
+     "quote": "AI, LLM, Python, agents, evaluation, machine learning",
+     "source": {
+      "score": 7,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5390774008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5390774008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 6",
+     "quote": "AI, Python, agents, evaluation",
+     "source": {
+      "score": 6,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5399162008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5399162008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5413576008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5413576008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5420994008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5420994008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 2",
+     "quote": "Python, agents",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5447795008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5447795008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5448733008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5448733008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 2",
+     "quote": "Python, agents",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5459447008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5459447008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R2",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5474624008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5474624008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 1",
+     "quote": "LLM",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5480623008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5480623008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5482209008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5482209008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5486491008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5486491008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5487213008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5487213008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5497773008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5497773008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5498169008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5498169008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5498173008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5498173008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5499504008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5499504008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5499517008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5499517008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5499889008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5499889008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 1",
+     "quote": "AWS",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5500029008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5500029008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5501579008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5501579008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R2",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5501601008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5501601008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5501622008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5501622008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 1",
+     "quote": "LLM",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5502035008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5502035008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 1",
+     "quote": "AWS",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5502037008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5502037008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 1",
+     "quote": "machine learning",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5502282008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5502282008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5502443008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5502443008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R2,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R2",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5502942008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5502942008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 4",
+     "quote": "AI, agents",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5503126008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5503126008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 1",
+     "quote": "LLM",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5503134008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5503134008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5503155008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5503155008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5503175008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5503175008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5503180008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5503180008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5503183008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5503183008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5503193008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5503193008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R2",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5503196008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5503196008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R2"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5503250008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5503250008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5503554008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5503554008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 2",
+     "quote": "Python, SQL",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5503602008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5503602008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 2",
+     "quote": "agents, machine learning",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5503755008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5503755008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 3",
+     "quote": "LLM, SQL, machine learning",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5503786008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5503786008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5504163008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5504163008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5504201008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5504201008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5504226008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5504226008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5504262008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5504262008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5504455008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5504455008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 3",
+     "quote": "SQL, agents, inference",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5504497008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5504497008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 2",
+     "quote": "LLM, agents",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5504571008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5504571008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 1",
+     "quote": "inference",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5504612008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5504612008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 3",
+     "quote": "Python, SQL, machine learning",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5504676008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5504676008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R2"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5504706008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5504706008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5504935008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5504935008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "greenhouse/anthropic/5504935008",
+     "worker": "B",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 3,
+     "verdict": "no",
+     "reason": "The posting is a Manager-level role (rule 1), and it is also a community engagement and public policy role rather than an engineering, ML or data role.",
+     "quote": "We are looking for a Community Engagement Manager in the United Kingdom to join our Public Policy team",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/greenhouse__anthropic__5504935008.json",
+      "started": "2026-12-13T20:22:08+00:00"
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5505078008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5505078008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 1",
+     "quote": "LLM",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5505190008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5505190008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R2",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5505465008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5505465008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 7",
+     "quote": "LLM, Python, Software Engineer, agents, evaluation, machine learning",
+     "source": {
+      "score": 7,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5505693008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5505693008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5505736008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5505736008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 6",
+     "quote": "LLM, Software Engineer, agents, inference",
+     "source": {
+      "score": 6,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5505796008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5505796008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5505954008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5505954008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5505956008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5505956008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 4",
+     "quote": "LLM, Python, agents, machine learning",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5505985008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5505985008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R2",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5505998008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5505998008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 1",
+     "quote": "agents",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5506000008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5506000008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 2",
+     "quote": "evaluation, machine learning",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5506255008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5506255008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R2",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5506257008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5506257008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R2",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "greenhouse/anthropic/5506257008",
+     "worker": "B",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 3,
+     "verdict": "no",
+     "reason": "The posting requires 8+ years of B2B sales experience, far above the 3-year threshold, and it is a sales role rather than an engineering, ML or data role.",
+     "quote": "8+ years of B2B sales experience in SaaS, API solutions, or emerging technologies",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/greenhouse__anthropic__5506257008.json",
+      "started": "2026-12-13T20:22:09+00:00"
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5506332008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5506332008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5506389008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5506389008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5506393008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5506393008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5506813008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5506813008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 2",
+     "quote": "inference, machine learning",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5506847008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5506847008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5506867008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5506867008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 1",
+     "quote": "SQL",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5506885008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5506885008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5506988008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5506988008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 5",
+     "quote": "AI, LLM, agents",
+     "source": {
+      "score": 5,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5506994008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5506994008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 1",
+     "quote": "inference",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5507172008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5507172008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 5",
+     "quote": "AI, AWS, agents",
+     "source": {
+      "score": 5,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5507180008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5507180008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 5",
+     "quote": "AI, AWS, agents",
+     "source": {
+      "score": 5,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5507184008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5507184008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 5",
+     "quote": "AI, AWS, agents",
+     "source": {
+      "score": 5,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5507342008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5507342008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5507447008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5507447008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 6",
+     "quote": "AI, LLM, Python, evaluation",
+     "source": {
+      "score": 6,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5507449008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5507449008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 6",
+     "quote": "AI, LLM, Python, evaluation",
+     "source": {
+      "score": 6,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "greenhouse/anthropic/5507449008",
+     "worker": "B",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 3,
+     "verdict": "no",
+     "reason": "The posting requires 5+ years of experience in security roles, which exceeds the 3-year threshold.",
+     "quote": "5+ years in security roles",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/greenhouse__anthropic__5507449008.json",
+      "started": "2026-12-13T20:22:09+00:00"
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5507497008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5507497008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 1",
+     "quote": "evaluation",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5507652008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5507652008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R3,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R2",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5507727008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5507727008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 2",
+     "quote": "Python, SQL",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5507935008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5507935008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 6",
+     "quote": "AI, LLM, Python, evaluation",
+     "source": {
+      "score": 6,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5507943008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5507943008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 6",
+     "quote": "AI, LLM, Python, evaluation",
+     "source": {
+      "score": 6,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5507949008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5507949008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 6",
+     "quote": "AI, LLM, Python, evaluation",
+     "source": {
+      "score": 6,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5507996008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5507996008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5508071008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5508071008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5508116008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5508116008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5508322008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5508322008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 1",
+     "quote": "RAG",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5508491008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5508491008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5508496008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5508496008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5508560008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5508560008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 7",
+     "quote": "LLM, Python, Software Engineer, agents, evaluation, machine learning",
+     "source": {
+      "score": 7,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5508615008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5508615008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R3,R5; score 1",
+     "quote": "agents",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R2",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/anthropic/5508906008": {
+   "A": [
+    {
+     "key": "greenhouse/anthropic/5508906008",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/6776569002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/6776569002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R3,R5; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R2",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8294402002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8294402002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R3,R5; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R2",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8365592002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8365592002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R3,R5; score 4",
+     "quote": "Databricks, Delta Lake, Unity Catalog, agents",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R2",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8407895002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8407895002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 7",
+     "quote": "AI, Databricks, Unity Catalog, agents, machine learning",
+     "source": {
+      "score": 7,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8567989002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8567989002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 4",
+     "quote": "AWS, Databricks, Python, SQL, Unity Catalog, agents",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8569416002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8569416002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 4",
+     "quote": "AWS, Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8569570002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8569570002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 4",
+     "quote": "AWS, Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8717334002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8717334002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 5",
+     "quote": "AWS, Databricks, Delta Lake, MLflow, Python, SQL, Unity Catalog, agents, machine learning",
+     "source": {
+      "score": 5,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8821953002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8821953002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 6",
+     "quote": "AI, Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 6,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8876613002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8876613002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 5",
+     "quote": "Databricks, Python, Unity Catalog, agents, evaluation",
+     "source": {
+      "score": 5,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8876680002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8876680002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 5",
+     "quote": "Databricks, Python, Unity Catalog, agents, evaluation",
+     "source": {
+      "score": 5,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "greenhouse/databricks/8876680002",
+     "worker": "B",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 3,
+     "verdict": "no",
+     "reason": "The posting is a senior-level role requiring 6+ years of experience, far exceeding the candidate's less than one year.",
+     "quote": "6+ years of experience in software engineering , data engineering, or data platforms & analytics",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/greenhouse__databricks__8876680002.json",
+      "started": "2026-12-13T20:22:10+00:00"
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8878948002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8878948002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 9",
+     "quote": "AI, AWS, Databricks, LLM, MLOps, RAG, Unity Catalog, agents, fine-tuning, large language model, machine learning",
+     "source": {
+      "score": 9,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8878949002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8878949002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 9",
+     "quote": "AI, AWS, Databricks, RAG, Unity Catalog, agents, evaluation, fine-tuning, machine learning",
+     "source": {
+      "score": 9,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8899917002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8899917002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R3; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R2",
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8918561002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8918561002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 6",
+     "quote": "AWS, Databricks, Delta Lake, MLOps, MLflow, Python, SQL, Unity Catalog, agents, machine learning",
+     "source": {
+      "score": 6,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8927855002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8927855002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 4",
+     "quote": "Databricks, Unity Catalog, agents, machine learning",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8931449002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8931449002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "keep",
+     "reason": "score 9",
+     "quote": "AI, AWS, Databricks, RAG, Unity Catalog, agents, evaluation, fine-tuning, machine learning",
+     "source": {
+      "score": 9,
+      "rejected_by": []
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "greenhouse/databricks/8931449002",
+     "worker": "B",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 3,
+     "verdict": "no",
+     "reason": "The posting asks for extensive multi-year industry experience, well beyond the candidate's under one year, and separately requires U.S. citizenship, which rules out a candidate who needs visa sponsorship.",
+     "quote": "Extensive years of hands-on industry data science experience",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/greenhouse__databricks__8931449002.json",
+      "started": "2026-12-13T20:22:02+00:00"
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8933011002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8933011002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 6",
+     "quote": "AWS, Databricks, Delta Lake, LLM, MLOps, MLflow, Python, RAG, SQL, Unity Catalog, agents, machine learning",
+     "source": {
+      "score": 6,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8942061002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8942061002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8956726002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8956726002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R5; score 4",
+     "quote": "Databricks, Delta Lake, Unity Catalog, agents",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R2",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8958318002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8958318002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 6",
+     "quote": "AWS, Databricks, Delta Lake, MLOps, MLflow, Python, SQL, Unity Catalog, agents, machine learning",
+     "source": {
+      "score": 6,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8965328002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8965328002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 4",
+     "quote": "AWS, Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8967979002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8967979002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 4",
+     "quote": "AWS, Databricks, Python, SQL, Unity Catalog, agents",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8969148002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8969148002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 4",
+     "quote": "AWS, Databricks, Python, SQL, Unity Catalog, agents",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8970663002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8970663002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 4",
+     "quote": "Databricks, SQL, Unity Catalog, agents",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8971681002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8971681002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 5",
+     "quote": "Databricks, Python, Unity Catalog, agents, evaluation",
+     "source": {
+      "score": 5,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8972937002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8972937002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8972939002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8972939002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8972943002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8972943002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R1",
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8973048002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8973048002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8973050002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8973050002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8973052002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8973052002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "greenhouse/databricks/8973052002",
+     "worker": "B",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 3,
+     "verdict": "no",
+     "reason": "The posting is a senior-level events management role requiring 8+ years of experience, far beyond the candidate's less than one year.",
+     "quote": "Experience: 8+ years leading executive events or customer/product advisory board programs",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/greenhouse__databricks__8973052002.json",
+      "started": "2026-12-13T20:22:11+00:00"
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8973446002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8973446002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8974807002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8974807002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8974809002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8974809002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8974811002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8974811002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8975994002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8975994002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R3; score 4",
+     "quote": "AWS, Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R2",
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8977380002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8977380002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R5; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R2",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8977871002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8977871002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 9",
+     "quote": "AI, AWS, Databricks, LLM, LangGraph, ML, MLOps, MLflow, Python, RAG, Unity Catalog, agents, evaluation, fine-tuning, inference, machine learning",
+     "source": {
+      "score": 9,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8978977002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8978977002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "greenhouse/databricks/8978977002",
+     "worker": "B",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 3,
+     "verdict": "no",
+     "reason": "The posting is for a Senior Engineering Manager role requiring 10+ years of experience, far beyond the candidate's under-one-year entry-level background.",
+     "quote": "10+ years of software engineering experience.",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/greenhouse__databricks__8978977002.json",
+      "started": "2026-12-13T20:22:11+00:00"
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8979905002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8979905002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 4",
+     "quote": "AWS, Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8979992002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8979992002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 3",
+     "quote": "Databricks, Unity Catalog, agents",
+     "source": {
+      "score": 3,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8980913002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8980913002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3,R5; score 4",
+     "quote": "AWS, Databricks, Python, SQL, Unity Catalog, agents",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "greenhouse/databricks/8982504002": {
+   "A": [
+    {
+     "key": "greenhouse/databricks/8982504002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R3,R5; score 9",
+     "quote": "AI, AWS, Databricks, LLM, LangGraph, ML, MLOps, MLflow, Python, RAG, Unity Catalog, agents, evaluation, fine-tuning, inference, machine learning",
+     "source": {
+      "score": 9,
+      "rejected_by": [
+       "R1",
+       "R3",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/palantir/242321ea-cd7a-4240-bf23-2f995975ab5a": {
+   "A": [
+    {
+     "key": "lever/palantir/242321ea-cd7a-4240-bf23-2f995975ab5a",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/palantir/2b6793b8-2516-4700-a5b5-a66d86680d2a": {
+   "A": [
+    {
+     "key": "lever/palantir/2b6793b8-2516-4700-a5b5-a66d86680d2a",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 1",
+     "quote": "Python",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/palantir/6f1680dc-3b2e-4ce5-aeb3-dacc159a874a": {
+   "A": [
+    {
+     "key": "lever/palantir/6f1680dc-3b2e-4ce5-aeb3-dacc159a874a",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 2",
+     "quote": "agents, evaluation",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/palantir/808cd495-76c2-4c64-b4e1-53d3681a6dfd": {
+   "A": [
+    {
+     "key": "lever/palantir/808cd495-76c2-4c64-b4e1-53d3681a6dfd",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/palantir/a8eb96f4-e39b-4c0f-b42e-610165b88f34": {
+   "A": [
+    {
+     "key": "lever/palantir/a8eb96f4-e39b-4c0f-b42e-610165b88f34",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R3; score 4",
+     "quote": "Python, Software Engineer",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "R3"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/palantir/b02b34a8-5453-441e-8236-d47c2799a634": {
+   "A": [
+    {
+     "key": "lever/palantir/b02b34a8-5453-441e-8236-d47c2799a634",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 2",
+     "quote": "agents, evaluation",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/palantir/f28561f3-58a8-459e-a709-779db6b4beb5": {
+   "A": [
+    {
+     "key": "lever/palantir/f28561f3-58a8-459e-a709-779db6b4beb5",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 1",
+     "quote": "Python",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/052c2c4d-13ca-4475-a46e-df8faf3e5ce5": {
+   "A": [
+    {
+     "key": "lever/zoox/052c2c4d-13ca-4475-a46e-df8faf3e5ce5",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R2,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R2",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/0bb7b3e0-d003-4c08-a00e-c21f6a697c6d": {
+   "A": [
+    {
+     "key": "lever/zoox/0bb7b3e0-d003-4c08-a00e-c21f6a697c6d",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "keep",
+     "reason": "score 7",
+     "quote": "Intern, LLM, Python, SQL, machine learning",
+     "source": {
+      "score": 7,
+      "rejected_by": []
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "lever/zoox/0bb7b3e0-d003-4c08-a00e-c21f6a697c6d",
+     "worker": "B",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 3,
+     "verdict": "no",
+     "reason": "This internship is only for students graduating between Fall 2027 and Summer 2028, and the candidate already graduated in December 2025.",
+     "quote": "Expected to graduate between Fall 2027 and Summer 2028",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/lever__zoox__0bb7b3e0-d003-4c08-a00e-c21f6a697c6d.json",
+      "started": "2026-12-13T20:22:02+00:00"
+     }
+    }
+   ]
+  },
+  "lever/zoox/1d0b1e72-53a7-40a6-bd13-804fb5bcfdeb": {
+   "A": [
+    {
+     "key": "lever/zoox/1d0b1e72-53a7-40a6-bd13-804fb5bcfdeb",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/363b7594-9506-40e9-9606-2b5fa1ca9970": {
+   "A": [
+    {
+     "key": "lever/zoox/363b7594-9506-40e9-9606-2b5fa1ca9970",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/480a59de-7db7-47df-834b-240ea8833cca": {
+   "A": [
+    {
+     "key": "lever/zoox/480a59de-7db7-47df-834b-240ea8833cca",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/4c616be1-4d0c-42fc-9413-cc78b2f8df20": {
+   "A": [
+    {
+     "key": "lever/zoox/4c616be1-4d0c-42fc-9413-cc78b2f8df20",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 5",
+     "quote": "Python, Software Engineer, machine learning",
+     "source": {
+      "score": 5,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/55637d24-5d0a-4fd5-8c1d-95340e92ac5e": {
+   "A": [
+    {
+     "key": "lever/zoox/55637d24-5d0a-4fd5-8c1d-95340e92ac5e",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/5c4c99c4-087a-4e19-8ae3-d9c25d10dc98": {
+   "A": [
+    {
+     "key": "lever/zoox/5c4c99c4-087a-4e19-8ae3-d9c25d10dc98",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/631d12c7-b8fb-403d-9f5b-c2690a1c6a01": {
+   "A": [
+    {
+     "key": "lever/zoox/631d12c7-b8fb-403d-9f5b-c2690a1c6a01",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/6af17e3a-65d2-41ba-8cb6-2c1a8e4d92d3": {
+   "A": [
+    {
+     "key": "lever/zoox/6af17e3a-65d2-41ba-8cb6-2c1a8e4d92d3",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/7c0ef41e-d323-499a-b8a4-980c92b00425": {
+   "A": [
+    {
+     "key": "lever/zoox/7c0ef41e-d323-499a-b8a4-980c92b00425",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/81acae8d-80ac-42ae-a60b-15a9efadd002": {
+   "A": [
+    {
+     "key": "lever/zoox/81acae8d-80ac-42ae-a60b-15a9efadd002",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 2",
+     "quote": "evaluation, machine learning",
+     "source": {
+      "score": 2,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/878b7756-0d92-40e5-8f49-f46b075944b1": {
+   "A": [
+    {
+     "key": "lever/zoox/878b7756-0d92-40e5-8f49-f46b075944b1",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 1",
+     "quote": "machine learning",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/894881b8-3b4d-405b-bb77-d11fd0ce4583": {
+   "A": [
+    {
+     "key": "lever/zoox/894881b8-3b4d-405b-bb77-d11fd0ce4583",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 6",
+     "quote": "Databricks, Python, Software Engineer, machine learning",
+     "source": {
+      "score": 6,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/8da03765-1087-49e7-922b-09c69c436633": {
+   "A": [
+    {
+     "key": "lever/zoox/8da03765-1087-49e7-922b-09c69c436633",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/986356fb-ae25-4ddc-bdb5-c72f08f9b505": {
+   "A": [
+    {
+     "key": "lever/zoox/986356fb-ae25-4ddc-bdb5-c72f08f9b505",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 1",
+     "quote": "machine learning",
+     "source": {
+      "score": 1,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/a1ae2adb-7f66-44fd-b72a-08ae1fa2cbe3": {
+   "A": [
+    {
+     "key": "lever/zoox/a1ae2adb-7f66-44fd-b72a-08ae1fa2cbe3",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 4",
+     "quote": "LLM, Python, agents, evaluation, fine-tuning, inference, machine learning",
+     "source": {
+      "score": 4,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/a51588ec-48ef-4e12-8966-5dd37a808762": {
+   "A": [
+    {
+     "key": "lever/zoox/a51588ec-48ef-4e12-8966-5dd37a808762",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1; score 5",
+     "quote": "Databricks, Python, SQL, agents, machine learning",
+     "source": {
+      "score": 5,
+      "rejected_by": [
+       "R1"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/a799dc16-3204-48e5-a2ab-98c8a94e8486": {
+   "A": [
+    {
+     "key": "lever/zoox/a799dc16-3204-48e5-a2ab-98c8a94e8486",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/bac3e86c-051e-4bbe-a301-d49f8429a76c": {
+   "A": [
+    {
+     "key": "lever/zoox/bac3e86c-051e-4bbe-a301-d49f8429a76c",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by below_threshold; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "below_threshold"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/c8bf3861-22f7-4c78-a055-f173dbdaf452": {
+   "A": [
+    {
+     "key": "lever/zoox/c8bf3861-22f7-4c78-a055-f173dbdaf452",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R5; score 9",
+     "quote": "AWS, Databricks, Python, Software Engineer, agents, evaluation, machine learning",
+     "source": {
+      "score": 9,
+      "rejected_by": [
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/d94592cf-cbc6-4966-9761-e7e07b40da3b": {
+   "A": [
+    {
+     "key": "lever/zoox/d94592cf-cbc6-4966-9761-e7e07b40da3b",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 6",
+     "quote": "ML, Python, Software Engineer, inference, machine learning",
+     "source": {
+      "score": 6,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ]
+  },
+  "lever/zoox/eff843b6-7fe1-441c-9407-d8d9344a7bf0": {
+   "A": [
+    {
+     "key": "lever/zoox/eff843b6-7fe1-441c-9407-d8d9344a7bf0",
+     "worker": "A",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "filter-1.1",
+     "verdict": "reject",
+     "reason": "rejected_by R1,R5; score 0",
+     "quote": "",
+     "source": {
+      "score": 0,
+      "rejected_by": [
+       "R1",
+       "R5"
+      ]
+     }
+    }
+   ],
+   "B": [
+    {
+     "key": "lever/zoox/eff843b6-7fe1-441c-9407-d8d9344a7bf0",
+     "worker": "B",
+     "run": "runs/2026-12-13T202124Z-live",
+     "memory_version": 3,
+     "filter_or_prompt": "score-v2.md+persona-summary.md",
+     "sampled_from_notes_version": 3,
+     "verdict": "no",
+     "reason": "The posting requires 7+ years of experience at a manager level, which fails the first rule.",
+     "quote": "7+ years of progressive experience in corporate physical security, law enforcement, and/or military operations",
+     "source": {
+      "quote_found": true,
+      "quote_is_boilerplate": false,
+      "raw": "out/judge/lever__zoox__eff843b6-7fe1-441c-9407-d8d9344a7bf0.json",
+      "started": "2026-12-13T20:22:12+00:00"
      }
     }
    ]
