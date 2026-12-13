@@ -94,6 +94,16 @@ class Gate(unittest.TestCase):
         self.assertEqual(self.approve("a-seeded", fp, at=31), 2)
         self.assertEqual(self.approve("a-seeded", fp, at=29), 0)
 
+    def test_F5_showing_again_does_not_extend_the_window(self):
+        self.make("a-seeded")
+        fp = self.fp("a-seeded")
+        self.show("a-seeded")
+        self.assertEqual(self.show("a-seeded", at=20), 0)                     # re-shown inside the window
+        self.assertEqual(self.log()[-1]["expires_utc"], self.log()[-2]["expires_utc"])
+        self.assertEqual(self.approve("a-seeded", fp, at=31), 2)            # 31 min after the FIRST show
+        self.assertIn("first shown", self.log()[-1]["why"])
+        self.assertEqual(self.show("a-seeded", at=40), 2)                     # expired: nothing to approve
+
     def test_release_rechecks_and_refuses_a_changed_title(self):
         k, h = self.make("a-seeded")
         self.show("a-seeded")

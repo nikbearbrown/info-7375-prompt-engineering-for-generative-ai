@@ -179,17 +179,30 @@ def show(root: Path, run_id: str, now: datetime = None, scope_date: str = SCOPE_
                     "why": f"outside the approved scope (A1/A4): collected {proposal['scope']['collection_dates']}"}, now)
         print(f"escalated to {APPROVER}: outside the approved scope ({scope_date})")
         return 4
-    expires = now + timedelta(minutes=EXPIRY_MINUTES)
-    doc = dict(proposal, fingerprint=fp, shown_utc=_iso(now), expires_utc=_iso(expires), overall=overall(proposal))
+    first = _first_shown(_events(root), run_id, fp)
+    # Ruling F5: "Showing the same proposal again should not extend its expiry." The window runs from the
+    # first time this exact proposal was shown.
+    expires = _parse(first["expires_utc"]) if first else now + timedelta(minutes=EXPIRY_MINUTES)
+    doc = dict(proposal, fingerprint=fp, shown_utc=_iso(now), expires_utc=_iso(expires), overall=overall(proposal),
+               first_shown_utc=first["utc"] if first else _iso(now))
     run_dir = root / "runs" / run_id
     write_json(run_dir / "gate-proposal.json", doc)
     (run_dir / "gate-proposal.md").write_text(render(doc), encoding="utf-8")
     _log(root, {"event": "shown", "run_id": run_id, "fingerprint": fp, "overall": doc["overall"],
                 "expires_utc": doc["expires_utc"], "reviewed": [i["key"] for i in proposal["reviewed"]],
-                "deferred": proposal["deferred"]}, now)
-    print(f"shown: {run_dir / 'gate-proposal.md'}\nfingerprint {fp}\noverall {doc['overall']}; "
-          f"expires {doc['expires_utc']}")
+                "deferred": proposal["deferred"], "reshow_of": first["utc"] if first else None}, now)
+    print(f"shown: runs/{run_id}/gate-proposal.md\nfingerprint {fp}\noverall {doc['overall']}; "
+          f"expires {doc['expires_utc']}" + (f" (first shown {first['utc']}; re-showing does not extend it, F5)"
+                                             if first else ""))
+    if now > expires:
+        print("expired: this proposal can no longer be approved; a fresh collection is needed")
+        return 2
     return 0 if doc["overall"] != "nothing-to-approve" else 2
+
+
+def _first_shown(events: list, run_id: str, fp: str):
+    shown = [e for e in events if e["event"] == "shown" and e["run_id"] == run_id and e["fingerprint"] == fp]
+    return shown[0] if shown else None
 
 
 def approve(root: Path, run_id: str, approver: str, fp: str, statement: str, now: datetime = None,
@@ -211,21 +224,21 @@ def approve(root: Path, run_id: str, approver: str, fp: str, statement: str, now
         return refuse(f"outside the approved scope (A1/A4); escalated to {APPROVER}", 4, "escalated")
     if fp != current:
         return refuse(f"A3: fingerprint {fp[:12]} is not the current proposal {current[:12]}; a new proposal needs a new yes")
-    shown = [e for e in _events(root) if e["event"] == "shown" and e["run_id"] == run_id and e["fingerprint"] == fp]
-    if not shown:
+    first = _first_shown(_events(root), run_id, fp)
+    if not first:
         return refuse("A2: this exact proposal was never shown (run `gate show` first)")
-    expires = _parse(shown[-1]["expires_utc"])
+    expires = _parse(first["expires_utc"])                              # F5: from the first show
     if now > expires:
-        return refuse(f"A2/G1: expired at {shown[-1]['expires_utc']} (30 minutes after it was shown)")
+        return refuse(f"A2/G1: expired at {first['expires_utc']} (30 minutes after it was first shown)")
     state = overall(proposal)
     if state == "not-yet":
         return refuse("A4: a reviewed posting's availability is not verified", 3, "approve-not-yet")
     if state == "nothing-to-approve":
         return refuse("A4: every reviewed posting is refused")
     _log(root, {"event": "approved", "run_id": run_id, "fingerprint": fp, "approver": approver,
-                "statement": statement, "expires_utc": shown[-1]["expires_utc"],
+                "statement": statement, "expires_utc": first["expires_utc"],
                 "note": "local record; not proof of identity"}, now)
-    print(f"approved: {fp}\nvalid until {shown[-1]['expires_utc']}; release must recheck availability (G1)")
+    print(f"approved: {fp}\nvalid until {first['expires_utc']}; release must recheck availability (G1)")
     return 0
 
 
