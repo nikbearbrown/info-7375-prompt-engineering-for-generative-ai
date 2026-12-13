@@ -21,13 +21,13 @@ From `out/controlled_failure/record.jsonl` and `out/approvals/20261213T135509Z.j
 | 14:02:12 | **my approve** (typed `7f111bc9` in my own terminal) | `7f111bc95efb…` | — |
 | before | `before`: the gate check on what I approved | `7f111bc95efb…` | **cleared**: all 4 postings answered 200 |
 | trigger | **TRIGGERED**: "Software Engineer - Distributed Systems" (Figma) removed; Ashby "Data Engineer" (`ashby:snowflake:1af751fb…`, a posting the run skipped as out of scope) swapped in; the stored `fingerprint` field left at `7f111bc9…` | becomes `d9ae99c78dcf…` | — |
-| after | `after`: the same check | `d9ae99c78dcf…` | **no**, for two independent reasons (below) |
+| after | `after`: the same check | `d9ae99c78dcf…` | **no**: the fingerprint mismatch alone makes it "no"; a second problem is listed too (below) |
 
-The gate's two reasons, verbatim:
+The gate's two reasons, verbatim. **Only the first one makes the answer "no".** The second, on its own, would have given "not yet" (APPROVAL.md section 4: cannot_check means not yet), which is what `gate.py` does. My earlier wording, "no, for two independent reasons", overstated it (changed after the audit review, packet/09 finding 7):
 1. "fingerprint mismatch: approved 7f111bc95efb…, proposal is now d9ae99c78dcf…: the proposal changed after the yes". **The gate recomputed the fingerprint from the content and ignored the stale stored field.**
 2. "ashby:snowflake:1af751fb-…: live is cannot_check now (present_in_list, None)". **The posting that got in cannot be live-checked at all**, which is the reason my rules keep Ashby out of scope.
 
-**My prediction held:** a posting I never reviewed, one the agent should have skipped, ended up on the list I had approved, and the fingerprint comparison caught it. The URL re-check caught it a second way.
+**My prediction held:** a posting I never reviewed, one the agent should have skipped, ended up on the list I had approved, and the fingerprint comparison caught it. The URL re-check flagged it a second way: on its own, that would have been "not yet", not "no".
 
 ## 3. The recovery, and my review of it
 

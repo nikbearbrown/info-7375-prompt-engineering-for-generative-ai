@@ -38,7 +38,7 @@ python -B scripts/check_links.py                         # every packet link ope
 |---|---|---|---|
 | 08:48 | **APPROVAL.md**, my decisions and reasons, committed alone, before the gate | | `81dc409` |
 | 08:52 | gate, proposal, eligibility, run; tests (three bugs in my new rules caught before any run) | | `668d546` |
-| 08:55 | **the evaluation set**, committed before it ran | 16 cases (10 real, 6 CONSTRUCTED) | `1c77abf` |
+| 08:55 | **the evaluation set**, committed before it ran | 16 cases (10 real, 6 CONSTRUCTED); **a 17th was appended after run 1** (labeled in `eval/cases.json`), so run 2 is not wholly pre-committed (changed after the audit review, packet/09 finding 8) | `1c77abf` |
 | 08:56 | **live run** `20261213T135509Z` | 558 evaluated, **99.3% skipped**, **4 shortlisted**, all 4 live (200) and pay-checked; 4 board requests, 4 liveness checks, 4 Claude sessions | `544e959` |
 | 08:58 | evaluation run 1 | 13/16 as expected; found that `cannot_tell` was wrongly skipped (JS3's WV3), fixed | `ceddf40` |
 | 08:59 | evaluation run 2 | 17 cases, **53% skipped**, 15/17 as expected, 16/16 components | `d2c5f01` |
@@ -79,7 +79,7 @@ python -B scripts/check_links.py                         # every packet link ope
 - **The predicate** refuses on expiry, on the wrong approver, on a dead posting or a failed claim, and says "not yet" when liveness can't be confirmed (`Predicate::*`).
 - **Claude cannot record a decision:** a process without a terminal is refused (`Predicate::test_a_process_without_a_terminal_cannot_decide`).
 - **The attention budget** shows the top 25 and holds the rest for a second review (`AttentionBudget::*`, on a CONSTRUCTED queue).
-- **The skip, escalation and deferral rules** behave as APPROVAL.md says, including the false friends found on real postings (`Rules::*`, `Decide::test_order_and_outcomes`). The evaluation set gave 15/17 and 16/16 (`out/eval/results_run2.json`).
+- **The skip, escalation and deferral rules** behave as APPROVAL.md says, **in the unit tests and the evaluation set only**: the real run of 2026-12-13 exercised only the scope and filter skips (`Rules::*`, `Decide::test_order_and_outcomes`; `out/eval/results_run2.json`: 15/17, 16/16) (changed after the audit review, packet/09 finding 1).
 - **Every number in the report** is supported by a record (`scripts/claim_graph.py`, 12/12), and every packet link says what it claims (`scripts/check_links.py`).
 
 **How:**
@@ -100,10 +100,15 @@ python -B scripts/check_links.py                         # every packet link ope
 - **The live check on a kept Lever posting:** no Lever posting was kept on 2026-12-13, so the TA's "live check on kept Greenhouse and Lever postings" was met for Greenhouse only.
 - **The location skip and the location "not yet" on real data:** every real skip that day was scope (411) or filter (143). The location rules ran only in the evaluation set and the unit tests, and the "location cannot be placed" case deferred for too little text, not through the location rule.
 - **The attention budget on a real queue:** 4 postings were proposed against a budget of 25. The overflow path ran only on a CONSTRUCTED queue.
-- **A keyword-stuffed job:** it gets through, as predicted. No rule of mine catches a sales job that uses every data-engineering word.
 - **Sponsorship on a real shortlisted posting that states it:** none of the 4 does. Real statements were checked only in the evaluation set.
 - **Names of people inside postings:** only email addresses were searched.
 - **My own run of the test suite**, and a test written by me before reading the code.
+
+**Known failure** (changed after the audit review, packet/09 finding 8):
+- **A keyword-stuffed job gets through.** It was tested (evaluation set) and failed, as predicted: no rule of mine catches a sales job that uses every data-engineering word. It was listed under "Not checked" before the review; it was checked, and it fails.
+
+**Numbers that look inconsistent but are not** (changed after the audit review, packet/09 finding 8):
+- **14** Claude sessions = one evaluation run; **18** = the sponsorship readings of the three fooling cases across **both** runs (3 cases × 3 trials × 2 runs); **15** = the agent's own per-run cap (`agent5/run.py`), a different budget.
 
 **Not claiming:**
 - That these 4 postings are worth applying to. The gate says they are live, in the US, with pay checked and no claim failed; whether a job is worth my time is my judgment, not the gate's.

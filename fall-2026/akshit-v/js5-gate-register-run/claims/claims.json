@@ -48,7 +48,7 @@
   },
   {
    "id": "C5",
-   "claim": "The approval on record is by Akshit Verma (the gate refuses decisions from anything without a terminal)",
+   "claim": "The approval on record is by Akshit Verma",
    "record": "out/approvals/20261213T135509Z.jsonl",
    "path": [
     0,
@@ -115,7 +115,7 @@
   },
   {
    "id": "C12",
-   "claim": "The pay on every shortlisted posting was checked against the posting's own text",
+   "claim": "The agent marked the pay on every shortlisted posting verified against the posting's own text",
    "record": "out/proposals/20261213T135509Z.json",
    "path": [
     "shortlist",
@@ -149,6 +149,16 @@
    "id": "C12",
    "was": "checked shortlist[0] only",
    "why": "the claim says every shortlisted posting; the first version checked one of four and still showed 'supported'"
+  }
+ ],
+ "changed_after_audit_review": [
+  {
+   "id": "C5",
+   "why": "finding 5: the parenthetical about the terminal rested on the gate's design, not on this record; removed. The terminal requirement is shown by the test Predicate::test_a_process_without_a_terminal_cannot_decide, not by the approval log."
+  },
+  {
+   "id": "C12",
+   "why": "finding 5: the record holds the agent's own 'verified' labels, not an independent check of them; the claim now says that."
   }
  ]
 }
