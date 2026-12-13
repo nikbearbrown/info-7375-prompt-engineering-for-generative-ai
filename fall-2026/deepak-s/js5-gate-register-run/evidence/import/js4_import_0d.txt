@@ -1,0 +1,12 @@
+# JS4 import into JS5 (Phase 0d: day 1 dataset, day 2 run and dataset, JS4 state and notes, JS4 evidence), 2026-12-13 15:04 EST
+Source: personal repo commit 0791f57, folder fall2026/deepak-kumaran-ts/js4-plan-evidence-memory
+Command: git archive 0791f57:fall2026/deepak-kumaran-ts/js4-plan-evidence-memory runs/20261206T190004Z data state notes evidence/memory evidence/checks evidence/workers | tar -x
+
+## What and why
+- runs/20261206T190004Z: day 2, a real collection run from JS4 (day 1 runs/20261125T200226Z came in at Phase 0c because a test reads it)
+- data: the JS3 and JS4 datasets of days 1 and 2
+- state/seen.json, notes/notes.json: the JS4 versioned memory and notes
+- evidence/memory, evidence/checks, evidence/workers: JS4 evidence that the JS5 packet links to (two-day diff, check outputs, premortem)
+
+## Byte-identity check (cmp of every imported file against git show 0791f57:<path>)
+files compared: 38; differing: 0

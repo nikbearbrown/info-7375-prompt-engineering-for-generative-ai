@@ -1,0 +1,8 @@
+SEEDED change: greenhouse:stripe:8243617 title: 'Machine Learning Engineer, Radar' -> 'SEEDED Senior Machine Learning Engineer, Radar'
+real proposal fingerprint:   d050bba131b78012b888f10ff458200ae8d3908eda4d2ba6351bb82edd4e105c
+SEEDED proposal fingerprint: a17e0291fdbf39b0d51091f943112b24becff8ab40ec7192fc7e7d58494a7af2
+fingerprints differ: True
+$ python -B -m jobwatch gate --proposal proposals/SEEDED_changed_20261213T205808Z-v1.json --lookups proposals/20261213T205808Z-v1/lookups-20261213T205832Z.json --out old-approval
+jobwatch: gate REFUSE (proposals/SEEDED_changed_20261213T205808Z-v1/gate-old-approval.json); approved 0, deferred 0
+  reason: fingerprint mismatch: approvals name d050bba131b7, this proposal is a17e0291fdbf
+exit=8

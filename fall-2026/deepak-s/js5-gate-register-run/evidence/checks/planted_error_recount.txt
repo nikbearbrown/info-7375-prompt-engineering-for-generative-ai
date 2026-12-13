@@ -1,0 +1,10 @@
+# Trace recount on a SEEDED summary with one planted wrong number, 2026-12-06T19:02:10Z (Claude Code, claude-opus-5-5)
+$ python -m jobwatch check --run runs/20261206T190004Z --summary fixtures/seeded/SEEDED_summary_planted_wrong.json
+jobwatch: check 20261206T190004Z: recount FAILED; {'live:pass': 1266, 'new:pass': 1266, 'location:pass': 1266, 'remote:fail': 140, 'sponsorship:not_stated': 1226, 'pay:not_stated': 911, 'pay:pass': 340, 'sponsorship:fail': 35, 'remote:pass': 375, 'sponsorship:pass': 5, 'remote:not_stated': 751, 'pay:fail': 15, 'gone:pass': 16, 'gone:not_stated': 86}
+jobwatch: recount mismatch: requests_used (runs/R/trace.jsonl fetch lines): the trace says 6, the summary says 99
+exit=7
+# recount items that failed:
+recount ok: False
+  {'ok': False, 'summary_says': 99, 'trace_says': 6, 'what': 'requests_used (runs/R/trace.jsonl fetch lines)'}
+# the real summary, same check (from runs/20261206T190004Z/js4/checks.json):
+recount ok: True items: 19

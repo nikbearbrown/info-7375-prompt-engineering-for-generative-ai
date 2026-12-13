@@ -1,0 +1,12 @@
+# SEEDED control, 2026-12-06T19:04:13Z (Claude Code, claude-opus-5-5); temporary folders only, the real notes are untouched; one run, thread timing can vary
+== SEEDED naive: no lock, no version check
+  worker A: read v0, write returned without error for v1 (no check)
+  worker B: read v0, write FAILED: FileNotFoundError (both writers share the temp name .notes.json.tmp in tools.write_file)
+  final: version 1, entries from ['B']
+  LOST UPDATE: 1 of 2 entries missing
+== SEEDED cas: js4cas.cas_write (the design)
+  worker A: read v0, accepted
+  worker B: read v0, REJECTED stale (found v1); nothing merged
+  final: version 1, entries from ['A']
+  the rejected worker's entry is not silently merged; workers --race re-reads and writes again
+exit=0

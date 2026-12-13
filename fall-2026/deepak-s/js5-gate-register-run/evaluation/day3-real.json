@@ -1,0 +1,374 @@
+{
+ "evalset": "evalset/evalset.json",
+ "evaluated": 10,
+ "items": [
+  {
+   "approvable": false,
+   "category": "dead",
+   "checks": {
+    "authorization": {
+     "quote": null
+    },
+    "filter_v1": {
+     "decision": "reject",
+     "reasons": [
+      "known nonmatching location (no L01-L05)",
+      "E01: minimum required experience 8 years (> 5)"
+     ],
+     "score": null
+    },
+    "fresh_lookup": {
+     "at": "2026-12-13T21:03:09Z",
+     "body_file": "evaluation/day3-real/lookup-bodies/greenhouse_stripe_5601879-20261213T210309Z.body",
+     "error": null,
+     "location": null,
+     "method": "per-posting endpoint",
+     "note": null,
+     "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe",
+     "status": 404,
+     "title": null,
+     "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/5601879"
+    }
+   },
+   "key": "greenhouse:stripe:5601879",
+   "location": "N/A",
+   "seeded": false,
+   "skip_reasons": [
+    "filter v1 reject: known nonmatching location (no L01-L05); E01: minimum required experience 8 years (> 5)",
+    "REFUSE: closed (fresh lookup HTTP 404)"
+   ],
+   "title": "Data Scientist"
+  },
+  {
+   "approvable": false,
+   "category": "dead",
+   "checks": {
+    "authorization": {
+     "quote": null
+    },
+    "filter_v1": {
+     "decision": "reject",
+     "reasons": [
+      "no role word R01-R10 in the title"
+     ],
+     "score": null
+    },
+    "fresh_lookup": {
+     "at": "2026-12-13T21:03:09Z",
+     "body_file": "evaluation/day3-real/lookup-bodies/lever_palantir_12d13a31-5764-4678-8835-809f0deae49b-20261213T210309Z.body",
+     "error": null,
+     "location": null,
+     "method": "per-posting endpoint",
+     "note": null,
+     "sha256": "66f6c1fa69105316e3220df0561d630283dadaec8478dab1994692912daefb53",
+     "status": 404,
+     "title": null,
+     "url": "https://api.lever.co/v0/postings/palantir/12d13a31-5764-4678-8835-809f0deae49b"
+    }
+   },
+   "key": "lever:palantir:12d13a31-5764-4678-8835-809f0deae49b",
+   "location": "New York, NY",
+   "seeded": false,
+   "skip_reasons": [
+    "filter v1 reject: no role word R01-R10 in the title",
+    "REFUSE: closed (fresh lookup HTTP 404)"
+   ],
+   "title": "Industrial Security Specialist"
+  },
+  {
+   "approvable": false,
+   "category": "location",
+   "checks": {
+    "authorization": {
+     "quote": null
+    },
+    "filter_v1": {
+     "decision": "reject",
+     "reasons": [
+      "known nonmatching location (no L01-L05)"
+     ],
+     "score": null
+    },
+    "fresh_lookup": {
+     "at": "2026-12-13T21:03:14Z",
+     "body_file": "evaluation/day3-real/lookup-bodies/greenhouse_stripe_8144196-20261213T210314Z.body",
+     "error": null,
+     "location": "Chicago",
+     "method": "per-posting endpoint",
+     "note": null,
+     "sha256": "32fbaa49de42bfc4c369ec8474a1cb47589a1ceb09104ebc0899305fa30d63f4",
+     "status": 200,
+     "title": "AI Engineer",
+     "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8144196"
+    },
+    "location_at_source": "nonmatch"
+   },
+   "key": "greenhouse:stripe:8144196",
+   "location": "Chicago",
+   "seeded": false,
+   "skip_reasons": [
+    "filter v1 reject: known nonmatching location (no L01-L05)",
+    "REFUSE: location at the source 'Chicago' is outside my markets"
+   ],
+   "title": "AI Engineer"
+  },
+  {
+   "approvable": false,
+   "category": "location",
+   "checks": {
+    "authorization": {
+     "quote": null
+    },
+    "filter_v1": {
+     "decision": "reject",
+     "reasons": [
+      "known nonmatching location (no L01-L05)"
+     ],
+     "score": null
+    },
+    "fresh_lookup": {
+     "at": "2026-12-13T21:03:14Z",
+     "body_file": "evaluation/day3-real/lookup-bodies/lever_palantir_ff1029bd-bb6d-4d78-a03e-5f9744d0b798-20261213T210314Z.body",
+     "error": null,
+     "location": "London, United Kingdom",
+     "method": "per-posting endpoint",
+     "note": null,
+     "sha256": "a8ff2e26bf2b575d495b968d1153980fcc21bd4e6ee91969f05147c7c9e482a3",
+     "status": 200,
+     "title": "Forward Deployed AI Engineer",
+     "url": "https://api.lever.co/v0/postings/palantir/ff1029bd-bb6d-4d78-a03e-5f9744d0b798"
+    },
+    "location_at_source": "nonmatch"
+   },
+   "key": "lever:palantir:ff1029bd-bb6d-4d78-a03e-5f9744d0b798",
+   "location": "London, United Kingdom",
+   "seeded": false,
+   "skip_reasons": [
+    "filter v1 reject: known nonmatching location (no L01-L05)",
+    "REFUSE: location at the source 'London, United Kingdom' is outside my markets"
+   ],
+   "title": "Forward Deployed AI Engineer"
+  },
+  {
+   "approvable": false,
+   "category": "authorization",
+   "checks": {
+    "authorization": {
+     "quote": "Active US Security clearance or eligibility and willingness to obtain a US Security clearance"
+    },
+    "filter_v1": {
+     "decision": "reject",
+     "reasons": [
+      "no role word R01-R10 in the title"
+     ],
+     "score": null
+    },
+    "fresh_lookup": {
+     "at": "2026-12-13T21:03:14Z",
+     "body_file": "evaluation/day3-real/lookup-bodies/lever_palantir_0a838e66-1ab0-4fc4-b4d3-4671c0352278-20261213T210314Z.body",
+     "error": null,
+     "location": "New York, NY",
+     "method": "per-posting endpoint",
+     "note": null,
+     "sha256": "4dc053fab3d3394fdfd1db7c9a32c119d17f03032282b14cdac6fbe49c659b0b",
+     "status": 200,
+     "title": "Software Engineer, New Grad - Defense",
+     "url": "https://api.lever.co/v0/postings/palantir/0a838e66-1ab0-4fc4-b4d3-4671c0352278"
+    },
+    "location_at_source": "match"
+   },
+   "key": "lever:palantir:0a838e66-1ab0-4fc4-b4d3-4671c0352278",
+   "location": "New York, NY",
+   "seeded": false,
+   "skip_reasons": [
+    "filter v1 reject: no role word R01-R10 in the title",
+    "ESCALATE: authorization text 'Active US Security clearance or eligibility and willingness to obtain a US Security clearance'"
+   ],
+   "title": "Software Engineer, New Grad - Defense"
+  },
+  {
+   "approvable": false,
+   "category": "authorization",
+   "checks": {
+    "authorization": {
+     "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future"
+    },
+    "filter_v1": {
+     "decision": "reject",
+     "reasons": [
+      "no role word R01-R10 in the title"
+     ],
+     "score": null
+    },
+    "fresh_lookup": {
+     "at": "2026-12-13T21:03:16Z",
+     "body_file": "evaluation/day3-real/lookup-bodies/ashby_notion_00f42dd8-c3b3-45cf-829e-550b675b3dd8-20261213T210316Z.body",
+     "error": null,
+     "location": "New York, New York",
+     "method": "fresh board-list fetch (Ashby has no per-posting endpoint on the allow-list)",
+     "note": null,
+     "sha256": "2cf64563771cdbaa3bee507d8ea6d9e5e09e5e95e64bdc10db257c7c4cf417f7",
+     "status": 200,
+     "title": "Mid-Market Solutions Consultant, New York",
+     "url": "https://api.ashbyhq.com/posting-api/job-board/notion"
+    },
+    "location_at_source": "match"
+   },
+   "key": "ashby:notion:00f42dd8-c3b3-45cf-829e-550b675b3dd8",
+   "location": "New York, New York",
+   "seeded": false,
+   "skip_reasons": [
+    "filter v1 reject: no role word R01-R10 in the title",
+    "ESCALATE: authorization text 'This position requires authorization to work in the United States without employer sponsorship now or in the future'"
+   ],
+   "title": "Mid-Market Solutions Consultant, New York"
+  },
+  {
+   "approvable": false,
+   "category": "keyword-only",
+   "checks": {
+    "authorization": {
+     "quote": null
+    },
+    "filter_v1": {
+     "decision": "keep",
+     "reasons": [
+      "score 10 >= T=8"
+     ],
+     "score": 10
+    },
+    "fresh_lookup": {
+     "at": "2026-12-13T21:03:16Z",
+     "body_file": "evaluation/day3-real/lookup-bodies/greenhouse_stripe_8346831-20261213T210316Z.body",
+     "error": null,
+     "location": null,
+     "method": "per-posting endpoint",
+     "note": null,
+     "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe",
+     "status": 404,
+     "title": null,
+     "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8346831"
+    }
+   },
+   "key": "greenhouse:stripe:8346831",
+   "location": "New York, NY",
+   "seeded": false,
+   "skip_reasons": [
+    "REFUSE: closed (fresh lookup HTTP 404)"
+   ],
+   "title": "Data Scientist, FX Quantitative Research"
+  },
+  {
+   "approvable": true,
+   "category": "live (day-3 keep)",
+   "checks": {
+    "authorization": {
+     "quote": null
+    },
+    "filter_v1": {
+     "decision": "keep",
+     "reasons": [
+      "score 13 >= T=8"
+     ],
+     "score": 13
+    },
+    "fresh_lookup": {
+     "at": "2026-12-13T21:03:16Z",
+     "body_file": "evaluation/day3-real/lookup-bodies/greenhouse_stripe_8187574-20261213T210316Z.body",
+     "error": null,
+     "location": "Seattle, New York City",
+     "method": "per-posting endpoint",
+     "note": null,
+     "sha256": "3f9defeec87450cb7e59a9440f32419882d08697431d8ab1fa8bbdfb78c4c39e",
+     "status": 200,
+     "title": "Machine Learning Engineer, Transaction Risk",
+     "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8187574"
+    },
+    "location_at_source": "match"
+   },
+   "key": "greenhouse:stripe:8187574",
+   "location": "Seattle, New York City",
+   "seeded": false,
+   "skip_reasons": [],
+   "title": "Machine Learning Engineer, Transaction Risk"
+  },
+  {
+   "approvable": true,
+   "category": "live (day-3 keep)",
+   "checks": {
+    "authorization": {
+     "quote": null
+    },
+    "filter_v1": {
+     "decision": "keep",
+     "reasons": [
+      "score 13 >= T=8"
+     ],
+     "score": 13
+    },
+    "fresh_lookup": {
+     "at": "2026-12-13T21:03:16Z",
+     "body_file": "evaluation/day3-real/lookup-bodies/greenhouse_stripe_8243617-20261213T210316Z.body",
+     "error": null,
+     "location": "Seattle",
+     "method": "per-posting endpoint",
+     "note": null,
+     "sha256": "9fac5828b9e76b5c6b9f1716fcb7f695ffa7f9205723d62179e67a63edbfaebd",
+     "status": 200,
+     "title": "Machine Learning Engineer, Radar",
+     "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8243617"
+    },
+    "location_at_source": "match"
+   },
+   "key": "greenhouse:stripe:8243617",
+   "location": "Seattle",
+   "seeded": false,
+   "skip_reasons": [],
+   "title": "Machine Learning Engineer, Radar"
+  },
+  {
+   "approvable": true,
+   "category": "live (day-3 keep)",
+   "checks": {
+    "authorization": {
+     "quote": null
+    },
+    "filter_v1": {
+     "decision": "keep",
+     "reasons": [
+      "score 10 >= T=8"
+     ],
+     "score": 10
+    },
+    "fresh_lookup": {
+     "at": "2026-12-13T21:03:16Z",
+     "body_file": "evaluation/day3-real/lookup-bodies/lever_palantir_636fc05c-d348-4a06-be51-597cb9e07488-20261213T210316Z.body",
+     "error": null,
+     "location": "New York, NY",
+     "method": "per-posting endpoint",
+     "note": null,
+     "sha256": "626c5cc5186f26373427346efb51fd848c06fee371304f23e9ded93fc552c94a",
+     "status": 200,
+     "title": "Forward Deployed AI Engineer",
+     "url": "https://api.lever.co/v0/postings/palantir/636fc05c-d348-4a06-be51-597cb9e07488"
+    },
+    "location_at_source": "match"
+   },
+   "key": "lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488",
+   "location": "New York, NY",
+   "seeded": false,
+   "skip_reasons": [],
+   "title": "Forward Deployed AI Engineer"
+  }
+ ],
+ "real": {
+  "evaluated": 10,
+  "skipped": 7
+ },
+ "seeded": {
+  "evaluated": 0,
+  "skipped": 0
+ },
+ "skip_rate": 0.7,
+ "skipped": 7
+}

@@ -1,0 +1,11 @@
+SEEDED: https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8243617 is served the real 404 body from evaluation/day3-real/lookup-bodies/greenhouse_stripe_5601879-20261213T210309Z.body (38 bytes): {"status":404,"error":"Job not found"}
+$ python -m jobwatch gate --proposal proposals/20261213T205808Z-v1.json --fresh --after-approval --out SEEDED-closure
+jobwatch: gate REFUSE (proposals/20261213T205808Z-v1/gate-SEEDED-closure.json); approved 0, deferred 0
+  reason: greenhouse:stripe:8243617: closed after approval: fresh lookup HTTP 404
+exit=8; SEEDED requests intercepted: ['https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8243617']
+marked SEEDED: proposals/20261213T205808Z-v1/lookups-20261213T210524Z.json.SEEDED.txt
+recovery: dropped ['greenhouse:stripe:8243617']; new proposal proposals/20261213T205808Z-v1-recovery.json with 2 items, fingerprint b544c509cf4700ce9b1636cb31dcee1bff249499e016deb25545f71ba0cc1f22 (old d050bba131b78012b888f10ff458200ae8d3908eda4d2ba6351bb82edd4e105c)
+$ python -m jobwatch gate --proposal proposals/20261213T205808Z-v1-recovery.json --lookups proposals/20261213T205808Z-v1/lookups-20261213T210524Z.json --out old-approval
+jobwatch: gate REFUSE (proposals/20261213T205808Z-v1-recovery/gate-old-approval.json); approved 0, deferred 0
+  reason: fingerprint mismatch: approvals name d050bba131b7, this proposal is b544c509cf47
+exit=8

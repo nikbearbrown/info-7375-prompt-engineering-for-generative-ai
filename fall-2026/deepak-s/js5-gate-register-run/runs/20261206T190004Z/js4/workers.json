@@ -1,0 +1,51 @@
+{
+ "accepted_writes": 2,
+ "final_version": 2,
+ "initial_version": 0,
+ "race": true,
+ "run_id": "20261206T190004Z",
+ "workers": {
+  "A": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "expected": 0,
+     "found": 1,
+     "read_version": 0,
+     "result": "rejected_stale"
+    },
+    {
+     "attempt": 2,
+     "entries_added": 25,
+     "read_version": 1,
+     "result": "accepted",
+     "sha256_after": "bba02413334b077e5e6367b1dc6445067bb1ceed7526777e139e08f9797e896f",
+     "sha256_before": "b0238c6d7012dece97a1bd05a265d6d6c441df2dded9226c36ac03df8cd8fb38",
+     "version_after": 2,
+     "version_before": 1
+    }
+   ],
+   "systems": [
+    "greenhouse"
+   ]
+  },
+  "B": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "entries_added": 25,
+     "read_version": 0,
+     "result": "accepted",
+     "sha256_after": "b0238c6d7012dece97a1bd05a265d6d6c441df2dded9226c36ac03df8cd8fb38",
+     "sha256_before": "9885652618ee9e07d00bb5f79891254407fa3f8691dfcbc8d18328ce936b49df",
+     "version_after": 1,
+     "version_before": 0
+    }
+   ],
+   "systems": [
+    "lever",
+    "ashby"
+   ]
+  }
+ }
+}

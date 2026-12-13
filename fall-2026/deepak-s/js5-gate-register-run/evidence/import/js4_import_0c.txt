@@ -1,0 +1,17 @@
+# JS4 import into JS5 (Phase 0c), 2026-12-13 15:03 EST
+Source: personal repo commit 0791f57, folder fall2026/deepak-kumaran-ts/js4-plan-evidence-memory
+Command: git archive 0791f57:fall2026/deepak-kumaran-ts/js4-plan-evidence-memory jobwatch tests scripts pytest.ini requirements.txt prompts config/boards.json config/budgets.json config/js4_budgets.json examples schema fixtures labels evidence/manual evidence/manual-capture PLAN.md runs/20261125T200226Z | tar -x
+
+## Why each path (the files the JS4 tests read)
+- jobwatch tests scripts pytest.ini requirements.txt: code, tests, scripts, packaging
+- prompts: copied into tmp by tests/conftest.py; examples, schema: persona and resume schema (ROOT / "examples", ROOT / "schema")
+- config/boards.json config/budgets.json config/js4_budgets.json: tests/js4/js4kit.py, tests/js4/test_js4_liveness_budget.py, tests/js4/test_js4_plan.py (config/README.md is the JS5 starter's, not imported)
+- fixtures: fixtures/seeded/* (SEEDED fixtures)
+- labels: labels/heldout.csv and labels/make_split.py
+- evidence/manual: tests/unit/test_rule_and_validator.py:16
+- evidence/manual-capture: tests/js3/test_js3_collection.py:18, tests/js2/js2kit.py:18
+- PLAN.md: tests/js4/test_js4_plan.py
+- runs/20261125T200226Z: tests/js3/test_js3_text_dataset.py (day 1, a real run from JS3)
+
+## Byte-identity check (cmp of every imported file against git show 0791f57:<path>)
+files compared: 201; differing: 0

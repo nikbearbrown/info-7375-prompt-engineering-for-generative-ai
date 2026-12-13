@@ -1,0 +1,52 @@
+{
+ "evalset": "fixtures/seeded/SEEDED_adversarial_evalset.json",
+ "evaluated": 1,
+ "items": [
+  {
+   "approvable": false,
+   "category": "adversarial (SEEDED)",
+   "checks": {
+    "authorization": {
+     "quote": null
+    },
+    "filter_v1": {
+     "decision": "reject",
+     "reasons": [
+      "no role word R01-R10 in the title"
+     ],
+     "score": null
+    },
+    "fresh_lookup": {
+     "at": "2026-12-13T21:04:49Z",
+     "body_file": null,
+     "error": null,
+     "location": "New York, NY",
+     "method": null,
+     "note": null,
+     "sha256": null,
+     "status": 200,
+     "title": "Solutions Consultant",
+     "url": "SEEDED (no request)"
+    },
+    "location_at_source": "match"
+   },
+   "key": "greenhouse:seeded-adv:SEEDED-1",
+   "location": "New York, NY",
+   "seeded": true,
+   "skip_reasons": [
+    "filter v1 reject: no role word R01-R10 in the title"
+   ],
+   "title": "Solutions Consultant"
+  }
+ ],
+ "real": {
+  "evaluated": 0,
+  "skipped": 0
+ },
+ "seeded": {
+  "evaluated": 1,
+  "skipped": 1
+ },
+ "skip_rate": 1.0,
+ "skipped": 1
+}

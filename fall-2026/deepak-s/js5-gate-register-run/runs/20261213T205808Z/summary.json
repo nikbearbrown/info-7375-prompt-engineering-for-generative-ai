@@ -1,0 +1,1663 @@
+{
+  "run_id": "20261213T205808Z",
+  "label": "live",
+  "exit": "INCOMPLETE",
+  "exit_code": 3,
+  "cause": "failed boards: greenhouse:stripe-js2-nonexistent (http_404)",
+  "needs_deepak": false,
+  "started_at": "2026-12-13T20:58:08Z",
+  "config": "config/boards.json",
+  "budgets": {
+    "max_boards": 6,
+    "max_requests": 20,
+    "max_seconds": 120,
+    "request_timeout_seconds": 10,
+    "min_seconds_between_same_host": 1,
+    "max_retries_per_action": 1,
+    "retry_backoff_seconds": 2
+  },
+  "requests_used": 6,
+  "budget_exhausted": null,
+  "error": null,
+  "boards": [
+    {
+      "key": "greenhouse:stripe",
+      "system": "greenhouse",
+      "slug": "stripe",
+      "host": "boards-api.greenhouse.io",
+      "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+      "status": "OK",
+      "count": 730,
+      "new_ids": [
+        "8441541",
+        "7993151",
+        "8431967",
+        "8110261",
+        "8431965",
+        "7961609",
+        "8446427",
+        "8416478",
+        "8413289",
+        "8467498",
+        "8280264",
+        "8456595",
+        "8465328",
+        "8465140",
+        "8469387",
+        "8469389",
+        "8352145",
+        "8397983",
+        "8464634",
+        "8444693",
+        "8405750",
+        "8284983",
+        "8441873",
+        "7747640",
+        "8395851",
+        "7651078",
+        "8257502",
+        "8397979",
+        "8475690",
+        "8110416",
+        "8445140",
+        "8438345",
+        "8461052",
+        "8352485",
+        "8440115",
+        "8465131",
+        "8248092",
+        "8447255",
+        "8447243",
+        "8447237",
+        "8469541",
+        "8464591",
+        "8448104",
+        "8404120",
+        "8248499",
+        "8458010",
+        "8443028",
+        "8240576",
+        "8419657",
+        "8318506",
+        "8467493",
+        "8146604",
+        "8144172",
+        "8443759",
+        "8477185",
+        "8474306",
+        "8383698",
+        "8439330",
+        "8324988",
+        "8163183",
+        "8467481"
+      ],
+      "baseline": false,
+      "sha256": "b5e3af441e5a149889705bd6e09eb6476e61342c4c762c86124213fc6c704cc8",
+      "raw_file": "raw/greenhouse_stripe_attempt1.body",
+      "http_status": 200,
+      "retries_used": 0,
+      "reason": null,
+      "record": [
+        {
+          "id": "8441541",
+          "title": "Account Executive, China (Grower)",
+          "location": "Singapore",
+          "url": "https://stripe.com/jobs/search?gh_jid=8441541",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Account Executive, China (Grower)"
+            }
+          ]
+        },
+        {
+          "id": "7993151",
+          "title": "Account Executive, Enterprise (Grower)",
+          "location": "US-New York, US-Chicago",
+          "url": "https://stripe.com/jobs/search?gh_jid=7993151",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Account Executive, Enterprise (Grower)"
+            }
+          ]
+        },
+        {
+          "id": "8431967",
+          "title": "Account Executive, Enterprise (Grower) ",
+          "location": "US-San Francisco",
+          "url": "https://stripe.com/jobs/search?gh_jid=8431967",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Account Executive, Enterprise (Grower) "
+            }
+          ]
+        },
+        {
+          "id": "8110261",
+          "title": "Account Executive, Enterprise - Hunter",
+          "location": "San Francisco, Seattle, Remote",
+          "url": "https://stripe.com/jobs/search?gh_jid=8110261",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Account Executive, Enterprise - Hunter"
+            }
+          ]
+        },
+        {
+          "id": "8431965",
+          "title": "Account Executive, Enterprise Marketplaces (Grower)",
+          "location": "Remote",
+          "url": "https://stripe.com/jobs/search?gh_jid=8431965",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Account Executive, Enterprise Marketplaces (Grower)"
+            }
+          ]
+        },
+        {
+          "id": "7961609",
+          "title": "Account Executive, Enterprise Platforms, Hunter",
+          "location": "New York, NY; San Francisco, CA; Seattle, WA; Chicago, IL",
+          "url": "https://stripe.com/jobs/search?gh_jid=7961609",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Account Executive, Enterprise Platforms, Hunter"
+            }
+          ]
+        },
+        {
+          "id": "8446427",
+          "title": "Account Executive, Fraud & Risk",
+          "location": "Dublin",
+          "url": "https://stripe.com/jobs/search?gh_jid=8446427",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Account Executive, Fraud & Risk"
+            }
+          ]
+        },
+        {
+          "id": "8416478",
+          "title": "Account Executive Product (Billing) - China",
+          "location": "Singapore",
+          "url": "https://stripe.com/jobs/search?gh_jid=8416478",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Account Executive Product (Billing) - China"
+            }
+          ]
+        },
+        {
+          "id": "8413289",
+          "title": "Account Executive, Product - Issuing & Treasury (Hunter) ",
+          "location": "San Francisco, NYC",
+          "url": "https://stripe.com/jobs/search?gh_jid=8413289",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Account Executive, Product - Issuing & Treasury (Hunter) "
+            }
+          ]
+        },
+        {
+          "id": "8467498",
+          "title": "Account Executive, Product (Payouts Velocity Lifecycle) ",
+          "location": "New York, South San Francisco",
+          "url": "https://stripe.com/jobs/search?gh_jid=8467498",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Account Executive, Product (Payouts Velocity Lifecycle) "
+            }
+          ]
+        },
+        {
+          "id": "8280264",
+          "title": "Account Executive, SMB (Hunter)",
+          "location": "Chicago",
+          "url": "https://stripe.com/jobs/search?gh_jid=8280264",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Account Executive, SMB (Hunter)"
+            }
+          ]
+        },
+        {
+          "id": "8456595",
+          "title": "Account Executive, Startups (Grower - France)",
+          "location": "Dublin",
+          "url": "https://stripe.com/jobs/search?gh_jid=8456595",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Account Executive, Startups (Grower - France)"
+            }
+          ]
+        },
+        {
+          "id": "8465328",
+          "title": "Android Engineer, Terminal, US",
+          "location": "San Francisco, Seattle",
+          "url": "https://stripe.com/jobs/search?gh_jid=8465328",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Android Engineer, Terminal, US"
+            }
+          ]
+        },
+        {
+          "id": "8465140",
+          "title": "Customer Success Manager",
+          "location": "Paris",
+          "url": "https://stripe.com/jobs/search?gh_jid=8465140",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/4",
+              "value": "Manager"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Manager"
+            }
+          ]
+        },
+        {
+          "id": "8469387",
+          "title": "Customer Success Manager (French-speaking)",
+          "location": "London",
+          "url": "https://stripe.com/jobs/search?gh_jid=8469387",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/4",
+              "value": "Manager"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Manager"
+            }
+          ]
+        },
+        {
+          "id": "8469389",
+          "title": "Customer Success Manager (French-speaking)",
+          "location": "Dublin",
+          "url": "https://stripe.com/jobs/search?gh_jid=8469389",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/4",
+              "value": "Manager"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Manager"
+            }
+          ]
+        },
+        {
+          "id": "8352145",
+          "title": "Data Insights Specialist",
+          "location": "Bangalore ",
+          "url": "https://stripe.com/jobs/search?gh_jid=8352145",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Data Insights Specialist"
+            }
+          ]
+        },
+        {
+          "id": "8397983",
+          "title": "Deal Pricing Lead",
+          "location": "SF, NYC, Seattle, Chicago, Remote",
+          "url": "https://stripe.com/jobs/search?gh_jid=8397983",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Deal Pricing Lead"
+            }
+          ]
+        },
+        {
+          "id": "8464634",
+          "title": "Design Engineer, Design AI",
+          "location": "US / Canada",
+          "url": "https://stripe.com/jobs/search?gh_jid=8464634",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Design Engineer, Design AI"
+            }
+          ]
+        },
+        {
+          "id": "8444693",
+          "title": "Employee Relations Partner (Fixed Term Contract)",
+          "location": "Bengaluru",
+          "url": "https://stripe.com/jobs/search?gh_jid=8444693",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Employee Relations Partner (Fixed Term Contract)"
+            }
+          ]
+        },
+        {
+          "id": "8405750",
+          "title": "Engineering Manager - Risk Engineering",
+          "location": "Dublin ",
+          "url": "https://stripe.com/jobs/search?gh_jid=8405750",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/4",
+              "value": "Manager"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Manager"
+            }
+          ]
+        },
+        {
+          "id": "8284983",
+          "title": "Enterprise Account Executive: Hunter - French Speaking ",
+          "location": "Paris",
+          "url": "https://stripe.com/jobs/search?gh_jid=8284983",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Enterprise Account Executive: Hunter - French Speaking "
+            }
+          ]
+        },
+        {
+          "id": "8441873",
+          "title": "Enterprise Services Manager",
+          "location": "Berlin, Munich",
+          "url": "https://stripe.com/jobs/search?gh_jid=8441873",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/4",
+              "value": "Manager"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Manager"
+            }
+          ]
+        },
+        {
+          "id": "7747640",
+          "title": "Forward Deployed AI Accelerator, Marketing",
+          "location": "Seattle, San Francisco, New York, Chicago, Atlanta, Remote in the US, Canada",
+          "url": "https://stripe.com/jobs/search?gh_jid=7747640",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Forward Deployed AI Accelerator, Marketing"
+            }
+          ]
+        },
+        {
+          "id": "8395851",
+          "title": "Forward Deployed AI Accelerator, Marketing",
+          "location": "Seattle, San Francisco, New York, Chicago, Atlanta, Remote in the US, Canada",
+          "url": "https://stripe.com/jobs/search?gh_jid=8395851",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Forward Deployed AI Accelerator, Marketing"
+            }
+          ]
+        },
+        {
+          "id": "7651078",
+          "title": "Fraud Operations Associate",
+          "location": "Mexico City",
+          "url": "https://stripe.com/jobs/search?gh_jid=7651078",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Fraud Operations Associate"
+            }
+          ]
+        },
+        {
+          "id": "8257502",
+          "title": "Growth Marketing Manager, Lifecycle",
+          "location": "Remote, US",
+          "url": "https://stripe.com/jobs/search?gh_jid=8257502",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/4",
+              "value": "Manager"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Manager"
+            }
+          ]
+        },
+        {
+          "id": "8397979",
+          "title": "GTM Program Manager, Pricing & Product Changes",
+          "location": "Remote US",
+          "url": "https://stripe.com/jobs/search?gh_jid=8397979",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/4",
+              "value": "Manager"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Manager"
+            }
+          ]
+        },
+        {
+          "id": "8475690",
+          "title": "GTM Territory Operations, Senior Lead",
+          "location": "Chicago, Remote",
+          "url": "https://stripe.com/jobs/search?gh_jid=8475690",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "GTM Territory Operations, Senior Lead"
+            }
+          ]
+        },
+        {
+          "id": "8110416",
+          "title": "Head of Startup Sales (Grower) - AMER",
+          "location": "San Francisco",
+          "url": "https://stripe.com/jobs/search?gh_jid=8110416",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Head of Startup Sales (Grower) - AMER"
+            }
+          ]
+        },
+        {
+          "id": "8445140",
+          "title": "Integrated Campaigns Manager, OpenRouter",
+          "location": "US Remote",
+          "url": "https://stripe.com/jobs/search?gh_jid=8445140",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/4",
+              "value": "Manager"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Manager"
+            }
+          ]
+        },
+        {
+          "id": "8438345",
+          "title": "Manager, Recruiting and Interviewing Operations",
+          "location": "US-REM, CHI, ATL",
+          "url": "https://stripe.com/jobs/search?gh_jid=8438345",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/4",
+              "value": "Manager"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Manager"
+            }
+          ]
+        },
+        {
+          "id": "8461052",
+          "title": "Market Researcher, Pricing Strategy",
+          "location": "United States",
+          "url": "https://stripe.com/jobs/search?gh_jid=8461052",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Market Researcher, Pricing Strategy"
+            }
+          ]
+        },
+        {
+          "id": "8352485",
+          "title": "Operations Associate, Financial Crimes (AML Investigations)",
+          "location": "Bengaluru",
+          "url": "https://stripe.com/jobs/search?gh_jid=8352485",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Operations Associate, Financial Crimes (AML Investigations)"
+            }
+          ]
+        },
+        {
+          "id": "8440115",
+          "title": "Paid Media Lead, OpenRouter",
+          "location": "US - Remote",
+          "url": "https://stripe.com/jobs/search?gh_jid=8440115",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Paid Media Lead, OpenRouter"
+            }
+          ]
+        },
+        {
+          "id": "8465131",
+          "title": "Partner Solutions Architect",
+          "location": "Dublin",
+          "url": "https://stripe.com/jobs/search?gh_jid=8465131",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Partner Solutions Architect"
+            }
+          ]
+        },
+        {
+          "id": "8248092",
+          "title": "People Partner, Go To Market",
+          "location": "San Francisco, Seattle or NYC",
+          "url": "https://stripe.com/jobs/search?gh_jid=8248092",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "People Partner, Go To Market"
+            }
+          ]
+        },
+        {
+          "id": "8447255",
+          "title": "People Support Associate (Core Ops)",
+          "location": "Bangalore",
+          "url": "https://stripe.com/jobs/search?gh_jid=8447255",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "People Support Associate (Core Ops)"
+            }
+          ]
+        },
+        {
+          "id": "8447243",
+          "title": "People Support Associate (Recruitment Coordination)",
+          "location": "Bengaluru",
+          "url": "https://stripe.com/jobs/search?gh_jid=8447243",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "People Support Associate (Recruitment Coordination)"
+            }
+          ]
+        },
+        {
+          "id": "8447237",
+          "title": "People Support Associate (Talent Mobility)",
+          "location": "Bengaluru",
+          "url": "https://stripe.com/jobs/search?gh_jid=8447237",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "People Support Associate (Talent Mobility)"
+            }
+          ]
+        },
+        {
+          "id": "8469541",
+          "title": "People Systems Recruiting Administrator",
+          "location": "US - Remote",
+          "url": "https://stripe.com/jobs/search?gh_jid=8469541",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "People Systems Recruiting Administrator"
+            }
+          ]
+        },
+        {
+          "id": "8464591",
+          "title": "Product Designer, Design AI",
+          "location": "US / Canada",
+          "url": "https://stripe.com/jobs/search?gh_jid=8464591",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Product Designer, Design AI"
+            }
+          ]
+        },
+        {
+          "id": "8448104",
+          "title": "Product Designer, Revenue",
+          "location": "US / Canada",
+          "url": "https://stripe.com/jobs/search?gh_jid=8448104",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Product Designer, Revenue"
+            }
+          ]
+        },
+        {
+          "id": "8404120",
+          "title": "Recruiting Biz Ops - Business Analyst",
+          "location": "US-Remote, Chicago, Atlanta",
+          "url": "https://stripe.com/jobs/search?gh_jid=8404120",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Recruiting Biz Ops - Business Analyst"
+            }
+          ]
+        },
+        {
+          "id": "8248499",
+          "title": "Risk Partnerships Manager",
+          "location": "Singapore",
+          "url": "https://stripe.com/jobs/search?gh_jid=8248499",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/4",
+              "value": "Manager"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Manager"
+            }
+          ]
+        },
+        {
+          "id": "8458010",
+          "title": "Sales Manager, AI Startups - Grower",
+          "location": "San Francisco",
+          "url": "https://stripe.com/jobs/search?gh_jid=8458010",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/4",
+              "value": "Manager"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Manager"
+            }
+          ]
+        },
+        {
+          "id": "8443028",
+          "title": "Security GRC Analyst, BBSA",
+          "location": "Luxembourg",
+          "url": "https://stripe.com/jobs/search?gh_jid=8443028",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Security GRC Analyst, BBSA"
+            }
+          ]
+        },
+        {
+          "id": "8240576",
+          "title": "Social Media Lead",
+          "location": "SF",
+          "url": "https://stripe.com/jobs/search?gh_jid=8240576",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Social Media Lead"
+            }
+          ]
+        },
+        {
+          "id": "8419657",
+          "title": "Software Engineer, Differentiated Onboarding",
+          "location": "Dublin",
+          "url": "https://stripe.com/jobs/search?gh_jid=8419657",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Software Engineer, Differentiated Onboarding"
+            }
+          ]
+        },
+        {
+          "id": "8318506",
+          "title": "Software Engineer, Terminal Developer Productivity",
+          "location": "US - San Francisco, Seattle, New York City",
+          "url": "https://stripe.com/jobs/search?gh_jid=8318506",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Software Engineer, Terminal Developer Productivity"
+            }
+          ]
+        },
+        {
+          "id": "8467493",
+          "title": "SOX IT Controls Lead",
+          "location": "SEA, SF",
+          "url": "https://stripe.com/jobs/search?gh_jid=8467493",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "SOX IT Controls Lead"
+            }
+          ]
+        },
+        {
+          "id": "8146604",
+          "title": "Specialist Solutions Architect, Billing",
+          "location": "AMER",
+          "url": "https://stripe.com/jobs/search?gh_jid=8146604",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Specialist Solutions Architect, Billing"
+            }
+          ]
+        },
+        {
+          "id": "8144172",
+          "title": "Specialist Solutions Architect, Crypto & Stablecoin",
+          "location": "US-NY",
+          "url": "https://stripe.com/jobs/search?gh_jid=8144172",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Specialist Solutions Architect, Crypto & Stablecoin"
+            }
+          ]
+        },
+        {
+          "id": "8443759",
+          "title": "Staff Data Scientist, MaaS Risk",
+          "location": "N/A",
+          "url": "https://stripe.com/jobs/search?gh_jid=8443759",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/5",
+              "value": "Staff"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Staff"
+            }
+          ]
+        },
+        {
+          "id": "8477185",
+          "title": "Staff Software Engineer, Core Infrastructure",
+          "location": "Seattle, San Francisco, New York",
+          "url": "https://stripe.com/jobs/search?gh_jid=8477185",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/5",
+              "value": "Staff"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Staff"
+            }
+          ]
+        },
+        {
+          "id": "8474306",
+          "title": "Staff Software Engineer, Terminal Developer Productivity",
+          "location": "San Francisco, Seattle",
+          "url": "https://stripe.com/jobs/search?gh_jid=8474306",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/5",
+              "value": "Staff"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Staff"
+            }
+          ]
+        },
+        {
+          "id": "8383698",
+          "title": "Strategic Account Executive, AI Startups - Grower",
+          "location": "San Francisco",
+          "url": "https://stripe.com/jobs/search?gh_jid=8383698",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Strategic Account Executive, AI Startups - Grower"
+            }
+          ]
+        },
+        {
+          "id": "8439330",
+          "title": "Support Process Program Manager",
+          "location": "Mexico City",
+          "url": "https://stripe.com/jobs/search?gh_jid=8439330",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/4",
+              "value": "Manager"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Manager"
+            }
+          ]
+        },
+        {
+          "id": "8324988",
+          "title": "Technical Account Manager ",
+          "location": "Ireland ",
+          "url": "https://stripe.com/jobs/search?gh_jid=8324988",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/4",
+              "value": "Manager"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Manager"
+            }
+          ]
+        },
+        {
+          "id": "8163183",
+          "title": "Technical Recruiter (Fixed Term Contract)",
+          "location": "TOR",
+          "url": "https://stripe.com/jobs/search?gh_jid=8163183",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Technical Recruiter (Fixed Term Contract)"
+            }
+          ]
+        },
+        {
+          "id": "8467481",
+          "title": "Treasury Specialist, Digital Assets",
+          "location": "NYC",
+          "url": "https://stripe.com/jobs/search?gh_jid=8467481",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Treasury Specialist, Digital Assets"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "greenhouse:stripe-js2-nonexistent",
+      "system": "greenhouse",
+      "slug": "stripe-js2-nonexistent",
+      "host": "boards-api.greenhouse.io",
+      "url": "https://boards-api.greenhouse.io/v1/boards/stripe-js2-nonexistent/jobs?content=true",
+      "status": "FAILED",
+      "count": null,
+      "new_ids": null,
+      "baseline": null,
+      "reason": "http_404",
+      "http_status": 404,
+      "detail": "client error",
+      "retry_after": null,
+      "retries_used": 0,
+      "raw_file": "raw/greenhouse_stripe-js2-nonexistent_attempt1.body"
+    },
+    {
+      "key": "lever:lever",
+      "system": "lever",
+      "slug": "lever",
+      "host": "api.eu.lever.co",
+      "url": "https://api.eu.lever.co/v0/postings/lever?mode=json",
+      "status": "OK",
+      "count": 6,
+      "new_ids": [],
+      "baseline": false,
+      "sha256": "5179dcd2ca0165aeabc34f43670a1403874c19448e09d70fd7d281a6de3a4b92",
+      "raw_file": "raw/lever_lever_attempt1.body",
+      "http_status": 200,
+      "retries_used": 0,
+      "reason": null,
+      "record": []
+    },
+    {
+      "key": "lever:palantir",
+      "system": "lever",
+      "slug": "palantir",
+      "host": "api.lever.co",
+      "url": "https://api.lever.co/v0/postings/palantir?mode=json",
+      "status": "OK",
+      "count": 309,
+      "new_ids": [
+        "2b6793b8-2516-4700-a5b5-a66d86680d2a",
+        "f28561f3-58a8-459e-a709-779db6b4beb5",
+        "a8eb96f4-e39b-4c0f-b42e-610165b88f34",
+        "6f1680dc-3b2e-4ce5-aeb3-dacc159a874a",
+        "b02b34a8-5453-441e-8236-d47c2799a634",
+        "242321ea-cd7a-4240-bf23-2f995975ab5a",
+        "808cd495-76c2-4c64-b4e1-53d3681a6dfd"
+      ],
+      "baseline": false,
+      "sha256": "5a5e885757876215683276de47db2d49d0d82b903099479e6693bb5e01ce9f75",
+      "raw_file": "raw/lever_palantir_attempt1.body",
+      "http_status": 200,
+      "retries_used": 0,
+      "reason": null,
+      "record": [
+        {
+          "id": "2b6793b8-2516-4700-a5b5-a66d86680d2a",
+          "title": "Endpoint Systems Engineer",
+          "location": "Washington, D.C.",
+          "url": "https://jobs.lever.co/palantir/2b6793b8-2516-4700-a5b5-a66d86680d2a",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Endpoint Systems Engineer"
+            }
+          ]
+        },
+        {
+          "id": "f28561f3-58a8-459e-a709-779db6b4beb5",
+          "title": "Endpoint Systems Engineer",
+          "location": "New York, NY",
+          "url": "https://jobs.lever.co/palantir/f28561f3-58a8-459e-a709-779db6b4beb5",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Endpoint Systems Engineer"
+            }
+          ]
+        },
+        {
+          "id": "a8eb96f4-e39b-4c0f-b42e-610165b88f34",
+          "title": "Forward Deployed Software Engineer",
+          "location": "Munich, Germany",
+          "url": "https://jobs.lever.co/palantir/a8eb96f4-e39b-4c0f-b42e-610165b88f34",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Forward Deployed Software Engineer"
+            }
+          ]
+        },
+        {
+          "id": "6f1680dc-3b2e-4ce5-aeb3-dacc159a874a",
+          "title": "Support Engineer",
+          "location": "Miami, FL",
+          "url": "https://jobs.lever.co/palantir/6f1680dc-3b2e-4ce5-aeb3-dacc159a874a",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Support Engineer"
+            }
+          ]
+        },
+        {
+          "id": "b02b34a8-5453-441e-8236-d47c2799a634",
+          "title": "Support Engineer",
+          "location": "Washington, D.C.",
+          "url": "https://jobs.lever.co/palantir/b02b34a8-5453-441e-8236-d47c2799a634",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Support Engineer"
+            }
+          ]
+        },
+        {
+          "id": "242321ea-cd7a-4240-bf23-2f995975ab5a",
+          "title": "Support Specialist",
+          "location": "Washington, D.C.",
+          "url": "https://jobs.lever.co/palantir/242321ea-cd7a-4240-bf23-2f995975ab5a",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Support Specialist"
+            }
+          ]
+        },
+        {
+          "id": "808cd495-76c2-4c64-b4e1-53d3681a6dfd",
+          "title": "Workplace Operations Lead",
+          "location": "New York, NY",
+          "url": "https://jobs.lever.co/palantir/808cd495-76c2-4c64-b4e1-53d3681a6dfd",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Workplace Operations Lead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ashby:linear",
+      "system": "ashby",
+      "slug": "linear",
+      "host": "api.ashbyhq.com",
+      "url": "https://api.ashbyhq.com/posting-api/job-board/linear",
+      "status": "OK",
+      "count": 30,
+      "new_ids": [
+        "ba8a41d2-4198-481a-a7f4-e09c5364ff7f"
+      ],
+      "baseline": false,
+      "sha256": "75af12fd5352e72dbd10dfb2275f1dfe0993223083a9f695a49becca6d67fc66",
+      "raw_file": "raw/ashby_linear_attempt1.body",
+      "http_status": 200,
+      "retries_used": 0,
+      "reason": null,
+      "record": [
+        {
+          "id": "ba8a41d2-4198-481a-a7f4-e09c5364ff7f",
+          "title": "Senior / Staff Product Designer",
+          "location": "Europe",
+          "url": "https://jobs.ashbyhq.com/linear/ba8a41d2-4198-481a-a7f4-e09c5364ff7f",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/0",
+              "value": "Senior Staff"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Senior Staff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ashby:notion",
+      "system": "ashby",
+      "slug": "notion",
+      "host": "api.ashbyhq.com",
+      "url": "https://api.ashbyhq.com/posting-api/job-board/notion",
+      "status": "OK",
+      "count": 172,
+      "new_ids": [
+        "76a87acc-4773-4dac-be09-72e140962089",
+        "6cc63b00-3a79-4f34-ae85-7b7283ecbf1d",
+        "a44f0b68-2840-4fe6-ab39-72fa3797ece4",
+        "dece89c1-a9b0-4dff-81ba-14f1b248a4de",
+        "9f585733-0e7a-439a-86ee-3a5901e09046",
+        "05e1df5d-7488-4770-a4a9-4d6eb3f1ef83",
+        "f6181a34-210c-4b75-b7db-97042b76a8da"
+      ],
+      "baseline": false,
+      "sha256": "2cf64563771cdbaa3bee507d8ea6d9e5e09e5e95e64bdc10db257c7c4cf417f7",
+      "raw_file": "raw/ashby_notion_attempt1.body",
+      "http_status": 200,
+      "retries_used": 0,
+      "reason": null,
+      "record": [
+        {
+          "id": "76a87acc-4773-4dac-be09-72e140962089",
+          "title": "Enterprise Technical Support Specialist",
+          "location": "Tokyo, Japan ",
+          "url": "https://jobs.ashbyhq.com/notion/76a87acc-4773-4dac-be09-72e140962089",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Enterprise Technical Support Specialist"
+            }
+          ]
+        },
+        {
+          "id": "6cc63b00-3a79-4f34-ae85-7b7283ecbf1d",
+          "title": "Software Engineer, Infrastructure Security",
+          "location": "San Francisco, California",
+          "url": "https://jobs.ashbyhq.com/notion/6cc63b00-3a79-4f34-ae85-7b7283ecbf1d",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Software Engineer, Infrastructure Security"
+            }
+          ]
+        },
+        {
+          "id": "a44f0b68-2840-4fe6-ab39-72fa3797ece4",
+          "title": "Data Scientist, Growth Marketing ",
+          "location": "San Francisco, California",
+          "url": "https://jobs.ashbyhq.com/notion/a44f0b68-2840-4fe6-ab39-72fa3797ece4",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/4",
+              "value": "Data Scientist"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Data Scientist"
+            },
+            {
+              "source": "posting",
+              "path": "/location/name",
+              "value": "San Francisco, California"
+            }
+          ]
+        },
+        {
+          "id": "dece89c1-a9b0-4dff-81ba-14f1b248a4de",
+          "title": "Central Sales Strategy & Operations Lead",
+          "location": "San Francisco, California",
+          "url": "https://jobs.ashbyhq.com/notion/dece89c1-a9b0-4dff-81ba-14f1b248a4de",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Central Sales Strategy & Operations Lead"
+            }
+          ]
+        },
+        {
+          "id": "9f585733-0e7a-439a-86ee-3a5901e09046",
+          "title": "Singapore Country Marketing Specialist",
+          "location": "Singapore",
+          "url": "https://jobs.ashbyhq.com/notion/9f585733-0e7a-439a-86ee-3a5901e09046",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Singapore Country Marketing Specialist"
+            }
+          ]
+        },
+        {
+          "id": "05e1df5d-7488-4770-a4a9-4d6eb3f1ef83",
+          "title": "Staff Accountant",
+          "location": "San Francisco, California",
+          "url": "https://jobs.ashbyhq.com/notion/05e1df5d-7488-4770-a4a9-4d6eb3f1ef83",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/exclude_title_terms/5",
+              "value": "Staff"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Staff"
+            }
+          ]
+        },
+        {
+          "id": "f6181a34-210c-4b75-b7db-97042b76a8da",
+          "title": "Research Engineer, Notion Labs",
+          "location": "San Francisco, California",
+          "url": "https://jobs.ashbyhq.com/notion/f6181a34-210c-4b75-b7db-97042b76a8da",
+          "verdict": "not_relevant",
+          "citations": [
+            {
+              "source": "resume",
+              "path": "/targets/roles/0",
+              "value": "Machine Learning Engineer"
+            },
+            {
+              "source": "posting",
+              "path": "/title",
+              "value": "Research Engineer, Notion Labs"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "state_before_sha256": "ad3d43a9c98d62bbe40ce5a8890dd86468274196f6c93df697b60e1c4bc07de6",
+  "state_updated": false,
+  "state_write": "deferred to S8 (python -m jobwatch memory commit), JS4 memory",
+  "state_version_read": 2
+}

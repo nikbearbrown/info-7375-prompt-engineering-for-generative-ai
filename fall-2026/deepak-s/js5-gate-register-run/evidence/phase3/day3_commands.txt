@@ -1,0 +1,5 @@
+# Day 3 (Phase 3a), real collection run
+Commands, one per line, run 2026-12-13 from this folder:
+.venv/bin/python -B -m jobwatch loop --config config/boards.json   -> exit 3 (INCOMPLETE: greenhouse:stripe-js2-nonexistent http_404), run 20261213T205808Z
+.venv/bin/python -B -m jobwatch dataset --run runs/20261213T205808Z   -> exit 0, 1247 postings
+.venv/bin/python -B -m jobwatch filter --dataset data/postings-20261213T205808Z.jsonl --version v1   -> exit 0, keep 3 (output renamed to data/filter-v1-20261213T205808Z.jsonl)

@@ -1,0 +1,58 @@
+{
+ "SEEDED": "proposals built for this demonstration; items and lookups are real; no approvals",
+ "defer": {
+  "proposal_items": [
+   "greenhouse:stripe:8187574",
+   "greenhouse:stripe:8243617",
+   "lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488"
+  ],
+  "budget": 2,
+  "lookups": {
+   "greenhouse:stripe:8187574": 200,
+   "greenhouse:stripe:8243617": 200,
+   "lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488": 200
+  },
+  "verdict": "DEFER",
+  "reasons": [
+   "lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488: over the attention budget (2); deferred to the next review, not approved"
+  ],
+  "items": {
+   "lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488": {
+    "verdict": "DEFER",
+    "reason": "over the attention budget (2); deferred to the next review, not approved"
+   },
+   "greenhouse:stripe:8187574": {
+    "verdict": "APPROVE",
+    "reason": "live: fresh lookup HTTP 200 at 2026-12-13T22:20:46Z"
+   },
+   "greenhouse:stripe:8243617": {
+    "verdict": "APPROVE",
+    "reason": "live: fresh lookup HTTP 200 at 2026-12-13T22:20:46Z"
+   }
+  },
+  "approved_keys": [],
+  "deferred_count": 1,
+  "fingerprint": "c32404f6e2052e6196cfa532187b4495d835a3bf6b15943b51e45d26907d51e3"
+ },
+ "escalate": {
+  "proposal_items": [
+   "lever:palantir:0a838e66-1ab0-4fc4-b4d3-4671c0352278"
+  ],
+  "lookups": {
+   "lever:palantir:0a838e66-1ab0-4fc4-b4d3-4671c0352278": 200
+  },
+  "verdict": "ESCALATE",
+  "reasons": [
+   "lever:palantir:0a838e66-1ab0-4fc4-b4d3-4671c0352278: authorization text 'Active US Security clearance or eligibility and willingness to obtain a US Security clearance': goes to university career services (a human); the agent sends nothing"
+  ],
+  "items": {
+   "lever:palantir:0a838e66-1ab0-4fc4-b4d3-4671c0352278": {
+    "verdict": "ESCALATE",
+    "reason": "authorization text 'Active US Security clearance or eligibility and willingness to obtain a US Security clearance': goes to university career services (a human); the agent sends nothing"
+   }
+  },
+  "approved_keys": [],
+  "deferred_count": 0,
+  "fingerprint": "842fd1a8f34dddfe24919ac58a8451fea22f1a82118c3334a653f3a2725a236f"
+ }
+}
