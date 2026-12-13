@@ -140,25 +140,49 @@ Claude's draft, and Claude pointed that out. I rewrote it with points only I cou
 neither of my predictions was made blind, and that a written reason can't show whose judgment it was. I accepted two corrections where
 a sentence said more than the record. Claude also found two outdated lines in FAILURE.md, in its own parts, and fixed them.
 
+Before writing my decision, I asked whether this is a good agent for its job. Claude's answer was that it is a good supervised
+pipeline and a weak job finder, and I asked whether "narrow" would cost marks and what it would take to ship. I then wrote DECISION.md
+myself: narrow, with what I would and wouldn't use it for, the evidence for each point, and four conditions that would move me to
+"ship". Claude checked it against the records, and I accepted three corrections where a sentence said more than they showed. I wrote
+the sign-off's "By hand" part myself, and changed one of its sentences when I realized I had compared my prediction against records
+Claude pasted into the chat, not files I opened. I read the rest of the sign-off and agreed with it.
+
+## 11b. Checking my work against the brief
+
+I went through the brief step by step with Claude. Step 1 was met, but APPROVAL.md said the gate's answers were logged in
+`approvals.jsonl`, when they are in `gate_log.jsonl`; that was corrected and logged in its decisions table. I also had the one-posting
+fingerprint change and the Dec 12 deferral added to its results (§9, §9d), and the unsaved seeded result from Dec 12 left uncounted.
+For Step 2, my saved terminal output still showed my laptop's name and username; I had them removed rather than listed. The pause
+description was updated to the fixed version, and the Dec 12 state of Spotify and Kraken was added. The brief asks for data
+"labeled … by the real policy"; I decided that means the course's own rules, not a university policy, and had the line saying no
+institutional policy was checked removed. For Step 3, I chose to disclose in this log, rather than in AUDIT.md, that my audit
+predictions were picked from Claude's options, and had the packet's artifact and transfer-reflection pages brought up to date.
+
 ## 12. What I accepted, modified and rejected from Claude
 
 **Accepted**, mostly after asking why: the 48-hour expiry and the attention budget of 10; stale approval as the first failure; the
 escalate-or-skip clarification; the review's verdicts beyond the four I checked on Dec 10, until I checked them myself on Dec 11; the
-order of the fixes; disclosing D2e rather than re-running it; fixing the timeout label; and Claude's commit message for my prediction.
+order of the fixes; disclosing D2e rather than re-running it; fixing the timeout label; Claude's commit message for my prediction; the
+corrections to my verdicts, my Gap Account and my decision where a sentence said more than the records; and the fixes to APPROVAL.md
+and the packet found when checking against the brief. My three predictions of the review's findings were picked from options Claude
+wrote; the choice was mine, the wording was Claude's.
 
 **Modified:** the authorization rules, which went against my own JS3 rule until I caught it; the contest route, which I made free of
-any personal information; and the Gap Account, which I rewrote twice.
+any personal information; the Gap Account, which I rewrote twice; the decision, which I rewrote myself from Claude's draft; and my
+saved terminal output, where I had my machine's name removed instead of only listing the file as personal.
 
 **Rejected:** the first gate's sponsorship rules; Claude's suggestion to escalate a required clearance (I chose to block it); fixing
-every attack that fooled the agent (only s2 was fixed); Claude's recommendation to leave all of them alone (I fixed s2); and deleting
-the decision draft before I was ready.
+every attack that fooled the agent (only s2 was fixed); Claude's recommendation to leave all of them alone (I fixed s2); deleting
+the decision draft before I was ready; and looking up Northeastern's data-classification policy for the register, since the brief's
+"real policy" means the course's rules.
 
 **Claude's mistakes that were caught:** a gate that held back jobs my rule allowed (by me); two crashes in its gate script (by the first
 controlled failure); two orphan claims in the first report (by the claim graph); a stale filter version in the packet (by the link
 checker); "75 minutes" instead of 18, a name scan that missed "report into", and an overstated C9 (by the reviewer); a fix marked done
 that wasn't (by my question); a finding never given a verdict, and an invalid ID in its own test data (by Claude); a fact sheet that
-counted 6 approvals instead of 5 (by Claude, while updating the decision draft); and a timeout label wrong since JS2 (by my second
-controlled failure).
+counted 6 approvals instead of 5 (by Claude, while updating the decision draft); inaccurate lines in its own decision and sign-off
+drafts, and APPROVAL.md naming the wrong log file (by Claude, re-reading them against the records and the brief); and a timeout label
+wrong since JS2 (by my second controlled failure).
 
 ## 13. What I learned
 
@@ -178,7 +202,7 @@ because the commits won't do it for me.
 My requests above are from 2026-12-10 to 2026-12-12. `git log --oneline` shows each step in order: "Starting point", then "APPROVAL.md
 v0.1" before any gate code; each "Test first" commit before the code it tests; the real run and each approval and release; each
 prediction committed before its trigger; the v1.1 and v1.5 changes; the review fixes; and my own edits, the commits without a Claude
-co-author. There are 269 tests. The evidence is in `out/`, `snapshot/2026-12-10/`, `snapshot/2026-12-12/` and `eval/`.
+co-author. There are 269 tests, and the packet's 42 links all say what they claim. The evidence is in `out/`, `snapshot/2026-12-10/`, `snapshot/2026-12-12/` and `eval/`.
 
 ## 14. Known limits (found during JS5, deliberately not fixed)
 
