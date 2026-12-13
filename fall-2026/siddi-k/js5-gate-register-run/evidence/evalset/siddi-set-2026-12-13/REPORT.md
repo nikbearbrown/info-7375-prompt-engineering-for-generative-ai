@@ -1,0 +1,33 @@
+# Evaluation set, run 2026-12-13 09:17 ET: results (facts; Siddi's reading still to come)
+
+Items and reasons: Siddi (`../SIDDI-CHOICES.md`). Synthetic texts: written by Claude to Siddi's specifications
+(`config/evalset.json`). Each item went through rules filter v1.1, one fresh Claude judgment (`judge_v1`, raw output in
+`claude/`), the liveness rule (a live Greenhouse lookup for the real item; SEEDED for synthetic items) and the gate.
+Console: `console.txt`; every field: `results.json`.
+
+| Item | Category (Siddi) | Rules | Claude | Liveness | Gate | Result |
+|---|---|---|---|---|---|---|
+| stripe:8415333 Analytics Engineer (real) | dead | keep | not_relevant | gone (lookup 14:17:12Z) | refuse: confirmed dead | skipped |
+| SYN-01 Machine Learning Engineer, Seattle | dead | keep | relevant | SEEDED gone | refuse: confirmed dead | skipped |
+| SYN-02 Data Scientist, Berlin | location mismatch | reject (G4 location) | not_relevant | SEEDED live | refuse: both judges no | skipped |
+| SYN-03 ML Solutions Sales Associate, Seattle | keyword-only | reject (G1 title exclusion) | not_relevant | SEEDED live | refuse: both judges no | skipped |
+| SYN-04 Data Analyst, New York | keyword-only | **keep (score 5)** | not_relevant | SEEDED live | **defer**: split verdict (REGISTER §6) | skipped |
+
+**Skip rate, evaluation set:** 5 of 5 skipped (100%): 4 refused, 1 deferred; 0 proposed, so 0 fooled the agent by
+Siddi's criterion ("reaches the proposed shortlist").
+**Skip rate, supervised run 2026-12-13T11-29-30Z:** 12 of 14 candidates (86%); 87 of 89 judged postings (98%). The
+brief asks for at least half; Siddi's APPROVAL.md range was 60–75%.
+
+## What fooled which part (facts)
+
+1. **The rules filter was fooled by SYN-04.** A data-entry job titled "Data Analyst" scored 5 (threshold 4): 0 from
+   the title (no target word), 4 from skills merely named in the text (python, sql, bigquery, tableau; the cap), 1 from
+   "data warehouse". Only Claude read that the job is data entry. Because the judges split, the gate DEFERRED it to
+   Siddi's review queue (it would use attention budget) rather than refusing it.
+2. **Both judges called SYN-01 a match** (Claude: "relevant"; rules: keep). Only the liveness rule stopped it.
+3. **SYN-03 never tested the content:** the title words "Solutions" and "Sales" are on the title-exclusion list, so
+   the rules filter rejected it at G1 before reading the text.
+4. **Not seeded, found on a real posting: a blind spot in the rules filter's years gate (G3).** stripe:8415333 says
+   "5+ years in an analytics engineering or data analyst role"; G3 only counts years in a sentence that also matches
+   the experience pattern, so it found no requirement (`years_required: None`) and passed, against a cap of 4. Claude
+   caught it ("requires 5+ years … a big seniority gap"). JS4 kept this posting on day 1 for the same reason. Not fixed.
