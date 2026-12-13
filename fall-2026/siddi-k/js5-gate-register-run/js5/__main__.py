@@ -5,6 +5,8 @@
     python -m js5 decide <run_id> approve|refuse|defer|escalate|revoke --by "Siddi Kommuri" [--note TEXT]
     python -m js5 check <run_id> [--proposal PATH]       does an approval count for this proposal right now?
     python -m js5 release <run_id> [--proposal PATH]     write the released shortlist ONLY if an approval counts
+    python -m js5 rebuild <run_id> --proposal PATH --out PATH   classify again from the evidence as it is now;
+                                                         a new fingerprint that needs a new decision
 """
 from __future__ import annotations
 
@@ -32,6 +34,17 @@ def _load(run_id: str, path: str | None) -> dict:
 def _records() -> list[dict]:
     p = policy.ROOT / APPROVALS
     return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()] if p.exists() else []
+
+
+def write_new(path: Path, data: bytes) -> bool:
+    """Create `path` with `data`; if it already exists, leave it untouched and return False (open mode "x")."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with open(path, "xb") as f:
+            f.write(data)
+    except FileExistsError:
+        return False
+    return True
 
 
 def show(prop: dict) -> None:
@@ -62,6 +75,10 @@ def main(argv=None) -> int:
         c.add_argument("run_id")
         if name != "propose":
             c.add_argument("--proposal")
+    rb = sub.add_parser("rebuild")
+    rb.add_argument("run_id")
+    rb.add_argument("--proposal", required=True)
+    rb.add_argument("--out", required=True)
     d = sub.add_parser("decide")
     d.add_argument("run_id")
     d.add_argument("decision", choices=("approve", "refuse", "defer", "escalate", "revoke"))
@@ -105,10 +122,21 @@ def main(argv=None) -> int:
         with open(path, "a", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         # The approved evidence itself, kept beside the record, so an independent check can say WHAT changed later.
-        snap = policy.ROOT / "evidence" / "approvals" / f"{prop['fingerprint']}.json"
+        # Named by the fingerprint recomputed from the evidence, not the file's stored field (controlled-failure fix).
+        snap = policy.ROOT / "evidence" / "approvals" / f"{rec['fingerprint']}.json"
         if not snap.exists():
             policy.write_bytes(snap, (json.dumps(prop, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
-        print(f"recorded: {a.decision} by {a.by} for fingerprint {prop['fingerprint'][:16]}… at {rec['at']}")
+        if rec["fingerprint"] != prop["fingerprint"]:
+            print("warning: this file's stored fingerprint is stale; the record names the evidence as it is now")
+        print(f"recorded: {a.decision} by {a.by} for fingerprint {rec['fingerprint'][:16]}… at {rec['at']}")
+        return 0
+    if a.cmd == "rebuild":
+        new = gate.rebuild(prop, cfg)
+        if "_seeded_change" in prop:            # a rebuild of a seeded copy stays labelled as seeded
+            new = {"_seeded_change": {**prop["_seeded_change"], "rebuilt_from": a.proposal}, **new}
+        policy.write_bytes(Path(a.out), (json.dumps(new, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
+        show(new)
+        print(f"\nwrote {a.out}  (a new proposal: earlier approvals do not carry over)")
         return 0
     counts, why = gate.approval_counts(_records(), prop, cfg["approvers"])
     print(("APPROVAL COUNTS: " if counts else "NO VALID APPROVAL: ") + " | ".join(why))
@@ -117,11 +145,17 @@ def main(argv=None) -> int:
     if not counts:                                        # release
         print("release refused: the shortlist is not released without a counting approval")
         return 1
-    out = {"released_at": gate._iso(gate._now()), "run_id": prop["run_id"], "fingerprint": prop["fingerprint"],
+    fp = gate.current_fingerprint(prop)                  # what was actually checked, not the stored field
+    now = gate._now()
+    out = {"released_at": gate._iso(now), "run_id": prop["run_id"], "fingerprint": fp,
            "approved": why[0], "shortlist": [x for x in prop["items"] if x["key"] in prop["shortlist"]]}
-    target = Path("runs") / a.run_id / "js5" / f"released-{prop['fingerprint'][:12]}.json"
-    policy.write_bytes(target, (json.dumps(out, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
-    print(f"released {len(out['shortlist'])} postings -> {target.as_posix()}")
+    # Siddi's recovery decision 1 (CONTROLLED-FAILURE.md): every release is its own file and none is ever overwritten.
+    rel = Path("runs") / a.run_id / "js5" / f"released-{fp[:12]}-{now.strftime('%Y%m%dT%H%M%SZ')}.json"
+    real = policy.check_write(rel)
+    if not write_new(real, (json.dumps(out, indent=1, ensure_ascii=False) + "\n").encode("utf-8")):
+        print(f"release refused: {rel.as_posix()} already exists, and an earlier release is never overwritten")
+        return 1
+    print(f"released {len(out['shortlist'])} postings -> {rel.as_posix()}")
     return 0
 
 

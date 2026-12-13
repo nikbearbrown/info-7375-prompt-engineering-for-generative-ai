@@ -1,5 +1,6 @@
 """Gate tests against APPROVAL.md (section numbers in each docstring). No network, no Claude. Written by Claude after
 APPROVAL.md (7a896a78) and before any real proposal existed.  Run: python -m unittest discover -s tests -v"""
+import copy
 import sys
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -122,6 +123,55 @@ class AttentionBudget(unittest.TestCase):
         waiting = [x for x in p["items"] if "attention budget" in x["gate_reason"]]
         self.assertEqual(len(waiting), 2)
         self.assertTrue(all(x["gate_status"] == "defer" for x in waiting))
+
+
+class EditedInPlace(unittest.TestCase):
+    """Added after the controlled failure (CONTROLLED-FAILURE.md, run 2026-12-13T11-29-30Z). The tests above only ever
+    compared two freshly BUILT proposals, so the fingerprint field always matched the evidence. The real failure was a
+    proposal FILE whose evidence changed while its stored fingerprint stayed as approved."""
+
+    def setUp(self):
+        self.p = proposal([cand(1), cand(2)])
+        self.rec = gate.record("approve", self.p, "Siddi Kommuri", now=T0)
+        self.edited = copy.deepcopy(self.p)
+        next(x for x in self.edited["items"] if x["key"] == "stripe:1")["liveness"] = "gone"   # stored fp untouched
+
+    def test_stale_stored_fingerprint_does_not_count(self):
+        """§3b: live -> gone after approval, stored field unchanged -> the old approval does not count."""
+        self.assertEqual(self.edited["fingerprint"], self.p["fingerprint"])    # the trap: the field still matches
+        counts, why = gate.approval_counts([self.rec], self.edited, ALLOWED, now=T0 + timedelta(hours=1))
+        self.assertFalse(counts)
+        self.assertIn("stale", why[0])
+
+    def test_unedited_file_still_counts(self):
+        """The fix must not break the normal path: the approved, unchanged proposal still counts."""
+        self.assertTrue(gate.approval_counts([self.rec], self.p, ALLOWED, now=T0 + timedelta(hours=1))[0])
+
+    def test_record_names_the_evidence_not_the_stored_field(self):
+        """An approval of a stale file names what is actually in it."""
+        rec = gate.record("approve", self.edited, "Siddi Kommuri", now=T0)
+        self.assertEqual(rec["fingerprint"], gate.current_fingerprint(self.edited))
+        self.assertNotEqual(rec["fingerprint"], self.edited["fingerprint"])
+
+    def test_rebuild_refuses_the_gone_posting_and_needs_a_new_yes(self):
+        """§4a + §3b: rebuilt from the evidence, the gone posting is refused, and the old approval does not carry over."""
+        new = gate.rebuild(self.edited, CFG, now=T0 + timedelta(minutes=5))
+        self.assertEqual(new["shortlist"], ["stripe:2"])
+        self.assertEqual(next(x for x in new["items"] if x["key"] == "stripe:1")["gate_status"], "refuse")
+        self.assertFalse(gate.approval_counts([self.rec], new, ALLOWED, now=T0 + timedelta(hours=1))[0])
+
+
+class ReleaseNeverOverwrites(unittest.TestCase):
+    """Siddi's recovery decision 1: the faulty release overwrote a legitimate one; releases must stay for auditing."""
+
+    def test_second_write_to_the_same_release_file_is_refused(self):
+        import tempfile
+        from js5.__main__ import write_new
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "released-x.json"
+            self.assertTrue(write_new(p, b"first"))
+            self.assertFalse(write_new(p, b"second"))
+            self.assertEqual(p.read_bytes(), b"first")
 
 
 if __name__ == "__main__":

@@ -75,6 +75,14 @@ def fingerprint(run_id: str, date: str, boards: list[str], shortlisted: list[dic
     return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
 
 
+def current_fingerprint(proposal: dict) -> str:
+    """The fingerprint of the evidence AS IT STANDS in this proposal, recomputed every time. The stored "fingerprint"
+    field is only what it was when the proposal was built; trusting it let an edited file ride on an old approval
+    (CONTROLLED-FAILURE.md, run 2026-12-13T11-29-30Z)."""
+    short = [x for x in proposal["items"] if x["key"] in proposal["shortlist"]]
+    return fingerprint(proposal["run_id"], proposal["date"], proposal["boards"], short)
+
+
 def build_proposal(run_id: str, date: str, boards: list[str], candidates: list[dict], cfg: dict,
                    now: datetime | None = None) -> dict:
     now = now or _now()
@@ -98,12 +106,19 @@ def build_proposal(run_id: str, date: str, boards: list[str], candidates: list[d
             "evaluated": len(items)}
 
 
+def rebuild(proposal: dict, cfg: dict, now: datetime | None = None) -> dict:
+    """A fresh proposal from the evidence as it stands now: every item classified again (a posting now gone is
+    refused, §4a), a new fingerprint and a new 24-hour window. Any earlier approval does not carry over."""
+    cands = [{k: v for k, v in x.items() if k not in ("gate_status", "gate_reason")} for x in proposal["items"]]
+    return build_proposal(proposal["run_id"], proposal["date"], proposal["boards"], cands, cfg, now=now)
+
+
 def record(decision: str, proposal: dict, approver: str, note: str = "", now: datetime | None = None) -> dict:
     """An entry for approvals.jsonl. decision: approve | refuse | defer | escalate | revoke."""
     if decision not in ("approve", "refuse", "defer", "escalate", "revoke"):
         raise ValueError(decision)
     now = now or _now()
-    return {"decision": decision, "fingerprint": proposal["fingerprint"], "run_id": proposal["run_id"],
+    return {"decision": decision, "fingerprint": current_fingerprint(proposal), "run_id": proposal["run_id"],
             "approver": approver, "at": _iso(now), "expires_at": _iso(now + EXPIRY), "note": note}
 
 
@@ -112,6 +127,8 @@ def approval_counts(records: list[dict], proposal: dict, allowed: list[str], now
     """§2: does any approval count for THIS proposal right now? Returns (counts, reasons it does or does not)."""
     now = now or _now()
     reasons = []
+    fp_now = current_fingerprint(proposal)          # recomputed from the evidence; the stored field is not trusted
+    stale = fp_now != proposal.get("fingerprint")
     mine = [r for r in records if r.get("run_id") == proposal["run_id"]]
     if not mine:
         return False, ["no approval record names this run"]
@@ -120,8 +137,10 @@ def approval_counts(records: list[dict], proposal: dict, allowed: list[str], now
         why = []
         if r.get("approver") not in allowed or str(r.get("approver", "")).lower() in AGENT_IDENTITIES:
             why.append(f"approver {r.get('approver')!r} is not allowed")
-        if r.get("fingerprint") != proposal["fingerprint"]:
-            why.append("fingerprint does not match the current shortlist and evidence")
+        if r.get("fingerprint") != fp_now:
+            why.append("fingerprint does not match the current shortlist and evidence"
+                       + (" (the file's stored fingerprint is stale: its evidence changed after it was built)"
+                          if stale else ""))
         if r["fingerprint"] in revoked:
             why.append("approval was revoked")
         if now >= datetime.fromisoformat(r["at"]) + EXPIRY:

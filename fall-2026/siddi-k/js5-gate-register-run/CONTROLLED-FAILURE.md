@@ -24,3 +24,33 @@ Siddi's choice of change, verbatim (07:49 ET):
 > My suggestion is to take the Radar posting and change its liveness status from live to gone while keeping the original approval fingerprint unchanged.
 >
 > I think this is a meaningful test because even a highly relevant job should not be released if it is no longer available. The gate should reject the modified proposal, and if it doesn't, the independent check should catch the mismatch
+
+## What happened (SEEDED; 07:50 ET, commit 68060da9)
+
+- The seeded copy `runs/2026-12-13T11-29-30Z/js5/proposal-after-change.json` differs from the approved proposal only
+  in `stripe:8243617` liveness `live` -> `gone` and a `_seeded_change` label. Its stored fingerprint was left as approved.
+- The gate failed as predicted: `python -m js5 check` said "APPROVAL COUNTS", and `python -m js5 release` released both
+  postings, Radar included as gone. Because the release file is named after the stored fingerprint, it also
+  OVERWROTE the legitimate 07:48 release (`runs/.../released-b5cfb8ab70b2.json`; the original is in commit 20ca63f6).
+  Console: `evidence/controlled-failure/2-trigger-console.txt`; the wrong release:
+  `evidence/controlled-failure/2-wrong-release-b5cfb8ab70b2.json`.
+- The independent check caught it (exit 1): recomputed `816912516eef…` != approved `b5cfb8ab70b2…`; "the file's own
+  'fingerprint' field is stale"; "changed: stripe:8243617 liveness: 'live' -> 'gone'".
+- Not predicted: the overwrite of the earlier, legitimate release.
+
+## The fix Claude proposed (07:51 ET), and the tests
+
+`evidence/controlled-failure/fix.diff`: the gate recomputes the fingerprint from the evidence every time
+(`gate.current_fingerprint`) instead of trusting the stored field, in `approval_counts`, `record` and release; a new
+`rebuild` command classifies again from the evidence and gives a new fingerprint. Four new tests for a file edited
+after approval. Against the old gate the key one fails ("True is not false"; `3-tests-old-gate.txt`); with the fix,
+17/17 pass (`4-tests-fixed-gate.txt`). The fixed gate refuses the seeded copy and still counts Siddi's real approval
+(`5-fixed-gate-console.txt`).
+
+## Siddi's recovery decisions, verbatim (07:53 ET)
+
+> 1. The fix: Based on the test results, the fix addresses the problem I expected. The gate was trusting the stored fingerprint instead of checking whether the evidence had changed. Recomputing it every time makes more sense. I would also prevent release files from being overwritten so that previous releases remain available for auditing.
+>
+> 2. The changed posting: I would refuse Radar in the seeded scenario. It doesn't matter how relevant the role is if the posting is gone. I would rebuild the proposal with only Revenue and review it again under the new fingerprint before approving it.
+>
+> 3. The overwritten release file: I'm fine with restoring the original release through the fixed gate, as long as the incorrect release is preserved as evidence. I don't want the recovery to hide the fact that the gate failed and overwrote a legitimate release.
