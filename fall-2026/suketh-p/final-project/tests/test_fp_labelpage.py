@@ -27,7 +27,10 @@ from tests.fakes import ANTHROPIC_URL, FakeClock, FakeTransport, Project, Reply,
 from tests.helpers import ROOT
 
 SCHEMA = json.loads((ROOT / "labels" / "schema.json").read_text(encoding="utf-8"))
-CATEGORIES = ("experience", "education", "early_career", "work_authorization", "sponsorship", "location")
+# The student's rule 1 (received 2026-12-13 13:21 EST; CONTRACT.md once committed): the nine kinds of
+# requirement that can rule Alex out, in that order.
+CATEGORIES = ("experience", "education", "graduation_window", "work_authorization", "citizenship",
+              "clearance", "sponsorship", "location", "start_date")
 DEFAULT_COLUMNS = (["label_id", "decision", "reason"]
                    + [f"{category}_{suffix}" for category in CATEGORIES for suffix in ("strength", "alex_meets")])
 HIDDEN = ("keep", "fill", "reject", "held-out", "held out", "development", "score", "fate", "kept", "stratum", "split")
