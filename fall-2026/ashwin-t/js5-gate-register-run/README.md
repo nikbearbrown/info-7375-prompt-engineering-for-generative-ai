@@ -48,7 +48,7 @@ Run from this folder (`cd fall-2026/ashwin-t/js5-gate-register-run`; from the zi
 | `python3 -m agent5 change-demo RUN_ID` | **PLANTED** pay change in one posting, in a copy | 0 old yes refused · 1 not · 2 refused |
 | `python3 -m agent5 eval RUN_ID` / `eval2` / `eval3` | evaluation v1 / v2 / v3 against my blind labels (offline); each refuses to overwrite its own result | 0 · 2 refused |
 | `python3 -m agent5 claimcheck` | check every claim against its record, and every relative link | 0 all hold · 1 otherwise |
-| `python3 -m unittest -v` | the test suite (offline, fixtures only) | 73 tests |
+| `python3 -m unittest -v` | the test suite (offline, fixtures only) | 74 tests (Ashwin's own run at `6fa98d85` had 73; the v1 overwrite test came after) |
 
 Saved runs cannot be repeated in place: `gate approve` on the saved runs now refuses (their 30-minute windows
 expired), and `eval`, `eval2`, `eval3` refuse because their results exist. To rerun, work in a copy and delete the
