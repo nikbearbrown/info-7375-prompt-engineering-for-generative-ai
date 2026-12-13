@@ -18,7 +18,7 @@ from fineprint.__main__ import main
 from fineprint.boards import Board
 from fineprint.collect import collect
 from fineprint.policy import NetworkApproval
-from fineprint.sample import draw
+from fineprint.sample import document, draw, summary_md
 from tests.fakes import (ANTHROPIC_URL, LINEAR_URL, FakeClock, FakeTransport, Project, Reply, ashby, ashby_job,
                          gh_job, greenhouse)
 from tests.helpers import ROOT
@@ -40,7 +40,12 @@ def records(*rows):
 
 
 def keeps(count, board="greenhouse/acme", start=1000):
-    return [record(board, str(start + n), "review" if n % 3 == 0 else "kept") for n in range(count)]
+    return [record(board, str(start + n), "kept") for n in range(count)]
+
+
+def reviews(count, board="greenhouse/acme", start=3000):
+    """Postings the filter sent to review: no reject reason, so they pass the role and level rules."""
+    return [record(board, str(start + n), "review") for n in range(count)]
 
 
 def rejects(count, reasons=("score",), board="greenhouse/acme", start=5000):
@@ -69,7 +74,7 @@ class DrawTest(unittest.TestCase):
         self.assertEqual(sorted(drawn(result, "keep")), sorted(smallest(pairs(keep_pool), 30)))
         self.assertEqual(sorted(drawn(result, "reject")), sorted(smallest(pairs(reject_pool), 30)))
         self.assertEqual(drawn(result, "fill"), [])
-        self.assertEqual(result["counts"]["pools"], {"keep": 60, "reject": 50})
+        self.assertEqual(result["counts"]["pools"], {"keep": 60, "fill": 50, "reject": 50})
 
         other = draw(records(*keep_pool, *reject_pool), set(), "another seed")
         self.assertNotEqual(sorted(drawn(other, "keep")), sorted(drawn(result, "keep")))
@@ -82,7 +87,7 @@ class DrawTest(unittest.TestCase):
         unseen = [p for p in pairs(keep_pool) if p not in seen]
         self.assertEqual(sorted(drawn(result, "keep")), sorted(smallest(unseen, 30)))
         self.assertEqual(result["counts"]["seen"], 10)
-        self.assertEqual(result["counts"]["pools"], {"keep": 35, "reject": 35})
+        self.assertEqual(result["counts"]["pools"], {"keep": 35, "fill": 35, "reject": 35})
 
     def test_reject_pool_excludes_role_and_level_rejects(self):
         drawable = (rejects(20) + rejects(10, reasons=("experience",), start=6000)
@@ -92,7 +97,7 @@ class DrawTest(unittest.TestCase):
                         + rejects(10, reasons=("experience", "level"), start=9500))
         result = draw(records(*keeps(20), *drawable, *not_drawable), set(), SEED)
         self.assertEqual(set(drawn(result)) & set(pairs(not_drawable)), set())
-        self.assertEqual(result["counts"]["pools"], {"keep": 20, "reject": 40})
+        self.assertEqual(result["counts"]["pools"], {"keep": 20, "fill": 40, "reject": 40})
         self.assertEqual(sorted(drawn(result, "fill") + drawn(result, "reject")), sorted(pairs(drawable)))
 
     def test_shortfall_filled_by_role_level(self):
@@ -149,6 +154,66 @@ class DrawTest(unittest.TestCase):
                 self.assertNotEqual(values, sorted(values))
                 self.assertNotEqual(values, sorted(values, reverse=True))
 
+    def test_review_postings_are_fallback_not_keeps(self):
+        # The student's approval of C1 (2026-12-13): fill the gap only when fewer than 30 unseen postings
+        # pass the full filter, from postings that pass the title and level rules. A posting the filter
+        # sent to review did not pass the full filter, so it can be a fallback posting but never a keep.
+        kept, review, reject_pool = keeps(25), reviews(3), rejects(40)
+        result = draw(records(*kept, *review, *reject_pool), set(), SEED)
+        self.assertEqual(sorted(drawn(result, "keep")), sorted(pairs(kept)))
+        fallback = smallest(pairs(review) + pairs(reject_pool), 5)
+        self.assertEqual(sorted(drawn(result, "fill")), sorted(fallback))
+        left = [pair for pair in pairs(reject_pool) if pair not in fallback]
+        self.assertEqual(sorted(drawn(result, "reject")), sorted(smallest(left, 30)))
+        self.assertEqual(result["counts"]["pools"], {"keep": 25, "fill": 43, "reject": 40})
+        self.assertEqual(result["counts"]["fill_from_review"], len(set(fallback) & set(pairs(review))))
+
+    def test_twins_give_at_most_one_posting(self):
+        # Added after the review of 293bfeaa (Important 2): postings with the same text on one board are
+        # one group, so twins can never be split between development and held-out.
+        twins, others = keeps(3, start=4000), keeps(10)
+        groups = {pair: "greenhouse/acme:same-text" for pair in pairs(twins)}
+        result = draw(records(*twins, *others, *rejects(60)), set(), SEED, groups=groups)
+        self.assertEqual(set(drawn(result)) & set(pairs(twins)), set(smallest(pairs(twins), 1)))
+        self.assertEqual(result["counts"]["pools"]["keep"], 11)
+        self.assertEqual(result["counts"]["twins"], {"groups": 1, "postings": 3})
+
+    def test_twin_of_a_seen_posting_is_left_out(self):
+        twins = keeps(2, start=4000)
+        groups = {pair: "greenhouse/acme:same-text" for pair in pairs(twins)}
+        result = draw(records(*twins, *keeps(10), *rejects(40)), {pairs(twins)[0]}, SEED, groups=groups)
+        self.assertEqual(set(drawn(result)) & set(pairs(twins)), set())
+        self.assertEqual(result["counts"]["seen"], 2)
+        self.assertEqual(result["counts"]["seen_by_twin"], 1)
+
+    def test_twins_across_fates_drawn_once(self):
+        both = [record("greenhouse/acme", "4100", "review"), record("greenhouse/acme", "4101", "rejected", "score")]
+        groups = {pair: "g" for pair in pairs(both)}
+        result = draw(records(*both, *rejects(20)), set(), SEED, groups=groups)   # every fallback group is drawn
+        self.assertEqual(len(set(drawn(result)) & set(pairs(both))), 1)
+
+    def test_draw_ignores_input_order(self):
+        # Added after the review of 293bfeaa (test gaps).
+        rows = keeps(20) + reviews(4) + rejects(50) + rejects(5, reasons=("level",), start=9000)
+        seen = set(smallest(pairs(rows), 7))
+        groups = {pair: "g" for pair in pairs(rows)[30:33]}
+        first = draw(records(*rows), seen, SEED, groups=groups)
+        second = draw(records(*reversed(rows)), set(reversed(sorted(seen))), SEED, groups=dict(reversed(groups.items())))
+        self.assertEqual(first, second)
+
+    def test_summary_reports_full_filter_and_fallback(self):
+        # The student's approval of C1: "Report how many passed the full filter and how many came through
+        # the fallback."
+        result = draw(records(*keeps(25), *reviews(3), *rejects(40)), set(), SEED)
+        inputs = {"capture": {"folder": "runs/R1"}, "variant": {"path": "variants/v.json"}, "seen": {"path": "eval/s.json"}}
+        doc = document(inputs=inputs, seed=SEED, fallback="role-level", keeps=30, rejects=30, drawn=result,
+                       seen_folders=[{"label": "js5", "commit": "41098bdf", "documents": 3}])
+        text = summary_md(doc, "0" * 64)
+        self.assertIn("- Passed the full filter (kept), unseen: 25; drawn as keeps: 25.", text)
+        review_fills = result["counts"]["fill_from_review"]
+        self.assertIn(f"- Came through the fallback: 5, of which {review_fills} the filter had sent to review.", text)
+        self.assertIn("- Seen list made from: js5 41098bdf.", text)
+
     def test_same_key_on_two_boards_is_two_postings(self):
         twins = [record("greenhouse/acme", "777", "kept"), record("greenhouse/globex", "777", "kept")]
         result = draw(records(*twins), set(), SEED, keeps=2, rejects=0)
@@ -169,9 +234,13 @@ class CommandLineTest(unittest.TestCase):
         self.root = self.project.root
         (self.root / "variants").mkdir()
         shutil.copy(ROOT / "variants" / "v0.2-experience-minimum.json", self.root / "variants")
-        jobs = ([gh_job(100 + n, "Machine Learning Engineer", "San Francisco, CA", "<p>Python.</p>") for n in range(6)]
-                + [gh_job(200 + n, "Software Engineer", "New York, NY", "<p>Python.</p>") for n in range(8)]
-                + [gh_job(300 + n, "Senior Machine Learning Engineer", "Boston, MA", "<p>Python.</p>") for n in range(3)])
+        # Each posting's text is its own, so none of them are twins (the review of 293bfeaa, Important 2).
+        jobs = ([gh_job(100 + n, "Machine Learning Engineer", "San Francisco, CA", f"<p>Python. Posting {100 + n}.</p>")
+                 for n in range(6)]
+                + [gh_job(200 + n, "Software Engineer", "New York, NY", f"<p>Python. Posting {200 + n}.</p>")
+                   for n in range(8)]
+                + [gh_job(300 + n, "Senior Machine Learning Engineer", "Boston, MA", f"<p>Python. Posting {300 + n}.</p>")
+                   for n in range(3)])
         script = {ANTHROPIC_URL: Reply(body=greenhouse(*jobs)),
                   LINEAR_URL: Reply(body=ashby(ashby_job(UUID, "Data Engineer", "Remote, US")))}
         clock = FakeClock()
@@ -217,7 +286,7 @@ class CommandLineTest(unittest.TestCase):
         for name, rel in (("variant", "variants/v0.2-experience-minimum.json"), ("seen", "eval/seen-keys.json")):
             self.assertEqual(inputs[name], {"path": rel, "sha256": self.file_sha(rel)})
         self.assertNotIn(("greenhouse/anthropic", "101"), drawn(data))         # named in an earlier document
-        self.assertEqual(data["counts"]["pools"], {"keep": 6, "reject": 8})     # the Senior titles are left out
+        self.assertEqual(data["counts"]["pools"], {"keep": 6, "fill": 8, "reject": 8})   # the Senior titles are left out
         self.assertNotIn(str(self.project.base), first.decode("utf-8"))
 
         summary = (self.root / "eval/first/SAMPLE.md").read_text(encoding="utf-8")
@@ -228,6 +297,42 @@ class CommandLineTest(unittest.TestCase):
         code, printed = self.run_main(*argv, "--out-dir", "eval/first")      # a sample is never replaced
         self.assertEqual(code, 1)
         self.assertIn("eval/first/sample.json already exists", printed)
+
+    def test_twins_in_the_capture_give_one_posting(self):
+        # Added after the review of 293bfeaa (Important 2): the same text twice on one board.
+        jobs = [gh_job(500, "Machine Learning Engineer", "San Francisco, CA", "<p>Same words, same job.</p>"),
+                gh_job(501, "Machine Learning Engineer", "Seattle, WA", "<p>Same  words,\nsame job.</p>"),
+                gh_job(502, "Machine Learning Engineer", "Austin, TX", "<p>Other words.</p>")]
+        clock = FakeClock()
+        result = collect("R2", [Board("greenhouse", "anthropic")], self.root, NetworkApproval.parse("R2:1"),
+                         get=FakeTransport(clock, {ANTHROPIC_URL: Reply(body=greenhouse(*jobs))}), clock=clock,
+                         sleep=clock.advance, wall=lambda: "2026-12-13T15:00:00Z")
+        self.assertEqual(result["exit"], "finished")
+        earlier = self.project.base / "extracted-js4"
+        earlier.mkdir()
+        (earlier / "notes.md").write_text("Nothing named here.\n", encoding="utf-8")
+        code, printed = self.run_main("exposure", "--capture", "runs/R2", "--folder", f"js4={earlier}",
+                                      "--commit", "js4=75a49e4a", "--out", "eval/seen-R2.json")
+        self.assertEqual(code, 0, printed)
+        code, printed = self.run_main("sample", "--capture", "runs/R2", "--seen", "eval/seen-R2.json", "--seed", SEED,
+                                      "--fallback", "role-level", "--out-dir", "eval/R2")
+        self.assertEqual(code, 0, printed)
+        data = json.loads((self.root / "eval/R2/sample.json").read_text(encoding="utf-8"))
+        keys = {key for board, key in drawn(data)}
+        self.assertEqual(len(keys & {"500", "501"}), 1)
+        self.assertIn("502", keys)
+        self.assertEqual(data["counts"]["twins"], {"groups": 1, "postings": 2})
+
+    def test_seen_list_from_another_trace_is_refused(self):
+        # Added after the review of 293bfeaa (Minor 5): the same path is not enough.
+        other = json.loads((self.root / "eval/seen-keys.json").read_text(encoding="utf-8"))
+        other["capture_trace_sha256"] = "0" * 64
+        (self.root / "eval/other-seen.json").write_text(json.dumps(other), encoding="utf-8")
+        code, printed = self.run_main("sample", "--capture", "runs/R1", "--seen", "eval/other-seen.json",
+                                      "--seed", SEED, "--fallback", "role-level")
+        self.assertEqual(code, 1)
+        self.assertIn("trace.json", printed)
+        self.assertFalse((self.root / "eval" / "sample.json").exists())
 
     def test_seen_list_must_come_from_the_same_capture(self):
         other = json.loads((self.root / "eval/seen-keys.json").read_text(encoding="utf-8"))
