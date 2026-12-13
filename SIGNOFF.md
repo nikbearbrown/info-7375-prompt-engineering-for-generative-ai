@@ -22,7 +22,23 @@
 | The inherited JS2–JS4 behavior still holds | the 216 inherited tests; `scripts/js3_sabotage_check.py`, 9 of 9 |
 
 **How:**
-- **By hand (me):** ⟨ETHAN: what you checked or decided yourself, in your own words.⟩
+- **By hand (me):**
+
+  These decisions were mine. I set the 48-hour expiry and the attention budget of 10. I decided Evan's eligibility: he needs
+  sponsorship, holds no clearance and is not a US citizen. From that, I set the rule that a sponsorship line never blocks a job, while a
+  required clearance or citizenship does. For the seeded attacks, I chose which ones to record as known limits and decided to fix only
+  s2. I made the register's choices about data and people: what to keep, deleting it after grading, the PAUSED switch, and keeping no
+  personal information. I chose to treat Spotify as a deferral rather than guess. I chose to disclose review finding D2e rather than
+  re-run it, and I decided to fix the timeout label. I was also the one who caught the v1.0 gate breaking my own JS3 sponsorship rule.
+
+  I typed all five approvals myself, in my own terminal: v1.0, the SEEDED recovery, v1.1, v1.5 and the Dec 12 proposal. I checked all
+  20 of the review's findings in my own terminal, 4 on Dec 10 and 16 on Dec 11 (out/audit/ethan_checks_2026-12-11.txt).
+
+  For the second controlled failure, I wrote the prediction based on my understanding and findings from the first controlled failure
+  and Claude committed it before the trigger (edff943). I ran the recovery myself, in my own terminal (7b2abb7). The
+  prediction-by-prediction comparison with the records was written by me based on my terminal output results.
+  The decision in DECISION.md (narrow) is mine based on the results I saw. The Gap Account is written by me based on the findings i ran
+  in my terminal.
 - **By a test written before Claude's code:** each JS5 change has a "Test first" commit before the code it tests, for example
   `5902044` before the gate, `8cef175` before the v1.1 rules, `472c7a9` before FILTER v1.5, `cac21ef` before the review fixes,
   `1a44d93` before the SEEDED timeout option and `e8d739b` before the timeout-label fix. The reviewer confirmed that the pairs it
