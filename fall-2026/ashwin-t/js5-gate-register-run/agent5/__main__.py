@@ -4,6 +4,11 @@
   python3 -m agent5 approve RUN_ID --student "NAME" --statement "TEXT"   (JS4's S7a, kept until the JS5 gate)
   python3 -m agent5 commit RUN_ID             S7b
   python3 -m agent5 planted-demo RUN_ID [--label L]  PLANTED errors on copies of a real run's report/claims (offline)
+  python3 -m agent5 gate show RUN_ID          JS5 gate (APPROVAL.md): build, fingerprint and show the proposal
+  python3 -m agent5 gate approve RUN_ID --approver "NAME" --fingerprint FP --statement "TEXT"
+  python3 -m agent5 gate release RUN_ID       LIVE per-job recheck of approved postings, then release (G1)
+  python3 -m agent5 eval RUN_ID               A5 evaluation set vs Ashwin's blind labels (offline)
+  python3 -m agent5 failure-trigger RUN_ID    SIMULATED 404 at the pre-release check, in a copy (CONTROLLED-FAILURE.md F3)
 
 Started from JS4's agent4 at commit f0f08dda. JS4's seeded demos (race triggers, seeded two-day replay, injection
 demo, JS1 import) read JS4's own run folders and stay in ../js4-plan-evidence-memory/.
@@ -30,6 +35,17 @@ def main(argv=None) -> int:
     pd = sub.add_parser("planted-demo")
     pd.add_argument("run_id")
     pd.add_argument("--label", default=None, help="suffix for a new output folder; earlier demos are never overwritten")
+    g = sub.add_parser("gate")
+    gs = g.add_subparsers(dest="gcmd", required=True)
+    gs.add_parser("show").add_argument("run_id")
+    ga = gs.add_parser("approve")
+    ga.add_argument("run_id")
+    ga.add_argument("--approver", required=True)
+    ga.add_argument("--fingerprint", required=True)
+    ga.add_argument("--statement", required=True)
+    gs.add_parser("release").add_argument("run_id")
+    sub.add_parser("eval").add_argument("run_id")
+    sub.add_parser("failure-trigger").add_argument("run_id")
     args = ap.parse_args(argv)
     root = PROJECT_ROOT
     if args.cmd == "run":
@@ -49,6 +65,19 @@ def main(argv=None) -> int:
             return 2
         name = f"planted-{args.run_id}" + (f"-{args.label}" if args.label else "")
         return planted_demo(root, args.run_id, root / "evidence" / name)
+    if args.cmd == "gate":
+        from . import gate
+        if args.gcmd == "show":
+            return gate.show(root, args.run_id)
+        if args.gcmd == "approve":
+            return gate.approve(root, args.run_id, args.approver, args.fingerprint, args.statement)
+        return gate.release(root, args.run_id)
+    if args.cmd == "eval":
+        from .evalset import run_eval
+        return run_eval(root, args.run_id)
+    if args.cmd == "failure-trigger":
+        from .failure import trigger
+        return trigger(root, args.run_id)
     return 2
 
 

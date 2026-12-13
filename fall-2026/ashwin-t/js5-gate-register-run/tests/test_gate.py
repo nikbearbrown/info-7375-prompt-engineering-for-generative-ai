@@ -1,0 +1,149 @@
+"""The JS5 gate (APPROVAL.md A1-A7) on SEEDED fixture runs. No network, ever."""
+import copy
+import json
+import unittest
+from datetime import datetime, timedelta, timezone
+
+from agent5 import gate
+from agent5.config import job_url
+from agent5.run import run
+from tests.helpers import KEEP_CONTENT, cleanup, job, make_root, standard_jobs, transport
+
+Q = dict(mode="seeded", sleep=lambda s: None)
+ME = "Ashwin Thankachan"
+
+
+class Gate(unittest.TestCase):
+    def setUp(self):
+        self.root = make_root()
+        self.t0 = datetime.now(timezone.utc).replace(microsecond=0)
+
+    def tearDown(self):
+        cleanup(self.root)
+
+    def make(self, rid, k=None, h=None, extra=None):
+        k0, h0 = standard_jobs()
+        k, h = k or k0, h or h0
+        full = {job_url("klaviyo", str(j["id"])): (200, json.dumps(j).encode()) for j in k}  # per-job = full posting
+        full.update(extra or {})
+        self.assertEqual(run(self.root, transport=transport(k, h, full), run_id=rid, **Q), 0)
+        st = json.loads((self.root / "runs" / rid / "status.json").read_text())
+        self.sd = st["boards"]["greenhouse/klaviyo"]["observed_utc"][:10]
+        return k, h
+
+    def show(self, rid, at=0):
+        return gate.show(self.root, rid, now=self.t0 + timedelta(minutes=at), scope_date=self.sd)
+
+    def approve(self, rid, fp, at=1, who=ME):
+        return gate.approve(self.root, rid, who, fp, "fixture yes", now=self.t0 + timedelta(minutes=at),
+                            scope_date=self.sd)
+
+    def fp(self, rid):
+        return gate.fingerprint(gate.build_proposal(self.root, rid)[0])
+
+    def log(self):
+        return [json.loads(l) for l in (self.root / gate.LOG).read_text().splitlines()]
+
+    def test_fingerprint_is_stable_and_show_writes_the_proposal(self):
+        self.make("a-seeded")
+        self.assertEqual(self.fp("a-seeded"), self.fp("a-seeded"))
+        self.assertEqual(self.show("a-seeded"), 0)
+        doc = json.loads((self.root / "runs/a-seeded/gate-proposal.json").read_text())
+        self.assertEqual(doc["fingerprint"], self.fp("a-seeded"))
+        self.assertEqual([i["key"] for i in doc["reviewed"]], ["greenhouse/klaviyo/8000"])
+        self.assertEqual(doc["reviewed"][0]["sponsorship"], [])               # G2: shown as unknown
+        md = (self.root / "runs/a-seeded/gate-proposal.md").read_text()
+        self.assertIn("**unknown**", md)
+        self.assertIn("nothing is contacted (G3)", md)
+        self.assertEqual(self.log()[-1]["event"], "shown")
+
+    def test_each_A3_field_changes_the_fingerprint(self):
+        self.make("a-seeded")
+        p, _ = gate.build_proposal(self.root, "a-seeded")
+        base = gate.fingerprint(p)
+        for f, v in (("title", "X"), ("location", "London, UK"), ("pay", []), ("sponsorship", ["no visas."]),
+                     ("description_sha256", "0" * 64), ("availability", "closed")):
+            q = copy.deepcopy(p)
+            q["reviewed"][0][f] = v
+            self.assertNotEqual(gate.fingerprint(q), base, f)
+
+    def test_one_changed_posting_cannot_ride_an_old_yes(self):
+        k, h = self.make("a-seeded")
+        self.show("a-seeded")
+        old = self.fp("a-seeded")
+        self.assertEqual(self.approve("a-seeded", old), 0)
+        k2 = [dict(j, title="Software Engineer, Payments") if j["id"] == 8000 else j for j in k]
+        self.make("b-seeded", k2, h)                                          # the same shortlist, one title changed
+        self.show("b-seeded", at=2)
+        self.assertNotEqual(self.fp("b-seeded"), old)
+        self.assertEqual(self.approve("b-seeded", old, at=3), 2)
+        self.assertIn("A3", self.log()[-1]["why"])
+
+    def test_wrong_approver_and_unshown_proposal_are_refused(self):
+        self.make("a-seeded")
+        fp = self.fp("a-seeded")
+        self.assertEqual(self.approve("a-seeded", fp), 2)                    # never shown
+        self.show("a-seeded")
+        self.assertEqual(self.approve("a-seeded", fp, who="Supriya Sharma"), 2)
+        self.assertEqual([e["event"] for e in self.log()].count("approved"), 0)
+
+    def test_expiry_is_30_minutes_from_show(self):
+        self.make("a-seeded")
+        fp = self.fp("a-seeded")
+        self.show("a-seeded")
+        self.assertEqual(self.approve("a-seeded", fp, at=31), 2)
+        self.assertEqual(self.approve("a-seeded", fp, at=29), 0)
+
+    def test_release_rechecks_and_refuses_a_changed_title(self):
+        k, h = self.make("a-seeded")
+        self.show("a-seeded")
+        self.approve("a-seeded", self.fp("a-seeded"))
+        changed = dict(next(j for j in k if j["id"] == 8000), title="Software Engineer, Payments")
+        t = transport(k, h, {job_url("klaviyo", "8000"): (200, json.dumps(changed).encode())})
+        self.assertEqual(gate.release(self.root, "a-seeded", t, now=self.t0 + timedelta(minutes=2),
+                                      sleep=lambda s: None, scope_date=self.sd), 2)
+        self.assertEqual(self.log()[-1]["changes"], [{"key": "greenhouse/klaviyo/8000", "fields": ["title"]}])
+        self.assertFalse((self.root / "runs/a-seeded/released-shortlist.md").exists())
+
+    def test_release_refuses_a_closed_posting(self):
+        k, h = self.make("a-seeded")
+        self.show("a-seeded")
+        self.approve("a-seeded", self.fp("a-seeded"))
+        t = transport(k, h, {job_url("klaviyo", "8000"): (404, b'{"status":404}')})
+        self.assertEqual(gate.release(self.root, "a-seeded", t, now=self.t0 + timedelta(minutes=2),
+                                      sleep=lambda s: None, scope_date=self.sd), 2)
+        self.assertEqual(self.log()[-1]["changes"][0]["fields"], ["availability"])
+
+    def test_release_of_an_unchanged_approved_shortlist(self):
+        k, h = self.make("a-seeded")
+        self.show("a-seeded")
+        self.approve("a-seeded", self.fp("a-seeded"))
+        full = {job_url("klaviyo", str(j["id"])): (200, json.dumps(j).encode()) for j in k}
+        self.assertEqual(gate.release(self.root, "a-seeded", transport(k, h, full),
+                                      now=self.t0 + timedelta(minutes=40), sleep=lambda s: None,
+                                      scope_date=self.sd), 2)                 # approval expired: no release
+        self.assertEqual(gate.release(self.root, "a-seeded", transport(k, h, full),
+                                      now=self.t0 + timedelta(minutes=2), sleep=lambda s: None,
+                                      scope_date=self.sd), 0)
+        md = (self.root / "runs/a-seeded/released-shortlist.md").read_text()
+        self.assertIn("greenhouse/klaviyo/8000", md)
+        self.assertIn("Nothing was applied for, emailed or contacted", md)
+
+    def test_attention_budget_reviews_five_and_defers_the_rest(self):
+        k = [job(8000 + i, "Software Engineer", KEEP_CONTENT) for i in range(7)] + [job(100)]
+        self.make("a-seeded", k)
+        p, _ = gate.build_proposal(self.root, "a-seeded")
+        self.assertEqual((len(p["reviewed"]), p["deferred"]),
+                         (5, ["greenhouse/klaviyo/8005", "greenhouse/klaviyo/8006"]))
+        self.assertEqual(gate.overall(p), "not-yet")                        # A4: 4 of 5 never rechecked
+
+    def test_changed_report_is_not_yet_and_other_date_is_escalated(self):
+        self.make("a-seeded")
+        self.assertEqual(gate.show(self.root, "a-seeded", now=self.t0, scope_date="1999-01-01"), 4)
+        (self.root / "runs/a-seeded/report.md").write_text("edited after the audit")
+        self.assertEqual(self.show("a-seeded"), 3)
+        self.assertEqual(self.log()[-1]["event"], "not-yet")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,315 @@
+"""The JS5 approval gate. Every rule below implements Ashwin's APPROVAL.md (A1-A6, G1-G4), which was committed
+before this code existed (commits e1e771bb and 2f877e83). Rule IDs are cited where they are applied.
+
+  show     build the proposal from a run that passed its audit, fingerprint it, and start the 30-minute window
+  approve  record Ashwin's yes to that exact fingerprint, inside the window
+  release  independently recheck every approvable posting (G1), then write the released shortlist
+
+Every event is appended to approvals/gate-log.jsonl (append-only; never rewritten).
+Exit codes: 0 done · 2 refused (no) · 3 not yet · 4 outside the approved scope (escalated to Ashwin, A4).
+Nothing here applies, emails, messages or logs in. Escalations are recorded, never sent (G3).
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from . import compare
+from .approve import _verify
+from .canon import append_jsonl, bytes_hash, doc_hash, write_json
+from .config import job_url, load_budgets
+from .net import Coordinator, live_transport
+
+APPROVER = "Ashwin Thankachan"        # A2: "Only I can approve the shortlist."
+PERSONA = "Supriya Sharma (fictional)"  # A1
+SCOPE_DATE = "2026-12-13"              # A1: "the exact shortlist generated on December 13"
+EXPIRY_MINUTES = 30                     # A1, G1: 30 minutes from when the proposal is shown
+ATTENTION = 5                           # A6: "I can realistically review five postings in one sitting."
+LOG = "approvals/gate-log.jsonl"
+A3_FIELDS = ("title", "location", "pay", "sponsorship", "description_sha256", "availability")
+ESCALATE_TO = "employer or recruiter"   # G3
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _iso(t: datetime) -> str:
+    return t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _parse(s: str) -> datetime:
+    return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+
+def _log(root: Path, event: dict, now: datetime) -> None:
+    append_jsonl(root / LOG, dict(event, utc=_iso(now)))
+
+
+def _events(root: Path) -> list:
+    p = root / LOG
+    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+
+
+def item_from_job(job: dict, board: str, availability: str) -> dict:
+    """The A3 fields of one posting: title, location, salary, sponsorship wording, description, availability."""
+    content = job.get("content") if isinstance(job.get("content"), str) else ""
+    loc = job.get("location") if isinstance(job.get("location"), dict) else {}
+    return {"key": f"greenhouse/{board}/{job['id']}", "board": board, "id": str(job["id"]),
+            "title": job.get("title"), "location": loc.get("name"),
+            "pay": compare.pay_ranges(content), "sponsorship": compare.sponsorship_sentences(content),
+            "description_sha256": bytes_hash(content.encode("utf-8")), "availability": availability,
+            "url": job.get("absolute_url")}
+
+
+def _availability(check: dict) -> str:
+    if not check:
+        return "not-checked"
+    if check.get("http_status") == 200 and check.get("result") == "supported":
+        return "live"
+    if check.get("http_status") == 404:
+        return "closed"
+    return "not-checked"
+
+
+def item_outcome(item: dict, contradicted: bool) -> dict:
+    """A4 no / not yet, plus the G2/G3 sponsorship escalation, for one reviewed posting."""
+    esc = {"needed": True, "to": ESCALATE_TO, "contacted": False,
+           "why": ("sponsorship unknown: no wording in the posting (G2: release allowed, no eligibility claim)"
+                   if not item["sponsorship"] else "the posting has sponsorship wording: Ashwin reads it (G3)")}
+    if item["availability"] == "closed":
+        return {"outcome": "refuse", "why": "A4 no: the posting is closed (HTTP 404)", "escalation": esc}
+    if contradicted:
+        return {"outcome": "refuse", "why": "A4 no: a check on this posting is contradicted by evidence", "escalation": esc}
+    if item["availability"] != "live":
+        return {"outcome": "not-yet", "why": "A4 not yet: availability was not verified", "escalation": esc}
+    return {"outcome": "approvable", "why": "live, no contradicted check", "escalation": esc}
+
+
+def build_proposal(root: Path, run_id: str):
+    """Returns (proposal, None) or (None, why-not-yet). The proposal holds only facts read from the run folder."""
+    run_dir = Path(root) / "runs" / run_id
+    got, why = _verify(run_dir)                       # A2: the run's audit passed and its files are unchanged
+    if why:
+        return None, why
+    status = json.loads((run_dir / "status.json").read_text())
+    manifest = json.loads((run_dir / "manifest.json").read_text())
+    checks = json.loads((run_dir / "checks.json").read_text())
+    decisions = json.loads((run_dir / "decisions.json").read_text())
+    kept = sorted((d for d in decisions if d["decision"] == "KEEP"),  # G4: the existing filter's score order
+                  key=lambda d: (-(d["score"] or 0), d["key"]))
+    jobs = {}
+    for bk, b in status["boards"].items():
+        if b.get("usable") and b.get("source_raw"):
+            board = bk.split("/", 1)[1]
+            for j in json.loads((run_dir / b["source_raw"]).read_bytes().decode("utf-8"))["jobs"]:
+                jobs[f"{bk}/{j['id']}"] = (board, j)
+    live = {f"greenhouse/{c['board']}/{c['id']}": c for c in checks.get("_liveness", [])}
+    contradicted = {c["posting_key"] for c in checks["claims"].values() if c["result"] == "contradicted"}
+    reviewed, deferred = kept[:ATTENTION], [d["key"] for d in kept[ATTENTION:]]   # A6
+    items = []
+    for d in reviewed:
+        board, job = jobs[d["key"]]
+        it = item_from_job(job, board, _availability(live.get(d["key"])))
+        it.update(score=d["score"], gate=item_outcome(it, d["key"] in contradicted))
+        items.append(it)
+    dates = sorted({b["observed_utc"][:10] for b in status["boards"].values() if b.get("observed_utc")})
+    scope = {"persona": PERSONA, "boards": manifest["boards"], "run_id": run_id, "collection_dates": dates}
+    proposal = {"scope": scope, "reviewed": items, "deferred": deferred}
+    return proposal, None
+
+
+def fingerprint(proposal: dict) -> str:
+    """A3: sha256 over the scope, the A3 fields of every reviewed posting, and the deferred keys."""
+    core = {"scope": proposal["scope"], "deferred": proposal["deferred"],
+            "reviewed": [{k: it[k] for k in ("key",) + A3_FIELDS} for it in proposal["reviewed"]]}
+    return doc_hash(core)
+
+
+def overall(proposal: dict) -> str:
+    outs = [it["gate"]["outcome"] for it in proposal["reviewed"]]
+    if any(o == "not-yet" for o in outs):
+        return "not-yet"
+    return "approvable" if any(o == "approvable" for o in outs) else "nothing-to-approve"
+
+
+def _in_scope(proposal: dict, scope_date: str) -> bool:
+    return proposal["scope"]["collection_dates"] == [scope_date]   # A1: one collection date, December 13
+
+
+def show(root: Path, run_id: str, now: datetime = None, scope_date: str = SCOPE_DATE) -> int:
+    root, now = Path(root), now or _now()
+    proposal, why = build_proposal(root, run_id)
+    if why:
+        _log(root, {"event": "not-yet", "run_id": run_id, "why": why}, now)
+        print(f"not yet: {why}")
+        return 3
+    fp = fingerprint(proposal)
+    if not _in_scope(proposal, scope_date):
+        _log(root, {"event": "escalated", "run_id": run_id, "fingerprint": fp, "to": APPROVER,
+                    "why": f"outside the approved scope (A1/A4): collected {proposal['scope']['collection_dates']}"}, now)
+        print(f"escalated to {APPROVER}: outside the approved scope ({scope_date})")
+        return 4
+    expires = now + timedelta(minutes=EXPIRY_MINUTES)
+    doc = dict(proposal, fingerprint=fp, shown_utc=_iso(now), expires_utc=_iso(expires), overall=overall(proposal))
+    run_dir = root / "runs" / run_id
+    write_json(run_dir / "gate-proposal.json", doc)
+    (run_dir / "gate-proposal.md").write_text(render(doc), encoding="utf-8")
+    _log(root, {"event": "shown", "run_id": run_id, "fingerprint": fp, "overall": doc["overall"],
+                "expires_utc": doc["expires_utc"], "reviewed": [i["key"] for i in proposal["reviewed"]],
+                "deferred": proposal["deferred"]}, now)
+    print(f"shown: {run_dir / 'gate-proposal.md'}\nfingerprint {fp}\noverall {doc['overall']}; "
+          f"expires {doc['expires_utc']}")
+    return 0 if doc["overall"] != "nothing-to-approve" else 2
+
+
+def approve(root: Path, run_id: str, approver: str, fp: str, statement: str, now: datetime = None,
+            scope_date: str = SCOPE_DATE) -> int:
+    root, now = Path(root), now or _now()
+
+    def refuse(why, code=2, event="approve-refused"):
+        _log(root, {"event": event, "run_id": run_id, "fingerprint": fp, "approver": approver, "why": why}, now)
+        print(f"{'not yet' if code == 3 else 'refused'}: {why}")
+        return code
+
+    if approver != APPROVER:
+        return refuse(f"A2: only {APPROVER} can approve")
+    proposal, why = build_proposal(root, run_id)
+    if why:
+        return refuse(why, 3, "approve-not-yet")
+    current = fingerprint(proposal)
+    if not _in_scope(proposal, scope_date):
+        return refuse(f"outside the approved scope (A1/A4); escalated to {APPROVER}", 4, "escalated")
+    if fp != current:
+        return refuse(f"A3: fingerprint {fp[:12]} is not the current proposal {current[:12]}; a new proposal needs a new yes")
+    shown = [e for e in _events(root) if e["event"] == "shown" and e["run_id"] == run_id and e["fingerprint"] == fp]
+    if not shown:
+        return refuse("A2: this exact proposal was never shown (run `gate show` first)")
+    expires = _parse(shown[-1]["expires_utc"])
+    if now > expires:
+        return refuse(f"A2/G1: expired at {shown[-1]['expires_utc']} (30 minutes after it was shown)")
+    state = overall(proposal)
+    if state == "not-yet":
+        return refuse("A4: a reviewed posting's availability is not verified", 3, "approve-not-yet")
+    if state == "nothing-to-approve":
+        return refuse("A4: every reviewed posting is refused")
+    _log(root, {"event": "approved", "run_id": run_id, "fingerprint": fp, "approver": approver,
+                "statement": statement, "expires_utc": shown[-1]["expires_utc"],
+                "note": "local record; not proof of identity"}, now)
+    print(f"approved: {fp}\nvalid until {shown[-1]['expires_utc']}; release must recheck availability (G1)")
+    return 0
+
+
+def release(root: Path, run_id: str, transport=live_transport, now: datetime = None, clock=None, sleep=None,
+            scope_date: str = SCOPE_DATE) -> int:
+    root, now = Path(root), now or _now()
+    proposal, why = build_proposal(root, run_id)
+    if why:
+        _log(root, {"event": "release-not-yet", "run_id": run_id, "why": why}, now)
+        print(f"not yet: {why}")
+        return 3
+    fp = fingerprint(proposal)
+    ok = [e for e in _events(root) if e["event"] == "approved" and e["run_id"] == run_id
+          and e["fingerprint"] == fp and now <= _parse(e["expires_utc"])]
+    if not ok:
+        _log(root, {"event": "release-refused", "run_id": run_id, "fingerprint": fp,
+                    "why": "no unexpired approval for this exact proposal"}, now)
+        print("refused: no unexpired approval for this exact proposal (A2)")
+        return 2
+    # G1: an independent per-job recheck of every approvable posting, whatever the approval time.
+    out_dir = root / "runs" / run_id / f"release-{_iso(now).replace(':', '-')}"
+    if out_dir.exists():
+        print(f"refused: {out_dir} already exists")
+        return 2
+    budgets = dict(load_budgets(root))
+    budgets["liveness"] = {"initial": ATTENTION, "retries": 2}
+    budgets["max_attempts"] = ATTENTION + 2
+    manifest = json.loads((root / "runs" / run_id / "manifest.json").read_text())
+    kw = {k: v for k, v in (("clock", clock), ("sleep", sleep)) if v}
+    coord = Coordinator(budgets, [b.split("/", 1)[1] for b in manifest["boards"]], out_dir, transport, "release", **kw)
+    approvable = [it for it in proposal["reviewed"] if it["gate"]["outcome"] == "approvable"]
+    changes, rechecked = [], {}
+    for it in approvable:
+        res = coord.get(job_url(it["board"], it["id"]), "liveness", f"job__greenhouse__{it['board']}__{it['id']}__release")
+        if res["outcome"] == "http" and res["status"] == 200:
+            body = json.loads((out_dir / res["raw"]).read_bytes().decode("utf-8"))
+            new = item_from_job(body, it["board"], "live")
+        else:
+            new = dict(it, availability="closed" if res.get("status") == 404 else "not-checked")
+        rechecked[it["key"]] = {"http_status": res.get("status"), "raw": res.get("raw"), "outcome": res["outcome"]}
+        diff = [f for f in A3_FIELDS if new.get(f) != it.get(f)]
+        if diff:
+            changes.append({"key": it["key"], "fields": diff,
+                            "was": {f: it.get(f) for f in diff}, "now": {f: new.get(f) for f in diff}})
+    result = {"run_id": run_id, "approved_fingerprint": fp, "rechecked": rechecked, "changes": changes,
+              "usage": coord.usage()}
+    write_json(out_dir / "release-result.json", result)
+    if changes:
+        _log(root, {"event": "release-refused", "run_id": run_id, "fingerprint": fp,
+                    "why": "A3: a posting changed after approval; a new proposal and a new yes are needed",
+                    "changes": [{"key": c["key"], "fields": c["fields"]} for c in changes]}, now)
+        print("refused: " + "; ".join(f"{c['key']} changed {c['fields']}" for c in changes))
+        return 2
+    md = render_release(proposal, fp, ok[-1], now)
+    (out_dir / "released-shortlist.md").write_text(md, encoding="utf-8")
+    (root / "runs" / run_id / "released-shortlist.md").write_text(md, encoding="utf-8")
+    _log(root, {"event": "released", "run_id": run_id, "fingerprint": fp,
+                "released": [it["key"] for it in approvable], "recheck_dir": out_dir.name}, now)
+    print(f"released {len(approvable)} posting(s): runs/{run_id}/released-shortlist.md")
+    return 0
+
+
+def _pay(it):
+    if not it["pay"]:
+        return "not stated in the posting"
+    return "; ".join(f"${r['min']:,}–${r['max']:,} {r['currency'] or ''} {('per ' + r['unit']) if r['unit'] else 'unit not stated'}"
+                     .replace("  ", " ") for r in it["pay"])
+
+
+def _spons(it):
+    if not it["sponsorship"]:
+        return "**unknown**: no sponsorship or work-authorization wording in the posting (G2)"
+    return "**READ THIS** (G3), the posting says: " + " / ".join(f'"{s}"' for s in it["sponsorship"])
+
+
+def render(doc: dict) -> str:
+    s = doc["scope"]
+    lines = [f"# Gate proposal for run {s['run_id']}", "",
+             f"- Persona: {s['persona']}; boards: {', '.join(s['boards'])}; collected {', '.join(s['collection_dates'])} (A1)",
+             f"- Fingerprint: `{doc['fingerprint']}` (A3)",
+             f"- Shown: {doc['shown_utc']}; **expires {doc['expires_utc']}** (30 minutes, A1/G1)",
+             f"- Overall: **{doc['overall']}**",
+             f"- A yes releases this list for reading only. Nothing is applied for, emailed or contacted (A1).", "",
+             f"## Reviewed postings ({len(doc['reviewed'])} of at most {ATTENTION}, A6)", ""]
+    for n, it in enumerate(doc["reviewed"], 1):
+        g = it["gate"]
+        lines += [f"### {n}. {it['title']} ({it['key']})", "",
+                  f"- Location: {it['location']}", f"- Pay: {_pay(it)}", f"- Sponsorship: {_spons(it)}",
+                  f"- Availability: {it['availability']}; filter score {it['score']} (G4)",
+                  f"- Gate: **{g['outcome']}**: {g['why']}",
+                  f"- External confirmation needed: {g['escalation']['to']}; nothing is contacted (G3)",
+                  f"- Link: {it['url']}", ""]
+    lines += ["## Deferred to another review (A6)", ""]
+    lines += [f"- {k}" for k in doc["deferred"]] or ["- none"]
+    lines += ["", "## To approve", "", "```bash",
+              f'python3 -m agent5 gate approve {s["run_id"]} --approver "{APPROVER}" --fingerprint {doc["fingerprint"]} --statement "YOUR WORDS"',
+              "```", ""]
+    return "\n".join(lines)
+
+
+def render_release(proposal: dict, fp: str, approval: dict, now: datetime) -> str:
+    lines = [f"# Released shortlist (run {proposal['scope']['run_id']})", "",
+             f"A list for Ashwin to read. Nothing was applied for, emailed or contacted.",
+             f"Approved by {approval['approver']} at {approval['utc']} (fingerprint `{fp}`); every posting below was "
+             f"rechecked individually at {_iso(now)} and matched the approved proposal (G1, A3).", ""]
+    for it in proposal["reviewed"]:
+        if it["gate"]["outcome"] == "approvable":
+            lines += [f"- {it['title']} ({it['key']}), {it['location']}; pay: {_pay(it)}; sponsorship: {_spons(it)}; "
+                      f"{it['url']}"]
+    refused = [it for it in proposal["reviewed"] if it["gate"]["outcome"] != "approvable"]
+    if refused:
+        lines += ["", "Not released:"] + [f"- {it['key']}: {it['gate']['why']}" for it in refused]
+    if proposal["deferred"]:
+        lines += ["", "Deferred (A6): " + ", ".join(proposal["deferred"])]
+    return "\n".join(lines) + "\n"
