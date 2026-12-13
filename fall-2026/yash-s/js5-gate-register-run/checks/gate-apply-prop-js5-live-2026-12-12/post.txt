@@ -1,0 +1,45 @@
+# Post-checks after the supervised gate apply. Command: verify.py post. Read-only.
+PASS  summary: the gate used the recomputed proposal fingerprint
+INFO  approved anthropic:5364804008: added (in the fresh listing)
+INFO  approved openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c: added (in the fresh listing)
+PASS  approved items each got a P7 outcome
+PASS  the 8 items I refused are refused with my decision as the reason
+PASS  the 34 items in batches 2-5 stay pending (not added)
+PASS  requests: the gate counted 2 (budget 14)
+PASS  requests: the observer saw 2 urllib requests, equal to the gate's count
+PASS  requests: every request was GET
+PASS  requests: every URL is on the JS4 path allow-list
+PASS  requests: anthropic listing requested 1 time(s) (at most 2)
+PASS  requests: openai listing requested 1 time(s) (at most 2)
+PASS  requests: 0 Anthropic single-posting lookup(s) (at most 10)
+PASS  connections: 2, all HTTPS to an allowed host on port 443
+PASS  wire: 2 request lines sent, all 'GET /...'
+INFO  request  2026-12-13T00:50:48Z  GET https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true
+INFO  request  2026-12-13T00:50:49Z  GET https://api.ashbyhq.com/posting-api/job-board/openai?includeCompensation=true
+PASS  shortlist: exactly one version written (['approved.v1.json'])
+PASS  shortlist: approved.json is identical to approved.v1.json
+PASS  shortlist: version 1, nothing removed
+PASS  shortlist: entries are exactly the added items ['anthropic:5364804008', 'openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c']
+PASS  shortlist entry anthropic:5364804008: category 'review', item and proposal fingerprints, approval file, number and sha256, P7 live
+PASS  shortlist entry openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c: category 'review', item and proposal fingerprints, approval file, number and sha256, P7 live
+PASS  shortlist: its note says a 'review' entry is not confirmed and not eligible
+PASS  log: the earlier lines are unchanged (append-only)
+INFO  log: new events {"added": 2, "refused": 8, "shortlist version": 1}
+PASS  log: one 'refused' line for each item I refused
+PASS  log: one 'added' line for each added item
+PASS  log: one 'shortlist version' line naming approved.v1.json
+PASS  log: no unexpected events (no duplicate, revocation or removal)
+PASS  unchanged: approvals/prop-js5-live-2026-12-12.1.json
+PASS  unchanged: config/gate.json
+PASS  unchanged: proposals/prop-js5-live-2026-12-12.json
+PASS  unchanged: approvals/ holds only my record
+PASS  unchanged: proposals/
+PASS  unchanged: js1-contract-and-watch (66 files, every byte)
+PASS  unchanged: js2-loop-tools-diff (63 files, every byte)
+PASS  unchanged: js3-filter-tool-score (91 files, every byte)
+PASS  unchanged: js4-plan-evidence-memory (224 files, every byte)
+PASS  unchanged: git status of JS1-JS4 is clean
+PASS  unchanged: no new __pycache__ under yash-s
+
+36 PASS, 0 FAIL
+verify exit=0
