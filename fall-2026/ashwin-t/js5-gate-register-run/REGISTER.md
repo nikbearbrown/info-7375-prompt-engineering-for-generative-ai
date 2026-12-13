@@ -4,6 +4,29 @@
 before 14:07 ET and pasted verbatim by Claude Code (the commit time of this file is the record). The headings, and
 the file list Claude Code gave me to classify, are Claude Code's. Written before the supervised run.
 
+## Version 2 addition: the remaining classifications (after the verification at `56f280f9`)
+
+Below are my own words, typed in chat on 2026-12-13 shortly before 17:00 ET and pasted verbatim by Claude Code,
+after the independent verification found that some files had no classification. Claude Code gave me the list of
+files. Versions 2 and 1 below are unchanged.
+
+| File or folder          | Classification                                         |
+| ----------------------- | ------------------------------------------------------ |
+| Non-raw `runs/` files   | Public, synthetic or personal, depending on the record |
+| `APPROVAL.md`           | Personal                                               |
+| `REGISTER.md`           | Personal                                               |
+| `CONTROLLED-FAILURE.md` | Synthetic and personal                                 |
+| `README.md`             | Public                                                 |
+| `SOURCES.md`            | Public and personal                                    |
+| `SIGNOFF.md`            | Personal                                               |
+| `packet/`               | Public, synthetic and personal                         |
+| `FILTER.md`             | Synthetic                                              |
+| `state/PROVENANCE.md`   | Public                                                 |
+| `agent5/`               | Public                                                 |
+| `tests/`                | Public code and synthetic test data                    |
+
+The same retention period of 30 days after grading applies. Mixed folders will be classified at the individual file level, and personal records will be handled according to the existing privacy and deletion rules.
+
 ## Version 2 (after review findings F11 and F14)
 
 R1, R4 and R5 below are my own words, typed in chat on 2026-12-13 shortly before 14:48 ET and pasted verbatim by
