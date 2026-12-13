@@ -133,8 +133,9 @@
       "record": null,
       "check": "none",
       "expect": [],
-      "in_report": true,
-      "why_unsupported": "G1 checks only that the id is in the Dec 6 snapshot; nothing re-fetches a posting at approval time, so 'live now' has no record."
+      "in_report": false,
+      "why_unsupported": "G1 checks only that the id is in the Dec 6 snapshot; nothing re-fetches a posting at approval time, so 'live now' has no record.",
+      "removed": "2026-12-13 by Rithika: no record supports liveness at approval time (G1 = Dec 6 snapshot membership only)"
     },
     {
       "id": "O2",
