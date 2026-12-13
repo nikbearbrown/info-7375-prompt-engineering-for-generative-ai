@@ -14,7 +14,10 @@
   ([evidence](../evidence/claude-code-cannot-approve-2026-12-13T22-14-58Z/output.txt)). Its limits, both tested: a
   program can open a pseudo-terminal and type the answers, and Python code can call `approve()` directly. It
   proves a terminal, not a person. The two earlier approvals (19:13:11Z, 19:20:56Z) were typed by Claude Code at
-  my instruction, before this change, and stay as recorded.
+  my instruction, before this change, and stay as recorded. After it, I ran a fresh live collection and typed
+  the approval myself: the first proposal (`be88c1b7…`) expired unapproved after three refused attempts (a
+  10-character prefix, another form of my name, then the 30-minute expiry); the next (`d43c88be…`) I approved at
+  23:05:41Z, 125.8 seconds after the prompt, and released after a live recheck (23:05:59Z).
 - **The log:** [approvals/gate-log.jsonl](../approvals/gate-log.jsonl), append-only: every show, approval,
   refusal and release.
 - **What happens when one posting changes:** [the PLANTED change demo](../evidence/fingerprint-change-8041054003-2026-12-13T19-25-20Z/change-result.json):

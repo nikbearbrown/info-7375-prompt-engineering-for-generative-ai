@@ -31,8 +31,8 @@ they appear (`eval/`, `failure/`, `evidence/`).
     `agent5/claimcheck.py`, `tests/test_failure.py`, `tests/test_claimcheck.py`, the F9 fix, the R5 location
     deferral, `__main__.py` changes, and small fixes (`f1176bef`, `7ef88450`).
 - **Ashwin did not write code or tests.** He ran the suite himself on 2026-12-13 at `6fa98d85` (73 tests, OK;
-  `evidence/tests-run-by-ashwin-2026-12-13/output.txt`), and he ran the live collections, both `gate show`
-  commands, the SIMULATED trigger and the live release.
+  `evidence/tests-run-by-ashwin-2026-12-13/output.txt`), and he ran the live collections, every `gate show`
+  command, the SIMULATED trigger, both live releases, and typed the third approval himself (23:05:41Z).
 
 ## Words and judgments
 
@@ -47,7 +47,7 @@ they appear (`eval/`, `failure/`, `evidence/`).
 | `eval/MY-FINDINGS.md` | Ashwin, verbatim |
 | `packet/audit-note.md` §1 predictions, §3 rulings and the F12 correction, the R5 decision, §5 Gap Account | Ashwin, verbatim; Claude Code gave a one-line summary of each finding |
 | `packet/transfer-reflection.md` decision and transfer | Ashwin, verbatim |
-| Approval statements in `approvals/gate-log.jsonl` | Ashwin. Claude Code ran both `approve` commands at his instruction, with his statements unchanged |
+| Approval statements in `approvals/gate-log.jsonl` | Ashwin. Claude Code ran the first two `approve` commands (19:13:11Z, 19:20:56Z) at his instruction, with his statements unchanged; Ashwin typed the third himself at his own terminal (23:05:41Z), after `gate approve` became interactive-only |
 | `FRICTIONAL.md` entries | Ashwin, verbatim; Claude Code added only date lines and evidence pointers |
 | `SIGNOFF.md` | Ashwin |
 | `README.md`, `SOURCES.md`, `state/PROVENANCE.md`, packet documents 1–8, `packet/README.md`, `packet/LINKS-READ.md` (Claude Code's part), `claims/claims.json`, `review/…/README.md`, the questions Claude Code asked | Claude Code |

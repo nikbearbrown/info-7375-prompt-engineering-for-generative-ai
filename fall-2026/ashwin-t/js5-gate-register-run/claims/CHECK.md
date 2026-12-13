@@ -14,6 +14,7 @@ Written by `python3 -m agent5 claimcheck` from `claims/claims.json`. Each suppor
 | C8 | An approval of the first proposal, fingerprint 3236ffbc..., was recorded under the name Ashwin Thankachan at 19:13:11Z, with his statement. The record holds the name given to the command, not an authenticated identity (F12); Claude Code ran the command at Ashwin's instruction. | **supported** | `approvals/gate-log.jsonl` | 1 matching event(s) |
 | C9 | The SIMULATED 404 at the pre-release check was caught: the fingerprint still matched, release exited 2, nothing was released. | **supported** | `failure/simulated-404-8041054003-2026-12-13T19-13-34Z/trigger-result.json` | all found |
 | C10 | The trigger left the real gate log unchanged (same sha256) and the real run folder with the same number of files. The original trigger did not compare each file's content hash; that comparison was added later (F9, 74949cfe) and the saved trigger was not rerun with it. | **supported** | `failure/simulated-404-8041054003-2026-12-13T19-13-34Z/trigger-result.json` | all found |
+| C19 | After gate approve became interactive-only, Ashwin approved proposal d43c88be... at 23:05:41Z from a terminal, 125.8 seconds after the prompt. The record shows a terminal, not a person. | **supported** | `approvals/gate-log.jsonl` | 1 matching event(s) |
 | C11 | Recovery needed a new proposal (fingerprint fc3984e4...) and a new approval (19:20:56Z). | **supported** | `approvals/gate-log.jsonl` | 1 matching event(s) |
 | C12 | Every released posting was rechecked live at release (HTTP 200) and matched the approved proposal. | **supported** | `runs/2026-12-13T19-14-09Z-live/release-2026-12-13T19-21-31Z/release-result.json` | all found |
 | C13 | Changing one posting's pay text (PLANTED, in a copy) refused the old yes at approve and at release. | **supported** | `evidence/fingerprint-change-8041054003-2026-12-13T19-25-20Z/change-result.json` | all found |
@@ -41,6 +42,7 @@ graph LR
   C8["C8 supported"] --> R6["approvals/gate-log.jsonl"]
   C9["C9 supported"] --> R7["failure/simulated-404-8041054003-2026-12-13T19-13-34Z/trigger-result.json"]
   C10["C10 supported"] --> R7["failure/simulated-404-8041054003-2026-12-13T19-13-34Z/trigger-result.json"]
+  C19["C19 supported"] --> R6["approvals/gate-log.jsonl"]
   C11["C11 supported"] --> R6["approvals/gate-log.jsonl"]
   C12["C12 supported"] --> R8["runs/2026-12-13T19-14-09Z-live/release-2026-12-13T19-21-31Z/release-result.json"]
   C13["C13 supported"] --> R9["evidence/fingerprint-change-8041054003-2026-12-13T19-25-20Z/change-result.json"]

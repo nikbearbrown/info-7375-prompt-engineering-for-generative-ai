@@ -64,11 +64,11 @@ result first. Rerunning `eval` (v1) in a copy uses today's fixed gate, so it doe
 | 18:56:41 | **LIVE** collection (first JS5 run) | Ashwin | exit 0; klaviyo 126, hubspotjobs 51; 1 kept of 177 | `runs/2026-12-13T18-56-41Z-live/` |
 | before 19:08:35 (commit `c694e370`) | evaluation v1 | Claude Code (subagent) | 11/14 skipped; disagreements P1, P2, E6 | `eval/RESULT.md` |
 | 19:09:17 | gate show | Ashwin | `3236ffbc…`, approvable | `approvals/gate-log.jsonl` |
-| 19:13:11 | gate approve | Claude Code, at my instruction, my statement | approved | same |
+| 19:13:11 | gate approve (old flag form) | Claude Code, at my instruction, my statement | approved | same |
 | 19:13:34 | **SIMULATED** 404 trigger | Ashwin | caught; release blocked | `failure/…/trigger-result.json` |
 | 19:14:09 | **LIVE** recovery collection | Ashwin | exit 0; same counts | `runs/2026-12-13T19-14-09Z-live/` |
 | 19:20:04, 19:20:14 | gate show (twice) | Ashwin | `fc3984e4…` | `approvals/gate-log.jsonl` |
-| 19:20:56 | gate approve | Claude Code, at my instruction, my statement | approved | same |
+| 19:20:56 | gate approve (old flag form) | Claude Code, at my instruction, my statement | approved | same |
 | 19:21:31 | gate release (**LIVE** recheck) | Ashwin | HTTP 200, unchanged; 1 posting released | `runs/2026-12-13T19-14-09Z-live/released-shortlist.md` |
 | 19:24:59–19:28:26 | Claude review of the folder at `11ab4839` | Claude Code started it | 15 findings | `review/2026-12-13-claude-review/` |
 | 19:25:20 | **PLANTED** change demo | Claude Code | old yes refused at approve and release | `evidence/fingerprint-change-…/` |
@@ -78,6 +78,13 @@ result first. Rerunning `eval` (v1) in a copy uses today's fixed gate, so it doe
 | 22:02:28 | full test suite at `e351de9f` | Ashwin | 75 tests OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-13-final/output.txt` |
 | 22:14:58 | `gate approve` from Claude Code's own shell, after the interactive-only change (`b64f0c50`) | Claude Code | refused: no terminal; logged | `evidence/claude-code-cannot-approve-2026-12-13T22-14-58Z/output.txt` |
 | 22:16:23 | **PLANTED** attention-budget demo | Claude Code | 9 kept, 5 reviewed, 4 deferred; real run unchanged | `evidence/attention-overflow-8-2026-12-13T22-16-23Z/` |
+| 22:20:40 | **LIVE** collection | Ashwin, in his own terminal | exit 0; klaviyo 126, hubspotjobs 51; 1 kept of 177 | `runs/2026-12-13T22-20-40Z-live/` |
+| 22:21:18 | gate show | Ashwin | `be88c1b7…`, approvable; expires 22:51:18 | `approvals/gate-log.jsonl` |
+| 22:22:55, 23:00:34, 23:01:17 | gate approve (interactive) | Ashwin | refused: 10 of 12 prefix characters; name "Ashwin Sunil Thankachan"; expired. Nothing approved | same |
+| 23:01:39 | **LIVE** collection | Ashwin | exit 0; same counts; 1 kept of 177 | `runs/2026-12-13T23-01-39Z-live/` |
+| 23:03:22 | gate show | Ashwin | `d43c88be…`, approvable | `approvals/gate-log.jsonl` |
+| 23:05:41 | gate approve, **typed by Ashwin** at an interactive terminal (`/dev/ttys000`), 125.8 s from prompt to APPROVE | Ashwin | approved | same |
+| 23:05:59 | gate release (**LIVE** recheck) | Ashwin | unchanged; 1 posting released | `runs/2026-12-13T23-01-39Z-live/released-shortlist.md` |
 | commit `6ccef853` | skip split on both live runs | Claude Code | filter skipped 176/177, gate 0; gate content rules match 0/177 | `evidence/skip-split-*.md` |
 
 Also: at about 19:19 Claude Code ran `gate show RUN_ID` (a placeholder) once to test a fix; the "not yet" line it
