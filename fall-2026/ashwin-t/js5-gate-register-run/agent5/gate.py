@@ -350,9 +350,12 @@ def interactive_approve(root: Path, run_id: str, ask=input, is_tty=None, clock=t
         name = ask("Your full name: ").strip()
         typed = ask("Type the first 12 characters of the fingerprint above: ").strip()
         if typed != fp[:12]:
+            why = (f"A3: the typed prefix {typed!r} has {len(typed)} characters; 12 are needed"
+                   if fp.startswith(typed) and typed else
+                   f"A3: the typed fingerprint prefix {typed!r} is not the proposal shown")
             _log(root, {"event": "approve-refused", "run_id": run_id, "fingerprint": fp, "approver": name,
-                        "why": f"A3: the typed fingerprint prefix {typed!r} is not the proposal shown"}, now or _now())
-            print("refused: the typed fingerprint prefix does not match the proposal shown (A3)")
+                        "why": why}, now or _now())
+            print(f"refused: {why}")
             return 2
         statement = ask("Your approval statement, in your own words: ").strip()
         confirm = ask("Type APPROVE to record this yes (anything else cancels): ").strip()

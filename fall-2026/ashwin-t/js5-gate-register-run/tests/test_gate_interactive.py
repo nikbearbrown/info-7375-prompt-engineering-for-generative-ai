@@ -56,6 +56,13 @@ class Interactive(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertEqual(self.approved(), [])
 
+    def test_a_too_short_prefix_says_so(self):
+        rid, fp = self.ready()
+        code, out = self.run_it(rid, [ME, fp[:10], "yes", "APPROVE"])
+        self.assertEqual(code, 2)
+        self.assertIn("has 10 characters; 12 are needed", out)
+        self.assertEqual(self.approved(), [])
+
     def test_another_name_is_refused(self):
         rid, fp = self.ready()
         code, _ = self.run_it(rid, ["Supriya Sharma", fp[:12], "yes", "APPROVE"])
