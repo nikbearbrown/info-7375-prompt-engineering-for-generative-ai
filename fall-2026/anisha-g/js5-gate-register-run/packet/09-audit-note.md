@@ -32,16 +32,26 @@
 ### My judgments
 *For each finding: **genuine** or **false positive**, and why, in my words. A finding can be partly genuine.*
 
-1.
-2.
-3.
-4.
-5.
-6.
-7.
-8.
-9.
-10.
+1. Partly genuine, the proposal came from all 1,717 postings, but the must-skip check only covers the 20 jobs I labelled.
+
+2. Genuine, 20 postings are a small sample and skipping everything would give 90% agreement.
+
+3. Genuine, the checker should also check how old the live record is.
+
+4. Partly genuine, the recovered shortlist was the same as the original approved list, but the live claim should include the time.
+
+5. Genuine, anyone can type my name because there is no identity verification.
+
+6. Genuine, the citizenship fix could miss a real work authorization requirement.
+
+7. Genuine, Nadia is fictional, so the student office can only provide general guidance.
+
+8. Partly genuine, the policy blocks apply, login, messaging and email, but there is no code to prevent storing another person's data.
+
+9. Genuine, we checked email addresses but not people's names, and the register may be incomplete.
+
+10. Partly genuine, checking saved logs is not the same as running the tests again, but the commit history confirms that my labels were frozen before the evaluation.
 
 ## 4. Gap Account: what a reviewer of this kind could never reach
 *Filled after the review: what could Claude, reading my files, never see or know?*
+The reviewer can read my files and results, but it cannot know what I was thinking while making decisions or how much I actually understood. It cannot know why I accepted or rejected certain suggestions unless I wrote down my reasons. It also cannot know Nadia's actual needs because she is fictional.
