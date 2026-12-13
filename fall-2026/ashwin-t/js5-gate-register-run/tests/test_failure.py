@@ -1,0 +1,41 @@
+"""The SIMULATED controlled-failure trigger (CONTROLLED-FAILURE.md F3) on SEEDED fixture runs. No network."""
+import json
+import unittest
+from datetime import timedelta
+
+from agent5 import failure, gate
+from agent5.canon import file_hash
+from tests import test_gate
+
+
+class Trigger(unittest.TestCase):
+    G = test_gate.Gate
+    setUp, tearDown, make, show, approve, fp = G.setUp, G.tearDown, G.make, G.show, G.approve, G.fp
+
+    def test_simulated_404_blocks_release_and_leaves_the_real_project_alone(self):
+        self.make("f-seeded")
+        fp = self.fp("f-seeded")
+        self.assertEqual(self.show("f-seeded"), 0)
+        self.assertEqual(self.approve("f-seeded", fp), 0)
+        log_before = file_hash(self.root / gate.LOG)
+        code = failure.trigger(self.root, "f-seeded", job_id="8000", now=self.t0 + timedelta(minutes=2),
+                               scope_date=self.sd)
+        self.assertEqual(code, 0)
+        out = next((self.root / "failure").iterdir())
+        res = json.loads((out / "trigger-result.json").read_text())
+        self.assertIn("SIMULATED", res["label"])
+        self.assertTrue(res["fingerprint_still_matches_approval"])   # F5: a valid fingerprint ...
+        self.assertEqual(res["release_exit_code"], 2)                 # ... and a blocked release
+        self.assertFalse(res["released_shortlist_written"])
+        self.assertEqual(res["release_result"]["changes"][0]["fields"], ["availability"])
+        self.assertTrue(res["real_project_untouched"])
+        self.assertEqual(file_hash(self.root / gate.LOG), log_before)
+        self.assertFalse((self.root / "runs/f-seeded/released-shortlist.md").exists())
+
+    def test_refuses_without_a_gate_log(self):
+        self.make("g-seeded")
+        self.assertEqual(failure.trigger(self.root, "g-seeded", job_id="8000", scope_date=self.sd), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
