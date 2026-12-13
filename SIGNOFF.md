@@ -36,7 +36,8 @@
 
   For the second controlled failure, I wrote the prediction based on my understanding and findings from the first controlled failure
   and Claude committed it before the trigger (edff943). I ran the recovery myself, in my own terminal (7b2abb7). The
-  prediction-by-prediction comparison with the records was written by me based on my terminal output results.
+  prediction-by-prediction comparison with the records was written by me based on the records Claude showed me and my own terminal
+  output.
   The decision in DECISION.md (narrow) is mine based on the results I saw. The Gap Account is written by me based on the findings i ran
   in my terminal.
 - **By a test written before Claude's code:** each JS5 change has a "Test first" commit before the code it tests, for example
