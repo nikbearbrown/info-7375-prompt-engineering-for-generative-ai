@@ -1,5 +1,7 @@
 # FRICTIONAL — honest log
 
+Ethan Gomes · INFO 7375 · 2026-12-12
+
 With JS5, I stuck to the same approach I'd used from JS2 through JS4 and set the rules before writing anything else. I committed APPROVAL.md before any of the gate code existed, although Claude drafted it based on my answers, just like it had drafted PLAN.md for JS4. Building the gate turned out to be the easy part. What really took effort was keeping the record accurate while the rules kept shifting underneath it, and then being upfront about whose work that record actually reflects.
 
 A few moments stand out. The first version of the gate broke my own sponsorship rule, and I caught it. When I tried to trick my own agent, 4 out of 6 attempts got past it on the first try. A fresh reviewer flagged 20 issues, two of which were genuine bugs. Then my JS4 grade pointed out that I had let Claude verify the reviewer's findings and draft my prediction, and I realized I'd been doing the same thing in JS5. So I went through all 20 findings myself and wrote a second prediction completely in my own words. That prediction ended up uncovering a bug that had been sitting in the code since JS2. In this log, I walk through each of these moments along with the decisions, commits and tests behind them.

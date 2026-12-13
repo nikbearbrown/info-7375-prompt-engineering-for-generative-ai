@@ -1,5 +1,7 @@
 # DECISION.md — the decision and the transfer reflection
 
+Ethan Gomes · INFO 7375 · 2026-12-12
+
 ## The decision
 
 **Narrow.** For my own use of this agent, I would not ship it as it is, but I would not stop or defer it either.

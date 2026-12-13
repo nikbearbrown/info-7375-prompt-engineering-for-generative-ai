@@ -1,5 +1,7 @@
 # Sign-off — Job-Search Agent 5
 
+Ethan Gomes · INFO 7375 · 2026-12-12
+
 **Checked:** which properties, by which of my own tests
 
 | Property | Test(s) or evidence |
