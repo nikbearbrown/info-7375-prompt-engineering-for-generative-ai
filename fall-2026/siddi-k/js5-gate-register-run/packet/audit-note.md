@@ -46,3 +46,29 @@ positives."
 > | Incomplete personal code review | Document honestly | Passing tests cannot substitute for my own understanding of the implementation. |
 >
 > I would prioritize problems affecting approval integrity and evidence accuracy.
+
+## 6. Sign-off (Siddi, 10:10 ET; working version)
+
+The first three lines were pasted; the last line was typed directly. Verbatim:
+
+```text
+Sign-off — Job-Search Agent 5
+Checked:      I reviewed the supplied comparisons for Radar and Revenue, the reported baseline results, the
+              controlled-failure outcome, the recovery results, the evaluation set and the filter v1.2 impact
+              report. The recorded automated results include 24 gate-related tests, 32 filter tests, five
+              evaluation cases and 69 packet-link checks.
+How:          I used the supplied evidence comparisons and AI-assisted analysis. Claude performed code changes,
+              test execution and fingerprint recomputation. ChatGPT assisted with interpreting results and
+              drafting recommendations. I am not claiming that I independently executed every test.
+Cleared by:   The approval records identify Siddi Kommuri as the approver for the original proposal and the
+              rebuilt seeded proposal. The recorded approval reasoning was AI-assisted. Claude and ChatGPT were
+              not authorized human approvers.
+Not checked:  (pending: Siddi)
+Not claiming: (pending: Siddi)
+Signed or withheld: Withheld pending my final personal review and confirmation — Siddi Kommuri, December 13, 2026.
+```
+
+*Claude's note (10:12 ET), for Siddi to correct in Siddi's own words:* the test counts differ from the record. At
+10:10 ET there were 32 tests in total (`evidence/tests-latest.txt`): 18 in `tests/test_gate.py`, 6 in
+`tests/test_fingerprint_check.py`, 8 in `tests/test_years_gate.py`. "24" was the total at 09:06, before the years
+tests existed.
