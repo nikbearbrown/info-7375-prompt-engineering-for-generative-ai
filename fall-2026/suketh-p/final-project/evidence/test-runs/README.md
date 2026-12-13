@@ -9,3 +9,5 @@ Each log starts with the exact command, run from this folder, followed by its ou
 | [2026-12-13-policy-GREEN.txt](2026-12-13-policy-GREEN.txt) | Task 3: the whole suite, after the boards and the network policy | 66 tests, OK |
 | [2026-12-13-collect-RED.txt](2026-12-13-collect-RED.txt) | Task 4: `tests/test_fp_collect.py`, before `fineprint/collect.py` and `fineprint/__main__.py` existed | 1 error (ImportError), as expected |
 | [2026-12-13-collect-GREEN.txt](2026-12-13-collect-GREEN.txt) | Task 4: the whole suite, after the capture command | 76 tests, OK |
+| [2026-12-13-exposure-RED.txt](2026-12-13-exposure-RED.txt) | Task 5: `tests/test_fp_exposure.py`, before `fineprint/exposure.py` existed | 1 error (ModuleNotFoundError), as expected |
+| [2026-12-13-exposure-GREEN.txt](2026-12-13-exposure-GREEN.txt) | Task 5: the whole suite, after the seen-postings list | 82 tests, OK |
