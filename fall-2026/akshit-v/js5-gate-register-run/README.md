@@ -119,4 +119,4 @@ python -B scripts/check_links.py                         # every packet link ope
 - That the gate stops a determined person. It stops a changed shortlist and a process without a terminal; it does not stop someone typing at my keyboard.
 - That anything was learned across days, or that Claude's readings are right because they agreed with themselves.
 
-**Signed or withheld:** ____________ (name, date)
+**Signed or withheld:** Akshit Verma, 12/13/2026 (name, date)
