@@ -96,7 +96,28 @@ def decide(posting, liveness, cfg=None, skills=None):
             "detail": f"score {rec['score']}", "filter": rec}
 
 
-def run(entries, raw_index, liveness, cfg=None, skills=None):
+def gate_layer(posting, filter_decision, gate_config=None):
+    """Second layer: the approval gate's item rules (APPROVAL.md sections 4-5)
+    on a posting the filter kept. Status is "open" by ASSUMPTION for every
+    posting the liveness record does not call gone: the agent has no other
+    status signal (a seeded posting has no liveness record at all).
+    Returns (gate, reasons): gate is "refuse" (skipped), "escalate"/"defer"
+    (held: not approvable), or "pass"."""
+    from agent import approval
+    if filter_decision["agent_decision"] != "kept":
+        return "not reached", []
+    item = {"url": posting.get("key"), "status": "open",
+            "location": "; ".join(posting.get("locations") or []),
+            "description": posting.get("text") or ""}
+    found = approval.item_findings(item, gate_config or approval.load_config())
+    kinds = [k for k, _ in found]
+    for k in ("refuse", "escalate", "defer"):
+        if k in kinds:
+            return k, [r for _, r in found]
+    return "pass", []
+
+
+def run(entries, raw_index, liveness, cfg=None, skills=None, gate_config=None):
     rows = []
     for e in entries:
         if e.get("label") not in ("skip", "fit"):
@@ -104,7 +125,12 @@ def run(entries, raw_index, liveness, cfg=None, skills=None):
         posting, where = posting_for(e, raw_index)
         d = decide(posting, liveness, cfg, skills)
         agent_says = "skip" if d["agent_decision"] == "skipped" else "fit"
-        rows.append({"id": e["id"], "source": e["source"], "from": where,
+        gate, gate_reasons = gate_layer(posting, d, gate_config)
+        final = ("skipped" if d["agent_decision"] == "skipped" or gate == "refuse"
+                 else "held" if gate in ("escalate", "defer") else "kept")
+        rows.append({"gate": gate, "gate_reasons": gate_reasons, "final": final,
+                     "final_match": (final == "skipped") == (e["label"] == "skip"),
+                     "id": e["id"], "source": e["source"], "from": where,
                      "key": posting.get("key"),
                      "title": posting.get("title", ""),
                      "category": e.get("category", ""),
@@ -121,6 +147,16 @@ def run(entries, raw_index, liveness, cfg=None, skills=None):
         "false_skips": [r["id"] for r in rows
                         if r["label"] == "fit" and r["agent_decision"] == "skipped"],
         "seeded": sum(r["source"] == "seeded" for r in rows),
+        "with_gate": {
+            "skipped": sum(r["final"] == "skipped" for r in rows),
+            "held": sum(r["final"] == "held" for r in rows),
+            "skip_rate": (round(sum(r["final"] == "skipped" for r in rows) / n, 4)
+                          if n else None),
+            "false_keeps": [r["id"] for r in rows
+                            if r["label"] == "skip" and r["final"] != "skipped"],
+            "false_skips": [r["id"] for r in rows
+                            if r["label"] == "fit" and r["final"] == "skipped"],
+        },
         "duplicate_check": DUPLICATE_NOTE,
     }
     return {"rows": rows, "totals": totals}
@@ -138,14 +174,25 @@ def to_md(result, set_path="eval/set.json"):
            f"{', '.join(t['false_keeps']) or 'none'}",
            f"- false skips (labelled fit, agent skipped): "
            f"{', '.join(t['false_skips']) or 'none'}", "",
-           "| id | source | posting | category | label | agent | rule | match |",
-           "|---|---|---|---|---|---|---|---|"]
+           "**With the approval gate as a second layer** (APPROVAL.md sections 4-5 "
+           "phrase rules on what the filter kept; status assumed open unless the "
+           "liveness record says gone):", "",
+           f"- skipped (filter reject or gate refuse): {t['with_gate']['skipped']} -> "
+           f"skip rate {t['with_gate']['skip_rate']:.0%}" if t['with_gate']['skip_rate'] is not None else "- n/a",
+           f"- held by the gate (escalate / not yet, so not approvable): {t['with_gate']['held']}",
+           f"- false keeps (labelled skip, not skipped): "
+           f"{', '.join(t['with_gate']['false_keeps']) or 'none'}",
+           f"- false skips (labelled fit, skipped): "
+           f"{', '.join(t['with_gate']['false_skips']) or 'none'}", "",
+           "| id | source | posting | category | label | filter | rule | gate | final | match (final) |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
     for r in result["rows"]:
         src = "**seeded**" if r["source"] == "seeded" else f"raw ({r['from']})"
         title = r["title"].replace("|", "\\|")
         out.append(f"| {r['id']} | {src} | `{r['key']}` {title} | "
                    f"{r['category']} | {r['label']} | {r['agent_decision']} | "
-                   f"{r['rule']} | {'yes' if r['match'] else '**no**'} |")
+                   f"{r['rule']} | {r['gate']} | {r['final']} | "
+                   f"{'yes' if r['final_match'] else '**no**'} |")
     return "\n".join(out) + "\n"
 
 

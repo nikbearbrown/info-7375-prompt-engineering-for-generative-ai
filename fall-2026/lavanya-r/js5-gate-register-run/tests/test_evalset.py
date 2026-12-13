@@ -137,3 +137,34 @@ class TestEvalSet(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+GATE_CFG = {"refuse_phrases": ["U.S. citizens only"], "yes_phrases": ["will sponsor"],
+            "escalate_phrases": ["visa sponsorship may be available"],
+            "defer_phrases": ["U.S. work authorization required"]}
+
+
+class TestGateLayer(unittest.TestCase):
+    def _one(self, extra, label):
+        p = dict(GOOD, text=GOOD["text"] + extra)
+        res = evalset.run([entry("g", label, source="seeded", pid="9", posting=p)],
+                          None, {}, gate_config=GATE_CFG)
+        return res["rows"][0], res["totals"]["with_gate"]
+
+    def test_gate_refuse_phrase_turns_a_filter_keep_into_a_skip(self):
+        row, t = self._one("U.S. citizens only.", "skip")
+        self.assertEqual((row["agent_decision"], row["gate"], row["final"]),
+                         ("kept", "refuse", "skipped"))
+        self.assertEqual((t["skipped"], t["false_keeps"]), (1, []))
+
+    def test_yes_phrase_passes_and_no_mention_is_held_not_skipped(self):
+        row, _ = self._one("We will sponsor.", "fit")
+        self.assertEqual((row["gate"], row["final"]), ("pass", "kept"))
+        row, t = self._one("", "fit")
+        self.assertEqual((row["gate"], row["final"]), ("escalate", "held"))
+        self.assertEqual((t["held"], t["false_skips"]), (1, []))
+
+    def test_filter_reject_never_reaches_the_gate(self):
+        res = evalset.run([entry("s", "skip", source="seeded", pid="8", posting=SENIOR)],
+                          None, {}, gate_config=GATE_CFG)
+        self.assertEqual(res["rows"][0]["gate"], "not reached")
