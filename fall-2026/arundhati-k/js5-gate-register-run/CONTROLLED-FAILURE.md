@@ -23,7 +23,7 @@ mistake (JS4 lesson: a model's reading is not a check on itself).
 - The check verifies the live posting today.
 - The gate blocks the action if the posting is unavailable or the approval is no longer valid.
 
-## Casebook (filled in after the trigger, 2026-12-11; facts compiled by Claude from the logs, observation in field 5 is Arundhati's)
+## Casebook (filled in after the trigger, 2026-12-11; facts compiled by Claude from the logs, observation in field 5 is Arundhati's; she confirmed Claude's wording of it on 2026-12-13)
 
 1. **prediction recorded before execution — commit:** `3f6c3e4e` (14:19 ET). Gate code `efef9061` (14:24) came after it.
    Trigger run 14:34 ET.

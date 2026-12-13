@@ -11,7 +11,7 @@
 > - Northeastern Data Classification Matrix: https://uds.northeastern.edu/wp-content/uploads/Data-Classification-Matrix-Home.pdf
 > - Policy 702: https://policies.northeastern.edu/policy702/
 >
-> Opened by me in my browser: **[ARUNDHATI — yes/no, and one thing you saw on the page]**
+> Opened by me in my browser: **yes** (Arundhati, 2026-12-13: "yes to all"; no detail of what was on the page was given)
 
 ## 1. Data
 
