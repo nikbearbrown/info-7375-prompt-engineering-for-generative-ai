@@ -2,7 +2,7 @@
 
 **Provenance:**
 - This is Siddi's prediction, adapted from a draft by another AI assistant (pasted at about 06:22 ET). Siddi sent it in first person at about 06:24 ET and chose this header.
-- One phrase was changed on Siddi's choice (06:27 ET), so that the failure happens in the supervised run rather than on a test shortlist: "create a test shortlist, approve it" became "approve today's real proposal".
+- One phrase was changed on Siddi's choice (06:25 ET), so that the failure happens in the supervised run rather than on a test shortlist: "create a test shortlist, approve it" became "approve today's real proposal".
 - It was committed before today's supervised run started. The trigger, the check's output and the recovery are recorded below it later.
 
 ## Prediction (written before the run)
