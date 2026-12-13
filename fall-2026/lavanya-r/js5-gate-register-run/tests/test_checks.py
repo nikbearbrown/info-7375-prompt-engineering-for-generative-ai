@@ -72,3 +72,25 @@ class TestChecks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAshbyWorkplaceType(unittest.TestCase):
+    """JS5: JS4 left 'hybrid' unchecked; Ashby states workplaceType."""
+    PA = {"ats": "ashby", "locations": ["Mountain View", "San Francisco"],
+          "is_remote": True}
+    RAW = {"workplaceType": "Hybrid"}
+
+    def test_not_stated_is_withdrawn_when_ashby_states_hybrid(self):
+        verdict, why = checks.c3(claim("remote", "not_stated"), self.PA, self.RAW)
+        self.assertEqual(verdict, "withdrawn")
+        self.assertIn("Hybrid", why)
+
+    def test_hybrid_checked_and_remote_withdrawn_despite_isRemote_true(self):
+        self.assertEqual(checks.c3(claim("remote", "hybrid"), self.PA, self.RAW)[0],
+                         "checked")
+        self.assertEqual(checks.c3(claim("remote", "remote"), self.PA, self.RAW)[0],
+                         "withdrawn")
+
+    def test_no_workplace_type_falls_back_to_old_rule(self):
+        self.assertTrue(checks.c3(claim("remote", "hybrid"), self.PA, {})[0]
+                        .startswith("unchecked"))

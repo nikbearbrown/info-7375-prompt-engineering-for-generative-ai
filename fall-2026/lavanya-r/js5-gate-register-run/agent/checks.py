@@ -97,6 +97,16 @@ def c3(claim, p, raw_job):
         flag = "remote" if p.get("is_remote") else None
     elif p["ats"] == "lever":
         flag = (raw_job or {}).get("workplaceType")
+    # JS5: Ashby's structured workplaceType decides remote/hybrid/onsite, and
+    # a "not_stated" claim is withdrawn when the board does state it.
+    wpt = ((raw_job or {}).get("workplaceType") or "").lower().replace("-", "")
+    if p["ats"] == "ashby" and wpt in ("remote", "hybrid", "onsite"):
+        if val in ("remote", "hybrid", "onsite"):
+            return (("checked" if val == wpt else "withdrawn"),
+                    f"Ashby workplaceType = {raw_job['workplaceType']}")
+        if val == "not_stated":
+            return ("withdrawn", f"claim says not stated, but Ashby "
+                    f"workplaceType = {raw_job['workplaceType']}")
     if any("remote" in l for l in locs):
         flag = flag or "remote (a structured location says Remote)"
     if val == "remote":
@@ -222,6 +232,11 @@ def run(diff_name, *, live_gets=True, out=print, get=None):
         board = f.name.split("-")[1]
         for j in json.loads(gzip.decompress(f.read_bytes())):
             raw_by_key[f"lever/{board}/{j['id']}"] = j
+    # JS5: Ashby jobs carry a structured workplaceType (Remote/Hybrid/OnSite)
+    for f in (ROOT / diff["run"] / "raw").glob("ashby-*http200.body.gz"):
+        board = f.name.split("-")[1]
+        for j in json.loads(gzip.decompress(f.read_bytes())).get("jobs", []):
+            raw_by_key[f"ashby/{board}/{j['id']}"] = j
 
     gone_sig = {}
     for bk, d in diff["boards"].items():
