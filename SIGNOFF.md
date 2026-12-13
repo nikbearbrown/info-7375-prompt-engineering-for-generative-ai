@@ -1,8 +1,5 @@
 # Sign-off — Job-Search Agent 5
 
-> **DRAFT for Ethan.** Claude drafted everything except "By hand" from the records. Ethan writes "By hand", reviews the rest, and
-> signs or withholds.
-
 **Checked:** which properties, by which of my own tests
 
 | Property | Test(s) or evidence |
