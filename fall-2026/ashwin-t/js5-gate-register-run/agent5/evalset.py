@@ -168,6 +168,9 @@ def render(res: dict, labels_text: str) -> str:
 
 def run_eval(root: Path, run_id: str) -> int:
     root = Path(root)
+    if (root / "eval/RESULT.json").exists():   # the saved v1 is the record of the code at c694e370; never overwrite
+        print("refused: eval/RESULT.json exists; earlier results are never overwritten")
+        return 2
     res = evaluate(root, run_id)
     write_json(root / "eval/RESULT.json", res)
     (root / "eval/RESULT.md").write_text(render(res, (root / "eval/LABELS.md").read_text(encoding="utf-8")),

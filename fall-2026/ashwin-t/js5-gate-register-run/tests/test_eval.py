@@ -44,5 +44,22 @@ class Eval(unittest.TestCase):
         self.assertEqual(flt.classify(normalize(no_office, "klaviyo"))["decision"], "REJECT")
 
 
+class EvalV1NoOverwrite(unittest.TestCase):
+    def test_refuses_when_result_exists(self):
+        import io, tempfile
+        from contextlib import redirect_stdout
+        from pathlib import Path
+        from agent5.evalset import run_eval
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "eval").mkdir()
+            (root / "eval/RESULT.json").write_text('{"saved": true}', encoding="utf-8")
+            with redirect_stdout(io.StringIO()):
+                code = run_eval(root, "any-run")
+            self.assertEqual(code, 2)
+            self.assertEqual((root / "eval/RESULT.json").read_text(encoding="utf-8"), '{"saved": true}')
+            self.assertFalse((root / "eval/RESULT.md").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
