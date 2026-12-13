@@ -11,12 +11,14 @@ For each row, fill the 3 columns marked _(me)_:
 |---|---|---|---|---|---|---|
 | 1 | Job boards (Greenhouse, Lever public APIs) | Public job postings from 5 companies, fetched by GET with no login | Fetched live; copies in rows 2–3 | public | During each run | Clear temporary copies |
 | 2 | `data/dec13/raw/` | Raw board responses, 20 MB | My laptop only (`.gitignore`), never on GitHub | public | Until grading is complete | Delete local raw folder |
-| 3 | `data/dec13/corpus_*.jsonl.gz`, `out/` | The postings as parsed: id, title, location, text; and the agent's outputs | This folder, on my laptop and on GitHub | public | Until grading is complete | Delete local and GitHub copies, including history |
-| 4 | `persona/resume.json` | Nadia Okafor, the made-up candidate (example.com email, 555 phone) | This folder, on my laptop and on GitHub | synthetic | Until grading is complete | Delete local and GitHub copies, including history |
-| 5 | `eval/`, `APPROVAL.md`, `REGISTER.md`, `FRICTIONAL.md` | My own labels, decisions and log | This folder, on my laptop and on GitHub |personal | Until grading is complete | Delete local and GitHub copies, including history |
-| 6 | `state/approvals.jsonl` | Who approved what, and when (my name) | This folder, on my laptop and on GitHub |personal | Until grading is complete | Delete approval file and GitHub history |
-| 7 | My Claude Code conversation transcripts | My chats with Claude Code while building this | My laptop only (`~/.claude/`), never in this folder |  personal | Until grading is complete | Delete local conversation transcripts |
+| 3 | `data/dec13/corpus_*.jsonl.gz`, `out/` | The postings as parsed: id, title, location, text; and the agent's outputs | This folder, on my laptop and on GitHub | public | Until grading is complete | Delete from my laptop and request removal from the course repository |
+| 4 | `persona/resume.json` | Nadia Okafor, the made-up candidate (example.com email, 555 phone) | This folder, on my laptop and on GitHub | synthetic | Until grading is complete | Delete from my laptop and request removal from the course repository |
+| 5 | `eval/`, `APPROVAL.md`, `REGISTER.md`, `FRICTIONAL.md` | My own labels, decisions and log | This folder, on my laptop and on GitHub | personal | Until grading is complete | Delete from my laptop and request removal from the course repository |
+| 6 | `state/approvals.jsonl` | Who approved what, and when (my name) | This folder, on my laptop and on GitHub | personal | Until grading is complete | Delete from my laptop and request removal from the course repository |
+| 7 | My Claude Code conversation transcripts | My chats with Claude Code while building this | My laptop only (`~/.claude/`), never in this folder | personal | Until grading is complete | Delete local conversation transcripts |
 | 8 | My real résumé, contacts and job tracker | Not used by this agent | Not in this project | personal | Not collected | Nothing to delete |
+
+I cannot guarantee deletion from GitHub history or other people's copies because I do not control them.
 
 *Facts checked by Claude Code on 2026-12-14: no email addresses appear in the 1,717 posting texts (a regex scan). Names of people inside posting texts were not checked.*
 
@@ -30,7 +32,9 @@ I decide what the agent is allowed to do. Claude Code can help me build and test
 *What must the agent never do? The brief lists: apply, email, message, scrape beyond the allow-list, store another person's data. Add anything else you would forbid, and say how each "never" is enforced (for example: the allow-list in `js4/policy.py` refuses anything but GET to the 2 job-board hosts).*
 
 **My answer:**
-The agent should never apply for jobs, send emails or messages, log into accounts, access websites outside the allow-list or collect private personal data. The policy should allow only GET requests to approved job-board hosts. The gate should also reject approvals from anyone other than me. The agent should not bypass a refusal or automatically approve pending jobs.
+The agent should never apply for jobs, send emails or messages, log into accounts or access websites outside the allow-list. These actions are blocked by js4/policy.py, which only allows GET requests to the two approved job-board hosts and blocks restricted paths.
+
+The agent should never store another person's personal data, but this is my rule and is not enforced by the code. Only I should approve jobs, but the agent checks my typed name without verifying my identity. The gate refuses invalid approvals and leaves pending jobs for human review instead of automatically approving them.
 
 ## 4. People
 *Whose data touches this project (you? Nadia? recruiters named in postings? classmates)? How did each consent? Remember: "simulated people are not consent". How could someone affected (for example, an employer whose posting the agent rejected) contest a result?*
