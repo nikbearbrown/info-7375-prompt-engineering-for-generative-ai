@@ -37,7 +37,8 @@ Cleared by:   me: spec v0.2 for implementation only; NARROW; production approval
 Not checked:  real human authentication of an approval; that any posting is live now;
               real employer sponsorship for the 33 Greenhouse postings; a successful real
               production approval; correctness beyond the tested cases; an independent
-              review of all the code; the controlled-failure recovery by anyone other than Claude.
+              review of all the code; a replay of the controlled failure by me (I reviewed
+              its recovery summary on 2026-12-13 and judged the TEST-only recovery appropriate).
 Not claiming: eligibility, live availability, authentication, independent review, or any
               production-use approval.
 Signed or withheld: WITHHELD — Sreevarshan Sathiyamurthy — December 13, 2026

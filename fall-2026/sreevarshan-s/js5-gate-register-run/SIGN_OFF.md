@@ -54,7 +54,7 @@ The results and their commits are in [TEST_RESULTS.md](TEST_RESULTS.md).
 | The author's review of the findings | On 2026-12-13 the author classified R1–R16 (13 GENUINE, 3 PARTIALLY GENUINE, 0 FALSE POSITIVE). It was based on the summaries and supporting reports, **not** on inspecting every code change or reproducing every defect ([AUTHOR_REVIEW_DECISIONS.md](AUTHOR_REVIEW_DECISIONS.md)) | the author |
 | Planning and drafting help | ChatGPT, for planning, rubric analysis, review assistance and drafting (the author's statement; [SOURCES.md](SOURCES.md)) | AI-assisted |
 
-No check made a network request to a job board. The author has not recorded any other manual test, code review or replay of the controlled-failure recovery.
+No check made a network request to a job board. The author has not recorded any other manual test, code review or replay of the controlled failure. The author's review of the recovery (2026-12-13) was based on its summary.
 
 ## Cleared by
 
@@ -66,7 +66,7 @@ No check made a network request to a job board. The author has not recorded any 
 | Work authorization | Generic work-authorization wording stays unverified and goes to human review (D5.2) | in force |
 | G2 live requests | No further Greenhouse requests authorized (D5.3); the liveness refresh has never run | not authorized |
 | Findings R1–R16 | classified 2026-12-13 (above) | done |
-| Controlled-failure recovery | not specifically reviewed by the author ([CONTROLLED_FAILURE_REVIEW.md](CONTROLLED_FAILURE_REVIEW.md)) | technical review by Claude only |
+| Controlled-failure recovery | the author reviewed the recovery summary on 2026-12-13 and judged the TEST-only recovery technically appropriate. They did not replay it, recompute the fingerprints or inspect every record ([CONTROLLED_FAILURE_REVIEW.md](CONTROLLED_FAILURE_REVIEW.md)) | reviewed (summary-based) |
 | G4 final academic sign-off | **WITHHELD**, 2026-12-13 (below) | done |
 | G5 publishing (course GitHub, Canvas) | not yet authorized | pending |
 

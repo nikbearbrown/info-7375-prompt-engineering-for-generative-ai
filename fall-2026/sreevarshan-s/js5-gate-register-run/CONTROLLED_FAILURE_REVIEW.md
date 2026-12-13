@@ -51,4 +51,29 @@ The Git evidence for this review is in [evidence/git_history_controlled_failure.
 
 **AUTHOR REVIEW: PENDING**
 
-*Update, 2026-12-13.* The author confirmed the general WITHHELD sign-off and the R1–R16 classifications. The author has **not** said they personally replayed or inspected this recovery, so the specific review above stays pending. The technical checks in this file are Claude's.
+*Update, 2026-12-13.* The author confirmed the general WITHHELD sign-off and the R1–R16 classifications. The author has **not** said they personally replayed or inspected this recovery, so the specific review above stays pending. The technical checks in this file are Claude's. *(Kept as written. It was superseded later the same day by the author's review below.)*
+
+## Author's review of the recovery (2026-12-13)
+
+**Reviewer:** Sreevarshan Sathiyamurthy, the author, who is not the agent. **Date:** 2026-12-13.
+
+The author reviewed the controlled-failure recovery summary and agrees that the TEST-only recovery was technically appropriate. Their understanding, as stated:
+
+1. The original TEST approval was bound to a specific proposal fingerprint.
+2. One posting id was replaced while the title stayed the same.
+3. The changed proposal no longer matched the original fingerprint.
+4. The independent checker identified the mismatch.
+5. The gate refused the changed proposal.
+6. The TEST recovery needed a new proposal and a new synthetic approval record.
+7. This was the right recovery for a controlled demonstration, because the original approval must not authorize modified content.
+
+**Limitations the author acknowledged:**
+- the prediction was not completely blind;
+- the trigger ran twice;
+- the Git commits show the recorded order but cannot prove every earlier preparation step;
+- the TEST recovery does not establish real human authentication;
+- rule 16 still blocks production approvals.
+
+**Scope of this review.** The review is based on the recovery summary, the evidence it states and its limitations. The author did not personally replay the controlled failure, independently recompute the fingerprints, or inspect every underlying execution record.
+
+**AUTHOR REVIEW: COMPLETED 2026-12-13 (based on the summary; see scope above)**

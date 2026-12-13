@@ -119,7 +119,7 @@ This updates the table above, which is kept as written.
 
 **Every author-decision field reads PENDING AUTHOR CONFIRMATION.** Nothing in this note says the author judged a finding. *(Written before the author replied. Update, 2026-12-13: the author confirmed the classifications on 2026-12-13: 13 GENUINE (R1–R4, R6, R8–R13, R15, R16), 3 PARTIALLY GENUINE (R5, R7, R14) and 0 FALSE POSITIVE. They based this on the summaries and supporting reports, and did not personally inspect every code change, reproduce every defect or write the tests.)*
 
-The controlled failure has its own technical review, [../CONTROLLED_FAILURE_REVIEW.md](../CONTROLLED_FAILURE_REVIEW.md) (AUTHOR REVIEW: PENDING). The author's general decisions do not include a specific review of the recovery.
+The controlled failure has its own technical review, [../CONTROLLED_FAILURE_REVIEW.md](../CONTROLLED_FAILURE_REVIEW.md) (AUTHOR REVIEW: PENDING). The author's general decisions do not include a specific review of the recovery. *(Update, later on 2026-12-13: the author reviewed the recovery summary and judged the TEST-only recovery technically appropriate, acknowledging its limitations. The review is based on the recovery summary, the evidence it states and its limitations. The author did not personally replay the controlled failure, independently recompute the fingerprints, or inspect every underlying execution record. See the review section in that file.)*
 
 **Independence.**
 - Claude reviewed code Claude wrote, with a Claude subagent. Both share the same model and the same blind spots, so this is not independent human validation.

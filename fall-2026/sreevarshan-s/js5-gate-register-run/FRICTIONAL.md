@@ -119,4 +119,9 @@ These entries were written on 2026-12-13. Where an entry describes something tha
 - **The official assignment text appeared on 2026-12-13.** After the authorized fast-forward pull of the course checkout, the brief and the week 15 assignment page were on disk. Claude read them and found two things:
   - the Part 6 deliverable is "the sign-off in `README.md`", so a sign-off block was added to README.md, with SIGN_OFF.md kept as the full version;
   - Part 3.4 asks for a recovery reviewed by someone other than the agent, which has not happened.
+- **2026-12-13, later: the author's recovery review.**
+  - The author reviewed the controlled-failure recovery summary and judged the TEST-only recovery technically appropriate. This addresses Part 3.4, which asks for review by someone other than the agent.
+  - They acknowledged that the prediction was not blind, that the trigger ran twice, the limits of the Git evidence, that the recovery is not human authentication, and that rule 16 still applies.
+  - They did not replay the failure or recompute the fingerprints.
+  - The "Still open after that" list above is kept as written. The recovery item on it is now closed.
 

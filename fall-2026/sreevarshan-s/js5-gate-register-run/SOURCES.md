@@ -83,5 +83,6 @@ All posting data is public job-board data. No live network request has been made
   - **Confirmed five answers** for the transfer reflection. Claude drafted the reflection's wording from those answers.
   - **Confirmed the final academic sign-off** as WITHHELD for production authorization, under the name Sreevarshan Sathiyamurthy and the date 2026-12-13.
   - **Described ChatGPT's role** as planning, rubric analysis, review assistance and drafting.
-  - **Gave no specific review** of the controlled-failure recovery, gave no formal review of APPROVAL.md v0.3–v0.7 beyond the D1–D5 decisions, and did not accept the proposed register policies. These remain open.
+  - **Gave no specific review** of the controlled-failure recovery, gave no formal review of APPROVAL.md v0.3–v0.7 beyond the D1–D5 decisions, and did not accept the proposed register policies. These remain open. *(Kept as written.)*
+  - Later on 2026-12-13, **reviewed the controlled-failure recovery summary** and judged the TEST-only recovery technically appropriate, acknowledging its limitations. They did not replay it, recompute the fingerprints or inspect every record. Claude wrote the summary and the technical checks.
 - Is the only authorized approver. No approval of any proposal exists. Under NARROW no production record can authorize anything. The final academic sign-off is WITHHELD for production authorization (the author, 2026-12-13).

@@ -10,7 +10,7 @@
 *Claude read both on 2026-12-13, which led to two changes:*
 
 - **The sign-off now also appears in `README.md`**, because the assignment page names "The sign-off in `README.md`" as the Part 6 deliverable.
-- **Part 3.4 is recorded as a risk.** It reads: "The recovery is shown, and someone other than the agent reviewed it (2 pts)".
+- **Part 3.4 was recorded as a risk.** It reads: "The recovery is shown, and someone other than the agent reviewed it (2 pts)". It was addressed later on 2026-12-13 by the author's summary-based review.
 
 *The Chapter 14 and 15 chapter text itself was still not compared. That is a separate limitation.*
 
@@ -58,7 +58,7 @@
 | Independent catcher | VERIFIED | `js5/check_fingerprint.py` (no `js5` imports): exit 0 on the original, exit 1 and `859aa7ea…` on the changed proposal. Rerun on 2026-12-13 |
 | Actual triggered failure | VERIFIED | `output/controlled_failure/run/audit.jsonl`: `refused_by_gate`, `[1, 8, 9, 12]`, nothing written. Replayed by `tests/test_controlled_failure.py` |
 | Observed result | VERIFIED | CONTROLLED_FAILURE.md Part 2: P1–P7 matched; `trace.json` |
-| Reviewed recovery | PARTIALLY VERIFIED (no review by anyone other than the agent) | Recovery shown with a new TEST proposal and record. Claude's technical review is in [CONTROLLED_FAILURE_REVIEW.md](CONTROLLED_FAILURE_REVIEW.md); AUTHOR REVIEW: PENDING |
+| Reviewed recovery | VERIFIED (summary-based) | [CONTROLLED_FAILURE_REVIEW.md](CONTROLLED_FAILURE_REVIEW.md#authors-review-of-the-recovery-2026-12-13): the author, not the agent, reviewed the recovery summary on 2026-12-13 and judged the TEST-only recovery appropriate. They did not replay it or recompute the fingerprints. Claude's technical checks are in the same file |
 
 ## 4. Evidence graph, packet and audit (12)
 

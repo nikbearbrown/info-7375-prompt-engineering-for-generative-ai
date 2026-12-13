@@ -13,7 +13,7 @@
 
 **Still open, because the author has not decided them:**
 
-- a specific review of the controlled-failure recovery ([CONTROLLED_FAILURE_REVIEW.md](CONTROLLED_FAILURE_REVIEW.md));
+- ~~a specific review of the controlled-failure recovery~~. Done later on 2026-12-13: the author reviewed the recovery summary and judged it appropriate ([CONTROLLED_FAILURE_REVIEW.md](CONTROLLED_FAILURE_REVIEW.md#authors-review-of-the-recovery-2026-12-13));
 - a formal review of APPROVAL.md v0.3–v0.7 beyond the D1–D5 policy decisions;
 - the proposed register policies ([REGISTER.md](REGISTER.md) Section 6);
 - authorization to push and submit.
@@ -26,7 +26,7 @@ Status words follow [RUBRIC_AUDIT.md](RUBRIC_AUDIT.md), which has the evidence.
 |---|---|---|---|---|---|---|
 | 1. Approval gate | 14 | APPROVAL.md v0.1–v0.7; `js5/gate.py`, `js5/approval.py`; 22/22 evaluation cases, 17/22 skipped (77.3%) | VERIFIED; the evaluation is PARTIALLY VERIFIED | Claude wrote the expectations and the code; v0.3–v0.7 not formally reviewed | optional | Be ready to explain v0.2 versus later versions |
 | 2. Governance register | 10 | REGISTER.md 1–6 | PARTIALLY VERIFIED | Retention, deletion, contest process and ownership are proposals, not actions taken | optional | Accept them later, or explain they are proposals |
-| 3. Controlled failure | 12 | CONTROLLED_FAILURE.md; CONTROLLED_FAILURE_REVIEW.md; `evidence/git_history_controlled_failure.json` | VERIFIED; "reviewed recovery" PARTIALLY VERIFIED | Part 3.4 requires review by someone other than the agent (2 pts); prediction not blind; ran twice | **recommended** | Read CONTROLLED_FAILURE_REVIEW.md. If you confirm the recovery, tell Claude so it can be recorded before the push |
+| 3. Controlled failure | 12 | CONTROLLED_FAILURE.md; CONTROLLED_FAILURE_REVIEW.md (the author's review, 2026-12-13); `evidence/git_history_controlled_failure.json` | VERIFIED; reviewed recovery VERIFIED (summary-based) | The prediction was not blind; the trigger ran twice; the author's review was summary-based | no | — |
 | 4. Evidence graph, packet, audit | 12 | EVIDENCE_GRAPH.md; `packet/` (10 documents); audit-note; AUTHOR_REVIEW_DECISIONS.md | VERIFIED | Reviewer not independent; the author's judgment rests on summaries | no | — |
 | 5. Decision and transfer reflection | 6 | DECISION.md (NARROW); packet/transfer-reflection.md (the author's answers) | VERIFIED | Wording drafted by Claude (disclosed) | no | — |
 | 6. Sign-off | 6 | the sign-off block in README.md (the assignment's location) and SIGN_OFF.md; WITHHELD, with name and date | VERIFIED | — | no | — |
@@ -123,11 +123,11 @@ Do not report the submission as done until Canvas shows it as submitted.
 ## Remaining deficiencies (genuine)
 
 0. **From the official assignment text, read on 2026-12-13.**
-   - **Part 3.4** asks that "someone other than the agent" review the recovery. Only Claude has reviewed it, so up to 2 points are at risk. If the author reads [CONTROLLED_FAILURE_REVIEW.md](CONTROLLED_FAILURE_REVIEW.md) and confirms the recovery, record it as their review.
+   - **Part 3.4** asks that "someone other than the agent" review the recovery. *Resolved later on 2026-12-13:* the author reviewed the recovery summary. The remaining limit is that the review was based on the summary, not a replay.
    - **The sign-off template** asks for "my own tests" and "a test I wrote before reading Claude's code". The author wrote no tests, and the sign-off says so honestly.
    - **The brief** asks the agent to "respect each site's terms of use". The ATS terms of service were never checked (REGISTER.md 4).
 
-1. The controlled-failure recovery has Claude's technical review but no specific review by the author.
+1. The author's review of the controlled-failure recovery (2026-12-13) was based on its summary, without a replay or recomputation.
 2. The author's classification of findings is based on summaries. The review itself was by Claude, so it is not independent.
 3. The Chapter 14 and 15 text was never compared with the register and packet. This is separate from the official requirements, which were checked.
 4. Claude wrote both the expected outcomes and the code.
