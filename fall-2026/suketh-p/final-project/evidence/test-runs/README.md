@@ -5,3 +5,5 @@ Each log starts with the exact command, run from this folder, followed by its ou
 | Log | Step | Result |
 |---|---|---|
 | [2026-12-13-carried-baseline.txt](2026-12-13-carried-baseline.txt) | The carried JS5 tests, before any new code | 55 tests, OK |
+| [2026-12-13-policy-RED.txt](2026-12-13-policy-RED.txt) | Task 3: `tests/test_fp_policy.py`, before `fineprint/boards.py` and `fineprint/policy.py` existed | 1 error (ModuleNotFoundError), as expected |
+| [2026-12-13-policy-GREEN.txt](2026-12-13-policy-GREEN.txt) | Task 3: the whole suite, after the boards and the network policy | 66 tests, OK |
