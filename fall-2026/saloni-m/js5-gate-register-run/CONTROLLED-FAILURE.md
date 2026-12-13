@@ -1,0 +1,70 @@
+# Controlled failure — a posting closes after I approve the shortlist
+
+The casebook format is Chapter 15's eight fields. §0 (the setup) was written by Claude Code on
+2026-12-13 before any trigger. §1 is my prediction, committed before the trigger; the trigger script
+refuses to run until it is committed exactly as written. §2 is copied from the machine record. §3 is
+my review and recovery decision.
+
+## 0. The setup (what could go wrong, and which check is supposed to catch it)
+
+**The failure.** I approve a shortlist. Hours later I export it to my tracker and start applying. In
+between, one posting closed. JS4 already showed that "live" in memory means "was live when observed"
+(two remembered-live postings returned 404 on 2026-12-09). If the export trusted the approval and the
+proposal's liveness records, the tracker would list a dead job as "approved, apply". The report would
+also say "every shortlisted job is live", because the only liveness record it has is from when the
+proposal was made.
+
+**The check that should catch it.** A9 in APPROVAL.md: at the time of use, `js5.act export` re-fetches
+every approved posting through `js5/verify_source.py`. That code shares nothing with the proposal's
+path: a different endpoint for Greenhouse (per-job instead of list), a **different host** for Ashby
+(the public job page on `jobs.ashbyhq.com` instead of `api.ashbyhq.com`), plain `json` instead of
+`js5/boards.py`, and a comparison of title, location and the description's sha256. If any item is
+gone or changed, the approval stops counting as a whole and nothing is exported.
+
+**How it is triggered.** The closure is **SIMULATED**: the fresh GET for one approved posting is
+answered with HTTP 404 inside the program (`--close <uid>`, default the first item). Every other GET
+is real. A real closure could not be scheduled. The script runs the export twice against the same
+approval: once on the **naive path** (A9 skipped, output only to `out/failure/`) to record what the
+agent would report on its own, and once on the **checked path**.
+
+```text
+python3 scripts/controlled_failure.py out/approvals/<my approval record>.json
+```
+
+## 1. Prediction (mine, committed before the trigger)
+
+<!-- PREDICTION START -->
+SALONI-WRITES: in your own words, 4–6 sentences: what you expect the naive path to report, what you
+expect A9 to do, whether you expect anything to be written to out/tracker/, and one thing you are not
+sure about (for example: will the other seven items still be exported?).
+<!-- PREDICTION END -->
+
+## 2. What happened (copied from `out/failure/casebook-*.json` after the run)
+
+| casebook field | record |
+|---|---|
+| 1. prediction | §1, commit: |
+| 2. input | |
+| 3. action | `python3 -m js5.act export <approval>` |
+| 4. system-reported outcome (naive path) | |
+| 5. independently observed outcome (A9) | |
+| 6. gap | |
+
+## 3. Review and recovery (mine)
+
+SALONI-WRITES:
+- **Containment:** was anything written to the tracker? (field 5, `tracker_written`)
+- **Was "all or nothing" right?** APPROVAL.md §4 says one failed item stops the whole approval. Do
+  you keep that, or should the other items survive? Give your reason.
+- **Recovery decision:** for example, re-propose without the closed posting (`--exclude <uid>`),
+  review the new proposal (new fingerprint), approve it, export it.
+- **Remaining uncertainty:** what this one simulated closure does not show.
+
+## 4. The recovery, checked
+
+| step | record |
+|---|---|
+| re-proposal without the closed posting | `out/proposals/…` (fingerprint …) |
+| my decision on it | `out/approvals/…` |
+| export, with A9 | `out/act/exported-…json` |
+| compared with the failure | |

@@ -76,6 +76,11 @@ def main(argv=None):
     ap.add_argument("--links", action="store_true")
     a = ap.parse_args(argv)
     res = validate_packet(os.path.join(HERE, "packet"))
+    for fn in sorted(os.listdir(HERE)):
+        if fn.endswith(".md") and fn != "NOTES-FOR-SALONI.md":
+            n = open(os.path.join(HERE, fn), encoding="utf-8").read().count(PENDING)
+            if n:
+                res["pending_human"].append(f"{fn}: {n} part(s) waiting for Saloni")
     if a.links:
         res["links"] = check_links()
     print(json.dumps(res, indent=1))
