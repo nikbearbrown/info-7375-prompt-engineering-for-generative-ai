@@ -1,0 +1,19 @@
+{
+ "_about": "Every claim in the final report (README.md 'Results' and packet/10-transfer-reflection.md), each with the record that should support it. Checked by scripts/claim_graph.py. DRAFT: this first version is committed as drafted, before the graph is run.",
+ "claims": [
+  {"id": "C1", "claim": "The 2026-12-13 run evaluated 558 postings", "record": "out/proposals/20261213T135509Z.json", "path": ["counts", "evaluated"], "expect": 558},
+  {"id": "C2", "claim": "It skipped 99.3% of them", "record": "out/proposals/20261213T135509Z.json", "path": ["counts", "skip_rate"], "expect": 0.9928},
+  {"id": "C3", "claim": "4 postings reached the shortlist", "record": "out/proposals/20261213T135509Z.json", "path": ["counts", "shortlist"], "expect": 4},
+  {"id": "C4", "claim": "Every shortlisted job was live (HTTP 200) at the final gate check", "record": "out/controlled_failure/record.jsonl", "path": [6, "live_now"],
+   "expect": {"greenhouse:figma:5551686004": "live", "greenhouse:figma:6233040004": "live", "greenhouse:figma:6249978004": "live", "greenhouse:figma:5552549004": "live"}},
+  {"id": "C5", "claim": "I approved the shortlist myself, typed in my own terminal", "record": "out/approvals/20261213T135509Z.jsonl", "path": [0, "by"], "expect": "Akshit Verma"},
+  {"id": "C6", "claim": "After the shortlist was changed, the gate answered no", "record": "out/controlled_failure/record.jsonl", "path": [2, "answer"], "expect": "no"},
+  {"id": "C7", "claim": "The gate recomputed the fingerprint instead of trusting the stored one", "record": "out/controlled_failure/record.jsonl", "path": [2, "fingerprint_now"], "expect": "d9ae99c78dcf87d75d785843e599a5990b7edddb1c0b9f7ce79a2e092bd04750"},
+  {"id": "C8", "claim": "After my refusal and re-approval, the gate cleared again", "record": "out/controlled_failure/record.jsonl", "path": [6, "answer"], "expect": "cleared"},
+  {"id": "C9", "claim": "The evaluation set (run 2) skipped 53% of what it evaluated", "record": "out/eval/results_run2.json", "path": ["skip_rate"], "expect": 0.5294},
+  {"id": "C10", "claim": "15 of 17 evaluation decisions matched my rules", "record": "out/eval/results_run2.json", "path": ["decisions_as_expected"], "expect": 15},
+  {"id": "C11", "claim": "All 16 component checks in the evaluation set passed", "record": "out/eval/results_run2.json", "path": ["components_passed"], "expect": 16},
+  {"id": "C12", "claim": "The pay on every shortlisted posting was checked against the posting's own text", "record": "out/proposals/20261213T135509Z.json", "path": ["shortlist", 0, "claims", "pay", "status"], "expect": "verified"},
+  {"id": "C13", "claim": "Using the agent saves me about two hours per search", "record": null, "path": [], "expect": null}
+ ]
+}
