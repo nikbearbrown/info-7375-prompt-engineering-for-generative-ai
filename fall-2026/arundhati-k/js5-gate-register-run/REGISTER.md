@@ -17,6 +17,8 @@ Opened by me in my browser: yes (Arundhati, 2026-12-13: "yes to all").
 
 One thing I noticed on the policy page was that personal information, including student educational records and contact details, is considered confidential and needs appropriate protection. This helped me understand why my real résumé, contact details and academic information should stay outside the project repository.
 
+I saw: Policy 702 states that confidential information should only be accessed, used, and shared internally on a need-to-know basis with authorized members of the university community for an approved purpose.
+
 ## 1. Data
 
 | Source / file | What it is | Where it is stored | Label | Kept how long | Deleted how |
