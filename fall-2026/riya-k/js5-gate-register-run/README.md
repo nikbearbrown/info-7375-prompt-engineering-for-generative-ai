@@ -10,10 +10,10 @@ filter v1.1 (`../js3-filter-tool-score/`). Both are **imported, not copied** (`j
 
 | The brief asks for | Here |
 |---|---|
-| APPROVAL.md before the gate: proposal, predicate, fingerprint, refuse/defer/escalate, eval set, attention budget | [APPROVAL.md](APPROVAL.md) (committed `0dd8c67` before any gate code); later findings in [FINDINGS.md](FINDINGS.md), never edited in |
+| APPROVAL.md before the gate: proposal, predicate, fingerprint, refuse/defer/escalate, eval set, attention budget | [APPROVAL.md](APPROVAL.md) (committed `0e2ba4f` before any gate code); later findings in [FINDINGS.md](FINDINGS.md), never edited in |
 | Gate code and tests | [`js5/gate.py`](js5/gate.py), [`tests/test_gate.py`](tests/test_gate.py) (29 tests), [`tools/check_wrong_versions.py`](tools/check_wrong_versions.py) (5 wrong versions, all caught) |
 | A fingerprint demo: change one posting | the controlled failure, [packet/07-evidence.md §3](packet/07-evidence.md) |
-| Evaluation set that can embarrass the proposal; skip rate; trying to fool my agent | [evalset/RESULTS.md](evalset/RESULTS.md) (21 cases, my blind labels frozen `06bbfad` before the eval; 11/21 match, 7 fooled); live skip rate **97.15%** (2,522 of 2,596), [`runs/20261213T215356Z-live/summary.json`](runs/20261213T215356Z-live/summary.json) |
+| Evaluation set that can embarrass the proposal; skip rate; trying to fool my agent | [evalset/RESULTS.md](evalset/RESULTS.md) (21 cases, my blind labels frozen `8d09f8a` before the eval; 11/21 match, 7 fooled); live skip rate **97.15%** (2,522 of 2,596), [`runs/20261213T215356Z-live/summary.json`](runs/20261213T215356Z-live/summary.json) |
 | REGISTER.md | [REGISTER.md](REGISTER.md) |
 | Controlled failure: predicted, triggered, independent check, reviewed recovery | prediction [APPROVAL.md §8](APPROVAL.md) / [packet/06](packet/06-premortem.md); record [packet/07 §3](packet/07-evidence.md); files `runs/20261213T215356Z-live/controlled-failure/` |
 | Claim-to-evidence graph, orphan removed | [CLAIMS.md](CLAIMS.md) |

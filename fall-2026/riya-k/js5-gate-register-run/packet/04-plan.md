@@ -5,9 +5,9 @@ and JS3 filter v1.1 ([../../js3-filter-tool-score/FILTER.md](../../js3-filter-to
 
 | Step | Produces (evidence) | Depends on | Stop condition |
 |---|---|---|---|
-| P1 Gate written ([APPROVAL.md](../APPROVAL.md)) | commit `0dd8c67` | my answers | none: before code |
-| P2 Eval set built, then my blind labels frozen | `52c6d18`, labels `06bbfad` (sha256 in `evalset/labels.sha256`) | P1 | labels must exist before the eval or live run |
-| P3 Gate code + tests | `14a635d` (after the labels) | P1, P2 | any wrong version not caught → stop (`tools/check_wrong_versions.py`) |
+| P1 Gate written ([APPROVAL.md](../APPROVAL.md)) | commit `0e2ba4f` | my answers | none: before code |
+| P2 Eval set built, then my blind labels frozen | `2f0b04c`, labels `8d09f8a` (sha256 in `evalset/labels.sha256`) | P1 | labels must exist before the eval or live run |
+| P3 Gate code + tests | `dbad5dd` (after the labels) | P1, P2 | any wrong version not caught → stop (`tools/check_wrong_versions.py`) |
 | P4 Eval run | `evalset/RESULTS.md` | P2, P3 | refuses if labels.json ≠ labels.sha256 |
 | P5 Live fetch (me) | `runs/20261213T215356Z-live/fetch.json` | P3 | any board not HTTP 200 → stop |
 | P6 Propose (freeze) | `proposal.json` + fingerprint, review sheet | P5 | refuses to rewrite a frozen proposal |

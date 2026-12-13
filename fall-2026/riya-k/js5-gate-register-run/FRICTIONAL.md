@@ -8,13 +8,13 @@ answers conflicted with my own evidence; my first answers are kept below them.
 ## 1. Labeling the eval set (my 5 escalates)
 What happened: my first download had 5 escalates and no reasons; Claude pointed out the sheet's definition of escalate
 without showing any agent answer; I re-checked and changed E01 and S6 to keep ([FINDINGS F5](FINDINGS.md); both
-files in `evalset/`; frozen `06bbfad`).
+files in `evalset/`; frozen `8d09f8a`).
 
 **My words:** yes i did not check it correctly and when i read it the second time i had marked it wrongly thats why i changed it.
 
 ## 2. The review sheet without years and requirements
 What happened: I stopped mid-review and said the page did not give me enough to judge; the sheet was rebuilt with the
-years and requirements boxes; the proposal fingerprint did not change ([F6](FINDINGS.md), `5b487c5`; old page kept as
+years and requirements boxes; the proposal fingerprint did not change ([F6](FINDINGS.md), `0e20b35`; old page kept as
 `runs/20261213T215356Z-live/review-sheet-v1-no-years.html`).
 
 **My words:** it was difficult to judge without any information because then i had to go through th eJD which wouldve been a lot more time consuming thats why it was difficult to g through withoiut the years abd requirements.
@@ -36,8 +36,8 @@ added sentence; the agent still kept the posting ([packet/07 §3](packet/07-evid
 ## 5. Accepted, changed, rejected from Claude
 **My words:** i accepted the way it selected the jobs, rejected the way it showcased it to me and changed the way they all showed me
 
-Traceability: "selected the jobs" = the eval cases and the JS3 filter queue (`52c6d18`, `09d651c`); "showcased" = the
-first review sheet (`review-sheet-v1-no-years.html`); "changed" = the rebuilt sheet (`5b487c5`). I also accepted all
+Traceability: "selected the jobs" = the eval cases and the JS3 filter queue (`2f0b04c`, `f53c2f1`); "showcased" = the
+first review sheet (`review-sheet-v1-no-years.html`); "changed" = the rebuilt sheet (`0e20b35`). I also accepted all
 six review findings as genuine after checking where each one was ([packet/09 §3](packet/09-audit-note.md)).
 
 ## 6. Unresolved

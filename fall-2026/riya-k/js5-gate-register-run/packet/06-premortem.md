@@ -4,7 +4,7 @@ Packet document 6 of 10.
 
 ## 1. Prediction (locked)
 
-Written 2026-12-11 in [APPROVAL.md §8](../APPROVAL.md), committed `0dd8c67` before any gate code or run, copied here
+Written 2026-12-11 in [APPROVAL.md §8](../APPROVAL.md), committed `0e2ba4f` before any gate code or run, copied here
 unchanged:
 
 > After I approve the 2026-12-12 shortlist, one approved posting's text will be changed on purpose (a copy of a real

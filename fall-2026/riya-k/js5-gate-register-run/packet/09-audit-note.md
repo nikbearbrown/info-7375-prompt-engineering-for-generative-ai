@@ -15,7 +15,7 @@ My three predictions are in [../review/PREDICTIONS.md](../review/PREDICTIONS.md)
   `git status` after the review showed no modified tracked files; the only new files were the review's own outputs
   (written by my shell command, not the reviewer) and an empty `.Rhistory` dated 2026-12-11, before the review. It edited nothing.
 - Prompt: [../review/prompt.md](../review/prompt.md). Raw response: [../review/claude-review-1.json](../review/claude-review-1.json)
-  (`result` field). Review candidate: the commit before the review (`6c459e6`).
+  (`result` field). Review candidate: the commit before the review (`278fc67`).
 - Shared blind spot: **the same model family built this packet with me and reviewed it.** Its agreement is not a
   second, independent opinion (Gap Account G4).
 

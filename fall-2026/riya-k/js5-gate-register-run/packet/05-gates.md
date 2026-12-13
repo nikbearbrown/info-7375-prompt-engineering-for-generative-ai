@@ -1,6 +1,6 @@
 # 05 Gates
 
-Packet document 5 of 10. **The authoritative gate is [APPROVAL.md](../APPROVAL.md)** (committed `0dd8c67` before any
+Packet document 5 of 10. **The authoritative gate is [APPROVAL.md](../APPROVAL.md)** (committed `0e2ba4f` before any
 gate code). Code: [`js5/gate.py`](../js5/gate.py). Tests: [`tests/test_gate.py`](../tests/test_gate.py).
 
 | Gate | Bound to | Who decides | While pending | Expiry | Rollback |

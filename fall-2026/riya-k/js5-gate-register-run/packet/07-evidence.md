@@ -28,7 +28,7 @@ Toolchain: Python 3.13.7 (standard library only), Claude Code 2.1.345. Run from 
 
 ## 3. Controlled failure (SEEDED), casebook
 
-1. **Prediction**, before execution: [06-premortem.md §1](06-premortem.md) (APPROVAL.md §8, commit `0dd8c67`, 2026-12-11).
+1. **Prediction**, before execution: [06-premortem.md §1](06-premortem.md) (APPROVAL.md §8, commit `0e2ba4f`, 2026-12-11).
 2. **Input and provenance:** the live re-check body of `ashby:openai` (22:14:56 UTC) with one sentence appended to
    posting `5dce6671…` ("Applied Data Scientist, Personalization & Machine Learning", the one I kept):
    "This role is not eligible for visa sponsorship." `controlled-failure/seeded-raw/SEEDED.txt`, `1-stage.txt`.
