@@ -195,7 +195,7 @@ def run(root: Path, mode: str = "live", transport=None, run_id: str = None, afte
     write_json(run_dir / "final-audit.json", audit)
     summary = [f"  {bk}: usable={b['usable']} {'; '.join(b['why'])}" for bk, b in compared["boards"].items()]
     summary.append(f"  attempts {coord.total}/{budgets['max_attempts']}; audit passed={audit['passed']} "
-                   f"({len(audit['failures'])} failures); run folder {run_dir}")
+                   f"({len(audit['failures'])} failures); run folder runs/{run_id}")
     status = {"status": None, "run_id": run_id, "mode": mode, "boards": compared["boards"],
               "watchers": results, "usage": coord.usage(), "audit_passed": audit["passed"], "summary": summary}
     if not audit["passed"]:
