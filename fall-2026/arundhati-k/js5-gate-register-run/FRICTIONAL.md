@@ -21,3 +21,12 @@ rejected from Claude · pointer (file + commit / test / prompt).
 - Unresolved: `stripe:8352150` remained a known miss.
 - From Claude — accepted / modified / rejected: I considered Claude's recovery proposal but chose to defer it rather than change my filtering criteria.
 - Pointer: `evidence/workplace/REVIEW-arundhati-2026-12-11.md`, commit `36397b55`, `approvals/approvals.jsonl`
+
+### 2026-12-11 15:12 — commit 0c81c582 — The review found real bugs in the gate
+
+- What I tried: (facts filled by Claude from the records) I ran `repro_findings.py` myself; F1 (changed posting text) and F2 (unofficial URL) were REPRODUCED.
+- What happened / how it felt: I ran `repro_findings.py` myself and confirmed that F1 and F2 were real issues. It showed me that the review had identified actual problems in my implementation.
+- What I changed: I agreed to fix F1, F2, and F8b. The fixes were implemented in commit `fbdc235a`.
+- Unresolved: F3, F5, F6, and F8a (redirects) were still not fixed.
+- From Claude — accepted / modified / rejected: I accepted the proposed fixes for F1, F2, and F8b, while leaving the other findings unresolved.
+- Pointer: `evidence/review/02`, `evidence/review/04`, `packet/audit-note.md` §3
