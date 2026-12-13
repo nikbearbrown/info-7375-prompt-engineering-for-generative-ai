@@ -31,3 +31,9 @@ I wrote these in my own words before any gate code. Claude Code will turn each l
 ## 5. My attention budget
 
 I will review four postings per sitting, spending approximately three minutes on each. I want enough time to verify the original posting rather than simply trust Claude's assessment.
+
+## 6. Expected for L2, the second live run
+
+Added 2026-12-13, after L1, the drill and the audit, and committed alone before L2 ran.
+
+Expected for L2: I expect the results to be similar to L1, but with fewer or the same number of approvals because I will spend more time checking the actual requirements. I expect to reject roles requiring skills Rohan lacks and expect the new scope check to pass if the proposal remains unchanged.
