@@ -72,3 +72,26 @@ Signed or withheld: Withheld pending my final personal review and confirmation �
 10:10 ET there were 32 tests in total (`evidence/tests-latest.txt`): 18 in `tests/test_gate.py`, 6 in
 `tests/test_fingerprint_check.py`, 8 in `tests/test_years_gate.py`. "24" was the total at 09:06, before the years
 tests existed.
+
+## 7. What changed after the review (Claude, 10:16 ET)
+
+Done under Siddi's two "Fix today" items and Siddi's priority on "approval integrity and evidence accuracy" (§5).
+Siddi has not yet judged the findings (§3); this records what was changed, not whether each finding is genuine.
+
+| Finding | What happened |
+|---|---|
+| 1. Liveness not looked up again at release | **Open.** Documented in APPROVAL.md ("Changes since this was written") and evidence.md. A change to what the gate does; waits for Siddi. |
+| 2. Deferred postings have no way back; escalation routes nowhere | **Open**, documented. Claude's wrong claim that SYN-04 takes a review slot was corrected (REPORT.md, 10:03 ET). |
+| 3. "Siddi only" is a name check | Documented as such in README.md, action-surface-map.md and APPROVAL.md. Not changed in code. |
+| 4. Boards-in-scope check never ran | **Fixed:** `check` and `release` pass the configured boards (`evidence/controlled-failure/11-boards-scope-console.txt`). |
+| 5. Filter v1.2 vs the v1.1 run | artifact.md and README.md now say the run used v1.1 and how to reproduce it (commit e598313b). |
+| 6. The pre-approval check is thinner than presented | README.md and evidence.md now say exactly which 8 rows Siddi answered, and that the sheet's column was left empty. |
+| 7. The three cities belong to another posting | Confirmed by Claude: 'New York, Seattle, South San Francisco HQ' is stripe:8194283's location. Added to C18's removal reason. |
+| 8. Claim checks weaker than claims | C3, C5 and C8 now check what they say; C4 split; C17 reworded (it was false); missing text is now UNSUPPORTED; noted that Claude wrote both claims and checks. 21 of 21 supported. |
+| 9. Evaluation set cannot embarrass much; deferrals counted as skips | Caveat added to evidence.md. Positive cases left open (Siddi, §5). |
+| 10. data-boundary.md contradicted REGISTER | Corrected. Retention period and deletion method stay open (REGISTER is Siddi's). |
+| 11. Small errors | Test comment, `links.py` docstring and README (when the independent check was written) fixed. |
+| Siddi: "7 or more years" | **Fixed** in filter v1.2 (v1.1 unchanged), with tests; impact re-checked: 28 postings gain a requirement, none lowered, still 2 verdicts changed. |
+| Siddi: approval documentation | APPROVAL.md now ends with what the gate does about real and seeded approvals, and what it does not enforce. |
+
+Tests: 33 of 33 pass (`evidence/tests-latest.txt`). Links: 70, 0 not OK. Claims: 21 supported, 1 removed.

@@ -7,8 +7,10 @@ messages or logs in. Start with the packet: [packet/brief.md](packet/brief.md).
 **Who wrote what.** Every judgment is Siddi's, saved verbatim with its time: APPROVAL.md; REGISTER.md and the
 controlled-failure prediction (both based on an AI assistant's draft, as their headers say); every gate decision,
 recovery decision, evaluation-set choice and audit prediction. Claude (Claude Code, claude-opus-5-5) wrote the code,
-the tests, this README and the packet's index pages, under Siddi's decisions. Siddi ran every `decide` command in
-Siddi's own terminal.
+the tests, this README and the packet's index pages, under Siddi's decisions. ChatGPT assisted Siddi with REGISTER.md,
+the prediction and the reasoning behind both approvals (SOURCES.md). Siddi reports running every `decide` command in
+Siddi's own terminal and pasted the output; the approval records themselves do not show who ran a command (`--by`
+is a name check).
 
 ## Language and toolchain
 
@@ -22,7 +24,7 @@ Siddi's own terminal.
 ## Commands
 
 ```bash
-python -m unittest discover -s tests -v                      # 32 tests, offline
+python -m unittest discover -s tests -v                      # 33 tests, offline
 python -m js4 run                                            # one supervised watch run (network + Claude)
 python -m js5 propose <run_id>                               # build runs/<run_id>/js5/proposal.json
 python -m js5 show <run_id>                                  # the shortlist and its evidence
@@ -37,6 +39,10 @@ python -m js5 claims                                         # evidence/CLAIMS-G
 python -m js5 links                                          # checks every packet link; evidence/LINKS.md
 ```
 
+The supervised run and the first evaluation-set pass used filter v1.1. Since 09:39 ET the agent uses filter v1.2
+(`config/filter.v1.2.json`); to reproduce the run exactly, check out commit e598313b. The independent check
+`check/fingerprint_check.py` was written at 06:29 ET (80c0be58), before the failure was triggered.
+
 ## What ran
 
 All times ET on 2026-12-13; commits on branch `siddi-k/js5-gate-register-run`.
@@ -48,14 +54,16 @@ All times ET on 2026-12-13; commits on branch `siddi-k/js5-gate-register-run`.
 | 06:25 | REGISTER.md; controlled-failure prediction, before the run | abf51110, f9bc64cc |
 | 06:26 | Supervised run `2026-12-13T11-26-29Z` **crashed** in S4 (KeyError); kept | 2dc935ae |
 | 06:29 | S4 fix, approved by Siddi; rerun `2026-12-13T11-29-30Z` succeeded; proposal: 2 proposed, 3 refused, 9 deferred | 5aec2d13, e598313b |
-| 07:47–07:48 | Siddi checked 8 field rows and approved the real proposal (fingerprint b5cfb8ab…) | 20ca63f6 |
+| 07:47–07:48 | Siddi answered Yes to the 8 field rows Claude laid out (title, liveness, rules and Claude verdicts; not location or work-authorization wording) and approved the real proposal (fingerprint b5cfb8ab…) | 20ca63f6 |
 | 07:50 | **Controlled failure (SEEDED)**: Radar set to gone after approval; the gate released it; the independent check caught it | 68060da9 |
 | 07:54 | Fix: the gate recomputes the fingerprint; releases never overwrite; wrong release kept; real release restored | 56078aae, 1264ec0d |
 | 08:54 | Siddi approved the rebuilt SEEDED proposal (Revenue only); a false alarm in the independent check found | 68056240 |
 | 09:06 | Independent check fixed as Siddi decided; real and seeded approvals separated | 34d0c710 |
 | 09:17 | Evaluation set: 5 of 5 skipped, 0 proposed; the rules filter fooled by SYN-04 (deferred) | 8bfc2db9 |
 | 09:39 | Filter v1.2 (years gate), Siddi's decision; evaluation set re-run: 5 of 5 skipped | 46280164, 2b554dcd |
-| 09:53 | Claim-to-evidence graph: 18 claims supported, orphan C18 removed | 851b4721 |
+| 09:53 | Claim-to-evidence graph; orphan C18 removed | 851b4721 |
+| 09:57–10:01 | Independent review by a fresh Claude session: 11 findings | 69deb1fd |
+| 10:10–10:20 | Siddi's Gap Account, fix/leave decisions, NARROW, working sign-off (withheld); fixes for the review's findings | da8ffefe and later |
 
 Simulated and seeded runs are labelled SEEDED or SYNTHETIC in their files. Every Claude judgment shown is one the CLI
 returned on 2026-12-13; raw outputs are saved under `runs/` and `evidence/evalset/`.

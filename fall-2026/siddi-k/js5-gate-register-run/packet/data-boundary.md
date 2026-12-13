@@ -9,8 +9,12 @@
   requirements text): [REGISTER.md](../REGISTER.md "expects: What goes to Anthropic").
 - What the agent must never collect: [REGISTER.md §3](../REGISTER.md "expects: collect private information about other people").
 - Enforced in code, not only in prose: reads and writes outside the folder are refused
-  ([js4/policy.py](../js4/policy.py "expects: writes are allowed only under")), and anything personal is kept in an
-  ignored folder that is never committed ([.gitignore](../.gitignore "expects: private/")).
-- The real résumé and conversation transcripts are not in this folder; only the fictional persona is.
+  ([js4/policy.py](../js4/policy.py "expects: writes are allowed only under")). The real résumé and conversation
+  transcripts are kept out of the repository ([.gitignore](../.gitignore "expects: private/")); only the fictional
+  persona is here.
+- **Committed although personal or possibly personal** (corrected 10:16 ET after reviewer finding 10): the approval
+  records, which REGISTER classes as personal, hold Siddi's name, times and notes and ARE committed
+  (`evidence/approvals/`); raw board responses under `data/collections/` and `runs/` may name recruiters or hiring
+  managers (REGISTER §4). REGISTER's retention and deletion answers give no period or method; open.
 
 The data boundary constrains the action surface: [action-surface-map.md](action-surface-map.md "expects: ALLOWED_HOSTS").

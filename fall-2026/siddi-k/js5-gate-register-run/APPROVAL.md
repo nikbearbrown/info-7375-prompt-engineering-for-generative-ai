@@ -89,3 +89,27 @@ I can honestly review 10 postings in one sitting, checking their job description
 **Longer queues**
 
 If the queue exceeds 10 postings, the agent should prioritize the strongest eligible candidates and leave the remaining postings pending for another review session. It must never automatically approve the remaining jobs or exceed the human review limit.
+
+---
+
+## Changes since this was written (compiled by Claude at 10:14 ET from Siddi's later decisions)
+
+Siddi's answers above are unchanged. Siddi asked at 10:10 ET that "the documentation should accurately reflect how real
+and seeded approvals are handled" (`packet/audit-note.md` §5). What the gate does now, and what it still does not:
+
+- **More than one approval per run.** §1 planned one approval per run. The controlled failure's seeded scenario reused
+  run `2026-12-13T11-29-30Z`, so that run has two approvals: the real proposal (12:48:21Z) and the rebuilt SEEDED
+  proposal (13:54:11Z). Since Siddi's decision at about 09:00 ET, an approval belongs to one proposal: new records name
+  it (`proposal_created_at`) and say whether it is `seeded`; the two older records take both from the snapshot of
+  what was approved. A seeded approval never authorizes a real proposal, nor a real approval a seeded one
+  (`js5/gate.py` `approval_counts`; `check/fingerprint_check.py`).
+- **§3 fingerprint:** recomputed from the evidence every time, never read from the proposal file (Siddi, 07:53 ET).
+- **Releases:** each release is a new file and none is overwritten (Siddi, 07:53 ET).
+- **§2c boards in scope:** enforced on `check` and `release` since 10:12 ET, against `config/sources.json`. Before that
+  it ran only in a unit test (reviewer finding 4).
+- **Not enforced (open, from the reviewer's findings):**
+  1. Liveness is not looked up again at release. An approval is bound to the saved evidence as checked at
+     `liveness_checked_at`, not to the live board: a posting that closes after approval would still be released
+     (finding 1).
+  2. A deferred or escalated posting has no decision path of its own: `decide` covers the whole shortlist (finding 2).
+  3. "Siddi only" is a name check on `--by`; the records do not show who ran a command (finding 3).

@@ -1,6 +1,7 @@
 """Claim-to-evidence graph (brief Step 3.2). evidence/claims.json lists every claim the final report makes, each with
 the record that should support it and what that record must show. This opens each record and marks the claim
-SUPPORTED (the record shows it), CONTRADICTED (the record shows something else) or UNSUPPORTED (no record named).
+SUPPORTED (the record shows it), CONTRADICTED (the record shows a different value) or UNSUPPORTED (no record named, or
+the expected text is not in it).
 
 Check types:
   json_value   {"record", "pointer": "/a/b/0", "equals": v}         value at a JSON pointer
@@ -39,7 +40,8 @@ def evaluate(claim: dict) -> tuple[str, str]:
     t = chk["type"]
     if t == "contains":
         found = chk["text"] in text
-        return ("SUPPORTED" if found else "CONTRADICTED"), f"text {'found' if found else 'not found'}"
+        # Text that is not there does not contradict a claim; it fails to support it (reviewer finding 8).
+        return ("SUPPORTED" if found else "UNSUPPORTED"), f"text {'found' if found else 'not found in the record'}"
     if t == "jsonl_count":
         got = sum(1 for line in text.splitlines() if line.strip() and _match(json.loads(line), chk.get("where", {})))
     else:

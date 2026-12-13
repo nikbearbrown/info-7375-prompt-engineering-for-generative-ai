@@ -22,6 +22,8 @@ WORK_AFTER_RE = re.compile(
     r"|(?:building|developing|designing|writing|leading|managing|shipping|deploying|running|using|programming|"
     r"coding|operating|analy[sz]ing|engineering)\b)", re.I)
 QUALIFIED_BEFORE_RE = re.compile(r"(?:at least|minimum(?: of)?|min\.?)\s*$", re.I)
+# "7 or more years", which JS1's YEARS_RE never matches (Siddi: "Fix today", 10:10 ET). v1.2 (broad) only.
+OR_MORE_YEARS_RE = re.compile(r"(?<!\d)(\d{1,2})\s+or\s+more\s+years?(?![a-z0-9])", re.I)
 OR_MORE_AFTER_RE = re.compile(r"\s*or more\b", re.I)
 # Words that say the number is about the company, not the person (Siddi: "unrelated numbers, such as company age").
 COMPANY_AGE_RE = re.compile(r"\b(?:founded|ago|in business|anniversary|track record|history|we have|we've|"
@@ -36,7 +38,8 @@ def _counts_as_requirement(s: str, m: re.Match, broad: bool) -> bool:
     after = s[m.end():m.end() + 90]
     if WORK_AFTER_RE.match(after):
         return True
-    qualified = "+" in m.group(0) or QUALIFIED_BEFORE_RE.search(s[max(0, m.start() - 15):m.start()])
+    qualified = ("+" in m.group(0) or "or more" in m.group(0).lower()
+                 or QUALIFIED_BEFORE_RE.search(s[max(0, m.start() - 15):m.start()]))
     return bool(qualified or OR_MORE_AFTER_RE.match(after))
 
 
@@ -53,7 +56,8 @@ def years_required(sentences: list[str], broad: bool = False):
 def _years_found(sentences: list[str], broad: bool) -> list[tuple[int, str]]:
     found = []
     for s in sentences:
-        for m in YEARS_RE.finditer(s):
+        matches = list(YEARS_RE.finditer(s)) + (list(OR_MORE_YEARS_RE.finditer(s)) if broad else [])
+        for m in matches:
             if not _counts_as_requirement(s, m, broad):
                 continue
             if DEGREE_RE.search(s[max(0, m.start() - 25):m.start()]):

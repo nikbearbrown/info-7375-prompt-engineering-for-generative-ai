@@ -145,7 +145,12 @@ def main(argv=None) -> int:
         show(new)
         print(f"\nwrote {a.out}  (a new proposal: earlier approvals do not carry over)")
         return 0
-    counts, why = gate.approval_counts(_records(), prop, cfg["approvers"])
+    # APPROVAL.md §2c: a change in the boards in scope ends an approval. The boards in scope now are the ones the agent
+    # is configured to watch (config/sources.json). Before 10:15 ET on 2026-12-13 this was not passed, so the check
+    # existed only in a unit test (reviewer finding 4, evidence/audit/reviewer-findings.md).
+    sources = json.loads(policy.check_read("config/sources.json").read_text(encoding="utf-8"))
+    in_scope = [f"{b['board']}:{b['system']}" for b in sources["boards"]]
+    counts, why = gate.approval_counts(_records(), prop, cfg["approvers"], boards_in_scope=in_scope)
     print(("APPROVAL COUNTS: " if counts else "NO VALID APPROVAL: ") + " | ".join(why))
     if a.cmd == "check":
         return 0 if counts else 1

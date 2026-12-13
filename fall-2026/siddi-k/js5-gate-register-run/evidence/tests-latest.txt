@@ -1,4 +1,4 @@
-2026-12-13 09:53:00 EST
+2026-12-13 10:13:42 EST
 test_1_original_real_proposal_passes (test_fingerprint_check.Scenario.test_1_original_real_proposal_passes)
 Siddi: 'The original real proposal passes.' (with the later seeded approval in the same run's log) ... ok
 test_2_rebuilt_revenue_only_seeded_proposal_passes (test_fingerprint_check.Scenario.test_2_rebuilt_revenue_only_seeded_proposal_passes)
@@ -10,7 +10,7 @@ Siddi: 'A seeded approval cannot authorize a real proposal.' The hard case: a se
 test_false_alarm_replay_old_rule_would_pick_the_seeded_approval (test_fingerprint_check.Scenario.test_false_alarm_replay_old_rule_would_pick_the_seeded_approval)
 08:54: the old check used the NEWEST approval for the run, which is the seeded one. ... ok
 test_older_records_take_their_kind_from_the_approved_snapshot (test_fingerprint_check.Scenario.test_older_records_take_their_kind_from_the_approved_snapshot)
-The two real records from 12:48Z and 13:54Z have no `seeded` field and are not rewritten. ... ok
+The two records written before the `seeded` field existed (12:48Z real, 13:54Z seeded) are not rewritten. ... ok
 test_over_budget_waits_for_next_review (test_gate.AttentionBudget.test_over_budget_waits_for_next_review)
 §6: at most 10 in one review; the rest are deferred, never auto-approved. ... ok
 test_escalation_wording (test_gate.Classify.test_escalation_wording)
@@ -46,8 +46,8 @@ test_revoke_and_scope_change (test_gate.Predicate.test_revoke_and_scope_change)
 test_valid_approval_counts (test_gate.Predicate.test_valid_approval_counts)
 §2a: right approver, right run, matching fingerprint, within 24 hours. ... ok
 test_second_write_to_the_same_release_file_is_refused (test_gate.ReleaseNeverOverwrites.test_second_write_to_the_same_release_file_is_refused) ... ok
-test_or_more_before_years_is_still_missed (test_years_gate.KnownLimitNotFixed.test_or_more_before_years_is_still_missed)
-Known gap, left as found: JS1's YEARS_RE needs 'years' right after the number (or a range or '+'), so ... ok
+test_or_more_about_the_company_is_ignored (test_years_gate.OrMoreYears.test_or_more_about_the_company_is_ignored) ... ok
+test_or_more_before_years_is_recognized_in_v1_2_only (test_years_gate.OrMoreYears.test_or_more_before_years_is_recognized_in_v1_2_only) ... ok
 test_each_phrasing_is_recognized (test_years_gate.RequirementsWithoutTheWordExperience.test_each_phrasing_is_recognized) ... ok
 test_v1_1_missed_all_of_them (test_years_gate.RequirementsWithoutTheWordExperience.test_v1_1_missed_all_of_them)
 The blind spot itself: v1.1 (broad=False) needs the word 'experience'. ... ok
@@ -61,6 +61,6 @@ Unchanged from v1.1: years tied to a graduate degree do not count. ... ok
 test_company_age_is_not_a_requirement (test_years_gate.UnrelatedNumbers.test_company_age_is_not_a_requirement) ... ok
 
 ----------------------------------------------------------------------
-Ran 32 tests in 0.249s
+Ran 33 tests in 0.269s
 
 OK

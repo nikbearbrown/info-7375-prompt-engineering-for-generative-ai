@@ -101,7 +101,7 @@ class Scenario(unittest.TestCase):
         self.assertTrue(self.check(self.real)[0])                              # the new rule does not
 
     def test_older_records_take_their_kind_from_the_approved_snapshot(self):
-        """The two real records from 12:48Z and 13:54Z have no `seeded` field and are not rewritten."""
+        """The two records written before the `seeded` field existed (12:48Z real, 13:54Z seeded) are not rewritten."""
         old_real = {k: v for k, v in self.rec_real.items() if k not in ("seeded", "proposal_created_at")}
         old_seeded = {k: v for k, v in self.rec_seeded.items() if k not in ("seeded", "proposal_created_at")}
         self.assertTrue(self.check(self.real, records=[old_real, old_seeded])[0])

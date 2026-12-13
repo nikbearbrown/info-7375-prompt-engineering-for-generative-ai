@@ -40,11 +40,15 @@ class RequirementsWithoutTheWordExperience(unittest.TestCase):
                 self.assertIsNone(years(s, broad=False))
 
 
-class KnownLimitNotFixed(unittest.TestCase):
-    def test_or_more_before_years_is_still_missed(self):
-        """Known gap, left as found: JS1's YEARS_RE needs 'years' right after the number (or a range or '+'), so
-        '7 or more years' is never matched at all. Recorded here so it is visible, not silently passed."""
-        self.assertIsNone(years("7 or more years in data engineering."))
+class OrMoreYears(unittest.TestCase):
+    """Was a known gap at 09:39 (JS1's YEARS_RE needs 'years' right after the number). Siddi, 10:10 ET: 'Fix today'."""
+
+    def test_or_more_before_years_is_recognized_in_v1_2_only(self):
+        self.assertEqual(years("7 or more years in data engineering."), 7)
+        self.assertIsNone(years("7 or more years in data engineering.", broad=False))   # v1.1 unchanged
+
+    def test_or_more_about_the_company_is_ignored(self):
+        self.assertIsNone(years("for 10 or more years, we have served businesses around the world."))
 
 
 class UnrelatedNumbers(unittest.TestCase):
