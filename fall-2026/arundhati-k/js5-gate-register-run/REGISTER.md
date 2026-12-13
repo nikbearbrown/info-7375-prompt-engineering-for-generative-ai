@@ -33,6 +33,8 @@ I saw: Northeastern's Data Classification Matrix defines four risk levels: Criti
 | Claude Code transcripts / prompts; ChatGPT conversations | My conversations with Claude and ChatGPT. | My machine and my accounts; not in the repository. | Personal. | According to my account retention settings and local cleanup decisions. | Delete local copies and manage account conversations through the respective services. |
 | My real résumé, contacts, tracker; browser screenshots | Real personal information. Screenshots may show my name, email and academic grade tabs. | My machine only; never in the repository. | Personal. | Only as long as needed for my job search. | Manually delete local files when no longer needed. |
 
+**Label note:** These labels describe the data used in my project and are not intended to replace Northeastern's official four-level risk classification.
+
 **Retention note:** The periods above are proposed retention rules, not proof of automated deletion. Cleanup is currently a manual responsibility.
 
 **Privacy note:** The F-1/CPT, Northeastern OGS and Boston co-op details in this folder refer to the fictional persona Rohan Desai. Two first-person lines were reworded to the persona. Older local commits still contain the original wording, so Git history must be considered before sharing the repository.
