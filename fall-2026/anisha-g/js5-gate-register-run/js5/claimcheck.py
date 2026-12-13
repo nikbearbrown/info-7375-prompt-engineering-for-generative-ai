@@ -10,7 +10,11 @@ from js5 import io
 def J(p): return json.loads(Path(p).read_text())
 
 
-def check(c):
+LIVE_MAX_AGE_H = 2      # my APPROVAL.md §2b; review finding #3
+
+
+def check(c, now=None):
+    now = now or datetime.now().astimezone()
     k = c.get("kind")
     if not k: return "UNSUPPORTED", None, "no record names this claim"
     if k == "eval_count":
@@ -27,8 +31,18 @@ def check(c):
         return ok(good), c["file"], f"decision {d['decision']}, approver {d['approval']['approver']}"
     if k == "all_live":
         prop = J(c["proposal"]); rec = {x["id"]: x for x in J(c["live_records"])}
-        bad = [p["id"] for p in prop["postings"] if (rec.get(p["id"]) or {}).get("result") != "live"]
-        return ok(not bad), c["live_records"], ("every shortlisted id has a live record" if not bad else f"NOT live in the records: {[(b, (rec.get(b) or {}).get('result'), (rec.get(b) or {}).get('http')) for b in bad]}")
+        ids = [p["id"] for p in prop["postings"]]
+        bad = [i for i in ids if (rec.get(i) or {}).get("result") != "live"]
+        if bad: return "CONTRADICTED", c["live_records"], f"NOT live in the records: {[(b, (rec.get(b) or {}).get('result'), (rec.get(b) or {}).get('http')) for b in bad]}"
+        times = [datetime.fromisoformat(rec[i]["at"]) for i in ids]
+        oldest = min(times)
+        if (now - oldest).total_seconds() > LIVE_MAX_AGE_H * 3600:      # review finding #3
+            return "CONTRADICTED", c["live_records"], f"the oldest live record ({oldest.isoformat()}) is older than {LIVE_MAX_AGE_H} hours at {now.isoformat(timespec='seconds')}"
+        if not c.get("as_of"):                                          # review finding #4
+            return "CONTRADICTED", c["live_records"], "the claim says 'live' but states no time"
+        if datetime.fromisoformat(c["as_of"]) != oldest:
+            return "CONTRADICTED", c["live_records"], f"the claim says live as of {c['as_of']}, the oldest record is {oldest.isoformat()}"
+        return "SUPPORTED", c["live_records"], f"every shortlisted id has a live record; oldest {oldest.isoformat()}, within {LIVE_MAX_AGE_H} h at {now.isoformat(timespec='seconds')}"
     if k == "expiry_hours":
         a = J(c["file"])["approval"]; h = (datetime.fromisoformat(a["expires_at"]) - datetime.fromisoformat(a["approved_at"])).total_seconds() / 3600
         return ok(h == c["value"]), c["file"], f"expires_at - approved_at = {h:g} h"

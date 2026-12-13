@@ -12,6 +12,7 @@ def claims(run, draft=False):
     gd = json.loads(Path(f"out/{run}/gate_decision.json").read_text())
     gn = json.loads(Path(f"out/{run}/gate_decision_narrowed.json").read_text())
     prop = json.loads(Path(f"out/{run}/proposal_narrowed.json").read_text())
+    as_of = min(x["at"] for x in json.loads(Path(f"out/{run}/live_at_approval_narrowed.json").read_text()))   # review finding #4
     c = [
      {"id": "C1", "text": f"On my 20 blind candidates the agent skipped {ev['agent_skip']} of {ev['n']}.", "kind": "eval_count", "field": "agent_skip", "value": ev["agent_skip"]},
      {"id": "C2", "text": f"I marked {ev['my_skip']} of {ev['n']} as must-skip, blind, before seeing the agent's decisions.", "kind": "my_labels_skip", "value": ev["my_skip"]},
@@ -19,8 +20,8 @@ def claims(run, draft=False):
      {"id": "C4", "text": "The agent kept 2 postings I said it must skip (the two 'FP&A Analyst' jobs).", "kind": "eval_fooled", "value": 2},
      {"id": "C5", "text": f"The gate refused the agent's {len(gd['reviewed'])}-posting shortlist.", "kind": "gate_decision", "file": f"out/{run}/gate_decision.json", "value": "REFUSE"},
      {"id": "C6", "text": "The narrowed 1-posting shortlist was approved by Anisha, and the gate said APPROVE.", "kind": "gate_decision", "file": f"out/{run}/gate_decision_narrowed.json", "value": "APPROVE", "approver": "Anisha"},
-     {"id": "C7", "text": f"Every shortlisted job is live ({len(prop['postings'])} of {len(prop['postings'])}, checked by direct GET at approval).", "kind": "all_live",
-      "proposal": f"out/{run}/proposal_narrowed.json", "live_records": f"out/{run}/live_at_approval_narrowed.json", "value": True},
+     {"id": "C7", "text": f"Every shortlisted job was live as of {as_of} ({len(prop['postings'])} of {len(prop['postings'])}, direct GET at my approval; my rule trusts this for 2 hours).", "kind": "all_live",
+      "proposal": f"out/{run}/proposal_narrowed.json", "live_records": f"out/{run}/live_at_approval_narrowed.json", "value": True, "as_of": as_of},
      {"id": "C8", "text": "The approval expires 24 hours after it was given.", "kind": "expiry_hours", "file": f"out/{run}/gate_decision_narrowed.json", "value": 24},
      {"id": "C9", "text": "Changing one posting's location after approval cancels the approval; adding only spaces does not.", "kind": "change_cases", "value": {"location": "REFUSE", "spaces": "APPROVE"}},
      {"id": "C10", "text": "All 14 gate tests pass, and the test files are unchanged since frozen.", "kind": "log_contains", "file": "logs/05_after_fix.txt", "value": ["Ran 14 tests", "OK", "tests/test_gate.py: OK", "tests/test_gate_regression.py: OK"]},

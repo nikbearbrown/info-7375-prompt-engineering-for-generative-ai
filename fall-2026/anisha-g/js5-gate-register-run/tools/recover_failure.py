@@ -18,8 +18,9 @@ io.write(out / "proposal_recovered.json", json.dumps(fixed, indent=1, ensure_asc
 cs = report.claims("dec13")
 for c in cs:
     if c["id"] == "C7":
-        c.update(text=f"Every shortlisted job is live ({len(fixed['postings'])} of {len(fixed['postings'])}, from the live-check records).",
-                 proposal=str(out / "proposal_recovered.json"), live_records=str(src / "live_records.json"))
+        as_of = min(rec[p["id"]]["at"] for p in fixed["postings"])
+        c.update(text=f"Every shortlisted job was live as of {as_of} ({len(fixed['postings'])} of {len(fixed['postings'])}, from the live-check records).",
+                 proposal=str(out / "proposal_recovered.json"), live_records=str(src / "live_records.json"), as_of=as_of)
 io.write(out / "report_recovered.json", json.dumps(cs, indent=1, ensure_ascii=False))
 print(f"removed as closed (from the live-check records): {closed}")
 print(f"recovered shortlist: {[p['id'] for p in fixed['postings']]}\n")
