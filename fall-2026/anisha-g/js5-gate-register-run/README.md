@@ -100,12 +100,19 @@ claude -p "$(cat review/prompt.txt)" --model opus --output-format json --tools "
 *Written by me.*
 ```text
 Sign-off — Job-Search Agent 5
-Checked:
-How:
-Cleared by:
-Not checked:
-Not claiming:
-Signed or withheld:
+ 
+
+Checked: I checked the 12 gate scenarios through 14 tests, the 10 wrong versions, my 20 blind job labels, the changed-posting check, the claim-to-evidence check, and the controlled failure and recovery.
+
+How: I labelled the jobs and wrote my expected answers before seeing the results. Claude helped build and run the tests based on my answers. I compared the results with my predictions and reviewed the saved evidence.
+
+Cleared by: I approved the narrowed Stripe Data Analyst Intern shortlist at 03:11 IST. The gate refused the original three-job shortlist. No escalation was cleared.
+
+Not checked: Identity verification of the approver, all possible work authorization requirements, personal names in job postings, and filter accuracy on a larger evaluation set.
+
+Not claiming: I am not claiming that the agent finds every relevant job, understands every requirement, guarantees eligibility, or can make safe application decisions without human review.
+
+Signed or withheld: Signed, Anisha Gaikar, 2026-12-14. My decision is NARROW, with human review and approval required.
 ```
 
 ## Privacy and boundaries

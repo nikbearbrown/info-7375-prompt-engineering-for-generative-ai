@@ -4,13 +4,20 @@
 ## The decision
 *Would you rely on this agent for your own job search tomorrow? Choose one: **SHIP**, **NARROW**, **DEFER** or **STOP**. Give your reasons, pointing to evidence (the skip rate, the refusal, the false alarm, the failure test).*
 
-**My decision:**
+**My decision:** NARROW
+
+I would use this agent for my own job search, but only to find and filter job postings. The agent skipped 85% of the jobs while I skipped 90%, and our decisions matched for 17 out of 20 postings. However, it kept two FP&A Analyst jobs that I marked as skip. The gate refused the original shortlist, which showed me why human approval is important.
+
+The citizenship false alarm showed that the agent can misunderstand the context of certain words. The failure test also showed that a report can make an incorrect claim about a job being live. The review found that anyone could type my name to approve a shortlist and that the citizenship fix could still miss a real requirement. Because of these limitations, I would use the agent to save time but would not depend on it completely.
 
 ## Transfer
 *One task you will hand to an agent more readily after this work, and why.*
 
 **My answer:**
+I would give the agent the task of collecting and organizing job postings based on my preferences. This would save me time because I would not have to manually search every job board.
+
 
 *One task you will keep practicing yourself, and why.*
 
 **My answer:**
+I would continue reading job descriptions, checking eligibility and work authorization requirements, and making final application decisions myself. The agent can misunderstand requirements or skip relevant jobs, so I want to develop my own judgment instead of completely depending on AI.
