@@ -150,3 +150,71 @@ def change_demo(root: Path, run_id: str, board: str = "klaviyo", job_id: str = "
     print(json.dumps({k: res[k] for k in ("label", "a3_fields_changed", "approve_with_old_yes_exit", "release_exit",
                                           "real_gate_log_unchanged", "old_yes_refused")}, indent=1))
     return 0 if res["old_yes_refused"] else 1
+
+
+ATTENTION_LABEL = ("PLANTED: copies of one real posting with new ids, marked live without any request, in a copy "
+                   "of a real run; not real postings")
+
+
+def attention_demo(root: Path, run_id: str, copies: int = 8, board: str = "klaviyo", job_id: str = "8041054003",
+                   now=None, scope_date: str = gate.SCOPE_DATE) -> int:
+    """APPROVAL.md A6 (attention budget of five) on a PLANTED long queue. Real runs never reach it: the liveness
+    budget (config/budgets.json) rechecks at most two kept postings, and the rest are deferred (F2). Here
+    `copies` copies of one real kept posting are planted, all marked live, in a copy of the run; `gate show`
+    runs in the copy. Exit 0 if exactly five were reviewed and the rest deferred for attention, 1 otherwise,
+    2 refused to run."""
+    root = Path(root)
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%SZ")
+    out = root / "evidence" / f"attention-overflow-{copies}-{stamp}"
+    if out.exists() or not (root / "runs" / run_id / "status.json").exists():
+        print("refused: output exists or no such run")
+        return 2
+    before = _snapshot(root, run_id)
+    proj = out / "project"
+    (proj / "runs").mkdir(parents=True)
+    shutil.copytree(root / "runs" / run_id, proj / "runs" / run_id)
+    shutil.copytree(root / "config", proj / "config")
+    shutil.copy(root / "FILTER.md", proj / "FILTER.md")
+    (proj / "approvals").mkdir()
+    run_dir = proj / "runs" / run_id
+    raw = run_dir / "raw" / f"list__greenhouse__{board}__attempt-1.json"
+    doc = json.loads(raw.read_bytes())
+    src = next((j for j in doc["jobs"] if str(j["id"]) == job_id), None)
+    decisions = json.loads((run_dir / "decisions.json").read_text())
+    kept = next((d for d in decisions if d["key"] == f"greenhouse/{board}/{job_id}" and d["decision"] == "KEEP"), None)
+    if src is None or kept is None:
+        shutil.rmtree(out)
+        print(f"refused: {board} {job_id} is not a kept posting in this run")
+        return 2
+    checks = json.loads((run_dir / "checks.json").read_text())
+    planted = []
+    for n in range(1, copies + 1):
+        pid = f"99000000{n:02d}"
+        j = dict(src, id=int(pid), title=f"{src['title']} (PLANTED copy {n})", absolute_url=f"https://example.invalid/{pid}")
+        doc["jobs"].append(j)
+        decisions.append(dict(kept, key=f"greenhouse/{board}/{pid}", title=j["title"], score=kept["score"],
+                              reasons=kept["reasons"] + ["PLANTED copy"]))
+        checks["_liveness"].append({"board": board, "id": pid, "category": "liveness", "http_status": 200,
+                                    "result": "supported", "outcome": "http", "planted": True,
+                                    "why": "PLANTED: marked live; no request was made"})
+        planted.append(f"greenhouse/{board}/{pid}")
+    raw.write_bytes(json.dumps(doc).encode("utf-8"))
+    write_json(run_dir / "decisions.json", decisions)
+    write_json(run_dir / "checks.json", checks)
+    code = gate.show(proj, run_id, now=now, scope_date=scope_date)
+    shown = json.loads((run_dir / "gate-proposal.json").read_text()) if (run_dir / "gate-proposal.json").exists() else {}
+    reviewed = [i["key"] for i in shown.get("reviewed", [])]
+    deferred_for_attention = [k for k in shown.get("deferred", [])
+                              if shown["deferred_why"].get(k) == "attention budget (A6)"]
+    after = _snapshot(root, run_id)
+    res = {"label": ATTENTION_LABEL, "run_id": run_id, "attention_budget": gate.ATTENTION,
+           "kept_in_queue": 1 + copies, "planted": planted, "show_exit": code, "reviewed": reviewed,
+           "deferred_for_attention": deferred_for_attention, "deferred_why": shown.get("deferred_why", {}),
+           "proposal": f"project/runs/{run_id}/gate-proposal.md",
+           "real_project_untouched": before == after,
+           "five_reviewed_rest_deferred": len(reviewed) == gate.ATTENTION
+                                          and len(deferred_for_attention) == 1 + copies - gate.ATTENTION}
+    write_json(out / "attention-result.json", res)
+    print(json.dumps({k: res[k] for k in ("label", "kept_in_queue", "reviewed", "deferred_for_attention",
+                                          "real_project_untouched", "five_reviewed_rest_deferred")}, indent=1))
+    return 0 if res["five_reviewed_rest_deferred"] and res["real_project_untouched"] else 1

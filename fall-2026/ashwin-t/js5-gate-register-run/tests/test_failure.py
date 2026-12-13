@@ -62,6 +62,20 @@ class Trigger(unittest.TestCase):
         self.assertFalse(res["caught"])
         self.assertEqual(res["release_exit_code"], 2)
 
+    def test_attention_demo_reviews_five_and_defers_the_rest(self):
+        """A6 on a PLANTED queue of nine kept postings: five reviewed, four deferred for attention, real run unchanged."""
+        self.make("q-seeded")
+        self.show("q-seeded")
+        code = failure.attention_demo(self.root, "q-seeded", copies=8, job_id="8000", now=self.t0, scope_date=self.sd)
+        self.assertEqual(code, 0)
+        out = next((self.root / "evidence").glob("attention-overflow-8-*"))
+        res = json.loads((out / "attention-result.json").read_text())
+        self.assertIn("PLANTED", res["label"])
+        self.assertEqual(len(res["reviewed"]), 5)
+        self.assertEqual(len(res["deferred_for_attention"]), 4)
+        self.assertTrue(res["real_project_untouched"])
+        self.assertIn("attention budget (A6)", (out / res["proposal"]).read_text())
+
     def test_refuses_without_a_gate_log(self):
         self.make("g-seeded")
         self.assertEqual(failure.trigger(self.root, "g-seeded", job_id="8000", scope_date=self.sd), 2)
