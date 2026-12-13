@@ -11,4 +11,8 @@
 
 ## Accepted, modified, rejected from Claude
 
+I used Claude’s drafts as a starting point, but rewrote them when they overstated what the code did, especially about redaction and recovery. I accepted the reviewer’s specific code-level findings and changed my decision from narrow to defer. *(review: `ec1fc69`; decision: `packet/transfer-reflection.md`)*
+
 ## Unresolved
+
+The agent still needs reliable location, sponsorship, approval, live-posting, and per-posting refusal checks. The raw-posting privacy issue also remains, and the reviewer could not check live pages or some network behavior.
