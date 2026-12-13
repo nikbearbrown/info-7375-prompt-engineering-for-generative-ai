@@ -16,6 +16,18 @@ ESCALATE_TO = "the university's international student office"   # §4c
 WORK_AUTH = re.compile(r"authori[sz]ed to work|work authori[sz]ation|sponsor|visa\b|citizenship|security clearance|right to work", re.I)
 
 
+EEO = re.compile(r"regardless of|without regard to|equal (employment )?opportunity", re.I)
+
+
+def work_auth_mention(text):
+    """A work-authorization word, ignoring sentences that are equal-opportunity statements (my scenario #12: "mentioning
+    citizenship in an equal-opportunity statement does not mean there is a work authorization restriction")."""
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        m = WORK_AUTH.search(sentence)
+        if m and not EEO.search(sentence): return m.group(0)
+    return None
+
+
 def _norm(s):
     """§3: small formatting changes (extra spaces, line breaks) must not cancel a yes."""
     return re.sub(r"\s+", " ", s or "").strip()
@@ -50,8 +62,8 @@ def decide(proposal, approval, live, must_skip, now, budget=BUDGET):
         elif chk["result"] == "gone": refuse.append(f"{pid}: closed ({chk.get('detail', 'gone')} at {chk['at']})")
         elif chk["result"] != "live": defer.append(f"{pid}: live status could not be checked ({chk['result']})")
         elif now_t - datetime.fromisoformat(chk["at"]) > LIVE_MAX_AGE: defer.append(f"{pid}: last live check {chk['at']} is older than 2 hours")
-        m = WORK_AUTH.search(by_id[pid].get("text") or "")
-        if m: escalate.append(f"{pid}: the posting mentions work authorization ('{m.group(0)}')")
+        m = work_auth_mention(by_id[pid].get("text") or "")
+        if m: escalate.append(f"{pid}: the posting mentions work authorization ('{m}')")
     decision = "REFUSE" if refuse else "ESCALATE" if escalate else "DEFER" if defer else "APPROVE"
     status = {pid: decision for pid in reviewed}
     status.update({pid: "DEFER" for pid in pending})
