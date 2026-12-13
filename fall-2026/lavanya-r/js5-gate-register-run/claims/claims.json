@@ -1,0 +1,314 @@
+[
+ {
+  "id": "C1",
+  "text": "The live run of 2026-12-13 finished with all 6 boards ok and found 259 new postings.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "exit finished; memory v2 -> v3"
+    },
+    "supports": "run exit finished"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "ashby/notion             ok"
+    },
+    "supports": "notion ok"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "ashby/openai             ok"
+    },
+    "supports": "openai ok"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "greenhouse/anthropic     ok"
+    },
+    "supports": "anthropic ok"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "greenhouse/databricks    ok"
+    },
+    "supports": "databricks ok"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "lever/palantir           ok"
+    },
+    "supports": "palantir ok"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "lever/zoox               ok"
+    },
+    "supports": "zoox ok"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "worker A on 259 new postings"
+    },
+    "supports": "259 new postings"
+   }
+  ]
+ },
+ {
+  "id": "C2",
+  "text": "Worker A (FILTER rules) kept 4 of the 259 new postings.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "{'reject': 255, 'keep': 4}"
+    },
+    "supports": "255 rejected, 4 kept"
+   }
+  ]
+ },
+ {
+  "id": "C3",
+  "text": "Worker B (Claude) judged 14 postings and said yes to 1.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "Worker B judged 14 and said yes to 1"
+    },
+    "supports": "summary line"
+   },
+   {
+    "path": "logs/js5-01-live-day-2026-12-13.log",
+    "locator": {
+     "type": "line_contains",
+     "value": "worker B verdicts: {'no': 12, 'cannot_tell': 1, 'yes': 1}"
+    },
+    "supports": "verdict counts"
+   }
+  ]
+ },
+ {
+  "id": "C4",
+  "text": "Today's proposal shortlists the OpenAI posting ashby/openai/5b9d3824-… and the gate's decision on it is escalate (ask someone else).",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "out/proposal/2026-12-13.json",
+    "locator": {
+     "type": "json_key",
+     "value": "shortlist.0.key",
+     "equals": "ashby/openai/5b9d3824-12a3-4574-9d85-932b690ad43f"
+    },
+    "supports": "the one shortlisted posting"
+   },
+   {
+    "path": "out/proposal/2026-12-13.check.json",
+    "locator": {
+     "type": "json_key",
+     "value": "decision",
+     "equals": "escalate"
+    },
+    "supports": "gate decision"
+   }
+  ]
+ },
+ {
+  "id": "C5",
+  "text": "On the 10-posting evaluation set the filter alone skipped 30%; with the approval gate as a second layer 50% were skipped, and the one false keep was seed-01 (the closed posting).",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "out/eval/results.json",
+    "locator": {
+     "type": "json_key",
+     "value": "totals.skip_rate",
+     "equals": 0.3
+    },
+    "supports": "filter alone"
+   },
+   {
+    "path": "out/eval/results.json",
+    "locator": {
+     "type": "json_key",
+     "value": "totals.with_gate.skip_rate",
+     "equals": 0.5
+    },
+    "supports": "filter + gate"
+   },
+   {
+    "path": "out/eval/results.json",
+    "locator": {
+     "type": "json_key",
+     "value": "totals.with_gate.false_keeps.0",
+     "equals": "seed-01"
+    },
+    "supports": "false keep"
+   }
+  ]
+ },
+ {
+  "id": "C6",
+  "text": "The independent checks withdrew two of the agent's own summary counts (OpenAI new 75 vs recount 76; Databricks new 44 vs 46).",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "out/summary-checked.md",
+    "locator": {
+     "type": "line_contains",
+     "value": "summary says 75, raw recount 76"
+    },
+    "supports": "openai withdrawn"
+   },
+   {
+    "path": "out/summary-checked.md",
+    "locator": {
+     "type": "line_contains",
+     "value": "summary says 44, raw recount 46"
+    },
+    "supports": "databricks withdrawn"
+   }
+  ]
+ },
+ {
+  "id": "C7",
+  "text": "In the controlled failure (seeded stale copy), the agent read the posting as live and the gate's sponsorship rules passed it.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "out/controlled-failure/trigger.json",
+    "locator": {
+     "type": "json_key",
+     "value": "SEEDED",
+     "equals": true
+    },
+    "supports": "labelled seeded"
+   },
+   {
+    "path": "out/controlled-failure/trigger.json",
+    "locator": {
+     "type": "json_key",
+     "value": "agent_view.liveness",
+     "equals": "live"
+    },
+    "supports": "liveness said live"
+   },
+   {
+    "path": "out/controlled-failure/trigger.json",
+    "locator": {
+     "type": "json_key",
+     "value": "agent_view.gate_item_findings",
+     "equals": "none: sponsorship reads as a clear yes"
+    },
+    "supports": "gate passed"
+   }
+  ]
+ },
+ {
+  "id": "C8",
+  "text": "Lavanya's hand check of the live page caught the difference and found the posting is hybrid.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "CONTROLLED-FAILURE.md",
+    "locator": {
+     "type": "line_contains",
+     "value": "identifies it as hybrid"
+    },
+    "supports": "her section 3"
+   },
+   {
+    "path": "CONTROLLED-FAILURE.md",
+    "locator": {
+     "type": "line_contains",
+     "value": "so my decision is not yet"
+    },
+    "supports": "her decision"
+   }
+  ]
+ },
+ {
+  "id": "C9",
+  "text": "After recovery the refreshed posting's fingerprint equals today's proposal fingerprint, and the gate escalates it.",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "out/controlled-failure/recover.json",
+    "locator": {
+     "type": "json_key",
+     "value": "current_fingerprint",
+     "equals": "dee98f98a28b379af764d178302925e718a989eb36bfa7817674462c5a7fd1aa"
+    },
+    "supports": "refreshed fingerprint"
+   },
+   {
+    "path": "out/proposal/2026-12-13.json",
+    "locator": {
+     "type": "json_key",
+     "value": "fingerprint",
+     "equals": "dee98f98a28b379af764d178302925e718a989eb36bfa7817674462c5a7fd1aa"
+    },
+    "supports": "today's proposal fingerprint"
+   },
+   {
+    "path": "out/controlled-failure/recover.json",
+    "locator": {
+     "type": "json_key",
+     "value": "gate_item_findings_now.0.0",
+     "equals": "escalate"
+    },
+    "supports": "gate escalates"
+   }
+  ]
+ },
+ {
+  "id": "C10",
+  "text": "The full test suite passes (289 tests, offline).",
+  "status": "active",
+  "evidence": [
+   {
+    "path": "logs/js5-02-tests.txt",
+    "locator": {
+     "type": "line_contains",
+     "value": "Ran 289 tests"
+    },
+    "supports": "count"
+   },
+   {
+    "path": "logs/js5-02-tests.txt",
+    "locator": {
+     "type": "line_contains",
+     "value": "OK"
+    },
+    "supports": "pass"
+   }
+  ]
+ },
+ {
+  "id": "C11",
+  "text": "Every shortlisted job was confirmed live by a direct page check.",
+  "status": "removed",
+  "evidence": [],
+  "removed_reason": "Orphan claim: the only shortlisted posting (ashby/openai/5b9d3824-…) is on Ashby, and the C1b direct GETs in out/liveness/_index.json cover Greenhouse and Lever only, so it was checked only against the listing (C1a). No record supports 'direct page check'."
+ }
+]
