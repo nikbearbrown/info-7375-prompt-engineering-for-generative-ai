@@ -16,19 +16,21 @@ sys.path.insert(0, str(ROOT))
 from agent5 import eligibility as el, evidence as ev, filter as flt, liveness, policy, providers  # noqa: E402
 from agent5.fetch import LiveTransport  # noqa: E402
 
-SAVED = ROOT / "out" / "runs" / "20261206T135829Z" / "evidence"
-FILES = {"greenhouse:figma": "greenhouse_figma_try1.json", "lever:spotify": "lever_spotify_try1.json",
-         "ashby:snowflake": "ashby_snowflake_try1.json"}
+# Saved board responses, newest first: a posting that had closed by 2026-12-06 (the dead case) is only in 2026-11-24's.
+SAVED = [(ROOT / "out" / "runs" / "20261206T135829Z" / "evidence", "_try1.json"),
+         (ROOT / "out" / "evidence" / "20261125T023341Z", "_try1.json")]
+BOARDS = ("greenhouse:figma", "lever:spotify", "ashby:snowflake")
 
 
 def saved_postings() -> dict:
     out = {}
-    for key, f in FILES.items():
-        ats, b = key.split(":")
-        data = json.loads((SAVED / f).read_bytes())
-        raw = {str(j["id"]): j for j in (data if ats == "lever" else data["jobs"])}
-        for p in providers.parse(ats, data, b):
-            out[p["id"]] = ({**p, "board": key}, raw[p["id"].split(":")[-1]])
+    for folder, suffix in reversed(SAVED):                 # older first, so the newer copy wins
+        for key in BOARDS:
+            ats, b = key.split(":")
+            data = json.loads((folder / f"{ats}_{b}{suffix}").read_bytes())
+            raw = {str(j["id"]): j for j in (data if ats == "lever" else data["jobs"])}
+            for p in providers.parse(ats, data, b):
+                out[p["id"]] = ({**p, "board": key}, raw[p["id"].split(":")[-1]])
     return out
 
 
