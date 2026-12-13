@@ -7,7 +7,8 @@ request C1's nine boards (approvals/REQUEST-C1.md), approved by the student on 2
 (approvals/APPROVALS.md): the three JS boards, then the six from the November film's appendix.
 
 The slug becomes part of a URL and of a file name (raw/<ats>-<slug>.body.gz), so it is limited
-to letters, digits, '.', '_' and '-' and must start with a letter or digit."""
+to lowercase letters, digits, '.', '_' and '-' and must start with a letter or digit. Lowercase
+only, because "Acme" and "acme" would share one raw file on a case-insensitive disk."""
 
 import re
 from dataclasses import dataclass
@@ -18,7 +19,7 @@ ENDPOINTS = {
     GREENHOUSE: "https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true",
     ASHBY: "https://api.ashbyhq.com/posting-api/job-board/{slug}",
 }
-_SLUG = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}")
+_SLUG = re.compile(r"[a-z0-9][a-z0-9._-]{0,99}")
 
 
 @dataclass(frozen=True)
@@ -30,7 +31,7 @@ class Board:
         if self.ats not in ENDPOINTS:
             raise ValueError(f"unknown applicant-tracking system {self.ats!r}; use one of {', '.join(ENDPOINTS)}")
         if not isinstance(self.slug, str) or not _SLUG.fullmatch(self.slug):
-            raise ValueError(f"{self.slug!r} is not a board slug: letters, digits, '.', '_' or '-'")
+            raise ValueError(f"{self.slug!r} is not a board slug: lowercase letters, digits, '.', '_' or '-'")
 
     @property
     def name(self):
