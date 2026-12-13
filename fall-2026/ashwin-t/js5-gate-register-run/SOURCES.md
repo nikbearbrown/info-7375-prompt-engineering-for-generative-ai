@@ -55,7 +55,28 @@ they appear (`eval/`, `failure/`, `evidence/`).
 | Generated results (`eval/RESULT*.md`, `claims/CHECK.md`, run reports) | the agent's code |
 
 Ashwin stated on 2026-12-13 that every text of his listed above is his own, with no ChatGPT help ("All me"); his
-correction to the F12 ruling is quoted in `packet/audit-note.md`. No Codex was used in JS5.
+correction to the F12 ruling is quoted in `packet/audit-note.md`. Apart from the tool-assisted verification below
+(tool not named here), no Codex was used in JS5.
+
+## Checks and reviews
+
+Who checked what. Ashwin's own checks are listed first; the two reviews are kept apart from them.
+
+| Check | Who | At | Record |
+|---|---|---|---|
+| Review of the recovery, evaluation findings | Ashwin | `951b9e6c` | `CONTROLLED-FAILURE.md` "My review of the recovery", `eval/MY-FINDINGS.md` |
+| Rulings on the 15 Claude review findings | Ashwin | `cfc5249f` | `packet/audit-note.md` §3 |
+| Full test suite: 73 tests OK, exit 0 (Python 3.9.6) | Ashwin, in his own terminal | `6fa98d85` | `evidence/tests-run-by-ashwin-2026-12-13/output.txt` |
+| Link reads and sign-off | Ashwin | not yet done | `packet/LINKS-READ.md`, `SIGNOFF.md` |
+| Claude review: 15 findings | Claude (`claude-opus-5-5`), headless, read-only tools; started by Claude Code | `11ab4839` | `review/2026-12-13-claude-review/` (saved unedited) |
+| Independent tool-assisted verification, read-only | relayed to Claude Code by Ashwin on 2026-12-13; tool not named here | `56f280f9` | not saved in this folder |
+| Test runs and the claim check during the build | Claude Code | throughout | commit messages, `claims/CHECK.md` |
+
+The verification at `56f280f9` reported that all 74 tests passed there and asked for ten documentation corrections.
+It wrote no code, tests or documents in this folder. Claude Code made the corrections it asked for in `9724594c`
+and `6095081e`, and recorded this section; the REGISTER classifications it asked for are Ashwin's to write. The
+original evidence, evaluation results, historical test counts and review findings were kept unchanged. Ashwin's
+words, 2026-12-13: "I personally take responsibility for the review findings and have accepted the corrections."
 
 ## Course material
 
