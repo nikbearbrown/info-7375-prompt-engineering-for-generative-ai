@@ -25,7 +25,7 @@ the brief's template.
 
 ## Corrections, after the typed approval
 
-My own words, typed in chat on 2026-12-13 shortly before 18:12 ET and pasted verbatim by Claude Code. They replace the matching lines above, which are kept unchanged.
+My own words, typed in chat on 2026-12-13 shortly before 18:12 ET and pasted verbatim by Claude Code. They are added to the sign-off above, which is kept unchanged; where both speak to the same heading, both stand (the original five "Not checked" items remain).
 
 **Cleared by:** I completed the latest interactive approval in my terminal. The gate checked the approver name, fingerprint, expiry and final posting availability before releasing the shortlist.
 
