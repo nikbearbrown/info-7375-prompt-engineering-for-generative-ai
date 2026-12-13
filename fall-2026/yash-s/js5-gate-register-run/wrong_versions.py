@@ -56,6 +56,28 @@ WRONG_VERSIONS = [
     ("WV16", "A live run may start on a folder other than this project", "run_js5.py",
      [("    if Path(root).resolve() != HERE:                        # never start live workers on any other folder",
        "    if False:")]),
+    # PM1 (packet/pre-mortem.md): the demonstration, its independent check, and the --root options (added 2026-12-13).
+    ("WV17", "PM1: the demonstration writes the changed proposal over the genuine one", "pm1_demo.py",
+     [('        (c / "proposals" / f"{proposal_id}.json").write_bytes(pbytes)\n',
+       '        (c / "proposals" / f"{proposal_id}.json").write_bytes(prop_bytes)\n        if name == "mutated":\n'
+       '            (root / "proposals" / f"{proposal_id}.json").write_bytes(pbytes)\n')]),
+    ("WV18", "PM1: the mutation changes a second value", "pm1_demo.py",
+     [('    it["quoted_untrusted"]["location"] = NEW_LOCATION\n', '    it["quoted_untrusted"]["location"] = NEW_LOCATION\n    it["score"] -= 1\n')]),
+    ("WV19", "PM1: the independent checker reuses the production fingerprint code", "independent_check.py",
+     [("import hashlib\nimport json\nimport re\n", "import fingerprint  # noqa: F401\nimport hashlib\nimport json\nimport re\n")]),
+    ("WV20", "PM1: the fixed time is outside my approval's validity window", "pm1_demo.py",
+     [("OFFSET = datetime.timedelta(hours=1)", "OFFSET = datetime.timedelta(hours=25)")]),
+    ("WV21", "P2: the gate trusts the fingerprint stored in the approval instead of recomputing it", "gate.py",
+     [('    if rec.get("proposal_fingerprint") != fp_now:\n', '    if False:\n'),
+      ('    elif rec.get("confirm") != fp_now[:12]:', '    elif rec.get("confirm") != rec.get("proposal_fingerprint", "")[:12]:'),
+      ('    if a["rec"].get("item_fingerprints", {}).get(key) != FP.item_fingerprint(items[key]):', '    if False:')]),
+    ("WV22", "PM1: the mutated copy is evaluated at a different time from the control", "pm1_demo.py",
+     [('        result["mutated"] = run_gate(root, d / "mutated", proposal_id, t)',
+       '        result["mutated"] = run_gate(root, d / "mutated", proposal_id, t + datetime.timedelta(hours=24))')]),
+    ("WV23", "approve.py ignores --root and writes this project's records", "approve.py",
+     [("    root = Path(a.root).resolve()\n", "    root = HERE\n")]),
+    ("WV24", "gate.py apply --live accepts another project folder", "gate.py",
+     [('    if a.action == "apply" and root != HERE:', "    if False:")]),
 ]
 
 

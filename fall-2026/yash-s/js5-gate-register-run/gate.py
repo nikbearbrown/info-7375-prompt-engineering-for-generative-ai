@@ -283,9 +283,18 @@ def main(argv=None):
     ap.add_argument("--proposal", required=True)
     ap.add_argument("--batch", type=int, default=1)
     ap.add_argument("--live", action="store_true", help="apply: make the P7 liveness requests (allow-listed GETs)")
+    ap.add_argument("--root", default=str(HERE),
+                    help="show/status: read another project folder's records, e.g. a PM1 demonstration copy. "
+                         "apply --live acts only on this project's own records")
     a = ap.parse_args(argv)
+    root = Path(a.root).resolve()
     now = datetime.datetime.now(datetime.timezone.utc)
-    prop, cfg, approvals, revocations = load(HERE, a.proposal)
+    if a.action == "apply" and root != HERE:
+        # apply --live makes real requests and writes a shortlist. A copy is applied only through pm1_demo.py,
+        # with a SYNTHETIC network and a fixed time; never through the live gate.
+        print(f"REFUSED: apply --live acts only on this project's own records, not on {root}", file=sys.stderr)
+        return 2
+    prop, cfg, approvals, revocations = load(root, a.proposal)
     fp = FP.proposal_fingerprint(prop)
     if a.action == "show":
         print(f"proposal {a.proposal}  fingerprint {fp}  confirm prefix {fp[:12]}  expires {prop['expires_at']}")

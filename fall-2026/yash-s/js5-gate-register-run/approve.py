@@ -155,15 +155,21 @@ def main(argv=None):
     ap.add_argument("--outcome")
     ap.add_argument("--advice")
     ap.add_argument("--date")
+    ap.add_argument("--root", default=str(HERE),
+                    help="the project folder whose records to read and write (default: this one). Used for my decision on a "
+                         "PM1 demonstration copy, e.g. --root demo/controlled-failure/mutated: only that folder is written")
     a = ap.parse_args(argv)
+    root = Path(a.root).resolve()
     try:
+        if not (root / "config" / "gate.json").is_file():
+            raise Refused(f"{root} is not a project folder (no config/gate.json)")
         if a.record_advice:
-            path = record_advice(a.record_advice, a.approver, a.outcome, a.advice or "", a.date or "")
+            path = record_advice(a.record_advice, a.approver, a.outcome, a.advice or "", a.date or "", root=root)
         elif a.revoke is not None:
-            path = revoke(a.proposal, a.revoke, a.approver, a.reason)
+            path = revoke(a.proposal, a.revoke, a.approver, a.reason, root=root)
         else:
             decisions = dict(d.rsplit("=", 1) for d in a.decide)
-            path = record_decisions(a.proposal, a.approver, a.confirm or "", decisions)
+            path = record_decisions(a.proposal, a.approver, a.confirm or "", decisions, root=root)
     except (PAUSE.Paused, Refused, FileExistsError, FileNotFoundError, ValueError) as e:
         print(f"REFUSED: {e}", file=sys.stderr)
         return 2
