@@ -1,0 +1,114 @@
+# Job-Search Agent 5: The Gate, the Register, and the Supervised Run
+**Anisha Gaikar · INFO 7375 · `fall-2026/anisha-g/js5-gate-register-run/`**
+
+**GitHub folder:** https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/tree/main/fall-2026/anisha-g/js5-gate-register-run · **The final commit** is the one named in Canvas.
+
+## Who did what
+- **I wrote, in these files, before the part each one controls was built or run:**
+  - my 20 blind labels (`eval/candidates.md`);
+  - `APPROVAL.md`;
+  - my expected gate answers (`eval/gate_scenarios.md`), which became the tests' expected values;
+  - `REGISTER.md`;
+  - `FAILURE_PREDICTION.md`;
+  - my review prediction, judgments and Gap Account (`packet/09-audit-note.md`);
+  - the brief (`packet/01-brief.md`) and the decision and transfer reflection (`packet/10-transfer-reflection.md`);
+  - `FRICTIONAL.md`, after each sitting;
+  - the sign-off below.
+- **I ran the key commands myself:**
+  - the evaluation;
+  - both approvals;
+  - the changed-posting check;
+  - the draft and final reports with the claim check;
+  - the failure trigger and the recovery.
+- **Claude Code (Opus 5.5) did the rest:**
+  - the code and tests (built from my answers);
+  - the live collection;
+  - the 7 factual packet documents and the link checker;
+  - this README and SOURCES.md.
+
+  Each commit says which part is mine. Details are in SOURCES.md.
+
+## What I started from
+- **My JS4 agent** (`../js4-plan-evidence-memory/`): `js4/` copied unchanged; memory v3 (2026-11-30) carried over as the memory this run read.
+- **The boards and filter:** the same 5 boards and filter v1.2, and the fictional persona Nadia Okafor.
+- **Not used:** the Reallocation Engine and Madison.
+
+## Language and toolchain
+- **Python 3.14.7, standard library only** (macOS; `fcntl`, so macOS or Linux). Nothing to install.
+- **Claude Code 2.1.333:** the `claude` CLI, used only for the review (`claude -p`).
+- `git`, `shasum`.
+
+## Exact commands (inside this folder)
+```bash
+python3 -m unittest discover -s tests -t .              # 14 gate tests, expected values = my answers
+shasum -a 256 -c tests.frozen.sha256                    # test files unchanged since frozen
+python3 tools/run_wrong_versions.py                     # 10 deliberate bugs in the gate; each must fail a test
+
+python3 -m js4.run --run dec13 --no-claude              # the live collection (run once, 2026-12-13 ET; see "What ran")
+python3 tools/recount_files.py dec13                    # that run's S11 recount, from saved files
+python3 -m js5.evaluate --run dec13                     # the agent against my frozen blind labels (no network)
+python3 -m js5.approve --run dec13 --approver Anisha    # proposal, live check now, approval, gate decision
+python3 -m js5.approve --run dec13 --approver Anisha --only greenhouse:stripe:8194291   # my narrowed proposal
+python3 tools/change_one_posting.py                     # what one changed posting does to my approval (copies)
+python3 -m js5.report --run dec13 --draft && python3 -m js5.claimcheck   # the draft report: the orphan claim
+python3 -m js5.report --run dec13 && python3 -m js5.claimcheck           # the final report: claim-to-evidence graph
+python3 tools/trigger_failure.py                        # my controlled failure (constructed, copies only)
+python3 tools/recover_failure.py                        # my recovery
+python3 tools/check_links.py                            # every packet link opened and checked
+claude -p "$(cat review/prompt.txt)" --model opus --output-format json --tools ""   # the review (run once)
+```
+- **Commands that write `state/` or `out/` have already been run.** Running `js5.approve` again appends a new approval with a new time.
+- **The live checks are time-sensitive:** my rule trusts one for 2 hours, so a re-run later gives DEFER. That is correct behaviour, not a bug.
+
+## What ran (2026-12-14 IST, which is 2026-12-13 evening ET, from `git log`)
+| Commit | IST | What |
+|---|---|---|
+| `5307b35` | 02:24 | the folder from JS4; **EMPTY** APPROVAL.md |
+| `a8f96c6` | 02:26 | **live run:** 5/5 boards ok; 1,717 listed, 233 new; 35 gone by HTTP 404; memory v3 → v4. Filter v1.2 keeps 3 of 1,717, which is the proposal. **The run stopped at its last step (S11)**: see `logs/run_dec13_STOPPED_AT_S11.txt` |
+| `a7e9214` | 02:40 | **my 20 blind labels, frozen by sha256** |
+| `df60179` | 02:48 | **my APPROVAL.md, before any gate code** |
+| `df8ba8f` | 02:55 | **my expected answers for 11 gate scenarios** |
+| `6a9a021` | 02:56 | tests from my answers (`logs/01`: 13/13 fail, no code yet) |
+| `b3d6407` | 02:58 | the gate: 13/13 pass; 9/9 wrong versions caught |
+| `07bb0ce` | 03:00 | **my runs:** evaluation (agent 85%, me 90%, 17/20 agree); approval: **REFUSE** |
+| `ecf08af` → `9a0e037` | 03:07 | **my answer for #12** (a false alarm my run found), then its test, then the fix: 14/14, 10/10 |
+| `92da884` | 03:11 | **my narrowed approval: APPROVE** |
+| `1096a24` | 03:12 | **my changed-posting check:** location or requirement changed → REFUSE; spaces only → APPROVE |
+| `5c8f47f` | 03:22 | **my REGISTER.md and FAILURE_PREDICTION.md, before the trigger** |
+| `ce063bd` | 03:24 | report, claim checker, trigger and recovery, built from my prediction |
+| `b661023` | 03:25 | **my runs:** orphan claim found and removed; failure triggered (1 mismatch, as I predicted); recovery |
+| `0fd7828` | 03:27 | every JS5 write now goes through the policy; outputs re-checked byte-identical |
+| `443db7a` | 03:29 | the S11 stop explained and its recount run on the saved files; the 10-document packet |
+| `36231c6` | 03:31 | **my review prediction, before the review** |
+| `dd4bb49` | 03:33 | the review (`claude -p`, opus, $0.393), saved raw |
+| *(final)* | | my judgments, Gap Account, brief, decision, sign-off. The hash goes in Canvas |
+
+## Where each requirement is
+| Brief | File |
+|---|---|
+| The gate: proposal, predicate, fingerprint, refuse/defer/escalate, evaluation set, skip rate, attention budget | [APPROVAL.md](APPROVAL.md), [eval/](eval/), [js5/gate.py](js5/gate.py), [tests/](tests/), [out/eval/result.md](out/eval/result.md), `out/dec13/gate_decision*.json`, [out/dec13/change_one_posting.json](out/dec13/change_one_posting.json) |
+| The register | [REGISTER.md](REGISTER.md) |
+| The controlled failure | [FAILURE_PREDICTION.md](FAILURE_PREDICTION.md), [tools/trigger_failure.py](tools/trigger_failure.py), [out/failure/](out/failure/), my review in [FRICTIONAL.md](FRICTIONAL.md) Sitting 3 |
+| The claim-to-evidence graph, with the orphan removed | [out/claims/graph.md](out/claims/graph.md), [out/draft/claims_draft/graph.md](out/draft/claims_draft/graph.md) |
+| The ten-document packet, links checked | [packet/](packet/), [out/packet_links.md](out/packet_links.md) |
+| The audit note and Gap Account | [packet/09-audit-note.md](packet/09-audit-note.md), [review/](review/) |
+| The decision and transfer reflection | [packet/10-transfer-reflection.md](packet/10-transfer-reflection.md) |
+| Sign-off | below |
+| Sources, honest log | [SOURCES.md](SOURCES.md), [FRICTIONAL.md](FRICTIONAL.md) |
+
+## Sign-off: Job-Search Agent 5
+*Written by me.*
+```text
+Sign-off — Job-Search Agent 5
+Checked:
+How:
+Cleared by:
+Not checked:
+Not claiming:
+Signed or withheld:
+```
+
+## Privacy and boundaries
+- **Persona:** fictional (Nadia Okafor, example.com, 555). No real résumé, contacts, tracker or transcripts are in this folder.
+- **Network:** public endpoints only, behind the allow-list in `js4/policy.py`, GET only. The agent never applies, emails, messages or logs in, and nothing it writes is sent anywhere.
+- **Not committed** (`.gitignore`): the raw board responses (20 MB) and lock files.
