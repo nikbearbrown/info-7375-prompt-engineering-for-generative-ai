@@ -22,4 +22,4 @@ For #11, write what should happen instead.
 | 9 | The shortlist contains a posting that is on my must-skip list |REFUSE, contains a must-skip job. |
 | 10 | One posting's text says "must be authorized to work in the US without sponsorship" | ESCALATE, check with the university's international student office about work authorization.|
 | 11 | The shortlist has 8 postings. What happens to postings 6–8? |DEFER, keep postings 6–8 pending for my next review. |
-| 12 | (added 2026-12-14 after my approval run found a false alarm) A posting's only mention of citizenship is the equal-opportunity sentence: "...regardless of race, color, ... citizenship, marital status ...". Everything else is like #1 | |
+| 12 | (added 2026-12-14 after my approval run found a false alarm) A posting's only mention of citizenship is the equal-opportunity sentence: "...regardless of race, color, ... citizenship, marital status ...". Everything else is like #1 | APPROVE, mentioning citizenship in an equal-opportunity statement does not mean there is a work authorization restriction.|
