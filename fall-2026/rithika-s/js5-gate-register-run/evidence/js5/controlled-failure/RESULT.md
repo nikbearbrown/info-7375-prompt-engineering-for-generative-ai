@@ -65,3 +65,9 @@ produced. Fix: copied config/owners.json into the run root and ran the script ag
 - Does not show: detection of a change on the real board. The trigger was a local file edit. In real
   use, the change is only seen when the board is fetched again and the proposal is rebuilt.
 - Does not show: that the refusal reason is right for Priya. That is Rithika's judgment, recorded as text.
+
+## Recovery reviewed by a person (not the agent)
+
+Reviewed by Rithika Sankar Rajeswari on 2026-12-13: I read RUN2's output, confirmed the old approval
+no longer counts (gate [2, 7], verifier predicate 2 FAIL), and the refuse decision for 4534631005 and
+its reason are mine. The agent proposed nothing in the recovery; the script only recorded my decision.
