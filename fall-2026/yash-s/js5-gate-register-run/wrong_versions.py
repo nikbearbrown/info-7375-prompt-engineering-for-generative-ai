@@ -78,6 +78,17 @@ WRONG_VERSIONS = [
      [("    root = Path(a.root).resolve()\n", "    root = HERE\n")]),
     ("WV24", "gate.py apply --live accepts another project folder", "gate.py",
      [('    if a.action == "apply" and root != HERE:', "    if False:")]),
+    # The claim-to-evidence graph and link checks (plan G11; added 2026-12-13).
+    ("WV25", "Claim graph: a failing record is reported as ok", "claim_graph_check.py",
+     [('                out.append("FAIL: " + str(b))', '                out.append("ok: " + str(b))')]),
+    ("WV26", "Claim graph: a value that does not support the claim passes", "claim_graph_check.py",
+     [('        if "equals" in e and v != e["equals"]:', "        if False:")]),
+    ("WV27", "Claim graph: an orphan claim (supported, with no record) passes", "claim_graph_check.py",
+     [("        if not ev:\n", "        if False:\n")]),
+    ("WV28", "Claim graph: a citation of a claim missing from the graph passes", "claim_graph_check.py",
+     [("                if c is None:\n", "                if c is None:\n                    continue\n                if False:\n")]),
+    ("WV29", "Links: a link to a missing file passes", "link_check.py",
+     [("            if not dest.exists():", "            if False:")]),
 ]
 
 
