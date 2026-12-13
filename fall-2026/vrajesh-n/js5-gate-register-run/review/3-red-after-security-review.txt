@@ -1,0 +1,86 @@
+....F...F........F..........FEEEE.....
+======================================================================
+ERROR: test_contiguous_quote_with_whitespace_differences_matches (tests.test_gate.QuoteMatching.test_contiguous_quote_with_whitespace_differences_matches)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\NEU course\PEAI\_js5-worktree\fall-2026\vrajesh-n\js5-gate-register-run\tests\test_gate.py", line 348, in test_contiguous_quote_with_whitespace_differences_matches
+    self.assertTrue(approval.quote_ok("no security   clearance is required", "We say: no security clearance\nis required."))
+                    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'gate.approval' has no attribute 'quote_ok'
+
+======================================================================
+ERROR: test_empty_or_tiny_quotes_are_not_found (tests.test_gate.QuoteMatching.test_empty_or_tiny_quotes_are_not_found)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\NEU course\PEAI\_js5-worktree\fall-2026\vrajesh-n\js5-gate-register-run\tests\test_gate.py", line 355, in test_empty_or_tiny_quotes_are_not_found
+    self.assertFalse(approval.quote_ok(q, "short a b ... everything is here"), q)
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'gate.approval' has no attribute 'quote_ok'
+
+======================================================================
+ERROR: test_pieces_must_appear_in_order (tests.test_gate.QuoteMatching.test_pieces_must_appear_in_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\NEU course\PEAI\_js5-worktree\fall-2026\vrajesh-n\js5-gate-register-run\tests\test_gate.py", line 359, in test_pieces_must_appear_in_order
+    self.assertTrue(approval.quote_ok("alpha beta gamma | epsilon zeta", hay))
+                    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'gate.approval' has no attribute 'quote_ok'
+
+======================================================================
+ERROR: test_removing_all_spaces_no_longer_makes_a_false_match (tests.test_gate.QuoteMatching.test_removing_all_spaces_no_longer_makes_a_false_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\NEU course\PEAI\_js5-worktree\fall-2026\vrajesh-n\js5-gate-register-run\tests\test_gate.py", line 351, in test_removing_all_spaces_no_longer_makes_a_false_match
+    self.assertFalse(approval.quote_ok("no security clearance is required", "nosecurity clearanceisrequired"))
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'gate.approval' has no attribute 'quote_ok'
+
+======================================================================
+FAIL: test_a_claim_label_or_url_that_does_not_match_the_source_is_refused (tests.test_gate.Escalation.test_a_claim_label_or_url_that_does_not_match_the_source_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\NEU course\PEAI\_js5-worktree\fall-2026\vrajesh-n\js5-gate-register-run\tests\test_gate.py", line 273, in test_a_claim_label_or_url_that_does_not_match_the_source_is_refused
+    self.assertEqual(d["answer"], "REFUSED", d)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'APPROVED' != 'REFUSED'
+- APPROVED
++ REFUSED
+ : {'answer': 'APPROVED', 'fingerprint': '0da1a2e7bd98af0b47f25606ac05aa47bdff08d164620835df3b042c803ce6a3', 'decided_at': '2026-12-13T15:00:00Z', 'reasons': []}
+
+======================================================================
+FAIL: test_a_verdict_that_does_not_match_re_judging_the_source_is_refused (tests.test_gate.Escalation.test_a_verdict_that_does_not_match_re_judging_the_source_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\NEU course\PEAI\_js5-worktree\fall-2026\vrajesh-n\js5-gate-register-run\tests\test_gate.py", line 263, in test_a_verdict_that_does_not_match_re_judging_the_source_is_refused
+    self.assertEqual(d["answer"], "REFUSED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ESCALATED' != 'REFUSED'
+- ESCALATED
++ REFUSED
+
+
+======================================================================
+FAIL: test_an_approval_record_edited_after_it_was_written_is_refused (tests.test_gate.Predicate.test_an_approval_record_edited_after_it_was_written_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\NEU course\PEAI\_js5-worktree\fall-2026\vrajesh-n\js5-gate-register-run\tests\test_gate.py", line 115, in test_an_approval_record_edited_after_it_was_written_is_refused
+    self.assertEqual(d["answer"], "REFUSED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'APPROVED' != 'REFUSED'
+- APPROVED
++ REFUSED
+
+
+======================================================================
+FAIL: test_the_approve_command_needs_a_person_at_a_terminal (tests.test_gate.Predicate.test_the_approve_command_needs_a_person_at_a_terminal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\NEU course\PEAI\_js5-worktree\fall-2026\vrajesh-n\js5-gate-register-run\tests\test_gate.py", line 128, in test_the_approve_command_needs_a_person_at_a_terminal
+    self.assertEqual(code, 5)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 0 != 5
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.703s
+
+FAILED (failures=4, errors=4)

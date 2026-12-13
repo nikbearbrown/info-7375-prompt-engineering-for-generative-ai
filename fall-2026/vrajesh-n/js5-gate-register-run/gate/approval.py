@@ -10,13 +10,51 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from earlybird import verify as v
+from earlybird import boards as boardmod, claims as claimmod, rule, verify as v
+from earlybird.resume import load_resume
 
 from . import limits as load_limits
-from .proposal import fingerprint, iso, item_key
+from .proposal import canonical, fingerprint, iso, item_key
 
 EMAIL = re.compile(r"[\w.+-]+@(?!example\.(?:com|org|invalid))[\w-]+\.[\w.-]+")
 PHONE = re.compile(r"(?<!\d)\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?!\d)")
+
+
+MIN_PIECE = 8
+
+
+def _norm(t):
+    return re.sub(r"\s+", " ", t or "").strip()
+
+
+def quote_ok(quote, hay, fields=None):
+    """Gate-time quote check, stricter than earlybird.verify: whitespace collapses to ONE space (it is not deleted), each
+    piece must be a contiguous substring of at least MIN_PIECE characters, pieces must appear in order, and a quote that
+    is empty after trimming is NOT found."""
+    q = (quote or "").strip()
+    labelled = re.match(r'^(title|location): "', q)
+    if labelled:
+        inner = q[labelled.end():]
+        inner = inner[:-1] if inner.endswith('"') else inner
+        field = (fields or {}).get(labelled.group(1))
+        return bool(inner.strip()) and field is not None and _norm(inner) == _norm(field)   # a whole-field quote must BE the field
+    pieces = [x.strip(". ") for x in q.split(" | ")]
+    pieces = [_norm(x) for x in pieces if x.strip(". ")]
+    if not pieces:
+        return False
+    h, pos = _norm(hay), 0
+    for piece in pieces:
+        if len(piece) < MIN_PIECE:
+            return False
+        i = h.find(piece, pos)
+        if i < 0:
+            return False
+        pos = i + len(piece)
+    return True
+
+
+def record_hash(rec):
+    return hashlib.sha256(canonical({k: x for k, x in rec.items() if k != "record_sha256"})).hexdigest()
 
 
 class NotAnApprover(Exception):
@@ -45,6 +83,7 @@ def approve(root, p, who, now, accept_unrechecked=()):
             raise UnknownItem(k)
     rec = {"schema": "js5-approval/1", "decision": "approve", "approver": who, "fingerprint": fingerprint(p),
            "approved_at": iso(now), "accepted_unrechecked": sorted(accept_unrechecked)}
+    rec["record_sha256"] = record_hash(rec)
     d = root / "approvals"
     d.mkdir(exist_ok=True)
     (d / f"{rec['fingerprint'][:16]}.json").write_text(json.dumps(rec, indent=1), encoding="utf-8")
@@ -67,6 +106,7 @@ def _sources(root, p):
     """Independent re-read of each item against its raw file (earlybird.verify readers, not the proposal builder)."""
     refuse, escalate = [], []
     cache = {}
+    resume = load_resume(Path(root) / "data" / "resume" / f"{p['scope']['persona']}.example.json")
     for it in p["items"]:
         key = item_key(it)
         src = it["source"]
@@ -92,9 +132,24 @@ def _sources(root, p):
         if v._title(plat, row) != it["title"]:
             refuse.append(f"title of {key} differs from its source")
             continue
+        norm = next((x for x in cache.setdefault(("parsed", src["path"]), boardmod.parse(plat, data)) if str(x["id"]) == str(it["id"])), None)
+        if norm is None:
+            refuse.append(f"{key} could not be re-read from its source")
+            continue
+        again = rule.judge(norm, resume)["verdict"]
+        if again != it["verdict"]:
+            refuse.append(f"verdict of {key} differs from re-judging its source (proposal says {it['verdict']}, source says {again})")
+            continue
+        if norm.get("url") != it["url"]:
+            refuse.append(f"url of {key} differs from its source")
+            continue
+        labels = [(c["claim"], c["label"]) for c in claimmod.label_claims(norm, resume)]
+        if labels != [(c["claim"], c["label"]) for c in it["claims"]]:
+            refuse.append(f"claim labels of {key} differ from re-labelling its source")
+            continue
         hay = " ".join((v._title(plat, row), v._location(plat, row) or "", v._text(plat, row)))
         for c in it["claims"]:
-            if c["quote"] and not v._quote_in(c["quote"], hay):
+            if c["quote"] and not quote_ok(c["quote"], hay, {"title": v._title(plat, row), "location": v._location(plat, row)}):
                 escalate.append(f"quote for {key} claim {c['claim']} is not found in its source")
     return refuse, escalate
 
@@ -127,6 +182,8 @@ def decide(root, p, rec, rechecks, now):
         revoked = root / "approvals" / "revoked.json"
         if revoked.exists() and any(r["fingerprint"] == fp for r in json.loads(revoked.read_text(encoding="utf-8"))):
             refuse.append("this approval was revoked")
+        if rec.get("record_sha256") != record_hash(rec):
+            refuse.append("the approval record was edited after it was written (its own hash no longer matches)")
         accepted = set(rec.get("accepted_unrechecked", []))
 
     r2, e2 = _sources(root, p)

@@ -107,6 +107,27 @@ class Predicate(Base):
         self.assertEqual(d["answer"], "REFUSED")
         self.assertTrue(any("approver" in r for r in d["reasons"]))
 
+    def test_an_approval_record_edited_after_it_was_written_is_refused(self):
+        p = self.build()["proposal"]
+        rec = approval.approve(self.root, p, ME, now=T0)
+        rec["accepted_unrechecked"] = [proposal.item_key(p["items"][0])]       # widen what the yes covers
+        d = approval.decide(self.root, p, rec, self.check(p, self.live_ok(p)), T0)
+        self.assertEqual(d["answer"], "REFUSED")
+        self.assertTrue(any("edited" in r for r in d["reasons"]))
+
+    def test_the_approve_command_needs_a_person_at_a_terminal(self):
+        import io, contextlib
+        from gate import __main__ as cli
+        p = self.build()["proposal"]
+        f = self.root / "p.json"
+        f.write_text(json.dumps({"proposal": p}), encoding="utf-8")
+        cli.ROOT = self.root
+        err = io.StringIO()
+        with contextlib.redirect_stdout(err), contextlib.redirect_stderr(err):
+            code = cli.main(["approve", "--proposal", str(f), "--approver", ME])      # stdin is not a terminal under the test runner
+        self.assertEqual(code, 5)
+        self.assertFalse((self.root / "approvals").exists())
+
     def test_one_posting_changed_after_the_yes_is_refused(self):
         def change(p, rec):
             p["items"][0]["title"] = "Software Engineer, Quietly Different"
@@ -224,13 +245,32 @@ class Recheck(Base):
 
 
 class Escalation(Base):
-    def test_cannot_tell_on_a_gating_rule_is_escalated_not_decided(self):
+    def test_a_real_cannot_tell_posting_is_escalated_not_decided(self):
+        raw = self.root / "data" / "raw" / DAY / "greenhouse_acme.json"
+        raw.write_bytes(gh_board([gh_job(1, text=""), gh_job(2), gh_job(3)]))
         p = self.build()["proposal"]
-        p["items"][0]["verdict"] = "cannot_tell"
+        self.assertIn("cannot_tell", [i["verdict"] for i in p["items"]])
         rec = approval.approve(self.root, p, ME, now=T0)
         d = approval.decide(self.root, p, rec, self.check(p, self.live_ok(p)), T0)
         self.assertEqual(d["answer"], "ESCALATED")
         self.assertIn("hand_off", d)
+
+    def test_a_verdict_that_does_not_match_re_judging_the_source_is_refused(self):
+        p = self.build()["proposal"]
+        p["items"][0]["verdict"] = "cannot_tell"          # self-reported field edited to force or dodge an escalation
+        rec = approval.approve(self.root, p, ME, now=T0)
+        d = approval.decide(self.root, p, rec, self.check(p, self.live_ok(p)), T0)
+        self.assertEqual(d["answer"], "REFUSED")
+        self.assertTrue(any("re-judg" in r for r in d["reasons"]))
+
+    def test_a_claim_label_or_url_that_does_not_match_the_source_is_refused(self):
+        for edit in (lambda it: it["claims"][0].update(label="contradicted" if it["claims"][0]["label"] != "contradicted" else "supported"),
+                     lambda it: it.update(url="https://evil.example/apply")):
+            p = self.build()["proposal"]
+            edit(p["items"][0])
+            rec = approval.approve(self.root, p, ME, now=T0)
+            d = approval.decide(self.root, p, rec, self.check(p, self.live_ok(p)), T0)
+            self.assertEqual(d["answer"], "REFUSED", d)
 
     def test_a_source_file_that_changed_since_the_proposal_is_refused(self):
         p = self.build()["proposal"]
@@ -301,6 +341,30 @@ class AttentionBudget(Base):
         rep = proposal.build(root, DAY, T0, limit=10)["report"]
         self.assertEqual((rep["evaluated"], rep["kept"], rep["skipped"]), (4, 1, 3))
         self.assertAlmostEqual(rep["skip_rate"], 0.75)
+
+
+class QuoteMatching(unittest.TestCase):
+    def test_contiguous_quote_with_whitespace_differences_matches(self):
+        self.assertTrue(approval.quote_ok("no security   clearance is required", "We say: no security clearance\nis required."))
+
+    def test_removing_all_spaces_no_longer_makes_a_false_match(self):
+        self.assertFalse(approval.quote_ok("no security clearance is required", "nosecurity clearanceisrequired"))
+
+    def test_empty_or_tiny_quotes_are_not_found(self):
+        for q in ("", "   ", "...", "a | b", "short"):
+            self.assertFalse(approval.quote_ok(q, "short a b ... everything is here"), q)
+
+    def test_a_labelled_field_quote_must_equal_the_source_field_exactly_even_when_short(self):
+        fields = {"title": "Backend Engineer", "location": "US"}
+        self.assertTrue(approval.quote_ok('location: "US"', "anything", fields))
+        self.assertFalse(approval.quote_ok('location: "S"', "US is in the text", fields))        # a substring is not the field
+        self.assertFalse(approval.quote_ok('location: "United States"', "United States", fields))   # not what the field says
+        self.assertTrue(approval.quote_ok('title: "Backend Engineer"', "x", fields))
+
+    def test_pieces_must_appear_in_order(self):
+        hay = "alpha beta gamma delta epsilon zeta"
+        self.assertTrue(approval.quote_ok("alpha beta gamma | epsilon zeta", hay))
+        self.assertFalse(approval.quote_ok("epsilon zeta | alpha beta gamma", hay))
 
 
 if __name__ == "__main__":

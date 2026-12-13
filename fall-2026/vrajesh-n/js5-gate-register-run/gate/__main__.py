@@ -1,6 +1,7 @@
 """python -m gate propose|approve|decide|pause|revoke  (run from the JS5 folder)."""
 import argparse
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -32,6 +33,14 @@ def main(argv=None):
               f"proposal has {r['reviewed']} items, {len(r['not_reviewed'])} not reviewed; fingerprint {proposal.fingerprint(out['proposal'])}")
     elif args.cmd == "approve":
         p = json.loads(Path(args.proposal).read_text(encoding="utf-8"))["proposal"]
+        if not sys.stdin.isatty():
+            print("refused: an approval must be given by a person at a terminal (stdin is not a terminal)")
+            return 5
+        fp = proposal.fingerprint(p)
+        print(f"You are approving {len(p['items'])} postings, scope {p['scope']['boards']} on {p['scope']['day']}, expiry {p['expires_at']}.")
+        if input(f"Type the first 8 characters of the fingerprint ({fp[:8]}) to approve: ").strip() != fp[:8]:
+            print("not confirmed: nothing written")
+            return 5
         rec = approval.approve(ROOT, p, args.approver, now(), args.accept)
         print(json.dumps(rec, indent=1))
     elif args.cmd == "decide":
