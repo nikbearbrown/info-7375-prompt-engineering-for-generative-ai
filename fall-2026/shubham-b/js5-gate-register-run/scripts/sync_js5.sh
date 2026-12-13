@@ -12,7 +12,7 @@ folder="$course_repo/$rel"
 
 # Everything JS5 adds or changes. Paths not committed yet are skipped.
 paths=(APPROVAL.md REGISTER.md BRIEF.md FAILURE_PREDICTION.md packet docs/js5 data/js5
-       src tests/js5 tests/fixtures/js5 tests/conftest.py scripts/sync_js5.sh scripts/js3_liveness.py scripts/package_js5.sh
+       src tests/js5 tests/fixtures/js5 tests/conftest.py scripts/sync_js5.sh scripts/js3_liveness.py scripts/claim_graph.py scripts/package_js5.sh
        pyproject.toml uv.lock)
 
 cd "$repo"
