@@ -1,9 +1,9 @@
 # APPROVAL.md — the gate: approval before anything is approved
 
-Ethan Gomes · INFO 7375 · **gate rules v1.1, filter v1.5** · 2026-12-10 · v0.1 was written before any gate code; the rules (v1.1) and the filter (v1.5) changed after the first run (§8)
+Ethan Gomes · INFO 7375 · **gate rules v1.1, filter v1.5** · 2026-12-10 (results added 2026-12-12) · v0.1 was written before any gate code; the rules (v1.1) and the filter (v1.5) changed after the first run (§8)
 
 A shortlist is a proposal. My agent never applies, emails or messages anyone; the one thing it produces that I act on is the
-**released shortlist** (`approved_shortlist.md`). This file says exactly when the gate may release it, who may say yes, and what makes a
+**released shortlist** (`approved_shortlist_<fingerprint>.md`). This file says exactly when the gate may release it, who may say yes, and what makes a
 yes stop counting.
 
 ## 1. The proposal
@@ -29,7 +29,7 @@ posting field listed in §1 and the review queue. Only the "created at" time is 
 
 **An approval is bound to one fingerprint.** If anything in the proposal changes, even one posting's title, score or location, the
 fingerprint changes and the old approval does not count. The gate shows this on a real proposal: change one posting, recompute the
-fingerprint, and the gate refuses with "the approval is for a different proposal".
+fingerprint, and the gate refuses with "the approval on record is for a different proposal (the fingerprint differs)" (§9).
 
 ## 3. The approval predicate
 
@@ -56,7 +56,7 @@ The gate has four answers. It never treats "I can't tell" as "yes".
 
 | Answer | When | What the gate does |
 |---|---|---|
-| **Release** | Every condition in §3 holds | Writes `approved_shortlist.md`, with the fingerprint, the approval and the release-time lookups |
+| **Release** | Every condition in §3 holds | Writes `approved_shortlist_<fingerprint>.md`, with the fingerprint, the release time and each posting's sponsorship status; the release-time lookups go to `lookups_release.jsonl` |
 | **Refuse** ("no") | No approval; the fingerprint differs; expired; the scope differs; a posting is gone (404); revoked | Releases nothing, and says which condition failed and for which posting |
 | **Defer** ("not yet") | A liveness lookup can't tell (429, 5xx or a timeout, after JS2's retry rule); or the queue is longer than one review can cover (§6) | Releases nothing, or only the reviewed part, and says what to retry or review next. A retry is a new lookup at a later time, not the same request repeated straight away |
 | **Escalate** ("needs someone else") | (v1.1) A posting mentions a security clearance or US citizenship only as **preferred** ("clearance preferred", "an active clearance is strongly encouraged"). It isn't a requirement, so it shouldn't be blocked; but whether the role is open to Evan is something only the employer can say | Holds that posting back from release, and names who can answer: the employer. It is released only after I record the answer |
@@ -107,10 +107,12 @@ proposal has more:
 
 ## 7. Where things are kept
 
-- **Approvals:** `approvals.jsonl`. It is append-only: every approve, refuse, defer, escalate, revoke and release is one line, with
-  the fingerprint, the time and who gave it.
+- **Approvals:** `out/<run>/approvals.jsonl`. It is append-only and holds only my decisions: every approve, resolve (my answer to an
+  escalation) and revoke is one line, with the fingerprint, the time and who gave it.
+- **The gate's answers:** `gate_log.jsonl`, in the run's output folder. Every release, refuse and defer is one line, with the
+  fingerprint, the reasons and each posting's liveness; the lookups themselves are in `lookups_release.jsonl`.
 - **The gate itself:** `jsagent/gate.py`, built tests-first after this file.
-- **The released shortlist:** `out/<run>/approved_shortlist.md`, written only on release.
+- **The released shortlist:** `approved_shortlist_<fingerprint[:8]>.md`, in the run's output folder, written only on release.
 
 ## 8. Decisions
 
@@ -132,8 +134,13 @@ proposal has more:
 | 2026-12-10 | Known limit, logged rather than fixed: the scope names the rules and filter by **version strings**, not by the code | The review showed a code change (the sponsorship column) being re-released on the same approval, because the version strings didn't change. A hash of the code in the scope would catch that, but it would make every code fix need a new approval |
 | 2026-12-10 | Known limit: the "no newer approval" check reads only one approvals file | Approvals are kept per run (`out/<run>/approvals.jsonl`). An old proposal is now refused anyway, because its scope no longer matches the current rules and filter, but that is a side effect, not the check doing its job |
 | 2026-12-10 | Evan's eligibility is recorded in the persona (`persona/evan-gordon.resume.json`, `search.work_authorization`) | The review found that the blocking rule depended on a fact written only in this table |
+| 2026-12-12 | Corrected §2, §4 and §7 to match the code: the gate's answers are logged in `gate_log.jsonl` (not `approvals.jsonl`, which holds only my approve, resolve and revoke records), the released file is `approved_shortlist_<fingerprint[:8]>.md`, and the refusal message is quoted exactly | Found while checking this file against the brief and the records. The gate itself did not change |
 
-## 9. Results (added after the runs, 2026-12-10)
+## 9. Results (added after the runs, 2026-12-10 and 2026-12-12)
+
+**One posting changed, so the old yes stopped counting** (SEEDED, `out/seeded/fingerprint/`). On the first real proposal, after I
+had approved it, one posting's score was changed by one point (`lever:palantir:9aadca04…`, 16 → 17). The fingerprint changed from
+`c38df52e…` to `34044b4d…`, and the gate refused: "the approval on record is for a different proposal (the fingerprint differs)".
 
 ### 9a. The first run, under the v1.0 rules (proposal `c38df52e`, approved and released; kept as history)
 
@@ -232,3 +239,19 @@ it better.
 - the title rule can be gamed by keywords (s1)
 - a citizenship requirement in unusual words passes (s8)
 - the student role still passes the filter
+
+### 9d. A second run, 2026-12-12 (proposal `68b1cf50`, for the second controlled failure: FAILURE.md §4–§5)
+
+A fresh snapshot (2,482 postings, 7 of 10 boards with postings) gave a proposal with the **same 8 postings** as 9c, under FILTER v1.5
+and the v1.1 rules. I approved it in my own terminal.
+
+**The skip rate:** 111 of 119 data-title postings skipped, **93%**, every one by the filter (`out/2026-12-12/skip_rate.json`).
+**The evaluation set:** **17 of 17 skipped**, 8 for the reason chosen (`out/2026-12-12/evaluation.json`).
+
+**"Not yet", on real requests** (SEEDED: only the timeout value was staged). One posting's release-time lookup was given a 0.001 s
+timeout. After three attempts the gate answered **defer**: "liveness cannot tell for: greenhouse:samsara:7922530; look again later".
+It released nothing, although the other 7 answered 200 (`out/seeded/timeout/gate_log.jsonl`). When I ran the gate again without the
+SEEDED option, it released all 8 on the same approval (`out/2026-12-12/gate_log.jsonl`).
+
+**Trying to fool my own agent:** the seeded attempts ran again with this proposal, and the console listed s1 and s8 as getting through,
+as in 9c. That result was not saved to a file, so it is not counted here.
