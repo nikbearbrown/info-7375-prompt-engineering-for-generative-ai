@@ -126,6 +126,25 @@ class Gate(unittest.TestCase):
         self.assertIn("greenhouse/klaviyo/8000", md)
         self.assertIn("Nothing was applied for, emailed or contacted", md)
 
+    def test_F3_sponsorship_restriction_refuses_unknown_escalates(self):
+        base = {"availability": "live", "sponsorship": []}
+        g = gate.item_outcome(base, False)
+        self.assertEqual((g["outcome"], g["escalation"]["needed"]), ("approvable", True))   # unknown: flag
+        g = gate.item_outcome(dict(base, sponsorship=["we are unable to sponsor employment visas for this role."]), False)
+        self.assertEqual((g["outcome"], g["escalation"]["needed"]), ("refuse", False))     # restriction: no
+        self.assertIn("unable to sponsor", g["why"])
+        g = gate.item_outcome(dict(base, sponsorship=["visa sponsorship is available for this role."]), False)
+        self.assertEqual((g["outcome"], g["escalation"]["needed"]), ("approvable", True))   # wording: read it
+
+    def test_F3_a_restricted_posting_is_refused_at_the_gate(self):
+        k0, h = standard_jobs()
+        k = [j for j in k0 if j["id"] != 8000] + [job(8000, "Software Engineer",
+                                                    KEEP_CONTENT + "<p>We cannot sponsor visas.</p>")]
+        self.make("a-seeded", k, h)
+        p, _ = gate.build_proposal(self.root, "a-seeded")
+        self.assertEqual(p["reviewed"][0]["gate"]["outcome"], "refuse")
+        self.assertEqual(gate.overall(p), "nothing-to-approve")
+
     def test_release_after_expiry_is_refused(self):
         k, h = self.make("a-seeded")
         self.show("a-seeded")

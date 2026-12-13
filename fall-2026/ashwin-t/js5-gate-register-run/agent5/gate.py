@@ -73,8 +73,28 @@ def _availability(check: dict) -> str:
     return "not-checked"
 
 
+# Ruling F3: "Explicit sponsorship restrictions should block approval, while unknown sponsorship should trigger an
+# escalation flag." A fixed phrase list over the posting's sponsorship sentences; it matches words, it does not
+# understand them (a restriction worded any other way is missed and goes to Ashwin as wording to read).
+RESTRICTION_PHRASES = ("unable to sponsor", "not able to sponsor", "cannot sponsor", "can not sponsor",
+                       "will not sponsor", "won't sponsor", "do not sponsor", "does not sponsor", "not sponsor",
+                       "no sponsorship", "not provide sponsorship", "not offer sponsorship", "without sponsorship",
+                       "sponsorship is not available", "not eligible for sponsorship")
+
+
+def sponsorship_restriction(sentences: list) -> list:
+    """The restriction phrases found in the sponsorship sentences (empty when none)."""
+    text = " ".join(sentences).lower()
+    return [ph for ph in RESTRICTION_PHRASES if ph in text]
+
+
 def item_outcome(item: dict, contradicted: bool) -> dict:
     """A4 no / not yet, plus the G2/G3 sponsorship escalation, for one reviewed posting."""
+    found = sponsorship_restriction(item["sponsorship"])
+    if found:                                                   # F3: explicit restriction, no escalation needed
+        esc = {"needed": False, "to": ESCALATE_TO, "contacted": False, "why": "explicit restriction (F3)"}
+        return {"outcome": "refuse", "why": f"A4 no: explicit sponsorship restriction ({', '.join(found)}) (F3)",
+                "escalation": esc}
     esc = {"needed": True, "to": ESCALATE_TO, "contacted": False,
            "why": ("sponsorship unknown: no wording in the posting (G2: release allowed, no eligibility claim)"
                    if not item["sponsorship"] else "the posting has sponsorship wording: Ashwin reads it (G3)")}
@@ -313,7 +333,8 @@ def render(doc: dict) -> str:
                   f"- Location: {it['location']}", f"- Pay: {_pay(it)}", f"- Sponsorship: {_spons(it)}",
                   f"- Availability: {it['availability']}; filter score {it['score']} (G4)",
                   f"- Gate: **{g['outcome']}**: {g['why']}",
-                  f"- External confirmation needed: {g['escalation']['to']}; nothing is contacted (G3)",
+                  (f"- External confirmation needed: {g['escalation']['to']}; nothing is contacted (G3)"
+                   if g["escalation"]["needed"] else "- External confirmation: not needed (explicit restriction, F3)"),
                   f"- Link: {it['url']}", ""]
     lines += ["## Deferred to another review (A6)", ""]
     lines += [f"- {k}: {doc.get('deferred_why', {}).get(k, 'attention budget (A6)')}" for k in doc["deferred"]] or ["- none"]
