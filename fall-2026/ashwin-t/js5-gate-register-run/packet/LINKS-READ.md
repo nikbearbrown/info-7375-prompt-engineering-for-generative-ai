@@ -2,7 +2,7 @@
 
 `python3 -m agent5 claimcheck` checks that every relative link resolves. When the packet was written (`c3d13f2c`)
 it counted 65 links in the top-level, `packet/` and `claims/` files, 0 broken. It now counts every Markdown file in
-the folder; last run: 96 links project-wide, 0 broken; `packet/` alone: 74 links, 0 broken. See `claims/CHECK.md`.
+the folder; last run: 102 links project-wide, 0 broken; `packet/` alone: 80 links, 0 broken. See `claims/CHECK.md`.
 Reading what a target says is a separate check:
 
 - **Claude Code, 2026-12-13:** wrote every link description in packet/ after opening the target in this session

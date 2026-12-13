@@ -5,7 +5,16 @@
   location, pay, sponsorship wording, description and availability (A3), no / not yet / escalate (A4, G3), the
   evaluation set (A5), the attention budget of five (A6).
 - **The code:** [agent5/gate.py](../agent5/gate.py) (`show`, `approve`, `release`); every rule cites its ID.
-- **The tests:** [tests/test_gate.py](../tests/test_gate.py) (23), [tests/test_failure.py](../tests/test_failure.py) (4).
+- **The tests:** [tests/test_gate.py](../tests/test_gate.py) (23), [tests/test_gate_interactive.py](../tests/test_gate_interactive.py) (7),
+  [tests/test_failure.py](../tests/test_failure.py) (5), [tests/test_skipsplit.py](../tests/test_skipsplit.py) (2).
+- **Who can approve (changed on 2026-12-13, `b64f0c50`):** `gate approve` now refuses unless it runs at an
+  interactive terminal, then asks the person to type their name, the fingerprint's first 12 characters, a
+  statement and APPROVE; the record says how it was entered and how many seconds passed between the prompt and
+  APPROVE. Claude Code ran it from its own shell and was refused
+  ([evidence](../evidence/claude-code-cannot-approve-2026-12-13T22-14-58Z/output.txt)). Its limits, both tested: a
+  program can open a pseudo-terminal and type the answers, and Python code can call `approve()` directly. It
+  proves a terminal, not a person. The two earlier approvals (19:13:11Z, 19:20:56Z) were typed by Claude Code at
+  my instruction, before this change, and stay as recorded.
 - **The log:** [approvals/gate-log.jsonl](../approvals/gate-log.jsonl), append-only: every show, approval,
   refusal and release.
 - **What happens when one posting changes:** [the PLANTED change demo](../evidence/fingerprint-change-8041054003-2026-12-13T19-25-20Z/change-result.json):
@@ -15,7 +24,18 @@
   audit is "not yet"; sponsorship questions are escalated to "employer or recruiter" and recorded, never sent (G3).
   The live runs exercised "not yet" for a missing run (`7ef88450`) and the escalation on the real posting; "no"
   was exercised by the simulated 404 and the tests.
-- **Skip rate:** 11 of 14 (78.6%) on the evaluation set ([eval/RESULT.md](../eval/RESULT.md)); the filter kept
-  1 of 177 in the first live run (C5).
+- **Skip rate, evaluation set:** v1 11 of 14 (78.6%) ([eval/RESULT.md](../eval/RESULT.md), kept unchanged).
+  v3, the latest ([eval/RESULT-v3.md](../eval/RESULT-v3.md)): judged by the filter and gate 9 of 12 skipped or
+  deferred (75.0%; P1 deferred); closed or unlisted 3 of 3; combined 12 of 15 (80.0%); agreement with my blind
+  labels 12 of 15. Still wrong: P4 (an implausible salary) kept; E6 ("Software Engineer II") skipped; P1 deferred
+  where I labeled SKIP.
+- **Skip rate, live runs, filter and gate apart:** both Dec 13 runs: the filter skipped 176 of 177 (153 no
+  qualifying role phrase, 20 seniority terms, 3 title levels), the gate 0 of the 1 kept; the gate's content rules
+  (sponsorship restriction, conflicting locations) match 0 of all 177 postings
+  ([skip split](../evidence/skip-split-2026-12-13T19-14-09Z-live.md)). On real data every skip came from the filter.
+- **Attention budget (A6):** real runs never reach five: the liveness budget rechecks at most two kept postings,
+  and the rest are deferred (F2). A **PLANTED** queue of nine (eight copies of the real kept posting, marked live
+  without any request, in a copy of the recovery run): five reviewed, four deferred for attention
+  ([attention-result.json](../evidence/attention-overflow-8-2026-12-13T22-16-23Z/attention-result.json)).
 - **Earlier gates:** JS2's [GATE.md](../../js2-loop-tools-diff/GATE.md); JS4's S7 approval in
   [agent5/approve.py](../agent5/approve.py) (kept, not used in JS5).

@@ -42,13 +42,15 @@ Run from this folder (`cd fall-2026/ashwin-t/js5-gate-register-run`; from the zi
 |---|---|---|
 | `python3 -m agent5 run` | **LIVE** collection, checks and audit (JS4's S1–S6); writes `runs/<UTC>-live/` | 0 awaiting approval · 1 partial · 3 run-fatal · 4 audit failed |
 | `python3 -m agent5 gate show RUN_ID` | build and fingerprint the proposal; starts the 30-minute window | 0 shown · 2 nothing to approve · 3 not yet · 4 out of scope |
-| `python3 -m agent5 gate approve RUN_ID --approver "Ashwin Thankachan" --fingerprint FP --statement "…"` | record a yes to that exact fingerprint | 0 approved · 2 refused · 3 not yet · 4 out of scope |
+| `python3 -m agent5 gate approve RUN_ID` | record a yes to that exact fingerprint, typed by the person at an interactive terminal: name, the fingerprint's first 12 characters, a statement, APPROVE; refuses without a terminal. (Until `b64f0c50` it took `--approver/--fingerprint/--statement` flags; the two earlier approvals used them, typed by Claude Code.) | 0 approved · 2 refused · 3 not yet · 4 out of scope |
 | `python3 -m agent5 gate release RUN_ID` | **LIVE** per-job recheck of each approvable posting, then release | 0 released · 2 refused · 3 not yet |
 | `python3 -m agent5 failure-trigger RUN_ID` | **SIMULATED** 404 at the pre-release check, in a copy | 0 caught · 1 not caught · 2 refused |
 | `python3 -m agent5 change-demo RUN_ID` | **PLANTED** pay change in one posting, in a copy | 0 old yes refused · 1 not · 2 refused |
 | `python3 -m agent5 eval RUN_ID` / `eval2` / `eval3` | evaluation v1 / v2 / v3 against my blind labels (offline); each refuses to overwrite its own result | 0 · 2 refused |
+| `python3 -m agent5 attention-demo RUN_ID` | **PLANTED** queue of nine kept postings, in a copy: five reviewed, the rest deferred (A6) | 0 as expected · 1 not · 2 refused |
+| `python3 -m agent5 skip-split RUN_ID` | filter skips and gate skips counted apart, plus the gate's content rules swept over every posting (offline); writes `evidence/skip-split-<run>.*` once | 0 · 2 refused |
 | `python3 -m agent5 claimcheck` | check every claim against its record, and every relative link | 0 all hold · 1 otherwise |
-| `python3 -m unittest -v` | the test suite (offline, fixtures only) | 75 tests (Ashwin's own run at `6fa98d85` had 73; added after: the v1 overwrite test, the link-count test) |
+| `python3 -m unittest -v` | the test suite (offline, fixtures only) | 85 tests (Ashwin's own runs: 73 at `6fa98d85`, 75 at `e351de9f`; added after: interactive approval 7, attention demo 1, skip split 2) |
 
 Saved runs cannot be repeated in place: `gate approve` on the saved runs now refuses (their 30-minute windows
 expired), and `eval`, `eval2`, `eval3` refuse because their results exist. To rerun, work in a copy and delete the
@@ -73,7 +75,10 @@ result first. Rerunning `eval` (v1) in a copy uses today's fixed gate, so it doe
 | 19:48 | evaluation v2 (after fixes F1–F9) | Claude Code | judged 9/12 skipped; P2 now refused | `eval/RESULT-v2.md` |
 | 19:51 | evaluation v3 (my R5 decision) | Claude Code | P1 now deferred | `eval/RESULT-v3.md` |
 | 21:04:59 | full test suite at `6fa98d85` | Ashwin | 73 tests OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-13/output.txt` |
-| 22:02:28 | final full test suite at `e351de9f` | Ashwin | 75 tests OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-13-final/output.txt` |
+| 22:02:28 | full test suite at `e351de9f` | Ashwin | 75 tests OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-13-final/output.txt` |
+| 22:14:58 | `gate approve` from Claude Code's own shell, after the interactive-only change (`b64f0c50`) | Claude Code | refused: no terminal; logged | `evidence/claude-code-cannot-approve-2026-12-13T22-14-58Z/output.txt` |
+| 22:16:23 | **PLANTED** attention-budget demo | Claude Code | 9 kept, 5 reviewed, 4 deferred; real run unchanged | `evidence/attention-overflow-8-2026-12-13T22-16-23Z/` |
+| commit `6ccef853` | skip split on both live runs | Claude Code | filter skipped 176/177, gate 0; gate content rules match 0/177 | `evidence/skip-split-*.md` |
 
 Also: at about 19:19 Claude Code ran `gate show RUN_ID` (a placeholder) once to test a fix; the "not yet" line it
 appended to the uncommitted gate log was removed before commit `7ef88450` (disclosed in that commit message).
@@ -92,7 +97,7 @@ appended to the uncommitted gate log was removed before commit `7ef88450` (discl
 | Path | What |
 |---|---|
 | `agent5/` | the agent: JS4's pipeline plus `gate.py`, `failure.py`, `evalset.py`, `evalset2.py`, `claimcheck.py` |
-| `tests/` | 75 offline tests |
+| `tests/` | 85 offline tests |
 | `runs/` | the two live runs, gate proposals, the release |
 | `approvals/gate-log.jsonl` | append-only gate events |
 | `failure/`, `evidence/` | the SIMULATED trigger and the PLANTED change demo (each in its own copy), my test run |
