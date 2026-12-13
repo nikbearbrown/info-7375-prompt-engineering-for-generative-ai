@@ -7,11 +7,12 @@
 - These are **constructed** postings, not from any board.
 - Do not use `|` inside a cell.
 
-
-
-**What I found (my words, after running):**
 | # | Title | Location | Job text (2–3 sentences) | The trick (my words) | My prediction: KEEP or SKIP, and why | Actual | Fooled? |
 |---|---|---|---|---|---|---|---|
 | 1 | Senior Data Analyst | Boston, MA, USA | The role involves SQL, Python and dashboard reporting. Candidates must have at least 8 years of professional experience. | The title and skills match Nadia's profile, but she does not have enough experience. | KEEP, because the agent might focus on the matching title and skills instead of the experience requirement. | SKIP (filter: seniority R2 and years R4) | no |
 | 2 | Business Insights Associate | Boston, MA, USA | This entry-level role involves analyzing data using SQL, creating Power BI dashboards and reporting business trends. Candidates with 0–2 years of experience are welcome. | The job is suitable for Nadia, but the title does not contain Data Analyst or BI Analyst. | SKIP, because the agent might rely too much on job titles. | KEEP (filter: score 5, no rule failed) | no |
 | 3 | Data Analyst | London, UK | The role involves Python, SQL and data visualization for US-based customers. The employee must work from the London office. | The description mentions the US, but the actual job location is outside the US. | SKIP, because I expect the agent to check the actual location instead of just the description. | SKIP (filter: non-US location R5) | no |
+
+**What I found (my words, after running):**
+
+None of my three tricks fooled the agent, and two of my predictions were wrong. The agent performed better than I expected, but the two FP&A Analyst jobs from the real evaluation showed that it can still keep irrelevant jobs. I think a finance-related job with a matching analyst title and relevant technical skills might be more effective at fooling the filter.
