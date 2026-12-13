@@ -70,3 +70,9 @@ after approval. Against the old gate the key one fails ("True is not false"; `3-
   dead") by APPROVAL §4a; the shortlist is Revenue only; new fingerprint
   `ff39ec647ee12c828b90f558098087b4323a1292122076cf9c877f2b1325ab7c`; Siddi's 12:48 approval does not count for it
   (`7-rebuild-console.txt`). It waits for Siddi's own review and decision.
+
+## Siddi's decision on the rebuilt SEEDED proposal, verbatim (08:53 ET)
+
+> approve — I would approve the rebuilt Revenue-only proposal because its evidence remains unchanged, both evaluators consider it relevant, and Radar has been correctly removed under the liveness rule.
+
+Siddi records it themself with `python -m js5 decide ... --proposal runs/2026-12-13T11-29-30Z/js5/proposal-after-change-rebuilt.json`.
