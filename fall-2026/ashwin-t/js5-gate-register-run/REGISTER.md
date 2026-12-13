@@ -36,6 +36,27 @@ I follow the course AI policy and the JS5 privacy and data boundaries. My record
 
 For committed records, I will request repository removal where necessary. I understand that deleting a file does not remove its Git history or copies already downloaded by others.
 
+### Rows added for full coverage
+
+My own words, typed in chat on 2026-12-13 shortly before 18:37 ET and pasted verbatim by Claude Code, after Claude Code
+listed the tracked files the table above did not clearly cover.
+
+| File or folder                                                               | Classification | Storage        | Retention             | Deletion                              |
+| ---------------------------------------------------------------------------- | -------------- | -------------- | --------------------- | ------------------------------------- |
+| `config/boards.json`                                                         | Public         | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `config/filter.json`, `config/budgets.json`                                  | Synthetic      | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `state/memory.json`, `shared/notes.json`, their event logs and `historical/` | Public         | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `packet/`                                                                    | Personal       | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `claims/`                                                                    | Public         | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `review/`                                                                    | Personal       | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `evidence/` — test outputs and approval records                              | Personal       | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `evidence/` — planted demonstrations                                         | Synthetic      | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `eval/RESULT*`                                                               | Synthetic      | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `eval/v4/CANDIDATES.md`                                                      | Public         | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+| `.gitignore`                                                                 | Public         | Mac and GitHub | 30 days after grading | Local deletion and repository removal |
+
+The classifications apply to the contents of individual files. Personal decisions and approval records remain personal even when included alongside public posting data. The existing Git history and deletion limitations still apply.
+
 ### Owners, pause and resume
 
 I decide what the agent is allowed to do. Anyone with access to the agent can pause it because stopping an unsafe operation should not require my permission. Only I should resume it through the terminal by typing `RESUME`.
