@@ -1,6 +1,6 @@
 # REGISTER — AI-use register for Job-Search Agent 5
 
-**Owner:** Aditya Hasija · **Written:** 2026-12-13 · **Register version:** v1 · drafted by Claude Code; **approved by Aditya:** ____
+**Owner:** Aditya Hasija · **Written:** 2026-12-13 · **Register version:** v1 · drafted by Claude Code; **approved by Aditya:** in chat ("Approved"), 2026-12-13
 
 ## 1. Data: every source and file
 
