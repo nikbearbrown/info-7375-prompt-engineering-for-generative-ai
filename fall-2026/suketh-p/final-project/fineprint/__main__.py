@@ -18,6 +18,7 @@
                                       --verdict "BOARD KEY=approve|refuse|defer" ... [--acknowledge "BOARD KEY"] \\
                                       --approver NAME
   python3 -B -m fineprint deliberate --cases eval/deliberate/cases.json --run-id ID [--labels labels/labels.tsv ...]
+  python3 -B -m fineprint controlled-failure --run-id ID --posting PATH --reply PATH (--label PATH | --unlabelled)
 
 collect and liveness touch the network, and run calls Claude (and, with --lookups, a posting's own
 address), each only inside the approval it is given; a replay calls nothing. Exit codes: collect,
@@ -25,8 +26,9 @@ run and liveness 0 finished, 1 error, 3 incomplete, 4 budget-exhausted (JS5's); 
 0 accepted, 1 not accepted; the other commands 0 done, 1 refused; 2 is a usage error. Files are
 written only inside the project folder, and an existing output is never replaced (the gate's
 decision log is only appended to). deliberate runs only PLANTED replies and lookup answers through
-the real code, and labels everything it writes and prints PLANTED. Every command writes its output as
-UTF-8, also on Windows."""
+the real code, and controlled-failure one PLANTED reply on one SYNTHETIC posting; both label
+everything they write and print PLANTED, and neither builds a transport. Every command writes its
+output as UTF-8, also on Windows."""
 
 import argparse
 import hashlib
@@ -38,11 +40,13 @@ import time
 from pathlib import Path, PurePosixPath
 
 from fineprint import collect, decide, deliberate, exposure, gate, labelpage, liveness, prompt, recheck, sample, score
+from fineprint import controlled_failure, labelfile
 from fineprint import run as run_module
 from fineprint.boards import CAPTURE_BOARDS
-from fineprint.policy import RUN_ID, NetworkApproval
+from fineprint.policy import RUN_ID, NetworkApproval, NetworkPolicy
 from fineprint.transport import ClaudeCode
 from jobwatch import corpus, net, variants
+from jobwatch.errors import PolicyDenied
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 EXIT_CODES = {"finished": 0, "error": 1, "incomplete": 3, "budget-exhausted": 4}
@@ -632,6 +636,77 @@ def _deliberate(args, *, root, **_):
     return 0
 
 
+def _marked(root, text, what, check):
+    """(the file's JSON, {"path", "sha256"} of the bytes read) for a posting or reply file that passes
+    `check`, which wants its marker ("SYNTHETIC" or "PLANTED")."""
+    rel, path = _existing_file(root, text, what)
+    try:
+        data = path.read_bytes()
+        found = json.loads(data)
+    except (OSError, ValueError) as error:
+        raise Refused(f"{what} {rel} could not be read: {error}") from None
+    try:
+        check(found)
+    except ValueError as error:
+        raise Refused(f"{what} {rel}: {error}") from None
+    return found, {"path": rel, "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def _controlled_failure(args, *, root, **_):
+    """The student's premortem (fineprint/controlled_failure.py). Every check comes before anything is
+    written; the transport and the request function it is given are never used."""
+    if not RUN_ID.fullmatch(args.run_id):
+        raise Refused(f"invalid run ID {args.run_id!r}: letters, digits, '.', '_' or '-'", 2)
+    out_rel, _out_dir = _new_output(root, f"runs/{args.run_id}", "--run-id")
+    policy = NetworkPolicy(root, args.run_id, [], None)          # writes only inside runs/<ID>/, as a run's
+    try:
+        folder = policy.check_write(out_rel)
+    except PolicyDenied as denied:
+        raise Refused(f"{out_rel} cannot be written: {denied}") from None
+    posting, posting_entry = _marked(root, args.posting, "--posting", controlled_failure.check_posting)
+    planted, reply_entry = _marked(root, args.reply, "--reply", controlled_failure.check_plant)
+    label_id = label = label_entry = None
+    if args.label is not None:
+        label_rel, label_path = _existing_file(root, args.label, "--label")
+        try:
+            schema = json.loads((Path(root) / run_module.SCHEMA_PATH).read_bytes())
+            conventions = score.load_conventions(Path(root) / run_module.CONVENTIONS_PATH)
+            rows = labelfile.checked_rows(label_path, schema, conventions)
+        except labelfile.LabelFileError as error:
+            raise Refused(f"--label {label_rel} must hold one complete, valid row: {error}") from None
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise Refused(f"--label {label_rel} could not be checked with {run_module.SCHEMA_PATH} and "
+                          f"{run_module.CONVENTIONS_PATH}: {error}") from None
+        if len(rows) != 1:
+            raise Refused(f"--label {label_rel} holds {len(rows)} label rows; the controlled failure is scored "
+                          f"against exactly one")
+        [(label_id, label)] = rows.items()
+        label_entry = {**_file_entry(root, label_rel), "label_id": label_id}
+    try:
+        background = json.loads((Path(root) / "persona" / "alex_background.json").read_bytes())["background"]
+        field_rules = decide.load_field_rules(Path(root) / "contract" / "field-rules.json")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise Refused(f"an input could not be read: {error}") from None
+    reading = controlled_failure.read(posting, planted, background, field_rules=field_rules)
+    scored = None if label is None else controlled_failure.score_against(label_id, label, reading)
+    document = controlled_failure.document(args.run_id, inputs={"posting": posting_entry, "reply": reply_entry,
+                                                                "label": label_entry},
+                                           posting=posting, reading=reading, label=label, scored=scored)
+    summary = controlled_failure.summary(document)
+    files = ((controlled_failure.RESULT, _json_bytes(document)),
+             (controlled_failure.TRACE, _json_bytes(controlled_failure.trace_document(args.run_id, posting, reading))),
+             (controlled_failure.SUMMARY, summary.encode("utf-8")))
+    try:
+        folder.mkdir(parents=True)
+        for name, data in files:
+            run_module._write_file(policy, f"{out_rel}/{name}", data)          # run.py's whole-or-nothing write
+    except (OSError, run_module.WriteFailed) as error:
+        said = str(error).replace(str(Path(root).resolve()), "<project>")
+        raise Refused(f"the evidence could not be written to {out_rel}: {said}") from None
+    print(summary, end="")
+    return 0
+
+
 def _parser():
     parser = argparse.ArgumentParser(prog="python3 -B -m fineprint",
                                      description="Fine Print: capture, sampling, labelling, the agent's runs and the gate.")
@@ -738,6 +813,17 @@ def _parser():
     plant.add_argument("--schema", default="labels/schema.json", help="the label columns")
     plant.add_argument("--conventions", default="labels/conventions.json", help="the student's label conventions")
     plant.set_defaults(handler=_deliberate)
+
+    fail = commands.add_parser("controlled-failure", help="the student's premortem: one PLANTED reply on a SYNTHETIC "
+                                                          "posting through the real checks (no model call)")
+    fail.add_argument("--run-id", required=True, help="a new name for this run's folder under runs/")
+    fail.add_argument("--posting", required=True, metavar="PATH", help='the posting, marked "SYNTHETIC": true')
+    fail.add_argument("--reply", required=True, metavar="PATH",
+                      help='the reply, {"PLANTED": true, "reply": {"actions": [...]}}')
+    scoring = fail.add_mutually_exclusive_group(required=True)
+    scoring.add_argument("--label", metavar="PATH", help="the student's label file, one row, to score against")
+    scoring.add_argument("--unlabelled", action="store_true", help="report the decision without scoring it")
+    fail.set_defaults(handler=_controlled_failure)
     return parser
 
 

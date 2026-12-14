@@ -146,6 +146,19 @@ verdict = gate.decide(proposal, fingerprint=..., verdicts=..., acknowledged=(), 
   - Per posting, refusal comes before deferral. Refused: a `refuse` verdict, `approve` on a `ruled out` result, or open state `gone`. Deferred: no verdict, a `defer` verdict, open status missing or not `open`, `open-status check too old` (more than 6 hours before `now`; exactly 6 hours is fresh), or a decision flag starting `sponsorship:` whose verdict key is not in `acknowledged`. Otherwise `approve` shortlists it.
   - `shortlist/shortlist.json` is `{"schema": "fineprint-shortlist/1", "entries": [{"board", "key", "title", "proposal_id", "fingerprint", "decided_at"}]}`, written to a temporary file and renamed; a posting already listed is not added again. Each line of `proposals/decisions.jsonl` holds the proposal ID, the fingerprint given, the page's SHA-256, the approver, `now`, the verdicts, the acknowledgements and the outcome.
 
+## The controlled-failure command
+
+- **Added 2026-12-14, 09:53 EST (Phase 2, Task 14, the command only; it has not been run on the files in `eval/controlled-failure/`, and no planted reply exists for them):**
+  - `python3 -B -m fineprint controlled-failure --run-id ID --posting PATH --reply PATH (--label PATH | --unlabelled)` puts one PLANTED reply on one SYNTHETIC posting through the real code, as `deliberate` does for its cases (`fineprint/controlled_failure.py`): `loop.read_posting` with one call's budget (`deliberate.BUDGET`), the call answered by the plant's text, with no approval and no lookup; `checks.check_record`; and `decide.decide` with `persona/alex_background.json`, `contract/field-rules.json` and the title's `ml_or_data_role`, as the loop sets it.
+  - With `--label`, `score.score` scores that one posting against the student's label file, as `deliberate` scores its cases 3 and 6. With `--unlabelled`, the decision is reported as `not scored`.
+  - The posting file is a posting (the shape above) marked `"SYNTHETIC": true`. The reply file is `{"PLANTED": true, "reply": {"actions": [...]}}`, the shape of a case's plant in `eval/deliberate/cases.json`. The label file has the label template's columns and one row.
+  - Refused with nothing written (exit 1, or 2 for a usage error): an invalid run ID (`policy.RUN_ID`; exit 2) or an existing `runs/<ID>/`; a posting not marked `"SYNTHETIC": true`; a reply not marked `"PLANTED": true`, or without its actions; neither `--label` nor `--unlabelled`, or both (exit 2); a label file that is missing, or that does not hold exactly one complete, valid row (`labelfile.checked_rows`, with `labels/schema.json` and `labels/conventions.json`).
+  - It writes only inside `runs/<ID>/`, through the run's write policy (`NetworkPolicy.check_write` and `run.py`'s whole-or-nothing write):
+    - `controlled-failure.json`: the posting's, the reply's and the label's SHA-256, the reading, the quote check, the decision with its reasons and flags, the label row, and the scorer's findings on this posting (agreement, misses, false exclusions, unsupported clearances, misreads, and abstentions where the label states a requirement);
+    - `trace.json`: the loop's trace;
+    - `SUMMARY.md`, which it also prints: whether each quote was found, the decision with its reasons, the flags, and what the scorer reports. Every line starts `PLANTED`.
+  - No model call and no request: no transport is built, and a lookup in a plant is refused by the action policy (`lookup-not-approved`).
+
 ## Running the tests
 
 ```bash
