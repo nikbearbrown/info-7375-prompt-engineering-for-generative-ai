@@ -1,0 +1,65 @@
+# Audit note
+
+## 1. Predictions, before the critique
+
+Shreyash's three predicted reviewer findings were pasted at 19:56 EST on 2026-12-13 and committed in
+`643f9d8` before the review started
+([`inputs/answers-round2-2026-12-13.md`](../inputs/answers-round2-2026-12-13.md)). Word for word:
+
+> 1. I expect the reviewer to confirm that the approval was used only once, even when two copies of
+>    the agent ran at the same time.
+> 2. I expect the reviewer to question whether the sponsorship claims are supported by enough
+>    evidence, rather than just the absence of a restriction.
+> 3. I expect the reviewer to flag the unresolved maintainer role and the missing contact process for
+>    employers to report mistakes.
+
+## 2. The review
+
+**How it was run.** A separate Claude session, `claude -p` (Claude Code CLI 2.1.340), model label
+`claude-opus-5-5`, from 00:56:48 to 01:01:12 UTC on 2026-12-14 (19:56–20:01 EST on 12-13).
+
+- **Read-only:** its tools were limited to Read, Grep and Glob. Edit, Write, Bash and the web tools
+  were blocked, and it made no denied attempt.
+- **What it was given:** the prompt in [`review/prompt.md`](../review/prompt.md), written before the
+  review and committed with Shreyash's predictions (`643f9d8`). It did not see this conversation.
+- **Its output, unchanged:** [`review/claude-review-2026-12-13.json`](../review/claude-review-2026-12-13.json),
+  with the text in [`review/claude-review-2026-12-13.md`](../review/claude-review-2026-12-13.md).
+
+It reported 10 findings and named what it could not review: it had no shell, so it ran no tests and no
+`git log`.
+
+**The findings, with the evidence located for each.** Claude Code located the evidence and wrote that
+column. The judgment and the response columns are Shreyash's: [section 4](#4-shreyashs-judgment-of-each-finding).
+
+| ID | Severity | Finding (the reviewer's, shortened) | Evidence located by Claude Code |
+|---|---|---|---|
+| R1 | high | The terminal check sits only in the command line. `State.append_decision` accepts any caller, so a one-line `python3 -c` can write a record with approver "Shreyash Yadav" that the gate accepts. REGISTER.md says Claude Code "cannot record a yes" | **located.** [`REGISTER.md`](../REGISTER.md) line 66 says *"so Claude Code cannot record a yes"*. APPROVAL.md section 4 says only *"cannot record an approval **this way**"*. Nothing in [`js5/state.py`](../js5/state.py) `append_decision` checks for a terminal. The claim is stronger than the code |
+| R2 | high | Four deliverables are missing: the audit note, the transfer reflection, the decision and the sign-off. The packet check fails. The push decision is not in the README, and it is conditional on records REGISTER labels personal | **located, at review time.** The review ran before these existed, by design: this note records the review. The validator output then listed `audit-note: missing` and `transfer-reflection: missing`. The seam between the push condition ("no … private data") and REGISTER's "personal" label is real |
+| R3 | high | The recovery review rests on the wrong result. The only recovery done was on W3 (6 of 8 after), but Shreyash's reason cites the real run's 8 of 8. It was one click on Claude Code's summary | **located.** [`FRICTIONAL.md`](../FRICTIONAL.md) entry 2: *"I accepted the recovery because all eight independent checks passed"*; [`w3-check-after-recovery.txt`](../evidence/js5/controlled-failure/w3-check-after-recovery.txt): 6 of 8 |
+| R4 | medium | APPROVAL.md section 5 says the gate *refuses* a proposal with a rule-breaking posting, but the code *defers* it. The gate trusts the proposer's `checks`: an item with no `checks` passes, and nothing re-runs S1–S5 at the boundary | **located.** [`js5/gate.py`](../js5/gate.py) `_not_reviewable`: `checks = it.get("checks") or {}`; a failing check gives DEFERRED. `rebuild` copies `checks` forward. Any change to the posting's text still changes `posting_sha256` and gives INVALID |
+| R5 | medium | The evaluation set's "before" pass is filter v1.1 alone, not the whole JS4 agent. JS4's claim checks would flag a 404 (C6), so "fooled the JS4 agent" is stronger than the evidence | **located.** [`js5/evalset.py`](../js5/evalset.py) line 9: *"filter v1.1 only"*. **JS4's claim checks were not run on C1–C8 (NOT RUN).** Reading [`js4/checks.py`](../js4/checks.py), they would probably have marked C5, C6 and C8 NOT VERIFIED and shown C7's sentence; that is a reading of the code, not a result |
+| R6 | medium | The race evidence does not show the atomic `O_CREAT\|O_EXCL` call deciding anything. Test b11 does not record which step stopped the losing copy. "At the same moment" overstates the real race | **located, and worse than reported.** Rerun of case 11, 15 times on fixture data, counting the losing copy's reason: **15 of 15 were stopped by the gate's read of the ledger; the atomic create decided none** ([`race-branch-count`](../evidence/js5/race-branch-count-2026-12-13.txt)). The gate's lock queues the two evaluations, so the read nearly always decides. In the real race, [`gate/audit.jsonl`](../gate/audit.jsonl) records 9–13 show the losing copy's lookups after the winner's consume and write. CONTROLLED-FAILURE.md part 6's sentence that b11 covers the atomic case is **wrong** |
+| R7 | medium | REGISTER's inventory leaves files out. `evidence/js5/controlled-failure/w3-copy/gate/` holds copies of the personal decision and run logs, inside the folder and unlabelled, while REGISTER says scratch copies are outside and not kept. Nothing creates `gate/archive/`. The cleanup never scans `evidence/`, `gate/proposals/`, `gate/review/` or `data/` | **located.** [`REGISTER.md`](../REGISTER.md) line 50, "Scratch copies … outside the folder … not kept", is wrong for `w3-copy/`. [`js5/retention.py`](../js5/retention.py) scans only `runs/`, `gate/archive/` and the three live logs |
+| R8 | low | The brief says a tracker row exists "only if" the gate's conditions held, but the action-surface map admits anyone can append a row | **located.** [`packet/brief.md`](brief.md) line 22 against [`packet/action-surface-map.md`](action-surface-map.md), "Where capability and authority part" |
+| R9 | low | One of the "8 of 8" checks cannot fail on a double use: the ledger glob matches one exact name, so it finds 0 or 1. The checker also reads records the gate wrote | **located.** [`tools/check_single_use.py`](../tools/check_single_use.py) line 65. Under W3 the yes was used twice and this check still passed. Seven of the eight checks can fail on a double use |
+| R10 | low | APPROVAL.md says "about 03:10 EST", but the README puts its commit at 02:58, before the tests at 03:04 | **located.** `git log`: `0e8e8f5` at 02:58:25 EST, `6dfa2a2` (tests) at 03:04:53. The order holds; the time written in APPROVAL.md's header is wrong |
+
+## 3. Predictions against findings
+
+This section compares the facts only. Shreyash's reading of them is in section 4.
+
+| Prediction | What the review did |
+|---|---|
+| 1. "confirm that the approval was used only once" | **Did not hold as predicted.** The review did not confirm single use. It questioned the evidence for it (R6, R9), though it did not claim the yes was used twice |
+| 2. "question whether the sponsorship claims are supported by enough evidence, rather than just the absence of a restriction" | **Not raised.** No finding is about the sponsorship claim's meaning; R5 mentions JS4's sponsorship check only as part of the evaluation set. The gap he named is written in claim G10's residual gap, and the reviewer did not dispute it |
+| 3. "flag the unresolved maintainer role and the missing contact process" | **Not raised.** REGISTER.md section 3 already records both as unresolved. The review found other register gaps instead (R7) |
+
+The review's findings were at seams none of the predictions named:
+
+- the command line against the library (R1);
+- REGISTER against the files actually present (R7);
+- the race test against the claim made about it (R6).
+
+## 4. Shreyash's judgment of each finding
+
+NOT WRITTEN YET.

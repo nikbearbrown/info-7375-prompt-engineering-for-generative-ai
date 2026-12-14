@@ -12,7 +12,17 @@ JS4's entries are in [`JS4-FRICTIONAL.md`](JS4-FRICTIONAL.md).
 > will handle every failure, especially when two agents run at the same time or a posting changes
 > after approval.
 
-**Entries 2 and later:** NOT WRITTEN YET.
+**Entry 2, 2026-12-13, 19:56 EST**, after the controlled failure and before the review. Pasted
+([`inputs/answers-round2-2026-12-13.md`](inputs/answers-round2-2026-12-13.md)), unchanged:
+
+> I expected the approval gate to stop the agent from using my approval twice. What surprised me was
+> that deleting duplicate rows did not fix the wrong version because the log still showed two uses. I
+> accepted the recovery because all eight independent checks passed. I am still unsure whether every
+> possible failure is covered.
+
+*Claude Code's note, not his words:* the eight-of-eight result is the real run's check
+([`real-check.txt`](evidence/js5/controlled-failure/real-check.txt)). The W3 copy passed 6 of 8 after
+its recovery ([`w3-check-after-recovery.txt`](evidence/js5/controlled-failure/w3-check-after-recovery.txt)).
 
 ## Part 2 — Claude Code's log
 
