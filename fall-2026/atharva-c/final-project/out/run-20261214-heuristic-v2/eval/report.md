@@ -14,7 +14,7 @@ False-alarm denominator: the number of tests in the suite; a test is a false ala
 
 - Catch at least 15/18 of faults (83.3%; at least 7/8 here): **1/8 = 12.5%, NOT met**.
 - At most 5% clean false alarms: **42.9% (3/7 tests), NOT met**.
-- No worse than the person-written suite: **not measured** (no `--baseline` given).
+- No worse than the person-written baseline: generated 1/8 vs baseline 4/8: **NOT met** (baseline of 8 test(s); file `suites/atharva.json`, sha256 `6d2af6c56f12`; caught counts only).
 
 ## Seed spread (10 seeds per fault; seed 0 = the catalogue)
 
@@ -39,16 +39,16 @@ Detectable on every seed (10): yes, all faults in every cell.
 
 ## Held-out faults on heldout data, fault by fault
 
-| fault | kind | column | detectable | caught | by | fires but noisy |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| H01 | null_burst | DOLocationID | yes | **no** | - | - |
-| H02 | set_value | VendorID | yes | **no** | - | - |
-| H03 | set_value | trip_distance | yes | yes | trip_distance_range | - |
-| H04 | set_value | store_and_fwd_flag | yes | **no** | - | - |
-| H05 | shift_time | tpep_pickup_datetime | yes | **no** | - | - |
-| H06 | set_value | passenger_count | yes | **no** | - | - |
-| H07 | drop_rows | - | yes | **no** | - | - |
-| H08 | set_value | mta_tax | yes | **no** | - | - |
+| fault | kind | column | detectable | caught | by | fires but noisy | baseline caught |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| H01 | null_burst | DOLocationID | yes | **no** | - | - | no |
+| H02 | set_value | VendorID | yes | **no** | - | - | no |
+| H03 | set_value | trip_distance | yes | yes | trip_distance_range | - | yes (trip_distance_non_negative) |
+| H04 | set_value | store_and_fwd_flag | yes | **no** | - | - | yes (store_and_fwd_flag_valid) |
+| H05 | shift_time | tpep_pickup_datetime | yes | **no** | - | - | no |
+| H06 | set_value | passenger_count | yes | **no** | - | - | yes (passenger_count_reasonable) |
+| H07 | drop_rows | - | yes | **no** | - | - | no |
+| H08 | set_value | mta_tax | yes | **no** | - | - | yes (fare_and_total_consistency) |
 
 Held-out faults lost **only** to noise: none. For one clean row, its faulted row and the check that fails, run `python -m sf.explain out/<run>`.
 
