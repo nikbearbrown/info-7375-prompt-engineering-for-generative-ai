@@ -8,7 +8,8 @@ SOURCES.md, FRICTIONAL.md and packet/*.md. For each link:
 - a file in this folder: it must exist. A "#section" must match a heading in that file, made into an
   anchor the way GitHub does it;
 - a GitHub link pinned to a commit of the fork: the commit and path must exist in this repository's
-  objects (`git cat-file -e`). With --github, the path is also fetched from GitHub's API through `gh`.
+  objects (`git cat-file -e`). With --github, the path is also fetched from GitHub's API through `gh`;
+- the course pull request: with --github, GitHub's API must name this branch as its head.
 
 It then confirms content for the links listed in EXPECT: the target must contain the phrase the link's
 text relies on. Every other link is reported as opened (its target exists), not as confirmed. Exit 0
@@ -107,6 +108,18 @@ def main(argv):
                             confirmed += 1
                         else:
                             broken.append(f"{doc}: {target} does not contain {phrase!r}")
+                continue
+            pr = re.match(r"^https://github\.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/pull/(\d+)$", target)
+            if pr:
+                # the course pull request: opened through GitHub's API with --github, otherwise counted as not opened
+                if use_github:
+                    api = subprocess.run(["gh", "api", f"repos/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/"
+                                          f"pulls/{pr.group(1)}", "--jq", ".head.ref"], capture_output=True, text=True)
+                    if api.returncode != 0 or api.stdout.strip() != "shreyash-y/js5-gate-register-run":
+                        broken.append(f"{doc}: {target} (not this branch's pull request)")
+                        continue
+                    opened += 1
+                    confirmed += 1
                 continue
             if target.startswith("http"):
                 broken.append(f"{doc}: {target} (an unpinned web link; not checked)")
