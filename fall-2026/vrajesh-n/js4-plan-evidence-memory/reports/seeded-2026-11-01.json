@@ -1,0 +1,329 @@
+{
+ "label": "seeded-2026-11-01",
+ "day": "2026-11-01",
+ "mode": "seeded",
+ "exit": "incomplete",
+ "reason": null,
+ "verdict": {
+  "result": "PASS",
+  "discrepancies": [],
+  "checks": {
+   "board_count": 9,
+   "board_error": 1
+  },
+  "summary_sha256": "3f9659a4503a2e31b386b8f511c24aba86532893ff9c8b0b28aab3e0fd15a463",
+  "memory_next_sha256": "3731cb7f6c5a00c71f3ff8c1867f0ba7c35cd79bf7a91236765dbb6dfd3b9d7c"
+ },
+ "first_verdict": {
+  "result": "PASS",
+  "discrepancies": [],
+  "checks": {
+   "board_count": 9,
+   "board_error": 1
+  },
+  "summary_sha256": "3f9659a4503a2e31b386b8f511c24aba86532893ff9c8b0b28aab3e0fd15a463",
+  "memory_next_sha256": "3731cb7f6c5a00c71f3ff8c1867f0ba7c35cd79bf7a91236765dbb6dfd3b9d7c"
+ },
+ "summary": {
+  "day": "2026-11-01",
+  "label": "seeded-2026-11-01",
+  "claims": [
+   {
+    "id": "c1",
+    "kind": "board_count",
+    "board": "ashby:commure",
+    "posting": null,
+    "value": 84,
+    "label": null,
+    "quote": "",
+    "evidence": {
+     "file": "data/raw/2026-11-01/ashby_commure.json"
+    }
+   },
+   {
+    "id": "c2",
+    "kind": "board_count",
+    "board": "greenhouse:databricks",
+    "posting": null,
+    "value": 901,
+    "label": null,
+    "quote": "",
+    "evidence": {
+     "file": "data/raw/2026-11-01/greenhouse_databricks.json"
+    }
+   },
+   {
+    "id": "c3",
+    "kind": "board_count",
+    "board": "greenhouse:doordashusa",
+    "posting": null,
+    "value": 439,
+    "label": null,
+    "quote": "",
+    "evidence": {
+     "file": "data/raw/2026-11-01/greenhouse_doordashusa.json"
+    }
+   },
+   {
+    "id": "c4",
+    "kind": "board_count",
+    "board": "greenhouse:figma",
+    "posting": null,
+    "value": 140,
+    "label": null,
+    "quote": "",
+    "evidence": {
+     "file": "data/raw/2026-11-01/greenhouse_figma.json"
+    }
+   },
+   {
+    "id": "c5",
+    "kind": "board_count",
+    "board": "greenhouse:gleanwork",
+    "posting": null,
+    "value": 127,
+    "label": null,
+    "quote": "",
+    "evidence": {
+     "file": "data/raw/2026-11-01/greenhouse_gleanwork.json"
+    }
+   },
+   {
+    "id": "c6",
+    "kind": "board_count",
+    "board": "greenhouse:roblox",
+    "posting": null,
+    "value": 268,
+    "label": null,
+    "quote": "",
+    "evidence": {
+     "file": "data/raw/2026-11-01/greenhouse_roblox.json"
+    }
+   },
+   {
+    "id": "c7",
+    "kind": "board_count",
+    "board": "greenhouse:stripe",
+    "posting": null,
+    "value": 745,
+    "label": null,
+    "quote": "",
+    "evidence": {
+     "file": "data/raw/2026-11-01/greenhouse_stripe.json"
+    }
+   },
+   {
+    "id": "c8",
+    "kind": "board_error",
+    "board": "greenhouse:stripe-typo",
+    "posting": null,
+    "value": null,
+    "label": "no saved response for this day",
+    "quote": "",
+    "evidence": {
+     "file": null
+    }
+   },
+   {
+    "id": "c9",
+    "kind": "board_count",
+    "board": "greenhouse:twitch",
+    "posting": null,
+    "value": 63,
+    "label": null,
+    "quote": "",
+    "evidence": {
+     "file": "data/raw/2026-11-01/greenhouse_twitch.json"
+    }
+   },
+   {
+    "id": "c10",
+    "kind": "board_count",
+    "board": "lever:palantir",
+    "posting": null,
+    "value": 301,
+    "label": null,
+    "quote": "",
+    "evidence": {
+     "file": "data/raw/2026-11-01/lever_palantir.json"
+    }
+   }
+  ],
+  "text": [
+   {
+    "claim": "c1",
+    "sentence": "ashby:commure: 84 postings in the listing"
+   },
+   {
+    "claim": "c2",
+    "sentence": "greenhouse:databricks: 901 postings in the listing"
+   },
+   {
+    "claim": "c3",
+    "sentence": "greenhouse:doordashusa: 439 postings in the listing"
+   },
+   {
+    "claim": "c4",
+    "sentence": "greenhouse:figma: 140 postings in the listing"
+   },
+   {
+    "claim": "c5",
+    "sentence": "greenhouse:gleanwork: 127 postings in the listing"
+   },
+   {
+    "claim": "c6",
+    "sentence": "greenhouse:roblox: 268 postings in the listing"
+   },
+   {
+    "claim": "c7",
+    "sentence": "greenhouse:stripe: 745 postings in the listing"
+   },
+   {
+    "claim": "c8",
+    "sentence": "greenhouse:stripe-typo: fetch failed, no count reported"
+   },
+   {
+    "claim": "c9",
+    "sentence": "greenhouse:twitch: 63 postings in the listing"
+   },
+   {
+    "claim": "c10",
+    "sentence": "lever:palantir: 301 postings in the listing"
+   }
+  ]
+ },
+ "summary_retries": 0,
+ "stale_retries": 0,
+ "memory_version": 1,
+ "injection_hits": 0,
+ "boards": {
+  "ashby:commure": {
+   "status": "ok",
+   "count": 84,
+   "raw_path": "data/raw/2026-11-01/ashby_commure.json",
+   "reason": null,
+   "new": 0,
+   "missing": 0,
+   "baseline": true
+  },
+  "greenhouse:stripe": {
+   "status": "ok",
+   "count": 745,
+   "raw_path": "data/raw/2026-11-01/greenhouse_stripe.json",
+   "reason": null,
+   "new": 0,
+   "missing": 0,
+   "baseline": true
+  },
+  "greenhouse:figma": {
+   "status": "ok",
+   "count": 140,
+   "raw_path": "data/raw/2026-11-01/greenhouse_figma.json",
+   "reason": null,
+   "new": 0,
+   "missing": 0,
+   "baseline": true
+  },
+  "greenhouse:gleanwork": {
+   "status": "ok",
+   "count": 127,
+   "raw_path": "data/raw/2026-11-01/greenhouse_gleanwork.json",
+   "reason": null,
+   "new": 0,
+   "missing": 0,
+   "baseline": true
+  },
+  "greenhouse:databricks": {
+   "status": "ok",
+   "count": 901,
+   "raw_path": "data/raw/2026-11-01/greenhouse_databricks.json",
+   "reason": null,
+   "new": 0,
+   "missing": 0,
+   "baseline": true
+  },
+  "greenhouse:doordashusa": {
+   "status": "ok",
+   "count": 439,
+   "raw_path": "data/raw/2026-11-01/greenhouse_doordashusa.json",
+   "reason": null,
+   "new": 0,
+   "missing": 0,
+   "baseline": true
+  },
+  "greenhouse:twitch": {
+   "status": "ok",
+   "count": 63,
+   "raw_path": "data/raw/2026-11-01/greenhouse_twitch.json",
+   "reason": null,
+   "new": 0,
+   "missing": 0,
+   "baseline": true
+  },
+  "greenhouse:roblox": {
+   "status": "ok",
+   "count": 268,
+   "raw_path": "data/raw/2026-11-01/greenhouse_roblox.json",
+   "reason": null,
+   "new": 0,
+   "missing": 0,
+   "baseline": true
+  },
+  "lever:palantir": {
+   "status": "ok",
+   "count": 301,
+   "raw_path": "data/raw/2026-11-01/lever_palantir.json",
+   "reason": null,
+   "new": 0,
+   "missing": 0,
+   "baseline": true
+  },
+  "greenhouse:stripe-typo": {
+   "status": "error",
+   "count": null,
+   "raw_path": null,
+   "reason": "no saved response for this day",
+   "new": 0,
+   "missing": 0,
+   "baseline": true
+  }
+ },
+ "evidence": [],
+ "notes": {
+  "A": {
+   "seen": 0,
+   "relevant": 0,
+   "cannot_tell": 0,
+   "not_relevant": 0,
+   "injection_hits": 0
+  },
+  "B": {
+   "seen": 0,
+   "scoped": 0,
+   "claims_written": 0,
+   "insufficient": 0,
+   "injection_hits": 0
+  }
+ },
+ "budget": {
+  "boards": "10/12",
+  "requests": "10/32",
+  "lookups": "0/10",
+  "seconds": "1.7/180"
+ },
+ "plan_order": [
+  "S0",
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5",
+  "S6",
+  "S7",
+  "S8",
+  "S9",
+  "S10",
+  "S11",
+  "S12"
+ ]
+}

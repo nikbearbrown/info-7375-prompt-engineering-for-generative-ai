@@ -1,0 +1,27 @@
+baseline (no mutation): suite passes
+M1 approval: accept a changed proposal (fingerprint check off): CAUGHT by 1 test(s): test_one_posting_changed_after_the_yes_is_refused
+M2 approval: ignore expiry: CAUGHT by 1 test(s): test_expired_is_refused
+M3 approval: accept any approver name: CAUGHT by 1 test(s): test_a_forged_approval_record_from_someone_else_is_refused
+M4 approval: a gone posting no longer refuses: CAUGHT by 3 test(s): test_a_dead_posting_beats_an_escalation, test_a_dead_posting_is_refused, test_precedence_a_dead_posting_beats_a_deferral
+M5 approval: escalation outranks refusal: CAUGHT by 2 test(s): test_a_dead_posting_beats_an_escalation, test_a_verdict_that_does_not_match_re_judging_the_source_is_refused
+M6 approval: do not check the approval record hash: CAUGHT by 1 test(s): test_an_approval_record_edited_after_it_was_written_is_refused
+M7 approval: trust the proposal's own verdict: CAUGHT by 1 test(s): test_a_verdict_that_does_not_match_re_judging_the_source_is_refused
+M8 proposal: leave the expiry out of the fingerprint: CAUGHT by 1 test(s): test_item_order_does_not_matter_but_expiry_does
+M9 approval: no attention budget: CAUGHT by 1 test(s): test_a_proposal_over_the_attention_budget_is_refused
+M10 recheck: a 404 is no longer 'gone': CAUGHT by 3 test(s): test_a_dead_posting_beats_an_escalation, test_a_dead_posting_is_refused, test_precedence_a_dead_posting_beats_a_deferral
+M11 recheck: a 200 for another id counts as live: CAUGHT by 1 test(s): test_a_200_for_a_different_id_is_not_live
+M12 approval: ignore the PAUSE file: CAUGHT by 1 test(s): test_pause_file_stops_a_standing_approval
+M13 approval: an unrechecked posting passes without being accepted: CAUGHT by 1 test(s): test_no_endpoint_board_is_not_rechecked_and_defers_unless_accepted_by_name
+M14 cli: approve without a terminal: CAUGHT by 2 test(s): test_approve_refuses_when_stdin_is_the_null_device, test_the_approve_command_needs_a_person_at_a_terminal
+M15 quotes: an empty quote counts as found: CAUGHT by 1 test(s): test_empty_or_tiny_quotes_are_not_found
+M16 proposal: no cut at the attention limit: CAUGHT by 1 test(s): test_a_longer_queue_is_cut_and_the_rest_is_listed_never_approved
+M17 approval: no staleness limit on the listings: CAUGHT by 1 test(s): test_a_snapshot_older_than_the_limit_is_refused_even_when_the_proposal_is_new
+M18 approval: scope.day not matched to source paths: CAUGHT by 2 test(s): test_a_source_path_that_only_contains_the_day_but_points_elsewhere_is_refused, test_scope_day_must_match_the_day_of_every_source_file
+M19 approval: no cap on how far out the expiry is: CAUGHT by 1 test(s): test_an_expiry_further_out_than_the_limit_is_refused
+M20 approval: record schema not checked: CAUGHT by 1 test(s): test_a_record_with_an_unknown_schema_is_refused
+M21 approval: record decision not checked: CAUGHT by 1 test(s): test_a_record_that_is_not_an_approve_decision_is_refused_even_with_a_valid_hash
+M22 approval: personal contact data no longer escalates: CAUGHT by 2 test(s): test_an_email_in_the_title_is_escalated_even_when_everything_else_passes, test_personal_data_in_the_proposal_is_escalated
+M23 approval: cannot_tell no longer escalates: CAUGHT by 3 test(s): test_a_dead_posting_beats_an_escalation, test_a_real_cannot_tell_posting_is_escalated_not_decided, test_an_escalation_beats_a_deferral
+M24 approval: deferral outranks escalation: CAUGHT by 1 test(s): test_an_escalation_beats_a_deferral
+
+24 of 24 mutations caught

@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: tests.test_gate (unittest.loader._FailedTest.tests.test_gate)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_gate
+Traceback (most recent call last):
+  File "C:\Users\vraje\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\vraje\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\NEU course\PEAI\_js5-worktree\fall-2026\vrajesh-n\js5-gate-register-run\tests\test_gate.py", line 11, in <module>
+    from gate import approval, proposal, recheck
+ModuleNotFoundError: No module named 'gate'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

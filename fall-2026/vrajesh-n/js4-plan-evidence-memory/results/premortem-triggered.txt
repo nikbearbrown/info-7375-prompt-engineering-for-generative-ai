@@ -1,0 +1,15 @@
+Premortem triggered on purpose. Real worker code, the first 60 postings of each saved 2026-12-05 board listing, temporary folder.
+Each worker computed: A 32 entries, B 570 entries (both wrote nothing yet).
+
+(a) NAIVE writer: both read version k, both append, both write the whole file back.
+    (The script serializes the two writes. A first try wrote at the same instant and tore the file into invalid JSON, a second naive-writer failure.)
+    entries in the file: A 32, B 0 (should be 32 and 570)
+    LOST UPDATE: one worker notes are gone and nothing said so.
+
+(b) COMPARE-AND-SWAP writer (earlybird/store.py), same barrier.
+    worker A: attempts=2 stored at version 2
+    worker B: attempts=1 stored at version 1
+    entries in the file: A 32, B 570 (should be 32 and 570), file version 2
+    stale writes rejected and retried: 1; duplicate ids: 0
+
+Result: naive writer lost notes: True. Compare-and-swap kept both workers' notes after one rejection and one retry: True.

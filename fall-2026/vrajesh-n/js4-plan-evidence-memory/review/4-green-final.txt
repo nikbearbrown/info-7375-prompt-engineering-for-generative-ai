@@ -1,0 +1,87 @@
+test_exit_precedence (test_agent.CommitRules.test_exit_precedence) ... ok
+test_second_stale_write_stops_with_the_other_writers_memory_intact (test_agent.CommitRules.test_second_stale_write_stops_with_the_other_writers_memory_intact) ... ok
+test_stale_write_is_rejected_then_redone_once_against_the_new_memory (test_agent.CommitRules.test_stale_write_is_rejected_then_redone_once_against_the_new_memory) ... ok
+test_the_run_really_calls_the_guard_before_writing (test_agent.CommitRules.test_the_run_really_calls_the_guard_before_writing)
+Added after mutation M12 (commit without the guard) went unnoticed: if the guard refuses, nothing is written. ... ok
+test_verdict_is_bound_to_the_exact_summary_and_candidate (test_agent.CommitRules.test_verdict_is_bound_to_the_exact_summary_and_candidate) ... ok
+test_posting_text_is_data_never_instructions (test_agent.Injection.test_posting_text_is_data_never_instructions) ... ok
+test_a_plan_that_fails_s0_refuses_before_any_network_call (test_agent.PlanGate.test_a_plan_that_fails_s0_refuses_before_any_network_call) ... ok
+test_fabricated_quote_is_caught (test_agent.PlantedErrors.test_fabricated_quote_is_caught) ... ok
+test_gone_claim_without_lookup_evidence_is_caught (test_agent.PlantedErrors.test_gone_claim_without_lookup_evidence_is_caught) ... ok
+test_memory_candidate_with_unsupported_gone_is_caught_even_though_the_summary_is_right (test_agent.PlantedErrors.test_memory_candidate_with_unsupported_gone_is_caught_even_though_the_summary_is_right) ... ok
+test_number_wrong_only_in_the_text_is_caught (test_agent.PlantedErrors.test_number_wrong_only_in_the_text_is_caught) ... ok
+test_pay_number_that_differs_from_the_posting_is_caught (test_agent.PlantedErrors.test_pay_number_that_differs_from_the_posting_is_caught) ... ok
+test_persistent_error_stops_the_run_and_memory_is_not_written (test_agent.PlantedErrors.test_persistent_error_stops_the_run_and_memory_is_not_written) ... ok
+test_wrong_count_in_claim_and_text_fails_first_then_the_regenerated_summary_passes (test_agent.PlantedErrors.test_wrong_count_in_claim_and_text_fails_first_then_the_regenerated_summary_passes) ... ok
+test_baseline_run_creates_version_one_and_labels_every_source (test_agent.SeededDay.test_baseline_run_creates_version_one_and_labels_every_source) ... ok
+test_seeded_run_makes_no_network_calls (test_agent.SeededDay.test_seeded_run_makes_no_network_calls) ... ok
+test_budget_exhausted_writes_nothing (test_agent.TwoDays.test_budget_exhausted_writes_nothing) ... ok
+test_diff_new_gone_and_fresh_is_not_true (test_agent.TwoDays.test_diff_new_gone_and_fresh_is_not_true) ... ok
+test_empty_board_is_suspect_and_nothing_goes_gone (test_agent.TwoDays.test_empty_board_is_suspect_and_nothing_goes_gone) ... ok
+test_failed_board_is_error_not_zero_and_its_memory_is_untouched (test_agent.TwoDays.test_failed_board_is_error_not_zero_and_its_memory_is_untouched) ... ok
+test_lookup_200_keeps_the_posting_live_and_flags_the_board (test_agent.TwoDays.test_lookup_200_keeps_the_posting_live_and_flags_the_board) ... ok
+test_notes_are_written_by_both_workers_and_verified_on_pass (test_agent.TwoDays.test_notes_are_written_by_both_workers_and_verified_on_pass) ... ok
+test_200_lookup_stays_live_with_lookup_as_source (test_memory.CandidateTests.test_200_lookup_stays_live_with_lookup_as_source) ... ok
+test_404_marks_gone_with_source (test_memory.CandidateTests.test_404_marks_gone_with_source) ... ok
+test_never_deletes_and_error_board_untouched (test_memory.CandidateTests.test_never_deletes_and_error_board_untouched) ... ok
+test_new_baseline_and_reappeared (test_memory.CandidateTests.test_new_baseline_and_reappeared) ... ok
+test_no_endpoint_is_gone_but_labelled_weaker (test_memory.CandidateTests.test_no_endpoint_is_gone_but_labelled_weaker) ... ok
+test_suspect_board_memory_is_untouched (test_memory.CandidateTests.test_suspect_board_memory_is_untouched) ... ok
+test_baseline_board_has_no_new (test_memory.DiffTests.test_baseline_board_has_no_new) ... ok
+test_big_drop_with_enough_history_is_suspect (test_memory.DiffTests.test_big_drop_with_enough_history_is_suspect) ... ok
+test_empty_listing_is_suspect_not_everything_gone (test_memory.DiffTests.test_empty_listing_is_suspect_not_everything_gone) ... ok
+test_error_board_has_no_lists (test_memory.DiffTests.test_error_board_has_no_lists) ... ok
+test_lookup_200_keeps_posting_live_and_flags_board (test_memory.DiffTests.test_lookup_200_keeps_posting_live_and_flags_board) ... ok
+test_new_missing_still_live_reappeared_are_disjoint (test_memory.DiffTests.test_new_missing_still_live_reappeared_are_disjoint) ... ok
+test_small_board_drop_is_not_flagged_by_the_percentage_rule (test_memory.DiffTests.test_small_board_drop_is_not_flagged_by_the_percentage_rule) ... ok
+test_404_200_and_failure_are_told_apart (test_memory.LivenessTests.test_404_200_and_failure_are_told_apart) ... ok
+test_ashby_has_no_endpoint_and_spends_nothing (test_memory.LivenessTests.test_ashby_has_no_endpoint_and_spends_nothing) ... ok
+test_lookup_cap_and_budget_spent_label (test_memory.LivenessTests.test_lookup_cap_and_budget_spent_label) ... ok
+test_request_budget_still_applies_to_lookups (test_memory.LivenessTests.test_request_budget_still_applies_to_lookups) ... ok
+test_suspect_boards_are_tried_first_and_at_most_three (test_memory.LivenessTests.test_suspect_boards_are_tried_first_and_at_most_three) ... ok
+test_urls (test_memory.LivenessTests.test_urls) ... ok
+test_acyclic_but_not_runnable_producer_is_not_an_ancestor (test_plan_store.PlanCheck.test_acyclic_but_not_runnable_producer_is_not_an_ancestor) ... ok
+test_budget_worst_case_not_nominal (test_plan_store.PlanCheck.test_budget_worst_case_not_nominal) ... ok
+test_cycle_is_refused (test_plan_store.PlanCheck.test_cycle_is_refused) ... ok
+test_duplicate_id_and_unknown_need (test_plan_store.PlanCheck.test_duplicate_id_and_unknown_need) ... ok
+test_input_nobody_produces (test_plan_store.PlanCheck.test_input_nobody_produces) ... ok
+test_last_json_block_wins (test_plan_store.PlanCheck.test_last_json_block_wins) ... ok
+test_permission_not_granted (test_plan_store.PlanCheck.test_permission_not_granted) ... ok
+test_plan_budgets_must_equal_gate_constants (test_plan_store.PlanCheck.test_plan_budgets_must_equal_gate_constants) ... ok
+test_real_plan_is_acyclic_and_runnable (test_plan_store.PlanCheck.test_real_plan_is_acyclic_and_runnable) ... ok
+test_missing_file_is_version_zero (test_plan_store.StoreTests.test_missing_file_is_version_zero) ... ok
+test_stale_lock_is_broken_fresh_lock_is_not (test_plan_store.StoreTests.test_stale_lock_is_broken_fresh_lock_is_not) ... ok
+test_stale_write_is_rejected_and_file_unchanged (test_plan_store.StoreTests.test_stale_write_is_rejected_and_file_unchanged) ... ok
+test_two_threads_never_lose_an_update (test_plan_store.StoreTests.test_two_threads_never_lose_an_update) ... ok
+test_update_gives_up_after_retries (test_plan_store.StoreTests.test_update_gives_up_after_retries) ... ok
+test_update_retries_once_by_rereading (test_plan_store.StoreTests.test_update_retries_once_by_rereading) ... ok
+test_update_returning_none_writes_nothing (test_plan_store.StoreTests.test_update_returning_none_writes_nothing) ... ok
+test_write_bumps_version_and_persists (test_plan_store.StoreTests.test_write_bumps_version_and_persists) ... ok
+test_default_opener_refuses_a_redirect (test_redirects.RedirectTests.test_default_opener_refuses_a_redirect) ... ok
+test_plain_200_still_works (test_redirects.RedirectTests.test_plain_200_still_works) ... ok
+test_tools_and_agent_default_to_the_refusing_opener (test_redirects.RedirectTests.test_tools_and_agent_default_to_the_refusing_opener) ... ok
+test_a_quote_about_a_posting_that_is_not_in_the_listing_fails (test_verify.NoteQuotes.test_a_quote_about_a_posting_that_is_not_in_the_listing_fails) ... ok
+test_a_quote_that_does_not_occur_fails (test_verify.NoteQuotes.test_a_quote_that_does_not_occur_fails) ... ok
+test_a_quote_that_occurs_in_the_posting_passes (test_verify.NoteQuotes.test_a_quote_that_occurs_in_the_posting_passes) ... ok
+test_an_evidence_path_outside_the_project_is_refused_not_read (test_verify.NoteQuotes.test_an_evidence_path_outside_the_project_is_refused_not_read) ... ok
+test_controls_stripped_whitespace_collapsed_and_capped (test_workers.CleanQuote.test_controls_stripped_whitespace_collapsed_and_capped) ... ok
+test_clean_posting_has_none (test_workers.InjectionHits.test_clean_posting_has_none) ... ok
+test_detects_instruction_like_text (test_workers.InjectionHits.test_detects_instruction_like_text) ... ok
+test_a_naive_read_modify_write_does_lose_one_workers_notes (test_workers.NotesFile.test_a_naive_read_modify_write_does_lose_one_workers_notes)
+The premortem failure, shown on purpose: both read version k, both write, the second overwrites the first. ... ok
+test_entries_record_the_version_they_were_written_at (test_workers.NotesFile.test_entries_record_the_version_they_were_written_at) ... ok
+test_ids_are_deterministic_so_a_retry_cannot_duplicate (test_workers.NotesFile.test_ids_are_deterministic_so_a_retry_cannot_duplicate) ... ok
+test_mark_verified_touches_only_that_run (test_workers.NotesFile.test_mark_verified_touches_only_that_run) ... ok
+test_two_workers_writing_at_once_keep_both_sets (test_workers.NotesFile.test_two_workers_writing_at_once_keep_both_sets) ... ok
+test_unverified_entries_are_ignored_by_readers_and_quotes_are_fenced (test_workers.NotesFile.test_unverified_entries_are_ignored_by_readers_and_quotes_are_fenced) ... ok
+test_injected_text_never_reaches_a_finding (test_workers.WorkerA.test_injected_text_never_reaches_a_finding) ... ok
+test_injection_cannot_change_a_verdict (test_workers.WorkerA.test_injection_cannot_change_a_verdict) ... ok
+test_title_goes_in_a_quote_entry_marked_as_data (test_workers.WorkerA.test_title_goes_in_a_quote_entry_marked_as_data) ... ok
+test_finding_text_is_a_fixed_template_and_quotes_are_separate (test_workers.WorkerB.test_finding_text_is_a_fixed_template_and_quotes_are_separate) ... ok
+test_injection_in_description_is_only_ever_a_quote (test_workers.WorkerB.test_injection_in_description_is_only_ever_a_quote) ... ok
+test_only_target_titles_are_scoped (test_workers.WorkerB.test_only_target_titles_are_scoped) ... ok
+
+----------------------------------------------------------------------
+Ran 80 tests in 5.546s
+
+OK

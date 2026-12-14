@@ -1,0 +1,46 @@
+test_a_longer_queue_is_cut_and_the_rest_is_listed_never_approved (tests.test_gate.AttentionBudget.test_a_longer_queue_is_cut_and_the_rest_is_listed_never_approved) ... ok
+test_cut_is_deterministic (tests.test_gate.AttentionBudget.test_cut_is_deterministic) ... ok
+test_expiry_is_24_hours_after_creation (tests.test_gate.AttentionBudget.test_expiry_is_24_hours_after_creation) ... ok
+test_skip_rate_counts_every_evaluated_posting (tests.test_gate.AttentionBudget.test_skip_rate_counts_every_evaluated_posting) ... ok
+test_a_claim_label_or_url_that_does_not_match_the_source_is_refused (tests.test_gate.Escalation.test_a_claim_label_or_url_that_does_not_match_the_source_is_refused) ... ok
+test_a_quote_that_is_not_in_the_source_is_escalated (tests.test_gate.Escalation.test_a_quote_that_is_not_in_the_source_is_escalated) ... ok
+test_a_real_cannot_tell_posting_is_escalated_not_decided (tests.test_gate.Escalation.test_a_real_cannot_tell_posting_is_escalated_not_decided) ... ok
+test_a_source_file_that_changed_since_the_proposal_is_refused (tests.test_gate.Escalation.test_a_source_file_that_changed_since_the_proposal_is_refused) ... ok
+test_a_verdict_that_does_not_match_re_judging_the_source_is_refused (tests.test_gate.Escalation.test_a_verdict_that_does_not_match_re_judging_the_source_is_refused) ... ok
+test_personal_data_in_the_proposal_is_escalated (tests.test_gate.Escalation.test_personal_data_in_the_proposal_is_escalated) ... ok
+test_precedence_a_dead_posting_beats_a_deferral (tests.test_gate.Escalation.test_precedence_a_dead_posting_beats_a_deferral) ... ok
+test_changing_one_posting_changes_the_fingerprint (tests.test_gate.Fingerprint.test_changing_one_posting_changes_the_fingerprint) ... ok
+test_dropping_or_adding_one_posting_changes_it (tests.test_gate.Fingerprint.test_dropping_or_adding_one_posting_changes_it) ... ok
+test_item_order_does_not_matter_but_expiry_does (tests.test_gate.Fingerprint.test_item_order_does_not_matter_but_expiry_does) ... ok
+test_same_proposal_same_fingerprint_and_it_is_a_sha256 (tests.test_gate.Fingerprint.test_same_proposal_same_fingerprint_and_it_is_a_sha256) ... ok
+test_a_forged_approval_record_from_someone_else_is_refused (tests.test_gate.Predicate.test_a_forged_approval_record_from_someone_else_is_refused) ... ok
+test_a_proposal_over_the_attention_budget_is_refused (tests.test_gate.Predicate.test_a_proposal_over_the_attention_budget_is_refused) ... ok
+test_an_approval_record_edited_after_it_was_written_is_refused (tests.test_gate.Predicate.test_an_approval_record_edited_after_it_was_written_is_refused) ... ok
+test_approve_refuses_when_stdin_is_the_null_device (tests.test_gate.Predicate.test_approve_refuses_when_stdin_is_the_null_device)
+On Windows the NUL device answers isatty() True; a real console check is needed. ... ok
+test_everything_true_is_approved (tests.test_gate.Predicate.test_everything_true_is_approved) ... ok
+test_expired_is_refused (tests.test_gate.Predicate.test_expired_is_refused) ... ok
+test_expiry_edited_in_the_approval_record_does_not_extend_it (tests.test_gate.Predicate.test_expiry_edited_in_the_approval_record_does_not_extend_it) ... ok
+test_expiry_edited_in_the_proposal_breaks_the_fingerprint (tests.test_gate.Predicate.test_expiry_edited_in_the_proposal_breaks_the_fingerprint) ... ok
+test_no_approval_yet_is_deferred_not_approved (tests.test_gate.Predicate.test_no_approval_yet_is_deferred_not_approved) ... ok
+test_one_posting_changed_after_the_yes_is_refused (tests.test_gate.Predicate.test_one_posting_changed_after_the_yes_is_refused) ... ok
+test_only_listed_approvers_can_approve (tests.test_gate.Predicate.test_only_listed_approvers_can_approve) ... ok
+test_out_of_scope_item_is_refused (tests.test_gate.Predicate.test_out_of_scope_item_is_refused) ... ok
+test_pause_file_stops_a_standing_approval (tests.test_gate.Predicate.test_pause_file_stops_a_standing_approval) ... ok
+test_revoked_approval_stops_counting (tests.test_gate.Predicate.test_revoked_approval_stops_counting) ... ok
+test_the_approve_command_needs_a_person_at_a_terminal (tests.test_gate.Predicate.test_the_approve_command_needs_a_person_at_a_terminal) ... ok
+test_a_labelled_field_quote_must_equal_the_source_field_exactly_even_when_short (tests.test_gate.QuoteMatching.test_a_labelled_field_quote_must_equal_the_source_field_exactly_even_when_short) ... ok
+test_contiguous_quote_with_whitespace_differences_matches (tests.test_gate.QuoteMatching.test_contiguous_quote_with_whitespace_differences_matches) ... ok
+test_empty_or_tiny_quotes_are_not_found (tests.test_gate.QuoteMatching.test_empty_or_tiny_quotes_are_not_found) ... ok
+test_pieces_must_appear_in_order (tests.test_gate.QuoteMatching.test_pieces_must_appear_in_order) ... ok
+test_removing_all_spaces_no_longer_makes_a_false_match (tests.test_gate.QuoteMatching.test_removing_all_spaces_no_longer_makes_a_false_match) ... ok
+test_a_200_for_a_different_id_is_not_live (tests.test_gate.Recheck.test_a_200_for_a_different_id_is_not_live) ... ok
+test_a_dead_posting_is_refused (tests.test_gate.Recheck.test_a_dead_posting_is_refused) ... ok
+test_a_lookup_that_fails_is_deferred_never_a_pass (tests.test_gate.Recheck.test_a_lookup_that_fails_is_deferred_never_a_pass) ... ok
+test_lookups_are_get_only_to_the_allow_list_and_never_follow_redirects (tests.test_gate.Recheck.test_lookups_are_get_only_to_the_allow_list_and_never_follow_redirects) ... ok
+test_no_endpoint_board_is_not_rechecked_and_defers_unless_accepted_by_name (tests.test_gate.Recheck.test_no_endpoint_board_is_not_rechecked_and_defers_unless_accepted_by_name) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 1.183s
+
+OK
