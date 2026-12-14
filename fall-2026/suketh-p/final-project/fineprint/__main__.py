@@ -371,8 +371,14 @@ def _score(args, *, root, **_):
     except (recheck.RecheckError, ValueError, KeyError, TypeError) as error:
         raise Refused(f"{run_rel} could not be scored: {error}") from None
     _write_new(out_path, score.report_md(result).encode("utf-8"))
-    verdict = "PASS" if result["passed"] else "FAIL" if any(line["status"] == "fail" for line in result["lines"]) \
-        else "not passed (lines not checked)"
+    if result["passed"]:
+        verdict = "PASS"
+    elif any(line["status"] == "fail" for line in result["lines"]):
+        verdict = "FAIL"
+    elif result["labels_line"]["status"] != "pass":
+        verdict = "not passed (the labels file is not the one the run recorded)"
+    else:
+        verdict = "not passed (lines not checked)"
     print(f"score {run_rel}: {verdict}: {result['agreed']} of {result['scored']} scored rows agree "
           f"({result['required']} needed); wrote {out_rel}")
     return 0

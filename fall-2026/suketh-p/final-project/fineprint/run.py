@@ -7,8 +7,10 @@ and 5.9; Phase 2 plan, Task 9).
 Before any posting is read, a run is refused (exit error, nothing written) unless:
 - a live run has an approval naming this run, with at most 150 model calls; a replay has none;
 - the run's folder, runs/<ID>/, does not exist yet;
-- the labels file has a row with a decision for every posting of the split; its SHA-256 goes into
-  results.json, so the labels are fixed before any result is seen;
+- the labels file has a complete, valid row for every posting of the split, checked as the scorer
+  checks it (labelfile.checked_rows: labels/schema.json and the student's conventions,
+  labels/conventions.json); its SHA-256 goes into results.json, so the labels are fixed before any
+  result is seen, and the scorer passes the run only with that file;
 - for held-out, eval/frozen-prompt.json names the prompt as it is now (version and SHA-256);
 - every posting of the split is in the capture the sample was drawn from (trace.json's SHA-256);
 - the state can be read, and each posting it says was read has its result file.
@@ -51,12 +53,12 @@ import gzip
 import hashlib
 import json
 import os
-import re
 import traceback
 from pathlib import Path
 
 from fineprint import labelfile, prompt
 from fineprint.decide import OUTCOMES
+from fineprint.labelfile import label_order
 from fineprint.loop import DEFAULT_BUDGET, read_posting, text_sha256
 from fineprint.policy import RUN_ID, NetworkApproval, NetworkPolicy, own_address
 from fineprint.sample import SPLITS
@@ -79,12 +81,13 @@ MODEL_ERRORS_IN_A_ROW = 2
 LOOKUP_SECONDS = 10.0
 STATE_PATH = "state/fineprint.json"
 FROZEN_PROMPT = "eval/frozen-prompt.json"
+SCHEMA_PATH = "labels/schema.json"
+CONVENTIONS_PATH = "labels/conventions.json"
 EXITS = ("finished", "incomplete", "budget-exhausted", "error")
 STATUSES = ("read", "carried", "replayed", "stopped", "not read")
 OUTCOME_KEYS = ("exit", "decision", "resolved", "unresolved", "refusals", "turns", "trace", "reason")
 ENTRY_KEYS = ("label_id", "board", "key", "split", "stratum", "status", "read_in", "posting", "approval",
               "budget", "calls") + OUTCOME_KEYS
-_LABEL_NUMBER = re.compile(r"L([0-9]+)")
 
 
 class RunStop(Exception):
@@ -109,12 +112,6 @@ def _sha256(data):
 
 def _json(data):
     return (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
-
-
-def label_order(label_id):
-    """Sort key: L2 before L10, then anything that is not L<number> by its text."""
-    match = _LABEL_NUMBER.fullmatch(str(label_id))
-    return (0, int(match.group(1)), "") if match else (1, 0, str(label_id))
 
 
 def _last_line(text):
@@ -383,30 +380,25 @@ def _check_mode(run, approval, replay_from, lookups):
 
 
 def _check_labels(run, labels_path, items):
+    """{"path", "sha256"} of the labels file, once every posting of the split has a complete, valid
+    row in it, checked as the scorer checks it (labelfile.checked_rows); rows outside the split are
+    not the run's to check."""
     rel = _relative(run.root, labels_path, "labels file")
     if not Path(labels_path).is_file():
         raise _Refused(f"the labels file {rel}: no such file; the labels are committed before a run")
     try:
-        table = labelfile.read(labels_path)
-    except (OSError, labelfile.LabelFileError) as error:
-        raise _Refused(f"the labels file {rel} could not be read: {run.said(error)}") from None
-    if "decision" not in table["columns"]:
-        raise _Refused(f"the labels file {rel} has no decision column")
-    missing = [item["label_id"] for item in items if item["label_id"] not in table["rows"]]
-    blank = [item["label_id"] for item in items if item["label_id"] in table["rows"]
-             and not labelfile.normal(table["rows"][item["label_id"]]["decision"])]
-    other = [item["label_id"] for item in items if item["label_id"] in table["rows"]
-             and labelfile.normal(table["rows"][item["label_id"]]["decision"]) not in ("", *OUTCOMES)]
-    problems = []
-    if missing:
-        problems.append(f"no row for {', '.join(missing)}")
-    if blank:
-        problems.append(f"no decision for {', '.join(blank)}")
-    if other:
-        problems.append(f"a decision that is not one of {', '.join(OUTCOMES)} for {', '.join(other)}")
-    if problems:
-        raise _Refused(f"the labels file {rel} must have a decision for every posting of the {run.split} split: "
-                       f"{'; '.join(problems)}")
+        schema = json.loads((run.root / SCHEMA_PATH).read_bytes())
+        conventions = labelfile.load_conventions(run.root / CONVENTIONS_PATH)
+    except (OSError, ValueError) as error:
+        raise _Refused(f"the labels are checked with {SCHEMA_PATH} and {CONVENTIONS_PATH}, and they could not "
+                       f"be read: {run.said(error)}") from None
+    try:
+        labelfile.checked_rows(labels_path, schema, conventions, label_ids=[item["label_id"] for item in items])
+    except labelfile.LabelFileError as error:
+        raise _Refused(f"the labels file {rel} must have a complete, valid row for every posting of the "
+                       f"{run.split} split: {run.said(error)}") from None
+    except (OSError, KeyError, TypeError, ValueError) as error:
+        raise _Refused(f"the labels file {rel} could not be checked: {run.said(error)}") from None
     return {"path": rel, "sha256": _sha256(Path(labels_path).read_bytes())}
 
 

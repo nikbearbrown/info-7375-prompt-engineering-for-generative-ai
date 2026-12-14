@@ -31,21 +31,24 @@ The labels file (load_labels) is checked against labels/schema.json: every value
 schema names, read as fineprint/labelfile.normal reads it. alex_meets is read only where the label's
 strength is required, either_or or preferred. Where it is not_stated, the cell is checked against the
 student's convention (labels/conventions.json, their answer 3) once that is answered; until then it
-is not checked, and the report says so."""
+is not checked, and the report says so. A run checks its split's rows the same way before it reads
+any posting (labelfile.checked_rows) and records the labels file's SHA-256.
 
-import json
-from pathlib import Path
+The labels scored must be that file: when the labels file named to the scorer is not the one the
+run recorded (its SHA-256 differs), or the run recorded none, the labels line fails and the run does
+not pass, whatever rule 10's lines say, since a label finished or changed after the run's output
+was seen would make them meaningless (review fix 2, 2026-12-13). When no labels file is named to
+compare, that line is not checked, and the run does not pass either."""
 
 from fineprint import labelfile
 from fineprint.checks import FLAG_PREFERRED
 from fineprint.decide import OUTCOMES
-from fineprint.labelpage import columns
-from fineprint.run import label_order
+from fineprint.labelfile import STATED, label_order
+from fineprint.labelfile import load_conventions                 # the commands read it as score.load_conventions
+from fineprint.labelfile import conventions_of as _conventions
 from fineprint.sample import STRATA
 from fineprint.tools import CATEGORIES
 
-CONVENTIONS_SCHEMA = "fineprint-label-conventions/1"
-STATED = ("required", "either_or", "preferred")
 UNMET = ("required", "either_or")
 WORTH, RULED_OUT, NEEDS = "worth a look", "ruled out", "needs a person"
 _LINES = ("agreement", "misquotes", "clearances", "false exclusions", "deliberate")
@@ -58,90 +61,12 @@ def required_for(scored):
 
 # Labels --------------------------------------------------------------------------------------
 
-def _conventions(conventions):
-    """The student's label conventions, with answered true only when both values are given."""
-    conventions = conventions if isinstance(conventions, dict) else {}
-    plain, sponsorship = conventions.get("not_stated_alex_meets"), conventions.get("sponsorship_silent_alex_meets")
-    return {"answered": isinstance(plain, str) and isinstance(sponsorship, str),
-            "not_stated_alex_meets": plain, "sponsorship_silent_alex_meets": sponsorship,
-            "student_words": conventions.get("student_words")}
-
-
-def load_conventions(path):
-    """labels/conventions.json, checked; raises ValueError."""
-    try:
-        document = json.loads(Path(path).read_text(encoding="utf-8"))
-    except (OSError, ValueError) as error:
-        raise ValueError(f"{Path(path).name}: the label conventions could not be read ({error})") from None
-    if not isinstance(document, dict) or document.get("schema") != CONVENTIONS_SCHEMA:
-        raise ValueError(f"{Path(path).name}: not a label-conventions file ({CONVENTIONS_SCHEMA})")
-    for key in ("not_stated_alex_meets", "sponsorship_silent_alex_meets"):
-        if document.get(key) is not None and not isinstance(document[key], str):
-            raise ValueError(f"{Path(path).name}: {key} is text or null")
-    return _conventions(document)
-
-
-def _column_values(schema):
-    """{column: allowed values (normalized), or None for free text}."""
-    allowed = {schema["id_column"]: None}
-    for column in schema["posting_columns"]:
-        allowed[column["name"]] = None if column["values"] is None else [labelfile.normal(v) for v in column["values"]]
-    for category in schema["categories"]:
-        for column in schema["category_columns"]:
-            values = column["values"]
-            allowed[f"{category['name']}_{column['suffix']}"] = None if values is None else \
-                [labelfile.normal(v) for v in values]
-    return allowed
-
-
 def load_labels(path, schema, conventions):
-    """{label_id: row} from the student's labels file. A value the schema does not name is refused
-    (labelfile.LabelFileError), naming the row and the column. Rows hold the values as compared:
-    normalized (labelfile.normal), except free-text cells such as reason, kept as written."""
-    table = labelfile.read(path)
-    names = columns(schema)
-    missing = [name for name in names if name not in table["columns"]]
-    if missing:
-        raise labelfile.LabelFileError(f"the labels file has no {', '.join(missing)} column")
-    allowed = _column_values(schema)
-    rules = _conventions(conventions)
-    rows = {}
-    for label_id in sorted(table["rows"], key=label_order):
-        cells = table["rows"][label_id]
-        row = {"label_id": label_id}
-        for column in schema["posting_columns"]:
-            name = column["name"]
-            row[name] = _value(label_id, name, cells[name], allowed[name])
-        for category in (c["name"] for c in schema["categories"]):
-            strength_column, meets_column = f"{category}_strength", f"{category}_alex_meets"
-            strength = _value(label_id, strength_column, cells.get(strength_column, ""), allowed.get(strength_column))
-            meets = labelfile.normal(cells.get(meets_column, ""))
-            if strength in STATED:
-                meets = _value(label_id, meets_column, cells.get(meets_column, ""), allowed.get(meets_column),
-                               why=f"the strength is {strength}")
-            elif rules["answered"]:
-                key = "sponsorship_silent_alex_meets" if category == "sponsorship" else "not_stated_alex_meets"
-                expected = labelfile.normal(rules[key])
-                if meets != expected:
-                    wanted = "a blank cell" if expected == "" else f"{expected!r}"
-                    raise labelfile.LabelFileError(
-                        f"{label_id} {meets_column}: {cells.get(meets_column, '')!r} where the strength is "
-                        f"not_stated; the student's convention (labels/conventions.json) is {wanted}")
-            row[strength_column], row[meets_column] = strength, meets
-        rows[label_id] = row
-    return rows
-
-
-def _value(label_id, column, cell, allowed, why=None):
-    if allowed is None:
-        return cell
-    value = labelfile.normal(cell)
-    if value not in allowed:
-        said = "is empty" if value == "" else f"{cell!r} is not one of {', '.join(allowed)}"
-        if value == "":
-            said += f"; write one of {', '.join(allowed)}"
-        raise labelfile.LabelFileError(f"{label_id} {column}: {said}" + (f" ({why})" if why else ""))
-    return value
+    """{label_id: row} from the student's labels file, every row checked (labelfile.checked_rows). A
+    value the schema does not name is refused (labelfile.LabelFileError), naming the row and the
+    column. Rows hold the values as compared: normalized (labelfile.normal), except free-text cells
+    such as reason, kept as written."""
+    return labelfile.checked_rows(path, schema, conventions)
 
 
 # The score ---------------------------------------------------------------------------------------
@@ -162,7 +87,8 @@ def score(run, labels, sample, *, deliberate=None, recheck=None, conventions=Non
     """The run's score by rule 10. run: a run's results (run_split's dict or results.json); labels:
     load_labels's rows; sample: the sample document; deliberate: the deliberate run's cases
     [{"case", "handled", "caught", "detail"}] or None; recheck: recheck.quotes's list or None;
-    labels_file: {"path", "sha256"} of the labels file scored, compared with the one the run recorded."""
+    labels_file: {"path", "sha256"} of the labels file scored, compared with the one the run recorded
+    (the labels line); the run passes only when every line of rule 10 passes and that one does too."""
     split = run.get("split")
     items = [item for item in sample["items"] if split is None or item.get("split") == split]
     items.sort(key=lambda item: label_order(item["label_id"]))
@@ -227,9 +153,11 @@ def score(run, labels, sample, *, deliberate=None, recheck=None, conventions=Non
     required = required_for(scored)
     accepted_misquotes = None if recheck is None else [q for q in recheck if not q.get("found")]
     uncaught = None if deliberate is None else [case.get("case") for case in deliberate if not case.get("caught")]
-    recorded_labels = (run.get("labels") or {}).get("sha256")
+    recorded = run.get("labels") if isinstance(run.get("labels"), dict) else None
+    recorded_labels = (recorded or {}).get("sha256")
     result = {
         "run_id": run.get("run_id"), "split": split, "prompt": run.get("prompt"), "labels": labels_file,
+        "labels_recorded": recorded,
         "labels_match_run": None if not labels_file or not recorded_labels else labels_file.get("sha256") == recorded_labels,
         "rows": len(items), "scored": scored, "excluded": len(excluded), "excluded_ids": excluded,
         "required": required, "agreed": agreed, "misses": misses, "not_read": not_read,
@@ -241,8 +169,31 @@ def score(run, labels, sample, *, deliberate=None, recheck=None, conventions=Non
         "deliberate_uncaught": uncaught, "deliberate_cases": None if deliberate is None else len(deliberate),
         "conventions": _conventions(conventions)}
     result["lines"] = _lines(result)
-    result["passed"] = all(line["status"] == "pass" for line in result["lines"])
+    result["labels_line"] = _labels_line(result)
+    result["passed"] = all(line["status"] == "pass" for line in result["lines"] + [result["labels_line"]])
     return result
+
+
+def _labels_line(result):
+    """{"name": "labels", "status", "words"}: whether the labels scored are the file the run recorded
+    before it read any posting."""
+    given, recorded = result["labels"] or {}, result["labels_recorded"] or {}
+    scored = f"`{given.get('path')}` (SHA-256 `{given.get('sha256')}`)"
+    if not given:
+        return {"name": "labels", "status": "not checked",
+                "words": "No labels file was named, so the labels scored were not compared with the ones the run "
+                         "recorded."}
+    if not recorded.get("sha256"):
+        return {"name": "labels", "status": "fail",
+                "words": f"{scored} was scored, but the run recorded no labels file, so nothing shows the labels "
+                         f"were written before its output was seen."}
+    if given.get("sha256") != recorded.get("sha256"):
+        return {"name": "labels", "status": "fail",
+                "words": f"{scored} is not the labels file the run recorded before it read any posting "
+                         f"(`{recorded.get('path')}`, SHA-256 `{recorded.get('sha256')}`): the labels changed after "
+                         f"the run, so they cannot pass it."}
+    return {"name": "labels", "status": "pass",
+            "words": f"{scored} is the file the run recorded before it read any posting."}
 
 
 def _ids(found, with_category=False):
@@ -311,24 +262,28 @@ def report_md(result):
     """The score for a person: pass or fail per line of rule 10, in plain words, naming every failed case."""
     failed = [_TITLES[line["name"]] for line in result["lines"] if line["status"] == "fail"]
     unchecked = [_TITLES[line["name"]] for line in result["lines"] if line["status"] == "not checked"]
+    labels_line = result["labels_line"]
+    labels_said = {"fail": "the labels scored are not the ones the run recorded",
+                   "not checked": "the labels scored were not compared with the ones the run recorded"}
     if result["passed"]:
-        verdict = "**Result: PASS.** Every line of rule 10 passes."
+        verdict = "**Result: PASS.** Every line of rule 10 passes, with the labels the run recorded."
     elif failed:
         verdict = f"**Result: FAIL.** The run fails rule 10 on: {', '.join(failed)}."
         if unchecked:
             verdict += f" Not checked: {', '.join(unchecked)}."
+        if labels_line["status"] != "pass":
+            verdict += f" Also, {labels_said[labels_line['status']]} (Labels, below)."
     else:
-        verdict = f"**Result: not passed.** Not checked yet: {', '.join(unchecked)}; the run passes only when every line is."
+        why = [f"{labels_said[labels_line['status']]} (Labels, below)"] if labels_line["status"] != "pass" else []
+        why += [f"not checked yet: {', '.join(unchecked)}"] if unchecked else []
+        verdict = (f"**Result: not passed.** {'; '.join(why)[:1].upper()}{'; '.join(why)[1:]}; the run passes only "
+                   f"when every line is.")
     lines = [f"# Score of run {result['run_id']} ({result['split']}) by the student's rule 10", "",
              "Written by `python3 -B -m fineprint score` (`fineprint/score.py`); nothing here is typed by hand.", "",
-             verdict, ""]
-    labels, prompt = result.get("labels") or {}, result.get("prompt") or {}
-    if labels:
-        match = {True: "the same file the run recorded", False: "NOT the file the run recorded (its SHA-256 differs)",
-                 None: "the run recorded no labels file"}[result["labels_match_run"]]
-        lines.append(f"Labels: `{labels.get('path')}`, SHA-256 `{labels.get('sha256')}`: {match}.")
+             verdict, "", f"- **Labels: {labels_line['status']}.** {labels_line['words']}"]
+    prompt = result.get("prompt") or {}
     if prompt:
-        lines.append(f"Prompt: {prompt.get('version')}, SHA-256 `{prompt.get('sha256')}`.")
+        lines.append(f"- Prompt: {prompt.get('version')}, SHA-256 `{prompt.get('sha256')}`.")
     lines += ["", "## Rule 10, line by line", ""]
     lines += [f"- **{_TITLES[line['name']]}: {line['status']}.** {line['words']}" for line in result["lines"]]
     lines += ["", "## Beside the bar (reported, not scored)", ""]
