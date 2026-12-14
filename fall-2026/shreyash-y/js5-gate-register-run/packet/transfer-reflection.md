@@ -34,6 +34,10 @@ The evidence behind each part:
   - The orphan claim "the two offered postings are good jobs for Alex" was removed because only he
     can judge it ([CLAIMS.md](../CLAIMS.md#removed-orphan-claims)).
 
+**Restated at the end** (21:41 EST, [`inputs/answers-round6-2026-12-13.md`](../inputs/answers-round6-2026-12-13.md), "4. Transfer reflection"):
+
+> I would trust an agent more with collecting and organizing information. I still want to practise checking evidence and finding mistakes myself. The final approval should always be my decision.
+
 ## The decision: narrow
 
 > I would allow the agent to find, filter and prepare job proposals for my review. I would keep tracker
@@ -58,6 +62,10 @@ The evidence behind each reason:
   judged in R9 at 20:13 EST, only 7 of those 8 checks can detect a double use.
 - **"stay outside the agent":** the never-list, which has no code path
   ([action-surface map](action-surface-map.md)).
+
+**The decision, restated at the end** (21:41 EST, "3. Final decision — Narrow"):
+
+> I approve using the agent to find, filter and prepare job postings. Tracker writes should remain disabled until the approval bypass is fixed. Applying and contacting recruiters stay with me.
 
 **How the narrowed use is enforced today.** Nothing in the code switches tracker writes off.
 

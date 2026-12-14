@@ -44,7 +44,10 @@ def markdown(graph):
          "Generated from [`claims.json`](claims.json) by `python3 tools/check_claims.py --write`. Every claim the "
          "[README](README.md) makes is a row. **Unsupported** claims are marked, and a removed orphan is listed "
          "at the end with the reason it was removed. Drafted by Claude Code on 2026-12-13. Whether each edge is "
-         "real, meaning that this evidence bears on this claim, is for Shreyash to judge (see the audit note).", "",
+         "real, meaning that this evidence bears on this claim, is for Shreyash to judge. He did not judge the edges "
+         "one by one. He ran three checks himself ([`evidence/js5/commands-run-by-shreyash-2026-12-13.md`]"
+         "(evidence/js5/commands-run-by-shreyash-2026-12-13.md)): the suite, the single-use check and the race count. "
+         "They bear on G3 and G9.", "",
          "| ID | Claim | Producing mechanism | Evidence | Decision owner | Residual gap | Status |",
          "|---|---|---|---|---|---|---|"]
     for c in graph["claims"]:

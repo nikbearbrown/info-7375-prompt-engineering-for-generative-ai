@@ -106,6 +106,11 @@ on 2026-12-13. He set four conditions for confirming it, in his own words
 ([`inputs/answers-round4b-2026-12-13.md`](../inputs/answers-round4b-2026-12-13.md)): the tests, the approval
 bypass, his decision and every unresolved gap. Part 6a states each one. **His confirmation**, at about 20:22 EST, word for word ([`inputs/answers-round5-2026-12-13.md`](../inputs/answers-round5-2026-12-13.md)): *"Yes, I confirm the Gap Account as written, with no further edits. It clearly separates the test results from what is still unresolved and does not overstate what the agent can safely do."*
 
+**Shreyash's own words**, sent at about 21:41 EST as his part of the Gap Account, under his heading
+"What is still missing" ([`inputs/answers-round6-2026-12-13.md`](../inputs/answers-round6-2026-12-13.md)):
+
+> The approval bypass is still not fixed. The agent trusts earlier checks, and some stored files are not covered by the cleanup process. Passing tests does not mean the entire system is safe.
+
 ### 6a. Where things stand at the close of the review
 
 - **Tests.** The whole suite ran after the review fixes. Result: 362 tests, OK. Of those, 361 passed

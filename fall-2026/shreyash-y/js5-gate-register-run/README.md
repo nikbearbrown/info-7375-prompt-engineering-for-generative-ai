@@ -167,7 +167,8 @@ the gate may not claim it ([CLAIMS.md](CLAIMS.md#removed-orphan-claims)).
 | 20:14–20:17 | revisions for his nine "revise" findings; the R6 test with the read off (the atomic create decided 15 of 15) | `353e8aa` |
 | 20:18 | pushed; PR opened ([nikbearbrown/info-7375-prompt-engineering-for-generative-ai#81](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/pull/81)) | `d4b490b` |
 | 20:40–20:50 | a grading run by a helper agent on copies of `d356a39`: an estimated 92/100, with fixes ranked ([grade estimate](evidence/grade-estimate-2026-12-13.md)) | n/a |
-| 20:56–21:05 | misquotes of Shreyash's words fixed (REGISTER.md E1, E3, E4, E5, A1, the round-1b list; CONTROLLED-FAILURE.md D); his four conditions saved; the race-count script; the review's exact command | the commit after `d356a39` |
+| 20:56–20:58 | misquotes of Shreyash's words fixed (REGISTER.md E1, E3, E4, E5, A1, the round-1b list; CONTROLLED-FAILURE.md D); his four conditions saved; the race-count script; the review's exact command | the commit after `d356a39` |
+| 21:00–21:41 | **Shreyash ran three checks himself** (362 OK, 8 of 8, 15 of 15) and sent his final words: what he checked, what is still missing, decision narrow, transfer reflection, Frictional entry 3 and **his signature on the submission, not on full operation** | `9bd0c97`, the final commit |
 | 20:21–20:22 | the Gap Account restated with his four conditions and shown to him in full; **he confirmed it**, and approved the final commit, push and zip | `77666ff`, `581809a` |
 
 ## What Shreyash decided at the end
@@ -188,6 +189,10 @@ the gate may not claim it ([CLAIMS.md](CLAIMS.md#removed-orphan-claims)).
 **At the end** (20:22 EST, [`inputs/answers-round5-2026-12-13.md`](inputs/answers-round5-2026-12-13.md)), after he confirmed the [Gap Account](packet/audit-note.md#6-gap-account):
 
 > My final decision remains narrow. I approve submitting the assignment, but not enabling tracker writes until the approval bypass is fixed. The 362 test results and the 15/15 race results are good evidence, but they do not prove that the entire system is safe.
+
+**His decision, restated at the end** (21:41 EST, [`inputs/answers-round6-2026-12-13.md`](inputs/answers-round6-2026-12-13.md), "3. Final decision — Narrow"):
+
+> I approve using the agent to find, filter and prepare job postings. Tracker writes should remain disabled until the approval bypass is fixed. Applying and contacting recruiters stay with me.
 
 ## Sign-off — Job-Search Agent 5
 
@@ -220,6 +225,37 @@ atomic create alone let exactly one copy write in 15 of 15 races
 ([`tests/test_js5_review_fixes.py`](tests/test_js5_review_fixes.py),
 [count](evidence/js5/race-noread-count-2026-12-13.txt)). It has not been run on the real records. His words
 above are unchanged.
+
+### Final sign-off, 21:41 EST
+
+*Shreyash's words, copied unchanged from [`inputs/answers-round6-2026-12-13.md`](inputs/answers-round6-2026-12-13.md). He sent them after he ran three checks himself
+([`evidence/js5/commands-run-by-shreyash-2026-12-13.md`](evidence/js5/commands-run-by-shreyash-2026-12-13.md)):
+362 tests OK, the single-use check 8 of 8, and 15 of 15 fixture races with the read off.*
+
+**What I checked**
+
+I checked the three results: 362 tests completed with one expected failure, the single-use check passed 8/8, and the atomic create stopped duplicate use in 15/15 fixture races.
+
+**What is still missing**
+
+The approval bypass is still not fixed. The agent trusts earlier checks, and some stored files are not covered by the cleanup process. Passing tests does not mean the entire system is safe.
+
+**Final Frictional entry and sign-off**
+
+I expected the reviewer to confirm my predictions, but it found problems I had missed. I learned that passing tests is not enough if the claims are stronger than the evidence. I accept the documented limitations and approve the assignment submission, but not full operation of the agent.
+
+Signed: Shreyash Yadav  
+Date: December 13, 2026
+
+*Claude Code's notes, not his words:*
+
+- His round-4 sign-off above says *"the original two-posting proposal"*. The record shows his yes is
+  for proposal `4c91d50b32ba`, rebuilt at 19:41 EST after the first proposal, `f2b7cfd74a94`, expired
+  unanswered. He did not change those words.
+- The grading run asked for the sign-off's "How" to say which parts were done with Claude's help. His
+  final words do not say. The record does: Claude Code wrote the code, the tests and the documents;
+  he gave the decisions, the predictions, the judgments and these words, and he ran the three checks
+  himself.
 
 ## Earlier work
 

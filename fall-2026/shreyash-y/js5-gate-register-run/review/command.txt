@@ -1,5 +1,5 @@
 The read-only review was run by Claude Code on 2026-12-13 at 19:56:48 EST (00:56:48Z), from this folder, with
-Claude Code CLI 2.1.340, as one command (written down here at about 21:05 EST, after a grading run asked for it):
+Claude Code CLI 2.1.340, as one command (written down here at about 20:58 EST, after a grading run asked for it):
 
 claude -p "$(cat review/prompt.md)" --output-format json --allowedTools "Read,Grep,Glob" --disallowedTools "Edit,Write,Bash,NotebookEdit,WebFetch,WebSearch" > review/claude-review-2026-12-13.json 2> review/claude-review-2026-12-13.stderr.txt
 

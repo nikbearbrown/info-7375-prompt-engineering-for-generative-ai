@@ -24,6 +24,20 @@ JS4's entries are in [`JS4-FRICTIONAL.md`](JS4-FRICTIONAL.md).
 ([`real-check.txt`](evidence/js5/controlled-failure/real-check.txt)). The W3 copy passed 6 of 8 after
 its recovery ([`w3-check-after-recovery.txt`](evidence/js5/controlled-failure/w3-check-after-recovery.txt)).
 
+**Entry 3, 2026-12-13, about 21:41 EST**, after the review, his judgments and the three checks he ran
+himself. Pasted under his heading "Final Frictional entry and sign-off"
+([`inputs/answers-round6-2026-12-13.md`](inputs/answers-round6-2026-12-13.md)), unchanged:
+
+> I expected the reviewer to confirm my predictions, but it found problems I had missed. I learned that passing tests is not enough if the claims are stronger than the evidence. I accept the documented limitations and approve the assignment submission, but not full operation of the agent.
+
+*Links added by Claude Code, not his words:*
+
+- the review and his predictions: [audit note sections 1–4](packet/audit-note.md);
+- the claims that were stronger than the evidence: findings R1, R5, R6 and R9, revised in `353e8aa`;
+- the test he asked for: [`tests/test_js5_review_fixes.py`](tests/test_js5_review_fixes.py);
+- the checks he ran: [`commands-run-by-shreyash`](evidence/js5/commands-run-by-shreyash-2026-12-13.md);
+- his earlier mix-up of the 8/8 and 6/8 results: R3 in the audit note, and `703203a`.
+
 ## Part 2 — Claude Code's log
 
 Dated observations, not Shreyash's words.
@@ -42,4 +56,5 @@ Dated observations, not Shreyash's words.
 | 20:01 | the read-only review found 10 problems; none of Shreyash's three predictions held as stated | located the evidence for each | his judgments: 9 genuine, 1 false positive | `28f7070`, `703203a` |
 | 20:02 | counting which step stopped the losing copy: the gate's read, in 15 of 15 fixture races. CONTROLLED-FAILURE.md had said test b11 covered the atomic create | the reasons each losing copy gave | **changed:** the sentence is corrected, and a test with the read off was added at Shreyash's request (atomic create: 15 of 15) | `tests/test_js5_review_fixes.py` |
 | 20:56 | **a grading run found that some of Shreyash's words were misquoted.** REGISTER.md (E1, E3, E4, E5, A1, the round-1b list) and CONTROLLED-FAILURE.md (D) had paraphrases from Claude Code's working notes inside quotation marks | every italic quotation and blockquote in the JS5 documents, compared with `inputs/` by a script | **changed:** each one replaced with his exact words. A second pass found no paraphrase left among the passages quoted as his | [grade estimate](evidence/grade-estimate-2026-12-13.md); the commit after `d356a39` |
+| between 20:58 and 21:25 | Claude Code's command for Shreyash's own test run ended in `tail -3`, and it hid the result: an old JS2 test's printout comes after the result lines when output is piped. The same mistake happened in JS4 (`3d82ae2`) | his terminal tab | **changed:** a command that prints only the result lines. He ran it: 362 tests, OK | [commands run by Shreyash](evidence/js5/commands-run-by-shreyash-2026-12-13.md) |
 | 20:15 | Shreyash's "not checked" list names the atomic-create question, which the new test answers on fixture data | his sign-off, his decision | **not changed:** his words stand. A labelled note sits beside the sign-off | README |
