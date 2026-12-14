@@ -36,8 +36,20 @@ and not what else came with them.
 ## What the gates do and do not add up to
 
 Seven gates, and the property a reader would take from the table — *a posting the
-persona cannot work in cannot be shortlisted* — does not hold. Three of the seven never
-ran. The one that did stop the Berlin posting in my fool-the-agent run was the score
+persona cannot work in cannot be shortlisted* — does not hold.
+
+An earlier version of this paragraph said "three of the seven never ran", which the
+table two paragraphs above contradicts: it marks exactly **one**, `G4_location`, as not
+running. A read-only review (finding 13) caught the disagreement. One is the number,
+and one is enough: it is the only gate in the chain that reads the location, and the
+property above is entirely about location.
+
+The row for P1–P8 in that table says "yes" and that was also wrong when written: the
+gate had not been run against any approval at that point. It is accurate once the
+supervised run has happened and `approval/spent.jsonl` exists; until then read it as
+"yes, for the proposal, once the run has happened".
+
+What actually stopped the Berlin posting in my fool-the-agent run was the score
 threshold, which is not a gate at all and was never designed to carry that weight.
 
 A chain of checks is only as strong as the weakest reachable one, and reachability is

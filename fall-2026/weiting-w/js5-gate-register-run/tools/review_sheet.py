@@ -24,6 +24,8 @@ sys.path.insert(0, str(ROOT))
 import js3path  # noqa: F401,E402
 
 from approval import fingerprint as fp  # noqa: E402
+from approval.gate import ATTENTION_BUDGET  # noqa: E402
+from proposal.build import _location_passes_g4  # noqa: E402
 from inherited import rule as inherited_rule  # noqa: E402
 from jobfilter.corpus import Posting  # noqa: E402
 
@@ -36,7 +38,36 @@ JS4 = ROOT.parent / "js4-plan-evidence-memory" / "evidence"
 def main() -> int:
     proposal_path = ROOT / "proposal" / "proposal.json"
     proposal = json.loads(proposal_path.read_text())
-    items = proposal["items"]
+    all_items = proposal["items"]
+
+    # --- the attention budget, enforced where attention is actually spent ---------
+    #
+    # APPROVAL.md section 6.1 said the agent presents the first ten by score, states
+    # how many were withheld, and writes the rest as `unreviewed`. A read-only review
+    # on 2026-12-13 (finding 5) found that none of that existed: this file presented
+    # everything, the only mention of the budget was a cosmetic line, and P8 refuses
+    # only *after* tools/approve.py -- that is, after the reviewer has already read the
+    # list. The claim "the reviewer never sees a list that is too long to judge" was
+    # backwards. P8 remains as the backstop; the budget is enforced here, at the one
+    # place a list becomes attention.
+    ranked = sorted(all_items, key=lambda i: -(i.get("score_total") or 0))
+    items = ranked[:ATTENTION_BUDGET]
+    withheld = ranked[ATTENTION_BUDGET:]
+    if withheld:
+        unreviewed = {
+            "written_at": __import__("datetime").datetime.now(
+                __import__("datetime").timezone.utc).replace(microsecond=0).isoformat(),
+            "why": "beyond the attention budget of "
+                   f"{ATTENTION_BUDGET} items (APPROVAL.md section 6)",
+            "state": "unreviewed",
+            "not": "These are not rejected. A count that reports them as rejections "
+                   "would be a lie with a number attached.",
+            "items": [{"identity": i["identity"], "title": i["title"],
+                       "score_total": i.get("score_total")} for i in withheld],
+        }
+        (ROOT / "out").mkdir(exist_ok=True)
+        (ROOT / "out" / "unreviewed.json").write_text(
+            json.dumps(unreviewed, indent=2, ensure_ascii=True) + "\n")
     corpus = {p["id"]: p for p in json.loads((JS4 / "corpus.json").read_text())["postings"]}
     decisions = {d["identity"]: d for d in
                  json.loads((JS4 / "decisions.json").read_text())["decisions"]}
@@ -44,9 +75,14 @@ def main() -> int:
     out = [
         "# Review sheet",
         "",
-        f"Proposal fingerprint (v1.0 field list): `{fp.fingerprint(items)}`",
+        f"Proposal fingerprint ({fp.FINGERPRINT_VERSION} field list): "
+        f"`{fp.fingerprint(all_items, proposal)}`",
         f"Proposal byte digest:                   `{fp.bytes_digest(proposal_path)}`",
-        f"Items: **{len(items)}**, attention budget 10 (APPROVAL.md §6)",
+        f"Items in the proposal: **{len(all_items)}**. "
+        f"Attention budget: **{ATTENTION_BUDGET}** (APPROVAL.md §6). "
+        + (f"**{len(withheld)} withheld, written to `out/unreviewed.json` as "
+           f"`unreviewed` — not rejected.**"
+           if withheld else "Nothing withheld."),
         f"Corpus observed at: {proposal['corpus_observed_at']}  —  this is a proposal "
         "about postings as they were on that date, not a claim that they are live now.",
         "",
@@ -69,8 +105,9 @@ def main() -> int:
                         body=posting.get("body"), body_fields=(), raw={})
             verdict = inherited_rule.judge(p.for_rule(), PERSONA)
 
-        loc = (item["location"] or "").casefold()
-        would_pass = any(ph in loc for ph in PERSONA["locations_ok"])
+        # One copy of the rule, in proposal/build.py, imported rather than restated.
+        # Review finding 11: this used to be a third copy, and the copies had drifted.
+        would_pass = _location_passes_g4(item["location"])
         g4_ran = bool(verdict) and verdict.get("gate_failed") in (None, "G4_location")
 
         hits = (d.get("score") or {}).get("hits") or []
@@ -83,9 +120,13 @@ def main() -> int:
             f"- link: {item['url']}",
             "",
             f"- location gate evaluated for this posting? "
-            f"**{'yes' if g4_ran else 'NO'}**"
-            + ("" if g4_ran else
-               f" — the inherited rule stopped at `{verdict.get('gate_failed')}`"),
+            + ("**unknown** — this posting is not in the captured corpus, so the "
+               "question cannot be answered from the record"
+               if verdict is None else
+               f"**{'yes' if g4_ran else 'NO'}**"
+               + ("" if g4_ran else
+                  f" — the inherited rule stopped at "
+                  f"`{verdict.get('gate_failed')}`")),
             f"- would the location gate pass this location if it were asked? "
             f"**{'yes' if would_pass else 'NO'}**"
             + ("" if would_pass else

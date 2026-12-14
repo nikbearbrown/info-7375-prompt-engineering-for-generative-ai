@@ -7,22 +7,26 @@ Produced by `python3 -m graph.check_claims`. For each claim the checker opens ev
 - **orphans: 1** — C8
 - judgements that evidence cannot support (`stated-by-me`): **2** — C16, C17
 
+## What "supported" means here
+
+A claim is 'supported' when every file it names contains every string it says is there. For behavioural claims that now includes a line from reports/pytest.txt, which is captured output from a real run, so 'supported' means the named test passed and not merely that a function with that name exists. It still does not mean the checker ran anything itself: reports/pytest.txt is a file like any other, and a reviewer who wants more than my word for it has to run pytest. Review finding 14, 2026-12-13.
+
 | id | kind | claim | evidence | status |
 |---|---|---|---|---|
-| C1 | `measured` | The four postings JS4 shortlisted all carry empty gate evidence, so the location gate cited nothing for any of them. | 2 file(s) | supported |
+| C1 | `measured` | The four postings JS4 shortlisted all carry empty gate evidence, so the location gate cited nothing for any of them. | 3 file(s) | supported |
 | C2 | `measured` | Two of the four shortlisted postings are in Stockholm and London, which no phrase in the persona's locations_ok matches. | 4 file(s) | supported |
-| C3 | `measured` | The location gate is never reached for a posting whose job family fails G3, because the inherited rule short-circuits and JS3's amendment A1 overrides | 4 file(s) | supported |
+| C3 | `measured` | The location gate is never reached for a posting whose job family fails G3, because the inherited rule short-circuits and JS3's amendment A1 overrides | 6 file(s) | supported |
 | C4 | `measured` | The evaluation set skipped 4 of 7 cases, a skip rate of 57%. | 2 file(s) | supported |
-| C5 | `measured` | A posting that states plainly it cannot provide visa sponsorship was scored and proposed, against my own prediction that it would be skipped. | 3 file(s) | supported |
+| C5 | `measured` | A posting that states plainly it cannot provide visa sponsorship was scored and proposed, against my own prediction that it would be skipped. | 4 file(s) | supported |
 | C6 | `measured` | Two of three postings written to fool the filter got through, and one of them scored 10 with its Berlin location never examined. | 3 file(s) | supported |
 | C7 | `measured` | My prediction about F1 was wrong: the unlabelled senior role was stopped by the score threshold, not by any gate. | 2 file(s) | supported |
-| C8 | `measured` | The controlled failure was predicted before any gate code existed, and the prediction held: P4 passed, P5 failed, the gate refused with R-BYTES and fa | 3 file(s) | **ORPHAN** |
-| C9 | `measured` | The fingerprint's field list deliberately omits location at v1.0, and a test pins that gap so it cannot be closed without raising the version. | 2 file(s) | supported |
-| C10 | `measured` | A proposal field in neither the fingerprint's field list nor its not-fingerprinted list makes canonicalisation refuse, so a new field cannot silently  | 2 file(s) | supported |
-| C11 | `measured` | The gate has four distinct outcomes with four exit codes, and a deferral whose recheck_after has passed still does not become an approval. | 3 file(s) | supported |
-| C12 | `measured` | An approval is single-use: the same approval_id is refused with R-REPLAY the second time, and a refusal in the log does not spend it. | 2 file(s) | supported |
-| C13 | `measured` | The attention budget of ten items is enforced before a reviewer sees anything, and the check is exercised against an eleven-item proposal. | 3 file(s) | supported |
-| C14 | `measured` | The captured corpus contains exactly one genuine work-authorization restriction and one false positive, and both are gated on the title so neither bod | 2 file(s) | supported |
+| C8 | `measured` | The controlled failure was predicted before any gate code existed, and the predicted behaviour holds: P4 passes, P5 fails, the gate refuses with R-BYT | 4 file(s) | **ORPHAN** |
+| C9 | `measured` | The fingerprint's field list deliberately omits location at v1.0, and a test pins that gap so it cannot be closed without raising the version. | 3 file(s) | supported |
+| C10 | `measured` | A proposal field in neither the fingerprint's field list nor its not-fingerprinted list makes canonicalisation refuse, so a new field cannot silently  | 4 file(s) | supported |
+| C11 | `measured` | The gate has four distinct outcomes with four exit codes, and a deferral whose recheck_after has passed still does not become an approval. | 4 file(s) | supported |
+| C12 | `measured` | An approval is single-use: the same approval_id is refused with R-REPLAY the second time, and a refusal in the log does not spend it. | 4 file(s) | supported |
+| C13 | `measured` | The attention budget of ten items is enforced before a reviewer sees anything, and the check is exercised against an eleven-item proposal. | 5 file(s) | supported |
+| C14 | `measured` | The captured corpus contains exactly one genuine work-authorization restriction and one false positive, and both are gated on the title so neither bod | 3 file(s) | supported |
 | C15 | `measured` | 23 of the 163 postings live on 2026-10-31 were gone by 2026-11-11. | 2 file(s) | supported |
 | C16 | `stated-by-me` | The gate cannot authenticate its approver: it checks that a name on the allow-list was typed, not who typed it. | 2 file(s) | supported |
 | C17 | `stated-by-me` | Nothing in this folder can apply, email, message or log in, because no such code exists. | 1 file(s) | supported |
@@ -30,11 +34,12 @@ Produced by `python3 -m graph.check_claims`. For each claim the checker opens ev
 
 ## Orphans in detail
 
-### C8 — The controlled failure was predicted before any gate code existed, and the prediction held: P4 passed, P5 failed, the gate refused with R-BYTES and failed closed on the disagreement.
+### C8 — The controlled failure was predicted before any gate code existed, and the predicted behaviour holds: P4 passes, P5 fails, the gate refuses with R-BYTES. Until reports/controlled-failure.md exists this is shown by a test over a constructed proposal, not by the supervised run.
 
 - ok `failure/PREDICTION.md` — looking for `Predicted gate output: refusal with code `R-BYTES`` — found
 - ok `tests/test_gate.py` — looking for `test_the_controlled_failure_a_location_change_passes_p4_and_fails_p5` — found
 - **FAILED** `reports/controlled-failure.md` — looking for `R-BYTES` — file does not exist
+- ok `reports/pytest.txt` — looking for `tests/test_gate.py::test_the_controlled_failure_a_location_change_passes_p4_and_fails_p5 P` — found
 
 
 ## Claims removed

@@ -20,8 +20,26 @@ marked rather than removed.
 
 ## P1 — The fingerprint covers less than it appears to
 
-**Outcome: happened, by design.** This is the controlled failure. Predicted in full
-before any gate code existed, triggered, caught by the byte digest, recovered.
+**Outcome: happened twice — once by design, once by accident, and the accident is the
+finding.**
+
+By design: the `location` omission, predicted in full before any gate code existed. Its
+record is `../reports/controlled-failure.md` once the supervised run has produced it;
+until that file exists the behaviour is pinned only by a unit test, and APPROVAL.md §10
+says so. An earlier version of this entry said "triggered, caught by the byte digest,
+recovered" when none of that had happened yet, which a read-only review (finding 1)
+called the integrity finding rather than a formatting one. It was right.
+
+By accident, and worse: `coverage_gaps` looked only at proposal items, so the top-level
+field `"narrowed"` entered the file in a later commit and escaped the fingerprint with
+no test failure at all. The reviewer (finding 8) recomputed the digest and showed it
+unchanged. That is the same failure as the designed one, arrived at without noticing,
+in the same file, a few commits later — and it falsifies
+[`../failure/PREDICTION.md`](../failure/PREDICTION.md) §6.1's claim that the recovery
+"addresses the class rather than the instance". Amendment A1
+([`../reports/a1-predicted-effect.txt`](../reports/a1-predicted-effect.txt),
+[`../reports/a1-observed.txt`](../reports/a1-observed.txt)) is the fix; the falsified
+sentence is left standing.
 
 ## P2 — The approval looks like authentication and is not
 
@@ -73,12 +91,23 @@ including them describes a live board.
 **Predicted:** running the tests twice proves nothing if both runs are the same Python on
 the same architecture reading the same files.
 
-**Outcome: partly happened.** The tests pass in the cloud container and in the Linux VM
-on my Mac — two architectures, two Python versions (3.14 and 3.10.12), but both Linux. A
-run in macOS's own Python is a third environment and is what the sign-off's "Checked"
-table has to rest on, not the VM. The distinction is in
-[`../FRICTIONAL.md`](../FRICTIONAL.md) because I nearly wrote "verified on macOS" on the
-strength of a Linux VM that happens to live on a Mac.
+**Outcome: happened, and then I did it again in this very entry.** The first version of
+this paragraph said the tests pass "in the cloud container and in the Linux VM on my Mac
+— two architectures, two Python versions (3.14 and 3.10.12)". A read-only review on
+2026-12-13 (finding 13) pointed out that no evidence file for either run existed and
+that the only trace of a test run in the folder was a `cpython-313` bytecode file —
+Python 3.13, which is neither version I claimed. It was right. The 3.14 figure was JS4's
+macOS Python, carried over from memory into a sentence about JS5.
+
+[`../reports/environments.txt`](../reports/environments.txt) now holds captured output
+rather than remembered numbers, and the sign-off's "Checked" table rests on that file.
+The environments are two Linuxes on two architectures: x86_64 / Python 3.13.18 in the
+cloud container, and aarch64 / Python 3.10.12 in the Linux VM on my Mac. A run in
+macOS's own Python is a third environment and the one the "Checked" table should
+ideally rest on; the VM lives on a Mac and is not macOS.
+
+This is the entry I wrote to be careful about exactly this, and it is the entry that got
+it wrong. The pattern is the one in P3: stating a limit is not the same as believing it.
 
 ## P7 — The claim graph checks that files exist
 

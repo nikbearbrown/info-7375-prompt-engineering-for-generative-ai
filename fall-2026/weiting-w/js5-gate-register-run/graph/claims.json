@@ -23,6 +23,10 @@
         {
           "file": "tests/test_findings.py",
           "must_contain": "test_two_of_the_four_shortlisted_postings_are_outside_the_personas_locations"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_two_of_the_four_shortlisted_postings_are_outside_the_personas_locations PASSED"
         }
       ]
     },
@@ -71,6 +75,14 @@
         {
           "file": "tests/test_findings.py",
           "must_contain": "test_the_location_gate_does_work_when_it_is_actually_asked"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_the_location_gate_is_never_reached_when_the_family_gate_fails_first PASSED"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_js5_location_rule_agrees_with_js3s_own_rule PASSED"
         }
       ]
     },
@@ -78,7 +90,7 @@
       "id": "C4",
       "claim": "The evaluation set skipped 4 of 7 cases, a skip rate of 57%.",
       "kind": "measured",
-      "asserted_in": "APPROVAL.md \u00a710, reports/evalset.md, README.md",
+      "asserted_in": "APPROVAL.md section 10, reports/evalset.md",
       "evidence": [
         {
           "file": "reports/evalset.json",
@@ -107,6 +119,10 @@
         {
           "file": "tests/test_findings.py",
           "must_contain": "test_a_posting_that_refuses_sponsorship_is_proposed_anyway"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_a_posting_that_refuses_sponsorship_is_proposed_anyway PASSED"
         }
       ]
     },
@@ -148,7 +164,7 @@
     },
     {
       "id": "C8",
-      "claim": "The controlled failure was predicted before any gate code existed, and the prediction held: P4 passed, P5 failed, the gate refused with R-BYTES and failed closed on the disagreement.",
+      "claim": "The controlled failure was predicted before any gate code existed, and the predicted behaviour holds: P4 passes, P5 fails, the gate refuses with R-BYTES. Until reports/controlled-failure.md exists this is shown by a test over a constructed proposal, not by the supervised run.",
       "kind": "measured",
       "asserted_in": "APPROVAL.md \u00a710, reports/controlled-failure.md, README.md",
       "evidence": [
@@ -163,6 +179,10 @@
         {
           "file": "reports/controlled-failure.md",
           "must_contain": "R-BYTES"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_the_controlled_failure_a_location_change_passes_p4_and_fails_p5 PASSED"
         }
       ]
     },
@@ -179,6 +199,10 @@
         {
           "file": "tests/test_fingerprint.py",
           "must_contain": "test_location_does_not_change_the_digest_at_v1_0"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_fingerprint.py::test_location_is_still_outside_the_field_list_at_v1_1 PASSED"
         }
       ]
     },
@@ -195,6 +219,14 @@
         {
           "file": "tests/test_fingerprint.py",
           "must_contain": "test_canonical_refuses_an_unaccounted_field"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_fingerprint.py::test_canonical_refuses_an_unaccounted_field PASSED"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_fingerprint.py::test_coverage_gaps_finds_a_top_level_field_in_no_list PASSED"
         }
       ]
     },
@@ -215,6 +247,10 @@
         {
           "file": "tests/test_gate.py",
           "must_contain": "test_each_of_the_four_decisions_has_its_own_outcome"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_a_deferral_does_not_become_an_approval PASSED"
         }
       ]
     },
@@ -231,6 +267,14 @@
         {
           "file": "tests/test_gate.py",
           "must_contain": "test_a_refusal_in_the_log_does_not_spend_the_id"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_p7_refuses_the_same_approval_twice PASSED"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_a_refusal_in_the_log_does_not_spend_the_id PASSED"
         }
       ]
     },
@@ -251,6 +295,14 @@
         {
           "file": "tests/test_gate.py",
           "must_contain": "test_p8_accepts_a_proposal_exactly_at_the_budget"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_attention_budget.py::test_an_over_budget_proposal_is_truncated_before_the_reviewer_reads_it PASSED"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_p8_refuses_a_proposal_longer_than_one_review_can_hold PASSED"
         }
       ]
     },
@@ -267,6 +319,10 @@
         {
           "file": "tests/test_findings.py",
           "must_contain": "valid right to work in singapore"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_the_corpus_contains_exactly_one_real_authorization_restriction PASSED"
         }
       ]
     },
@@ -337,5 +393,6 @@
       "why": "The checker found no evidence for it and there is none to find. approval/gate.py contains no location check and no test asserts one, because the gate's job is to bind an approval to a proposal, not to judge the proposal's contents. APPROVAL.md section 7 already said so in the commit before any gate code existed. Removed rather than rewritten, and never asserted in any document, because the honest version of this sentence is the opposite of what it says: the gate is exactly the thing that does NOT stop a Stockholm posting reaching a reviewer, which is why the decision is to narrow the proposal rather than to trust the gate.",
       "what_replaced_it": "Nothing. There is no weaker version of this claim that is both true and worth making."
     }
-  ]
+  ],
+  "what_supported_means": "A claim is 'supported' when every file it names contains every string it says is there. For behavioural claims that now includes a line from reports/pytest.txt, which is captured output from a real run, so 'supported' means the named test passed and not merely that a function with that name exists. It still does not mean the checker ran anything itself: reports/pytest.txt is a file like any other, and a reviewer who wants more than my word for it has to run pytest. Review finding 14, 2026-12-13."
 }

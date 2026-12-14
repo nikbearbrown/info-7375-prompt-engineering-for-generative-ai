@@ -15,7 +15,7 @@
       "claim": "The four postings JS4 shortlisted all carry empty gate evidence, so the location gate cited nothing for any of them.",
       "kind": "measured",
       "asserted_in": "APPROVAL.md \u00a71.2, README.md",
-      "evidence_count": 2,
+      "evidence_count": 3,
       "checks": [
         {
           "file": "../js4-plan-evidence-memory/evidence/decisions.json",
@@ -26,6 +26,12 @@
         {
           "file": "tests/test_findings.py",
           "must_contain": "test_two_of_the_four_shortlisted_postings_are_outside_the_personas_locations",
+          "ok": true,
+          "why": "found"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_two_of_the_four_shortlisted_postings_are_outside_the_personas_locations PASSED",
           "ok": true,
           "why": "found"
         }
@@ -75,7 +81,7 @@
       "claim": "The location gate is never reached for a posting whose job family fails G3, because the inherited rule short-circuits and JS3's amendment A1 overrides the verdict in exactly that case.",
       "kind": "measured",
       "asserted_in": "APPROVAL.md \u00a710, reports/evalset.md, DECISION.md, packet/03-action-surface.md",
-      "evidence_count": 4,
+      "evidence_count": 6,
       "checks": [
         {
           "file": "../js3-filter-tool-score/inherited/rule.py",
@@ -100,6 +106,18 @@
           "must_contain": "test_the_location_gate_does_work_when_it_is_actually_asked",
           "ok": true,
           "why": "found"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_the_location_gate_is_never_reached_when_the_family_gate_fails_first PASSED",
+          "ok": true,
+          "why": "found"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_js5_location_rule_agrees_with_js3s_own_rule PASSED",
+          "ok": true,
+          "why": "found"
         }
       ],
       "supported": true,
@@ -110,7 +128,7 @@
       "id": "C4",
       "claim": "The evaluation set skipped 4 of 7 cases, a skip rate of 57%.",
       "kind": "measured",
-      "asserted_in": "APPROVAL.md \u00a710, reports/evalset.md, README.md",
+      "asserted_in": "APPROVAL.md section 10, reports/evalset.md",
       "evidence_count": 2,
       "checks": [
         {
@@ -134,8 +152,8 @@
       "id": "C5",
       "claim": "A posting that states plainly it cannot provide visa sponsorship was scored and proposed, against my own prediction that it would be skipped.",
       "kind": "measured",
-      "asserted_in": "APPROVAL.md \u00a710, reports/evalset.md, AUDIT.md",
-      "evidence_count": 3,
+      "asserted_in": "APPROVAL.md \u00a710, reports/evalset.md, packet/09-audit-note.md",
+      "evidence_count": 4,
       "checks": [
         {
           "file": "eval/cases.json",
@@ -152,6 +170,12 @@
         {
           "file": "tests/test_findings.py",
           "must_contain": "test_a_posting_that_refuses_sponsorship_is_proposed_anyway",
+          "ok": true,
+          "why": "found"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_a_posting_that_refuses_sponsorship_is_proposed_anyway PASSED",
           "ok": true,
           "why": "found"
         }
@@ -216,10 +240,10 @@
     },
     {
       "id": "C8",
-      "claim": "The controlled failure was predicted before any gate code existed, and the prediction held: P4 passed, P5 failed, the gate refused with R-BYTES and failed closed on the disagreement.",
+      "claim": "The controlled failure was predicted before any gate code existed, and the predicted behaviour holds: P4 passes, P5 fails, the gate refuses with R-BYTES. Until reports/controlled-failure.md exists this is shown by a test over a constructed proposal, not by the supervised run.",
       "kind": "measured",
       "asserted_in": "APPROVAL.md \u00a710, reports/controlled-failure.md, README.md",
-      "evidence_count": 3,
+      "evidence_count": 4,
       "checks": [
         {
           "file": "failure/PREDICTION.md",
@@ -238,6 +262,12 @@
           "must_contain": "R-BYTES",
           "ok": false,
           "why": "file does not exist"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_the_controlled_failure_a_location_change_passes_p4_and_fails_p5 PASSED",
+          "ok": true,
+          "why": "found"
         }
       ],
       "supported": false,
@@ -249,7 +279,7 @@
       "claim": "The fingerprint's field list deliberately omits location at v1.0, and a test pins that gap so it cannot be closed without raising the version.",
       "kind": "measured",
       "asserted_in": "APPROVAL.md \u00a73.2, failure/PREDICTION.md \u00a72",
-      "evidence_count": 2,
+      "evidence_count": 3,
       "checks": [
         {
           "file": "approval/fingerprint.py",
@@ -260,6 +290,12 @@
         {
           "file": "tests/test_fingerprint.py",
           "must_contain": "test_location_does_not_change_the_digest_at_v1_0",
+          "ok": true,
+          "why": "found"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_fingerprint.py::test_location_is_still_outside_the_field_list_at_v1_1 PASSED",
           "ok": true,
           "why": "found"
         }
@@ -273,7 +309,7 @@
       "claim": "A proposal field in neither the fingerprint's field list nor its not-fingerprinted list makes canonicalisation refuse, so a new field cannot silently escape coverage.",
       "kind": "measured",
       "asserted_in": "failure/PREDICTION.md \u00a76, reports/controlled-failure.md \u00a77",
-      "evidence_count": 2,
+      "evidence_count": 4,
       "checks": [
         {
           "file": "approval/fingerprint.py",
@@ -284,6 +320,18 @@
         {
           "file": "tests/test_fingerprint.py",
           "must_contain": "test_canonical_refuses_an_unaccounted_field",
+          "ok": true,
+          "why": "found"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_fingerprint.py::test_canonical_refuses_an_unaccounted_field PASSED",
+          "ok": true,
+          "why": "found"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_fingerprint.py::test_coverage_gaps_finds_a_top_level_field_in_no_list PASSED",
           "ok": true,
           "why": "found"
         }
@@ -297,7 +345,7 @@
       "claim": "The gate has four distinct outcomes with four exit codes, and a deferral whose recheck_after has passed still does not become an approval.",
       "kind": "measured",
       "asserted_in": "APPROVAL.md \u00a74, REGISTER.md \u00a75",
-      "evidence_count": 3,
+      "evidence_count": 4,
       "checks": [
         {
           "file": "approval/gate.py",
@@ -316,6 +364,12 @@
           "must_contain": "test_each_of_the_four_decisions_has_its_own_outcome",
           "ok": true,
           "why": "found"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_a_deferral_does_not_become_an_approval PASSED",
+          "ok": true,
+          "why": "found"
         }
       ],
       "supported": true,
@@ -327,7 +381,7 @@
       "claim": "An approval is single-use: the same approval_id is refused with R-REPLAY the second time, and a refusal in the log does not spend it.",
       "kind": "measured",
       "asserted_in": "APPROVAL.md \u00a72, \u00a71.4",
-      "evidence_count": 2,
+      "evidence_count": 4,
       "checks": [
         {
           "file": "tests/test_gate.py",
@@ -338,6 +392,18 @@
         {
           "file": "tests/test_gate.py",
           "must_contain": "test_a_refusal_in_the_log_does_not_spend_the_id",
+          "ok": true,
+          "why": "found"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_p7_refuses_the_same_approval_twice PASSED",
+          "ok": true,
+          "why": "found"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_a_refusal_in_the_log_does_not_spend_the_id PASSED",
           "ok": true,
           "why": "found"
         }
@@ -351,7 +417,7 @@
       "claim": "The attention budget of ten items is enforced before a reviewer sees anything, and the check is exercised against an eleven-item proposal.",
       "kind": "measured",
       "asserted_in": "APPROVAL.md \u00a76.1",
-      "evidence_count": 3,
+      "evidence_count": 5,
       "checks": [
         {
           "file": "approval/gate.py",
@@ -370,6 +436,18 @@
           "must_contain": "test_p8_accepts_a_proposal_exactly_at_the_budget",
           "ok": true,
           "why": "found"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_attention_budget.py::test_an_over_budget_proposal_is_truncated_before_the_reviewer_reads_it PASSED",
+          "ok": true,
+          "why": "found"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_gate.py::test_p8_refuses_a_proposal_longer_than_one_review_can_hold PASSED",
+          "ok": true,
+          "why": "found"
         }
       ],
       "supported": true,
@@ -381,7 +459,7 @@
       "claim": "The captured corpus contains exactly one genuine work-authorization restriction and one false positive, and both are gated on the title so neither body is ever read.",
       "kind": "measured",
       "asserted_in": "APPROVAL.md \u00a710, REGISTER.md \u00a74, FRICTIONAL.md",
-      "evidence_count": 2,
+      "evidence_count": 3,
       "checks": [
         {
           "file": "tests/test_findings.py",
@@ -392,6 +470,12 @@
         {
           "file": "tests/test_findings.py",
           "must_contain": "valid right to work in singapore",
+          "ok": true,
+          "why": "found"
+        },
+        {
+          "file": "reports/pytest.txt",
+          "must_contain": "tests/test_findings.py::test_the_corpus_contains_exactly_one_real_authorization_restriction PASSED",
           "ok": true,
           "why": "found"
         }
@@ -428,7 +512,7 @@
       "id": "C16",
       "claim": "The gate cannot authenticate its approver: it checks that a name on the allow-list was typed, not who typed it.",
       "kind": "stated-by-me",
-      "asserted_in": "APPROVAL.md \u00a72.2, REGISTER.md \u00a72, AUDIT.md Gap Account, SIGNOFF.md",
+      "asserted_in": "APPROVAL.md \u00a72.2, REGISTER.md \u00a72, packet/09-audit-note.md Gap Account, SIGNOFF.md",
       "evidence_count": 2,
       "checks": [
         {

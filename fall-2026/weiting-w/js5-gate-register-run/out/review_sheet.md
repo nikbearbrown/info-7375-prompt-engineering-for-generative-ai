@@ -1,8 +1,8 @@
 # Review sheet
 
-Proposal fingerprint (v1.0 field list): `02de56929eadf446cf04c2434a93465d6a70dbbc6b4d91e1023843cd3012d2bf`
-Proposal byte digest:                   `a347b230504cfa66714c01efd383c6bc886b7bad4a17a56840366a9e4e0677cb`
-Items: **4**, attention budget 10 (APPROVAL.md §6)
+Proposal fingerprint (v1.1 field list): `4ad613406ab2ab00624793d79a8c12536cc5ee1b4855fb05bad937a6cda91aa7`
+Proposal byte digest:                   `6f150e8e9d22389b3ceb6e15a47d2561aebb32bc30ca388e642a2ca2b62893d1`
+Items in the proposal: **4**. Attention budget: **10** (APPROVAL.md §6). Nothing withheld.
 Corpus observed at: 2026-11-11T00:18Z  —  this is a proposal about postings as they were on that date, not a claim that they are live now.
 
 Your four answers, as APPROVAL.md §4 defines them: **approve**, **refuse** (no), **defer** (not yet), **escalate** (someone else should decide).

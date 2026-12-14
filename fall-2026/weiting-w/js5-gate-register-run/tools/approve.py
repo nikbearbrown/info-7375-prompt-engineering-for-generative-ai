@@ -58,7 +58,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="record a human decision")
     parser.add_argument("--decision", required=True, choices=gate.DECISIONS,
                         help="one of the four words; there is no default")
-    parser.add_argument("--approver", default="Weiting Wang")
+    # No default. A read-only review on 2026-12-13 (finding 6) pointed out that a
+    # default of the one name on the allow-list means P2 is satisfied with nobody
+    # ever typing a name -- which is weaker even than the weak fact APPROVAL.md
+    # section 2.2 claims for it. Required now, so the claim "a name on the list was
+    # typed" is at least true.
+    parser.add_argument("--approver", required=True,
+                        help="the approver's name, typed. There is no default")
     parser.add_argument("--reason", required=True,
                         help="why, in the approver's own words")
     parser.add_argument("--recheck-after", default=None,
@@ -75,7 +81,8 @@ def main(argv: list[str] | None = None) -> int:
     if not PROPOSAL.exists():
         sys.exit(f"no proposal at {PROPOSAL}; run python3 -m proposal.build first")
 
-    items = json.loads(PROPOSAL.read_text())["items"]
+    proposal = json.loads(PROPOSAL.read_text())
+    items = proposal["items"]
     record = {
         "approval_id": _next_id(),
         "approver": args.approver,
@@ -83,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
         "reason": args.reason,
         "approved_at": dt.datetime.now(dt.timezone.utc)
                          .replace(microsecond=0).isoformat(),
-        "proposal_fingerprint": fp.fingerprint(items),
+        "proposal_fingerprint": fp.fingerprint(items, proposal),
         "proposal_bytes_sha256": fp.bytes_digest(PROPOSAL),
         "fingerprint_version": fp.FINGERPRINT_VERSION,
         "items_at_approval": len(items),

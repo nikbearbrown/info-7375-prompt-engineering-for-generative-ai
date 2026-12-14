@@ -1,55 +1,19 @@
 {
   "documents": 10,
-  "links_resolved": 27,
-  "links_failed": 4,
+  "links_resolved": 33,
+  "links_failed": 1,
   "assertions_checked": 28,
-  "assertions_failed": 2,
+  "assertions_failed": 0,
   "failed_links": [
-    {
-      "from": "06-premortem.md",
-      "label": "`../FRICTIONAL.md`",
-      "target": "../FRICTIONAL.md",
-      "ok": false,
-      "why": "does not resolve"
-    },
     {
       "from": "07-evidence.md",
       "label": "`../reports/controlled-failure.md`",
       "target": "../reports/controlled-failure.md",
       "ok": false,
       "why": "does not resolve"
-    },
-    {
-      "from": "09-audit-note.md",
-      "label": "`../SOURCES.md`",
-      "target": "../SOURCES.md",
-      "ok": false,
-      "why": "does not resolve"
-    },
-    {
-      "from": "10-transfer-reflection.md",
-      "label": "`../DECISION.md`",
-      "target": "../DECISION.md",
-      "ok": false,
-      "why": "does not resolve"
     }
   ],
-  "failed_assertions": [
-    {
-      "from": "09-audit-note.md",
-      "target": "../SOURCES.md",
-      "wanted": "what Claude contributed",
-      "ok": false,
-      "why": "target does not exist"
-    },
-    {
-      "from": "10-transfer-reflection.md",
-      "target": "../DECISION.md",
-      "wanted": "one task handed to an agent more readily",
-      "ok": false,
-      "why": "target does not exist"
-    }
-  ],
+  "failed_assertions": [],
   "all": {
     "links": [
       {
@@ -152,6 +116,27 @@
       },
       {
         "from": "06-premortem.md",
+        "label": "`../failure/PREDICTION.md`",
+        "target": "../failure/PREDICTION.md",
+        "ok": true,
+        "why": "exists"
+      },
+      {
+        "from": "06-premortem.md",
+        "label": "`../reports/a1-predicted-effect.txt`",
+        "target": "../reports/a1-predicted-effect.txt",
+        "ok": true,
+        "why": "exists"
+      },
+      {
+        "from": "06-premortem.md",
+        "label": "`../reports/a1-observed.txt`",
+        "target": "../reports/a1-observed.txt",
+        "ok": true,
+        "why": "exists"
+      },
+      {
+        "from": "06-premortem.md",
         "label": "`../graph/graph.md`",
         "target": "../graph/graph.md",
         "ok": true,
@@ -159,15 +144,22 @@
       },
       {
         "from": "06-premortem.md",
-        "label": "`../FRICTIONAL.md`",
-        "target": "../FRICTIONAL.md",
-        "ok": false,
-        "why": "does not resolve"
+        "label": "`../reports/environments.txt`",
+        "target": "../reports/environments.txt",
+        "ok": true,
+        "why": "exists"
       },
       {
         "from": "06-premortem.md",
         "label": "`../reports/linkcheck.md`",
         "target": "../reports/linkcheck.md",
+        "ok": true,
+        "why": "exists"
+      },
+      {
+        "from": "07-evidence.md",
+        "label": "`../reports/environments.txt`",
+        "target": "../reports/environments.txt",
         "ok": true,
         "why": "exists"
       },
@@ -222,17 +214,31 @@
       },
       {
         "from": "09-audit-note.md",
+        "label": "`../reports/review-prompt.txt`",
+        "target": "../reports/review-prompt.txt",
+        "ok": true,
+        "why": "exists"
+      },
+      {
+        "from": "09-audit-note.md",
+        "label": "`../reports/review-reply.md`",
+        "target": "../reports/review-reply.md",
+        "ok": true,
+        "why": "exists"
+      },
+      {
+        "from": "09-audit-note.md",
         "label": "`../SOURCES.md`",
         "target": "../SOURCES.md",
-        "ok": false,
-        "why": "does not resolve"
+        "ok": true,
+        "why": "exists"
       },
       {
         "from": "10-transfer-reflection.md",
         "label": "`../DECISION.md`",
         "target": "../DECISION.md",
-        "ok": false,
-        "why": "does not resolve"
+        "ok": true,
+        "why": "exists"
       },
       {
         "from": "10-transfer-reflection.md",
@@ -401,8 +407,8 @@
         "from": "09-audit-note.md",
         "target": "../SOURCES.md",
         "wanted": "what Claude contributed",
-        "ok": false,
-        "why": "target does not exist"
+        "ok": true,
+        "why": "the target contains it"
       },
       {
         "from": "09-audit-note.md",
@@ -421,9 +427,9 @@
       {
         "from": "10-transfer-reflection.md",
         "target": "../DECISION.md",
-        "wanted": "one task handed to an agent more readily",
-        "ok": false,
-        "why": "target does not exist"
+        "wanted": "One task handed to an agent more readily",
+        "ok": true,
+        "why": "the target contains it"
       },
       {
         "from": "10-transfer-reflection.md",

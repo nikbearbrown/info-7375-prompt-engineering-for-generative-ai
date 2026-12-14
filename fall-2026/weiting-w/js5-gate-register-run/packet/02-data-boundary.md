@@ -23,10 +23,13 @@ repository.
 
 Three things, in decreasing order of strength:
 
-1. **The absence of a fetch path.** Nothing in this folder opens a socket. JS4's budget
-   sets `network_connections: 0` and its netguard enforces it, and JS5's runs read
-   committed files. A boundary enforced by there being no code to cross it is the
-   strongest kind available here.
+1. **The absence of a fetch path.** Nothing in this folder opens a socket, so there is
+   nothing to cross the boundary with. An earlier version of this paragraph added
+   "JS4's budget sets `network_connections: 0` and its netguard enforces it", which a
+   review on 2026-12-13 (finding 4) correctly called borrowed enforcement: no module
+   in `js5-gate-register-run` imports JS4's netguard or its caps, so neither can fire
+   here. The absence of a fetch path is the real boundary and it is an absence, not a
+   control — a future commit that adds one meets no check.
 2. **Path capabilities.** JS4's `plan/caps.py` matches path globs segment-wise, and
    `out/` is the only directory this folder writes to. Crossing it raises
    `PermissionDenied`.

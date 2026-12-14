@@ -102,10 +102,6 @@ def main(argv: list[str] | None = None) -> int:
                 dropped.append(item)
         items = kept
 
-    gaps = fp.coverage_gaps(items)
-    if gaps:
-        sys.exit(f"proposal items carry unaccounted fields: {gaps}")
-
     proposal = {
         "proposed_by": "the agent built in JS1-JS4",
         "proposes": "that a person read these postings. Nothing else.",
@@ -131,11 +127,22 @@ def main(argv: list[str] | None = None) -> int:
             ],
         }
 
+    gaps = fp.coverage_gaps(items, proposal)
+    if gaps:
+        sys.exit(
+            f"the proposal carries fields in none of the declared lists: {gaps}.\n"
+            "Amendment A1 exists because this check used to look only at items, so a "
+            "new top-level field escaped the fingerprint silently. Add each field to "
+            "fingerprint.py's FIELD_LIST / NOT_FINGERPRINTED (items) or "
+            "TOP_LEVEL_IN_MEANING / TOP_LEVEL_NOT_IN_MEANING (top level), with a "
+            "reason, and raise FINGERPRINT_VERSION if the meaning changed."
+        )
+
     text = json.dumps(proposal, indent=2, ensure_ascii=True) + "\n"
     out = ROOT / "proposal" / "proposal.json"
     out.write_text(text)
 
-    digest = fp.fingerprint(items)
+    digest = fp.fingerprint(items, proposal)
     byte_digest = fp.bytes_digest(out)
     print(f"wrote {out.relative_to(ROOT)}  {len(items)} items")
     print(f"  fingerprint ({fp.FINGERPRINT_VERSION}, field list) : {digest}")

@@ -141,7 +141,7 @@ def evaluate(proposal_path: pathlib.Path = PROPOSAL,
 
     # --- P4 field-list fingerprint --------------------------------------------------
     try:
-        now_fp = fp.fingerprint(items)
+        now_fp = fp.fingerprint(items, proposal)
         fp_error = None
     except fp.ProposalShapeError as exc:
         now_fp, fp_error = None, str(exc)
@@ -186,10 +186,33 @@ def evaluate(proposal_path: pathlib.Path = PROPOSAL,
     check("P8", "R-BUDGET", len(items) <= ATTENTION_BUDGET,
           f"{len(items)} items, budget {ATTENTION_BUDGET}")
 
-    # --- disagreement between P4 and P5 is itself a refusal -------------------------
+    # --- disagreement between P4 and P5 -------------------------------------------
+    #
+    # What this is and is not. A read-only review on 2026-12-13 (finding 7) was right
+    # that an earlier version of this block was a label: any failing check already
+    # refuses, so computing `disagreement` changed no outcome, and only one of the two
+    # directions was detected at all. The honest description is that failing closed is
+    # a property of the loop below -- the first failure decides, and there is no path
+    # anywhere in this file that weighs passes against failures -- and that this block
+    # exists to *report* which kind of disagreement happened, because the two kinds
+    # mean different things to a reader:
+    #
+    #   P4 pass, P5 fail  -> a change the field list does not cover (or a
+    #                        re-serialisation). The predicted controlled failure.
+    #   P4 fail, P5 pass  -> the recorded fingerprint does not match a file whose
+    #                        bytes are unchanged, so the approval was issued under a
+    #                        different fingerprint version or was recorded wrongly.
+    #
+    # Both are refusals. Neither is a vote. The difference is diagnostic, not
+    # behavioural, and saying so here is cheaper than letting someone read a field
+    # name as a safety property.
     p4 = next(c for c in checks if c["id"] == "P4")
     p5 = next(c for c in checks if c["id"] == "P5")
-    disagreement = p4["passed"] and not p5["passed"]
+    disagreement = None
+    if p4["passed"] and not p5["passed"]:
+        disagreement = "P4-passed-P5-failed"
+    elif p5["passed"] and not p4["passed"]:
+        disagreement = "P4-failed-P5-passed"
 
     failed = [c for c in checks if not c["passed"]]
     if failed:
@@ -199,13 +222,21 @@ def evaluate(proposal_path: pathlib.Path = PROPOSAL,
             "code": first["code"],
             "detail": first["detail"],
             "checks": checks,
-            "fail_closed_on_disagreement": disagreement,
+            "digest_checks_disagree": disagreement,
+            "fail_closed_on_disagreement": disagreement is not None,
         }
-        if disagreement:
+        if disagreement == "P4-passed-P5-failed":
             result["disagreement"] = (
                 "P4 passed and P5 failed: the field-list fingerprint did not notice a "
-                "change that the byte digest did. Failing closed. This is the state "
-                "failure/PREDICTION.md predicted."
+                "change that the byte digest did. Refused, as any failing check is. "
+                "This is the state failure/PREDICTION.md predicted."
+            )
+        elif disagreement == "P4-failed-P5-passed":
+            result["disagreement"] = (
+                "P4 failed and P5 passed: the proposal's bytes are exactly what was "
+                "approved, but the recorded fingerprint does not match them. The "
+                "approval was recorded wrongly or under a different fingerprint "
+                "version. Refused."
             )
         return result
 
@@ -221,6 +252,7 @@ def evaluate(proposal_path: pathlib.Path = PROPOSAL,
         "code": None if outcome == Outcome.APPROVED else f"HUMAN-{decision.upper()}",
         "detail": record.get("reason", "") or f"the approver said {decision!r}",
         "checks": checks,
+        "digest_checks_disagree": None,
         "fail_closed_on_disagreement": False,
         "items": len(items),
         "approval_id": approval_id,

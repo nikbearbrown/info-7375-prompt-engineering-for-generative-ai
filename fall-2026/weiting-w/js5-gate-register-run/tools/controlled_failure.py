@@ -54,8 +54,9 @@ def _pick_target(items: list[dict]) -> tuple[str, str, str]:
 
 
 def _digests() -> tuple[str, str]:
-    items = json.loads(PROPOSAL.read_text())["items"]
-    return fp.fingerprint(items), fp.bytes_digest(PROPOSAL)
+    proposal = json.loads(PROPOSAL.read_text())
+    return (fp.fingerprint(proposal["items"], proposal),
+            fp.bytes_digest(PROPOSAL))
 
 
 def _gate_lines(result: dict) -> list[str]:

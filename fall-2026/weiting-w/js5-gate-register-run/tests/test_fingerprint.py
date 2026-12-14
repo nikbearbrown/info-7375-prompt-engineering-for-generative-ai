@@ -70,21 +70,18 @@ def test_a_covered_field_changes_the_digest(field, changed):
     assert fp.fingerprint([item()]) != fp.fingerprint([item(**{field: changed})])
 
 
-def test_location_does_not_change_the_digest_at_v1_0():
-    """The gap, pinned.
-
-    This test asserts the defect rather than the fix, on purpose. APPROVAL.md §3.2
-    declared the omission before any code existed and failure/PREDICTION.md predicted
-    its consequence. If someone adds `location` to FIELD_LIST without raising
-    FINGERPRINT_VERSION and recording the amendment, this test fails and says why.
-    """
-    assert fp.FINGERPRINT_VERSION == "v1.0", (
-        "the fingerprint version changed; this test pins v1.0's known gap and must be "
-        "replaced by the v1.1 test, not edited to agree with the new behaviour"
-    )
-    assert "location" not in fp.FIELD_LIST
-    assert "location" in fp.NOT_FINGERPRINTED
-    assert fp.fingerprint([item()]) == fp.fingerprint([item(location="New York, NY")])
+# `test_location_does_not_change_the_digest_at_v1_0` stood here.
+#
+# It pinned v1.0's deliberate gap and opened with
+# `assert fp.FINGERPRINT_VERSION == "v1.0"`, whose message read: "this test pins
+# v1.0's known gap and must be replaced by the v1.1 test, not edited to agree with the
+# new behaviour". Amendment A1 raised the version and the test failed exactly as it
+# was built to, so it was replaced rather than edited. Its successor is
+# `test_location_is_still_outside_the_field_list_at_v1_1` at the end of this file,
+# which pins the same gap at the new version.
+#
+# The replacement is recorded here instead of being a silent deletion, because a test
+# written to refuse a quiet update should not be quietly updated.
 
 
 # --- coverage: a new field cannot silently escape -------------------------------
@@ -142,3 +139,84 @@ def test_short_is_eight_characters_and_the_full_digest_is_sixty_four():
     digest = fp.fingerprint([item()])
     assert len(digest) == 64
     assert len(fp.short(digest)) == 8
+
+
+# --- amendment A1: the proposal's top-level fields ------------------------------
+
+def _proposal(**over):
+    base = {
+        "proposed_by": "the agent built in JS1-JS4",
+        "proposes": "that a person read these postings. Nothing else.",
+        "scope_boards": ["ashby:ramp", "lever:spotify"],
+        "corpus_observed_at": "2026-11-11T00:18Z",
+        "source": "js4-plan-evidence-memory/evidence/decisions.json",
+        "fingerprint_version": fp.FINGERPRINT_VERSION,
+        "narrowed": False,
+        "items": [item()],
+    }
+    base.update(over)
+    return base
+
+
+def test_coverage_gaps_finds_a_top_level_field_in_no_list():
+    """The gap amendment A1 exists for.
+
+    A read-only review on 2026-12-13 recomputed the digest and found that
+    `"narrowed": false`, added by a later commit, had escaped coverage entirely with
+    no test failure. This is that test.
+    """
+    proposal = _proposal(retention_days=30)
+    assert fp.coverage_gaps(proposal["items"], proposal) == ["top-level:retention_days"]
+
+
+def test_coverage_gaps_is_empty_for_a_well_formed_proposal():
+    proposal = _proposal()
+    assert fp.coverage_gaps(proposal["items"], proposal) == []
+
+
+def test_canonical_refuses_an_unaccounted_top_level_field():
+    proposal = _proposal(retention_days=30)
+    with pytest.raises(fp.ProposalShapeError) as exc:
+        fp.canonical(proposal["items"], proposal)
+    assert "top-level:retention_days" in str(exc.value)
+
+
+def test_narrowing_changes_the_field_list_digest():
+    """Before A1 this was the whole problem: narrowing changed only the byte digest,
+    so P4 could not tell a narrowed proposal from an un-narrowed one."""
+    plain = _proposal(narrowed=False)
+    narrowed = _proposal(narrowed=True)
+    assert fp.fingerprint(plain["items"], plain) \
+        != fp.fingerprint(narrowed["items"], narrowed)
+
+
+def test_a_top_level_field_outside_the_meaning_does_not_change_the_digest():
+    """The other column: the fields A1 declared as outside the fingerprint's meaning
+    really are outside it, so an edit to the prose does not invalidate an approval."""
+    a = _proposal()
+    b = _proposal(proposed_by="someone else entirely")
+    assert fp.fingerprint(a["items"], a) == fp.fingerprint(b["items"], b)
+
+
+def test_calling_without_the_proposal_gives_a_different_digest():
+    """A1's prediction named this as the most likely way for the amendment to be
+    wrong: a caller that still passes items alone would silently keep v1.0 behaviour.
+    The header of nulls makes the two cases distinguishable instead of equal."""
+    proposal = _proposal()
+    assert fp.fingerprint(proposal["items"]) \
+        != fp.fingerprint(proposal["items"], proposal)
+
+
+def test_location_is_still_outside_the_field_list_at_v1_1():
+    """A1 deliberately did not close the location gap. Closing it in the same commit
+    would destroy the one ordering claim in this folder that is checkable."""
+    assert fp.FINGERPRINT_VERSION == "v1.1"
+    assert "location" not in fp.FIELD_LIST
+    assert "location" in fp.NOT_FINGERPRINTED
+    a, b = _proposal(), _proposal(items=[item(location="New York, NY")])
+    assert fp.fingerprint(a["items"], a) == fp.fingerprint(b["items"], b)
+
+
+def test_every_top_level_field_outside_the_meaning_has_a_written_reason():
+    for field, reason in fp.TOP_LEVEL_NOT_IN_MEANING.items():
+        assert len(reason) > 30, f"{field} has no real reason written down"

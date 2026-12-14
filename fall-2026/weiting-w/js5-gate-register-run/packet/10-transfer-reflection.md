@@ -60,7 +60,7 @@ it is the thing I need the practice on.
 
 ## Links out of this document
 
-- `../DECISION.md` — contains `one task handed to an agent more readily`
+- `../DECISION.md` — contains `One task handed to an agent more readily`
 - `../REGISTER.md` — contains `stop and ask a person`
 - `06-premortem.md` — contains `I predicted the error and then made it anyway.`
 - `../../js4-plan-evidence-memory/FRICTIONAL.md` — JS4's record of the transcribed digest

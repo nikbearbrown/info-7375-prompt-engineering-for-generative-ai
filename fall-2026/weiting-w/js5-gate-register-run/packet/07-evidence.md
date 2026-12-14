@@ -7,15 +7,15 @@ Numbers that come from SEEDED inputs say so.
 
 | run | command | output | what it establishes |
 |---|---|---|---|
-| tests | `python3 -m pytest -q` | 50 tests, console only | that each check behaves on something it should pass and something it should fail |
-| proposal | `python3 -m proposal.build` | `proposal/proposal.json`, 4 items, fingerprint `02de5692` | what is being proposed, and a digest that binds it |
-| narrowed proposal | `python3 -m proposal.build --narrow-to-locations-ok` | 2 items, fingerprint `21bab23e`, 2 dropped | that narrowing is a different proposal, not an edit |
+| tests | `python3 -m pytest -q` | 61 tests; the environments they ran in are captured in [`../reports/environments.txt`](../reports/environments.txt) | that each check behaves on something it should pass and something it should fail |
+| proposal | `python3 -m proposal.build` | `proposal/proposal.json`, 4 items, fingerprint `4ad61340` (v1.1) | what is being proposed, and a digest that binds it |
+| narrowed proposal | `python3 -m proposal.build --narrow-to-locations-ok` | 2 items, fingerprint `2012eec1` (v1.1), 2 dropped | that narrowing is a different proposal, not an edit |
 | evaluation set | `python3 -m eval.run_evalset` | [`../reports/evalset.md`](../reports/evalset.md), [`../reports/evalset.json`](../reports/evalset.json) | 7 cases, 4 skipped, skip rate 57%; `G4_location` never evaluated for any of the 7 |
 | fool the agent | `python3 -m tools.fool_agent` | [`../reports/fool.md`](../reports/fool.md) | 2 of 3 SEEDED attempts got through; one scored 10 with Berlin never examined |
 | review sheet | `python3 -m tools.review_sheet` | `out/review_sheet.md` | what the reviewer actually read |
 | the gate | `python3 -m approval.gate --check` | console, and `approval/spent.jsonl` on `--run` | which predicates passed, including the ones that passed |
-| controlled failure | `python3 -m tools.controlled_failure` | [`../reports/controlled-failure.md`](../reports/controlled-failure.md) | P4 passed while P5 failed; refusal `R-BYTES`; restored and re-checked |
-| claim graph | `python3 -m graph.check_claims` | [`../graph/graph.md`](../graph/graph.md) | 18 claims, 1 orphan, 1 claim removed |
+| controlled failure | `python3 -m tools.controlled_failure` | [`../reports/controlled-failure.md`](../reports/controlled-failure.md) | **only once that file exists.** Until then the behaviour is pinned by a unit test over a constructed proposal, which is not the run. APPROVAL.md §10 |
+| claim graph | `python3 -m graph.check_claims` | [`../graph/graph.md`](../graph/graph.md) | 18 claims, 1 orphan, 1 claim removed. What "supported" means there is narrower than it looks: see `../graph/graph.md`'s own note |
 | link check | `python3 -m packet.linkcheck` | [`../reports/linkcheck.md`](../reports/linkcheck.md) | every cross-document link opened and its target's text confirmed |
 
 ## Evidence inherited, not re-derived
@@ -36,6 +36,13 @@ rests on them, each recheckable from that folder:
 
 `G4_location` stopping only 2 postings out of 452 is the number that should have been
 read as a symptom in JS4 and was read as a statistic.
+
+The 2026-11-11 corpus is 452 postings across four boards: `ashby:ramp` 177,
+`greenhouse:reddit` 157, `lever:spotify` 85, `ashby:linear` 33. Only the first and third
+are in the proposal's scope. Across both capture days the distinct count is **475**, not
+615: 163 and 452 overlap by 140. A review on 2026-12-13 (finding 12) caught 615 in
+`../REGISTER.md` §4.1, where an inflated count is least defensible because that section
+is about people whose words are here without their agreement.
 
 ## What none of this establishes
 

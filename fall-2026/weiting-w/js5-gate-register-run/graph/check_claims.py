@@ -91,6 +91,10 @@ def main() -> int:
         f"- judgements that evidence cannot support (`stated-by-me`): "
         f"**{len(judgements)}** — {', '.join(r['id'] for r in judgements)}",
         "",
+        "## What \"supported\" means here",
+        "",
+        data.get("what_supported_means", ""),
+        "",
         "| id | kind | claim | evidence | status |",
         "|---|---|---|---|---|",
     ]

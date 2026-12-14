@@ -186,3 +186,63 @@ def test_the_current_proposal_is_inside_the_attention_budget():
         pytest.skip("proposal/proposal.json has not been built yet")
     items = json.loads(path.read_text())["items"]
     assert len(items) <= gate.ATTENTION_BUDGET
+
+
+# --- the drift detector that was claimed and did not exist ----------------------
+
+def test_js5_location_rule_agrees_with_js3s_own_rule():
+    """`proposal/build.py` says the two copies "must be kept in step by hand, and
+    tests/test_findings.py is what notices if they drift". A read-only review on
+    2026-12-13 (finding 11) checked and found no such test anywhere in `tests/`. A
+    documented safeguard standing in for an absent one is the same substitution the
+    review found in REGISTER.md section 3.1, so this is the test the docstring named.
+
+    It compares JS5's single copy against JS3's rule as reached through the gate, over
+    locations chosen to hit each branch: an exact match, a substring match, a
+    non-match, remote with and without a country, and empty.
+    """
+    from proposal.build import _location_passes_g4
+
+    locations = [
+        "New York, NY", "New York, NY (HQ)", "nyc", "Boston", "Massachusetts",
+        "Stockholm", "London", "Berlin, Germany", "Singapore", "Amsterdam",
+        "Remote - United States", "Remote", "Remote (EMEA)", "",
+        "Multiple locations", "EMEA", "San Francisco", "united states",
+    ]
+
+    disagreements = []
+    for location in locations:
+        mine = _location_passes_g4(location)
+        # JS3's answer, obtained by giving G4 a posting it will actually reach:
+        # job_family in target_job_families means G3 passes and G4 runs.
+        posting = _posting(location=location, job_family="Software Engineering")
+        verdict = inherited_rule.judge(posting.for_rule(), PERSONA)
+        theirs = verdict["gate_failed"] != "G4_location"
+        if mine != theirs:
+            disagreements.append((location, mine, theirs))
+
+    assert disagreements == [], (
+        "JS5's location rule and JS3's have drifted: "
+        + "; ".join(f"{loc!r}: JS5 says {m}, JS3 says {t}"
+                    for loc, m, t in disagreements)
+    )
+
+
+def test_the_drift_test_would_notice_a_drift():
+    """The other column. A comparison that can only ever agree is not a comparison.
+
+    This plants a disagreement by asking JS5's rule about a location the persona does
+    not allow and asserting that JS3 refuses it too, so the mechanism above is shown
+    to be capable of reporting a difference rather than merely passing.
+    """
+    from proposal.build import _location_passes_g4
+
+    assert _location_passes_g4("Berlin, Germany") is False
+    posting = _posting(location="Berlin, Germany", job_family="Software Engineering")
+    assert inherited_rule.judge(posting.for_rule(), PERSONA)["gate_failed"] \
+        == "G4_location"
+
+    # And a location both accept, so the test above is not passing on all-False.
+    assert _location_passes_g4("New York, NY") is True
+    ok = _posting(location="New York, NY", job_family="Software Engineering")
+    assert inherited_rule.judge(ok.for_rule(), PERSONA)["gate_failed"] is None

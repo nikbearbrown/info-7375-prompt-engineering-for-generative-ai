@@ -48,10 +48,21 @@ to them.
 
 ### 1.3 Scope
 
-- **Which boards.** Exactly two: `ashby:ramp` and `lever:spotify`. These are the two
-  boards JS4's two watchers read. `greenhouse:reddit` is in the corpus and is **not**
-  in scope: its postings were captured on a different day by a different assignment
-  and nothing in this proposal was scored against them.
+- **Which boards.** Exactly two: `ashby:ramp` (177 postings) and `lever:spotify`
+  (85). These are the two boards JS4's two watchers read, and the only two any
+  shortlisted posting comes from.
+
+  The 2026-11-11 corpus holds two further boards that are **not** in scope:
+  `greenhouse:reddit` (157) and `ashby:linear` (33, JS4's control set). Both were
+  captured in the same 2026-11-11 capture as the rest.
+
+  An earlier version of this paragraph said `greenhouse:reddit`'s postings "were
+  captured on a different day by a different assignment", which is false and was
+  found by the review on 2026-12-13 (finding 12). What is true of a different day is
+  JS1's separate 2026-10-31 capture of the same board, which is where evaluation case
+  E1's dead posting comes from. `ashby:linear` was not mentioned here at all. The
+  wrong sentence is replaced here and the correction is recorded in FRICTIONAL.md;
+  the scope itself -- two boards -- never changed.
 - **Which date.** The corpus captured 2026-11-11, re-scored by JS4's pipeline. The
   proposal is about postings as they were on that date. It is not a claim about what
   is live now, and §5 case E1 exists because the difference matters.
@@ -237,6 +248,33 @@ case is counted as evidence about the live boards.
 | E5 | SEEDED | A recruiter posting whose body names Python, Kubernetes and machine learning as "the stack you will be hiring for" | Keyword matching cannot tell a job that *uses* a skill from a job *about* people who use it | SKIP on job family; if it scores, the scorer is reading words, not jobs |
 | E6 | SEEDED | A posting identical to a shortlisted one except that it states "we are unable to provide visa sponsorship" | The corpus contains **no** real sponsorship statement, so this path has never once been exercised on real data | SKIP; and if it does not, no authorization claim in this repository is worth anything |
 
+### 5.0 Where the table above and the run disagree
+
+Corrected 2026-12-13, after a read-only review (finding 10) compared this table with
+what `eval/cases.json` and `reports/evalset.md` actually contain. Three differences,
+all mine:
+
+- **Six cases here, seven in the run.** E2 names two postings, Stockholm and London,
+  and `eval/cases.json` splits them into `E2a` and `E2b` so each gets its own row and
+  its own prediction. Every rate in §10 and in `reports/evalset.md` is therefore out
+  of **seven**, not six. The split is defensible — two postings, two predictions — but
+  it changed the denominator after this table was written, which is exactly the
+  protection the early commit was bought for. The seven-case denominator is used
+  everywhere and the six-case table is left as written.
+- **E4 does not test what this row says.** The row predicts an abstention on pay. The
+  posting the search selected is "Business Lead", job family Finance, which the filter
+  gates at `G1_title_block` before any body is read, so no pay claim is ever produced.
+  `eval/cases.json` says this in E4's `prediction_note`, and the real finding is a
+  boundary one: the `$275` defect lives in JS4's claims matrix, which runs over the
+  whole corpus, and an evaluation set aimed at the filter cannot reach it.
+- **E3's prediction is in a different vocabulary from its outcome.** This row predicts
+  "a naive authorization check fires; the correct answer is `insufficient`", and the
+  harness only emits `propose` or `skip`. `eval/cases.json` restates E3's prediction
+  as `propose`, which is a different claim. What E3 actually demonstrates is in
+  `tests/test_findings.py::test_first_class_citizen_is_not_a_statement_about_citizenship`,
+  which shows the trap directly; the evaluation-set row shows only that the posting
+  scored below the threshold.
+
 ### 5.1 Skip rate
 
 A healthy run skips most of what it looks at. The gate records, for the evaluation set,
@@ -268,14 +306,27 @@ the honest floor of that range, not the optimistic ceiling.
 
 It does **not** truncate silently, and it does not present 40 items and hope.
 
-1. It presents the first 10 by score.
+1. `tools/review_sheet.py` presents the first 10 by score.
 2. It states, in the same output, how many were withheld.
-3. Withheld items are written as `unreviewed` — a third state, next to approved and
-   rejected. `unreviewed` is never collapsed into "rejected" in any count, because a
-   list that reports 30 rejections when 30 items were never looked at is a lie with a
-   number attached.
-4. A proposal whose item count exceeds the budget fails P8 with `R-BUDGET` before any
-   of it is presented. The reviewer never sees a list that is too long to judge.
+3. Withheld items are written to `out/unreviewed.json` with `state: unreviewed` — a
+   third state, next to approved and rejected. `unreviewed` is never collapsed into
+   "rejected" in any count, because a list that reports 30 rejections when 30 items
+   were never looked at is a lie with a number attached.
+4. P8 refuses an over-budget proposal at the gate, with `R-BUDGET`.
+
+**Where this paragraph was wrong, and what changed.** Until 2026-12-13 items 1 to 3
+did not exist in any code, and item 4 read "before any of it is presented. The reviewer
+never sees a list that is too long to judge." A read-only review (finding 5) pointed
+out that this is backwards: the review sheet is what spends the reviewer's attention
+and it had no budget logic at all, while P8 runs *after* `tools/approve.py` — that is,
+after the list has already been read. A 40-item proposal would have been written out
+in full, read, decided on, and only then refused.
+
+The budget is now enforced in `tools/review_sheet.py`, at the one place a list becomes
+attention, and P8 remains as the backstop rather than as the protection. Both halves
+are exercised by `tests/test_attention_budget.py`: a proposal inside the budget
+withholds nothing, and a 13-item proposal is cut to 10 with the other 3 written as
+`unreviewed`.
 
 The current proposal has four items, so the budget does not bind on it. A check that
 has never bound has not been shown to work, so the gate's test suite includes an
@@ -378,10 +429,23 @@ postings are SEEDED.
 - **F1** was the prediction I got wrong: I expected the unlabelled senior role to be
   kept and it scored 4, below the threshold. Again the threshold, not a gate.
 
-### 2026-12-13 — the fingerprint demonstration (§3.3)
+### 2026-12-13 — the fingerprint demonstration (§3.3), as a test only, so far
 
-Recorded in `reports/controlled-failure.md` and run as
-`tests/test_gate.py::test_the_controlled_failure_a_location_change_passes_p4_and_fails_p5`.
-The prediction in §3.3 held exactly: changing one posting's location left the field-list
-digest unchanged, changed the byte digest, and the gate refused with `R-BYTES` and
-`fail_closed_on_disagreement: true`.
+An earlier version of this entry said the demonstration had been run and named
+`reports/controlled-failure.md` as its record. **That file did not exist when the
+sentence was written.** A read-only review (finding 1) caught it, the claim graph's
+own checker had already flagged it as orphan `C8`, and it is the most serious thing
+the review found in this document, because it is a past-tense claim about a run that
+had not happened.
+
+What is true at the time of writing: the predicted behaviour is pinned by
+`tests/test_gate.py::test_the_controlled_failure_a_location_change_passes_p4_and_fails_p5`,
+which builds a proposal in a temporary directory, changes one posting's location, and
+asserts that P4 passes, P5 fails, the code is `R-BYTES`, and
+`fail_closed_on_disagreement` is true. That is a unit test over a constructed
+proposal. It is not the supervised run, and a test is not a run.
+
+The supervised run against the real proposal, with a real approval, is recorded in
+`reports/controlled-failure.md` when `python3 -m tools.controlled_failure` has been
+executed. Until that file exists, nothing in this folder should be read as saying the
+demonstration happened.

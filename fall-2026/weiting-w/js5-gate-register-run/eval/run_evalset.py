@@ -48,14 +48,16 @@ def _posting(case: dict) -> Posting:
     )
 
 
-def _location_allowed(location: str) -> bool:
-    """What G4 would answer, asked directly. Not what the pipeline asked it."""
-    loc = (location or "").casefold()
-    if "remote" in loc and not PERSONA["remote_ok"]:
-        return False
-    return any(phrase in loc for phrase in PERSONA["locations_ok"]) or (
-        "remote" in loc and any(p in loc for p in PERSONA["locations_ok"])
-    )
+#: What G4 would answer, asked directly rather than reached by accident.
+#:
+#: This used to be a second copy of the rule in this file. A read-only review on
+#: 2026-12-13 (finding 11) found that the copy had dropped the `remote_ok` clause and
+#: grown a disjunct that could never change the result -- dead code shaped like remote
+#: handling -- so this column could report "would pass G4: yes" for a posting G4
+#: rejects. There is now one copy in JS5, in proposal/build.py, imported here, and
+#: tests/test_findings.py compares it against JS3's own rule over a table of locations
+#: rather than merely claiming they are kept in step.
+from proposal.build import _location_passes_g4 as _location_allowed  # noqa: E402
 
 
 def main() -> int:
