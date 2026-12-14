@@ -24,6 +24,7 @@
 | after the review fixes: `python -m sf.loop --proposer heuristic --run-id run-20261214-heuristic-v2`, then propose and evaluate | identical suite and scorecard; fingerprint v2 `91c1a3372056`; evaluation identical (1/8) | `out/run-20261214-heuristic-v2/` |
 | `python -m unittest discover -s tests -t .` after the round-2 fixes | 64 tests, OK | `out/evidence/tests.txt` |
 | `python -m sf.evaluate out/run-20261214-heuristic-v2 --seeds 10` | 16/16 faults detectable; held-out 1/8 on every seed; pitch targets NOT met (12.5% against ≥ 83.3%; false alarms 42.9% against ≤ 5%); re-run after the round-2 fixes with the same numbers | `out/run-20261214-heuristic-v2/eval/report.md` |
+| `python -m sf.evaluate out/run-20261214-heuristic-v2 --seeds 10 --baseline suites/atharva.json` (run by Atharva) | baseline 4/8 held-out faults, 0 noisy; generated 1/8, 3 noisy; "no worse than baseline" NOT met | `out/run-20261214-heuristic-v2/eval/report.md`, `result.json` |
 | `python -m sf.explain out/run-20261214-heuristic-v2` | clean row and faulted row for each of 16 faults, with oracle counts | `out/run-20261214-heuristic-v2/explain.md` |
 | `sf.export` + `dbt build` in a scratch copy, **fixture approval** | dev PASS=8; held-out ERROR=3 (the same 3 tests) | `out/evidence/dbt-crosscheck-heuristic.txt` |
 

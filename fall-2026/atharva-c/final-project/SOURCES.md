@@ -19,7 +19,7 @@
 | `sf/` code, `tests/`, `data/make_data.py`, `faults/catalogue.json`, `evalset/failcases/` | wrote all of it | *TODO-ATHARVA: what you reviewed or changed* |
 | CONTRACT, PREMORTEM, packet, CONTROLLED_FAILURE, SIGNOFF and DRIVERS_SEAT structure, DEMO script, this file | drafted, with `TODO-ATHARVA` marking what is yours to confirm or write | *TODO-ATHARVA* |
 | `faults/oracles.json` (one detectability oracle per fault), `sf/explain.py`, `--seeds`, `--baseline` | wrote all of it, after the film feedback; tests first (`29efd5a`) | *TODO-ATHARVA: check each oracle against its fault* |
-| Person-written baseline suite (`suites/atharva.json`) | nothing; it must be yours | *TODO-ATHARVA* |
+| Person-written baseline suite (`suites/atharva.json`) | did not choose any test, column, bound or rationale. Translated six of Atharva's expressions into the equivalent `accepted_values`/`range` form (the expression allow-list has no `in` or quotes), suggested the dev-only diagnostic queries, offered tolerance options for the fare-sum test and applied the one Atharva chose (B, `<= 4.5`). Suggested an option A that broke the 300-character limit; it was rejected by the validator and withdrawn. | the 8 tests, bounds and rationales; the fare-sum investigation on dev and the choice of B. *TODO-ATHARVA: confirm or correct* |
 | Audit predictions | Claude's set in `review/PREDICTIONS.md` | *TODO-ATHARVA: yours* |
 | Review findings | a separate Claude subagent with fresh context (`review/findings.md`) | rulings: *TODO-ATHARVA* |
 | Approval, recovery, decision, stranger run, recording | — | *TODO-ATHARVA* |

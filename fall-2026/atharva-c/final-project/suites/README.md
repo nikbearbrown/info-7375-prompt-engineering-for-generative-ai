@@ -19,4 +19,4 @@ python -m sf.evaluate out/run-20261214-heuristic-v2 --seeds 10 --baseline suites
 
 The report adds a "baseline caught" column and the pitch target "no worse than the person-written suite".
 
-*Status: no baseline suite yet (TODO-ATHARVA).*
+*Status: `suites/atharva.json`, 8 tests, written by Atharva and committed in `2aeb77b` before the comparison. On held-out data it caught 4/8 faults with 0 false alarms; the generated v2 suite caught 1/8 (`c041d3c`). The baseline was scored on seed 0 only.*
