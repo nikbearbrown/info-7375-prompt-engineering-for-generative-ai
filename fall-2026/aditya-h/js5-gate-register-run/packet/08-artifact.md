@@ -13,7 +13,7 @@ Every number below is a claim traced in [CLAIMS.md](../CLAIMS.md) <!--says: Clai
 - **C10:** changing one posting's title voids the real approval.
 
 ## After the audit (gate v2)
-- **C4b:** evaluation set v2 evaluated **28**. The **23/23** expected skips still pass, and **5 real Anthropic PM postings** that v1 proposed as a sponsorship "yes" are now escalated as **conditional**.
+- **C4b:** evaluation set v2 evaluated **28**. The **23/23** expected skips still pass, and **5 real Anthropic PM postings** that gate v1's triage passed as a sponsorship "yes" are now escalated as **conditional**.
 - **C12, C13:** the recovery proposal from a fresh collection (19:37) had **6** items, **all escalated**. Aditya refused 1, deferred 1 and escalated 4, so the gate approved **nothing**, and **nothing was acted on**.
 
 **Removed:** "the agent is right about 95% of the time" had no record ([orphan](../CLAIMS.md) <!--says: orphan claim-->).

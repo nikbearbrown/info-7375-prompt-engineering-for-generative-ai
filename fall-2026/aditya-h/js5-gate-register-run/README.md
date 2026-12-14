@@ -104,7 +104,7 @@ What each one does:
   - the predictions;
   - judging all 10 audit findings;
   - the decision and the transfer reflection.
-- **Tests written before the code:** committed before the implementation (`921216c5` before `96ce621d`). The v2 tests were written before the v2 code (they failed first in the session; same commit `b18db0f8`).
+- **Tests written before the code:** committed before the implementation (`921216c5` before `96ce621d`). The v2 tests were written before the v2 code (they failed first in the session; same commit `b18db0f8`, so this is shown only by the session, not provable from the repo).
 - **By recomputation:** `claims.py`, `linkcheck.py`, `gate_demo.py`.
 - **With Claude's help:** all the code, the drafts, the runs; the audit (a Claude subagent); the Gap Account draft.
 

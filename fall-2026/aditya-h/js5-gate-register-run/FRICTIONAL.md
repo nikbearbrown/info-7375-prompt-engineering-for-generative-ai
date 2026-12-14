@@ -23,7 +23,7 @@
 - Liveness shares a parser with the proposal.
 - Site terms aren't reviewed in detail.
 - The escalated items are still open: nobody has asked the recruiters.
-- The two act records written before the final fix store absolute local paths (`/Users/…`). Later records are relative. I left them unaltered as run evidence.
+- The v2 act record (`runs/20261214T003751Z/act-proposal-batch1.json`) stores absolute local paths (`/Users/…`), written before the final path fix. I left it unaltered as run evidence.
 
 ## Part 2 — My reflections (Aditya)
 
