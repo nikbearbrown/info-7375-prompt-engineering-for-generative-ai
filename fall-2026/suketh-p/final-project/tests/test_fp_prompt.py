@@ -26,6 +26,15 @@ FP2_LINE = ('  A heading that describes the applicant the team hopes for, such a
             'you" or "Your background might look something like", is not a preference: record its lines as '
             '"required", or as "either_or" when they offer alternatives.')
 
+# fp-2, the prompt D2 (2026-12-14-dev-3) used (eval/DEV-2.md), and fp-3's lines on experience asked for
+# without a number, after the student's "Build it" (2026-12-14; eval/PROMPT-LOG.md).
+FP2_SHA256 = "01eada6c79bf40ecf7e5607f7b724d98cf20e0084c530c5dd530a6c8e4df4631"
+FP3_YEARS_LINE = ("    - years (a number): the number of years asked for. Leave it out when the posting asks for a kind "
+                  "of experience without a number.")
+FP3_NEEDS_LINE = "    A required or preferred experience record needs years or a field."
+FP3_AMOUNT_LINE = ('    When the posting asks for an amount of experience without a number, such as "deep", '
+                   '"significant", "strong", "extensive" or "proven" experience, abstain: the amount is unclear.')
+
 
 def posting(description, *, title="Machine Learning Engineer", location="New York, NY", board="greenhouse/simulated",
             key="4012345"):
@@ -147,7 +156,7 @@ class StableTest(unittest.TestCase):
         self.assertEqual(version_sha256(), version_sha256())
 
     def test_version_sha256_changes_with_the_wording(self):
-        self.assertEqual(PROMPT_VERSION, "fp-2")
+        self.assertEqual(PROMPT_VERSION, "fp-3")
         before = version_sha256()
         self.assertRegex(before, r"\A[0-9a-f]{64}\Z")
         with mock.patch.object(prompt, "USER_TEMPLATE", USER_TEMPLATE.replace("Read the posting", "Read this posting")):
@@ -194,6 +203,17 @@ class SystemPromptTest(unittest.TestCase):
         last_strength = next(i for i, line in enumerate(lines) if line.startswith('  - "not_stated": '))
         self.assertEqual(lines.index(FP2_LINE), last_strength + 1)
         self.assertNotEqual(version_sha256(), FP1_SHA256)
+
+    def test_fp3_a_kind_of_experience_needs_no_number(self):
+        # D2's lesson (eval/DEV-2.md): fp-2 let an experience record stand only with years, so a line asking for a
+        # kind of experience with no number was abstained on and went to a person. The new lines follow
+        # experience's keys, and the prompt's hash moves off fp-1's and fp-2's.
+        lines = system_prompt().splitlines()
+        self.assertIn(FP3_YEARS_LINE, lines)
+        field = lines.index("    - field (text): the kind of experience, in the posting's words.")
+        self.assertEqual(lines[field + 1:field + 3], [FP3_NEEDS_LINE, FP3_AMOUNT_LINE])
+        self.assertNotIn("    A required or preferred experience record needs years.", lines)
+        self.assertNotIn(version_sha256(), (FP1_SHA256, FP2_SHA256))
 
     def test_background_is_not_in_the_prompt(self):
         background = json.loads((ROOT / "persona" / "alex_background.json").read_text(encoding="utf-8"))["background"]

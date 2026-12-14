@@ -110,6 +110,39 @@ class ExperienceTest(DecideTestCase):
                 self.assertOutcome({"experience": experience(2, field=field)}, "worth a look", field_rules=None)
 
 
+class ExperienceFieldTest(DecideTestCase):
+    """fp-3 (2026-12-14, the student's "Build it"): a kind of experience asked for with no number of
+    years is compared on its field alone, by the student's answer 2c when Alex's background does not
+    name it. "or" in an experience field means any one part is enough (Claude Code's reading)."""
+
+    def kind(self, field):
+        return {"experience": rec("experience", {"field": field})}
+
+    def test_a_kind_without_years_is_compared_on_its_field(self):
+        self.assertOutcome(self.kind("data infrastructure"), "worth a look", field_rules=rules("needs a person"))
+        self.assertOutcome(self.kind("frontend development"), "needs a person", field_rules=rules("needs a person"))
+
+    def test_or_means_any_one_is_enough(self):
+        result = self.assertOutcome(self.kind("large-scale backend systems or infrastructure"), "worth a look",
+                                    field_rules=rules("needs a person"))
+        self.assertIn("'infrastructure'", result["reasons"][0])
+
+    def test_or_with_no_part_alex_names_follows_answer_2c(self):
+        self.assertOutcome(self.kind("frontend or mobile development"), "needs a person",
+                           field_rules=rules("needs a person"))
+
+    def test_years_still_decide_beside_an_or(self):
+        self.assertOutcome({"experience": experience(4, "any", field="ML or data")}, "ruled out")
+
+    def test_field_alternatives_split_only_where_or_stands_alone(self):
+        self.assertEqual(decide.field_alternatives("backend systems or infrastructure"),
+                         ["backend systems", "infrastructure"])
+        self.assertEqual(decide.field_alternatives("ML, data, or infrastructure"), ["ML", "data", "infrastructure"])
+        for field in ("information for platform work", "Python, Go and Rust"):
+            with self.subTest(field=field):
+                self.assertEqual(decide.field_alternatives(field), [field])
+
+
 class EducationTest(DecideTestCase):
     def test_degree_field_cases_follow_the_table(self):
         cases = (education("BS", "Computer Science, Engineering, or a related field"),

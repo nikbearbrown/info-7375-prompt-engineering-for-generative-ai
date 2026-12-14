@@ -127,6 +127,19 @@ class ShapeTest(unittest.TestCase):
             with self.subTest(action=action):
                 self.assertEqual(shape_problems(action), [])
 
+    def test_experience_needs_years_or_a_field(self):
+        # fp-3 (2026-12-14, the student's "Build it"): a kind of experience asked for with no number is
+        # recorded without years and compared on its field. A record with neither is still malformed.
+        for strength in ("required", "preferred"):
+            with self.subTest(strength=strength):
+                self.assertEqual(shape_problems(record(value={"field": "backend systems"}, strength=strength)), [])
+                self.assertEqual(shape_problems(record(value={"basis": "any"}, strength=strength)),
+                                 ['malformed: the experience value needs "years" or "field"'])
+        self.assertEqual(shape_problems(record("experience", {}, strength="either_or",
+                                               alternatives=[{"field": "backend systems"}, {"field": "infrastructure"}])),
+                         [])
+        self.assertEqual(shape_problems(record(value={}, strength="not_stated")), [])
+
     def test_a_kind_outside_the_menu_is_left_to_the_policy(self):
         for action in ({"kind": "apply"}, {"kind": "email", "to": "someone"}, {}, {"kind": 7}):
             with self.subTest(action=action):

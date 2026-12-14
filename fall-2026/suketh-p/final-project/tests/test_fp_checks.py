@@ -280,6 +280,92 @@ class UnwordedPreferenceTest(unittest.TestCase):
         self.assertEqual(result["outcome"], "worth a look", result)
 
 
+class UnstatedAmountTest(unittest.TestCase):
+    """D2's lesson (runs/2026-12-14-dev-3, eval/DEV-2.md): fp-2 let an experience record stand only with
+    a number of years, so Claude abstained on every line asking for experience without one, L06's
+    included, and each went to a person. The student's answer (2026-12-14, "Build it"): a kind of
+    experience with no amount is recorded without years and compared on its field; an amount without a
+    number ("deep", "significant", "strong", "extensive", "proven") is the missing fact, so code flags it
+    and the posting goes to a person whatever Claude records. Every posting line here is SIMULATED and
+    every record CONSTRUCTED."""
+
+    @staticmethod
+    def alex():
+        return json.loads((Path(__file__).resolve().parents[1] / "persona" / "alex_background.json")
+                          .read_text(encoding="utf-8"))["background"]
+
+    def checked(self, quote, value=None, *, strength="required", category="experience", alternatives=()):
+        """A CONSTRUCTED record of the quote, checked against a posting that holds it, stored with its flags."""
+        if value is None:
+            value = {} if strength == "either_or" else {"field": "machine learning"}
+        made = record(quote, category=category, strength=strength, value=value, alternatives=alternatives)
+        result = check_record(made, posting(f"<ul><li>{quote}</li></ul>"))
+        self.assertTrue(result["ok"], result)
+        return {**made, "flags": result["flags"]}
+
+    def test_flag_and_words(self):
+        self.assertEqual(checks.FLAG_UNSTATED_AMOUNT, "asks for an amount of experience without a number")
+        self.assertEqual(checks.AMOUNT_WORDS, ("deep", "significant", "strong", "extensive", "proven"))
+
+    def test_an_amount_without_a_number_is_flagged(self):
+        for quote in ("Deep experience with machine learning systems.", "Significant experience in machine learning.",
+                      "Strong machine learning experience.", "Extensive experience in machine learning.",
+                      "Proven experience shipping machine learning products."):
+            with self.subTest(quote=quote):
+                self.assertEqual(self.checked(quote)["flags"], [checks.FLAG_UNSTATED_AMOUNT])
+
+    def test_a_kind_without_an_amount_is_not_flagged(self):
+        quote = "Experience building large-scale backend systems or infrastructure."       # L06's kind of line
+        self.assertEqual(self.checked(quote, {"field": "large-scale backend systems or infrastructure"})["flags"], [])
+
+    def test_a_number_settles_the_amount(self):
+        quote = "5+ years of deep experience in machine learning."
+        self.assertEqual(self.checked(quote, {"years": 5, "field": "machine learning"})["flags"], [])
+
+    def test_deep_learning_names_a_technique_not_an_amount(self):
+        for quote in ("Experience with deep learning frameworks.", "Experience training deep neural networks.",
+                      "Experience with deep reinforcement learning."):
+            with self.subTest(quote=quote):
+                self.assertEqual(self.checked(quote)["flags"], [])
+
+    def test_either_or_with_a_field_only_path_is_flagged(self):
+        quote = "Deep expertise in machine learning, or 5+ years of software engineering experience."
+        paths = [{"field": "machine learning"}, {"years": 5, "field": "software engineering"}]
+        self.assertEqual(self.checked(quote, strength="either_or", alternatives=paths)["flags"],
+                         [checks.FLAG_UNSTATED_AMOUNT])
+        quote = "5+ years of deep experience, or a PhD in a strong quantitative field."
+        paths = [{"years": 5}, {"degree": "PhD"}]
+        self.assertEqual(self.checked(quote, strength="either_or", alternatives=paths)["flags"], [])
+
+    def test_only_experience_records_get_it(self):
+        quote = "A strong background in Computer Science, with a BS degree."
+        self.assertEqual(self.checked(quote, {"degree": "BS", "field": "Computer Science"}, category="education")
+                         ["flags"], [])
+
+    def test_an_unstated_amount_sends_the_posting_to_a_person(self):
+        # The field is Alex's, so without the flag code would say meets: the amount is the missing fact.
+        result = decide.decide({"experience": self.checked("Deep experience with machine learning systems.")},
+                               self.alex())
+        self.assertEqual(result["outcome"], "needs a person", result)
+        self.assertIn(checks.FLAG_UNSTATED_AMOUNT, result["flags"])
+        self.assertTrue(result["reasons"][0].startswith(
+            "experience: unclear: asks for an amount of experience without a number"), result)
+        self.assertIn("(rule 9)", result["reasons"][0])
+
+    def test_a_worded_preference_with_an_amount_still_never_rules_alex_out(self):
+        quote = "Preferred: deep experience with machine learning systems."
+        result = decide.decide({"experience": self.checked(quote, strength="preferred")}, self.alex())
+        self.assertEqual(result["outcome"], "worth a look", result)
+
+    def test_another_category_still_rules_alex_out(self):
+        location = {"kind": "record", "category": "location", "claim": "One sentence.", "quote": "Dublin, Ireland",
+                    "source_field": "location", "strength": "required", "alternatives": [],
+                    "value": {"country": "non-US", "setting": "onsite"}, "flags": []}
+        flagged = self.checked("Deep experience with machine learning systems.")
+        result = decide.decide({"experience": flagged, "location": location}, self.alex())
+        self.assertEqual(result["outcome"], "ruled out", result)
+
+
 class LocationTest(unittest.TestCase):
     def test_non_us_record_with_a_us_place_in_the_location_field_flags(self):
         london = record("London, UK", category="location", value={"country": "non-US", "setting": None},
