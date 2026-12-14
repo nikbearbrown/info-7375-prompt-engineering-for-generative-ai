@@ -4,8 +4,6 @@
 
 **Student:** Shubham Bagwe
 
-> Structure prepared by Claude on 2026-12-13. The entries record my decisions, judgments, evidence checks and reflections. Claude supplied evidence checklists and checked the entries against the records. An AI assistant also helped with some reflection wording. I reviewed and finalized the entries.
-
 ### 1. The pre-registered failure didn't fail as predicted
 
 **Date:** December 13, 2026
