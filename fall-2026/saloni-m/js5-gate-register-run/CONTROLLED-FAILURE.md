@@ -34,25 +34,26 @@ python3 scripts/controlled_failure.py out/approvals/<my approval record>.json
 ## 1. Prediction (mine, committed before the trigger)
 
 <!-- PREDICTION START -->
-SALONI-WRITES: in your own words, 4–6 sentences: what you expect the naive path to report, what you
-expect A9 to do, whether you expect anything to be written to out/tracker/, and one thing you are not
-sure about (for example: will the other seven items still be exported?).
+
+I expect the naive export to treat all four approved postings as valid because it relies on the approval and the earlier liveness records. It may therefore report that all four postings are ready to be exported, even if one has since closed. I expect A9 to independently re-fetch the postings, detect the simulated 404, and stop the export for the entire approval. I do not expect anything to be written to `out/tracker/` because the checked export should follow an all-or-nothing approach. I am not sure whether the naive path will explicitly report all four postings as live or simply export them without checking. I also want to see whether the failure record clearly distinguishes what the naive path reported from what A9 independently verified.
+
 <!-- PREDICTION END -->
 
 ## 2. What happened (copied from `out/failure/casebook-*.json` after the run)
 
-| casebook field | record |
-|---|---|
-| 1. prediction | §1, commit: |
-| 2. input | |
-| 3. action | `python3 -m js5.act export <approval>` |
-| 4. system-reported outcome (naive path) | |
-| 5. independently observed outcome (A9) | |
-| 6. gap | |
+| casebook field                          | record                                 |
+| --------------------------------------- | -------------------------------------- |
+| 1. prediction                           | §1, commit:                            |
+| 2. input                                |                                        |
+| 3. action                               | `python3 -m js5.act export <approval>` |
+| 4. system-reported outcome (naive path) |                                        |
+| 5. independently observed outcome (A9)  |                                        |
+| 6. gap                                  |                                        |
 
 ## 3. Review and recovery (mine)
 
 SALONI-WRITES:
+
 - **Containment:** was anything written to the tracker? (field 5, `tracker_written`)
 - **Was "all or nothing" right?** APPROVAL.md §4 says one failed item stops the whole approval. Do
   you keep that, or should the other items survive? Give your reason.
@@ -62,9 +63,9 @@ SALONI-WRITES:
 
 ## 4. The recovery, checked
 
-| step | record |
-|---|---|
+| step                                   | record                            |
+| -------------------------------------- | --------------------------------- |
 | re-proposal without the closed posting | `out/proposals/…` (fingerprint …) |
-| my decision on it | `out/approvals/…` |
-| export, with A9 | `out/act/exported-…json` |
-| compared with the failure | |
+| my decision on it                      | `out/approvals/…`                 |
+| export, with A9                        | `out/act/exported-…json`          |
+| compared with the failure              |                                   |
