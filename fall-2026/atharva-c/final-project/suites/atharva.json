@@ -1,0 +1,93 @@
+{
+  "name": "atharva_baseline",
+  "tests": [
+    {
+      "id": "vendorid_valid_codes",
+      "type": "accepted_values",
+      "column": "VendorID",
+      "values": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "error_if": 0,
+      "rationale": "TLC data dictionary restricts VendorID to known provider codes; strict 0 tolerance."
+    },
+    {
+      "id": "ratecodeid_valid_or_null",
+      "type": "accepted_values",
+      "column": "RatecodeID",
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        99
+      ],
+      "error_if": 0,
+      "rationale": "Allows null on unpopulated rows while catching invalid rate codes outside TLC dictionary values."
+    },
+    {
+      "id": "payment_type_valid_codes",
+      "type": "accepted_values",
+      "column": "payment_type",
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "error_if": 0,
+      "rationale": "Restricts payment_type to valid TLC codes including 0 for flex-fare trips."
+    },
+    {
+      "id": "store_and_fwd_flag_valid",
+      "type": "accepted_values",
+      "column": "store_and_fwd_flag",
+      "values": [
+        "Y",
+        "N"
+      ],
+      "error_if": 0,
+      "rationale": "Flag must be Y, N, or null when missing on certain vendor records."
+    },
+    {
+      "id": "passenger_count_reasonable",
+      "type": "range",
+      "column": "passenger_count",
+      "min": 0,
+      "max": 9,
+      "error_if": 0,
+      "rationale": "Permits known clean-slice nulls per DATA.md while rejecting negative or impossible passenger counts."
+    },
+    {
+      "id": "trip_distance_non_negative",
+      "type": "range",
+      "column": "trip_distance",
+      "min": 0,
+      "max": 500,
+      "error_if": 0,
+      "rationale": "Catches negative distances and extreme odometer glitches above 500 miles."
+    },
+    {
+      "id": "fare_and_total_consistency",
+      "type": "expression",
+      "expr": "abs(total_amount - (fare_amount + extra + mta_tax + tip_amount + tolls_amount + improvement_surcharge + coalesce(congestion_surcharge, 0) + coalesce(Airport_fee, 0))) <= 4.5",
+      "error_if": 5,
+      "rationale": "Cross-column sum check for shuffled or altered fares; allows error_if=5 for minor rounding or refund edge cases on clean data."
+    },
+    {
+      "id": "dropoff_after_pickup",
+      "type": "expression",
+      "expr": "epoch(tpep_dropoff_datetime) >= epoch(tpep_pickup_datetime)",
+      "error_if": 2,
+      "rationale": "Enforces chronological trip order while setting error_if=2 to absorb the known clean-slice timestamp anomaly noted in DATA.md."
+    }
+  ]
+}
