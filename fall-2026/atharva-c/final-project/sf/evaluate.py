@@ -13,6 +13,7 @@ all faults and over detectable faults. Writes out/<run>/eval*/: result.json, rep
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import statistics
@@ -30,6 +31,39 @@ LEDGER = "out/reserve-ledger.jsonl"
 # The October pitch film's acceptance targets ("at least 15/18 faults", "no more than 5% clean false alarms",
 # "no worse than the authored suite"), applied here to the held-out cell.
 TARGET_CATCH, TARGET_FALSE_ALARM = 15 / 18, 0.05
+
+
+class BaselineError(ValueError):
+    """A --baseline suite that cannot be compared fairly (round 2, findings 1-3)."""
+
+
+def check_baseline(specs, cols: dict) -> list:
+    """Validate a person-written suite: every spec valid, at least one test, unique ids."""
+    if not isinstance(specs, list) or not specs:
+        raise BaselineError("the baseline suite is empty: nothing to compare against")
+    try:
+        out = [SP.validate(t, cols) for t in specs]
+    except SP.SpecError as e:
+        raise BaselineError(f"invalid baseline test: {e}") from e
+    ids = [t["id"] for t in out]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup:
+        raise BaselineError(f"duplicate test ids in the baseline: {', '.join(dup)}")
+    return out
+
+
+def load_baseline(pol: Policy, path, cols: dict):
+    """Read, validate and hash a baseline file. Files under out/ (generated suites) are refused."""
+    real = pol.check_read(path)
+    if real.is_relative_to((pol.root / "out").resolve()):
+        raise BaselineError(f"{path}: files under out/ are generated, not a person-written baseline")
+    raw = real.read_bytes()
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as e:
+        raise BaselineError(f"{path}: not JSON ({e})") from e
+    specs = data.get("tests") if isinstance(data, dict) else data
+    return check_baseline(specs, cols), hashlib.sha256(raw).hexdigest()
 
 
 def wilson(k: int, n: int, z: float = 1.96):
@@ -89,54 +123,71 @@ def evaluate(root: Path, suite: list, other: str = "heldout", seeds: int = 1, ba
     cat, oracles = F.catalogue(pol), F.oracles(pol)
     res = {"suite_size": len(suite), "other_slice": other, "seeds": seeds,
            **run_cells(sb, suite, other, cat, oracles, 0, "s")}
-    spread = {k: [res[k]["caught"]] for k in ("dev_faults_on_dev", "heldout_faults_on_other", "dev_faults_on_other")}
-    per_fault = {fid: int(p["caught"]) for k in spread for fid, p in res[k]["faults"].items() if k != "dev_faults_on_other"}
-    for s in range(1, seeds):
-        r = run_cells(sb, suite, other, cat, oracles, s, "s")
-        for k in spread:
+    if baseline is not None:          # checked before any scoring (round 2, finding 1)
+        baseline = check_baseline(baseline, sb.columns("dev"))
+    cells = ("dev_faults_on_dev", "heldout_faults_on_other", "dev_faults_on_other")
+    spread = {k: [] for k in cells}
+    # Per fault, how many seeds it was caught on, kept per cell (round 2, finding 7).
+    per_fault = {k: {} for k in ("dev_faults_on_dev", "heldout_faults_on_other")}
+    # Faults whose oracle did not show them detectable on at least one seed (round 2, finding 8).
+    undetected = {k: set() for k in cells}
+    for s in range(seeds):
+        r = res if s == 0 else run_cells(sb, suite, other, cat, oracles, s, "s")
+        for k in cells:
             spread[k].append(r[k]["caught"])
-        for k in ("dev_faults_on_dev", "heldout_faults_on_other"):
+            undetected[k] |= {fid for fid, p in r[k]["faults"].items() if not p["detectable"]}
+        for k in per_fault:
             for fid, p in r[k]["faults"].items():
-                per_fault[fid] += int(p["caught"])
+                per_fault[k][fid] = per_fault[k].get(fid, 0) + int(p["caught"])
     res["seed_spread"] = spread
     res["per_fault_catch_count"] = per_fault
+    res["not_detectable_on_some_seed"] = {k: sorted(v) for k, v in undetected.items()}
     if baseline is not None:
-        cols = sb.columns("dev")
-        b = [SP.validate(t, cols) for t in baseline]
-        res["baseline"] = {"suite_size": len(b), **run_cells(sb, b, other, cat, oracles, 0, "b")}
+        res["baseline"] = {"suite_size": len(baseline), **run_cells(sb, baseline, other, cat, oracles, 0, "b")}
     return res
 
 
-def _cellrow(name, c):
+def _cellrow(name, c, size):
     return (f"| {name} | {c['caught']}/{c['n']} | {c['caught_of_detectable']}/{c['detectable']} | {c['rate_ci95']} | "
-            f"{len(c['noisy'])}/{len(c['counts']) or 0} |")
+            f"{len(c['noisy'])}/{size} |")
 
 
 def report(res: dict, run_id: str, status: str) -> str:
     o = res["other_slice"]
     span = {"heldout": "Jan 11-20", "reserve": "Jan 21-31"}[o]
     a, b, c = res["dev_faults_on_dev"], res["heldout_faults_on_other"], res["dev_faults_on_other"]
+    n = res["suite_size"]
+    need = math.ceil(TARGET_CATCH * b["n"] - 1e-9)
+    noisy = len(b["noisy"])
+    if n:
+        fa = (f"**{noisy / n:.1%} ({noisy}/{n} tests), "
+              f"{'met' if noisy <= TARGET_FALSE_ALARM * n + 1e-9 else 'NOT met'}**.")
+    else:
+        fa = "**not measured (no tests in the suite)**."
     L = [f"# Evaluation of {run_id} ({status})", "",
-         f"Suite of {res['suite_size']} tests. A fault is **caught** when some test fails on the faulted copy **and** "
+         f"Suite of {n} tests{' (no tests: nothing can be caught)' if not n else ''}. A fault is **caught** when some test fails on the faulted copy **and** "
          "passes on the same clean slice; a test that fails on clean rows gets no credit on that slice. "
          "Before scoring, each fault's oracle (`faults/oracles.json`) must pass on the clean slice and fail on the "
          "faulted copy, or the fault is **not shown detectable**.", "",
          "| cell | caught | caught of detectable | 95% Wilson (all) | false alarms: noisy tests / suite |",
          "| :--- | ---: | ---: | :--- | ---: |",
-         _cellrow("dev faults on dev data (tuned on: **not evidence**)", a),
-         _cellrow(f"dev faults on {o} data ({span}): data shift", c),
-         _cellrow(f"**held-out faults on {o} data ({span}): the generalisation number**", b), "",
+         _cellrow("dev faults on dev data (tuned on: **not evidence**)", a, n),
+         _cellrow(f"dev faults on {o} data ({span}): data shift", c, n),
+         _cellrow(f"**held-out faults on {o} data ({span}): the generalisation number**", b, n), "",
          f"False-alarm denominator: the number of tests in the suite; a test is a false alarm on a slice when it fails "
-         f"on that slice's clean rows ({b['clean_rows']} rows here).", "",
+         f"on that slice's clean rows ({b['clean_rows']} rows here). Under this denominator, adding tests that never fail "
+         "lowers it, so the rate is only meaningful next to the noisy tests named below.", "",
          "## Pitch targets (from the October film), held-out cell", "",
-         f"- Catch at least 15/18 of faults ({TARGET_CATCH:.0%}): **{b['caught']}/{b['n']} = {b['caught'] / b['n']:.0%}, "
-         f"{'met' if b['caught'] / b['n'] >= TARGET_CATCH else 'NOT met'}**.",
-         f"- At most 5% clean false alarms: **{b['false_alarm_rate']:.0%} ({len(b['noisy'])}/{res['suite_size']} tests), "
-         f"{'met' if (b['false_alarm_rate'] or 0) <= TARGET_FALSE_ALARM else 'NOT met'}**."]
+         f"- Catch at least 15/18 of faults ({TARGET_CATCH:.1%}; at least {need}/{b['n']} here): "
+         f"**{b['caught']}/{b['n']} = {b['caught'] / b['n']:.1%}, {'met' if b['caught'] >= need else 'NOT met'}**.",
+         f"- At most 5% clean false alarms: {fa}"]
     if "baseline" in res:
         bb = res["baseline"]["heldout_faults_on_other"]
+        src = (f"; file `{res.get('baseline_file')}`, sha256 `{res['baseline_sha256'][:12]}`"
+               if res.get("baseline_sha256") else "")
         L.append(f"- No worse than the person-written baseline: generated {b['caught']}/{b['n']} vs baseline "
-                 f"{bb['caught']}/{bb['n']}: **{'met' if b['caught'] >= bb['caught'] else 'NOT met'}**.")
+                 f"{bb['caught']}/{bb['n']}: **{'met' if b['caught'] >= bb['caught'] else 'NOT met'}** "
+                 f"(baseline of {res['baseline']['suite_size']} test(s){src}; caught counts only).")
     else:
         L.append("- No worse than the person-written suite: **not measured** (no `--baseline` given).")
     sp = res["seed_spread"]
@@ -147,8 +198,16 @@ def report(res: dict, run_id: str, status: str) -> str:
                         ("heldout_faults_on_other", f"held-out faults on {o}")):
             v = sp[k]
             L.append(f"| {name} | {', '.join(map(str, v))} | {min(v)} | {statistics.median(v)} | {max(v)} |")
-        L += ["", "Per fault, how many seeds it was caught on: " +
-              ", ".join(f"{fid} {n}/{res['seeds']}" for fid, n in res["per_fault_catch_count"].items()) + "."]
+        pf = res["per_fault_catch_count"]
+        L += ["", "Per fault, how many seeds it was caught on:", "",
+              "- dev faults on dev (not evidence): " +
+              ", ".join(f"{fid} {k}/{res['seeds']}" for fid, k in pf["dev_faults_on_dev"].items()) + ".",
+              f"- held-out faults on {o}: " +
+              ", ".join(f"{fid} {k}/{res['seeds']}" for fid, k in pf["heldout_faults_on_other"].items()) + "."]
+    nd = res.get("not_detectable_on_some_seed", {})
+    bad = sorted({fid for v in nd.values() for fid in v})
+    L += ["", f"Detectable on every seed ({res['seeds']}): "
+              f"{'yes, all faults in every cell' if not bad else '**no**: ' + ', '.join(bad)}."]
     L += ["", f"## Noisy on clean {o} data (fails on rows nobody faulted)", ""]
     L += [f"- `{n['id']}`: {n['clean_failing']} failing rows of {b['clean_rows']} (error_if {n['error_if']})"
           for n in b["noisy"]] or ["- none"]
@@ -206,10 +265,13 @@ def main(argv=None) -> int:
     pol = Policy(root, "evaluate")
     prop = json.loads((run / "proposal.json").read_text())
     status = export_status(root, prop)
-    baseline = None
-    if a.baseline:
-        data = json.loads(pol.check_read(a.baseline).read_text())
-        baseline = data["tests"] if isinstance(data, dict) else data
+    baseline = sha = None
+    if a.baseline:                    # validated in full before the reserve ledger is touched (round 2, finding 1)
+        cols = Sandbox({"dev": root / SLICES["dev"]}, pol).columns("dev")
+        try:
+            baseline, sha = load_baseline(pol, a.baseline, cols)
+        except BaselineError as e:
+            ap.error(str(e))
     other = "reserve" if a.reserve else "heldout"
     if a.reserve:
         led = root / LEDGER
@@ -218,10 +280,11 @@ def main(argv=None) -> int:
             print(led.read_text())
             return 3
         guarded_append(pol, led, json.dumps({"at": utc(), "run_id": prop["run_id"], "fingerprint": prop["fingerprint"],
-                                             "status": status, "seeds": a.seeds, "baseline": a.baseline}))
+                                             "status": status, "seeds": a.seeds, "baseline": a.baseline,
+                                             "baseline_sha256": sha}))
     res = evaluate(root, prop["suite"], other, seeds=a.seeds, baseline=baseline)
     res.update({"run_id": prop["run_id"], "fingerprint": prop["fingerprint"], "status": status, "at": utc(),
-                "baseline_file": a.baseline})
+                "baseline_file": a.baseline, "baseline_sha256": sha})
     out = run / ("eval-reserve" if a.reserve else "eval")
     guarded_write(pol, out / "result.json", json.dumps(res, indent=2, default=str) + "\n")
     md = report(res, prop["run_id"], status)
