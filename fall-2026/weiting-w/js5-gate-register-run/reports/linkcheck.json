@@ -1,19 +1,14 @@
 {
   "documents": 10,
+  "files_scanned_for_named_files": 61,
   "links_resolved": 33,
-  "links_failed": 1,
+  "links_failed": 0,
   "assertions_checked": 28,
   "assertions_failed": 0,
-  "failed_links": [
-    {
-      "from": "07-evidence.md",
-      "label": "`../reports/controlled-failure.md`",
-      "target": "../reports/controlled-failure.md",
-      "ok": false,
-      "why": "does not resolve"
-    }
-  ],
+  "named_files_missing": 0,
+  "failed_links": [],
   "failed_assertions": [],
+  "failed_named_files": [],
   "all": {
     "links": [
       {
@@ -188,8 +183,8 @@
         "from": "07-evidence.md",
         "label": "`../reports/controlled-failure.md`",
         "target": "../reports/controlled-failure.md",
-        "ok": false,
-        "why": "does not resolve"
+        "ok": true,
+        "why": "exists"
       },
       {
         "from": "07-evidence.md",

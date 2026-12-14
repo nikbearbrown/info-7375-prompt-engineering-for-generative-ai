@@ -121,6 +121,72 @@ Fixed, with the reason printed next to the commands, and the end-of-sequence ord
 from §4b printed there too so the correct order travels with the instructions rather
 than living only in README.
 
+## 4d. The supervised run produced a report citing a file that has never existed
+
+The run finished exactly as predicted, and then I read the report it wrote instead of
+only its verdict. Two things in it were false:
+
+- §8 said "`AUDIT.md`'s Gap Account says what that is worth." **There is no
+  `AUDIT.md`.** The audit note is `packet/09-audit-note.md`, and the same dead name
+  was also sitting in `REGISTER.md` §2 and in `approval/approvers.txt` — written
+  early, when I expected a top-level audit file, and never updated when the audit note
+  went into the packet instead.
+- §7 said `location` is outside the field list "at fingerprint v1.0" and that moving it
+  in "raises the version to v1.1". Amendment A1 had already raised it to v1.1 hours
+  earlier. The sentence was hard-coded prose in the generator, so it kept asserting a
+  version the code no longer had. It now reads `fp.FINGERPRINT_VERSION`.
+
+The reason none of this was caught is the interesting part: `packet/linkcheck.py` read
+`packet/*.md` and nothing else. A link checker whose blind spot is "every file outside
+one directory" is precisely the kind of check this assignment is about — it had been
+reporting 33 links and 28 citations clean while three documents pointed at a file that
+has never existed.
+
+It now reads every `.md`, `.txt` and `.py` in the folder and resolves every backticked
+filename, with `packet/known_absent.json` holding the names that are referenced on
+purpose — sibling-folder files, files the supervised run produces, names quoted
+*because* they are wrong — each with a reason, so "deliberately absent" is a visible
+declaration rather than a silent exception.
+
+Turning it on surfaced one more thing nobody had noticed: **APPROVAL.md §3.3 promised
+that the fingerprint demonstration would be recorded in
+`reports/fingerprint-demo.txt`, and that file was never created.** The content went
+into `reports/controlled-failure.md`. A broken promise in the specification document,
+made before any code existed, surviving the review and the run, found by a checker
+written to catch a different broken reference.
+
+## 4e. I overwrote a captured record, and then falsified one
+
+Two separate things, in the one file whose entire purpose is to hold captured output
+instead of remembered numbers.
+
+**First, a sync deleted a capture.** `reports/environments.txt` gained its second block
+— the Linux VM on the Mac — by being appended to on the Mac. The next time I pushed the
+folder from the container, the tar overwrote it and block 2 was gone. I had written a
+`cp` guard for exactly this and it did not help, because by then I had also edited the
+file in the container, so the guard preserved the wrong copy. The file sat with blocks
+1 and 3 and no 2, and the numbering said so, and I did not notice.
+
+**Second, a bulk find-and-replace falsified a transcript.** Adding five tests took the
+suite from 63 to 68, and I updated the count across the documents with a
+replace-all. It also rewrote the approver's own pasted macOS output from
+`63 passed, 1 warning in 0.45s` to `68 passed, 1 warning in 0.45s` — a line that is a
+transcription of someone else's terminal. Nobody ran 68 tests on macOS. I caught it by
+grepping the file after the replace rather than by any check, and it is the single
+worst thing I did in this assignment: every other error here is a claim that outran its
+evidence, and this one is a number changed to agree with a claim.
+
+Both are repaired. Each block now carries the count the suite had when that block was
+captured — 68, 61 and 63 — and the file says in its own header that a captured number
+is not mine to update. `SIGNOFF.md` row 9 and `README.md` quote all three rather than
+one, because one number across three captures taken hours apart is the shape of the
+problem.
+
+What should have caught it: nothing in this folder checks that a document's quoted
+figures match the file they are quoted from. The claim graph checks that a cited string
+is present; it cannot notice that a string was edited into presence. That gap is real
+and is not closed.
+
 ## 5. I committed in two repositories and a reviewer read the wrong one
 
 `git am` could not apply my patches on my Mac: another student's file in the repository

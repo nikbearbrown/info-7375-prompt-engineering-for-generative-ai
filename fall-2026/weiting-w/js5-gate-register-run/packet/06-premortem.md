@@ -104,7 +104,8 @@ rather than remembered numbers, and the sign-off's "Checked" table rests on that
 The environments are now three, and the third is the one that matters for the word
 "macOS": x86_64 / Python 3.13.18 in the cloud container, aarch64 / Python 3.10.12 in
 the Linux VM on my Mac, and arm64 / Python 3.14 in macOS's own Terminal, which I ran
-myself. The VM lives on a Mac and is not macOS, and the first version of this entry
+myself. The three captures read 68, 61 and 63 tests, because the suite grew between
+them; `reports/environments.txt` says so rather than quoting one number three times. The VM lives on a Mac and is not macOS, and the first version of this entry
 would have let that pass.
 
 This is the entry I wrote to be careful about exactly this, and it is the entry that got

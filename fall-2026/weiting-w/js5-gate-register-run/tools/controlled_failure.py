@@ -262,21 +262,26 @@ def main() -> int:
         "`failure/PREDICTION.md` §6 before this was triggered has two parts, and only "
         "one of them is in place at this commit:",
         "",
-        "- **in place:** `approval.fingerprint.coverage_gaps` plus "
-        "`tests/test_fingerprint.py::test_coverage_gaps_finds_an_unaccounted_field`, "
-        "so a *new* proposal field cannot silently escape coverage — it fails the "
-        "test until someone files it under `FIELD_LIST` or `NOT_FINGERPRINTED` with a "
-        "written reason.",
-        "- **not in place:** `location` is still outside `FIELD_LIST` at fingerprint "
-        "v1.0. Moving it in raises the version to v1.1 and invalidates every v1.0 "
-        "approval, which is correct and is a decision for the approver, not for this "
-        "script. `DECISION.md` is where that decision is recorded.",
+        "- **in place:** `approval.fingerprint.coverage_gaps`, over proposal items "
+        "**and** the proposal's own top-level keys, pinned by "
+        "`test_coverage_gaps_finds_an_unaccounted_field` and "
+        "`test_coverage_gaps_finds_a_top_level_field_in_no_list`. A new field cannot "
+        "silently escape coverage — it fails those tests until someone files it with "
+        "a written reason. The top-level half exists because it did escape once: "
+        "`\"narrowed\"` was added in a later commit and the fingerprint did not "
+        "notice, which is amendment A1.",
+        f"- **not in place:** `location` is still outside `FIELD_LIST` at "
+        f"fingerprint {fp.FINGERPRINT_VERSION}. Moving it in raises the version "
+        f"again and invalidates every approval issued under "
+        f"{fp.FINGERPRINT_VERSION}, which is correct and is a decision for the "
+        f"approver, not for this script. `DECISION.md` is where that decision is "
+        f"recorded.",
         "",
         "## 8. What this does not demonstrate",
         "",
         "That the gate catches failures. It catches *this* failure, which was chosen, "
         "predicted and triggered by the same person who wrote both checks. "
-        "`AUDIT.md`'s Gap Account says what that is worth.",
+        "`packet/09-audit-note.md`'s Gap Account says what that is worth.",
         "",
     ]
 

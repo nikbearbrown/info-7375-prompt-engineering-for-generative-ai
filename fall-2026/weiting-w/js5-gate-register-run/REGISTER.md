@@ -38,8 +38,8 @@ real answer is: public data goes in and stays; personal data never goes in.
 
 There is one person in the first three rows and no separation of duties. The person who
 writes the rule approves the thing the rule governs, so the rule can be bent by the one
-person it constrains and nobody would see it. That is recorded here, in AUDIT.md's Gap
-Account, and in SIGNOFF.md's "Not claiming".
+person it constrains and nobody would see it. That is recorded here, in
+`packet/09-audit-note.md`'s Gap Account, and in SIGNOFF.md's "Not claiming".
 
 ## 3. The never-list
 

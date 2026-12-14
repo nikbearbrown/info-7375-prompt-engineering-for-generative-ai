@@ -53,7 +53,7 @@ intended postings got through and not what else came with them.
 
 | | |
 |---|---|
-| tests | **63**, in three environments and three Python versions — x86_64 Linux 3.13.18, aarch64 Linux 3.10.12, arm64 macOS 3.14 — see [`reports/environments.txt`](reports/environments.txt) |
+| tests | **68**, passing in three environments, three architectures and three Python versions — x86_64 Linux 3.13.18, aarch64 Linux 3.10.12, arm64 macOS 3.14. The three captures read 68, 61 and 63, because the suite grew between them and a capture is not edited to match the present — [`reports/environments.txt`](reports/environments.txt) |
 | evaluation set | 7 cases, 4 skipped, **skip rate 57%**; `G4_location` evaluated for **none** of them; **2 of my 7 predictions wrong** |
 | fool the agent | 3 SEEDED postings, **2 got through**; F3 scored 10 with Berlin never examined; 1 prediction wrong |
 | controlled failure | predicted before any gate code existed; the predicted behaviour is pinned by a test. **Whether the supervised run has been performed is decided by whether `reports/controlled-failure.md` exists** — this row does not assert it |

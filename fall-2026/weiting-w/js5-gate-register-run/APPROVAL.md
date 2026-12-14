@@ -188,9 +188,18 @@ Predicted, before the code exists:
 If instead the change is to a covered field — say `score_total` from 6 to 9 — both P4
 and P5 fail and the refusal code is `R-FINGERPRINT`, because P4 is evaluated first.
 
-Both cases are to be run and recorded, with their actual output, in
-`reports/fingerprint-demo.txt`. If the actual output differs from the paragraph above,
-the actual output is what goes in the report and the difference goes in FRICTIONAL.md.
+Both cases are to be run and recorded with their actual output. If the actual output
+differs from the paragraph above, the actual output is what goes in the report and the
+difference goes in FRICTIONAL.md.
+
+**Where that record actually lives.** This paragraph originally named
+`reports/fingerprint-demo.txt`. No such file was ever created: the demonstration's
+record is `reports/controlled-failure.md`, written by `tools/controlled_failure.py`,
+and the second case — a change to a covered field — is pinned by
+`tests/test_gate.py::test_p4_rejects_a_change_to_a_covered_field` rather than by a
+report. The dead filename sat in this document through the review and the supervised
+run and was found afterwards, by extending the link checker to read the whole folder
+instead of only the packet. FRICTIONAL.md §4d.
 
 ## 4. Refusal, deferral, escalation
 

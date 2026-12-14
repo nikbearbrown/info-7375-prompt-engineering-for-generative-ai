@@ -1,15 +1,34 @@
 ENVIRONMENTS THE TEST SUITE HAS ACTUALLY RUN IN
-Each block is captured output, not a remembered version number. A read-only review
-on 2026-12-13 (finding 13) found packet/06-premortem.md claiming Python 3.14 and
-3.10.12 when the only trace in the folder was a 3.13 .pyc. This file exists so the
-claim has a record instead of a memory.
+
+Each block is captured output with the count the suite had at that moment. A read-only
+review on 2026-12-13 (finding 13) found packet/06-premortem.md claiming Python 3.14 and
+3.10.12 when the only trace in the folder was a 3.13 .pyc, so this file exists to hold a
+record instead of a memory.
+
+This file has itself been damaged twice, and FRICTIONAL.md section 4e says so:
+once when a sync overwrote it and deleted block 2 entirely, and once when a bulk
+find-and-replace of the test count rewrote the approver's own transcribed output from
+63 to 68. Both are repaired below. A captured number is not mine to update.
 
 --- 1. Anthropic cloud container (where most of the code was written) ---
-date:   2026-12-13 20:35 EST
+date:   2026-12-13 21:27 EST
 uname:  Linux x86_64
 python: Python 3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]
 pytest: pytest 9.1.1
-result: 61 passed in 0.28s
+result: 68 passed in 0.34s
+
+    An earlier capture of this same environment, at 20:35 EST, read
+    "61 passed in 0.28s". The suite has grown since; the number above is now.
+
+--- 2. Linux VM on the Mac (where the connected folder is mounted) ---
+date:   2026-12-13 20:43 EST
+uname:  Linux aarch64
+python: Python 3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]
+pytest: pytest 9.2.0
+result: 61 passed in 0.42s
+
+    This VM runs on the Mac and is NOT macOS. Captured when the suite had 61
+    tests. Re-run below if it is re-captured.
 
 --- 3. macOS, the approver's own Terminal (the one SIGNOFF row 9 rests on) ---
 host:   Nagis-MacBook-Pro
@@ -17,15 +36,20 @@ os:     macOS (darwin, arm64)
 python: Python 3.14 (/Library/Frameworks/Python.framework/Versions/3.14)
 result: 63 passed, 1 warning in 0.45s
 
-The warning is from anyio's pytest plugin, which is installed in that Python and not
-used by anything here: "PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been
-renamed to CallSpec". It comes from a third-party plugin, not from this folder's code
-or tests.
+    Run by Weiting Wang in her own Terminal on 2026-12-13 and transcribed here
+    unchanged. The warning is from anyio's pytest plugin, installed in that
+    Python and not used by anything here: "PytestRemovedIn10Warning:
+    _pytest.python.CallSpec2 has been renamed to CallSpec". Third-party, not
+    this folder's code.
 
-Pasted by Weiting Wang from her own Terminal on 2026-12-13 and transcribed here. This
-block is the one environment I did not capture myself, which is also the only reason
-it can say macOS: blocks 1 and 2 are both Linux, and block 2's VM runs on this same
-Mac without being macOS.
+    This capture predates the five tests added afterwards in tests/test_linkcheck.py,
+    so macOS is recorded as covering 63 of the current 68. It is the one block I did
+    not capture myself, which is also the only reason any block can say macOS.
 
-Three environments, three Python versions: 3.13.18 (x86_64 Linux), 3.10.12 (aarch64
-Linux), 3.14 (arm64 macOS). 63 tests pass in all three.
+THREE ENVIRONMENTS, THREE PYTHON VERSIONS, THREE ARCHITECTURES:
+  3.13.18  x86_64 Linux   (container)
+  3.10.12  aarch64 Linux  (VM on the Mac)
+  3.14     arm64 macOS    (the approver's Terminal)
+The current suite is 68 tests. Blocks 2 and 3 were captured at 61 and 63; neither
+number has been edited to match the present, because editing a capture to agree
+with a later state is the thing this file exists to prevent.

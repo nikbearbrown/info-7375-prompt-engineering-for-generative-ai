@@ -3,12 +3,11 @@
 Produced by `python3 -m packet.linkcheck`. A packet of ten documents with no working links between them is ten islands, so every link is resolved and every citation that says what its target contains is opened and read.
 
 - documents: **10**
-- links resolved: **33**, failed: **1**
+- links resolved: **33**, failed: **0**
 - "contains" assertions checked: **28**, failed: **0**
+- backticked filenames checked across **61** files in the whole folder, not just the packet: **0** do not exist
 
-## Links that do not resolve
-
-- `07-evidence.md` -> `../reports/controlled-failure.md` (`../reports/controlled-failure.md`) — does not resolve
+Every link resolves, every citation's target contains what the citation says it contains, and every backticked filename in the folder exists.
 
 ## Per-document
 
