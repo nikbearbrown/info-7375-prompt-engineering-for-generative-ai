@@ -20,7 +20,9 @@ import gate  # noqa: E402
 from jobwatch2 import ats, net  # noqa: E402
 from jobwatch2.policy import Policy  # noqa: E402
 
-BOARDS = ["greenhouse/stripe", "greenhouse/anthropic", "ashby/openai", "ashby/notion", "lever/palantir"]
+# Scope comes from boards.json, as APPROVAL.md §2.4 says (audit finding 7: it was hard-coded; Aditya judged it a
+# false positive in impact but asked that the doc/code discrepancy be addressed).
+BOARDS = [f"{b['ats']}/{b['slug']}" for b in json.loads((HERE / "boards.json").read_text())["boards"]]
 MEMORY = HERE / "inputs" / "js4-memory-v3.json"   # JS4's memory after 2026-12-06 (copied, sha256 37a3d0e5…)
 
 

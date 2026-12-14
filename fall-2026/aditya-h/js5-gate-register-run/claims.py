@@ -5,7 +5,9 @@ import pathlib
 
 
 def _compute(expr, data):
-    return eval(expr, {"__builtins__": {"len": len, "sum": sum, "round": round, "all": all, "set": set}, **dict(data)})  # noqa: S307 - expressions are ours, in claims.json
+    load = lambda path: json.loads((pathlib.Path(__file__).resolve().parent / path).read_text())  # a SECOND record
+    return eval(expr, {"__builtins__": {"len": len, "sum": sum, "round": round, "all": all, "set": set, "load": load},
+                       **dict(data)})  # noqa: S307 - expressions are ours, in claims.json
 
 
 def graph(claims):
@@ -23,7 +25,10 @@ def graph(claims):
             got = list(got)
         ok = got == c["value"] or (isinstance(got, (int, float)) and isinstance(c["value"], (int, float))
                                    and abs(got - c["value"]) < 0.05)
-        out.append({**c, "status": "supported" if ok else "contradicted", "recomputed": got})
+        status = "supported" if ok else "contradicted"
+        if ok and c.get("kind") == "by-construction":
+            status = "by construction"  # the code writes this value itself; re-reading it proves nothing new
+        out.append({**c, "status": status, "recomputed": got})
     return out
 
 

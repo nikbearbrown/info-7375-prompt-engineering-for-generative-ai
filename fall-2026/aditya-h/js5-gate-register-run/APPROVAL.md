@@ -76,3 +76,16 @@ Before trusting a shortlist, the agent is run on postings it **should skip**:
 - **One review covers at most 10 items.** That's how many Aditya can read honestly, with title, location, check results and a link, in one sitting.
 - If the shortlist is longer, items 11 and beyond are **deferred** to the next review batch (`batch 2`, …). They're **never** auto-approved, and **never** shown as approved because the first 10 were.
 - Each batch has its own fingerprint and its own approval.
+
+## Changes after the audit (gate v2, 2026-12-13): logged, not edited into the sections above
+
+The independent audit's findings were judged by Aditya: genuine 1–6, 8 and 10; false positive 7 and 9. These changes followed, each test-first (`tests/test_gate_v2.py`):
+1. **Escalation binds** (finding 1). An `approve` on an item whose triage is `escalate` is turned into `escalate`, and that item can't be acted on. Under v1, Aditya had approved #6 although it was escalated, and the gate allowed it.
+2. **A conditional sponsorship statement escalates** (finding 3). "We do sponsor visas! However, we aren't able to … for every role" is `mixed`, not `yes`.
+3. **A board that failed to fetch means "defer", not "dead"** (finding 4).
+4. **An approval timestamped before its proposal, or in the future, is refused** (finding 6, the part code can check).
+5. **Scope is read from `boards.json`** (finding 7). Aditya judged it a false positive in impact, but asked that the doc/code mismatch be fixed.
+
+**Still not fixed:**
+- The gate trusts the triage stored *in* the proposal. It doesn't re-triage at act time, so an older proposal keeps its older triage (`runs/20261214T002429Z/reopened-under-v2.json`).
+- No code can prove that a human gave an approval (finding 6). See the Gap Account in `packet/09-audit-note.md`.
