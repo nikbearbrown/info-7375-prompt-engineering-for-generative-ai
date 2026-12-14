@@ -1,0 +1,62 @@
+{
+ "checked_utc": "2026-12-13T03:32:03Z",
+ "decision": null,
+ "fingerprint": "4aae4cb3bfe7fccce9ac96a6ccee1cad32e05f42fac12c6f4782d975614b3e92",
+ "fired": [
+  {
+   "rule": "A1-decision",
+   "verdict": "DEFERRED",
+   "why": "no decision for this proposal"
+  }
+ ],
+ "fp16": "4aae4cb3bfe7fccc",
+ "planted": null,
+ "proposal": "proposals/2026-12-12T09-57-52Z-day5-live-4aae4cb3bfe7fccc.json",
+ "recheck": {
+  "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b": {
+   "content_sha256": "587c57b7af286224794a0284b50babfc7f04274b0cbceffeeb3f74e765c68593",
+   "http_status": 200,
+   "method": "board list membership (ashby: weaker, no per-posting endpoint)",
+   "observed_utc": "2026-12-13T03:32:01Z",
+   "status": "live",
+   "why": "listed, same content"
+  },
+  "greenhouse:klaviyo:7792539003": {
+   "content_sha256": "2851c3c3cc8f0b2134c3e09703a82b3e7f890688067ae0f8d6cae487ab4d3273",
+   "http_status": 200,
+   "method": "per-posting lookup",
+   "observed_utc": "2026-12-13T03:32:02Z",
+   "status": "live",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7792539003?pay_transparency=true",
+   "why": "same content"
+  },
+  "greenhouse:klaviyo:8041054003": {
+   "content_sha256": "c855e5ccf66f8a954ef998ee2e9fb6518f1c79158985ccb96aba7098fce0f9de",
+   "http_status": 200,
+   "method": "per-posting lookup",
+   "observed_utc": "2026-12-13T03:32:02Z",
+   "status": "live",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8041054003?pay_transparency=true",
+   "why": "same content"
+  },
+  "greenhouse:klaviyo:8199437003": {
+   "content_sha256": "3561893d6915627fddbb8cc25f7f0c7025ee0efbadc5c0715423518eb21f93af",
+   "http_status": 200,
+   "method": "per-posting lookup",
+   "observed_utc": "2026-12-13T03:32:02Z",
+   "status": "live",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8199437003?pay_transparency=true",
+   "why": "same content"
+  },
+  "greenhouse:toast:8386144": {
+   "content_sha256": "fb07d33779a57529a10224d59223537053807b1b751e3358e2937fe705489682",
+   "http_status": 200,
+   "method": "per-posting lookup",
+   "observed_utc": "2026-12-13T03:32:03Z",
+   "status": "live",
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs/8386144?pay_transparency=true",
+   "why": "same content"
+  }
+ },
+ "verdict": "DEFERRED"
+}

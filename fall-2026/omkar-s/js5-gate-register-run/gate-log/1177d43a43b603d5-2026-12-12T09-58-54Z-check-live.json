@@ -1,0 +1,102 @@
+{
+ "checked_utc": "2026-12-12T09:58:54Z",
+ "decision": null,
+ "fingerprint": "1177d43a43b603d5ddabcd6a5f86aa57f23f20f51e39b02390183c58192586ec",
+ "fired": [
+  {
+   "rule": "A7-recheck",
+   "verdict": "DEFERRED",
+   "why": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b: listed, content differs (recheck 587c57b7af286224 vs proposal f6be7d9debfe133a); rebuild and ask again"
+  },
+  {
+   "rule": "A7-recheck",
+   "verdict": "REFUSED",
+   "why": "greenhouse:klaviyo:7855793003: HTTP 404 from the per-posting endpoint at 2026-12-12T09:58:53Z"
+  },
+  {
+   "rule": "A7-recheck",
+   "verdict": "REFUSED",
+   "why": "greenhouse:toast:8334794: HTTP 404 from the per-posting endpoint at 2026-12-12T09:58:54Z"
+  },
+  {
+   "rule": "A7-recheck",
+   "verdict": "REFUSED",
+   "why": "lever:spotify:9899871a-4307-4367-9f74-039569d7a650: HTTP 404 from the per-posting endpoint at 2026-12-12T09:58:54Z"
+  },
+  {
+   "rule": "A4-expiry",
+   "verdict": "DEFERRED",
+   "why": "expired at 2026-11-20T06:16:31Z (now 2026-12-12T09:58:54Z)"
+  },
+  {
+   "rule": "A1-decision",
+   "verdict": "DEFERRED",
+   "why": "no decision for this proposal"
+  }
+ ],
+ "fp16": "1177d43a43b603d5",
+ "planted": null,
+ "proposal": "proposals/2026-11-28T16-56-52Z-day1-seeded-1177d43a43b603d5.json",
+ "recheck": {
+  "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b": {
+   "content_sha256": "587c57b7af286224794a0284b50babfc7f04274b0cbceffeeb3f74e765c68593",
+   "http_status": 200,
+   "method": "board list membership (ashby: weaker, no per-posting endpoint)",
+   "observed_utc": "2026-12-12T09:58:53Z",
+   "status": "changed",
+   "why": "listed, content differs"
+  },
+  "greenhouse:klaviyo:7792539003": {
+   "content_sha256": "2851c3c3cc8f0b2134c3e09703a82b3e7f890688067ae0f8d6cae487ab4d3273",
+   "http_status": 200,
+   "method": "per-posting lookup",
+   "observed_utc": "2026-12-12T09:58:53Z",
+   "status": "live",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7792539003?pay_transparency=true",
+   "why": "same content"
+  },
+  "greenhouse:klaviyo:7855793003": {
+   "http_status": 404,
+   "method": "per-posting lookup",
+   "observed_utc": "2026-12-12T09:58:53Z",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7855793003?pay_transparency=true",
+   "why": "HTTP 404 from the per-posting endpoint"
+  },
+  "greenhouse:klaviyo:8041054003": {
+   "content_sha256": "c855e5ccf66f8a954ef998ee2e9fb6518f1c79158985ccb96aba7098fce0f9de",
+   "http_status": 200,
+   "method": "per-posting lookup",
+   "observed_utc": "2026-12-12T09:58:54Z",
+   "status": "live",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8041054003?pay_transparency=true",
+   "why": "same content"
+  },
+  "greenhouse:klaviyo:8199437003": {
+   "content_sha256": "3561893d6915627fddbb8cc25f7f0c7025ee0efbadc5c0715423518eb21f93af",
+   "http_status": 200,
+   "method": "per-posting lookup",
+   "observed_utc": "2026-12-12T09:58:54Z",
+   "status": "live",
+   "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8199437003?pay_transparency=true",
+   "why": "same content"
+  },
+  "greenhouse:toast:8334794": {
+   "http_status": 404,
+   "method": "per-posting lookup",
+   "observed_utc": "2026-12-12T09:58:54Z",
+   "status": "gone",
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs/8334794?pay_transparency=true",
+   "why": "HTTP 404 from the per-posting endpoint"
+  },
+  "lever:spotify:9899871a-4307-4367-9f74-039569d7a650": {
+   "http_status": 404,
+   "method": "per-posting lookup",
+   "observed_utc": "2026-12-12T09:58:54Z",
+   "status": "gone",
+   "url": "https://api.lever.co/v0/postings/spotify/9899871a-4307-4367-9f74-039569d7a650?mode=json",
+   "why": "HTTP 404 from the per-posting endpoint"
+  }
+ },
+ "verdict": "REFUSED"
+}

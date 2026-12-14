@@ -1,0 +1,52 @@
+$ python3 -m js5.demo
+# js5.demo, 2026-12-12T10:02:55Z. A throwaway copy of the REAL day-5 run; approver and decisions CONSTRUCTED.
+# Recheck bytes: REAL, fetched 2026-12-12T10:02:55Z (saved to evidence/outputs/demo-fetch/).
+
+## 1. P1 = the day-5 proposal: 74205d4d71d59d77 (5 items, expires 2026-12-13T10:02:55Z)
+  -> DEFERRED  (74205d4d71d59d77)
+     [DEFERRED] A1-decision: no decision for this proposal
+
+## 2. A yes from the approver (Demo Approver (CONSTRUCTED)) on P1, then the gate
+  -> APPROVED  (74205d4d71d59d77)
+
+## 3. ONE posting changes (greenhouse:toast:8386144: the employer adds a pay line; CONSTRUCTED edit to REAL bytes)
+  P2 (the next run sees the edit) = 75070b51da54ad6b; P1 was 74205d4d71d59d77; items whose content hash changed: ['greenhouse:toast:8386144']
+  P2 at the gate (the yes on P1 is still on file):
+  -> DEFERRED  (75070b51da54ad6b)
+     [DEFERRED] A1-decision: no decision for this proposal
+  P1 at release time, when the employer's endpoint already serves the edited posting:
+  -> DEFERRED  (74205d4d71d59d77)
+     [DEFERRED] A7-recheck: greenhouse:toast:8386144: content differs from the proposal (recheck c20f77d779dbfadd vs proposal fb07d33779a57529); rebuild and ask again
+
+## 4. A hand edit: P1's file with one title changed and the fingerprint recomputed to match
+  -> REFUSED  (aaae3fb482533238)
+     [REFUSED] A3-records: the proposal does not match the run it names: rebuilt from the records it is 74205d4d71d59d77, the file is aaae3fb482533238; same keys, different content
+
+## 5. Refuse, defer, escalate on P1, and a yes from someone who is not an approver
+  latest decision: refuse by 'Demo Approver (CONSTRUCTED)'
+  -> REFUSED  (74205d4d71d59d77)
+     [REFUSED] A1-decision: refused by Demo Approver (CONSTRUCTED) at 2026-12-12T10:02:56Z: demo: refuse
+  latest decision: defer by 'Demo Approver (CONSTRUCTED)'
+  -> DEFERRED  (74205d4d71d59d77)
+     [DEFERRED] A1-decision: defer by Demo Approver (CONSTRUCTED): demo: defer
+  latest decision: escalate by 'Demo Approver (CONSTRUCTED)'
+  -> ESCALATED  (74205d4d71d59d77)
+     [ESCALATED] A1-decision: escalated by Demo Approver (CONSTRUCTED): demo: escalate
+  latest decision: approve by 'Claude Code'
+  -> ESCALATED  (74205d4d71d59d77)
+     [ESCALATED] A2-approver: latest decision (approve) is by 'Claude Code', who is not an approver; it goes to ['Demo Approver (CONSTRUCTED)']
+  latest decision: approve by ''
+  -> ESCALATED  (74205d4d71d59d77)
+     [ESCALATED] A2-approver: latest decision (approve) is by '', who is not an approver; it goes to ['Demo Approver (CONSTRUCTED)']
+
+## 6. Expiry: the same P1, with a fresh yes, checked one second after it expires
+  -> DEFERRED  (74205d4d71d59d77)
+     [DEFERRED] A4-expiry: expired at 2026-12-13T10:02:55Z (now 2026-12-13T10:02:56Z)
+
+## 7. Attention budget: the copy's budget set to 3 (CONSTRUCTED; the real one is 8)
+  P3 = 1bef8113153810b9: 3 items, waiting outside the yes: ['ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b', 'greenhouse:toast:8386144']
+  -> APPROVED  (1bef8113153810b9)
+     [NOTE] A5-waiting: 2 more waiting outside this proposal; not covered by its yes
+  released 2026-12-12-1bef8113153810b9.md; its last line:
+    2 more waiting (not approved by this yes): ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b, greenhouse:toast:8386144
+exit 0

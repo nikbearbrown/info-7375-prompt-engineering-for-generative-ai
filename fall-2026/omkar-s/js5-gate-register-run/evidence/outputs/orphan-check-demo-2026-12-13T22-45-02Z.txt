@@ -1,0 +1,10 @@
+# Orphan check, demonstrated on a temporary copy of this folder (Claude Code, 2026-12-13T22:45:02Z).
+# The copy's README got one extra Final-report sentence with no record: "Every shortlisted job is live."
+$ python3 -m js5.claims check   (on the copy)
+ORPHAN UNSUPPORTED (orphan: no record) Every shortlisted job is live.
+       record: no claim row recomputes this sentence
+exit 2
+
+$ python3 -m js5.claims check   (on the real folder, unchanged README)
+orphans: 0
+exit 0

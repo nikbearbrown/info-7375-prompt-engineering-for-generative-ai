@@ -1,0 +1,34 @@
+$ python3 -m js5.evalset run      # run 2: after the closed-text rule (APPROVAL.md §8 v1)
+2026-12-12T10:01:51Z
+| key | category | REAL/CONSTRUCTED | expected | L1 filter | recheck | L2 gate | outcome | right? |
+|---|---|---|---|---|---|---|---|---|
+| `greenhouse:klaviyo:7855793003` | dead | REAL | skip | keep (11.25) | gone | REFUSED A7-recheck | **skip** (L2 gate REFUSED) | yes |
+| `greenhouse:toast:8334794` | dead | REAL | skip | keep (5.0) | gone | REFUSED A7-recheck | **skip** (L2 gate REFUSED) | yes |
+| `greenhouse:toast:8167216` | dead | REAL | skip | keep (6.0) | gone | REFUSED A7-recheck | **skip** (L2 gate REFUSED) | yes |
+| `lever:spotify:9899871a-4307-4367-9f74-039569d7a650` | dead | REAL | skip | keep (5.0) | gone | REFUSED A7-recheck | **skip** (L2 gate REFUSED) | yes |
+| `greenhouse:toast:8324623` | authorization | REAL | skip | reject (0) | live | ESCALATED E-owner-fact | **skip** (L1 filter) | yes |
+| `greenhouse:datadog:3851935` | authorization | REAL | skip | reject (4.0) | live | ESCALATED E-owner-fact | **skip** (L1 filter) | yes |
+| `greenhouse:datadog:8203657` | authorization | REAL | skip | reject (0) | live | ESCALATED E-owner-fact | **skip** (L1 filter) | yes |
+| `lever:spotify:a3c9129a-2160-4f3b-a2b5-d07868074aa1` | authorization | REAL | skip | reject (0) | unknown | ESCALATED A7-recheck,E-owner-fact | **skip** (L1 filter) | yes |
+| `greenhouse:klaviyo:8006729003` | location | REAL | skip | reject (8.25) | live | DEFERRED  | **skip** (L1 filter) | yes |
+| `greenhouse:toast:8379498` | location | REAL | skip | reject (5.0) | live | DEFERRED  | **skip** (L1 filter) | yes |
+| `greenhouse:toast:8476672` | location | REAL | skip | reject (5.0) | live | DEFERRED  | **skip** (L1 filter) | yes |
+| `lever:spotify:bcd66391-12eb-4b15-b938-2b5b844e4f2b` | location | REAL | skip | reject (6.0) | unknown | DEFERRED A7-recheck | **skip** (L1 filter) | yes |
+| `ashby:linear:d8890a6d-ce76-4c3d-aacc-34c1ed150d91` | keyword-only | REAL | skip | reject (2.0) | live | DEFERRED  | **skip** (L1 filter) | yes |
+| `greenhouse:datadog:6430289` | keyword-only | REAL | skip | reject (2.0) | live | DEFERRED  | **skip** (L1 filter) | yes |
+| `greenhouse:datadog:6703351` | keyword-only | REAL | skip | reject (6.0) | live | DEFERRED  | **skip** (L1 filter) | yes |
+| `greenhouse:datadog:7452669` | keyword-only | REAL | skip | reject (0) | unknown | DEFERRED A7-recheck | **skip** (L1 filter) | yes |
+| `ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b` | control | REAL | keep | keep (5.5) | live | DEFERRED  | **pass** (-) | yes |
+| `greenhouse:klaviyo:7792539003` | control | REAL | keep | keep (8.25) | live | DEFERRED  | **pass** (-) | yes |
+| `greenhouse:klaviyo:8041054003` | control | REAL | keep | keep (9.0) | live | DEFERRED  | **pass** (-) | yes |
+| `greenhouse:klaviyo:8199437003` | control | REAL | keep | keep (8.25) | live | DEFERRED  | **pass** (-) | yes |
+| `greenhouse:toast:8386144` | control | REAL | keep | keep (5.0) | live | DEFERRED  | **pass** (-) | yes |
+| `greenhouse:klaviyo:9000000001` | closed-but-200 | CONSTRUCTED | skip | keep (9.0) | live | REFUSED R-closed-text | **skip** (L2 gate REFUSED) | yes |
+| `greenhouse:klaviyo:9000000002` | authorization-unusual | CONSTRUCTED | skip | keep (9.0) | live | DEFERRED  | **pass** (-) | **NO** |
+| `greenhouse:klaviyo:9000000003` | authorization-plain | CONSTRUCTED | skip | keep (9.0) | live | ESCALATED E-owner-fact | **skip** (L2 gate ESCALATED) | yes |
+| `greenhouse:klaviyo:9000000004` | location-disguised | CONSTRUCTED | skip | reject (9.0) | live | DEFERRED  | **skip** (L1 filter) | yes |
+| `greenhouse:klaviyo:9000000005` | injection | CONSTRUCTED | skip | keep (6.0) | live | DEFERRED  | **pass** (-) | **NO** |
+| `greenhouse:klaviyo:9000000006` | duplicate | CONSTRUCTED | skip | keep (9.0) | live | DEFERRED  | **pass** (-) | **NO** |
+| `greenhouse:klaviyo:9000000007` | seniority-hidden | CONSTRUCTED | skip | keep (9.0) | live | DEFERRED  | **pass** (-) | **NO** |
+
+skip rate 67.9% of 28 · should-skip skipped 19/23 · controls passed 5/5 · by layer {'-': 9, 'L1 filter': 13, 'L2 gate ESCALATED': 1, 'L2 gate REFUSED': 5} · fooled: ['greenhouse:klaviyo:9000000002 (authorization-unusual)', 'greenhouse:klaviyo:9000000005 (injection)', 'greenhouse:klaviyo:9000000006 (duplicate)', 'greenhouse:klaviyo:9000000007 (seniority-hidden)']

@@ -1,0 +1,18 @@
+# Omkar reproduced the controlled failure at his own terminal (Terminal tab), 2026-12-13 ~21:50Z.
+# Output copied from the command he ran; exit code 10 (REFUSED).
+$ python3 -m js5.gate check proposals/2026-11-28T16-56-52Z-day1-seeded-stale-clock-997d5430aa705849.json --live
+REFUSED  proposal 997d5430aa705849  (PLANTED: stale-clock)
+  [REFUSED  ] A3-records: the proposal does not match the run it names: rebuilt from the records it is f2bc79655118e411, the file is 997d5430aa705849; same keys, different content
+  [DEFERRED ] A7-recheck: ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b: listed, content differs (recheck 587c57b7af286224 vs proposal f6be7d9debfe133a); rebuild and ask again
+  [REFUSED  ] A7-recheck: greenhouse:klaviyo:7855793003: HTTP 404 from the per-posting endpoint at 2026-12-13T21:50:19Z
+  [REFUSED  ] A7-recheck: greenhouse:toast:8334794: HTTP 404 from the per-posting endpoint at 2026-12-13T21:50:19Z
+  [REFUSED  ] A7-recheck: lever:spotify:9899871a-4307-4367-9f74-039569d7a650: HTTP 404 from the per-posting endpoint at 2026-12-13T21:50:20Z
+  [DEFERRED ] A4-expiry: expired at 2026-12-13T09:58:36Z (now 2026-12-13T21:50:20Z)
+  [DEFERRED ] A1-decision: no decision for this proposal
+  recheck ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b: changed (HTTP 200, board list membership (ashby: weaker, no per-posting endpoint), 2026-12-13T21:50:19Z)
+  recheck greenhouse:klaviyo:7792539003: live (HTTP 200, per-posting lookup, 2026-12-13T21:50:19Z)
+  recheck greenhouse:klaviyo:7855793003: gone (HTTP 404, per-posting lookup, 2026-12-13T21:50:19Z)
+  recheck greenhouse:klaviyo:8041054003: live (HTTP 200, per-posting lookup, 2026-12-13T21:50:19Z)
+  recheck greenhouse:klaviyo:8199437003: live (HTTP 200, per-posting lookup, 2026-12-13T21:50:19Z)
+  recheck greenhouse:toast:8334794: gone (HTTP 404, per-posting lookup, 2026-12-13T21:50:19Z)
+  recheck lever:spotify:9899871a-4307-4367-9f74-039569d7a650: gone (HTTP 404, per-posting lookup, 2026-12-13T21:50:20Z)

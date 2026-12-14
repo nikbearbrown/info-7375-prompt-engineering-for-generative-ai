@@ -1,0 +1,180 @@
+{
+ "base_version": 8,
+ "boards": [
+  {
+   "attempts": 1,
+   "count": 30,
+   "health": "ok",
+   "health_why": "count 30 vs last 30 (100%); still listed 29 (97%)",
+   "http_status": 200,
+   "observed_utc": "2026-12-12T09:57:55Z",
+   "prev_complete": {
+    "count": 30,
+    "observed_utc": "2026-12-06T08:07:24Z",
+    "run": "2026-12-06T08-07-19Z-day4-live",
+    "seeded": false,
+    "sha256": "985f786b4b072d0021e7b69283d31eee961c8425958f3a461aef86a9f084a02a"
+   },
+   "raw_path": "runs/2026-12-12T09-57-52Z-day5-live/AL/raw/ashby-linear.json.gz",
+   "reason": "",
+   "seeded": false,
+   "sha256": "75af12fd5352e72dbd10dfb2275f1dfe0993223083a9f695a49becca6d67fc66",
+   "source": "ashby:linear",
+   "status": "ok",
+   "still_listed": 29
+  },
+  {
+   "attempts": 1,
+   "count": 25,
+   "health": "ok",
+   "health_why": "count 25 vs last 31 (81%); still listed 24 (77%)",
+   "http_status": 200,
+   "observed_utc": "2026-12-12T09:57:55Z",
+   "prev_complete": {
+    "count": 31,
+    "observed_utc": "2026-12-06T08:07:24Z",
+    "run": "2026-12-06T08-07-19Z-day4-live",
+    "seeded": false,
+    "sha256": "80e89e26d6f53d2dab4d37006e01760ba3a7404c3f8627f313de85e54d189878"
+   },
+   "raw_path": "runs/2026-12-12T09-57-52Z-day5-live/AL/raw/ashby-webflow.json.gz",
+   "reason": "",
+   "seeded": false,
+   "sha256": "f8dc88c3d0fc4db850a8ac17c6511107518ba16ac0a5811f7a9b47bb6223d949",
+   "source": "ashby:webflow",
+   "status": "ok",
+   "still_listed": 24
+  },
+  {
+   "attempts": 1,
+   "count": 0,
+   "health": "suspect",
+   "health_why": "HTTP 200 with 0 postings; last complete look had 110",
+   "http_status": 200,
+   "observed_utc": "2026-12-12T09:57:56Z",
+   "prev_complete": {
+    "count": 110,
+    "observed_utc": "2026-12-06T08:07:25Z",
+    "run": "2026-12-06T08-07-19Z-day4-live",
+    "seeded": false,
+    "sha256": "1cde996ea2bb21b3845d13a8388d1f516668045449ddf11e6636a329775c412b"
+   },
+   "raw_path": "runs/2026-12-12T09-57-52Z-day5-live/AL/raw/lever-spotify.json.gz",
+   "reason": "HTTP 200 with 0 postings: cannot tell (AB4)",
+   "seeded": false,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "source": "lever:spotify",
+   "status": "empty",
+   "still_listed": 0
+  }
+ ],
+ "budget": {
+  "limits": {
+   "max_claude_calls": 10,
+   "max_claude_usd": 0.6,
+   "max_lookups_per_board": 12,
+   "max_requests": 20,
+   "max_response_bytes": 10000000,
+   "max_retries_per_source": 1,
+   "max_seconds": 300,
+   "request_timeout_seconds": 30
+  },
+  "used": {
+   "claude_calls": 1,
+   "claude_usd": 0.019849,
+   "requests": 3,
+   "seconds": 4.11
+  },
+  "watcher": "AL"
+ },
+ "diff": {
+  "ashby:linear": {
+   "first_look": false,
+   "first_observed": 0,
+   "new": 1,
+   "not_listed": 1,
+   "relisted": 0,
+   "still_listed": 29
+  },
+  "ashby:webflow": {
+   "first_look": false,
+   "first_observed": 0,
+   "new": 1,
+   "not_listed": 7,
+   "relisted": 0,
+   "still_listed": 24
+  }
+ },
+ "exit": "incomplete",
+ "finished_utc": "2026-12-12T09:57:59Z",
+ "incomplete": [
+  "lever:spotify suspect: HTTP 200 with 0 postings; last complete look had 110"
+ ],
+ "kept": [
+  "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b"
+ ],
+ "liveness": {
+  "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b": {
+   "id": "0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+   "method": "none",
+   "reason": "ashby: no per-posting endpoint; listed in this run's list",
+   "status": "unknown"
+  },
+  "ashby:linear:b4df9dbe-618e-4a3b-874c-c9abf87ca5c0": {
+   "id": "b4df9dbe-618e-4a3b-874c-c9abf87ca5c0",
+   "method": "none",
+   "reason": "ashby: list-only; absence is not_listed_unverified",
+   "status": "unknown"
+  },
+  "ashby:webflow:0169b4e6-c993-42ab-a81f-4532f04bbfe5": {
+   "id": "0169b4e6-c993-42ab-a81f-4532f04bbfe5",
+   "method": "none",
+   "reason": "ashby: list-only; absence is not_listed_unverified",
+   "status": "unknown"
+  },
+  "ashby:webflow:469d6449-b144-41d1-bfa1-d0ca1a5eb58a": {
+   "id": "469d6449-b144-41d1-bfa1-d0ca1a5eb58a",
+   "method": "none",
+   "reason": "ashby: list-only; absence is not_listed_unverified",
+   "status": "unknown"
+  },
+  "ashby:webflow:52a00768-52d9-4798-b26e-5b1a62c098ac": {
+   "id": "52a00768-52d9-4798-b26e-5b1a62c098ac",
+   "method": "none",
+   "reason": "ashby: list-only; absence is not_listed_unverified",
+   "status": "unknown"
+  },
+  "ashby:webflow:8569af2e-2e6e-4ec4-8573-1be336e66215": {
+   "id": "8569af2e-2e6e-4ec4-8573-1be336e66215",
+   "method": "none",
+   "reason": "ashby: list-only; absence is not_listed_unverified",
+   "status": "unknown"
+  },
+  "ashby:webflow:e4a8a703-b2b7-457a-8b94-0c38f9bef242": {
+   "id": "e4a8a703-b2b7-457a-8b94-0c38f9bef242",
+   "method": "none",
+   "reason": "ashby: list-only; absence is not_listed_unverified",
+   "status": "unknown"
+  },
+  "ashby:webflow:ee79ec93-dc5d-4b28-85d0-1f0555eb552b": {
+   "id": "ee79ec93-dc5d-4b28-85d0-1f0555eb552b",
+   "method": "none",
+   "reason": "ashby: list-only; absence is not_listed_unverified",
+   "status": "unknown"
+  },
+  "ashby:webflow:f96305c7-36a4-45c1-8feb-320c8ac58394": {
+   "id": "f96305c7-36a4-45c1-8feb-320c8ac58394",
+   "method": "none",
+   "reason": "ashby: list-only; absence is not_listed_unverified",
+   "status": "unknown"
+  }
+ },
+ "mode": "live",
+ "run": "2026-12-12T09-57-52Z-day5-live",
+ "started_utc": "2026-12-12T09:57:55Z",
+ "watcher": "AL",
+ "write": {
+  "result": "accepted",
+  "version": 9
+ }
+}

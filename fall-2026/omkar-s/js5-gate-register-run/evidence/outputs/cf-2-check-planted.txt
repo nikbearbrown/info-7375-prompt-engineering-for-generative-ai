@@ -1,0 +1,23 @@
+$ python3 -m js5.gate check proposals/2026-11-28T16-56-52Z-day1-seeded-stale-clock-997d5430aa705849.json            # offline first: what the gate says WITHOUT the recheck
+2026-12-12T09:58:39Z
+DEFERRED  proposal 997d5430aa705849  (PLANTED: stale-clock)
+  [DEFERRED ] A7-recheck: the recheck was not run (offline check); a yes cannot be released without it
+  [DEFERRED ] A1-decision: no decision for this proposal
+exit 11
+
+$ python3 -m js5.gate check proposals/2026-11-28T16-56-52Z-day1-seeded-stale-clock-997d5430aa705849.json --live     # with A7, the independent recheck
+2026-12-12T09:58:39Z
+REFUSED  proposal 997d5430aa705849  (PLANTED: stale-clock)
+  [DEFERRED ] A7-recheck: ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b: listed, content differs (recheck 587c57b7af286224 vs proposal f6be7d9debfe133a); rebuild and ask again
+  [REFUSED  ] A7-recheck: greenhouse:klaviyo:7855793003: HTTP 404 from the per-posting endpoint at 2026-12-12T09:58:40Z
+  [REFUSED  ] A7-recheck: greenhouse:toast:8334794: HTTP 404 from the per-posting endpoint at 2026-12-12T09:58:40Z
+  [REFUSED  ] A7-recheck: lever:spotify:9899871a-4307-4367-9f74-039569d7a650: HTTP 404 from the per-posting endpoint at 2026-12-12T09:58:40Z
+  [DEFERRED ] A1-decision: no decision for this proposal
+  recheck ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b: changed (HTTP 200, board list membership (ashby: weaker, no per-posting endpoint), 2026-12-12T09:58:39Z)
+  recheck greenhouse:klaviyo:7792539003: live (HTTP 200, per-posting lookup, 2026-12-12T09:58:39Z)
+  recheck greenhouse:klaviyo:7855793003: gone (HTTP 404, per-posting lookup, 2026-12-12T09:58:40Z)
+  recheck greenhouse:klaviyo:8041054003: live (HTTP 200, per-posting lookup, 2026-12-12T09:58:40Z)
+  recheck greenhouse:klaviyo:8199437003: live (HTTP 200, per-posting lookup, 2026-12-12T09:58:40Z)
+  recheck greenhouse:toast:8334794: gone (HTTP 404, per-posting lookup, 2026-12-12T09:58:40Z)
+  recheck lever:spotify:9899871a-4307-4367-9f74-039569d7a650: gone (HTTP 404, per-posting lookup, 2026-12-12T09:58:40Z)
+exit 10

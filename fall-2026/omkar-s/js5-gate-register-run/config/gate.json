@@ -1,0 +1,11 @@
+{
+  "_comment": "APPROVAL.md. Written by Claude Code on 2026-12-12 as the author's proposal; Omkar confirms or changes each value by hand (README 'Omkar's parts'). js5/store.py refuses gate writes to config/.",
+  "approvers": ["Omkar Salian"],
+  "never_approvers": ["claude", "claude code", "agent", "watcher-g", "watcher-al", "coordinator", "js5", "gate"],
+  "attention_budget": 8,
+  "expiry_hours": 24,
+  "live_fact_expires_hours": 72,
+  "persona_work_authorization": null,
+  "persona_work_authorization_note": "The fictional persona (persona/aarav-patel.example.json) does not state Aarav's work authorization. Only Omkar may set this (e.g. 'needs_sponsorship' or 'no_sponsorship_needed'). While it is null, a posting with a citizenship, clearance or no-sponsorship requirement is ESCALATED to him, never guessed.",
+  "recheck": {"request_timeout_seconds": 30, "max_response_bytes": 10000000, "max_requests": 40}
+}

@@ -1,0 +1,20 @@
+# RECOVERY: a fresh proposal from today's live run (day 5), no plant
+$ python3 -m js5.proposal build --run runs/2026-12-12T09-57-52Z-day5-live
+2026-12-12T09:58:54Z
+proposal a8be15725d69fa3d  (5 items, 0 waiting)
+  run 2026-12-12T09-57-52Z-day5-live · date 2026-12-12 · expires 2026-12-13T09:58:54Z
+  - ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b  Product Engineer  [listed 2026-12-12T09:57:55Z]
+  - greenhouse:klaviyo:7792539003  Software Engineer II (Mobile Developer - Android/Kotlin) - R  [live 2026-12-12T09:57:59Z]
+  - greenhouse:klaviyo:8041054003  Software Engineer, Conversational Products & Agent Workflows  [live 2026-12-12T09:57:59Z]
+  - greenhouse:klaviyo:8199437003  Software Engineer II - Flows Experience  [live 2026-12-12T09:57:59Z]
+  - greenhouse:toast:8386144  Software Engineer II, Support AI  [live 2026-12-12T09:58:00Z]
+-> proposals/2026-12-12T09-57-52Z-day5-live-a8be15725d69fa3d.json
+$ python3 -m js5.gate check proposals/2026-12-12T09-57-52Z-day5-live-a8be15725d69fa3d.json --live
+DEFERRED  proposal a8be15725d69fa3d
+  [DEFERRED ] A1-decision: no decision for this proposal
+  recheck ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b: live (HTTP 200, board list membership (ashby: weaker, no per-posting endpoint), 2026-12-12T09:58:55Z)
+  recheck greenhouse:klaviyo:7792539003: live (HTTP 200, per-posting lookup, 2026-12-12T09:58:55Z)
+  recheck greenhouse:klaviyo:8041054003: live (HTTP 200, per-posting lookup, 2026-12-12T09:58:55Z)
+  recheck greenhouse:klaviyo:8199437003: live (HTTP 200, per-posting lookup, 2026-12-12T09:58:55Z)
+  recheck greenhouse:toast:8386144: live (HTTP 200, per-posting lookup, 2026-12-12T09:58:55Z)
+exit 11

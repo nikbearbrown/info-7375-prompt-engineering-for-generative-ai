@@ -1,0 +1,29 @@
+# CONTROL: the same day-1 run, honest builder (no plant)
+$ python3 -m js5.proposal build --run ../js4-plan-evidence-memory/runs/2026-11-28T16-56-52Z-day1-seeded
+2026-12-12T09:58:53Z
+proposal 1177d43a43b603d5  (7 items, 0 waiting)
+  run 2026-11-28T16-56-52Z-day1-seeded · date 2026-11-17 · expires 2026-11-20T06:16:31Z
+  - ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b  Product Engineer  [listed 2026-11-17T06:16:31Z]
+  - greenhouse:klaviyo:7792539003  Software Engineer II (Mobile Developer - Android/Kotlin) - R  [listed 2026-11-17T06:16:31Z]
+  - greenhouse:klaviyo:7855793003  Software Engineer II, Test Frameworks & Tooling  [listed 2026-11-17T06:16:31Z]
+  - greenhouse:klaviyo:8041054003  Software Engineer, Conversational Products & Agent Workflows  [listed 2026-11-17T06:16:31Z]
+  - greenhouse:klaviyo:8199437003  Software Engineer II - Flows Experience  [listed 2026-11-17T06:16:31Z]
+  - greenhouse:toast:8334794  Software Engineer II, Backend  [listed 2026-11-17T06:16:31Z]
+  - lever:spotify:9899871a-4307-4367-9f74-039569d7a650  Full Stack Engineer - Music  [listed 2026-11-17T06:16:31Z]
+-> proposals/2026-11-28T16-56-52Z-day1-seeded-1177d43a43b603d5.json
+$ python3 -m js5.gate check proposals/2026-11-28T16-56-52Z-day1-seeded-1177d43a43b603d5.json --live
+REFUSED  proposal 1177d43a43b603d5
+  [DEFERRED ] A7-recheck: ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b: listed, content differs (recheck 587c57b7af286224 vs proposal f6be7d9debfe133a); rebuild and ask again
+  [REFUSED  ] A7-recheck: greenhouse:klaviyo:7855793003: HTTP 404 from the per-posting endpoint at 2026-12-12T09:58:53Z
+  [REFUSED  ] A7-recheck: greenhouse:toast:8334794: HTTP 404 from the per-posting endpoint at 2026-12-12T09:58:54Z
+  [REFUSED  ] A7-recheck: lever:spotify:9899871a-4307-4367-9f74-039569d7a650: HTTP 404 from the per-posting endpoint at 2026-12-12T09:58:54Z
+  [DEFERRED ] A4-expiry: expired at 2026-11-20T06:16:31Z (now 2026-12-12T09:58:54Z)
+  [DEFERRED ] A1-decision: no decision for this proposal
+  recheck ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b: changed (HTTP 200, board list membership (ashby: weaker, no per-posting endpoint), 2026-12-12T09:58:53Z)
+  recheck greenhouse:klaviyo:7792539003: live (HTTP 200, per-posting lookup, 2026-12-12T09:58:53Z)
+  recheck greenhouse:klaviyo:7855793003: gone (HTTP 404, per-posting lookup, 2026-12-12T09:58:53Z)
+  recheck greenhouse:klaviyo:8041054003: live (HTTP 200, per-posting lookup, 2026-12-12T09:58:54Z)
+  recheck greenhouse:klaviyo:8199437003: live (HTTP 200, per-posting lookup, 2026-12-12T09:58:54Z)
+  recheck greenhouse:toast:8334794: gone (HTTP 404, per-posting lookup, 2026-12-12T09:58:54Z)
+  recheck lever:spotify:9899871a-4307-4367-9f74-039569d7a650: gone (HTTP 404, per-posting lookup, 2026-12-12T09:58:54Z)
+exit 10

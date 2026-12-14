@@ -1,0 +1,51 @@
+# python3 -W error::ResourceWarning -m unittest discover -s tests -v   (2026-12-13T22-42-34Z, run by Claude Code after the 2026-12-13 end-to-end fixes)
+test_a_paused_folder_releases_nothing_even_with_a_valid_yes (test_gate.DecideAndStoreTests.test_a_paused_folder_releases_nothing_even_with_a_valid_yes) ... ok
+test_decide_needs_a_terminal_and_the_typed_prefix (test_gate.DecideAndStoreTests.test_decide_needs_a_terminal_and_the_typed_prefix) ... ok
+test_release_writes_only_when_approved (test_gate.DecideAndStoreTests.test_release_writes_only_when_approved) ... ok
+test_store_refuses_config_outside_and_overwrite (test_gate.DecideAndStoreTests.test_store_refuses_config_outside_and_overwrite) ... ok
+test_an_agent_wrongly_listed_as_approver_still_never_counts (test_gate.GateTests.test_an_agent_wrongly_listed_as_approver_still_never_counts) ... ok
+test_auth_lexicon_positives_and_negatives (test_gate.GateTests.test_auth_lexicon_positives_and_negatives) ... ok
+test_authorisation_text_escalates_until_omkar_sets_the_persona_fact (test_gate.GateTests.test_authorisation_text_escalates_until_omkar_sets_the_persona_fact) ... ok
+test_blank_or_agent_approver_never_counts (test_gate.GateTests.test_blank_or_agent_approver_never_counts) ... ok
+test_builder_uses_the_records_times_unless_the_plant_is_on (test_gate.GateTests.test_builder_uses_the_records_times_unless_the_plant_is_on) ... ok
+test_closed_text_refuses_and_ordinary_text_does_not (test_gate.GateTests.test_closed_text_refuses_and_ordinary_text_does_not) ... ok
+test_expired_proposal_is_deferred_even_with_a_yes (test_gate.GateTests.test_expired_proposal_is_deferred_even_with_a_yes) ... ok
+test_expiry_is_bounded_by_the_oldest_observation (test_gate.GateTests.test_expiry_is_bounded_by_the_oldest_observation) ... ok
+test_fingerprint_excludes_created_and_waiting (test_gate.GateTests.test_fingerprint_excludes_created_and_waiting) ... ok
+test_fingerprint_is_stable_through_json (test_gate.GateTests.test_fingerprint_is_stable_through_json) ... ok
+test_gone_posting_refuses_even_with_a_yes_and_an_unauthorised_decision (test_gate.GateTests.test_gone_posting_refuses_even_with_a_yes_and_an_unauthorised_decision) ... ok
+test_hand_edited_file_is_refused (test_gate.GateTests.test_hand_edited_file_is_refused) ... ok
+test_hand_padded_proposal_over_budget_is_deferred (test_gate.GateTests.test_hand_padded_proposal_over_budget_is_deferred) ... ok
+test_item_off_the_allow_list_is_refused (test_gate.GateTests.test_item_off_the_allow_list_is_refused) ... ok
+test_latest_decision_wins (test_gate.GateTests.test_latest_decision_wins) ... ok
+test_network_failure_or_no_recheck_is_deferred (test_gate.GateTests.test_network_failure_or_no_recheck_is_deferred) ... ok
+test_no_decision_is_deferred_never_approved (test_gate.GateTests.test_no_decision_is_deferred_never_approved) ... ok
+test_old_proposal_with_changed_posting_is_deferred_at_recheck (test_gate.GateTests.test_old_proposal_with_changed_posting_is_deferred_at_recheck) ... ok
+test_one_changed_posting_changes_the_fingerprint_and_the_old_yes_does_not_carry (test_gate.GateTests.test_one_changed_posting_changes_the_fingerprint_and_the_old_yes_does_not_carry) ... ok
+test_queue_over_budget_is_capped_and_the_rest_waits_outside_the_yes (test_gate.GateTests.test_queue_over_budget_is_capped_and_the_rest_waits_outside_the_yes) ... ok
+test_recheck_asks_the_per_posting_endpoint_not_the_proposal (test_gate.GateTests.test_recheck_asks_the_per_posting_endpoint_not_the_proposal) ... ok
+test_refuse_defer_escalate_each_give_their_verdict (test_gate.GateTests.test_refuse_defer_escalate_each_give_their_verdict) ... ok
+test_valid_yes_is_approved (test_gate.GateTests.test_valid_yes_is_approved) ... ok
+test_yes_given_before_the_proposal_existed_does_not_count (test_gate.GateTests.test_yes_given_before_the_proposal_existed_does_not_count) ... ok
+test_yes_not_typed_at_a_terminal_does_not_count (test_gate.GateTests.test_yes_not_typed_at_a_terminal_does_not_count) ... ok
+test_empty_folder_reports_ten_missing (test_packet.PacketTests.test_empty_folder_reports_ten_missing) ... ok
+test_github_heading_slugs (test_packet.PacketTests.test_github_heading_slugs) ... ok
+test_link_that_says_what_the_target_says_passes (test_packet.PacketTests.test_link_that_says_what_the_target_says_passes) ... ok
+test_link_without_a_says_title_is_a_problem (test_packet.PacketTests.test_link_without_a_says_title_is_a_problem) ... ok
+test_short_brief_is_insufficient_not_missing (test_packet.PacketTests.test_short_brief_is_insufficient_not_missing) ... ok
+test_symlink_outside_the_packet_is_caught_before_presence (test_packet.PacketTests.test_symlink_outside_the_packet_is_caught_before_presence) ... ok
+test_ten_meaningless_files_pass_structure (test_packet.PacketTests.test_ten_meaningless_files_pass_structure) ... ok
+test_wrong_phrase_wrong_anchor_and_missing_target_are_each_caught (test_packet.PacketTests.test_wrong_phrase_wrong_anchor_and_missing_target_are_each_caught) ... ok
+test_a_data_row_with_an_undeclared_or_missing_label_is_incomplete (test_register.RegisterTests.test_a_data_row_with_an_undeclared_or_missing_label_is_incomplete) ... ok
+test_data_classes_must_be_a_list (test_register.RegisterTests.test_data_classes_must_be_a_list) ... ok
+test_empty_record_reports_all_seven_fields (test_register.RegisterTests.test_empty_record_reports_all_seven_fields) ... ok
+test_personal_data_and_external_write_route_to_a_person (test_register.RegisterTests.test_personal_data_and_external_write_route_to_a_person) ... ok
+test_plain_record_is_ready_for_review_not_approved (test_register.RegisterTests.test_plain_record_is_ready_for_review_not_approved) ... ok
+test_retention_true_is_not_one_day_and_zero_is_allowed (test_register.RegisterTests.test_retention_true_is_not_one_day_and_zero_is_allowed) ... ok
+test_role_nobody_accepted_keeps_it_awaiting (test_register.RegisterTests.test_role_nobody_accepted_keeps_it_awaiting) ... ok
+test_the_real_register_is_complete_in_shape (test_register.RegisterTests.test_the_real_register_is_complete_in_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.077s
+
+OK

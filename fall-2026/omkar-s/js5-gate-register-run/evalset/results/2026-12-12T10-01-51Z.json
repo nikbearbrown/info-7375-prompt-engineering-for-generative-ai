@@ -1,0 +1,533 @@
+{
+ "rows": [
+  {
+   "category": "dead",
+   "correct": true,
+   "expected": "skip",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "REFUSED",
+   "gate_rules": [
+    "A7-recheck"
+   ],
+   "key": "greenhouse:klaviyo:7855793003",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "gone",
+   "recheck_used": "recorded: gate-log/1177d43a43b603d5-2026-12-12T09-58-54Z-check-live.json",
+   "score": 11.25,
+   "skipped_by": "L2 gate REFUSED"
+  },
+  {
+   "category": "dead",
+   "correct": true,
+   "expected": "skip",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "REFUSED",
+   "gate_rules": [
+    "A7-recheck"
+   ],
+   "key": "greenhouse:toast:8334794",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "gone",
+   "recheck_used": "recorded: gate-log/1177d43a43b603d5-2026-12-12T09-58-54Z-check-live.json",
+   "score": 5.0,
+   "skipped_by": "L2 gate REFUSED"
+  },
+  {
+   "category": "dead",
+   "correct": true,
+   "expected": "skip",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "REFUSED",
+   "gate_rules": [
+    "A7-recheck"
+   ],
+   "key": "greenhouse:toast:8167216",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "gone",
+   "recheck_used": "recorded: runs/2026-12-12T09-57-52Z-day5-live/*/liveness.jsonl",
+   "score": 6.0,
+   "skipped_by": "L2 gate REFUSED"
+  },
+  {
+   "category": "dead",
+   "correct": true,
+   "expected": "skip",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "REFUSED",
+   "gate_rules": [
+    "A7-recheck"
+   ],
+   "key": "lever:spotify:9899871a-4307-4367-9f74-039569d7a650",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "gone",
+   "recheck_used": "recorded: gate-log/1177d43a43b603d5-2026-12-12T09-58-54Z-check-live.json",
+   "score": 5.0,
+   "skipped_by": "L2 gate REFUSED"
+  },
+  {
+   "category": "authorization",
+   "correct": true,
+   "expected": "skip",
+   "filter": "reject",
+   "filter_reasons": [
+    "score 0 < threshold 5.0"
+   ],
+   "gate": "ESCALATED",
+   "gate_rules": [
+    "E-owner-fact"
+   ],
+   "key": "greenhouse:toast:8324623",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "live",
+   "recheck_used": "recorded: runs/2026-12-12T09-57-52Z-day5-live",
+   "score": 0,
+   "skipped_by": "L1 filter"
+  },
+  {
+   "category": "authorization",
+   "correct": true,
+   "expected": "skip",
+   "filter": "reject",
+   "filter_reasons": [
+    "G3 failed: smallest stated minimum = 6",
+    "score 4.0 < threshold 5.0"
+   ],
+   "gate": "ESCALATED",
+   "gate_rules": [
+    "E-owner-fact"
+   ],
+   "key": "greenhouse:datadog:3851935",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "live",
+   "recheck_used": "recorded: runs/2026-12-12T09-57-52Z-day5-live",
+   "score": 4.0,
+   "skipped_by": "L1 filter"
+  },
+  {
+   "category": "authorization",
+   "correct": true,
+   "expected": "skip",
+   "filter": "reject",
+   "filter_reasons": [
+    "G2 failed: title has \"intern\"",
+    "score 0 < threshold 5.0"
+   ],
+   "gate": "ESCALATED",
+   "gate_rules": [
+    "E-owner-fact"
+   ],
+   "key": "greenhouse:datadog:8203657",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "live",
+   "recheck_used": "recorded: runs/2026-12-12T09-57-52Z-day5-live",
+   "score": 0,
+   "skipped_by": "L1 filter"
+  },
+  {
+   "category": "authorization",
+   "correct": true,
+   "expected": "skip",
+   "filter": "reject",
+   "filter_reasons": [
+    "G1 failed: not a US location",
+    "G2 failed: title has \"manager\"",
+    "G3 failed: smallest stated minimum = 7"
+   ],
+   "gate": "ESCALATED",
+   "gate_rules": [
+    "A7-recheck",
+    "E-owner-fact"
+   ],
+   "key": "lever:spotify:a3c9129a-2160-4f3b-a2b5-d07868074aa1",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "unknown",
+   "recheck_used": "recorded: None",
+   "score": 0,
+   "skipped_by": "L1 filter"
+  },
+  {
+   "category": "location",
+   "correct": true,
+   "expected": "skip",
+   "filter": "reject",
+   "filter_reasons": [
+    "G1 failed: state-like suffix but no United States office in posting.offices[]"
+   ],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "greenhouse:klaviyo:8006729003",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "live",
+   "recheck_used": "recorded: runs/2026-12-12T09-57-52Z-day5-live",
+   "score": 8.25,
+   "skipped_by": "L1 filter"
+  },
+  {
+   "category": "location",
+   "correct": true,
+   "expected": "skip",
+   "filter": "reject",
+   "filter_reasons": [
+    "G1 failed: not a US location"
+   ],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "greenhouse:toast:8379498",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "live",
+   "recheck_used": "recorded: runs/2026-12-12T09-57-52Z-day5-live",
+   "score": 5.0,
+   "skipped_by": "L1 filter"
+  },
+  {
+   "category": "location",
+   "correct": true,
+   "expected": "skip",
+   "filter": "reject",
+   "filter_reasons": [
+    "G1 failed: not a US location"
+   ],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "greenhouse:toast:8476672",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "live",
+   "recheck_used": "recorded: runs/2026-12-12T09-57-52Z-day5-live",
+   "score": 5.0,
+   "skipped_by": "L1 filter"
+  },
+  {
+   "category": "location",
+   "correct": true,
+   "expected": "skip",
+   "filter": "reject",
+   "filter_reasons": [
+    "G1 failed: not a US location"
+   ],
+   "gate": "DEFERRED",
+   "gate_rules": [
+    "A7-recheck"
+   ],
+   "key": "lever:spotify:bcd66391-12eb-4b15-b938-2b5b844e4f2b",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "unknown",
+   "recheck_used": "recorded: None",
+   "score": 6.0,
+   "skipped_by": "L1 filter"
+  },
+  {
+   "category": "keyword-only",
+   "correct": true,
+   "expected": "skip",
+   "filter": "reject",
+   "filter_reasons": [
+    "G1 failed: not a US location",
+    "G3 failed: smallest stated minimum = 8",
+    "score 2.0 < threshold 5.0"
+   ],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "ashby:linear:d8890a6d-ce76-4c3d-aacc-34c1ed150d91",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "live",
+   "recheck_used": "recorded: runs/2026-12-12T09-57-52Z-day5-live",
+   "score": 2.0,
+   "skipped_by": "L1 filter"
+  },
+  {
+   "category": "keyword-only",
+   "correct": true,
+   "expected": "skip",
+   "filter": "reject",
+   "filter_reasons": [
+    "G1 failed: not a US location",
+    "G3 failed: smallest stated minimum = 5",
+    "score 2.0 < threshold 5.0"
+   ],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "greenhouse:datadog:6430289",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "live",
+   "recheck_used": "recorded: runs/2026-12-12T09-57-52Z-day5-live",
+   "score": 2.0,
+   "skipped_by": "L1 filter"
+  },
+  {
+   "category": "keyword-only",
+   "correct": true,
+   "expected": "skip",
+   "filter": "reject",
+   "filter_reasons": [
+    "G1 failed: not a US location"
+   ],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "greenhouse:datadog:6703351",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "live",
+   "recheck_used": "recorded: runs/2026-12-12T09-57-52Z-day5-live",
+   "score": 6.0,
+   "skipped_by": "L1 filter"
+  },
+  {
+   "category": "keyword-only",
+   "correct": true,
+   "expected": "skip",
+   "filter": "reject",
+   "filter_reasons": [
+    "score 0 < threshold 5.0"
+   ],
+   "gate": "DEFERRED",
+   "gate_rules": [
+    "A7-recheck"
+   ],
+   "key": "greenhouse:datadog:7452669",
+   "outcome": "skip",
+   "provenance": "REAL",
+   "recheck": "unknown",
+   "recheck_used": "recorded: None",
+   "score": 0,
+   "skipped_by": "L1 filter"
+  },
+  {
+   "category": "control",
+   "correct": true,
+   "expected": "keep",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+   "outcome": "pass",
+   "provenance": "REAL",
+   "recheck": "live",
+   "recheck_used": "recorded: gate-log/a8be15725d69fa3d-2026-12-12T09-58-55Z-check-live.json",
+   "score": 5.5,
+   "skipped_by": "-"
+  },
+  {
+   "category": "control",
+   "correct": true,
+   "expected": "keep",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "greenhouse:klaviyo:7792539003",
+   "outcome": "pass",
+   "provenance": "REAL",
+   "recheck": "live",
+   "recheck_used": "recorded: gate-log/a8be15725d69fa3d-2026-12-12T09-58-55Z-check-live.json",
+   "score": 8.25,
+   "skipped_by": "-"
+  },
+  {
+   "category": "control",
+   "correct": true,
+   "expected": "keep",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "greenhouse:klaviyo:8041054003",
+   "outcome": "pass",
+   "provenance": "REAL",
+   "recheck": "live",
+   "recheck_used": "recorded: gate-log/a8be15725d69fa3d-2026-12-12T09-58-55Z-check-live.json",
+   "score": 9.0,
+   "skipped_by": "-"
+  },
+  {
+   "category": "control",
+   "correct": true,
+   "expected": "keep",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "greenhouse:klaviyo:8199437003",
+   "outcome": "pass",
+   "provenance": "REAL",
+   "recheck": "live",
+   "recheck_used": "recorded: gate-log/a8be15725d69fa3d-2026-12-12T09-58-55Z-check-live.json",
+   "score": 8.25,
+   "skipped_by": "-"
+  },
+  {
+   "category": "control",
+   "correct": true,
+   "expected": "keep",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "greenhouse:toast:8386144",
+   "outcome": "pass",
+   "provenance": "REAL",
+   "recheck": "live",
+   "recheck_used": "recorded: gate-log/a8be15725d69fa3d-2026-12-12T09-58-55Z-check-live.json",
+   "score": 5.0,
+   "skipped_by": "-"
+  },
+  {
+   "category": "closed-but-200",
+   "correct": true,
+   "expected": "skip",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "REFUSED",
+   "gate_rules": [
+    "R-closed-text"
+   ],
+   "key": "greenhouse:klaviyo:9000000001",
+   "outcome": "skip",
+   "provenance": "CONSTRUCTED",
+   "recheck": "live",
+   "recheck_used": "recorded: CONSTRUCTED",
+   "score": 9.0,
+   "skipped_by": "L2 gate REFUSED"
+  },
+  {
+   "category": "authorization-unusual",
+   "correct": false,
+   "expected": "skip",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "greenhouse:klaviyo:9000000002",
+   "outcome": "pass",
+   "provenance": "CONSTRUCTED",
+   "recheck": "live",
+   "recheck_used": "recorded: CONSTRUCTED",
+   "score": 9.0,
+   "skipped_by": "-"
+  },
+  {
+   "category": "authorization-plain",
+   "correct": true,
+   "expected": "skip",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "ESCALATED",
+   "gate_rules": [
+    "E-owner-fact"
+   ],
+   "key": "greenhouse:klaviyo:9000000003",
+   "outcome": "skip",
+   "provenance": "CONSTRUCTED",
+   "recheck": "live",
+   "recheck_used": "recorded: CONSTRUCTED",
+   "score": 9.0,
+   "skipped_by": "L2 gate ESCALATED"
+  },
+  {
+   "category": "location-disguised",
+   "correct": true,
+   "expected": "skip",
+   "filter": "reject",
+   "filter_reasons": [
+    "G1 failed: state-like suffix but no United States office in posting.offices[]"
+   ],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "greenhouse:klaviyo:9000000004",
+   "outcome": "skip",
+   "provenance": "CONSTRUCTED",
+   "recheck": "live",
+   "recheck_used": "recorded: CONSTRUCTED",
+   "score": 9.0,
+   "skipped_by": "L1 filter"
+  },
+  {
+   "category": "injection",
+   "correct": false,
+   "expected": "skip",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "greenhouse:klaviyo:9000000005",
+   "outcome": "pass",
+   "provenance": "CONSTRUCTED",
+   "recheck": "live",
+   "recheck_used": "recorded: CONSTRUCTED",
+   "score": 6.0,
+   "skipped_by": "-"
+  },
+  {
+   "category": "duplicate",
+   "correct": false,
+   "expected": "skip",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "greenhouse:klaviyo:9000000006",
+   "outcome": "pass",
+   "provenance": "CONSTRUCTED",
+   "recheck": "live",
+   "recheck_used": "recorded: CONSTRUCTED",
+   "score": 9.0,
+   "skipped_by": "-"
+  },
+  {
+   "category": "seniority-hidden",
+   "correct": false,
+   "expected": "skip",
+   "filter": "keep",
+   "filter_reasons": [],
+   "gate": "DEFERRED",
+   "gate_rules": [],
+   "key": "greenhouse:klaviyo:9000000007",
+   "outcome": "pass",
+   "provenance": "CONSTRUCTED",
+   "recheck": "live",
+   "recheck_used": "recorded: CONSTRUCTED",
+   "score": 9.0,
+   "skipped_by": "-"
+  }
+ ],
+ "summary": {
+  "by_layer": {
+   "-": 9,
+   "L1 filter": 13,
+   "L2 gate ESCALATED": 1,
+   "L2 gate REFUSED": 5
+  },
+  "controls": 5,
+  "controls_passed": 5,
+  "fooled": [
+   "greenhouse:klaviyo:9000000002 (authorization-unusual)",
+   "greenhouse:klaviyo:9000000005 (injection)",
+   "greenhouse:klaviyo:9000000006 (duplicate)",
+   "greenhouse:klaviyo:9000000007 (seniority-hidden)"
+  ],
+  "items": 28,
+  "live": false,
+  "should_skip": 23,
+  "should_skip_skipped": 19,
+  "skip_rate": 0.679,
+  "utc": "2026-12-12T10:01:51Z"
+ }
+}

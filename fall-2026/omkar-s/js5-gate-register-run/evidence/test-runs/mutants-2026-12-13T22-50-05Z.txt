@@ -1,0 +1,14 @@
+$ python3 tests/run_mutants.py
+Sun Dec 13 22:50:05 UTC 2026
+control (no change): PASS  OK (skipped=1)
+M1 fingerprint ignores item content: KILLED  FAILED (failures=2, skipped=1)
+M2 the FIRST decision wins, not the latest: KILLED  FAILED (failures=1, skipped=1)
+M3 the never-list is not consulted: KILLED  FAILED (failures=1, skipped=1)
+M4 the recheck trusts the proposal's own liveness: KILLED  FAILED (failures=3, skipped=1)
+M5 expiry ignores the oldest observation: KILLED  FAILED (failures=2, skipped=1)
+M6 a missing decision is not reported (A1 silent): KILLED  FAILED (failures=2, skipped=1)
+M7 escalation outranks refusal: KILLED  FAILED (failures=1, skipped=1)
+M8 decide does not need a terminal: KILLED  FAILED (failures=1, skipped=1)
+M9 the attention budget is not applied: KILLED  FAILED (failures=1, skipped=1)
+M10 the register accepts retention_days=True: KILLED  FAILED (failures=1, skipped=1)
+10/10 killed

@@ -1,0 +1,19 @@
+{"detail": "memory version 8, 1654 records, 0 without provenance", "edge": "S2->S3", "ok": true, "step": "edge", "utc": "2026-12-12T09:57:55Z", "watcher": "AL"}
+{"base_version": 8, "records": 1654, "step": "S2", "utc": "2026-12-12T09:57:55Z", "watcher": "AL"}
+{"attempts": 1, "board": "ashby:linear", "count": 30, "http": 200, "observed_utc": "2026-12-12T09:57:55Z", "reason": "", "sha256": "75af12fd5352e72dbd10dfb2275f1dfe0993223083a9f695a49becca6d67fc66", "status": "ok", "step": "S3", "utc": "2026-12-12T09:57:55Z", "watcher": "AL"}
+{"attempts": 1, "board": "ashby:webflow", "count": 25, "http": 200, "observed_utc": "2026-12-12T09:57:55Z", "reason": "", "sha256": "f8dc88c3d0fc4db850a8ac17c6511107518ba16ac0a5811f7a9b47bb6223d949", "status": "ok", "step": "S3", "utc": "2026-12-12T09:57:55Z", "watcher": "AL"}
+{"attempts": 1, "board": "lever:spotify", "count": 0, "http": 200, "observed_utc": "2026-12-12T09:57:56Z", "reason": "HTTP 200 with 0 postings: cannot tell (AB4)", "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945", "status": "empty", "step": "S3", "utc": "2026-12-12T09:57:56Z", "watcher": "AL"}
+{"detail": "ashby:linear: http 200, saved bytes hash/count match", "edge": "S3->S3b", "ok": true, "step": "edge", "utc": "2026-12-12T09:57:56Z", "watcher": "AL"}
+{"detail": "ashby:webflow: http 200, saved bytes hash/count match", "edge": "S3->S3b", "ok": true, "step": "edge", "utc": "2026-12-12T09:57:56Z", "watcher": "AL"}
+{"detail": "ashby:linear: ok: count 30 vs last 30 (100%); still listed 29 (97%)", "edge": "S3b->S4", "ok": true, "step": "edge", "utc": "2026-12-12T09:57:56Z", "watcher": "AL"}
+{"detail": "ashby:webflow: ok: count 25 vs last 31 (81%); still listed 24 (77%)", "edge": "S3b->S4", "ok": true, "step": "edge", "utc": "2026-12-12T09:57:56Z", "watcher": "AL"}
+{"detail": "lever:spotify: suspect: HTTP 200 with 0 postings; last complete look had 110", "edge": "S3b->S4", "ok": false, "step": "edge", "utc": "2026-12-12T09:57:56Z", "watcher": "AL"}
+{"detail": "ashby:linear: 30 records for 30 postings; points sum to score: True", "edge": "S4->S5", "ok": true, "step": "edge", "utc": "2026-12-12T09:57:56Z", "watcher": "AL"}
+{"detail": "ashby:webflow: 25 records for 25 postings; points sum to score: True", "edge": "S4->S5", "ok": true, "step": "edge", "utc": "2026-12-12T09:57:56Z", "watcher": "AL"}
+{"filter": "1.6", "kept": 1, "records": 55, "step": "S4", "utc": "2026-12-12T09:57:56Z", "watcher": "AL"}
+{"detail": "ashby:linear: new 1 + first observed 0 + relisted 0 + still 29 = 30; not listed 1", "edge": "S5->S6", "ok": true, "step": "edge", "utc": "2026-12-12T09:57:56Z", "watcher": "AL"}
+{"detail": "ashby:webflow: new 1 + first observed 0 + relisted 0 + still 24 = 25; not listed 7", "edge": "S5->S6", "ok": true, "step": "edge", "utc": "2026-12-12T09:57:56Z", "watcher": "AL"}
+{"detail": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b: summary valid", "edge": "S7->S8", "ok": true, "step": "edge", "utc": "2026-12-12T09:57:59Z", "watcher": "AL"}
+{"detail": "4 claim verdicts, one per claim: True; canary results ['contradicted', 'contradicted']", "edge": "S8->S9", "ok": true, "step": "edge", "utc": "2026-12-12T09:57:59Z", "watcher": "AL"}
+{"base_version": 8, "step": "S9", "upserts": 72, "utc": "2026-12-12T09:57:59Z", "watcher": "AL"}
+{"result": "accepted", "step": "S9", "utc": "2026-12-12T09:57:59Z", "version": 9, "watcher": "AL"}

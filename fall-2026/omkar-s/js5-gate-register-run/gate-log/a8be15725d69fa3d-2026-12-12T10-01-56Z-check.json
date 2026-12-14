@@ -1,0 +1,27 @@
+{
+ "checked_utc": "2026-12-12T10:01:56Z",
+ "decision": null,
+ "fingerprint": "a8be15725d69fa3de713fbd282d607f4721f1c8b882951887710b8f5bc994cb4",
+ "fired": [
+  {
+   "rule": "A3-records",
+   "verdict": "REFUSED",
+   "why": "the proposal does not match the run it names: rebuilt from the records it is ec527b31d880537c, the file is a8be15725d69fa3d; same keys, different content"
+  },
+  {
+   "rule": "A7-recheck",
+   "verdict": "DEFERRED",
+   "why": "the recheck was not run (offline check); a yes cannot be released without it"
+  },
+  {
+   "rule": "A1-decision",
+   "verdict": "DEFERRED",
+   "why": "no decision for this proposal"
+  }
+ ],
+ "fp16": "a8be15725d69fa3d",
+ "planted": null,
+ "proposal": "proposals/2026-12-12T09-57-52Z-day5-live-a8be15725d69fa3d.json",
+ "recheck": null,
+ "verdict": "REFUSED"
+}
