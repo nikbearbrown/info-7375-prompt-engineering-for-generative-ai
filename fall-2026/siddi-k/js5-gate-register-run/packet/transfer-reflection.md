@@ -16,7 +16,7 @@ tool, not an autonomous decision-maker."
 
 > Task I would delegate more readily: I would let an agent collect job postings, compare records and organize supporting evidence. These are repetitive tasks with outputs that can be checked systematically.
 
-Task to keep practicing (Siddi, pasted ~21:50 ET, verbatim):
+Task to keep practicing (Siddi, pasted ~21:41 ET, verbatim):
 
 > I will keep practicing how to manually evaluate job descriptions and determine whether a role genuinely matches the candidate's qualifications and career goals. I don't want to become so dependent on the agent that I lose the ability to recognize a bad recommendation myself.
 

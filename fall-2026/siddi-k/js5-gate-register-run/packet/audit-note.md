@@ -31,7 +31,7 @@ positives." At about 21:35 ET Siddi judged findings 1 and 2 (pasted, verbatim):
 >
 > 2 — Genuine. Deferred postings have no implemented path back into the shortlist. A posting could become verifiable or have its disagreement resolved and still remain excluded.
 
-All eleven, judged by Siddi (pasted, about 21:50 ET, verbatim):
+All eleven, judged by Siddi (pasted, about 21:41 ET, verbatim):
 
 > I am judging these findings against the version of the repository the reviewer originally examined, even if some of the issues have since been fixed.
 >
@@ -100,7 +100,7 @@ How:          Through supplied evidence comparisons, automated tests, fingerprin
 Cleared by:   Siddi Kommuri is the named approver in the original and seeded approval records. The approval
               reasoning was AI-assisted, and the --by parameter checks the supplied name rather than
               independently authenticating the approver.
-Not checked:  (added ~21:50 ET)
+Not checked:  (added ~21:41 ET)
               * I haven't reviewed every line of the final gate, independent check and release-time liveness
                 implementation.
               * I haven't independently reproduced all 37 automated tests.
@@ -114,7 +114,7 @@ Not claiming: I am not claiming that the agent is fully reliable or autonomous. 
 Signed or withheld: Withheld — Siddi Kommuri, December 13, 2026.
 ```
 
-The sign-off was assembled from Siddi's messages at about 21:35 ET (Checked, How, Cleared by) and about 21:50 ET
+The sign-off was assembled from Siddi's messages at about 21:35 ET (Checked, How, Cleared by) and about 21:41 ET
 (Not checked, Not claiming, final line), all pasted.
 
 *Claude's note (committed 21:38 ET):* after the finding-1 fix at 21:36 ET there are 37 tests (4 more in
