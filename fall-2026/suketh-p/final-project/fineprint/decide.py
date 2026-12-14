@@ -24,8 +24,8 @@ Then, in this order:
   3. any "unclear" -> needs a person;
   4. otherwise -> worth a look.
 
-Preferences never rule Alex out (rule 3): preferred and not_stated records, and a required record
-carrying FLAG_PREFERRED, are compared for the reasons only. A non-US location record carrying
+Preferences never rule Alex out (rule 3): preferred and not_stated records, and a required or
+either_or record carrying FLAG_PREFERRED, are compared for the reasons only. A non-US location record carrying
 FLAG_US_LISTED is unclear, not a failure. An abstention "not stated" adds nothing; for sponsorship,
 silence is rule 5's sentence, flagged ("worth a look" can stand, and the gate asks the student to
 acknowledge it); any other abstention reason is flagged and unclear (rule 9). A category in neither
@@ -443,8 +443,9 @@ def decide(resolved, background, *, unresolved=(), ended_by="resolved", field_ru
         flags += [flag for flag in item.get("flags") or () if isinstance(flag, str)]
         status, words, extra = _compare(category, item, background, resolved, field_rules, ml_or_data_role)
         if _is_preference(item):
-            why = ("preferred wording recorded as required" if item.get("strength") == "required"
-                   else f"recorded as {item.get('strength')}")
+            strength = item.get("strength")
+            why = (f"preferred wording recorded as {strength}" if strength in ("required", "either_or")
+                   else f"recorded as {strength}")
             lines["preference"].append(f"{category}: never rules Alex out ({why}; rule 3): code's comparison: "
                                        f"{status}: {words}{_quoted(item)}")
             continue

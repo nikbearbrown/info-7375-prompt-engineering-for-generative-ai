@@ -71,6 +71,7 @@ verdict = gate.decide(proposal, fingerprint=..., verdicts=..., acknowledged=(), 
   - The quote's sentence is read within the quote's block: a paragraph, list item, heading or table cell, or a line between `<br>` tags. So one bullet's "preferred" does not reach the next.
   - A sentence ends at ".", "!" or "?" followed by a space or by the end of its block, so "Python 3.10" does not end one.
   - A `non-US` location record also gets the flag `location: recorded non-US, but the location field names a US place` when the posting's location field names a US place: "United States", "USA", "U.S." or "US" as a whole word, or a state's two-letter code after a comma (", CA"). `ok` stays `True`.
+- **Changed 2026-12-13, 22:46 EST (review fix 4):** rule 3's flag goes on an `either_or` record too, not only on a `required` one: when the word "preferred" is in the quote's sentence or in the nearest heading above it, a record that says `required` or `either_or` gets the flag `preferred wording recorded as required` (the flag's words are unchanged), and `decide` never rules Alex out on it. The reason line for a flagged record says `never rules Alex out (preferred wording recorded as <its strength>; rule 3)`. "Nice to have" is still not one of rule 3's words.
 
 **`decide.decide(resolved, background, *, unresolved=(), ended_by="resolved")`** returns `{"outcome": ..., "reasons": [...], "flags": [...]}`.
 - `resolved` maps each category to a record that passed `check_record`, or to an abstention.

@@ -12,9 +12,11 @@ A record Claude proposes counts only when it passes all of these, checked by cod
 A record that passes may still carry flags, for decide (fineprint/decide.py) to read:
 
 - Rule 3, the student's: "A preference can never rule Alex out. That applies when the word
-  "preferred" appears in the sentence or in the heading above it." A required record gets
-  FLAG_PREFERRED when a word of RULE3_WORDS (whole words, case ignored) is in its quote's sentence
-  or in the nearest heading above its quote (fineprint/text.py, is_heading). The sentence is read
+  "preferred" appears in the sentence or in the heading above it." A required or either_or record
+  gets FLAG_PREFERRED when a word of RULE3_WORDS (whole words, case ignored) is in its quote's
+  sentence or in the nearest heading above its quote (fineprint/text.py, is_heading); rule 3 names
+  the wording, not the strength Claude chose, so an either_or record there is a preference too
+  (review fix 4, 2026-12-13). The flag's words stay as INTERFACE.md gives them. The sentence is read
   within the quote's block, so a "preferred" in one bullet never reaches the next. RULE3_WORDS is
   rule 3's one word, as the student wrote it: this is the "Nice to have" version of Task 3, so a
   "Nice to have" heading slips past it, as the student's premortem predicts.
@@ -107,7 +109,7 @@ def check_record(record, posting):
     if reasons:
         return {"ok": False, "reasons": reasons, "flags": []}
     flags = []
-    if record["strength"] == "required" and rule3_wording(markup, record["quote"]):
+    if record["strength"] in ("required", "either_or") and rule3_wording(markup, record["quote"]):
         flags.append(FLAG_PREFERRED)
     if (record["category"] == "location" and record["value"].get("country") == "non-US"
             and us_place_in(posting.get("location"))):
