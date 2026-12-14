@@ -10,6 +10,7 @@
                               [--labels labels/labels.tsv] [--sample eval/sample.json]
   python3 -B -m fineprint run --split development|held-out --run-id ID --replay runs/OLD [--labels ...]
   python3 -B -m fineprint freeze-prompt --out eval/frozen-prompt.json
+  python3 -B -m fineprint score --run runs/ID --labels labels/labels.tsv [--deliberate runs/DID] --out eval/NAME.md
 
 collect touches the network, and run calls Claude (and, with --lookups, a posting's own address),
 each only inside the approval it is given; a replay calls nothing. Exit codes: collect and run
@@ -26,7 +27,7 @@ import sys
 import time
 from pathlib import Path, PurePosixPath
 
-from fineprint import collect, decide, exposure, labelpage, prompt, sample
+from fineprint import collect, decide, exposure, labelpage, prompt, recheck, sample, score
 from fineprint import run as run_module
 from fineprint.boards import CAPTURE_BOARDS
 from fineprint.policy import NetworkApproval
@@ -306,6 +307,48 @@ def _freeze_prompt(args, *, root, **_):
     return 0
 
 
+def _score(args, *, root, **_):
+    run_rel, run_dir = _inside(root, args.run, "--run")
+    if not (run_dir / "results.json").is_file():
+        raise Refused(f"{run_rel}: no results.json there, so it is not a run")
+    labels_rel, labels_path = _existing_file(root, args.labels, "--labels")
+    _sample_rel, sample_path = _existing_file(root, args.sample, "--sample")
+    _schema_rel, schema_path = _existing_file(root, args.schema, "--schema")
+    _conventions_rel, conventions_path = _existing_file(root, args.conventions, "--conventions")
+    out_rel, out_path = _new_output(root, args.out)
+    try:
+        run = json.loads((run_dir / "results.json").read_bytes())
+        drawn = json.loads(sample_path.read_bytes())
+        schema = json.loads(schema_path.read_bytes())
+        conventions = score.load_conventions(conventions_path)
+        labels = score.load_labels(labels_path, schema, conventions)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise Refused(f"an input could not be read: {error}") from None
+    deliberate = None
+    if args.deliberate is not None:
+        deliberate_rel, deliberate_dir = _inside(root, args.deliberate, "--deliberate")
+        try:
+            deliberate = json.loads((deliberate_dir / "deliberate.json").read_bytes())["cases"]
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise Refused(f"{deliberate_rel}/deliberate.json could not be read: {error}") from None
+    capture_folder = (run.get("capture") or {}).get("folder") if isinstance(run, dict) else None
+    if not isinstance(capture_folder, str):
+        raise Refused(f"{run_rel}/results.json names no capture, so its quotes cannot be rechecked")
+    _capture_rel, capture_dir = _capture(root, capture_folder)
+    try:
+        rechecked = recheck.quotes(run_dir, capture_dir)
+        result = score.score(run, labels, drawn, deliberate=deliberate, recheck=rechecked, conventions=conventions,
+                             labels_file=_file_entry(root, labels_rel))
+    except (recheck.RecheckError, ValueError, KeyError, TypeError) as error:
+        raise Refused(f"{run_rel} could not be scored: {error}") from None
+    _write_new(out_path, score.report_md(result).encode("utf-8"))
+    verdict = "PASS" if result["passed"] else "FAIL" if any(line["status"] == "fail" for line in result["lines"]) \
+        else "not passed (lines not checked)"
+    print(f"score {run_rel}: {verdict}: {result['agreed']} of {result['scored']} scored rows agree "
+          f"({result['required']} needed); wrote {out_rel}")
+    return 0
+
+
 def _parser():
     parser = argparse.ArgumentParser(prog="python3 -B -m fineprint",
                                      description="Fine Print: capture, sampling, labelling and the agent's runs.")
@@ -356,6 +399,16 @@ def _parser():
     go.add_argument("--labels", default="labels/labels.tsv", help="the student's committed labels")
     go.add_argument("--sample", default="eval/sample.json", help="the sample command's sample.json")
     go.set_defaults(handler=_run)
+
+    mark = commands.add_parser("score", help="score a run against the student's labels by rule 10")
+    mark.add_argument("--run", required=True, help="the run's folder, for example runs/ID")
+    mark.add_argument("--labels", default="labels/labels.tsv", help="the student's committed labels")
+    mark.add_argument("--deliberate", metavar="runs/DID", help="the deliberate run whose cases count (rule 10)")
+    mark.add_argument("--out", required=True, help="where to write the report (a new file), for example eval/DEV-1.md")
+    mark.add_argument("--sample", default="eval/sample.json", help="the sample command's sample.json")
+    mark.add_argument("--schema", default="labels/schema.json", help="the label columns")
+    mark.add_argument("--conventions", default="labels/conventions.json", help="the student's label conventions")
+    mark.set_defaults(handler=_score)
 
     freeze = commands.add_parser("freeze-prompt", help="record the prompt's version and SHA-256 before the held-out run")
     freeze.add_argument("--out", default=run_module.FROZEN_PROMPT, help="where to write it (a new file)")
