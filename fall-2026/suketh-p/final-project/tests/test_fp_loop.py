@@ -11,7 +11,7 @@ from pathlib import Path
 
 from fineprint import decide, prompt
 from fineprint.checks import FLAG_PREFERRED
-from fineprint.loop import DEFAULT_BUDGET, read_posting
+from fineprint.loop import DEFAULT_BUDGET, ml_or_data_role, read_posting
 from fineprint.tools import ACTION_KEYS, ACTIONS, CATEGORIES, SOURCE_FIELDS, STRENGTHS, VALUE_KEYS
 from fineprint.transport import ReplayMismatch, ReplayMissing, TransportError, prompt_sha256
 from jobwatch.evidence import CANNOT_TELL_SPONSORSHIP, plain
@@ -280,6 +280,24 @@ class ActionTest(LoopTestCase):
                 self.assertEqual(result["decision"]["outcome"], outcome, result["decision"])
                 self.assertEqual(result["decision"], decide.decide(result["resolved"], ALEX, field_rules=STUDENT_RULES,
                                                                    ml_or_data_role=title.startswith("Machine")))
+
+    def test_data_science_and_analytics_titles_are_data_roles(self):
+        # Review fix 7: answer 2a's scope, "ML and data roles", takes in data science and analytics titles
+        # too, not only jobwatch.screen's title topics (carried unchanged). Every title is SIMULATED.
+        for title in ("Senior Data Scientist", "Data Analyst", "Analytics Engineer", "Data Science Intern",
+                      "Manager, Data Analytics", "Machine Learning Engineer", "Data Engineer"):
+            with self.subTest(title=title):
+                self.assertIs(ml_or_data_role(title), True)
+        for title in ("Data Center Technician", "Account Executive", "Software Engineer", "", None):
+            with self.subTest(title=title):
+                self.assertIs(ml_or_data_role(title), False)
+        line = "<p>A degree in Computer Science or a related field.</p>"
+        degree = rec("education", "A degree in Computer Science or a related field.",
+                     {"degree": "BS", "field": "Computer Science or a related field"})
+        actions = [degree if a["category"] == "education" else a for a in ALL_ABSTAIN]
+        result = self.read(Model(reply(*actions)), item=posting(line, title="Senior Data Scientist"),
+                           field_rules=STUDENT_RULES)
+        self.assertEqual(result["decision"]["outcome"], "worth a look", result["decision"])
 
 
 class LookupTest(LoopTestCase):
