@@ -156,6 +156,15 @@ class HeadingTest(unittest.TestCase):
         # A required record under the preferred heading is flagged as before.
         self.assertEqual(self.flags("<h3>Preferred qualifications</h3>" + self.BULLET), [FLAG_PREFERRED])
 
+    def test_flag_words_fit_either_kind(self):
+        # The flag goes on a required or an either_or record (review fix 4) and shows on the gate's page,
+        # so its words claim neither strength; the reason line names the record's own.
+        self.assertEqual(FLAG_PREFERRED, "preferred wording recorded as a requirement")
+        flagged = self.either_or("<h3>Preferred qualifications</h3>" + self.EITHER_OR)
+        self.assertEqual(flagged["flags"], ["preferred wording recorded as a requirement"])
+        self.assertEqual(self.flags("<h3>Preferred qualifications</h3>" + self.BULLET),
+                         ["preferred wording recorded as a requirement"])
+
     def test_nice_to_have_flags_neither_kind(self):
         # "Nice to have" is not one of rule 3's words in this version (Task 14 is the student's to add).
         self.assertEqual(checks.RULE3_WORDS, ("preferred",))
