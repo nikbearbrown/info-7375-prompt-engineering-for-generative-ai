@@ -1,88 +1,250 @@
 {
   "about": "The claim-to-evidence graph (Chapter 15). Each claim the README makes, the mechanism that produced it, the evidence that bears on it, who owns the decision, and what the evidence does not reach. Drafted by Claude Code on 2026-12-13; tools/check_claims.py checks it and writes CLAIMS.md.",
   "claims": [
-    {"id": "G1", "claim": "Shreyash's yes was recorded by him, in his own terminal, for proposal 4c91d50b32ba and nothing else.",
-     "mechanism": "python3 -m js5 decide: runs only in an interactive terminal; the approver types the name and the proposal fingerprint",
-     "evidence": [{"path": "gate/decisions.jsonl", "shows": "the decision record, hash-chained"},
-                  {"path": "evidence/js5/decide-attempts-2026-12-13.md", "shows": "the terminal lines of all three attempts, copied from his tabs"}],
-     "owner": "Shreyash Yadav", "status": "supported",
-     "gap": "The name is typed, not authenticated. A tool given a pseudo-terminal could type it."},
-    {"id": "G2", "claim": "The yes is bound to the exact proposal: one changed posting made it not count.",
-     "mechanism": "the fingerprint recomputed at the effect boundary from each posting's own page asked again",
-     "evidence": [{"path": "evidence/js5/fingerprint-demo-2026-12-13.json", "shows": "INVALID, items[1].pay and posting_sha256 named, yes unused (PLANTED change)"},
-                  {"path": "tests/test_js5_gate_predictions.py", "shows": "cases 2-5 (reordered fields approve; pay change, 404 and a sixth posting do not)"}],
-     "owner": "Shreyash Yadav", "status": "supported",
-     "gap": "The change was planted in a page answer; no real posting changed. Facts the API does not show are not bound."},
-    {"id": "G3", "claim": "The yes was used once, although two copies of the agent acted on it at the same moment.",
-     "mechanism": "the single-use ledger (O_CREAT|O_EXCL) and the gate's read of it",
-     "evidence": [{"path": "evidence/js5/controlled-failure/real-check.txt", "shows": "independent check: 8 of 8"},
-                  {"path": "evidence/js5/controlled-failure/real-copy1.json", "shows": "INVALID, already used"},
-                  {"path": "evidence/js5/controlled-failure/real-copy2.json", "shows": "APPROVED"},
-                  {"path": "gate/audit.jsonl", "shows": "one consume, one APPROVED act, one INVALID act"}],
-     "owner": "Shreyash Yadav", "status": "supported",
-     "gap": "One run on one machine; the losing copy was stopped by the gate's read, not the atomic create. The ledger is per folder."},
-    {"id": "G4", "claim": "The gate can refuse, defer and escalate, and each is shown.",
-     "mechanism": "the gate's statuses and stage check S3",
-     "evidence": [{"path": "evidence/js5/refuse-demo-2026-12-13.json", "shows": "REFUSED and self-pause, on a scratch copy (PLANTED action)"},
-                  {"path": "evidence/js5/case14-real-expiry-2026-12-13.txt", "shows": "DEFERRED: the real proposal expired unanswered"},
-                  {"path": "evidence/js5/deferral-case-E5-2026-12-13.json", "shows": "escalate (PLANTED sentence)"},
-                  {"path": "gate/audit.jsonl", "shows": "the check record of the expired proposal"},
-                  {"path": "tests/test_js5_gate_more.py", "shows": "FourDecisions: refuse, defer, escalate as recorded decisions"}],
-     "owner": "Shreyash Yadav", "status": "supported",
-     "gap": "Only DEFERRED happened on the real records; REFUSED and ESCALATED were shown on a scratch copy and a planted posting."},
-    {"id": "G5", "claim": "On Day 4 the agent skipped at least half of what it evaluated: 626 of 629.",
-     "mechanism": "filter v1.1 over every posting, then the stage checks and the JS4 claims over the five it kept",
-     "evidence": [{"path": "gate/review/20261213-day4-LIVE-4c91d50b32ba-queue.json", "shows": "counts: 629 evaluated, 624 skipped by v1.1, 2 by the stage checks, 1 held, 2 offered"},
-                  {"path": "runs/20261213-day4-LIVE/A/filter.jsonl", "shows": "watcher A's v1.1 verdicts"},
-                  {"path": "runs/20261213-day4-LIVE/B/filter.jsonl", "shows": "watcher B's v1.1 verdicts"}],
-     "owner": "Shreyash Yadav", "status": "supported",
-     "gap": "A skip rate says nothing about good postings skipped wrongly; false negatives were not measured."},
-    {"id": "G6", "claim": "Shreyash's evaluation set fooled the JS4 agent on C7 and C8; with the stage checks, all eight are skipped and both controls are still offered.",
-     "mechanism": "js5/evalset.py: real Day 3 bytes and planted copies, before and after the stage checks",
-     "evidence": [{"path": "evidence/js5/evalset-20261213T083154Z.md", "shows": "before 2 of 8 skipped, after 8 of 8; K1 and K2 offered"},
-                  {"path": "evalset/planted", "shows": "the four planted postings and what was changed in each"},
-                  {"path": "tests/test_js5_evalset.py", "shows": "his predictions as tests, written before the code"}],
-     "owner": "Shreyash Yadav", "status": "supported",
-     "gap": "Half the cases are planted; the stage rules were written while looking at these same postings, so passing them is weak evidence about new postings."},
-    {"id": "G7", "claim": "Every source and file is labelled public, synthetic or personal, and retention follows Shreyash's E1 rule.",
-     "mechanism": "REGISTER.md, register.json and python3 -m js5 cleanup",
-     "evidence": [{"path": "REGISTER.md", "shows": "the inventory table"},
-                  {"path": "tests/test_js5_register.py", "shows": "deletion tested on labelled fixture files"},
-                  {"path": "evidence/js5/cleanup-dry-run-2026-12-13.json", "shows": "today's dry run: nothing due; three undated folders kept"}],
-     "owner": "Shreyash Yadav", "status": "partial",
-     "gap": "Undated folders are never deleted; the tracker and inputs/ have no retention decided; pushed files stay in git history."},
-    {"id": "G8", "claim": "Only Shreyash can approve or resume, and the agent pauses itself on the four serious violations.",
-     "mechanism": "register.json read by the gate; terminal-only commands",
-     "evidence": [{"path": "register.json", "shows": "approvers, may_pause, may_resume"},
-                  {"path": "tests/test_js5_register.py", "shows": "PauseAndResume"},
-                  {"path": "tests/test_js5_gate_more.py", "shows": "only Shreyash can resume; the four serious cases pause"}],
-     "owner": "Shreyash Yadav", "status": "supported",
-     "gap": "Names are typed, not authenticated; anyone with file access can edit register.json (the change would invalidate pending proposals, not prevent it)."},
-    {"id": "G9", "claim": "The controlled failure was predicted before the run, caught by an independent check, and its recovery reviewed by Shreyash.",
-     "mechanism": "his prediction D; tools/check_single_use.py, committed before the race; his review",
-     "evidence": [{"path": "inputs/answers-round1-2026-12-13.md", "shows": "D, written at 02:52 EST"},
-                  {"path": "CONTROLLED-FAILURE.md", "shows": "the casebook entry and his review"},
-                  {"path": "evidence/js5/controlled-failure/w3-check-before-recovery.txt", "shows": "the check catching W3: 5 of 8"},
-                  {"path": "gate/audit.jsonl", "shows": "both attempts recorded"}],
-     "owner": "Shreyash Yadav", "status": "supported",
-     "gap": "The check and the gate share an author and the file formats; the review was one click on a summary Claude Code wrote."},
-    {"id": "G10", "claim": "The two offered postings passed all five JS4 claims and the stage checks S1-S5.",
-     "mechanism": "JS4's independent claim checks and js5/stage.py",
-     "evidence": [{"path": "runs/20261213-day4-LIVE/report.json", "shows": "the claims, all verified"},
-                  {"path": "runs/20261213-day4-LIVE/check-report.json", "shows": "JS4's check of the report: passed"},
-                  {"path": "gate/review/20261213-day4-LIVE-4c91d50b32ba.md", "shows": "the stage-check results per posting"}],
-     "owner": "Shreyash Yadav", "status": "supported",
-     "gap": "Verified means the posting's own text supports the claim; 'sponsorship verified' means no sentence mentions it, not that the employer sponsors."},
-    {"id": "G11", "claim": "Shreyash can review five postings in 15 minutes.",
-     "mechanism": "his estimate (A6), used as the attention budget",
-     "evidence": [],
-     "owner": "Shreyash Yadav", "status": "unsupported",
-     "gap": "Nobody measured it. His review of the two-posting proposal was not timed."},
-    {"id": "G12", "claim": "The two offered postings are good jobs for Alex.",
-     "mechanism": "none",
-     "evidence": [],
-     "owner": "", "status": "supported",
-     "gap": ""}
+    {
+      "id": "G1",
+      "claim": "Shreyash's yes was recorded by him, in his own terminal, for proposal 4c91d50b32ba and nothing else.",
+      "mechanism": "python3 -m js5 decide: runs only in an interactive terminal; the approver types the name and the proposal fingerprint",
+      "evidence": [
+        {
+          "path": "gate/decisions.jsonl",
+          "shows": "the decision record, hash-chained"
+        },
+        {
+          "path": "evidence/js5/decide-attempts-2026-12-13.md",
+          "shows": "the terminal lines of all three attempts, copied from his tabs"
+        }
+      ],
+      "owner": "Shreyash Yadav",
+      "status": "supported",
+      "gap": "The name is typed, not authenticated. A tool given a pseudo-terminal could type it."
+    },
+    {
+      "id": "G2",
+      "claim": "The yes is bound to the exact proposal: one changed posting made it not count.",
+      "mechanism": "the fingerprint recomputed at the effect boundary from each posting's own page asked again",
+      "evidence": [
+        {
+          "path": "evidence/js5/fingerprint-demo-2026-12-13.json",
+          "shows": "INVALID, items[1].pay and posting_sha256 named, yes unused (PLANTED change)"
+        },
+        {
+          "path": "tests/test_js5_gate_predictions.py",
+          "shows": "cases 2-5 (reordered fields approve; pay change, 404 and a sixth posting do not)"
+        }
+      ],
+      "owner": "Shreyash Yadav",
+      "status": "supported",
+      "gap": "The change was planted in a page answer; no real posting changed. Facts the API does not show are not bound."
+    },
+    {
+      "id": "G3",
+      "claim": "The yes was used once, although two copies of the agent acted on it at the same moment.",
+      "mechanism": "the single-use ledger (O_CREAT|O_EXCL) and the gate's read of it",
+      "evidence": [
+        {
+          "path": "evidence/js5/controlled-failure/real-check.txt",
+          "shows": "independent check: 8 of 8"
+        },
+        {
+          "path": "evidence/js5/controlled-failure/real-copy1.json",
+          "shows": "INVALID, already used"
+        },
+        {
+          "path": "evidence/js5/controlled-failure/real-copy2.json",
+          "shows": "APPROVED"
+        },
+        {
+          "path": "gate/audit.jsonl",
+          "shows": "one consume, one APPROVED act, one INVALID act"
+        }
+      ],
+      "owner": "Shreyash Yadav",
+      "status": "supported",
+      "gap": "One run on one machine; the losing copy was stopped by the gate's read, not the atomic create. The ledger is per folder."
+    },
+    {
+      "id": "G4",
+      "claim": "The gate can refuse, defer and escalate, and each is shown.",
+      "mechanism": "the gate's statuses and stage check S3",
+      "evidence": [
+        {
+          "path": "evidence/js5/refuse-demo-2026-12-13.json",
+          "shows": "REFUSED and self-pause, on a scratch copy (PLANTED action)"
+        },
+        {
+          "path": "evidence/js5/case14-real-expiry-2026-12-13.txt",
+          "shows": "DEFERRED: the real proposal expired unanswered"
+        },
+        {
+          "path": "evidence/js5/deferral-case-E5-2026-12-13.json",
+          "shows": "escalate (PLANTED sentence)"
+        },
+        {
+          "path": "gate/audit.jsonl",
+          "shows": "the check record of the expired proposal"
+        },
+        {
+          "path": "tests/test_js5_gate_more.py",
+          "shows": "FourDecisions: refuse, defer, escalate as recorded decisions"
+        }
+      ],
+      "owner": "Shreyash Yadav",
+      "status": "supported",
+      "gap": "Only DEFERRED happened on the real records; REFUSED and ESCALATED were shown on a scratch copy and a planted posting."
+    },
+    {
+      "id": "G5",
+      "claim": "On Day 4 the agent skipped at least half of what it evaluated: 626 of 629.",
+      "mechanism": "filter v1.1 over every posting, then the stage checks and the JS4 claims over the five it kept",
+      "evidence": [
+        {
+          "path": "gate/review/20261213-day4-LIVE-4c91d50b32ba-queue.json",
+          "shows": "counts: 629 evaluated, 624 skipped by v1.1, 2 by the stage checks, 1 held, 2 offered"
+        },
+        {
+          "path": "runs/20261213-day4-LIVE/A/filter.jsonl",
+          "shows": "watcher A's v1.1 verdicts"
+        },
+        {
+          "path": "runs/20261213-day4-LIVE/B/filter.jsonl",
+          "shows": "watcher B's v1.1 verdicts"
+        }
+      ],
+      "owner": "Shreyash Yadav",
+      "status": "supported",
+      "gap": "A skip rate says nothing about good postings skipped wrongly; false negatives were not measured."
+    },
+    {
+      "id": "G6",
+      "claim": "Shreyash's evaluation set fooled the JS4 agent on C7 and C8; with the stage checks, all eight are skipped and both controls are still offered.",
+      "mechanism": "js5/evalset.py: real Day 3 bytes and planted copies, before and after the stage checks",
+      "evidence": [
+        {
+          "path": "evidence/js5/evalset-20261213T083154Z.md",
+          "shows": "before 2 of 8 skipped, after 8 of 8; K1 and K2 offered"
+        },
+        {
+          "path": "evalset/planted",
+          "shows": "the four planted postings and what was changed in each"
+        },
+        {
+          "path": "tests/test_js5_evalset.py",
+          "shows": "his predictions as tests, written before the code"
+        }
+      ],
+      "owner": "Shreyash Yadav",
+      "status": "supported",
+      "gap": "Half the cases are planted; the stage rules were written while looking at these same postings, so passing them is weak evidence about new postings."
+    },
+    {
+      "id": "G7",
+      "claim": "Every source and file is labelled public, synthetic or personal, and retention follows Shreyash's E1 rule.",
+      "mechanism": "REGISTER.md, register.json and python3 -m js5 cleanup",
+      "evidence": [
+        {
+          "path": "REGISTER.md",
+          "shows": "the inventory table"
+        },
+        {
+          "path": "tests/test_js5_register.py",
+          "shows": "deletion tested on labelled fixture files"
+        },
+        {
+          "path": "evidence/js5/cleanup-dry-run-2026-12-13.json",
+          "shows": "today's dry run: nothing due; three undated folders kept"
+        }
+      ],
+      "owner": "Shreyash Yadav",
+      "status": "partial",
+      "gap": "Undated folders are never deleted; the tracker and inputs/ have no retention decided; pushed files stay in git history."
+    },
+    {
+      "id": "G8",
+      "claim": "Only Shreyash can approve or resume, and the agent pauses itself on the four serious violations.",
+      "mechanism": "register.json read by the gate; terminal-only commands",
+      "evidence": [
+        {
+          "path": "register.json",
+          "shows": "approvers, may_pause, may_resume"
+        },
+        {
+          "path": "tests/test_js5_register.py",
+          "shows": "PauseAndResume"
+        },
+        {
+          "path": "tests/test_js5_gate_more.py",
+          "shows": "only Shreyash can resume; the four serious cases pause"
+        }
+      ],
+      "owner": "Shreyash Yadav",
+      "status": "supported",
+      "gap": "Names are typed, not authenticated; anyone with file access can edit register.json (the change would invalidate pending proposals, not prevent it)."
+    },
+    {
+      "id": "G9",
+      "claim": "The controlled failure was predicted before the run, caught by an independent check, and its recovery reviewed by Shreyash.",
+      "mechanism": "his prediction D; tools/check_single_use.py, committed before the race; his review",
+      "evidence": [
+        {
+          "path": "inputs/answers-round1-2026-12-13.md",
+          "shows": "D, written at 02:52 EST"
+        },
+        {
+          "path": "CONTROLLED-FAILURE.md",
+          "shows": "the casebook entry and his review"
+        },
+        {
+          "path": "evidence/js5/controlled-failure/w3-check-before-recovery.txt",
+          "shows": "the check catching W3: 5 of 8"
+        },
+        {
+          "path": "gate/audit.jsonl",
+          "shows": "both attempts recorded"
+        }
+      ],
+      "owner": "Shreyash Yadav",
+      "status": "supported",
+      "gap": "The check and the gate share an author and the file formats; the review was one click on a summary Claude Code wrote."
+    },
+    {
+      "id": "G10",
+      "claim": "The two offered postings passed all five JS4 claims and the stage checks S1-S5.",
+      "mechanism": "JS4's independent claim checks and js5/stage.py",
+      "evidence": [
+        {
+          "path": "runs/20261213-day4-LIVE/report.json",
+          "shows": "the claims, all verified"
+        },
+        {
+          "path": "runs/20261213-day4-LIVE/check-report.json",
+          "shows": "JS4's check of the report: passed"
+        },
+        {
+          "path": "gate/review/20261213-day4-LIVE-4c91d50b32ba.md",
+          "shows": "the stage-check results per posting"
+        }
+      ],
+      "owner": "Shreyash Yadav",
+      "status": "supported",
+      "gap": "Verified means the posting's own text supports the claim; 'sponsorship verified' means no sentence mentions it, not that the employer sponsors."
+    },
+    {
+      "id": "G11",
+      "claim": "Shreyash can review five postings in 15 minutes.",
+      "mechanism": "his estimate (A6), used as the attention budget",
+      "evidence": [],
+      "owner": "Shreyash Yadav",
+      "status": "unsupported",
+      "gap": "Nobody measured it. His review of the two-posting proposal was not timed."
+    }
   ],
-  "removed": []
+  "removed": [
+    {
+      "id": "G12",
+      "claim": "The two offered postings are good jobs for Alex.",
+      "removed": "2026-12-13, commit after 3e301de",
+      "why": "It had no evidence, no owner and no gap (the v1 check failed on it). No evidence could support it: the gate checks that a posting is listed, matches Alex's stated filters and was approved, not that the job is good, and APPROVAL.md section 8 says the gate may not claim it. Narrowing it would only repeat G10, so it was removed rather than marked."
+    }
+  ]
 }
