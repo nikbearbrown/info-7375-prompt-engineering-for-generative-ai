@@ -1,0 +1,21 @@
+{
+  "_note": "Detectability oracles (film feedback: 'verify each seeded fault is detectable before scoring'). One simple check per fault, written by Claude (Opus 5.5) on 2026-12-14 from the catalogue's own description of each fault, NOT from any suite. sf.evaluate runs each oracle on the clean slice (must pass) and on the faulted copy (must fail) before scoring; a fault whose oracle does not do both is reported as 'not shown detectable' on that slice. Oracles are never shown to the loop (role 'loop' can read faults/catalogue.json only) and never count as a suite.",
+  "oracles": {
+    "D01": {"id": "o_d01", "type": "not_null", "column": "fare_amount"},
+    "D02": {"id": "o_d02", "type": "unique_rows"},
+    "D03": {"id": "o_d03", "type": "expression", "expr": "tpep_dropoff_datetime >= tpep_pickup_datetime", "error_if": 5},
+    "D04": {"id": "o_d04", "type": "accepted_values", "column": "payment_type", "values": [0, 1, 2, 3, 4, 5, 6]},
+    "D05": {"id": "o_d05", "type": "range", "column": "PULocationID", "min": 1, "max": 265},
+    "D06": {"id": "o_d06", "type": "range", "column": "tpep_pickup_datetime", "max": "2024-02-01 23:59:59"},
+    "D07": {"id": "o_d07", "type": "range", "column": "trip_distance", "min": 0},
+    "D08": {"id": "o_d08", "type": "range", "column": "fare_amount", "max": 1000},
+    "H01": {"id": "o_h01", "type": "not_null", "column": "DOLocationID"},
+    "H02": {"id": "o_h02", "type": "accepted_values", "column": "VendorID", "values": [1, 2, 6]},
+    "H03": {"id": "o_h03", "type": "range", "column": "trip_distance", "max": 1000},
+    "H04": {"id": "o_h04", "type": "accepted_values", "column": "store_and_fwd_flag", "values": ["N", "Y"]},
+    "H05": {"id": "o_h05", "type": "range", "column": "tpep_pickup_datetime", "min": "2023-12-31 00:00:00"},
+    "H06": {"id": "o_h06", "type": "range", "column": "passenger_count", "max": 9},
+    "H07": {"id": "o_h07", "type": "row_count", "min": 4500},
+    "H08": {"id": "o_h08", "type": "accepted_values", "column": "mta_tax", "values": [-0.5, 0, 0.5]}
+  }
+}
