@@ -100,3 +100,15 @@ Every live step and every gate decision needs the student's approval, given in t
   - a rerun after a prompt change;
   - the held-out postings;
   - any lookup.
+
+**Ran:** 2026-12-14, 14:21:29 to 14:24:43 EST, on commit `f0eb068e`, with the approved command. It finished: all 30 development postings read, with 30 of the 119 approved calls (one per posting), no lookups, in 193.6 s.
+- Decisions: worth a look 3, ruled out 13, needs a person 14.
+- With D1's failed call, the state holds 31 calls on the UTC day 2026-12-14.
+- Record: `runs/2026-12-14-dev-2/`, `evidence/live/2026-12-14-dev-2-console.txt`, and `state/fineprint.json`.
+
+**Scored** against the committed labels (`8d8d0366`) by `python3 -B -m fineprint score`, as the reply asks: **FAIL** by rule 10.
+- Agreement: 13 of 18 scored rows agree; 17 are needed. The misses are L06, L29, L36, L42 and L60.
+- Unsupported clearances: L29, L36 and L42 came out worth a look where the label says ruled out, each on experience.
+- No false exclusions, and every accepted quote was found again in the saved postings.
+- Report: `eval/DEV-1.md`; its console: `evidence/live/2026-12-14-dev-2-score-console.txt`.
+- Under this approval's terms, any further run, including one after a prompt change, needs a new approval.
