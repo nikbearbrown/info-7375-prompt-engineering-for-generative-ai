@@ -1,8 +1,8 @@
 # FINDINGS — what went wrong or surprised me while building JS5, in order
 
-Each finding says who found it, when, what changed, and the evidence. Times are Eastern, 2026-12-13.
+Each finding says who found it, when, what changed, and the evidence. Times are Eastern, 2026-12-13, taken from the commit that recorded the finding.
 
-## F1. The escalation flag escalated postings that say a clearance is *not* needed (found ~20:05, before any decision)
+## F1. The escalation flag escalated postings that say a clearance is *not* needed (found between 19:47 and 19:51, before any decision; recorded in `f1e3664d`)
 
 - **Found by:** Claude Code, in the first dry run of `js5/propose.py` (nothing written): **all 10** batch items and 35 of 44
   shortlisted were flagged.
@@ -12,7 +12,7 @@ Each finding says who found it, when, what changed, and the evidence. Times are 
 - **Change:** `js5/flags.py` v2 ignores a match when the next 120 characters, up to a full stop, say beneficial / not
   necessary / not required / a plus / preferred.
 
-## F2. The F1 fix dropped a real requirement (found ~20:08, before any decision)
+## F2. The F1 fix dropped a real requirement (found between 19:47 and 19:51, before any decision; recorded in `f1e3664d`)
 
 - **Found by:** Claude Code, by reading the two postings that lost their flag between v1 and v2.
 - **What the text said:** rank 26, "Forward Deployed Software Engineer - Warp Speed": "What We Require **U.S. Person
@@ -24,14 +24,14 @@ Each finding says who found it, when, what changed, and the evidence. Times are 
 - **Still open:** the flag is a word pattern. It will miss a requirement phrased in words it does not know, and it may
   still drop one that has "a plus" nearby. The must-skip set (`eval/`) tests it on real postings.
 
-## F3. The first re-check in the smoke test was refused, correctly (found ~20:15, scratch copy, stub answers)
+## F3. The first re-check in the smoke test was refused, correctly (found before 19:51, scratch copy, stub answers; recorded in `f1e3664d`)
 
 - In a scratch copy with stub answers (not kept), `apply` refused on **A7**: the re-check used the proposal's own fetch,
   which started *before* the decision. That is APPROVAL.md A7 working: a re-check must be a new fetch, after my decision.
 - The same run showed that the re-check's own parser and the agent's parser give the **same** `raw_job_sha256` for the
   three postings, so a "CHANGED" result later would mean the board changed, not that the two programs disagree.
 
-## F4. What the evaluation set found (eval/RESULTS.md, ~20:25)
+## F4. What the evaluation set found (eval/RESULTS.md, 19:53, `1f37c0c6`)
 
 - **Pass lines met:** all 25 real must-skip items were skipped; the live run skipped 1,001 of 1,057 = 94.7%.
 - **But the filter alone would have failed 8 of them.** The dead posting ("Software Engineer, Sandboxing", on my Dec 6
