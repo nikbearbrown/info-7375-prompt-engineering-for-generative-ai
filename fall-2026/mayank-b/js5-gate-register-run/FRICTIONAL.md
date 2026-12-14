@@ -5,22 +5,34 @@ The narrative below is Mayank's own words only. Claude Code asked each question 
 ## Mayank's account
 
 ### a. The gate refused your F1 approval: 63/63 changed, and all 10 approved items changed only their timestamp. What did you expect, and what did you think?
-_pending_
+> "I knew the gate will refuse as the some postings were dead, it gives a relief that anything made from old data will be refused and the gate works"
+
+*Recorded verbatim before 2026-12-14T03:27:18Z ([notes/answers-chat-2026-12-13.txt](notes/answers-chat-2026-12-13.txt), message 4).*
 
 ### b. You opened 5161402008 in a browser and it was gone. What did that tell you that the API's 404 didn't?
-_pending_
+> "API's 404 usually means the posting has gone, and checking it myself just proved it"
+
+*Recorded verbatim before 2026-12-14T03:27:18Z ([notes/answers-chat-2026-12-13.txt](notes/answers-chat-2026-12-13.txt), message 4).*
 
 ### c. Before typing the approve command, what did you actually read on the review sheet, and for how long? The --confirm value was already in the command Claude gave you: does typing it prove you read anything?
-_pending_
+> "I didnt time it and pasted it" (message 1). "I skimmed through the listings." (message 4)
+
+*Recorded verbatim before 2026-12-14T03:27:18Z ([notes/answers-chat-2026-12-13.txt](notes/answers-chat-2026-12-13.txt), message 4).*
 
 ### d. Where did working with Claude Code slow you down or feel wrong this week?
-_pending_
+> "Claude was doing most of my work, which I think now has pushed me to be an approver rather than decider, due to the time constraint I have been asking claude for recommendations and been aprroving its star points but I also read them and they sounded right just they were not mine so its the one thing that bothers me"
+
+*Recorded verbatim before 2026-12-14T03:27:18Z ([notes/answers-chat-2026-12-13.txt](notes/answers-chat-2026-12-13.txt), message 4).*
 
 ### e. What would you NOT let this agent do in your own job search, and why?
-_pending_
+> "I would not let this agent email the recruiters automatically or decide on sponsoring questions, im gonna do that myself, drafting email by the agent is fine, I wouldnt let it judge whether a job fits me or not, anything that's out my understanding i'll contact OGS myself"
+
+*Recorded verbatim before 2026-12-14T03:27:18Z ([notes/answers-chat-2026-12-13.txt](notes/answers-chat-2026-12-13.txt), message 4).*
 
 ### f. One thing you'll do differently for the final project.
-_pending_
+> "TA's feedback "choosing from options is not deciding" im gonna work on this habit, its better to undersatnd whats going on, get a full understanding and then writing the log or answer"
+
+*Recorded verbatim before 2026-12-14T03:27:18Z ([notes/answers-chat-2026-12-13.txt](notes/answers-chat-2026-12-13.txt), message 4).*
 
 ## Facts table (compiled by Claude Code from commit times, `date -u` records and run files; no feelings or judgments)
 

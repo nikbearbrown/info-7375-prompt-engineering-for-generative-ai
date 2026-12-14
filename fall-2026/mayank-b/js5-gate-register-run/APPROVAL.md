@@ -172,3 +172,21 @@ Each change is logged here and never edited into the sections above. A change to
    - **What changed:** posting items no longer carry `updated`. The fingerprint still binds the text hash, title, location, URL, liveness and the whole rest of the proposal (§3). The review sheet no longer shows the timestamp, so what Mayank sees and what binds stay the same set.
    - **Tests:** written first. `TimestampTests` in `tests/test_fixes_20261210.py`: before the change, 1 failed; after it, 40/40 passed.
    - **Superseded:** the live proposal built before this change, `P-20261210T094409Z-live` (fingerprint f4da673f…), was never decided. It is kept as a record, with a `.SUPERSEDED.txt` note.
+
+### §12 change 3: attention budget 10 → 50 (decided by Mayank 2026-12-13; not implemented)
+- Mayank's words: "Budget of 10 - we can increase it to 50, an approver can cover 50 posting efficiently in a sitting with less/no chances of error" ([notes/answers-chat-2026-12-13.txt](notes/answers-chat-2026-12-13.txt), message 2).
+- **Not done tonight:** `config/skip-rules.json` still says 10, and every run on record used 10. The 2-minutes-per-posting estimate behind both numbers has never been timed.
+
+## 13. Mayank's own reasons (2026-12-13)
+
+Claude Code asked one open question per design choice ("Why do you keep this? Would you change it?"), with no options. Mayank's answers are verbatim from [notes/answers-chat-2026-12-13.txt](notes/answers-chat-2026-12-13.txt), recorded before 2026-12-14T02:41:32Z (message 1) and 02:55:38Z (message 2). Where Mayank pasted a fact line before his answer (message 1), only the text after his " - " is quoted here.
+
+| Design choice | Mayank's reason, verbatim | Change? |
+|---|---|---|
+| 24 h expiry | "the listings can be changed in a day that's why there'as a 24Hr expiry." | keep |
+| Mayank as the only approver | "A human decision is necessary for the sensitive approvals" | keep |
+| The `--confirm` string | "I read the sheet, show me again for a quick review"; later: "I didnt time it and pasted it", "I skimmed through the listings." | Not decided. His own audit prediction: "pasting a code does not prove that I looked at the proposal" |
+| Rule 3 | "Rule 3 is a important filter for a concerned job and is a right test, a wrong job got passed "People Research Scientist" but with advance check this can be prevented" | keep; tighten later |
+| Rule 5 | "yes for someone on F-1 visa "we sponsor" line is the right call" | keep |
+| Rule 6 | "definitely the agent should stay away from these as it involves critical matters which should be handled by OGS and "ask OGS" is what I'd do" | keep |
+| Budget of 10 | "we can increase it to 50, an approver can cover 50 posting efficiently in a sitting with less/no chances of error" | change to 50 (§12 change 3, not implemented) |
