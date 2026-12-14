@@ -62,4 +62,64 @@ The review's findings were at seams none of the predictions named:
 
 ## 4. Shreyash's judgment of each finding
 
-NOT WRITTEN YET.
+*His words, pasted at about 20:13 EST on 2026-12-13, after he read sections 2 and 3, copied unchanged
+([`inputs/answers-round4-2026-12-13.md`](../inputs/answers-round4-2026-12-13.md)):*
+
+| Finding | Judgment | Decision | Reason |
+|---|---|---|---|
+| R1 | Genuine | Revise | The code allows another way to record a yes. The register should not claim that Claude cannot do it. |
+| R2 | False positive | Defend | These documents were intentionally left unfinished because my decision comes after the review. |
+| R3 | Genuine | Revise | I mixed up the real run's results with the W3 recovery results. |
+| R4 | Genuine | Revise | The document should match what the code does. The gate also trusts earlier checks instead of running them again. |
+| R5 | Genuine | Revise | We tested filter v1.1 alone, not the complete JS4 agent. |
+| R6 | Genuine | Revise | Starting two copies together does not prove that the atomic create was tested. I also want a separate test with the ledger read disabled. |
+| R7 | Genuine | Revise | The register and cleanup script do not cover all stored files. |
+| R8 | Genuine | Revise | Anyone can manually edit the tracker. The claim should only cover rows written by `js5 act`. |
+| R9 | Genuine | Revise | Only seven of the eight checks can detect a double use. We should state that clearly. |
+| R10 | Genuine | Revise | The order was correct, but the recorded time was wrong. Git shows the correct time. |
+
+He judged 9 findings genuine and 1 a false positive. He accepted neither every finding nor none of
+them.
+
+## 5. What was changed for each finding
+
+Claude Code's record. Every change was made after his judgment, in the commit after `703203a`, unless a
+commit is named.
+
+| Finding | His response | What changed |
+|---|---|---|
+| R1 | revise | [REGISTER.md section 2](../REGISTER.md#2-who-decides-who-can-pause-and-what-the-agent-may-never-do) now says the terminal check is the only barrier, and that a direct `State.append_decision` call is not blocked. The [action-surface map](action-surface-map.md) row says so too. Claims G1 and G8 name the bypass in their gaps. **The code was not changed:** a check inside `append_decision` would still not authenticate anyone, and the tests write fixture decisions through it |
+| R2 | defend | nothing: the documents were written after the review, as planned. This note, the [transfer reflection](transfer-reflection.md) and the [sign-off](../README.md#sign-off--job-search-agent-5) now exist, and `tools/validate_packet.py packet` passes |
+| R3 | revise | his own review of the W3 recovery ("a partial recovery, not a complete one") is in [CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md#recovery-review). Claim G9 now rests on it |
+| R4 | revise | [APPROVAL.md section 5](../APPROVAL.md#5-refuse-defer-escalate-a5) is marked corrected: the gate defers such a proposal, it does not refuse it. Section 10 says the gate trusts the proposal's `checks` and does not re-run S1–S5 at the boundary. **The code was not changed** |
+| R5 | revise | "filter v1.1 alone" replaces "the JS4 agent" in the README, claim G6, APPROVAL.md section 10 and the `js5/evalset.py` docstring. JS4's claim checks on the set are recorded as NOT RUN |
+| R6 | revise | CONTROLLED-FAILURE.md part 6 is corrected: the read decided all 15 fixture races. "At the same moment" became "started together". **New test**, at Shreyash's request: [`tests/test_js5_review_fixes.py`](../tests/test_js5_review_fixes.py) switches the read off, and the atomic create alone let exactly one copy write in 15 of 15 races ([count](../evidence/js5/race-noread-count-2026-12-13.txt)) |
+| R7 | revise | REGISTER.md section 1 has new rows for `w3-copy/` (personal, inside the folder, not cleaned), `evidence/`, `review/` and `data/`. The proposal and decision-log rows say "not enforced", because nothing creates `gate/archive/`. Claim G7's gap lists them. **The cleanup code was not extended** |
+| R8 | revise | the [brief](brief.md) narrows the success state to rows written by `js5 act` and points to the map's gap |
+| R9 | revise | [CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md) part 5 and `tools/check_single_use.py`'s docstring say the ledger-count check cannot fail on a double use, and that the other 7 can |
+| R10 | revise | APPROVAL.md's status line is corrected to "by 02:58 EST", with the old text and the git times shown |
+
+## 6. Gap Account
+
+**Status: drafted by Claude Code from Shreyash's own record.** Each row names its source. Shreyash has
+not yet confirmed which rows he stands behind (see the README).
+
+The question for each gap is whether a better prompt, a second run, a different reviewer or more
+evidence would close it. If so, it is a *contingent miss*. If it turns on what this reviewer is, a model
+that reads only the packet, it is a *structural gap for this review*.
+
+| What the review did not reach | Kind | What could close it, and who decides now |
+|---|---|---|
+| The reviewer had no shell: it ran no test, no `git log` and no race count. R10 needed git to settle; R6 needed the count | **contingent** | A reviewer with a shell. Claude Code ran the count after the review, and it made R6 worse than reported |
+| Shreyash's predictions 2 (sponsorship evidence) and 3 (maintainer, contest route) were not raised | **contingent** | A prompt that asked about them. Both were already written down as gaps (claim G10; REGISTER.md section 3), so the review missed known gaps, not hidden defects |
+| Whether the two Klaviyo jobs suit Alex. His yes says *"Both jobs look suitable for Alex"* ([decision record](../gate/decisions.jsonl)). The packet holds the postings, not his reading of them | **structural**: a judgment from his own reading and stake | Shreyash. That is why orphan claim G12 was removed rather than supported |
+| Whether a work-authorization sentence that is not clearly yes or no excludes Alex (E5) | **structural**: immigration knowledge the packet never states | an immigration advisor. Nobody holds that role yet (REGISTER.md section 4) |
+| What the course expects about real names. Shreyash asked at 19:39 EST whether the professor had asked students not to use them; the reviewer saw only the written brief | **structural**: a relationship he answers to | Shreyash, and the course staff |
+| Asymmetry of stakes: a wrong posting he applied to would cost him, not the reviewer | **structural** | Shreyash |
+| The reviewer is the same model as the builder (`claude-opus-5-5`), so it shares the builder's blind spots. A second pass by the same kind of reviewer would not remove them | **structural for this review** | a reviewer of another kind: the course staff, or a person |
+
+## 7. The sign-off
+
+Shreyash's sign-off is the last section of the [README](../README.md#sign-off--job-search-agent-5).
+**He withheld it for full operation and approved only the narrowed use.** It names what he checked, how,
+five things he did not check, what he does not claim, and who cleared which gate.

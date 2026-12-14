@@ -6,7 +6,9 @@ It imports nothing from js5/, js4/ or jsagent/: it reads the files on disk and r
 with its own code. It passes only when all of these hold for the decision:
 
   1. the decision is in gate/decisions.jsonl, and the proposal it names is in gate/proposals/
-  2. the single-use ledger holds exactly one entry for it
+  2. the single-use ledger holds exactly one entry for it. This one cannot fail on a double use: it
+     counts one exact file name, so it finds 0 or 1, and W3 passed it while using the yes twice (review
+     finding R9). It shows only that the entry exists. The other seven checks can fail on a double use
   3. the tracker holds exactly one row per posting of that proposal, and no other row for the decision
   4. the run log has exactly one "consume" and exactly one APPROVED "act" for it; every other act for it
      wrote no tracker row

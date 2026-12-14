@@ -9,7 +9,7 @@ something outside this folder.
 | Read one posting's own page (GET) | [`js4/lookup.py`](../js4/lookup.py) | the same | **external read** | nothing changes there |
 | Write run files and notes | `runs/`, [`js4/store.py`](../js4/store.py) | the plan | local | deletable (cleanup) |
 | Build and freeze a proposal | [`js5/proposal.py`](../js5/proposal.py), `python3 -m js5 propose` | nobody needs to: a proposal is not an effect | local | yes |
-| Record a decision | `python3 -m js5 decide` (interactive terminal only) | **Shreyash only** (A2) | local | append-only: revoke instead of delete |
+| Record a decision | `python3 -m js5 decide` (interactive terminal only); **also `State.append_decision` called directly, with no terminal** (review finding R1) | **Shreyash only** (A2), by the register; the code checks for a terminal only in `decide` | local | append-only: revoke instead of delete |
 | **Add postings to Alex's tracker** | [`js5/gate.py`](../js5/gate.py) `act` | **Shreyash's recorded yes**: exact fingerprint, 2 hours, once (A1, A4) | local | partly: rows can be deleted by hand; anything a person did after reading them cannot be undone |
 | Pause | `python3 -m js5 pause`; the gate pauses itself | Shreyash; the agent itself for the four serious violations | local | yes, by resume |
 | Resume | `python3 -m js5 resume` | **Shreyash only** | local | n/a |

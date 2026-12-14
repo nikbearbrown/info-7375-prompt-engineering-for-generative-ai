@@ -39,8 +39,8 @@ history."*
 | The notes store `runs/memory/`, and `runs/planted/`, `runs/state/` | public and synthetic | same | **not enforced** | **Gap:** these folders have no date in their name, so the cleanup lists them as `kept_undated` and never deletes them ([`evidence/js5/cleanup-dry-run-2026-12-13.json`](evidence/js5/cleanup-dry-run-2026-12-13.json)) |
 | The persona Alex Morgan: [`persona/alex_morgan.json`](persona/alex_morgan.json) | synthetic (fictional, JS1 `CONTRACT.md`) | this folder; fork | while the project exists | by hand |
 | Seeded, planted and fixture postings: `seed/`, [`evalset/planted/`](evalset/planted/), `tests/fixtures/`, `tests/js5_fixtures.py` | synthetic, each labelled in the file | this folder; fork | while the project exists | by hand |
-| Proposals: `gate/proposals/`, `gate/review/` | public (built from public postings) | this folder; fork if pushed | 90 days, as approval records | the cleanup deletes `gate/archive/<date>/` after 90 days. Live logs are listed for a person (section 5) |
-| **Decision records:** `gate/decisions.jsonl`, with Shreyash's name, his typed reason and the times | **personal** | this folder; pushing is section 5's question | 90 days (E1) | as above. **A pushed copy cannot be deleted from git history.** |
+| Proposals: `gate/proposals/`, `gate/review/` | public (built from public postings) | this folder; fork if pushed | 90 days, as approval records | **not enforced:** the cleanup deletes only `gate/archive/<date>/`, and nothing moves files there, so the script never deletes these (review finding R7) |
+| **Decision records:** `gate/decisions.jsonl`, with Shreyash's name, his typed reason and the times | **personal** | this folder; pushing is section 5's question | 90 days (E1) | **not enforced by the script:** it lists a live log for a person once its oldest record is 90 days old. **A pushed copy cannot be deleted from git history.** |
 | The run log, ledger and pause file: `gate/audit.jsonl`, `gate/ledger/`, `gate/heads.json` | personal (they name Shreyash as approver) | this folder; fork if pushed | 90 days | as above |
 | Alex's tracker: `tracker/alex-morgan.jsonl` (2 rows since 19:44 EST) | synthetic person, public postings | this folder; fork | **not decided:** E1 does not cover it | by hand; each row names its decision. *Unresolved: Shreyash has not set a retention for the tracker.* |
 | Shreyash's answers: `inputs/*.md` | personal (his words) | this folder; fork | not covered by E1 | they are the evidence for his decisions; deleting them would remove that evidence. *Unresolved.* |
@@ -48,6 +48,9 @@ history."*
 | His real résumé, contacts and real job tracker | personal | **not in this folder or the fork**: they stay on his machine (the brief) | n/a | n/a |
 | Code, tests, `register.json`, the Markdown documents | public (they name Shreyash as owner) | this folder; fork | while the project exists | by hand |
 | Scratch copies (decide dry run, barriers, the REFUSE demo) | synthetic or SIMULATED | `/private/tmp/…/scratchpad`, outside the folder | until the OS clears it | not kept |
+| **The W3 scratch copy:** `evidence/js5/controlled-failure/w3-copy/`. Its `gate/` holds **copies of the decision log and run log**, naming Shreyash | personal | **inside this folder**; pushed | not decided | **not covered by the cleanup**, which never scans `evidence/` (review finding R7) |
+| Other evidence: `evidence/`, `review/` | public; personal where it quotes Shreyash's typed words | this folder; pushed | not decided | not covered by the cleanup |
+| JS3's posting corpus: `data/corpus.jsonl` | public | this folder; pushed | not decided | not covered by the cleanup |
 
 **Deletion, tested like any other behaviour** (Chapter 14).
 
@@ -63,8 +66,11 @@ history."*
 - **Who decides what the agent may do.** Shreyash alone. A2: *"Only I can approve. Claude, the agent
   and other automated tools can never approve on my behalf."*
   - The gate enforces it: case 8, `test_b08_non_human_approver`.
-  - `decide` refuses to run without an interactive terminal, so Claude Code cannot record a yes. The
-    name is typed, not verified, so this is a speed bump, not authentication.
+  - `decide` refuses to run without an interactive terminal, so Claude Code cannot record a yes
+    *through `decide`*. **That is the only barrier.** A direct call to the library
+    (`State.append_decision`, for example from `python3 -c`) needs no terminal and writes a record
+    the gate cannot tell from Shreyash's (review finding R1, corrected after the review). The name is
+    typed, not verified: a speed bump, not authentication.
   - The one thing a yes allows is A1: *"add approved postings to Alex's local tracker as 'to apply'."*
 - **Who can pause.**
   - Shreyash: `python3 -m js5 pause` in a terminal.

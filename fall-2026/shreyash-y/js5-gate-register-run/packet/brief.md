@@ -19,7 +19,9 @@ machine, and it must never act without his yes.
 
 **Success, as a state anyone can inspect.**
 
-- A row is in `tracker/alex-morgan.jsonl` only if all of these hold:
+- A row **written by `python3 -m js5 act`** is in `tracker/alex-morgan.jsonl` only if all of these hold.
+  Anyone with access to this folder can still edit the file by hand; see the
+  [action-surface map](action-surface-map.md) (narrowed after review finding R8):
   - filter v1.1 kept the posting;
   - the stage checks S1–S5 passed it;
   - its five JS4 claims were verified;

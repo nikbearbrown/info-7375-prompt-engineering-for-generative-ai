@@ -1,6 +1,7 @@
 # APPROVAL.md: the gate, written before the gate exists
 
-**Status when written:** 2026-12-13, about 03:10 EST. No JS5 code, test or run existed yet. The
+**Status when written:** 2026-12-13, by 02:58 EST. *Corrected after the review (finding R10): this line said
+"about 03:10 EST". Git shows the commit at 02:58:25 EST (`0e8e8f5`), before the tests at 03:04:53.* No JS5 code, test or run existed yet. The
 branch held only JS4's folder, copied unchanged in `3a60d88`. Shreyash's answers came first:
 `51cb9b7` holds the questions and the predictions, and `a896665` holds the follow-up decisions.
 `git log --reverse -- APPROVAL.md js5/ tests/test_js5_*` shows this file before any gate code.
@@ -141,7 +142,9 @@ authentication: the name is typed, not verified.
 The gate can give each answer itself, and Shreyash can give each one as his decision:
 
 - **Refuse.** The gate refuses an action outside A1, a non-human or wrong approver, and a proposal
-  that contains a posting that breaks a rule. Shreyash refuses with `decision: refuse`.
+  that contains a posting that breaks a rule. *Corrected after the review (finding R4): the code
+  **defers** such a proposal, it does not refuse it; see section 10.* Shreyash refuses with
+  `decision: refuse`.
 - **Defer ("not yet").**
   - The gate defers when the proposal is over budget, when a claim is NOT VERIFIED or NOT CHECKED,
     when a posting is contested (REGISTER.md), when the agent is paused, and when no answer came
@@ -317,3 +320,27 @@ section records what running them showed.
 - **Changed after his first two attempts.** Only `decide`'s prompts changed (`ee30c9a`): letter case
   in the name, the wording of the fingerprint prompt, and refusing an expired proposal. The gate's
   conditions did not change.
+
+### Corrections after the read-only review
+
+Shreyash judged each finding; see the [audit note](packet/audit-note.md).
+
+- **R1.** Section 4 says `decide` cannot be run by Claude Code "this way". That stays true, but it is
+  the only barrier. A direct call to `State.append_decision` needs no terminal, and the gate cannot
+  tell such a record from Shreyash's.
+- **R4.** Section 5 said the gate refuses a proposal containing a posting that breaks a rule. The code
+  **defers** it: a stage check that did not pass is a reviewability failure (condition 3). The gate
+  also trusts the proposal's own `checks` and `claims`:
+  - an item with no `checks` field passes condition 3;
+  - the effect boundary re-reads each posting and recomputes `posting_sha256`, but it does not re-run
+    S1–S5.
+
+  Any change to a posting's text still changes the fingerprint and gives INVALID.
+- **R5.** The evaluation set's "before" pass is filter v1.1 alone, not the whole JS4 agent. JS4's
+  claim checks were not run on C1–C8 (NOT RUN). Shreyash's prediction held for filter v1.1. For the
+  whole JS4 agent it is untested.
+- **R6.** The bullet above, *"Seconds later the race used it for real"*, stands. But the race's second
+  copy was stopped by the gate's read of the ledger, as in all 15 fixture races counted afterwards.
+  The atomic create decided only in the test added after the review, which switches the read off: 15
+  of 15 there ([CONTROLLED-FAILURE.md part 6](CONTROLLED-FAILURE.md#6-the-gap-between-what-was-reported-and-what-happened)).
+- **R10.** The status line at the top of this file is corrected, with the old time shown.

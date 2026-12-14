@@ -31,6 +31,10 @@ The predecessor is JS4's plan approval, bound by sha256
 | DEFERRED | the 03:32 EST proposal expired unanswered ([case 14](../evidence/js5/case14-real-expiry-2026-12-13.txt)); the Linear posting held | cases 15–17 |
 | ESCALATED | none on Day 4 | an unclear work-authorization sentence ([E5 case](../evidence/js5/deferral-case-E5-2026-12-13.json)); `FourDecisions` |
 
+**Corrected after the review (R4).** A proposal holding a posting whose stage check did not pass is
+**DEFERRED**, not refused. The gate trusts the proposal's own `checks`, and it does not re-run S1–S5
+at the boundary ([APPROVAL.md section 10](../APPROVAL.md#corrections-after-the-read-only-review)).
+
 **While review is pending.** Nothing is written. The proposal is PENDING until it expires, then
 DEFERRED. "Timeout, absence and queue delay are not approval" (Chapter 13).
 

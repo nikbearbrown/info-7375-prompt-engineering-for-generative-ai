@@ -35,7 +35,7 @@ copied unchanged in `3a60d88`. JS4's own README, SOURCES and FRICTIONAL files ar
    allows, who may give it, 17 predicted gate results, an evaluation set and a controlled-failure
    prediction.
    [APPROVAL.md](APPROVAL.md) was written next. Then came the tests, which failed because the code
-   did not exist yet. Then came the code: 87 JS5 tests pass, plus JS4's 274.
+   did not exist yet. Then came the code: 87 JS5 tests pass, plus JS4's 274. One test was added after the review (R6).
 2. **Day 4, LIVE** (03:32 EST, GET only, Day 3 budgets).
    - Filter v1.1 evaluated 629 postings and kept 5.
    - The new stage checks skipped 2 and held 1, so 626 of 629 were skipped.
@@ -44,8 +44,8 @@ copied unchanged in `3a60d88`. JS4's own README, SOURCES and FRICTIONAL files ar
    rebuilt at 19:41 EST, and Shreyash approved it in his terminal at 19:42:33 EST.
 4. **One changed posting voided the yes.** A planted pay change in one page answer gave INVALID, and
    the gate named the changed fields.
-5. **The controlled failure he predicted was triggered on purpose.** Two copies of the agent acted on
-   his yes at the same moment. One wrote the 2 tracker rows; the other stopped, and an independent
+5. **The controlled failure he predicted was triggered on purpose.** Two copies of the agent were started
+   together on his yes. One wrote the 2 tracker rows; the other stopped, and an independent
    check confirmed it (8 of 8). The wrong version W3 on a scratch copy wrote 4 rows, and the check
    caught it.
 
@@ -54,7 +54,7 @@ copied unchanged in `3a60d88`. JS4's own README, SOURCES and FRICTIONAL files ar
 ```bash
 python3 -m unittest discover -s tests -t .
 ```
-prints `Ran 361 tests` and `OK (expected failures=1)`. The expected failure is inherited from JS3.
+prints `Ran 362 tests` and `OK (expected failures=1)`. The expected failure is inherited from JS3.
 
 ```bash
 python3 tools/check_single_use.py . d-20261214T004233Z-4c91d50b-3d72fa
@@ -79,17 +79,20 @@ not reach.
 - **G1.** Shreyash's yes was recorded by him, in his own terminal, for proposal `4c91d50b32ba` and
   nothing else.
 - **G2.** The yes is bound to the exact proposal: one changed posting made it not count.
-- **G3.** The yes was used once, although two copies of the agent acted on it at the same moment.
+- **G3.** The yes was used once, although two copies of the agent were started on it together. In every
+  observed race the gate's read of the ledger stopped the second copy. A separate test with the read
+  switched off shows the atomic create alone allowing one write (finding R6).
 - **G4.** The gate can refuse, defer and escalate, and each is shown.
 - **G5.** On Day 4 the agent skipped at least half of what it evaluated: 626 of 629.
-- **G6.** Shreyash's evaluation set fooled the JS4 agent on C7 and C8. With the stage checks, all
+- **G6.** Shreyash's evaluation set fooled filter v1.1 alone, the JS4 agent's filter, on C7 and C8.
+  JS4's claim checks were not run on it (finding R5). With the stage checks, all
   eight are skipped and both controls are still offered.
 - **G7** (*partly supported*). Every source and file is labelled, and retention follows his 30/90-day
   rule. Gaps: folders without a date are never deleted, and pushed files stay in git history.
 - **G8.** Only Shreyash can approve or resume, and the agent pauses itself on the four serious
   violations.
-- **G9.** The controlled failure was predicted before the run, caught by an independent check, and
-  its recovery reviewed by Shreyash.
+- **G9.** The controlled failure was predicted before the run and caught by an independent check.
+  Shreyash reviewed the W3 recovery and judged it partial.
 - **G10.** The two offered postings passed all five JS4 claims and the stage checks S1–S5.
 - **G11** (**UNSUPPORTED**, kept as his estimate). Shreyash can review five postings in 15 minutes.
   Nobody measured it.
@@ -150,16 +153,59 @@ the gate may not claim it ([CLAIMS.md](CLAIMS.md#removed-orphan-claims)).
 | 19:42:33 | **Shreyash: approve**, in his terminal | `4773d99` |
 | 19:43–19:44 | W3 on a scratch copy (4 rows, caught); fingerprint demo (INVALID); **the race on the real yes** (2 rows, 8 of 8) | `26ee276` |
 | 19:46 | Shreyash accepted the recovery | `e64637d` |
+| 19:51–19:55 | REGISTER.md, the packet, the claim graph (orphan G12 found, then removed), README | `3e301de`, `4ce3384`, `9aba8fe` |
+| 19:56 | **Shreyash's three predicted findings**, his push condition, Frictional entry 2, all before the review | `643f9d8` |
+| 19:56–20:01 | **the read-only review**: 10 findings | `28f7070` |
+| 20:00–20:03 | the pre-push scan met his condition, and he approved the push; the evidence for each finding located; the race-branch count (the read decided 15 of 15) | `28f7070` |
+| 20:13 | **Shreyash's judgments** (9 genuine, 1 false positive), his W3 recovery review, **decision: narrow**, the transfer reflection, **sign-off: withheld for full operation** | `703203a` |
+| 20:14–20:2x | revisions for his nine "revise" findings; the R6 test with the read off (the atomic create decided 15 of 15) | the commit after `703203a` |
 
 ## What Shreyash decided at the end
 
-NOT WRITTEN YET. This section will hold his decision on pushing the gate's records, and his ship,
-narrow, defer or stop decision. Both must be his words.
+*Shreyash's words, copied unchanged from the inputs files named here.*
+
+**Pushing.** Two answers:
+
+- At 19:56 EST ([`inputs/answers-round2-2026-12-13.md`](inputs/answers-round2-2026-12-13.md)): *"I approve pushing the project to GitHub after checking that it contains no sensitive information, credentials or private data."*
+- After the check ([`evidence/js5/pre-push-scan-2026-12-13.md`](evidence/js5/pre-push-scan-2026-12-13.md)), in [`inputs/answers-round3-2026-12-13.md`](inputs/answers-round3-2026-12-13.md): *"The pre-push scan meets my condition, so I approve pushing the project to GitHub."*
+
+**Decision: Narrow** ([`inputs/answers-round4-2026-12-13.md`](inputs/answers-round4-2026-12-13.md), about 20:13 EST; the [transfer reflection](packet/transfer-reflection.md) has the reasons with the evidence):
+
+> I would allow the agent to find, filter and prepare job proposals for my review. I would keep tracker writes disabled until the approval bypass is addressed and the atomic create is tested separately.
+>
+> The real run passed 8 out of 8 checks, but the review showed that some of our claims were stronger than the actual evidence. Applying, emailing and contacting recruiters will always stay outside the agent.
 
 ## Sign-off — Job-Search Agent 5
 
-NOT WRITTEN YET. Shreyash writes it from his record: what he checked, how, what he did not check, what
-he does not claim, who cleared which gate, and whether he signs or withholds.
+*Shreyash's words, copied unchanged from [`inputs/answers-round4-2026-12-13.md`](inputs/answers-round4-2026-12-13.md) (pasted at about 20:13 EST on 2026-12-13, after he judged the review's ten findings).*
+
+**Checked:** Single use in the real run, duplicate detection in W3, recovery results and the pre-push privacy scan.
+
+**How:** I reviewed the reported results from the real run, the controlled failure, the independent checks and the separate read-only review.
+
+**Not checked:**
+- Whether the atomic create alone prevents double use.
+- Whether the gate can prevent a decision record created outside the terminal.
+- Whether cleanup covers every stored file.
+- Whether sponsorship is supported by enough independent evidence.
+- Whether the gate remains safe when the proposal's stage checks are changed.
+
+**Not claiming:** I am not claiming that the agent is fully secure, that all failures are covered or that passing eight checks proves the entire system is safe.
+
+**Cleared by:** I approved the Day 4 LIVE run, the original two-posting proposal and the GitHub push. The independent reviewer checked the evidence but did not approve the agent on my behalf.
+
+**Sign-off:** Withheld for full operation until the required fixes and additional tests are completed. I approve only the narrowed use.
+
+**Name:** Shreyash Yadav
+
+**Date:** December 13, 2026
+
+*Claude Code's note, not part of his sign-off:* one item on his "Not checked" list, *"Whether the atomic
+create alone prevents double use"*, gained a test after he wrote it, at his request (R6). On fixture data the
+atomic create alone let exactly one copy write in 15 of 15 races
+([`tests/test_js5_review_fixes.py`](tests/test_js5_review_fixes.py),
+[count](evidence/js5/race-noread-count-2026-12-13.txt)). It has not been run on the real records. His words
+above are unchanged.
 
 ## Earlier work
 

@@ -6,7 +6,8 @@ unchanged. C5-C8 are PLANTED: each is a copy of a real Day 3 posting with one ch
 evalset/planted/ with the change written down. C5 and C6 are Claude Code's cases from the round-1
 questions; C7 and C8 are Shreyash's own (inputs/answers-round1-2026-12-13.md, section C).
 
-run(stage_checks=False) is the agent as JS4 left it: filter v1.1 only ("keep", "skip" or "hold").
+run(stage_checks=False) is filter v1.1 alone ("keep", "skip" or "hold"). It is not the whole JS4 agent:
+JS4's claim checks are not run here (review finding R5).
 run(stage_checks=True) adds the JS5 stage checks S1-S5 ("offer", "skip", "escalate" or "hold")."""
 import copy
 import html

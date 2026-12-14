@@ -65,7 +65,7 @@ written and committed (`4773d99`) before either race ran.
 | Check | Real records | W3 scratch copy |
 |---|---|---|
 | decision recorded; its proposal frozen and hashing to its fingerprint | PASS | PASS |
-| exactly one single-use ledger entry | PASS | **PASS** (see part 6) |
+| exactly one single-use ledger entry (*this check cannot fail on a double use*: it counts one exact file name, so it finds 0 or 1. The other 7 can; review finding R9) | PASS | **PASS** (see part 6) |
 | one tracker row per posting, no more | PASS: 2 rows | **FAIL: 4 rows**, each posting twice |
 | exactly one `consume` in the run log | PASS | **FAIL: 2** |
 | exactly one APPROVED `act` | PASS | **FAIL: 2** |
@@ -81,9 +81,16 @@ written and committed (`4773d99`) before either race ran.
   and the run log holds its INVALID attempt. Which mechanism did the work: the losing copy reached the
   gate after the winner had already marked the ledger, so the gate's read of the ledger (`used()`,
   condition 13) stopped it. The two copies did not reach the atomic `O_CREAT|O_EXCL` call in the same
-  instant: each first made two network requests. The case where that one call decides, with both
-  copies past the read, is covered by test `test_b11_two_processes` (15 of 15 repetitions on fixture
-  data, `82be4f2`) and by the W3 contrast below.
+  instant: each first made two network requests. **Corrected after the review (finding R6):** this
+  sentence said test `test_b11_two_processes` covered the case where that call decides. It did not.
+  - Counting the losing copy's reason over 15 fixture races, the gate's read decided all 15
+    ([`race-branch-count`](evidence/js5/race-branch-count-2026-12-13.txt)). The gate's lock queues the
+    two copies' checks, so the second nearly always finds the ledger already marked.
+  - A test added after the review, on Shreyash's request, switches the read off
+    ([`tests/test_js5_review_fixes.py`](tests/test_js5_review_fixes.py)). Both copies then pass the
+    predicate, and in 15 of 15 races the atomic create alone let exactly one of them write
+    ([`race-noread-count`](evidence/js5/race-noread-count-2026-12-13.txt)). That was the first time
+    the atomic create was the deciding step in a test.
 - **W3: each copy reported success while the yes was used twice.** Neither report hints at the other.
   The ledger does not show it either: W3's second write replaced the first file, so the ledger holds
   one entry. Only the tracker and the run log show two uses. A check that looked only at the ledger
@@ -122,3 +129,13 @@ words of his own. The option was described to him, in Claude Code's words, as: *
 completed, the other stopped without writing, and the run log recorded both."* The dialog also summarized the W3 copy
 (4 rows, caught 5 of 8, the log still showing two uses after the duplicates were removed) and pointed to this file.
 This is a one-click review. Its depth is recorded in the audit note, not assumed here.
+
+**Shreyash's second review, after the read-only review (finding R3), in his own words**, pasted at
+about 20:13 EST ([`inputs/answers-round4-2026-12-13.md`](inputs/answers-round4-2026-12-13.md)):
+
+> Removing the duplicate rows fixed the tracker but did not fix the double use recorded in the log.
+> Since W3 passed only 6 out of 8 checks after recovery, I accept the cleanup as a partial recovery,
+> not a complete one.
+
+His first acceptance ("Accept", 19:46) rested on the real run's 8 of 8. In his own judgment of R3:
+*"I mixed up the real run's results with the W3 recovery results."*

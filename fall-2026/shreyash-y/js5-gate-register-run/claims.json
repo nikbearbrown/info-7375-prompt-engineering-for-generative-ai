@@ -17,7 +17,7 @@
       ],
       "owner": "Shreyash Yadav",
       "status": "supported",
-      "gap": "The name is typed, not authenticated. A tool given a pseudo-terminal could type it."
+      "gap": "The name is typed, not authenticated. Only decide checks for a terminal: a direct call to State.append_decision (for example from python3 -c) needs no terminal and writes a record the gate cannot tell from his (review finding R1). A tool given a pseudo-terminal could also type it."
     },
     {
       "id": "G2",
@@ -39,7 +39,7 @@
     },
     {
       "id": "G3",
-      "claim": "The yes was used once, although two copies of the agent acted on it at the same moment.",
+      "claim": "The yes was used once, although two copies of the agent were started on it together.",
       "mechanism": "the single-use ledger (O_CREAT|O_EXCL) and the gate's read of it",
       "evidence": [
         {
@@ -57,11 +57,23 @@
         {
           "path": "gate/audit.jsonl",
           "shows": "one consume, one APPROVED act, one INVALID act"
+        },
+        {
+          "path": "evidence/js5/race-branch-count-2026-12-13.txt",
+          "shows": "15 of 15 fixture races: the read decided"
+        },
+        {
+          "path": "tests/test_js5_review_fixes.py",
+          "shows": "the read switched off: the atomic create alone lets one copy write (added after the review)"
+        },
+        {
+          "path": "evidence/js5/race-noread-count-2026-12-13.txt",
+          "shows": "15 of 15 with the read off: the atomic create decided"
         }
       ],
       "owner": "Shreyash Yadav",
       "status": "supported",
-      "gap": "One run on one machine; the losing copy was stopped by the gate's read, not the atomic create. The ledger is per folder."
+      "gap": "One real run on one machine. In it, and in 15 of 15 fixture races, the gate's read of the ledger stopped the second copy, not the atomic create (review finding R6). The atomic create alone was tested only with the read switched off (fixture data, 15 of 15). The ledger is per folder."
     },
     {
       "id": "G4",
@@ -117,7 +129,7 @@
     },
     {
       "id": "G6",
-      "claim": "Shreyash's evaluation set fooled the JS4 agent on C7 and C8; with the stage checks, all eight are skipped and both controls are still offered.",
+      "claim": "Shreyash's evaluation set fooled filter v1.1 alone, the JS4 agent's filter, on C7 and C8; with the stage checks, all eight are skipped and both controls are still offered.",
       "mechanism": "js5/evalset.py: real Day 3 bytes and planted copies, before and after the stage checks",
       "evidence": [
         {
@@ -135,7 +147,7 @@
       ],
       "owner": "Shreyash Yadav",
       "status": "supported",
-      "gap": "Half the cases are planted; the stage rules were written while looking at these same postings, so passing them is weak evidence about new postings."
+      "gap": "Half the cases are planted; the stage rules were written while looking at these same postings. JS4's claim checks were not run on the set (NOT RUN; review finding R5), so whether the whole JS4 agent was fooled is unknown."
     },
     {
       "id": "G7",
@@ -157,7 +169,7 @@
       ],
       "owner": "Shreyash Yadav",
       "status": "partial",
-      "gap": "Undated folders are never deleted; the tracker and inputs/ have no retention decided; pushed files stay in git history."
+      "gap": "Undated folders are never deleted; nothing creates gate/archive/, so proposals and decision logs are never deleted by the script; the cleanup never scans evidence/ (including w3-copy/, which holds copies of the personal logs), review/ or data/ (review finding R7); the tracker and inputs/ have no retention decided; pushed files stay in git history."
     },
     {
       "id": "G8",
@@ -179,11 +191,11 @@
       ],
       "owner": "Shreyash Yadav",
       "status": "supported",
-      "gap": "Names are typed, not authenticated; anyone with file access can edit register.json (the change would invalidate pending proposals, not prevent it)."
+      "gap": "Names are typed, not authenticated; only decide checks for a terminal, so a direct library call can record a decision or resume the agent (review finding R1); anyone with file access can edit register.json, which invalidates pending proposals but is not prevented."
     },
     {
       "id": "G9",
-      "claim": "The controlled failure was predicted before the run, caught by an independent check, and its recovery reviewed by Shreyash.",
+      "claim": "The controlled failure was predicted before the run and caught by an independent check; Shreyash reviewed the W3 recovery and judged it partial.",
       "mechanism": "his prediction D; tools/check_single_use.py, committed before the race; his review",
       "evidence": [
         {
@@ -201,11 +213,15 @@
         {
           "path": "gate/audit.jsonl",
           "shows": "both attempts recorded"
+        },
+        {
+          "path": "inputs/answers-round4-2026-12-13.md",
+          "shows": "his written review of the W3 recovery: partial"
         }
       ],
       "owner": "Shreyash Yadav",
       "status": "supported",
-      "gap": "The check and the gate share an author and the file formats; the review was one click on a summary Claude Code wrote."
+      "gap": "The check and the gate share an author and the file formats; one of its 8 checks cannot fail on a double use (review finding R9); his first review was one click and cited the real run's result (finding R3), so his second, written review is the one this claim rests on."
     },
     {
       "id": "G10",
