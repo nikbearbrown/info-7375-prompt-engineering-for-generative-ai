@@ -27,4 +27,10 @@
 
 ## My log (Atharva)
 
-*TODO-ATHARVA: what you tried, what happened, what you checked or changed, and what you accepted, modified or rejected from Claude, with commits. An unsuccessful attempt counts. Invented struggle does not.*
+### 2026-12-13 — Redirecting the final project to Seeded Faults and verifying the baseline
+
+* **What I tried and what happened:** Claude initially started building the final project on top of my JS5 job-search agent (`final-project-js5-attempt`). I stopped that direction and redirected the build to my October Seeded Faults pitch on a fresh `final-project` branch. Today I activated the October sandbox venv (`seeded-faults-sandbox/.venv`) and ran the full test suite (`python -m unittest discover -s tests -t .`), which passed all 44 tests (`OK`).
+* **What I accepted, modified, or rejected from Claude:**
+  * **Accepted:** Splitting January 2024 TLC data into three slices (`dev` Jan 1–10, `held-out` Jan 11–20, and an untouched `reserve` Jan 21–31), plus adding the `sf.explain`, `--seeds 10`, and oracle detectability checks (`29efd5a`, `7e84694`) to address my film-pitch feedback.
+  * **Rejected / left open:** Rejected adopting Claude's build-session table as my own Frictional log. I also have not approved `out/run-20261214-heuristic-v2` yet because the loop's redundancy pruning stripped out column-level tests and dropped held-out catch rate to 1/8 (with 3/7 noisy tests).
+* **Unresolved / next:** The `claude` CLI OAuth session is expired, so all runs so far use the heuristic proposer. Next, I am committing my pre-audit predictions (`review/PREDICTIONS.md`) before opening `review/findings.md`, then writing my own 5–8 test baseline (`suites/atharva.json`) and custom reserve faults before approving or revising the v2 proposal.
