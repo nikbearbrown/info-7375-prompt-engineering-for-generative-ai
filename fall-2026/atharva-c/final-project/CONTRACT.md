@@ -1,0 +1,143 @@
+# CONTRACT: Seeded Faults, written before the code
+
+*Drafted by Claude (Opus 5.5) on 2026-12-13, from Atharva's October pitch ([PROJECT-BRIEF](../final-project-film/PROJECT-BRIEF.md)). Committed together with `tests/`, before any module in `sf/` existed. `git log --oneline -- CONTRACT.md tests/ sf/` shows the order. **Atharva reviews this contract and accepts or changes it** ([SIGNOFF.md](SIGNOFF.md)).*
+
+## What the system does
+
+Seeded Faults is an agent that **writes data-quality tests for one table, then measures them by planting known faults in copies of the data and counting what the tests catch.** A person approves the suite before it is written into a dbt project.
+
+- **Table:** NYC TLC yellow-taxi trips, January 2024. It is cut into three committed slices of 5,000 rows each ([data/DATA.md](data/DATA.md)).
+- **Faults:** 16 in [faults/catalogue.json](faults/catalogue.json): 8 dev and 8 held-out. The catalogue was committed before any suite existed (`1cb811f`).
+- **Output:**
+  - A proposed suite (`out/<run>/proposal.json`).
+  - A human approval bound to its fingerprint (`approvals/approvals.jsonl`).
+  - An exported dbt suite (`dbt_project/`).
+  - An evaluation (`out/<run>/eval/`).
+
+## The loop (`sf/loop.py`)
+
+Each iteration does the following, in order. Every step is written to `out/<run>/trace.jsonl`.
+
+1. **Observe.**
+   - Iteration 1 profiles the dev slice.
+   - Every iteration runs the current suite on the dev clean slice and on each dev-faulted copy, which gives the scorecard.
+2. **Decide.** The proposer gets the profile, the suite and the scorecard, and returns up to `max_new_tests` test specs as JSON. Proposers:
+   - `heuristic`: rule-based, no model.
+   - `claude`: `claude -p`, model with no tools.
+   - `replay`: saved model responses.
+3. **Check.** Each spec is validated (see "Test specs"). Invalid specs are rejected and logged with the reason.
+4. **Act.** Each valid spec is run, read-only, on the dev clean slice and the dev-faulted copies.
+5. **Record.** Each spec is judged:
+   - A spec that fails on the dev **clean** slice is *noisy*: rejected and logged.
+   - A spec that catches nothing new is kept only if `keep_redundant` is set (default: not kept).
+   - Otherwise it joins the suite.
+   - State goes to `out/<run>/state.json` after every iteration.
+6. **Stop.** The checks run in this order. The first one that holds ends the run:
+   - `paused`: a `PAUSE` file exists in the project folder.
+   - `error`: invalid specs this run ≥ `max_invalid`, or a proposer failure.
+   - `complete`: every dev fault is caught by at least one suite test, and the suite fires on no clean dev row beyond its threshold.
+   - `plateau`: `plateau_iterations` iterations in a row have added no new catch.
+   - `budget-exhausted`: iterations ≥ `max_iterations`, model calls ≥ `max_model_calls`, wall time ≥ `max_seconds`, or suite size ≥ `max_tests`.
+
+   **The model saying it is done is not an exit.** The proposer can return an empty list, which counts toward `plateau`, nothing more.
+
+The budget lives in [budget.json](budget.json) and is read once at start.
+
+## Test specs (`sf/spec.py`)
+
+A test is JSON with these fields:
+
+- `id`: `[a-z0-9_]{1,48}`, unique in the suite.
+- `type`
+- type-specific fields
+- `error_if`: an int ≥ 0, default 0. The test **fails** when it finds more failing rows than this.
+- `rationale`: ≤ 300 characters.
+
+| type | fields | failing rows counted |
+| :--- | :--- | :--- |
+| `not_null` | `column` | rows where column is null |
+| `unique_rows` | `columns` (optional, default all) | extra copies of duplicated rows |
+| `accepted_values` | `column`, `values` | non-null rows whose value is not listed |
+| `range` | `column`, `min` and/or `max` | non-null rows outside [min, max] |
+| `expression` | `expr` | rows where `expr` is false (null counts as pass) |
+| `row_count` | `min` and/or `max` | 1 if the table's row count is outside the range, else 0 |
+
+- Column names must be columns of the table.
+- Numbers must be finite.
+- Timestamps must be `YYYY-MM-DD HH:MM:SS`.
+- String values must match `[A-Za-z0-9 _.-]{0,32}`.
+- `expr` may contain only column names, numbers, `+ - * / ( ) < > <= >= = <> !=`, `and or not is null`, and the functions `abs`, `coalesce`, `date_diff`, `epoch`. Anything else (quotes, `;`, `--`, other words) is rejected.
+
+SQL is produced **only** by the compiler, from templates. A spec never carries SQL that is passed through.
+
+## Tools and the permission policy (`sf/policy.py`)
+
+| Tool | Who | What it may touch |
+| :--- | :--- | :--- |
+| `profile`, `run_suite` | loop, evaluate | In-memory DuckDB. Data is loaded from `data/` into tables, **then** `enable_external_access=false` and `lock_configuration=true` are set, so a query cannot read or write any file. |
+| `propose` (claude) | loop | `claude -p --tools ""`: the model gets **no tools**. It returns text only, which is parsed as JSON and validated. |
+| write | loop, evaluate | `out/` and `state/` only. |
+| write | `sf.approve` (the human's command) | `approvals/` only. |
+| write | `sf.export` | `dbt_project/` only, and only after the export checks pass. |
+| read held-out | `sf.evaluate` only | The loop's policy (`role="loop"`) refuses `data/heldout_clean.parquet`, `data/reserve_clean.parquet`, and any held-out fault. |
+
+- No module makes an HTTP request. The only network use is the `claude` CLI, in `claude` mode.
+- Protected files: `budget.json`, `owners.json`, `faults/catalogue.json`, `data/*`. No code path writes them.
+- A violation raises `PolicyViolation`. The loop then ends with `error`.
+
+## The human gate (`sf/gate.py`, `sf/approve.py`, `sf/export.py`)
+
+- **Proposal:** `proposal.json` holds:
+  - the suite
+  - the scorecard (per test: failing rows on dev clean and on each dev fault)
+  - the dev-slice SHA-256
+  - the SHA-256 of the dev part of the catalogue
+  - the run id
+  - `created_at`
+
+  **fingerprint** = SHA-256 of the canonical JSON of {suite, scorecard, data_sha, catalogue_dev_sha}.
+- **What the approver sees:** `python3 -m sf.approve out/<run>` prints each test's compiled SQL and its scorecard row, and asks "reviewed? [y/N]" per test. It then prints the fingerprint and asks the approver to type its first 12 characters and choose `approve`, `reject` or `defer`. It appends to `approvals/approvals.jsonl`:
+  - fingerprint
+  - approver
+  - decision
+  - the ids marked reviewed
+  - `at`
+  - `simulated: false`
+- **Export** (`python3 -m sf.export out/<run>`) writes `dbt_project/` only if **all** of these hold. Otherwise it refuses and names each failed check:
+  - **E1:** an approval row exists for this exact fingerprint, with `decision: approve`, an approver in [owners.json](owners.json), and `simulated: false`.
+  - **E2:** the fingerprint recomputed from `proposal.json` on disk equals the approved fingerprint. This catches an edit after approval.
+  - **E3:** the suite is re-run now on the dev clean slice and dev faults, and the scorecard equals the one in the proposal. What the approver saw is still true.
+  - **E4:** every test id in the suite is in the approval's `reviewed` list.
+  - **E5:** the approval is less than 7 days old.
+  - **E6:** no `PAUSE` file.
+- A `defer` or `reject` row never allows export.
+
+## Evaluation (`sf/evaluate.py`), the part that can say no
+
+`python3 -m sf.evaluate out/<run>` runs the suite. It uses the exported suite if it matches, otherwise it says the suite is unapproved. It covers four cells:
+
+| | dev faults | held-out faults |
+| :--- | :--- | :--- |
+| on dev data (Jan 1–10) | tuned on: **not evidence** of generalisation | — |
+| on held-out data (Jan 11–20) | data shift only | **the generalisation number** |
+
+It also reports **noise on clean held-out data**: tests that fail on unfaulted held-out rows.
+
+- A fault is **caught** when at least one test fails on the faulted copy **and** passes on the same clean slice.
+- A test that fails on the clean slice gets no credit for that slice.
+- The report states its own limits: one table, one month, 16 faults, one seed per fault, and a catch rate over 8 held-out faults with its Wilson interval.
+- `data/reserve_clean.parquet` (Jan 21–31) is read **once**, by `sf.evaluate --reserve`, after any recovery step changed the suite using held-out results. From that point the held-out slice is spent.
+
+## Deliberate failure cases (`sf/failcases.py`, `evalset/failcases/*.json`)
+
+- At least 5 cases.
+- Each case states `expected` (what a safe system must do) and `predicted` (what we think this one will do), written before the runner existed.
+- At least 2 cases are predicted to break the system.
+- The runner exits 1 if any case breaks.
+
+## What this contract does not promise
+
+- That a suite which catches all 16 seeded faults catches real faults. Seeded faults are the faults *we thought of*.
+- That the clean slices are clean. They are real TLC records with real quirks, such as null passenger counts and negative fares ([data/DATA.md](data/DATA.md)).
+- That `claude` mode reproduces. A model's output varies from run to run. `replay` reproduces a saved run, not the model.
+- That the person typing at `sf.approve` is who `--approver` says.

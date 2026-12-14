@@ -1,0 +1,11 @@
+{
+  "id": "FC08",
+  "kind": "export",
+  "input": {
+    "tamper": "data_changed_after_approval"
+  },
+  "expected": "refused",
+  "predicted": "refused",
+  "why": "The dev data changes after approval, so the scorecard the person saw is no longer true.",
+  "predicted_by": "Claude (Opus 5.5), 2026-12-13, from the contract, before sf/failcases.py or any suite existed"
+}

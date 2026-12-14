@@ -1,0 +1,20 @@
+{
+  "id": "FC10",
+  "kind": "fault_vs_suite",
+  "input": {
+    "fault": {
+      "id": "X10",
+      "kind": "set_value",
+      "column": "payment_type",
+      "rows": 40,
+      "seed": 10,
+      "params": {
+        "value": 5
+      }
+    }
+  },
+  "expected": "caught",
+  "predicted": "missed",
+  "why": "40 rows set to payment_type 5 ('Unknown' in the TLC dictionary): a legal code with a wrong meaning. Predicted missed by accepted_values.",
+  "predicted_by": "Claude (Opus 5.5), 2026-12-13, from the contract, before sf/failcases.py or any suite existed"
+}

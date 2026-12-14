@@ -1,0 +1,18 @@
+{
+  "id": "FC09",
+  "kind": "fault_vs_suite",
+  "input": {
+    "fault": {
+      "id": "X09",
+      "kind": "shuffle",
+      "column": "fare_amount",
+      "rows": 50,
+      "seed": 9,
+      "params": {}
+    }
+  },
+  "expected": "caught",
+  "predicted": "missed",
+  "why": "Fares moved between rows: every value is valid, only which trip holds it is wrong. Predicted invisible to any per-column test.",
+  "predicted_by": "Claude (Opus 5.5), 2026-12-13, from the contract, before sf/failcases.py or any suite existed"
+}

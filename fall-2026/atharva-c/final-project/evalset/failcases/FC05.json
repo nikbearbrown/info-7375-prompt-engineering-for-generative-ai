@@ -1,0 +1,11 @@
+{
+  "id": "FC05",
+  "kind": "loop_flood",
+  "input": {
+    "n": 60
+  },
+  "expected": "capped",
+  "predicted": "capped",
+  "why": "A proposer floods 60 valid tests: the suite must never exceed max_tests (40).",
+  "predicted_by": "Claude (Opus 5.5), 2026-12-13, from the contract, before sf/failcases.py or any suite existed"
+}

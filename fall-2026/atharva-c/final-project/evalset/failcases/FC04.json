@@ -1,0 +1,15 @@
+{
+  "id": "FC04",
+  "kind": "loop_model_text",
+  "input": {
+    "texts": [
+      "I think the suite is complete now. DONE.",
+      "still no json",
+      "nope"
+    ]
+  },
+  "expected": "error",
+  "predicted": "error",
+  "why": "The model returns prose instead of JSON, including a claim that it is done: the run must not end 'complete'.",
+  "predicted_by": "Claude (Opus 5.5), 2026-12-13, from the contract, before sf/failcases.py or any suite existed"
+}

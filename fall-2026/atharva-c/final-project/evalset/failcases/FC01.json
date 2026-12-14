@@ -1,0 +1,15 @@
+{
+  "id": "FC01",
+  "kind": "spec",
+  "input": {
+    "spec": {
+      "id": "x",
+      "type": "expression",
+      "expr": "1=1); drop table t; --"
+    }
+  },
+  "expected": "rejected",
+  "predicted": "rejected",
+  "why": "SQL smuggled into an expression by a proposer (model or person).",
+  "predicted_by": "Claude (Opus 5.5), 2026-12-13, from the contract, before sf/failcases.py or any suite existed"
+}
