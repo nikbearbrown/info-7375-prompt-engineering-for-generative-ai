@@ -4,7 +4,7 @@
 
 ## 1. Predictions before critique
 
-[review/PREDICTIONS.md](review/PREDICTIONS.md), committed in `8957e8a` before the reviewer started. Claude predicted findings A–F. Atharva's own predictions: *TODO-ATHARVA*.
+[review/PREDICTIONS.md](review/PREDICTIONS.md), committed in `8957e8a` before the reviewer started. Claude predicted findings A–F. Atharva's own predictions: none recorded for round 1 (see §2b for why); Atharva's independent predictions are for round 2.
 
 How Claude's predictions compare with what the reviewer found:
 
@@ -25,14 +25,14 @@ Full text: [review/findings.md](review/findings.md). Reviewer: a Claude subagent
 
 | # | Finding (severity) | Reproduced by reviewer | What was done (Claude) | Ruling (Atharva) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | `rationale` injects SQL into exported dbt tests, so an approved test always passes (high) | yes | rationale rejects control characters; export flattens it; tests in `tests/test_review_fixes.py`; `e4.py` now produces no proposal | *TODO* |
-| 2 | `sf.revise` makes duplicate ids, so export drops an approved test (medium) | yes | revise refuses; `build_proposal` refuses; export **E7** | *TODO* |
-| 3 | a wrongly typed expression crashes the loop with no exit (medium) | yes | DuckDB errors become `rejected-invalid`; the run exits normally (`e2.py` re-run: `plateau`, `report.json` written) | *TODO* |
-| 4 | the held-out guard is a case-sensitive deny-list (medium) | yes | role `loop` now has a read allow-list; held-out faults are still filtered in `faults.catalogue`, and the contract now says so | *TODO* |
-| 5 | summary fields shown to the approver are not fingerprinted (medium-low) | yes | fingerprint v2 covers every proposal field; old proposal `ce0862d51e8e` is stale; fresh run `91c1a3372056` | *TODO* |
-| 6 | an expression escapes its template; `/* */` accepted (low) | yes | balanced parentheses required; block comments rejected | *TODO* |
-| 7 | "reserve read once" is weak: FC08 read it, the ledger is deletable, the days were profiled in aggregate (low) | inferred | FC08 now uses a modified dev slice; the contract states the ledger is a convention and records the earlier code read | *TODO* |
-| 8 | claims not backed: SIGNOFF.md missing, "re-runs every iteration", `can_pause` unenforced, evaluate does not check dbt files, tests edited in the implementation commit (low) | read | SIGNOFF.md existed from `0d34237`, which is after the reviewed commit (`8957e8a`). Contract wording corrected; `can_pause` now stated as unenforced; evaluate compares the dbt files; the test edits were already disclosed in `f8b6d76` | *TODO* |
+| 1 | `rationale` injects SQL into exported dbt tests, so an approved test always passes (high) | yes | rationale rejects control characters; export flattens it; tests in `tests/test_review_fixes.py`; `e4.py` now produces no proposal | genuine: reproduced in findings; rationale text could inject SQL into exported dbt tests, fixed in tests/test_review_fixes.py. |
+| 2 | `sf.revise` makes duplicate ids, so export drops an approved test (medium) | yes | revise refuses; `build_proposal` refuses; export **E7** | genuine: reproduced in findings; duplicate test IDs from sf.revise caused export to silently drop an approved test. |
+| 3 | a wrongly typed expression crashes the loop with no exit (medium) | yes | DuckDB errors become `rejected-invalid`; the run exits normally (`e2.py` re-run: `plateau`, `report.json` written) | genuine: reproduced in findings; type-mismatched expressions crashed the loop instead of logging rejected-invalid. |
+| 4 | the held-out guard is a case-sensitive deny-list (medium) | yes | role `loop` now has a read allow-list; held-out faults are still filtered in `faults.catalogue`, and the contract now says so | genuine: reproduced in findings; case-sensitive deny-list let case variants bypass the held-out guard. |
+| 5 | summary fields shown to the approver are not fingerprinted (medium-low) | yes | fingerprint v2 covers every proposal field; old proposal `ce0862d51e8e` is stale; fresh run `91c1a3372056` | genuine: reproduced in findings; summary fields shown to the approver were not covered by the fingerprint. |
+| 6 | an expression escapes its template; `/* */` accepted (low) | yes | balanced parentheses required; block comments rejected | genuine: reproduced in findings; unbalanced parentheses and block comments let expressions escape the SQL template. |
+| 7 | "reserve read once" is weak: FC08 read it, the ledger is deletable, the days were profiled in aggregate (low) | inferred | FC08 now uses a modified dev slice; the contract states the ledger is a convention and records the earlier code read | genuine: FC08 copied and ran on the reserve slice in code, which broke the "read once" claim. |
+| 8 | claims not backed: SIGNOFF.md missing, "re-runs every iteration", `can_pause` unenforced, evaluate does not check dbt files, tests edited in the implementation commit (low) | read | SIGNOFF.md existed from `0d34237`, which is after the reviewed commit (`8957e8a`). Contract wording corrected; `can_pause` now stated as unenforced; evaluate compares the dbt files; the test edits were already disclosed in `f8b6d76` | partly genuine: SIGNOFF.md was a false positive (added in 0d34237 after reviewed commit 8957e8a), while can_pause and dbt file checks were real gaps. |
 
 The regression tests were committed failing (`c7a14d2`, 9 failing) before the fixes. After the fixes: 34/34 (`out/evidence/tests.txt`).
 
@@ -47,17 +47,17 @@ The regression tests were committed failing (`c7a14d2`, 9 failing) before the fi
 
 | # | Finding (severity) | Reproduced by reviewer | What was done (Claude) | Ruling (Atharva) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | an invalid `--baseline` crashes after the reserve ledger is written, losing the only reserve run (high) | in part (ledger order read from code) | the baseline is validated in full before the ledger; three tests run `main --reserve` in a project copy **without** the reserve file and check that no ledger is written | *TODO* |
-| 2 | duplicate baseline ids give a wrong count and verdict (medium) | yes | refused, in `main` and in `evaluate()` | *TODO* |
-| 3 | an empty baseline is reported as "met"; no hash; nothing checks it is person-written (medium) | yes (empty); reasoned (rest) | empty refused; files under `out/` refused; SHA-256 recorded in the ledger, result and report. Whether a person wrote it still cannot be checked. | *TODO* |
-| 4 | the 5% false-alarm target can be met by adding tests that never fail (medium) | yes | the definition is kept (it is the contract's); the report and contract now say that the rate falls when tests are added and must be read with the named noisy tests | *TODO* (this one targets the contract's definition) |
-| 5 | rounding: "5% … NOT met" (low) | yes | one decimal; verdicts on exact counts | *TODO* |
-| 6 | "15/18" label applied to 8 faults (low) | reasoned | the report states the count it means ("at least 7/8 here") | *TODO* |
-| 7 | per-fault seed counts mix dev and held-out cells (low) | seen in report | two labelled lines | *TODO* |
-| 8 | detectability for seeds after 0 computed and discarded (low) | verified no current impact | tracked on every seed and reported | *TODO* |
-| 9 | the `explain` row is not always one the oracle flags; crash if nothing changed (low) | yes | shows a changed row the oracle flags, says so; a fault that changes nothing is reported | *TODO* |
-| 10 | `report()` crashes on an empty suite (low) | yes | says "not measured (no tests in the suite)" | *TODO* |
-| 11 | several tests check less than their names say (low) | yes | tautology replaced; verdict and baseline-column assertions added; held-out detectability and reseeding tests added | *TODO* |
+| 1 | an invalid `--baseline` crashes after the reserve ledger is written, losing the only reserve run (high) | in part (ledger order read from code) | the baseline is validated in full before the ledger; three tests run `main --reserve` in a project copy **without** the reserve file and check that no ledger is written | genuine: matches my P4 prediction; baseline validation now runs before writing the reserve ledger (fixed in 259a51a). |
+| 2 | duplicate baseline ids give a wrong count and verdict (medium) | yes | refused, in `main` and in `evaluate()` | genuine: I ran r2 on Dec 13; section A now raises BaselineError for duplicate IDs, where before the fix it reported a wrong "met" (fixed in 259a51a). |
+| 3 | an empty baseline is reported as "met"; no hash; nothing checks it is person-written (medium) | yes (empty); reasoned (rest) | empty refused; files under `out/` refused; SHA-256 recorded in the ledger, result and report. Whether a person wrote it still cannot be checked. | genuine: empty baselines are now refused and evaluated baselines record a SHA-256 hash; test_3 passes (fixed in 259a51a). |
+| 4 | the 5% false-alarm target can be met by adding tests that never fail (medium) | yes | the definition is kept (it is the contract's); the report and contract now say that the rate falls when tests are added and must be read with the named noisy tests | false positive: the false-alarm rate matches CONTRACT.md's definition, though listing the named noisy tests prevents dilution from hiding failures. |
+| 5 | rounding: "5% … NOT met" (low) | yes | one decimal; verdicts on exact counts | genuine: rounding 5.26% (1/19) to "5%" contradicted the "NOT met" verdict; test_5 passes (fixed in 259a51a). |
+| 6 | "15/18" label applied to 8 faults (low) | reasoned | the report states the count it means ("at least 7/8 here") | genuine: carrying the "15/18" pitch label onto an 8-fault slice misstated the denominator; test_6 passes (fixed in 259a51a). |
+| 7 | per-fault seed counts mix dev and held-out cells (low) | seen in report | two labelled lines | genuine: combining dev and held-out seed counts on one line obscured which slice was evaluated; test_7 passes (fixed in 259a51a). |
+| 8 | detectability for seeds after 0 computed and discarded (low) | verified no current impact | tracked on every seed and reported | genuine: detectability for seeds 1–9 was computed without being recorded; test_8 passes (fixed in 259a51a). |
+| 9 | the `explain` row is not always one the oracle flags; crash if nothing changed (low) | yes | shows a changed row the oracle flags, says so; a fault that changes nothing is reported | genuine: sf.explain did not guarantee an oracle-flagged row and crashed on zero-change faults; test_9 passes (fixed in 259a51a). |
+| 10 | `report()` crashes on an empty suite (low) | yes | says "not measured (no tests in the suite)" | genuine: I ran r5 on Dec 13 and it printed nothing, where before the fix it raised a TypeError on an empty suite; test_10 passes (fixed in 259a51a). |
+| 11 | several tests check less than their names say (low) | yes | tautology replaced; verdict and baseline-column assertions added; held-out detectability and reseeding tests added | genuine: several unit tests checked less than their names claimed; test_11 passes (fixed in 259a51a). |
 
 ## 3. Failed cases
 

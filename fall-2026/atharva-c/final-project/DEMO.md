@@ -1,6 +1,6 @@
 # DEMO (≤ 5 minutes)
 
-*Not recorded yet. Atharva narrates as himself. Suggested order, about 4:30:*
+*Not recorded yet. Atharva narrates in their own voice. Suggested order, about 4:30:*
 
 1. **0:00–0:30 · What it is.** The README's first line. Why AI-written tests that pass on clean data are not evidence.
 2. **0:30–1:30 · The loop.** Run `python -m sf.loop --proposer heuristic --run-id demo`. Open `out/demo/trace.jsonl` and show `observe → decide → act → record → exit`, the `plateau` exit and the budget in `budget.json`.
