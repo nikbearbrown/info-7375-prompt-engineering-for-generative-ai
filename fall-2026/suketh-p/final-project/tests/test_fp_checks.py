@@ -209,6 +209,77 @@ class HeadingTest(unittest.TestCase):
         self.assertIsNone(text.heading_above(blocks, 0))
 
 
+class UnwordedPreferenceTest(unittest.TestCase):
+    """The development run's lesson (runs/2026-12-14-dev-2, eval/DEV-1.md): Claude recorded experience
+    lines as preferred under headings with none of rule 3's words ("You might thrive in this role if
+    you:", "Your background might look something like:"), and decide let those preferences clear Alex
+    for L29, L36 and L42. The student's answer (2026-12-14, "Yes, make both"): such a record carries
+    FLAG_UNWORDED_PREFERENCE and can never clear Alex. decide compares it as if it were required, and a
+    result other than "meets" sends the posting to a person. The headings are SIMULATED, written like
+    the development postings' ones; every record is CONSTRUCTED."""
+
+    THRIVE = "<h3>You might thrive in this role if you:</h3>"
+
+    @staticmethod
+    def alex():
+        return json.loads((Path(__file__).resolve().parents[1] / "persona" / "alex_background.json")
+                          .read_text(encoding="utf-8"))["background"]
+
+    def checked(self, heading, *, strength="preferred", years=5):
+        """A CONSTRUCTED experience record under the heading, stored with its flags as the loop stores it."""
+        quote = f"{years} years of production ML experience"
+        made = record(quote, value={"years": years}, strength=strength)
+        result = check_record(made, posting(f"{heading}<ul><li>{quote}</li></ul>"))
+        self.assertTrue(result["ok"], result)
+        return {**made, "flags": result["flags"]}
+
+    def test_flag_words(self):
+        self.assertEqual(checks.FLAG_UNWORDED_PREFERENCE, "recorded as preferred without rule 3's wording")
+
+    def test_preferred_without_rule_3_words_is_flagged(self):
+        for heading in (self.THRIVE, "<p>Your background might look something like:</p>", "<h3>Requirements</h3>",
+                        "<h3>Bonus points</h3>", ""):
+            with self.subTest(heading=heading):
+                self.assertEqual(self.checked(heading)["flags"], [checks.FLAG_UNWORDED_PREFERENCE])
+
+    def test_rule_3_words_mean_no_flag(self):
+        for heading in ("<h3>Preferred qualifications</h3>", "<h3>Nice-to-haves</h3>", "<p>Nice to have:</p>"):
+            with self.subTest(heading=heading):
+                self.assertEqual(self.checked(heading)["flags"], [])
+        made = record("5 years of production ML experience", value={"years": 5}, strength="preferred")
+        self.assertEqual(check_record(made, posting("<p>5 years of production ML experience is preferred.</p>")),
+                         PASSED)
+
+    def test_only_a_preferred_record_gets_it(self):
+        self.assertEqual(self.checked(self.THRIVE, strength="required")["flags"], [])
+
+    def test_a_failed_unworded_preference_sends_the_posting_to_a_person(self):
+        # L36's shape: more years than Alex has, even with the co-op. Before this check, decide said worth a look.
+        result = decide.decide({"experience": self.checked(self.THRIVE)}, self.alex())
+        self.assertEqual(result["outcome"], "needs a person", result)
+        self.assertIn(checks.FLAG_UNWORDED_PREFERENCE, result["flags"])
+        self.assertTrue(result["reasons"][0].startswith(
+            "experience: unclear: recorded as preferred without rule 3's wording, and code's comparison says "
+            "does not meet: asks for 5 years"), result)
+
+    def test_a_met_unworded_preference_does_not_need_a_person(self):
+        # 2 years is within Alex's 24 months full time: met however it is marked. The flag still shows.
+        result = decide.decide({"experience": self.checked(self.THRIVE, years=2)}, self.alex())
+        self.assertEqual(result["outcome"], "worth a look", result)
+        self.assertIn(checks.FLAG_UNWORDED_PREFERENCE, result["flags"])
+
+    def test_another_category_still_rules_alex_out(self):
+        location = {"kind": "record", "category": "location", "claim": "One sentence.", "quote": "Dublin, Ireland",
+                    "source_field": "location", "strength": "required", "alternatives": [],
+                    "value": {"country": "non-US", "setting": "onsite"}, "flags": []}
+        result = decide.decide({"experience": self.checked(self.THRIVE), "location": location}, self.alex())
+        self.assertEqual(result["outcome"], "ruled out", result)
+
+    def test_with_rule_3_words_a_preference_still_never_rules_alex_out(self):
+        result = decide.decide({"experience": self.checked("<h3>Preferred qualifications</h3>")}, self.alex())
+        self.assertEqual(result["outcome"], "worth a look", result)
+
+
 class LocationTest(unittest.TestCase):
     def test_non_us_record_with_a_us_place_in_the_location_field_flags(self):
         london = record("London, UK", category="location", value={"country": "non-US", "setting": None},
