@@ -39,8 +39,11 @@ pii="$(git grep -n -I -E "$pat" HEAD -- "$rel" || true)"
 if [[ -n "$pii" ]]; then echo "FAIL: personal path, machine name or e-mail:"; echo "$pii" | sed "s|HEAD:$rel/|  |" | cut -c1-200; fail=1; fi
 
 # 4. Development-repository hashes: allowed only where a record or the review quotes them.
-dev='c850ab8|f9ffec0|df8bde9|c6cf3cb|650d49a'
-devhits="$(git grep -n -I -E "$dev" HEAD -- "$rel" \
+#    The list is read at run time from the committed review's F1 line, so this script holds none.
+dev="$(git show "HEAD:$rel/docs/js5/REVIEW_2026-12-13.md" | grep -m1 -E '^- What: .*cite commits' \
+  | sed -E 's/.*cite commits ([^.]*)[.].*/\1/' | grep -oE '`[0-9a-f]{7}`' | tr -d '`' | paste -sd'|' -)"
+[[ -n "$dev" ]] || { echo "FAIL: could not read the F1 hash list from docs/js5/REVIEW_2026-12-13.md"; fail=1; }
+devhits="$([[ -n "$dev" ]] && git grep -n -I -E "$dev" HEAD -- "$rel" \
   | grep -v -E "^HEAD:$rel/(data/js5/|docs/js5/REVIEW_|packet/audit-note\.md)" || true)"
 if [[ -n "$devhits" ]]; then echo "WARN: development-repo hashes outside records/review/audit note:"; echo "$devhits" | sed "s|HEAD:$rel/|  |" | cut -c1-200; fi
 
