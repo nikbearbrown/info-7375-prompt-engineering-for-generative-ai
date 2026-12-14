@@ -69,14 +69,14 @@ did not give the answer. I asked for this prediction to be committed before the 
 ### What happened (REAL, not simulated; record written by Claude Code from the saved files; times UTC)
 
 Ashwin ran all three commands himself, in his own terminal, after the prediction above was committed (`c318ebd8`,
-00:36:38Z) and with the liveness budget he approved (`15f0de2a`). Nothing was injected or planted. His terminal
-output was not pasted to Claude Code; the saved files below are the record, committed unchanged.
+00:36:38Z) and with the liveness budget he approved (`15f0de2a`). Nothing was injected or planted. He later pasted
+the approve step from his terminal (linked below); the saved files are the record, committed unchanged.
 
 | Step | When | Who | Result | Record |
 |---|---|---|---|---|
 | Fresh live collection | 00:51:07–00:51:08 | Ashwin ran `run` | exit 0, audit passed; both boards observed `2026-12-14`; attempts 6/15 (2 collection, 2 liveness, 2 historical); filter kept 1 of 177 | `runs/2026-12-14T00-51-07Z-live/status.json`, [skip split](evidence/skip-split-2026-12-14T00-51-07Z-live.md) |
 | Proposal shown | 00:51:24 | Ashwin ran `gate show` | **escalated** (exit 4): "outside the approved scope (A1/A4, F6): collected ['2026-12-14']"; no approvable proposal | `approvals/gate-log.jsonl` |
-| Approval attempted | 00:52:17 | Ashwin ran `gate approve` at his terminal | **escalated**, nothing approved: "outside the approved scope (A1/A4); escalated to Ashwin Thankachan". The approve step is reached only after the 12-character prefix matched and `APPROVE` was typed (`agent5/gate.py`, `interactive_approve`) | `approvals/gate-log.jsonl` (`approver`: Ashwin Thankachan) |
+| Approval attempted | 00:52:17 | Ashwin ran `gate approve` at his terminal | **escalated**, nothing approved: "outside the approved scope (A1/A4); escalated to Ashwin Thankachan". The approve step is reached only after the 12-character prefix matched and `APPROVE` was typed (`agent5/gate.py`, `interactive_approve`) | `approvals/gate-log.jsonl` (`approver`: Ashwin Thankachan); his terminal excerpt, with the statement he typed: [output.txt](evidence/date-boundary-approve-terminal-2026-12-14T00-52Z/output.txt) |
 | Release | — | not attempted | no approval exists for fingerprint `0f7178e4…`; nothing released | — |
 
 Against the prediction: the run's timestamps are December 14 UTC (true); the collection succeeded (true); A1

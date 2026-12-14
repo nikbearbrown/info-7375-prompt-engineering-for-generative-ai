@@ -89,6 +89,7 @@ result first. Rerunning `eval` (v1) in a copy uses today's fixed gate, so it doe
 | 23:16:01 | full test suite at `907231c5` | Ashwin | 85 tests OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-13-final-2/output.txt` |
 | 23:22:08 | full test suite at `03cade4e` | Ashwin | 86 tests OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-13-final-3/output.txt` |
 | 23:46:15 | full test suite at `b908de36` | Ashwin | 92 tests OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-13-final-4/output.txt` |
+| 19:55:32 ET | full test suite at `808a9305` | Ashwin | 92 tests OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-13-final-5/output.txt` |
 | commit `b76eeae4`, then `ab9b0016` | evaluation v4: my 10 blind labels committed, then run | labels: Ashwin; run: Claude Code | agent skipped 10/10; agreement 9/10; disagreement #45 | `eval/v4/RESULT-v4.md` |
 | 00:51:07Z Dec 14 (19:51 ET Dec 13) | **LIVE** collection, gate show, gate approve: the REAL date-boundary failure (prediction committed first, `c318ebd8`) | Ashwin, in his own terminal | exit 0, attempts 6/15; show and approve **escalated** (A1: collected 2026-12-14 UTC); nothing approved or released | `CONTROLLED-FAILURE.md`, `runs/2026-12-14T00-51-07Z-live/`, `approvals/gate-log.jsonl` |
 | commit `6ccef853`; the two later runs after Ashwin's | skip split on all four live runs | Claude Code | filter skipped 176/177, gate 0; gate content rules match 0/177 | `evidence/skip-split-*.md` |
