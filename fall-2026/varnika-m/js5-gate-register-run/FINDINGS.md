@@ -47,3 +47,10 @@ Each finding says who found it, when, what changed, and the evidence. Times are 
   board's fields; only my review sees what the fields hide.
 - **Limit on the selection:** the authorization items were selected with words different from the flag's, but about the
   same idea, so the flag's 19 of 19 is weaker evidence than it looks.
+
+## F5. Arrow keys broke my first decision attempt (found by me, ~20:10, at the real terminal)
+
+- While typing my first reason, the arrow keys printed `^[[D` into the reason, because `input()` had no line editing.
+- I stopped with Ctrl+C. Nothing was saved: the decision file is written only after the last item.
+- **Change:** `gate.py` loads Python's `readline` module so arrow keys and backspace work. No gate condition changed;
+  the proposal and its fingerprint are untouched. I then ran `decide` again from the start.

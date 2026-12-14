@@ -227,6 +227,10 @@ def revoke(path, root=ROOT, ask=input, isatty=lambda: sys.stdin.isatty(), now=no
 
 
 def main(argv=None):
+    try:  # arrow keys and backspace work while typing a reason (they printed ^[[D before, FINDINGS F5)
+        import readline  # noqa: F401
+    except ImportError:
+        pass
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("show", "decide", "apply", "revoke", "status"):
