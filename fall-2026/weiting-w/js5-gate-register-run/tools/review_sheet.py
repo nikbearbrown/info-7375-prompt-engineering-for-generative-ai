@@ -176,7 +176,21 @@ def main() -> int:
     text = "\n".join(out) + "\n"
     (ROOT / "out").mkdir(exist_ok=True)
     (ROOT / "out" / "review_sheet.md").write_text(text)
+
+    # A stamped copy, so the sheet the reviewer read for *this* proposal survives the
+    # next proposal. Without it this file is overwritten when the proposal is rebuilt,
+    # and the record of what was read before a refusal is destroyed by the act of
+    # building its replacement -- which is the same stale/live problem the controlled
+    # failure is about, in the one artifact APPROVAL.md makes a precondition of a
+    # decision.
+    stamp = fp.short(fp.fingerprint(all_items, proposal))
+    stamped = ROOT / "out" / f"review_sheet-{stamp}.md"
+    stamped.write_text(text)
+
     print(text)
+    print(f"\nalso written: out/{stamped.name}  "
+          f"(the sheet as read for proposal {stamp}, kept so the next proposal does "
+          f"not overwrite it)")
     return 0
 
 
