@@ -1,0 +1,242 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-dev-2",
+  "prompt": {
+    "version": "fp-1",
+    "sha256": "6abaa9408df8589a0f4944ca8e2fd5e51cb81cd761069721cbcafa1a0eba6a81"
+  },
+  "label_id": "L04",
+  "board": "ashby/openai",
+  "key": "https://jobs.ashbyhq.com/openai/485cda77-5d8f-4aaa-bca5-916b011477e6",
+  "split": "development",
+  "stratum": "keep",
+  "status": "read",
+  "read_in": "2026-12-14-dev-2",
+  "posting": {
+    "board": "ashby/openai",
+    "key": "https://jobs.ashbyhq.com/openai/485cda77-5d8f-4aaa-bca5-916b011477e6",
+    "title": "Applied AI Engineer, Government ",
+    "location": "Washington, DC",
+    "captured_at": "2026-12-13T18:37:55Z",
+    "text_sha256": "c3af2493268925cebbb6225199fdc0d83f641bb0546117b90671ec86003c941d"
+  },
+  "approval": {
+    "run_id": "2026-12-14-dev-2",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "ruled out",
+    "reasons": [
+      "experience: does not meet: asks for 7 years (84 months); Alex has 36 months even with the 12-month co-op (quote: \"Bring 7+ years of technical consulting (or equivalent) experience with public sector customers\")",
+      "clearance: does not meet: requires an active clearance; Alex holds none (rule 8) (quote: \"Hold an active TS/SCI clearance\")",
+      "location: meets: in the US; Alex relocates anywhere in the US (quote: \"Washington, DC\")"
+    ],
+    "flags": [
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "record",
+      "category": "experience",
+      "claim": "The posting asks for 7+ years of technical consulting (or equivalent) experience with public sector customers.",
+      "quote": "Bring 7+ years of technical consulting (or equivalent) experience with public sector customers",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "years": 7,
+        "basis": "unclear",
+        "field": "technical consulting (or equivalent) experience with public sector customers"
+      },
+      "flags": []
+    },
+    "education": {
+      "kind": "abstain",
+      "category": "education",
+      "reason": "not stated"
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "record",
+      "category": "clearance",
+      "claim": "The posting asks applicants to hold an active TS/SCI clearance.",
+      "quote": "Hold an active TS/SCI clearance",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "requires": "active"
+      },
+      "flags": []
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "record",
+      "category": "location",
+      "claim": "The job is based in Washington, DC, in the US; the posting does not say whether it is on-site, hybrid or remote.",
+      "quote": "Washington, DC",
+      "source_field": "location",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "country": "US",
+        "setting": null
+      },
+      "flags": []
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "3d72360c30374d08b5183e9941c24584451656248bef4f53cc7795cba4cc3199",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "The posting asks for 7+ years of technical consulting (or equivalent) experience with public sector customers.",
+          "quote": "Bring 7+ years of technical consulting (or equivalent) experience with public sector customers",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 7,
+            "basis": "unclear",
+            "field": "technical consulting (or equivalent) experience with public sector customers"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "record",
+          "category": "clearance",
+          "claim": "The posting asks applicants to hold an active TS/SCI clearance.",
+          "quote": "Hold an active TS/SCI clearance",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "requires": "active"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "record",
+          "category": "location",
+          "claim": "The job is based in Washington, DC, in the US; the posting does not say whether it is on-site, hybrid or remote.",
+          "quote": "Washington, DC",
+          "source_field": "location",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "country": "US",
+            "setting": null
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 6,
+          "category": "clearance",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 8,
+          "category": "location",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}
