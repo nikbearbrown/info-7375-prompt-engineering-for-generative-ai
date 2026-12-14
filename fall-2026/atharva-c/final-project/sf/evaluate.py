@@ -57,6 +57,8 @@ def load_baseline(pol: Policy, path, cols: dict):
     real = pol.check_read(path)
     if real.is_relative_to((pol.root / "out").resolve()):
         raise BaselineError(f"{path}: files under out/ are generated, not a person-written baseline")
+    if not real.is_file():
+        raise BaselineError(f"{path}: no such file (write your suite there first; see suites/README.md)")
     raw = real.read_bytes()
     try:
         data = json.loads(raw)
