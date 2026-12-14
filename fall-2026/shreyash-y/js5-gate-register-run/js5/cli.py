@@ -3,6 +3,7 @@
 Commands the agent (or Claude Code) may run:
   propose --run RUN        build the proposal for a JS4 run (fresh own-page lookups), freeze it, write
                            gate/review/<run>-<fp12>.md and its queue
+  check --proposal FP      the gate's reading of a frozen proposal now (logged; writes nothing else)
   act --decision ID        act on a recorded decision at the effect boundary (asks each own page again)
   contest --key K ...      record that a posting is contested; it is held until Shreyash closes it
   evalset [--write]        run the evaluation set before and after the stage checks
@@ -85,21 +86,33 @@ def cmd_decide(args):
     if prop is None:
         print(f"no single frozen proposal starts with {args.proposal!r}", file=sys.stderr)
         return 2
+    now = _now()
+    if now >= gate.parse_time(prop["expires_at"]):
+        print(f"This proposal expired at {prop['expires_at']}; a decision on it cannot count (case 14). Nothing was "
+              f"recorded. Rebuild it from fresh pages: python3 -m js5 propose --run {prop['scope']['run_id']}")
+        return 3
     print(proposal.render_markdown(prop, {"counts": {"offered": len(prop["items"])}, "queue": []}, fp))
-    print("The postings not offered, with reasons, are in gate/review/.")
-    name = _ask("Your full name: ")
+    print("The postings not offered, with reasons, are in gate/review/.\n")
+    print(f"PROPOSAL FINGERPRINT: {fp}\n(the posting_sha256 lines above identify single postings; they are not it)\n")
+    typed = _ask("Your full name: ")
+    # Claude Code's change after Shreyash's first try (2026-12-13): letter case and spacing do not count,
+    # and the record always holds the register's spelling. The gate itself still requires that spelling.
+    name = next((a for a in reg["approvers"] if " ".join(typed.split()).casefold() == a.casefold()), typed)
     if gate.non_human(name, reg) or name not in reg["approvers"]:
-        print(f"{name!r} may not decide; only {', '.join(reg['approvers'])} may. Nothing was recorded.")
+        print(f"{typed!r} may not decide; only {', '.join(reg['approvers'])} may. Nothing was recorded.")
         return 3
     value = _ask("Your decision (approve, refuse, defer or escalate): ")
     if value not in gate.VALUES:
         print(f"{value!r} is not one of approve, refuse, defer, escalate. Nothing was recorded.")
         return 3
-    if _ask("Type the first 12 characters of the fingerprint: ") != fp[:12]:
-        print("That is not this proposal's fingerprint. Nothing was recorded.")
+    if _ask("Type the first 12 characters of the PROPOSAL FINGERPRINT printed above: ").strip() != fp[:12]:
+        print(f"That is not the start of this proposal's fingerprint ({fp[:12]}...). Nothing was recorded.")
         return 3
     reason = _ask("Your reason, in your own words (one line): ")
     now = _now()
+    if now >= gate.parse_time(prop["expires_at"]):
+        print(f"The proposal expired at {prop['expires_at']} while you were deciding. Nothing was recorded.")
+        return 3
     rec = gate.new_decision(prop, decision=value, approver=name, decided_at=now, reason=reason,
                             how_given="typed by hand in an interactive terminal: python3 -m js5 decide", register=reg)
     st.append_decision(rec)
@@ -108,6 +121,24 @@ def cmd_decide(args):
     print(f"The gate's reading now: {v.status}: {'; '.join(v.reasons)}")
     if value == "approve":
         print(f"Nothing has been written yet. The tracker is written by: python3 -m js5 act --decision {rec['decision_id']}")
+    return 0
+
+
+def cmd_check(args):
+    """The gate's reading of a frozen proposal now, with no decision or with a recorded one. Logged."""
+    from js5 import gate
+    st = _state()
+    fp, prop = _find_frozen(st, args.proposal)
+    if prop is None:
+        print(f"no single frozen proposal starts with {args.proposal!r}", file=sys.stderr)
+        return 2
+    rec = st.find_decision(args.decision) if args.decision else None
+    now = _now()
+    v = gate.evaluate(prop, rec, now, st)
+    st.audit("check", at=now, fingerprint=fp, decision_id=args.decision, status=v.status, reasons=v.reasons)
+    print(json.dumps({"checked_at": gate.iso(now), "fingerprint": fp, "built_at": prop["built_at"],
+                      "expires_at": prop["expires_at"], "decision": args.decision, "status": v.status,
+                      "reasons": v.reasons}, indent=2))
     return 0
 
 
@@ -239,6 +270,7 @@ def main(argv):
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("propose"); p.add_argument("--run", required=True)
     p = sub.add_parser("decide"); p.add_argument("--proposal", required=True)
+    p = sub.add_parser("check"); p.add_argument("--proposal", required=True); p.add_argument("--decision")
     p = sub.add_parser("act"); p.add_argument("--decision", required=True); p.add_argument("--proposal")
     p.add_argument("--barrier"); p.add_argument("--copies", type=int, default=2)
     p = sub.add_parser("revoke"); p.add_argument("--decision", required=True)
@@ -252,6 +284,6 @@ def main(argv):
     if argv and argv[0] in PERSON_ONLY and not _need_terminal(argv[0]):
         return 2
     args = ap.parse_args(argv)
-    return {"propose": cmd_propose, "decide": cmd_decide, "act": cmd_act, "revoke": cmd_revoke, "pause": cmd_pause,
+    return {"propose": cmd_propose, "decide": cmd_decide, "check": cmd_check, "act": cmd_act, "revoke": cmd_revoke, "pause": cmd_pause,
             "resume": cmd_resume, "contest": cmd_contest, "close-contest": cmd_close_contest, "evalset": cmd_evalset,
             "cleanup": cmd_cleanup, "verify": cmd_verify, "status": cmd_status}[args.cmd](args)
