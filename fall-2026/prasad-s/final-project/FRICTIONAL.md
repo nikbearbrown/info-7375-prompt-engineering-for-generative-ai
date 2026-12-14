@@ -43,3 +43,17 @@ Added 2026-12-13: setup facts and findings from Claude's notes of 2026-12-12. Re
 **What I understand now / still do not understand:** Blindness is mostly precautions around the tool, not in it — extensions off, tabs visible, read-only file. Still open: the judge chats and what they do to prediction #2.
 
 **Evidence and next step:** FINAL-CP4 2949c628; FINAL-CP5 a2ab358f; FINAL-CP6 eaf35ae8; labels' hash eac8039b…. Next: the evaluation build.
+
+**Date and what I was working on:** 2026-12-14 — the MCP gate tools (Build 2) and the two-live-writer demo.
+
+**I tried / expected:** decide whether Claude gets an "ask" tool through MCP, write the expected cases before the build, then run two real agent runs at the same time against state version 4. I expected at least one run to misbehave; both behaved exactly as the code said they would.
+
+**What happened:** The contract's three MCP tools only read. I added a fourth, request_shortlist: it writes exactly one new create-only request file under requests/ and nothing else, carries no authority, and takes effect only if I act through tools/approve.py on the command line (FINAL_CONTRACT.md §2 amendment). Expected cases M1–M10 written before the build (tests/expected/mcp_gate_cases.md). One slip: the escalated status word was decided in chat before Build 2 started but written after it ran — committed as FINAL-CP8b b7900b55 with the timing stated honestly, one minute before FINAL-CP9 49b745f9, 711 tests passing. The two-writer demo then ran as predicted (80% confidence, committed before anything ran): Run 1 read version 4, saved version 5, exit 0, proposal-v5.md empty, 214 notes entries; Run 2 read version 4, rejected as stale, exit 3, no proposal, no notes, rejected state in evidence/. Prediction held on every point. Prediction #3 missed: the saved run found 97 new postings, kept 0, outside the strict 80–90 — judged "no" by the rule written before the run. A note explaining the 8-day gap was drafted before the run but never made it into the file, so it stays out; the miss stands clean.
+
+**What I did next:** renamed the console files from A/B to writer 1/2, since A and B are JS4's notes watchers inside every run, not these two runs.
+
+**What Claude or another person contributed:** the ask-tool argument, the M1–M10 pointers, the prediction drafts, and the interval arithmetic that arrived too late to use. Mine: every decision, the amendments, the runs.
+
+**What I understand now / still do not understand:** A prediction record is only as honest as its commit order: decided, written, committed, then run — CP8b is what it looks like when one step slips and gets labelled instead of hidden. Still open: packet/outbox, Python 3.11, and whether the evaluation shows anything.
+
+**Evidence and next step:** FINAL-CP8b b7900b55; FINAL-CP9 49b745f9; 711 tests; evidence/state_rejected_2026-12-14T184000Z.json; review/two_writers_1_2026-12-14.txt and review/two_writers_2_2026-12-14.txt. Next: packet and outbox, the Python 3.11 fix, README stranger path.
