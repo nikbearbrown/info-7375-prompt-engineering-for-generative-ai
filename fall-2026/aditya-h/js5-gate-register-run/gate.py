@@ -134,6 +134,15 @@ def verify(p, a, now, live_ids, allowed_boards=None, approvals_dir=None):
             "dead": []}
 
 
+def by_number(p, numbered):
+    """Map decisions given by the item numbers Aditya sees (1..n) to posting ids; reject anything else."""
+    n = len(p["items"])
+    bad = {k: v for k, v in numbered.items() if not (isinstance(k, int) and 1 <= k <= n) or v not in DECISIONS}
+    if bad:
+        raise ValueError(f"bad item numbers or decisions: {bad} (items are 1..{n}; decisions {sorted(DECISIONS)})")
+    return {p["items"][k - 1]["id"]: v for k, v in numbered.items()}
+
+
 def record(proposal_path, verbatim, decisions, approvals_dir=HERE / "approvals", channel="human-chat"):
     p = json.loads(pathlib.Path(proposal_path).read_text())
     ids = {it["id"] for it in p["items"]}
@@ -156,6 +165,17 @@ if __name__ == "__main__":
     r = sub.add_parser("record")
     r.add_argument("proposal")
     r.add_argument("--verbatim", required=True)
-    r.add_argument("--decide", nargs="+", required=True)
+    g = r.add_mutually_exclusive_group(required=True)
+    g.add_argument("--decide", nargs="+", help="<posting id>=<decision>")
+    g.add_argument("--number", nargs="+", help="<item number as shown, 1..n>=<decision>")
+    r.add_argument("--approvals-dir", default=str(HERE / "approvals"))
     x = ap.parse_args()
-    print(record(x.proposal, x.verbatim, dict(d.split("=", 1) for d in x.decide)))
+    if x.number:
+        prop = json.loads(pathlib.Path(x.proposal).read_text())
+        try:
+            dec = by_number(prop, {int(k): v for k, v in (d.split("=", 1) for d in x.number)})
+        except ValueError as e:
+            raise SystemExit(f"refused: {e}")
+    else:
+        dec = dict(d.split("=", 1) for d in x.decide)
+    print(record(x.proposal, x.verbatim, dec, approvals_dir=pathlib.Path(x.approvals_dir)))
