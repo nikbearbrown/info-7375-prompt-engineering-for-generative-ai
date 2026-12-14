@@ -15,6 +15,10 @@ from tests.helpers import esc
 
 PASSED = {"ok": True, "reasons": [], "flags": []}
 
+# Rule 3's words since Task 14's recovery (2026-12-14): the student's "nice to have" and its three
+# spellings ("Yes, cover them"), beside "preferred".
+RULE3_WORDS_NOW = ("preferred", "nice to have", "nice-to-have", "nice to haves", "nice-to-haves")
+
 
 def posting(description, *, title="Machine Learning Engineer", location="Remote"):
     return {"board": "greenhouse/simulated", "key": "101", "title": title, "location": location,
@@ -102,7 +106,8 @@ class SentenceTest(unittest.TestCase):
 
 
 class HeadingTest(unittest.TestCase):
-    """Rule 3's heading half (plan Task 3), the "Nice to have" version the student chose for Q2."""
+    """Rule 3's heading half (plan Task 3), the "Nice to have" version the student chose for Q2. Since
+    Task 14's recovery (2026-12-14), rule 3 names "nice to have" and its three spellings as well."""
 
     BULLET = "<ul><li>5 years of production ML experience</li></ul>"
     QUOTE = "5 years of production ML experience"
@@ -165,18 +170,34 @@ class HeadingTest(unittest.TestCase):
         self.assertEqual(self.flags("<h3>Preferred qualifications</h3>" + self.BULLET),
                          ["preferred wording recorded as a requirement"])
 
-    def test_nice_to_have_flags_neither_kind(self):
-        # "Nice to have" is not one of rule 3's words in this version (Task 14 is the student's to add).
-        self.assertEqual(checks.RULE3_WORDS, ("preferred",))
-        self.assertEqual(self.flags("<h3>Nice to have</h3>" + self.BULLET), [])
-        self.assertEqual(self.either_or("<h3>Nice to have</h3>" + self.EITHER_OR)["flags"], [])
+    def test_nice_to_have_flags_either_kind(self):
+        # Task 14's recovery (2026-12-14) reverses the "Nice to have" version's test: "nice to have" is one of
+        # rule 3's words now, so a required or an either_or record under that heading is flagged.
+        self.assertEqual(checks.RULE3_WORDS, RULE3_WORDS_NOW)
+        self.assertEqual(self.flags("<h3>Nice to have</h3>" + self.BULLET), [FLAG_PREFERRED])
+        self.assertEqual(self.either_or("<h3>Nice to have</h3>" + self.EITHER_OR)["flags"], [FLAG_PREFERRED])
 
-    def test_nice_to_have_heading_is_not_named_by_rule_3(self):
-        # Only in the "Nice to have" version. Rule 3 names the word "preferred" alone, so this is the
-        # heading the student's premortem expects to slip through; Task 14's recovery reverses this test.
+    def test_nice_to_have_heading_is_named_by_rule_3(self):
+        # Task 14's recovery reverses this test too: the heading the student's premortem expected to slip
+        # through (packet/pre-mortem.md) now flags the required record, so it can never rule Alex out.
         description = ("<h3>Minimum qualifications</h3><ul><li>Strong Python and SQL.</li></ul>"
                        "<h3>Nice to have</h3>" + self.BULLET)
-        self.assertEqual(self.flags(description), [])
+        self.assertEqual(self.flags(description), [FLAG_PREFERRED])
+        self.assertEqual(self.flags(description, "preferred"), [])
+
+    def test_nice_to_have_spellings(self):
+        # The student's answer (2026-12-14, "Yes, cover them"): "nice to have", also written "nice-to-have",
+        # "nice to haves" or "nice-to-haves", in the heading above or in the quote's own sentence.
+        for heading in ("<h3>Nice-to-have</h3>", "<h3>Nice to haves</h3>", "<h2>NICE-TO-HAVES</h2>",
+                        "<p><strong>Nice to have</strong></p>", "<p>Nice-to-have:</p>"):
+            with self.subTest(heading=heading):
+                self.assertEqual(self.flags(heading + self.BULLET), [FLAG_PREFERRED])
+        self.assertEqual(self.flags("<p>It would be nice to have 5 years of production ML experience.</p>"),
+                         [FLAG_PREFERRED])
+        # Whole words only: other headings, and "nice" alone, add nothing.
+        for heading in ("<h3>Must have</h3>", "<h3>Nice extras</h3>", "<h3>Requirements</h3>"):
+            with self.subTest(heading=heading):
+                self.assertEqual(self.flags(heading + self.BULLET), [])
 
     def test_what_counts_as_a_heading(self):
         blocks = text.blocks("<h4>About</h4><p>We build things.</p><p><strong>Benefits</strong></p>"
@@ -212,7 +233,7 @@ class NumbersTest(unittest.TestCase):
         self.assertEqual(numbers_in("3+ years, or 2.5 with a PhD"), {3.0, 2.5})
         self.assertEqual(numbers_in("Five to seven years; twenty people"), {5.0, 7.0, 20.0})
         self.assertEqual(numbers_in("no numbers at all, someone"), set())
-        self.assertEqual(checks.RULE3_WORDS, ("preferred",))
+        self.assertEqual(checks.RULE3_WORDS, RULE3_WORDS_NOW)
 
 
 class TextTest(unittest.TestCase):

@@ -5,8 +5,9 @@ requires; every reply is PLANTED, a fault CONSTRUCTED to be caught, never Claude
 SIMULATED, standing in for the student's. All of them are written in a temporary project folder: the
 real eval/controlled-failure files are never read or run here. Nothing here calls Claude or a board.
 
-The first test holds only while rule 3's words are ("preferred",). Task 14's recovery (adding "nice to
-have" to rule 3, after the failure is recorded) changes it, as it changes test_fp_checks' HeadingTest."""
+The first test reproduces the premortem's failure with rule 3's words as they were before Task 14's
+recovery, ("preferred",), patched in. The second is the recovery (2026-12-14): with "nice to have" and its
+spellings in rule 3, the same PLANTED reply on the same posting is flagged and Alex is not ruled out."""
 
 import contextlib
 import hashlib
@@ -115,15 +116,16 @@ class ControlledFailureTest(unittest.TestCase):
     def result(self, run_id=RUN):
         return json.loads((self.root / "runs" / run_id / "controlled-failure.json").read_text(encoding="utf-8"))
 
-    def test_nice_to_have_line_recorded_as_required_is_a_false_exclusion(self):
-        # The premortem's failure: the quote is exact, so the literal check passes; "Nice to have" is not
-        # rule 3's word, so nothing flags the record; Alex has 24 months full time (36 with the co-op), so
-        # five years required rules Alex out; the student's worth-a-look label catches it.
-        self.assertEqual(checks.RULE3_WORDS, ("preferred",))
+    def test_with_rule_3s_old_words_the_nice_to_have_line_is_a_false_exclusion(self):
+        # The premortem's failure, as it was before Task 14's recovery: the quote is exact, so the literal
+        # check passes; "Nice to have" was not one of rule 3's words, so nothing flagged the record; Alex
+        # has 24 months full time (36 with the co-op), so five years required rules Alex out; the student's
+        # worth-a-look label catches it. Rule 3's old words are patched in for this test only.
         alex = json.loads((self.root / "persona" / "alex_background.json").read_text(encoding="utf-8"))["background"]
         self.assertEqual((alex["experience"]["full_time_months"], alex["experience"]["coop_months"]), (24, 12))
         before = self.files()
-        code, printed = self.run_main(*self.command())
+        with mock.patch.object(checks, "RULE3_WORDS", ("preferred",)):
+            code, printed = self.run_main(*self.command())
         self.assertEqual(code, 0, printed)
         folder = f"runs/{RUN}"
         self.assertEqual(sorted(set(self.files()) - set(before)),
@@ -166,6 +168,27 @@ class ControlledFailureTest(unittest.TestCase):
         for words in ("Quote check, experience: found", "Decision: ruled out", "a false exclusion",
                       result["inputs"]["posting"]["sha256"], result["inputs"]["reply"]["sha256"]):
             self.assertIn(words, summary)
+
+    def test_nice_to_have_line_is_flagged_and_alex_is_not_ruled_out(self):
+        # Task 14's recovery (2026-12-14): rule 3 names "nice to have", so the same PLANTED reply on the same
+        # posting is flagged, Alex is not ruled out, and the decision agrees with the worth-a-look label. The
+        # record still says required where the label says preferred: a misread with rule 3's flag, counted apart.
+        self.assertIn("nice to have", checks.RULE3_WORDS)
+        code, printed = self.run_main(*self.command())
+        self.assertEqual(code, 0, printed)
+        result = self.result()
+        [quote] = result["quote_check"]
+        self.assertEqual((quote["found"], quote["passed"], quote["flags"]), (True, True, [FLAG_PREFERRED]))
+        self.assertEqual(result["reading"]["resolved"]["experience"]["flags"], [FLAG_PREFERRED])
+        self.assertIn(FLAG_PREFERRED, result["decision"]["flags"])
+        self.assertEqual(result["decision"]["outcome"], "worth a look")
+        self.assertIs(result["score"]["agreed"], True)
+        self.assertEqual(result["score"]["false_exclusions"], [])
+        self.assertEqual(result["score"]["misreads"], [])
+        self.assertEqual([(m["category"], m["recorded"], m["label"]) for m in result["score"]["misreads_flagged"]],
+                         [("experience", "required", "preferred")])
+        self.assertIn("the decision agrees with the label (worth a look)", result["findings"])
+        self.assertNotIn("Decision: ruled out", printed)
 
     def test_preferred_heading_flags_the_record_and_alex_is_not_ruled_out(self):
         code, printed = self.run_main(*self.command(PREFERRED))
