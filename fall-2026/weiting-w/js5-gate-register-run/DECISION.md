@@ -93,8 +93,8 @@ sign-off in `SIGNOFF.md` is where the approver says whether they stand behind it
 
 **Recorded by the approver:**
 
-- Decision on the four-item proposal: ______________
-- Decision on the narrowed proposal: ______________
-- Date: ______________
+- Decision on the four-item proposal: refused (A-0001)
+- Decision on the narrowed proposal: approved (A-0002; re-approved as A-0003 to regenerate the report)
+- Date: 2026-12-13
 
 Filled in from the gate's own output after the supervised run, not from this paragraph.

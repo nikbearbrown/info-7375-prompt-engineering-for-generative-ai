@@ -33,9 +33,17 @@ codes, the attention budget and the expected answers; Claude turned them into te
 | gate | cleared by | on what evidence |
 |---|---|---|
 | the four-item proposal | **Weiting Wang — refused** | two of four postings in cities the persona cannot work in, and the location gate never evaluated for any of them |
-| the narrowed two-item proposal | **Weiting Wang — ______________** | the same check applied directly, with the two postings dropped and recorded in the proposal's `narrowing.dropped` |
-| the controlled failure and its recovery | **Weiting Wang — ______________** | I read `reports/controlled-failure.md` and confirmed the field-list digest was identical before and after, the byte digest was not, and the proposal was restored |
-| amendment A1 | **Weiting Wang — ______________** | `a1-predicted-effect.txt` was committed before the code; `a1-observed.txt` records that its test-count prediction was wrong |
+| the narrowed two-item proposal | **Weiting Wang — approved** | the same check applied directly, with the two postings dropped and recorded in the proposal's `narrowing.dropped` |
+| the controlled failure and its recovery | **Weiting Wang — cleared** | I read `reports/controlled-failure.md` and confirmed the field-list digest was identical before and after, the byte digest was not, and the proposal was restored |
+| amendment A1 | **Weiting Wang — cleared** | `a1-predicted-effect.txt` was committed before the code; `a1-observed.txt` records that its test-count prediction was wrong |
+
+*The ordering facts the last two rows rest on were checked rather than asserted, after
+the table was signed and without altering it: `reports/commit-order.txt` holds the
+`git log` output showing that the first commit touching this folder contains
+`APPROVAL.md` alone, that the controlled-failure prediction commit touches no file
+under `approval/`, that amendment A1's prediction commit contains no `.py` file and is
+an ancestor of A1's code commit, and that the reviewer-prediction commit precedes the
+review-reply commit. It was produced on the approver's own machine.*
 
 ## Not checked
 
@@ -82,7 +90,7 @@ reasonably assume I verified and I did not.
 
 ## Signed or withheld
 
-____________________________________________
+Weiting Wang, December 13, 2026
 
 *(name, date)*
 

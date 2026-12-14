@@ -5,7 +5,7 @@ Produced by `python3 -m packet.linkcheck`. A packet of ten documents with no wor
 - documents: **10**
 - links resolved: **33**, failed: **0**
 - "contains" assertions checked: **28**, failed: **0**
-- backticked filenames checked across **61** files in the whole folder, not just the packet: **0** do not exist
+- backticked filenames checked across **62** files in the whole folder, not just the packet: **0** do not exist
 
 Every link resolves, every citation's target contains what the citation says it contains, and every backticked filename in the folder exists.
 
