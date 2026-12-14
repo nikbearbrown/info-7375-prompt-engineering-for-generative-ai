@@ -54,3 +54,14 @@ My own words, typed in chat on 2026-12-13 shortly before 14:24 ET (the time of t
 read the trigger record and the released shortlist.
 
 > The recovery followed my F4 plan: the simulated failure blocked release, a fresh collection generated a new fingerprint, and a new approval was required before release. The live recheck passed, but sponsorship remains unconfirmed. This demonstrates recovery for the tested failure, not every possible failure.
+
+## Second controlled failure: the date boundary (real, not simulated)
+
+### Prediction (written before anything was triggered)
+
+**Author:** Ashwin Thankachan. My own words, typed in the Claude Code chat on 2026-12-13 after 19:00 ET and pasted
+verbatim by Claude Code; committed before any run for this failure was started (see this commit's time). Claude
+Code's question named the time ("a fresh live run started after 19:00 ET") and asked which rule catches it; it
+did not give the answer. I asked for this prediction to be committed before the run is triggered.
+
+> I expect a fresh run after 7 PM ET to have a December 14 UTC timestamp. The collection may succeed, but the gate should refuse approval if its date scope is based on UTC. My A1 scope rule should catch this. If the gate allows approval outside its configured date scope, the check has failed. However, December 13 is still the local date, so I would also check whether this exposes a timezone limitation.
