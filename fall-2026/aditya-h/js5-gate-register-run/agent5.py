@@ -186,7 +186,7 @@ def evalset(run, memory=MEMORY, n=5):
 def act(proposal_path, fresh_run=None):
     """Acting = adding approved postings to Aditya's LOCAL review list (acted.json). Nothing leaves the machine."""
     gate.check_pause()
-    proposal_path = pathlib.Path(proposal_path)
+    proposal_path = pathlib.Path(proposal_path).resolve()
     p = json.loads(proposal_path.read_text())
     fp = gate.fingerprint(p["scope"], p["items"])
     apath = HERE / "approvals" / f"{fp}.json"
@@ -196,7 +196,7 @@ def act(proposal_path, fresh_run=None):
     live = {i for x in listing["boards"].values() if x.get("ok") for i in x["ids"]}
     r = gate.verify(p, a, now=now(), live_ids=live, allowed_boards=set(BOARDS), approvals_dir=HERE / "approvals")
     out = {"proposal": str(proposal_path.relative_to(HERE)), "fingerprint": fp, "approval": str(apath.relative_to(HERE)) if a else None,
-           "fresh_listing": str(pathlib.Path(fresh).relative_to(HERE)), "checked_at": now().isoformat(timespec="seconds"), **r}
+           "fresh_listing": str(pathlib.Path(fresh).resolve().relative_to(HERE)), "checked_at": now().isoformat(timespec="seconds"), **r}
     (proposal_path.parent / f"act-{proposal_path.stem}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     if r["answer"] == "approve":
         (proposal_path.parent / "acted.json").write_text(json.dumps(
