@@ -65,3 +65,35 @@ Code's question named the time ("a fresh live run started after 19:00 ET") and a
 did not give the answer. I asked for this prediction to be committed before the run is triggered.
 
 > I expect a fresh run after 7 PM ET to have a December 14 UTC timestamp. The collection may succeed, but the gate should refuse approval if its date scope is based on UTC. My A1 scope rule should catch this. If the gate allows approval outside its configured date scope, the check has failed. However, December 13 is still the local date, so I would also check whether this exposes a timezone limitation.
+
+### What happened (REAL, not simulated; record written by Claude Code from the saved files; times UTC)
+
+Ashwin ran all three commands himself, in his own terminal, after the prediction above was committed (`c318ebd8`,
+00:36:38Z) and with the liveness budget he approved (`15f0de2a`). Nothing was injected or planted. His terminal
+output was not pasted to Claude Code; the saved files below are the record, committed unchanged.
+
+| Step | When | Who | Result | Record |
+|---|---|---|---|---|
+| Fresh live collection | 00:51:07–00:51:08 | Ashwin ran `run` | exit 0, audit passed; both boards observed `2026-12-14`; attempts 6/15 (2 collection, 2 liveness, 2 historical); filter kept 1 of 177 | `runs/2026-12-14T00-51-07Z-live/status.json`, [skip split](evidence/skip-split-2026-12-14T00-51-07Z-live.md) |
+| Proposal shown | 00:51:24 | Ashwin ran `gate show` | **escalated** (exit 4): "outside the approved scope (A1/A4, F6): collected ['2026-12-14']"; no approvable proposal | `approvals/gate-log.jsonl` |
+| Approval attempted | 00:52:17 | Ashwin ran `gate approve` at his terminal | **escalated**, nothing approved: "outside the approved scope (A1/A4); escalated to Ashwin Thankachan". The approve step is reached only after the 12-character prefix matched and `APPROVE` was typed (`agent5/gate.py`, `interactive_approve`) | `approvals/gate-log.jsonl` (`approver`: Ashwin Thankachan) |
+| Release | — | not attempted | no approval exists for fingerprint `0f7178e4…`; nothing released | — |
+
+Against the prediction: the run's timestamps are December 14 UTC (true); the collection succeeded (true); A1
+refused approval (true, at both `show` and `approve`); approval outside the scope did not happen, so the check did
+not fail by his stated condition. At 00:51Z it was 19:51 on December 13 in Boston, so the refusal comes from the
+gate comparing a UTC date with `SCOPE_DATE = "2026-12-13"`; the gate states no timezone.
+
+Two further facts from the record (Claude Code's reading, not rulings): `gate approve` asks for the name, prefix,
+statement and `APPROVE` before it checks the scope, so the refusal arrives only after everything was typed; and the
+refused event keeps the approver's name but not the typed statement or prefix.
+
+### My review of the date-boundary failure
+
+My own words, typed in chat on 2026-12-13 after the run (before this commit) and pasted verbatim by Claude Code.
+
+> My prediction held. The collection completed successfully using 6 of 15 attempts, but the gate escalated the proposal because its UTC date was outside the approved scope. Even after I entered the correct name, fingerprint and confirmation, approval was refused.
+>
+> However, it was still December 13 in Boston. This exposed a limitation in how the gate handles timezones. I would explicitly define the approved timezone in future versions. I would not bypass the refusal or reuse an earlier approval to release this proposal.
+
+At his request, recorded as a real date-boundary test, not a simulation.

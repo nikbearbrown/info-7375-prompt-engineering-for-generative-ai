@@ -60,5 +60,9 @@
   Applied by Claude Code in [config/budgets.json](../config/budgets.json) (`max_attempts` 15, `liveness.initial` 5,
   `wall_seconds` 120 unchanged). Two tests that encoded the old budget were updated, not removed
   (`test_attention_budget_reviews_five_and_defers_the_rest`, `test_F2_three_kept_on_one_board_all_checked_within_liveness_five`).
+- **Real date-boundary failure (A1):** a fresh live run Ashwin started at 19:51 ET on December 13 was dated
+  2026-12-14 UTC; `gate show` and his typed `gate approve` both escalated it as out of scope, and nothing was
+  approved. His prediction was committed before the run; the record and his review are in
+  [CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md). The scope date is UTC; the gate states no timezone.
 - **Earlier gates:** JS2's [GATE.md](../../js2-loop-tools-diff/GATE.md); JS4's S7 approval in
   [agent5/approve.py](../agent5/approve.py) (kept, not used in JS5).

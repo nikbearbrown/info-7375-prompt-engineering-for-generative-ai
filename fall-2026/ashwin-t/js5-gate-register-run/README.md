@@ -90,6 +90,7 @@ result first. Rerunning `eval` (v1) in a copy uses today's fixed gate, so it doe
 | 23:22:08 | full test suite at `03cade4e` | Ashwin | 86 tests OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-13-final-3/output.txt` |
 | 23:46:15 | full test suite at `b908de36` | Ashwin | 92 tests OK, exit 0 | `evidence/tests-run-by-ashwin-2026-12-13-final-4/output.txt` |
 | commit `b76eeae4`, then `ab9b0016` | evaluation v4: my 10 blind labels committed, then run | labels: Ashwin; run: Claude Code | agent skipped 10/10; agreement 9/10; disagreement #45 | `eval/v4/RESULT-v4.md` |
+| 00:51:07Z Dec 14 (19:51 ET Dec 13) | **LIVE** collection, gate show, gate approve: the REAL date-boundary failure (prediction committed first, `c318ebd8`) | Ashwin, in his own terminal | exit 0, attempts 6/15; show and approve **escalated** (A1: collected 2026-12-14 UTC); nothing approved or released | `CONTROLLED-FAILURE.md`, `runs/2026-12-14T00-51-07Z-live/`, `approvals/gate-log.jsonl` |
 | commit `6ccef853`; the two later runs after Ashwin's | skip split on all four live runs | Claude Code | filter skipped 176/177, gate 0; gate content rules match 0/177 | `evidence/skip-split-*.md` |
 
 Also: at about 19:19 Claude Code ran `gate show RUN_ID` (a placeholder) once to test a fix; the "not yet" line it
@@ -97,6 +98,7 @@ appended to the uncommitted gate log was removed before commit `7ef88450` (discl
 
 ## Known gaps (not shown by this folder)
 
+- The gate's scope date is compared in UTC and states no timezone: a run after 19:00 ET on December 13 is escalated as out of scope (the real date-boundary failure in `CONTROLLED-FAILURE.md`); not changed.
 - A real posting changing between approval and release was not observed (F10); only a PLANTED change.
 - Approvals are not authenticated; the gate checks a name (F12).
 - P4 (an implausible salary) is still kept; E6 ("Software Engineer II") is still skipped ([eval/RESULT-v3.md](eval/RESULT-v3.md)).
