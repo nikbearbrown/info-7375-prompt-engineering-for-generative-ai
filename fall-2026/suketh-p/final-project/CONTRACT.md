@@ -46,3 +46,5 @@ Received on 2026-12-13 by 15:23 EST, in reply to Claude Code's questions 2, 3 an
 **Label cells.** *Claude Code's proposal: for a topic a posting doesn't mention, write `not_stated` in its strength cell and leave its meets cell empty; when a posting says nothing about sponsorship, write `can't tell` in the meets cell, as rule 5 says.* OK. For a topic the posting doesn’t mention, use `not_stated` and leave the `meets` cell blank. For silent sponsorship, use `not_stated` and `can't tell`.
 
 **Clearance.** *A posting might say the person must be able to obtain a security clearance, rather than already hold one. Should Fine Print rule Alex out, or send it to the student?* Clearance. Needs a person. Send it to me when the posting says Alex must be able to obtain a clearance. Rule Alex out when the posting explicitly requires an active clearance or US citizenship.
+
+**The scope of 2a, added 2026-12-13.** *Should answer 2a cover every role, or only ML and data roles as you wrote?* (Claude Code's question in the app's reply box at 15:32 EST, with two buttons, "Only ML and data" and "Every role".) Only ML and data.
