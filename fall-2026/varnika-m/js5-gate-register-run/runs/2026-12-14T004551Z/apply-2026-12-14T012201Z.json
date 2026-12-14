@@ -1,0 +1,96 @@
+{
+  "at": "2026-12-14T01:22:01+00:00",
+  "proposal": "/Users/varnikam/Desktop/infopromt/info-7375-prompt-engineering-for-generative-ai/fall-2026/varnika-m/js5-gate-register-run/runs/2026-12-14T004551Z/proposal.json",
+  "fingerprint": "f7fa1cc0f5c7810c9b9fb0a288077bb108afb1926e1dbd3c14d6c1bda38d8d03",
+  "recheck_record": "/Users/varnikam/Desktop/infopromt/info-7375-prompt-engineering-for-generative-ai/fall-2026/varnika-m/js5-gate-register-run/jobs/runs/2026-12-14T012158Z.json",
+  "seeded": false,
+  "checks": [
+    {
+      "condition": "A2",
+      "passed": true,
+      "detail": "decision bound to f7fa1cc0f5c7810c; proposal now f7fa1cc0f5c7810c; stored f7fa1cc0f5c7810c"
+    },
+    {
+      "condition": "A3",
+      "passed": true,
+      "detail": "now 2026-12-14T01:22:01+00:00, expires 2026-12-15T00:51:22+00:00"
+    },
+    {
+      "condition": "A4",
+      "passed": true,
+      "detail": "source live, boards ['ashby/linear', 'greenhouse/anthropic', 'lever/palantir'], persona unchanged"
+    },
+    {
+      "condition": "A5",
+      "passed": true,
+      "detail": "10 items, 10 decided, by Varnika M, terminal True"
+    },
+    {
+      "condition": "A6",
+      "passed": true,
+      "detail": "approved items with an escalation flag: none"
+    },
+    {
+      "condition": "A7",
+      "passed": true,
+      "detail": "re-check run 2026-12-14T012158Z (live, started 2026-12-14T01:21:58+00:00; decided 2026-12-14T01:12:37+00:00): ab7e3425 ok, 6fe5515f ok, fb2d3222 ok"
+    },
+    {
+      "condition": "A8",
+      "passed": true,
+      "detail": "state/PAUSED absent"
+    },
+    {
+      "condition": "A9",
+      "passed": false,
+      "detail": "used before: True; revoked: False"
+    }
+  ],
+  "approved": 3,
+  "passed": false,
+  "written": null,
+  "recheck": {
+    "checker": "js5/recheck.py (reads raw responses itself; imports nothing from agent/, js3/, js4/)",
+    "proposal_fingerprint": "f7fa1cc0f5c7810c9b9fb0a288077bb108afb1926e1dbd3c14d6c1bda38d8d03",
+    "recheck_run": {
+      "run_id": "2026-12-14T012158Z",
+      "source": "live",
+      "started_at": "2026-12-14T01:21:58+00:00",
+      "seeded": false,
+      "note": "JS5 live fetch 3: the re-check after Varnika's recovery decision, approved by Varnika M on 2026-12-13"
+    },
+    "rows": [
+      {
+        "rank": 1,
+        "board": "lever/palantir",
+        "id": "ab7e3425-81d5-4705-a7b5-cd60c8a45cdb",
+        "title": "Backend Software Engineer - Application Development",
+        "board_read": true,
+        "present": true,
+        "unchanged": true,
+        "passed": true
+      },
+      {
+        "rank": 3,
+        "board": "lever/palantir",
+        "id": "6fe5515f-f677-4d98-8ac2-1775a425f5e7",
+        "title": "Backend Software Engineer - Infrastructure",
+        "board_read": true,
+        "present": true,
+        "unchanged": true,
+        "passed": true
+      },
+      {
+        "rank": 4,
+        "board": "lever/palantir",
+        "id": "fb2d3222-dbd8-4e03-8d39-47b820e9509c",
+        "title": "Backend Software Engineer - Infrastructure, Foundations",
+        "board_read": true,
+        "present": true,
+        "unchanged": true,
+        "passed": true
+      }
+    ],
+    "passed": true
+  }
+}
