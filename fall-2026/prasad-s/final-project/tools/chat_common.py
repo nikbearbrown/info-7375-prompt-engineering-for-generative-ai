@@ -4,6 +4,11 @@ Sets, the prompt file, and where replies go. See CONTRACT.md §1 (saved
 replies item), §9 decision 4, experiments/chat_plan.md and
 experiments/selected_ids.json. Paths are relative to a JS1 root so the
 tests can use a temporary folder.
+
+The set "final" (FINAL_CONTRACT.md §5) is handled by tools/eval_final.py,
+not here: its posting is a position in eval/final/judge_set.tsv, its
+prompt is eval/judge_prompt_v2.txt, and its replies go to
+eval/judge_replies/.
 """
 
 import json
@@ -13,7 +18,7 @@ from pathlib import Path
 
 JS1 = Path(__file__).resolve().parents[1]
 
-SETS = ("run2", "sampling", "dev", "heldout")
+SETS = ("run2", "sampling", "dev", "heldout", "final")  # final: tools/eval_final.py does the work (E4, E5)
 RUN2_REPORT = Path("evidence") / "run_report_run2_2026-10-28.json"
 SELECTED_IDS = Path("experiments") / "selected_ids.json"
 DEFAULT_PROMPT = Path("prompts") / "claude_prompt_baseline.txt"

@@ -5,8 +5,20 @@ of the prompt's placeholder line. Prints only the posting id, the set, the
 prompt version and the character count: never the posting text or a verdict.
 Writes no files.
 
+--set final (FINAL_CONTRACT.md §5; tests/expected/eval_final_cases.md E4):
+the argument is a position 1-20, never an id, and tools/eval_final.py's
+prepare does the work. It refuses unless the sealed ids match their hash,
+the labels' hash, eval/final/rules.tsv, eval/final/judge_set.tsv and
+eval/judge_prompt_v2.txt are committed and unchanged (git), and the
+position is in the judge set with no valid reply or abstention yet. The
+prompt is always eval/judge_prompt_v2.txt (--prompt is refused), and the
+posting block is label_view's cleaned title, location and text, with
+(missing) for a missing field. On screen: the position, the set, the
+prompt version and the character count, never an id or any text.
+
 Usage:
     python3.13 tools/prep_chat.py <posting_id> --set run2|sampling|dev|heldout [--prompt FILE]
+    python3.13 tools/prep_chat.py <position> --set final
 """
 
 import argparse
@@ -49,13 +61,39 @@ def prepare(root, posting_id, set_name, prompt_path):
     return build_prompt(prompt_text, show_posting.render_for_claude(posting)), version
 
 
-def main(argv=None, root=common.JS1, copy=None):
+def main_final(args, root, copy, corpus):
+    """--set final: tools/eval_final.py's prepare, then the clipboard. Prints no id and no text."""
+    from tools import eval_final  # here, so the other sets never import the evaluation's modules
+
+    try:
+        if args.prompt:
+            raise eval_final.EvalError(f"refused: --set final always uses {eval_final.PROMPT_FILE}; "
+                                       f"--prompt is not taken")
+        text, version = eval_final.prepare(root, eval_final.seal_draw.CORPUS if corpus is None else corpus,
+                                           args.posting_id)
+        if copy is None:
+            common.run_clipboard("pbcopy", text.encode("utf-8"))
+        else:
+            copy(text)
+    except (eval_final.EvalError, common.ChatToolError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    print(f"position: {int(args.posting_id)}")
+    print("set: final")
+    print(f"prompt_version: {version}")
+    print(f"characters copied: {len(text)}")
+    return 0
+
+
+def main(argv=None, root=common.JS1, copy=None, corpus=None):
     parser = argparse.ArgumentParser(prog="python3.13 tools/prep_chat.py",
                                      description="Copy one posting's chat prompt to the clipboard.")
-    parser.add_argument("posting_id")
+    parser.add_argument("posting_id", help="a posting id; with --set final, a position 1-20")
     parser.add_argument("--set", required=True, choices=common.SETS, dest="set_name")
     parser.add_argument("--prompt", metavar="FILE", help=f"prompt file (default: {common.DEFAULT_PROMPT})")
     args = parser.parse_args(argv)
+    if args.set_name == "final":
+        return main_final(args, root, copy, corpus)
     prompt_path = Path(args.prompt) if args.prompt else Path(root) / common.DEFAULT_PROMPT
     try:
         text, version = prepare(root, args.posting_id, args.set_name, prompt_path)

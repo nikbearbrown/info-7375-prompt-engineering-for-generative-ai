@@ -2,6 +2,13 @@
 
 The agent never calls Claude. It reads only the .txt files that
 claude_outputs/metadata.json lists, matched by posting_id, never by file order.
+
+Prompt versions (FINAL_CONTRACT.md §5; tests/expected/eval_final_cases.md E6).
+With no version, the validator is v1's, unchanged: VERDICT relevant or
+not_relevant, RESUME_FIELD target_titles, locations or skills. With version
+"judge-v2" (eval/judge_prompt_v2.txt), VERDICT may also be cannot_tell, and
+RESUME_FIELD may also be max_years_required, whose value must equal the
+persona's number written as text ("3"). Any other version is a ValueError.
 """
 
 import json
@@ -17,6 +24,15 @@ VERDICTS = ("relevant", "not_relevant")
 # must equal one entry exactly, case-sensitive.
 RESUME_FIELDS = ("target_titles", "locations", "skills")
 POSTING_FIELDS = ("title", "location.name", "content")
+# judge-v2 only (E6): the third verdict and the fourth résumé field. v1 keeps the tuples above.
+JUDGE_V2 = "judge-v2"
+VERSIONS = {
+    None: {"verdicts": VERDICTS, "resume_fields": RESUME_FIELDS,
+           "verdict_problem": "is not relevant or not_relevant"},
+    JUDGE_V2: {"verdicts": VERDICTS + ("cannot_tell",), "resume_fields": RESUME_FIELDS + ("max_years_required",),
+               "verdict_problem": "is not relevant, not_relevant or cannot_tell"},
+}
+NUMBER_FIELDS = ("max_years_required",)  # a number in the persona, cited as its text
 METADATA_KEYS = ("file", "collected", "model", "prompt_version")
 
 # Each §6 line starts with its label exactly as written, in capitals.
@@ -53,8 +69,15 @@ def _split_field(body, allowed, label, lineno, reasons):
     return None
 
 
-def check_format(text):
+def _rules(version):
+    if version not in VERSIONS:
+        raise ValueError(f"unknown prompt version for the validator: {version!r}")
+    return VERSIONS[version]
+
+
+def check_format(text, version=None):
     """§6 validator step 1. Returns (reasons, parsed); parsed is None if any reason."""
+    rules = _rules(version)
     reasons = []
     if "\r" in text:
         reasons.append("reply contains a carriage return; lines must end in \\n only")
@@ -82,11 +105,11 @@ def check_format(text):
         prefix = dict(_PREFIXES)[kind]
         body = line[len(prefix):]
         if kind == "V":
-            if body not in VERDICTS:
-                reasons.append(f"line {lineno}: VERDICT {body!r} is not relevant or not_relevant")
+            if body not in rules["verdicts"]:
+                reasons.append(f"line {lineno}: VERDICT {body!r} {rules['verdict_problem']}")
             parsed["verdict"] = body
         elif kind == "R":
-            pair = _split_field(body, RESUME_FIELDS, "RESUME_FIELD", lineno, reasons)
+            pair = _split_field(body, rules["resume_fields"], "RESUME_FIELD", lineno, reasons)
             if pair:
                 parsed["resume_fields"].append({"field": pair[0], "value": pair[1]})
         elif kind == "P":
@@ -100,11 +123,20 @@ def check_format(text):
     return reasons, (None if reasons else parsed)
 
 
-def check_citations(parsed, persona, posting):
+def _resume_values(persona, name):
+    """The values a RESUME_FIELD may cite: a list field's entries, or a number field's text (judge-v2)."""
+    value = persona.get(name)
+    if name in NUMBER_FIELDS:
+        return [str(value)] if isinstance(value, int) and not isinstance(value, bool) else []
+    return value if isinstance(value, list) else []
+
+
+def check_citations(parsed, persona, posting, version=None):
     """§6 validator step 2: every cited value exists, in the field it names."""
+    _rules(version)
     reasons = []
     for item in parsed["resume_fields"]:
-        if item["value"] not in persona.get(item["field"], []):
+        if item["value"] not in _resume_values(persona, item["field"]):
             reasons.append(f"RESUME_FIELD {item['field']}={item['value']!r} is not a résumé {item['field']} value")
     # Decision 2026-10-27: posting citations use §4 matching (case-insensitive substring).
     for item in parsed["posting_fields"]:
@@ -116,12 +148,12 @@ def check_citations(parsed, persona, posting):
     return reasons
 
 
-def validate_reply(text, persona, posting):
-    """Format check, then citation check. A reply is never repaired."""
-    reasons, parsed = check_format(text)
+def validate_reply(text, persona, posting, version=None):
+    """Format check, then citation check. A reply is never repaired. version: None (v1) or "judge-v2"."""
+    reasons, parsed = check_format(text, version)
     if reasons:
         return Validation(ok=False, reasons=reasons + ["citations not checked: format failed"])
-    reasons = check_citations(parsed, persona, posting)
+    reasons = check_citations(parsed, persona, posting, version)
     return Validation(ok=not reasons, reasons=reasons, parsed=parsed)
 
 

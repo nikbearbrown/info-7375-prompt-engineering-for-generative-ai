@@ -12,9 +12,25 @@ Where replies go:
 Sampling replies are never reused as development baseline replies
 (experiments/chat_plan.md): every development id gets its own dev chat.
 
+--set final (FINAL_CONTRACT.md §5; tests/expected/eval_final_cases.md E5,
+E7 and the 2026-12-14 amendment): the argument is a position 1-20, and
+tools/eval_final.py's save does the work. --chat is required: Prasad's own
+words for how the chat was run, saved as given (the tool stamps nothing
+of its own). The reply is saved byte for byte to
+eval/judge_replies/position_NN.txt, with position_NN.json beside it:
+position, attempt, model, prompt version and the prompt's SHA-256, the
+chat statement, the time, the reply's SHA-256, and the judge-v2 checker's
+result. --retry saves the one retry (position_NN_retry.*), allowed only
+after a reply that failed the checker; when the retry fails too, it also
+writes position_NN_abstained.json. No third attempt. Every file is
+create-only. It prints the paths and valid or invalid (n problems), never
+the reply's text: a reply quotes the posting.
+
 Usage:
     python3.13 tools/save_reply.py <posting_id> --set SET --model "MODEL"
         [--repeat N] [--prompt FILE] [--from-file PATH]
+    python3.13 tools/save_reply.py <position> --set final --model "MODEL" --chat "TEXT"
+        [--retry] [--from-file PATH]
 """
 
 import argparse
@@ -115,7 +131,34 @@ def save(root, posting_id, set_name, model, repeat, prompt_path, data):
     return [reply_path for reply_path, _, _, _ in targets]
 
 
-def main(argv=None, root=common.JS1):
+def main_final(args, root, corpus, data_source):
+    """--set final: tools/eval_final.py's save. Prints paths and the checker's word, never the reply."""
+    from tools import eval_final  # here, so the other sets never import the evaluation's modules
+
+    try:
+        if args.repeat is not None or args.prompt:
+            raise eval_final.EvalError("refused: --set final takes neither --repeat nor --prompt")
+        if args.chat is None:
+            raise eval_final.EvalError('refused: --set final needs --chat "how the chat was run, in your words"')
+        data = data_source()
+        written, checker, problems, abstained = eval_final.save(
+            root, eval_final.seal_draw.CORPUS if corpus is None else corpus, args.posting_id, args.model,
+            args.chat, args.retry, data, collected_now())
+    except (eval_final.EvalError, common.ChatToolError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    for rel in written:
+        print(f"saved: {rel}")
+    print(f"bytes: {len(data)}")
+    print(f"checker: {checker}" + (f" ({problems} problems)" if checker != eval_final.VALID else ""))
+    if abstained:
+        print("abstained: both attempts failed the checker; the full verdict falls back to the rules' (E7)")
+    elif checker != eval_final.VALID:
+        print("next: one retry, in a new chat: prep_chat.py with the same position, then save_reply.py --retry")
+    return 0
+
+
+def main(argv=None, root=common.JS1, corpus=None):
     parser = argparse.ArgumentParser(prog="python3.13 tools/save_reply.py",
                                      description="Save Claude's reply from the clipboard, unchanged.")
     parser.add_argument("posting_id")
@@ -124,7 +167,21 @@ def main(argv=None, root=common.JS1):
     parser.add_argument("--repeat", type=int, help="sampling only: 1-4")
     parser.add_argument("--prompt", metavar="FILE", help=f"prompt file (default: {common.DEFAULT_PROMPT})")
     parser.add_argument("--from-file", metavar="PATH", help="read the reply from a file instead of the clipboard (tests only)")
+    parser.add_argument("--chat", help="--set final only: how the chat was run, in your words (required there)")
+    parser.add_argument("--retry", action="store_true", help="--set final only: the one retry after a failed reply")
     args = parser.parse_args(argv)
+    if args.set_name == "final":
+        def data_source():
+            if args.from_file:
+                try:
+                    return Path(args.from_file).read_bytes()
+                except OSError as exc:
+                    raise common.ChatToolError(f"refused: cannot read --from-file ({type(exc).__name__})") from exc
+            return common.run_clipboard("pbpaste")
+        return main_final(args, root, corpus, data_source)
+    if args.chat is not None or args.retry:
+        print("REFUSED: --chat and --retry are for --set final only", file=sys.stderr)
+        return 1
     prompt_path = Path(args.prompt) if args.prompt else Path(root) / common.DEFAULT_PROMPT
     try:
         if args.from_file:
