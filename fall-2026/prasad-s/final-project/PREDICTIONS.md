@@ -12,6 +12,7 @@ The judge sees every posting the rules kept and every posting in the up-to-15 re
 - Expected: the full system misses the same number of fits as rules alone.
 - Confidence: 60%
 - I'm wrong if: the judge catches a fit the rules rejected, or rejects a fit the rules kept.
+Added 2026-12-14, before any judge chat: the judge prompt changed from v1 to v2 (DECISIONS.md D5). This prediction stands as written — it never named the prompt version, and with ~1 fit expected there is still little room to miss fewer.
 
 ## Before: the next live run (2026-12-12)
 Base rates: Run 3 found 91 new postings in the 7 days since Run 2 and kept 0. Run 1 found 127 new and kept 0.

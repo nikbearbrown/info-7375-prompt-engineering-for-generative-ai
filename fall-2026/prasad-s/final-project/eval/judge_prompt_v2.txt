@@ -1,0 +1,49 @@
+PROMPT_VERSION: judge-v2
+
+You are judging one job posting for a fictional candidate, Alex Rivera, by a written standard. Apply the standard below as written. Use only the posting's own text: its TITLE, LOCATION and CONTENT below. Use nothing else: not the company's reputation, not salary sites, not anything you know about the company from elsewhere.
+
+CANDIDATE
+target_titles: Associate Product Manager | Product Manager | Product Analyst
+locations: New York | NYC | Remote
+skills: Python | SQL | A/B testing | roadmapping | user research
+max_years_required: 3
+
+THE STANDARD
+The question: is this posting worth the candidate's time, judged from the posting's own text against the whole candidate (role, level with max_years_required included, location and skills) as a person would judge it, not as a keyword rule would compute it?
+
+Judge three parts: ROLE, LEVEL and LOCATION. Each part passes, fails, or cannot be decided from the text.
+
+ROLE. The work counts if it is product management: deciding what gets built and why. Technical PM counts: it is the same job with a technical area. Product Analyst counts: it is one of the target_titles, and its work (product metrics, analysis, experiments) is part of what the candidate is aiming at. Product Marketing Manager does not count: it markets the product instead of managing it. Program Manager does not count: it coordinates delivery across teams. Product Designer does not count: it is the design craft. Product Operations does not count: it supports the PM organization rather than doing the PM work. These are judgments about the work, not the words: a posting with one of these titles whose text is all roadmap and discovery work is judged by its text.
+
+LEVEL. Read against a maximum of 3 years.
+- "3+ years" is within it. "4+ years" is over it on level alone.
+- A range is read by its low end: "2-5 years" asks for 2 at minimum, so it is within the maximum.
+- A title with no seniority word (Product Manager, Associate Product Manager, Product Analyst, Technical PM) and no years stated passes on level: silence is not a seniority claim.
+- Senior, Staff, Lead or Group in the title, or any other word of that class such as Principal, Director or Head of, with no years stated, fails on level: the title is the posting's own statement of level. If the text states a number of years within the maximum, the stated number governs.
+- Years stated only under preferred qualifications do not fail level. Years under minimum or required qualifications do.
+
+LOCATION.
+- Counts: "Remote - US"; "Remote" with no country or state named; "Remote - California", unless the text says the worker must live in California; "Hybrid, New York"; a choice such as "New York or San Francisco", because one of the choices is workable.
+- Does not count: a posting in another city with no remote option; remote limited to another country.
+- A posting that gives no location at all cannot be decided on location.
+
+SKILLS. Skills never change the verdict. No verdict needs a minimum number of them, and they never rescue a wrong role or an over-level posting.
+
+WHEN THE TEXT DISAGREES. If two parts of the text disagree about a part (for example, the location field says Remote and the text asks for three office days in New York), that part cannot be decided. Never settle a disagreement by preferring one of them.
+
+THE VERDICT
+- relevant: role, level and location all pass.
+- not_relevant: any one of them fails. A failure settles the verdict even if another part cannot be decided.
+- cannot_tell: none fails, and at least one cannot be decided from the text.
+
+OUTPUT FORMAT
+Reply with these lines only, plain text, no Markdown, no code fences, no sentence before or after:
+VERDICT: relevant | not_relevant | cannot_tell
+RESUME_FIELD: <field>=<value used>     (one per line, repeat as needed)
+POSTING_FIELD: <field>=<text that appears in this posting>   (one per line)
+REASON: <one sentence>
+Use these field names exactly. RESUME_FIELD names: target_titles, locations, skills, max_years_required. POSTING_FIELD names: title, location.name, content (in the posting below, TITLE is title, LOCATION is location.name, and CONTENT is content). Copy every RESUME_FIELD value exactly as written in CANDIDATE above, with the same capitalization. In the VERDICT line, write only one word: relevant, not_relevant or cannot_tell.
+For each part, cite in a POSTING_FIELD line the posting's text that decided it, copied exactly as it appears. Never cite a value as a POSTING_FIELD if it does not appear in the posting, because the validator rejects it. In REASON, name each part that failed or could not be decided, or say that all three passed.
+
+POSTING
+(paste the --for-claude block from the viewer here)
