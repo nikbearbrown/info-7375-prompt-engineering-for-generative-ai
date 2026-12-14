@@ -123,9 +123,9 @@ class FeedbackTest(unittest.TestCase):
 
     def test_a_bad_reply_is_named(self):
         feedback = [{"turn": 1, "action": None, "kind": None, "category": None, "rule": "reply",
-                     "reasons": ["the reply is not JSON (Expecting value: line 1 column 1 (char 0))"]}]
+                     "reasons": ["the reply is not valid JSON"]}]
         text = ask(feedback=feedback)
-        self.assertIn("could not be read (reply): the reply is not JSON", text)
+        self.assertIn("- your reply could not be read (reply): the reply is not valid JSON\n", text)
 
     def test_first_call_has_no_feedback(self):
         self.assertIn("first call for this posting", ask())

@@ -12,7 +12,7 @@ from pathlib import Path
 from fineprint import decide, prompt
 from fineprint.checks import FLAG_PREFERRED
 from fineprint.loop import DEFAULT_BUDGET, read_posting
-from fineprint.tools import CATEGORIES
+from fineprint.tools import ACTION_KEYS, ACTIONS, CATEGORIES, SOURCE_FIELDS, STRENGTHS, VALUE_KEYS
 from fineprint.transport import ReplayMismatch, ReplayMissing, TransportError, prompt_sha256
 from jobwatch.evidence import CANNOT_TELL_SPONSORSHIP, plain
 
@@ -318,6 +318,60 @@ class LookupTest(LoopTestCase):
         self.assertEqual(lookup.urls, [OWN])
         self.assertEqual(result["trace"][0]["lookups"], [{"action": 1, "url": OWN, "result": {
             **lookup.answer, "text_changed": False}}])
+
+
+class FixedWordsTest(LoopTestCase):
+    """What code says about a reply goes into the next prompt, and a replay must send the same prompts
+    on every Python (review fix 5): so no parser message and no repr() of a reply's words."""
+
+    NOT_JSON = "the reply is not valid JSON"
+
+    def test_a_reply_that_is_not_valid_json_gets_one_fixed_text(self):
+        # json's own words for a trailing comma differ from Python 3.12 to 3.13.
+        for text in ('{"actions": [],}', "All done!", '{"actions": [NaN]}', '{"actions": ['):
+            with self.subTest(text=text):
+                model = Model(text, reply(*NINE))
+                result = self.read(model)
+                self.assertEqual((result["exit"], result["turns"]), ("resolved", 2))
+                self.assertEqual(result["refusals"][0]["reasons"], [self.NOT_JSON])
+                self.assertIn(f"- your reply could not be read (reply): {self.NOT_JSON}\n", model.prompts[1][1])
+                first = result["trace"][0]
+                self.assertEqual(first["reply"], f"could not be read: {self.NOT_JSON}")
+                self.assertTrue(first["reply_detail"])                    # the parser's own words, for a person
+        result = self.read(Model('{"actions": [],}', '{"actions": [],}'))
+        self.assertEqual(result["exit"], "model-error")
+        self.assertTrue(result["reason"].endswith(f"the last: {self.NOT_JSON}"), result["reason"])
+
+    def test_text_that_is_not_unicode_is_not_valid_json(self):
+        # A lone surrogate escape parses in Python's json, but no prompt or file could hold it as UTF-8.
+        for text in ('{"actions": [{"kind": "\\ud800"}]}', '{"actions": [{"kind": "escalate", "reason": "\\udfff"}]}'):
+            with self.subTest(text=text):
+                result = self.read(Model(text, reply(*NINE)))
+                self.assertEqual(result["refusals"][0]["reasons"], [self.NOT_JSON])
+                self.assertEqual((result["exit"], result["turns"]), ("resolved", 2))
+
+    def test_words_from_a_reply_are_quoted_as_json(self):
+        # U+1FAE8 is printed escaped by repr() on Python 3.10 (Unicode 13) and as itself from 3.12 on.
+        odd = "\U0001fae8"
+        shown = f'"{odd}"'
+        actions = [abstain(odd), {**NINE[0], "source_field": odd}, {"kind": odd},
+                   {**NINE[1], "value": {"degree": "BS", odd: 1}}, {**NINE[2], odd: 1}, {**NINE[3], "strength": odd},
+                   {"kind": "lookup", "url": odd}]
+        model = Model(reply(*actions), reply(*NINE))
+        result = self.read(model, approval=APPROVAL, lookup=never)
+        self.assertEqual(result["exit"], "resolved")
+        found = {refusal["action"]: refusal["reasons"] for refusal in result["refusals"]}
+        expected = {
+            1: [f"malformed: unknown category {shown}; the categories are {', '.join(CATEGORIES)}"],
+            2: [f"malformed: source_field {shown} is not one of {', '.join(SOURCE_FIELDS)}"],
+            3: [f"kind {shown} is not on the menu ({', '.join(ACTIONS)})"],
+            4: [f"malformed: the education value has no key {shown}; its keys are {', '.join(VALUE_KEYS['education'])}"],
+            5: [f"malformed: a record action has no key {shown}; its keys are {', '.join(ACTION_KEYS['record'])}"],
+            6: [f"malformed: strength {shown} is not one of {', '.join(STRENGTHS)}"],
+            7: [f"{shown} is not this posting's own address, {OWN}"]}
+        self.assertEqual(found, expected)
+        for reasons in expected.values():
+            self.assertIn(reasons[0], model.prompts[1][1])
 
 
 class TraceTest(LoopTestCase):
