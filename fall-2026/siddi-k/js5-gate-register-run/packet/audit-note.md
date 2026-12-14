@@ -83,7 +83,7 @@ Not claiming: (pending: Siddi)
 Signed or withheld: Withheld pending final personal review — Siddi Kommuri, December 13, 2026.
 ```
 
-*Claude's note (21:40 ET):* after the finding-1 fix at 21:36 ET there are 37 tests (4 more in
+*Claude's note (committed 21:38 ET):* after the finding-1 fix at 21:36 ET there are 37 tests (4 more in
 `tests/test_release_recheck.py`), all passing (`evidence/tests-latest.txt`); the 33 above was the count when Siddi wrote it.
 
 ## 7. What changed after the review (Claude, 10:16 ET)
