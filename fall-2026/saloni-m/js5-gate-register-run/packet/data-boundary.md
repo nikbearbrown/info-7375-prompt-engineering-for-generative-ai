@@ -14,6 +14,7 @@ it is thin, so the [action map](action-surface-map.md) can be checked against it
 | synthetic | the persona; 14 adversarial evaluation postings | synthetic |
 | mine | approval records, decision reasons, my 87 JS3 hand labels | personal (mine, by choice) |
 | generated | Claude's draft report and packet review | generated |
+| earlier assignments (committed) | JS3's snapshot, labels and raw responses (read by `--seeded` and `build_eval_set.py`); JS4's `out/state/seen.json` (read by `build_eval_set.py`) | public postings + my labels (personal, mine) |
 
 ## Outside the boundary (excluded)
 
@@ -22,8 +23,11 @@ login, any host not on the allow-list, and any page on `jobs.ashbyhq.com` other 
 
 ## Retention and deletion
 
-60 days for runs, proposals and the tracker; 365 days for approvals, evaluation results and the
-failure record; purge at course end; `python3 -m js5.retention` is a dry run until `--delete`
+As enforced by `js5.retention` from `config/register.json`: 60 days for `out/runs/`, `out/proposals/`
+and `out/tracker/`; 365 days for `out/approvals/`, `out/eval/`, `out/failure/` (the controlled-failure
+casebooks, "the failure record") and `out/demo/`. **No automatic retention** for `out/act/`,
+`out/verify/`, `out/claims/`, `out/decisions.jsonl` and `review/`: they are not in that file, so they
+stay until deleted by hand ([REGISTER](../REGISTER.md) D5, D10, D12, D15). Purge at course end; `python3 -m js5.retention` is a dry run until `--delete`
 ([REGISTER §1](../REGISTER.md)). Deleting from git history is **not** something the agent can do.
 
 ## Where the boundary is thin (seams)

@@ -25,11 +25,11 @@ Kinds: **code** (inspection of the code), **fixture** (deterministic offline out
 | 15:18:21 | `python3 scripts/draft_report.py …` (1 Claude call) | a 7-sentence draft; one orphan claim removed | `out/claims/claude-draft-report-20261213T151821Z.json`, [CLAIMS §3](../CLAIMS.md) | model |
 | 2026-12-13, first run | `python3 -m js5.claims_check` | 14 supported, 3 unsupported (C15–C17), 1 removed | `out/claims/graph.json` | fixture |
 | 15:26:27 | `python3 -m js5.propose --seeded …20261126T162725Z --label seeded-offline` (the offline path in [artifact](artifact.md)) | SEEDED from 2026-11-26: 1,651 evaluated, 97.03% skipped; gate: **refuse** (expired 2026-11-27), plus liveness not established, plus the same escalation | `out/runs/20261213T152627Z-seeded-offline/`, `out/proposals/P-20261213T152627Z-seeded-offline-1.json` | fixture (SEEDED) |
-| (spot check) | A9 fresh check on 3 Ashby items of the v1.0 proposal | all live; title, location **and description sha256** equal to the API's | command output (not saved) | external |
+| (spot check) | A9 fresh check on 3 Ashby items of the v1.0 proposal | all live; title, location **and description sha256** equal to the API's | command output (not saved). The same comparison **is** saved for the 3 exported Ashby postings: `text_compared: true`, `changed: []` in `out/act/exported-P-20261214T005858Z-recovery-1--approve--20261214T010257Z--20261214T010350Z.json` | external |
 | 2026-12-14 00:32:35 | `js5.gate decide …live2-1.json --decision escalate` (typed by Saloni) | escalation recorded; the live2 proposal can no longer count | `out/approvals/P-20261213T151540Z-live2-1--escalate--20261214T003235Z.json` | human |
 | 00:34:00 | `js5.propose --exclude … --label after-escalation` (typed by Claude Code) | one exclude uid misspelled (`greenhouase:x`); proposal **unused**, kept as a record of the mistake, re-run 44 s later | `out/runs/20261214T003400Z-after-escalation/` | external |
 | 00:34:44 | same, spelled correctly (`--label after-escalation-clean`) | 8 proposed, escalated item excluded | `out/proposals/P-20261214T003444Z-after-escalation-clean-1.json` | external |
-| 00:43:12, 00:43:42 | `js5.gate decide … --decision refuse` (typed by Saloni, twice) | two refuse records for the same proposal, 30 s apart, with revised reason wording; either one alone stops it counting | `out/approvals/P-20261214T003444Z-after-escalation-clean-1--refuse--*.json` | human |
+| 00:43:12, 00:43:42 | `js5.gate decide … --decision refuse` (typed by Saloni, twice) | two refuse records for the same proposal, 30 s apart. They are identical except `record_id`, `at_utc` and `reason`. The second reason changes "my job-search criteria" to "Priya's job-search criteria", "checked" to "assessed", "are the closest fit" to "appear to be the closest fit", and drops "so I am making that clear". Both are kept (`out/approvals/`, lines 2–3 of `out/decisions.jsonl`). Neither replaces the other in code; see [audit-note §4b](audit-note.md) | `out/approvals/P-20261214T003444Z-after-escalation-clean-1--refuse--*.json` | human |
 | 00:45:44 | `js5.propose --exclude <Saloni's 7 uids> --label after-refusal` | 8 proposed from the queue | `out/proposals/P-20261214T004544Z-after-refusal-1.json` | external |
 | 00:51:08 | `js5.gate decide … --decision refuse` (Saloni) | refused; Saloni kept 4 items and chose the `--only` option (APPROVAL §10 G4) | `out/approvals/P-20261214T004544Z-after-refusal-1--refuse--20261214T005108Z.json` | human |
 | — | `--only` implemented; unittest | 46 tests OK (+4 `TestOnly`) | commit `d197071a` | code + fixture |
@@ -53,6 +53,8 @@ not have. The detail is in [APPROVAL §11](../APPROVAL.md).
 ## What this evidence does not show
 
 - Run-to-run variation of the board lists: one live proposal run per rule version.
-- That the Ashby job page and the Ashby API can never be wrong together (same company, same system).
+- That the Ashby job page and the Ashby API can never be wrong together (same company, same system). The only failure triggered was **SIMULATED**, on a Greenhouse posting; no Ashby closure has been observed, and all 3 exported postings are Ashby (audit R3, acknowledged).
+- That the person who typed `--by "Saloni M"` was Saloni: the field is a typed string checked against `config/owners.json`, not authentication (audit R10, acknowledged).
+- That the controlled failure's casebook names the prediction commit: its `committed` field is empty (script bug, fixed after); only git history shows `183f5348` came first (audit R7, acknowledged).
 - That Saloni read every item before approving (C17): a record shows what was shown and what she typed, not what she read.
 - That OpenAI will sponsor Priya after OPT: all three exported postings leave authorization unstated.

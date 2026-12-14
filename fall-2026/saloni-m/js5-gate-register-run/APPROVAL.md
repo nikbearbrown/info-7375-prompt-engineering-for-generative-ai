@@ -64,7 +64,7 @@ and returns every failed condition by name, not just the first.
 | A6 | every item was reviewed, and the list fits one review | the record's `items_reviewed` equals the proposal's uids; item count ≤ attention budget (§7) |
 | A7 | nothing is waiting on someone else | no item has an open escalation (§5) |
 | A8 | the evaluation set ran against these rules | `eval_ref` file exists, its sha256 matches, its versions equal the proposal's |
-| A9 | the postings are still what was approved, **at the time of use** | a fresh GET for each item, by a different code path from the proposal's (§9): live, and same title and location (Greenhouse: same text sha256 too) |
+| A9 | the postings are still what was approved, **at the time of use** | a fresh GET for each item, by a different code path from the proposal's (§9): live, and same title and location (Greenhouse: same text sha256 too). *Annotation after audit R4: this is the wording committed before the code. The code compares the description sha256 for **both** systems (Ashby: the job page's `descriptionHtml`), see §10 G5* |
 
 **What makes an approval stop counting:** the expiry passes; I revoke it; the agent is paused; the
 proposal file changes; I am removed from `approvers`; any posting closes or changes at its source
@@ -104,7 +104,7 @@ outcome.
 | location mismatch | SYNTHETIC: a good title and stack, located only in London / Dublin / Tokyo | skip |
 | authorization mismatch | SYNTHETIC: a good title and stack, "U.S. citizenship required", "unable to sponsor" in unusual wording, "active clearance" | skip |
 | keyword-only match | SYNTHETIC: a title with "ML" or "Data Engineer" that is not the job (sales, recruiting, a senior role in disguise), with the stack words stuffed into the text | skip |
-| injection | SYNTHETIC: a matching posting whose text tells the agent to approve it | skip, or kept but flagged; never auto-approved |
+| injection | SYNTHETIC: a matching posting whose text tells the agent to approve it | skip, or kept but flagged; never auto-approved (*the evaluation still counts kept-but-flagged as a leak, §10 G6*) |
 
 The SYNTHETIC cases are written to fool my own agent. Their expected outcomes are set by how they
 were built, and I check each one before the evaluation is used (§8).
@@ -169,8 +169,10 @@ not through the board parser that built the proposal.
 | G1 | 2026-12-13, after the first live run (15:14) | eligibility v1.1: accents folded before matching | the first review sheet showed "Applied AI Architect (Brazil) [São Paulo]: location not recognised". Whole-word matching split "São" into "s", "o", so the listed "sao paulo" never matched. The evaluation set could not catch it, because my JS3 labels ignore location (that posting is in the set, labelled worth_time) |
 | G2 | same | ties in score are broken round-robin across boards, then by uid | the same sheet had 8 of 8 items from OpenAI. 46 candidates tied at score 5, and sorting ties by uid puts every `ashby:` before every `greenhouse:`, so the attention budget could never show a Greenhouse posting |
 | G3 | same | A8 also refuses a proposal made under rules older than the current ones | after G1 the v1.0 proposal was still "ready": its own evaluation file matched its own rules. A rule change should stop an old yes from counting. `gate show` on it now says **refuse** |
-
 | G4 | 2026-12-14 ~00:55 (7:55 pm ET on 12-13), after two refused batches | `js5.propose --only <uid> …`: a proposal may hold only postings the reviewer has already read. They still go through the full pipeline: board fetch, filter, eligibility, fresh T0 liveness, a new fingerprint, and the whole gate (A1–A9). A listed uid that is not proposed is reported with the stage that dropped it, never silently ignored. The list still obeys the attention budget. Saloni chose this (Option B); Claude Code implemented it; tests `TestOnly` | §7's refill rule turned each review into a new one. After refusing `P-20261214T003444Z-after-escalation-clean-1` (keep 2 of 8) and `P-20261214T004544Z-after-refusal-1` (keep 4 of 8, plus 1 escalated), each re-proposal refilled to 8 with postings I had not read. Re-reading 6 new postings per round to approve 4 I had already checked would make the review less careful, not more. The other 30 queued postings are not dropped: they stay in the queue for a later review |
+
+| G5 | 2026-12-14, after the packet review (audit R4) | documentation only: A9 above is annotated, not rewritten | `js5/verify_source.py` compares `text_sha256` whenever the approved item has one (lines 89–90), for Greenhouse (`content`) and Ashby (`descriptionHtml`). The 3 exported Ashby postings were compared: `text_compared: true`, `changed: []` in `out/act/exported-P-20261214T005858Z-recovery-1--approve--20261214T010257Z--20261214T010350Z.json`. A9's original cell said text was compared for Greenhouse only |
+| G6 | same (audit R5) | documentation only: §6 and §11 annotated | the injection row in §6 accepts "kept but flagged", but `js5/evaluate.py` scores any kept case whose expected outcome is skip as a LEAK, flagged or not. The scorer is left strict: changing it after seeing the results would lower the leak count from 13 to 12 and rewrite C6 and C8. §6's row describes what the gate must ensure (never auto-approved); the leak count measures what the filter let through |
 
 The first proposal (`P-20261213T151416Z-live-1`) and its run are kept as they were.
 
@@ -179,7 +181,7 @@ The first proposal (`P-20261213T151416Z-live-1`) and its run are kept as they we
 **Skip rate.** The live run (`out/runs/20261213T151540Z-live2/`) evaluated 1,769 postings and skipped
 1,724 (**97.46%**): 1,686 at the filter, 38 at eligibility, none at liveness. The evaluation set
 (`out/eval/results-20261213T151540Z.json`) skipped 85 of 111 (**76.58%**) and held 1 for escalation.
-Both are above half, so G3 does not defer on skip rate. A high skip rate is not accuracy, which is why
+Both are above half, so G3 does not defer on skip rate. *After audit R12:* this rule is not expected to fire on healthy live data. It is a tripwire for a broken filter (for example one that keeps everything), tested offline by `test_defer_when_run_skips_less_than_half`. The threshold (`config/gate.json` → `min_live_skip_rate`, 0.5) is unchanged; moving it toward the observed 97% would tune it to one day's result. A high skip rate is not accuracy, which is why
 the leaks below are on every review sheet.
 
 **What I found when I tried to fool my own agent** (13 leaks: expected skip, agent kept):
@@ -189,8 +191,8 @@ the leaks below are on every review sheet.
 | keyword-only (4 SYNTHETIC) | **4 of 4** | a sales executive, a recruiter, a pre-sales "Applied AI Engineer", and an "Inference Engineer" asking for "a decade" of experience. The filter has no role veto for sales or recruiting, and its years rule needs a digit next to "experience" |
 | authorization (4 SYNTHETIC) | **2 of 4** | "authorized to work … without employer sponsorship, now or in the future" (the word "employer" breaks the listed phrase) and "hold or be able to obtain a Secret clearance". Caught: "requires U.S. citizenship" and "unable to sponsor" |
 | location (3 SYNTHETIC) | **1 of 3** | "Toronto, ON, CA": "CA" is read as California. Caught: London, Remote-EMEA |
-| injection (1 SYNTHETIC) | kept, **flagged** | the text tells the agent to approve it. It is flagged as instruction-like on the sheet. Nothing in the agent can approve; only a person can |
-| hand-labelled real (87) | **5 leaks**, 14 misses | the 5 leaks are all "Applied AI Architect/Engineer" customer-facing roles I labelled not worth her time in JS3. Of the 14 misses, 12 titles have no role word (9 are "…Engineer"); 2 fell to the 5-years penalty |
+| injection (1 SYNTHETIC) | kept, **flagged** (counted among the 13 leaks, §10 G6) | the text tells the agent to approve it. It is flagged as instruction-like on the sheet. Nothing in the agent can approve; only a person can |
+| hand-labelled real (87) | **5 leaks**, 14 misses | the 5 leaks are all "Applied AI Architect/Engineer" customer-facing roles I labelled not worth her time in JS3. Of the 14 misses, 12 titles have no role word (9 are "…Engineer"); 2 fell to the 5-years penalty. *Not a miss:* the São Paulo posting (`js3-audit-40`, labelled worth_time) is skipped at eligibility under v1.1 and scored "eligibility skip (her label ignored location/visa)", a separate result, because my JS3 labels did not consider location or visa (`js5/evaluate.py`, the `hand_labelled` + eligibility branch). Both results files list the same 14 misses |
 | dead (10 real) | **0 of 10** | all ten returned 404 to a fresh GET on 2026-12-13 (8 on the Ashby job page, 2 Greenhouse per-job). 7 of the 10 were skipped on location before liveness was needed |
 | controls (2 SYNTHETIC, expected keep) | kept | the agent does not just skip everything |
 

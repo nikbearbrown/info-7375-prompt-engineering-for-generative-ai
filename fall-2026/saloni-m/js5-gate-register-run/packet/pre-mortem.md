@@ -5,9 +5,12 @@ Previous: [gates](gates.md). Next: [evidence](evidence.md).
 JS4's pre-mortem predicted that a failed board fetch would mark everything gone, and triggered it
 three ways ([JS4 PREMORTEM.md](../../js4-plan-evidence-memory/PREMORTEM.md)). That guard (G1) is
 reused. **Honest timing:** this table was written by Claude Code on 2026-12-13 *after* the gate code
-and the first live runs, so it is not a prediction-lock. F1–F10 are the failures that
-[APPROVAL.md](../APPROVAL.md) already guards against, and APPROVAL.md was committed before any gate code
-(`7e87c7f1`). F11 and F12 were predicted nowhere; the first live run found them. The one prediction
+and the first live runs, so it is not a prediction-lock. *Corrected after audit R6:* F1–F6 and F9
+map to conditions in [APPROVAL.md](../APPROVAL.md) as committed before any gate code (`7e87c7f1`). F7
+rests on the request policy from JS2/JS4, not on APPROVAL.md. F8's "idempotent overwrite" comes from
+the code, not from APPROVAL.md. F10 was only half guarded: A8 as committed bound a proposal to *its
+own* evaluation and rule versions, so after the v1.1 change the v1.0 proposal still showed "ready". The
+check against the *current* rules was added after the first live run (APPROVAL §10 G3, commit `a829d477`). F11 and F12 were predicted nowhere; the first live run found them. The one prediction
 that *is* locked before its trigger is the controlled failure's ([CONTROLLED-FAILURE §1](../CONTROLLED-FAILURE.md)).
 
 | # | failure | detection | owner | response | residual risk | happened? |
@@ -21,6 +24,6 @@ that *is* locked before its trigger is the controlled failure's ([CONTROLLED-FAI
 | F7 | **invalid call:** a GET to a disallowed path or host | `Policy.check_request` | code | refused, never retried | a host on the list starts serving something else | tested (`TestPolicy`) |
 | F8 | **duplicate action:** export run twice | the tracker file name is per proposal, so a second export overwrites it | code | idempotent overwrite | two different approved proposals give two files, and I could apply twice | not observed |
 | F9 | **privacy exposure:** posting text or a recruiter's contact reaches a proposal or the repo | `js5/pii.py`; proposal holds text sha256 only | code | scrub | names in raw responses (REGISTER D1) | grep 2026-12-13: one company role address in raw files, none in proposals |
-| F10 | **evaluation not bound to the rules that made the proposal** | A8 versions + sha256 | code | refuse | — | **observed and caught**: the v1.0 proposal is refused after the v1.1 change |
+| F10 | **evaluation not bound to the current rules** | A8 versions + sha256; the current-rules check was added in G3 | code | refuse | a rule file changed without its version number being raised | **observed, then guarded**: the v1.0 proposal stayed "ready" after the v1.1 change until G3; it is refused now |
 | F11 | (not predicted) **ranking hides a board:** ties sorted by uid put every OpenAI posting first | first live review sheet: 8 of 8 from one board | me | round-robin tie order ([APPROVAL §10](../APPROVAL.md)) | Figma still had no item in batch 1 on 2026-12-13 (its kept postings scored lower) | **observed** on the first live run |
 | F12 | (not predicted) **accented place names not recognised** ("São Paulo") | the sheet's "location not recognised" flag; the evaluation set could **not** catch it because my JS3 labels ignore location | me | eligibility v1.1 folds accents | other spellings and scripts | **observed** on the first live run |

@@ -46,6 +46,6 @@ whether a job is worth taking. It does not decide anything about immigration sta
 
 ## When this workflow would be inappropriate
 
-When the boards' terms forbid automated GETs. When the job seeker is a real person who has not chosen
+When the boards' terms forbid automated GETs: this packet did **not** review those terms ([REGISTER §6](../REGISTER.md)), so this condition is unchecked. Only `jobs.ashbyhq.com/robots.txt` was checked and saved (REGISTER D16), and robots.txt is not the terms. When the job seeker is a real person who has not chosen
 to use it. When the shortlist would be used to apply automatically. When the review cannot be done
 honestly for the number of items (the [attention budget](../APPROVAL.md) is there for that).

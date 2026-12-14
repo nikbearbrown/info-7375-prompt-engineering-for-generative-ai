@@ -1,0 +1,45 @@
+[
+ {
+  "wrong_version": "W1 fingerprint ignores the posting text",
+  "caught": true,
+  "failing_tests": [
+   "test_one_changed_posting_changes_it"
+  ]
+ },
+ {
+  "wrong_version": "W2 an approval counts when nobody checked the source at use time",
+  "caught": true,
+  "failing_tests": [
+   "test_A9_not_checked_means_not_counted"
+  ]
+ },
+ {
+  "wrong_version": "W3 any approver name is accepted",
+  "caught": true,
+  "failing_tests": [
+   "test_A2_unknown_person_cannot_decide"
+  ]
+ },
+ {
+  "wrong_version": "W4 escalated items can be approved",
+  "caught": true,
+  "failing_tests": [
+   "test_escalate_blocks_approval_and_names_who"
+  ]
+ },
+ {
+  "wrong_version": "W5 expiry never checked at use",
+  "caught": true,
+  "failing_tests": [
+   "test_A4_expiry",
+   "test_every_failed_condition_is_named"
+  ]
+ },
+ {
+  "wrong_version": "W6 a 200 for a different id counts as live (fresh check)",
+  "caught": true,
+  "failing_tests": [
+   "test_greenhouse_id_mismatch_is_not_live"
+  ]
+ }
+]

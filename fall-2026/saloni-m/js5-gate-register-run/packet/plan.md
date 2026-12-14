@@ -10,7 +10,7 @@ run around it. Each step produces a record, and each gate is in [gates](gates.md
 | # | step | who | needs | produces (record) | stop condition |
 |---|---|---|---|---|---|
 | P1 | write APPROVAL.md before the gate code | Claude Code drafts; I set §8 | — | commit `7e87c7f1` (JS5-1) | — |
-| P2 | build gate, tests, evaluation set | Claude Code | P1 | commit `a829d477` (JS5-2); 42 tests; 6 wrong versions caught | a test fails → fix before any run |
+| P2 | build gate, tests, evaluation set | Claude Code | P1 | commit `a829d477` (JS5-2); 42 tests; 6 wrong versions caught (now 46 tests after G4; wrong versions re-run 2026-12-14, CLAIMS C14) | a test fails → fix before any run |
 | P3 | evaluate | `js5.evaluate` | P2 | `out/eval/results-*.json` | — (its result binds to the proposal, gate G2) |
 | P4 | propose (live) | `js5.propose` | P3 | `out/runs/<run>/`, `out/proposals/` | paused; a board not seen (JS4 rule); 0 candidates |
 | P5 | review the sheet; decide | **me** | P4 | `out/approvals/`, `out/decisions.jsonl` | G3 refuses, defers or escalates |
