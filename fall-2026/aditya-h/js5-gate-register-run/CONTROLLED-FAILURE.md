@@ -24,7 +24,7 @@
 - 19:25 EST, `runs/controlled-failure-attempt1/`.
 - The stale proposal held the **7** postings that were new on Dec 6. **All 7 were still live** in a fresh listing.
 - The gate refused only because the approval was a test record. **The failure I predicted didn't happen**, and I didn't invent a dead posting.
-- This attempt ran under the version of `controlled_failure.py` in commit `736d94db`. That code was later removed from the script (audit finding 4), so the shape of `result.json` differs from attempt 2.
+- This attempt ran under the version of `controlled_failure.py` in commit `8c2b8c8a`. That code was later removed from the script (audit finding 4), so the shape of `result.json` differs from attempt 2. Its `stale_proposal` field names `runs/controlled-failure/…`, the folder's name before it was renamed to `controlled-failure-attempt1`.
 
 **Attempt 2: triggered, and observed.**
 - 19:25 EST, `runs/controlled-failure-attempt2/result.json`.

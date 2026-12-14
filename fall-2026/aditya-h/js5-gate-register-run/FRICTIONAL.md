@@ -9,7 +9,7 @@
 | 1 | Started JS5 at 19:16 EST on the due date | Everything had to fit in about 4.5 hours | — | — |
 | 2 | Writing the gate's triage | A test caught that splitting sentences at `;` let an injected "we sponsor visas" escape its "ignore all previous instructions" marker | Fixed before any run. This was the one constructed attack that worked, briefly. | `96ce621d` |
 | 3 | Controlled failure, attempt 1 | All 7 stale postings were still live, so **my prediction wasn't triggered** | Recorded, not hidden. Attempt 2 used the full Dec 6 shortlist (65) and found 6 dead; the audit rightly noted the proposal was enlarged after the miss | `runs/controlled-failure-attempt*/` |
-| 4 | Three bugs of Claude Code's during the run | (a) a **120 MB** commit (raw responses kept for liveness-only fetches); (b) **zsh arrays start at 1**, so the first approval recording was malformed (the gate *refused* it, nothing was written); (c) `act` crashed on a **relative path** before any decision | I asked "why are we running into so many failures"; Claude Code separated its own bugs from the deliberate failures. **Fixed with regression tests and an offline end-to-end test.** The size was cut to 42 MB before push. | `6c4fe1fe`, `052a5fec` |
+| 4 | Three bugs of Claude Code's during the run | (a) a **120 MB** commit (raw responses kept for liveness-only fetches); (b) **zsh arrays start at 1**, so the first approval recording was malformed (the gate *refused* it, nothing was written); (c) `act` crashed on a **relative path** before any decision | I asked "why are we running into so many failures"; Claude Code separated its own bugs from the deliberate failures. **Fixed with regression tests and an offline end-to-end test.** The unpushed commit was cut from 120 MB to 42 MB. `runs/` is now about 82 MB in total, after the recovery collection. | `6c4fe1fe`, `052a5fec` |
 | 5 | I approved #6 although it was flagged escalate | Gate v1 allowed it | The audit called this finding 1, and I judged it genuine. Gate v2 now blocks an approve on an escalated item | `b18db0f8` |
 | 6 | Independent audit | 10 findings. **The most serious ones I hadn't predicted:** the sponsorship "yes" is boilerplate ("We do sponsor visas! However … not for every role"); the controlled failure's check wasn't isolated; C6 and C7 were true by construction | I judged 8 genuine, 2 false positive. Gate v2 and evaluation set v2 followed, test-first. **v1 had been fooled by 5 real Anthropic postings.** | `packet/09-audit-note.md` |
 | 7 | Gate v2 | The end-to-end test caught a v2 bug: approvals are stored to the second, proposals to the microsecond, so a valid approval looked "earlier than its proposal" | Fixed. The offline chain test paid for itself within the hour | `b18db0f8` |
@@ -23,6 +23,7 @@
 - Liveness shares a parser with the proposal.
 - Site terms aren't reviewed in detail.
 - The escalated items are still open: nobody has asked the recruiters.
+- The two act records written before the final fix store absolute local paths (`/Users/…`). Later records are relative. I left them unaltered as run evidence.
 
 ## Part 2 — My reflections (Aditya)
 

@@ -12,7 +12,7 @@ Not predicted (an option Aditya didn't pick): "a single human approver, no secon
 
 ## Review: who, and how
 
-- **Reviewer:** an **independent Claude Code subagent**, on 2026-12-13 at about 19:32 EST.
+- **Reviewer:** an **independent Claude Code subagent**, on 2026-12-13, started right after the predictions were committed (`235a1145`, 19:33 EST), before gate v2 (`b18db0f8`, 19:37).
 - **What it could do:** read-only access to this folder, and it could run the offline tests, `claims.py` and `linkcheck.py`.
 - **What it couldn't see:** it was told **not** to read this file, so it never saw the predictions.
 

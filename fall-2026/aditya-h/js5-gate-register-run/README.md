@@ -73,11 +73,11 @@ What each one does:
 
 | when | what | result | evidence |
 |---|---|---|---|
-| 19:18–19:22 | APPROVAL, REGISTER and the controlled-failure prediction approved and committed; tests before code | — | `917bcdd4`, `7a1e0f83`, `921216c5` |
+| 19:21–19:22 (commit times) | APPROVAL, REGISTER and the controlled-failure prediction approved and committed; tests before code | — | `917bcdd4`, `7a1e0f83`, `921216c5` |
 | 19:24 | **live run** (gate v1) | 253 new since Dec 6; **97.6% skipped** (all by the filter); 6 proposed (2 escalated); evaluation set v1 23/23 skipped | `runs/20261214T002429Z/` |
-| 19:25 | **controlled failure** | attempt 1: 7 stale items, all still live (not triggered). Attempt 2: 65 stale items, **6 dead caught**, 4 batches refused. | `runs/controlled-failure-attempt*/` |
+| 19:25 | **controlled failure** | attempt 1: 7 stale items, all still live (not triggered). Attempt 2: 65 stale items, **6 dead caught**. All 7 batches refused (test channel); the dead-posting reason also fired in 4. | `runs/controlled-failure-attempt*/` |
 | 19:28 | **Aditya's review (v1):** 5 approve, 1 defer → act against a fresh listing → **approve**; 5 to the *local* list, nothing sent | gate demo: any change voids the yes | `approvals/db4f1202….json`, `gate-demo.json` |
-| ~19:32 | **independent audit** (Claude subagent); Aditya judged 10 findings | 8 genuine, 2 false positive | `packet/09-audit-note.md` |
+| 19:33–19:35 | **independent audit** (started after the predictions commit `235a1145`) (Claude subagent); Aditya judged 10 findings | 8 genuine, 2 false positive | `packet/09-audit-note.md` |
 | 19:33–19:37 | **gate v2** (test-first): escalation binds, conditional sponsorship escalates, failed board → defer; evaluation set v2 | v1 was fooled by 5 real "We do sponsor… however" postings | `b18db0f8` |
 | 19:37–19:40 | **recovery under v2:** fresh collection; Aditya: 1 refuse, 2 defer, 3–6 escalate → act → **refuse** (nothing approvable) | **nothing acted on** | `runs/20261214T003751Z/`, `approvals/53313bfb….json` |
 

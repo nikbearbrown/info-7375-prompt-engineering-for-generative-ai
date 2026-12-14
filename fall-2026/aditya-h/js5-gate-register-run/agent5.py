@@ -217,8 +217,8 @@ def act(proposal_path, fresh_run=None, approvals_dir=HERE / "approvals"):
     r = gate.verify(p, a, now=now(), live_ids=live, allowed_boards=set(BOARDS), approvals_dir=approvals_dir,
                     failed_boards=failed)
     rel = lambda x: str(pathlib.Path(x).resolve().relative_to(HERE)) if str(pathlib.Path(x).resolve()).startswith(str(HERE)) else str(x)
-    out = {"proposal": rel(proposal_path), "fingerprint": fp, "approval": str(apath) if a else None,
-           "fresh_listing": str(pathlib.Path(fresh).resolve()), "checked_at": now().isoformat(timespec="seconds"), **r}
+    out = {"proposal": rel(proposal_path), "fingerprint": fp, "approval": rel(apath) if a else None,
+           "fresh_listing": rel(fresh), "checked_at": now().isoformat(timespec="seconds"), **r}
     (proposal_path.parent / f"act-{proposal_path.stem}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     if r["answer"] == "approve":
         (proposal_path.parent / "acted.json").write_text(json.dumps(
