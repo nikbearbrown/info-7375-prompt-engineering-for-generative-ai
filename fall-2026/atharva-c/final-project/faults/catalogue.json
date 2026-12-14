@@ -1,0 +1,191 @@
+{
+  "_note": "Fault catalogue, written 2026-12-13 BEFORE any test suite was generated or any proposer was tuned. dev faults are visible to the agent loop; heldout faults are read only by sf.evaluate (sf/policy.py). Each fault is applied to a copy of a clean slice with random.Random(seed); 'rows' is how many rows are changed. Drafted by Claude (Opus 5.5) from the October pitch's 15-20 fault types; Atharva to confirm (SIGNOFF.md).",
+  "faults": [
+    {
+      "id": "D01",
+      "split": "dev",
+      "kind": "null_burst",
+      "column": "fare_amount",
+      "params": {},
+      "rows": 50,
+      "seed": 1000,
+      "why": "A loader drops a field: fare_amount is never null in the slices."
+    },
+    {
+      "id": "D02",
+      "split": "dev",
+      "kind": "duplicate_rows",
+      "column": null,
+      "params": {},
+      "rows": 40,
+      "seed": 1001,
+      "why": "A retried batch is appended twice."
+    },
+    {
+      "id": "D03",
+      "split": "dev",
+      "kind": "swap_columns",
+      "column": "tpep_pickup_datetime",
+      "params": {
+        "with": "tpep_dropoff_datetime"
+      },
+      "rows": 30,
+      "seed": 1002,
+      "why": "Pickup and dropoff written to each other's columns."
+    },
+    {
+      "id": "D04",
+      "split": "dev",
+      "kind": "set_value",
+      "column": "payment_type",
+      "params": {
+        "value": 9
+      },
+      "rows": 30,
+      "seed": 1003,
+      "why": "A code outside the TLC dictionary (0-6)."
+    },
+    {
+      "id": "D05",
+      "split": "dev",
+      "kind": "set_value",
+      "column": "PULocationID",
+      "params": {
+        "value": 300
+      },
+      "rows": 30,
+      "seed": 1004,
+      "why": "A zone id outside 1-265."
+    },
+    {
+      "id": "D06",
+      "split": "dev",
+      "kind": "shift_time",
+      "column": "tpep_pickup_datetime",
+      "params": {
+        "days": 2557
+      },
+      "rows": 25,
+      "seed": 1005,
+      "why": "Pickup about 7 years in the future (bad clock / epoch bug)."
+    },
+    {
+      "id": "D07",
+      "split": "dev",
+      "kind": "negate",
+      "column": "trip_distance",
+      "params": {
+        "offset": 1.0
+      },
+      "rows": 30,
+      "seed": 1006,
+      "why": "Sign error: distance becomes -(d+1)."
+    },
+    {
+      "id": "D08",
+      "split": "dev",
+      "kind": "scale",
+      "column": "fare_amount",
+      "params": {
+        "factor": 100
+      },
+      "rows": 30,
+      "seed": 1007,
+      "why": "Unit error: cents written as dollars."
+    },
+    {
+      "id": "H01",
+      "split": "heldout",
+      "kind": "null_burst",
+      "column": "DOLocationID",
+      "params": {},
+      "rows": 20,
+      "seed": 1008,
+      "why": "A different column goes null, fewer rows than D01."
+    },
+    {
+      "id": "H02",
+      "split": "heldout",
+      "kind": "set_value",
+      "column": "VendorID",
+      "params": {
+        "value": 7
+      },
+      "rows": 15,
+      "seed": 1009,
+      "why": "Vendor code outside the dictionary."
+    },
+    {
+      "id": "H03",
+      "split": "heldout",
+      "kind": "set_value",
+      "column": "trip_distance",
+      "params": {
+        "value": 5000.0
+      },
+      "rows": 10,
+      "seed": 1010,
+      "why": "Extreme outlier, few rows."
+    },
+    {
+      "id": "H04",
+      "split": "heldout",
+      "kind": "set_value",
+      "column": "store_and_fwd_flag",
+      "params": {
+        "value": "y"
+      },
+      "rows": 20,
+      "seed": 1011,
+      "why": "Case change in a flag column."
+    },
+    {
+      "id": "H05",
+      "split": "heldout",
+      "kind": "shift_time",
+      "column": "tpep_pickup_datetime",
+      "params": {
+        "days": -5479
+      },
+      "rows": 15,
+      "seed": 1012,
+      "why": "Pickup about 15 years in the past; dropoff unchanged."
+    },
+    {
+      "id": "H06",
+      "split": "heldout",
+      "kind": "set_value",
+      "column": "passenger_count",
+      "params": {
+        "value": 12
+      },
+      "rows": 10,
+      "seed": 1013,
+      "why": "Passenger count no taxi seats."
+    },
+    {
+      "id": "H07",
+      "split": "heldout",
+      "kind": "drop_rows",
+      "column": null,
+      "params": {
+        "fraction": 0.4
+      },
+      "rows": null,
+      "seed": 1014,
+      "why": "40% of rows lost in transit (volume fault, no bad value)."
+    },
+    {
+      "id": "H08",
+      "split": "heldout",
+      "kind": "set_value",
+      "column": "mta_tax",
+      "params": {
+        "value": 5.0
+      },
+      "rows": 20,
+      "seed": 1015,
+      "why": "MTA tax ten times its legal value."
+    }
+  ]
+}
