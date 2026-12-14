@@ -72,4 +72,13 @@ Every live step and every gate decision needs the student's approval, given in t
   - the held-out postings;
   - any lookup.
 
-**Ran:** not yet. This section is written before the run.
+**Ran:** 2026-12-14, 10:49:07 to 10:49:08 EST, on commit `8f7b31c1`, with the approved command. It stopped at its first call.
+- The first posting, L02, turn 1: `claude -p` exited with code 1, "Failed to authenticate. API Error: 401 OAuth access token has expired. Re-authenticate to continue." It returned no model output, 0 tokens and a cost of 0.
+- Under the run's rules, a failed call is not the model's answer. So the run stopped with `error`: 1 of 120 approved calls counted, 1 posting stopped, 29 not read, and no decision.
+- Record: `runs/2026-12-14-dev-1/`, `evidence/live/2026-12-14-dev-1-console.txt`, and `state/fineprint.json` (1 call on the UTC day 2026-12-14).
+- **Why (Claude Code's diagnosis, by 10:52 EST).** The `claude` command keeps its own stored sign-in, separate from the desktop app's. That sign-in had expired and could not be refreshed. Claude Code tested this with requests naming a model that does not exist, so no model output was possible:
+  - in this session's environment;
+  - without the desktop host's refresh variable;
+  - in a nearly empty environment.
+  Each time the answer was "OAuth session expired and could not be refreshed". Anthropic's API and sign-in hosts were reachable. Signing in again is the student's to do.
+- Under D1's terms, a resume needs a new run ID and a new approval. This approval does not cover it.
