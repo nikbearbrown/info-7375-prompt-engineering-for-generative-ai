@@ -11,6 +11,7 @@
 | Adversarial regression | Constructed, intentionally balanced to include hard skips and controls | [first results](../evidence/adversarial-first-results.json), [final results](../evidence/adversarial-results.json) |
 | Controlled proposal mutation | Synthetic yes and source; independently rejected fingerprint | [record](../evidence/controlled-failure/record.json) |
 | Shared-memory merge | Two actual processes, synthetic source observations | [record](../evidence/two-process-memory/record.json) |
+| Owner sponsorship replay | Actual offline run by Aravind using a synthetic posting. The earlier version escalated the full sentence and the fixed version refused it. The saved GitHub hash identifies the code revision exercised. | [Owner terminal output](../evidence/sponsorship-refusal-owner-replay.json), [offline replay script](../JS5-replay-sponsorship.mjs) |
 | Links and delivery | Structural/readability and archive checks, not factual certification | [links](../evidence/link-check.json), [owner sign-off](../SIGNOFF.md) |
 
 Unexpected result retained: the first adversarial controls said “3 years of product management experience,” which JS3's bounded parser did not recognize. It deferred those cases. The second fixture uses the documented “3+ years of experience” form. No model/parser accuracy improvement is claimed from changing the fixtures. That natural-language limitation remains in the audit.

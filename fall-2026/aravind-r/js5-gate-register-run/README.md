@@ -70,6 +70,8 @@ The ten-document packet: [brief](packet/brief.md), [data boundary](packet/data-b
 
 Active pipeline is in src/; new gate is src/gate.mjs. Changes to inherited code are timestamp-aware applyRun in src/memory.mjs, conservative quote+meaning verification in src/verify/quote.mjs and empty-pay guard in src/verify/pay.mjs. Inherited tests remain with one explicit sponsorship-value expectation update and renamed checker expectation. [Prior lineage](prior/LINEAGE.md) explains all four earlier assignments and the selected historical archive. Historical code/docs under prior/ are not the active implementation and are not a complete archive of prior run targets.
 
+To reproduce Aravind’s sponsorship check from this folder, run `node JS5-replay-sponsorship.mjs`. The script uses copies of the earlier gate and quote checker from local commit `e5e4c01` and compares them against the included gate. The archived owner output names the previous PR revision whose gate code he exercised. [Owner’s saved run](evidence/sponsorship-refusal-owner-replay.json)
+
 Clean-extraction verification also passed 250/250 tests, independent evidence checks and link checks with a temporary nonfunctional Claude stub; see [portability record](evidence/portability.json).
 
 
