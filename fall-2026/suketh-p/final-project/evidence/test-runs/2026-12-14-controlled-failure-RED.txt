@@ -1,0 +1,219 @@
+$ python3 -B -W error -m unittest tests.test_fp_controlled_failure
+FFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal='an invalid run ID')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 225, in test_each_refusal_writes_nothing
+    self.assertIn(words, printed)
+AssertionError: 'invalid run ID' not found in "usage: python3 -B -m fineprint [-h]\n                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}\n                               ...\npython3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')\n"
+
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal='a run ID with a space')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 225, in test_each_refusal_writes_nothing
+    self.assertIn(words, printed)
+AssertionError: 'invalid run ID' not found in "usage: python3 -B -m fineprint [-h]\n                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}\n                               ...\npython3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')\n"
+
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal='an existing run folder')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 224, in test_each_refusal_writes_nothing
+    self.assertEqual(code, expected, printed)
+AssertionError: 2 != 1 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal='a posting not marked SYNTHETIC')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 224, in test_each_refusal_writes_nothing
+    self.assertEqual(code, expected, printed)
+AssertionError: 2 != 1 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal='SYNTHETIC as text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 224, in test_each_refusal_writes_nothing
+    self.assertEqual(code, expected, printed)
+AssertionError: 2 != 1 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal='a reply not marked PLANTED')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 224, in test_each_refusal_writes_nothing
+    self.assertEqual(code, expected, printed)
+AssertionError: 2 != 1 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal='PLANTED false')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 224, in test_each_refusal_writes_nothing
+    self.assertEqual(code, expected, printed)
+AssertionError: 2 != 1 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal='neither --label nor --unlabelled')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 225, in test_each_refusal_writes_nothing
+    self.assertIn(words, printed)
+AssertionError: '--unlabelled' not found in "usage: python3 -B -m fineprint [-h]\n                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}\n                               ...\npython3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')\n"
+
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal='both --label and --unlabelled')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 225, in test_each_refusal_writes_nothing
+    self.assertIn(words, printed)
+AssertionError: '--unlabelled' not found in "usage: python3 -B -m fineprint [-h]\n                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}\n                               ...\npython3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')\n"
+
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal='a missing label file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 224, in test_each_refusal_writes_nothing
+    self.assertEqual(code, expected, printed)
+AssertionError: 2 != 1 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal='the blank template')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 224, in test_each_refusal_writes_nothing
+    self.assertEqual(code, expected, printed)
+AssertionError: 2 != 1 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal='two rows')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 224, in test_each_refusal_writes_nothing
+    self.assertEqual(code, expected, printed)
+AssertionError: 2 != 1 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal='no row')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 224, in test_each_refusal_writes_nothing
+    self.assertEqual(code, expected, printed)
+AssertionError: 2 != 1 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal='a value the schema does not name')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 224, in test_each_refusal_writes_nothing
+    self.assertEqual(code, expected, printed)
+AssertionError: 2 != 1 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+======================================================================
+FAIL: test_each_refusal_writes_nothing (tests.test_fp_controlled_failure.ControlledFailureTest.test_each_refusal_writes_nothing) (refusal="a meets cell against the student's conventions")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 224, in test_each_refusal_writes_nothing
+    self.assertEqual(code, expected, printed)
+AssertionError: 2 != 1 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+======================================================================
+FAIL: test_nice_to_have_line_recorded_as_required_is_a_false_exclusion (tests.test_fp_controlled_failure.ControlledFailureTest.test_nice_to_have_line_recorded_as_required_is_a_false_exclusion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 127, in test_nice_to_have_line_recorded_as_required_is_a_false_exclusion
+    self.assertEqual(code, 0, printed)
+AssertionError: 2 != 0 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+======================================================================
+FAIL: test_no_transport_is_built_and_no_request_is_made (tests.test_fp_controlled_failure.ControlledFailureTest.test_no_transport_is_built_and_no_request_is_made)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 257, in test_no_transport_is_built_and_no_request_is_made
+    self.assertEqual(code, 0, printed)
+AssertionError: 2 != 0 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+======================================================================
+FAIL: test_preferred_heading_flags_the_record_and_alex_is_not_ruled_out (tests.test_fp_controlled_failure.ControlledFailureTest.test_preferred_heading_flags_the_record_and_alex_is_not_ruled_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 172, in test_preferred_heading_flags_the_record_and_alex_is_not_ruled_out
+    self.assertEqual(code, 0, printed)
+AssertionError: 2 != 0 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+======================================================================
+FAIL: test_unlabelled_reports_the_decision_not_scored (tests.test_fp_controlled_failure.ControlledFailureTest.test_unlabelled_reports_the_decision_not_scored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 231, in test_unlabelled_reports_the_decision_not_scored
+    self.assertEqual(code, 0, printed)
+AssertionError: 2 != 0 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt,liveness,propose,review,gate-decide,deliberate}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'controlled-failure' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt', 'liveness', 'propose', 'review', 'gate-decide', 'deliberate')
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.036s
+
+FAILED (failures=19)
+exit=1
