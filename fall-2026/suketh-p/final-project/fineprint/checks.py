@@ -34,7 +34,7 @@ from fineprint.tools import quoted, shape_problems
 from jobwatch.evidence import plain, quote_found
 from jobwatch.location import US_STATES
 
-FLAG_PREFERRED = "preferred wording recorded as required"
+FLAG_PREFERRED = "preferred wording recorded as a requirement"
 FLAG_US_LISTED = "location: recorded non-US, but the location field names a US place"
 RULE3_WORDS = ("preferred",)
 
