@@ -132,3 +132,14 @@ Every live step and every gate decision needs the student's approval, given in t
   - the held-out postings;
   - any lookup.
 - It does not answer Claude Code's reading given in the same message: when Alex meets a line marked preferred without rule 3's words, the posting is not sent to a person for that line (`CONTRACT.md`). That reading stays Claude Code's until the student rules on it.
+
+**Ran:** 2026-12-14, 16:00:46 to 16:03:50 EST, on commit `b022d205`, with the approved command. It finished: all 30 development postings read, with 30 of the 119 approved calls (one per posting), no lookups, in 184.0 s.
+- Decisions: worth a look 0, ruled out 16, needs a person 14.
+- The state now holds 61 calls on the UTC day 2026-12-14.
+- Record: `runs/2026-12-14-dev-3/`, `evidence/live/2026-12-14-dev-3-console.txt`, and `state/fineprint.json`.
+
+**Scored** against the committed labels (`8d8d0366`) by `python3 -B -m fineprint score`, as the approved question says: **FAIL** by rule 10, on agreement alone.
+- Agreement: 16 of 18 scored rows agree; 17 are needed. The misses are L06 and L60, and Fine Print sent both to a person.
+- No unsupported clearances and no false exclusions. Every accepted quote was found again in the saved postings.
+- Report: `eval/DEV-2.md`; its console: `evidence/live/2026-12-14-dev-3-score-console.txt`. The comparison with fp-1 is in `eval/PROMPT-LOG.md`.
+- Under this approval's terms, any further run needs a new approval.
