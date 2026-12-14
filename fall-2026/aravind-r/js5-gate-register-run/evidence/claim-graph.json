@@ -1,0 +1,152 @@
+{
+  "nodes": [
+    {
+      "id": "C1",
+      "claim": "730 Stripe postings",
+      "status": "supported",
+      "record": "evidence/final/metrics.json",
+      "check": "count_evaluated"
+    },
+    {
+      "id": "C2",
+      "claim": "722/730 rejected; 98.90% relevance skip",
+      "status": "supported",
+      "record": "evidence/final/metrics.json",
+      "check": "skip_fraction"
+    },
+    {
+      "id": "C3",
+      "claim": "6 of 12 adversarial postings skipped",
+      "status": "supported",
+      "record": "evidence/adversarial-results.json",
+      "check": "adversarial_recomputed"
+    },
+    {
+      "id": "C4",
+      "claim": "3 proposal items have point-in-time HTTP 200",
+      "status": "supported",
+      "record": "evidence/final/proposal.json",
+      "check": "selected_single_posting_200"
+    },
+    {
+      "id": "C5",
+      "claim": "changed proposal rejected",
+      "status": "supported",
+      "record": "evidence/controlled-failure/record.json",
+      "check": "controlled_failure_rejected"
+    },
+    {
+      "id": "C6",
+      "claim": "actual two-process stale merge preserved gone",
+      "status": "supported",
+      "record": "evidence/two-process-memory/record.json",
+      "check": "stale_merge_gone"
+    },
+    {
+      "id": "C7",
+      "claim": "no live model calls in public run",
+      "status": "supported",
+      "record": "evidence/runs/20261213T231816Z-js5-public-network/claude-calls.json",
+      "check": "no_model_calls"
+    },
+    {
+      "id": "U1",
+      "claim": "sponsorship eligibility established",
+      "status": "unsupported",
+      "record": null,
+      "check": null
+    },
+    {
+      "id": "U2",
+      "claim": "live shortlist release authorized",
+      "status": "unsupported",
+      "record": null,
+      "check": null
+    },
+    {
+      "id": "O1",
+      "claim": "every shortlisted job will still be live tomorrow",
+      "status": "removed-orphan",
+      "record": null,
+      "check": null
+    },
+    {
+      "id": "C8",
+      "claim": "255 tests passed on Node 20 in the final saved suite",
+      "status": "supported",
+      "record": "evidence/suite-final.txt",
+      "check": "final_tests_pass"
+    },
+    {
+      "id": "C9",
+      "claim": "Aravind accepted the restored synthetic proposal within the original approval interval",
+      "status": "supported",
+      "record": "CONTROLLED-FAILURE.md",
+      "check": "owner statement in chat"
+    },
+    {
+      "id": "C10",
+      "claim": "Owner delegates posting discovery and liveness checks and retains sponsorship verification and job selection",
+      "status": "supported",
+      "record": "packet/transfer-reflection.md",
+      "check": "owner statement in chat"
+    }
+  ],
+  "edges": [
+    {
+      "claim": "C1",
+      "record": "evidence/final/metrics.json",
+      "verification": "tools/verify-evidence.py:count_evaluated"
+    },
+    {
+      "claim": "C2",
+      "record": "evidence/final/metrics.json",
+      "verification": "tools/verify-evidence.py:skip_fraction"
+    },
+    {
+      "claim": "C3",
+      "record": "evidence/adversarial-results.json",
+      "verification": "tools/verify-evidence.py:adversarial_recomputed"
+    },
+    {
+      "claim": "C4",
+      "record": "evidence/final/proposal.json",
+      "verification": "tools/verify-evidence.py:selected_single_posting_200"
+    },
+    {
+      "claim": "C5",
+      "record": "evidence/controlled-failure/record.json",
+      "verification": "tools/verify-evidence.py:controlled_failure_rejected"
+    },
+    {
+      "claim": "C6",
+      "record": "evidence/two-process-memory/record.json",
+      "verification": "tools/verify-evidence.py:stale_merge_gone"
+    },
+    {
+      "claim": "C7",
+      "record": "evidence/runs/20261213T231816Z-js5-public-network/claude-calls.json",
+      "verification": "tools/verify-evidence.py:no_model_calls"
+    },
+    {
+      "claim": "C8",
+      "record": "evidence/suite-final.txt",
+      "verification": "tools/verify-evidence.py:final_tests_pass"
+    },
+    {
+      "claim": "C9",
+      "record": "CONTROLLED-FAILURE.md",
+      "verification": "owner response on 2026-12-13"
+    },
+    {
+      "claim": "C10",
+      "record": "packet/transfer-reflection.md",
+      "verification": "owner response on 2026-12-13"
+    }
+  ],
+  "orphan_removal": {
+    "id": "O1",
+    "reason": "no future observation exists",
+    "removed_from": "final report; retained here as rejected draft"
+  }
+}

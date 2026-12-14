@@ -1,0 +1,33 @@
+{
+  "mode": "synthetic",
+  "executed_at": "2026-12-13T23:26:25.946Z",
+  "verification_time": "2026-12-13T18:00:00.000Z",
+  "prediction": "packet/premortem.md, committed before this command",
+  "controlled_failure": "changed one posting title after simulated yes",
+  "caught": {
+    "js": {
+      "outcome": "REFUSE",
+      "reason": "proposal fingerprint changed"
+    },
+    "python": {
+      "exit": 2,
+      "stdout": "{\n  \"check\": \"independent-python-fingerprint\",\n  \"fingerprint\": \"9c34a6a97155c2c13c419a9e8fef7b083ace5ce1b4cf262e0f150b4fa8901c3f\",\n  \"matches\": false,\n  \"scope\": \"digest only; not human authorization\"\n}\n",
+      "stderr": ""
+    }
+  },
+  "recovered": {
+    "js": {
+      "outcome": "APPROVE",
+      "reason": "exact proposal cleared for private research only",
+      "fingerprint": "807e4e2a7723cd6b7067d7bc2cde8a6003a3d764506734debc33d3d9dd29acea",
+      "mode": "synthetic"
+    },
+    "python": {
+      "exit": 0,
+      "stdout": "{\n  \"check\": \"independent-python-fingerprint\",\n  \"fingerprint\": \"807e4e2a7723cd6b7067d7bc2cde8a6003a3d764506734debc33d3d9dd29acea\",\n  \"matches\": true,\n  \"scope\": \"digest only; not human authorization\"\n}\n",
+      "stderr": ""
+    }
+  },
+  "recovery_review": "Codex inspected assertions and restored bytes; human recovery review remains pending",
+  "real_owner_approval": false
+}

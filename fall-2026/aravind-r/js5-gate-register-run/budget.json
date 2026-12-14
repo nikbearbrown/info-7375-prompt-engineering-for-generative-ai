@@ -1,0 +1,8 @@
+{
+  "_owner": "Aravind R. The agent reads this file and never writes it (config/permissions.json lists it as protected; src/plan-check.mjs refuses a plan with a step that writes it). It changes only by a commit from Aravind. Command-line flags may lower a value for one run, never raise it.",
+  "max_http_requests": 12,
+  "max_claude_calls": 6,
+  "wall_seconds": 180,
+  "liveness_max_per_board": 4,
+  "max_retries": 0
+}

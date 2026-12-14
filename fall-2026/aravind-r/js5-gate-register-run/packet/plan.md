@@ -1,6 +1,6 @@
 # Plan — before implementation and execution
 
-2026-12-13, Codex-authored proposal; human clearance pending. No claim of a prior human or Claude review.
+2026-12-13, Codex-authored proposal; historical pre-run plan. Claude reviewed the completed packet on December 13.
 
 1. Preserve selected JS4 source, tests, public seeds and fictional persona under prior/js4; document inherited JS1–JS3 lineage. Read-only archive source; local writes only.
 2. Write [approval contract](../APPROVAL.md) and this plan before gate code. Commit the prediction before triggering it.
@@ -15,3 +15,5 @@ Dependencies: 1 → 2 → 3 → 4 → 5 → 6 → 7. Each edge requires saved fi
 Expected review counterexample, recorded before the run: a digest-only approval can remain superficially plausible after one posting's salary changes. Independent checker must reject it. Another boundary: a correctly copied sentence can still deny the sponsorship a model claims it supports. Test both positive and negative meanings.
 
 This is acyclic; runnable status will be established by actual commands in evidence, not inferred from this graph. See [gates](gates.md) and [premortem](premortem.md).
+
+**Post-run note.** The salary example above and the title actually changed differ. The fingerprint check caught the title edit. [Failure record](../CONTROLLED-FAILURE.md).

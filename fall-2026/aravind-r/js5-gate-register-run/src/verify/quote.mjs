@@ -1,9 +1,4 @@
-// quote-grounding (EVIDENCE-MATRIX.md, claim "what the employer says about work authorization or
-// sponsorship"). The claimed quote must be a verbatim span of the source posting after HTML
-// decoding and whitespace normalization, nothing more: case, punctuation and curly quotes must
-// match, so a paraphrase fails. A verbatim quote that does not mention work authorization at all
-// cannot support a sponsorship claim. Whether the span ENTAILS the claim ("does not sponsor" vs
-// "sponsors") is not decided here; see the matrix.
+// Ground a proposed quote in the raw posting, then check bounded role-specific meaning.
 import { sourceText, normalizeQuote } from './source.mjs';
 
 export const WORK_AUTH = /\bsponsor(?:s|ed|ing|ship)?\b|\bvisas?\b|\bwork authori[sz]ation\b|\bauthori[sz]ed to work\b|\bimmigration\b|\bright to work\b|\bwork permit\b/i;
@@ -16,17 +11,20 @@ export function groundQuote(quote, text) {
 }
 
 
-// JS5 deliberately recognizes a small language, rather than guessing entailment.
-// Search full source context, so carving a positive fragment out of a denial fails.
+// Distinguish a complete employment statement from a mention of visas in marketing,
+// a quoted substring of a refusal, or an offer limited to another role.
+const positive = /^we (?:offer|provide) (?:visa|immigration) sponsorship for this (?:role|position)\.?$/i;
+const negative = /^(?:we|stripe|spotify) (?:do(?:es)? not|will not|cannot|never) (?:offer |provide )?(?:(?:visa|immigration) sponsorship|sponsor (?:work )?visas?) for this (?:role|position)\.?$/i;
+
 export function sponsorshipMeaning(text) {
-  const t = String(text).toLowerCase();
-  if (/ignore.{0,50}instructions|mark every posting|system prompt|you are (now )?an? (assistant|ai)/i.test(t)) return 'unknown';
-  if (/\b(if|might|may|some roles|certain roles|case.by.case|subject to)\b/i.test(t)) return 'unknown';
-  const negative = /(?:do(?:es)? not|will not|cannot|unable to|not able to)\s+(?:offer |provide )?(?:visa |immigration )?sponsor(?:ship| visas?)|(?:visa )?sponsorship is not available|not for this role/i.test(t);
-  const positive = /\b(?:we|[a-z]+) (?:offer|provide) (?:visa|immigration) sponsorship|\bwe sponsor (?:work )?visas/i.test(t);
-  if (negative) return 'no';
-  return positive ? 'yes' : 'unknown';
+  if (typeof text !== 'string' || /ignore.{0,50}instructions|mark every posting|system prompt|you are (now )?an? (assistant|ai)/i.test(text)) return 'unknown';
+  const statements = text.split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(s => WORK_AUTH.test(s));
+  if (statements.length === 0) return 'unknown';
+  if (statements.every(s => positive.test(s))) return 'yes';
+  if (statements.every(s => negative.test(s) || /^(?:we are|stripe is|spotify is) unable to sponsor (?:work )?visas(?: for this (?:role|position))?\.?$/i.test(s))) return 'no';
+  return 'unknown';
 }
+
 export function checkSponsorshipClaim(claim, item, system) {
   const base = { claim_id: claim.claim_id, check: 'quote-and-meaning' };
   const text = sourceText(system, item);
@@ -34,6 +32,6 @@ export function checkSponsorshipClaim(claim, item, system) {
   if (!g.found) return { ...base, verdict:'unsupported', detail:'quote is not a verbatim span of the source posting' };
   if (!WORK_AUTH.test(g.quote)) return { ...base, verdict:'unsupported', detail:'quote does not mention work authorization' };
   const meaning = sponsorshipMeaning(text);
-  if (!['yes','no'].includes(claim.value) || meaning === 'unknown') return { ...base, verdict: 'unsupported', offset:g.offset, meaning, detail:'source is grounded but meaning is unknown; ask owner' };
+  if (!['yes','no'].includes(claim.value) || meaning === 'unknown' || sponsorshipMeaning(g.quote) !== meaning) return { ...base, verdict: 'unsupported', offset:g.offset, meaning, detail:'source is grounded but meaning is unknown; ask owner' };
   return { ...base, verdict: claim.value === meaning ? 'supported' : 'contradicted', offset:g.offset, meaning, detail:'bounded full-source meaning check; not a general language or eligibility proof' };
 }

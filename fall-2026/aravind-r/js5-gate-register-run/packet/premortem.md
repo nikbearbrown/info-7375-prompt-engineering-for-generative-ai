@@ -5,3 +5,5 @@
 Related JS4 risks: an older API listing can revive a newer gone fact on a merge; instruction-like source text can become a grounded sponsorship claim. Regression tests must reproduce these before fixes. A conservative meaning checker may over-defer real prose; that is an accepted limitation requiring a person, not an instruction to guess.
 
 See [controlled-failure record](../CONTROLLED-FAILURE.md), [evidence](evidence.md), and [audit](audit-note.md).
+
+**After execution.** The predicted field in the opening example was pay. The trigger specified here and used in the experiment was the title. The owner accepted that restoration.

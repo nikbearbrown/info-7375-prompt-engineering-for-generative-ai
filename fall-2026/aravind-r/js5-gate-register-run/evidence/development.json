@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-13",
+  "author": "Codex assistant, not a personal learner diary",
+  "initial_state": "empty JS5 directory",
+  "user_context": "Claude weekly limit exhausted; requested Codex assistance to finish assignment",
+  "commits_before_final_packet": [
+    {
+      "commit": "ff551bab6192c9196aab1ee537364749e2c6dd01",
+      "subject": "JS5: preserve JS4 baseline and record approval contract and failure prediction before implementation"
+    },
+    {
+      "commit": "09807955b4bed8a1abd2fc9d9538e9f1cb718e13",
+      "subject": "JS5: reproduce stale merge, sponsorship meaning and empty pay defects before fixes"
+    },
+    {
+      "commit": "af48edf1cd93ee903eaf10fb1dd087e32c3aae1a",
+      "subject": "JS5: repair memory and meaning checks; specify approval gate tests before implementation"
+    },
+    {
+      "commit": "3c0fc8d4b8e5aa007c1fbda48aaede0a969c9a2b",
+      "subject": "JS5: implement proposal gate and record mutation rejection and actual two-process stale merge"
+    }
+  ],
+  "observed_episodes": [
+    {
+      "episode": "red regressions",
+      "record": "evidence/regressions-red.txt",
+      "result": "7 test groups failed before fixes; 0 test groups passed"
+    },
+    {
+      "episode": "first full suite",
+      "record": "evidence/suite-first.txt",
+      "result": "210 pass, 3 fail because inherited assertions expected old checker name/details; compatibility expectations updated explicitly"
+    },
+    {
+      "episode": "first adversarial run",
+      "record": "evidence/adversarial-first-results.json",
+      "result": "4 skipped, 8 deferred, 0 controls kept; unrecognized experience wording"
+    },
+    {
+      "episode": "fixture revision",
+      "record": "evidence/adversarial-results.json",
+      "result": "used documented 3+ years of experience grammar; preserved original run; no parser accuracy improvement claimed"
+    },
+    {
+      "episode": "network environment",
+      "record": "evidence/live-network-command.txt",
+      "result": "initial sandbox transport failure followed by authorized network-access run; Stripe success, Spotify empty-list edge fails; no identical retries inside either run"
+    },
+    {
+      "episode": "author audit hardening",
+      "record": "test/gate.test.mjs",
+      "result": "gate recomputes meaning from full source text, defers uncertain relevance and checks live liveness endpoint matches board/id; tests added with these audit revisions, not represented as learner-written or prior independent tests"
+    }
+  ],
+  "human_pending": [
+    "Canvas upload"
+  ],
+  "owner_recovery_review": {
+    "date": "2026-12-13",
+    "method": "reviewed saved comparison in chat",
+    "scope": "synthetic recovery",
+    "record": "CONTROLLED-FAILURE.md"
+  },
+  "owner_reliance_decision": {
+    "date": "2026-12-13",
+    "record": "packet/transfer-reflection.md",
+    "decision": "narrow"
+  },
+  "owner_frictional_entry": {
+    "date": "2026-12-13",
+    "record": "FRICTIONAL.md",
+    "method": "owner supplied reflection in chat after reviewing saved recovery results"
+  },
+  "owner_signoff": {
+    "date": "2026-12-13",
+    "owner": "Aravind Ravi",
+    "scope": "synthetic recovery review only",
+    "live_release": "withheld until owner verifies sponsorship",
+    "record": "SIGNOFF.md"
+  },
+  "subsequent_review": {
+    "reviewer": "Claude",
+    "reported_by": "Aravind Ravi",
+    "date": "2026-12-13",
+    "record": "packet/audit-note.md"
+  }
+}

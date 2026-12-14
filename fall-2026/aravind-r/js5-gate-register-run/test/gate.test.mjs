@@ -13,3 +13,7 @@ for(const [name,mutate,expected] of [
 test('gate: missing yes defers',()=>assert.equal(outcome(proposal(),null),'DEFER'));
 test('gate: non-finite and missing JSON values refused',()=>{const p=proposal();p.items[0].score=NaN;assert.throws(()=>fingerprint(p));p.items[0].score=undefined;assert.throws(()=>fingerprint(p));});
 test('gate: malformed input cannot throw approval into existence',()=>{for(const p of [null,{},[],{schema:'js5-proposal/1'}])assert.equal(checkGate(p,null,{now:NOW}).outcome,'REFUSE');});
+
+test('gate: untrusted evidence labels cannot hide a sponsorship denial',()=>{const p=proposal();p.items[0].text='We do not offer visa sponsorship for this role.';assert.equal(outcome(p,yes(p)),'REFUSE');});
+test('gate: untrusted supported label cannot hide ambiguous sponsorship',()=>{const p=proposal();p.items[0].text='We may offer visa sponsorship for this role.';assert.equal(outcome(p,yes(p)),'ESCALATE');});
+test('gate: uncertain relevance is deferred despite supported labels',()=>{const p=proposal();p.items[0].relevance='cannot_tell';assert.equal(outcome(p,yes(p)),'DEFER');});

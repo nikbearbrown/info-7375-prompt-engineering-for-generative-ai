@@ -1,0 +1,127 @@
+{
+  "schema": "js5-proposal/1",
+  "action": "private-research",
+  "mode": "live",
+  "scope": {
+    "boards": [
+      "gh-stripe"
+    ],
+    "date": "2026-12-13"
+  },
+  "persona": {
+    "_label": "ADDED PREFERENCES for the fictional persona Maya Sehgal, set by Aravind R. on 2026-10-31 in CONTRACT.md. Not part of the shipped résumé (persona/maya-sehgal.resume.json, untouched).",
+    "_correction_2026-11-25": "Corrected by Aravind R. on 2026-11-25, AFTER the v1.0.0 audit results (commits 1c9ce17b, 2c29cbab) were seen. years_pm 2 (a ceiling of 3) did not match the acceptance policy the persona stands in for: apply mostly to roles requiring at most 4 years, sometimes 5+ or 6+, never 7+. Replaced by preferred_max_years and stretch_max_years. The v1.0.0 run used the earlier file (commit a68340ec).",
+    "preferred_max_years": 4,
+    "stretch_max_years": 6,
+    "locations": [
+      "San Francisco",
+      "Los Angeles",
+      "San Jose",
+      "Remote"
+    ],
+    "needs_sponsorship": true,
+    "domains": [
+      "payments",
+      "fintech",
+      "data",
+      "e-commerce",
+      "mobile"
+    ]
+  },
+  "created_at": "2026-12-13T23:20:40.731Z",
+  "expires_at": "2026-12-14T23:20:40.731Z",
+  "run_source": "evidence/runs/20261213T231816Z-js5-public-network",
+  "run_status": "incomplete: Spotify empty-list edge failed; scope narrowed explicitly to Stripe",
+  "items": [
+    {
+      "id": "7586413",
+      "board": "gh-stripe",
+      "title": "Product Manager, Terminal Developer Experiences",
+      "text": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone’s reach while doing the most important work of your career. About the team Stripe Terminal helps our users extend their online presence to the physical world. The Terminal team’s mission is to make it as easy for businesses to accept in-person payments as the Stripe API has made it to accept online payments. Whether a user is building a superb retail experience, extending their website to a pop-up store, or enabling mobile point-of-sale payments at their next event, Terminal gives them the building blocks to do it. Almost every Terminal experience starts with a developer building the integration. The Developer Experiences team owns that work: the SDKs, APIs, integration primitives, documentation, and example apps that developers—and, increasingly, AI agents—use to build on Terminal. In this role, you’ll own how developers and agents integrate in-person payments with Stripe, from making their first test charge to running their integrations at scale in production. What you’ll do You’ll own the roadmap and execution for Terminal’s developer-facing surface: the client SDKs (JavaScript, iOS, Android, React Native, .NET, and Java), the integration primitives developers depend on, and the documentation and example apps that help them make their first successful charge. You’ll work with engineering to ship capabilities that make Terminal faster to integrate and more reliable to run while supporting newer patterns such as server-driven integration and agent-built integrations. Responsibilities Own the roadmap and execution for Terminal’s developer experience within the team’s strategy: break the roadmap into milestones, define requirements, prioritize work, and drive delivery through sprint planning while making the tradeoffs required by a broad surface area. Talk regularly with external developers, platforms, and internal Stripe teams to validate ideas, requirements, and prototypes and turn what you learn into better developer experiences. Partner with engineering and design to ship functionality that delights developers building on Terminal, balancing impact against engineering cost and delivering measurable results. Own the integration primitives developers depend on—including connection tokens, integration authentication, device attestation, and connectivity—to ensure that developers can build secure, reliable in-person payment experiences consistently across every SDK and platform. Set the direction for integrations at scale, from server-driven integration and reusable example apps to agentic tooling that allows AI agents to build and test safely, and maintain a high bar for Terminal’s documentation and accessibility. Use data to form a point of view, set success metrics, and determine whether changes are working. Communicate decisions and status to stakeholders and use your technical judgment to help the team make tradeoff decisions. Who you are We’re looking for someone who meets the minimum requirements to be considered for the role. If you meet these requirements, you are encouraged to apply. The preferred qualifications are a bonus, not a requirement. Minimum requirements 5+ years of product management experience or equivalent experience, with a track record of shipping products that solve real user problems. Technical expertise gained by building and owning developer-facing products such as APIs, SDKs, or developer tools. A track record of driving execution across cross-functional teams within an established product vision and strategy. Strong written and verbal communication skills, with the ability to make complex concepts accessible and structure ambiguous problems from first principles. Comfort working across many functions, stakeholders, and subject-matter experts and engaging in healthy, respectful debate in pursuit of shared goals. Preferred qualifications Experience with mobile SDKs, including iOS or Android, or cross-platform frameworks such as React Native. Experience with payments, in-person commerce, or hardware-adjacent products. Experience building for AI agents or developing agentic tooling. Experience building and launching zero-to-one products. A hands-on approach: you test-drive integrations yourself and improve the documentation before shipping functionality.",
+      "location": "San Francisco, Seattle",
+      "location_allowed": true,
+      "relevance": "keep",
+      "source_sha256": "b5e3af441e5a149889705bd6e09eb6476e61342c4c762c86124213fc6c704cc8",
+      "source_url": "https://stripe.com/jobs/search?gh_jid=7586413",
+      "source_file": "evidence/runs/20261213T231816Z-js5-public-network/raw/gh-stripe.json",
+      "score_millionths": 875000,
+      "liveness": {
+        "board": "gh-stripe",
+        "id": "7586413",
+        "endpoint": "single-posting",
+        "checked_at": "2026-12-13T23:18:17.660Z",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7586413",
+        "status": "live",
+        "http_status": 200,
+        "mode": "live"
+      },
+      "sponsorship": {
+        "value": "unknown",
+        "quote": null,
+        "verdict": "unsupported",
+        "detail": "source supplies no recognized sponsorship assertion"
+      },
+      "evidence_ok": true
+    },
+    {
+      "id": "7984866",
+      "board": "gh-stripe",
+      "title": "Product Manager, Identity",
+      "text": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies — from the world's largest enterprises to the most ambitious startups — use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone's reach while doing the most important work of your career. About the team Every day, businesses across the internet need to answer one question with confidence: is this person real? Stripe Identity answers it millions of times a month for some of the world's largest artificial intelligence (AI) companies, marketplaces, and platforms. As fraudsters turn to generative AI to fake faces and forge documents, we're building the AI that catches them, while real people breeze through. Identity is a full-stack product, and we build every layer. That includes the verification experience consumers complete on web and mobile, the application programming interfaces (APIs) and Dashboard businesses use to run and review verifications, the software development kits (SDKs) that bring Identity into any app, and the machine learning (ML) foundations that tell a real face from a deepfake. You'll shape all of it, from the first tap on a phone to the model that makes the call. What you'll do You'll help define how the internet verifies people. You'll work with world-class engineering, design, ML, and data science teams, and directly with some of the largest and fastest-growing businesses on Stripe. Together, you'll build verification that's effortless for good users and hard for fraudsters Responsibilities Set the strategy and roadmap for new ways to verify people, from digital identity to emerging global standards. Work across the full stack: the consumer verification experience, the business experience and APIs, the Dashboard, web and mobile SDKs, and the ML foundations that power every decision. Build AI-powered defenses with ML and data science teams to stay ahead of new fraud, such as deepfakes and synthetic identities. Make smart trade-offs between stopping fraud and keeping verification fast for legitimate users. Shape pricing and packaging, and own adoption and revenue for new products. Build flexible experiences that let platforms bring verification into their own products. Partner with go-to-market teams to win and launch with some of Stripe's largest users. Expand Identity's reach across countries. Be the go-to partner for teams across Stripe building on Identity. Who you are We're looking for someone who meets the minimum requirements to be considered for the role. If you meet these requirements, you are encouraged to apply. The preferred qualifications are a bonus, not a requirement. Minimum requirements 6+ years of product management experience Strong product intuition and product sense, with a track record of shipping products users love A proven ability to operate autonomously, lead with high agency, and influence cross-functional teams without authority. This is critical for the role. Experience building technical products and working closely with engineering Comfort using data and experimentation to make decisions Clear thinking and sound judgment amid ambiguity Excellent written and verbal communication An ownership mindset and a high bar for quality Preferred qualifications Experience with ML- or AI-powered products Experience in fraud, risk, identity, or security Experience with business-to-business (B2B) products, pricing, or go-to-market",
+      "location": "San Francisco, California",
+      "location_allowed": true,
+      "relevance": "keep",
+      "source_sha256": "b5e3af441e5a149889705bd6e09eb6476e61342c4c762c86124213fc6c704cc8",
+      "source_url": "https://stripe.com/jobs/search?gh_jid=7984866",
+      "source_file": "evidence/runs/20261213T231816Z-js5-public-network/raw/gh-stripe.json",
+      "score_millionths": 875000,
+      "liveness": {
+        "board": "gh-stripe",
+        "id": "7984866",
+        "endpoint": "single-posting",
+        "checked_at": "2026-12-13T23:18:17.720Z",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/7984866",
+        "status": "live",
+        "http_status": 200,
+        "mode": "live"
+      },
+      "sponsorship": {
+        "value": "unknown",
+        "quote": null,
+        "verdict": "unsupported",
+        "detail": "source supplies no recognized sponsorship assertion"
+      },
+      "evidence_ok": true
+    },
+    {
+      "id": "8186541",
+      "board": "gh-stripe",
+      "title": "Product Manager, Connected Account Onboarding Experiences",
+      "text": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone’s reach while doing the most important work of your career. About the team Connect Platform Connect is Stripe’s platform for businesses that serve other businesses. It helps platforms onboard and verify participants, manage accounts, accept payments, and pay out funds without building payments, compliance, or financial services infrastructure themselves. The Connect Risk team builds the risk management capabilities that help platforms operate safely from day one, including onboarding, Know Your Customer (KYC) verification, fraud and credit risk management, and tax reporting. As AI-native platforms and marketplaces emerge, this work helps Stripe support increasingly dynamic global ecosystems. What you’ll do You will own Connected Account Onboarding Experiences, the products and journeys that help platforms onboard their users safely, compliantly, and with minimal friction. You will shape experiences from sign-up and authentication through readiness to use Stripe products, across application programming interfaces (APIs) and hosted or embedded user interfaces (UI). You will use funnel data, user research, and experimentation to improve conversion while meeting Stripe’s commitments to regulators and financial partners. You will set the strategy for what should be standardized or configurable across platform business models, products, and geographies, including opportunities to use artificial intelligence (AI) and agentic interfaces. Responsibilities Set the vision, strategy, goals, and roadmap for Connected Account Onboarding Experiences globally. Lead cross-functional execution across Connect, Risk, engineering, design, data science, and partner-facing teams. Use funnel metrics, user research, and experimentation to identify friction and improve onboarding conversion. Translate risk, regulatory, and partner requirements into intuitive experiences across APIs, platform tools, and connected-account UI. Build scalable onboarding foundations that support different platform models, geographies, and evolving AI-enabled experiences. Who you are We’re looking for someone who meets the minimum requirements to be considered for the role. If you meet these requirements, you are encouraged to apply. The preferred qualifications are a bonus, not a requirement. Minimum requirements 6+ years of product management or product-focused founder experience Experience leading complex, multi-quarter product roadmaps and aligning internal teams and external partners around shared goals Demonstrated experience partnering with engineering, design, and data teams to build products and systems at scale Strong analytical skills, including defining success metrics, running experiments, and using data to improve business outcomes Strong written and verbal communication skills, with the ability to articulate user problems and product decisions clearly Experience working on complex platform, ecosystem, or regulated products. Ability to operate with autonomy in a dynamic environment. Experience working in high growth companies and products. Preferred qualifications Experience in payments, financial technology, or financial infrastructure Experience building user onboarding solutions in enterprise or business-to-business (B2B) industries through APIs or user interfaces Experience redesigning traditional user journeys through AI and building agentic interfaces",
+      "location": "San Francisco, New-York, Seattle",
+      "location_allowed": true,
+      "relevance": "keep",
+      "source_sha256": "b5e3af441e5a149889705bd6e09eb6476e61342c4c762c86124213fc6c704cc8",
+      "source_url": "https://stripe.com/jobs/search?gh_jid=8186541",
+      "source_file": "evidence/runs/20261213T231816Z-js5-public-network/raw/gh-stripe.json",
+      "score_millionths": 875000,
+      "liveness": {
+        "board": "gh-stripe",
+        "id": "8186541",
+        "endpoint": "single-posting",
+        "checked_at": "2026-12-13T23:18:17.837Z",
+        "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8186541",
+        "status": "live",
+        "http_status": 200,
+        "mode": "live"
+      },
+      "sponsorship": {
+        "value": "unknown",
+        "quote": null,
+        "verdict": "unsupported",
+        "detail": "source supplies no recognized sponsorship assertion"
+      },
+      "evidence_ok": true
+    }
+  ]
+}
