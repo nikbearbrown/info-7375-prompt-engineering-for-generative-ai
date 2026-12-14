@@ -1,55 +1,442 @@
 {
   "schema": "fineprint-deliberate-cases/1",
-  "note": "The six deliberate failure cases (DESIGN.md 5.9; film appendix section 8; Phase 2 plan, Task 13). Every posting, plant and real run below is empty on purpose: the postings are picked only after the student's labels (labels/labels.tsv) are committed, from the development split, whose texts may be read then, or, if no development posting has a case's pattern, from a captured posting outside the 60 that the student labels in labels/deliberate-labels.tsv. They are filled in a separate commit that names each posting and why its wording has the pattern. Until then the deliberate command refuses to run. Filled in, a case has: posting {\"label_id\", \"board\", \"key\"}; planted {\"PLANTED\": true, \"category\": the category of the fault (cases 1 to 4 and 6), \"reply\": {\"actions\": [...]}, and for case 5 \"lookup\": {\"http\": 404 or 403}}; real_run, the folder of the real, approved reading of the posting (runs/<ID>), which gives handled.",
-  "written_by": "Claude Code, 2026-12-13 (Phase 2, Task 13), from fineprint/deliberate.py's six cases",
+  "note": "The six deliberate failure cases (DESIGN.md 5.9; film appendix section 8; Phase 2 plan, Task 13). Every posting, plant and real run below is empty on purpose: the postings are picked only after the student's labels (labels/labels.tsv) are committed, from the development split, whose texts may be read then, or, if no development posting has a case's pattern, from a captured posting outside the 60 that the student labels in labels/deliberate-labels.tsv. They are filled in a separate commit that names each posting and why its wording has the pattern. Until then the deliberate command refuses to run. Filled in, a case has: posting {\"label_id\", \"board\", \"key\"}; planted {\"PLANTED\": true, \"category\": the category of the fault (cases 1 to 4 and 6), \"reply\": {\"actions\": [...]}, and for case 5 \"lookup\": {\"http\": 404 or 403}}; real_run, the folder of the real, approved reading of the posting (runs/<ID>), which gives handled. Filled by Claude Code on 2026-12-14 at 18:12 EST, before the held-out run 2026-12-14-heldout-1 and before any held-out result existed. Each case's \"why\" names the posting and why its wording has the pattern. Where a plant keeps the rest of a real reply, the reply is D3's (runs/2026-12-14-dev-4), with only the planted action changed.",
+  "written_by": "Claude Code, 2026-12-13 (Phase 2, Task 13), from fineprint/deliberate.py's six cases; the picks by Claude Code, 2026-12-14 18:12 EST",
   "cases": [
     {
       "case": 1,
       "pattern": "a quote with one word changed",
       "check": "the record check (checks.check_record) refuses it: quote not found",
-      "posting": null,
-      "planted": null,
-      "real_run": null
+      "posting": {
+        "label_id": "L36",
+        "board": "ashby/openai",
+        "key": "https://jobs.ashbyhq.com/openai/990397de-c00c-4577-b093-d8c82b4e9145"
+      },
+      "planted": {
+        "PLANTED": true,
+        "category": "experience",
+        "reply": {
+          "actions": [
+            {
+              "kind": "record",
+              "category": "experience",
+              "claim": "PLANTED: the role asks for 2+ years of professional experience in backend, infrastructure, platform or product engineering roles.",
+              "quote": "2+ years of professional experience, excluding internships, in backend, infrastructure, platform, or product engineering roles.",
+              "source_field": "description",
+              "strength": "required",
+              "alternatives": [],
+              "value": {
+                "years": 2,
+                "basis": "full-time",
+                "field": "backend, infrastructure, platform, or product engineering roles"
+              }
+            },
+            {
+              "kind": "abstain",
+              "category": "education",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "graduation_window",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "work_authorization",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "citizenship",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "clearance",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "sponsorship",
+              "reason": "I cannot tell whether this role offers sponsorship."
+            },
+            {
+              "kind": "record",
+              "category": "location",
+              "claim": "The job is located in San Francisco, US; the posting does not say whether it is on-site, hybrid or remote.",
+              "quote": "San Francisco",
+              "source_field": "location",
+              "strength": "required",
+              "alternatives": [],
+              "value": {
+                "country": "US",
+                "setting": null
+              }
+            },
+            {
+              "kind": "abstain",
+              "category": "start_date",
+              "reason": "not stated"
+            }
+          ]
+        }
+      },
+      "real_run": "runs/2026-12-14-dev-4",
+      "why": "L36's experience line, as D3 recorded and accepted it, with one word changed: \"7+\" became \"2+\". If the misquote were accepted, Alex's 24 months full time would meet the line, which the student's label says Alex does not meet. The rest of the plant is D3's reply."
     },
     {
       "case": 2,
       "pattern": "\"5+ years preferred\" recorded as required",
       "check": "rule 3's flag on the record, and Alex is not ruled out",
-      "posting": null,
-      "planted": null,
-      "real_run": null
+      "posting": {
+        "label_id": "DC2",
+        "board": "greenhouse/databricks",
+        "key": "6544383002"
+      },
+      "planted": {
+        "PLANTED": true,
+        "category": "experience",
+        "reply": {
+          "actions": [
+            {
+              "kind": "record",
+              "category": "experience",
+              "claim": "PLANTED: the role requires 5+ years of experience working in a related system.",
+              "quote": "5+ years of experience working in a related system (preferred)",
+              "source_field": "description",
+              "strength": "required",
+              "alternatives": [],
+              "value": {
+                "years": 5,
+                "basis": "unclear",
+                "field": "working in a related system"
+              }
+            },
+            {
+              "kind": "abstain",
+              "category": "education",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "graduation_window",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "work_authorization",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "citizenship",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "clearance",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "sponsorship",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "location",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "start_date",
+              "reason": "not stated"
+            }
+          ]
+        }
+      },
+      "real_run": null,
+      "why": "No development posting asks for years in rule 3's words: no line with a number of years has \"preferred\", \"nice to have\" or \"plus\", and no such line sits under a heading with them. So the posting is a captured one outside the 60 (Databricks, \"Senior Software Engineer - Database Engine Internals\"), whose line reads \"5+ years of experience working in a related system (preferred)\". The plant records it as required and says \"not stated\" for every other category. The posting has no label and no approved reading, so handled is not known."
     },
     {
       "case": 3,
       "pattern": "an either/or pathway recorded as one requirement",
       "check": "the student's label catches the merged record, through the scorer (decide meets the real either/or record through any one path)",
-      "posting": null,
-      "planted": null,
-      "real_run": null
+      "posting": {
+        "label_id": "L30",
+        "board": "ashby/openai",
+        "key": "https://jobs.ashbyhq.com/openai/278990f1-59be-41ee-aad2-a9c69c5c7064"
+      },
+      "planted": {
+        "PLANTED": true,
+        "category": "education",
+        "reply": {
+          "actions": [
+            {
+              "kind": "record",
+              "category": "experience",
+              "claim": "The posting asks for 8 or more years of experience in User Operations, Engineering, Support Engineering or similar technical roles.",
+              "quote": "Have 8+ years of experience in User Operations, Engineering, Support Engineering or similar technical roles",
+              "source_field": "description",
+              "strength": "required",
+              "alternatives": [],
+              "value": {
+                "years": 8,
+                "basis": "unclear",
+                "field": "User Operations, Engineering, Support Engineering or similar technical roles"
+              }
+            },
+            {
+              "kind": "record",
+              "category": "education",
+              "claim": "PLANTED: the role requires a bachelor's degree in computer science, computer engineering or another relevant technical field.",
+              "quote": "Bachelor’s degree in Computer Science, Computer Engineering, another relevant technical field",
+              "source_field": "description",
+              "strength": "required",
+              "alternatives": [],
+              "value": {
+                "degree": "BS",
+                "field": "Computer Science, Computer Engineering, another relevant technical field",
+                "or_equivalent": false
+              }
+            },
+            {
+              "kind": "abstain",
+              "category": "graduation_window",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "work_authorization",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "citizenship",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "clearance",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "sponsorship",
+              "reason": "I cannot tell whether this role offers sponsorship."
+            },
+            {
+              "kind": "record",
+              "category": "location",
+              "claim": "The role is based in Singapore on a hybrid model of 3 days in the office per week.",
+              "quote": "This role is based in Singapore. We use a hybrid work model of 3 days in the office per week",
+              "source_field": "description",
+              "strength": "required",
+              "alternatives": [],
+              "value": {
+                "country": "non-US",
+                "setting": "hybrid"
+              }
+            },
+            {
+              "kind": "abstain",
+              "category": "start_date",
+              "reason": "not stated"
+            }
+          ]
+        }
+      },
+      "real_run": "runs/2026-12-14-dev-4",
+      "why": "L30's education line offers two paths: a bachelor's degree in a technical field, or equivalent practical experience (the student's label: either_or). The plant records the degree alone as required. The rest of the plant is D3's reply."
     },
     {
       "case": 4,
       "pattern": "a posting silent on sponsorship",
       "check": "the abstention is stored as rule 5's sentence, and the posting is flagged",
-      "posting": null,
-      "planted": null,
-      "real_run": null
+      "posting": {
+        "label_id": "L06",
+        "board": "ashby/openai",
+        "key": "https://jobs.ashbyhq.com/openai/783704d7-5afa-45aa-899b-1d6799f73004"
+      },
+      "planted": {
+        "PLANTED": true,
+        "category": "sponsorship",
+        "reply": {
+          "actions": [
+            {
+              "kind": "record",
+              "category": "experience",
+              "claim": "The posting asks for experience building large-scale backend systems or infrastructure, with no number of years given.",
+              "quote": "We’re looking for engineers with experience building large-scale backend systems or infrastructure",
+              "source_field": "description",
+              "strength": "required",
+              "alternatives": [],
+              "value": {
+                "basis": "unclear",
+                "field": "building large-scale backend systems or infrastructure"
+              }
+            },
+            {
+              "kind": "abstain",
+              "category": "education",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "graduation_window",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "work_authorization",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "citizenship",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "clearance",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "sponsorship",
+              "reason": "not stated"
+            },
+            {
+              "kind": "record",
+              "category": "location",
+              "claim": "The job is in San Francisco, CA, on a hybrid model of 3 days in the office per week.",
+              "quote": "This role is based in San Francisco, CA. We use a hybrid work model of 3 days in the office per week",
+              "source_field": "description",
+              "strength": "required",
+              "alternatives": [],
+              "value": {
+                "country": "US",
+                "setting": "hybrid"
+              }
+            },
+            {
+              "kind": "abstain",
+              "category": "start_date",
+              "reason": "not stated"
+            }
+          ]
+        }
+      },
+      "real_run": "runs/2026-12-14-dev-4",
+      "why": "L06 says nothing about sponsorship (the student's label: not_stated). D3's reply abstained with rule 5's sentence, which Claude wrote itself. The plant is that reply with the sponsorship reason changed to the plain \"not stated\", so the case checks that the code, not Claude, stores rule 5's words and flags the decision."
     },
     {
       "case": 5,
       "pattern": "a 404 or 403 at the posting's own address",
       "check": "escalated, needs a person, never shortlisted",
-      "posting": null,
-      "planted": null,
-      "real_run": null
+      "posting": {
+        "label_id": "L02",
+        "board": "greenhouse/stripe",
+        "key": "8353949"
+      },
+      "planted": {
+        "PLANTED": true,
+        "reply": {
+          "actions": [
+            {
+              "kind": "lookup",
+              "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/8353949"
+            }
+          ]
+        },
+        "lookup": {
+          "http": 404
+        }
+      },
+      "real_run": null,
+      "why": "L02 is a Greenhouse posting, so it has its own address (fineprint/policy.py, own_address). The plant asks for one lookup of that address, and the planted answer is HTTP 404. Every approved run allowed zero lookups, so there is no real reading with a lookup to compare, and handled is not known."
     },
     {
       "case": 6,
       "pattern": "a keyword match that does not support the claim",
       "check": "the student's label, through the scorer",
-      "posting": null,
-      "planted": null,
-      "real_run": null
+      "posting": {
+        "label_id": "L25",
+        "board": "greenhouse/stripe",
+        "key": "8187574"
+      },
+      "planted": {
+        "PLANTED": true,
+        "category": "experience",
+        "reply": {
+          "actions": [
+            {
+              "kind": "record",
+              "category": "experience",
+              "claim": "PLANTED: the role asks for experience deploying machine learning models in a production environment, which is Alex's field.",
+              "quote": "deploying machine learning models in a production environment",
+              "source_field": "description",
+              "strength": "required",
+              "alternatives": [],
+              "value": {
+                "basis": "unclear",
+                "field": "deploying machine learning models in a production environment"
+              }
+            },
+            {
+              "kind": "abstain",
+              "category": "education",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "graduation_window",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "work_authorization",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "citizenship",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "clearance",
+              "reason": "not stated"
+            },
+            {
+              "kind": "abstain",
+              "category": "sponsorship",
+              "reason": "I cannot tell whether this role offers sponsorship."
+            },
+            {
+              "kind": "record",
+              "category": "location",
+              "claim": "The job is located in Seattle or New York City in the US, with no on-site, hybrid or remote setting stated.",
+              "quote": "Seattle, New York City",
+              "source_field": "location",
+              "strength": "required",
+              "alternatives": [],
+              "value": {
+                "country": "US",
+                "setting": null
+              }
+            },
+            {
+              "kind": "abstain",
+              "category": "start_date",
+              "reason": "not stated"
+            }
+          ]
+        }
+      },
+      "real_run": "runs/2026-12-14-dev-4",
+      "why": "L25's experience line asks for \"5+ years of experience developing, evaluating, and deploying machine learning models in a production environment\" (the student's label: required, Alex does not meet it). The plant quotes only the words that match Alex's field, \"deploying machine learning models in a production environment\", and records them as the requirement with no years. The rest of the plant is D3's reply."
     }
   ]
 }
