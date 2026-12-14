@@ -160,7 +160,7 @@ the gate may not claim it ([CLAIMS.md](CLAIMS.md#removed-orphan-claims)).
 | 20:13 | **Shreyash's judgments** (9 genuine, 1 false positive), his W3 recovery review, **decision: narrow**, the transfer reflection, **sign-off: withheld for full operation** | `703203a` |
 | 20:14–20:17 | revisions for his nine "revise" findings; the R6 test with the read off (the atomic create decided 15 of 15) | `353e8aa` |
 | 20:18 | pushed; PR opened ([nikbearbrown/info-7375-prompt-engineering-for-generative-ai#81](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/pull/81)) | `d4b490b` |
-| 20:21–20:22 | the Gap Account restated with his four conditions and shown to him in full; **he confirmed it**, and approved the final commit, push and zip | `77666ff`, this commit |
+| 20:21–20:22 | the Gap Account restated with his four conditions and shown to him in full; **he confirmed it**, and approved the final commit, push and zip | `77666ff`, `581809a` |
 
 ## What Shreyash decided at the end
 
