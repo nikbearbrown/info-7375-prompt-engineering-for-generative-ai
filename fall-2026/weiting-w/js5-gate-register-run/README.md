@@ -53,7 +53,7 @@ intended postings got through and not what else came with them.
 
 | | |
 |---|---|
-| tests | **61**, in two environments — see [`reports/environments.txt`](reports/environments.txt) |
+| tests | **63**, in two environments — see [`reports/environments.txt`](reports/environments.txt) |
 | evaluation set | 7 cases, 4 skipped, **skip rate 57%**; `G4_location` evaluated for **none** of them; **2 of my 7 predictions wrong** |
 | fool the agent | 3 SEEDED postings, **2 got through**; F3 scored 10 with Berlin never examined; 1 prediction wrong |
 | controlled failure | predicted, triggered, P4 passed while P5 failed, refused `R-BYTES`, restored and re-checked |
@@ -83,9 +83,18 @@ python3 -m approval.gate --run
 python3 -m proposal.build --narrow-to-locations-ok
 python3 -m tools.review_sheet
 python3 -m tools.approve --approver "Weiting Wang" --decision approve --reason "..."
-python3 -m approval.gate --run
+python3 -m approval.gate --check
 python3 -m tools.controlled_failure
+python3 -m approval.gate --run
 ```
+
+The last three lines are in that order for a reason, and the first published version of
+this block had them wrong. `--run` spends the approval, and `tools.controlled_failure`
+needs a live one to demonstrate anything, so running `--run` first makes the
+demonstration stop at its own step 1 with `R-REPLAY`. `--check` evaluates the
+predicates without consuming anything; the demonstration restores the proposal
+byte-for-byte, so the approval is still good for `--run` afterwards. Found by
+rehearsing this block rather than trusting it — FRICTIONAL.md §4b.
 
 No network, in either phase. Everything reads committed captures from 2026-10-31 and
 2026-11-11.

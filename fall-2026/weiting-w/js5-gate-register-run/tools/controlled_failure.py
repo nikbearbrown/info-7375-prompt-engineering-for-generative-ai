@@ -111,11 +111,28 @@ def main() -> int:
 
     if before["outcome"] != gate.Outcome.APPROVED:
         report += [
-            "The gate did not say APPROVED before the change, so nothing below would "
-            "demonstrate anything about under-coverage. Stopping here rather than "
-            "triggering a failure on top of a refusal.",
+            "**The gate did not say APPROVED before the change, so nothing below "
+            "would demonstrate anything about under-coverage. Stopped here rather "
+            "than triggering a failure on top of a refusal.**",
             "",
         ]
+        if before.get("code") == "R-REPLAY":
+            report += [
+                "The reason is `R-REPLAY`: the approval has already been spent by "
+                "`approval.gate --run`. An approval authorises one run, and this "
+                "demonstration needs a live one.",
+                "",
+                "Run this script **before** `approval.gate --run`, not after. "
+                "`approval.gate --check` evaluates the predicates without consuming "
+                "anything, so the order that works is: approve, `--check`, this "
+                "script, then `--run`. This script restores the proposal "
+                "byte-for-byte, so the approval it leaves behind is still good for "
+                "`--run` afterwards.",
+                "",
+                "Found by rehearsing the published command sequence rather than "
+                "trusting it; FRICTIONAL.md records it.",
+                "",
+            ]
         (ROOT / "reports").mkdir(exist_ok=True)
         (ROOT / "reports" / "controlled-failure.md").write_text(
             "\n".join(report) + "\n")
@@ -142,10 +159,14 @@ def main() -> int:
         "so the posting still claims to be the same posting it was approved as while "
         "claiming to be somewhere else entirely.",
         "",
-        "If this proposal was the narrowed one, that is the whole point: narrowing "
-        "dropped the postings outside the persona's locations, and a fingerprint "
-        "that does not cover `location` cannot tell that one of the survivors has "
-        "since been moved back out.",
+        ("This is the narrowed proposal, which is the whole point: narrowing dropped "
+         "the postings outside the persona's locations, and a fingerprint that does "
+         "not cover `location` cannot tell that one of the survivors has since been "
+         "moved back out of them."
+         if data.get("narrowed") else
+         "This is the un-narrowed proposal, so the change moves a posting the persona "
+         "could work in to somewhere it could not. The narrowed proposal is the "
+         "sharper version of the same demonstration."),
         "",
     ]
 
@@ -185,11 +206,11 @@ def main() -> int:
         f"- failed closed on the disagreement: "
         f"**{after.get('fail_closed_on_disagreement')}**",
         "",
-        ("**The prediction held exactly.** The field-list fingerprint did not notice "
-         "that a posting moved from Stockholm to New York, because `location` is "
-         "outside the hand-maintained field list, and APPROVAL.md §3.2 said so before "
-         "any of this code existed. The byte digest noticed, the gate refused, and "
-         "nothing downstream was written."
+        (f"**The prediction held exactly.** The field-list fingerprint did not notice "
+         f"that `{target}` moved from **{loc_from}** to **{loc_to}**, because "
+         f"`location` is outside the hand-maintained field list, and APPROVAL.md §3.2 "
+         f"said so before any of this code existed. The byte digest noticed, the gate "
+         f"refused, and nothing downstream was written."
          if held else
          "**The prediction did not hold.** What actually happened is in the block "
          "above, and `FRICTIONAL.md` records the difference. A prediction that misses "

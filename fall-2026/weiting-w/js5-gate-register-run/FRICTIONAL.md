@@ -76,6 +76,39 @@ the same proposal; they had not, and the extra file was the test's.
 The helper now removes any stamped file the run did not already have. Pinned by:
 `tests/test_attention_budget.py::_run_review_sheet`.
 
+## 4b. The command sequence I published did not work
+
+Before handing the supervised run over, I rehearsed the exact command block from
+`README.md` in a throwaway copy of the folder instead of assuming it worked. It did
+not.
+
+`approval.gate --run` records the approval as spent, and `tools/controlled_failure.py`
+asks the gate about the untouched proposal as its own step 1 and requires `APPROVED`.
+With `--run` before it, step 1 returns `REFUSED / R-REPLAY` and the script stops
+without triggering anything — so `reports/controlled-failure.md` would have been
+written as an aborted run and claim `C8` would have stayed an orphan. The predicates
+were all working correctly; the *order I published* was wrong.
+
+Fixed three ways: the block now reads approve, `--check`, the demonstration, `--run`,
+with the reason written next to it; the script prints a specific explanation when it
+sees `R-REPLAY` rather than a generic "stopping here"; and two tests pin the behaviour
+so the order cannot drift back —
+`test_an_approval_consumed_by_run_cannot_be_reused_by_the_failure_demo` and
+`test_check_does_not_consume_an_approval`.
+
+Writing the second of those exposed a third thing. `gate.evaluate`'s paths were default
+arguments (`proposal_path: pathlib.Path = PROPOSAL`), and Python evaluates defaults once
+at definition, so a test pointing `gate.PROPOSAL` at a temporary directory was silently
+read against the real one. It now resolves the module attributes at call time. A test
+that passes while reading the wrong file is the same failure mode as a check that never
+runs.
+
+And a fourth, in the report itself: §4's conclusion was a hard-coded sentence saying
+the posting "moved from Stockholm to New York", while §2 — generated from the actual
+change — said New York to Stockholm. The two sections of the same report contradicted
+each other, because one was computed and one was written from memory of an earlier
+rehearsal. Both are computed now.
+
 ## 5. I committed in two repositories and a reviewer read the wrong one
 
 `git am` could not apply my patches on my Mac: another student's file in the repository

@@ -21,11 +21,11 @@ A claim is 'supported' when every file it names contains every string it says is
 | C6 | `measured` | Two of three postings written to fool the filter got through, and one of them scored 10 with its Berlin location never examined. | 3 file(s) | supported |
 | C7 | `measured` | My prediction about F1 was wrong: the unlabelled senior role was stopped by the score threshold, not by any gate. | 2 file(s) | supported |
 | C8 | `measured` | The controlled failure was predicted before any gate code existed, and the predicted behaviour holds: P4 passes, P5 fails, the gate refuses with R-BYT | 4 file(s) | **ORPHAN** |
-| C9 | `measured` | The fingerprint's field list deliberately omits location at v1.0, and a test pins that gap so it cannot be closed without raising the version. | 3 file(s) | supported |
+| C9 | `measured` | The fingerprint's field list deliberately omits location, at v1.0 and still at v1.1 after amendment A1, and a test pins that gap so it cannot be close | 3 file(s) | supported |
 | C10 | `measured` | A proposal field in neither the fingerprint's field list nor its not-fingerprinted list makes canonicalisation refuse, so a new field cannot silently  | 4 file(s) | supported |
 | C11 | `measured` | The gate has four distinct outcomes with four exit codes, and a deferral whose recheck_after has passed still does not become an approval. | 4 file(s) | supported |
 | C12 | `measured` | An approval is single-use: the same approval_id is refused with R-REPLAY the second time, and a refusal in the log does not spend it. | 4 file(s) | supported |
-| C13 | `measured` | The attention budget of ten items is enforced before a reviewer sees anything, and the check is exercised against an eleven-item proposal. | 5 file(s) | supported |
+| C13 | `measured` | The attention budget of ten items is enforced in the review sheet, where attention is spent, with the remainder written as `unreviewed`; P8 refuses an | 5 file(s) | supported |
 | C14 | `measured` | The captured corpus contains exactly one genuine work-authorization restriction and one false positive, and both are gated on the title so neither bod | 3 file(s) | supported |
 | C15 | `measured` | 23 of the 163 postings live on 2026-10-31 were gone by 2026-11-11. | 2 file(s) | supported |
 | C16 | `stated-by-me` | The gate cannot authenticate its approver: it checks that a name on the allow-list was typed, not who typed it. | 2 file(s) | supported |

@@ -92,10 +92,20 @@ def _spent_ids() -> set[str]:
     return ids
 
 
-def evaluate(proposal_path: pathlib.Path = PROPOSAL,
-             approval_path: pathlib.Path = APPROVAL,
+def evaluate(proposal_path: pathlib.Path | None = None,
+             approval_path: pathlib.Path | None = None,
              now: dt.datetime | None = None) -> dict:
-    """Evaluate every predicate. Returns the full record, including passes."""
+    """Evaluate every predicate. Returns the full record, including passes.
+
+    The paths default to None and are resolved from the module attributes at call
+    time rather than being bound as default arguments at definition time. Python
+    evaluates default arguments once, when the function is defined, so the earlier
+    signature silently ignored any later change to `gate.PROPOSAL` -- which meant a
+    test could point the module at a temporary directory, see the call read the real
+    one, and pass or fail for the wrong reason.
+    """
+    proposal_path = PROPOSAL if proposal_path is None else proposal_path
+    approval_path = APPROVAL if approval_path is None else approval_path
     now = now or _now()
     checks: list[dict] = []
 

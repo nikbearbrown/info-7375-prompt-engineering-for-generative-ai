@@ -15,7 +15,7 @@ support cannot be earned; withholding is an honest result.
 | 6 | 2 of 3 postings written to fool the filter got through; one scored 10 with Berlin never examined | by recomputation, after committing the predictions first | `eval/fool_attempts.md`, `reports/fool.md` |
 | 7 | Every claim in the report names a record, and every named record contains the string it is cited for | with Claude's help — Claude wrote the checker; I read the two citations it rejected and both were my errors | `graph/graph.md` |
 | 8 | Every link in the ten-document packet resolves, and every "contains" citation's target really contains it | by recomputation | `reports/linkcheck.md` |
-| 9 | 61 tests pass in two environments, and what those environments actually are | by recomputation — captured output rather than remembered version numbers, after a reviewer found my remembered numbers were wrong | `reports/environments.txt`, `reports/pytest.txt` |
+| 9 | 63 tests pass in two environments, and what those environments actually are | by recomputation — captured output rather than remembered version numbers, after a reviewer found my remembered numbers were wrong | `reports/environments.txt`, `reports/pytest.txt` |
 | 10 | I read the review sheet for all four postings before deciding | by hand. This is the one row nothing can check | `out/review_sheet.md` |
 
 ## How
@@ -52,7 +52,7 @@ reasonably assume I verified and I did not.
    closely, a handful of grep hits, and summary counts produced by code. Every claim
    about what the corpus does and does not contain rests on a search I asked for, and
    finding 12 shows that my searches have been wrong about it before.
-4. **That the tests cover what they appear to.** 61 tests pass. A reviewer found four
+4. **That the tests cover what they appear to.** 63 tests pass. A reviewer found four
    separate places where a check did not check what it claimed, and in each case the
    tests were green. I have no reason to think the fifth has been found.
 5. **Anything in JS1–JS3 beyond what JS5 touches.** The packet links into them as

@@ -28,7 +28,7 @@ did is required and the honest version is not flattering to the division of labo
 `approval/gate.py`, `approval/rehash.py`, `proposal/build.py`, `eval/build_cases.py`,
 `eval/run_evalset.py`, `graph/check_claims.py`, `packet/linkcheck.py`,
 `tools/review_sheet.py`, `tools/approve.py`, `tools/controlled_failure.py`,
-`tools/fool_agent.py` and all 61 tests were written by Claude from my design decisions.
+`tools/fool_agent.py` and all 63 tests were written by Claude from my design decisions.
 
 **Claude wrote the first draft of every document in this folder**, including this
 sentence. Where a document states a judgement — which claims are overclaims, what the

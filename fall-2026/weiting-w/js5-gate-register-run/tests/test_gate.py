@@ -286,3 +286,37 @@ def test_a_missing_approval_is_refused_not_crashed(world):
     p, a = world()
     a.unlink()
     assert run(world)["code"] == "R-NOAPPROVAL"
+
+
+# --- the ordering the published command sequence has to respect ------------------
+
+def test_an_approval_consumed_by_run_cannot_be_reused_by_the_failure_demo(world):
+    """Why `tools/controlled_failure.py` must run before `approval.gate --run`.
+
+    Found by rehearsing the command sequence in README.md rather than trusting it: the
+    first published order put `--run` before the demonstration, so the demonstration
+    hit R-REPLAY at its own step 1 and stopped without demonstrating anything. This
+    test pins the behaviour that makes the order matter, so the order cannot quietly
+    drift back.
+    """
+    world()
+    assert run(world)["outcome"] == gate.Outcome.APPROVED
+
+    # what `--run` does: record the approval as spent
+    world.spent.write_text(json.dumps(
+        {"outcome": "APPROVED", "approval_id": "A-0001", "consumed": True}) + "\n")
+
+    after = run(world)
+    assert after["outcome"] == gate.Outcome.REFUSED
+    assert after["code"] == "R-REPLAY"
+
+
+def test_check_does_not_consume_an_approval(world, monkeypatch, capsys):
+    """The other column: `--check` has to leave the approval usable, or the order
+    recommended above would not work either."""
+    p, a = world()
+    monkeypatch.setattr(gate, "PROPOSAL", p)
+    monkeypatch.setattr(gate, "APPROVAL", a)
+    assert gate.main(["--check"]) == 0
+    assert not world.spent.exists(), "--check must write nothing to the spent log"
+    assert run(world)["outcome"] == gate.Outcome.APPROVED
