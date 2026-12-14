@@ -104,15 +104,12 @@ class PolicyTests(unittest.TestCase):
             Policy(ROOT, role="evaluate").check_write(ROOT / "dbt_project" / "x.sql")
 
     def test_symlink_out_of_out_is_blocked(self):
-        tmp = Path(tempfile.mkdtemp())
-        link = ROOT / "out" / "_test_link"
-        link.parent.mkdir(exist_ok=True)
-        try:
-            link.symlink_to(tmp)
-            with self.assertRaises(PolicyViolation):
-                guarded_write(Policy(ROOT, role="loop"), link / "x.txt", "x")
-        finally:
-            link.unlink(missing_ok=True)
+        # v2 (review): build the link in a temporary project folder, not in the real out/
+        root, outside = Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp())
+        (root / "out").mkdir()
+        (root / "out" / "link").symlink_to(outside)
+        with self.assertRaises(PolicyViolation):
+            guarded_write(Policy(root, role="loop"), root / "out" / "link" / "x.txt", "x")
 
 
 if __name__ == "__main__":

@@ -96,6 +96,22 @@ def report(res: dict, run_id: str, status: str) -> str:
     return "\n".join(L) + "\n"
 
 
+def export_status(root: Path, prop: dict) -> str:
+    """v2 (review finding 8): 'APPROVED and exported' only if APPROVED.json names this fingerprint AND
+    dbt_project/tests/sf_*.sql are exactly the files sf.export would write for this suite."""
+    from sf.export import dbt_sql
+    appr = root / "dbt_project" / "APPROVED.json"
+    if not appr.exists() or json.loads(appr.read_text()).get("fingerprint") != prop["fingerprint"]:
+        return "UNAPPROVED: not the suite in dbt_project/"
+    tests = root / "dbt_project" / "tests"
+    want = {f"sf_{t['id']}.sql": dbt_sql(t) for t in prop["suite"]}
+    have = {p.name: p.read_text() for p in tests.glob("sf_*.sql")}
+    if want != have:
+        bad = sorted(n for n in set(want) | set(have) if want.get(n) != have.get(n))
+        return f"MISMATCH: dbt_project/tests differs from the approved suite ({', '.join(bad)})"
+    return "APPROVED and exported"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m sf.evaluate")
     ap.add_argument("run")
@@ -104,9 +120,7 @@ def main(argv=None) -> int:
     root, run = Path.cwd().resolve(), Path(a.run)
     pol = Policy(root, "evaluate")
     prop = json.loads((run / "proposal.json").read_text())
-    appr = root / "dbt_project" / "APPROVED.json"
-    status = "APPROVED and exported" if appr.exists() and json.loads(appr.read_text())["fingerprint"] == prop["fingerprint"] \
-        else "UNAPPROVED: not the suite in dbt_project/"
+    status = export_status(root, prop)
     other = "reserve" if a.reserve else "heldout"
     if a.reserve:
         led = root / LEDGER

@@ -1,5 +1,4 @@
-# 2026-12-14T03:15:38Z python 3.12.7 duckdb 1.5.6
-$ python -m unittest discover -s tests -t . -v
+# 2026-12-14T03:19:25Z
 test_each_check_fails_on_its_own (tests.test_loop_gate.ExportGate.test_each_check_fails_on_its_own) ... ok
 test_fingerprint_is_canonical (tests.test_loop_gate.ExportGate.test_fingerprint_is_canonical) ... ok
 test_good_approval_passes (tests.test_loop_gate.ExportGate.test_good_approval_passes) ... ok
@@ -15,6 +14,15 @@ test_proposer_context_never_contains_heldout (tests.test_loop_gate.LoopExits.tes
 test_run_writes_trace_state_and_proposal_inputs (tests.test_loop_gate.LoopExits.test_run_writes_trace_state_and_proposal_inputs) ... ok
 test_garbage_raises (tests.test_loop_gate.ModelOutput.test_garbage_raises) ... ok
 test_parses_fenced_json (tests.test_loop_gate.ModelOutput.test_parses_fenced_json) ... ok
+test_control_characters_in_rationale_are_rejected (tests.test_review_fixes.Finding1RationaleInjection.test_control_characters_in_rationale_are_rejected) ... ok
+test_dbt_sql_keeps_rationale_on_one_comment_line (tests.test_review_fixes.Finding1RationaleInjection.test_dbt_sql_keeps_rationale_on_one_comment_line) ... ok
+test_build_proposal_refuses_duplicate_ids (tests.test_review_fixes.Finding2DuplicateIds.test_build_proposal_refuses_duplicate_ids) ... ok
+test_export_checks_flag_duplicate_ids (tests.test_review_fixes.Finding2DuplicateIds.test_export_checks_flag_duplicate_ids) ... ok
+test_binder_error_is_rejected_invalid_and_the_run_still_exits (tests.test_review_fixes.Finding3TypeErrorsDoNotCrash.test_binder_error_is_rejected_invalid_and_the_run_still_exits) ... ok
+test_case_variant_path_is_refused_to_loop (tests.test_review_fixes.Finding4HeldoutGuard.test_case_variant_path_is_refused_to_loop) ... ok
+test_loop_reads_only_its_allow_list (tests.test_review_fixes.Finding4HeldoutGuard.test_loop_reads_only_its_allow_list) ... ok
+test_summary_fields_are_fingerprinted (tests.test_review_fixes.Finding5FingerprintCoversDisplay.test_summary_fields_are_fingerprinted) ... ok
+test_unbalanced_parentheses_and_block_comments_are_rejected (tests.test_review_fixes.Finding6ExpressionTemplate.test_unbalanced_parentheses_and_block_comments_are_rejected) ... ok
 test_loop_cannot_read_heldout (tests.test_spec_policy.PolicyTests.test_loop_cannot_read_heldout) ... ok
 test_loop_writes_only_out_and_state (tests.test_spec_policy.PolicyTests.test_loop_writes_only_out_and_state) ... ok
 test_only_export_writes_dbt_project_and_only_approve_writes_approvals (tests.test_spec_policy.PolicyTests.test_only_export_writes_dbt_project_and_only_approve_writes_approvals) ... ok
@@ -27,6 +35,6 @@ test_rejects_unknown_column_type_and_bad_id (tests.test_spec_policy.Spec.test_re
 test_valid_specs_normalise_error_if (tests.test_spec_policy.Spec.test_valid_specs_normalise_error_if) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 0.533s
+Ran 34 tests in 0.559s
 
 OK

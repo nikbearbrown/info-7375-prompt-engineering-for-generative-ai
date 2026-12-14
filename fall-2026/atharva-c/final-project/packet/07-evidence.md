@@ -15,12 +15,14 @@
 | Command | Observed | Saved |
 | :--- | :--- | :--- |
 | `python data/make_data.py <source>` (twice) | same 3 SHA-256 values both times | `data/DATA.md` |
-| `python -m unittest discover -s tests -t .` | 25 tests, OK | `out/evidence/tests.txt` |
+| `python -m unittest discover -s tests -t .` (before the review) | 25 tests, OK | `git show d108bd8:fall-2026/atharva-c/final-project/out/evidence/tests.txt` |
 | `python -m sf.failcases` | 11 cases: 10 held, **1 broke** (FC09); exit 1 | `out/failcases/report.md` |
 | `python -m sf.loop --proposer heuristic` (v0, bug) | plateau, 2/8 dev faults | `out/run-20261213-heuristic-v0-truncated/` |
 | `python -m sf.loop --proposer heuristic --run-id run-20261213-heuristic` | plateau, 7/8 dev faults, 7 tests, 28 rejected `redundant` | `out/run-20261213-heuristic/report.json`, `trace.jsonl` |
 | `python -m sf.propose out/run-20261213-heuristic` | fingerprint `ce0862d51e8e…` | `proposal.json`, `proposal.md` |
 | `python -m sf.evaluate out/run-20261213-heuristic` | held-out faults on held-out data **1/8** (Wilson [0.022, 0.471]); dev faults on held-out data 4/8; 3 tests noisy on clean held-out | `out/run-20261213-heuristic/eval/report.md`, `result.json` |
+| after the review fixes: `python -m sf.loop --proposer heuristic --run-id run-20261214-heuristic-v2`, then propose and evaluate | identical suite and scorecard; fingerprint v2 `91c1a3372056`; evaluation identical (1/8) | `out/run-20261214-heuristic-v2/` |
+| `python -m unittest discover -s tests -t .` after the fixes | 34 tests, OK | `out/evidence/tests.txt` |
 | `sf.export` + `dbt build` in a scratch copy, **fixture approval** | dev PASS=8; held-out ERROR=3 (the same 3 tests) | `out/evidence/dbt-crosscheck-heuristic.txt` |
 
 The heuristic is deterministic: the same data and the same code give the same suite. It is labelled as a heuristic everywhere and is never presented as model output.

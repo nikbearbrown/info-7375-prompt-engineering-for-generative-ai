@@ -10,7 +10,7 @@
 
 1. The proposer, the loop's exit and reason, and which dev faults were and were **not** caught.
 2. For each test: its id, type, `error_if`, the rationale, **the exact SQL** that will run, and its failing-row counts on clean dev data and on each dev fault. The approver answers "reviewed? [y/N]" for each test.
-3. The fingerprint: SHA-256 over {suite, scorecard, data SHA, dev catalogue SHA}. The approver must type its first 12 characters. A mismatch records nothing.
+3. The fingerprint: SHA-256 over every field of the proposal (v2). v1 left the summary lines out, which was review finding 5. The approver must type its first 12 characters. A mismatch records nothing.
 4. The choice: `approve`, `reject` or `defer`, plus an optional note.
 
 **How the yes is bound to what was seen.**
@@ -20,6 +20,8 @@
 - E3 re-runs the suite and compares counts, so a data change after approval is refused (FC08).
 - E4 requires every test to have been marked reviewed.
 - E5 expires the approval after 7 days.
+- E7 refuses duplicate test ids, which would make export silently drop an approved test (review finding 2).
+- `sf.evaluate` labels a result "APPROVED and exported" only if the dbt files match the approved suite byte for byte (review finding 8).
 - A later `reject` or `defer` for the same fingerprint revokes the yes, because the latest row wins.
 
 **What the approver does *not* see at this gate.** Held-out results. The evaluation runs after export. A person who wants them first can run `sf.evaluate` before approving, but then the held-out slice is spent for that suite ([CONTROLLED_FAILURE.md §4](../CONTROLLED_FAILURE.md#4-recovery-atharvas-decision-not-yet-done)).

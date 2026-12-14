@@ -97,12 +97,14 @@ Optional:
 | Heuristic loop, v1 | plateau, **7/8** dev faults (D03 uncaught), 7 tests, 28 rejected as redundant | `out/run-20261213-heuristic/` |
 | **Controlled-failure trigger:** evaluate the unapproved v1 suite | held-out faults on held-out data **1/8** [0.02, 0.47]; **3 tests noisy** on clean held-out | `out/run-20261213-heuristic/eval/report.md` |
 | dbt cross-check (scratch copy, **fixture** approval) | dev 8/8 pass; held-out: the same 3 tests fail | `out/evidence/dbt-crosscheck-heuristic.txt` |
-| Independent reviewer (Claude subagent, fresh context) | see `review/` | [AUDIT_NOTE.md](AUDIT_NOTE.md) |
+| Independent reviewer (Claude subagent, fresh context, reviewed `8957e8a`) | 8 findings (1 high, 4 medium, 3 low), most reproduced | `review/findings.md`, [AUDIT_NOTE.md](AUDIT_NOTE.md) |
+| Regression tests for findings 1–6, committed failing, then fixes | 9 new tests failed on `c7a14d2`; all 34 pass after the fixes; the reviewer's repro scripts now refused | `tests/test_review_fixes.py`, `out/evidence/tests.txt` |
+| Fresh heuristic run on the fixed code | identical suite and scores, fingerprint v2 `91c1a3372056`, evaluation 1/8 again | `out/run-20261214-heuristic-v2/` |
 
 ## What did not run, or is not done
 
 - **No `claude`-proposer run.** The CLI's sign-in had expired on 2026-12-13 (`Failed to authenticate: OAuth session expired`). The code path is written and its parsing is tested, but no real model reply has gone through the loop yet.
-- **No human approval and no real export.** `approvals/` is empty and `dbt_project/tests/` has no `sf_*.sql`. Both wait for Atharva.
+- **No human approval and no real export.** `approvals/` is empty and `dbt_project/tests/` has no `sf_*.sql`. Both wait for Atharva. The proposal to review is `out/run-20261214-heuristic-v2/`.
 - **No recovery and no reserve evaluation yet** ([CONTROLLED_FAILURE.md §4](CONTROLLED_FAILURE.md#4-recovery-atharvas-decision-not-yet-done)).
 - **No stranger run yet** ([STRANGER-RUN.md](STRANGER-RUN.md)). **No demo recording yet** ([DEMO.md](DEMO.md)).
 - Not tested on a machine other than this Mac, or on another Python version.

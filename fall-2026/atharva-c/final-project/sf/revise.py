@@ -67,6 +67,9 @@ def main(argv=None) -> int:
         changes.append({"op": "set", "test": tid, "field": field, "before": before, "after": copy.deepcopy(t)})
     if not changes:
         raise SystemExit("nothing to revise")
+    seen = [t["id"] for t in suite]
+    if len(seen) != len(set(seen)):
+        raise SystemExit(f"the revision makes test ids non-unique: {sorted({i for i in seen if seen.count(i) > 1})}")
     faults = F.catalogue(pol)
     for f in faults:
         F.apply(sb, "dev", f["id"], f)

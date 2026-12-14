@@ -11,6 +11,8 @@ Exit codes: complete 0, plateau 1, budget-exhausted 2, error 3, paused 4.
 from __future__ import annotations
 
 import argparse
+
+import duckdb
 import hashlib
 import json
 import sys
@@ -142,7 +144,14 @@ def run(root, proposer, budget: dict, run_id: str | None = None, clock=time.mono
                     rejected_last.append({"id": s["id"], "why": "duplicate-id"})
                     log("rejected-duplicate", iteration=it, id=s["id"])
                     continue
-                row = score_test(sb, s, "dev", fault_tables)
+                try:
+                    row = score_test(sb, s, "dev", fault_tables)
+                except duckdb.Error as e:                  # review finding 3: valid tokens, wrong types
+                    st["invalid"] += 1
+                    detail = f"DuckDB rejected it: {str(e).splitlines()[0][:200]}"
+                    rejected_last.append({"id": s["id"], "why": "invalid", "detail": detail})
+                    log("rejected-invalid", iteration=it, id=s["id"], detail=detail)
+                    continue
                 log("act", iteration=it, id=s["id"], sql=SP.compile_sql(s, "dev"), counts=row)
                 new = caught_by(s, row) - covered - gained
                 if row["clean"] > s["error_if"]:

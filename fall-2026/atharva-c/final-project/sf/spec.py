@@ -45,7 +45,7 @@ def _literal(v, col_type: str):
 def _check_expr(expr: str, columns: dict) -> None:
     if not isinstance(expr, str) or not expr.strip() or len(expr) > 300:
         raise SpecError("expr must be a non-empty string of at most 300 characters")
-    pos = 0
+    pos, depth = 0, 0
     while pos < len(expr):
         m = TOKEN.match(expr, pos)
         if not m or m.end() == pos:
@@ -58,9 +58,18 @@ def _check_expr(expr: str, columns: dict) -> None:
             lw = w.lower()
             if w not in columns and lw not in WORDS and lw not in FUNCS:
                 raise SpecError(f"expr: word {w!r} is not a column, keyword or allowed function")
-        if m.group("op") == "-" and expr[m.end():m.end() + 1] == "-":
+        op = m.group("op")
+        if op in ("-", "/", "*") and expr[m.end():m.end() + 1] in ("-", "*", "/") and op + expr[m.end()] in ("--", "/*", "*/"):
             raise SpecError("expr: comments are not allowed")
+        if op == "(":
+            depth += 1
+        elif op == ")":
+            depth -= 1
+            if depth < 0:                                          # review finding 6: cannot close the template
+                raise SpecError("expr: unbalanced parentheses")
         pos = m.end()
+    if depth != 0:
+        raise SpecError("expr: unbalanced parentheses")
 
 
 def validate(spec: dict, columns: dict) -> dict:
@@ -80,6 +89,8 @@ def validate(spec: dict, columns: dict) -> dict:
     r = s.get("rationale", "")
     if not isinstance(r, str) or len(r) > 300:
         raise SpecError("rationale must be a string of at most 300 characters")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in r):          # review finding 1: no newlines/escapes
+        raise SpecError("rationale must not contain newlines or control characters")
     s["rationale"] = r
     keep = {"id", "type", "error_if", "rationale"}
 

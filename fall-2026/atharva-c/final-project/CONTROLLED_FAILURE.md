@@ -61,11 +61,13 @@ Noisy on clean held-out rows:
 
 ## 4. Recovery (Atharva's decision; not yet done)
 
+**Start from `out/run-20261214-heuristic-v2/`, not the trigger run.** After the review fixes (fingerprint v2 covers every proposal field), the trigger run's proposal fingerprint `ce0862d51e8e` is stale. A fresh heuristic run on the fixed code gave the **identical** suite and scorecard (fingerprint `91c1a3372056`) and the same evaluation: 7/8, 4/8, **1/8**, with 3 noisy tests (`out/run-20261214-heuristic-v2/eval/report.md`).
+
 The choice is a person's, because it trades alert noise against catching faults on columns the dev catalogue never touched. Options, each recorded by a command:
 
 - **(a) Revise the noisy tests.** Drop the pickup range or widen it to a documented limit, set `PULocationID` to 1–265 (the TLC zone table), and give fare a domain maximum:
   ```bash
-  python -m sf.revise out/run-20261213-heuristic --by atharva --why "<your reason>" \
+  python -m sf.revise out/run-20261214-heuristic-v2 --by atharva --why "<your reason>" \
       --drop tpep_pickup_datetime_range --set pulocationid_range.min=1 --set fare_amount_range.max=1000
   ```
 - **(b) Keep column tests that catch no dev fault.** Set `keep_redundant: true` in `budget.json` (a protected file: make it a dated, committed edit), then re-run the loop.

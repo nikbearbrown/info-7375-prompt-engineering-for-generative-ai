@@ -15,9 +15,17 @@ def canonical(obj) -> str:
 
 
 def fingerprint(prop: dict) -> str:
-    """sha256 over {suite, scorecard, data_sha, catalogue_dev_sha}: what the approver is shown."""
-    body = {k: prop[k] for k in ("suite", "scorecard", "data_sha", "catalogue_dev_sha")}
+    """sha256 over every field of the proposal except the fingerprint itself (v2, review finding 5:
+    v1 covered only suite, scorecard and the two shas, so the summary lines sf.approve shows could be edited)."""
+    body = {k: v for k, v in prop.items() if k != "fingerprint"}
     return hashlib.sha256(canonical(body).encode()).hexdigest()
+
+
+def duplicate_ids(suite: list) -> list:
+    seen, dup = set(), set()
+    for t in suite:
+        (dup if t["id"] in seen else seen).add(t["id"])
+    return sorted(dup)
 
 
 def build_proposal(report: dict, created_at: str) -> dict:
@@ -25,6 +33,8 @@ def build_proposal(report: dict, created_at: str) -> dict:
         raise ValueError(f"run ended {report['exit']!r}: nothing to propose")
     if not report["suite"]:
         raise ValueError("run produced an empty suite: nothing to propose")
+    if duplicate_ids(report["suite"]):
+        raise ValueError(f"duplicate test ids {duplicate_ids(report['suite'])}: refusing to propose")
     prop = {"run_id": report["run_id"], "created_at": created_at, "proposer": report["proposer"],
             "loop_exit": report["exit"], "loop_reason": report["reason"],
             "data_sha": report["data_sha"], "catalogue_dev_sha": report["catalogue_dev_sha"],
@@ -83,4 +93,6 @@ def export_checks(prop: dict, expected_fp: str, approvals: list, owners: dict, n
             fail("E5", f"approval time {a.get('at')!r} unreadable")
     if paused:
         fail("E6", "PAUSE file present")
+    if duplicate_ids(prop["suite"]):
+        fail("E7", f"duplicate test ids {duplicate_ids(prop['suite'])}: export would silently drop tests")
     return out

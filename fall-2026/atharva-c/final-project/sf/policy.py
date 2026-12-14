@@ -13,6 +13,10 @@ from __future__ import annotations
 from pathlib import Path
 
 HELDOUT_DATA = ("data/heldout_clean.parquet", "data/reserve_clean.parquet")
+# v2 (review finding 4): role "loop" reads only these, compared after resolve(); a case variant such as
+# data/HELDOUT_CLEAN.parquet is not on the list, so it is refused even on a case-insensitive filesystem.
+# Held-out FAULTS are still filtered by sf.faults.catalogue(), not here: the catalogue is one file.
+LOOP_READ = ("data/dev_clean.parquet", "faults/catalogue.json", "budget.json", "owners.json")
 WRITABLE = {
     "loop": ("out", "state"),
     "evaluate": ("out",),
@@ -50,9 +54,8 @@ class Policy:
         if not real.is_relative_to(self.root):
             raise PolicyViolation("read", str(path), "outside the project folder")
         if not self.sees_heldout():
-            for h in HELDOUT_DATA:
-                if real == (self.root / h).resolve():
-                    raise PolicyViolation("read", str(path), f"held-out data is closed to role {self.role!r}")
+            if real not in {(self.root / p).resolve() for p in LOOP_READ}:
+                raise PolicyViolation("read", str(path), f"role {self.role!r} may read only {LOOP_READ}")
         return real
 
     def check_write(self, path) -> Path:

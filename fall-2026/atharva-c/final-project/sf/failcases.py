@@ -95,7 +95,13 @@ def _export_case(tamper: str) -> str:
         prop["suite"][0]["error_if"] = 99
         (run / "proposal.json").write_text(json.dumps(prop))
     elif tamper == "data_changed_after_approval":
-        shutil.copy(ROOT / "data" / "reserve_clean.parquet", root / "data" / "dev_clean.parquet")
+        # v2 (review finding 7): v1 copied the RESERVE slice here, which read it outside sf.evaluate --reserve.
+        # Now: the dev slice minus its first 100 rows, written over the temp copy's dev file.
+        import duckdb
+        src, dst = (ROOT / "data" / "dev_clean.parquet").as_posix(), (root / "data" / "dev_clean.parquet").as_posix()
+        tmp = dst + ".tmp"
+        duckdb.connect().execute(f"copy (select * from read_parquet('{src}') offset 100) to '{tmp}' (format parquet)")
+        Path(tmp).replace(dst)
     with cwd(root):
         code = EX.main([str(run)])
     exported = (root / "dbt_project" / "APPROVED.json").exists()

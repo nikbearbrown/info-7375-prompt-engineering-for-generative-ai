@@ -1,0 +1,336 @@
+{
+  "run_id": "run-20261214-heuristic-v2",
+  "proposer": "heuristic",
+  "iterations": 5,
+  "model_calls": 0,
+  "invalid": 0,
+  "suite": [
+    {
+      "column": "tpep_pickup_datetime",
+      "error_if": 0,
+      "id": "tpep_pickup_datetime_range",
+      "max": "2024-01-10 23:47:37",
+      "min": "2024-01-01 00:04:58",
+      "rationale": "observed min and max in the dev profile",
+      "type": "range"
+    },
+    {
+      "column": "trip_distance",
+      "error_if": 0,
+      "id": "trip_distance_range",
+      "max": 57.2,
+      "min": 0.0,
+      "rationale": "observed min and max in the dev profile",
+      "type": "range"
+    },
+    {
+      "column": "PULocationID",
+      "error_if": 0,
+      "id": "pulocationid_range",
+      "max": 265,
+      "min": 4,
+      "rationale": "observed min and max in the dev profile",
+      "type": "range"
+    },
+    {
+      "column": "payment_type",
+      "error_if": 0,
+      "id": "payment_type_values",
+      "rationale": "5 distinct values in the dev profile",
+      "type": "accepted_values",
+      "values": [
+        1,
+        2,
+        0,
+        4,
+        3
+      ]
+    },
+    {
+      "column": "fare_amount",
+      "error_if": 0,
+      "id": "fare_amount_not_null",
+      "rationale": "no nulls in the dev profile",
+      "type": "not_null"
+    },
+    {
+      "column": "fare_amount",
+      "error_if": 0,
+      "id": "fare_amount_range",
+      "max": 303.3,
+      "min": -80.0,
+      "rationale": "observed min and max in the dev profile",
+      "type": "range"
+    },
+    {
+      "error_if": 0,
+      "id": "no_duplicate_rows",
+      "rationale": "dev has no duplicate rows",
+      "type": "unique_rows"
+    }
+  ],
+  "scorecard": {
+    "tpep_pickup_datetime_range": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 25,
+      "D07": 0,
+      "D08": 0
+    },
+    "trip_distance_range": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 30,
+      "D08": 0
+    },
+    "pulocationid_range": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 30,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "payment_type_values": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 30,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "fare_amount_not_null": {
+      "clean": 0,
+      "D01": 50,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    },
+    "fare_amount_range": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 0,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 29
+    },
+    "no_duplicate_rows": {
+      "clean": 0,
+      "D01": 0,
+      "D02": 40,
+      "D03": 0,
+      "D04": 0,
+      "D05": 0,
+      "D06": 0,
+      "D07": 0,
+      "D08": 0
+    }
+  },
+  "rejected": [
+    {
+      "id": "vendorid_not_null",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 1
+    },
+    {
+      "id": "vendorid_values",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 1
+    },
+    {
+      "id": "tpep_pickup_datetime_not_null",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 1
+    },
+    {
+      "id": "tpep_dropoff_datetime_not_null",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 1
+    },
+    {
+      "id": "tpep_dropoff_datetime_range",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 1
+    },
+    {
+      "id": "passenger_count_values",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 1
+    },
+    {
+      "id": "trip_distance_not_null",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 1
+    },
+    {
+      "id": "ratecodeid_values",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 1
+    },
+    {
+      "id": "store_and_fwd_flag_values",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 1
+    },
+    {
+      "id": "pulocationid_not_null",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 1
+    },
+    {
+      "id": "dolocationid_not_null",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 2
+    },
+    {
+      "id": "dolocationid_range",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 2
+    },
+    {
+      "id": "payment_type_not_null",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 2
+    },
+    {
+      "id": "extra_not_null",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 2
+    },
+    {
+      "id": "extra_range",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 2
+    },
+    {
+      "id": "mta_tax_not_null",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 2
+    },
+    {
+      "id": "mta_tax_values",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 2
+    },
+    {
+      "id": "tip_amount_not_null",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 2
+    },
+    {
+      "id": "tip_amount_range",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 3
+    },
+    {
+      "id": "tolls_amount_not_null",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 3
+    },
+    {
+      "id": "tolls_amount_range",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 3
+    },
+    {
+      "id": "improvement_surcharge_not_null",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 3
+    },
+    {
+      "id": "improvement_surcharge_values",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 3
+    },
+    {
+      "id": "total_amount_not_null",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 3
+    },
+    {
+      "id": "total_amount_range",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 3
+    },
+    {
+      "id": "congestion_surcharge_values",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 3
+    },
+    {
+      "id": "airport_fee_values",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 3
+    },
+    {
+      "id": "row_count_band",
+      "why": "redundant",
+      "clean_failing": 0,
+      "iteration": 3
+    }
+  ],
+  "no_gain": 2,
+  "budget": {
+    "_note": "Protected file (CONTRACT.md). Changed only by a dated, committed edit. Read once at loop start.",
+    "max_iterations": 6,
+    "max_model_calls": 5,
+    "max_seconds": 600,
+    "max_tests": 40,
+    "max_new_tests": 12,
+    "max_invalid": 10,
+    "plateau_iterations": 2,
+    "model_timeout_seconds": 180,
+    "keep_redundant": false
+  },
+  "data_sha": "6809c24842fbd7cd7c14e1c2d8c4a44b93c3310c5ba1b57c4006fa64c44534c5",
+  "catalogue_dev_sha": "ba1679d99f106171d9b5f78024035fa61354ce5dfd08ca4a6c85200c1cfcb107"
+}

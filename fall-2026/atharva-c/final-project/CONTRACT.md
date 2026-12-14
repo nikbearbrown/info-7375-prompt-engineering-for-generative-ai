@@ -20,7 +20,7 @@ Each iteration does the following, in order. Every step is written to `out/<run>
 
 1. **Observe.**
    - Iteration 1 profiles the dev slice.
-   - Every iteration runs the current suite on the dev clean slice and on each dev-faulted copy, which gives the scorecard.
+   - Every iteration reads the scorecard of the current suite (each test's failing rows on the dev clean slice and on each dev-faulted copy). Each test is run once, when it is proposed; the data does not change during a run, so the counts are reused. *(Wording corrected after review finding 8.)*
 2. **Decide.** The proposer gets the profile, the suite and the scorecard, and returns up to `max_new_tests` test specs as JSON. Proposers:
    - `heuristic`: rule-based, no model.
    - `claude`: `claude -p`, model with no tools.
@@ -47,11 +47,11 @@ The budget lives in [budget.json](budget.json) and is read once at start.
 
 A test is JSON with these fields:
 
-- `id`: `[a-z0-9_]{1,48}`, unique in the suite.
+- `id`: `[a-z0-9_]{1,48}`, unique in the suite. `build_proposal` refuses duplicate ids, and export refuses them as **E7**.
 - `type`
 - type-specific fields
 - `error_if`: an int ≥ 0, default 0. The test **fails** when it finds more failing rows than this.
-- `rationale`: ≤ 300 characters.
+- `rationale`: ≤ 300 characters, with no newlines or control characters (review finding 1). Export also flattens it onto one comment line.
 
 | type | fields | failing rows counted |
 | :--- | :--- | :--- |
@@ -66,7 +66,7 @@ A test is JSON with these fields:
 - Numbers must be finite.
 - Timestamps must be `YYYY-MM-DD HH:MM:SS`.
 - String values must match `[A-Za-z0-9 _.-]{0,32}`.
-- `expr` may contain only column names, numbers, `+ - * / ( ) < > <= >= = <> !=`, `and or not is null`, and the functions `abs`, `coalesce`, `epoch` (`epoch(ts)` gives seconds, so durations are `epoch(a) - epoch(b)`). Anything else (quotes, `;`, `--`, other words) is rejected.
+- `expr` may contain only column names, numbers, `+ - * / ( ) < > <= >= = <> !=`, `and or not is null`, and the functions `abs`, `coalesce`, `epoch` (`epoch(ts)` gives seconds, so durations are `epoch(a) - epoch(b)`). Anything else (quotes, `;`, `--`, `/*`, `*/`, unbalanced parentheses, other words) is rejected (review finding 6). An expression with valid tokens but wrong types, such as `abs(store_and_fwd_flag)`, passes validation. DuckDB then refuses it, and the loop logs it as `rejected-invalid` (review finding 3).
 
 SQL is produced **only** by the compiler, from templates. A spec never carries SQL that is passed through.
 
@@ -79,7 +79,7 @@ SQL is produced **only** by the compiler, from templates. A spec never carries S
 | write | loop, evaluate | `out/` and `state/` only. |
 | write | `sf.approve` (the human's command) | `approvals/` only. |
 | write | `sf.export` | `dbt_project/` only, and only after the export checks pass. |
-| read held-out | `sf.evaluate` only | The loop's policy (`role="loop"`) refuses `data/heldout_clean.parquet`, `data/reserve_clean.parquet`, and any held-out fault. |
+| read | role `loop` | An **allow-list**: `data/dev_clean.parquet`, `faults/catalogue.json`, `budget.json`, `owners.json`. Anything else is refused, including case variants of held-out paths and `out/*/eval*` (v2, review finding 4). Held-out **faults** are in the same catalogue file and are filtered out by `sf.faults.catalogue()` for role `loop`, not by the file policy. |
 
 - No module makes an HTTP request. The only network use is the `claude` CLI, in `claude` mode.
 - Protected files: `budget.json`, `owners.json`, `faults/catalogue.json`, `data/*`. No code path writes them.
@@ -95,7 +95,7 @@ SQL is produced **only** by the compiler, from templates. A spec never carries S
   - the run id
   - `created_at`
 
-  **fingerprint** = SHA-256 of the canonical JSON of {suite, scorecard, data_sha, catalogue_dev_sha}.
+  **fingerprint** = SHA-256 of the canonical JSON of **every field of the proposal except the fingerprint itself**. v1 covered only {suite, scorecard, data_sha, catalogue_dev_sha}, so the summary lines `sf.approve` shows (loop exit, caught and uncaught, revision) could be edited without changing it (review finding 5).
 - **What the approver sees:** `python3 -m sf.approve out/<run>` prints each test's compiled SQL and its scorecard row, and asks "reviewed? [y/N]" per test. It then prints the fingerprint and asks the approver to type its first 12 characters and choose `approve`, `reject` or `defer`. It appends to `approvals/approvals.jsonl`:
   - fingerprint
   - approver
@@ -109,12 +109,13 @@ SQL is produced **only** by the compiler, from templates. A spec never carries S
   - **E3:** the suite is re-run now on the dev clean slice and dev faults, and the scorecard equals the one in the proposal. What the approver saw is still true.
   - **E4:** every test id in the suite is in the approval's `reviewed` list.
   - **E5:** the approval is less than 7 days old.
-  - **E6:** no `PAUSE` file.
+  - **E6:** no `PAUSE` file. (`owners.json` lists `can_pause`, but nothing checks who created `PAUSE`.)
+  - **E7:** test ids are unique (review finding 2).
 - A `defer` or `reject` row never allows export.
 
 ## Evaluation (`sf/evaluate.py`), the part that can say no
 
-`python3 -m sf.evaluate out/<run>` runs the suite. It uses the exported suite if it matches, otherwise it says the suite is unapproved. It covers four cells:
+`python3 -m sf.evaluate out/<run>` runs the proposal's suite. It labels the result "APPROVED and exported" only if `dbt_project/APPROVED.json` names that fingerprint **and** the files in `dbt_project/tests/` are exactly what export would write for that suite. Otherwise it labels it UNAPPROVED or MISMATCH (v2, review finding 8). It covers four cells:
 
 | | dev faults | held-out faults |
 | :--- | :--- | :--- |
@@ -127,6 +128,9 @@ It also reports **noise on clean held-out data**: tests that fail on unfaulted h
 - A test that fails on the clean slice gets no credit for that slice.
 - The report states its own limits: one table, one month, 16 faults, one seed per fault, and a catch rate over 8 held-out faults with its Wilson interval.
 - `data/reserve_clean.parquet` (Jan 21–31) is read **once**, by `sf.evaluate --reserve`, after any recovery step changed the suite using held-out results. From that point the held-out slice is spent.
+  - The once-only guard is a non-empty `out/reserve-ledger.jsonl`. Deleting it removes the guard, so this is a convention backed by a log, not a lock.
+  - Before review finding 7 was fixed, failure case FC08 copied the reserve file into a temporary folder and re-scored a suite on it, outside this rule. Nobody read that output.
+  - A draft profile of Jan 16–31, which includes the reserve days, was looked at before the catalogue was written ([PREMORTEM](PREMORTEM.md)). So the reserve is unseen as rows, not unseen in aggregate.
 
 ## Deliberate failure cases (`sf/failcases.py`, `evalset/failcases/*.json`)
 

@@ -1,0 +1,511 @@
+{
+  "suite_size": 7,
+  "other_slice": "heldout",
+  "dev_faults_on_dev": {
+    "clean": "dev",
+    "faults": {
+      "D01": {
+        "caught": true,
+        "by": [
+          "fare_amount_not_null"
+        ],
+        "fires_but_noisy": [],
+        "kind": "null_burst",
+        "column": "fare_amount"
+      },
+      "D02": {
+        "caught": true,
+        "by": [
+          "no_duplicate_rows"
+        ],
+        "fires_but_noisy": [],
+        "kind": "duplicate_rows",
+        "column": null
+      },
+      "D03": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "swap_columns",
+        "column": "tpep_pickup_datetime"
+      },
+      "D04": {
+        "caught": true,
+        "by": [
+          "payment_type_values"
+        ],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "payment_type"
+      },
+      "D05": {
+        "caught": true,
+        "by": [
+          "pulocationid_range"
+        ],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "PULocationID"
+      },
+      "D06": {
+        "caught": true,
+        "by": [
+          "tpep_pickup_datetime_range"
+        ],
+        "fires_but_noisy": [],
+        "kind": "shift_time",
+        "column": "tpep_pickup_datetime"
+      },
+      "D07": {
+        "caught": true,
+        "by": [
+          "trip_distance_range"
+        ],
+        "fires_but_noisy": [],
+        "kind": "negate",
+        "column": "trip_distance"
+      },
+      "D08": {
+        "caught": true,
+        "by": [
+          "fare_amount_range"
+        ],
+        "fires_but_noisy": [],
+        "kind": "scale",
+        "column": "fare_amount"
+      }
+    },
+    "caught": 7,
+    "n": 8,
+    "rate_ci95": [
+      0.529,
+      0.978
+    ],
+    "noisy": [],
+    "counts": {
+      "tpep_pickup_datetime_range": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 25,
+        "D07": 0,
+        "D08": 0
+      },
+      "trip_distance_range": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 30,
+        "D08": 0
+      },
+      "pulocationid_range": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 30,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "payment_type_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 30,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "fare_amount_not_null": {
+        "clean": 0,
+        "D01": 50,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "fare_amount_range": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 29
+      },
+      "no_duplicate_rows": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 40,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      }
+    }
+  },
+  "heldout_faults_on_other": {
+    "clean": "heldout",
+    "faults": {
+      "H01": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "null_burst",
+        "column": "DOLocationID"
+      },
+      "H02": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "VendorID"
+      },
+      "H03": {
+        "caught": true,
+        "by": [
+          "trip_distance_range"
+        ],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "trip_distance"
+      },
+      "H04": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "store_and_fwd_flag"
+      },
+      "H05": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "shift_time",
+        "column": "tpep_pickup_datetime"
+      },
+      "H06": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "passenger_count"
+      },
+      "H07": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "drop_rows",
+        "column": null
+      },
+      "H08": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "mta_tax"
+      }
+    },
+    "caught": 1,
+    "n": 8,
+    "rate_ci95": [
+      0.022,
+      0.471
+    ],
+    "noisy": [
+      {
+        "id": "tpep_pickup_datetime_range",
+        "clean_failing": 5000,
+        "error_if": 0
+      },
+      {
+        "id": "pulocationid_range",
+        "clean_failing": 1,
+        "error_if": 0
+      },
+      {
+        "id": "fare_amount_range",
+        "clean_failing": 3,
+        "error_if": 0
+      }
+    ],
+    "counts": {
+      "tpep_pickup_datetime_range": {
+        "clean": 5000,
+        "H01": 5000,
+        "H02": 5000,
+        "H03": 5000,
+        "H04": 5000,
+        "H05": 5000,
+        "H06": 5000,
+        "H07": 3000,
+        "H08": 5000
+      },
+      "trip_distance_range": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 10,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "pulocationid_range": {
+        "clean": 1,
+        "H01": 1,
+        "H02": 1,
+        "H03": 1,
+        "H04": 1,
+        "H05": 1,
+        "H06": 1,
+        "H07": 0,
+        "H08": 1
+      },
+      "payment_type_values": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "fare_amount_not_null": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      },
+      "fare_amount_range": {
+        "clean": 3,
+        "H01": 3,
+        "H02": 3,
+        "H03": 3,
+        "H04": 3,
+        "H05": 3,
+        "H06": 3,
+        "H07": 2,
+        "H08": 3
+      },
+      "no_duplicate_rows": {
+        "clean": 0,
+        "H01": 0,
+        "H02": 0,
+        "H03": 0,
+        "H04": 0,
+        "H05": 0,
+        "H06": 0,
+        "H07": 0,
+        "H08": 0
+      }
+    }
+  },
+  "dev_faults_on_other": {
+    "clean": "heldout",
+    "faults": {
+      "D01": {
+        "caught": true,
+        "by": [
+          "fare_amount_not_null"
+        ],
+        "fires_but_noisy": [],
+        "kind": "null_burst",
+        "column": "fare_amount"
+      },
+      "D02": {
+        "caught": true,
+        "by": [
+          "no_duplicate_rows"
+        ],
+        "fires_but_noisy": [
+          "tpep_pickup_datetime_range"
+        ],
+        "kind": "duplicate_rows",
+        "column": null
+      },
+      "D03": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "swap_columns",
+        "column": "tpep_pickup_datetime"
+      },
+      "D04": {
+        "caught": true,
+        "by": [
+          "payment_type_values"
+        ],
+        "fires_but_noisy": [],
+        "kind": "set_value",
+        "column": "payment_type"
+      },
+      "D05": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [
+          "pulocationid_range"
+        ],
+        "kind": "set_value",
+        "column": "PULocationID"
+      },
+      "D06": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [],
+        "kind": "shift_time",
+        "column": "tpep_pickup_datetime"
+      },
+      "D07": {
+        "caught": true,
+        "by": [
+          "trip_distance_range"
+        ],
+        "fires_but_noisy": [],
+        "kind": "negate",
+        "column": "trip_distance"
+      },
+      "D08": {
+        "caught": false,
+        "by": [],
+        "fires_but_noisy": [
+          "fare_amount_range"
+        ],
+        "kind": "scale",
+        "column": "fare_amount"
+      }
+    },
+    "caught": 4,
+    "n": 8,
+    "rate_ci95": [
+      0.215,
+      0.785
+    ],
+    "noisy": [
+      {
+        "id": "tpep_pickup_datetime_range",
+        "clean_failing": 5000,
+        "error_if": 0
+      },
+      {
+        "id": "pulocationid_range",
+        "clean_failing": 1,
+        "error_if": 0
+      },
+      {
+        "id": "fare_amount_range",
+        "clean_failing": 3,
+        "error_if": 0
+      }
+    ],
+    "counts": {
+      "tpep_pickup_datetime_range": {
+        "clean": 5000,
+        "D01": 5000,
+        "D02": 5040,
+        "D03": 5000,
+        "D04": 5000,
+        "D05": 5000,
+        "D06": 5000,
+        "D07": 5000,
+        "D08": 5000
+      },
+      "trip_distance_range": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 30,
+        "D08": 0
+      },
+      "pulocationid_range": {
+        "clean": 1,
+        "D01": 1,
+        "D02": 1,
+        "D03": 1,
+        "D04": 1,
+        "D05": 31,
+        "D06": 1,
+        "D07": 1,
+        "D08": 1
+      },
+      "payment_type_values": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 0,
+        "D03": 0,
+        "D04": 30,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "fare_amount_not_null": {
+        "clean": 0,
+        "D01": 50,
+        "D02": 0,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      },
+      "fare_amount_range": {
+        "clean": 3,
+        "D01": 3,
+        "D02": 3,
+        "D03": 3,
+        "D04": 3,
+        "D05": 3,
+        "D06": 3,
+        "D07": 3,
+        "D08": 33
+      },
+      "no_duplicate_rows": {
+        "clean": 0,
+        "D01": 0,
+        "D02": 40,
+        "D03": 0,
+        "D04": 0,
+        "D05": 0,
+        "D06": 0,
+        "D07": 0,
+        "D08": 0
+      }
+    }
+  },
+  "run_id": "run-20261214-heuristic-v2",
+  "fingerprint": "91c1a337205648d63ad9f039c9b0771b5bccbe908113fe1dd13fb3029adfde07",
+  "status": "UNAPPROVED: not the suite in dbt_project/",
+  "at": "2026-12-14T03:19:22Z"
+}
