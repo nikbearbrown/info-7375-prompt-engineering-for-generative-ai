@@ -109,5 +109,5 @@ The results against these tests are in [evidence.md](evidence.md).
 ---
 
 **Draft notes (removed before the freeze):**
-- Aravind reviewed the whole brief on 2026-12-07 and asked for no changes.
+- Aravind reviewed the whole brief on 2026-12-07 and asked for no changes. He reviewed it again on 2026-12-13, with documents 2 to 4, and asked for none.
 - Links into `klaxon/` point to the copy of Klaxon added at the freeze (Dec 18). Every link gets opened and checked then.

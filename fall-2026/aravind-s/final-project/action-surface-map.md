@@ -2,7 +2,7 @@
 
 **Klaxon: an AI on-call engineer for a payments system.** INFO 7375 final project, Aravind Sundaravadivelu, fall 2026. Document 3 of 10.
 
-Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated records cited below. Aravind's part, to review it, is still to come.
+Draft, 2026-12-08, for Aravind's review. Drafted with Claude Code from the dated records cited below. Aravind reviewed it on 2026-12-13 and asked for no changes.
 
 ## 1. How to read the map
 
@@ -75,7 +75,7 @@ No other row sends anything off this Mac. The stack talks to no real payment com
 ---
 
 **Draft notes (removed before the freeze):**
-- Still to come: Aravind's review.
+- Aravind reviewed it on 2026-12-13 and asked for no changes.
 - The two links to [gates.md](gates.md) were checked on 2026-12-08: its section 2 holds the rollback and repair gates.
 - Three authorities are rules, not code: the OK before a live run, that Claude never approves (gate.py), and that Klaxon never repairs money (money_repair.py).
 - Reads guarded by code only: Docker, the HTTP sources, and Kafka on 127.0.0.1:9094 (known gap 22).
