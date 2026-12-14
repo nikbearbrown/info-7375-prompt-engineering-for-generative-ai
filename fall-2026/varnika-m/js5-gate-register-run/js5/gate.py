@@ -153,10 +153,15 @@ def apply(path, recheck_record, root=ROOT, now=now_utc, seeded=False, out=print)
     check("A3", at < parse_time(proposal["expires_at"]), "now %s, expires %s" % (iso(at), proposal["expires_at"]))
     scope = proposal["scope"]
     persona_now = sha256((root / PERSONA).read_bytes())
+    # Review finding 1: a proposal derived by js5/seed.py is SEEDED, whatever its source says. Its scope (fingerprinted)
+    # carries `derived_from` or `seeded`; it may be applied only with --seeded, and never to approved/.
+    seeded_proposal = bool(scope.get("seeded")) or "derived_from" in scope
     check("A4", (scope["source"] == "live") and all(b in ALLOWED_BOARDS for b in scope["boards"])
-          and scope["persona_sha256"] == persona_now,
-          "source %s, boards %s, persona %s" % (scope["source"], scope["boards"],
-                                               "unchanged" if scope["persona_sha256"] == persona_now else "CHANGED"))
+          and scope["persona_sha256"] == persona_now and (seeded or not seeded_proposal),
+          "source %s, boards %s, persona %s%s" % (scope["source"], scope["boards"],
+                                                 "unchanged" if scope["persona_sha256"] == persona_now else "CHANGED",
+                                                 "; SEEDED proposal: needs --seeded, never approved/"
+                                                 if seeded_proposal else ""))
     approved = []
     if decision is not None:
         by_id = {row["id"]: row for row in decision["items"]}
@@ -181,20 +186,22 @@ def apply(path, recheck_record, root=ROOT, now=now_utc, seeded=False, out=print)
                   ", ".join("%s %s" % (r["id"][:8], "ok" if r["passed"] else "GONE" if not r["present"] else "CHANGED")
                             for r in rechecked["rows"])))
     check("A8", not paused(root), "state/PAUSED %s" % ("exists" if paused(root) else "absent"))
-    used = root / "state" / "used" / ("%s-%s" % (fp[:12], (decision or {}).get("decided_at", "none").replace(":", "")))
-    check("A9", not used.exists() and not revoked_path(path, fp).exists(),
-          "used before: %s; revoked: %s" % (used.exists(), revoked_path(path, fp).exists()))
+    used = root / "state" / "used" / ("%s-%s%s" % (fp[:12], (decision or {}).get("decided_at", "none").replace(":", ""),
+                                                   "-SEEDED" if seeded else ""))
+    target = path.parent / "apply-later-SEEDED.json" if (seeded or seeded_proposal) else root / "approved" / (
+        "apply-later-%s.json" % scope["run_id"])
+    check("A9", not used.exists() and not revoked_path(path, fp).exists() and not target.exists(),
+          "used before: %s; revoked: %s; list already written: %s" % (used.exists(), revoked_path(path, fp).exists(),
+                                                                      target.exists()))
     passed = all(c["passed"] for c in checks)
     result = {"at": iso(at), "proposal": str(path), "fingerprint": fp, "recheck_record": str(recheck_record),
               "seeded": seeded, "checks": checks, "approved": len(approved), "passed": passed, "written": None,
               "recheck": rechecked}
     if passed and approved:
-        target = path.parent / "apply-later-SEEDED.json" if seeded else root / "approved" / (
-            "apply-later-%s.json" % scope["run_id"])
         write_json(target, {
             "about": "Postings Varnika approved for the candidate to read and, if he chooses, apply to himself. "
                      "The agent applies to nothing." + (" SEEDED: controlled-failure recovery, not a real list."
-                                                       if seeded else ""),
+                                                       if (seeded or seeded_proposal) else ""),
             "proposal_fingerprint": fp, "decided_by": decision["decided_by"], "decided_at": decision["decided_at"],
             "rechecked_by": rechecked["recheck_run"]["run_id"], "written_at": iso(at),
             "postings": [{"title": i["title"], "location": i["location"], "url": i["url"], "board": i["board"],

@@ -46,7 +46,7 @@ The agent may never do these things. The right column says honestly whether code
 | log in anywhere | **code:** the allow-list has only the three public job-board API paths, with no credentials (`agent/policy.py ALLOWED_PATHS`) |
 | fetch beyond the allow-list | **code:** `ALLOWED_PATHS` exact hosts and paths; JS2's tests check refusals |
 | store another person's data, or my real résumé | **code:** the persona must have an `@example.com` email and a 555 phone, or the agent refuses (`agent/resume.py`). **Rule:** I never put a real person's file in this folder |
-| approve on my behalf | **code:** `gate decide` needs a real terminal and my name (A1). This is a speed bump, not proof: it does not authenticate me |
+| approve on my behalf | **only partly code:** `gate decide` needs a real terminal and my name (A1), a speed bump that does not authenticate me. **`gate apply` does not re-check A1:** it trusts the decision file's `decided_by` and `terminal` fields, so anyone who can write files in this folder could forge a decision without `decide` (review finding 6). In practice: **rule** |
 | send a draft | **rule and by absence:** the agent writes no drafts at all in JS5. I did not use Madison |
 
 ## 4. People

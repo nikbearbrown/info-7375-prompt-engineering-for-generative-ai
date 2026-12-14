@@ -54,7 +54,7 @@ def recovery(proposal_run, posting_id):
     if len(items) != len(old["items"]) - 1:
         raise SystemExit("posting %s is not in the proposal" % posting_id)
     created = now_utc()
-    scope = dict(old["scope"], derived_from={
+    scope = dict(old["scope"], seeded=True, derived_from={
         "proposal_fingerprint": old["fingerprint"], "removed": posting_id,
         "because": "SEEDED: the re-check against a seeded copy of fetch 2 found it GONE"})
     new = {"label": "SEEDED recovery proposal (controlled failure)", "scope": scope, "items": items,

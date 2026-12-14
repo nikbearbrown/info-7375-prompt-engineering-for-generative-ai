@@ -155,6 +155,32 @@ class GateTests(unittest.TestCase):
         self.assertTrue(seeded["written"].endswith("apply-later-SEEDED.json"))
         self.assertFalse((w.root / "approved").exists())
 
+    def test_a_seeded_proposal_never_reaches_the_real_list(self):  # review finding 1
+        w = World()
+        changed = json.loads(w.path.read_text())
+        changed["scope"]["derived_from"] = {"proposal_fingerprint": w.proposal["fingerprint"], "removed": "job-x"}
+        changed["fingerprint"] = fingerprint(changed)
+        w.path.write_text(json.dumps(changed))
+        w.decide("a", "a")
+        record = w.run_record("2026-12-14T011000Z", T0 + timedelta(minutes=10), JOBS)  # a LIVE re-check
+        without = w.apply(record)
+        self.assertEqual(failed(without), ["A4"])
+        self.assertFalse((w.root / "approved").exists())
+        with_flag = w.apply(record, seeded=True)
+        self.assertTrue(with_flag["written"].endswith("apply-later-SEEDED.json"), failed(with_flag))
+        self.assertFalse((w.root / "approved").exists())
+
+    def test_a_posting_changed_on_the_board_after_my_yes_is_refused(self):  # review finding 2: A7 CHANGED
+        w = World()
+        w.decide("a", "a")
+        edited = [dict(JOBS[0], text="Software Engineer A (now Senior, 8+ years)"), JOBS[1]]
+        result = w.apply(w.run_record("2026-12-14T011000Z", T0 + timedelta(minutes=10), edited))
+        self.assertEqual(failed(result), ["A7"])
+        row = result["recheck"]["rows"][0]
+        self.assertTrue(row["present"])
+        self.assertFalse(row["unchanged"])
+        self.assertFalse((w.root / "approved").exists())
+
     def test_no_terminal_or_another_name_cannot_decide(self):
         w = World()
         with self.assertRaisesRegex(gate.Refused, "A1"):

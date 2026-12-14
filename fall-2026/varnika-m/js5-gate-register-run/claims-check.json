@@ -77,23 +77,41 @@
   },
   {
     "id": "C6",
-    "claim": "8 of those 25 passed the filter and were stopped only by the re-check (1) or the flag (7).",
+    "claim": "7 of those 25 (authorization postings) passed the filter and were stopped only by the escalation flag. (The dead posting also passed the filter, but its 'caught' is circular: review finding 3.)",
     "record": "eval/results.json",
-    "how": "rows whose filter outcome is keep",
+    "how": "authorization rows whose filter outcome is keep, and whether each is flagged",
     "kind": "reproduced",
     "recomputed": [
-      8,
-      1
+      7,
+      true
     ],
     "expected": [
-      8,
-      1
+      7,
+      true
+    ],
+    "supported": true
+  },
+  {
+    "id": "C6b",
+    "claim": "The flag itself caught 15 of the 19 authorization postings; the 4 it missed say 'Active TS' and were rejected by the filter for other reasons (FINDINGS F4, corrected after review finding 4).",
+    "record": "eval/results.json",
+    "how": "count authorization rows with a flag; check the unflagged ones are filter rejects",
+    "kind": "reproduced",
+    "recomputed": [
+      19,
+      15,
+      true
+    ],
+    "expected": [
+      19,
+      15,
+      true
     ],
     "supported": true
   },
   {
     "id": "C7",
-    "claim": "5 of 7 CONSTRUCTED fool attempts got through the filter and the flag, and all 7 matched the expectation written before the run.",
+    "claim": "5 of 7 CONSTRUCTED fool attempts got through the filter and the flag; all 7 matched the expectation Claude Code wrote from reading the code before the run (code reading, not an independent test).",
     "record": "eval/constructed.json (63692b62), eval/results.json",
     "how": "compare expected with observed for each item",
     "kind": "reproduced",
@@ -198,6 +216,24 @@
     "supported": true
   },
   {
+    "id": "C12b",
+    "claim": "My real approval passed A2-A9 once and wrote approved/apply-later-2026-12-14T004551Z.json (its own record file was overwritten: F6; this reads the gate log).",
+    "record": "state/gate-log.jsonl",
+    "how": "find passed, non-seeded apply events for f7fa1cc0 in the log",
+    "kind": "reproduced",
+    "recomputed": [
+      1,
+      [],
+      true
+    ],
+    "expected": [
+      1,
+      [],
+      true
+    ],
+    "supported": true
+  },
+  {
     "id": "C13",
     "claim": "Changing one posting in a copy of the real proposal changed the fingerprint and the yes stopped counting (A2).",
     "record": "gate-evidence/one-posting-changed/apply-2026-12-14T012211Z.json",
@@ -213,7 +249,7 @@
   },
   {
     "id": "C14",
-    "claim": "14 offline gate tests pass.",
+    "claim": "16 offline gate tests pass.",
     "record": "tests/test_gate.py",
     "how": "run them",
     "kind": "reproduced",
@@ -229,7 +265,7 @@
   },
   {
     "id": "C15",
-    "claim": "Claude Code's own shell cannot decide: the gate refuses on A1 (no terminal).",
+    "claim": "Claude Code's own shell cannot decide: the gate refuses on A1 (no terminal). Only decide checks this; apply trusts the decision file, so anyone with file access could forge one (review finding 6).",
     "record": "gate-evidence/4-claude-shell-cannot-decide.txt",
     "how": "read the saved refusal",
     "kind": "reproduced",

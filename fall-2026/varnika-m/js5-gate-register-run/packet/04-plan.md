@@ -9,7 +9,7 @@ depends on the one before. Times are Eastern, 2026-12-13, from the commits.
 
 | # | Step | Depends on | Stop condition | Evidence | Commit |
 |---|---|---|---|---|---|
-| 1 | my choices: budget 10, expiry 24 h, one live fetch | — | — | APPROVAL.md header | — |
+| 1 | my choices: budget 10, expiry 24 h, one live fetch (amended to three, one per step, after review finding 5) | — | — | APPROVAL.md header and v1.2 | — |
 | 2 | **APPROVAL.md before any gate code** | 1 | — | [../APPROVAL.md](../APPROVAL.md) | `c344c2b1` 19:45:42 |
 | 3 | byte-identical copies of JS4's code | — | a hash differs | commit message | `986ad3e3` |
 | 4 | live fetch 1 (approved) | 3 | JS2's budgets; the missing board fails as planned | `../jobs/runs/2026-12-14T004551Z.*` | `4dc62410` |
@@ -32,6 +32,7 @@ depends on the one before. Times are Eastern, 2026-12-13, from the commits.
 - F2: v2 missed "U.S. Person Required" → v3.
 - F5: arrow keys broke my first decision → readline.
 - F6: an apply record was overwritten → never overwrite.
+- F7: the review's ten findings → the fixes listed there, including the SEEDED-proposal gate bug.
 
 All are in [../FINDINGS.md](../FINDINGS.md).
 

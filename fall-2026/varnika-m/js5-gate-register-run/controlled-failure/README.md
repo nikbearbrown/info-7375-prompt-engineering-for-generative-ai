@@ -50,6 +50,7 @@ fingerprint alone (A2) would **not** have caught a posting that closed. Only the
 ## 5. What this does not show
 
 It does not show a **real** posting closing; that was seeded. It does not show the gate on a posting that **changed** rather
-than disappeared, except in the tests (`test_a_posting_changed_after_my_yes_makes_the_old_yes_stop_counting`) and the
-one-posting demo ([../gate-evidence/3-one-posting-changed-REFUSED.txt](../gate-evidence/3-one-posting-changed-REFUSED.txt)).
+than disappeared, except in the test added after review finding 2
+(`test_a_posting_changed_on_the_board_after_my_yes_is_refused`, A7 CHANGED). The earlier test and the one-posting demo
+change the *proposal* (A2), not the board ([../gate-evidence/3-one-posting-changed-REFUSED.txt](../gate-evidence/3-one-posting-changed-REFUSED.txt)).
 And it does not show my recovery review was careful. It shows only that I retyped each decision at my terminal.

@@ -38,6 +38,6 @@ read cannot be un-read, and a fetch already made cannot be taken back.
 
 - the controlled failure: A7 caught a closed posting ([../controlled-failure/README.md](../controlled-failure/README.md));
 - the one-posting change (A2), the replay (A9), and Claude Code's shell (A1) ([../gate-evidence/](../gate-evidence/));
-- 14 offline tests ([../tests/test_gate.py](../tests/test_gate.py)).
+- 16 offline tests ([../tests/test_gate.py](../tests/test_gate.py)).
 
 The premortem predicted what could get past these gates ([06-premortem.md](06-premortem.md)).

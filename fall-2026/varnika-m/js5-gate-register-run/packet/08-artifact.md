@@ -25,8 +25,8 @@ SEEDED recovery list (`../controlled-failure/recovery/apply-later-SEEDED.json`) 
 
 ```bash
 cd info-7375-prompt-engineering-for-generative-ai/fall-2026/varnika-m/js5-gate-register-run
-python3 -m unittest tests.test_gate -v          # 14 tests, constructed data, no network
-python3 -m js5.claims_check                      # recomputes all 15 claims from the saved records
+python3 -m unittest tests.test_gate -v          # 16 tests, constructed data, no network
+python3 -m js5.claims_check                      # recomputes all 17 claims from the saved records
 python3 -m js5.recheck 2026-12-14T004551Z 2026-12-14T012158Z   # the independent re-check, from saved bodies
 python3 -m js5.gate status 2026-12-14T004551Z    # fingerprint now vs stored; the bound decision
 ```

@@ -34,8 +34,8 @@ in [FRICTIONAL.md](FRICTIONAL.md).
 ```bash
 cd info-7375-prompt-engineering-for-generative-ai/fall-2026/varnika-m/js5-gate-register-run
 
-python3 -m unittest tests.test_gate -v                          # 14 tests, a constructed world in a temp folder
-python3 -m js5.claims_check                                     # recomputes the 15 claims of CLAIMS.md from the records
+python3 -m unittest tests.test_gate -v                          # 16 tests, a constructed world in a temp folder
+python3 -m js5.claims_check                                     # recomputes the 17 claims of CLAIMS.md from the records
 python3 -m js5.links                                            # every relative link in the folder points to a real file
 python3 -m js5.recheck 2026-12-14T004551Z 2026-12-14T012158Z    # the independent re-check against saved fetch 3
 python3 -m js5.gate status 2026-12-14T004551Z                   # fingerprint now vs stored; the decision bound to it
@@ -61,7 +61,7 @@ python3 -m js5.seed remove|recovery ...                          # the controlle
 | 19:45:42 | APPROVAL.md, before any gate code | budget 10, expiry 24 h, A1–A9 | `c344c2b1` |
 | 19:45:51 | **live fetch 1** (approved): 4 requests, 3.0 s | 718 + 309 + 30 = **1,057** postings; the deliberately missing board 404, as in JS2 | `jobs/runs/2026-12-14T004551Z.*` |
 | 19:51:22 | proposal | filter kept 56, **skip rate 94.7%**; 44 shortlisted (all Palantir); **10 in review, 34 queued**; 7 of 10 flagged | [runs/2026-12-14T004551Z/](runs/2026-12-14T004551Z/review-sheet.md) |
-| 19:53 | evaluation set | **25 of 25** real must-skip skipped; 8 of them only by the re-check or the flag; 5 of 7 CONSTRUCTED fool attempts got through, as predicted | [eval/RESULTS.md](eval/RESULTS.md) |
+| 19:53 | evaluation set | **25 of 25** real must-skip skipped; 7 of them only by the flag; 5 of 7 CONSTRUCTED fool attempts got through, as Claude Code predicted from reading the code | [eval/RESULTS.md](eval/RESULTS.md) |
 | 20:02:01 | **my controlled-failure prediction**, before the trigger | — | `bc3bc13d` |
 | 20:12:37 | **my decision** at my terminal | **3 approve, 7 escalate** | [decision](runs/2026-12-14T004551Z/decision-f7fa1cc0f5c7.json) |
 | 20:13:39 | **live fetch 2** (approved): 4 requests, 4.8 s; re-check | all 10 unchanged | `runs/…/recheck-2026-12-14T011339Z.json` |
@@ -71,7 +71,7 @@ python3 -m js5.seed remove|recovery ...                          # the controlle
 | 20:22:01 | apply recovery (SEEDED) · **apply my real approval** · replay | SEEDED list (2) · **[approved/apply-later-2026-12-14T004551Z.json](approved/apply-later-2026-12-14T004551Z.json) (3)** · replay refused A9 | [gate-evidence/](gate-evidence/) |
 | 20:22:11 | one posting changed in a copy of the real proposal | refused A2 | `gate-evidence/3-…` |
 
-Network, in total: 3 fetches × 4 GET requests = 12 requests to the three boards (plus the one deliberately missing board).
+Network, in total: 3 fetches × 4 GET requests = 12 requests: 9 to the three allow-listed boards and 3 to JS2's deliberately missing board (404). APPROVAL.md said one fetch; it was amended in the open (v1.2, review finding 5).
 No Claude call was made by the agent. The review call is listed in SOURCES.md.
 
 ## What is in this folder
@@ -90,7 +90,7 @@ No Claude call was made by the agent. The review call is listed in SOURCES.md.
 | `agent/`, `js3/`, `js4/`, `config/`, `persona/`, `prompts/` | byte-identical copies from JS4 (commit `986ad3e3`) |
 | `data/js4-day2/` | JS4's fetch and shortlist of 2026-12-06 (used for the dead posting) |
 | `jobs/`, `runs/`, `state/`, `approved/` | the live fetches, the proposal and decisions, the gate log, the written list |
-| `tests/test_gate.py` | 14 offline tests |
+| `tests/test_gate.py` | 16 offline tests |
 
 Left out: caches, credentials (there are none), my real résumé, and my Claude Code transcripts, which stay on my machine.
 

@@ -18,13 +18,15 @@ flowchart LR
   A[approved/apply-later-...json] --> C9
   S[controlled-failure/seeded] --> R1[runs/.../apply-...-SEEDED.json] --> C10
   RV[controlled-failure/recovery] --> C11
-  G[state/gate-log.jsonl] --> C12
+  R2[runs/.../apply-...Z.json] --> C12
+  G[state/gate-log.jsonl] --> C12b
+  E --> C6b
   X[gate-evidence/one-posting-changed] --> C13
   T[tests/test_gate.py] --> C14
   Q[gate-evidence/4-claude-shell...] --> C15
 ```
 
-## The claims (all 15 supported at the last run of the checker)
+## The claims (all 17 supported at the last run of the checker, after the review fixes)
 
 | # | Claim | Record | How it is recomputed | Kind |
 |---|---|---|---|---|
@@ -33,16 +35,18 @@ flowchart LR
 | C3 | 44 shortlisted after grouping: 10 in my review, 34 waiting in the queue, not approved | [proposal.json](runs/2026-12-14T004551Z/proposal.json), [queue.json](runs/2026-12-14T004551Z/queue.json) | count items | reproduced |
 | C4 | 7 of the 10 in my review carry an escalation flag | proposal.json | count `escalate` | reproduced |
 | C5 | All 25 real must-skip items were skipped | [eval/results.json](eval/results.json) | count `skipped` | reproduced |
-| C6 | 8 of those 25 passed the filter and were stopped only by the re-check (1) or the flag (7) | eval/results.json | rows whose filter outcome is `keep` | reproduced |
-| C7 | 5 of 7 CONSTRUCTED fool attempts got through; all 7 matched the expectation written before the run | [eval/constructed.json](eval/constructed.json) (commit `63692b62`), eval/results.json | compare expected with observed | reproduced |
+| C6 | 7 of those 25 (authorization postings) passed the filter and were stopped only by the flag. *(First written as "8 … by the re-check (1) or the flag (7)". The dead posting's re-check is circular: review finding 3)* | eval/results.json | authorization rows with filter outcome `keep`, each flagged | reproduced |
+| C6b | The flag caught 15 of the 19 authorization postings; the 4 it missed ("Active TS") were filter rejects. *(F4 first said 19 of 19: review finding 4)* | eval/results.json | count flags; check the unflagged ones | reproduced |
+| C7 | 5 of 7 CONSTRUCTED fool attempts got through; all 7 matched the expectation **Claude Code** wrote from reading the code before the run (code reading, not an independent test) | [eval/constructed.json](eval/constructed.json) (commit `63692b62`), eval/results.json | compare expected with observed | reproduced |
 | C8 | I decided at my terminal: 3 approve, 7 escalate, bound to `f7fa1cc0` | [decision](runs/2026-12-14T004551Z/decision-f7fa1cc0f5c7.json) | read it; recompute the proposal's fingerprint | independent |
 | C9 | Each of the 3 approved postings was in the board's list at fetch 3 (20:21:58 Eastern), unchanged | [approved/apply-later-2026-12-14T004551Z.json](approved/apply-later-2026-12-14T004551Z.json), `jobs/runs/2026-12-14T012158Z.json` | rerun recheck.py against fetch 3 | independent |
 | C10 | Controlled failure (SEEDED): my old approval, re-checked against a fetch missing posting 3, was refused on A7 alone; nothing written | `runs/…/apply-2026-12-14T011414Z-SEEDED.json` | read the saved attempt | reproduced |
 | C11 | Recovery: my new decision is bound to `dcf10c20` and wrote a SEEDED list of 2 postings | [controlled-failure/recovery/](controlled-failure/recovery/apply-later-SEEDED.json) | read the SEEDED list | reproduced |
-| C12 | Using the same yes a second time was refused on A9 | `runs/…/apply-2026-12-14T012201Z.json` (see F6), `state/gate-log.jsonl` | read the saved attempt | reproduced |
+| C12 | Using the same yes a second time was refused on A9 | `runs/…/apply-2026-12-14T012201Z.json` (see F6) | read the saved attempt | reproduced |
+| C12b | My real approval passed A2–A9 once and wrote `approved/apply-later-2026-12-14T004551Z.json` | [state/gate-log.jsonl](state/gate-log.jsonl) (its own record was overwritten: F6) | find the passed, non-seeded apply for `f7fa1cc0` in the log (added after review finding 7) | reproduced |
 | C13 | Changing one posting in a copy of the real proposal changed the fingerprint; the yes stopped counting (A2) | `gate-evidence/one-posting-changed/apply-*.json` | read the saved attempt | reproduced |
-| C14 | 14 offline gate tests pass | [tests/test_gate.py](tests/test_gate.py) | run them | reproduced |
-| C15 | Claude Code's own shell cannot decide: the gate refuses on A1 (no terminal). This is a speed bump, not proof of who typed | [gate-evidence/4-claude-shell-cannot-decide.txt](gate-evidence/4-claude-shell-cannot-decide.txt) | read the saved refusal | reproduced |
+| C14 | 16 offline gate tests pass | [tests/test_gate.py](tests/test_gate.py) | run them | reproduced |
+| C15 | Claude Code's own shell cannot decide: the gate refuses on A1 (no terminal). A speed bump, not proof of who typed, and **only `decide` checks it: `apply` trusts the decision file** (review finding 6) | [gate-evidence/4-claude-shell-cannot-decide.txt](gate-evidence/4-claude-shell-cannot-decide.txt) | read the saved refusal | reproduced |
 
 ## Claims with no record: marked unsupported, then removed or corrected
 

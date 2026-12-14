@@ -123,3 +123,15 @@ The agent says in its output how many items wait in the queue, so a short review
 
 It does not make the shortlist right. The gate checks that a yes is bound to exact content, scope and time. It
 does not check whether my yes was a good judgment, or whether the job is a good fit for Aarav.
+
+## Amendment v1.2 — after the run, 2026-12-13 about 20:50 Eastern (review finding 5)
+
+The header says "one live fetch today". That was my choice before the run, and it contradicts this file's own A7, which
+needs a fetch **after** each decision. The run made **three** fetches, each approved by me in chat before it ran:
+- fetch 1, for the proposal;
+- fetch 2, the re-check after my decision;
+- fetch 3, the re-check after my recovery decision.
+
+Each was 4 GET requests: 3 to the allow-listed boards and 1 to JS2's deliberately missing board. I did not amend this file
+before fetch 2; the reviewer caught it. The rule from now on: **one fetch per step that needs fresh data, each approved by
+me before it runs.** Nothing above this amendment was edited.
