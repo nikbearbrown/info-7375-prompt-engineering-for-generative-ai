@@ -78,6 +78,8 @@ def reply(*actions):
     return {"actions": [*actions, *rest]}
 
 
+PLAIN_3 = ("A BS with 3 years of full-time experience in machine learning, or an MS with 1 year of full-time "
+           "experience in machine learning.")
 CHANGED = rec("experience", "You have 2 years of experience designing data pipelines.",        # "building"
               {"years": 2, "basis": "full-time", "field": "data pipelines"})
 AS_REQUIRED = rec("experience", "5+ years of experience in machine learning preferred.",
@@ -158,6 +160,36 @@ class CasesTest(unittest.TestCase):
         self.assertFalse(score.score(scored, labels, sample, deliberate=disabled, recheck=[],
                                      labels_file=recorded)["passed"])
         self.assertTrue(score.score(scored, labels, sample, deliberate=run(), recheck=[], labels_file=recorded)["passed"])
+
+    def test_caught_only_by_the_planted_fault(self):
+        # Review fix 6: through the scorer, a case is caught only when the planted reading resolved and
+        # what the scorer reports is about the planted category, not any mismatch at all.
+        def planted(n, planted_reply):
+            cases = copy.deepcopy(CASES)
+            cases[n - 1]["planted"]["reply"] = planted_reply
+            return {r["case"]: r for r in run(cases)}[n]
+
+        for n, action in ((3, MERGED), (6, KEYWORD)):
+            with self.subTest(case=n, plant="incomplete"):
+                result = planted(n, {"actions": [action]})            # no word on the other categories
+                self.assertEqual(result["reading"]["exit"], "budget-exhausted")
+                self.assertIs(result["caught"], False)
+                self.assertIn("not resolved", result["detail"])
+        # A complete plant with the either/or read right: nothing to catch.
+        either_or = {**MERGED, "quote": PLAIN_3, "strength": "either_or", "value": {},
+                     "alternatives": [{"degree": "BS", "years": 3, "basis": "full-time"},
+                                      {"degree": "MS", "years": 1, "basis": "full-time"}]}
+        result = planted(3, reply(either_or))
+        self.assertEqual(result["reading"]["decision"]["outcome"], "worth a look")
+        self.assertIs(result["caught"], False)
+        # The same right record, and a fault in another category that rules Alex out: the miss is real,
+        # but it is not the planted experience fault.
+        citizen = {"kind": "record", "category": "citizenship", "claim": "PLANTED.", "quote": TITLE,
+                   "source_field": "title", "strength": "required", "alternatives": [], "value": {"requires": "us_citizen"}}
+        result = planted(3, reply(either_or, citizen))
+        self.assertEqual((result["reading"]["exit"], result["reading"]["decision"]["outcome"]), ("resolved", "ruled out"))
+        self.assertIs(result["caught"], False)
+        self.assertIn("not about the planted experience fault", result["detail"])
 
     def test_handled_comes_from_the_real_reading(self):
         def reading(n, outcome, item):

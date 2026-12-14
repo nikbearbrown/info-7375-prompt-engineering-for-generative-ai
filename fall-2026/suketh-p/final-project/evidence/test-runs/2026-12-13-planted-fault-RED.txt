@@ -1,0 +1,31 @@
+$ python3 -B -W error -m unittest tests.test_fp_deliberate
+..FFF....
+======================================================================
+FAIL: test_caught_only_by_the_planted_fault (tests.test_fp_deliberate.CasesTest.test_caught_only_by_the_planted_fault) (case=3, plant='incomplete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_deliberate.py", line 176, in test_caught_only_by_the_planted_fault
+    self.assertIs(result["caught"], False)
+AssertionError: True is not False
+
+======================================================================
+FAIL: test_caught_only_by_the_planted_fault (tests.test_fp_deliberate.CasesTest.test_caught_only_by_the_planted_fault) (case=6, plant='incomplete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_deliberate.py", line 176, in test_caught_only_by_the_planted_fault
+    self.assertIs(result["caught"], False)
+AssertionError: True is not False
+
+======================================================================
+FAIL: test_caught_only_by_the_planted_fault (tests.test_fp_deliberate.CasesTest.test_caught_only_by_the_planted_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_deliberate.py", line 191, in test_caught_only_by_the_planted_fault
+    self.assertIs(result["caught"], False)
+AssertionError: True is not False
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.022s
+
+FAILED (failures=3)
+exit=1
