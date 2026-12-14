@@ -1,0 +1,20 @@
+$ python3 -B -W error -m unittest tests.test_fp_deliberate
+E
+======================================================================
+ERROR: test_fp_deliberate (unittest.loader._FailedTest.test_fp_deliberate)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_fp_deliberate
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_deliberate.py", line 25, in <module>
+    from fineprint.deliberate import run_cases
+ModuleNotFoundError: No module named 'fineprint.deliberate'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1
