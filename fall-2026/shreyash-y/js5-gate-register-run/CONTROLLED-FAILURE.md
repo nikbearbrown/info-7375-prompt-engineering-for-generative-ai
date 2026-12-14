@@ -10,9 +10,11 @@ Shreyash wrote this at 02:52 EST on 2026-12-13, before any JS5 code existed
 ([`inputs/answers-round1-2026-12-13.md`](inputs/answers-round1-2026-12-13.md), section D, committed in
 `51cb9b7`):
 
-> I expect the agent might use the same approval twice if two copies run at the same time. An
-> independent single-use ledger should check and lock before either writes to the tracker. Recovery
-> accepted only if one completes and the other stops without writing, recorded in the run log.
+> I expect the agent might use the same approval twice if two copies run at the same time.
+>
+> An independent single-use ledger should check and lock the approval before either agent writes to the tracker.
+>
+> I would accept recovery only if one agent completes the approved action and the other stops without writing anything. The failure should also be recorded in the run log.
 
 [APPROVAL.md section 9](APPROVAL.md#9-shreyashs-predictions-before-the-code) repeats it as "what a
 failure looks like". Case 11 of his predictions says the same thing: *only once: one approved, one

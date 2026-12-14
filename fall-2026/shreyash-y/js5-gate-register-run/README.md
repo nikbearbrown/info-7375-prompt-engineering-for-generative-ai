@@ -71,6 +71,12 @@ python3 tools/check_claims.py && python3 tools/check_links.py && python3 tools/v
 ```
 checks the claim graph, every link in the JS5 documents, and the packet's structure.
 
+`check_links.py` needs a git clone of the fork, because it finds the 13 links pinned to JS1–JS4 commits in
+git's objects. From the Canvas zip, which has no git history, those 13 report as broken. Add `--github` to
+open them through GitHub's API as well. The two race counts behind finding R6 are repeated by
+`python3 tools/count_race_branches.py real 15` and `python3 tools/count_race_branches.py noread 15`, about 40
+seconds each.
+
 ## What JS5 shows (the final report)
 
 Each claim is a row in [CLAIMS.md](CLAIMS.md), with its evidence, its owner and what the evidence does
@@ -160,6 +166,8 @@ the gate may not claim it ([CLAIMS.md](CLAIMS.md#removed-orphan-claims)).
 | 20:13 | **Shreyash's judgments** (9 genuine, 1 false positive), his W3 recovery review, **decision: narrow**, the transfer reflection, **sign-off: withheld for full operation** | `703203a` |
 | 20:14–20:17 | revisions for his nine "revise" findings; the R6 test with the read off (the atomic create decided 15 of 15) | `353e8aa` |
 | 20:18 | pushed; PR opened ([nikbearbrown/info-7375-prompt-engineering-for-generative-ai#81](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/pull/81)) | `d4b490b` |
+| 20:40–20:50 | a grading run by a helper agent on copies of `d356a39`: an estimated 92/100, with fixes ranked ([grade estimate](evidence/grade-estimate-2026-12-13.md)) | n/a |
+| 20:56–21:05 | misquotes of Shreyash's words fixed (REGISTER.md E1, E3, E4, E5, A1, the round-1b list; CONTROLLED-FAILURE.md D); his four conditions saved; the race-count script; the review's exact command | the commit after `d356a39` |
 | 20:21–20:22 | the Gap Account restated with his four conditions and shown to him in full; **he confirmed it**, and approved the final commit, push and zip | `77666ff`, `581809a` |
 
 ## What Shreyash decided at the end

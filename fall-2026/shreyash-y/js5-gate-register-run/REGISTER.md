@@ -26,10 +26,10 @@ The register's seven Chapter 14 fields, in [`register.json`](register.json):
 - *synthetic*: made up for the project: the persona, seeded, planted and fixture data.
 - *personal*: about a real person.
 
-Shreyash's retention decisions (E1): *"Raw postings and run outputs: keep 30 days. Approval records and
-Claude transcripts: keep 90 days. Delete local files with a cleanup script. I would avoid pushing
-sensitive records to GitHub because deleting them from the latest commit does not remove them from its
-history."*
+Shreyash's retention decision (E1), word for word: *"Keep raw postings and run outputs for 30 days, and
+approval records and Claude transcripts for 90 days. After that, delete the local files using a cleanup
+script. I would avoid pushing sensitive records to GitHub because deleting them from the latest commit does
+not remove them from its history."*
 
 | Source or file | Label | Stored | Kept | Deleted how |
 |---|---|---|---|---|
@@ -71,15 +71,20 @@ history."*
     (`State.append_decision`, for example from `python3 -c`) needs no terminal and writes a record
     the gate cannot tell from Shreyash's (review finding R1, corrected after the review). The name is
     typed, not verified: a speed bump, not authentication.
-  - The one thing a yes allows is A1: *"add approved postings to Alex's local tracker as 'to apply'."*
+  - The one thing a yes allows is A1: *"My yes only allows the agent to add approved postings to Alex's
+    local tracker as "to apply.""*
 - **Who can pause.**
   - Shreyash: `python3 -m js5 pause` in a terminal.
   - Nobody else today. Round 1b, question 2: *"Nobody yet, only me"*. `maintainer` is `null`.
-  - The agent pauses itself on one of four serious violations. Shreyash, round 1b, question 3:
-    *"Any action on the never-list. Claude, the agent or another tool acting as the approver.
-    Unauthorized changes to approval records, the single-use ledger or audit logs. Any request to
-    contact a host outside the allow-list. The agent must stop immediately, record the reason and
-    wait for me to review the issue. Only I can allow it to resume."*
+  - The agent pauses itself on one of four serious violations. Shreyash, round 1b, question 3, word for word:
+
+    > All four count as serious violations:
+    > - Any action on the never-list.
+    > - Claude, the agent or another tool acting as the approver.
+    > - Unauthorized changes to approval records, the single-use ledger or audit logs.
+    > - Any request to contact a host outside the allow-list.
+    > The agent must stop immediately, record the reason and wait for me to review the issue. Only I can allow it to resume.
+
   - Each of the four is tested in `tests/test_js5_gate_more.py`. A real REFUSED-and-paused run on a
     scratch copy is in [`evidence/js5/refuse-demo-2026-12-13.json`](evidence/js5/refuse-demo-2026-12-13.json).
 - **Who can resume.** Only Shreyash (E2): `python3 -m js5 resume`, terminal only. A pause also ends
@@ -87,8 +92,8 @@ history."*
 - **Never.** The agent never does any of the following.
   - From the brief: applies, emails, messages, or logs in.
   - From A1: contacts anyone.
-  - From E3: *"uploading resumes, sharing personal information, bypassing access restrictions,
-    changing approval records, removing audit logs."*
+  - From E3, word for word: *"Add uploading resumes, sharing personal information, bypassing access
+    restrictions, changing approval records and removing audit logs to the never-list."*
   - Claude Code added nearby forms to the list in `register.json`: "application", "submit",
     "reach out", "scrape", "store personal".
   - How it is enforced:
@@ -104,7 +109,7 @@ history."*
 |---|---|---|---|
 | **Alex Morgan** | the persona, the tracker | **none: Alex is fictional.** A simulated person cannot consent, so nothing here counts Alex's "agreement" as anyone's consent | n/a |
 | **Shreyash Yadav** (owner, approver) | his name, typed reasons and answers in `gate/` and `inputs/` | his own decisions as owner. On 2026-12-13 at 19:39 EST he chose to keep his real name as approver and signer (question dialog, option "Keep my name") | he controls the records; see section 5 for pushing them |
-| **Employers** (Oscar, Klaviyo, Linear, Palantir, Whoop) and anyone named in a posting | their public postings, read through public APIs and stored as served | **not asked.** The basis is that the postings are public and used read-only, inside each API's terms. That is a basis, not consent. The agent never contacts them | **not yet.** E4: *"contact the project maintainer privately; he reviews the evidence, corrects it and records the change."* But round 1b, question 4: the route is **"Not set up yet"**, so `contest_route` is `null` |
+| **Employers** (Oscar, Klaviyo, Linear, Palantir, Whoop) and anyone named in a posting | their public postings, read through public APIs and stored as served | **not asked.** The basis is that the postings are public and used read-only, inside each API's terms. That is a basis, not consent. The agent never contacts them | **not yet.** E4, word for word: *"An employer or a person can contact the project maintainer privately to report incorrect information. I will review the original evidence, correct the mistake and record what changed."* But round 1b, question 4: the route is **"Not set up yet"**, so `contest_route` is `null` |
 | Course staff reading the fork | none of theirs | n/a | n/a |
 
 **Contesting today.**
@@ -126,7 +131,8 @@ Chapter 14's five questions for the route:
 
 ## 4. The case where the right output is "stop and ask a person"
 
-Shreyash, E5: *"If visa sponsorship is unclear, the agent should stop and ask a person."* A5:
+Shreyash, E5, word for word: *"If a posting has unclear visa sponsorship requirements, the agent should stop
+and ask a person instead of guessing."* A5:
 *"Escalate if the issue needs someone with more knowledge, such as an immigration advisor for unclear
 visa requirements."*
 

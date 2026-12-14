@@ -33,7 +33,7 @@ column. The judgment and the response columns are Shreyash's: [section 4](#4-shr
 
 | ID | Severity | Finding (the reviewer's, shortened) | Evidence located by Claude Code |
 |---|---|---|---|
-| R1 | high | The terminal check sits only in the command line. `State.append_decision` accepts any caller, so a one-line `python3 -c` can write a record with approver "Shreyash Yadav" that the gate accepts. REGISTER.md says Claude Code "cannot record a yes" | **located.** [`REGISTER.md`](../REGISTER.md) line 66 says *"so Claude Code cannot record a yes"*. APPROVAL.md section 4 says only *"cannot record an approval **this way**"*. Nothing in [`js5/state.py`](../js5/state.py) `append_decision` checks for a terminal. The claim is stronger than the code |
+| R1 | high | The terminal check sits only in the command line. `State.append_decision` accepts any caller, so a one-line `python3 -c` can write a record with approver "Shreyash Yadav" that the gate accepts. REGISTER.md says Claude Code "cannot record a yes" | **located.** [`REGISTER.md`](../REGISTER.md) line 66 said, before the R1 fix, *"so Claude Code cannot record a yes"*. APPROVAL.md section 4 says only *"cannot record an approval **this way**"*. Nothing in [`js5/state.py`](../js5/state.py) `append_decision` checks for a terminal. The claim is stronger than the code |
 | R2 | high | Four deliverables are missing: the audit note, the transfer reflection, the decision and the sign-off. The packet check fails. The push decision is not in the README, and it is conditional on records REGISTER labels personal | **located, at review time.** The review ran before these existed, by design: this note records the review. The validator output then listed `audit-note: missing` and `transfer-reflection: missing`. The seam between the push condition ("no … private data") and REGISTER's "personal" label is real |
 | R3 | high | The recovery review rests on the wrong result. The only recovery done was on W3 (6 of 8 after), but Shreyash's reason cites the real run's 8 of 8. It was one click on Claude Code's summary | **located.** [`FRICTIONAL.md`](../FRICTIONAL.md) entry 2: *"I accepted the recovery because all eight independent checks passed"*; [`w3-check-after-recovery.txt`](../evidence/js5/controlled-failure/w3-check-after-recovery.txt): 6 of 8 |
 | R4 | medium | APPROVAL.md section 5 says the gate *refuses* a proposal with a rule-breaking posting, but the code *defers* it. The gate trusts the proposer's `checks`: an item with no `checks` passes, and nothing re-runs S1–S5 at the boundary | **located.** [`js5/gate.py`](../js5/gate.py) `_not_reviewable`: `checks = it.get("checks") or {}`; a failing check gives DEFERRED. `rebuild` copies `checks` forward. Any change to the posting's text still changes `posting_sha256` and gives INVALID |
@@ -102,8 +102,9 @@ commit is named.
 ## 6. Gap Account
 
 **Status:** drafted by Claude Code from Shreyash's record, and shown to him in full at about 20:21 EST
-on 2026-12-13. He set four conditions for confirming it: the tests, the approval bypass, his decision
-and every unresolved gap. Part 6a states each one. **His confirmation**, at about 20:22 EST, word for word ([`inputs/answers-round5-2026-12-13.md`](../inputs/answers-round5-2026-12-13.md)): *"Yes, I confirm the Gap Account as written, with no further edits. It clearly separates the test results from what is still unresolved and does not overstate what the agent can safely do."*
+on 2026-12-13. He set four conditions for confirming it, in his own words
+([`inputs/answers-round4b-2026-12-13.md`](../inputs/answers-round4b-2026-12-13.md)): the tests, the approval
+bypass, his decision and every unresolved gap. Part 6a states each one. **His confirmation**, at about 20:22 EST, word for word ([`inputs/answers-round5-2026-12-13.md`](../inputs/answers-round5-2026-12-13.md)): *"Yes, I confirm the Gap Account as written, with no further edits. It clearly separates the test results from what is still unresolved and does not overstate what the agent can safely do."*
 
 ### 6a. Where things stand at the close of the review
 
