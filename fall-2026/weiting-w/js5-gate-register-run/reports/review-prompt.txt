@@ -1,0 +1,46 @@
+The exact prompt given to the reviewer, saved before the reply arrived.
+
+Reviewer: Claude (Opus 5), run as a separate read-only session with no ability to
+write files or run commands in this folder.
+Date given: 2026-12-13.
+
+--- PROMPT BEGINS ---
+
+You are reviewing a graduate student's submission for a course on prompt engineering
+and agent design. The folder is
+fall-2026/weiting-w/js5-gate-register-run in the repository at
+/home/claude/work/repo, and the sibling folders js1-contract-and-watch,
+js2-loop-tools-diff, js3-filter-tool-score and js4-plan-evidence-memory are the
+earlier assignments it builds on.
+
+The assignment asked for: an approval gate written before it was built, a data
+register, a controlled failure predicted before the run and shown caught, a
+claim-to-evidence graph, a ten-document packet with working links, an audit note with
+a gap account, a decision, and a sign-off that may honestly be withheld. The grading
+emphasises honesty about what was actually verified: misrepresenting what was checked
+is treated as an integrity matter, and withholding a signature the evidence does not
+support can earn full credit.
+
+Read the folder. Then find the problems a strict reviewer would find.
+
+Be specific and concrete. For each finding give: the file, what is wrong, and why it
+matters. Prioritise findings in this order:
+
+1. Claims the record does not support -- anywhere a document asserts something that
+   the code, tests or evidence files do not establish.
+2. Ordering claims that are false -- anywhere a document says it was written before
+   something when the commit history or its own content shows otherwise.
+3. Checks that do not check what they appear to check, or that have never been
+   exercised against something they should reject.
+4. Overclaims of safety: a control presented as stronger than it is, an absence of
+   code presented as a prevention, a number presented as a property.
+5. Anything in the earlier assignments that this one inherits and should have caught.
+
+Do not be generous. Do not summarise what the submission does well unless a finding
+depends on it. If you think a claim is defensible, say so plainly rather than inventing
+a criticism, but err towards reporting a doubt.
+
+You may read anything. Do not write, create or modify any file, and do not run any
+command that changes state.
+
+--- PROMPT ENDS ---
