@@ -16,6 +16,7 @@
 | Data slices are reproducible | `make_data.py` run twice | Claude | identical SHA-256 |
 | Review findings 1–6 fixed | 9 regression tests committed failing (`c7a14d2`), then fixed; the reviewer's repro scripts re-run on the fixed code in a scratch copy | Claude | 34/34 OK; injection, template escape, case-variant path and duplicate ids refused; type errors logged as `rejected-invalid` |
 | Film-feedback additions | tests committed first (`29efd5a`), then code (`7e84694`); 10-seed evaluation and `sf.explain` run on the v2 suite | Claude | 44/44 OK; 16/16 faults detectable; pitch targets not met |
+| Audit round 2 fixes | failing tests `87f3d85`, fixes `259a51a`; 10-seed eval and explain re-run on v2 | Claude | 64/64 OK; numbers unchanged |
 | *TODO-ATHARVA: re-run the tests, the loop and the evaluation yourself and record the outputs here* | | Atharva | |
 
 ## Not checked

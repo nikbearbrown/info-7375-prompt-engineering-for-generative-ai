@@ -105,6 +105,7 @@ Optional:
 | dbt cross-check (scratch copy, **fixture** approval) | dev 8/8 pass; held-out: the same 3 tests fail | `out/evidence/dbt-crosscheck-heuristic.txt` |
 | Independent reviewer (Claude subagent, fresh context, reviewed `8957e8a`) | 8 findings (1 high, 4 medium, 3 low), most reproduced | `review/findings.md`, [AUDIT_NOTE.md](AUDIT_NOTE.md) |
 | Regression tests for findings 1–6, committed failing, then fixes | 9 new tests failed on `c7a14d2`; all 34 pass after the fixes; the reviewer's repro scripts now refused | `tests/test_review_fixes.py`, `out/evidence/tests.txt` |
+| Audit round 2 on the film-feedback code: Atharva's predictions first (`865d432`), fresh reviewer, 11 findings (1 high), failing tests then fixes | 64/64 tests; same evaluation numbers after the fixes | `review/round2/`, `551fa70` → `87f3d85` → `259a51a` |
 | Film-feedback additions: detectability oracles, false-alarm rate, pitch targets, `--seeds`, `--baseline`, `sf.explain`; tests committed first | 44/44 tests; a bug the new tests found was fixed (`detectable()` reused an existing table) | `29efd5a` → `7e84694` |
 | `sf.evaluate out/run-20261214-heuristic-v2 --seeds 10` | all 16 faults detectable by their oracles; **pitch targets NOT met** (held-out 1/8 against ≥ 83%; false alarms 3/7 tests against ≤ 5%); the spread is flat (1/8 on all 10 seeds) | `out/run-20261214-heuristic-v2/eval/report.md` |
 | `sf.explain out/run-20261214-heuristic-v2` | 16 worked examples: clean row, faulted row, oracle counts, suite tests that catch it | `out/run-20261214-heuristic-v2/explain.md` |

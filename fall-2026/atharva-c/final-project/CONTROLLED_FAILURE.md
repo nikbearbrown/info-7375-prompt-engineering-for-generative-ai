@@ -66,7 +66,7 @@ On `out/run-20261214-heuristic-v2/` with `--seeds 10`:
 - All 16 faults are detectable by their oracles, so the misses are the suite's, not impossible faults.
 - The result is the same on all 10 seeds: 7/8, 4/8, 1/8. Which rows a fault touches does not matter for these column rules; whether a test exists on the column does.
 - **Disclosure:** this re-read the held-out slice and held-out faults for the same, unchanged v2 suite. Nothing was tuned between the two reads, and the suite proposal is byte-identical (fingerprint `91c1a3372056`). The held-out set is now seen more often, which is why the reserve slice stays unread for the recovery.
-- The film's targets are **not met**: 1/8 = 12% against at least 83%, and false alarms 3/7 = 43% against at most 5%.
+- The film's targets are **not met**: 1/8 = 12.5% against at least 83.3% (at least 7/8), and false alarms 3/7 = 42.9% against at most 5%.
 - `out/run-20261214-heuristic-v2/explain.md` shows each fault as a clean row against a faulted row.
 
 ## 4. Recovery (Atharva's decision; not yet done)

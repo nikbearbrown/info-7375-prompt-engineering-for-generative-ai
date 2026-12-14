@@ -17,6 +17,7 @@
 | Dec 14 | Evaluate on held-out (the trigger) | 1/8 held-out; 3 noisy; the main cause was the loop pruning column tests as "redundant", which the premortem did not predict | recorded; recovery left to Atharva | `747001c` |
 | Dec 14 | Independent reviewer subagent on `8957e8a` | 8 findings, including a high one: rationale text could inject SQL into exported dbt tests; also, FC08 had read the reserve slice | 9 regression tests committed failing, then fixes for 1–6 and the FC08/evaluate parts of 7–8; fingerprint v2 made the old proposal stale, so a fresh run was made (`run-20261214-heuristic-v2`) | `905392b`, `c7a14d2`, next commit |
 | Dec 14 | Act on the film feedback (worked example, detectability, seeds, false-alarm denominator, targets) | the new tests caught a bug in `detectable()` (it reused an existing table); after the fix, 16/16 faults detectable; the seed spread was flat; the targets were not met | `--seeds`, `--baseline`, `sf.explain`, oracles | `29efd5a`, `7e84694` |
+| Dec 13 | Audit round 2 on the film-feedback code, after Atharva's predictions | 11 findings, 1 high (an invalid baseline could burn the only reserve run); P4 hit; 16 failing tests, then fixes | `sf/evaluate.py`, `sf/explain.py` | `865d432`, `551fa70`, `87f3d85`, `259a51a` |
 
 **Unresolved:**
 

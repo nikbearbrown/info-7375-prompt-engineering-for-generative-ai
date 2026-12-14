@@ -125,11 +125,12 @@ SQL is produced **only** by the compiler, from templates. A spec never carries S
 It also reports **noise on clean held-out data**: tests that fail on unfaulted held-out rows.
 
 - **Detectability first** (added 2026-12-14, after the film feedback): each fault has one oracle in `faults/oracles.json`. Before scoring, the oracle must pass on the clean slice and fail on the faulted copy. Otherwise the fault is reported as "not shown detectable", and the rate is given over all faults and over detectable faults. Role `loop` cannot read the oracles.
-- **False-alarm rate:** noisy tests divided by suite size, per slice.
+- **False-alarm rate:** noisy tests divided by suite size, per slice. Under this denominator, adding tests that never fail lowers the rate, so it is reported next to the names of the noisy tests (round 2, finding 4). Percentages to one decimal; verdicts on exact counts.
 - **Pitch targets** from the October film, reported as met or NOT met on the held-out cell:
   - at least 15/18 caught (83%);
   - at most 5% false alarms;
-  - no worse than a person-written suite, if one is given with `--baseline`.
+  - no worse than a person-written suite, if one is given with `--baseline`. The baseline file is refused unless every spec is valid, there is at least one test, the ids are unique and the file is not under `out/`. This is checked **before** the reserve ledger is written. Its SHA-256 is recorded in the ledger, the result and the report. That a person wrote it cannot be checked by code.
+  - The catch target is reported with the count it means on this many faults (at least 7/8 on 8).
 - `--seeds N` re-runs every cell with N seeds per fault (seed 0 = the catalogue) and reports the spread.
 - `sf.explain` shows, for each fault, one clean row, the faulted row, the oracle's counts and the suite tests that catch it.
 - A fault is **caught** when at least one test fails on the faulted copy **and** passes on the same clean slice.

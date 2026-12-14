@@ -6,7 +6,7 @@ Dev faults are shown on the dev slice (Jan 1-10), held-out faults on the held-ou
 
 *A loader drops a field: fare_amount is never null in the slices.*
 
-Row `_rid=8`; changed: `fare_amount`.
+Row `_rid=8` (one of 50 changed rows; the oracle flags this row); changed: `fare_amount`.
 
 | | fare_amount | tpep_pickup_datetime |
 | :--- | :--- | :--- |
@@ -39,7 +39,7 @@ Suite tests that catch it: `no_duplicate_rows`.
 
 *Pickup and dropoff written to each other's columns.*
 
-Row `_rid=228`; changed: `tpep_pickup_datetime`, `tpep_dropoff_datetime`.
+Row `_rid=228` (one of 30 changed rows; the oracle flags this row); changed: `tpep_pickup_datetime`, `tpep_dropoff_datetime`.
 
 | | tpep_pickup_datetime | tpep_dropoff_datetime |
 | :--- | :--- | :--- |
@@ -58,7 +58,7 @@ Suite tests that catch it: **none**.
 
 *A code outside the TLC dictionary (0-6).*
 
-Row `_rid=212`; changed: `payment_type`.
+Row `_rid=212` (one of 30 changed rows; the oracle flags this row); changed: `payment_type`.
 
 | | payment_type | tpep_pickup_datetime |
 | :--- | :--- | :--- |
@@ -77,7 +77,7 @@ Suite tests that catch it: `payment_type_values`.
 
 *A zone id outside 1-265.*
 
-Row `_rid=51`; changed: `PULocationID`.
+Row `_rid=51` (one of 30 changed rows; the oracle flags this row); changed: `PULocationID`.
 
 | | PULocationID | tpep_pickup_datetime |
 | :--- | :--- | :--- |
@@ -96,7 +96,7 @@ Suite tests that catch it: `pulocationid_range`.
 
 *Pickup about 7 years in the future (bad clock / epoch bug).*
 
-Row `_rid=302`; changed: `tpep_pickup_datetime`.
+Row `_rid=302` (one of 25 changed rows; the oracle flags this row); changed: `tpep_pickup_datetime`.
 
 | | tpep_pickup_datetime |
 | :--- | :--- |
@@ -115,7 +115,7 @@ Suite tests that catch it: `tpep_pickup_datetime_range`.
 
 *Sign error: distance becomes -(d+1).*
 
-Row `_rid=5`; changed: `trip_distance`.
+Row `_rid=5` (one of 30 changed rows; the oracle flags this row); changed: `trip_distance`.
 
 | | trip_distance | tpep_pickup_datetime |
 | :--- | :--- | :--- |
@@ -134,7 +134,7 @@ Suite tests that catch it: `trip_distance_range`.
 
 *Unit error: cents written as dollars.*
 
-Row `_rid=218`; changed: `fare_amount`.
+Row `_rid=218` (one of 30 changed rows; the oracle flags this row); changed: `fare_amount`.
 
 | | fare_amount | tpep_pickup_datetime |
 | :--- | :--- | :--- |
@@ -153,7 +153,7 @@ Suite tests that catch it: `fare_amount_range`.
 
 *A different column goes null, fewer rows than D01.*
 
-Row `_rid=93`; changed: `DOLocationID`.
+Row `_rid=93` (one of 20 changed rows; the oracle flags this row); changed: `DOLocationID`.
 
 | | DOLocationID | tpep_pickup_datetime |
 | :--- | :--- | :--- |
@@ -172,7 +172,7 @@ Suite tests that catch it: **none**.
 
 *Vendor code outside the dictionary.*
 
-Row `_rid=97`; changed: `VendorID`.
+Row `_rid=97` (one of 15 changed rows; the oracle flags this row); changed: `VendorID`.
 
 | | VendorID | tpep_pickup_datetime |
 | :--- | :--- | :--- |
@@ -191,7 +191,7 @@ Suite tests that catch it: **none**.
 
 *Extreme outlier, few rows.*
 
-Row `_rid=681`; changed: `trip_distance`.
+Row `_rid=681` (one of 10 changed rows; the oracle flags this row); changed: `trip_distance`.
 
 | | trip_distance | tpep_pickup_datetime |
 | :--- | :--- | :--- |
@@ -210,7 +210,7 @@ Suite tests that catch it: `trip_distance_range`.
 
 *Case change in a flag column.*
 
-Row `_rid=252`; changed: `store_and_fwd_flag`.
+Row `_rid=252` (one of 20 changed rows; the oracle flags this row); changed: `store_and_fwd_flag`.
 
 | | store_and_fwd_flag | tpep_pickup_datetime |
 | :--- | :--- | :--- |
@@ -229,7 +229,7 @@ Suite tests that catch it: **none**.
 
 *Pickup about 15 years in the past; dropoff unchanged.*
 
-Row `_rid=243`; changed: `tpep_pickup_datetime`.
+Row `_rid=243` (one of 15 changed rows; the oracle flags this row); changed: `tpep_pickup_datetime`.
 
 | | tpep_pickup_datetime |
 | :--- | :--- |
@@ -248,7 +248,7 @@ Suite tests that catch it: **none**.
 
 *Passenger count no taxi seats.*
 
-Row `_rid=222`; changed: `passenger_count`.
+Row `_rid=222` (one of 10 changed rows; the oracle flags this row); changed: `passenger_count`.
 
 | | passenger_count | tpep_pickup_datetime |
 | :--- | :--- | :--- |
@@ -281,7 +281,7 @@ Suite tests that catch it: **none**.
 
 *MTA tax ten times its legal value.*
 
-Row `_rid=77`; changed: `mta_tax`.
+Row `_rid=77` (one of 20 changed rows; the oracle flags this row); changed: `mta_tax`.
 
 | | mta_tax | tpep_pickup_datetime |
 | :--- | :--- | :--- |

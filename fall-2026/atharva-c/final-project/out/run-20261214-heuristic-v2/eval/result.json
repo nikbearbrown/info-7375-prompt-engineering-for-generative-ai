@@ -580,26 +580,36 @@
     ]
   },
   "per_fault_catch_count": {
-    "D01": 10,
-    "D02": 10,
-    "D03": 0,
-    "D04": 10,
-    "D05": 10,
-    "D06": 10,
-    "D07": 10,
-    "D08": 10,
-    "H01": 0,
-    "H02": 0,
-    "H03": 10,
-    "H04": 0,
-    "H05": 0,
-    "H06": 0,
-    "H07": 0,
-    "H08": 0
+    "dev_faults_on_dev": {
+      "D01": 10,
+      "D02": 10,
+      "D03": 0,
+      "D04": 10,
+      "D05": 10,
+      "D06": 10,
+      "D07": 10,
+      "D08": 10
+    },
+    "heldout_faults_on_other": {
+      "H01": 0,
+      "H02": 0,
+      "H03": 10,
+      "H04": 0,
+      "H05": 0,
+      "H06": 0,
+      "H07": 0,
+      "H08": 0
+    }
+  },
+  "not_detectable_on_some_seed": {
+    "dev_faults_on_dev": [],
+    "heldout_faults_on_other": [],
+    "dev_faults_on_other": []
   },
   "run_id": "run-20261214-heuristic-v2",
   "fingerprint": "91c1a337205648d63ad9f039c9b0771b5bccbe908113fe1dd13fb3029adfde07",
   "status": "UNAPPROVED: not the suite in dbt_project/",
-  "at": "2026-12-14T03:30:14Z",
-  "baseline_file": null
+  "at": "2026-12-14T03:52:08Z",
+  "baseline_file": null,
+  "baseline_sha256": null
 }

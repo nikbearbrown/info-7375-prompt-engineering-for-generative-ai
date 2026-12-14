@@ -36,6 +36,29 @@ Full text: [review/findings.md](review/findings.md). Reviewer: a Claude subagent
 
 The regression tests were committed failing (`c7a14d2`, 9 failing) before the fixes. After the fixes: 34/34 (`out/evidence/tests.txt`).
 
+## 2b. Round 2: the film-feedback code (`7e84694`)
+
+**Why a second round:** Atharva's first set of round-1 predictions matched findings 1–5 because Claude had already summarised those findings in chat. They were set aside, not recorded as predictions. Round 2 reviews code nobody had reviewed, so the predictions are independent.
+
+- **Predictions:** Atharva's P1–P4 in [review/round2/PREDICTIONS.md](review/round2/PREDICTIONS.md), committed by Atharva in `865d432`, before the reviewer was launched.
+- **Findings:** [review/round2/findings.md](review/round2/findings.md), from a fresh Claude subagent that was not shown the predictions or round 1. Saved as returned in `551fa70`, with its repro scripts.
+- **Predictions against findings:** [review/round2/COMPARISON.md](review/round2/COMPARISON.md). P4 (unvalidated `--baseline`) hit and covers findings 1–3. P1–P3 were not found; the reviewer checked those areas and called them sound.
+- **Fixes:** regression tests committed failing (`87f3d85`, 16 failing), then the fixes (`259a51a`). 64/64 tests after. Re-running the 10-seed evaluation and `sf.explain` on the v2 suite gave the same numbers and the same example rows; only the wording and labels changed.
+
+| # | Finding (severity) | Reproduced by reviewer | What was done (Claude) | Ruling (Atharva) |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | an invalid `--baseline` crashes after the reserve ledger is written, losing the only reserve run (high) | in part (ledger order read from code) | the baseline is validated in full before the ledger; three tests run `main --reserve` in a project copy **without** the reserve file and check that no ledger is written | *TODO* |
+| 2 | duplicate baseline ids give a wrong count and verdict (medium) | yes | refused, in `main` and in `evaluate()` | *TODO* |
+| 3 | an empty baseline is reported as "met"; no hash; nothing checks it is person-written (medium) | yes (empty); reasoned (rest) | empty refused; files under `out/` refused; SHA-256 recorded in the ledger, result and report. Whether a person wrote it still cannot be checked. | *TODO* |
+| 4 | the 5% false-alarm target can be met by adding tests that never fail (medium) | yes | the definition is kept (it is the contract's); the report and contract now say that the rate falls when tests are added and must be read with the named noisy tests | *TODO* (this one targets the contract's definition) |
+| 5 | rounding: "5% … NOT met" (low) | yes | one decimal; verdicts on exact counts | *TODO* |
+| 6 | "15/18" label applied to 8 faults (low) | reasoned | the report states the count it means ("at least 7/8 here") | *TODO* |
+| 7 | per-fault seed counts mix dev and held-out cells (low) | seen in report | two labelled lines | *TODO* |
+| 8 | detectability for seeds after 0 computed and discarded (low) | verified no current impact | tracked on every seed and reported | *TODO* |
+| 9 | the `explain` row is not always one the oracle flags; crash if nothing changed (low) | yes | shows a changed row the oracle flags, says so; a fault that changes nothing is reported | *TODO* |
+| 10 | `report()` crashes on an empty suite (low) | yes | says "not measured (no tests in the suite)" | *TODO* |
+| 11 | several tests check less than their names say (low) | yes | tautology replaced; verdict and baseline-column assertions added; held-out detectability and reseeding tests added | *TODO* |
+
 ## 3. Failed cases
 
 - **FC09 breaks the system.** Fares shuffled between rows are invisible to every per-column test the heuristic or the reference suite writes. A cross-column rule (fare plus components ≈ total) might catch it. Not tried.

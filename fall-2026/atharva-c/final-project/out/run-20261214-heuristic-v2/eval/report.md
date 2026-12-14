@@ -8,12 +8,12 @@ Suite of 7 tests. A fault is **caught** when some test fails on the faulted copy
 | dev faults on heldout data (Jan 11-20): data shift | 4/8 | 4/8 | [0.215, 0.785] | 3/7 |
 | **held-out faults on heldout data (Jan 11-20): the generalisation number** | 1/8 | 1/8 | [0.022, 0.471] | 3/7 |
 
-False-alarm denominator: the number of tests in the suite; a test is a false alarm on a slice when it fails on that slice's clean rows (5000 rows here).
+False-alarm denominator: the number of tests in the suite; a test is a false alarm on a slice when it fails on that slice's clean rows (5000 rows here). Under this denominator, adding tests that never fail lowers it, so the rate is only meaningful next to the noisy tests named below.
 
 ## Pitch targets (from the October film), held-out cell
 
-- Catch at least 15/18 of faults (83%): **1/8 = 12%, NOT met**.
-- At most 5% clean false alarms: **43% (3/7 tests), NOT met**.
+- Catch at least 15/18 of faults (83.3%; at least 7/8 here): **1/8 = 12.5%, NOT met**.
+- At most 5% clean false alarms: **42.9% (3/7 tests), NOT met**.
 - No worse than the person-written suite: **not measured** (no `--baseline` given).
 
 ## Seed spread (10 seeds per fault; seed 0 = the catalogue)
@@ -24,7 +24,12 @@ False-alarm denominator: the number of tests in the suite; a test is a false ala
 | dev faults on heldout | 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 | 4 | 4.0 | 4 |
 | held-out faults on heldout | 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 | 1 | 1.0 | 1 |
 
-Per fault, how many seeds it was caught on: D01 10/10, D02 10/10, D03 0/10, D04 10/10, D05 10/10, D06 10/10, D07 10/10, D08 10/10, H01 0/10, H02 0/10, H03 10/10, H04 0/10, H05 0/10, H06 0/10, H07 0/10, H08 0/10.
+Per fault, how many seeds it was caught on:
+
+- dev faults on dev (not evidence): D01 10/10, D02 10/10, D03 0/10, D04 10/10, D05 10/10, D06 10/10, D07 10/10, D08 10/10.
+- held-out faults on heldout: H01 0/10, H02 0/10, H03 10/10, H04 0/10, H05 0/10, H06 0/10, H07 0/10, H08 0/10.
+
+Detectable on every seed (10): yes, all faults in every cell.
 
 ## Noisy on clean heldout data (fails on rows nobody faulted)
 
