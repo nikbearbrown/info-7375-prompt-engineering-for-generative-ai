@@ -1,0 +1,76 @@
+$ python3 -B checks/submission-audit-2026-12-13/audit_checks.py   # 2026-12-13 19:40:14 EST, read-only; after the corrections (earlier runs: audit-checks.first-run.txt, audit-checks.before-fixes.txt)
+## 1. Required files
+PASS  packet/brief.md (5195 bytes)
+PASS  packet/data-boundary.md (7221 bytes)
+PASS  packet/action-surface-map.md (5751 bytes)
+PASS  packet/plan.md (7272 bytes)
+PASS  packet/gates.md (5121 bytes)
+PASS  packet/pre-mortem.md (18176 bytes)
+PASS  packet/evidence.md (13881 bytes)
+PASS  packet/artifact.md (6077 bytes)
+PASS  packet/audit-note.md (13351 bytes)
+PASS  packet/transfer-reflection.md (5490 bytes)
+PASS  README.md
+PASS  APPROVAL.md
+PASS  REGISTER.md
+PASS  SOURCES.md
+PASS  FRICTIONAL.md
+PASS  SIGNOFF.md
+PASS  gate.py
+PASS  approve.py
+PASS  fingerprint.py
+PASS  proposal.py
+PASS  pause.py
+PASS  claims/claim-graph.json
+PASS  claims/CLAIM-GRAPH.md
+PASS  claims/orphan-removed.md
+PASS  demo/controlled-failure/result.json
+PASS  demo/controlled-failure/recovery.json
+PASS  review/independent-review-2026-12-13.response.md
+PASS  review/REVIEW-CHECK.md
+PASS  evaluation/results.json
+PASS  tests/: 8 test files
+
+## 2. Predictions unchanged since they were committed
+PASS  FRICTIONAL.md: the 2026-12-10 predictions (66c5656b) are a byte-for-byte prefix of the file
+PASS  packet/audit-note.md: the audit predictions equal 61627881's, character for character
+PASS  packet/pre-mortem.md: the controlled-failure prediction (ca35be66) is unchanged
+PASS  packet/pre-mortem.md: the PM1 Results (f0fd61fc) are unchanged; later text is only appended
+PASS  APPROVAL.md: the original policy (7591cb64) is unchanged; §8 entries are only appended
+
+## 3. Records unchanged since their original commits
+PASS  the live run, proposal, S12 checks, memory: identical to 4c71974c
+PASS  my approval 1: identical to 63f58ebe
+PASS  the gate apply and shortlist: identical to 39bd1682
+PASS  my 53 labels: identical to 1b8a5ecd
+PASS  the evaluation cases: identical to 35e67247
+PASS  the evaluation results: identical to 186e3a32
+PASS  the PM1 trigger: identical to 9b2cfac3
+PASS  the PM1 recovery: identical to f53c8e43
+PASS  the review prompt and runner: identical to 3c7725f8
+PASS  the verbatim review and metadata: identical to 63c1677b
+PASS  the factual check: identical to fcdba467
+
+## 4. Leftover placeholders and stale status wording (read by eye; each hit listed)
+HIT   APPROVAL.md:21: …gory, reason (`attention budget`), batch number and `review_status` (`pending` when the proposal is created). Because the propo…
+HIT   APPROVAL.md:121: …- `pending`: no approval record covers its batch yet;…
+HIT   SIGNOFF.md:13: …Signed or withheld: ____________ (name, date)…
+HIT   SIGNOFF.md:65: …| P1 Publishing | Me, when I push | Pending |…
+HIT   checks/eval-score-2026-12-13/summary.md:69: …2; none dropped or auto-approved | 10 reviewed, 34 deferred, kept as `pending`; none dropped, none auto-approved |…
+HIT   checks/eval-score-2026-12-13/summary.md:75: …| **§6:** the reviewer finds at least two weaknesses | Not yet run |…
+HIT   evaluation/HOW-TO-LABEL.md:58: …score 70. All 10 batch-1 postings are already H19–H28. These five are pending review; being a case approves nothing. JS3 also r…
+HIT   packet/evidence.md:41: …he deferred postings:** I reviewed batch 1 only, so batches 2–5 stay `pending`. From the proposal's expiry they count as "expir…
+HIT   packet/gates.md:7: …ence it needs | Effect when passed | Rollback limits | Expiry | While pending |…
+HIT   review/IMPLEMENTATION-NOTES.md:41: …the first five of batch 2 (all 10 batch-1 items are already H19–H28). Pending review; being a case does not approve them |…
+HIT   review/REVIEW-CHECK.md:36: …al case contradicts the code | medium | correct | documentation error pending my §8 decision | | | |…
+HIT   review/REVIEW-CHECK.md:54: …, `packet/evidence.md:110` and `packet/plan.md:29` say they are still to come.…
+HIT   review/REVIEW-CHECK.md:228: …`REGISTER.md:17, 74, 78` state it as INCOMPLETE (a private route to come) and UNRESOLVED (a second route). That was my gov…
+HIT   review/independent-review-2026-12-13.response.md:8: …- **Where:** `README.md:8-9` ("Not yet done: … my decision and transfer reflection, and my si…
+
+## 5. Privacy: what git would commit
+PASS  0 privacy hits across 207 files git would commit (20 of them new)
+PASS  no résumé-like or document files tracked: none
+PASS  review/local-only/ is git-ignored and nothing in it is tracked (none)
+
+0 FAIL, 0 WARN
+exit code: 0

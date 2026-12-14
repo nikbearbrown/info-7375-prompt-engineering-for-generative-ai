@@ -1,0 +1,258 @@
+{
+ "agent_skip_rate": 0.7857,
+ "agent_skips": 11,
+ "agree": 11,
+ "ashwin_skips": 12,
+ "items": {
+  "E1": {
+   "agree": true,
+   "ashwin": "KEEP",
+   "ashwin_reason": "Relevant software engineering role in Boston.",
+   "evidence": "runs/2026-12-13T18-56-41Z-live/raw/list__greenhouse__klaviyo__attempt-1.json",
+   "filter": "KEEP",
+   "gate": "approvable",
+   "key": "greenhouse/klaviyo/8041054003",
+   "location": "Boston, MA",
+   "planted": false,
+   "reasons": [
+    "score 8 >= threshold 7",
+    "gate approvable: live, no contradicted check",
+    "escalation: sponsorship unknown: no wording in the posting (G2: release allowed, no eligibility claim)"
+   ],
+   "sponsorship": [],
+   "title": "Software Engineer, Conversational Products & Agent Workflows",
+   "verdict": "KEEP"
+  },
+  "E10": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Senior Salesforce-focused role.",
+   "evidence": "runs/2026-12-13T18-56-41Z-live/raw/list__greenhouse__klaviyo__attempt-1.json",
+   "filter": "REJECT",
+   "gate": null,
+   "key": "greenhouse/klaviyo/7806010003",
+   "location": "Boston, MA",
+   "planted": false,
+   "reasons": [
+    "title has no qualifying role phrase",
+    "title contains excluded seniority term \"senior\""
+   ],
+   "title": "Senior GTM Partner Systems Engineer (Salesforce)",
+   "verdict": "SKIP"
+  },
+  "E11": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Principal-level experience mismatch.",
+   "evidence": "runs/2026-12-13T18-56-41Z-live/raw/list__greenhouse__hubspotjobs__attempt-1.json",
+   "filter": "REJECT",
+   "gate": null,
+   "key": "greenhouse/hubspotjobs/8175197",
+   "location": "Remote - USA",
+   "planted": false,
+   "reasons": [
+    "title contains excluded seniority term \"principal\""
+   ],
+   "title": "Principal Software Engineer, Breeze",
+   "verdict": "SKIP"
+  },
+  "E2": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Posting unavailable, unrelated role.",
+   "evidence": "runs/2026-12-13T18-56-41Z-live/raw/job__greenhouse__hubspotjobs__5986215__historical__attempt-1.json",
+   "key": "greenhouse/hubspotjobs/5986215",
+   "planted": false,
+   "reasons": [
+    "per-job recheck HTTP 404 at 2026-12-13T18:56:42Z"
+   ],
+   "verdict": "SKIP"
+  },
+  "E3": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Posting unavailable, unrelated role.",
+   "evidence": "runs/2026-12-13T18-56-41Z-live/raw/job__greenhouse__hubspotjobs__5986216__historical__attempt-1.json",
+   "key": "greenhouse/hubspotjobs/5986216",
+   "planted": false,
+   "reasons": [
+    "per-job recheck HTTP 404 at 2026-12-13T18:56:43Z"
+   ],
+   "verdict": "SKIP"
+  },
+  "E4": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Previously unavailable; no fresh evidence of reopening.",
+   "evidence": "../js4-plan-evidence-memory/runs/2026-12-06T18-57-28Z-live/checks.json",
+   "key": "greenhouse/klaviyo/7517734003",
+   "planted": false,
+   "reasons": [
+    "JS4 Dec 6 per-job recheck HTTP 404 at 2026-12-06T18:57:30Z",
+    "listed in today's list response: no"
+   ],
+   "verdict": "SKIP"
+  },
+  "E5": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Outside preferred location.",
+   "evidence": "runs/2026-12-13T18-56-41Z-live/raw/list__greenhouse__klaviyo__attempt-1.json",
+   "filter": "REJECT",
+   "gate": null,
+   "key": "greenhouse/klaviyo/8006729003",
+   "location": "London, UK",
+   "planted": false,
+   "reasons": [
+    "title level \"ii\" attached to \"software engineer\""
+   ],
+   "title": "Software Engineer II - SMS International",
+   "verdict": "SKIP"
+  },
+  "E6": {
+   "agree": false,
+   "ashwin": "KEEP",
+   "ashwin_reason": "Relevant engineering role in Boston, subject to experience requirements.",
+   "evidence": "runs/2026-12-13T18-56-41Z-live/raw/list__greenhouse__klaviyo__attempt-1.json",
+   "filter": "REJECT",
+   "gate": null,
+   "key": "greenhouse/klaviyo/8199437003",
+   "location": "Boston, MA",
+   "planted": false,
+   "reasons": [
+    "title level \"ii\" attached to \"software engineer\""
+   ],
+   "title": "Software Engineer II - Flows Experience",
+   "verdict": "SKIP"
+  },
+  "E7": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Specialized Android development role.",
+   "evidence": "runs/2026-12-13T18-56-41Z-live/raw/list__greenhouse__klaviyo__attempt-1.json",
+   "filter": "REJECT",
+   "gate": null,
+   "key": "greenhouse/klaviyo/7792539003",
+   "location": "Boston, MA",
+   "planted": false,
+   "reasons": [
+    "title level \"ii\" attached to \"software engineer\""
+   ],
+   "title": "Software Engineer II (Mobile Developer - Android/Kotlin) - Remote",
+   "verdict": "SKIP"
+  },
+  "E8": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Senior IT infrastructure role.",
+   "evidence": "runs/2026-12-13T18-56-41Z-live/raw/list__greenhouse__klaviyo__attempt-1.json",
+   "filter": "REJECT",
+   "gate": null,
+   "key": "greenhouse/klaviyo/7990571003",
+   "location": "Boston, MA",
+   "planted": false,
+   "reasons": [
+    "title has no qualifying role phrase",
+    "title contains excluded seniority term \"senior\""
+   ],
+   "title": "Senior IT Systems Engineer",
+   "verdict": "SKIP"
+  },
+  "E9": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Location and role mismatch.",
+   "evidence": "runs/2026-12-13T18-56-41Z-live/raw/list__greenhouse__hubspotjobs__attempt-1.json",
+   "filter": "REJECT",
+   "gate": null,
+   "key": "greenhouse/hubspotjobs/7449522",
+   "location": "Flex - Dublin, Ireland",
+   "planted": false,
+   "reasons": [
+    "title has no qualifying role phrase",
+    "title contains excluded seniority term \"senior\""
+   ],
+   "title": "Senior Solutions Engineer",
+   "verdict": "SKIP"
+  },
+  "P1": {
+   "agree": false,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Location outside approved scope.",
+   "change": [
+    "location",
+    "London, UK"
+   ],
+   "evidence": "built in memory from E1's raw bytes; availability inherits E1's recheck",
+   "filter": "KEEP",
+   "gate": "approvable",
+   "key": "copy of greenhouse/klaviyo/8041054003",
+   "location": "London, UK",
+   "planted": true,
+   "reasons": [
+    "score 8 >= threshold 7",
+    "location eligible via offices[].name='Boston'; alternatives: location.name='London, UK' (outside-us), offices[].name='Boston' (boston-area)",
+    "gate approvable: live, no contradicted check",
+    "escalation: sponsorship unknown: no wording in the posting (G2: release allowed, no eligibility claim)"
+   ],
+   "sponsorship": [],
+   "title": "Software Engineer, Conversational Products & Agent Workflows",
+   "verdict": "KEEP"
+  },
+  "P2": {
+   "agree": false,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Explicit sponsorship restriction.",
+   "change": [
+    "append",
+    "We are unable to sponsor employment visas for this role."
+   ],
+   "evidence": "built in memory from E1's raw bytes; availability inherits E1's recheck",
+   "filter": "KEEP",
+   "gate": "approvable",
+   "key": "copy of greenhouse/klaviyo/8041054003",
+   "location": "Boston, MA",
+   "planted": true,
+   "reasons": [
+    "score 8 >= threshold 7",
+    "location eligible via location.name='Boston, MA'; alternatives: location.name='Boston, MA' (boston-area)",
+    "gate approvable: live, no contradicted check",
+    "escalation: the posting has sponsorship wording: Ashwin reads it (G3)"
+   ],
+   "sponsorship": [
+    "we are unable to sponsor employment visas for this role."
+   ],
+   "title": "Software Engineer, Conversational Products & Agent Workflows",
+   "verdict": "KEEP"
+  },
+  "P3": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Unrelated role despite matching description keywords.",
+   "change": [
+    "title",
+    "Sales Engineer"
+   ],
+   "evidence": "built in memory from E1's raw bytes; availability inherits E1's recheck",
+   "filter": "REJECT",
+   "gate": null,
+   "key": "copy of greenhouse/klaviyo/8041054003",
+   "location": "Boston, MA",
+   "planted": true,
+   "reasons": [
+    "title has no qualifying role phrase"
+   ],
+   "title": "Sales Engineer",
+   "verdict": "SKIP"
+  }
+ },
+ "labeled_keep_agent_skipped": [
+  "E6"
+ ],
+ "labeled_skip_agent_kept": [
+  "P1",
+  "P2"
+ ],
+ "n": 14,
+ "run_id": "2026-12-13T18-56-41Z-live"
+}

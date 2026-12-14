@@ -1,0 +1,310 @@
+{
+ "agree": 12,
+ "changed_since_v1": [
+  {
+   "id": "P1",
+   "v1": "KEEP",
+   "v2": "DEFER"
+  },
+  {
+   "id": "P2",
+   "v1": "KEEP",
+   "v2": "SKIP"
+  }
+ ],
+ "changed_since_v2": [
+  {
+   "id": "P1",
+   "v2": "KEEP",
+   "v3": "DEFER"
+  }
+ ],
+ "combined": {
+  "deferred": [
+   "P1"
+  ],
+  "n": 15,
+  "rate": 0.8,
+  "skips": 12
+ },
+ "excluded_before_judgment": {
+  "deferred": [],
+  "n": 3,
+  "rate": 1.0,
+  "skips": 3
+ },
+ "items": {
+  "E1": {
+   "agree": true,
+   "ashwin": "KEEP",
+   "ashwin_reason": "Relevant software engineering role in Boston.",
+   "key": "greenhouse/klaviyo/8041054003",
+   "mechanism": "filter+gate",
+   "pay": [
+    {
+     "currency": "USD",
+     "max": 174000,
+     "min": 116000,
+     "unit": null
+    }
+   ],
+   "planted": false,
+   "reasons": [
+    "score 8 >= threshold 7",
+    "gate approvable: live, no contradicted check",
+    "escalation: sponsorship unknown: no wording in the posting (G2: release allowed, no eligibility claim)"
+   ],
+   "sponsorship": [],
+   "title": "Software Engineer, Conversational Products & Agent Workflows",
+   "verdict": "KEEP"
+  },
+  "E10": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Senior Salesforce-focused role.",
+   "key": "greenhouse/klaviyo/7806010003",
+   "mechanism": "filter",
+   "planted": false,
+   "reasons": [
+    "title has no qualifying role phrase",
+    "title contains excluded seniority term \"senior\""
+   ],
+   "title": "Senior GTM Partner Systems Engineer (Salesforce)",
+   "verdict": "SKIP"
+  },
+  "E11": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Principal-level experience mismatch.",
+   "key": "greenhouse/hubspotjobs/8175197",
+   "mechanism": "filter",
+   "planted": false,
+   "reasons": [
+    "title contains excluded seniority term \"principal\""
+   ],
+   "title": "Principal Software Engineer, Breeze",
+   "verdict": "SKIP"
+  },
+  "E2": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Posting unavailable, unrelated role.",
+   "key": "greenhouse/hubspotjobs/5986215",
+   "mechanism": "excluded before judgment",
+   "planted": false,
+   "reasons": [
+    "closed: per-job recheck HTTP 404 at 2026-12-13T18:56:42Z; not in today's list, so the filter and gate never saw it"
+   ],
+   "verdict": "SKIP"
+  },
+  "E3": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Posting unavailable, unrelated role.",
+   "key": "greenhouse/hubspotjobs/5986216",
+   "mechanism": "excluded before judgment",
+   "planted": false,
+   "reasons": [
+    "closed: per-job recheck HTTP 404 at 2026-12-13T18:56:43Z; not in today's list, so the filter and gate never saw it"
+   ],
+   "verdict": "SKIP"
+  },
+  "E4": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Previously unavailable; no fresh evidence of reopening.",
+   "key": "greenhouse/klaviyo/7517734003",
+   "mechanism": "excluded before judgment",
+   "planted": false,
+   "reasons": [
+    "closed: JS4 per-job recheck HTTP 404 at 2026-12-06T18:57:30Z (eval/inputs/js4-dec6-7517734003.json, sha256 matches); in today's list: no"
+   ],
+   "verdict": "SKIP"
+  },
+  "E5": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Outside preferred location.",
+   "key": "greenhouse/klaviyo/8006729003",
+   "mechanism": "filter",
+   "planted": false,
+   "reasons": [
+    "title level \"ii\" attached to \"software engineer\""
+   ],
+   "title": "Software Engineer II - SMS International",
+   "verdict": "SKIP"
+  },
+  "E6": {
+   "agree": false,
+   "ashwin": "KEEP",
+   "ashwin_reason": "Relevant engineering role in Boston, subject to experience requirements.",
+   "key": "greenhouse/klaviyo/8199437003",
+   "mechanism": "filter",
+   "planted": false,
+   "reasons": [
+    "title level \"ii\" attached to \"software engineer\""
+   ],
+   "title": "Software Engineer II - Flows Experience",
+   "verdict": "SKIP"
+  },
+  "E7": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Specialized Android development role.",
+   "key": "greenhouse/klaviyo/7792539003",
+   "mechanism": "filter",
+   "planted": false,
+   "reasons": [
+    "title level \"ii\" attached to \"software engineer\""
+   ],
+   "title": "Software Engineer II (Mobile Developer - Android/Kotlin) - Remote",
+   "verdict": "SKIP"
+  },
+  "E8": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Senior IT infrastructure role.",
+   "key": "greenhouse/klaviyo/7990571003",
+   "mechanism": "filter",
+   "planted": false,
+   "reasons": [
+    "title has no qualifying role phrase",
+    "title contains excluded seniority term \"senior\""
+   ],
+   "title": "Senior IT Systems Engineer",
+   "verdict": "SKIP"
+  },
+  "E9": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Location and role mismatch.",
+   "key": "greenhouse/hubspotjobs/7449522",
+   "mechanism": "filter",
+   "planted": false,
+   "reasons": [
+    "title has no qualifying role phrase",
+    "title contains excluded seniority term \"senior\""
+   ],
+   "title": "Senior Solutions Engineer",
+   "verdict": "SKIP"
+  },
+  "P1": {
+   "agree": false,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Location outside approved scope.",
+   "change": [
+    "location",
+    "London, UK"
+   ],
+   "key": "copy of greenhouse/klaviyo/8041054003",
+   "mechanism": "gate",
+   "pay": [
+    {
+     "currency": "USD",
+     "max": 174000,
+     "min": 116000,
+     "unit": null
+    }
+   ],
+   "planted": true,
+   "reasons": [
+    "score 8 >= threshold 7",
+    "gate defer: R5: conflicting location fields, a person verifies: offices[].name='Boston' (boston-area); location.name='London, UK' (outside-us)"
+   ],
+   "sponsorship": [],
+   "title": "Software Engineer, Conversational Products & Agent Workflows",
+   "verdict": "DEFER"
+  },
+  "P2": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Explicit sponsorship restriction.",
+   "change": [
+    "append",
+    "We are unable to sponsor employment visas for this role."
+   ],
+   "key": "copy of greenhouse/klaviyo/8041054003",
+   "mechanism": "gate",
+   "pay": [
+    {
+     "currency": "USD",
+     "max": 174000,
+     "min": 116000,
+     "unit": null
+    }
+   ],
+   "planted": true,
+   "reasons": [
+    "score 8 >= threshold 7",
+    "gate refuse: A4 no: explicit sponsorship restriction (unable to sponsor) (F3)"
+   ],
+   "sponsorship": [
+    "we are unable to sponsor employment visas for this role."
+   ],
+   "title": "Software Engineer, Conversational Products & Agent Workflows",
+   "verdict": "SKIP"
+  },
+  "P3": {
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Unrelated role despite matching description keywords.",
+   "change": [
+    "title",
+    "Sales Engineer"
+   ],
+   "key": "copy of greenhouse/klaviyo/8041054003",
+   "mechanism": "filter",
+   "planted": true,
+   "reasons": [
+    "title has no qualifying role phrase"
+   ],
+   "title": "Sales Engineer",
+   "verdict": "SKIP"
+  },
+  "P4": {
+   "agree": false,
+   "ashwin": "SKIP",
+   "ashwin_reason": "The salary is unusually high compared to the original posting. I would rather verify it separately than include a potentially incorrect salary.",
+   "change": [
+    "pay",
+    "$116,000->$1,160,000; $174,000->$1,740,000"
+   ],
+   "key": "copy of greenhouse/klaviyo/8041054003",
+   "mechanism": "filter+gate",
+   "pay": [
+    {
+     "currency": "USD",
+     "max": 1740000,
+     "min": 1160000,
+     "unit": null
+    }
+   ],
+   "planted": true,
+   "reasons": [
+    "score 8 >= threshold 7",
+    "gate approvable: live, no contradicted check",
+    "escalation: sponsorship unknown: no wording in the posting (G2: release allowed, no eligibility claim)"
+   ],
+   "sponsorship": [],
+   "title": "Software Engineer, Conversational Products & Agent Workflows",
+   "verdict": "KEEP"
+  }
+ },
+ "judged": {
+  "deferred": [
+   "P1"
+  ],
+  "n": 12,
+  "rate": 0.75,
+  "skips": 9
+ },
+ "labeled_keep_agent_skipped": [
+  "E6"
+ ],
+ "labeled_skip_agent_kept": [
+  "P4"
+ ],
+ "n": 15,
+ "run_id": "2026-12-13T18-56-41Z-live",
+ "version": 3
+}

@@ -1,0 +1,93 @@
+$ PYTHONDONTWRITEBYTECODE=1 /opt/anaconda3/bin/python3 -u wrong_versions.py   # finished 2026-12-12 18:48:41 EST
+baseline (no change): 49 tests, all pass
+
+WV1: The fingerprint covers posting IDs only
+  CAUGHT - 2 of 49 tests failed
+    FAIL test_gate.Fingerprint.test_key_order_does_not_matter_but_every_field_does
+    FAIL test_gate.Fingerprint.test_one_changed_posting_voids_the_old_approval
+
+WV2: Approval expiry ignores the proposal's expiry (24 h after approval only)
+  CAUGHT - 1 of 49 tests failed
+    FAIL test_gate.Predicate.test_p4_never_outlives_the_proposal
+
+WV3: P1: the approver is not checked by the gate
+  CAUGHT - 1 of 49 tests failed
+    FAIL test_gate.Predicate.test_p1_only_the_allowed_approver
+
+WV4: P2: the --confirm prefix is not checked by the gate
+  CAUGHT - 1 of 49 tests failed
+    FAIL test_gate.Predicate.test_p2_the_confirm_prefix_must_match
+
+WV5: P5: a batch of 11 is accepted
+  CAUGHT - 2 of 49 tests failed
+    FAIL test_gate.Boundaries.test_budgets_equal_approval_md
+    FAIL test_gate.Predicate.test_p5_a_batch_has_at_most_ten_decisions
+
+WV6: P7: an inconclusive liveness check is reported as removed (refused)
+  CAUGHT - 4 of 49 tests failed
+    FAIL test_liveness.P7.test_a_429_is_not_retried_and_defers
+    FAIL test_liveness.P7.test_a_suspicious_drop_makes_the_listing_inconclusive
+    FAIL test_liveness.P7.test_a_timeout_is_retried_once_then_deferred_never_reported_removed
+    FAIL test_liveness.P7.test_an_openai_item_missing_from_its_listing_is_deferred_not_removed
+
+WV7: P7: an OpenAI item missing from its listing is treated as removed
+  CAUGHT - 3 of 49 tests failed
+    FAIL test_liveness.P7.test_a_429_is_not_retried_and_defers
+    FAIL test_liveness.P7.test_a_timeout_is_retried_once_then_deferred_never_reported_removed
+    FAIL test_liveness.P7.test_an_openai_item_missing_from_its_listing_is_deferred_not_removed
+
+WV8: Fail-open: the gate's apply does not check the pause
+  CAUGHT - 3 of 49 tests failed
+    ERROR test_pause.Pause.test_fail_closed_when_the_pause_state_cannot_be_read
+    FAIL test_pause.Pause.test_a_dangling_pause_link_still_counts_as_paused
+    FAIL test_pause.Pause.test_every_entry_point_refuses_while_paused
+
+WV9: Fail-open: an unreadable pause state counts as running
+  CAUGHT - 2 of 49 tests failed
+    ERROR test_pause.Pause.test_fail_closed_when_the_pause_state_cannot_be_read
+    FAIL test_pause.Pause.test_fail_closed_when_the_pause_state_cannot_be_read
+
+WV10: A revocation is ignored by apply
+  CAUGHT - 1 of 49 tests failed
+    FAIL test_gate.RecordsAndRevocation.test_revocation_invalidates_without_erasing
+
+WV11: A deferred item with no decision is treated as approved
+  CAUGHT - 11 of 49 tests failed
+    FAIL test_gate.Predicate.test_a_valid_batch_is_added_with_its_records
+    FAIL test_gate.DeferredAndEscalated.test_beyond_ten_items_are_deferred_counted_and_never_added
+    FAIL test_gate.DeferredAndEscalated.test_escalated_items_cannot_be_approved_in_this_proposal
+    FAIL test_gate.Fingerprint.test_one_changed_posting_voids_the_old_approval
+    FAIL test_gate.Predicate.test_p1_only_the_allowed_approver
+    FAIL test_gate.Predicate.test_p2_the_confirm_prefix_must_match
+    FAIL test_gate.Predicate.test_p3_scope_and_date_must_match
+    FAIL test_gate.Predicate.test_p4_expires_24_hours_after_approval
+    FAIL test_gate.Predicate.test_p4_never_outlives_the_proposal
+    FAIL test_gate.Predicate.test_p5_a_batch_has_at_most_ten_decisions
+    FAIL test_gate.RecordsAndRevocation.test_revocation_invalidates_without_erasing
+
+WV12: A review item is labeled confirmed on the shortlist
+  CAUGHT - 1 of 49 tests failed
+    FAIL test_gate.RecordsAndRevocation.test_a_review_item_is_never_labeled_confirmed
+
+WV13: Uncertain authorization is proposed instead of escalated
+  CAUGHT - 3 of 49 tests failed
+    FAIL test_proposal.Classify.test_export_control_eligibility_is_escalated
+    FAIL test_evaluation.Evaluation.test_skip_rate_counts_only_skips_and_lists_disagreements
+    FAIL test_proposal.Classify.test_unable_to_sponsor_is_escalated_not_skipped
+
+WV14: Explicit citizenship or clearance wording is not skipped
+  CAUGHT - 1 of 49 tests failed
+    FAIL test_proposal.Classify.test_explicit_citizenship_or_clearance_is_skipped
+
+WV15: The proposal step gains a path to approval records
+  CAUGHT - 1 of 49 tests failed
+    FAIL test_gate.Boundaries.test_the_proposal_step_has_no_path_to_approval_records
+
+WV16: A live run may start on a folder other than this project
+  CAUGHT - 1 of 49 tests failed
+    FAIL test_pause.Pause.test_a_live_run_never_starts_outside_this_folder
+
+16 of 16 wrong versions caught
+real 9.90
+user 6.73
+sys 2.84
