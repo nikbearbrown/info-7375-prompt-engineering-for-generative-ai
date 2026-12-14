@@ -58,6 +58,24 @@ first four and silently accepted the fifth as a broken link rather than a wrong 
 Pinned by: `reports/linkcheck.md`, which reports its own remaining failures rather than
 hiding them.
 
+## 4a. A test was manufacturing a record
+
+`review_sheet.py` overwrote one file, so building the narrowed proposal would have
+destroyed the sheet read before refusing the first one. Fixed by also writing
+`out/review_sheet-<short fingerprint>.md`.
+
+That fix then caused a worse thing, which I found by looking at what `out/` contained
+after a test run rather than by being told: `tests/test_attention_budget.py` feeds the
+tool a 13-item padded proposal, so it was leaving behind
+`out/review_sheet-6b63c2fc.md` — a stamped sheet that looks exactly like a real
+reading of a proposal nobody ever proposed, sitting in the one directory whose whole
+job is to be a trustworthy record. For a few minutes I thought the fingerprint was
+machine-dependent, because the Mac and the container had produced different stamps for
+the same proposal; they had not, and the extra file was the test's.
+
+The helper now removes any stamped file the run did not already have. Pinned by:
+`tests/test_attention_budget.py::_run_review_sheet`.
+
 ## 5. I committed in two repositories and a reviewer read the wrong one
 
 `git am` could not apply my patches on my Mac: another student's file in the repository

@@ -22,10 +22,27 @@ sys.path.insert(0, str(ROOT))
 from approval.gate import ATTENTION_BUDGET
 
 
+def _stamped() -> set[pathlib.Path]:
+    return set((ROOT / "out").glob("review_sheet-*.md"))
+
+
 def _run_review_sheet() -> str:
+    """Run the review sheet and remove any stamped copy it did not already have.
+
+    The stamped copy exists so a real reading survives the next proposal. A test that
+    feeds the tool a padded proposal would leave behind a file that looks exactly like
+    a real reading of a proposal nobody ever proposed, which is a fabricated record in
+    the one place the record is supposed to be trustworthy. Caught while checking what
+    the supervised run would leave in `out/`, not by a reviewer.
+    """
+    before = _stamped()
     out = subprocess.run([sys.executable, "-m", "tools.review_sheet"],
                          cwd=ROOT, capture_output=True, text=True, timeout=120)
-    assert out.returncode == 0, out.stderr
+    try:
+        assert out.returncode == 0, out.stderr
+    finally:
+        for path in _stamped() - before:
+            path.unlink()
     return out.stdout
 
 
