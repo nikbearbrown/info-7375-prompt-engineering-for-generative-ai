@@ -7,7 +7,7 @@
 
 | Source or file | Label | What it is | Where stored | How long kept | How deleted |
 |---|---|---|---|---|---|
-| `data/raw/2026-11-01/*.json` (9 board listings) | **public** | Job postings from Greenhouse, Lever and Ashby public job-board JSON endpoints, fetched in JS2 on 2026-11-01; byte-identical copy of JS2's files | this repo folder, the fork on GitHub, the submission zip | until the course ends, **[VRAJESH: confirm the date you will remove it]** | delete the folder, then ask GitHub to purge it. **Git history keeps old copies once pushed**; a push is not reversible by deleting the file |
+| `data/raw/2026-11-01/*.json` (9 board listings) | **public** | Job postings from Greenhouse, Lever and Ashby public job-board JSON endpoints, fetched in JS2 on 2026-11-01; byte-identical copy of JS2's files | this repo folder, the fork on GitHub, the submission zip | delete on **2027-01-01 (January 1, 2027)**, as selected by Vrajesh | delete the folder, then ask GitHub to purge it. **Git history keeps old copies once pushed**; a push is not reversible by deleting the file |
 | `data/raw/2026-12-05/*.json` and `lookups/*.error.txt` | **public** | The same endpoints on 2026-12-05, plus 404 answers to single-posting lookups | same | same | same |
 | `data/raw/2026-12-13/lookups/*` | **public** | Answers to the gate's live lookups on 2026-12-13 | same | same | same |
 | `config/boards.json` | **public** | Names of the 10 boards (one is a deliberate typo that answers 404) | same | with the project | delete the file |
@@ -41,13 +41,32 @@ Saved postings contain 4 company mailboxes (`accommodations@palantir.com`, `acco
 
 | Person or group | How their data touches the project | Consent | How they can contest |
 |---|---|---|---|
-| **Companies and their recruiters** (Stripe, DoorDash, Twitch, Glean, Figma, Databricks, Roblox, Palantir, Commure) | Their public job postings are fetched, read and quoted. The role-based mailboxes above appear inside saved postings | **None was asked.** The postings are published for anyone to read; the project reads them within each site's public endpoint and its allow-list, GET only, a small number of requests. This is not consent, it is public data used within its terms of use **[VRAJESH: confirm you checked each site's terms]** | A company that objects can ask Vrajesh (the owner) to remove its postings from the repository; he can delete the files and ask GitHub to purge history. The agent's shortlist never contacts them |
+| **Companies and their recruiters** (Stripe, DoorDash, Twitch, Glean, Figma, Databricks, Roblox, Palantir, Commure) | Their public job postings are fetched, read and quoted. The role-based mailboxes above appear inside saved postings | **None was asked.** Public availability is not consent or evidence of permission to retain and redistribute postings. The allow-list, GET restriction and request budgets are technical limits; they do not establish compliance with site terms. A dated terms review is now recorded below; restrictions and unresolved endpoint applicability mean compliance is not established. | A company that objects can ask Vrajesh (the owner) to remove its postings from the repository; he can delete the files and ask GitHub to purge history. The agent's shortlist never contacts them |
 | **Vrajesh** | Submitter; named as approver; the approval name appears in repo files | Himself | n/a |
-| **A second person for escalation** | Receives hand-off notes when the gate says ESCALATED | **[VRAJESH: you chose "a named TA or classmate". Name the role and say how they agreed. Until you do, the gate's hand-off note goes to Vrajesh only, and this register claims no second person is involved.]** | **[VRAJESH]** |
-| **Classmates, TA, instructor** | Not in the data | n/a | n/a |
+| **A classmate for escalation** | Vrajesh will involve the classmate for unresolved cases. No second recipient is configured in the code; ESCALATED hand-offs still name Vrajesh only. | Vrajesh confirmed that a classmate agreed in person to help with escalations. | The classmate can raise an objection with Vrajesh, who remains responsible for the final decision. |
+| **Other classmates, TA, instructor** | Not in the data | n/a | n/a |
 | **Rohan Desai** | A **simulated** person. Simulated people are not consent | n/a | n/a |
 
-**How someone affected by a result could contest it.** The only people a shortlist can affect are (a) Vrajesh, who decides which postings to read, and (b) employers, whose posting could be skipped or kept. For (a): every kept item carries its quoted evidence and source file, every skip has a failed rule (`R1`-`R5`) in the audit record, and the sign-off lists what was not checked. For (b): no application is ever sent, so a skipped employer loses nothing beyond not being read by one student.
+**Terms review status (2026-12-13).** Sources, clauses, version dates and scope limits are in [the site-terms review](audit/site-terms-review.md). These are documented research checks, not a claim that Vrajesh personally read each page.
+
+| Site | Primary text checked: yes/no | Finding |
+|---|---|---|
+| Stripe | No complete applicable terms check; partial research | Product terms found; career-data permission not established. |
+| DoorDash | Yes | Careers-linked terms restrict systematic retrieval and scraping; Greenhouse endpoint applicability remains unresolved. |
+| Twitch | No complete check; official indexed clause retrieved | Extraction/download/distribution restrictions found; full current text and careers scope need verification. |
+| Glean | Yes | Website terms restrict crawling, copying, public display and mirroring; Greenhouse scope unresolved. |
+| Figma | Yes | Website/AUP programmatic extraction restrictions; current December 7 terms postdate the December 5 snapshot. |
+| Databricks | Yes | Extraction, systematic storage and content-reuse restrictions; provided-interface exception and recruiting scope need clarification. |
+| Roblox | Yes, platform terms | Harvesting restrictions found; application to Greenhouse recruiting data not established. |
+| Palantir | No complete primary check | Official page did not yield usable terms text; secondary snapshot only, not current primary verification. |
+| Commure | Yes | Platform collection restriction found; healthcare-Platform wording is not a confirmed Ashby recruiting restriction. |
+| Greenhouse | Yes, API docs and legal overview | Documented GET access; no general employer-content archive/republication license established. |
+| Lever | Yes, API docs and customer terms | Docs acknowledge third-party scraping of published jobs; unlimited retention/republication permission not established. |
+| Ashby | Yes, public posting docs and customer terms | Documented careers-board retrieval; no general external archive/republication permission established. |
+
+**Retention date:** **2027-01-01 (January 1, 2027)** for all saved postings and lookup files under `data/raw/`, as selected by Vrajesh. This is a deletion plan; no deletion has been performed. Deleting a working copy does not remove Git history, the fork, downloaded zips or other copies; removal from those locations needs separate action and cannot be guaranteed here.
+
+**How someone affected by a result could contest it.** Vrajesh can inspect quoted evidence, source files and failed rules before relying on a result. Employers or identifiable people whose details appear in saved postings can raise an objection with the repository owner. No application is sent, but retaining or redistributing posting text can still affect others; the absence of outreach does not establish the absence of impact.
 
 ## 5. Deferral: a case where the responsible output is "stop and ask a person"
 

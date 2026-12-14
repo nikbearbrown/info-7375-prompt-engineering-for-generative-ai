@@ -27,5 +27,7 @@
 | 07-evidence.md | Mutation checks | `../review/5-mutation-checks.txt` | "24 of 24 mutations caught" | ok |
 | 08-artifact.md | The proposal and its report | `../proposals/proposal-2026-12-05.json` | "not_reviewed" | ok |
 | 08-artifact.md | Live recheck of the real shortlist | `../results/live-recheck-real-shortlist.txt` | "'live': 8" | ok |
+| 09-audit-note.md | Predictions, written first | `../audit/predictions.md` | "What I predict a reviewer will find" | ok |
+| 09-audit-note.md | Reviewer findings and judgments | `../audit/reviewer-findings.md` | "Reviewer findings" | ok |
 
-25 links checked, 0 broken or wrong.
+27 links checked, 0 broken or wrong.
