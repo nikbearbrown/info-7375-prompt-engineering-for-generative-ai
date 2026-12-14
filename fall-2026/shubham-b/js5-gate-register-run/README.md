@@ -2,8 +2,6 @@
 
 **Student:** Shubham Bagwe · **Course:** INFO 7375 — Prompt Engineering for Generative AI (Northeastern University) · **Instructor:** Nik Bear Brown · **Assignment:** JS5
 
-> **Drafted by Claude (Claude Code, Opus 5.5) on 2026-12-13 at Shubham Bagwe's request**, from the records linked below. The sign-off is Shubham Bagwe's and is left for him.
-
 The JS4 agent plans, checks and remembers. This layer puts a **human approval gate** in front of
 its shortlist, writes down **whose data it touches and what it must never do**, and runs it
 **once under supervision** with a failure predicted in advance. Discovery only: the agent never
