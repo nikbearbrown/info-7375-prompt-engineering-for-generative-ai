@@ -6,6 +6,7 @@ Each change to the reader's prompt (`fineprint/prompt.py`) gets a new `PROMPT_VE
 |---|---|---|---|
 | fp-1 | `6abaa9408df8589a0f4944ca8e2fd5e51cb81cd761069721cbcafa1a0eba6a81` | The first version (plan Task 6) | Run `2026-12-14-dev-2`, D1's rerun (`eval/DEV-1.md`): **FAIL** by rule 10. Agreement 13 of 18, with 17 needed. Unsupported clearances 3 (L29, L36, L42). False exclusions 0 |
 | fp-2 | `01eada6c79bf40ecf7e5607f7b724d98cf20e0084c530c5dd530a6c8e4df4631` | One line after the strengths (below), commit `428c76e9` | Run `2026-12-14-dev-3`, D2 (`eval/DEV-2.md`): **FAIL** by rule 10. Agreement 16 of 18, with 17 needed. Unsupported clearances 0. False exclusions 0 |
+| fp-3 | `ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad` | Experience lines: a kind of experience without a number is recorded, and an amount without a number is abstained on (below), commit `948c7d9b` | Not run yet: D3 waits for the student's approval |
 
 ## fp-2, 2026-12-14
 
@@ -43,3 +44,40 @@ So with fp-1's readings, the code check alone removes the three unsupported clea
 - L60, labelled ruled out: the location is "Dublin" with no country or work setting. Claude abstained, and code marked location unclear. Its experience line names a field Alex's background does not, which the student's answer 2c also sends to a person.
 
 A prompt change that made either one agree would have Claude supply what the posting does not say: a country for "Dublin", or a number of years. Rule 9 sends exactly that case to a person.
+
+## fp-3, 2026-12-14
+
+**What the development run showed.** Run `2026-12-14-dev-3` (D2) used fp-2 and agreed on 16 of 18 scored rows (`eval/DEV-2.md`). One miss, L06, asks for experience building large-scale backend systems or infrastructure, with no number of years. fp-2 said a required or preferred experience record needs years, and the record check refused one without them, so Claude abstained and L06 went to a person. The student's label says worth a look. Claude abstained the same way on ten other development postings that ask for experience without a number: the student labelled nine of them needs a person and one ruled out. The other miss, L60 ("Dublin", no country), has no fix that does not supply a country, so fp-3 leaves it.
+
+**The student's answer.** After the student chose "Try another fix" (received 16:28:57 EST), Claude Code proposed "kind versus amount" and asked: *Should I build the kind-versus-amount fix as fp-3?* The student answered "Build it" (received 17:14:09 EST).
+
+**The change, word for word.** In the experience value's lines, fp-2 had:
+
+```text
+    - years (a number): the number of years asked for.
+    A required or preferred experience record needs years.
+```
+
+fp-3 has:
+
+```text
+    - years (a number): the number of years asked for. Leave it out when the posting asks for a kind of experience without a number.
+    A required or preferred experience record needs years or a field.
+    When the posting asks for an amount of experience without a number, such as "deep", "significant", "strong", "extensive" or "proven" experience, abstain: the amount is unclear.
+```
+
+Nothing else in the prompt changed.
+
+**The code beside it** (commit `948c7d9b`; `CONTRACT.md`, "Experience without a number").
+- The record check accepts an experience record with a field and no years. Code compares it on its field, by the student's answer 2c when Alex's background does not name the field.
+- If its quote has one of the five amount words, it gets `asks for an amount of experience without a number`, and decide calls the category unclear (rule 9), whatever Claude records.
+- Claude Code's reading: "or" in an experience field means any one part is enough.
+
+**Checked offline, with no model call** (log `evidence/live/2026-12-14-dev-3-recheck.txt`). D2's saved records went through the new code with no flag and no decision changed. dev-2's changed only as fp-2's code check had already changed them. So the code alone moves nothing on the development postings; only Claude's new readings can.
+
+**Expected, not measured.**
+- If Claude records L06's line as a kind of experience, code finds "infrastructure" in Alex's data infrastructure work. L06 then comes out worth a look, as labelled: 17 of 18, which passes rule 10.
+- The ten other lines without a number are read afresh. A line with an amount word ("strong", "significant", "deep") still goes to a person. A line naming a field Alex's background does not name goes to a person by answer 2c.
+- Claude reads every posting afresh on each run, so other rows can change too. L60 stays needs a person. D3 measures it.
+
+**After.** D3's result goes here once it has run.
