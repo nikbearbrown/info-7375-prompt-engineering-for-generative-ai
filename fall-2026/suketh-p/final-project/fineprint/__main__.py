@@ -17,13 +17,15 @@
   python3 -B -m fineprint gate-decide --proposal proposals/P.json --fingerprint SHA \\
                                       --verdict "BOARD KEY=approve|refuse|defer" ... [--acknowledge "BOARD KEY"] \\
                                       --approver NAME
+  python3 -B -m fineprint deliberate --cases eval/deliberate/cases.json --run-id ID [--labels labels/labels.tsv ...]
 
 collect and liveness touch the network, and run calls Claude (and, with --lookups, a posting's own
 address), each only inside the approval it is given; a replay calls nothing. Exit codes: collect,
 run and liveness 0 finished, 1 error, 3 incomplete, 4 budget-exhausted (JS5's); gate-decide
 0 accepted, 1 not accepted; the other commands 0 done, 1 refused; 2 is a usage error. Files are
 written only inside the project folder, and an existing output is never replaced (the gate's
-decision log is only appended to)."""
+decision log is only appended to). deliberate runs only PLANTED replies and lookup answers through
+the real code, and labels everything it writes and prints PLANTED."""
 
 import argparse
 import hashlib
@@ -34,10 +36,10 @@ import sys
 import time
 from pathlib import Path, PurePosixPath
 
-from fineprint import collect, decide, exposure, gate, labelpage, liveness, prompt, recheck, sample, score
+from fineprint import collect, decide, deliberate, exposure, gate, labelpage, liveness, prompt, recheck, sample, score
 from fineprint import run as run_module
 from fineprint.boards import CAPTURE_BOARDS
-from fineprint.policy import NetworkApproval
+from fineprint.policy import RUN_ID, NetworkApproval
 from fineprint.transport import ClaudeCode
 from jobwatch import corpus, net, variants
 
@@ -530,6 +532,99 @@ def _gate_decide(args, *, root, wall, **_):
     return 0 if outcome["accepted"] else 1
 
 
+def _deliberate(args, *, root, **_):
+    cases_rel, cases_path = _existing_file(root, args.cases, "--cases")
+    try:
+        cases = json.loads(cases_path.read_bytes())["cases"]
+        waiting = deliberate.unpicked(cases)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise Refused(f"{cases_rel} could not be read: {error}") from None
+    if waiting:
+        raise Refused(f"{cases_rel}: case {', '.join(str(n) for n in waiting)} has no posting or plant yet; "
+                      f"{deliberate.NOT_PICKED}")
+    if not RUN_ID.fullmatch(args.run_id):
+        raise Refused(f"invalid run ID {args.run_id!r}: letters, digits, '.', '_' or '-'", 2)
+    out_rel, out_dir = _new_output(root, f"runs/{args.run_id}", "--run-id")
+    _schema_rel, schema_path = _existing_file(root, args.schema, "--schema")
+    _conventions_rel, conventions_path = _existing_file(root, args.conventions, "--conventions")
+    _sample_rel, sample_path = _existing_file(root, args.sample, "--sample")
+    labels, label_files = {}, []
+    try:
+        schema = json.loads(schema_path.read_bytes())
+        conventions = score.load_conventions(conventions_path)
+        for text in args.labels or ["labels/labels.tsv"]:
+            rel, path = _existing_file(root, text, "--labels")
+            rows = score.load_labels(path, schema, conventions)
+            twice = sorted(set(rows) & set(labels), key=run_module.label_order)
+            if twice:
+                raise Refused(f"{rel} labels {', '.join(twice)} again")
+            labels.update(rows)
+            label_files.append(_file_entry(root, rel))
+        drawn = json.loads(sample_path.read_bytes())
+        capture = drawn["inputs"]["capture"]
+        capture_folder, expected = capture["folder"], capture["trace"]["sha256"]
+        in_sample = {item["label_id"]: (item["board"], item["key"]) for item in drawn["items"]}
+        background = json.loads((Path(root) / "persona" / "alex_background.json").read_bytes())["background"]
+        field_rules = decide.load_field_rules(Path(root) / "contract" / "field-rules.json")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise Refused(f"an input could not be read: {error}") from None
+    capture_rel, capture_dir = _capture(root, capture_folder)
+    if _file_entry(root, f"{capture_rel}/trace.json")["sha256"] != expected:
+        raise Refused(f"{capture_rel}/trace.json is not the capture the sample was drawn from (its SHA-256 differs)")
+    try:
+        items, _boards = corpus.load(capture_dir)
+    except (OSError, ValueError, KeyError, TypeError, corpus.CorpusError) as error:
+        raise Refused(f"the capture {capture_rel} could not be read: {error}") from None
+    captured = {}
+    for item in items:
+        captured.setdefault((item.board, item.key), {"board": item.board, "key": item.key, "title": item.title,
+                                                     "location": item.location, "description": item.description,
+                                                     "captured_at": item.captured_at})
+    postings, real = {}, {}
+    for case in cases:
+        n, named = case.get("case"), case.get("posting")
+        if not isinstance(named, dict):
+            continue                                    # run_cases names the problem
+        pair = (named.get("board"), named.get("key"))
+        if pair not in captured:
+            raise Refused(f"case {n}: {pair[0]} {pair[1]} is not in the capture {capture_rel}")
+        if in_sample.get(named.get("label_id"), pair) != pair:
+            raise Refused(f"case {n}: {named.get('label_id')} is {' '.join(in_sample[named['label_id']])} in the "
+                          f"sample, not {pair[0]} {pair[1]}")
+        postings[pair] = captured[pair]
+        if case.get("real_run"):
+            real_rel, real_dir = _inside(root, str(case["real_run"]), f"case {n} real_run")
+            try:
+                results = json.loads((real_dir / "results.json").read_bytes())["results"]
+                found = [r for r in results if isinstance(r, dict) and r.get("label_id") == named.get("label_id")
+                         and (r.get("posting") or {}).get("key") == pair[1]]
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                raise Refused(f"case {n}: {real_rel}/results.json could not be read: {error}") from None
+            if not found or found[0].get("decision") is None:
+                raise Refused(f"case {n}: {real_rel} has no reading of {named.get('label_id')}")
+            real[n] = found[0]
+    try:
+        results = deliberate.run_cases(cases, postings, background, labels, field_rules=field_rules, real=real)
+    except ValueError as error:
+        raise Refused(str(error)) from None
+    inputs = {"cases": _file_entry(root, cases_rel), "labels": label_files,
+              "capture": {"folder": capture_rel, "trace_sha256": expected}}
+    document = deliberate.document(args.run_id, results, inputs=inputs)
+    out_dir.mkdir(parents=True)
+    _write_new(out_dir / "deliberate.json", _json_bytes(document))
+    _write_new(out_dir / "DELIBERATE.md", deliberate.report_md(document).encode("utf-8"))
+    handled = [case["handled"] for case in results]
+    print(f"PLANTED deliberate {args.run_id}: {document['caught']} of {len(results)} planted faults caught; handled "
+          f"by the real reading: {sum(1 for h in handled if h is True)} yes, {sum(1 for h in handled if h is False)} "
+          f"no, {sum(1 for h in handled if h is None)} not known")
+    for case in results:
+        print(f"PLANTED   case {case['case']} ({case['posting']['label_id']}): caught {deliberate.word(case['caught'])}; "
+              f"handled {deliberate.word(case['handled'])}")
+    print(f"PLANTED   evidence: {out_rel}/DELIBERATE.md, {out_rel}/deliberate.json "
+          f"(score --deliberate {out_rel} reads it)")
+    return 0
+
+
 def _parser():
     parser = argparse.ArgumentParser(prog="python3 -B -m fineprint",
                                      description="Fine Print: capture, sampling, labelling, the agent's runs and the gate.")
@@ -624,6 +719,18 @@ def _parser():
                          help="acknowledge a posting's sponsorship unknown; repeat for each")
     verdict.add_argument("--approver", required=True, help="who decides (the sole approver, rule 11)")
     verdict.set_defaults(handler=_gate_decide)
+
+    plant = commands.add_parser("deliberate", help="the six deliberate failure cases: PLANTED faults through the "
+                                                   "real checks (no model call)")
+    plant.add_argument("--cases", default="eval/deliberate/cases.json", help="the cases, with their PLANTED faults")
+    plant.add_argument("--run-id", required=True, help="a new name for this run's folder under runs/")
+    plant.add_argument("--labels", action="append", metavar="FILE",
+                       help="the student's committed labels (default labels/labels.tsv); repeat for "
+                            "labels/deliberate-labels.tsv")
+    plant.add_argument("--sample", default="eval/sample.json", help="the sample, which names the capture")
+    plant.add_argument("--schema", default="labels/schema.json", help="the label columns")
+    plant.add_argument("--conventions", default="labels/conventions.json", help="the student's label conventions")
+    plant.set_defaults(handler=_deliberate)
     return parser
 
 

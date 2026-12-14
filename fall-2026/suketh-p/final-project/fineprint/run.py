@@ -208,6 +208,14 @@ def _job_text_sha256(body):
     return _sha256(plain(content).encode("utf-8")) if isinstance(content, str) else None
 
 
+def lookup_state(status):
+    """A lookup's state from the HTTP status at a posting's own address (INTERFACE.md): a 404 or 403
+    is gone, a 200 is open, anything else is unverified."""
+    if status in (403, 404):
+        return "gone"
+    return "open" if status == 200 else "unverified"
+
+
 def live_lookup(policy, get, run_dir, label_id, *, clock, wall, on_lookup=None):
     """lookup(url) for one posting in a live run: one GET of the posting's own address, inside the
     run's network policy (its approval allows the run's --lookups requests). What came back is
@@ -238,12 +246,10 @@ def live_lookup(policy, get, run_dir, label_id, *, clock, wall, on_lookup=None):
             raw = f"lookups/{label_id}.body.gz"
             _write_file(policy, Path(run_dir) / raw, gzip.compress(response.body, mtime=0))
             record.update(http=response.status, sha256=_sha256(response.body), bytes=len(response.body), raw=raw)
-            if response.status in (403, 404):
-                record["state"] = "gone"
-            elif response.status == 200:
-                record["state"] = "open"
+            record["state"] = lookup_state(response.status)
+            if record["state"] == "open":
                 record["text_sha256"] = _job_text_sha256(response.body)
-            else:
+            elif record["state"] == "unverified":
                 record["reason"] = f"HTTP {response.status}"
         record["checked_at"] = wall()
         _write_file(policy, meta, _json(record))

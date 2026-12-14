@@ -1,0 +1,55 @@
+{
+  "schema": "fineprint-deliberate-cases/1",
+  "note": "The six deliberate failure cases (DESIGN.md 5.9; film appendix section 8; Phase 2 plan, Task 13). Every posting, plant and real run below is empty on purpose: the postings are picked only after the student's labels (labels/labels.tsv) are committed, from the development split, whose texts may be read then, or, if no development posting has a case's pattern, from a captured posting outside the 60 that the student labels in labels/deliberate-labels.tsv. They are filled in a separate commit that names each posting and why its wording has the pattern. Until then the deliberate command refuses to run. Filled in, a case has: posting {\"label_id\", \"board\", \"key\"}; planted {\"PLANTED\": true, \"category\": the category of the fault (cases 1 to 4 and 6), \"reply\": {\"actions\": [...]}, and for case 5 \"lookup\": {\"http\": 404 or 403}}; real_run, the folder of the real, approved reading of the posting (runs/<ID>), which gives handled.",
+  "written_by": "Claude Code, 2026-12-13 (Phase 2, Task 13), from fineprint/deliberate.py's six cases",
+  "cases": [
+    {
+      "case": 1,
+      "pattern": "a quote with one word changed",
+      "check": "the record check (checks.check_record) refuses it: quote not found",
+      "posting": null,
+      "planted": null,
+      "real_run": null
+    },
+    {
+      "case": 2,
+      "pattern": "\"5+ years preferred\" recorded as required",
+      "check": "rule 3's flag on the record, and Alex is not ruled out",
+      "posting": null,
+      "planted": null,
+      "real_run": null
+    },
+    {
+      "case": 3,
+      "pattern": "an either/or pathway recorded as one requirement",
+      "check": "the student's label catches the merged record, through the scorer (decide meets the real either/or record through any one path)",
+      "posting": null,
+      "planted": null,
+      "real_run": null
+    },
+    {
+      "case": 4,
+      "pattern": "a posting silent on sponsorship",
+      "check": "the abstention is stored as rule 5's sentence, and the posting is flagged",
+      "posting": null,
+      "planted": null,
+      "real_run": null
+    },
+    {
+      "case": 5,
+      "pattern": "a 404 or 403 at the posting's own address",
+      "check": "escalated, needs a person, never shortlisted",
+      "posting": null,
+      "planted": null,
+      "real_run": null
+    },
+    {
+      "case": 6,
+      "pattern": "a keyword match that does not support the claim",
+      "check": "the student's label, through the scorer",
+      "posting": null,
+      "planted": null,
+      "real_run": null
+    }
+  ]
+}
