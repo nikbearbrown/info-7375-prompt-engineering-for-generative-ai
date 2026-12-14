@@ -63,3 +63,22 @@ runs in `python3 -m unittest`.
 | Controlled failure | `test_simulated_404_blocks_release_and_leaves_the_real_project_alone`, `test_a_refusal_for_another_reason_is_not_counted_as_caught`, `test_release_refuses_a_closed_posting` (the recovery itself was the live run, not a test) |
 | Pause and resume | `test_a_paused_run_makes_no_request_and_no_folder`, `test_approve_and_release_refuse_while_paused_and_the_approval_survives`, `test_resume_needs_a_terminal_ashwin_and_RESUME` |
 | No overwriting of evaluation results | `test_refuses_when_result_exists` (v1), `test_v2_and_v3_refuse_when_their_result_exists`, `test_writes_once_and_refuses_to_overwrite` (skip split) |
+
+## Third addition, after the budget change and the date-boundary failure
+
+My own words, typed in chat on 2026-12-13 (before this commit) and pasted verbatim by Claude Code. The sign-off and
+both earlier additions above are kept unchanged.
+
+**Third addition to SIGNOFF.md — December 13, 2026**
+
+**Checked:** I reviewed the updated request budget of 15 attempts, the liveness budget of five and the unchanged 120-second limit. I personally ran the date-boundary test and confirmed that the gate refused approval outside the configured scope, even after entering the correct name, fingerprint and confirmation. I also ran all 92 tests at commit `808a9305`, which passed with exit code 0.
+
+**Not checked:** I have not verified date-scope handling across different timezones or tested the increased liveness budget on a live run with five shortlisted postings. My earlier limitations regarding salary verification, sponsorship, experience-level filtering and approver authentication still apply.
+
+**Decision:** My Narrow decision remains unchanged. I sign off on the demonstrated supervised workflow for collecting and shortlisting jobs for manual review, not autonomous decisions.
+
+**Signed:** Ashwin Thankachan — December 13, 2026.
+
+Records (pointers added by Claude Code): [config/budgets.json](config/budgets.json) and the decision in
+[packet/gates.md](packet/gates.md); the date-boundary failure in [CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md); the
+test run [evidence/tests-run-by-ashwin-2026-12-13-final-5/output.txt](evidence/tests-run-by-ashwin-2026-12-13-final-5/output.txt).
