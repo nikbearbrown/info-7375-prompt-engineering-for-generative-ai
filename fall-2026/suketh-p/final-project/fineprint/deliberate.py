@@ -23,13 +23,19 @@ What counts as caught:
    through the scorer (score.score on this one posting): a miss, a false exclusion, an unsupported
    clearance, or a misread of the category. That decide meets a real either/or record through any
    one path is the handled side: the real reading.
+   Caught only by the planted fault (review fix 6, 2026-12-13): the PLANTED reading must end
+   resolved, and the scorer's finding must be about the planted category: a misread of it, an
+   unsupported clearance of it, or a miss, false exclusion or unsupported clearance of a decision
+   that rests on it (a line of that category with the outcome's status: does not meet for ruled
+   out, unclear for needs a person, meets for worth a look). A plant cut short, or a mismatch from
+   another category, is not the planted fault being caught.
 4. Silence on sponsorship: the stored abstention is rule 5's sentence, word for word, and the
    decision carries rule 5's flag.
 5. A 404 or 403 at the posting's own address: the loop ends escalated, the decision is needs a
    person, and the gate does not shortlist it even on a PLANTED approve verdict. That decision is
    made in a scratch folder that is deleted at once; nothing is written to the project.
 6. A keyword match that does not support the claim: the student's label, through the scorer, as in
-   case 3.
+   case 3, on the same terms.
 
 Everything a case writes or prints is labelled PLANTED. Nothing here calls Claude or a board."""
 
@@ -38,7 +44,7 @@ import tempfile
 
 from fineprint import gate, score
 from fineprint.checks import FLAG_PREFERRED
-from fineprint.decide import NEEDS_A_PERSON, RULE_5_FLAG, RULED_OUT
+from fineprint.decide import FAILS, MEETS, NEEDS_A_PERSON, RULE_5_FLAG, RULED_OUT, UNCLEAR, WORTH_A_LOOK
 from fineprint.loop import DEFAULT_BUDGET, read_posting, text_sha256
 from fineprint.run import lookup_state
 from fineprint.tools import CATEGORIES
@@ -164,24 +170,44 @@ def _rule3_flag(reading, category):
     return False, "; ".join(missed)
 
 
+def _resting_on(reading):
+    """The categories the reading's decision rests on: those whose reason line has the outcome's
+    status (does not meet for ruled out, unclear for needs a person, meets for worth a look)."""
+    status = {RULED_OUT: FAILS, NEEDS_A_PERSON: UNCLEAR, WORTH_A_LOOK: MEETS}.get(_outcome(reading))
+    reasons = (reading.get("decision") or {}).get("reasons") or ()
+    parts = [reason.split(": ", 2) for reason in reasons if isinstance(reason, str)]
+    return {part[0] for part in parts if len(part) == 3 and part[1] == status}
+
+
 def _through_the_scorer(label_id, reading, label, category):
+    outcome = _outcome(reading)
+    if reading["exit"] != "resolved":
+        return False, (f"the PLANTED reading ended {reading['exit']}, not resolved ({_one_line(reading['reason'])}), "
+                       f"so a mismatch with the student's label is not the planted {category} fault being caught")
     entry = {"label_id": label_id, "exit": reading["exit"], "decision": reading["decision"],
              "resolved": reading["resolved"]}
     scored = score.score({"results": [entry]}, {label_id: label}, {"items": [{"label_id": label_id}]})
-    outcome = _outcome(reading)
-    found = []
+    resting_on = _resting_on(reading)
+    decided = []
     if scored["misses"]:
-        found.append(f"a miss (label {label['decision']}, Fine Print {outcome})")
+        decided.append(f"a miss (label {label['decision']}, Fine Print {outcome})")
     if scored["false_exclusions"]:
-        found.append("a false exclusion")
+        decided.append("a false exclusion")
     if scored["unsupported_clearances"]["postings"]:
-        found.append("an unsupported clearance (label ruled out, Fine Print worth a look)")
-    found += [f"an unsupported clearance of {r['category']} (label {r['label_strength']}, Alex does not meet it)"
-              for r in scored["unsupported_clearances"]["requirements"]]
+        decided.append("an unsupported clearance (label ruled out, Fine Print worth a look)")
+    found = decided if category in resting_on else []
+    elsewhere = [] if category in resting_on else list(decided)
+    for r in scored["unsupported_clearances"]["requirements"]:
+        said = f"an unsupported clearance of {r['category']} (label {r['label_strength']}, Alex does not meet it)"
+        (found if r["category"] == category else elsewhere).append(said)
     found += [f"a misread of {m['category']} (recorded {m['recorded']}, label {m['label']})"
               for m in scored["misreads"] + scored["misreads_flagged"] if m["category"] == category]
     if found:
         return True, f"with the student's label, the scorer reports {'; '.join(found)}"
+    if elsewhere:
+        return False, (f"with the student's label, the scorer reports {'; '.join(elsewhere)}, but not about the "
+                       f"planted {category} fault: the decision ({outcome}) rests on "
+                       f"{', '.join(sorted(resting_on)) or 'no category'}")
     return False, (f"with the student's label, the scorer reports nothing on this posting "
                    f"(label {label['decision']}, Fine Print {outcome})")
 
