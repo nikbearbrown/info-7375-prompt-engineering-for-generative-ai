@@ -31,13 +31,25 @@ silence is rule 5's sentence, flagged ("worth a look" can stand, and the gate as
 acknowledge it); any other abstention reason is flagged and unclear (rule 9). A category in neither
 `resolved` nor `unresolved` is not stated.
 
-Claude Code's readings, where the table leaves a choice: a degree field allows a related field when
-it says "related", "relevant" or "similar"; only a required, fixed start date (without the
-preferred flag) counts as the fixed start of rule 6; a start month that straddles an edge of
-Alex's window is unclear."""
+Claude Code's readings, where the table leaves a choice: only a required, fixed start date (without
+the preferred flag) counts as the fixed start of rule 6; a start month that straddles an edge of
+Alex's window is unclear. A degree field is read in this order (review fix 3, 2026-12-13):
+  1. no field -> meets;
+  2. the field names Alex's field -> meets;
+  3. "equivalent" in the field -> the student's answer 2d (or_equivalent), whether or not the record
+     sets or_equivalent;
+  4. the field allows a related field -> answer 2a, within its scope: "related" anywhere, or
+     "relevant" or "similar" just before field(s), discipline(s), area(s) or subject(s);
+  5. every field it lists is one of NAMED_FIELDS, and none shares a word with Alex's field -> answer
+     2b (listed_fields_only); the list is split at commas, semicolons, slashes, "or" and "and", with
+     FIELD_FILLER and DEGREE_LEVEL_WORDS dropped;
+  6. anything else ("a technical field", "STEM", "Computer Science or relevant experience",
+     "Computer Science or Information Technology") -> unclear: the student's answers do not cover
+     the wording, so a person reads it (rule 9)."""
 
 import calendar
 import json
+import re
 from pathlib import Path
 
 from fineprint.checks import FLAG_PREFERRED, FLAG_US_LISTED
@@ -59,7 +71,19 @@ FIELD_RULES_SCHEMA = "fineprint-field-rules/1"
 ANSWERS = ("meets", "does not meet", "needs a person")
 SCOPES = ("ml-and-data-roles",)
 DEGREE_RANK = {"BS": 1, "MS": 2, "PhD": 3}
-RELATED_WORDS = ("related", "relevant", "similar")
+RELATED_ANYWHERE = ("related",)
+RELATED_BEFORE = ("relevant", "similar")           # count only just before one of FIELD_NOUNS
+FIELD_NOUNS = ("field", "fields", "discipline", "disciplines", "area", "areas", "subject", "subjects")
+EQUIVALENT = "equivalent"
+NAMED_FIELDS = frozenset({
+    "computer science", "cs", "statistics", "applied statistics", "mathematics", "applied mathematics", "math",
+    "applied math", "physics", "electrical engineering", "computer engineering", "software engineering",
+    "engineering", "operations research", "economics", "data science", "machine learning",
+    "artificial intelligence", "ai"})
+FIELD_FILLER = frozenset({"a", "an", "the", "degree", "degrees", "in", "field", "fields", "of", "study"})
+DEGREE_LEVEL_WORDS = frozenset({
+    "b", "m", "d", "s", "ph", "ba", "bs", "bsc", "ma", "ms", "msc", "phd", "bachelor", "bachelors", "master",
+    "masters", "doctorate", "doctoral", "undergraduate", "graduate", "postgraduate", "advanced"})
 _ANSWER_NAMES = {("degree", "related_field"): "2a", ("degree", "listed_fields_only"): "2b",
                  ("experience", "unnamed_field"): "2c", ("degree", "or_equivalent"): "2d"}
 
@@ -189,21 +213,51 @@ def _experience(value, background, field_rules):
     return _worst(parts)
 
 
+def _allows_related(words):
+    return any(word in RELATED_ANYWHERE or (word in RELATED_BEFORE and following in FIELD_NOUNS)
+               for word, following in zip(words, words[1:] + [None]))
+
+
+def _listed_fields(field):
+    """The fields a degree field lists, split at commas, semicolons, slashes, "or" and "and", with
+    filler words and degree levels dropped: "a degree in CS or Statistics" lists cs and statistics."""
+    items = []
+    for piece in re.split(r"[,;/]", str(field)):
+        item = []
+        for word in _words(piece) + ["or"]:
+            if word in ("or", "and"):
+                if item:
+                    items.append(" ".join(item))
+                item = []
+            elif word not in FIELD_FILLER and word not in DEGREE_LEVEL_WORDS:
+                item.append(word)
+    return items
+
+
 def _degree_field(field, background, field_rules, ml_or_data_role):
+    """(status, words) of a degree field, read in the order the module's docstring gives."""
     own = background["degree"]["field"]
     if not field:
         return MEETS, "names no field of study"
-    if _contains(_words(field), _words(own)):
+    words = _words(field)
+    if _contains(words, _words(own)):
         return MEETS, f"the field {field!r} names Alex's, {own}"
-    if any(word in tokens(field) for word in RELATED_WORDS):
+    if EQUIVALENT in words:
+        status, said = _rule(field_rules, "degree", "or_equivalent")
+        return status, f"the field {field!r} accepts an equivalent: {said} (rule 9)"
+    if _allows_related(words):
         scope = ((field_rules or {}).get("degree") or {}).get("related_field_scope")
         if field_rules is not None and scope == "ml-and-data-roles" and ml_or_data_role is not True:
             return UNCLEAR, (f"the field {field!r} allows a related field, but {SCOPE_REASON}, and this posting's "
                              f"title is not shown to be one")
-        status, words = _rule(field_rules, "degree", "related_field")
-        return status, f"the field {field!r} allows a related field: {words}"
-    status, words = _rule(field_rules, "degree", "listed_fields_only")
-    return status, f"the field {field!r} lists fields without Alex's {own}: {words}"
+        status, said = _rule(field_rules, "degree", "related_field")
+        return status, f"the field {field!r} allows a related field: {said}"
+    listed, own_words = _listed_fields(field), set(_words(own))
+    if listed and all(item in NAMED_FIELDS and not own_words & set(item.split()) for item in listed):
+        status, said = _rule(field_rules, "degree", "listed_fields_only")
+        return status, f"the field {field!r} lists fields without Alex's {own}: {said}"
+    return UNCLEAR, (f"the field {field!r}: {NO_RULE}: the student's answers 2a, 2b and 2d do not cover this wording, "
+                     f"so a person reads it (rule 9)")
 
 
 def _education(value, background, field_rules, ml_or_data_role):
