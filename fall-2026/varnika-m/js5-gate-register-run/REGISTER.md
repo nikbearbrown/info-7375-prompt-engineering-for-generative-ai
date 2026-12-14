@@ -82,4 +82,4 @@ deletes the data (Git history keeps it). And it does not show that a real candid
 
 ## 7. Confirmation
 
-*(Varnika: confirm or change sections 1–5 here, in your words.)*
+I confirm sections 1–5. They describe the data, ownership, limits, people, and situations where the agent must stop and ask me.

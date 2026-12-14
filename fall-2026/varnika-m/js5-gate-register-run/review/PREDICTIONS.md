@@ -8,12 +8,12 @@ does another).
 
 **Prediction 1:**
 
-(write here)
+The reviewer may find that the agent does not always identify jobs that require U.S. work authorization or security clearance. This matters because the fictional candidate's authorization status is unknown, so the agent should not assume they qualify.
 
 **Prediction 2:**
 
-(write here)
+The reviewer may question whether the 34 jobs waiting in the queue are handled safely. I want to make sure the agent does not treat queued jobs as approved jobs.
 
 **Prediction 3 (names two files that disagree):**
 
-(write here)
+The reviewer may find a difference between APPROVAL.md and README.md. The approval rules should match the commands and behavior described in the README, especially the re-check and the requirement that approval is tied to the exact proposal.
