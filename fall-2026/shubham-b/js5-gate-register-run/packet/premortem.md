@@ -56,4 +56,12 @@ Status of each step of [FAILURE_PREDICTION.md §5](../FAILURE_PREDICTION.md#5-tr
 
 ## Owner's verdict on the prediction
 
-To be written by Shubham Bagwe: confirmed, disproved, or partly, and why. The verdict should not edit [FAILURE_PREDICTION.md](../FAILURE_PREDICTION.md).
+My verdict is PARTLY CONFIRMED.
+
+Run 1 did not confirm the prediction as written because the stale posting was placed in the NOT REVIEWED queue rather than the proposal. It did not cleanly falsify the prediction either, because the posting was queued rather than excluded. The checker found it missing, but returned `ok`, and the gate allowed approval.
+
+The isolated run later demonstrated that the gate blocked approval when the stale posting was actually included in the proposal. The isolated run was a diagnostic run, not a second pre-registered test. The run occurred at 21:36:22Z, but the submitted course history cannot establish that `ISOLATED_TRIGGER.md` was written before the run (C-09, Gap 1). Its fixture also retained the live run's provenance (F6).
+
+Recovery step 11 was partly completed through the later live proposal, which excluded the stale posting. However, no corrected proposal was generated from the corrected failure fixture after my REFUSE decisions. Step 12 was not demonstrated live, and step 13 was not run. At the reviewed commit, my REFUSE decisions did not affect gate or status behavior.
+
+This is why I consider the prediction partly confirmed rather than fully confirmed or disproved. The isolated result demonstrated a specific blocking behavior, but the original failure and recovery procedure did not establish that the overall approval process was reliable.

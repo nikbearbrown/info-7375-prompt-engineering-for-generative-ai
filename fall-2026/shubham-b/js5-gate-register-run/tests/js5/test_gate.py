@@ -1,6 +1,7 @@
-"""APPROVAL.md v0.4 §6 tests T1-T10, as Shubham wrote them (expected results unchanged),
-plus edge cases Claude added, marked ``(Claude)``. Offline: the conftest guards block
-network and subprocesses; the live checker is exercised through an injected ``get``.
+"""APPROVAL.md v0.4 §6 tests T1-T10, specified by Shubham (expected results
+unchanged) and implemented by Claude, plus edge cases Claude added, marked
+``(Claude)``. Offline: the conftest guards block network and subprocesses; the
+live checker is exercised through an injected ``get``.
 """
 
 from __future__ import annotations
@@ -163,7 +164,7 @@ def approve_ok(root: Path, prop: dict[str, Any], typed: list[str]) -> None:
     assert cli.cmd_approve(root, path) == 0
 
 
-# ---- T1-T10 (Shubham)
+# ---- T1-T10 (specified by Shubham in APPROVAL.md §6; code by Claude)
 
 
 def test_t1_non_interactive_approval_is_refused_and_not_recorded(

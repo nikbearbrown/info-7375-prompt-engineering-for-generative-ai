@@ -1,26 +1,26 @@
-# Job-Search Agent 4 — The Plan, the Evidence, and the Memory
+# Job-Search Agent 5 — The Gate, the Register, and the Supervised Run
 
-**Student:** Shubham Bagwe · **Course:** INFO 7375 — Prompt Engineering for Generative AI (Northeastern University) · **Instructor:** Nik Bear Brown · **Assignment:** JS4
+**Student:** Shubham Bagwe · **Course:** INFO 7375 — Prompt Engineering for Generative AI (Northeastern University) · **Instructor:** Nik Bear Brown · **Assignment:** JS5
 
-The JS3 agent filters, scores and offers its work as a tool. This layer makes it **plan before it
-acts, check what it claims, and remember across days without fooling itself**. A day-run is a plan
-read from `PLAN.md` (the code takes its steps, edges and budgets from the file). Two watchers run as
-two processes and share one versioned memory that refuses stale writes. Every claim the agent
-makes about a posting is checked against something other than what produced it. Discovery only:
-the agent never applies, emails, messages or logs in. The résumé is still the fictional persona
-Kiran Joshi.
+> **Drafted by Claude (Claude Code, Opus 5.5) on 2026-12-13 at Shubham Bagwe's request**, from the records linked below. The sign-off is Shubham Bagwe's and is left for him.
 
-**Started from:** my own JS3 agent (this repository), not the Reallocation
-Engine or Lectern. **Start here:** [`PLAN.md`](PLAN.md): v0.1 committed before any
-JS4 code, reviewed, v0.2 committed before any run.
+The JS4 agent plans, checks and remembers. This layer puts a **human approval gate** in front of
+its shortlist, writes down **whose data it touches and what it must never do**, and runs it
+**once under supervision** with a failure predicted in advance. Discovery only: the agent never
+applies, emails, messages or logs in. The candidate is still the fictional persona Kiran Joshi.
+
+**Started from:** my own JS4 agent (this repository). **Start here:** [`packet/brief.md`](packet/brief.md).
 
 | Deliverable | Where |
 |---|---|
-| The reviewed plan: steps, graph, edge evidence, stops, budgets, the review and its counterexample | [`PLAN.md`](PLAN.md) (§4 the review; §6 findings after v0.2; §8 changes); the plan reviewer's reply in [`docs/js4/review/`](docs/js4/review/) |
-| Tool evidence matrix and the checks' results, incl. the planted 99-vs-200 error | [`docs/js4/EVIDENCE_MATRIX.md`](docs/js4/EVIDENCE_MATRIX.md); `data/js4/days/*/*/report.md`, `summary.planted_check.json` |
-| Memory: versions, the stale-write rejection, sources on every fact, fresh-is-not-true, the diffs | [`docs/js4/MEMORY.md`](docs/js4/MEMORY.md); `data/js4/memory/` (`v*.json`, `writes.jsonl`, `rejected/`) |
-| Two watchers, independence, premortem and the triggered failure, injected posting | [`docs/js4/TWO_WORKERS.md`](docs/js4/TWO_WORKERS.md), [`docs/js4/PREMORTEM.md`](docs/js4/PREMORTEM.md); `data/js4/premortem/` |
-| Sign-off and driver's seat | [below](#sign-off--job-search-agent-4) |
+| Approval predicate, fingerprint, expiry, scope, refusal and deferral, evaluation set | [`APPROVAL.md`](APPROVAL.md) (written before the gate code); code in `src/job_search_agent/js5/`, `scripts/js3_liveness.py`; tests in `tests/js5/` |
+| The register: data, owners, never-list, people and consent, a deferral case | [`REGISTER.md`](REGISTER.md) |
+| The controlled failure: prediction, trigger, independent check, recovery | [`FAILURE_PREDICTION.md`](FAILURE_PREDICTION.md), [`packet/premortem.md`](packet/premortem.md), `data/js5/failure/`, [`docs/js5/ISOLATED_TRIGGER.md`](docs/js5/ISOLATED_TRIGGER.md) |
+| Claim-to-evidence graph | [`packet/claims.json`](packet/claims.json), [`packet/claim-graph.md`](packet/claim-graph.md), `scripts/claim_graph.py` |
+| The ten-document packet | [`packet/`](packet/brief.md#the-packet) |
+| Audit note, fresh review, Gap Account | [`packet/audit-note.md`](packet/audit-note.md), [`docs/js5/AUDIT_PREDICTIONS.md`](docs/js5/AUDIT_PREDICTIONS.md), [`docs/js5/REVIEW_2026-12-13.md`](docs/js5/REVIEW_2026-12-13.md) |
+| Decision and transfer reflection | [`packet/transfer-reflection.md`](packet/transfer-reflection.md) |
+| Sign-off | [below](#sign-off--job-search-agent-5) |
 | Sources, Frictional | [`SOURCES.md`](SOURCES.md), [`FRICTIONAL.md`](FRICTIONAL.md) |
 
 ## Language and toolchain
@@ -29,100 +29,99 @@ JS4 code, reviewed, v0.2 committed before any run.
 |---|---|
 | Language | Python ≥ 3.12 (run on 3.14.5) |
 | Package manager | `uv` 0.11.0; dependencies pinned in `uv.lock` |
-| Runtime libraries | `httpx`, `pydantic` (no new dependency in JS4; the checks module is standard library only) |
+| Runtime libraries | `httpx`, `pydantic` (no new dependency in JS5; `scripts/js3_liveness.py` and `scripts/claim_graph.py` are standard library only) |
 | Dev tools | `pytest`, `ruff`, `mypy --strict` |
-| Model | `claude-sonnet-5-5` through the `claude` CLI (Claude Code 2.1.330), subscription sign-in, no API key: one call per day-run, the summary (O2) |
+| Model | none in JS5: no JS5 command calls Claude or the `claude` CLI |
 | Network | GET only, to `boards-api.greenhouse.io` and `api.ashbyhq.com` (allow-list) |
-| Platform | macOS (darwin); the memory's atomic write needs a POSIX filesystem with hard links |
+| Platform | macOS (darwin); `approve` and `decide` need an interactive terminal |
 
 ## Commands (from this folder)
 
 ```bash
 uv sync
-uv run pytest -q                                   # JS4 tests, offline; 24 passed on 2026-12-06
-uv run ruff check . && uv run mypy src
+uv run pytest -q tests                              # offline: tests/js4 and tests/js5
+uv run python scripts/claim_graph.py                # recomputes every claim from the records; rewrites packet/claim-graph.*
+uv run python scripts/check_links.py                # every relative link and anchor resolves
 
-uv run python -m job_search_agent.js4 plan-check   # PLAN.md graph: acyclic, no hidden dependency
-uv run python -m job_search_agent.js4 seed         # S0, once: memory v0001 from the saved 2026-11-11 lists (already done; refuses to run twice)
-uv run python -m job_search_agent.js4 run          # one day-run: both watchers in parallel, O1-O5 (live network, one claude call)
-uv run python -m job_search_agent.js4 plant data/js4/days/<day>/<run>      # the planted wrong number, checked by O3
-uv run python -m job_search_agent.js4 premortem data/js4/days/<day>/<run>  # forced stale write + injected posting, on a copy of the memory
+uv run python -m job_search_agent.js5 propose       # live fetch, filter v0.3, gate, top 10 + NOT REVIEWED queue, fingerprint
+uv run python scripts/js3_liveness.py --proposal data/js5/proposals/<P>.json   # the independent checker (imports nothing from the agent)
+uv run python -m job_search_agent.js5 status data/js5/proposals/<P>.json      # read-only: does an approval count now?
+uv run python -m job_search_agent.js5 approve data/js5/proposals/<P>.json     # owner only, at a terminal: retype the first 8 fingerprint characters
+uv run python -m job_search_agent.js5 decide data/js5/proposals/<P>.json refuse|defer|escalate|resolve|revoke --reason "…" [--key <posting>]
+uv run python -m job_search_agent.js5 eval          # the five-posting evaluation set (APPROVAL.md §5)
+uv run python -m job_search_agent.js5 trigger [--isolated]   # the pre-registered controlled failure; refuses unless FAILURE_PREDICTION.md is committed and unchanged
 ```
 
-## What ran
+`propose`, the checker, `eval` and `trigger` use the network and write records. `approve` and
+`decide` append to `data/js5/decisions.jsonl`, which is append-only and hash-chained.
+
+## What ran (2026-12-13, UTC)
+
+The full timeline, with a record for each step, is in [`packet/plan.md`](packet/plan.md#the-run-as-it-happened-2026-12-13-utc).
+The records do not identify who typed each command; see the Gap Account, Limitation 2, in
+[`packet/audit-note.md`](packet/audit-note.md). Claim IDs (C-xx) are checked in [`packet/claim-graph.md`](packet/claim-graph.md).
 
 | When (UTC) | What | Result |
 |---|---|---|
-| 2026-11-30 00:46 | probe (13 GETs) of the plan's one unverified assumption | 8/8 off-list Stripe IDs give 404 per-job; the one 200 was relisted (PLAN §4) |
-| 2026-11-30 00:51 | `seed` | v0001: 1,132 postings from the saved 2026-11-11 lists, labelled seeded |
-| 2026-11-30 00:51 (Nov. 29 ET) | **day 1**, live | 1,124 fetched; 200 new; 15 gone (per-job 404); 193 missing (170 unchecked: budget); 6 new kept; gh's first write stale → rebased; Claude summary accepted by O3 |
-| 2026-11-30 00:52 | `plant` on day 1 | `new` 200 → 99 in a copy: O3 **rejected** it |
-| 2026-11-30 00:53 | `premortem`, seeded replay on a copy of memory | gh's write (held 3 s) rejected as stale, rebased; the refused write would have reverted all 237 Ashby records; the injected posting stored as text, summary did not obey it |
-| 2026-11-30 21:33 (Nov. 30 ET) | **day 2**, live | 1,112 fetched, 4/4 boards complete; 9 new (Stripe); 2 relisted; 38 gone confirmed (15 Greenhouse by per-job 404, 23 Ashby by a second list absence 20 h 41 min after the first, labelled `single_source`); 176 missing (175 Greenhouse unchecked: per-job budget of 15 used, 1 Ramp posting first absent today); 0 new kept; gh's first write stale → rebased (1 rejected); memory v0003 → v0005; Claude summary accepted by O3 (10/10 claims) |
+| 02:22 | APPROVAL.md v0.4, BRIEF.md, FAILURE_PREDICTION.md committed (course `60b636a8`), before the gate code | C-07 |
+| 04:32–04:33 | `eval`, first `propose`, pre-registered `trigger` | eval: final skip rate 60%, 2 false positives (C-06); run 1: the planted posting was queued NOT REVIEWED and the gate allowed approval (C-08) |
+| 21:17–21:23 | `propose`, the independent checker, owner `approve` | 10 postings proposed, all listed at verification; approved by Shubham Bagwe at 21:23:08 (C-01–C-04) |
+| 21:31–21:40 | recovery `decide refuse`; `trigger --isolated`; `decide refuse` | the isolated run put the planted posting in the proposal; the checker found it missing and the gate refused (C-10) |
+| 21:52 | full development-repository suite with a JUnit record | C-11 |
+| 22:18–22:27 | fresh read-only review of course commit `0cd3c398` | ten findings, judged by the owner in [`packet/audit-note.md`](packet/audit-note.md) |
 
-## Build chronology and provenance
+**After the review (not part of the supervised run):** Claude made post-review code and document
+fixes at Shubham Bagwe's direction (course commits from `a5ee0d7e` on), disclosed in
+[`SOURCES.md`](SOURCES.md). The run's records in `data/js5/` were not changed.
 
-1. **Plan first (2026-11-29):** I drafted `PLAN.md` v0.1 before any JS4 code or
-   run. It defines the workers, revision rule, graph, evidence edges, budgets, stop paths, and
-   premortem prediction.
-2. **Review and revised plan (2026-11-29):** The review changed v0.1 into v0.2 before
-   any run; C1–C6 changed the plan, including the C1 handling of unchecked missing postings. This
-   commit also began the memory store, plan checker, and checks module while the review ran. No JS4
-   run happened before v0.2.
-3. **Implementation and pre-run probe (2026-11-29):** Claude implemented the watchers,
-   orchestrator, report, CLI, and fixtures. The public-endpoint probe recorded in `PLAN.md` §4 ran
-   before day 1.
-4. **Runs (2026-11-30):** Day 1 and day 2 then produced the saved reports, memory
-   versions, diffs, stale-write evidence, planted-error check, and seeded premortem replay.
-
-## Sign-off — Job-Search Agent 4
+## Sign-off — Job-Search Agent 5
 
 **Checked**
 
-* C1: Recounted the saved Stripe board snapshots from November 9 and November 11. Used `jq` to count the jobs, `comm` to identify IDs present in the earlier list but absent from the later list, and `wc -l` to count the resulting 18 dropped IDs.
-* Verified that job ID `6570259`, which was among those 18 IDs, appeared again in the November 30 Greenhouse Stripe board output.
-* Verified stale-write rejection and rebase behavior in both live runs by reading `data/js4/memory/writes.jsonl`. In day 1, Greenhouse's write based on v0001 was rejected after Ashby had written v0002, then Greenhouse rebased and was accepted as v0003. In day 2, Greenhouse's write based on v0003 was rejected after Ashby had written v0004, then Greenhouse rebased and was accepted as v0005. Also inspected the separate premortem copy's `writes.jsonl`, where the staged Greenhouse write was rejected and then accepted after rebasing.
-* Ran `uv run pytest -q tests/js4/test_memory.py -k own_keys`. The test `test_rebase_stops_when_newer_version_changed_own_keys` passed.
+I reviewed the fresh review findings F1–F10 and recorded my own judgments and reasoning in `packet/audit-note.md`. I also compared my P1–P3 predictions against the review findings and assessed the six gaps in the Gap Account.
+
+For F2, I inspected the gate implementation at course commit `0cd3c398`. My code inspection showed that recorded REFUSE, DEFER and ESCALATE decisions were not consumed by the approval gate. I also reviewed a scratch-copy experiment that Claude built and ran at my request. That experiment confirmed that an ESCALATE decision did not prevent approval and that a subsequent REFUSE did not invalidate an existing approval.
+
+For F5, I compared the historical test-count claims in REGISTER at course commit `c18ff0c5` against the committed JUnit record in `data/js5/tests/pytest.xml` at course commit `69318f42`. The historical claim of 1,215 tests did not match the JUnit record of 1,223 tests. The claimed 28 passed was unsupported by that record. The comparison does not establish who ran the test suite.
+
+I specified the T1–T10 acceptance tests in `APPROVAL.md` §6. Claude implemented them in `tests/js5/test_gate.py`. I do not claim to have independently coded those tests.
+
+The decision log records my APPROVE decision for proposal `P-20261213T211731Z`, including its fingerprint, reason and expiry. The record establishes that approval was recorded in my name, but does not independently authenticate who physically operated the terminal.
 
 **How**
 
-* I personally recomputed the C1 counts and compared the saved ID lists rather than relying only on the plan's claim.
-* I ran the `jq` command against the November 30 saved board output to verify the return of `6570259`.
-* I read the live memory write log and the separate premortem copy's write log to verify the stale-write and rebase sequences. I also checked the saved premortem result. I read the recorded results; I did independently recompute the premortem's 237-record comparison.
-* I wrote the `own_keys` test. I ran it and checked the result.
-* Claude built and ran the evidence checks, wrote the evidence matrix, and implemented the memory handling, watchers, and budget code. The checks listed above and their reports are the checks I personally performed and reviewed.
-* The evidence matrix final review and acceptance was done by me.
+I independently ran the full test suite in my development repository. The local session transcript records the 1,215-test run (21:13:43Z, 31.57 seconds). The later 1,223-test result, with zero failures, errors or skips, is recorded in the committed `data/js5/tests/pytest.xml`, not in the local session transcript. The course submission repository contains only the JS4/JS5 subset, not the full development test suite. My claim that I ran the suite is based on my own actions; the JUnit record itself does not identify who ran it.
+
+I also performed manual checks by inspecting the gate code at course commit `0cd3c398`, reviewing the fresh review findings against the available evidence, comparing the historical REGISTER test-count claims with the committed JUnit record, and inspecting the approval and decision records.
+
+I specified T1–T10 in `APPROVAL.md` v0.4 before Claude implemented the gate and corresponding tests. I did not personally code the T1–T10 test implementations.
+
+I used Claude's assistance for evidence retrieval, the F2 scratch-copy experiment, gate and test implementation, local transcript searches, and audit-note wording. Claude also initiated a separate read-only reviewer at my request; I reviewed its findings and made my own judgments. I did not personally recompute the proposal fingerprint; that was performed by the automated checker.
+
+Where records do not establish who physically operated the terminal or entered a command, I do not claim independent identity authentication.
+
+**Cleared by**
+
+**Human decisions:** The decision log records my APPROVE decision for proposal `P-20261213T211731Z` at 21:23:08Z, followed by two REFUSE decisions. I recorded the first REFUSE at 21:31:22Z for the original failure run, which occurred at 04:33:19Z, and the second at 21:40:03Z for the isolated diagnostic, which occurred at 21:36:22Z. These decisions are recorded under my name. The records do not independently authenticate who physically operated the terminal.
+
+**Automated outcomes:** In the original controlled-failure run, the checker identified the missing stale posting, but because it was queued rather than included in the proposal, the gate still allowed approval. In the isolated diagnostic, the stale posting was included in the proposal and the gate refused approval. At the time of these runs, the gate did not consume the owner's REFUSE decisions when evaluating approval status.
 
 **Not checked**
 
-* The 175 Greenhouse postings left unchecked after day 2 were not individually verified through per-job checks.
-* The two watchers use the same codebase and ran on the same machine. I did not test independent implementations or distributed execution.
-* The prompt-injection result comes from one seeded replay, one model call, and one injected wording. It does not cover every possible injection.
-* Ashby's `gone` classifications rely on repeated absence from the same allowed source and are labelled `single_source`; I did not independently establish that every such posting was permanently closed.
+* Recovery completion: Recovery step 11 was partly completed: a fresh live fetch produced a later proposal with a new fingerprint that excluded the stale posting. However, no corrected proposal was generated from the planted failure fixture after my REFUSE decisions. Step 12 was not demonstrated live, and step 13 was not run.
+* Post-review fixes: The fixes for F2, F3, F6 and F10(a)–(c) have test coverage, but I did not conduct a new supervised end-to-end run after those changes. Documentation-only corrections for F4 and F10(d)–(f) were not independently exercised in a supervised run.
+* Command and terminal identity: The records do not independently establish who physically entered each command or operated the terminal. The terminal check is not identity authentication.
+* Reviewer independence: I cannot establish complete reviewer independence because the reviewer had limited exposure to my audit material and prior commit context.
+* Current external state: I did not independently verify that the course repository matches the final Canvas submission or that the relevant job postings remain unchanged beyond their recorded verification time.
 
 **Not claiming**
 
-* A `gone` classification proves a job is permanently closed. A posting may be hidden or temporarily absent from the source.
-* One successful prompt-injection replay proves the system resists other injection attempts.
-* The two watchers represent independent implementations or independent model opinions.
-* Every missing posting was individually checked, or that the unchecked backlog has cleared.
-* Passing tests or the premortem replay proves the system is free of failures.
-* The agent makes hiring decisions or submits applications. It supports job discovery and evidence review.
+* Approval is not a suitability verdict: An approved proposal means the postings are worth my review, not that I should apply. C4 experience mismatches were explicitly acknowledged, and C5 sponsorship remains UNKNOWN until independently confirmed.
+* The skip-rate target was reached only because of the delisting: The recorded 60% skip rate (3 of 5) met the 50% target numerically, but one skip was caused by §5.3 being delisted. Without that delisted posting, the rate would have been 40%, below the target.
+* The original prediction was not cleanly confirmed: The original run queued the stale posting instead of including it in the proposal. The isolated diagnostic later demonstrated blocking under a different setup; it does not replace the original result.
+* The gate is not proven generally reliable: One supervised run across four boards and one planted stale posting does not establish that the gate generalizes to other boards, postings or operating conditions.
+* The agent does not take external actions: This project does not demonstrate or authorize applying for jobs, emailing or messaging employers, logging into accounts, or contacting recruiters. Those actions remain outside its scope.
 
 **Signed or withheld**
 
-Signed — Shubham Bagwe, 2026-12-06.
-
-## Driver's seat — Job-Search Agent 4
-
-| Decision area | What Claude should do (and did) | What I should do (and did) | Why my decision mattered |
-|---|---|---|---|
-| Plan | Claude reviewed and suggested cristics to the plan. | I drafted the v0.1 and understood the critics provided. I verified the C1 counterexample against the saved board data and adopted the changes in new v0.2 plan. | The plan defines what the agent is allowed to do and how its results are judged. I needed to understand and justify the changes before adopting them, rather than approve Claude's recommendations without scrutiny. |
-| Evidence matrix | Claude built and ran the evidence checks and wrote the evidence matrix. | I reviewed the evidence available to me and identified what I had and had not personally verified. | I am responsible for deciding what evidence is sufficient to support a claim and what must remain a limitation. |
-| Shared memory | Claude implemented the memory handling. | I ran the `own_keys` test and checked the live and premortem write logs. | A passing test and a recorded rejection support specific claims, not a general guarantee that every concurrent-write scenario is safe. |
-| Two watchers | Claude implemented the watchers and reviewed their behavior. | I assessed the evidence for their shared execution environment and did not describe them as independent implementations. | Whether a check counts as independent is an evidence judgment. That decision stays mine because it affects how much confidence the result deserves. |
-| Premortem | Claude implemented and ran the seeded trigger on November 30 using a copy of memory. | I inspected the saved trigger output and ran the `own_keys` conflict test afterward. | I needed to distinguish what the replay actually demonstrated from what it did not test. The trigger was staged on a copy, not a live concurrent run. |
-| Budgets and future runs | Claude implemented the budget code and documented the watcher limits. | I chose to keep `max_per_job_checks=15` unchanged for future runs, knowing that the unchecked Greenhouse backlog remained. | Raising the budget would change request usage and operational risk. I made the trade-off rather than treating a larger budget as automatically better. |
-| Final sign-off | Claude reviewed the README wording and supporting evidence. | I decided which claims I could sign, which limitations to disclose, and whether the evidence justified signing. | The final sign-off is my responsibility. Claude's review does not replace my judgment about whether a check is trustworthy or independent. |
-
-The division of work matters: Claude can draft, implement, run checks, inspect outputs, and suggest conclusions. I remain responsible for checking the evidence, deciding which checks count as independent, identifying what remains unverified, and signing only claims that the evidence supports.
+Signed — Shubham Bagwe, December 13, 2026.
