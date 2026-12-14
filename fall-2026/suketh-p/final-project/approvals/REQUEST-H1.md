@@ -91,4 +91,6 @@ The run uses the student's Claude Code login, which shares its usage limit with 
 
 ## The student's approval
 
-Not given yet.
+Received by 18:04:29 EST on 2026-12-14, word for word. [APPROVALS.md](APPROVALS.md) also has it, with the question it answers:
+
+> I approve H1 under run ID 2026-12-14-heldout-1. Use Claude Opus 5.5 with the frozen fp-3 prompt to read the 30 held-out postings once, with a maximum of 120 calls and zero lookups. Start after 7 p.m. ET on 14 December and finish before 1 p.m. ET on 15 December. Score the run against the committed labels and include the six deliberate case results in eval/REPORT.md.

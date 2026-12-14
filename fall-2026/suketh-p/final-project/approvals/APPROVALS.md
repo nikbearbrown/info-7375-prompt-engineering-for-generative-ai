@@ -175,3 +175,29 @@ Every live step and every gate decision needs the student's approval, given in t
 - L37, which the student labelled needs a person (not scored), came out worth a look: its experience lines are all under "Preferred qualifications".
 - Report: `eval/DEV-3.md`; its console: `evidence/live/2026-12-14-dev-4-score-console.txt`. The comparison with fp-2 is in `eval/PROMPT-LOG.md`.
 - Under this approval's terms, any further run needs a new approval.
+
+## 2026-12-14 · H1: the held-out run, 2026-12-14-heldout-1
+
+**Asked.** After D3's score, Claude Code recommended freezing fp-3, and the student answered "Freeze fp-3" (received by 17:47:49 EST). The prompt was frozen at 17:49 EST (`7dcebdf4`, `eval/frozen-prompt.json`). Held-out run request H1 ([REQUEST-H1.md](REQUEST-H1.md)) was committed at 17:52 EST as `82d5a9e4`. Claude Code's next message reported the freeze, a correction to the prompt log, and the request. It ended: "Do you approve run H1? Under run ID 2026-12-14-heldout-1, Claude Opus 5.5 would read the 30 held-out postings once with the frozen prompt fp-3. It would use at most 120 calls and no lookups, after 7 pm Eastern tonight and before 1 pm Eastern tomorrow. Afterwards I'd score it against your committed labels, together with the six deliberate cases, into eval/REPORT.md. Please answer in your own words, because I'll commit them exactly as you write them."
+
+**The student's approval**, received by 18:04:29 EST on 2026-12-14, word for word:
+
+> I approve H1 under run ID 2026-12-14-heldout-1. Use Claude Opus 5.5 with the frozen fp-3 prompt to read the 30 held-out postings once, with a maximum of 120 calls and zero lookups. Start after 7 p.m. ET on 14 December and finish before 1 p.m. ET on 15 December. Score the run against the committed labels and include the six deliberate case results in eval/REPORT.md.
+
+**What the approval covers.**
+- **The run:**
+  - run ID `2026-12-14-heldout-1`, Claude Opus 5.5 and the frozen prompt fp-3 (`ec8b4de8…`, `eval/frozen-prompt.json`);
+  - the 30 held-out postings, read once;
+  - at most 120 calls and zero lookups;
+  - starting after 7 pm Eastern on 2026-12-14 and finishing before 1 pm Eastern on 2026-12-15.
+- **The command:** `--approve 2026-12-14-heldout-1:120`, with no `--lookups` (it defaults to 0).
+- **The day cap:** at 7 pm Eastern the UTC day 2026-12-15 begins with no calls counted; its cap is 150.
+- **The score:** against the committed labels (`labels/labels.tsv`, `8d8d0366`), with the six deliberate case results, into `eval/REPORT.md`.
+- **The deliberate cases:**
+  - the six picks are Claude Code's, as the Phase 2 plan and the request say;
+  - they are committed before the held-out results are read;
+  - the deliberate run makes no model call.
+- It does not cover any of these:
+  - a resumed run or a rerun, which needs its own approval;
+  - any lookup, including Tuesday's liveness check (request L1);
+  - any change to the prompt, the code or the labels.
