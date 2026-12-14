@@ -9,11 +9,19 @@ FIELD_LIST and those in NOT_FINGERPRINTED. A field in neither makes `canonical()
 refuse, which is the recovery in failure/PREDICTION.md section 6 working as intended.
 
 Run:  python3 -m proposal.build
+      python3 -m proposal.build --narrow-to-locations-ok
 Writes: proposal/proposal.json
+
+`--narrow-to-locations-ok` builds the narrowed proposal: the same shortlist with the
+location gate actually applied, which is the check the pipeline never performed. It is
+a separate proposal with its own fingerprint, so approving it is a new decision and not
+an edit to one already approved -- APPROVAL.md section 4.1 says a refused proposal can
+only be replaced by a new one, never revised into acceptance.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import pathlib
 import sys
@@ -29,7 +37,32 @@ JS4 = ROOT.parent / "js4-plan-evidence-memory" / "evidence"
 BOARDS_IN_SCOPE = ("ashby:ramp", "lever:spotify")
 
 
-def main() -> int:
+PERSONA = json.loads(
+    (ROOT.parent / "js3-filter-tool-score" / "data" / "resume.persona.json").read_text()
+)
+
+
+def _location_passes_g4(location: str) -> bool:
+    """What `G4_location` would answer, asked directly rather than reached by accident.
+
+    Deliberately a re-statement of JS3's rule and not a call into it: JS3's version is
+    unreachable for these postings, so calling it would return the same empty answer
+    the pipeline already returned. The two must be kept in step by hand, and
+    tests/test_findings.py is what notices if they drift.
+    """
+    loc = (location or "").casefold()
+    if "remote" in loc and not PERSONA["remote_ok"]:
+        return False
+    return any(phrase in loc for phrase in PERSONA["locations_ok"])
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="build the proposal")
+    parser.add_argument("--narrow-to-locations-ok", action="store_true",
+                        help="keep only postings whose location passes the gate the "
+                             "pipeline never reached")
+    args = parser.parse_args(argv)
+
     decisions = json.loads((JS4 / "decisions.json").read_text())["decisions"]
     corpus = json.loads((JS4 / "corpus.json").read_text())
     observed_at = corpus["observed_at"]
@@ -59,6 +92,16 @@ def main() -> int:
 
     items.sort(key=lambda i: i["identity"])
 
+    dropped = []
+    if args.narrow_to_locations_ok:
+        kept = []
+        for item in items:
+            if _location_passes_g4(item["location"]):
+                kept.append(item)
+            else:
+                dropped.append(item)
+        items = kept
+
     gaps = fp.coverage_gaps(items)
     if gaps:
         sys.exit(f"proposal items carry unaccounted fields: {gaps}")
@@ -70,8 +113,23 @@ def main() -> int:
         "corpus_observed_at": observed_at,
         "source": "js4-plan-evidence-memory/evidence/decisions.json",
         "fingerprint_version": fp.FINGERPRINT_VERSION,
+        "narrowed": bool(args.narrow_to_locations_ok),
         "items": items,
     }
+    if args.narrow_to_locations_ok:
+        proposal["narrowing"] = {
+            "rule": "the location must contain a phrase from the persona's "
+                    "locations_ok; remote is a filter, not a bypass",
+            "why": "the pipeline never evaluated G4_location for any of these "
+                   "postings, because the inherited rule stops at the first failing "
+                   "gate and JS3's amendment A1 overrides the verdict when that gate "
+                   "is G3_job_family",
+            "dropped": [
+                {"identity": d["identity"], "title": d["title"],
+                 "location": d["location"]}
+                for d in dropped
+            ],
+        }
 
     text = json.dumps(proposal, indent=2, ensure_ascii=True) + "\n"
     out = ROOT / "proposal" / "proposal.json"
@@ -86,6 +144,12 @@ def main() -> int:
     print()
     print("  not fingerprinted at this version: "
           + ", ".join(sorted(fp.NOT_FINGERPRINTED)))
+    if dropped:
+        print()
+        print(f"  narrowed: {len(dropped)} dropped because the location gate the "
+              f"pipeline never reached would have refused them:")
+        for d in dropped:
+            print(f"    - {d['title']}  ({d['location']})")
     return 0
 
 

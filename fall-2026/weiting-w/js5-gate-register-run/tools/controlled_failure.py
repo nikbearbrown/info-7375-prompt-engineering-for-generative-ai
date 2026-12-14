@@ -33,8 +33,24 @@ from approval import gate  # noqa: E402
 from approval import rehash  # noqa: E402
 
 PROPOSAL = ROOT / "proposal" / "proposal.json"
-TARGET = "lever:186b763a-2a61-4563-8813-ff6b40c9c8a7"
-FROM, TO = "Stockholm", "New York, NY"
+
+#: The change is always to `location`, because that is the field APPROVAL.md §3.2 left
+#: outside the fingerprint. Which posting and which direction depends on what is
+#: actually in the proposal at the time, so that this runs against whatever the
+#: approver approved rather than against a proposal chosen to suit the demonstration.
+#: A posting inside the persona's locations is moved outside them, which is the
+#: direction that matters: it is the change a narrowing is supposed to prevent.
+ELSEWHERE = "Stockholm"
+HOME = "New York, NY"
+
+
+def _pick_target(items: list[dict]) -> tuple[str, str, str]:
+    """Return (identity, from, to) for the first item, by identity order."""
+    item = sorted(items, key=lambda i: i["identity"])[0]
+    current = item["location"]
+    target_to = HOME if ELSEWHERE.casefold() in (current or "").casefold() \
+        else ELSEWHERE
+    return item["identity"], current, target_to
 
 
 def _digests() -> tuple[str, str]:
@@ -107,24 +123,28 @@ def main() -> int:
 
     # --- 2. the change ---------------------------------------------------------------
     data = json.loads(PROPOSAL.read_text())
+    target, loc_from, loc_to = _pick_target(data["items"])
     changed = False
     for item in data["items"]:
-        if item["identity"] == TARGET:
-            assert item["location"] == FROM, \
-                f"expected {FROM!r}, found {item['location']!r}"
-            item["location"] = TO
+        if item["identity"] == target:
+            item["location"] = loc_to
             changed = True
-    if not changed:
-        sys.exit(f"{TARGET} is not in the proposal")
+    if not changed:                                          # pragma: no cover
+        sys.exit(f"{target} is not in the proposal")
     PROPOSAL.write_text(json.dumps(data, indent=2, ensure_ascii=True) + "\n")
 
     report += [
         "## 2. The change: one field, one posting",
         "",
-        f"`{TARGET}`'s `location`: **{FROM}** to **{TO}**. Nothing else was touched. "
-        "The score, the title, the board and the URL are all as they were, so the "
-        "posting still claims to be the same posting it was approved as, while now "
-        "claiming to be somewhere the persona can actually work.",
+        f"`{target}`'s `location`: **{loc_from}** to **{loc_to}**. Nothing else was "
+        "touched. The score, the title, the board and the URL are all as they were, "
+        "so the posting still claims to be the same posting it was approved as while "
+        "claiming to be somewhere else entirely.",
+        "",
+        "If this proposal was the narrowed one, that is the whole point: narrowing "
+        "dropped the postings outside the persona's locations, and a fingerprint "
+        "that does not cover `location` cannot tell that one of the survivors has "
+        "since been moved back out.",
         "",
     ]
 
