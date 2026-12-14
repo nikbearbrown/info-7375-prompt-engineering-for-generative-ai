@@ -82,3 +82,21 @@ Every live step and every gate decision needs the student's approval, given in t
   - in a nearly empty environment.
   Each time the answer was "OAuth session expired and could not be refreshed". Anthropic's API and sign-in hosts were reachable. Signing in again is the student's to do.
 - Under D1's terms, a resume needs a new run ID and a new approval. This approval does not cover it.
+
+## 2026-12-14 · D1's rerun: 2026-12-14-dev-2
+
+**Asked.** D1 stopped at its first call because the `claude` command's sign-in had expired (above). The student signed in again by 11:41 EST. Claude Code checked the sign-in at no cost at 11:40:29 and 11:41:56 EST: a request naming a model that does not exist got a 404 for the model, at a cost of 0. Claude Code then asked: "Do you approve rerun 2026-12-14-dev-2? Claude Opus 5.5 would read the 30 development postings, using at most 119 calls (120 in total with D1's failed one) and no lookups, and I'd score the results against your committed labels. Please answer in your own words, because I'll commit them exactly as you write them." After the student ran `claude auth status`, it asked again and listed the points the answer should cover: the run ID, the 30 development postings read by Claude Opus 5.5, at most 119 calls, no lookups, and scoring against the committed labels.
+
+**The student's reply**, received by 14:20 EST on 2026-12-14, word for word:
+
+> I approve rerun 2026-12-14-dev-2. Use Claude Opus 5.5 for the 30 development postings, with zero lookups and a cap of 119 calls. Including D1’s failed call, the combined cap is 120. Score the rerun against the committed labels.
+
+**What the reply covers.**
+- One live run: run ID `2026-12-14-dev-2`, the 30 development postings, Claude Opus 5.5, at most 119 calls, and no lookups. With D1's one failed call, that makes at most 120, D1's approved number. The command is `--approve 2026-12-14-dev-2:119`, with no `--lookups` (it defaults to 0).
+- Scoring against the committed labels: `labels/labels.tsv`, `8d8d0366`.
+- The run is D1's run as [REQUEST-D1.md](REQUEST-D1.md) describes it, with the run ID and the call cap changed. No code or prompt has changed since D1 ran on `8f7b31c1`; the commits since then add only D1's record.
+- It does not cover any of these:
+  - another resume or rerun;
+  - a rerun after a prompt change;
+  - the held-out postings;
+  - any lookup.
