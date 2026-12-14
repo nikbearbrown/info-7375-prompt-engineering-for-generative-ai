@@ -174,7 +174,7 @@ CLAIMS = [
      ["gate-log/4aae4cb3bfe7fccc-2026-12-13T07-45-17Z-release-live.json"], c_fresh_live, "Omkar (approver)", "'live' = the endpoint answered 200 for that id at that time, not that anyone is hiring"),
     ("K4", "The stale proposal was REFUSED by the recheck: 3 of its 7 postings returned HTTP 404.", "README.md",
      ["gate-log/997d5430aa705849-2026-12-12T09-58-40Z-check-live.json", "gate-log/997d5430aa705849-2026-12-13T21-50-20Z-check-live.json"], c_stale_refused, "Omkar (reviews the recovery)", "a 404 can mean the employer moved ATS (Spotify), not that the job closed"),
-    ("K5", "Without the recheck, the same stale proposal was only DEFERRED: the expiry rule was fooled.", "README.md",
+    ("K5", "On 2026-12-12, without the recheck, the same stale proposal was only DEFERRED: the expiry rule was fooled.", "README.md",
      ["gate-log/997d5430aa705849-2026-12-12T09-58-39Z-check.json"], c_stale_offline_deferred, "Claude Code (built the plant)", "the plant is one kind of staleness"),
     ("K6", "One changed posting changed the fingerprint, and the old yes did not carry.", "README.md",
      ["evidence/outputs/gate-demo.txt", "tests/test_gate.py"], c_fingerprint, "Omkar (approver)", "the edit was CONSTRUCTED; the decisions were CONSTRUCTED"),
@@ -199,6 +199,12 @@ CLAIMS = [
 # Orphans: claims that were in a draft and had no record. Removed, narrowed or marked pending; kept here so
 # the removal is visible.
 REMOVED = [
+    {"claim": "Without the recheck, the same stale proposal was only DEFERRED: the expiry rule was fooled.",
+     "was_in": "README 'Final report' and K5, 2026-12-12 to 2026-12-13 (Claude Code)",
+     "why": "found by a second TA-style review on 2026-12-14 UTC: the sentence had no date, but an offline check of 997d… today "
+            "REFUSES by A3-records (the builder changed at ~10:01Z on 2026-12-12) and A4 (expired), so it no longer shows the "
+            "recheck alone. The record (gate-log …09-58-39Z) is from 2026-12-12 only. Narrowed to that date.",
+     "status": "narrowed (the undated sentence had no record for any day but 2026-12-12)"},
     {"claim": "The real run skipped 99.4% of what it evaluated: 900 of 905 postings; 5 were proposed.",
      "was_in": "README 'Final report' and K2, 2026-12-12 to 2026-12-13 (Claude Code)",
      "why": "found by the TA-style review on 2026-12-13 (evidence/outputs/ta-review-subagent-2026-12-13T22-46Z.md, (a)2): "

@@ -1,5 +1,7 @@
 # REGISTER.md: the AI-use register for the job-search agent
 
+> **Read this first: anything pushed to GitHub is permanent.** This folder goes to a public course repository. Deleting a file later removes it from the tree, not from git history, and rewriting the shared repository's history is not Omkar's or Claude's to do (§1, 'Raw job-board responses'). Nothing personal is pushed: the persona is fictional and Omkar's real résumé, contacts and tracker stay on his machine. *(Moved to the top on 2026-12-13 by Claude Code, as Omkar asked in §7.)*
+
 Drafted by Claude Code on 2026-12-12 from the files in this folder. The data version is `register/register.json`, and `python3 -m js5.register check` validates its shape.
 
 The validator's status today is **`awaiting-acceptance`**:
@@ -61,7 +63,7 @@ The agent may never:
 8. **release** a list that the gate has not approved;
 9. **change its own config**, budgets, allow-list or approver list.
 
-Items 1–3 and 9 are **absent capabilities**: there is no code for them. Items 4, 7 and 8 are **coded boundaries** with tests. Items 5 and 6 are **design choices** that a person must keep. A prompt telling Claude "don't" is none of these.
+Items 1–3 are **absent capabilities**: there is no code for them. Items 4, 7, 8 and 9 are **coded boundaries** with tests (item 9: `js4/store.py` and `js5/store.py` refuse writes to `config/`, §2; corrected 2026-12-13, it was listed as absent). Items 5 and 6 are **design choices** that a person must keep. A prompt telling Claude "don't" is none of these.
 
 ## 4. People
 
