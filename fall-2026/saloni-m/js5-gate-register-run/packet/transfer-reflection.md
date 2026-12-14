@@ -26,13 +26,32 @@ disagreed once on a real (not simulated) posting, the design already refuses the
 
 ## Part B — mine
 
-SALONI-WRITES (each point needs a pointer to a record: a CLAIMS row, a file, a commit):
+Written by me on 2026-12-13.
 
-1. **The decision: ship / narrow / defer / stop**, for your own use of this agent tomorrow, and why.
-   (Name the condition and owner if you defer; name what you cut if you narrow.)
-2. **What you add that the packet could not show** (something only you know).
-3. **Why the evidence should be trusted**, citing graph rows, not Claude's confidence.
-4. **One task you will hand to an agent more readily after this work**, with the evidence behind it.
-5. **One task you will keep practising yourself**, and why it has to stay practised.
-6. **One decision that stays human**, whatever the evidence.
-7. **One sentence of restraint:** what this packet does not establish.
+**1. My decision for using this agent tomorrow**
+
+I would narrow its use to job discovery, initial filtering, evidence collection, and fresh liveness checks. I would not treat its shortlist as ready to act on without reviewing each posting myself. The three exported postings were live when checked (C15), but authorization and sponsorship were unstated for all three. The evaluation also recorded 13 leaks across 111 cases, including 8 synthetic cases (C6 and C8). Until those limitations are addressed and the sponsorship questions are clarified, I would use the agent to help organize opportunities, not to decide which ones Priya should pursue.
+
+**2. Something I add that the packet could not show**
+
+I can explain the judgment behind my refusals. I was not simply looking for jobs with an Applied AI title. I wanted roles where Priya's software engineering and AI application experience could translate into hands-on engineering work. I rejected roles that leaned too heavily toward solutions architecture, sales, specialized infrastructure, or requirements that appeared beyond her current experience. That judgment informed my decision to retain the engineering-centered roles through the `--only` process (APPROVAL §10 G4), but the records cannot fully capture how I weighed each role against Priya's profile.
+
+**3. Why I believe some of the evidence is trustworthy**
+
+I trust the evidence where it is tied to reproducible checks and traceable records, rather than relying on an agent's confidence. The live-run counts are documented in C1–C4; C9 records that all 10 known-dead postings returned 404; and C12–C13 support the fingerprint and approval-integrity checks. In the controlled-failure exercise, my prediction was committed before the failure casebook was recorded, which gives the exercise a traceable sequence rather than a prediction written after seeing the result. The separate Claude review also produced a recorded set of 12 findings that I assessed rather than accepting without question. These records support specific claims about what was tested and observed, but they do not establish that the system is error-free.
+
+**4. One task I would now hand to an agent more readily**
+
+I would be more comfortable delegating mechanical checks of whether a posting is still live at the time it is used. C9 showed that the liveness check detected all 10 known-dead postings, and C15 records that the three recovery postings were live when exported. The A9 check also stopped the earlier batch when the simulated closure was detected. I would still want the check to use fresh evidence and fail safely when a posting cannot be verified.
+
+**5. One task I will keep practising myself**
+
+I will keep practising the judgment of whether a role is genuinely a good fit for Priya, rather than relying on titles or keyword matches. The evaluation's five real leaks were customer-facing Applied AI roles (APPROVAL §11), which shows why a role can look relevant to an automated filter but still be a poor match for the candidate's actual experience and preferences. I also need to keep practising how I interpret sponsorship language, because wording such as "case by case" cannot safely be treated as confirmation that sponsorship is available (REGISTER §5).
+
+**6. One decision that stays human, whatever the evidence**
+
+The final decision to approve a posting for further action, and especially the decision to apply, must remain mine. C16 records my approval, but the audit's R10 finding makes clear that a typed `--by` value is not authenticated proof of identity. Immigration and sponsorship decisions also require confirmation from the employer and appropriate qualified resources. The agent can surface evidence and uncertainty, but it cannot take responsibility for those decisions.
+
+**7. What this packet does not establish**
+
+This packet does not establish that any shortlisted role is worth Priya's time, that she meets every employer requirement, that an employer will sponsor her, or that every item was independently read and assessed by me (C17 remains unsupported).
