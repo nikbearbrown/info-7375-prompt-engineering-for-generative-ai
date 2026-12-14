@@ -6,7 +6,7 @@ Each change to the reader's prompt (`fineprint/prompt.py`) gets a new `PROMPT_VE
 |---|---|---|---|
 | fp-1 | `6abaa9408df8589a0f4944ca8e2fd5e51cb81cd761069721cbcafa1a0eba6a81` | The first version (plan Task 6) | Run `2026-12-14-dev-2`, D1's rerun (`eval/DEV-1.md`): **FAIL** by rule 10. Agreement 13 of 18, with 17 needed. Unsupported clearances 3 (L29, L36, L42). False exclusions 0 |
 | fp-2 | `01eada6c79bf40ecf7e5607f7b724d98cf20e0084c530c5dd530a6c8e4df4631` | One line after the strengths (below), commit `428c76e9` | Run `2026-12-14-dev-3`, D2 (`eval/DEV-2.md`): **FAIL** by rule 10. Agreement 16 of 18, with 17 needed. Unsupported clearances 0. False exclusions 0 |
-| fp-3 | `ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad` | Experience lines: a kind of experience without a number is recorded, and an amount without a number is abstained on (below), commit `948c7d9b` | Run `2026-12-14-dev-4`, D3 (`eval/DEV-3.md`): every line checked passes. Agreement 17 of 18, with 17 needed. Unsupported clearances 0. False exclusions 0. The deliberate failure cases are not checked yet |
+| fp-3 | `ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad` | Experience lines: a kind of experience without a number is recorded, and an amount without a number is abstained on (below), commit `948c7d9b` | Run `2026-12-14-dev-4`, D3 (`eval/DEV-3.md`): every line checked passes. Agreement 17 of 18, with 17 needed. Unsupported clearances 0. False exclusions 0. The deliberate failure cases are not checked yet. **Frozen** for the held-out run (below) |
 
 ## fp-2, 2026-12-14
 
@@ -87,10 +87,31 @@ Nothing else in the prompt changed.
   - L06 went from needs a person to worth a look, as labelled. Claude recorded its experience line as required, with the field "building large-scale backend systems or infrastructure" and no years. Code found "infrastructure" in Alex's data infrastructure work, since "or" means any one part.
   - L37 went from needs a person to worth a look. The student labelled it needs a person, so the row is not scored. Claude recorded its experience and education lines from the posting's "Preferred qualifications" list, which by rule 3 can never rule Alex out. The student's label rests on the hands-on test work under "You might thrive in this role if you", where no line uses the word "experience", and Claude recorded nothing from those lines for experience. In D2, Claude abstained on the preferred experience line, so L37 went to a person.
 - Experience records with a field and no years: 6. L05, L22, L41 and L50 went to a person by answer 2c. L06 and L37 came out worth a look.
-- Amount without a number: Claude abstained on each such line ("strong", "significant", "deep", "demonstrated track record": L14, L15, L34, L39, L47), so no record needed the code's flag.
+- Amount without a number: no experience record came from a line that pairs an amount word with experience and gives no number, so the code's flag had nothing to catch.
+  - Claude abstained on experience in L14, L15, L34, L39 and L47, whose experience lines ask for an amount ("strong", "significant", "deep", "demonstrated track record").
+  - Seven other postings have such a line: L17, L24, L25, L30, L32, L36 and L56. In each, Claude took its experience record from another line.
+  - Corrected at 17:53 EST: the first wording of this line (commit `9fe4f9a3`) said Claude abstained on each such line. A scan of the saved replies, which printed no posting text, found the seven.
 - Misreads: 6, against 4. The new ones are L37 experience (preferred, labelled required) and L38 experience (either_or, labelled required); neither changes a scored decision.
 - Abstentions where the label states a requirement: 8, against 15.
 
 **What it leaves.**
 - L60 still goes to a person: the posting gives "Dublin" and no country.
 - L37 shows a gap fp-3 opens. When a posting's only explicit experience lines are preferences, a posting the student would send to a person can now come out worth a look. On the held-out postings, a case like it that the student labelled ruled out would count as an unsupported clearance.
+
+## Frozen: fp-3, 2026-12-14
+
+**The student's answer.** After D3, Claude Code recommended freezing fp-3 and asked: *Should I freeze prompt fp-3 for the held-out run?* The student answered "Freeze fp-3" (received by 17:47:49 EST).
+
+**Frozen** at 17:49 EST. The command was `python3 -B -m fineprint freeze-prompt --out eval/frozen-prompt.json`; its console is in `evidence/live/2026-12-14-freeze-prompt-console.txt`.
+- `eval/frozen-prompt.json` names fp-3, SHA-256 `ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad`.
+- A held-out run is refused unless that file matches the prompt as it is then (`fineprint/run.py`, `_check_frozen_prompt`).
+- Nothing under `fineprint/`, `tests/` or `scripts/` has changed since fp-3's commit `948c7d9b`, whose tests passed on four Pythons.
+
+**Known before the freeze, and carried into the held-out run:**
+- The L37 gap above.
+- L60's kind of posting ("Dublin", no country) goes to a person.
+- Two of Claude Code's readings that the student has not ruled on:
+  - fp-2's check: when Alex meets a record marked preferred without rule 3's words, nothing changes.
+  - fp-3's check: "deep" before "learning", "neural" or "reinforcement" names a technique, not an amount.
+
+The held-out postings are read once, with this prompt (Phase 2 plan, "Runs", step 5).
