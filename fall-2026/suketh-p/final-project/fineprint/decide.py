@@ -25,7 +25,10 @@ Then, in this order:
   4. otherwise -> worth a look.
 
 Preferences never rule Alex out (rule 3): preferred and not_stated records, and a required or
-either_or record carrying FLAG_PREFERRED, are compared for the reasons only. A non-US location record carrying
+either_or record carrying FLAG_PREFERRED, are compared for the reasons only. One exception, since the
+development run (2026-12-14, the student's "Yes, make both"): a preferred record carrying
+FLAG_UNWORDED_PREFERENCE, with none of rule 3's words around it, is compared as if it were required,
+and a result other than "meets" is unclear, so it can never clear Alex. A non-US location record carrying
 FLAG_US_LISTED is unclear, not a failure. An abstention "not stated" adds nothing; for sponsorship,
 silence is rule 5's sentence, flagged ("worth a look" can stand, and the gate asks the student to
 acknowledge it); any other abstention reason is flagged and unclear (rule 9). A category in neither
@@ -52,7 +55,7 @@ import json
 import re
 from pathlib import Path
 
-from fineprint.checks import FLAG_PREFERRED, FLAG_US_LISTED
+from fineprint.checks import FLAG_PREFERRED, FLAG_UNWORDED_PREFERENCE, FLAG_US_LISTED
 from fineprint.tools import CATEGORIES, NOT_STATED
 from jobwatch.evidence import CANNOT_TELL_SPONSORSHIP
 from jobwatch.normalize import tokens
@@ -443,6 +446,11 @@ def decide(resolved, background, *, unresolved=(), ended_by="resolved", field_ru
         flags += [flag for flag in item.get("flags") or () if isinstance(flag, str)]
         status, words, extra = _compare(category, item, background, resolved, field_rules, ml_or_data_role)
         if _is_preference(item):
+            if FLAG_UNWORDED_PREFERENCE in (item.get("flags") or ()) and status != MEETS:
+                flags += extra
+                lines[UNCLEAR].append(f"{category}: unclear: recorded as preferred without rule 3's wording, and "
+                                      f"code's comparison says {status}: {words}{_quoted(item)} (rule 3)")
+                continue
             strength = item.get("strength")
             why = (f"preferred wording recorded as {strength}" if strength in ("required", "either_or")
                    else f"recorded as {strength}")

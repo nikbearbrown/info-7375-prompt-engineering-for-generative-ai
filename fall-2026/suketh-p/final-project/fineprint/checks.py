@@ -22,6 +22,12 @@ A record that passes may still carry flags, for decide (fineprint/decide.py) to 
   Until Task 14's recovery (2026-12-14), RULE3_WORDS was "preferred" alone, so a "Nice to have"
   heading slipped past it, as the student's premortem predicted (runs/2026-12-14-cf-1). The other
   words are the student's, added after that failure was recorded (CONTRACT.md, "Rule 3's words").
+- The other direction of rule 3: a preferred record gets FLAG_UNWORDED_PREFERENCE when none of
+  RULE3_WORDS is in its quote's sentence or in the nearest heading above it. The development run
+  (runs/2026-12-14-dev-2, eval/DEV-1.md) showed why: Claude recorded experience lines as preferred
+  under "You might thrive in this role if you:", and decide let those preferences clear Alex. The
+  student chose this check on 2026-12-14 ("Yes, make both"). A quote whose block cannot be found
+  counts as unworded, so a false alarm only sends the posting to a person.
 - A non-US location record gets FLAG_US_LISTED when the posting's location field names a US place
   (the main session's review of the plan, focus 6): INTERFACE.md's country is one value, so a
   reply could quote the London half of "San Francisco, CA; London, UK". A false alarm only sends
@@ -38,6 +44,7 @@ from jobwatch.location import US_STATES
 
 FLAG_PREFERRED = "preferred wording recorded as a requirement"
 FLAG_US_LISTED = "location: recorded non-US, but the location field names a US place"
+FLAG_UNWORDED_PREFERENCE = "recorded as preferred without rule 3's wording"      # since 2026-12-14
 RULE3_WORDS = ("preferred", "nice to have", "nice-to-have", "nice to haves", "nice-to-haves")   # since 2026-12-14
 
 NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
@@ -113,6 +120,8 @@ def check_record(record, posting):
     flags = []
     if record["strength"] in ("required", "either_or") and rule3_wording(markup, record["quote"]):
         flags.append(FLAG_PREFERRED)
+    if record["strength"] == "preferred" and not rule3_wording(markup, record["quote"]):
+        flags.append(FLAG_UNWORDED_PREFERENCE)
     if (record["category"] == "location" and record["value"].get("country") == "non-US"
             and us_place_in(posting.get("location"))):
         flags.append(FLAG_US_LISTED)

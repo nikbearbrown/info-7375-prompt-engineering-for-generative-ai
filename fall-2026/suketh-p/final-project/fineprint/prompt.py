@@ -24,6 +24,10 @@ so the heading a line sits under ("Nice to have", "Minimum qualifications") stay
 blocks joined with single spaces are exactly jobwatch.evidence.plain(), the text the quote check
 reads, and the check collapses whitespace, so a quote copied across lines is still found.
 
+fp-2 (2026-12-14) adds one line after the strengths: a heading that describes the applicant the team
+hopes for is not a preference. The development run on fp-1 (eval/DEV-1.md) read the lines under such
+headings as preferences; the student chose this line on 2026-12-14 ("Yes, make both").
+
 version_sha256() is the SHA-256 of system_prompt(), USER_TEMPLATE and one SIMULATED example
 rendered by user_prompt() with every kind of feedback line. The example is Claude Code's addition
 to the plan, so that a change to how feedback is written changes the hash too."""
@@ -35,7 +39,7 @@ from fineprint.text import blocks
 from fineprint.tools import CATEGORIES, NOT_STATED, REQUIRED_VALUE_KEYS, STRENGTHS, VALUE_KEYS
 from jobwatch.evidence import CANNOT_TELL_SPONSORSHIP, plain
 
-PROMPT_VERSION = "fp-1"
+PROMPT_VERSION = "fp-2"
 START, END = "<<<POSTING", "POSTING>>>"
 _BROKEN = {START: "<<< POSTING", END: "POSTING >>>"}
 
@@ -167,6 +171,9 @@ def system_prompt():
         '- source_field: the field the quote comes from: "title", "location" or "description".',
         "- strength: how the posting states it:",
         *(f'  - "{name}": {meaning}{"." if name == last else ";"}' for name, meaning in strengths.items()),
+        '  A heading that describes the applicant the team hopes for, such as "You might thrive in this role if you" '
+        'or "Your background might look something like", is not a preference: record its lines as "required", or as '
+        '"either_or" when they offer alternatives.',
         '- alternatives: for "either_or" only, a list of at least two paths, each an object with any of the keys '
         'degree, field, years and basis (as for education and experience below), for example [{"degree": "MS", '
         '"years": 2}, {"degree": "PhD"}]; otherwise [].',

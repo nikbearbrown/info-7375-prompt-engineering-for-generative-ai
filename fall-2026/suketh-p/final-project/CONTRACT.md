@@ -14,6 +14,10 @@ Rule 2 as first written is in commit `bdaab510`.
 
 Rule 3 as first written is in commit `bdaab510`.
 
+**Rule 3's other direction (Claude Code, 2026-12-14).** Rule 3's words are unchanged. The development run on prompt fp-1 (`runs/2026-12-14-dev-2`, scored in `eval/DEV-1.md`, commit `e453fe54`) cleared Alex for L29, L36 and L42. Claude recorded their experience lines as preferred under headings with none of rule 3's words (“You might thrive in this role if you:”, “Your background might look something like:”), and code never lets a preference rule Alex out. Claude Code proposed two fixes: a prompt line (fp-2) saying such a heading is not a preference, and a code check under which a line marked preferred without rule 3's words cannot make a posting worth a look. It asked, in the app's reply box with two buttons, "Yes, make both" and "Prompt line only": *Should I make both fixes: the new prompt line (fp-2) and the code check?* The student answered "Yes, make both" (received by 14:32 EST).
+- How code applies it (`checks.FLAG_UNWORDED_PREFERENCE`, `decide.decide`): such a record is compared as if it were required. If code's comparison says it does not meet Alex's background, or is unclear, the posting needs a person, unless another category rules Alex out.
+- Claude Code's reading, where the question left a choice: when Alex meets the line, how it was marked changes nothing, so the posting is not sent to a person for it. The flag still shows.
+
 ## My rules for Fine Print
 
 1. What can rule Alex out. Use explicit requirements for relevant experience, degree or field of study, graduation window, work authorisation, citizenship, clearance, sponsorship, location and start date.
