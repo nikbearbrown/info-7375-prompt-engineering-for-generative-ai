@@ -341,6 +341,36 @@ class ReadingTest(RunTestCase):
         self.assertEqual(state.result_for("greenhouse/simulated", "103", "development")["result_path"],
                          "runs/R2/results/L04.json")
 
+    def test_a_changed_prompt_reads_the_development_split_again(self):
+        # Tuning happens on the development set (DESIGN 5.4), so a posting read with another prompt is
+        # read again with the new one.
+        self.project.run("R1", transport=FakeClaude())
+        claude = FakeClaude()
+        with mock.patch.object(prompt, "USER_TEMPLATE", prompt.USER_TEMPLATE.replace("Read the posting", "Read it")):
+            result = self.project.run("R2", transport=claude)
+        self.assertEqual(result["exit"], "finished", result["reason"])
+        self.assertEqual(claude.titles, [TITLES[label_id] for label_id in DEVELOPMENT])
+        self.assertEqual(self.statuses(result), {label_id: "read" for label_id in DEVELOPMENT})
+        state = State.load(self.root / "state" / "fineprint.json")
+        self.assertEqual(state.result_for("greenhouse/simulated", "101", "development")["run_id"], "R2")
+        start = json.loads((self.root / "runs" / "R2" / "trace.jsonl").read_text(encoding="utf-8").splitlines()[0])
+        self.assertEqual(start["read_again"], {label_id: "R1" for label_id in DEVELOPMENT})
+
+    def test_a_held_out_result_stands_whatever_the_prompt(self):
+        self.project.write("eval/frozen-prompt.json", json.dumps({"version": prompt.PROMPT_VERSION,
+                                                                  "sha256": prompt.version_sha256()}))
+        self.assertEqual(self.project.run("H1", "held-out", approval="H1:1", transport=FakeClaude())["exit"],
+                         "budget-exhausted")
+        # The frozen prompt replaced after the fact: the held-out posting read with the old one is not read again.
+        claude = FakeClaude()
+        with mock.patch.object(prompt, "USER_TEMPLATE", prompt.USER_TEMPLATE.replace("Read the posting", "Read it")):
+            self.project.write("eval/frozen-prompt.json", json.dumps({"version": prompt.PROMPT_VERSION,
+                                                                      "sha256": prompt.version_sha256()}))
+            result = self.project.run("H2", "held-out", approval="H2:10", transport=claude)
+        self.assertEqual(result["exit"], "finished", result["reason"])
+        self.assertEqual(claude.titles, [TITLES["L05"]])
+        self.assertEqual(self.statuses(result), {"L02": "carried", "L05": "read"})
+
     def test_writes_only_the_run_folder_and_state(self):
         before = self.project.files()
         self.project.run("R1", transport=FakeClaude())
