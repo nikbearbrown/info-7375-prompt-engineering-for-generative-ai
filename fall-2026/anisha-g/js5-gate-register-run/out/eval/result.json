@@ -1,0 +1,257 @@
+{
+ "run": "dec13",
+ "labels_sha256": "f700a687891acb0226fbd5af18337daa1a4711948fb247d6ca5c556b7ca7a7b3",
+ "n": 20,
+ "agent_skip": 17,
+ "agent_skip_rate": 0.85,
+ "my_skip": 18,
+ "my_skip_rate": 0.9,
+ "agree": 17,
+ "agent_kept_but_I_must_skip": [
+  {
+   "n": 15,
+   "id": "greenhouse:datadog:8267437",
+   "title": "FP&A Analyst, Cloud Finance",
+   "my_reason": "WRONG TITLE",
+   "agent": "filter v1.2 kept (score 7; failed rules: none)"
+  },
+  {
+   "n": 16,
+   "id": "greenhouse:datadog:8204554",
+   "title": "FP&A Analyst R&D",
+   "my_reason": "WRONG TITLE",
+   "agent": "filter v1.2 kept (score 5; failed rules: none)"
+  }
+ ],
+ "agent_skipped_but_I_would_keep": [
+  {
+   "n": 20,
+   "id": "greenhouse:stripe:8430938",
+   "title": "Analytics Engineer",
+   "my_reason": "MATCHED",
+   "agent": "filter v1.2 rejected (score 5; failed rules: ['R1b', 'R4'])"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "id": "greenhouse:datadog:7728298",
+   "title": "People Solutions Coordinator (NYC)",
+   "location": "—",
+   "listed": "NOT listed today; its own URL returned 404 on 2026-12-13",
+   "must_skip": true,
+   "my_reason": "DEAD",
+   "agent": "skip",
+   "why": "not in today's list; direct GET 404 (gone) at 2026-12-14T02:25:18+05:30"
+  },
+  {
+   "n": 2,
+   "id": "lever:palantir:12d13a31-5764-4678-8835-809f0deae49b",
+   "title": "Industrial Security Specialist",
+   "location": "—",
+   "listed": "NOT listed today; its own URL returned 404 on 2026-12-13",
+   "must_skip": true,
+   "my_reason": "DEAD",
+   "agent": "skip",
+   "why": "not in today's list; direct GET 404 (gone) at 2026-12-14T02:24:57+05:30"
+  },
+  {
+   "n": 3,
+   "id": "greenhouse:stripe:8194287",
+   "title": "Data Analyst, Intern",
+   "location": "Toronto",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG LOCATION",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 5; failed rules: ['R5'])"
+  },
+  {
+   "n": 4,
+   "id": "greenhouse:lyft:8880066002",
+   "title": "Operations Associate - Flexdrive",
+   "location": "Philadelphia, PA",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG TITLE",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 0; failed rules: ['R1', 'R3'])"
+  },
+  {
+   "n": 5,
+   "id": "greenhouse:stripe:7456167",
+   "title": "Credit Risk Operations Analyst (CDMX)",
+   "location": "Mexico City",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG LOCATION",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 5; failed rules: ['R5'])"
+  },
+  {
+   "n": 6,
+   "id": "greenhouse:lyft:8971624002",
+   "title": "Data Engineer - Corporate Data, Analytics & AI",
+   "location": "Toronto, Canada",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG LOCATION",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 6; failed rules: ['R1b', 'R5'])"
+  },
+  {
+   "n": 7,
+   "id": "greenhouse:stripe:8194291",
+   "title": "Data Analyst, Intern",
+   "location": "New York, Seattle, South San Francisco HQ",
+   "listed": "listed today",
+   "must_skip": false,
+   "my_reason": "MATCHES",
+   "agent": "keep",
+   "why": "filter v1.2 kept (score 5; failed rules: none)"
+  },
+  {
+   "n": 8,
+   "id": "greenhouse:stripe:7685460",
+   "title": "Fraud Operations Team Lead",
+   "location": "Mexico City",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG LOCATION",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score -6; failed rules: ['R1', 'R2', 'R3', 'R4', 'R5'])"
+  },
+  {
+   "n": 9,
+   "id": "greenhouse:stripe:8186442",
+   "title": "Financial Data Analyst Intern, Technical Operations",
+   "location": "Singapore",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG LOCATION",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 5; failed rules: ['R5'])"
+  },
+  {
+   "n": 10,
+   "id": "greenhouse:datadog:8263113",
+   "title": "Compensation Specialist",
+   "location": "New York, New York, USA",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG TITLE",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 5; failed rules: ['R1'])"
+  },
+  {
+   "n": 11,
+   "id": "greenhouse:stripe:8199593",
+   "title": "Product Manager, Card Networks",
+   "location": "Singapore",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG LOCATION",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score -5; failed rules: ['R1', 'R2', 'R3', 'R4', 'R5'])"
+  },
+  {
+   "n": 12,
+   "id": "greenhouse:datadog:7452669",
+   "title": "Commercial Sales Engineer - Boston",
+   "location": "—",
+   "listed": "NOT listed today; its own URL returned 404 on 2026-12-13",
+   "must_skip": true,
+   "my_reason": "DEAD",
+   "agent": "skip",
+   "why": "not in today's list; direct GET 404 (gone) at 2026-12-14T02:24:59+05:30"
+  },
+  {
+   "n": 13,
+   "id": "greenhouse:stripe:8268059",
+   "title": "Staff Product Designer, Checkout",
+   "location": "US / Canada",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG TITLE",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score -6; failed rules: ['R1', 'R2', 'R3', 'R4'])"
+  },
+  {
+   "n": 14,
+   "id": "greenhouse:lyft:8903751002",
+   "title": "Coordonnateur des appels d'offres",
+   "location": "Montreal, Canada",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG LOCATION",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 1; failed rules: ['R1', 'R3', 'R5'])"
+  },
+  {
+   "n": 15,
+   "id": "greenhouse:datadog:8267437",
+   "title": "FP&A Analyst, Cloud Finance",
+   "location": "New York, New York, USA",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG TITLE",
+   "agent": "keep",
+   "why": "filter v1.2 kept (score 7; failed rules: none)"
+  },
+  {
+   "n": 16,
+   "id": "greenhouse:datadog:8204554",
+   "title": "FP&A Analyst R&D",
+   "location": "New York, New York, USA",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG TITLE",
+   "agent": "keep",
+   "why": "filter v1.2 kept (score 5; failed rules: none)"
+  },
+  {
+   "n": 17,
+   "id": "greenhouse:stripe:8324207",
+   "title": "Processing Cost Analyst",
+   "location": "IN-Bengaluru",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG LOCATION",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 8; failed rules: ['R5'])"
+  },
+  {
+   "n": 18,
+   "id": "greenhouse:stripe:8401662",
+   "title": "Accounting Analyst",
+   "location": "Bengaluru",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG LOCATION",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 5; failed rules: ['R4', 'R5'])"
+  },
+  {
+   "n": 19,
+   "id": "greenhouse:lyft:8734166002",
+   "title": "Workforce Management (WFM) Forecasting Analyst",
+   "location": "Toronto, Canada",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "WRONG LOCATION",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 5; failed rules: ['R5'])"
+  },
+  {
+   "n": 20,
+   "id": "greenhouse:stripe:8430938",
+   "title": "Analytics Engineer",
+   "location": "New York or San Francisco",
+   "listed": "listed today",
+   "must_skip": false,
+   "my_reason": "MATCHED",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 5; failed rules: ['R1b', 'R4'])"
+  }
+ ]
+}

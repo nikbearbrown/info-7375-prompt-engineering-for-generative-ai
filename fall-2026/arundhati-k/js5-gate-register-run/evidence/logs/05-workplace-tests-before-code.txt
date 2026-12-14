@@ -1,0 +1,7 @@
+# 2026-12-11 14:36 EST — tests/test_workplace.py BEFORE jsagent5/workplace.py exists (expected to fail)
+$ python3 -m unittest tests.test_workplace
+ImportError: Failed to import test module: test_workplace
+ImportError: cannot import name 'workplace' from 'jsagent5' (./jsagent5/__init__.py)
+Ran 1 test in 0.000s
+FAILED (errors=1)
+exit=1

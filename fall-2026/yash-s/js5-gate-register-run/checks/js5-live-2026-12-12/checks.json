@@ -1,0 +1,154 @@
+{
+ "run": "js5-live-2026-12-12",
+ "checked_at": "2026-12-13T00:25:01Z",
+ "result": "passed",
+ "problems": [],
+ "workers": {
+  "anthropic": {
+   "status": "finished",
+   "recomputed": {
+    "postings": 718,
+    "new": 98,
+    "reappeared": 5,
+    "still_listed": 615,
+    "not_listed": 52,
+    "listed_in_memory": 667
+   },
+   "field_claims_checked": 604,
+   "negative_claims": {
+    "checked": 111,
+    "holds": 108,
+    "unverified": 3,
+    "contradicted": 0,
+    "unverified_cases": [
+     {
+      "posting_key": "anthropic:5486491008",
+      "type": "remote",
+      "reason": "the title or description mentions 'remote', which may not be about this role",
+      "excerpt": "1, 250 GBP annually [no opportunity for OT] Location: Fully remote position Duration: 12-month contract with potential for ext"
+     },
+     {
+      "posting_key": "anthropic:5500029008",
+      "type": "remote",
+      "reason": "the title or description mentions 'remote', which may not be about this role",
+      "excerpt": "ience the office Communicate clearly and proactively with a remote manager and global team across time zones Are comfortable w"
+     },
+     {
+      "posting_key": "anthropic:5504201008",
+      "type": "remote",
+      "reason": "the title or description mentions 'remote', which may not be about this role",
+      "excerpt": "when needed Help suppliers build digital twins that give us remote access to FAT and, over time, to stored results from every "
+     }
+    ],
+    "contradicted_cases": []
+   },
+   "lookups_checked": 10,
+   "postings_version_started": 5,
+   "memory_versions_written": [
+    7
+   ],
+   "notes_versions_written": [
+    7
+   ]
+  },
+  "openai": {
+   "status": "finished",
+   "recomputed": {
+    "postings": 904,
+    "new": 73,
+    "reappeared": 3,
+    "still_listed": 828,
+    "not_listed": 56,
+    "listed_in_memory": 884
+   },
+   "field_claims_checked": 360,
+   "negative_claims": {
+    "checked": 106,
+    "holds": 99,
+    "unverified": 7,
+    "contradicted": 0,
+    "unverified_cases": [
+     {
+      "posting_key": "openai:13aea5c2-b971-48a7-8e8a-c105afd6c2ef",
+      "type": "sponsorship",
+      "reason": "the description has wording that may concern visas or eligibility",
+      "excerpt": "ng startup, shutdown, synchronization, load sharing, import/export control, load shedding, black start, restoration and resynchronizat"
+     },
+     {
+      "posting_key": "openai:2911d81b-c78a-4ba0-bab2-04bc78560c98",
+      "type": "pay",
+      "reason": "the text has a currency amount that may not be this role's pay",
+      "excerpt": "ice and/or software-as-a-service Achieving revenue targets >$2M per year for more than 3 years Designing and executing com"
+     },
+     {
+      "posting_key": "openai:42adb9a6-d2c0-4cf6-b493-44adf04cbf73",
+      "type": "sponsorship",
+      "reason": "the description has wording that may concern visas or eligibility",
+      "excerpt": " public service and responsible AI adoption. Hold an active security clearance or are eligible to obtain one. About OpenAI OpenAI is an AI"
+     },
+     {
+      "posting_key": "openai:87ff0e5a-efd2-41a6-bf23-775c87730a6c",
+      "type": "pay",
+      "reason": "the text has a currency amount that may not be this role's pay",
+      "excerpt": "ice and/or software-as-a-service Achieving revenue targets >$2M per year for more than 3 years Designing and executing com"
+     },
+     {
+      "posting_key": "openai:9b921356-80ea-4513-a6ff-0227fec5f5b3",
+      "type": "pay",
+      "reason": "the text has a currency amount that may not be this role's pay",
+      "excerpt": "ice and/or software-as-a-service Achieving revenue targets >$2M per year for more than 3 years Designing and executing com"
+     },
+     {
+      "posting_key": "openai:ae81cdc5-29dc-4dce-ba23-6cd112fc2008",
+      "type": "pay",
+      "reason": "the text has a currency amount that may not be this role's pay",
+      "excerpt": "ice and/or software-as-a-service Achieving revenue targets >$2M per year for more than 3 years Designing and executing com"
+     },
+     {
+      "posting_key": "openai:d85faf51-0cdc-4538-8664-c0d215788b8c",
+      "type": "pay",
+      "reason": "the text has a currency amount that may not be this role's pay",
+      "excerpt": "ice and/or software-as-a-service Achieving revenue targets >$2M per year for more than 3 years Designing and executing com"
+     }
+    ],
+    "contradicted_cases": []
+   },
+   "lookups_checked": 0,
+   "postings_version_started": 5,
+   "memory_versions_written": [
+    6
+   ],
+   "notes_versions_written": [
+    6
+   ]
+  }
+ },
+ "memory_chain": {
+  "postings": {
+   "versions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "rejected_writes": 3
+  },
+  "notes": {
+   "versions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "rejected_writes": 3
+  }
+ },
+ "two_run_diff": "not requested",
+ "imports": "none of the agent's code"
+}

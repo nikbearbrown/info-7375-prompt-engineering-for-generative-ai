@@ -1,0 +1,23 @@
+The code L2 ran, recorded 2026-12-13T22:11:11Z just before the run, after commit d5c4a66e.
+Each line is a git blob hash (git hash-object). Some of these files were not committed yet; the final commit can be checked against these hashes with: git ls-tree -r <final commit> agent5 independent
+
+07c0322e1a3f95d70d2181a0cac2710eaf4d08cd  agent5/__init__.py
+219e4b4d54fa1150e0d1ce45ecccade1f2c74fd2  agent5/__main__.py
+1ec5571a8a4a77e93e2365da143158bc3d8fe76c  agent5/canon.py
+2b8d4aa614112c67c482d816895e21dcdf4505f1  agent5/drill.py
+900ed2e82ec159e3adaa26148ad58755658331ed  agent5/evalset.py
+55a9d404f417ca6c986c063977c0bf8d050e20b8  agent5/gate.py
+4d598adf567b8ef53a322fe821b95fa336ef05c1  agent5/paths.py
+227844fe2cb323ecd60c529b1a113b24102dedec  agent5/proposal.py
+186605425d2d3e611cf8a1b6fb7ce3d50d031122  agent5/release.py
+fefa79ddeabe2d595f979811cec29cda3cb7af55  agent5/review.py
+5551060b8c997f188db6893656dba450f4c33d63  agent5/triage.py
+1ff556c4bb5a24bdca63fe96f1a63d820ad3f7b7  independent/check_claims.py
+66dbf2521831bf9df3d217667026bb7d0a3aec76  independent/recheck_live.py
+
+MANIFEST.sha256 check of the 158 JS4 files:
+files not OK: 0
+
+Note added after L2 (Claude Code): independent/check_claims.py was changed after L2 to add claims C24 to C26, so its hash above no longer matches. L2 does not run it. No file in agent5/ or independent/recheck_live.py changed after L2.
+
+Note added 2026-12-14 00:35 UTC (Claude Code): after L2, PLAN.md A8 changed agent5/__main__.py, agent5/proposal.py, agent5/release.py and independent/recheck_live.py. The files L2 ran are kept in evidence/js5/l2-code/ (with .txt added to each name so they are never imported), and each hashes to the value above (C27). The sentence above that no file changed after L2 was true until A8.

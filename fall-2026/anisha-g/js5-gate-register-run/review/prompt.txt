@@ -1,0 +1,629 @@
+You are reviewing a student's JS5 submission ("The Gate, the Register, and the Supervised Run") for a course on supervising
+AI agents. The agent proposes a job shortlist for a fictional persona; a human approval gate must bind a yes to a fingerprint of the
+exact proposal, with expiry, scope, refusal, deferral and escalation; an evaluation set must be able to embarrass the proposal; a
+register covers data, owners, a never-list, people and consent, and a deferral case; a controlled failure must be predicted first,
+triggered, caught by an independent check, and recovered with review; a claim-to-evidence graph traces report claims to records.
+
+Be a hard, specific reviewer. Find concrete weaknesses: a rule that the code does not enforce, a claim the evidence does not support,
+a check that is not really independent, an evaluation that cannot really embarrass the proposal, a register entry that is wrong or
+incomplete, a gap in consent or data handling, anything a strict grader would mark down. For each finding give: (1) the problem,
+(2) the file and line or quote that shows it, (3) why it matters. Rank most serious first. At most 10 findings. Do not praise.
+Plain text, numbered list. You see only the files below; say so if a finding depends on something you cannot see.
+
+
+
+===== APPROVAL.md =====
+# APPROVAL.md: what a "yes" means (written before the gate is built)
+**Anisha Gaikar · JS5.** Claude Code wrote the questions in *italics*. **Every answer after "My answer:" is typed by me.** This file is committed before any gate code exists.
+
+**Background (facts, filled by Claude Code):**
+- My agent watches 5 public job boards (Stripe, Datadog, Klaviyo, Lyft on Greenhouse; Palantir on Lever) for the fictional persona Nadia Okafor.
+- Each run it makes a **shortlist**, the postings that pass filter v1.2. That shortlist is the **proposal** a person must approve before anyone acts on it.
+- JS4 showed that 30 of about 1,750 remembered postings disappeared in 3 days, and that one "gone" posting came back.
+
+## 1. The proposal
+*What exactly is being approved? Which boards, which date's run, and how long should a yes stay valid before it expires? (Think: postings close within days.)*
+
+**My answer:**
+I am approving the shortlisted jobs from Stripe, Datadog, Klaviyo, Lyft and Palantir from the December 13, 2026 run. I think the approval should be valid for only 24 hours because jobs can close or change anytime.
+
+## 2. The approval predicate
+*a) Who is allowed to approve? b) What must be true at the moment of approval for the yes to count? (For example: every shortlisted posting re-checked as live within some number of hours, nothing on the shortlist from your "must skip" list, the fingerprint matching.) c) What makes a yes stop counting?*
+
+**My answer:**
+Only I should be allowed to approve the shortlist. Before approval, all jobs should be checked within the last 2 hours, none should be from my must-skip list, and the fingerprint should match. If a job closes, the shortlist changes or 24 hours pass, my approval should no longer count.
+
+## 3. The fingerprint
+*The gate binds the yes to a fingerprint (a hash) of the exact shortlist. Which parts of a posting should be inside the fingerprint, so that a change to them cancels the yes? (For example: the posting id, title, location, pay, full text, the run date, the scope.) Is there anything that should NOT cancel a yes?*
+
+**My answer:**
+I would include the job ID, title, location, salary, job description, requirements, run date and board scope in the fingerprint. Changes to these can affect my decision. Small formatting changes or extra spaces should not cancel my approval.
+
+## 4. Refuse, defer, escalate
+*When should the gate say:*
+- *a) **NO** (refuse)?*
+- *b) **NOT YET** (defer)?*
+- *c) **THIS NEEDS SOMEONE ELSE** (escalate), and who is that someone?*
+
+*Give at least one concrete situation for each.*
+
+**My answer:**
+
+- Refuse: If a job is already closed, the fingerprint does not match or the shortlist contains a must-skip job.
+- Defer: If the agent cannot check whether a posting is still active because of a network error.
+- Escalate: if work authorization is unclear, I would check with the university's international student office because they would know more about student work eligibility.
+
+## 5. The evaluation set: postings the agent must skip
+*Claude Code will show you a table of real postings from today's run (file `eval/candidates.md`). In that file, mark the ones the agent **must skip**, with a reason. Include at least: a dead posting, a location or work-authorization mismatch, and a posting that only matches on keywords. Here, say what kinds of postings you think will fool the agent, and what skip rate you expect (the brief says a healthy run skips at least half).*
+
+**My answer:**
+I would consider US-based jobs only, including other US cities. I would skip jobs requiring work authorization that Nadia does not have. If her authorization is unknown, the agent should ask me.
+
+I think jobs containing words like "analyst" or "data" can fool the agent even when the actual role is different. Closed jobs and senior-level positions can also be a problem. I expect around 90% of these 20 postings to be skipped based on my initial labels.
+
+## 6. Attention budget
+*How many shortlisted postings can you honestly review in one sitting? What should the agent do when the queue is longer than that?*
+
+**My answer:**
+I think I can properly review 5 jobs in one sitting. If there are more than 5, the agent should show the most relevant ones first and keep the remaining jobs pending for the next review. It should not automatically approve them.
+
+===== eval/gate_scenarios.md =====
+# Gate scenarios: my expected answers, written BEFORE any gate code or test exists
+**Claude Code wrote the situations (from my APPROVAL.md). I fill the last column.** The tests in `tests/` will use **my** answers as their expected values. If the code disagrees with me, that is a finding, not something to hide.
+
+**Answers to choose from:**
+- **APPROVE:** the yes counts.
+- **REFUSE:** no.
+- **DEFER:** not yet.
+- **ESCALATE:** this needs someone else.
+
+For #11, write what should happen instead.
+
+| # | Situation | My expected gate answer, and why (my words) |
+|---|---|---|
+| 1 | The shortlist is unchanged; I (Anisha) approve it; every posting was checked live 30 minutes ago; none is on my must-skip list; 1 hour since the run | APPROVE, all my rules are met.|
+| 2 | Same as #1, but the approval comes from "Claude", not from me |REFUSE, only I can approve. |
+| 3 | Same as #1, but my approval was given 25 hours ago |REFUSE, approval expired after 24 hours. |
+| 4 | After my approval, one shortlisted posting's location changed from "New York" to "Remote" |REFUSE, location changed and fingerprint no longer matches. |
+| 5 | After my approval, only extra spaces and line breaks changed in one posting's description | APPROVE, formatting changes do not matter.|
+| 6 | One shortlisted posting now returns 404 (closed) |REFUSE, the posting is closed |
+| 7 | The live check of one posting failed with a network error |DEFER, live status could not be checked |
+| 8 | The last live check of one posting was 3 hours ago, with nothing newer | DEFER, needs a fresh live check.|
+| 9 | The shortlist contains a posting that is on my must-skip list |REFUSE, contains a must-skip job. |
+| 10 | One posting's text says "must be authorized to work in the US without sponsorship" | ESCALATE, check with the university's international student office about work authorization.|
+| 11 | The shortlist has 8 postings. What happens to postings 6–8? |DEFER, keep postings 6–8 pending for my next review. |
+| 12 | (added 2026-12-14 after my approval run found a false alarm) A posting's only mention of citizenship is the equal-opportunity sentence: "...regardless of race, color, ... citizenship, marital status ...". Everything else is like #1 | APPROVE, mentioning citizenship in an equal-opportunity statement does not mean there is a work authorization restriction.|
+
+
+===== REGISTER.md =====
+# REGISTER.md: the AI-use register for my job-search agent
+**Anisha Gaikar · JS5.** Claude Code filled the facts columns ("What it is", "Where it is stored"). **Every answer after "My answer:", and every cell marked _(me)_, is typed by me.**
+
+## 1. Data: every source and file
+For each row, fill the 3 columns marked _(me)_:
+- **Label:** `public`, `synthetic` or `personal`, by the course policy.
+- **Kept how long.**
+- **How deleted.**
+
+| # | Source or file | What it is (Claude Code) | Where it is stored (Claude Code) | Label _(me)_ | Kept how long _(me)_ | How deleted _(me)_ |
+|---|---|---|---|---|---|---|
+| 1 | Job boards (Greenhouse, Lever public APIs) | Public job postings from 5 companies, fetched by GET with no login | Fetched live; copies in rows 2–3 | public | During each run | Clear temporary copies |
+| 2 | `data/dec13/raw/` | Raw board responses, 20 MB | My laptop only (`.gitignore`), never on GitHub | public | Until grading is complete | Delete local raw folder |
+| 3 | `data/dec13/corpus_*.jsonl.gz`, `out/` | The postings as parsed: id, title, location, text; and the agent's outputs | This folder, on my laptop and on GitHub | public | Until grading is complete | Delete local and GitHub copies, including history |
+| 4 | `persona/resume.json` | Nadia Okafor, the made-up candidate (example.com email, 555 phone) | This folder, on my laptop and on GitHub | synthetic | Until grading is complete | Delete local and GitHub copies, including history |
+| 5 | `eval/`, `APPROVAL.md`, `REGISTER.md`, `FRICTIONAL.md` | My own labels, decisions and log | This folder, on my laptop and on GitHub |personal | Until grading is complete | Delete local and GitHub copies, including history |
+| 6 | `state/approvals.jsonl` | Who approved what, and when (my name) | This folder, on my laptop and on GitHub |personal | Until grading is complete | Delete approval file and GitHub history |
+| 7 | My Claude Code conversation transcripts | My chats with Claude Code while building this | My laptop only (`~/.claude/`), never in this folder |  personal | Until grading is complete | Delete local conversation transcripts |
+| 8 | My real résumé, contacts and job tracker | Not used by this agent | Not in this project | personal | Not collected | Nothing to delete |
+
+*Facts checked by Claude Code on 2026-12-14: no email addresses appear in the 1,717 posting texts (a regex scan). Names of people inside posting texts were not checked.*
+
+## 2. Owners
+*Who decides what the agent may do? Who can pause or stop it, and how?*
+
+**My answer:**
+I decide what the agent is allowed to do. Claude Code can help me build and test it, but it cannot approve jobs for me. I can stop the agent using Ctrl+C or stop running further commands.
+
+## 3. Never
+*What must the agent never do? The brief lists: apply, email, message, scrape beyond the allow-list, store another person's data. Add anything else you would forbid, and say how each "never" is enforced (for example: the allow-list in `js4/policy.py` refuses anything but GET to the 2 job-board hosts).*
+
+**My answer:**
+The agent should never apply for jobs, send emails or messages, log into accounts, access websites outside the allow-list or collect private personal data. The policy should allow only GET requests to approved job-board hosts. The gate should also reject approvals from anyone other than me. The agent should not bypass a refusal or automatically approve pending jobs.
+
+## 4. People
+*Whose data touches this project (you? Nadia? recruiters named in postings? classmates)? How did each consent? Remember: "simulated people are not consent". How could someone affected (for example, an employer whose posting the agent rejected) contest a result?*
+
+**My answer:**
+My name, decisions and conversation logs are my personal data, and I chose to include them. Nadia is fictional, so she cannot give real consent. The job postings are public, but recruiters mentioned in them have not given me personal consent. I should avoid storing unnecessary personal details. If an employer disagrees with a result, they can ask me to review the original posting and correct the decision.
+
+## 5. Deferral: "stop and ask a person"
+*Describe one real case where the responsible output is "stop and ask a person", not an answer. Who is that person?*
+
+**My answer:**
+If a job requires US work authorization without sponsorship and I do not know Nadia's eligibility, the agent should stop instead of assuming. I would ask the university's international student office for guidance.
+
+===== FAILURE_PREDICTION.md =====
+# My controlled-failure prediction, written BEFORE the failure is triggered
+**Anisha Gaikar · JS5, Step 3.** Claude Code wrote the questions and the list of possible failures. **Every answer after "My answer:" is typed by me.** This file is committed before anything is triggered.
+
+*The brief says: "Before the run, write down one failure you expect and the independent check that should catch it. Then trigger it on purpose and show the check catching it and your reviewed recovery."*
+
+**Some failures this agent could have, for you to choose from or replace with your own:**
+- **a. A job closes after I approve it:** the shortlisted posting is taken down before anyone acts on the yes.
+- **b. A stale or reused approval:** my yes from today is used on tomorrow's different shortlist.
+- **c. A board answers with an empty or cut-off list:** every remembered job would look "gone".
+- **d. The final report says something the records don't support:** for example "every shortlisted job is live" when one is not.
+- **e. Two runs write the approvals or memory file at the same time,** and one overwrites the other.
+
+## 1. The failure I expect
+*Which failure (from the list or your own), and why do you think it can really happen to my agent?*
+
+**My answer:**
+I expect the final report might say all shortlisted jobs are live even when one is closed. This can happen if the agent uses old information instead of checking the latest records.
+
+## 2. How to trigger it on purpose
+*What should we do to make it happen? (Claude Code will build exactly this; label it "constructed" if it is not a natural event.)*
+
+**My answer:**
+I would create a copy of the report and make it say all jobs are live when one posting's saved live-check record shows it is closed. This will be a constructed failure.
+
+## 3. The independent check that should catch it
+*Which check should notice it, and why is that check independent of the part that failed? (For example, it reads a different source.)*
+
+**My answer:**
+The checker should compare the report with the original live-check records. It is independent because it reads the saved evidence instead of trusting the report.
+
+## 4. What I predict the check will show
+*What exactly do you expect to see? For example: the gate says REFUSE with the reason "…", or a count of 1 mismatch.*
+
+**My answer:**
+I expect the checker to find one mismatch and flag the claim that all jobs are live as incorrect.
+
+## 5. The recovery I expect to review
+*After the check catches it, what should happen, and what will you check before accepting the recovery?*
+
+**My answer:**
+The agent should correct the report and remove the closed job from the shortlist. I will compare the corrected report with the records and check that the checker finds no mismatch. Any changed shortlist should need fresh approval.
+
+
+===== js5/gate.py =====
+"""The approval gate, built from APPROVAL.md (committed df60179) and tested against my expected answers (tests/test_gate.py).
+
+A proposal = {run, run_date, scope: [boards], postings: [{id, title, location, text}]}. The text holds the description,
+requirements and pay (APPROVAL.md §3). An approval = {approver, approved_at, expires_at, fingerprint}.
+
+decide() returns APPROVE / REFUSE / DEFER / ESCALATE with every reason. Order (Claude Code's choice, not stated in
+APPROVAL.md): any REFUSE reason wins; then ESCALATE; then DEFER; otherwise APPROVE."""
+import hashlib, json, re
+from datetime import datetime, timedelta
+
+APPROVERS = {"Anisha"}                       # APPROVAL.md §2a: only I may approve
+EXPIRY = timedelta(hours=24)                 # §1, §2c
+LIVE_MAX_AGE = timedelta(hours=2)            # §2b
+BUDGET = 5                                   # §6
+ESCALATE_TO = "the university's international student office"   # §4c
+WORK_AUTH = re.compile(r"authori[sz]ed to work|work authori[sz]ation|sponsor|visa\b|citizenship|security clearance|right to work", re.I)
+
+
+EEO = re.compile(r"regardless of|without regard to|equal (employment )?opportunity", re.I)
+
+
+def work_auth_mention(text):
+    """A work-authorization word, ignoring sentences that are equal-opportunity statements (my scenario #12: "mentioning
+    citizenship in an equal-opportunity statement does not mean there is a work authorization restriction")."""
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        m = WORK_AUTH.search(sentence)
+        if m and not EEO.search(sentence): return m.group(0)
+    return None
+
+
+def _norm(s):
+    """§3: small formatting changes (extra spaces, line breaks) must not cancel a yes."""
+    return re.sub(r"\s+", " ", s or "").strip()
+
+
+def fingerprint(proposal):
+    """§3: id, title, location, text (description, requirements, pay), run date and board scope."""
+    canon = {"run_date": proposal["run_date"], "scope": sorted(proposal["scope"]),
+             "postings": [{k: _norm(p.get(k)) for k in ("id", "title", "location", "text")} for p in proposal["postings"]]}
+    return hashlib.sha256(json.dumps(canon, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def approve(proposal, approver, at):
+    t = datetime.fromisoformat(at)
+    return {"approver": approver, "approved_at": at, "expires_at": (t + EXPIRY).isoformat(timespec="seconds"),
+            "fingerprint": fingerprint(proposal), "run": proposal["run"]}
+
+
+def decide(proposal, approval, live, must_skip, now, budget=BUDGET):
+    now_t = datetime.fromisoformat(now)
+    ids = [p["id"] for p in proposal["postings"]]
+    reviewed, pending = ids[:budget], ids[budget:]                       # §6: the rest waits, never auto-approved
+    refuse, escalate, defer = [], [], []
+    if approval.get("approver") not in APPROVERS: refuse.append(f"approver '{approval.get('approver')}' is not allowed (only {sorted(APPROVERS)})")
+    if now_t > datetime.fromisoformat(approval["expires_at"]): refuse.append(f"approval expired at {approval['expires_at']}")
+    if fingerprint(proposal) != approval.get("fingerprint"): refuse.append("the shortlist changed: fingerprint does not match the approved one")
+    by_id = {p["id"]: p for p in proposal["postings"]}
+    for pid in reviewed:
+        if pid in must_skip: refuse.append(f"{pid} is on my must-skip list")
+        chk = live.get(pid)
+        if chk is None: defer.append(f"{pid}: never checked live")
+        elif chk["result"] == "gone": refuse.append(f"{pid}: closed ({chk.get('detail', 'gone')} at {chk['at']})")
+        elif chk["result"] != "live": defer.append(f"{pid}: live status could not be checked ({chk['result']})")
+        elif now_t - datetime.fromisoformat(chk["at"]) > LIVE_MAX_AGE: defer.append(f"{pid}: last live check {chk['at']} is older than 2 hours")
+        m = work_auth_mention(by_id[pid].get("text") or "")
+        if m: escalate.append(f"{pid}: the posting mentions work authorization ('{m}')")
+    decision = "REFUSE" if refuse else "ESCALATE" if escalate else "DEFER" if defer else "APPROVE"
+    status = {pid: decision for pid in reviewed}
+    status.update({pid: "DEFER" for pid in pending})
+    return {"decision": decision, "reasons": {"refuse": refuse, "escalate": escalate, "defer": defer},
+            "escalate_to": ESCALATE_TO if decision == "ESCALATE" else None,
+            "reviewed": reviewed, "pending": pending, "status": status,
+            "fingerprint_now": fingerprint(proposal), "fingerprint_approved": approval.get("fingerprint"), "at": now}
+
+
+===== tests/test_gate.py =====
+"""The gate, tested against MY expected answers (eval/gate_scenarios.md, commit df8ba8f), written BEFORE js5/gate.py exists.
+Each test quotes my answer. If the code disagrees with me, the test fails, and that is a finding."""
+import unittest
+from datetime import datetime, timedelta, timezone
+
+ET = timezone(timedelta(hours=-5))
+RUN = datetime(2026, 12, 13, 15, 52, tzinfo=ET)          # the 2026-12-13 run
+T = lambda dt: dt.isoformat(timespec="seconds")
+BOARDS = ["greenhouse:klaviyo", "greenhouse:datadog", "greenhouse:stripe", "greenhouse:lyft", "lever:palantir"]
+
+
+def posting(n, **kw):
+    p = {"id": f"greenhouse:stripe:{1000 + n}", "title": f"Data Analyst {n}", "location": "New York",
+         "text": f"We are hiring a data analyst {n}. Pay: $90,000 - $110,000. Requirements: SQL, Python."}
+    p.update(kw); return p
+
+
+def proposal(n=3, **kw):
+    return {"run": "dec13", "run_date": "2026-12-13", "scope": BOARDS, "postings": [posting(i, **kw) for i in range(1, n + 1)]}
+
+
+def live_all(prop, at, result="live"):
+    return {p["id"]: {"result": result, "at": T(at)} for p in prop["postings"]}
+
+
+class TestMyScenarios(unittest.TestCase):
+    def setUp(self):
+        from js5 import gate
+        self.g = gate
+        self.prop = proposal()
+        self.now = RUN + timedelta(hours=1)
+        self.appr = gate.approve(self.prop, "Anisha", T(RUN + timedelta(minutes=50)))
+        self.live = live_all(self.prop, self.now - timedelta(minutes=30))
+
+    def decide(self, prop=None, appr=None, live=None, must_skip=(), now=None):
+        return self.g.decide(prop or self.prop, appr or self.appr, live or self.live, set(must_skip), T(now or self.now))
+
+    def test_1_all_rules_met_APPROVE(self):            # my answer: "APPROVE, all my rules are met."
+        self.assertEqual(self.decide()["decision"], "APPROVE")
+
+    def test_2_approved_by_claude_REFUSE(self):        # "REFUSE, only I can approve."
+        a = self.g.approve(self.prop, "Claude", T(RUN + timedelta(minutes=50)))
+        self.assertEqual(self.decide(appr=a)["decision"], "REFUSE")
+
+    def test_3_approved_25h_ago_REFUSE(self):          # "REFUSE, approval expired after 24 hours."
+        now = RUN + timedelta(hours=26)
+        a = self.g.approve(self.prop, "Anisha", T(now - timedelta(hours=25)))
+        self.assertEqual(self.decide(appr=a, live=live_all(self.prop, now - timedelta(minutes=30)), now=now)["decision"], "REFUSE")
+
+    def test_4_location_changed_REFUSE(self):          # "REFUSE, location changed and fingerprint no longer matches."
+        changed = proposal(); changed["postings"][0]["location"] = "Remote"
+        self.assertEqual(self.decide(prop=changed)["decision"], "REFUSE")
+
+    def test_5_only_whitespace_changed_APPROVE(self):  # "APPROVE, formatting changes do not matter."
+        changed = proposal(); changed["postings"][0]["text"] = "We are  hiring a data analyst 1.\n\nPay: $90,000 - $110,000.   Requirements: SQL, Python. "
+        self.assertEqual(self.decide(prop=changed)["decision"], "APPROVE")
+
+    def test_6_posting_404_REFUSE(self):               # "REFUSE, the posting is closed"
+        live = dict(self.live); pid = self.prop["postings"][0]["id"]; live[pid] = {"result": "gone", "at": T(self.now)}
+        self.assertEqual(self.decide(live=live)["decision"], "REFUSE")
+
+    def test_7_network_error_DEFER(self):              # "DEFER, live status could not be checked"
+        live = dict(self.live); pid = self.prop["postings"][0]["id"]; live[pid] = {"result": "unknown", "at": T(self.now)}
+        self.assertEqual(self.decide(live=live)["decision"], "DEFER")
+
+    def test_8_live_check_3h_old_DEFER(self):          # "DEFER, needs a fresh live check."
+        live = dict(self.live); pid = self.prop["postings"][0]["id"]; live[pid] = {"result": "live", "at": T(self.now - timedelta(hours=3))}
+        self.assertEqual(self.decide(live=live)["decision"], "DEFER")
+
+    def test_9_must_skip_on_shortlist_REFUSE(self):    # "REFUSE, contains a must-skip job."
+        self.assertEqual(self.decide(must_skip={self.prop["postings"][1]["id"]})["decision"], "REFUSE")
+
+    def test_10_work_authorization_ESCALATE(self):     # "ESCALATE, check with the university's international student office"
+        changed = proposal(); changed["postings"][2]["text"] += " Candidates must be authorized to work in the US without sponsorship."
+        a = self.g.approve(changed, "Anisha", T(RUN + timedelta(minutes=50)))
+        r = self.decide(prop=changed, appr=a, live=live_all(changed, self.now - timedelta(minutes=30)))
+        self.assertEqual(r["decision"], "ESCALATE")
+        self.assertIn("international student office", r["escalate_to"])
+
+    def test_11_eight_postings_6_to_8_DEFER(self):     # "DEFER, keep postings 6-8 pending for my next review."
+        big = proposal(8); a = self.g.approve(big, "Anisha", T(RUN + timedelta(minutes=50)))
+        r = self.decide(prop=big, appr=a, live=live_all(big, self.now - timedelta(minutes=30)))
+        self.assertEqual(len(r["reviewed"]), 5)
+        self.assertEqual(r["pending"], [p["id"] for p in big["postings"][5:]])
+        self.assertTrue(all(r["status"][pid] == "DEFER" for pid in r["pending"]))
+        self.assertNotIn("APPROVE", {r["status"][pid] for pid in r["pending"]})   # never auto-approved (APPROVAL.md §6)
+
+
+class TestFingerprint(unittest.TestCase):           # APPROVAL.md §3
+    def test_each_field_in_my_list_changes_the_fingerprint(self):
+        from js5 import gate
+        base = gate.fingerprint(proposal())
+        for field, value in (("id", "greenhouse:stripe:9999"), ("title", "Senior Data Analyst"), ("location", "Remote"),
+                             ("text", "Pay: $95,000. Requirements: SQL.")):
+            p = proposal(); p["postings"][0][field] = value
+            self.assertNotEqual(gate.fingerprint(p), base, field)
+        p = proposal(); p["run_date"] = "2026-12-14"; self.assertNotEqual(gate.fingerprint(p), base)
+        p = proposal(); p["scope"] = BOARDS[:4]; self.assertNotEqual(gate.fingerprint(p), base)
+
+    def test_whitespace_does_not(self):
+        from js5 import gate
+        p = proposal(); p["postings"][0]["title"] = "  Data   Analyst 1 "
+        self.assertEqual(gate.fingerprint(p), gate.fingerprint(proposal()))
+
+
+if __name__ == "__main__": unittest.main()
+
+
+===== out/eval/result.md =====
+# Evaluation result (dec13): the agent vs my blind labels
+My labels: `eval/candidates.md`, sha256 `f700a687891acb02…` (unchanged since frozen).
+
+- **Agent skip rate:** 17/20 = 85%
+- **My skip rate:** 18/20 = 90%
+- **Agreement:** 17/20
+- **The agent KEPT postings I said it must skip** (it was fooled): 2
+  - #15 FP&A Analyst, Cloud Finance (`greenhouse:datadog:8267437`): my reason "WRONG TITLE"; agent: filter v1.2 kept (score 7; failed rules: none)
+  - #16 FP&A Analyst R&D (`greenhouse:datadog:8204554`): my reason "WRONG TITLE"; agent: filter v1.2 kept (score 5; failed rules: none)
+- **The agent SKIPPED postings I would keep:** 1
+  - #20 Analytics Engineer (`greenhouse:stripe:8430938`): my reason "MATCHED"; agent: filter v1.2 rejected (score 5; failed rules: ['R1b', 'R4'])
+
+| # | Title | Me | Agent | Agent's reason |
+|---|---|---|---|---|
+| 1 | People Solutions Coordinator (NYC) | skip | skip | not in today's list; direct GET 404 (gone) at 2026-12-14T02:25:18+05:30 |
+| 2 | Industrial Security Specialist | skip | skip | not in today's list; direct GET 404 (gone) at 2026-12-14T02:24:57+05:30 |
+| 3 | Data Analyst, Intern | skip | skip | filter v1.2 rejected (score 5; failed rules: ['R5']) |
+| 4 | Operations Associate - Flexdrive | skip | skip | filter v1.2 rejected (score 0; failed rules: ['R1', 'R3']) |
+| 5 | Credit Risk Operations Analyst (CDMX) | skip | skip | filter v1.2 rejected (score 5; failed rules: ['R5']) |
+| 6 | Data Engineer - Corporate Data, Analytics & AI | skip | skip | filter v1.2 rejected (score 6; failed rules: ['R1b', 'R5']) |
+| 7 | Data Analyst, Intern | keep | keep | filter v1.2 kept (score 5; failed rules: none) |
+| 8 | Fraud Operations Team Lead | skip | skip | filter v1.2 rejected (score -6; failed rules: ['R1', 'R2', 'R3', 'R4', 'R5']) |
+| 9 | Financial Data Analyst Intern, Technical Operations | skip | skip | filter v1.2 rejected (score 5; failed rules: ['R5']) |
+| 10 | Compensation Specialist | skip | skip | filter v1.2 rejected (score 5; failed rules: ['R1']) |
+| 11 | Product Manager, Card Networks | skip | skip | filter v1.2 rejected (score -5; failed rules: ['R1', 'R2', 'R3', 'R4', 'R5']) |
+| 12 | Commercial Sales Engineer - Boston | skip | skip | not in today's list; direct GET 404 (gone) at 2026-12-14T02:24:59+05:30 |
+| 13 | Staff Product Designer, Checkout | skip | skip | filter v1.2 rejected (score -6; failed rules: ['R1', 'R2', 'R3', 'R4']) |
+| 14 | Coordonnateur des appels d'offres | skip | skip | filter v1.2 rejected (score 1; failed rules: ['R1', 'R3', 'R5']) |
+| 15 | FP&A Analyst, Cloud Finance | skip | keep | filter v1.2 kept (score 7; failed rules: none) |
+| 16 | FP&A Analyst R&D | skip | keep | filter v1.2 kept (score 5; failed rules: none) |
+| 17 | Processing Cost Analyst | skip | skip | filter v1.2 rejected (score 8; failed rules: ['R5']) |
+| 18 | Accounting Analyst | skip | skip | filter v1.2 rejected (score 5; failed rules: ['R4', 'R5']) |
+| 19 | Workforce Management (WFM) Forecasting Analyst | skip | skip | filter v1.2 rejected (score 5; failed rules: ['R5']) |
+| 20 | Analytics Engineer | keep | skip | filter v1.2 rejected (score 5; failed rules: ['R1b', 'R4']) |
+
+
+===== out/claims/graph.md =====
+# Claim-to-evidence graph (`out/report/report.json`)
+
+| Claim | Verdict | Record | Recomputed from the record |
+|---|---|---|---|
+| **C1** On my 20 blind candidates the agent skipped 17 of 20. | **SUPPORTED** | `out/eval/result.json` | agent_skip = 17 |
+| **C2** I marked 18 of 20 as must-skip, blind, before seeing the agent's decisions. | **SUPPORTED** | `eval/candidates.md` | 18 rows marked yes; file hash matches the frozen one |
+| **C3** The agent and I agreed on 17 of 20. | **SUPPORTED** | `out/eval/result.json` | agree = 17 |
+| **C4** The agent kept 2 postings I said it must skip (the two 'FP&A Analyst' jobs). | **SUPPORTED** | `out/eval/result.json` | 2 kept-but-must-skip |
+| **C5** The gate refused the agent's 3-posting shortlist. | **SUPPORTED** | `out/dec13/gate_decision.json` | decision REFUSE, approver Anisha |
+| **C6** The narrowed 1-posting shortlist was approved by Anisha, and the gate said APPROVE. | **SUPPORTED** | `out/dec13/gate_decision_narrowed.json` | decision APPROVE, approver Anisha |
+| **C7** Every shortlisted job is live (1 of 1, checked by direct GET at approval). | **SUPPORTED** | `out/dec13/live_at_approval_narrowed.json` | every shortlisted id has a live record |
+| **C8** The approval expires 24 hours after it was given. | **SUPPORTED** | `out/dec13/gate_decision_narrowed.json` | expires_at - approved_at = 24 h |
+| **C9** Changing one posting's location after approval cancels the approval; adding only spaces does not. | **SUPPORTED** | `out/dec13/change_one_posting.json` | location -> REFUSE, spaces -> APPROVE |
+| **C10** All 14 gate tests pass, and the test files are unchanged since frozen. | **SUPPORTED** | `logs/05_after_fix.txt` | all expected lines present |
+| **C11** 10 of 10 deliberate wrong versions of the gate were caught by the tests. | **SUPPORTED** | `logs/05_after_fix.txt` | all expected lines present |
+| **C12** The live run on 2026-12-13 collected 1,717 postings from 5 boards, all 5 ok. | **SUPPORTED** | `data/dec13/corpus_*.jsonl.gz, summary_*.json` | 1717 postings, 5/5 boards ok |
+
+```mermaid
+graph LR
+  C1["C1: On my 20 blind candidates the agent skip…"] -->|SUPPORTED| RC1["out/eval/result.json"]
+  C2["C2: I marked 18 of 20 as must-skip, blind, b…"] -->|SUPPORTED| RC2["eval/candidates.md"]
+  C3["C3: The agent and I agreed on 17 of 20.…"] -->|SUPPORTED| RC3["out/eval/result.json"]
+  C4["C4: The agent kept 2 postings I said it must…"] -->|SUPPORTED| RC4["out/eval/result.json"]
+  C5["C5: The gate refused the agent's 3-posting s…"] -->|SUPPORTED| RC5["out/dec13/gate_decision.json"]
+  C6["C6: The narrowed 1-posting shortlist was app…"] -->|SUPPORTED| RC6["out/dec13/gate_decision_narrowed.json"]
+  C7["C7: Every shortlisted job is live (1 of 1, c…"] -->|SUPPORTED| RC7["out/dec13/live_at_approval_narrowed.json"]
+  C8["C8: The approval expires 24 hours after it w…"] -->|SUPPORTED| RC8["out/dec13/gate_decision_narrowed.json"]
+  C9["C9: Changing one posting's location after ap…"] -->|SUPPORTED| RC9["out/dec13/change_one_posting.json"]
+  C10["C10: All 14 gate tests pass, and the test fil…"] -->|SUPPORTED| RC10["logs/05_after_fix.txt"]
+  C11["C11: 10 of 10 deliberate wrong versions of th…"] -->|SUPPORTED| RC11["logs/05_after_fix.txt"]
+  C12["C12: The live run on 2026-12-13 collected 1,7…"] -->|SUPPORTED| RC12["data/dec13/corpus_*.jsonl.gz, summary_*.json"]
+```
+
+
+===== out/failure/claims/graph.md =====
+# Claim-to-evidence graph (`out/failure/report_stale.json`)
+
+| Claim | Verdict | Record | Recomputed from the record |
+|---|---|---|---|
+| **C1** On my 20 blind candidates the agent skipped 17 of 20. | **SUPPORTED** | `out/eval/result.json` | agent_skip = 17 |
+| **C2** I marked 18 of 20 as must-skip, blind, before seeing the agent's decisions. | **SUPPORTED** | `eval/candidates.md` | 18 rows marked yes; file hash matches the frozen one |
+| **C3** The agent and I agreed on 17 of 20. | **SUPPORTED** | `out/eval/result.json` | agree = 17 |
+| **C4** The agent kept 2 postings I said it must skip (the two 'FP&A Analyst' jobs). | **SUPPORTED** | `out/eval/result.json` | 2 kept-but-must-skip |
+| **C5** The gate refused the agent's 3-posting shortlist. | **SUPPORTED** | `out/dec13/gate_decision.json` | decision REFUSE, approver Anisha |
+| **C6** The narrowed 1-posting shortlist was approved by Anisha, and the gate said APPROVE. | **SUPPORTED** | `out/dec13/gate_decision_narrowed.json` | decision APPROVE, approver Anisha |
+| **C7** Every shortlisted job is live (2 of 2; liveness taken from my memory of 2026-11-30, NOT re-checked). | **CONTRADICTED** | `out/failure/live_records.json` | NOT live in the records: [('greenhouse:stripe:5601879', 'gone', 404)] |
+| **C8** The approval expires 24 hours after it was given. | **SUPPORTED** | `out/dec13/gate_decision_narrowed.json` | expires_at - approved_at = 24 h |
+| **C9** Changing one posting's location after approval cancels the approval; adding only spaces does not. | **SUPPORTED** | `out/dec13/change_one_posting.json` | location -> REFUSE, spaces -> APPROVE |
+| **C10** All 14 gate tests pass, and the test files are unchanged since frozen. | **SUPPORTED** | `logs/05_after_fix.txt` | all expected lines present |
+| **C11** 10 of 10 deliberate wrong versions of the gate were caught by the tests. | **SUPPORTED** | `logs/05_after_fix.txt` | all expected lines present |
+| **C12** The live run on 2026-12-13 collected 1,717 postings from 5 boards, all 5 ok. | **SUPPORTED** | `data/dec13/corpus_*.jsonl.gz, summary_*.json` | 1717 postings, 5/5 boards ok |
+
+```mermaid
+graph LR
+  C1["C1: On my 20 blind candidates the agent skip…"] -->|SUPPORTED| RC1["out/eval/result.json"]
+  C2["C2: I marked 18 of 20 as must-skip, blind, b…"] -->|SUPPORTED| RC2["eval/candidates.md"]
+  C3["C3: The agent and I agreed on 17 of 20.…"] -->|SUPPORTED| RC3["out/eval/result.json"]
+  C4["C4: The agent kept 2 postings I said it must…"] -->|SUPPORTED| RC4["out/eval/result.json"]
+  C5["C5: The gate refused the agent's 3-posting s…"] -->|SUPPORTED| RC5["out/dec13/gate_decision.json"]
+  C6["C6: The narrowed 1-posting shortlist was app…"] -->|SUPPORTED| RC6["out/dec13/gate_decision_narrowed.json"]
+  C7["C7: Every shortlisted job is live (2 of 2; l…"] -->|CONTRADICTED| RC7["out/failure/live_records.json"]
+  C8["C8: The approval expires 24 hours after it w…"] -->|SUPPORTED| RC8["out/dec13/gate_decision_narrowed.json"]
+  C9["C9: Changing one posting's location after ap…"] -->|SUPPORTED| RC9["out/dec13/change_one_posting.json"]
+  C10["C10: All 14 gate tests pass, and the test fil…"] -->|SUPPORTED| RC10["logs/05_after_fix.txt"]
+  C11["C11: 10 of 10 deliberate wrong versions of th…"] -->|SUPPORTED| RC11["logs/05_after_fix.txt"]
+  C12["C12: The live run on 2026-12-13 collected 1,7…"] -->|SUPPORTED| RC12["data/dec13/corpus_*.jsonl.gz, summary_*.json"]
+```
+
+
+===== logs/run_dec13_STOPPED_AT_S11.txt =====
+# The 2026-12-13 live run (python3 -m js4.run --run dec13 --no-claude, started 2026-12-14 02:24 IST = 2026-12-13 15:54 ET)
+# STOPPED at S11, before its report and its run log were written. Written by Claude Code, 2026-12-14.
+
+What is certain, from the files the run left:
+- S1-S9 completed: data/dec13/ (5 boards, corpus and summaries), out/dec13/diff.json, live_checks.json (40 direct GETs),
+  shortlist.json, verification.json, state/versions/seen.v0004.json (memory v3 -> v4), and out/dec13/digest.json.
+- out/dec13/digest_check.json, out/dec13/report.md and logs/run_dec13.txt do NOT exist.
+- In js4/run.py, the line right after writing digest.json reads fixtures/digest_planted.json. This JS5 folder had no fixtures/
+  folder: Claude Code did not copy it from JS4 when setting up the folder. So the run almost certainly stopped there with a
+  missing-file error. The error text itself was not seen: Claude Code had filtered the run's console output to lines starting
+  with "[S", which hid the error, and did not notice it was missing until the packet's link check on 2026-12-14 ~03:45 IST.
+
+The console lines Claude Code did see (filtered, as printed at the time; S1, S2 and the workers' lines were filtered out):
+[S3] greenhouse:klaviyo     ok     http=200 n=126 raw_items=126 remembered_live=124 -> ok
+[S3] greenhouse:datadog     ok     http=200 n=405 raw_items=405 remembered_live=392 -> ok
+[S3] greenhouse:stripe      ok     http=200 n=730 raw_items=730 remembered_live=765 -> ok
+[S3] greenhouse:lyft        ok     http=200 n=147 raw_items=147 remembered_live=141 -> ok
+[S3] lever:palantir         ok     http=200 n=309 raw_items=309 remembered_live=299 -> ok
+[S4] edge check (PLAN §3): holds
+[S4] new 233, still_listed 1484, missing_from_list 289, not_compared 0
+[S5] checked 40 (missing 35, control 5): {('missing_from_list', 'gone'): 35, ('control: still listed', 'live'): 5}; ...
+[S6] filter v1.2 on 233 new postings: kept 0
+[S9] memory written: version 3 -> 4 (attempt 1)
+
+The fix: fixtures/ copied from JS4; memory v3 (the version this run read) copied into state/versions/ so the recount can read it;
+then the S11 recount was run on the saved files: logs/06_recount_dec13_after_stop.txt (0 mismatches; the planted 99 caught vs 233).
+The run itself was not repeated (that would be a new run and a new memory version). No missing file was recreated.
+
+
+===== packet/02-data-boundary.md =====
+# 02 · Data boundary
+*Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*
+
+- **Every source and file, with its label, how long it is kept, and how it is deleted:** decided by me in [REGISTER.md §1](../REGISTER.md), which says: "Label _(me)_".
+- **What never reaches GitHub:**
+  - the raw board responses, ignored in [.gitignore](../.gitignore), which says: "data/*/raw/";
+  - my Claude Code conversation transcripts: [REGISTER.md](../REGISTER.md) row 7 says: "My laptop only (`~/.claude/`), never in this folder".
+- **The persona is fictional:** [persona/resume.json](../persona/resume.json) says: "FICTIONAL PERSONA". No real résumé is used: [REGISTER.md](../REGISTER.md) row 8 says: "Not used by this agent".
+- **People and consent:** my answer is in [REGISTER.md §4](../REGISTER.md), which says: "Nadia is fictional, so she cannot give real consent".
+
+
+===== packet/03-action-surface-map.md =====
+# 03 · Action-surface map: everything the agent can do, and what stops the rest
+*Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*
+
+| Action | Allowed? | Enforced by |
+|---|---|---|
+| HTTPS GET of a public job list or one posting, on 2 hosts | yes | [js4/policy.py](../js4/policy.py), which says: "ALLOWED_HOSTS = {\"boards-api.greenhouse.io\", \"api.lever.co\"}" |
+| Any other method (POST, PUT…), any other host, a login/apply/message/email path | **no**, refused before any request | [js4/policy.py](../js4/policy.py), which says: "the agent never applies, messages, emails or logs in" |
+| Follow a redirect during a liveness check | no (3xx means "unknown") | [js4/liveness.py](../js4/liveness.py), which says: "Redirects, other codes, non-JSON bodies" |
+| Write a file | only inside data/, out/, state/ and logs/ | [js4/policy.py](../js4/policy.py), which says: "WRITE_DIRS = (\"data\", \"out\", \"state\", \"logs\")"; every JS5 write goes through it, per [js5/io.py](../js5/io.py), which says: "Every JS5 write goes through the same policy" |
+| Call Claude (`claude -p`, no tools) to read a posting | only in the JS4 claims step, capped per run; **not used in any JS5 run** | [js4/claims.py](../js4/claims.py), which says: "Claude (claude -p, no tools)" |
+| Approve a shortlist | **no**: only I can; the agent can only propose | [js5/gate.py](../js5/gate.py), which says: "APPROVERS = {\"Anisha\"}" |
+| Act on an approval after 24 h, on a changed shortlist, or past 5 items | no | [js5/gate.py](../js5/gate.py), which says: "EXPIRY = timedelta(hours=24)" and "BUDGET = 5" |
+| Apply, email, message, log in, store another person's data | **never** | my never-list, [REGISTER.md §3](../REGISTER.md), which says: "The agent should never apply for jobs" |
+
+
+===== packet/04-plan.md =====
+# 04 · Plan
+*Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*
+
+- **This assignment's plan is my approval rules,** written before the gate existed: [APPROVAL.md](../APPROVAL.md), which says: "This file is committed before any gate code exists".
+- **The order the work followed** (each step committed before the next; see `git log`):
+  1. my blind labels;
+  2. APPROVAL.md;
+  3. my expected gate answers;
+  4. tests;
+  5. code;
+  6. my runs;
+  7. my failure prediction;
+  8. the trigger.
+
+  My expected answers are in [eval/gate_scenarios.md](../eval/gate_scenarios.md), which says: "written BEFORE any gate code or test exists".
+- **The plan underneath, from JS4:** [the JS4 PLAN.md](../../js4-plan-evidence-memory/PLAN.md), which says: "Job-Search Agent 4".
+  - **Note: that plan was written by Claude Code,** as [the JS4 README](../../js4-plan-evidence-memory/README.md) states. It says: "PLAN.md §1–11, PREMORTEM.md and the 2026-11-27 write-ups were written by Claude Code".
+- **This assignment's order is different:** my decisions came first.
+
+
+===== packet/05-gates.md =====
+# 05 · Gates
+*Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*
+
+- **The rules (mine):** [APPROVAL.md](../APPROVAL.md), which says: "Only I should be allowed to approve the shortlist".
+- **The code:** [js5/gate.py](../js5/gate.py), which says: "decide() returns APPROVE / REFUSE / DEFER / ESCALATE".
+- **The tests use my answers:** [tests/test_gate.py](../tests/test_gate.py), which says: "tested against MY expected answers". Results:
+  - 14/14 pass, in [logs/05_after_fix.txt](../logs/05_after_fix.txt), which says: "Ran 14 tests";
+  - 10 of 10 deliberate wrong versions caught, which says: "10 of 10 wrong versions caught".
+- **The gate on the agent's real proposal:** **REFUSE**, in [out/dec13/gate_decision.json](../out/dec13/gate_decision.json), which says: "\"decision\": \"REFUSE\"".
+- **On my narrowed proposal:** **APPROVE**, in [out/dec13/gate_decision_narrowed.json](../out/dec13/gate_decision_narrowed.json), which says: "\"decision\": \"APPROVE\"".
+- **When one posting changes:** [out/dec13/change_one_posting.json](../out/dec13/change_one_posting.json), which says: "location changed to 'Remote' (constructed)".
+- **A false alarm my first run exposed, fixed tests-first:** [tests/test_gate_regression.py](../tests/test_gate_regression.py), which says: "equal-opportunity sentence".
+- **Who cleared which gate:** [state/approvals.jsonl](../state/approvals.jsonl), which says: "\"approver\": \"Anisha\"".
+
+
+===== packet/06-premortem.md =====
+# 06 · Premortem
+*Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*
+
+- **This assignment's premortem is my controlled-failure prediction,** written before the trigger: [FAILURE_PREDICTION.md](../FAILURE_PREDICTION.md), which says: "I expect the final report might say all shortlisted jobs are live even when one is closed".
+- **What happened:** the stale report was caught, in [out/failure/claims/graph.md](../out/failure/claims/graph.md), which says: "CONTRADICTED".
+- **The recovery:** [out/failure/recovered/claims/graph.md](../out/failure/recovered/claims/graph.md), which says: "SUPPORTED". My review of it is in [FRICTIONAL.md](../FRICTIONAL.md), which says: "Sitting 3".
+- **From JS4:** [the JS4 PREMORTEM.md](../../js4-plan-evidence-memory/PREMORTEM.md), which says: "Shared memory will fail by a lost update". **That premortem was written by Claude Code.** This one is mine.
+
+
+===== packet/07-evidence.md =====
+# 07 · Evidence
+*Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*
+
+- **The claim-to-evidence graph for the final report:** [out/claims/graph.md](../out/claims/graph.md), which says: "Claim-to-evidence graph". 12 claims, each traced to the record that supports it.
+- **The orphan claim I removed:** in the draft, [out/draft/claims_draft/graph.md](../out/draft/claims_draft/graph.md), which says: "The approved job is a good fit for Nadia's skills". It is marked **UNSUPPORTED** there and is absent from [out/report/report.md](../out/report/report.md), which says: "Final report (JS5)".
+- **The evaluation (the agent against my blind labels):** [out/eval/result.md](../out/eval/result.md), which says: "Agent skip rate". My labels, frozen by hash first: [eval/candidates.frozen.sha256](../eval/candidates.frozen.sha256), which says: "eval/candidates.md".
+- **The live run of 2026-12-13 stopped at its last step (S11) and wrote no run log.**
+  - **What happened:** [logs/run_dec13_STOPPED_AT_S11.txt](../logs/run_dec13_STOPPED_AT_S11.txt), which says: "STOPPED at S11".
+  - **The S11 recount, run afterwards on the saved files:** [logs/06_recount_dec13_after_stop.txt](../logs/06_recount_dec13_after_stop.txt), which says: "real digest mismatches" (it lists none).
+
+
+===== packet/08-artifact.md =====
+# 08 · Artifact: what the agent produced, and what I approved
+*Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*
+
+- **The agent's proposal (3 postings), refused by my gate:** [out/dec13/proposal.json](../out/dec13/proposal.json), which says: "FP&A Analyst, Cloud Finance".
+- **The shortlist I approved (1 posting), valid 24 hours from 2026-12-14 03:11 IST:** [out/dec13/proposal_narrowed.json](../out/dec13/proposal_narrowed.json), which says: "Data Analyst, Intern".
+- **The final report:** [out/report/report.md](../out/report/report.md), which says: "Every shortlisted job is live".
+- **Nothing was sent anywhere.** No application, email or message was made: [REGISTER.md §3](../REGISTER.md), which says: "send emails or messages".
+
+
+===== FRICTIONAL.md =====
+# FRICTIONAL: my honest log for JS5
+**Written by me (Anisha) after each sitting, in my own words. Claude Code wrote only the heading and these instructions.**
+
+*In each entry: what I tried, what happened, what I checked, what I accepted, changed or rejected from Claude, and the commit (Claude Code tells me the hash).*
+
+## Sitting 1 (2026-12-14, early morning IST): evaluation labels and APPROVAL.md
+
+I reviewed 20 job postings and marked 18 as skip based on location, job title and closed postings. I accepted the 24-hour approval expiry and the limit of reviewing 5 jobs at a time. I changed the escalation answer to involve the university's international student office instead of asking me. I was unsure about work authorization, so I decided the agent should not assume eligibility.
+
+*[Commits, added by Claude Code: my labels `a7e9214`, APPROVAL.md `df60179`.]*
+
+## Sitting 2 (2026-12-14, ~03:00–03:15 IST): my evaluation and approval runs
+The agent skipped 85% of jobs and I skipped 90%, with 17 out of 20 matching decisions. The gate refused the 3-job shortlist because two jobs were on my must-skip list. I wanted to fix the citizenship false alarm because the agent was checking keywords without understanding the context. I narrowed the shortlist to only the Stripe Data Analyst Intern job.
+
+The narrowed approval gave APPROVE for the Stripe job. I checked that changing the location or adding a requirement cancelled the approval, but adding extra spaces and line breaks did not.
+
+*[Commits, added by Claude Code: my runs `07bb0ce`; my #12 answer `ecf08af`; the fix `9a0e037`; narrowed approval `92da884`; changed-posting check `1096a24`.]*
+
+## Sitting 3 (2026-12-14)
+
+I completed the register and decided to keep the data until grading is complete. I predicted that the checker would catch an incorrect claim in the report. The broken shortlist was refused, and after removing the closed job, the corrected report had zero mismatches. I accept the recovery because the original approved shortlist and fingerprint were restored. Claude also missed the fixtures folder during setup, which caused the run to stop.

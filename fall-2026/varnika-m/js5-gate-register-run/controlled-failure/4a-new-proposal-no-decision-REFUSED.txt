@@ -1,0 +1,8 @@
+$ python3 -m js5.gate apply recovery --proposal controlled-failure/recovery/proposal.json --recheck 2026-12-14T011339Z   # before any new decision
+FAIL A2  no decision exists for this proposal
+PASS A3  now 2026-12-14T01:14:27+00:00, expires 2026-12-15T01:14:27+00:00
+PASS A4  source live, boards ['ashby/linear', 'greenhouse/anthropic', 'lever/palantir'], persona unchanged
+PASS A8  state/PAUSED absent
+PASS A9  used before: False; revoked: False
+apply: REFUSED, nothing written
+exit 1
