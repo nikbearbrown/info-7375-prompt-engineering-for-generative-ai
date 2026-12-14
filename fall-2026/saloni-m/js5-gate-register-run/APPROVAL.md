@@ -56,7 +56,7 @@ and returns every failed condition by name, not just the first.
 
 | # | condition | how it is checked |
 |---|---|---|
-| A1 | the decision is `approve` | the record's `decision` field |
+| A1 | the decision is `approve` | the record's `decision` field. *Since §10 G7:* A1 also fails when the decision history holds a refusal of the same proposal |
 | A2 | the person is allowed to approve | `by` is in `config/owners.json` → `approvers` (today only me) |
 | A3 | the proposal is unchanged | fingerprint recomputed from the proposal file equals the record's |
 | A4 | not expired | now < `expires_utc` |
@@ -78,7 +78,7 @@ The gate has four outcomes, and the first three must be reachable without a pers
 
 | outcome | when | effect |
 |---|---|---|
-| **refuse** (no) | a person says no; or a hard condition fails: unknown approver, proposal file changed after it was shown, expired, eval missing or for other rules, agent paused | an approval is not recorded; the proposal cannot be approved later; a new proposal is needed |
+| **refuse** (no) | a person says no; or a hard condition fails: unknown approver, proposal file changed after it was shown, expired, eval missing or for other rules, agent paused | an approval is not recorded; the proposal cannot be approved later; a new proposal is needed. *Enforced only since §10 G7*: `js5.gate decide --decision approve` on a refused proposal prints `GATE REFUSED: cannot approve: proposal <id> was refused (<record ids>). A refused proposal cannot be approved later (APPROVAL.md section 5); make a new proposal with js5.propose` |
 | **defer** (not yet) | a person says not yet; or the list is longer than one review (§7); or an item's liveness is `unknown`; or the live run skipped less than half of what it evaluated (§6) | nothing is approved; the proposal stays pending until it expires |
 | **escalate** (someone else) | an item's eligibility result is `escalate`: the posting's work-authorization wording is one I am not qualified to judge for Priya (export-control "U.S. person" wording, "sponsorship may be available case by case") | named in the record: who should decide (`config/owners.json` → `escalation`). The proposal cannot be approved while the item is in it |
 | **approve** (yes) | a person in `approvers` says yes to every item, and A1–A8 hold | an approval record bound to the fingerprint |
@@ -173,6 +173,7 @@ not through the board parser that built the proposal.
 
 | G5 | 2026-12-14, after the packet review (audit R4) | documentation only: A9 above is annotated, not rewritten | `js5/verify_source.py` compares `text_sha256` whenever the approved item has one (lines 89–90), for Greenhouse (`content`) and Ashby (`descriptionHtml`). The 3 exported Ashby postings were compared: `text_compared: true`, `changed: []` in `out/act/exported-P-20261214T005858Z-recovery-1--approve--20261214T010257Z--20261214T010350Z.json`. A9's original cell said text was compared for Greenhouse only |
 | G6 | same (audit R5) | documentation only: §6 and §11 annotated | the injection row in §6 accepts "kept but flagged", but `js5/evaluate.py` scores any kept case whose expected outcome is skip as a LEAK, flagged or not. The scorer is left strict: changing it after seeing the results would lower the leak count from 13 to 12 and rewrite C6 and C8. §6's row describes what the gate must ensure (never auto-approved); the leak count measures what the filter let through |
+| G7 | 2026-12-14 ~01:40 UTC (8:40 pm ET on 12-13), after the audit | **code**: `js5.gate.refusals()` reads the decision history (`out/decisions.jsonl` lines with decision `refuse` and result `recorded`, and `out/approvals/<id>--refuse--*.json`; either alone is enough). `make_decision` raises `GateRefused` on `approve` when it finds one; `check_approval` fails A1 for an approval of a proposal that has one, even if the refusal came later. History is only read, never edited. Saloni asked for the fix; Claude Code implemented it; tests `TestRefusedStaysRefused` (5), which fail against the previous `gate.py` | found while checking audit prediction P3 ([audit-note §4b](packet/audit-note.md)): this section said a refused proposal "cannot be approved later", but nothing enforced it. In memory, an approve of the refused `P-20261214T003444Z-after-escalation-clean-1` was accepted. No record was written then, and no approval that was used is affected: the recovery proposal has no refusal and its approval still passes A1–A8 |
 
 The first proposal (`P-20261213T151416Z-live-1`) and its run are kept as they were.
 

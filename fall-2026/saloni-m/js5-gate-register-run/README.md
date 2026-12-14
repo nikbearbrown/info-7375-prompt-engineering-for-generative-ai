@@ -35,7 +35,7 @@ Fictional persona Priya Nair (JS1). The agent never applies, emails, messages or
 cd info-7375-prompt-engineering-for-generative-ai/fall-2026/saloni-m/js5-gate-register-run
 
 # offline
-python3 -m unittest discover -s tests -t . -v        # 46 tests, < 1 s
+python3 -m unittest discover -s tests -t . -v        # 51 tests, < 1 s
 python3 scripts/wrong_versions.py                    # 6 deliberately wrong gates: are they caught?
 python3 -m js5.evaluate --offline                    # evaluation set, dead cases from JS4's record
 python3 -m js5.claims_check                          # the claim graph, recomputed from the records

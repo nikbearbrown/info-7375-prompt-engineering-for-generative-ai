@@ -42,6 +42,7 @@ Kinds: **code** (inspection of the code), **fixture** (deterministic offline out
 | 01:02:57 | `js5.gate decide … --decision approve` (Saloni) | approve; sponsorship left unresolved in her reason | `out/approvals/P-20261214T005858Z-recovery-1--approve--20261214T010257Z.json` | human |
 | 01:03:50 | `python3 -m js5.act export <that record>` | A9: 3 fresh GETs to `jobs.ashbyhq.com`, all 200, unchanged; tracker written (3 rows) | `out/act/exported-*-20261214T010350Z.json`, `out/tracker/approved-P-20261214T005858Z-recovery-1.csv` | external |
 | after it | `python3 -m js5.claims_check` | 16 supported, 1 unsupported (C17), 1 removed | `out/claims/graph.json` | fixture |
+| ~01:40 | refused-proposal fix (APPROVAL §10 G7); `python3 -m unittest discover -s tests -t .` | 51 tests OK; the 5 new tests fail against the previous `gate.py` (3 "GateRefused not raised"/"True is not false", 1 missing function); in memory on real history, approve refused for both refused proposals, recovery approval still passes A1–A8; sha256 of the recovery proposal, its approval and `out/decisions.jsonl` unchanged | `js5/gate.py`, `tests/test_js5.py` | code + fixture |
 | pending | the packet review and Saloni's judgments | — | [plan](plan.md) P9–P10 | human |
 
 ## The skip rate and the attempt to fool the agent

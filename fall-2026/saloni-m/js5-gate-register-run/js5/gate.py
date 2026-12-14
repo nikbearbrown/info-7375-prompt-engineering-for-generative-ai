@@ -8,6 +8,10 @@
 
 A decision needs --reviewed: the reviewer types the start of the fingerprint the sheet showed, so a
 yes is bound to the list the person actually read. Every decision is appended to out/decisions.jsonl.
+
+A proposal with a recorded refusal can never be approved (APPROVAL.md section 5). The refusal is read
+from the decision history on disk (out/decisions.jsonl and out/approvals/<id>--refuse--*.json), which
+this module only reads and appends to; it never edits or deletes an earlier record.
 """
 import argparse
 import json
@@ -21,6 +25,8 @@ from js5.verify_source import a9_failures
 
 DECISIONS = ("approve", "refuse", "defer", "escalate")
 REVOCATIONS = os.path.join(OUT, "approvals", "revocations.jsonl")
+DECISIONS_LOG = os.path.join(OUT, "decisions.jsonl")
+APPROVALS_DIR = os.path.join(OUT, "approvals")
 
 
 class GateRefused(Exception):
@@ -87,7 +93,40 @@ def auto_outcome(proposal, owners, gate_cfg, now, pause_file=None):
     return "ready", []
 
 
-def make_decision(proposal, decision, by, reason, owners, gate_cfg, now, reviewed_prefix=None, pause_file=None):
+def refusals(proposal_id, log=None, approvals_dir=None):
+    """Recorded refusals of one proposal, from the decision history: [(at_utc, record_id), ...], oldest first.
+
+    Reads both out/decisions.jsonl (lines with decision "refuse" and result "recorded") and the refuse record
+    files in out/approvals/, so either one alone is enough. Read only."""
+    log = DECISIONS_LOG if log is None else log
+    approvals_dir = APPROVALS_DIR if approvals_dir is None else approvals_dir
+    found = {}
+    if os.path.exists(log):
+        with open(log, encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                d = json.loads(line)
+                if d.get("proposal_id") == proposal_id and d.get("decision") == "refuse" and d.get("result") == "recorded":
+                    found[d["record_id"]] = d.get("at_utc", "")
+    prefix = f"{proposal_id}--refuse--"
+    if os.path.isdir(approvals_dir):
+        for name in os.listdir(approvals_dir):
+            if name.startswith(prefix) and name.endswith(".json"):
+                d = load_json(os.path.join(approvals_dir, name))
+                if d.get("proposal_id") == proposal_id and d.get("decision") == "refuse":
+                    found[d["record_id"]] = d.get("at_utc", "")
+    return sorted((at, rid) for rid, at in found.items())
+
+
+def refused_message(proposal_id, refs):
+    return (f"cannot approve: proposal {proposal_id} was refused ({', '.join(rid for _, rid in refs)}). "
+            "A refused proposal cannot be approved later (APPROVAL.md section 5); make a new proposal with js5.propose")
+
+
+def make_decision(proposal, decision, by, reason, owners, gate_cfg, now, reviewed_prefix=None, pause_file=None,
+                  history=None):
+    """history: the proposal's recorded refusals as refusals() returns them; None reads them from disk."""
     if decision not in DECISIONS:
         raise GateRefused([f"unknown decision {decision!r}"])
     if by not in owners["approvers"]:
@@ -97,6 +136,10 @@ def make_decision(proposal, decision, by, reason, owners, gate_cfg, now, reviewe
     if reviewed_prefix is not None and not proposal["fingerprint"].startswith(reviewed_prefix.strip().lower()):
         raise GateRefused([f"you reviewed {reviewed_prefix!r}, but this proposal is {proposal['fingerprint'][:12]}: "
                            "a yes covers only the list that was read"])
+    if decision == "approve":
+        refs = refusals(proposal["proposal_id"]) if history is None else history
+        if refs:
+            raise GateRefused([refused_message(proposal["proposal_id"], refs)])
     auto, reasons = auto_outcome(proposal, owners, gate_cfg, now, pause_file)
     if decision == "approve" and auto != "ready":
         raise GateRefused([f"cannot approve: the gate says {auto}"] + reasons)
@@ -118,11 +161,17 @@ def revoked_ids(path=REVOCATIONS):
         return {json.loads(line)["record_id"] for line in f if line.strip()}
 
 
-def check_approval(record, proposal, owners, gate_cfg, now, fresh=None, revoked=None, pause_file=None):
-    """APPROVAL.md section 4: every condition, by name. counts is True only if none failed."""
+def check_approval(record, proposal, owners, gate_cfg, now, fresh=None, revoked=None, pause_file=None, refused=None):
+    """APPROVAL.md section 4: every condition, by name. counts is True only if none failed.
+
+    refused: the proposal's recorded refusals as refusals() returns them; None reads them from disk."""
     failed = {}
     if record.get("decision") != "approve":
         failed["A1"] = f"decision is {record.get('decision')!r}, not approve"
+    else:
+        refs = refusals(proposal["proposal_id"]) if refused is None else refused
+        if refs:
+            failed["A1"] = refused_message(proposal["proposal_id"], refs).replace("cannot approve: ", "approval does not count: ")
     if record.get("by") not in owners["approvers"]:
         failed["A2"] = f"{record.get('by')!r} is not in approvers {owners['approvers']}"
     fp = fingerprint(proposal)

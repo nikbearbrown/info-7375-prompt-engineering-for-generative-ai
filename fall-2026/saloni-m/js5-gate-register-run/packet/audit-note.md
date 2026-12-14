@@ -91,11 +91,13 @@ items; only the reason text differs (wording in [evidence](evidence.md)). Both w
 would rewrite the trail. In code neither is authoritative: `js5/gate.py` reads revoke records (A5) but never
 consults earlier refuse records. Why the second was recorded: SALONI-WRITES one sentence.
 
-**New finding while checking P3 (open, not fixed):** APPROVAL §5 says a refused proposal "cannot be
+**New finding while checking P3 (fixed after, on my instruction, APPROVAL §10 G7):** APPROVAL §5 says a refused proposal "cannot be
 approved later". The code does not enforce it. In memory (nothing written), `gate.make_decision(...,
 "approve", ...)` on the refused proposal above returned an approve record, and `auto_outcome` says
-"ready". A fix would make `make_decision` refuse when `out/decisions.jsonl` already has a refuse record for
-that proposal id, plus a test. No exported approval is affected: the recovery proposal was never refused.
+"ready". No exported approval is affected: the recovery proposal was never refused. *Fixed in G7:* the gate now
+reads the decision history and refuses an approve of a refused proposal; 5 regression tests; checked in
+memory on the real history (both refused proposals now refused, the recovery proposal unaffected), with
+the recovery proposal, its approval record and `out/decisions.jsonl` byte-identical before and after.
 
 ## 5. Gap Account
 

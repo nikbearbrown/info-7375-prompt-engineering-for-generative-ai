@@ -219,6 +219,77 @@ class TestGate(unittest.TestCase):
             self.assertEqual(rec["decision"], d)
 
 
+class TestRefusedStaysRefused(unittest.TestCase):
+    """Regression (audit 2026-12-14): a refused proposal could still be approved. APPROVAL.md section 5."""
+
+    def setUp(self):
+        self.ev = EvalFile()
+        self.p = make_proposal(eval_ref=self.ev.ref())[0][0]
+        self.dir = tempfile.mkdtemp()
+        self.log = os.path.join(self.dir, "decisions.jsonl")
+        self.approvals = os.path.join(self.dir, "approvals")
+        os.makedirs(self.approvals)
+        self.old = getattr(gate, "DECISIONS_LOG", None), getattr(gate, "APPROVALS_DIR", None)
+        gate.DECISIONS_LOG, gate.APPROVALS_DIR = self.log, self.approvals  # the history make_decision reads
+
+    def tearDown(self):
+        gate.DECISIONS_LOG, gate.APPROVALS_DIR = self.old
+
+    def record(self, rec, log=True, file=True):
+        """Store a decision the way `js5.gate decide` does: a record file and a line in the log."""
+        if file:
+            wr(os.path.join(self.approvals, rec["record_id"] + ".json"), json.dumps(rec))
+        if log:
+            wr(self.log, json.dumps(dict(rec, result="recorded")) + "\n", "a")
+
+    def decide(self, decision, p=None, now=NOW):
+        p = p or self.p
+        return gate.make_decision(p, decision, "Saloni M", "my words", OWNERS, GATE, now, p["fingerprint"][:12], NO_PAUSE)
+
+    def test_refused_then_approve_is_rejected(self):
+        self.record(self.decide("refuse"))
+        with self.assertRaises(gate.GateRefused) as cm:
+            self.decide("approve", now=NOW + dt.timedelta(minutes=5))
+        self.assertIn("was refused", str(cm.exception))
+        self.assertIn("cannot be approved later", str(cm.exception))
+
+    def test_either_history_source_alone_is_enough(self):
+        rec = self.decide("refuse")
+        self.record(rec, log=False)  # only the record file
+        self.assertEqual([r for _, r in gate.refusals(self.p["proposal_id"])], [rec["record_id"]])
+        os.remove(os.path.join(self.approvals, rec["record_id"] + ".json"))
+        self.record(rec, file=False)  # only the log line
+        self.assertEqual([r for _, r in gate.refusals(self.p["proposal_id"])], [rec["record_id"]])
+
+    def test_unrefused_proposal_still_approves(self):
+        other = copy.deepcopy(self.p)
+        other["proposal_id"] = self.p["proposal_id"] + "0"  # P-...-10 must not match P-...-1
+        self.record(self.decide("refuse", p=other))
+        self.record(self.decide("defer"))  # a defer is not a refusal
+        rec = self.decide("approve")
+        res = gate.check_approval(rec, self.p, OWNERS, GATE, NOW, {it["uid"]: {"status": "live", "changed": []}
+                                  for it in self.p["items"]}, revoked=set(), pause_file=NO_PAUSE)
+        self.assertTrue(res["counts"], res)
+
+    def test_approval_stops_counting_once_a_refusal_is_recorded(self):
+        rec = self.decide("approve")
+        self.record(self.decide("refuse", now=NOW + dt.timedelta(minutes=1)))
+        res = gate.check_approval(rec, self.p, OWNERS, GATE, NOW, {it["uid"]: {"status": "live", "changed": []}
+                                  for it in self.p["items"]}, revoked=set(), pause_file=NO_PAUSE)
+        self.assertFalse(res["counts"])
+        self.assertIn("was refused", res["failed"]["A1"])
+
+    def test_history_is_read_not_rewritten(self):
+        self.record(self.decide("refuse"))
+        before = {n: sha256_file(os.path.join(self.approvals, n)) for n in os.listdir(self.approvals)}
+        before["log"] = sha256_file(self.log)
+        with self.assertRaises(gate.GateRefused):
+            self.decide("approve")
+        after = {n: sha256_file(os.path.join(self.approvals, n)) for n in os.listdir(self.approvals)}
+        after["log"] = sha256_file(self.log)
+        self.assertEqual(before, after)
+
+
 class TestAttentionBudget(unittest.TestCase):
     def test_only_n_proposed_rest_queued_never_dropped(self):
         props, queue, decisions, summary, _ = make_proposal(n=7)
