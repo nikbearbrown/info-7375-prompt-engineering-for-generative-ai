@@ -66,4 +66,6 @@ The run uses the student's Claude Code login, which shares its usage limit with 
 
 ## The student's approval
 
-(The student's words, with the date and time they were received.)
+Received by 10:48 EST on 2026-12-14, word for word (also in [APPROVALS.md](APPROVALS.md)):
+
+> I approve D1 (`2026-12-14-dev-1`). Run Claude Opus 5.5 on the 30 development postings, with a maximum of 120 calls in total and zero lookups. Use the committed labels to score the results.

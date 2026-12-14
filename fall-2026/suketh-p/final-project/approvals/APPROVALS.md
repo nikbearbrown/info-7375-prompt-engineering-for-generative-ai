@@ -40,3 +40,36 @@ Every live step and every gate decision needs the student's approval, given in t
 - By board, the 60 are OpenAI 36, Stripe 16, Figma 4, Notion 3 and Anthropic 1.
 - The 1,530 seen postings are all on the three boards captured before. That is why the sample comes almost entirely from the new boards, and mostly from OpenAI, the largest of them.
 - Record: `eval/sample.json` (SHA-256 `388aeff5634afde38e969a007328666bba530e5bb4602af0bb33a9a88f8b7c27`) and `eval/SAMPLE.md`, which gives counts only.
+
+## 2026-12-14 · The controlled failure's recovery: the student's review
+
+**Asked.** The premortem's point 4 ends "I’ll review the trace for both results" (`packet/pre-mortem.md`). After the recovery (`7ed4cfa5`) and its two runs, Claude Code pointed to both runs' summaries and traces and asked: "Do you accept the rule 3 fix after reading the two summaries? [...] Please answer both in your own words."
+
+**The student's reply**, received by 10:48 EST on 2026-12-14, point 1 of their message, word for word:
+
+> I accept the Rule 3 fix. The replay flagged the five-year line under “Nice to have” when it was marked as required and returned worth a look, which matches the CF1 label. The same line under “Minimum qualifications” still ruled Alex out.
+
+**What the reply covers.**
+- The change to rule 3 (`7ed4cfa5`), checked by the two runs it names:
+  - the rerun of the same planted reply, `runs/2026-12-14-cf-2` (`56840d58`), which the student calls "the replay";
+  - the control, `runs/2026-12-14-cf-control` (`21763988`).
+- The failure itself is `runs/2026-12-14-cf-1` (`2cbaf6ce`), and the student's label is `bfbf4076`.
+
+## 2026-12-14 · D1: the development run
+
+**Asked.** Development run request D1 ([REQUEST-D1.md](REQUEST-D1.md)) was committed at 09:59 EST as `f7ce7a17`. In the same message as the review, Claude Code asked: "And do you approve development run D1, which reads the 30 development postings with Claude Opus 5.5, at most 120 calls and no lookups? Please answer both in your own words."
+
+**The student's reply**, received by 10:48 EST on 2026-12-14, point 2 of the same message, word for word:
+
+> I approve D1 (`2026-12-14-dev-1`). Run Claude Opus 5.5 on the 30 development postings, with a maximum of 120 calls in total and zero lookups. Use the committed labels to score the results.
+
+**What the reply covers.**
+- One live run: run ID `2026-12-14-dev-1`, the 30 development postings, Claude Opus 5.5, at most 120 calls in total, and no lookups. The command is `--approve 2026-12-14-dev-1:120`, with no `--lookups`.
+- Scoring against the committed labels: `labels/labels.tsv`, `8d8d0366`.
+- It does not cover any of these:
+  - a resume under another run ID;
+  - a rerun after a prompt change;
+  - the held-out postings;
+  - any lookup.
+
+**Ran:** not yet. This section is written before the run.
