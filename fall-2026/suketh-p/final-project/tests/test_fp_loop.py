@@ -11,7 +11,7 @@ from pathlib import Path
 
 from fineprint import decide, prompt
 from fineprint.checks import FLAG_PREFERRED
-from fineprint.loop import DEFAULT_BUDGET, ml_or_data_role, read_posting
+from fineprint.loop import DEFAULT_BUDGET, EXITS, ml_or_data_role, read_posting
 from fineprint.tools import ACTION_KEYS, ACTIONS, CATEGORIES, SOURCE_FIELDS, STRENGTHS, VALUE_KEYS
 from fineprint.transport import ReplayMismatch, ReplayMissing, TransportError, prompt_sha256
 from jobwatch.evidence import CANNOT_TELL_SPONSORSHIP, plain
@@ -171,12 +171,25 @@ class EndsTest(LoopTestCase):
         self.assertEqual(result["unresolved"], list(CATEGORIES))
         self.assertIn("could not be read (reply)", model.prompts[1][1])
 
-    def test_transport_error_counts_as_a_bad_reply(self):
-        result = self.read(Model(TransportError("claude -p did not print JSON"), reply(*NINE)))
-        self.assertEqual((result["exit"], result["turns"]), ("resolved", 2))
-        self.assertIn("did not print JSON", result["refusals"][0]["reasons"][0])
-        result = self.read(Model(TransportError("claude -p did not print JSON"), "All done!"))
-        self.assertEqual(result["exit"], "model-error")
+    def test_a_failed_call_ends_the_loop(self):
+        # Review fix 8: a call that fails (transport.TransportError) is not the model's answer. The loop
+        # ends at once, with no refusal and no later prompt, so the error's words never reach Claude.
+        self.assertIn("call-failed", EXITS)
+        self.assertIn("call-failed", decide.ENDINGS)
+        model = Model(TransportError("claude -p reported an error: SIMULATED usage limit"), reply(*NINE))
+        result = self.read(model)
+        self.assertEqual((result["exit"], result["turns"], result["refusals"]), ("call-failed", 1, []))
+        self.assertEqual(result["decision"]["outcome"], "needs a person")
+        self.assertIn("SIMULATED usage limit", result["reason"])
+        self.assertIn("SIMULATED usage limit", result["trace"][0]["call_failed"])
+        # On a later turn: what was resolved stays, and the loop still ends at once.
+        model = Model(reply(NINE[0]), TransportError("claude -p gave no reply: SIMULATED timeout"), reply(*NINE[1:]))
+        result = self.read(model)
+        self.assertEqual((result["exit"], result["turns"]), ("call-failed", 2))
+        self.assertEqual(list(result["resolved"]), ["experience"])
+        self.assertTrue(all("SIMULATED timeout" not in user for _system, user in model.prompts))
+        # A reply the model did give that cannot be read is still the model's: two in a row are a model error.
+        self.assertEqual(self.read(Model("All done!", "All done!"))["exit"], "model-error")
         # A good reply between two bad ones resets the count.
         result = self.read(Model("All done!", reply(NINE[0]), "All done!", reply(*NINE[1:])))
         self.assertEqual((result["exit"], result["turns"]), ("resolved", 4))

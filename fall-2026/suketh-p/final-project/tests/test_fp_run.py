@@ -27,7 +27,7 @@ from fineprint.policy import NetworkApproval
 from fineprint.run import run_split
 from fineprint.state import State
 from fineprint.tools import CATEGORIES
-from fineprint.transport import Reply
+from fineprint.transport import Reply, TransportError
 from tests.fakes import GH_404_BODY, FakeClock, FakeTransport, ashby, ashby_job, ashby_url_key, gh_job, greenhouse
 from tests.fakes import Reply as BoardReply
 
@@ -77,7 +77,8 @@ def envelope(text):
 class FakeClaude:
     """SIMULATED: stands in for fineprint.transport.ClaudeCode. Answers by the posting's title (a
     queue of reply texts per title, then ALL_ABSTAIN); RAW answers are printed as stdout without an
-    envelope. `seconds` moves the fake clock per call."""
+    envelope, and an exception in the queue is raised, as a call that could not be made. `seconds`
+    moves the fake clock per call."""
 
     RAW = "raw:"
 
@@ -92,6 +93,8 @@ class FakeClaude:
             self.clock.advance(self.seconds)
         queue = self.answers.get(title) or []
         text = queue.pop(0) if queue else (CITIZEN if title == TITLES["L04"] else ALL_ABSTAIN)
+        if isinstance(text, BaseException):
+            raise text
         stdout = text[len(self.RAW):] if text.startswith(self.RAW) else envelope(text)
         return Reply(0, stdout, "", "2026-12-14T15:00:00Z", "2026-12-14T15:00:05Z")
 
@@ -306,20 +309,21 @@ class ReadingTest(RunTestCase):
         self.assertEqual([e["label_id"] for e in trace if e["event"] == "posting"], DEVELOPMENT)
 
     def test_reply_saved_before_it_is_parsed(self):
-        claude = FakeClaude({TITLES["L01"]: ["raw:this is not JSON", "raw:this is not JSON either"]})
+        # The model's own replies, which cannot be read: the posting is read, and ends model-error.
+        claude = FakeClaude({TITLES["L01"]: ["this is not JSON", "this is not JSON either"]})
         result = self.project.run("R1", transport=claude)
         replies = self.root / "runs" / "R1" / "replies"
-        for turn, stdout in ((1, "this is not JSON"), (2, "this is not JSON either")):
+        for turn, text in ((1, "this is not JSON"), (2, "this is not JSON either")):
             saved = json.loads((replies / f"L01-t{turn}.json").read_text(encoding="utf-8"))
-            self.assertEqual(saved["reply"]["stdout"], stdout)
+            self.assertEqual(saved["reply"]["stdout"], envelope(text))
             self.assertEqual(saved["cli_version"], CLI_VERSION)
         first = result["results"][0]
-        self.assertEqual((first["label_id"], first["exit"], first["decision"]["outcome"]),
-                         ("L01", "model-error", "needs a person"))
+        self.assertEqual((first["label_id"], first["status"], first["exit"], first["decision"]["outcome"]),
+                         ("L01", "read", "model-error", "needs a person"))
         self.assertEqual(result["exit"], "finished")                    # one model error does not stop the run
 
     def test_two_model_errors_in_a_row_stop_the_run(self):
-        bad = ["raw:not JSON", "raw:not JSON"]
+        bad = ["not JSON", "not JSON"]
         claude = FakeClaude({TITLES["L01"]: bad, TITLES["L03"]: list(bad)})
         result = self.project.run("R1", transport=claude)
         self.assertEqual(result["exit"], "error")
@@ -408,6 +412,56 @@ class ReadingTest(RunTestCase):
         self.assertEqual([rel for rel in changed if not rel.startswith("runs/R1/") and rel != "state/fineprint.json"],
                          [])
         self.assertEqual([rel for rel in before if rel not in after], [])
+
+
+class FailedCallTest(RunTestCase):
+    """Review fix 8: a call that fails (transport.TransportError) is not the model's answer. The run
+    stops at once, the posting is stopped, not read, and a resumed run reads it again. Every failure
+    here is SIMULATED."""
+
+    def test_a_failed_call_stops_the_run_and_the_posting_is_read_again(self):
+        claude = FakeClaude({TITLES["L03"]: [TransportError("SIMULATED usage limit reached")]})
+        result = self.project.run("R1", transport=claude)
+        self.assertEqual(result["exit"], "error")
+        for word in ("L03", "SIMULATED usage limit reached"):
+            self.assertIn(word, result["reason"])
+        self.assertEqual(self.statuses(result), {"L01": "read", "L03": "stopped", "L04": "not read",
+                                                 "L06": "not read"})
+        stopped = {r["label_id"]: r for r in result["results"]}["L03"]
+        self.assertEqual((stopped["exit"], stopped["decision"], stopped["read_in"]), ("call-failed", None, "R1"))
+        self.assertEqual(claude.titles, [TITLES["L01"], TITLES["L03"]])
+        saved = json.loads((self.root / "runs" / "R1" / "replies" / "L03-t1.json").read_text(encoding="utf-8"))
+        self.assertIsNone(saved["reply"]["returncode"])                 # saved as a reply with no return code
+        self.assertFalse((self.root / "runs" / "R1" / "results" / "L03.json").exists())
+        # A resumed run, under a new run ID, reads L03 again and the postings after it, and carries L01.
+        claude = FakeClaude()
+        resumed = self.project.run("R2", transport=claude)
+        self.assertEqual(resumed["exit"], "finished", resumed["reason"])
+        self.assertEqual(self.statuses(resumed), {"L01": "carried", "L03": "read", "L04": "read", "L06": "read"})
+        self.assertEqual(claude.titles, [TITLES["L03"], TITLES["L04"], TITLES["L06"]])
+
+    def test_output_that_is_not_a_reply_envelope_is_a_failed_call(self):
+        # Words the claude command printed in place of its envelope, or an error it reported in one.
+        reported = json.dumps({"type": "result", "subtype": "error", "is_error": True, "result": "SIMULATED limit"})
+        for n, stdout in enumerate(("raw:SIMULATED words, not the envelope", "raw:" + reported), start=1):
+            with self.subTest(stdout=stdout):
+                claude = FakeClaude({TITLES["L01"]: [stdout]})
+                result = self.project.run(f"R{n}", transport=claude)
+                self.assertEqual(result["exit"], "error")
+                self.assertEqual(self.statuses(result), {"L01": "stopped", "L03": "not read", "L04": "not read",
+                                                         "L06": "not read"})
+                self.assertEqual(claude.titles, [TITLES["L01"]])
+
+    def test_a_replay_stops_where_the_call_failed(self):
+        self.project.run("R1", transport=FakeClaude({TITLES["L03"]: [TransportError("SIMULATED: no reply")]}))
+        replayed = self.project.run("R3", replay_from="runs/R1", transport=NoClaude())
+        self.assertEqual(replayed["exit"], "error")
+        for word in ("L03", "SIMULATED: no reply"):
+            self.assertIn(word, replayed["reason"])
+        self.assertEqual(self.statuses(replayed), {"L01": "replayed", "L03": "stopped", "L04": "not read",
+                                                   "L06": "not read"})
+        self.assertEqual({r["label_id"]: r["exit"] for r in replayed["results"]}["L03"], "call-failed")
+        self.assertIs(replayed["replay"]["same_decisions"], True)
 
 
 class ReplayTest(RunTestCase):
