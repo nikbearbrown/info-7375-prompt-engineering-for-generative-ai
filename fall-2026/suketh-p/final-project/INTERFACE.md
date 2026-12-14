@@ -99,6 +99,14 @@ verdict = gate.decide(proposal, fingerprint=..., verdicts=..., acknowledged=(), 
 - `exit` is `"resolved"`, `"escalated"`, `"budget-exhausted"`, `"model-error"` (a reply that is not the JSON above, twice in a row) or `"refused"` (a turn whose every action was refused, twice in a row).
 - The loop ends when every category is resolved or a limit is reached, never because a reply says it is done.
 - `decision` is `decide.decide(...)` on what the loop ended with.
+- **Added 2026-12-13, 20:35 EST (Phase 2, Task 7):**
+  - `read_posting` takes two more optional keywords: `loop.read_posting(posting, background, send, *, approval=None, budget=None, lookup=None, field_rules=None)`.
+  - `lookup(url)` returns `{"http": <a number or None>, "state": "open", "gone" or "unverified", "text_sha256": <text or None>, "checked_at": <time>}`. With `lookup=None`, a lookup is refused with the rule `lookup-unavailable`. A `gone` answer (HTTP 404 or 403) ends the loop with `exit` `"escalated"` and the reason `posting gone at its own address (HTTP <n>)`; any other answer goes into the next prompt.
+  - `field_rules` goes to `decide.decide`, and so does `ml_or_data_role`, which the loop sets from the posting's title with `jobwatch.screen`'s title topics.
+  - The result has two more keys. `trace` has one event per turn: `turn`, `prompt_sha256`, `reply`, `actions`, `checks`, `refusals`, `lookups`, `resolved`, `not_run` and `budget_left`. `reason` is one line on how the loop ended.
+  - Each refusal is `{"turn", "action", "kind", "category", "rule", "reasons"}`. `action` is the action's place in the reply, from 1, or `None` for a reply that could not be read. The rules are the action policy's five, and `malformed` (the menu's shape), `record-check` (the record check's reasons), `already resolved` (an action on a category that already has its record or abstention), `actions-per-call` (an action past the limit for one reply), `lookup-limit` (a lookup past this posting's budget), `lookup-unavailable`, and `reply` (a reply that is not the JSON, or a transport error).
+  - A stored record carries the record check's `flags`. A sponsorship abstention `not stated` is stored with rule 5's sentence; code supplies the words.
+  - A turn in which nothing was accepted, an empty `actions` list included, counts toward `refused`. Actions after an `escalate`, or after a `gone` lookup, in the same reply are not run.
 
 **`gate.new_proposal(proposal_id, results, *, issued_at)`** returns the proposal as a dict. `results` is a list of `read_posting` outcomes, each with its posting under `"posting"`, at most 8 per proposal.
 
