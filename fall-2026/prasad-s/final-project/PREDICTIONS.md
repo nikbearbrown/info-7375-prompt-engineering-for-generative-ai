@@ -18,9 +18,16 @@ Base rates: Run 3 found 91 new postings in the 7 days since Run 2 and kept 0. Ru
 - Expected: 80–90 new postings, 0 kept.
 - Confidence: 60%
 - I'm wrong if: new postings land outside 80–90, or any posting is kept.
+Added 2026-12-14: this prediction is judged on the live run whose state is saved.
 
 ## Before: tests after each build (2026-12-12)
 693 today, all passing.
 - Expected: more than 693 tests after the final's builds, all passing.
 - Confidence: 85%
 - I'm wrong if: the count stays at 693, or any build ends with a failing test.
+
+## Before: two live writers (2026-12-14)
+Both runs read state version 4; the second starts 2 seconds after the first. The state save is create-only (agent/memory.py), and proposal and notes.md writes happen only after a successful save (JS4's A1 rule).
+- Expected: the first run saves state version 5. The second run is rejected as stale; its report records the rejection and the version it found (5). The rejected run writes no proposal and no notes.md entry. Its state is kept for inspection as evidence/state_rejected_<time>.json, not in state/.
+- Confidence: 80%
+- I'm wrong if: both runs save, the rejected run writes a proposal or a notes entry, or the rejected state lands anywhere other than evidence/. If the runs don't overlap and the second saves version 6, the demo is rerun, not reported (FINAL_CONTRACT.md §4) — that outcome voids this prediction rather than falsifying it.
