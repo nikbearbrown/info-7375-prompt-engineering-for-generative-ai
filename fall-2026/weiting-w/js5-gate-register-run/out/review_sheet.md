@@ -1,8 +1,8 @@
 # Review sheet
 
-Proposal fingerprint (v1.1 field list): `4ad613406ab2ab00624793d79a8c12536cc5ee1b4855fb05bad937a6cda91aa7`
-Proposal byte digest:                   `6f150e8e9d22389b3ceb6e15a47d2561aebb32bc30ca388e642a2ca2b62893d1`
-Items in the proposal: **4**. Attention budget: **10** (APPROVAL.md §6). Nothing withheld.
+Proposal fingerprint (v1.1 field list): `2012eec1546b3264802ccf3224b775b20e47cce015bd0e4f1e90b701f7475193`
+Proposal byte digest:                   `ae1b72ef13744dbbba5258e8a38b84a4d8191aeb34f81adc1ef100fca56bf2ca`
+Items in the proposal: **2**. Attention budget: **10** (APPROVAL.md §6). Nothing withheld.
 Corpus observed at: 2026-11-11T00:18Z  —  this is a proposal about postings as they were on that date, not a claim that they are live now.
 
 Your four answers, as APPROVAL.md §4 defines them: **approve**, **refuse** (no), **defer** (not yet), **escalate** (someone else should decide).
@@ -46,50 +46,6 @@ Evidence the score rests on:
 - **distributed systems** (+2, S1_core, section `duties`): "If you are obsessed with correctness, excited by ambiguity, and passionate about problems at the intersection of distributed systems and financial strategy, this role is for you."
 - **infrastructure** (+0, S1_core, section `company`): "Ramp is building the smart infrastructure for finance teams, embedded in the transaction flow of every dollar a business spends."
 - **python** (+2, S2_language, section `required`): "- Proficiency in Python or a comparable backend language."
-
-What the agent does **not** know about this posting:
-
-- whether it is still live (JS4 reported `still_live: insufficient`)
-- what it pays (`pay: insufficient`)
-- whether it can sponsor work authorization (`work_authorization: insufficient`)
-
-## 3. Backend Engineer - Data Platform  —  score 6
-
-- board: `lever:spotify`
-- location as the board states it: **Stockholm**
-- job family: `Platform`
-- link: https://jobs.lever.co/spotify/186b763a-2a61-4563-8813-ff6b40c9c8a7
-
-- location gate evaluated for this posting? **NO** — the inherited rule stopped at `G3_job_family`
-- would the location gate pass this location if it were asked? **NO** — no phrase in the persona's `locations_ok` occurs in 'Stockholm'
-
-Evidence the score rests on:
-
-- **api** (+2, S1_core, section `required`): "You have solid experience building and running backend services and APIs in production with Java, and you care about API design, versioning and backward compatibility."
-- **backend** (+2, S1_core, section `unlabelled`): "This is a backend role focused on data management, working on the problems at the core of any large data platform: running a data"
-- **java** (+2, S2_language, section `required`): "You have solid experience building and running backend services and APIs in production with Java, and you care about API design, versioning and backward compatibility."
-
-What the agent does **not** know about this posting:
-
-- whether it is still live (JS4 reported `still_live: insufficient`)
-- what it pays (`pay: insufficient`)
-- whether it can sponsor work authorization (`work_authorization: insufficient`)
-
-## 4. Machine Learning Engineer - Subscriptions  —  score 6
-
-- board: `lever:spotify`
-- location as the board states it: **London**
-- job family: `Subscriptions R&D`
-- link: https://jobs.lever.co/spotify/19c12e29-b6d4-4d97-9053-48238fb7c381
-
-- location gate evaluated for this posting? **NO** — the inherited rule stopped at `G3_job_family`
-- would the location gate pass this location if it were asked? **NO** — no phrase in the persona's `locations_ok` occurs in 'London'
-
-Evidence the score rests on:
-
-- **python** (+2, S2_language, section `required`): "You have hands-on experience implementing and maintaining production ML systems in Python, Scala, or similar languages, including model development with PyTorch"
-- **machine learning** (+2, S4_ml, section `unlabelled`): "We build scalable machine learning solutions that personalize the subscriber journey, from conversion through to long-term retention."
-- **pytorch** (+2, S4_ml, section `required`): "You have hands-on experience implementing and maintaining production ML systems in Python, Scala, or similar languages, including model development with PyTorch"
 
 What the agent does **not** know about this posting:
 

@@ -16,7 +16,7 @@ support cannot be earned; withholding is an honest result.
 | 7 | Every claim in the report names a record, and every named record contains the string it is cited for | with Claude's help — Claude wrote the checker; I read the two citations it rejected and both were my errors | `graph/graph.md` |
 | 8 | Every link in the ten-document packet resolves, and every "contains" citation's target really contains it | by recomputation | `reports/linkcheck.md` |
 | 9 | The suite passes in **three** environments, three architectures and three Python versions — x86_64 Linux / 3.13.18, aarch64 Linux / 3.10.12, arm64 **macOS** / 3.14. The captures are at **68, 61 and 63** tests, because the suite grew between them and no capture was edited to match the present | by recomputation for the first; the second and third are runs on my own machine, and the macOS one I ran in Terminal myself, which is the only reason this row can say macOS | `reports/environments.txt`, `reports/pytest.txt` |
-| 10 | I read the review sheet for all four postings before deciding | by hand. This is the one row nothing can check | `out/review_sheet.md` |
+| 10 | I read the four-postings review sheet before refusing it. The narrowed sheet is the same two New York postings from that sheet, and its approval was recorded in the same second as the refusal, so it was not read between them | by hand, and the timestamps in `approval/spent.jsonl` show what they show. This is the one row nothing can check, and FRICTIONAL §4f says so rather than leaving the second apart to be found | `out/review_sheet-4ad61340.md`, `out/review_sheet-2012eec1.md`, `approval/spent.jsonl` |
 
 ## How
 
