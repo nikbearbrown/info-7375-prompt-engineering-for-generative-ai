@@ -1,0 +1,45 @@
+Reviewer: Claude (claude-opus-5-5), run inside the author's agent loop
+Date: 2026-12-13
+Scope: fall-2026/hsuan-t/js5-gate-register-run/ (README.md, APPROVAL.md, REGISTER.md, gate/,
+check_order.py, verify.py, verify_signoff.py, docs/01..10, CLAIMS.md, SOURCES.md)
+Instruction given: "Review this folder as a TA grading Job-Search Agent 5. List concrete problems,
+one per numbered item, with the file it is in. Do not fix anything."
+Note: raw output, unedited. Judgement of each item (Real issue / False positive) is left to Isaac
+in audit/REVIEW_TABLE.md.
+
+--- raw output begins ---
+
+R1. gate/decide.py: expiry is computed as `now - approved_at > 72h`. An approval whose
+    timestamp is in the future gives a negative age and never expires. There is no check that
+    approved_at <= now.
+
+R2. gate/decide.py: the approved fingerprint is lower-cased before comparison but the current
+    fingerprint is not. If fingerprint.py ever returns upper-case hex the gate refuses a valid
+    approval. It fails closed, so it is safe, but the asymmetry looks unintended.
+
+R3. gate/decide.py: the scope check is `set(boards) <= approval.boards`. An empty board set is a
+    subset of anything, so a run that names no boards passes the Scope predicate. Decide whether
+    an empty run should be refused or deferred.
+
+R4. Evaluation: the seeded set is eight hand-written postings written by the same author as the
+    screen. The skip rate shows the rules do what they say, not that they generalise. The README
+    "Not checked" list says this honestly, which is good; make sure EVAL_REPORT.md carries the
+    same caveat next to the number, since that is where a reader sees the rate.
+
+R5. Data boundary: docs/02-data-boundary.md and REGISTER.md say a real résumé never goes to
+    GitHub, but nothing enforces it (no pre-commit hook, no scan in verify.py). The rule is
+    stated, not checked.
+
+R6. README.md "Driver's seat" and SOURCES.md name Codex as the drafting agent. If a different
+    agent drafted parts of this folder, the attribution is inaccurate; the course asks for the
+    division of labour to be stated truthfully.
+
+R7. verify.py exits 2 while person-only fields are PENDING. A TA running it from a clean clone
+    sees a non-zero exit and may read it as failure. README explains exit 2, but the first
+    thing printed is not that explanation.
+
+R8. Some sentences in docs/04-plan.md and docs/08-artifact.md restate APPROVAL.md and
+    REGISTER.md rather than pointing at evidence; CLAIMS.md covers the evidence-backed ones, so
+    the restatements add length without adding support.
+
+--- raw output ends ---

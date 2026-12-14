@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Why this file exists: the one tool an agent uses to run JS4 (the job-search agent's evidence
+and memory workflow) the way a user does, without touching the submitted runs/, state/ and
+evidence/ folders of the repository (docs/skills/verify-job-search-agent/SKILL.md).
+
+The project's own command is `python -m job_agent.js4 ...`. It always writes into the repository
+(runs/, state/js4/). Its run() takes a `paths` argument (job_agent/common/paths.py, the same hook
+the project's tests use), so this helper calls the real command line (job_agent.js4.__main__.main)
+with that one argument pointed at <run>/out. Everything else is the product's own code.
+
+Usage (from the repository root):
+  docs/skills/verify-job-search-agent/scripts/js4-verify launch    <run>              copy the seed capture into <run>/out, record the build
+  docs/skills/verify-job-search-agent/scripts/js4-verify doctor    <run> [--tests]    read-only: right build, CLI answers, seed present; --tests also runs tests/test_js4.py
+  docs/skills/verify-job-search-agent/scripts/js4-verify run       <run> -- <args...> `python -m job_agent.js4 <args>` with <run>/out as its folder
+  docs/skills/verify-job-search-agent/scripts/js4-verify premortem <run> on|off       reports/js4_premortem_trigger.py's demo, inside <run>/out
+  docs/skills/verify-job-search-agent/scripts/js4-verify show      <run> <path>       print a file under <run>/out (e.g. runs/js4-.../summary.md)
+  docs/skills/verify-job-search-agent/scripts/js4-verify cleanup   <run>              keep <run>/out/runs as <run>/evidence/runs, delete <run>/out
+Each verb prints JSON (show prints the file); exit 0 = done, 1 = failed, 2 = wrong usage.
+Inside `run`, relative paths resolve against <run>/out, so the README's arguments work as written:
+  --seeded-from evidence/raw/2026-11-08T234257Z --state-dir state/js4-scratch/<name>
+"""
+
+import functools
+import json
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+# The nearest `.git` marks the checkout root, also through the .claude/skills link or a worktree.
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+SEED = "2026-11-08T234257Z"     # the capture the README's SEEDED commands use
+NEEDS = (3, 11)                 # README: Python 3.11; JS4 itself needs only the standard library
+WATCHED = ["job_agent", "data", "personas"]   # what a JS4 run reads from the repository
+
+
+def say(result: dict, code: int = 0):
+    print(json.dumps(result, ensure_ascii=False, indent=1))
+    sys.exit(code)
+
+
+def git(*args) -> str:
+    done = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    return done.stdout.strip()
+
+
+def build() -> dict:
+    return {"commit": git("rev-parse", "HEAD"),
+            "tree_hashes": {d: git("rev-parse", f"HEAD:{d}") for d in WATCHED},
+            "uncommitted_changes": git("status", "--porcelain", "--", *WATCHED).splitlines()}
+
+
+def record(run: Path, entry: dict) -> None:
+    (run / "evidence").mkdir(parents=True, exist_ok=True)
+    with open(run / "evidence" / "actions.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%S"), **entry}, ensure_ascii=False) + "\n")
+
+
+def instance(run: Path) -> dict:
+    try:
+        return json.loads((run / "instance.json").read_text())
+    except OSError:
+        say({"ok": False, "error": "no instance.json: run launch first"}, 1)
+
+
+def launch(run: Path):
+    if sys.version_info[:2] < NEEDS:
+        say({"ok": False, "error": f"python {sys.version.split()[0]} is older than 3.11"}, 1)
+    out = run / "out"
+    if out.exists():
+        say({"ok": False, "error": f"{out} exists: use a new run folder"}, 1)
+    for d in ("state", "runs", "evidence/raw"):
+        (out / d).mkdir(parents=True)
+    shutil.copytree(ROOT / "evidence" / "raw" / SEED, out / "evidence" / "raw" / SEED)
+    venv = ROOT / ".venv" / "bin" / "python"
+    info = {"python": sys.executable, "version": sys.version.split()[0], "out": str(out.resolve()),
+            "seed": f"evidence/raw/{SEED}", "project_venv": str(venv) if venv.exists() else None,
+            "build": build()}
+    (run / "instance.json").write_text(json.dumps(info, indent=2))
+    record(run, {"action": "launch", **info})
+    say({"ok": True, "ready": True, **info})
+
+
+def doctor(run: Path, tests: bool):
+    info, problems, notes = instance(run), [], []
+    out = Path(info["out"])
+    if not (out / "evidence" / "raw" / SEED / "stripe_content.json").is_file():
+        problems.append("seed capture missing from <run>/out: launch a new run")
+    now = build()
+    if now["tree_hashes"] != info["build"]["tree_hashes"] or now["uncommitted_changes"] != info["build"]["uncommitted_changes"]:
+        problems.append("job_agent/, data/ or personas/ changed since launch: launch a new run")
+    helped = subprocess.run([info["python"], "-m", "job_agent.js4", "--help"], cwd=ROOT, capture_output=True, text=True)
+    if helped.returncode != 0 or "JS4 evidence and memory workflow" not in helped.stdout:
+        problems.append(f"`python -m job_agent.js4 --help` did not answer as JS4 (exit {helped.returncode})")
+    result = {"build": now, "python": info["version"]}
+    if tests:
+        venv = ROOT / ".venv" / "bin" / "python"
+        has = venv.exists() and subprocess.run([str(venv), "-c", "import pytest"], capture_output=True).returncode == 0
+        if not has:
+            notes.append("tests not run: .venv has no pytest (requirements.txt does not list it; "
+                         "requirements-dev.txt does)")
+        else:
+            done = subprocess.run([str(venv), "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/test_js4.py"],
+                                  cwd=ROOT, capture_output=True, text=True)
+            result["tests"] = {"exit_code": done.returncode, "tail": done.stdout.strip().splitlines()[-1:]}
+            if done.returncode:
+                problems.append("tests/test_js4.py failed")
+    record(run, {"action": "doctor", "problems": problems, "notes": notes, **result})
+    say({"ok": not problems, "problems": problems, "notes": notes, **result}, 1 if problems else 0)
+
+
+# Runs in a child process: the real CLI, with only `paths` pointed at <run>/out.
+SHIM = """
+import functools, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from job_agent.common.paths import Paths
+import job_agent.js4.__main__ as cli
+cli.run = functools.partial(cli.run, paths=Paths(out=Path(sys.argv[2])))
+raise SystemExit(cli.main(sys.argv[3:]))
+"""
+
+PREMORTEM = """
+import json, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from job_agent.common.errors import AgentError
+from job_agent.common.paths import Paths
+from job_agent.js4.demos import premortem
+paths = Paths(out=Path(sys.argv[2]))
+try:
+    print(json.dumps(premortem(Path(sys.argv[4]), sys.argv[3] == "on", paths=paths), indent=2))
+except (AgentError, OSError, RuntimeError) as exc:
+    print(str(exc), file=sys.stderr)
+    raise SystemExit(1)
+"""
+
+
+def child(run: Path, action: str, command: list[str], code: str, args: list[str]):
+    info = instance(run)
+    done = subprocess.run([info["python"], "-c", code, str(ROOT), info["out"], *args],
+                          cwd=info["out"], capture_output=True, text=True)
+    result = {"command": command, "cwd": "<run>/out", "exit_code": done.returncode,
+              "stdout": done.stdout, "stderr": done.stderr}
+    record(run, {"action": action, **result})
+    say({"ok": True, **result})
+
+
+def show(run: Path, rel: str):
+    out = Path(instance(run)["out"])
+    target = (out / rel).resolve()
+    if out.resolve() not in target.parents or not target.is_file():
+        say({"ok": False, "error": f"not a file under <run>/out: {rel}"}, 2)
+    print(target.read_text(encoding="utf-8"), end="")
+    sys.exit(0)
+
+
+def cleanup(run: Path):
+    out = run / "out"
+    kept_runs = run / "evidence" / "runs"
+    if (out / "runs").is_dir():
+        shutil.copytree(out / "runs", kept_runs, dirs_exist_ok=True)
+    shutil.rmtree(out, ignore_errors=True)
+    (run / "instance.json").unlink(missing_ok=True)
+    record(run, {"action": "cleanup", "out_removed": not out.exists()})
+    kept = sorted(p.name for p in (run / "evidence").iterdir())
+    say({"ok": not out.exists(), "evidence": str(run / "evidence"), "evidence_kept": kept,
+         "runs_kept": sorted(p.name for p in kept_runs.iterdir()) if kept_runs.is_dir() else []})
+
+
+def main(argv: list[str]):
+    if len(argv) < 2:
+        say({"ok": False, "error": __doc__.split("Usage")[1]}, 2)
+    verb, run = argv[0], Path(argv[1])
+    if verb == "launch" and len(argv) == 2:
+        launch(run)
+    elif verb == "doctor" and argv[2:] in ([], ["--tests"]):
+        doctor(run, argv[2:] == ["--tests"])
+    elif verb == "run" and argv[2:3] == ["--"]:
+        child(run, "run", ["python", "-m", "job_agent.js4", *argv[3:]], SHIM, argv[3:])
+    elif verb == "premortem" and len(argv) == 3 and argv[2] in ("on", "off"):
+        state = f"state/js4-scratch/premortem-gate-{argv[2]}"
+        child(run, "premortem", ["python", "reports/js4_premortem_trigger.py", "--gate", argv[2], "--state-dir", state],
+              PREMORTEM, [argv[2], state])
+    elif verb == "show" and len(argv) == 3:
+        show(run, argv[2])
+    elif verb == "cleanup" and len(argv) == 2:
+        cleanup(run)
+    say({"ok": False, "error": f"wrong usage of {verb}; see the first lines of this script"}, 2)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
