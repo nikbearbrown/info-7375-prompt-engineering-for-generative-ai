@@ -11,12 +11,19 @@
   python3 -B -m fineprint run --split development|held-out --run-id ID --replay runs/OLD [--labels ...]
   python3 -B -m fineprint freeze-prompt --out eval/frozen-prompt.json
   python3 -B -m fineprint score --run runs/ID --labels labels/labels.tsv [--deliberate runs/DID] --out eval/NAME.md
+  python3 -B -m fineprint liveness --run-id ID --approve ID:MAX --results runs/HELD-OUT
+  python3 -B -m fineprint propose --results runs/HELD-OUT --open-status runs/ID [--issued-at now|TIME]
+  python3 -B -m fineprint review --proposal proposals/P.json
+  python3 -B -m fineprint gate-decide --proposal proposals/P.json --fingerprint SHA \\
+                                      --verdict "BOARD KEY=approve|refuse|defer" ... [--acknowledge "BOARD KEY"] \\
+                                      --approver NAME
 
-collect touches the network, and run calls Claude (and, with --lookups, a posting's own address),
-each only inside the approval it is given; a replay calls nothing. Exit codes: collect and run
-0 finished, 1 error, 3 incomplete, 4 budget-exhausted (JS5's); the other commands 0 done,
-1 refused; 2 is a usage error. Files are written only inside the project folder, and an existing
-output is never replaced."""
+collect and liveness touch the network, and run calls Claude (and, with --lookups, a posting's own
+address), each only inside the approval it is given; a replay calls nothing. Exit codes: collect,
+run and liveness 0 finished, 1 error, 3 incomplete, 4 budget-exhausted (JS5's); gate-decide
+0 accepted, 1 not accepted; the other commands 0 done, 1 refused; 2 is a usage error. Files are
+written only inside the project folder, and an existing output is never replaced (the gate's
+decision log is only appended to)."""
 
 import argparse
 import hashlib
@@ -27,7 +34,7 @@ import sys
 import time
 from pathlib import Path, PurePosixPath
 
-from fineprint import collect, decide, exposure, labelpage, prompt, recheck, sample, score
+from fineprint import collect, decide, exposure, gate, labelpage, liveness, prompt, recheck, sample, score
 from fineprint import run as run_module
 from fineprint.boards import CAPTURE_BOARDS
 from fineprint.policy import NetworkApproval
@@ -61,6 +68,25 @@ def _whole(text):
     if not re.fullmatch(r"[0-9]+", str(text)):
         raise argparse.ArgumentTypeError(f"a whole number from 0, not {text!r}")
     return int(text)
+
+
+def _verdict(text):
+    """("BOARD KEY", verdict) from "BOARD KEY=approve|refuse|defer"; an Ashby key is a URL, so the
+    verdict is split off at the last '='."""
+    key, separator, verdict = str(text).rpartition("=")
+    if not separator or not key.strip() or verdict not in gate.VERDICTS:
+        raise argparse.ArgumentTypeError(f'a verdict looks like "BOARD KEY=approve", "...=refuse" or "...=defer", '
+                                         f'not {text!r}')
+    return key, verdict
+
+
+def _issued_at(text):
+    if text != "now":
+        try:
+            gate.parse_time(text)
+        except ValueError as error:
+            raise argparse.ArgumentTypeError(f"now, or {error}") from None
+    return text
 
 
 def _labelled(text):
@@ -349,9 +375,164 @@ def _score(args, *, root, **_):
     return 0
 
 
+def _results_of(root, text):
+    """(the run folder as given, its results) for a run's results.json."""
+    rel, folder = _inside(root, text, "--results")
+    if not (folder / "results.json").is_file():
+        raise Refused(f"{rel}: no results.json there, so it is not a run")
+    try:
+        results = json.loads((folder / "results.json").read_bytes())["results"]
+        if not isinstance(results, list) or not all(isinstance(found, dict) for found in results):
+            raise TypeError("its results are not a list of posting results")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise Refused(f"{rel}/results.json could not be read: {error}") from None
+    return rel, results
+
+
+def _outcome(found):
+    decision = found.get("decision")
+    return decision.get("outcome") if isinstance(decision, dict) else None
+
+
+def _in_label_order(results):
+    return sorted(results, key=lambda found: run_module.label_order(found.get("label_id")))
+
+
+def _liveness(args, *, root, get, clock, sleep, wall, **_):
+    results_rel, results = _results_of(root, args.results)
+    needing = _in_label_order(found for found in results
+                              if _outcome(found) in decide.OUTCOMES and _outcome(found) != gate.RULED_OUT)
+    if not needing:
+        raise Refused(f"no result in {results_rel} needs a verdict (each is ruled out or has no decision); "
+                      f"nothing to check")
+    postings = [{"label_id": found.get("label_id"), "board": (found.get("posting") or {}).get("board"),
+                 "key": (found.get("posting") or {}).get("key")} for found in needing]
+    clock = clock or time.monotonic
+    if get is None:
+        def get(url, deadline):
+            return net.https_get(url, deadline, clock=clock)
+    result = liveness.check_open(postings, args.run_id, root, args.approve, get=get, clock=clock,
+                                 sleep=sleep or time.sleep, wall=wall or collect.utc_now)
+    print(f"liveness {result['run_id']}: {result['exit']}: {result['reason']}")
+    for entry in result["postings"]:
+        print(f"  {entry['label_id']} {entry['board']} {entry['key']}: {entry['state']} ({entry['reason']})")
+    if result["folder"]:
+        print(f"  used {result['used']['requests']} of {args.approve.max_requests} approved requests")
+        print(f"  evidence: {result['folder']}/open-status.json, {result['folder']}/raw/")
+    return EXIT_CODES[result["exit"]]
+
+
+def _propose(args, *, root, wall, **_):
+    results_rel, results = _results_of(root, args.results)
+    status_rel, status_folder = _inside(root, args.open_status, "--open-status")
+    if not (status_folder / "open-status.json").is_file():
+        raise Refused(f"{status_rel}: no open-status.json there; run the liveness command first")
+    try:
+        status = json.loads((status_folder / "open-status.json").read_bytes())
+        run_id, checked = status["run_id"], [entry for entry in status["postings"] if isinstance(entry, dict)]
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise Refused(f"{status_rel}/open-status.json could not be read: {error}") from None
+    if run_id != PurePosixPath(status_rel).name:
+        raise Refused(f"{status_rel}/open-status.json names run {run_id!r}, not {PurePosixPath(status_rel).name!r}")
+    decided = _in_label_order(found for found in results if _outcome(found) in decide.OUTCOMES)
+    if not decided:
+        raise Refused(f"no result in {results_rel} has a decision; nothing to propose")
+    by_pair = {(entry.get("board"), entry.get("key")): entry for entry in checked}
+    issued_at = (wall or collect.utc_now)() if args.issued_at == "now" else args.issued_at
+    batches = [decided[start:start + gate.MAX_POSTINGS] for start in range(0, len(decided), gate.MAX_POSTINGS)]
+    made, unchecked = [], []
+    for number, batch in enumerate(batches, start=1):
+        proposal_id = f"{run_id}-p{number}"
+        json_rel, json_path = _new_output(root, f"proposals/{proposal_id}.json", "a proposal")
+        page_rel, page_path = _new_output(root, f"proposals/{proposal_id}.md", "a proposal's page")
+        copies = []
+        for found in batch:
+            posting = found.get("posting") or {}
+            entry = by_pair.get((posting.get("board"), posting.get("key")))
+            copy = dict(found)
+            if entry is not None:
+                copy["open_status"] = {"run_id": run_id, **{key: entry.get(key) for key in
+                                                            ("state", "checked_at", "source", "http", "reason",
+                                                             "evidence")}}
+            elif _outcome(found) != gate.RULED_OUT:
+                unchecked.append(str(found.get("label_id")))
+            copies.append(copy)
+        try:
+            proposal = gate.new_proposal(proposal_id, copies, issued_at=issued_at)
+        except ValueError as error:
+            raise Refused(f"proposal {proposal_id} could not be made: {error}") from None
+        made.append((json_path, page_rel, page_path, proposal))
+    for json_path, _page_rel, page_path, proposal in made:      # every output was checked to be new first
+        _write_new(json_path, _json_bytes(proposal))
+        _write_new(page_path, gate.review_page(proposal)[0].encode("utf-8"))
+    print(f"propose: {len(decided)} postings from {results_rel} in {len(made)} proposals of at most "
+          f"{gate.MAX_POSTINGS}, issued {issued_at}, expiring {made[0][3]['expires_at']} (24 hours)")
+    for _json_path, page_rel, _page_path, proposal in made:
+        _page, fingerprint = gate.review_page(proposal)
+        needing = sum(1 for entry in proposal["postings"] if _outcome(entry["result"]) != gate.RULED_OUT)
+        print(f"  {page_rel}: {len(proposal['postings'])} postings, {needing} need a verdict; "
+              f"SHA-256 of the page: {fingerprint}")
+    if unchecked:
+        print(f"  no open status in {status_rel} for {', '.join(unchecked)}: gate-decide will defer them")
+    skipped = len(results) - len(decided)
+    if skipped:
+        print(f"  {skipped} results in {results_rel} have no decision and are not proposed")
+    return 0
+
+
+def _review(args, *, root, **_):
+    rel, path = _existing_file(root, args.proposal, "--proposal")
+    try:
+        proposal = json.loads(path.read_bytes())
+        page, fingerprint = gate.review_page(proposal)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise Refused(f"{rel} could not be read as a proposal: {error}") from None
+    print(page)
+    print(f"SHA-256 of this page: {fingerprint}")
+    print(f"To decide: python3 -B -m fineprint gate-decide --proposal {rel} --fingerprint {fingerprint} "
+          f"--verdict \"BOARD KEY=approve|refuse|defer\" ... [--acknowledge \"BOARD KEY\"] "
+          f"--approver \"{gate.SOLE_APPROVER}\"")
+    return 0
+
+
+def _gate_decide(args, *, root, wall, **_):
+    rel, path = _existing_file(root, args.proposal, "--proposal")
+    verdicts = {}
+    for key, verdict in args.verdict:
+        if key in verdicts:
+            raise Refused(f"--verdict names {key} twice", 2)
+        verdicts[key] = verdict
+    try:
+        proposal = json.loads(path.read_bytes())
+    except (OSError, ValueError) as error:
+        raise Refused(f"{rel} could not be read: {error}") from None
+    now = (wall or collect.utc_now)()
+    try:
+        outcome = gate.decide(proposal, fingerprint=args.fingerprint, verdicts=verdicts, acknowledged=args.acknowledge,
+                              approver=args.approver, now=now, root=root)
+    except (KeyError, TypeError, ValueError, AttributeError) as error:
+        raise Refused(f"{rel} could not be decided: {error}") from None
+    name = proposal.get("proposal_id")
+    if outcome["accepted"]:
+        print(f"gate-decide {name}: accepted at {now} by {args.approver}")
+        for bucket, label in (("shortlisted", "shortlisted"), ("deferred", "deferred"), ("refused", "refused"),
+                              ("ruled_out", "ruled out (no verdict needed)")):
+            if outcome[bucket]:
+                print(f"  {label}: {'; '.join(outcome[bucket])}")
+        print("  reasons:")
+    else:
+        print(f"gate-decide {name}: not accepted at {now}; nothing was shortlisted")
+    for reason in outcome["reasons"]:
+        print(f"    {reason}" if outcome["accepted"] else f"  {reason}")
+    if outcome["shortlisted"]:
+        print(f"  wrote {gate.SHORTLIST}")
+    print(f"  logged in {gate.DECISIONS}")
+    return 0 if outcome["accepted"] else 1
+
+
 def _parser():
     parser = argparse.ArgumentParser(prog="python3 -B -m fineprint",
-                                     description="Fine Print: capture, sampling, labelling and the agent's runs.")
+                                     description="Fine Print: capture, sampling, labelling, the agent's runs and the gate.")
     commands = parser.add_subparsers(dest="command", required=True)
 
     run = commands.add_parser("collect", help="one approved capture of the capture boards (the network)")
@@ -413,6 +594,36 @@ def _parser():
     freeze = commands.add_parser("freeze-prompt", help="record the prompt's version and SHA-256 before the held-out run")
     freeze.add_argument("--out", default=run_module.FROZEN_PROMPT, help="where to write it (a new file)")
     freeze.set_defaults(handler=_freeze_prompt)
+
+    alive = commands.add_parser("liveness", help="check that the postings needing a verdict are still open "
+                                                 "(the network), before a gate session")
+    alive.add_argument("--run-id", required=True, help="a new name for this check's folder under runs/")
+    alive.add_argument("--approve", type=_approval, metavar="RUN_ID:MAX",
+                       help="the student's approval: this check's ID and the most requests it may send")
+    alive.add_argument("--results", required=True, metavar="runs/HELD-OUT", help="the run whose results need verdicts")
+    alive.set_defaults(handler=_liveness)
+
+    offer = commands.add_parser("propose", help="make the gate's proposals: at most 8 postings each, in label order")
+    offer.add_argument("--results", required=True, metavar="runs/HELD-OUT", help="the run whose results are proposed")
+    offer.add_argument("--open-status", required=True, metavar="runs/ID", help="the liveness check to attach")
+    offer.add_argument("--issued-at", type=_issued_at, default="now", metavar="now|TIME",
+                       help="when the proposals are issued: now (the default) or YYYY-MM-DDTHH:MM:SSZ (UTC)")
+    offer.set_defaults(handler=_propose)
+
+    show = commands.add_parser("review", help="print a proposal's review page and the SHA-256 a decision must give")
+    show.add_argument("--proposal", required=True, metavar="proposals/P.json")
+    show.set_defaults(handler=_review)
+
+    verdict = commands.add_parser("gate-decide", help="the approver's decision on a proposal, bound to its page")
+    verdict.add_argument("--proposal", required=True, metavar="proposals/P.json")
+    verdict.add_argument("--fingerprint", required=True, metavar="SHA",
+                         help="the SHA-256 of the page that was read, as review printed it")
+    verdict.add_argument("--verdict", type=_verdict, action="append", default=[], metavar='"BOARD KEY=VERDICT"',
+                         help="approve, refuse or defer one posting; repeat for each")
+    verdict.add_argument("--acknowledge", action="append", default=[], metavar='"BOARD KEY"',
+                         help="acknowledge a posting's sponsorship unknown; repeat for each")
+    verdict.add_argument("--approver", required=True, help="who decides (the sole approver, rule 11)")
+    verdict.set_defaults(handler=_gate_decide)
     return parser
 
 

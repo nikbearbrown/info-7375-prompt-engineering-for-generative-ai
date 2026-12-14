@@ -140,6 +140,8 @@ def _address(posting):
 def _open_line(found):
     status = found.get("open_status")
     if not isinstance(status, dict):
+        if (found.get("decision") or {}).get("outcome") == RULED_OUT:
+            return "not checked (a ruled-out posting needs no open-status check)"
         return "not checked: the posting is deferred until a check at most 6 hours old shows it open"
     evidence = status.get("evidence") or {}
     return (f"{_one_line(status.get('state'))}, checked {_one_line(status.get('checked_at'))} "
