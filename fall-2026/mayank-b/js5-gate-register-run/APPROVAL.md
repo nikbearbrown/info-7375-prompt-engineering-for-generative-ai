@@ -175,7 +175,25 @@ Each change is logged here and never edited into the sections above. A change to
 
 ### §12 change 3: attention budget 10 → 50 (decided by Mayank 2026-12-13; not implemented)
 - Mayank's words: "Budget of 10 - we can increase it to 50, an approver can cover 50 posting efficiently in a sitting with less/no chances of error" ([notes/answers-chat-2026-12-13.txt](notes/answers-chat-2026-12-13.txt), message 2).
-- **Not done tonight:** `config/skip-rules.json` still says 10, and every run on record used 10. The 2-minutes-per-posting estimate behind both numbers has never been timed.
+- **Not done tonight:** `config/skip-rules.json` still said 10, and every run on record used 10. The 2-minutes-per-posting estimate behind both numbers has never been timed.
+- **Implemented 2026-12-14, after submission** (`config/skip-rules.json` 1.1; test `test_budget_is_fifty`). No proposal has been built with 50 yet.
+
+### §12 change 4: rule 4 also skips titles containing Recruiting / Recruiter (2026-12-14, after submission)
+- Source: Mayank, 2026-12-13, on rule 3: "a wrong job got passed "People Research Scientist" but with advance check this can be prevented". Claude Code implemented it as whole-word title words in `config/skip-rules.json` (`non_engineering_title_words`).
+- **Trade-off:** an engineering role on recruiting tools, such as "Software Engineer, Recruiting Technology", would now be skipped too. **Mayank has not confirmed this wording.**
+- Evidence: the second evaluation set's V2 and V3 failed before the change ([runs/2026-12-14T04-31-55Z-eval-v2-before-rule-change/eval-report.md](runs/2026-12-14T04-31-55Z-eval-v2-before-rule-change/eval-report.md)) and pass after it ([runs/2026-12-14T04-32-48Z-eval-v2-after-rule-change/eval-report.md](runs/2026-12-14T04-32-48Z-eval-v2-after-rule-change/eval-report.md)).
+
+### §12 change 5: gate fixes from the review (2026-12-14, after submission; tests written first, [notes/gapfix-tests-2026-12-14.txt](notes/gapfix-tests-2026-12-14.txt))
+| Review finding | Change | Test |
+|---|---|---|
+| 1: a SIMULATED approval would write for real | The predicate now requires `simulated` to be exactly `false`; only tests pass `allow_simulated=True` | `test_simulated_decision_refused_by_default`, `test_missing_simulated_field_refused` |
+| Mayank's prediction: cheap checks ran after 62 requests | New `gate.precheck`: every network-free condition runs **before** the fresh fetch | `test_expired/used/revoked/wrong_approver_…_without_network` (0 requests) |
+| 11: a second same-day approval was burned, then crashed | It is refused before consumption, recorded, and the approval is not burned; a lost race releases its own marker | `test_second_same_day_approval_refused_recorded_and_not_burned` |
+| 12: expiry trusted an editable `decided_at` | A future `decided_at` is refused; the earlier of `decided_at`+24h and the stored `expires_at` wins | `test_future_dated_decision_refused`, `test_stored_expires_at_is_honoured_when_earlier` |
+| 5: the fresh check shared the builder's parser | New bound field `raw_sha256`: hash of the board's raw content with no parser, computed separately in `fresh.py` | `RawHashTests` (a markup-only change voids) |
+| 1–2: the confirm code was pre-filled | The review sheet no longer prints a ready `approve <code>` line, and `propose` no longer prints the code | `test_sheet_does_not_prefill_approve_line` (fails on the old sheet code) |
+
+Effect on old records: proposals built before 2026-12-14 carry no `raw_sha256`, so any approval of them is refused (all of them have long expired anyway).
 
 ## 13. Mayank's own reasons (2026-12-13)
 

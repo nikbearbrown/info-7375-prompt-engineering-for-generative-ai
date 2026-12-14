@@ -34,6 +34,14 @@
 - JS1 ([js1-contract-and-watch](../js1-contract-and-watch/)): the never-list.
 - The persona Priya Nair (fictional) from the Reallocation Engine.
 
+## After submission (2026-12-14)
+The graded commit is `5256575f`. After it, the review findings were worked through, with tests written first:
+- SIMULATED approvals refused, cheap checks before any network request, the same-day crash and the future-date expiry fixed, a parser-free `raw_sha256` check, and no pre-filled confirm code ([APPROVAL §12 change 5](APPROVAL.md)).
+- Budget 50 (change 3, Mayank's decision) and the "Recruiting" title rule (change 4, not yet confirmed by Mayank).
+- A second evaluation set: 11/12, against 4/12 for an agent that skips everything.
+- F1 re-run under the final gate ([CONTROLLED-FAILURE §10](CONTROLLED-FAILURE.md)).
+- Status of each finding: [packet/audit-note.md](packet/audit-note.md).
+
 ## Language, toolchain, commands
 
 - **Language and toolchain:** Python 3.9+ standard library only (it ran on `/usr/bin/python3` 3.9.6, macOS). No packages, no API key, no Claude call inside the agent.
@@ -41,12 +49,14 @@
 
 ```bash
 cd fall-2026/mayank-b/js5-gate-register-run
-python3 -I -m unittest discover -s tests -t .         # 40 offline tests
+python3 -I -m unittest discover -s tests -t .         # 57 offline tests (40 at submission)
 python3 -I scripts/wrong_versions.py                  # plants Ch13's 3 wrong versions; each must be caught
 python3 -I scripts/recompute_claims.py                # recomputes every number in claims/REPORT.md
 python3 -I scripts/check_links.py                     # every relative link in the packet resolves
 
 python3 -I js5.py eval    --label <label>             # the locked evaluation set (about 10 live GETs)
+python3 -I js5.py eval    --label <label> --set eval/EVAL_SET_v2.json   # second set, saved 2026-12-10 text, offline
+python3 -I js5.py check   --proposal <P-id> --label <label>   # fresh check only: no decision, no write
 python3 -I js5.py propose --mode live   --label <label>   # fetch 3 boards (+ the deliberate 404) and build a proposal
 python3 -I js5.py propose --mode replay --label <label>   # the same from the saved 2026-11-30 data (REPLAYED)
 python3 -I js5.py decide  --proposal <P-id> --outcome approve --approver "Mayank Bhadrasen" \

@@ -48,7 +48,7 @@ class TimestampTests(unittest.TestCase):
         from datetime import timedelta
         from js5 import execute as ex
         return ex.execute(self.root, self.approve(self.p), self.p, self.T0 + timedelta(hours=1),
-                          self.FakeFetch({str(j["id"]): j for j in jobs}), self.root / "runs" / "t")
+                          self.FakeFetch({str(j["id"]): j for j in jobs}), self.root / "runs" / "t", allow_simulated=True)
 
     def test_bulk_timestamp_touch_does_not_void(self):
         touched = [{**j, "updated_at": "2026-12-01T13:29:50-05:00"} for j in self.jobs]
@@ -59,7 +59,7 @@ class TimestampTests(unittest.TestCase):
         edited = [self.jobs[0], {**self.jobs[1], "content": "&lt;p&gt;Different text.&lt;/p&gt;"}]
         r = self._exec(edited)
         self.assertEqual(r["outcome"], "refused")
-        self.assertEqual({(c["id"], c["field"]) for c in r["changes"]}, {("202", "text_sha256")})
+        self.assertEqual({(c["id"], c["field"]) for c in r["changes"]}, {("202", "text_sha256"), ("202", "raw_sha256")})   # raw_sha256 since 2026-12-14 (finding 5)
 
 
 if __name__ == "__main__":

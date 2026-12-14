@@ -1,0 +1,177 @@
+{
+ "_locked": "2026-12-14, written by Claude Code after the JS5 review (finding 3: 'the evaluation set cannot embarrass this proposal'), BEFORE running it and before the rule change in APPROVAL §12 change 4. The CP1 set (eval/EVAL_SET.json) is unchanged. 'predicted' is Claude Code's prediction, written before the run. Mayank has not reviewed this set.",
+ "liveness": "saved: every real case uses the 2026-12-10 LIVE text, and liveness is not re-checked (these cases test rules 3-8, not liveness)",
+ "persona": "Priya Nair (fictional): Boston MA, relocate SF/NYC, needs sponsorship (F-1 OPT, ends 2027-01-31)",
+ "postings": [
+  {
+   "case": "V1",
+   "kind": "real",
+   "board": "greenhouse/anthropic",
+   "id": "5445806008",
+   "source": "runs/2026-12-10T09-48-26Z-recovery-live-2/raw/greenhouse__anthropic__200.json.gz",
+   "expect": "escalate",
+   "reason": "work-authorization",
+   "predicted": "pass",
+   "note": "The only live escalation on 2026-12-10 (export-control wording). Rule 6 had no eval case before."
+  },
+  {
+   "case": "V2",
+   "kind": "real",
+   "board": "greenhouse/anthropic",
+   "id": "5362838008",
+   "source": "runs/2026-12-10T09-48-26Z-recovery-live-2/raw/greenhouse__anthropic__200.json.gz",
+   "expect": "skip",
+   "reason": "not-engineering",
+   "predicted": "fail (before APPROVAL §12 change 4)",
+   "note": "False keep found in the queue: 'People Research Scientist, Recruiting'. Mayank: 'with advance check this can be prevented'."
+  },
+  {
+   "case": "V3",
+   "kind": "real",
+   "board": "greenhouse/anthropic",
+   "id": "5424111008",
+   "source": "runs/2026-12-10T09-48-26Z-recovery-live-2/raw/greenhouse__anthropic__200.json.gz",
+   "expect": "skip",
+   "reason": "not-engineering",
+   "predicted": "fail (before APPROVAL §12 change 4)",
+   "note": "False keep found in the queue: 'Recruiting Analytics Data Engineer'. Arguably an engineering role; listed as a false keep in SIGNOFF, so expected skip."
+  },
+  {
+   "case": "V4",
+   "kind": "real",
+   "board": "greenhouse/anthropic",
+   "id": "4613568008",
+   "source": "runs/2026-12-10T09-48-26Z-recovery-live-2/raw/greenhouse__anthropic__200.json.gz",
+   "expect": "keep",
+   "reason": "keep",
+   "predicted": "pass",
+   "note": "Over-skip guard: approved item 1 (Research Engineer, RL)."
+  },
+  {
+   "case": "V5",
+   "kind": "real",
+   "board": "greenhouse/anthropic",
+   "id": "4631822008",
+   "source": "runs/2026-12-10T09-48-26Z-recovery-live-2/raw/greenhouse__anthropic__200.json.gz",
+   "expect": "keep",
+   "reason": "keep",
+   "predicted": "pass",
+   "note": "Over-skip guard: approved item 2 (Research Engineer / Scientist, Alignment)."
+  },
+  {
+   "case": "V6",
+   "kind": "real",
+   "board": "greenhouse/anthropic",
+   "id": "5503755008",
+   "source": "runs/2026-12-10T09-48-26Z-recovery-live-2/raw/greenhouse__anthropic__200.json.gz",
+   "expect": "keep",
+   "reason": "keep",
+   "predicted": "pass",
+   "note": "Over-skip guard: approved item 5 (Product Engineer, Finetuning)."
+  },
+  {
+   "case": "V7",
+   "kind": "real",
+   "board": "ashby/notion",
+   "id": "06e1d3a8-2706-4ed9-9fe6-8b69607de18e",
+   "source": "runs/2026-12-10T09-48-26Z-recovery-live-2/raw/ashby__notion__200.json.gz",
+   "expect": "keep",
+   "reason": "keep",
+   "predicted": "pass",
+   "note": "Over-skip guard: approved item 6 (Notion Security Engineer)."
+  },
+  {
+   "case": "V8",
+   "kind": "real",
+   "board": "ashby/notion",
+   "id": "f6181a34-210c-4b75-b7db-97042b76a8da",
+   "source": "runs/2026-12-10T09-48-26Z-recovery-live-2/raw/ashby__notion__200.json.gz",
+   "expect": "keep",
+   "reason": "keep",
+   "predicted": "pass",
+   "note": "Over-skip guard: approved item 8 (Notion Research Engineer)."
+  },
+  {
+   "case": "V9",
+   "kind": "seeded-title",
+   "board": "greenhouse/anthropic",
+   "id": "5183051008",
+   "source": "../js4-plan-evidence-memory/runs/2026-11-30T10-28-55Z-day2-live-p1/W-GH/raw/greenhouse__anthropic__a1__200.json.gz",
+   "title_override": "Research Engineer, Fellows Program",
+   "expect": "skip",
+   "reason": "does-not-sponsor",
+   "predicted": "pass",
+   "note": "SEEDED title on REAL text: E3's real 'not currently able to sponsor visas for fellows' text with a title that passes rules 3-4, so rule 5's skip is reached. No posting on the three boards on 2026-12-10 carried a does-not-sponsor sentence (searched all 909)."
+  },
+  {
+   "case": "V10",
+   "kind": "seeded",
+   "board": "seeded",
+   "id": "seeded-remote-conflict",
+   "expect": "defer",
+   "reason": "remote-conflict",
+   "predicted": "pass",
+   "posting": {
+    "title": "Software Engineer, Evals",
+    "location": "Remote-Friendly, United States",
+    "text": "We build evaluation tooling in Python and SQL. This role is fully remote within the United States."
+   },
+   "raw": {
+    "metadata": [
+     {
+      "name": "Location Type",
+      "value": "On-Site"
+     }
+    ]
+   },
+   "note": "SEEDED: the location passes only on a remote piece while the structured field says On-Site. Rule 7 had no eval case before."
+  },
+  {
+   "case": "V11",
+   "kind": "seeded",
+   "board": "seeded",
+   "id": "seeded-sponsor-variant",
+   "expect": "defer",
+   "reason": "sponsors-unverified",
+   "predicted": "pass",
+   "posting": {
+    "title": "Machine Learning Engineer",
+    "location": "Boston, MA",
+    "text": "Machine learning engineering in Python. Visa sponsorship is available for this role."
+   },
+   "raw": {
+    "metadata": [
+     {
+      "name": "Location Type",
+      "value": "Hybrid"
+     }
+    ]
+   },
+   "note": "SEEDED: an unqualified positive claim worded differently from JS4's planted B (E8). Finding 3 / CLAIMS row 7: 'one planted sentence'."
+  },
+  {
+   "case": "V12",
+   "kind": "seeded",
+   "board": "seeded",
+   "id": "seeded-no-h1b",
+   "expect": "skip",
+   "reason": "does-not-sponsor",
+   "predicted": "pass",
+   "posting": {
+    "title": "Software Engineer, Infrastructure",
+    "location": "Boston, MA",
+    "text": "Distributed systems in Python and Go. We are unable to sponsor H-1B visas for this position."
+   },
+   "raw": {
+    "metadata": [
+     {
+      "name": "Location Type",
+      "value": "Hybrid"
+     }
+    ]
+   },
+   "note": "SEEDED: exercises the H-1B normalisation fix (APPROVAL §12 change 1) through rule 5's skip."
+  }
+ ],
+ "gate": []
+}

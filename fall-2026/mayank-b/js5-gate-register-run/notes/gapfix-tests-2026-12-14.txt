@@ -1,0 +1,40 @@
+Gap-fix tests run BEFORE the fixes, 2026-12-14T04:28:00Z, commit 5256575f + new test file only
+ERROR: tests (unittest.loader._FailedTest)
+Ran 1 test in 0.000s
+FAILED (errors=1)
+ERROR: test_expired_decision_refused_without_network (tests.test_gapfixes_20261214.GapFixTests)
+ERROR: test_future_dated_decision_refused (tests.test_gapfixes_20261214.GapFixTests)
+ERROR: test_missing_simulated_field_refused (tests.test_gapfixes_20261214.GapFixTests)
+ERROR: test_real_decision_shape_still_writes (tests.test_gapfixes_20261214.GapFixTests)
+ERROR: test_revoked_decision_refused_without_network (tests.test_gapfixes_20261214.GapFixTests)
+ERROR: test_second_same_day_approval_refused_recorded_and_not_burned (tests.test_gapfixes_20261214.GapFixTests)
+ERROR: test_stored_expires_at_is_honoured_when_earlier (tests.test_gapfixes_20261214.GapFixTests)
+ERROR: test_used_decision_refused_without_network (tests.test_gapfixes_20261214.GapFixTests)
+ERROR: test_wrong_approver_refused_without_network (tests.test_gapfixes_20261214.GapFixTests)
+FAIL: test_simulated_decision_refused_by_default (tests.test_gapfixes_20261214.GapFixTests)
+Ran 10 tests in 0.120s
+FAILED (failures=1, errors=9)
+
+AFTER the fixes, 2026-12-14T04:29:10Z:
+Ran 50 tests in 0.662s
+
+OK
+WV1 fingerprint over named fields: CAUGHT (2/20 gate tests fail: test_extra_field_changes_fingerprint, test_scope_change_refused)
+WV2 truthiness on approved: CAUGHT (1/20 gate tests fail: test_approved_string_no_refused)
+WV3 check-then-mark consumption: CAUGHT (1/20 gate tests fail: test_second_use_refused_and_race_writes_once)
+all three wrong versions caught
+FAIL: test_items_carry_raw_hash (tests.test_gapfixes_20261214.RawHashTests)
+FAIL: test_markup_only_change_voids (tests.test_gapfixes_20261214.RawHashTests)
+Ran 13 tests in 0.095s
+FAILED (failures=2)
+FAIL: test_budget_is_fifty (tests.test_gapfixes_20261214.RecruitingRuleTests)
+FAIL: test_recruiting_anywhere_in_title_skips (tests.test_gapfixes_20261214.RecruitingRuleTests)
+Ran 16 tests in 0.086s
+FAILED (failures=2)
+AFTER change 3+4: Ran 16 tests in 0.088s
+AFTER change 3+4: OK
+AFTER change 3+4: Ran 16 tests in 0.084s
+AFTER change 3+4: OK
+review-sheet test with the OLD sheet code: FAIL: test_sheet_does_not_prefill_approve_line (tests.test_gapfixes_20261214.ReviewSheetTests)
+review-sheet test with the OLD sheet code: Ran 17 tests in 0.073s
+review-sheet test with the OLD sheet code: FAILED (failures=1, errors=13)

@@ -6,6 +6,7 @@ weakness F1 predicts; scope.data carries the REPLAYED label so the review sheet 
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from datetime import datetime
 
@@ -29,12 +30,22 @@ def text_sha256(text: str | None) -> str | None:
     return canon.sha256_bytes(norm(text).encode("utf-8")) if text else None
 
 
-def item_fields(board: str, p: dict, status: str) -> dict:
+def raw_content(ats: str, raw_job: dict) -> str | None:
+    """The board's raw content string, unparsed (review finding 5)."""
+    v = raw_job.get("content") if ats == "greenhouse" else raw_job.get("descriptionHtml")
+    return v if isinstance(v, str) and v.strip() else None
+
+
+def raw_sha256(raw: str | None) -> str | None:
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest() if raw else None
+
+
+def item_fields(board: str, p: dict, status: str, raw: str | None = None) -> dict:
     """The data fields the fresh check at the effect boundary re-derives independently (fresh.py).
     No 'updated' timestamp: Mayank, 2026-12-10 (APPROVAL.md §12 change 2), a bulk timestamp touch with no text
     change must not void an approval. The text hash, title, location, URL and liveness still bind."""
     return {"board": board, "id": p["id"], "title": p["title"].strip(), "location": p["location"], "url": p["url"],
-            "text_sha256": text_sha256(p.get("text")), "status": status}
+            "text_sha256": text_sha256(p.get("text")), "raw_sha256": raw_sha256(raw), "status": status}
 
 
 def raw_jobs(body: bytes) -> dict:
@@ -55,7 +66,7 @@ def evaluate_board(ats: str, slug: str, http_status: int, body: bytes | None, st
     for p in parsed:
         p = {**p, "board": board}
         d = rules.decide(p, raw.get(p["id"], {}), ats, status, cfg)
-        out.append({"fields": item_fields(board, p, status), **d})
+        out.append({"fields": item_fields(board, p, status, raw_content(ats, raw.get(p["id"], {}))), **d})
     return out, info
 
 
@@ -125,6 +136,8 @@ def review_md(p: dict) -> str:
           f"Skip rate, all evaluated: {c['skip_rate_all']} · of the {c['js4_filter_keeps']} JS4-filter keeps: {c['skip_rate_of_filter_keeps']}  ",
           "By rule: " + ", ".join(f"{k} {v}" for k, v in c["by_rule"].items()), "",
           "## Your decision (type one in the chat or terminal)", "",
-          f"- `approve {fp[:12]}`", "- `refuse <reason>`", "- `defer <what would end the deferral>`", "- `escalate OGS|TA <reason>`", "",
+          "- `approve <the confirm code at the top of this sheet>`: copy it from the header yourself; no command"
+          " is pre-filled for you (review findings 1-2, 2026-12-14). In `--how`, write in your own words what you"
+          " read and for how long.", "- `refuse <reason>`", "- `defer <what would end the deferral>`", "- `escalate OGS|TA <reason>`", "",
           "Silence or no answer approves nothing."]
     return "\n".join(L) + "\n"

@@ -97,6 +97,25 @@ Ch15's test: For each gap, would a better prompt, a second run, a differently bu
 - **Yes:** a *contingent miss*. Fix it and say so.
 - **It depends on the reviewer's kind and access:** a *structural gap for this review*. Name who could reach it.
 
+## After submission: status of each finding (2026-12-14, Claude Code; local commits, not part of the graded commit 5256575f)
+| # | Mayank's action | Status now |
+|---|---|---|
+| 1 | Acknowledge | **Partly fixed:** SIMULATED approvals are refused, and the confirm code is no longer pre-filled. Still true: the code checks a name, not the person |
+| 2 | Revise | Done 2026-12-13; the review sheet no longer hands over a ready command |
+| 3 | Acknowledge | **Second evaluation set** ([eval/EVAL_SET_v2.json](../eval/EVAL_SET_v2.json)): 12 cases, rules 6 and 7 covered, 5 over-skip guards, a skip-everything baseline reported. Results: 9/12 before change 4, 11/12 after. The locked CP1 set is unchanged: 9/10, gate 11/11 ([runs/2026-12-14T04-32-51Z-eval-locked-after-gapfixes/eval-report.md](../runs/2026-12-14T04-32-51Z-eval-locked-after-gapfixes/eval-report.md)) |
+| 4 | Acknowledge | **Re-run done:** 0 changes on approved items; refused on the queue and the scope ([CONTROLLED-FAILURE §10](../CONTROLLED-FAILURE.md)) |
+| 5 | Acknowledge | **Partly fixed:** `raw_sha256` needs no parser. Still shared for Notion: the same list endpoint. A per-posting check would need a new host on the allow-list, which is Mayank's call |
+| 6 | Defend | unchanged |
+| 7 | Acknowledge | Rule 7 and an unverified-sponsorship variant now fire in eval v2 (SEEDED). Still no deferral in a real run |
+| 8 | Acknowledge | JS1 link corrected in brief.md. `revoke` on a real decision still needs Mayank to run it |
+| 9, 10, 13, 14 | Revise | done 2026-12-13 |
+| 11, 12 | Acknowledge | **Fixed**, tests first (APPROVAL §12 change 5) |
+| Mayank's prediction (62 wasted requests) | — | **Fixed:** `gate.precheck`, 0 requests for a dead approval |
+
+**New from eval v2:**
+- **V9:** E3's real "not currently able to sponsor visas for fellows" text reads **mixed**, not does-not-sponsor, so rule 5 defers instead of skipping. That is the safe direction (a person reads it), but rule 5's skip has still never fired on a real text.
+- **V12:** Claude Code's seeded case was too short and the filter skipped it first; a test-design error, kept as recorded.
+
 ## Halt test
 - **Who can stop this workflow:** Mayank Bhadrasen, written in [REGISTER.md §3](../REGISTER.md).
 - **What the reviewer can do:** it can comment; it cannot stop anything.

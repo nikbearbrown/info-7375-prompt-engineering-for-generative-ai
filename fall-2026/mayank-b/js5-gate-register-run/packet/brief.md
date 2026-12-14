@@ -31,7 +31,7 @@ On a LIVE run, both of these hold:
 - It does not store other people's data.
 - It does not contact OGS, TAs or employers.
 
-The same never-list as JS1 ([CONTRACT.md:79-85](../../js1-contract-and-watch/CONTRACT.md)), now with a gate in front of the one write the agent makes.
+This extends JS1's never-list ([CONTRACT.md:79-85](../../js1-contract-and-watch/CONTRACT.md)); only some items overlap, and the OGS, storage and fit items are new in JS5 (corrected 2026-12-14, review finding 8). A gate now sits in front of the one write the agent makes.
 
 ## Decision scope
 - One local file per approval, for one fixed set of postings, for 24 hours, used once ([APPROVAL.md §1–§2](../APPROVAL.md)).

@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(1, str(ROOT))   # tests/ (the eval runs the gate tests by name); -I drops the script dir
 
 from jsa import boards, net  # noqa: E402
-from js5 import canon, evalset, execute as ex, gate, proposal as prop  # noqa: E402
+from js5 import canon, evalset, execute as ex, fresh, gate, proposal as prop  # noqa: E402
 from js5.policy import write_path  # noqa: E402
 
 REPLAY_RUN = ROOT.parent / "js4-plan-evidence-memory/runs/2026-11-30T10-28-55Z-day2-live-p1"
@@ -90,7 +90,7 @@ def cmd_propose(a) -> int:
     pj.write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n")
     (pj.parent / f"{p['proposal_id']}.review.md").write_text(prop.review_md(p))
     c = p["counts"]
-    print(f"[propose] {a.mode} run {run_id}\n[propose] {p['proposal_id']}  fingerprint {p['fingerprint']}  confirm {p['fingerprint'][:12]}")
+    print(f"[propose] {a.mode} run {run_id}\n[propose] {p['proposal_id']}  (the confirm code is on the review sheet only)")
     print(f"[propose] evaluated {c['evaluated']} skip {c['skip']} defer {c['defer']} escalate {c['escalate']} keep {c['keep']}"
           f" -> {len(p['items'])} for review, {len(p['queued'])} queued")
     print(f"[propose] review sheet: proposals/{p['proposal_id']}.review.md")
@@ -147,10 +147,35 @@ def cmd_execute(a) -> int:
     return 0 if r["outcome"] == "written" else 3
 
 
+def cmd_check(a) -> int:
+    """Re-run the effect-boundary fresh check on a stored proposal WITHOUT a decision and WITHOUT any write
+    (review finding 4: the F1 case re-run under the final gate). Reports which changes hit approved items."""
+    now = utcnow()
+    p = load_proposal(a.proposal)
+    run_id, run_dir = new_run(a.label, now)
+    now_p, changes, log = ex.fresh_proposal(ROOT, p, net.fetch)
+    approved_ids = {(it["board"], it["id"]) for it in p["items"]}
+    listed = p["items"] + p["queued"]
+    unbound = [k for k in fresh.DATA_FIELDS if any(k not in it for it in listed)]   # fields this proposal never carried
+    changes_old = [c for c in changes if c["field"] not in unbound]
+    on_items = [c for c in changes_old if (c["board"], c["id"]) in approved_ids]
+    res = {"at": gate.fmt_utc(now), "proposal_id": p["proposal_id"], "stored_fingerprint": p["fingerprint"],
+           "fresh_fingerprint": canon.fingerprint(now_p), "would_bind": canon.fingerprint(now_p) == p["fingerprint"],
+           "data_fields": list(fresh.DATA_FIELDS), "requests": log, "changes": changes,
+           "fields_added_since_this_proposal": unbound,
+           "changes_on_fields_this_proposal_bound": changes_old,
+           "changes_on_approved_items": on_items, "write": "none (check only; no decision is read or consumed)"}
+    (run_dir / "check.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    print(f"[check] run {run_id}: fingerprint {'MATCHES' if res['would_bind'] else 'DIFFERS'}; "
+          f"{len(changes_old)} changed fields it bound ({len(changes)} incl. fields added since: {unbound}), "
+          f"{len(on_items)} on the {len(approved_ids)} approved items; {len(log)} requests")
+    return 0
+
+
 def cmd_eval(a) -> int:
     now = utcnow()
     run_id, run_dir = new_run(a.label, now)
-    res = evalset.run(ROOT, load_cfg(), net.fetch, now)
+    res = evalset.run(ROOT, load_cfg(), net.fetch, now, set_path=a.set)
     (run_dir / "eval-result.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     (run_dir / "eval-report.md").write_text(evalset.report_md(res, run_id))
     print(evalset.report_md(res, run_id))
@@ -167,9 +192,10 @@ def main(argv=None) -> int:
     s.add_argument("--how", required=True); s.add_argument("--recorded-by", required=True)
     s = sub.add_parser("revoke"); s.add_argument("--decision", required=True); s.add_argument("--by", required=True); s.add_argument("--reason", required=True)
     s = sub.add_parser("execute"); s.add_argument("--decision", required=True); s.add_argument("--proposal"); s.add_argument("--label", required=True)
-    s = sub.add_parser("eval"); s.add_argument("--label", required=True)
+    s = sub.add_parser("check"); s.add_argument("--proposal", required=True); s.add_argument("--label", required=True)
+    s = sub.add_parser("eval"); s.add_argument("--label", required=True); s.add_argument("--set", default="eval/EVAL_SET.json")
     a = ap.parse_args(argv)
-    return {"propose": cmd_propose, "decide": cmd_decide, "revoke": cmd_revoke, "execute": cmd_execute, "eval": cmd_eval}[a.cmd](a)
+    return {"propose": cmd_propose, "decide": cmd_decide, "revoke": cmd_revoke, "execute": cmd_execute, "check": cmd_check, "eval": cmd_eval}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -21,7 +21,8 @@ from .gate import fmt_utc
 
 RULE_OF = {"dead": "1-dead", "filter-location": "2-filter", "topic-only-no-engineer": "3-topic-only",
            "not-engineering": "4-not-engineering", "does-not-sponsor": "5-no-sponsorship",
-           "sponsors-unverified": "5-sponsorship-unverified", "keep": "8-keep"}
+           "sponsors-unverified": "5-sponsorship-unverified", "keep": "8-keep",
+           "work-authorization": "6-work-authorization", "remote-conflict": "7-remote-conflict"}
 GATE_TESTS = {
     "G-reorder": "test_reordered_keys_same_fingerprint", "G-changed-posting": "test_changed_posting_refused_with_diff",
     "G-extra-field": "test_extra_field_changes_fingerprint", "G-approved-no": "test_approved_string_no_refused",
@@ -61,12 +62,22 @@ def _load_posting(root: Path, case: dict) -> tuple[dict, dict]:
     return {**parsed[case["id"]], "board": case["board"]}, raw[case["id"]]
 
 
-def run(root, cfg: dict, fetch, now) -> dict:
+def run(root, cfg: dict, fetch, now, set_path: str = "eval/EVAL_SET.json") -> dict:
+    """set_path eval/EVAL_SET_v2.json (2026-12-14) adds kinds 'real' with saved liveness, 'seeded-title' and 'seeded'."""
     root = Path(root)
-    es = json.loads((root / "eval/EVAL_SET.json").read_text())
+    es = json.loads((root / set_path).read_text())
+    saved_liveness = es.get("liveness", "").startswith("saved")
     rows, requests = [], []
     for case in es["postings"]:
-        if case["board"] == "planted":
+        if case.get("kind") == "seeded":
+            posting = {"board": "seeded", "id": case["id"], "url": "", "updated": None, **case["posting"]}
+            raw, ats, status = case["raw"], "greenhouse", "seeded"
+        elif case.get("kind") in ("real", "seeded-title") and saved_liveness:
+            posting, raw = _load_posting(root, case)
+            if case.get("title_override"):
+                posting = {**posting, "title": case["title_override"]}
+            ats, status = case["board"].split("/")[0], "live"
+        elif case["board"] == "planted":
             text = _planted_text((root / case["source"].split(" ")[0]).resolve())
             posting = {"board": "planted", "id": "planted-B", "title": "AI Engineer", "location": "Boston, MA", "url": "", "updated": None, "text": text}
             raw = {"metadata": [{"name": "Location Type", "value": "Hybrid"}]}
@@ -82,11 +93,11 @@ def run(root, cfg: dict, fetch, now) -> dict:
         rows.append({"case": case["case"], "id": case["id"], "title": posting["title"], "liveness_today": status,
                      "expected": case["expect"], "expected_rule": want_rule, "got": d["outcome"], "got_rule": d["rule"],
                      "why": d["why"], "outcome_match": d["outcome"] == case["expect"], "rule_match": d["rule"] == want_rule,
-                     "note": case["note"]})
+                     "note": case["note"], "kind": case.get("kind", "locked"), "predicted": case.get("predicted")})
     # gate cases: run the named tests
     import tests.test_gate as tg  # noqa: PLC0415  (tests/ is on sys.path via root)
     gate_rows = []
-    for g in es["gate"]:
+    for g in es.get("gate", []):
         name = GATE_TESTS[g["case"]]
         r = unittest.TestResult()
         unittest.defaultTestLoader.loadTestsFromName(name, tg.GateTests).run(r)
@@ -97,7 +108,9 @@ def run(root, cfg: dict, fetch, now) -> dict:
     return {"at": fmt_utc(now), "persona": es["persona"], "postings": rows, "gate": gate_rows, "requests": requests,
             "summary": {"evaluated": len(rows), "skipped": skipped, "held": held, "kept": len(rows) - skipped - held,
                         "outcome_matches": sum(r["outcome_match"] for r in rows), "rule_matches": sum(r["rule_match"] for r in rows),
-                        "gate_passed": sum(g["passed"] for g in gate_rows), "gate_total": len(gate_rows)}}
+                        "gate_passed": sum(g["passed"] for g in gate_rows), "gate_total": len(gate_rows),
+                        # review finding 3: what an agent that skips everything would score on the same set
+                        "skip_all_baseline": sum(1 for r in rows if r["expected"] == "skip")}}
 
 
 def report_md(res: dict, run_id: str) -> str:
@@ -105,11 +118,12 @@ def report_md(res: dict, run_id: str) -> str:
     L = [f"# Evaluation set result: run `{run_id}`", "", f"At {res['at']} · persona: {res['persona']}", "",
          f"Postings: {s['evaluated']} evaluated · **{s['skipped']} skipped, {s['held']} held, {s['kept']} kept** · "
          f"outcome matched the locked expectation in {s['outcome_matches']}/{s['evaluated']} · rule matched in {s['rule_matches']}/{s['evaluated']}  ",
-         f"Gate cases: {s['gate_passed']}/{s['gate_total']} passed", "",
-         "| Case | Posting | Live today | Expected | Got | Match | Why (agent) |", "|---|---|---|---|---|---|---|"]
+         f"Gate cases: {s['gate_passed']}/{s['gate_total']} passed  ",
+         f"Baseline: an agent that skips everything would match {s.get('skip_all_baseline', '?')}/{s['evaluated']} outcomes on this set", "",
+         "| Case | Kind | Posting | Live | Expected | Got | Match | Predicted before run | Why (agent) |", "|---|---|---|---|---|---|---|---|---|"]
     for r in res["postings"]:
         m = ("✓" if r["outcome_match"] else "✗ outcome") + ("" if r["rule_match"] else " · rule differs")
-        L.append(f"| {r['case']} | {r['title']} ({r['id']}) | {r['liveness_today']} | {r['expected']} ({r['expected_rule']}) | {r['got']} ({r['got_rule']}) | {m} | {r['why']} |")
+        L.append(f"| {r['case']} | {r.get('kind', '')} | {r['title']} ({r['id']}) | {r['liveness_today']} | {r['expected']} ({r['expected_rule']}) | {r['got']} ({r['got_rule']}) | {m} | {r.get('predicted') or ''} | {str(r['why']).replace('|', '/')} |")
     L += ["", "| Gate case | Expected | Test | Passed |", "|---|---|---|---|"]
     L += [f"| {g['case']} | {g['expected']} | `{g['test']}` | {'✓' if g['passed'] else '✗'} |" for g in res["gate"]]
     return "\n".join(L) + "\n"

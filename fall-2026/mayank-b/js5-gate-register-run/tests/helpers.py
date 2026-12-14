@@ -33,7 +33,7 @@ def make_proposal(root: Path, jobs: list[dict]) -> dict:
     for j in jobs:
         p = {"id": str(j["id"]), "title": j["title"], "location": j["location"]["name"], "url": j["absolute_url"],
              "updated": j["updated_at"], "text": prop.boards.html_to_text(j["content"])}
-        items.append({**prop.item_fields("greenhouse/x", p, "live"), "rule": "8-keep", "why": "fixture", "sponsorship": "none",
+        items.append({**prop.item_fields("greenhouse/x", p, "live", j["content"]), "rule": "8-keep", "why": "fixture", "sponsorship": "none",
                       "sponsorship_spans": [], "score": 3})
     p = {"proposal_id": "P-FIXTURE", "created_at": gate.fmt_utc(T0), "run_id": "fixture",
          "scope": {"data": "FIXTURE", "boards": [], **scope_hashes(root)}, **prop.ACTION,
