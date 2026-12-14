@@ -1,0 +1,130 @@
+{
+  "schema": "js4-memory/1",
+  "version": 2,
+  "updated_by_run": "20261206T220807Z-trigger3-watcher-A-SIMULATED",
+  "updated_at": "2026-12-06T22:08:07.817Z",
+  "content_hash": "fe3dc2963b254ad9faf12f063b4628ae7943f10910625d8ebeeb6b56448074ac",
+  "postings": {
+    "gh-stripe:1001": {
+      "board": "gh-stripe",
+      "id": "1001",
+      "title": "Product Manager 1001",
+      "location": "San Francisco, CA",
+      "url": "https://stripe.com/jobs/1001",
+      "status": "gone",
+      "first_seen_run": "20261206T220807Z-trigger3-v1-SIMULATED",
+      "last_seen_run": "20261206T220807Z-trigger3-v1-SIMULATED",
+      "provenance": [
+        {
+          "fact": "title",
+          "board": "gh-stripe",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+          "fetched_at": "2026-12-06T22:08:07.771Z",
+          "run_id": "20261206T220807Z-trigger3-v1-SIMULATED",
+          "method": "api",
+          "source_file": "evidence/runs/20261206T220807Z-trigger3-v1-SIMULATED/raw/gh-stripe.json"
+        },
+        {
+          "fact": "location",
+          "board": "gh-stripe",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+          "fetched_at": "2026-12-06T22:08:07.771Z",
+          "run_id": "20261206T220807Z-trigger3-v1-SIMULATED",
+          "method": "api",
+          "source_file": "evidence/runs/20261206T220807Z-trigger3-v1-SIMULATED/raw/gh-stripe.json"
+        },
+        {
+          "fact": "status",
+          "board": "gh-stripe",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs/1001",
+          "fetched_at": "2026-12-06T22:08:07.816Z",
+          "run_id": "20261206T220807Z-trigger3-watcher-A-SIMULATED",
+          "method": "check",
+          "source_file": "evidence/runs/20261206T220807Z-trigger3-watcher-A-SIMULATED/liveness.json",
+          "note": "single-posting HTTP 404"
+        }
+      ],
+      "gone_since_run": "20261206T220807Z-trigger3-watcher-A-SIMULATED"
+    },
+    "gh-stripe:1002": {
+      "board": "gh-stripe",
+      "id": "1002",
+      "title": "Product Manager 1002",
+      "location": "San Francisco, CA",
+      "url": "https://stripe.com/jobs/1002",
+      "status": "live",
+      "first_seen_run": "20261206T220807Z-trigger3-v1-SIMULATED",
+      "last_seen_run": "20261206T220807Z-trigger3-watcher-A-SIMULATED",
+      "provenance": [
+        {
+          "fact": "status",
+          "board": "gh-stripe",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+          "fetched_at": "2026-12-06T22:08:07.815Z",
+          "run_id": "20261206T220807Z-trigger3-watcher-A-SIMULATED",
+          "method": "api",
+          "source_file": "evidence/runs/20261206T220807Z-trigger3-watcher-A-SIMULATED/raw/gh-stripe.json",
+          "note": "in the listing"
+        },
+        {
+          "fact": "title",
+          "board": "gh-stripe",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+          "fetched_at": "2026-12-06T22:08:07.815Z",
+          "run_id": "20261206T220807Z-trigger3-watcher-A-SIMULATED",
+          "method": "api",
+          "source_file": "evidence/runs/20261206T220807Z-trigger3-watcher-A-SIMULATED/raw/gh-stripe.json"
+        },
+        {
+          "fact": "location",
+          "board": "gh-stripe",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+          "fetched_at": "2026-12-06T22:08:07.815Z",
+          "run_id": "20261206T220807Z-trigger3-watcher-A-SIMULATED",
+          "method": "api",
+          "source_file": "evidence/runs/20261206T220807Z-trigger3-watcher-A-SIMULATED/raw/gh-stripe.json"
+        }
+      ]
+    },
+    "gh-stripe:1003": {
+      "board": "gh-stripe",
+      "id": "1003",
+      "title": "Product Manager 1003",
+      "location": "San Francisco, CA",
+      "url": "https://stripe.com/jobs/1003",
+      "status": "live",
+      "first_seen_run": "20261206T220807Z-trigger3-v1-SIMULATED",
+      "last_seen_run": "20261206T220807Z-trigger3-watcher-A-SIMULATED",
+      "provenance": [
+        {
+          "fact": "status",
+          "board": "gh-stripe",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+          "fetched_at": "2026-12-06T22:08:07.815Z",
+          "run_id": "20261206T220807Z-trigger3-watcher-A-SIMULATED",
+          "method": "api",
+          "source_file": "evidence/runs/20261206T220807Z-trigger3-watcher-A-SIMULATED/raw/gh-stripe.json",
+          "note": "in the listing"
+        },
+        {
+          "fact": "title",
+          "board": "gh-stripe",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+          "fetched_at": "2026-12-06T22:08:07.815Z",
+          "run_id": "20261206T220807Z-trigger3-watcher-A-SIMULATED",
+          "method": "api",
+          "source_file": "evidence/runs/20261206T220807Z-trigger3-watcher-A-SIMULATED/raw/gh-stripe.json"
+        },
+        {
+          "fact": "location",
+          "board": "gh-stripe",
+          "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+          "fetched_at": "2026-12-06T22:08:07.815Z",
+          "run_id": "20261206T220807Z-trigger3-watcher-A-SIMULATED",
+          "method": "api",
+          "source_file": "evidence/runs/20261206T220807Z-trigger3-watcher-A-SIMULATED/raw/gh-stripe.json"
+        }
+      ]
+    }
+  }
+}

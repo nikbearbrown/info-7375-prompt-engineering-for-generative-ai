@@ -1,0 +1,51 @@
+[
+  {
+    "claim_id": "gh-stripe:7939868:location",
+    "check": "location-structured",
+    "verdict": "supported",
+    "detail": "claimed \"San Francisco, Seattle, New York City\"; structured [\"San Francisco, Seattle, New York City\"]"
+  },
+  {
+    "claim_id": "gh-stripe:8029043:location",
+    "check": "location-structured",
+    "verdict": "supported",
+    "detail": "claimed \"US-SF-HQ\"; structured [\"US-SF-HQ\"]"
+  },
+  {
+    "claim_id": "gh-stripe:8029128:location",
+    "check": "location-structured",
+    "verdict": "supported",
+    "detail": "claimed \"Sydney\"; structured [\"Sydney\"]"
+  },
+  {
+    "claim_id": "gh-stripe:7461966:location",
+    "check": "location-structured",
+    "verdict": "supported",
+    "detail": "claimed \"US-SF\"; structured [\"US-SF\"]"
+  },
+  {
+    "claim_id": "gh-stripe:7793636:location",
+    "check": "location-structured",
+    "verdict": "supported",
+    "detail": "claimed \"US\"; structured [\"US\"]"
+  },
+  {
+    "claim_id": "gh-stripe:7981587:location",
+    "check": "location-structured",
+    "verdict": "supported",
+    "detail": "claimed \"MX- Mexico City\"; structured [\"MX- Mexico City\"]"
+  },
+  {
+    "claim_id": "gh-stripe:7981587:remote",
+    "check": "remote-structured",
+    "verdict": "unsupported",
+    "detail": "no structured remote signal (locations [\"MX- Mexico City\"])"
+  },
+  {
+    "claim_id": "gh-stripe:7981587:sponsorship",
+    "check": "quote-grounding",
+    "verdict": "supported",
+    "offset": 3526,
+    "detail": "verbatim span found in the source"
+  }
+]

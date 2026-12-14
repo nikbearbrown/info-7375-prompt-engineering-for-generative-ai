@@ -1,0 +1,52 @@
+# GREEN attempt: runner  (20261206T214652Z, node v20.20.2, at commit 4ce3ed5d)
+# node --test test/run.test.mjs
+TAP version 13
+# Subtest: SIMULATED: preflight refusal stops the run before any request or write to memory (exit 12)
+ok 1 - SIMULATED: preflight refusal stops the run before any request or write to memory (exit 12)
+  ---
+  duration_ms: 5.32725
+  ...
+# Subtest: SIMULATED two days: day 1 builds memory; day 2 finds a removed posting, a 404 marks it gone with check provenance; summaries match their traces
+ok 2 - SIMULATED two days: day 1 builds memory; day 2 finds a removed posting, a 404 marks it gone with check provenance; summaries match their traces
+  ---
+  duration_ms: 46.845834
+  ...
+# Subtest: SIMULATED: a failed listing on one board excludes it; its remembered postings are untouched; exit 10
+ok 3 - SIMULATED: a failed listing on one board excludes it; its remembered postings are untouched; exit 10
+  ---
+  duration_ms: 11.0845
+  ...
+# Subtest: SIMULATED: STALE_WRITE at commit (another writer committed after read_memory) writes nothing, stops, exit 12, and says so
+ok 4 - SIMULATED: STALE_WRITE at commit (another writer committed after read_memory) writes nothing, stops, exit 12, and says so
+  ---
+  duration_ms: 4.337167
+  ...
+# Subtest: SIMULATED: claude claims carry board and id from code; instruction-like posting text is flagged, not obeyed
+ok 5 - SIMULATED: claude claims carry board and id from code; instruction-like posting text is flagged, not obeyed
+  ---
+  duration_ms: 4.284708
+  ...
+# Subtest: SIMULATED SEEDED run: the run id says SEEDED, no listing request is sent, every remembered fact is method seeded
+ok 6 - SIMULATED SEEDED run: the run id says SEEDED, no listing request is sent, every remembered fact is method seeded
+  ---
+  duration_ms: 271.592208
+  ...
+# Subtest: SIMULATED: the runner writes only under <outRoot>/evidence/runs/ and <outRoot>/state/, and refuses a state path outside them
+ok 7 - SIMULATED: the runner writes only under <outRoot>/evidence/runs/ and <outRoot>/state/, and refuses a state path outside them
+  ---
+  duration_ms: 7.022875
+  ...
+# Subtest: SIMULATED: a claude-call flag may lower the budget, never raise it
+ok 8 - SIMULATED: a claude-call flag may lower the budget, never raise it
+  ---
+  duration_ms: 1.442916
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 406.826417

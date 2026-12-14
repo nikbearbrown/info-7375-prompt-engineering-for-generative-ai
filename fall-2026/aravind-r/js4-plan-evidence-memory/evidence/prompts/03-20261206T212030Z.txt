@@ -1,0 +1,38 @@
+# Prompt 3 of 14 sent by Aravind to Claude Code in this session, received 2026-12-06T21:20:30Z (UTC).
+# The text below the line is verbatim. It arrived as one pasted block; the app's wrapper tag around it is not included.
+# ----------------------------------------------------------------
+Review accepted. Proceed as follows, in this order. Separate commits, test-first with red output saved for every code change, no co-authorship trailers, nothing pushed.
+
+0. SCOPE GUARD
+Never read, search, or copy from any fall-2026/* folder other than aravind-r. Confirm in one line whether you have done so at any point in this session so far.
+
+1. COMMIT THE REVIEW
+Commit evidence/review/20261206-claude-subagent-review.md unchanged.
+
+2. FILL THE REVIEW SECTION OF PLAN.md (append-only; do not edit existing plan text)
+State:
+- Reviewer: a fresh Claude subagent launched by this Claude Code session on 2026-12-06, given only <list the exact files you sent it> and a review prompt drafted in a separate claude.ai chat. Same model family as the author, so not independent in model; independent in context only.
+- The response ran ~730 words against a 500-word limit.
+- Counterexample that changed the plan: #1.
+- My verification, verbatim:
+  "I checked #1 against the code myself on 2026-12-06. ROUTES in src/policy.mjs (lines 30–31) allows only the listing paths: /v1/boards/{token}/jobs for Greenhouse and /v0/postings/{token} for Lever. Line 75 requires an exact segment count, so a single-posting path like /v1/boards/stripe/jobs/{id} is denied as 'path not on the allow-list'. Every liveness fetch in step 8 would be refused. plan-check.mjs line 111 only compares network hosts, never paths, so it reports a plan runnable that the policy will block. Beyond what the review said, line 71 uses ROUTES.find by host, which returns only the first route for a host, so adding a second Greenhouse route would still not work unless matching tries every route for that host. PLAN.md also contradicts itself: line 105 says a failed liveness fetch falls back to checking today's listing and records unconfirmed, never gone, but E_liveness (line 86) accepts gone with reason 'absent', which is exactly what that fallback would produce. So a weaker check could write gone into memory."
+- Also verified by me: #2 (retriesPerBoard: 1 at line 22, and line 153 allows one repeat of the same request, an identical retry that breaks max_retries: 0; request cap is the hard-coded LIMITS.requests, not budget.json). Note: the policy-limits issue was flagged to me in a separate chat before the review, so it is not counted as a review finding.
+  #3 (E_diff at edges.mjs line 153 takes one global listingIds/memoryLiveIds with no board dimension, so a failed Spotify listing makes the recomputed 'removed' contain every Spotify id; a correct diff fails the edge and a wrong one passes, contradicting PLAN line 104).
+- Rejected or deferred: #7 and #8 deferred to Phase 3 (#8 must be fixed before the seeded day-1 run; #7 stays open until PREMORTEM.md is committed). #9 and #10 not fixed; I will list them as Not checked. #6 partially fixed (item 6 below); remaining parts of #6 deferred.
+Then report to me, without changing anything: (a) the actual value of LIMITS.requests and the other LIMITS fields (lines 17–24), (b) every call site of E_diff (grep -rn "E_diff(" src). If (a) or (b) contradicts my notes above, stop and tell me before committing step 2.
+
+3. DATED REVISION in PLAN.md for counterexample #1: what changed in the plan and why. Single liveness rule in §4: a refused or failed single-posting fetch, or the listing fallback, yields unconfirmed only; gone requires HTTP 404 from the single-posting endpoint. Update the E_liveness row to match.
+
+4. FIXES (each: failing test first, red output saved under evidence/tests/, then fix, then node --test output saved)
+ a. policy.mjs: add single-posting routes for Greenhouse (/v1/boards/{token}/jobs/{id}) and Lever (/v0/postings/{token}/{id}) with strict id patterns; route matching tries every route for the host, not just the first. Tests: single-posting path allowed; extra segment, bad id, traversal still denied.
+ b. plan-check.mjs: validate each step's declared request path shapes against the policy routes, not just hosts. Test: a plan whose step needs a path the policy denies is reported not runnable.
+ c. edges.mjs E_liveness: gone only with HTTP 404 from the single-posting endpoint; reason 'absent' yields unconfirmed. Test: absent-from-listing cannot produce gone.
+ d. policy.mjs reads limits from budget.json (read-only; agent never writes it); retriesPerBoard 0 / max_retries 0, so no identical repeat; plan-check's worst-case request count includes retries. Tests for each.
+ e. E_diff scoped per board: boards whose listing failed are excluded from both sides and their remembered ids are neither removed nor kept-as-live. Test: failed Spotify listing + correct diff passes; diff removing all Spotify ids fails.
+ f. claude -p gets a timeout counted against wall time. Test with a stub that hangs.
+ g. The report step runs after an edge failure so exit 13 (withheld summary) is reachable. Test: a failing E_summary produces the withheld report and exit 13.
+ h. #6 partial: empty claims[] fails its edge; a missing hash fails instead of skipping the check. Tests for both.
+
+5. Re-run plan-check and save the output. It will still say not runnable until the tools exist; that's fine. Before the first live run in Phase 2/3, plan-check must print runnable: YES, that output gets saved, and the run refuses to start otherwise (add a test for the refusal).
+
+6. Report: commit hashes with one line each, test counts, the LIMITS values and E_diff call sites from step 2, and anything you could not do. Then continue to Phase 2 (tool evidence matrix) without waiting, but stop at STOP 2 as originally specified.

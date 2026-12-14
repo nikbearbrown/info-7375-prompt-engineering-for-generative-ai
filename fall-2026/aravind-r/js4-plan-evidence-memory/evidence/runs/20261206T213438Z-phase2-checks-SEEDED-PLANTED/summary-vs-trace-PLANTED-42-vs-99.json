@@ -1,0 +1,23 @@
+{
+  "fixture": "test/fixtures/PLANTED-summary-99-vs-trace-42",
+  "ok": false,
+  "mismatches": [
+    {
+      "field": "counts.listed",
+      "trace": 42,
+      "summary": 99
+    }
+  ],
+  "recomputed": {
+    "counts": {
+      "listed": 42,
+      "added": 0,
+      "removed": 0,
+      "live_checked": 0,
+      "gone": 0,
+      "claims_total": 0,
+      "claims_supported": 0
+    },
+    "memory_version": null
+  }
+}

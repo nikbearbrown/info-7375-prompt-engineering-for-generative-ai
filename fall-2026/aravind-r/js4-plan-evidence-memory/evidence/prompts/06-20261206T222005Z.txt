@@ -1,0 +1,14 @@
+# Prompt 6 of 14 sent by Aravind to Claude Code in this session, received 2026-12-06T22:20:05Z (UTC).
+# The text below the line is verbatim. It arrived as one pasted block; the app's wrapper tag around it is not included.
+# ----------------------------------------------------------------
+Yes, one targeted live run (day 3b). Conditions:
+
+1. PLAN.md: append a dated Revision: day-3 finding that the filter's shortlist contained no pay or work-auth text, so quote-grounding and pay never saw live model claims; added a --evidence-targets mode that bypasses the filter for this one run. Note it reopens the step-5 shortlist decision. Update plan.json for the new mode; plan-check must still print runnable: YES (save output).
+2. Selection rule, deterministic and committed BEFORE the run: scan today's saved raw responses (day-3, both boards) with the checks' own decoder; select postings containing a pay pattern (currency symbol + number, or salary/compensation range wording) and, separately, postings containing work-authorization/sponsorship wording. Take up to 3 of each, in id order, max 6 total. Save the scan output and the selected ids.
+3. Prediction, committed BEFORE the run, in a dated file: for each selected id, what the source text says (pay range / work-auth sentence, copied by the scan), and what we expect the checks to do. State what would count as a model error.
+4. Test-first for the flag (red saved, then green).
+5. Run once, live. Up to 6 claude calls, within budget.json. No identical retry on any failure.
+6. Report: per claim, the model's claim, the source span, and each check's verdict (quote-grounding, pay, location). Any model claim that a check rejected is the most valuable result; record it plainly. Update EVIDENCE-MATRIX.md with a dated "Update 3".
+7. Commit, then go straight to Phase 5 as already specified. Stop after the zip.
+
+If the scan finds zero work-auth postings, say so and run pay-only. Don't widen the pattern to force a match.

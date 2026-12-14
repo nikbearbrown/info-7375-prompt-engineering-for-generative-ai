@@ -1,0 +1,87 @@
+# RED run, before plan.json and budget.json exist. 20261206T205746Z
+# node --test test/plan.test.mjs
+TAP version 13
+# Subtest: plan.json is acyclic
+not ok 1 - plan.json is acyclic
+  ---
+  duration_ms: 0.604417
+  location: './test/plan.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open './plan.json'"
+  code: 'ENOENT'
+  stack: |-
+    readFileSync (node:fs:448:20)
+    loadAndCheck (file://src/plan-check.mjs:162:27)
+    TestContext.<anonymous> (file://test/plan.test.mjs:14:22)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    node:internal/test_runner/harness:255:12
+    node:internal/process/task_queues:140:7
+    AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+    AsyncResource.runMicrotask (node:internal/process/task_queues:137:8)
+  ...
+# Subtest: plan.json: every dependency edge has an implemented predicate; hosts, writes, budget, inputs-upstream all hold
+not ok 2 - plan.json: every dependency edge has an implemented predicate; hosts, writes, budget, inputs-upstream all hold
+  ---
+  duration_ms: 0.060458
+  location: './test/plan.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open './plan.json'"
+  code: 'ENOENT'
+  stack: |-
+    readFileSync (node:fs:448:20)
+    loadAndCheck (file://src/plan-check.mjs:162:27)
+    TestContext.<anonymous> (file://test/plan.test.mjs:19:22)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: plan.json: no step writes budget.json, plan.json, or config/
+not ok 3 - plan.json: no step writes budget.json, plan.json, or config/
+  ---
+  duration_ms: 0.059292
+  location: './test/plan.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open './plan.json'"
+  code: 'ENOENT'
+  stack: |-
+    readFileSync (node:fs:448:20)
+    TestContext.<anonymous> (file://test/plan.test.mjs:25:27)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: budget.json allows no identical retries (max_retries 0)
+not ok 4 - budget.json allows no identical retries (max_retries 0)
+  ---
+  duration_ms: 0.0555
+  location: './test/plan.test.mjs:31:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open './budget.json'"
+  code: 'ENOENT'
+  stack: |-
+    readFileSync (node:fs:448:20)
+    TestContext.<anonymous> (file://test/plan.test.mjs:32:24)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 47.519708

@@ -1,0 +1,47 @@
+# Prompt 11 of 14 sent by Aravind to Claude Code in this session, received 2026-12-07T01:32:27Z (UTC).
+# The text below the line is verbatim. It arrived as one pasted block; the app's wrapper tag around it is not included.
+# ----------------------------------------------------------------
+Corrections after an external audit (a separate claude.ai chat, 2026-12-06). Append-only for PLAN.md, PREMORTEM.md, EVIDENCE-MATRIX.md; dated. Test-first only if code changes (none expected). No co-authorship trailers. Never read other students' folders.
+
+1. SOURCES.md attribution — MUST, do first. Add a section "Claude (claude.ai chat, Prompt Engineering & Agentic AI project)" stating plainly:
+   - It drafted SIGNOFF.md (Checked, How, Not checked, Not claiming, driver's seat table) and FRICTIONAL.md, including the "By hand" line, from repo facts and my by-hand results. The submitted text is close to its draft. My changes: confirming facts only I could vouch for, applying Claude Code's corrections (item 12 wording, Spotify pay count, red/green citations, 206/206 run commit), and writing the "Why deciding independence stays mine" paragraph myself.
+   - It drafted the plan-review prompt and every Claude Code prompt I sent, recommended counterexample #1 and the fix-now/defer split, recommended the premortem trigger order, and suggested day 3b. I ran the greps, confirmed or rejected its readings, and made the calls.
+   - A second claude.ai chat audited the submission and supplied the Python recomputation command, which I ran myself.
+   Fix the lines that say otherwise: SOURCES:5 ("my prompts"), :19 ("my review prompt"), :21 (credits to me), :55 ("are mine, not Claude's"), README:119 ("written by Aravind"). Make them accurate, not vaguer.
+   Also: the 42/99 fixture's README and _label say "Written by hand"; Claude Code wrote it. Relabel (the test matches /PLANTED/ only; confirm it still passes).
+   PLAN.md: append a dated note that the ROUTES.find observation inside my verification came from Claude (chat) reading my grep output; leave the quoted text unchanged.
+   FRICTIONAL #13: add that the "both stale-write rejections" overclaim was in Claude (chat)'s draft and I accepted it without checking.
+
+2. SIGNOFF.md:
+   - Replace the "Why deciding independence stays mine" paragraph with exactly:
+     <PASTE YOUR 3 SENTENCES>
+   - Replace the "By recomputation" line with: "By recomputation (2026-12-06): I ran a Python recount of the day-2 diff, independent of the agent's code (command supplied by a Claude audit chat). Output: <PASTE YOUR OUTPUT>. It matches DIFF.md. summary-vs-trace and E_diff also recompute, but that is Claude-written code."
+   - Not checked: add "Review #6 remainder: nullIdSkipped is self-reported; E_verdicts never re-verifies the quote offset." and "Later runs never re-check postings left unconfirmed (applyRun only revisits live)."
+   FRICTIONAL #5 and Unresolved: add the same two.
+
+3. README prerequisite — MUST. plan-check searches only PATH for claude; without it, tests fail and every run exits 12. Add to README (and fix line 50's "no claude"):
+   export PATH="$HOME/.local/bin:$PATH"   # where Claude Code installs claude
+   # without Claude Code, a stub is enough (tests stub claude anyway):
+   mkdir -p /tmp/fakebin && printf '#!/bin/sh\nexit 1\n' > /tmp/fakebin/claude && chmod +x /tmp/fakebin/claude
+   PATH=/tmp/fakebin:$PATH node --test
+   Verify it yourself: run the suite with a PATH that has only the stub, save the output.
+
+4. Prompts, saved verbatim:
+   - evidence/review/20261206-review-prompt.md: the review prompt exactly as you sent it to the subagent.
+   - evidence/prompts/: every prompt you received from me this session, verbatim, dated, one file each, in order.
+
+5. Dated append-only notes:
+   - PLAN.md status entry: #7 closed (c70f79ad); #8 closed by the seed guard (f562cc9c) before day 1; #6 remainder, #9, #10 open; plan-check runnable YES since 9dd626d9 (give the time).
+   - PLAN.md Revision 4: trigger #3 (fc9a5ff7) refutes §4's STALE_WRITE merge row: the merge is safe only for disjoint boards; unfixed.
+   - EVIDENCE-MATRIX.md: one current-status line above the table (liveness ran live; quote-grounding ran on one live model quote; pay never on a live model claim).
+   - Injection README: "no call succeeded" → "as of 22:09Z"; add that remembered text never reaches a prompt (cite run.mjs lines where memory is read).
+   - claude-auth note: day 3 ran at 22:16:52Z after login.
+   - PREMORTEM line 88: note 960c5dd5 later redacted those paths.
+
+6. Commit a versions manifest: evidence/state-versions-manifest.json for state/versions v1–v7 (version, updated_by_run, updated_at, content_hash, posting count, file sha256). Also commit v7.json itself if under 2 MB.
+
+7. Verify commit order with git log and report: PLAN.md before the first run; PREMORTEM c8bdcb31 before trigger #1; c3c434ca before day 3b.
+
+8. Full suite (normal PATH and stub-only PATH), save both. Commit. Push to fork. Print full hash and the fork folder permalink at that hash. Rebuild the zip from the repo root:
+   git archive --format=zip --prefix=js4-plan-evidence-memory/ -o "../Assignments/JS4/Ravi_Aravind_INFO7375_JS4.zip" HEAD:fall-2026/aravind-r/js4-plan-evidence-memory
+   Print SHA-256 and confirm blob hashes match the pushed commit. Stop.

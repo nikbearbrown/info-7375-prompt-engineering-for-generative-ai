@@ -1,0 +1,18 @@
+# plan-check on plan.json at commit 36d2d776, 20261206T210008Z, node v20.20.2
+# node src/plan-check.mjs --plan plan.json
+plan: plan.json (plan_version 1.0.0), 13 steps, 15 edges
+acyclic:  YES  order: load_config -> read_memory -> fetch_listing -> normalize -> score -> diff -> extract_claims -> verify_liveness -> verify_claims -> commit_memory -> summarize -> verify_summary -> report
+runnable: NO  worst case: 10 HTTP requests, 6 claude calls
+  - input_missing: pre-existing extract_prompt (prompts/extract.v1.md) does not exist
+  - tool_missing [load_config]: tool src/config.mjs does not exist
+  - tool_missing [read_memory]: tool src/memory.mjs does not exist
+  - tool_missing [fetch_listing]: tool src/fetch-listing.mjs does not exist
+  - tool_missing [extract_claims]: tool src/extract.mjs does not exist
+  - tool_missing [diff]: tool src/diff.mjs does not exist
+  - tool_missing [verify_liveness]: tool src/verify/liveness.mjs does not exist
+  - tool_missing [verify_claims]: tool src/verify/claims.mjs does not exist
+  - tool_missing [commit_memory]: tool src/memory.mjs does not exist
+  - tool_missing [summarize]: tool src/summarize.mjs does not exist
+  - tool_missing [verify_summary]: tool src/verify/summary-trace.mjs does not exist
+  - tool_missing [report]: tool src/report.mjs does not exist
+# exit 3

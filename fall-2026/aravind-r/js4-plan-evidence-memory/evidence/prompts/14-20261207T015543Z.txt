@@ -1,0 +1,16 @@
+# Prompt 14 of 14 sent by Aravind to Claude Code in this session, received 2026-12-07T01:55:43Z (UTC).
+# The text below the line is verbatim. It arrived as one pasted block; the app's wrapper tag around it is not included.
+# ----------------------------------------------------------------
+Two fixes, then finish:
+
+1. evidence/prompts/01 header: replace
+   "Pasted from the revised assignment sheet; the due date was moved from Dec 1 to Dec 6."
+   with exactly:
+   "I edited the due date in this paste from Dec 1 to the extended deadline, Dec 6 (moved because of an exam the week before); the rest of the assignment text is verbatim."
+   Also check evidence/prompts/README.md and anything else that describes prompt 01 as a revised or official sheet, and correct it the same way.
+
+2. SIGNOFF.md: prefix the independence paragraph with the bold label "Why deciding independence stays mine:" as before. Text otherwise unchanged.
+
+Then: run the suite once (normal PATH) and save the output; commit (no co-authorship trailer); push to fork; print the full hash and the fork folder permalink at that hash; rebuild the zip from the repo root:
+git archive --format=zip --prefix=js4-plan-evidence-memory/ -o "../Assignments/JS4/Ravi_Aravind_INFO7375_JS4.zip" HEAD:fall-2026/aravind-r/js4-plan-evidence-memory
+Print SHA-256 and size, confirm every blob hash matches the pushed commit, confirm the working tree is clean. Stop.

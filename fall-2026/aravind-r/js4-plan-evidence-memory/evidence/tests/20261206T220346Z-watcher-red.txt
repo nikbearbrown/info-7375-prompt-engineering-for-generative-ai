@@ -1,0 +1,54 @@
+# RED: watcher options (boardIds, holdBeforeCommit) before they exist  (20261206T220346Z, node v20.20.2, at commit 6dca7044)
+# node --test test/watcher.test.mjs
+TAP version 13
+# Subtest: SIMULATED watcher: boardIds limits the run to one board; other boards are not fetched or touched
+not ok 1 - SIMULATED watcher: boardIds limits the run to one board; other boards are not fetched or touched
+  ---
+  duration_ms: 52.030083
+  location: './test/watcher.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(net.calls.every(u => u.includes('greenhouse')))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file://test/watcher.test.mjs:34:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: SIMULATED watcher: holdBeforeCommit waits for the release file before commit_memory and records the wait
+not ok 2 - SIMULATED watcher: holdBeforeCommit waits for the release file before commit_memory and records the wait
+  ---
+  duration_ms: 5.861792
+  location: './test/watcher.test.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    10 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 10
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://test/watcher.test.mjs:44:10)
+    async Test.run (node:internal/test_runner/test:797:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 275.925709

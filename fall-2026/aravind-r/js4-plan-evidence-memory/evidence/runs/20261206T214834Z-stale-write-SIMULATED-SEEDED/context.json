@@ -1,0 +1,28 @@
+{
+  "run_id": "20261206T214834Z-stale-write-SIMULATED-SEEDED",
+  "mode": "SEEDED",
+  "seed": "20261110T225032086Z-post-patch-2",
+  "started_at": "2026-12-06T21:48:34.716Z",
+  "budget": {
+    "max_http_requests": 12,
+    "max_claude_calls": 6,
+    "wall_seconds": 180,
+    "liveness_max_per_board": 4,
+    "max_retries": 0
+  },
+  "claude_calls_cap": 0,
+  "boards": [
+    {
+      "id": "gh-stripe",
+      "system": "greenhouse",
+      "token": "stripe"
+    },
+    {
+      "id": "lv-spotify",
+      "system": "lever",
+      "token": "spotify"
+    }
+  ],
+  "state_path": "evidence/runs/20261206T214834Z-stale-write-demo-SIMULATED/state/memory.json",
+  "plan_version": "1.1.0"
+}

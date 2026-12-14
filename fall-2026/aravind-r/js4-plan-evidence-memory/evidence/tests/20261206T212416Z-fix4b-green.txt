@@ -1,0 +1,557 @@
+# GREEN: full suite after fix 4b (plan-check validates request shapes; plan.json 1.1.0 declares them)  (20261206T212416Z, node v20.20.2, at commit 73d98d94)
+# node --test 
+TAP version 13
+# Subtest: canonicalJson sorts keys at every depth; contentHash is its SHA-256
+ok 1 - canonicalJson sorts keys at every depth; contentHash is its SHA-256
+  ---
+  duration_ms: 1.768917
+  ...
+# Subtest: every predicate named in the registry is a function
+ok 2 - every predicate named in the registry is a function
+  ---
+  duration_ms: 0.104041
+  ...
+# Subtest: checkEdge refuses an unknown predicate name instead of passing it
+ok 3 - checkEdge refuses an unknown predicate name instead of passing it
+  ---
+  duration_ms: 0.136125
+  ...
+# Subtest: E_config: budget integers in range, retries 0, every board host allowed
+ok 4 - E_config: budget integers in range, retries 0, every board host allowed
+  ---
+  duration_ms: 0.45575
+  ...
+# Subtest: E_raw_listing: file exists, parses, jobs[] N >= 1, ids match the board format, sha256 matches
+ok 5 - E_raw_listing: file exists, parses, jobs[] N >= 1, ids match the board format, sha256 matches
+  ---
+  duration_ms: 3.174041
+  ...
+# Subtest: E_memory_read: absent memory is a baseline; present memory has version, matching hash, provenance on every posting
+ok 6 - E_memory_read: absent memory is a baseline; present memory has version, matching hash, provenance on every posting
+  ---
+  duration_ms: 0.603792
+  ...
+# Subtest: E_normalized: count = raw count minus skipped null ids, unique ids, https url, provenance tied to the raw file
+ok 7 - E_normalized: count = raw count minus skipped null ids, unique ids, https url, provenance tied to the raw file
+  ---
+  duration_ms: 0.298417
+  ...
+# Subtest: E_scores: one score per posting, valid decisions, shortlist only keeps/cannot_tell and within budget
+ok 8 - E_scores: one score per posting, valid decisions, shortlist only keeps/cannot_tell and within budget
+  ---
+  duration_ms: 0.204
+  ...
+# Subtest: E_claims: claims only about shortlisted postings, known types and methods, quotes and numbers present
+ok 9 - E_claims: claims only about shortlisted postings, known types and methods, quotes and numbers present
+  ---
+  duration_ms: 0.258791
+  ...
+# Subtest: E_diff: added/removed/kept equal the sets recomputed from listing ids and remembered live ids
+ok 10 - E_diff: added/removed/kept equal the sets recomputed from listing ids and remembered live ids
+  ---
+  duration_ms: 0.205875
+  ...
+# Subtest: E_liveness: one record per id to check; gone needs a 404 or absence; live needs a 200; host allowed
+ok 11 - E_liveness: one record per id to check; gone needs a 404 or absence; live needs a 200; host allowed
+  ---
+  duration_ms: 0.185167
+  ...
+# Subtest: E_verdicts: one verdict per claim, named check, supported quotes carry an offset
+ok 12 - E_verdicts: one verdict per claim, named check, supported quotes carry an offset
+  ---
+  duration_ms: 0.107167
+  ...
+# Subtest: E_commit: version went up from the version read, hash valid, written by this run
+ok 13 - E_commit: version went up from the version read, hash valid, written by this run
+  ---
+  duration_ms: 0.223584
+  ...
+# Subtest: E_summary: run id and every count present as a non-negative integer
+ok 14 - E_summary: run id and every count present as a non-negative integer
+  ---
+  duration_ms: 0.16725
+  ...
+# Subtest: E_summary_checked: the summary-vs-trace check passed with no mismatches
+ok 15 - E_summary_checked: the summary-vs-trace check passed with no mismatches
+  ---
+  duration_ms: 0.098792
+  ...
+# Subtest: exact substring -> exact; anything else -> not a substring
+ok 16 - exact substring -> exact; anything else -> not a substring
+  ---
+  duration_ms: 0.847
+  ...
+# Subtest: W10: a non-verbatim quote can only be insufficient
+ok 17 - W10: a non-verbatim quote can only be insufficient
+  ---
+  duration_ms: 0.3515
+  ...
+# Subtest: labels outside the three are refused; a missing label is refused
+ok 18 - labels outside the three are refused; a missing label is refused
+  ---
+  duration_ms: 0.074167
+  ...
+# Subtest: W1: "data" does not match "database"
+ok 19 - W1: "data" does not match "database"
+  ---
+  duration_ms: 1.219208
+  ...
+# Subtest: W1: "Intern" does not match "International" (no junior override)
+ok 20 - W1: "Intern" does not match "International" (no junior override)
+  ---
+  duration_ms: 0.265417
+  ...
+# Subtest: W1: location alias "LA" does not match "Lagos" or "LATAM"; "SF" does match
+ok 21 - W1: location alias "LA" does not match "Lagos" or "LATAM"; "SF" does match
+  ---
+  duration_ms: 0.256417
+  ...
+# Subtest: title tiers: core 1, adjacent 0.5, other 0, junior 0; prefix cut at , - ( :
+ok 22 - title tiers: core 1, adjacent 0.5, other 0, junior 0; prefix cut at , - ( :
+  ---
+  duration_ms: 0.538334
+  ...
+# Subtest: experience: <= preferred_max -> 1, <= stretch_max -> stretch, more -> 0, junior range -> 0, absent -> unknown
+ok 23 - experience: <= preferred_max -> 1, <= stretch_max -> stretch, more -> 0, junior range -> 0, absent -> unknown
+  ---
+  duration_ms: 0.527916
+  ...
+# Subtest: v1.1.0-d: ranges read the lower bound; a lone N+ is unchanged
+ok 24 - v1.1.0-d: ranges read the lower bound; a lone N+ is unchanged
+  ---
+  duration_ms: 0.425417
+  ...
+# Subtest: prefs without the corrected experience fields are refused, not silently defaulted
+ok 25 - prefs without the corrected experience fields are refused, not silently defaulted
+  ---
+  duration_ms: 0.169
+  ...
+# Subtest: experience: only a phrase in a sentence containing "experience" counts
+ok 26 - experience: only a phrase in a sentence containing "experience" counts
+  ---
+  duration_ms: 0.072875
+  ...
+# Subtest: W2: a no-sponsorship posting that is otherwise perfect scores 0, is rejected, and quotes the phrase
+ok 27 - W2: a no-sponsorship posting that is otherwise perfect scores 0, is rejected, and quotes the phrase
+  ---
+  duration_ms: 0.208667
+  ...
+# Subtest: W2: citizenship veto applies regardless of sponsorship preference
+ok 28 - W2: citizenship veto applies regardless of sponsorship preference
+  ---
+  duration_ms: 0.126125
+  ...
+# Subtest: sponsorship veto does not apply when needs_sponsorship is false
+ok 29 - sponsorship veto does not apply when needs_sponsorship is false
+  ---
+  duration_ms: 0.068209
+  ...
+# Subtest: W3: repeating a topic word does not raise the score; two distinct terms beat one repeated
+ok 30 - W3: repeating a topic word does not raise the score; two distinct terms beat one repeated
+  ---
+  duration_ms: 0.968333
+  ...
+# Subtest: W5: missing location that could flip the decision gives cannot_tell, not keep
+ok 31 - W5: missing location that could flip the decision gives cannot_tell, not keep
+  ---
+  duration_ms: 0.277583
+  ...
+# Subtest: W5: missing location that cannot flip it is decided (non-PM title -> reject)
+ok 32 - W5: missing location that cannot flip it is decided (non-PM title -> reject)
+  ---
+  duration_ms: 0.184208
+  ...
+# Subtest: W5: the displayed score never decides (imputed value inside the gap -> still cannot_tell)
+ok 33 - W5: the displayed score never decides (imputed value inside the gap -> still cannot_tell)
+  ---
+  duration_ms: 0.123334
+  ...
+# Subtest: §2.3: missing title or text under min_text_chars -> cannot_tell, but vetoes still apply
+ok 34 - §2.3: missing title or text under min_text_chars -> cannot_tell, but vetoes still apply
+  ---
+  duration_ms: 0.133625
+  ...
+# Subtest: W7: a score exactly at the threshold is keep (0.4 + 0.25 + 0.05 must not round down)
+ok 35 - W7: a score exactly at the threshold is keep (0.4 + 0.25 + 0.05 must not round down)
+  ---
+  duration_ms: 0.111334
+  ...
+# Subtest: W8: ranking is keep by score desc, then cannot_tell, then reject; ties by board then id
+ok 36 - W8: ranking is keep by score desc, then cannot_tell, then reject; ties by board then id
+  ---
+  duration_ms: 12.557792
+  ...
+# Subtest: result carries components, weights used, and the spec version
+ok 37 - result carries components, weights used, and the spec version
+  ---
+  duration_ms: 0.151292
+  ...
+# Subtest: W13: core + L0 + E1 + P1 -> reject
+ok 38 - W13: core + L0 + E1 + P1 -> reject
+  ---
+  duration_ms: 0.147375
+  ...
+# Subtest: W13: core + L1 + E0 + P1 -> reject
+ok 39 - W13: core + L1 + E0 + P1 -> reject
+  ---
+  duration_ms: 0.078875
+  ...
+# Subtest: W13: core + L1 + E0.5 + P0 -> reject
+ok 40 - W13: core + L1 + E0.5 + P0 -> reject
+  ---
+  duration_ms: 0.060208
+  ...
+# Subtest: W13: core + L1 + E0.5 + P0.5 (one term) -> keep
+ok 41 - W13: core + L1 + E0.5 + P0.5 (one term) -> keep
+  ---
+  duration_ms: 0.05375
+  ...
+# Subtest: v1.1.0-b: a topic word only in a shared (boilerplate) line does not count; title, department and own lines do
+ok 42 - v1.1.0-b: a topic word only in a shared (boilerplate) line does not count; title, department and own lines do
+  ---
+  duration_ms: 0.188583
+  ...
+# Subtest: v1.1.0-b: scored without corpus context, the result says shared lines were not checked
+ok 43 - v1.1.0-b: scored without corpus context, the result says shared lines were not checked
+  ---
+  duration_ms: 0.063667
+  ...
+# Subtest: v1.1.0-c: both missed phrasings from e0d80ff0 now veto, quoting the posting verbatim
+ok 44 - v1.1.0-c: both missed phrasings from e0d80ff0 now veto, quoting the posting verbatim
+  ---
+  duration_ms: 0.135125
+  ...
+# Subtest: v1.1.0-c: the bounded pattern does NOT match the false friends in e0d80ff0
+ok 45 - v1.1.0-c: the bounded pattern does NOT match the false friends in e0d80ff0
+  ---
+  duration_ms: 0.222792
+  ...
+# Subtest: v1.1.0-c: patterns apply only when the persona needs sponsorship
+ok 46 - v1.1.0-c: patterns apply only when the persona needs sponsorship
+  ---
+  duration_ms: 0.0605
+  ...
+# Subtest: v1.1.0-e: Technical Program Manager titles score the adjacent tier; a strong TPM posting is not kept
+ok 47 - v1.1.0-e: Technical Program Manager titles score the adjacent tier; a strong TPM posting is not kept
+  ---
+  duration_ms: 0.07225
+  ...
+# Subtest: topoSort orders a chain and reports it acyclic
+ok 48 - topoSort orders a chain and reports it acyclic
+  ---
+  duration_ms: 1.105166
+  ...
+# Subtest: topoSort finds a cycle and names the steps on it
+ok 49 - topoSort finds a cycle and names the steps on it
+  ---
+  duration_ms: 0.103292
+  ...
+# Subtest: the good plan is acyclic AND runnable
+ok 50 - the good plan is acyclic AND runnable
+  ---
+  duration_ms: 0.745667
+  ...
+# Subtest: a cyclic plan is reported not acyclic and not runnable
+ok 51 - a cyclic plan is reported not acyclic and not runnable
+  ---
+  duration_ms: 0.219125
+  ...
+# Subtest: ACYCLIC BUT NOT RUNNABLE: an input is produced by a step that is not upstream
+ok 52 - ACYCLIC BUT NOT RUNNABLE: an input is produced by a step that is not upstream
+  ---
+  duration_ms: 0.269625
+  ...
+# Subtest: acyclic but not runnable: an input nobody produces and that does not exist before the run
+ok 53 - acyclic but not runnable: an input nobody produces and that does not exist before the run
+  ---
+  duration_ms: 0.174667
+  ...
+# Subtest: acyclic but not runnable: a pre-existing input file is absent (optional ones may be absent)
+ok 54 - acyclic but not runnable: a pre-existing input file is absent (optional ones may be absent)
+  ---
+  duration_ms: 0.463042
+  ...
+# Subtest: acyclic but not runnable: a network host not on the allow-list
+ok 55 - acyclic but not runnable: a network host not on the allow-list
+  ---
+  duration_ms: 0.167792
+  ...
+# Subtest: acyclic but not runnable: a write outside the write roots, to a protected file, or undeclared
+ok 56 - acyclic but not runnable: a write outside the write roots, to a protected file, or undeclared
+  ---
+  duration_ms: 0.23925
+  ...
+# Subtest: acyclic but not runnable: a claude step when claude is not allowed
+ok 57 - acyclic but not runnable: a claude step when claude is not allowed
+  ---
+  duration_ms: 0.163833
+  ...
+# Subtest: acyclic but not runnable: a missing tool file and a missing binary
+ok 58 - acyclic but not runnable: a missing tool file and a missing binary
+  ---
+  duration_ms: 0.112292
+  ...
+# Subtest: acyclic but not runnable: worst-case requests exceed the budget
+ok 59 - acyclic but not runnable: worst-case requests exceed the budget
+  ---
+  duration_ms: 0.115208
+  ...
+# Subtest: acyclic but not runnable: worst-case claude calls exceed the budget
+ok 60 - acyclic but not runnable: worst-case claude calls exceed the budget
+  ---
+  duration_ms: 0.569416
+  ...
+# Subtest: acyclic but not runnable: a dependency edge with no evidence predicate, or one not implemented
+ok 61 - acyclic but not runnable: a dependency edge with no evidence predicate, or one not implemented
+  ---
+  duration_ms: 0.162167
+  ...
+# Subtest: an edge listed in plan.edges that is not a dependency is reported
+ok 62 - an edge listed in plan.edges that is not a dependency is reported
+  ---
+  duration_ms: 0.09175
+  ...
+# Subtest: an unknown dependency id and a duplicate producer are reported
+ok 63 - an unknown dependency id and a duplicate producer are reported
+  ---
+  duration_ms: 0.159625
+  ...
+# Subtest: checkRunnable never mutates the plan
+ok 64 - checkRunnable never mutates the plan
+  ---
+  duration_ms: 0.086125
+  ...
+# Subtest: ACYCLIC BUT NOT RUNNABLE: a step needs a request path the policy denies
+ok 65 - ACYCLIC BUT NOT RUNNABLE: a step needs a request path the policy denies
+  ---
+  duration_ms: 0.203083
+  ...
+# Subtest: a single-posting liveness request is runnable under the JS4 policy
+ok 66 - a single-posting liveness request is runnable under the JS4 policy
+  ---
+  duration_ms: 0.146209
+  ...
+# Subtest: review counterexample \#1 reproduced: under a listing-only policy the liveness request is not runnable
+ok 67 - review counterexample \#1 reproduced: under a listing-only policy the liveness request is not runnable
+  ---
+  duration_ms: 0.153791
+  ...
+# Subtest: a step with network hosts but no declared request shapes is not runnable
+ok 68 - a step with network hosts but no declared request shapes is not runnable
+  ---
+  duration_ms: 0.063833
+  ...
+# Subtest: a request to a host the step did not declare is reported
+ok 69 - a request to a host the step did not declare is reported
+  ---
+  duration_ms: 0.072458
+  ...
+# Subtest: plan.json is acyclic
+ok 70 - plan.json is acyclic
+  ---
+  duration_ms: 5.951541
+  ...
+# Subtest: plan.json: every dependency edge has an implemented predicate; hosts, writes, budget, inputs-upstream all hold
+ok 71 - plan.json: every dependency edge has an implemented predicate; hosts, writes, budget, inputs-upstream all hold
+  ---
+  duration_ms: 2.430167
+  ...
+# Subtest: plan.json: no step writes budget.json, plan.json, or config/
+ok 72 - plan.json: no step writes budget.json, plan.json, or config/
+  ---
+  duration_ms: 0.290666
+  ...
+# Subtest: budget.json allows no identical retries (max_retries 0)
+ok 73 - budget.json allows no identical retries (max_retries 0)
+  ---
+  duration_ms: 0.096792
+  ...
+# Subtest: Greenhouse single-posting path is allowed and reported as a posting request
+ok 74 - Greenhouse single-posting path is allowed and reported as a posting request
+  ---
+  duration_ms: 1.08425
+  ...
+# Subtest: Lever single-posting path is allowed and reported as a posting request
+ok 75 - Lever single-posting path is allowed and reported as a posting request
+  ---
+  duration_ms: 0.156583
+  ...
+# Subtest: the listing paths are still allowed, as listings (second route for the same host does not shadow the first)
+ok 76 - the listing paths are still allowed, as listings (second route for the same host does not shadow the first)
+  ---
+  duration_ms: 0.124917
+  ...
+# Subtest: postingUrl builds an allowed URL and refuses a bad id
+ok 77 - postingUrl builds an allowed URL and refuses a bad id
+  ---
+  duration_ms: 0.260917
+  ...
+# Subtest: still denied: extra segment after the id
+ok 78 - still denied: extra segment after the id
+  ---
+  duration_ms: 0.113458
+  ...
+# Subtest: still denied: extra segment after a Lever id
+ok 79 - still denied: extra segment after a Lever id
+  ---
+  duration_ms: 0.04375
+  ...
+# Subtest: still denied: Greenhouse id with a leading zero
+ok 80 - still denied: Greenhouse id with a leading zero
+  ---
+  duration_ms: 0.045625
+  ...
+# Subtest: still denied: Greenhouse id that is not digits
+ok 81 - still denied: Greenhouse id that is not digits
+  ---
+  duration_ms: 0.047417
+  ...
+# Subtest: still denied: Greenhouse id that is a UUID
+ok 82 - still denied: Greenhouse id that is a UUID
+  ---
+  duration_ms: 0.127042
+  ...
+# Subtest: still denied: Greenhouse id longer than a safe integer
+ok 83 - still denied: Greenhouse id longer than a safe integer
+  ---
+  duration_ms: 0.107292
+  ...
+# Subtest: still denied: Lever id that is a number
+ok 84 - still denied: Lever id that is a number
+  ---
+  duration_ms: 0.048916
+  ...
+# Subtest: still denied: Lever id in upper case
+ok 85 - still denied: Lever id in upper case
+  ---
+  duration_ms: 0.115042
+  ...
+# Subtest: still denied: dot-dot traversal
+ok 86 - still denied: dot-dot traversal
+  ---
+  duration_ms: 0.042125
+  ...
+# Subtest: still denied: encoded traversal
+ok 87 - still denied: encoded traversal
+  ---
+  duration_ms: 0.504209
+  ...
+# Subtest: still denied: a query on a single-posting request
+ok 88 - still denied: a query on a single-posting request
+  ---
+  duration_ms: 0.07425
+  ...
+# Subtest: still denied: a Lever apply path
+ok 89 - still denied: a Lever apply path
+  ---
+  duration_ms: 0.089625
+  ...
+# Subtest: still denied: another host
+ok 90 - still denied: another host
+  ---
+  duration_ms: 0.042958
+  ...
+# Subtest: provider URLs are the allow-listed ones
+ok 91 - provider URLs are the allow-listed ones
+  ---
+  duration_ms: 0.784
+  ...
+# Subtest: greenhouse: one fetch through the policy session, redirect manual, timeout min(15 s, remaining)
+ok 92 - greenhouse: one fetch through the policy session, redirect manual, timeout min(15 s, remaining)
+  ---
+  duration_ms: 21.370958
+  ...
+# Subtest: greenhouse: an invalid token is refused before any fetch
+ok 93 - greenhouse: an invalid token is refused before any fetch
+  ---
+  duration_ms: 0.184167
+  ...
+# Subtest: lever: one fetch through the policy session, redirect manual, timeout min(15 s, remaining)
+ok 94 - lever: one fetch through the policy session, redirect manual, timeout min(15 s, remaining)
+  ---
+  duration_ms: 0.146583
+  ...
+# Subtest: lever: an invalid token is refused before any fetch
+ok 95 - lever: an invalid token is refused before any fetch
+  ---
+  duration_ms: 0.055416
+  ...
+# Subtest: greenhouse parse: jobs kept, ids passed through unchanged; malformed bodies are errors, not 0 jobs
+ok 96 - greenhouse parse: jobs kept, ids passed through unchanged; malformed bodies are errors, not 0 jobs
+  ---
+  duration_ms: 0.138083
+  ...
+# Subtest: lever parse: UUID ids stay strings; applyUrl is not kept; malformed bodies are errors
+ok 97 - lever parse: UUID ids stay strings; applyUrl is not kept; malformed bodies are errors
+  ---
+  duration_ms: 0.102917
+  ...
+# Subtest: duplicate ids in one raw response are malformed, not two jobs (GATE.md: error: malformed, no state update)
+ok 98 - duplicate ids in one raw response are malformed, not two jobs (GATE.md: error: malformed, no state update)
+  ---
+  duration_ms: 0.160834
+  ...
+# Subtest: FILTER.md has exactly one filter-spec block and it parses
+ok 99 - FILTER.md has exactly one filter-spec block and it parses
+  ---
+  duration_ms: 0.869
+  ...
+# Subtest: parseFilterSpec refuses a document without the block
+ok 100 - parseFilterSpec refuses a document without the block
+  ---
+  duration_ms: 0.259208
+  ...
+# Subtest: weights are in [0,1], sum to 1, threshold in (0,1)
+ok 101 - weights are in [0,1], sum to 1, threshold in (0,1)
+  ---
+  duration_ms: 0.137375
+  ...
+# Subtest: W4: the spec cannot keep a posting without a PM title (max score with T=0 < threshold)
+ok 102 - W4: the spec cannot keep a posting without a PM title (max score with T=0 < threshold)
+  ---
+  duration_ms: 0.635917
+  ...
+# Subtest: W11: behavior follows the spec object, not constants in the code
+ok 103 - W11: behavior follows the spec object, not constants in the code
+  ---
+  duration_ms: 0.873708
+  ...
+# Subtest: W11: src/filter.mjs hard-codes no weight, threshold, or term from the spec
+ok 104 - W11: src/filter.mjs hard-codes no weight, threshold, or term from the spec
+  ---
+  duration_ms: 0.230041
+  ...
+# Subtest: 1. fresh Lever UUIDs: save, then load returns exactly those strings
+ok 105 - 1. fresh Lever UUIDs: save, then load returns exactly those strings
+  ---
+  duration_ms: 1.4805
+  ...
+# Subtest: 2. second cycle: load, add one new UUID, save, load returns exact strings; no number, no null
+ok 106 - 2. second cycle: load, add one new UUID, save, load returns exact strings; no number, no null
+  ---
+  duration_ms: 0.956625
+  ...
+# Subtest: 3. repeat: the same UUIDs observed again yield 0 new ids
+ok 107 - 3. repeat: the same UUIDs observed again yield 0 new ids
+  ---
+  duration_ms: 0.692042
+  ...
+# Subtest: 4. legacy state: numeric Greenhouse ids load as decimal strings
+ok 108 - 4. legacy state: numeric Greenhouse ids load as decimal strings
+  ---
+  duration_ms: 0.298
+  ...
+# Subtest: 5. corrupt state: a Lever state file holding [0, null] makes load throw STATE_INTEGRITY
+ok 109 - 5. corrupt state: a Lever state file holding [0, null] makes load throw STATE_INTEGRITY
+  ---
+  duration_ms: 0.4295
+  ...
+1..109
+# tests 109
+# suites 0
+# pass 109
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75.566958
