@@ -4,9 +4,11 @@ and fineprint/checks.py existed.
 Every posting here is SIMULATED, written for the test, and every record is CONSTRUCTED; none is
 Claude output. Greenhouse escapes its HTML, so some descriptions are escaped the way it does."""
 
+import json
 import unittest
+from pathlib import Path
 
-from fineprint import checks, text
+from fineprint import checks, decide, text
 from fineprint.checks import FLAG_PREFERRED, FLAG_US_LISTED, check_record, numbers_in, us_place_in
 from jobwatch.evidence import plain
 from tests.helpers import esc
@@ -125,6 +127,40 @@ class HeadingTest(unittest.TestCase):
         description = "<h3>Preferred qualifications</h3><ul><li>Kubernetes.</li></ul><h3>Requirements</h3>" + self.BULLET
         self.assertEqual(self.flags(description), [])
         self.assertEqual(self.flags("<h3>Requirements</h3><p>Preferred:</p>" + self.BULLET), [FLAG_PREFERRED])
+
+    EITHER_OR = "<ul><li>An MS with 5 years of experience, or a PhD</li></ul>"
+
+    def either_or(self, description):
+        """The record check's result on a CONSTRUCTED either_or education record: [MS + 5 years | PhD]."""
+        path = record("An MS with 5 years of experience, or a PhD", category="education", strength="either_or",
+                      value={}, alternatives=[{"degree": "MS", "years": 5}, {"degree": "PhD"}])
+        result = check_record(path, posting(description))
+        self.assertTrue(result["ok"], result)
+        return {**path, "flags": result["flags"]}               # stored with its flags, as the loop stores it
+
+    def test_preferred_heading_flags_either_or_too(self):
+        # Review fix 4: rule 3 names the wording, not the strength Claude chose, so an either_or record
+        # under a preferred heading is a preference too, and never rules Alex out.
+        alex = json.loads((Path(__file__).resolve().parents[1] / "persona" / "alex_background.json")
+                          .read_text(encoding="utf-8"))["background"]
+        flagged = self.either_or("<h3>Preferred qualifications</h3>" + self.EITHER_OR)
+        self.assertEqual(flagged["flags"], [FLAG_PREFERRED])
+        result = decide.decide({"education": flagged}, alex)
+        self.assertEqual(result["outcome"], "worth a look", result)
+        self.assertTrue(result["reasons"][0].startswith(
+            "education: never rules Alex out (preferred wording recorded as either_or; rule 3)"), result)
+        # The same record under a requirements heading has no flag, and every path fails: Alex is ruled out.
+        required = self.either_or("<h3>Requirements</h3>" + self.EITHER_OR)
+        self.assertEqual(required["flags"], [])
+        self.assertEqual(decide.decide({"education": required}, alex)["outcome"], "ruled out")
+        # A required record under the preferred heading is flagged as before.
+        self.assertEqual(self.flags("<h3>Preferred qualifications</h3>" + self.BULLET), [FLAG_PREFERRED])
+
+    def test_nice_to_have_flags_neither_kind(self):
+        # "Nice to have" is not one of rule 3's words in this version (Task 14 is the student's to add).
+        self.assertEqual(checks.RULE3_WORDS, ("preferred",))
+        self.assertEqual(self.flags("<h3>Nice to have</h3>" + self.BULLET), [])
+        self.assertEqual(self.either_or("<h3>Nice to have</h3>" + self.EITHER_OR)["flags"], [])
 
     def test_nice_to_have_heading_is_not_named_by_rule_3(self):
         # Only in the "Nice to have" version. Rule 3 names the word "preferred" alone, so this is the

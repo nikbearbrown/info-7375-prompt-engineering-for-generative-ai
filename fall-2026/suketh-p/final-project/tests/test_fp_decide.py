@@ -155,6 +155,18 @@ class EducationTest(DecideTestCase):
                      alternatives=[{"degree": "PhD"}, {"degree": "MS", "years": 5, "basis": "full-time"}])
         self.assertOutcome({"education": record}, "ruled out")
 
+    def test_flagged_either_or_is_a_preference(self):
+        # Review fix 4: rule 3's flag on an either_or record (preferred wording) never rules Alex out.
+        record = rec("education", {}, strength="either_or",
+                     alternatives=[{"degree": "MS", "years": 5}, {"degree": "PhD"}])
+        self.assertOutcome({"education": record}, "ruled out")                  # every path fails
+        result = self.assertOutcome({"education": {**record, "flags": [FLAG_PREFERRED]}}, "worth a look")
+        self.assertTrue(result["reasons"][0].startswith(
+            "education: never rules Alex out (preferred wording recorded as either_or; rule 3)"), result)
+        result = self.assertOutcome({"experience": experience(5, flags=[FLAG_PREFERRED])}, "worth a look")
+        self.assertTrue(result["reasons"][0].startswith(
+            "experience: never rules Alex out (preferred wording recorded as required; rule 3)"), result)
+
     def test_either_or_unclear_path_goes_to_a_person(self):
         record = rec("experience", {}, strength="either_or",
                      alternatives=[{"years": 5}, {"years": 3, "basis": "unclear"}])
