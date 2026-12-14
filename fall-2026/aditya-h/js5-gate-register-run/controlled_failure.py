@@ -20,6 +20,7 @@ J4 = HERE.parent / "js4-plan-evidence-memory" / "runs" / "20261207T033102Z"
 ATTEMPT = 2 if "--full" in sys.argv else 1
 out = HERE / "runs" / f"controlled-failure-attempt{ATTEMPT}"
 out.mkdir(parents=True, exist_ok=True)
+gate.check_pause()
 listing = {"fetched_at": "2026-12-07T03:31:02Z", "label": "REPLAYED: JS4 live collection of 2026-12-06, stale on purpose",
            "boards": {}}
 for f in sorted((J4 / "raw").iterdir()):
@@ -63,25 +64,3 @@ for b in batches_out:
     for x in b["gate"]["reasons"]:
         print("     reason:", x[:160])
 sys.exit(0)
-p = None
-test_approval = {"fingerprint": p["fingerprint"], "approver": "Aditya Hasija", "channel": "test",
-                 "approved_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-                 "verbatim": "TEST APPROVAL written by controlled_failure.py - NOT a human decision",
-                 "items": {it["id"]: "approve" for it in p["items"]}}
-(out / "TEST-approval.json").write_text(json.dumps(test_approval, indent=1))
-fresh = agent5.collect(keep_raw=False)
-live = {i for x in json.loads((fresh / "listing.json").read_text())["boards"].values() if x.get("ok") for i in x["ids"]}
-r = gate.verify(p, test_approval, now=dt.datetime.now(dt.timezone.utc), live_ids=live, allowed_boards=set(agent5.BOARDS))
-# the liveness check in isolation (independent of the approval's other faults), item by item
-liveness = {it["id"]: ("live" if it["id"] in live else "DEAD") for it in p["items"]}
-res = {"stale_proposal": str(paths[0].relative_to(HERE)), "proposal_items": len(p["items"]),
-       "fresh_listing": str(fresh.relative_to(HERE)), "gate": r, "liveness_by_item": liveness,
-       "dead": [i for i, v in liveness.items() if v == "DEAD"],
-       "titles": {it["id"]: it["title"] for it in p["items"]}}
-(out / "result.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
-print(f"stale proposal: {len(p['items'])} items; fresh listing {fresh.name}")
-print("gate answer:", r["answer"])
-for x in r["reasons"]:
-    print("  reason:", x)
-for i, v in liveness.items():
-    print(f"  {v:5} {res['titles'][i]}  ({i})")

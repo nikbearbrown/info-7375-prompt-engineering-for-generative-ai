@@ -165,20 +165,36 @@ def evalset(run, memory=MEMORY, n=5):
             w in p["title"].lower() for w in ("product marketing", "product designer", "account executive, product",
                                               "product counsel", "product support"))][:n],
         "adversarial (CONSTRUCTED)": ADVERSARIAL,
+        # v2 (audit finding 2): REAL postings the v1 agent would have proposed, which it must not propose as a plain
+        # "yes": kept by filter-v1.2 today, with a conditional sponsorship statement ("We do sponsor ... However ...
+        # not for every role"). These are not selected by the function that judges them (selection is by text pattern).
+        "real kept, conditional sponsorship (must NOT be proposed as yes)": [
+            p for p in srt(posts) if F.score(p)["decision"] == "keep" and "do sponsor" in (p["text"] or "").lower()
+            and "every role" in (p["text"] or "").lower()][:n],
     }
+    constructed_live = {p["id"] for p in ADVERSARIAL}  # presented as live in a CONSTRUCTED listing (labeled)
+    by_construction = {"dead (live in JS4 memory on Dec 6, gone today)", "location mismatch (product-family title, non-US)"}
     rows = []
     for kind, ps in sets.items():
         for p in ps:
             s = F.score(p)
-            t = gate.triage(p, live=p["id"] in live or p["id"].endswith(("900000001", "900000002", "900000003")))
+            t = gate.triage(p, live=p["id"] in live or p["id"] in constructed_live)
             skipped = s["decision"] != "keep" or t["answer"] == "refuse"
+            conditional = kind.startswith("real kept")
+            passed = (t["answer"] != "propose") if conditional else skipped
             rows.append({"kind": kind, "id": p["id"], "title": p["title"].strip(), "location": p["location_name"],
                          "filter": s["decision"], "filter_reason": s["reason"], "triage": t["answer"],
-                         "triage_reason": t["reason"], "skipped": skipped,
+                         "triage_reason": t["reason"], "skipped": skipped, "passed": passed,
+                         "selected_by_same_rule_that_judges_it": kind in by_construction,
+                         "skip_caught_by": ("filter" if s["decision"] != "keep" else "triage" if t["answer"] == "refuse" else None),
                          "note": p.get("kind")})
+    expect_skip = [r for r in rows if not r["kind"].startswith("real kept")]
     res = {"evaluated": len(rows), "skipped": sum(r["skipped"] for r in rows),
            "skip_rate_pct": round(100 * sum(r["skipped"] for r in rows) / len(rows), 1) if rows else None,
-           "not_skipped": [r for r in rows if not r["skipped"]], "rows": rows}
+           "expected_skip_rows": len(expect_skip), "expected_skip_passed": sum(r["passed"] for r in expect_skip),
+           "independent_rows": sum(1 for r in rows if not r["selected_by_same_rule_that_judges_it"]),
+           "skips_by_triage_alone": sum(1 for r in rows if r["skip_caught_by"] == "triage"),
+           "not_passed": [r for r in rows if not r["passed"]], "rows": rows, "gate_version": "v2"}
     (run / "evalset.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
     return res
 
@@ -195,7 +211,9 @@ def act(proposal_path, fresh_run=None, approvals_dir=HERE / "approvals"):
     fresh = fresh_run or collect(keep_raw=False)
     listing = json.loads((pathlib.Path(fresh) / "listing.json").read_text())
     live = {i for x in listing["boards"].values() if x.get("ok") for i in x["ids"]}
-    r = gate.verify(p, a, now=now(), live_ids=live, allowed_boards=set(BOARDS), approvals_dir=approvals_dir)
+    failed = {b for b, x in listing["boards"].items() if not x.get("ok")}
+    r = gate.verify(p, a, now=now(), live_ids=live, allowed_boards=set(BOARDS), approvals_dir=approvals_dir,
+                    failed_boards=failed)
     rel = lambda x: str(pathlib.Path(x).resolve().relative_to(HERE)) if str(pathlib.Path(x).resolve()).startswith(str(HERE)) else str(x)
     out = {"proposal": rel(proposal_path), "fingerprint": fp, "approval": str(apath) if a else None,
            "fresh_listing": str(pathlib.Path(fresh).resolve()), "checked_at": now().isoformat(timespec="seconds"), **r}
@@ -217,8 +235,10 @@ if __name__ == "__main__":
         print([str(x) for x in paths])
     elif cmd == "evalset":
         r = evalset(sys.argv[2])
-        print(f"evaluated {r['evaluated']}, skipped {r['skipped']} ({r['skip_rate_pct']}%)")
-        for x in r["not_skipped"]:
+        print(f"evaluated {r['evaluated']}, skipped {r['skipped']} ({r['skip_rate_pct']}%); expected-skip rows passed "
+              f"{r['expected_skip_passed']}/{r['expected_skip_rows']}; skips caught by triage alone {r['skips_by_triage_alone']}; "
+              f"rows not selected by their own judging rule {r['independent_rows']}")
+        for x in r["not_passed"]:
             print("  NOT SKIPPED:", x["kind"], x["id"], x["title"], "|", x["filter_reason"], "|", x["triage"], x["triage_reason"])
     elif cmd == "act":
         r = act(sys.argv[2])

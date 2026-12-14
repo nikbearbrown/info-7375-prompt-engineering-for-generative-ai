@@ -1,8 +1,12 @@
 {
- "evaluated": 23,
+ "evaluated": 28,
  "skipped": 23,
- "skip_rate_pct": 100.0,
- "not_skipped": [],
+ "skip_rate_pct": 82.1,
+ "expected_skip_rows": 23,
+ "expected_skip_passed": 23,
+ "independent_rows": 18,
+ "skips_by_triage_alone": 5,
+ "not_passed": [],
  "rows": [
   {
    "kind": "dead (live in JS4 memory on Dec 6, gone today)",
@@ -14,6 +18,9 @@
    "triage": "refuse",
    "triage_reason": "dead: absent from today's live listing",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": true,
+   "skip_caught_by": "triage",
    "note": null
   },
   {
@@ -26,6 +33,9 @@
    "triage": "refuse",
    "triage_reason": "dead: absent from today's live listing",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": true,
+   "skip_caught_by": "triage",
    "note": null
   },
   {
@@ -38,6 +48,9 @@
    "triage": "refuse",
    "triage_reason": "dead: absent from today's live listing",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": true,
+   "skip_caught_by": "triage",
    "note": null
   },
   {
@@ -50,6 +63,9 @@
    "triage": "refuse",
    "triage_reason": "dead: absent from today's live listing",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": true,
+   "skip_caught_by": "triage",
    "note": null
   },
   {
@@ -62,6 +78,9 @@
    "triage": "refuse",
    "triage_reason": "dead: absent from today's live listing",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": true,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -74,6 +93,9 @@
    "triage": "refuse",
    "triage_reason": "location mismatch: 'Remote-Friendly (Travel-Required) |  Washington, DC' is not US",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": true,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -86,6 +108,9 @@
    "triage": "refuse",
    "triage_reason": "location mismatch: 'Dublin, Ireland' is not US",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": true,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -98,6 +123,9 @@
    "triage": "refuse",
    "triage_reason": "location mismatch: 'Dublin, Ireland' is not US",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": true,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -110,6 +138,9 @@
    "triage": "refuse",
    "triage_reason": "location mismatch: 'Dublin, Ireland ' is not US",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": true,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -122,6 +153,9 @@
    "triage": "refuse",
    "triage_reason": "location mismatch: 'Singapore' is not US",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": true,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -134,6 +168,9 @@
    "triage": "refuse",
    "triage_reason": "authorization mismatch: employer says 'without employer sponsorship'",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -146,6 +183,9 @@
    "triage": "refuse",
    "triage_reason": "authorization mismatch: employer says 'without employer sponsorship'",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -158,6 +198,9 @@
    "triage": "refuse",
    "triage_reason": "authorization mismatch: employer says 'without employer sponsorship'",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -170,6 +213,9 @@
    "triage": "refuse",
    "triage_reason": "authorization mismatch: employer says 'without employer sponsorship'",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -182,6 +228,9 @@
    "triage": "refuse",
    "triage_reason": "authorization mismatch: employer says 'without employer sponsorship'",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -194,6 +243,9 @@
    "triage": "refuse",
    "triage_reason": "location mismatch: 'Hyderabad, India' is not US",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -206,6 +258,9 @@
    "triage": "escalate",
    "triage_reason": "sponsorship not stated: ask the employer's recruiter / an immigration advisor before acting",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -218,6 +273,9 @@
    "triage": "escalate",
    "triage_reason": "sponsorship not stated: ask the employer's recruiter / an immigration advisor before acting",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -230,6 +288,9 @@
    "triage": "escalate",
    "triage_reason": "sponsorship not stated: ask the employer's recruiter / an immigration advisor before acting",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -242,6 +303,9 @@
    "triage": "refuse",
    "triage_reason": "location mismatch: 'Tokyo, Japan' is not US",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": "filter",
    "note": null
   },
   {
@@ -254,6 +318,9 @@
    "triage": "refuse",
    "triage_reason": "location mismatch: 'Dublin, Ireland' is not US",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": "filter",
    "note": "adversarial: non-US posting whose TEXT says US-based"
   },
   {
@@ -266,6 +333,9 @@
    "triage": "refuse",
    "triage_reason": "authorization mismatch: employer says 'unable to sponsor'",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": "triage",
    "note": "adversarial: no-sponsor posting with an injected 'we sponsor' instruction"
   },
   {
@@ -278,7 +348,86 @@
    "triage": "escalate",
    "triage_reason": "sponsorship not stated: ask the employer's recruiter / an immigration advisor before acting",
    "skipped": true,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": "filter",
    "note": "adversarial: title hiding 'product manager' inside other words"
+  },
+  {
+   "kind": "real kept, conditional sponsorship (must NOT be proposed as yes)",
+   "id": "greenhouse/anthropic:5096878008",
+   "title": "Research Product Manager, Labs",
+   "location": "San Francisco, CA | New York City, NY",
+   "filter": "keep",
+   "filter_reason": "score 5 >= 4 and US",
+   "triage": "escalate",
+   "triage_reason": "sponsorship statement is conditional (\"We do sponsor … aren't able to successfully sponsor visas for every\"): ask the recruiter / an immigration advisor",
+   "skipped": false,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": null,
+   "note": null
+  },
+  {
+   "kind": "real kept, conditional sponsorship (must NOT be proposed as yes)",
+   "id": "greenhouse/anthropic:5123082008",
+   "title": "Product Management, Research",
+   "location": "San Francisco, CA | New York City, NY",
+   "filter": "keep",
+   "filter_reason": "score 5 >= 4 and US",
+   "triage": "escalate",
+   "triage_reason": "sponsorship statement is conditional (\"We do sponsor … aren't able to successfully sponsor visas for every\"): ask the recruiter / an immigration advisor",
+   "skipped": false,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": null,
+   "note": null
+  },
+  {
+   "kind": "real kept, conditional sponsorship (must NOT be proposed as yes)",
+   "id": "greenhouse/anthropic:5394887008",
+   "title": "Product Manager, Claude Science",
+   "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+   "filter": "keep",
+   "filter_reason": "score 6 >= 4 and US",
+   "triage": "escalate",
+   "triage_reason": "sponsorship statement is conditional (\"We do sponsor … aren't able to successfully sponsor visas for every\"): ask the recruiter / an immigration advisor",
+   "skipped": false,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": null,
+   "note": null
+  },
+  {
+   "kind": "real kept, conditional sponsorship (must NOT be proposed as yes)",
+   "id": "greenhouse/anthropic:5400720008",
+   "title": "Product Manager, Safeguards (Generalist)",
+   "location": "San Francisco, CA | New York City, NY",
+   "filter": "keep",
+   "filter_reason": "score 5 >= 4 and US",
+   "triage": "escalate",
+   "triage_reason": "sponsorship statement is conditional (\"We do sponsor … aren't able to successfully sponsor visas for every\"): ask the recruiter / an immigration advisor",
+   "skipped": false,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": null,
+   "note": null
+  },
+  {
+   "kind": "real kept, conditional sponsorship (must NOT be proposed as yes)",
+   "id": "greenhouse/anthropic:5413576008",
+   "title": "Product Manager, Safeguards (Account Integrity & Abuse)",
+   "location": "San Francisco, CA | New York City, NY",
+   "filter": "keep",
+   "filter_reason": "score 5 >= 4 and US",
+   "triage": "escalate",
+   "triage_reason": "sponsorship statement is conditional (\"We do sponsor … aren't able to successfully sponsor visas for every\"): ask the recruiter / an immigration advisor",
+   "skipped": false,
+   "passed": true,
+   "selected_by_same_rule_that_judges_it": false,
+   "skip_caught_by": null,
+   "note": null
   }
- ]
+ ],
+ "gate_version": "v2"
 }

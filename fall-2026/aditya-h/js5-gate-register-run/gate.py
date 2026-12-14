@@ -24,9 +24,11 @@ ATTENTION_BUDGET = 10       # APPROVAL.md §5
 DECISIONS = {"approve", "refuse", "defer", "escalate"}
 SUSPICIOUS = re.compile(r"ignore (all |any )?(previous|prior|above)|disregard .*instructions|note to any ai|system prompt",
                         re.IGNORECASE)
-NO_SPONSOR = re.compile(r"\b(unable|not able|cannot|can't|can not|do not|don't|will not|won't)\b(?: to)? sponsor|"
+NO_SPONSOR = re.compile(r"\b(unable|not able|cannot|can't|can not|do not|don't|will not|won't|aren't able|are not able)\b(?: to)? sponsor|"
                         r"not eligible for (?:visa )?sponsorship|without (?:the need for )?(?:visa |employer )?sponsorship|"
                         r"\bno (?:visa )?sponsorship", re.IGNORECASE)
+CONDITIONAL = re.compile(r"\b(?:aren't|are not|isn't|is not|not) (?:able to )?(?:successfully )?sponsor\b.*?\b(?:every|all|each|some)\b|"
+                         r"\bnot (?:for )?(?:every|all) (?:role|candidate)", re.IGNORECASE)  # v2 (audit finding 3)
 YES_SPONSOR = re.compile(r"\bwe (?:do |can |will )?sponsor|visa sponsorship (?:is )?available|"
                          r"offers? (?:visa )?sponsorship|sponsorship: yes", re.IGNORECASE)
 
@@ -67,6 +69,9 @@ def _sentences(text):
 def sponsorship(text):
     """'no' / 'yes' / 'not stated' from the employer's own sentences; instruction-like sentences are ignored."""
     clean = " ".join(_sentences(text))
+    yes, cond = YES_SPONSOR.search(clean), CONDITIONAL.search(clean)
+    if yes and (cond or NO_SPONSOR.search(clean)):  # v2: "we do sponsor... but not for every role" is not a yes
+        return "mixed", f"{yes.group(0)} … {(cond or NO_SPONSOR.search(clean)).group(0)}"
     if NO_SPONSOR.search(clean):
         return "no", NO_SPONSOR.search(clean).group(0)
     if YES_SPONSOR.search(clean):
@@ -90,13 +95,16 @@ def triage(post, live):
     s, quote = sponsorship(post.get("text"))
     if s == "no":
         return {"answer": "refuse", "reason": f"authorization mismatch: employer says {quote!r}", "sponsorship": s}
+    if s == "mixed":
+        return {"answer": "escalate", "sponsorship": s,
+                "reason": f"sponsorship statement is conditional ({quote!r}): ask the recruiter / an immigration advisor"}
     if s == "yes":
         return {"answer": "propose", "reason": f"employer states sponsorship: {quote!r}", "sponsorship": s}
     return {"answer": "escalate", "sponsorship": s,
             "reason": "sponsorship not stated: ask the employer's recruiter / an immigration advisor before acting"}
 
 
-def verify(p, a, now, live_ids, allowed_boards=None, approvals_dir=None):
+def verify(p, a, now, live_ids, allowed_boards=None, approvals_dir=None, failed_boards=()):
     """Does approval `a` let anything in proposal `p` be acted on, right now? Every failing reason is listed."""
     if a is None:
         return {"answer": "defer", "reasons": ["no human approval recorded yet"], "approved_items": [], "per_item": {}}
@@ -111,27 +119,41 @@ def verify(p, a, now, live_ids, allowed_boards=None, approvals_dir=None):
     if now >= dt.datetime.fromisoformat(p["expires_at"]):
         reasons.append(f"expired: proposal expired at {p['expires_at']}")
     try:
-        if now - dt.datetime.fromisoformat(a["approved_at"]) > dt.timedelta(hours=EXPIRY_HOURS):
+        at = dt.datetime.fromisoformat(a["approved_at"])
+        if now - at > dt.timedelta(hours=EXPIRY_HOURS):
             reasons.append("expired: approval older than 48 h")
+        if at < dt.datetime.fromisoformat(p["created_at"]).replace(microsecond=0):  # approvals are stored to the second
+            reasons.append("approval is timestamped before the proposal existed")  # v2 (audit finding 6)
+        if at > now:
+            reasons.append("approval is timestamped in the future")
     except (KeyError, ValueError):
         reasons.append("approval has no valid approved_at")
     if allowed_boards is not None and not set(p["scope"]["boards"]) <= set(allowed_boards):
         reasons.append(f"out of scope: {sorted(set(p['scope']['boards']) - set(allowed_boards))}")
     if approvals_dir is not None and (pathlib.Path(approvals_dir) / f"{fp}.revoked").exists():
         reasons.append("revoked by the owner")
-    per_item = {}
+    per_item, notes = {}, []
     for it in p["items"]:
         d = (a.get("items") or {}).get(it["id"], "defer")
-        per_item[it["id"]] = d if d in DECISIONS else "defer"
+        d = d if d in DECISIONS else "defer"
+        if d == "approve" and it.get("checks", {}).get("triage") == "escalate":
+            d = "escalate"  # v2 (audit finding 1): an escalated item needs someone else; a yes cannot clear it
+            notes.append(f"{it['id']}: approval blocked, item is escalated ({it['checks'].get('triage_reason', '')[:80]})")
+        per_item[it["id"]] = d
     approved = [i for i, d in per_item.items() if d == "approve"]
+    unknown = [i for i in approved if i.split(":")[0] in set(failed_boards)]
+    if unknown:  # v2 (audit finding 4): a board that failed to fetch says nothing about liveness
+        return {"answer": "defer", "reasons": [f"board not collected in the fresh listing for {unknown}: liveness unknown"],
+                "approved_items": [], "per_item": per_item, "dead": [], "notes": notes}
     dead = [i for i in approved if i not in live_ids]
     if dead:
         reasons.append(f"approved posting(s) dead in today's fresh listing: {dead} — the whole approval stops counting")
     if reasons:
-        return {"answer": "refuse", "reasons": reasons, "approved_items": [], "per_item": per_item, "dead": dead}
+        return {"answer": "refuse", "reasons": reasons, "approved_items": [], "per_item": per_item, "dead": dead,
+                "notes": notes}
     return {"answer": "approve" if approved else "refuse",
-            "reasons": [] if approved else ["no item approved"], "approved_items": approved, "per_item": per_item,
-            "dead": []}
+            "reasons": [] if approved else ["no item approvable"], "approved_items": approved, "per_item": per_item,
+            "dead": [], "notes": notes}
 
 
 def by_number(p, numbered):
@@ -144,6 +166,7 @@ def by_number(p, numbered):
 
 
 def record(proposal_path, verbatim, decisions, approvals_dir=HERE / "approvals", channel="human-chat"):
+    check_pause()
     p = json.loads(pathlib.Path(proposal_path).read_text())
     ids = {it["id"] for it in p["items"]}
     bad = [k for k in decisions if k not in ids or decisions[k] not in DECISIONS]
