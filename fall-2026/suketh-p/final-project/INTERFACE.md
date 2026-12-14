@@ -118,6 +118,7 @@ verdict = gate.decide(proposal, fingerprint=..., verdicts=..., acknowledged=(), 
   - A reply that is not valid JSON is refused (rule `reply`) with the one fixed reason `the reply is not valid JSON`, never the parser's words, which differ between Python versions. The trace event for that turn has one more key, `reply_detail`, with the parser's words, for a person; it never reaches a prompt.
   - A reply holding a lone surrogate (for example `"\ud800"`), which Python's parser accepts but no UTF-8 prompt or file can hold, is not valid JSON either.
   - Refusal reasons quote a reply's words as JSON (`unknown category "salary"`), never with Python's `repr()` (`'salary'`), whose escapes follow each Python's Unicode version.
+- **Changed 2026-12-13, 22:54 EST (review fix 7):** Claude Code's reading of "ML and data roles" in the student's answer 2a. The loop sets `ml_or_data_role` to `True` when the posting's title names, as whole words, one of `jobwatch.screen`'s title topics (machine learning, ml, ai, inference, model serving, data engineer, data platform, data infrastructure; carried unchanged) or one of `loop.DATA_TITLE_TOPICS`: data scientist, data science, data analyst, data analytics, analytics. So "Senior Data Scientist", "Data Analyst" and "Analytics Engineer" are data roles; "Data Center Technician" and "Account Executive" are not.
 
 **`gate.new_proposal(proposal_id, results, *, issued_at)`** returns the proposal as a dict. `results` is a list of `read_posting` outcomes, each with its posting under `"posting"`, at most 8 per proposal.
 

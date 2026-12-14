@@ -51,13 +51,16 @@ BAD_REPLIES_IN_A_ROW = 2
 REFUSED_TURNS_IN_A_ROW = 2
 GONE = "gone"
 _REASON_CHARS = 300
+# Claude Code's reading of "data roles" in answer 2a, beside jobwatch.screen's title topics (review fix 7).
+DATA_TITLE_TOPICS = ("data scientist", "data science", "data analyst", "data analytics", "analytics")
 
 
 def ml_or_data_role(title):
-    """True when the title passes jobwatch.screen's title-topic test (TITLE_TOPICS): the scope of
-    the student's answer 2a, "For ML and data roles"."""
+    """True when the title names one of jobwatch.screen's title topics (TITLE_TOPICS, carried
+    unchanged) or of DATA_TITLE_TOPICS, as whole words: the scope of the student's answer 2a, "For
+    ML and data roles"."""
     title_tokens = tokens(title if isinstance(title, str) else "")
-    return any(contains_phrase(title_tokens, topic) for topic in TITLE_TOPICS)
+    return any(contains_phrase(title_tokens, topic) for topic in TITLE_TOPICS + DATA_TITLE_TOPICS)
 
 
 def text_sha256(posting):
