@@ -31,7 +31,29 @@ positives." At about 21:35 ET Siddi judged findings 1 and 2 (pasted, verbatim):
 >
 > 2 — Genuine. Deferred postings have no implemented path back into the shortlist. A posting could become verifiable or have its disagreement resolved and still remain excluded.
 
-Findings 3 to 11: not yet judged by Siddi.
+All eleven, judged by Siddi (pasted, about 21:50 ET, verbatim):
+
+> I am judging these findings against the version of the repository the reviewer originally examined, even if some of the issues have since been fixed.
+>
+> | Finding | Judgment | My reasoning |
+> |---|---|---|
+> | 1. Liveness at release | Genuine | A posting could close after approval without the saved fingerprint changing. |
+> | 2. Deferred postings | Genuine | There was no implemented way to reconsider individual deferred postings, and the attention budget only applied to proposed postings. |
+> | 3. Approver identity | Genuine | Checking a name string is not the same as authenticating me. Another process could provide my name and pass the check. |
+> | 4. Board scope enforcement | Genuine | The condition existed in the code and tests but was not actually enforced by the release command. |
+> | 5. Filter version mismatch | Genuine | The supervised run used v1.1, but the documentation described v1.2 as the version that produced the results. That affects reproducibility. |
+> | 6. Human verification | Genuine | The eight answers covered the supplied field comparisons, not a complete independent review. The documentation should not overstate what was personally verified or hide the AI assistance. |
+> | 7. Radar location mix-up | False positive in part | The unsupported location claim is a genuine problem, but I don't have enough evidence to conclude that two postings were confused. Removing the claim was appropriate regardless of its origin. |
+> | 8. Weak claim checks | Genuine | Some checks confirmed only part of what the claims stated. C17 also failed to account for requests sent to Anthropic. |
+> | 9. Evaluation limitations | Genuine | All five cases were designed to be skipped, so even a filter that rejects everything could pass. Counting deferrals as skips also doesn't establish that unsuitable postings were correctly refused. |
+> | 10. Personal data and retention | Genuine | The committed approval records contain personal information, contradicting the packet's statement. The retention period and deletion procedure also need to be more specific. |
+> | 11. Documentation errors | Genuine | These are relatively minor errors, but accurate terminology, file paths and timestamps matter when someone is auditing the project. |
+
+**Predicted vs found (Claude's tally from the two lists, for Siddi to check):** Siddi predicted six findings at 09:52
+ET. The reviewer raised the Radar location evidence (prediction 1; findings 6–7), the thin human verification
+(prediction 5; finding 6), the evaluation set's limits (prediction 4; finding 9) and deferrals (prediction 6;
+finding 2). It did not raise prediction 2 (approval-scope documentation) as such, or prediction 3 ("7 or more
+years"). It raised five things Siddi did not predict: findings 1, 3, 4, 5 and 10.
 
 Siddi's decisions on findings 1 and 2 (pasted, ~21:35 ET, verbatim):
 
@@ -63,9 +85,9 @@ Siddi's decisions on findings 1 and 2 (pasted, ~21:35 ET, verbatim):
 >
 > I would prioritize problems affecting approval integrity and evidence accuracy.
 
-## 6. Sign-off (Siddi's corrected version, ~21:35 ET; the 10:10 working version is in commit 4bbe13ac)
+## 6. Sign-off (Siddi's final version; the 10:10 working version is in commit 4bbe13ac)
 
-Checked, How and Cleared by were pasted; the last line was typed directly. Verbatim:
+Verbatim:
 
 ```text
 Sign-off — Job-Search Agent 5
@@ -78,10 +100,22 @@ How:          Through supplied evidence comparisons, automated tests, fingerprin
 Cleared by:   Siddi Kommuri is the named approver in the original and seeded approval records. The approval
               reasoning was AI-assisted, and the --by parameter checks the supplied name rather than
               independently authenticating the approver.
-Not checked:  (pending: Siddi)
-Not claiming: (pending: Siddi)
-Signed or withheld: Withheld pending final personal review — Siddi Kommuri, December 13, 2026.
+Not checked:  (added ~21:50 ET)
+              * I haven't reviewed every line of the final gate, independent check and release-time liveness
+                implementation.
+              * I haven't independently reproduced all 37 automated tests.
+              * I haven't evaluated how often the agent incorrectly rejects suitable postings.
+              * I haven't independently verified the external AI provider's data-retention practices.
+              * I haven't checked whether deferred postings become eligible in subsequent runs.
+Not claiming: I am not claiming that the agent is fully reliable or autonomous. The five evaluation cases
+              demonstrate its ability to skip specific unsuitable postings, but they do not establish its overall
+              accuracy. The agent still requires human supervision, and release-time verification cannot
+              guarantee that a posting will remain available afterward.
+Signed or withheld: Withheld — Siddi Kommuri, December 13, 2026.
 ```
+
+The sign-off was assembled from Siddi's messages at about 21:35 ET (Checked, How, Cleared by) and about 21:50 ET
+(Not checked, Not claiming, final line), all pasted.
 
 *Claude's note (committed 21:38 ET):* after the finding-1 fix at 21:36 ET there are 37 tests (4 more in
 `tests/test_release_recheck.py`), all passing (`evidence/tests-latest.txt`); the 33 above was the count when Siddi wrote it.

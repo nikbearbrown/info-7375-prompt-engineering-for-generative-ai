@@ -17,5 +17,8 @@ it appeared in a path. Nothing else in either file was changed; every line of th
 **Git history (checked at 21:38 ET):** the earlier, unredacted versions of these two files are still inside this
 branch's unpushed commits from 2dc935ae (06:29 ET) onward. Removing them from history means rewriting those commits,
 which changes every JS5 commit hash after 06:29 ET; the hashes cited throughout this folder would then have to be
-remapped. Not done; Siddi's decision. The same account name is already public in Siddi's earlier, pushed folders
+remapped. Not done. Siddi's decision (pasted, ~21:50 ET, verbatim):
+
+> My recommendation is to leave the existing history unchanged. The current files have been redacted, and rewriting the entire history would affect the commit references used throughout the assignment. I understand that leaving the history unchanged means the original account name will become publicly accessible in the JS5 commit history when pushed.
+ The same account name is already public in Siddi's earlier, pushed folders
 (JS2, JS3, JS4 and week-01 on origin/main).
