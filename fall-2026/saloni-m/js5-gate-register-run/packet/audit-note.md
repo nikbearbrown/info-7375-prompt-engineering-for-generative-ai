@@ -36,11 +36,25 @@ At least one names a seam between two artifacts.
 
 `python3 scripts/review_packet.py`: one `claude -p` call, no tools, the packet pasted in as data; the
 reply saved unedited in `review/claude-review-<stamp>.json` with the model label the CLI reported.
-Prompt: `prompts/review_packet_v1.md`.
+Prompt: `prompts/review_packet_v1.md`. Run 2026-12-14 01:08:19 UTC (20:08 ET), after the predictions
+commit `3dde4497`; record `review/claude-review-20261214T010958Z.json`; CLI reported `claude-sonnet-5-5`
+(plus `claude-haiku-4-5-20251001`, which the CLI also listed). The *where* and *finding (short)* columns
+are copied from that record by Claude Code; the other columns are mine.
 
 | #   | where | finding (short) | evidence located? | genuine / false positive | my reasoning | action: revise / defend / acknowledge |
 | --- | ----- | --------------- | ----------------- | ------------------------ | ------------ | ------------------------------------- |
-| R1  |       |                 |                   |                          |              |                                       |
+| R1  | brief Owner; APPROVAL §8; REGISTER §2, §5 | owner statement and every §8 choice are unfilled placeholders |                   |                          |              |                                       |
+| R2  | action-surface-map; REGISTER §2; evidence | Claude Code (which ran commands, edited rules, committed) is not a row in the map |                   |                          |              |                                       |
+| R3  | gates G4; evidence; CONTROLLED-FAILURE | A9 for Ashby is the same company/system; all 3 exported are Ashby; only failure was SIMULATED on Greenhouse |                   |                          |              |                                       |
+| R4  | evidence A9 spot-check row; APPROVAL A9; gates G4 | Ashby text-sha match rests on unsaved output; APPROVAL says text compared only for Greenhouse, G4 says every item |                   |                          |              |                                       |
+| R5  | APPROVAL §11 vs evidence 15:15:40; §6 | São Paulo skip should make 14 misses into 15; injection case counted as a leak though §6 allows 'kept but flagged' |                   |                          |              |                                       |
+| R6  | pre-mortem F10; APPROVAL §10 G3 | F10 called 'already guarded', but G3 says the guard was added after the failure was seen |                   |                          |              |                                       |
+| R7  | CONTROLLED-FAILURE §1–§2 | naive outcome comes from the test script itself; prediction restates setup and is hedged; casebook commit field empty |                   |                          |              |                                       |
+| R8  | CLAIMS C14; plan P2; evidence | C14 cites 42 tests and a wrong-versions run that predate --only (46 tests now); tests and wrong versions both by Claude Code |                   |                          |              |                                       |
+| R9  | REGISTER §4, D1/D7; data-boundary seams 1, 3 | delete promise does not reach eval_set.json, JS3 snapshot or the GitHub push; names never searched |                   |                          |              |                                       |
+| R10  | APPROVAL A2; REGISTER §2; C16; evidence | approval is a typed --by string in a shell Claude Code also uses; cannot be told apart from anyone typing the name |                   |                          |              |                                       |
+| R11  | REGISTER §1 vs data-boundary, action map | no D-rows for out/failure, verify, demo, claims; 365-day 'failure record' undefined in REGISTER; map omits seeded/JS4 reads |                   |                          |              |                                       |
+| R12  | brief vs REGISTER §3, §6; gates G3 / APPROVAL §5 | brief cites site terms that REGISTER excludes; robots.txt claim has no record; skip-rate defer cannot fire live at 97% |                   |                          |              |                                       |
 
 SALONI-WRITES: one row per finding. Open the file and section the reviewer names before you judge.
 "Accept everything" and "reject everything" are both failures.
