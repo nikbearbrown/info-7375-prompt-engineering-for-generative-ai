@@ -108,9 +108,12 @@ public final class FileSpanExporter implements SpanExporter {
         // Deterministic order: by start, then by span_id. Without this the file
         // changes shape between runs for no reason, and the agent's evidence
         // ordering would wobble with it.
-        ordered.sort(Comparator
-                .comparing((Map<String, Object> s) -> String.valueOf(s.get("start")))
-                .thenComparing(s -> String.valueOf(s.get("span_id"))));
+        // Stable sort on `start` alone. `start` is second-precision (the
+        // contract's timestamp format), so a tie-break on span_id would reorder
+        // spans inside a second by a hex string -- which reads as nonsense to a
+        // person. List.sort is stable, so ties keep the order the spans were
+        // exported in, which is the order they completed in.
+        ordered.sort(Comparator.comparing(s -> String.valueOf(s.get("start"))));
 
         Map<String, Object> doc = new LinkedHashMap<>();
         doc.put("trace_id", traceId);
@@ -133,7 +136,10 @@ public final class FileSpanExporter implements SpanExporter {
         out.put("start", RunDir.iso(Instant.ofEpochSecond(
                 span.getStartEpochNanos() / 1_000_000_000L,
                 span.getStartEpochNanos() % 1_000_000_000L)));
-        out.put("duration_ms", (span.getEndEpochNanos() - span.getStartEpochNanos()) / 1_000_000L);
+        // Rounded, not truncated: truncation makes a 1.9 ms span report 1 ms,
+        // and the slow-query fault is judged on exactly this number.
+        out.put("duration_ms", Math.round(
+                (span.getEndEpochNanos() - span.getStartEpochNanos()) / 1_000_000.0d));
         out.put("attrs", attrs(span));
         return out;
     }
@@ -163,9 +169,38 @@ public final class FileSpanExporter implements SpanExporter {
         // line separator; neither is acceptable in a file that gets diffed and
         // read by a person during a demo.
         DefaultIndenter indenter = new DefaultIndenter("  ", "\n");
-        DefaultPrettyPrinter printer = new DefaultPrettyPrinter();
+        DefaultPrettyPrinter printer = new ContractPrettyPrinter();
         printer.indentObjectsWith(indenter);
         printer.indentArraysWith(indenter);
         return MAPPER.writer(printer);
+    }
+
+    /**
+     * Jackson's stock pretty printer writes {@code "key" : value}. Every
+     * fixture and every other JSON file in this project writes
+     * {@code "key": value}, and a reviewer diffing a trace against a fixture
+     * should not have to discount a space. Subclassing is the one way to change
+     * this that does not depend on a Jackson minor version's Separators API.
+     */
+    static final class ContractPrettyPrinter extends DefaultPrettyPrinter {
+
+        ContractPrettyPrinter() {
+            super();
+        }
+
+        ContractPrettyPrinter(ContractPrettyPrinter base) {
+            super(base);
+        }
+
+        @Override
+        public DefaultPrettyPrinter createInstance() {
+            return new ContractPrettyPrinter(this);
+        }
+
+        @Override
+        public void writeObjectFieldValueSeparator(com.fasterxml.jackson.core.JsonGenerator g)
+                throws java.io.IOException {
+            g.writeRaw(": ");
+        }
     }
 }

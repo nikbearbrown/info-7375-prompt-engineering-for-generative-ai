@@ -1,0 +1,10 @@
+{"ts":"2026-12-14T16:59:00Z","level":"info","service":"api","msg":"service started","fields":{"role":"api","version":"1.4.2","run_dir":"/Users/ashwinthankachan/Desktop/College/CSYE7375/info-7375-prompt-engineering-for-generative-ai/fall-2026/ashwin-t/final-project/service/samples/run-selfcheck","cache_ttl_s":3600}}
+{"ts":"2026-12-14T16:59:00Z","level":"info","service":"api","msg":"request start","fields":{"route":"GET /price/{id}","sku":"sku-884","request_id":"req-selfchk1"}}
+{"ts":"2026-12-14T16:59:00Z","level":"info","service":"api","msg":"cache hit","fields":{"key":"price:sku-884","value":"19.99","age_s":2422}}
+{"ts":"2026-12-14T16:59:00Z","level":"warn","service":"api","msg":"price mismatch between cache and catalog","fields":{"sku":"sku-884","cached":"19.99","catalog":"24.99"}}
+{"ts":"2026-12-14T16:59:00Z","level":"info","service":"api","msg":"request end","fields":{"route":"GET /price/{id}","sku":"sku-884","request_id":"req-selfchk1","status":200,"price":"19.99","source":"cache"}}
+{"ts":"2026-12-14T16:59:00Z","level":"info","service":"api","msg":"request start","fields":{"route":"GET /price/{id}","sku":"sku-885","request_id":"req-selfchk2"}}
+{"ts":"2026-12-14T16:59:00Z","level":"info","service":"api","msg":"cache miss","fields":{"key":"price:sku-885"}}
+{"ts":"2026-12-14T16:59:01Z","level":"info","service":"api","msg":"cache fill","fields":{"key":"price:sku-885","value":"48.50","ttl_s":3600}}
+{"ts":"2026-12-14T16:59:01Z","level":"info","service":"api","msg":"request end","fields":{"route":"GET /price/{id}","sku":"sku-885","request_id":"req-selfchk2","status":200,"price":"48.50","source":"db"}}
+{"ts":"2026-12-14T16:59:01Z","level":"error","service":"api","msg":"request failed","fields":{"route":"GET /price/{id}","sku":"sku-886","request_id":"req-selfchk3","status":500,"error_class":"org.springframework.jdbc.CannotGetJdbcConnectionException","error":"tracecase-pool - Connection is not available, request timed out after 250ms"}}

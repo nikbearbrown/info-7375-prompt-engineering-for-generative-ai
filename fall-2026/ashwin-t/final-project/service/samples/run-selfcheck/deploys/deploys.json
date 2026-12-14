@@ -1,0 +1,23 @@
+[
+  {
+    "deploy_id": "dp-0001",
+    "ts": "2026-12-14T16:59:00Z",
+    "service": "api",
+    "change": "rollout of price api",
+    "version": "1.0.0"
+  },
+  {
+    "deploy_id": "dp-0002",
+    "ts": "2026-12-14T16:59:00Z",
+    "service": "worker",
+    "change": "rollout of price worker",
+    "version": "1.0.0"
+  },
+  {
+    "deploy_id": "dp-0003",
+    "ts": "2026-12-14T16:59:00Z",
+    "service": "api",
+    "change": "price cache ttl 60s -> 3600s, invalidate-on-write removed",
+    "version": "1.4.2"
+  }
+]

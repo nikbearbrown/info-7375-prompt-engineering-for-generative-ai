@@ -1,0 +1,49 @@
+# Postgres and Redis for the TraceCase demo service.
+#
+# Only the two dependencies run in containers. The API and the worker run on
+# the host from one jar, because the point of this service is that somebody
+# can stop it, break it and restart it in a second during a demo -- a rebuild
+# and an image push between every fault would make that unusable.
+#
+# NOT VERIFIED: the Docker daemon was not running on the machine this was
+# written on, so this file has never been started. See service/README.md.
+
+name: tracecase
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tracecase-postgres
+    environment:
+      POSTGRES_DB: tracecase
+      POSTGRES_USER: tracecase
+      POSTGRES_PASSWORD: tracecase
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # scripts/service-up.sh waits on this before starting the jar, so that a
+      # first run does not fail with a connection error that looks like a bug.
+      test: ["CMD-SHELL", "pg_isready -U tracecase -d tracecase"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    container_name: tracecase-redis
+    # No persistence: the cache and the queue are both meant to be throwaway,
+    # and an AOF file surviving a teardown would make faults reappear in a run
+    # that was supposed to start clean.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

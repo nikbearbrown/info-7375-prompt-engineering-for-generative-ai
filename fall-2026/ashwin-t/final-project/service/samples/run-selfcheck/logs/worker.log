@@ -1,0 +1,4 @@
+{"ts":"2026-12-14T16:59:00Z","level":"info","service":"worker","msg":"worker started","fields":{"queue":"price-updates","version":"1.0.0"}}
+{"ts":"2026-12-14T16:59:00Z","level":"info","service":"worker","msg":"price update dequeued","fields":{"sku":"sku-884","new":"24.99","queue":"price-updates","queue_depth":0}}
+{"ts":"2026-12-14T16:59:00Z","level":"info","service":"worker","msg":"price update applied","fields":{"sku":"sku-884","old":"19.99","new":"24.99"}}
+{"ts":"2026-12-14T16:59:00Z","level":"info","service":"worker","msg":"cache invalidate skipped","fields":{"key":"price:sku-884","reason":"ttl policy, invalidate-on-write disabled in 1.4.2"}}

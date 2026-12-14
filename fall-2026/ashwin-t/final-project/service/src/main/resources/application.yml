@@ -1,0 +1,69 @@
+# Every knob this service has, and the environment variable that sets it.
+# Nothing here needs editing to break the service: see service/README.md.
+
+spring:
+  application:
+    name: tracecase-service
+
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/tracecase}
+    username: ${POSTGRES_USER:tracecase}
+    password: ${POSTGRES_PASSWORD:tracecase}
+    hikari:
+      # FAULT: exhausted connection pool. Shrink the pool and the timeout, then
+      # send concurrent reads at it. Hikari reads both once, at startup, so this
+      # fault needs a restart and cannot be armed from /admin/faults.
+      maximum-pool-size: ${FAULT_POOL_SIZE:10}
+      connection-timeout: ${FAULT_POOL_TIMEOUT_MS:5000}
+      pool-name: tracecase-pool
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: ${REDIS_TIMEOUT:2s}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+tracecase:
+  # Where logs/, traces/ and deploys/ are written. CONTRACT.md 2.6.
+  run-dir: ${TRACECASE_RUN_DIR:out/run}
+  # "api" or "worker".
+  role: ${TRACECASE_ROLE:api}
+  version: ${TRACECASE_VERSION:1.0.0}
+  queue: ${TRACECASE_QUEUE:price-updates}
+  cache-ttl-seconds: ${CACHE_TTL_SECONDS:60}
+  record-startup-deploy: ${TRACECASE_RECORD_STARTUP_DEPLOY:true}
+  faults:
+    # FAULT: stale cache. The worker stops evicting price:<sku> after a write.
+    stale-cache: ${FAULT_STALE_CACHE:false}
+    # FAULT: slow query. Milliseconds injected inside the DB span.
+    slow-query-ms: ${FAULT_SLOW_QUERY_MS:0}
+    # FAULT: queue backlog. Milliseconds the worker burns per message.
+    queue-backlog-ms: ${FAULT_QUEUE_BACKLOG_MS:0}
+    # FAULT: bad config deploy. Loads the wrong TTL and writes a deploy record.
+    bad-config: ${FAULT_BAD_CONFIG:false}
+    bad-config-ttl-seconds: ${FAULT_BAD_CONFIG_TTL_SECONDS:3600}
+
+logging:
+  level:
+    root: ${LOG_LEVEL:INFO}
