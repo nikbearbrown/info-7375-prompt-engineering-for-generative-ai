@@ -40,8 +40,10 @@ def between_markers(text):
     return text[start:end]
 
 
-def ask(item=SIMPLE, unresolved=CATEGORIES, feedback=(), budget_left=BUDGET):
-    return user_prompt(item, unresolved=list(unresolved), feedback=list(feedback), budget_left=dict(budget_left))
+def ask(item=SIMPLE, unresolved=CATEGORIES, feedback=None, budget_left=BUDGET):
+    """feedback None is the first call; a list is what code did with the last reply."""
+    return user_prompt(item, unresolved=list(unresolved), feedback=None if feedback is None else list(feedback),
+                       budget_left=dict(budget_left))
 
 
 class PostingTest(unittest.TestCase):
@@ -127,6 +129,8 @@ class FeedbackTest(unittest.TestCase):
 
     def test_first_call_has_no_feedback(self):
         self.assertIn("first call for this posting", ask())
+        self.assertNotIn("first call for this posting", ask(feedback=[]))
+        self.assertIn("Nothing was refused.", ask(feedback=[]))
 
 
 class StableTest(unittest.TestCase):
