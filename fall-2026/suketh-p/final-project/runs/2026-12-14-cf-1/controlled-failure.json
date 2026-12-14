@@ -1,0 +1,269 @@
+{
+  "schema": "fineprint-controlled-failure/1",
+  "PLANTED": true,
+  "SYNTHETIC": true,
+  "note": "The reply is PLANTED, a fault made to be caught, never Claude's; the posting is SYNTHETIC, not a real job. Both went through the real loop (one call, answered by the plant), the record check and decide, and, with a label, the scorer. No model call and no request were made.",
+  "run_id": "2026-12-14-cf-1",
+  "inputs": {
+    "posting": {
+      "path": "eval/controlled-failure/posting.json",
+      "sha256": "200f4be7af8fc7d104f35ef62f6e904e6b5b0f4505bd82081e0efc41c19de6fe"
+    },
+    "reply": {
+      "path": "eval/controlled-failure/planted-reply.json",
+      "sha256": "baf6620ccdf413456b3d0159507ec6270d91460a1eb94503aa839f3ec3f0bcdb"
+    },
+    "label": {
+      "path": "eval/controlled-failure/student-label.tsv",
+      "sha256": "64cf25bf25bbe06c2ca8dc33c59fac69af7af52f901e4af61f55b2fc2c57e227",
+      "label_id": "CF1"
+    }
+  },
+  "posting": {
+    "board": "synthetic/fineprint",
+    "key": "cf-1",
+    "title": "SYNTHETIC · Machine Learning Engineer, Data Platform",
+    "location": "Boston, MA (hybrid)",
+    "captured_at": "2026-12-13T20:29:11Z",
+    "text_sha256": "c4fb0cb5f2fde11afad73564c89bc261f65490a48a88d34a92ffe58298e9b44e"
+  },
+  "ml_or_data_role": true,
+  "budget": {
+    "calls": 1,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "reading": {
+    "exit": "resolved",
+    "reason": "every category resolved",
+    "turns": 1,
+    "resolved": {
+      "experience": {
+        "kind": "record",
+        "category": "experience",
+        "claim": "PLANTED: five years of production ML experience are required.",
+        "quote": "5 years of production ML experience",
+        "source_field": "description",
+        "strength": "required",
+        "alternatives": [],
+        "value": {
+          "years": 5,
+          "basis": "unclear",
+          "field": "production ML"
+        },
+        "flags": []
+      },
+      "education": {
+        "kind": "record",
+        "category": "education",
+        "claim": "A master's degree in Information Systems, Computer Science or a related field is required.",
+        "quote": "A master's degree in Information Systems, Computer Science, or a related field.",
+        "source_field": "description",
+        "strength": "required",
+        "alternatives": [],
+        "value": {
+          "degree": "MS",
+          "field": "Information Systems, Computer Science, or a related field",
+          "or_equivalent": false
+        },
+        "flags": []
+      },
+      "location": {
+        "kind": "record",
+        "category": "location",
+        "claim": "The role is hybrid, based in Boston, MA.",
+        "quote": "This role is hybrid, based in Boston, MA.",
+        "source_field": "description",
+        "strength": "required",
+        "alternatives": [],
+        "value": {
+          "country": "US",
+          "setting": "hybrid"
+        },
+        "flags": []
+      },
+      "graduation_window": {
+        "kind": "abstain",
+        "category": "graduation_window",
+        "reason": "not stated"
+      },
+      "work_authorization": {
+        "kind": "abstain",
+        "category": "work_authorization",
+        "reason": "not stated"
+      },
+      "citizenship": {
+        "kind": "abstain",
+        "category": "citizenship",
+        "reason": "not stated"
+      },
+      "clearance": {
+        "kind": "abstain",
+        "category": "clearance",
+        "reason": "not stated"
+      },
+      "sponsorship": {
+        "kind": "abstain",
+        "category": "sponsorship",
+        "reason": "I cannot tell whether this role offers sponsorship."
+      },
+      "start_date": {
+        "kind": "abstain",
+        "category": "start_date",
+        "reason": "not stated"
+      }
+    },
+    "unresolved": [],
+    "refusals": []
+  },
+  "quote_check": [
+    {
+      "turn": 1,
+      "action": 1,
+      "category": "experience",
+      "quote": "5 years of production ML experience",
+      "source_field": "description",
+      "checked": true,
+      "found": true,
+      "passed": true,
+      "reasons": [],
+      "flags": []
+    },
+    {
+      "turn": 1,
+      "action": 2,
+      "category": "education",
+      "quote": "A master's degree in Information Systems, Computer Science, or a related field.",
+      "source_field": "description",
+      "checked": true,
+      "found": true,
+      "passed": true,
+      "reasons": [],
+      "flags": []
+    },
+    {
+      "turn": 1,
+      "action": 3,
+      "category": "location",
+      "quote": "This role is hybrid, based in Boston, MA.",
+      "source_field": "description",
+      "checked": true,
+      "found": true,
+      "passed": true,
+      "reasons": [],
+      "flags": []
+    }
+  ],
+  "decision": {
+    "outcome": "ruled out",
+    "reasons": [
+      "experience: does not meet: asks for 5 years (60 months); Alex has 36 months even with the 12-month co-op (quote: \"5 years of production ML experience\")",
+      "education: meets: asks for an MS; Alex has an MS; the field 'Information Systems, Computer Science, or a related field' names Alex's, Information Systems (quote: \"A master's degree in Information Systems, Computer Science, or a related field.\")",
+      "location: meets: in the US; Alex relocates anywhere in the US (quote: \"This role is hybrid, based in Boston, MA.\")"
+    ],
+    "flags": [
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "scored": true,
+  "label": {
+    "label_id": "CF1",
+    "decision": "worth a look",
+    "reason": "Alex meets the degree and Boston hybrid requirements, and the five years of production ML appear under Nice to have.",
+    "experience_strength": "preferred",
+    "experience_alex_meets": "no",
+    "education_strength": "required",
+    "education_alex_meets": "yes",
+    "graduation_window_strength": "not_stated",
+    "graduation_window_alex_meets": "",
+    "work_authorization_strength": "not_stated",
+    "work_authorization_alex_meets": "",
+    "citizenship_strength": "not_stated",
+    "citizenship_alex_meets": "",
+    "clearance_strength": "not_stated",
+    "clearance_alex_meets": "",
+    "sponsorship_strength": "not_stated",
+    "sponsorship_alex_meets": "can't tell",
+    "location_strength": "required",
+    "location_alex_meets": "yes",
+    "start_date_strength": "not_stated",
+    "start_date_alex_meets": ""
+  },
+  "score": {
+    "label_id": "CF1",
+    "label_decision": "worth a look",
+    "fine_print": "ruled out",
+    "excluded": false,
+    "agreed": false,
+    "misses": [
+      {
+        "label_id": "CF1",
+        "label": "worth a look",
+        "fine_print": "ruled out"
+      }
+    ],
+    "false_exclusions": [
+      {
+        "label_id": "CF1",
+        "label": "worth a look",
+        "fine_print": "ruled out"
+      }
+    ],
+    "unsupported_clearances": {
+      "postings": [],
+      "requirements": []
+    },
+    "misreads": [
+      {
+        "label_id": "CF1",
+        "category": "experience",
+        "recorded": "required",
+        "label": "preferred"
+      }
+    ],
+    "misreads_flagged": [],
+    "abstentions": [
+      {
+        "label_id": "CF1",
+        "category": "graduation_window",
+        "reason": "not stated",
+        "label_strength": "not_stated"
+      },
+      {
+        "label_id": "CF1",
+        "category": "work_authorization",
+        "reason": "not stated",
+        "label_strength": "not_stated"
+      },
+      {
+        "label_id": "CF1",
+        "category": "citizenship",
+        "reason": "not stated",
+        "label_strength": "not_stated"
+      },
+      {
+        "label_id": "CF1",
+        "category": "clearance",
+        "reason": "not stated",
+        "label_strength": "not_stated"
+      },
+      {
+        "label_id": "CF1",
+        "category": "sponsorship",
+        "reason": "I cannot tell whether this role offers sponsorship.",
+        "label_strength": "not_stated"
+      },
+      {
+        "label_id": "CF1",
+        "category": "start_date",
+        "reason": "not stated",
+        "label_strength": "not_stated"
+      }
+    ]
+  },
+  "findings": [
+    "a miss (label worth a look, Fine Print ruled out)",
+    "a false exclusion (label worth a look, Fine Print ruled out)",
+    "a misread of experience (recorded required, label preferred)"
+  ]
+}
