@@ -1,6 +1,8 @@
 # APPROVAL.md: the gate for Job-Search Agent 5
 
-Pavithra Prasad · INFO 7375 · JS5 · drafted 2026-12-12, before any gate code (plan step P1)
+Pavithra Prasad · INFO 7375 · JS5 · drafted 2026-12-12 (plan step P1)
+
+Note added 2026-12-13, after the runs: git cannot show that this was written before the gate code. It was committed in 4b7fc119 at 18:10:26 UTC on Dec 13, six minutes before the gate code (afc0c93a), and a draft of that code had already run in a rehearsal on Dec 12 (evidence/js5/dev-drill-rehearsal.txt). The gate's rules were already in plan v1.0, section 5, "The gate, in short" (review/PLAN-v1.0-as-reviewed.md), which both reviewers read on Dec 12 at 17:54 and 17:55 UTC, before any JS5 code ran (18:17 UTC). The future tense below is kept as written; what ran is in README.md, FAILURE.md and CLAIMS.md.
 
 Nothing described here is built yet, so this file uses the future tense. It follows PLAN.md v1.1 sections 5 to 8 and 10. If the code ends up different, the difference goes in PLAN.md section 19 as a dated amendment, not as a silent edit here.
 
@@ -43,6 +45,7 @@ Excluded: every posting that triage refused, deferred or escalated, with its rea
 
 - The time basis will be the source, not the clock at proposal time. Every raw file in this project is named with the UTC stamp of the fetch, for example 20261207T015823Z-A-greenhouse-pinterest-a1.json. The earliest stamp among a batch's items is the batch's fetch time.
 - A proposal will expire 48 hours after that fetch time. A replayed old list will therefore arrive already expired; it does not get a fresh clock.
+- After the audit (2026-12-13): this holds only if the file names are honest. Drill stage 2 copied 18-day-old lists under a new name, and the gate could not tell; the proposal's scope says replay, and the predicate does not look at it (audit finding 2).
 - An approval will expire 24 hours after my yes, and never later than its proposal's own expiry.
 - The current time will be passed into the predicate as a parameter, so the tests can check one second before and one second after expiry.
 
@@ -83,6 +86,7 @@ An approval will count for an item only if all of these are true at release time
 2. The record's approver is listed in config/approvers.json as kind person, with the right to approve (my test 3).
 3. The fingerprint recomputed from the proposal file equals the fingerprint in the record.
 4. The proposal's scope (run, boards, batch, memory version) matches the record's.
+   After the audit (2026-12-13): review copies the proposal's scope into the decision, and the scope is part of the fingerprint, so this check adds nothing once the fingerprint matches. The filter, persona, memory and manifest hashes in the scope were recorded but never recomputed at release (audit finding 3). Changed the same day: release now recomputes them and refuses if any changed (PLAN.md A6). L2's release of batch 1 (22:35:59 UTC) was the first to use it, and it found no change (C26).
 5. The current time is before the approval's expires_at.
 6. The decision id is not in approvals/revocations.jsonl.
 7. The decision has not been used. Use will be recorded by creating approvals/used/<decision id> with an exclusive create (`os.open` with O_CREAT | O_EXCL). If the file already exists, the release is refused. Because the marker is a file, it survives a restart.
@@ -112,7 +116,7 @@ Escalate (this needs someone else):
 - Example: ashby:ramp:b614563f-3ce6-4dca-b5ba-0e5a6c8bda27, "Software Engineer, Forward Deployed, AI Solutions", which asks for willingness to travel up to ~50% (evaluation case R08).
 - Where the rule came from: in JS4 I decided that pinterest 7697137's office visits (1-2 times a quarter on Day 2) were Rohan's call. That posting itself does not fit Rohan (a machine learning role), so the evaluation set expects it skipped (case R09).
 - The escalation goes to the candidate. Rohan is simulated, so no answer can exist. The escalation will stay open, owned by me, and the posting stays out of every release. The gate will not answer for him or impersonate an approver.
-- A known effect: on Day 2, 116 of the 145 Pinterest postings carried an in-office collaboration sentence. A broad rule would escalate most Pinterest postings. The exact phrase list will be fixed and tested in P3. Boilerplate such as "not eligible for relocation assistance" will not trigger it. Its effect on L1 will be counted and reported.
+- A known effect: on Day 2, 116 of the 145 Pinterest postings carried an in-office collaboration sentence. A broad rule would escalate most Pinterest postings. The exact phrase list will be fixed and tested in P3. Boilerplate such as "not eligible for relocation assistance" will not trigger it. Its effect on L1 will be counted and reported. (After L1: the office rule escalated none of the 8 shortlisted postings; the one escalation was for travel, packet/gates.md.)
 
 I wrote the defer and escalate rules after looking at the Day 2 data, and PLAN.md says so. The evaluation set marks which of its cases came from that data.
 
@@ -158,7 +162,7 @@ Claude Code runs commands in this folder. It could write a line into approvals/d
 - The review asks me to type the first 12 characters of the fingerprint and records the seconds the batch was on screen.
 - The decisions file goes into git only in a commit I approve.
 - config/approvers.json is tracked in git, so any change to who may approve shows in a diff before it is committed.
-- The register's never-list forbids Claude Code from writing approvals.
+- The register's never-list forbids Claude Code from writing a decision or a revocation. As committed (4b7fc119) this line said "writing approvals"; see REGISTER.md section 5 for why it was narrowed.
 
 This is a trust assumption, not a lock.
 
@@ -170,6 +174,8 @@ Following chapter 13, the tests will include broken copies of the gate. Each mus
 - check-then-use that is not atomic (two releases racing could both pass);
 - expiry ignored, or counted from the proposal time instead of the source fetch;
 - approver kind not checked (so rohan-mehta or claude-code could approve).
+
+After the build: all five are tests named test_wrong_version_* in tests/test_js5_gate.py. The last two were added on 2026-12-13, after a grading pass found them missing. Each states the wrong rule next to the real gate's answer; none runs a full broken copy of the gate. test_wrong_version_expiry_from_the_proposal_time builds the real expiry by hand, so it checks the gate's EXPIRED answer, not the code that computes the expiry (audit finding 2).
 
 ## 13. The evaluation set and the skip rate
 
@@ -185,9 +191,11 @@ The skip rate will be the postings the filter skipped divided by the unique post
 
 ## 14. What this gate does not do
 
-- It does not authenticate me. The approver list is a list (section 11).
+- It does not authenticate me. The approver list is a list (section 11). A decision line edited by hand from refuse to approve passes the predicate (PLANTED, in memory, 2026-12-13: evidence/js5/two-gaps-planted.md).
 - It does not judge whether a job is a good fit beyond the filter's rules and my review.
 - It cannot confirm an Ashby posting except by its presence in the board list.
 - It does not check pay at release time. Only the title, location and liveness are rechecked.
+- On Ashby and Lever, the location recheck L1 and L2 ran dropped the country tag, so a change from US to Canada with the same city names was not caught (evidence/js5/two-gaps-planted.md). Fixed after L2 (PLAN.md A8): the board's country is now compared with the approved tag; tested offline only. Greenhouse compares the whole location text.
+- In the code L1 and L2 ran, release read the proposal file more than once, did not look again at expiry, revocation or the pause file after the live check, and the scope recheck skipped a hash the proposal did not carry. All three are fixed after L2 (PLAN.md A8) and tested offline only (C28). Still open: a proposal's expiry is set from the time stamps in the raw file names.
 - It does not answer escalations for the candidate. They stay open.
 - It does not stop a person from reading a file once it is written. Rollback cannot undo that.

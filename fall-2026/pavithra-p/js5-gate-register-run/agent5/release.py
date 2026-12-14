@@ -47,11 +47,12 @@ def render(obj, fp, decision, approved, check):
     return "\n".join(L)
 
 
-def release(proposal_path, now, root=None, run_check=run_independent_check, approvers=None):
+def release(proposal_path, now, root=None, run_check=run_independent_check, approvers=None, clock=None):
+    """clock (added after L2, PLAN.md A8) gives the time after the live check; without it, now is used again."""
     root = Path(root or paths.ROOT)
     proposal_path = Path(proposal_path)
     data = proposal_path.read_bytes()
-    obj, fp, _ = prop.load(proposal_path)
+    obj, fp = json.loads(data), canon.sha256_bytes(data)    # one snapshot: parsed from the bytes fingerprinted (A8)
     rec = {"at": paths.iso(now), "proposal": fp, "file": str(proposal_path.name)}
 
     def done(outcome, **extra):
@@ -75,6 +76,9 @@ def release(proposal_path, now, root=None, run_check=run_independent_check, appr
                                             gate.used(decision["decision_id"], root))
     if outcome != gate.APPROVED:
         return done(outcome, reasons=reasons)
+    drift = prop.scope_drift(obj, root)          # added after the audit (finding 3)
+    if drift:
+        return done(gate.REFUSED, reasons=[f"the scope changed since my yes: {', '.join(drift)} no longer match"])
     check = run_check(proposal_path, approved, root)
     check_path = root / "approvals" / "checks" / f"{decision['decision_id']}-{now.strftime('%Y%m%dT%H%M%SZ')}.json"
     paths.write_bytes(check_path, json.dumps(check, indent=1, sort_keys=True).encode("utf-8"), root)
@@ -85,6 +89,16 @@ def release(proposal_path, now, root=None, run_check=run_independent_check, appr
     if not_open:
         return done(gate.BLOCKED, reasons=reasons + [f"independent check: {k} is {o}" for k, o in sorted(not_open.items())],
                     approved=approved)
+    # added after L2 (PLAN.md A8): the live check takes time, so look again just before writing
+    after = clock() if clock else now
+    if paths.paused(root):
+        return done(gate.PAUSED, reasons=["config/PAUSE appeared during the independent check"], approved=approved)
+    if decision["decision_id"] in gate.revoked_ids(root):
+        return done(gate.REFUSED, reasons=[f"decision {decision['decision_id']} was revoked during the independent check"])
+    if after >= paths.parse_iso(decision["expires_at"]) or prop.is_expired(obj, after):
+        return done(gate.EXPIRED, reasons=[f"expired during the independent check (now {paths.iso(after)})"])
+    if canon.sha256_bytes(proposal_path.read_bytes()) != fp:
+        return done(gate.REFUSED, reasons=["the proposal file changed during the independent check"])
     if not gate.mark_used(decision["decision_id"], f"{paths.iso(now)} release of {fp}", root):
         return done(gate.REFUSED, reasons=[f"decision {decision['decision_id']} was already used once"])
     out = root / obj["target"]["file"]

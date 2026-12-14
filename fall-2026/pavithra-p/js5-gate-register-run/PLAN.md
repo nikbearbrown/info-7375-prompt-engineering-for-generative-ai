@@ -473,3 +473,31 @@ A fresh Claude Code subagent compared every accepted review point with this plan
 - Links (Claude 12). The script checks every link. My by-hand sample will be recorded with its date.
 - The chapter 13 sentence (Claude 6) is PREDICTIONS.md section 3, committed in 9b1993f6.
 - The cut list. Drill stage 1 and the second route of the independent check are built and tested (tests/test_js5_parts.py), so they are no longer on it.
+
+A5, 2026-12-13, after the runs: what differed from this plan while it ran. Found by a strict grading pass of the finished folder.
+- My first real review was refused by a terminal bug. Claude Code fixed agent5/review.py at 19:21:53 UTC, with a test on a real terminal, before my L1 reviews. That code was not in the code commit (afc0c93a) when it ran.
+- The recover command did not exist before the drill. Claude Code wrote it, with one test, at 19:33:47 UTC, 20 seconds after the blocked release and 15 seconds before it was used (FAILURE.md section 7).
+- The evaluation set ran on 2026-12-12 on agent5 code that was committed only on Dec 13 (afc0c93a).
+- My attention budget (section 7 here and PREDICTIONS.md section 5: about 3 minutes a posting) was not met: 68.2 and 34.6 seconds for the two L1 batches (approvals/decisions.jsonl). The budget capped the number of postings per sitting; nothing enforced the time.
+- Links: no separate link-check script was written. Claude Code checked every relative link on disk and fetched the links to earlier work at f7b22a6, finding each link's text in its target; the output of the final run is saved in evidence/js5/link-check-2026-12-13.txt. No by-hand sample of mine is recorded.
+- The never-list line in REGISTER.md section 5 ("write lines into approvals/") was broken by every release Claude Code ran, and was narrowed after the runs to decisions and revocations. Found by the audit (finding 5), not by the grading pass.
+- Two of the five wrong versions in APPROVAL.md section 12 had no test until this pass (expiry from the proposal time, approver kind). Both are now in tests/test_js5_gate.py, with a test that run stops when paused.
+
+A6, 2026-12-13, after the audit: two changes to the gate code. Both came after every recorded run and release, so no record used them.
+- Release now recomputes the filter, persona, manifest and memory-version hashes the scope recorded, and refuses if any changed (scope_drift in agent5/proposal.py; test_a_changed_setup_since_my_yes_is_refused). Audit finding 3. On all nine recorded proposals it finds no change (evidence/js5/scope-recheck-2026-12-13.txt).
+- revoke, pause and unpause now need my name typed at /dev/tty, like review (confirm_at_terminal in agent5/__main__.py; test_revoke_pause_and_unpause_need_my_name_at_a_terminal). Audit findings 1 and 10. My revoke at 20:14:50 UTC ran before this change.
+- Still open: a program given a pseudo-terminal can still type at /dev/tty, and the expiry still trusts the time in raw file names.
+
+A7, 2026-12-13, after the audit: a second live run, L2. My audit prediction said all live numbers came from one run (audit/prediction.md, item 3).
+- My Expected for L2 was committed alone first (PREDICTIONS.md section 6, d5c4a66e, 22:11:05 UTC). L2 ran at 22:11:16 (run 20261213T221116Z), on the A5 and A6 code before it was committed; the file hashes it ran are in evidence/js5/l2-code-before-run.txt.
+- I reviewed both batches at my own terminal (432.1 and 135.4 seconds). Claude Code quoted each posting's requirements from L2's saved copies into our chat while I decided, and drafted both notes as samples, which I used.
+- L2's release of batch 1 at 22:35:59 was the first live use of the scope recheck. It found no change (evidence/js5/l2-release.md, C26).
+- Same boards, same candidate, same day: L2 repeats L1's situation; it does not test a new one.
+
+A8, 2026-12-13, 19:33 ET (00:33 UTC Dec 14), after L2 and after a ChatGPT grading pass: four gate fixes, written by Claude Code. No live run or release uses them; they are shown by offline tests only. The exact files L2 ran are kept in evidence/js5/l2-code/ (each hashes to the value in evidence/js5/l2-code-before-run.txt).
+Expected results, written before the code and tests:
+- Country: on Ashby and Lever, a posting approved with "(US)" whose board now shows Canada as its country is "changed", not "open", so release is BLOCKED. The planted check in evidence/js5/two-gaps-planted.md, run again, shows a difference.
+- Missing scope: a proposal whose scope lacks a filter, persona, manifest or memory hash is refused at release, instead of the missing hash being skipped.
+- After the live check: if the pause file appears, the decision is revoked, the approval expires, or the proposal file changes while the live check runs, release writes nothing and is PAUSED, REFUSED, EXPIRED or REFUSED.
+- One snapshot: release parses the proposal from the bytes it fingerprinted, not from a second read.
+- All earlier tests still pass. The edited-record gap stays open: nothing here proves who wrote a decision.

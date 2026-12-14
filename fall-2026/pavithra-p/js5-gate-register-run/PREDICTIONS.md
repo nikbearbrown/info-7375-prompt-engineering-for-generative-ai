@@ -37,3 +37,7 @@ I will review four postings per sitting, spending approximately three minutes on
 Added 2026-12-13, after L1, the drill and the audit, and committed alone before L2 ran.
 
 Expected for L2: I expect the results to be similar to L1, but with fewer or the same number of approvals because I will spend more time checking the actual requirements. I expect to reject roles requiring skills Rohan lacks and expect the new scope check to pass if the proposal remains unchanged.
+
+## Note added after both runs
+
+Added 2026-12-13 by Claude Code; the lines above are unchanged. The paragraph at the top says these lines were written before any gate code existed and that the commit hash shows they came first. What the records show is narrower: they were committed alone at 2026-12-12 13:05 ET (`9b1993f6`), and the first JS5 code ran at 13:17 ET, 11 minutes later (SOURCES.md). Git shows the commit order, not the drafting order, and it cannot show whether gate code was being written, uncommitted, at the same time. The gate code itself was committed on 2026-12-13 (`afc0c93a`).

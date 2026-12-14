@@ -98,6 +98,26 @@ class IndependentCheck(unittest.TestCase):
         gone = self.run_one({url: (200, json.dumps({"jobs": []}).encode())}, item)
         self.assertEqual(gone["outcome"], "closed")
 
+    def test_a8_a_country_change_with_the_same_cities_is_changed(self):
+        """PLAN.md A8, after L2: on Ashby and Lever the country tag was dropped, so US to Canada with the same cities
+        gave "open" (evidence/js5/two-gaps-planted.md). Now the board's country is compared with the approved tag."""
+        url = "https://api.ashbyhq.com/posting-api/job-board/ramp"
+        item = {"key": "ashby:ramp:x", "title": "Software Engineer", "location": "New York, NY (HQ); Remote (US) (USA)"}
+        def ashby(country):
+            return {url: (200, json.dumps({"jobs": [{"id": "x", "title": "Software Engineer", "location": "New York, NY (HQ)",
+                                                     "secondaryLocations": [{"location": "Remote (US)"}],
+                                                     "address": {"postalAddress": {"addressCountry": country}}}]}).encode())}
+        self.assertEqual(self.run_one(ashby("United States"), item)["outcome"], "open")
+        self.assertEqual(self.run_one(ashby("Canada"), item)["outcome"], "changed")
+        lst = "https://api.lever.co/v0/postings/spotify?mode=json"
+        post = "https://api.lever.co/v0/postings/spotify/abc"
+        item = {"key": "lever:spotify:abc", "title": "Backend Engineer", "location": "New York, NY; Toronto (US)"}
+        for country, outcome in (("US", "open"), ("CA", "changed")):
+            job = {"id": "abc", "text": "Backend Engineer", "country": country,
+                   "categories": {"location": "New York, NY", "allLocations": ["New York, NY", "Toronto"]}}
+            table = {lst: (200, json.dumps([job]).encode()), post: (200, json.dumps(job).encode())}
+            self.assertEqual(self.run_one(table, item)["outcome"], outcome, country)
+
     def test_lever_location_parts(self):
         lst = "https://api.lever.co/v0/postings/spotify?mode=json"
         post = "https://api.lever.co/v0/postings/spotify/abc"
@@ -117,7 +137,7 @@ class IndependentCheck(unittest.TestCase):
 
     def test_it_imports_nothing_from_the_agent(self):
         """The independence is in code: the checker's imports are standard library only."""
-        allowed = {"json", "sys", "time", "urllib.error", "urllib.parse", "urllib.request", "pathlib", "ast", "re", "subprocess"}
+        allowed = {"json", "sys", "time", "urllib.error", "urllib.parse", "urllib.request", "pathlib", "ast", "re", "subprocess", "datetime", "hashlib"}
         for path in (ROOT / "independent").glob("*.py"):
             tree = ast.parse(path.read_text(encoding="utf-8"))
             names = set()
@@ -315,3 +335,57 @@ class EvalRunner(unittest.TestCase):
         paths.guarded(common.ROOT / "evalset" / "results.md")
         with self.assertRaises(PermissionError):
             paths.guarded(common.ROOT / "evalset" / "cases.json")
+
+
+class RealTerminal(unittest.TestCase):
+    """The review's terminal on a real pseudo-terminal (stdlib pty), not FakeTTY: FakeTTY hid the 2026-12-13 bug."""
+
+    def test_open_tty_reads_and_writes_a_real_terminal(self):
+        import os, pty, select
+        pid, fd = pty.fork()
+        if pid == 0:  # child: the pty is its controlling terminal
+            try:
+                tty = rev.open_tty()
+                tty.write("ready\n")
+                line = tty.readline()
+                tty.write("got:" + line.strip() + "\n")
+                tty.flush()
+                os._exit(0)
+            except BaseException:
+                os._exit(1)
+        out = b""
+
+        def read_until(marker, seconds=10):
+            nonlocal out
+            while marker not in out:
+                ready, _, _ = select.select([fd], [], [], seconds)
+                if not ready:
+                    break
+                try:
+                    chunk = os.read(fd, 1024)
+                except OSError:
+                    break
+                if not chunk:  # the child closed the terminal
+                    break
+                out += chunk
+
+        read_until(b"ready")
+        os.write(fd, b"pavithra-p\n")
+        read_until(b"got:pavithra-p")
+        _, status = os.waitpid(pid, 0)
+        os.close(fd)
+        self.assertIn(b"got:pavithra-p", out)
+        self.assertEqual(os.waitstatus_to_exitcode(status), 0)
+
+
+class Recovery(unittest.TestCase):
+    def test_without_drops_one_posting_and_changes_the_fingerprint(self):
+        batch = {"kind": "batch", "scope": {"run": "r", "batch": 1},
+                 "items": [{"key": "a:b:1", "title": "x"}, {"key": "a:b:2", "title": "y"}]}
+        new, dropped = prop.without(batch, "a:b:2")
+        self.assertTrue(dropped)
+        self.assertEqual([i["key"] for i in new["items"]], ["a:b:1"])
+        self.assertEqual(len(batch["items"]), 2)  # the approved original is untouched
+        self.assertNotEqual(canon.fingerprint(batch), canon.fingerprint(new))
+        self.assertTrue(canon.changed_paths(batch, new))
+        self.assertFalse(prop.without(batch, "a:b:9")[1])

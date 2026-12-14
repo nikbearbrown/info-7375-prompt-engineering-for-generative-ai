@@ -13,6 +13,8 @@
                          P8: write the REPLAY traces for the controlled failure and seed its throwaway memory
   status                 proposals, decisions and release attempts so far
   eval                   P3b: the locked evaluation set through the real filter and triage
+  recover FILE --drop KEY --why TEXT
+                         P8 recovery: the same batch without one posting, as a new proposal with its own fingerprint
 """
 import argparse
 import json
@@ -59,6 +61,24 @@ def cmd_propose(args):
     return 0
 
 
+def confirm_at_terminal(name, what, tty=None):
+    """Added 2026-12-13, after the audit (findings 1 and 10): revoke, pause and unpause, like review, are recorded only
+    when the person types their own name at /dev/tty. Claude Code's shell has no terminal, so it cannot do them for me.
+    A program given a pseudo-terminal still could; this narrows the gap, it does not close it."""
+    tty = tty or rev.open_tty()
+    if tty is None:
+        print(f"NOT RECORDED: {what} needs a person at a terminal (/dev/tty), and none could be opened")
+        return False
+    tty.write(f"{what}: type your name ({name}) to confirm: ")
+    tty.flush()
+    typed = (tty.readline() or "").strip()
+    if typed != name:
+        tty.write("Not confirmed; nothing recorded.\n")
+        tty.flush()
+        return False
+    return True
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python3 -m agent5")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -86,6 +106,10 @@ def main(argv=None):
     d.add_argument("--stamp", choices=("original", "now"), required=True)
     sub.add_parser("status")
     sub.add_parser("eval")
+    rc = sub.add_parser("recover")
+    rc.add_argument("file")
+    rc.add_argument("--drop", required=True)
+    rc.add_argument("--why", required=True)
     args = ap.parse_args(argv)
 
     if args.cmd == "run":
@@ -110,7 +134,7 @@ def main(argv=None):
             print(f"NOT RECORDED: {e}")
             return 4
     if args.cmd == "release":
-        out = rel.release(args.file, now())
+        out = rel.release(args.file, now(), clock=now)
         print(json.dumps(out, indent=1, sort_keys=True))
         return 0 if out["outcome"] == "RELEASED" else 1
     if args.cmd == "revoke":
@@ -118,6 +142,8 @@ def main(argv=None):
         if not gate.may(approvers, args.by, "revoke"):
             print(f"REFUSED: {args.by!r} may not revoke")
             return 1
+        if not confirm_at_terminal(args.by, f"revoke {args.decision}"):
+            return 4
         paths.append_jsonl(paths.APPROVALS / "revocations.jsonl",
                            {"decision_id": args.decision, "by": args.by, "why": args.why, "at": paths.iso(now())})
         print(f"revoked {args.decision}")
@@ -127,6 +153,8 @@ def main(argv=None):
         if not gate.may(approvers, args.by, "pause"):
             print(f"REFUSED: {args.by!r} may not pause or unpause")
             return 1
+        if not confirm_at_terminal(args.by, args.cmd):
+            return 4
         if args.cmd == "pause":
             paths.PAUSE.write_text(f"paused by {args.by} at {paths.iso(now())}: {args.why}\n", encoding="utf-8")
         elif paths.PAUSE.exists():
@@ -155,6 +183,21 @@ def main(argv=None):
             for row in paths.read_jsonl(common.ROOT / name):
                 print("  " + json.dumps({k: row[k] for k in row if k not in ("scope", "items")} if "scope" in row else row,
                                         sort_keys=True)[:240])
+        return 0
+    if args.cmd == "recover":
+        obj, fp, ok = prop.load(args.file)
+        if not ok or obj.get("kind") != "batch":
+            print("REFUSED: recover takes a canonical batch proposal")
+            return 1
+        new, dropped = prop.without(obj, args.drop)
+        if not dropped:
+            print(f"REFUSED: {args.drop} is not in this batch")
+            return 1
+        path, new_fp = prop.save(new)
+        paths.append_jsonl(common.ROOT / "proposals" / "index.jsonl",
+                           {"at": paths.iso(now()), "fingerprint": new_fp, "kind": "recovery", "from": fp,
+                            "dropped": args.drop, "why": args.why, "items": [i["key"] for i in new["items"]]})
+        print(f"recovery {new_fp}  from {fp[:12]}, without {args.drop}\n    python3 -m agent5 review proposals/{new_fp}.json")
         return 0
     if args.cmd == "eval":
         cases_sha = common.sha256_file(evalset.CASES)

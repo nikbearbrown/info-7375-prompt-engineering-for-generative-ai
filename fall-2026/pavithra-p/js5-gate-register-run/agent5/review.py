@@ -15,9 +15,28 @@ class NoTerminal(Exception):
     pass
 
 
+class TTY:
+    """/dev/tty opened twice, once to read and once to write. One handle opened "r+" in text mode fails on every real
+    terminal ("not seekable"); found on 2026-12-13 when my first real review was refused."""
+
+    def __init__(self):
+        self.r = open("/dev/tty", "r", encoding="utf-8")
+        self.w = open("/dev/tty", "w", encoding="utf-8")
+
+    def write(self, text):
+        self.w.write(text)
+
+    def flush(self):
+        self.w.flush()
+
+    def readline(self):
+        self.w.flush()
+        return self.r.readline()
+
+
 def open_tty():
     try:
-        return open("/dev/tty", "r+", encoding="utf-8", buffering=1)
+        return TTY()
     except OSError:
         return None
 

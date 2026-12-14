@@ -150,6 +150,35 @@ def build(run_dir, memory_dir=common.MEMORY, budget=paths.ATTENTION_BUDGET, root
     return {"parent": parent, "batches": batches, "excluded": excluded}
 
 
+def without(proposal, key):
+    """(a copy of the batch without one posting, whether it was there). Everything else is unchanged, so the old
+    decision's snapshot and the new file differ only in that item, and the gate's STALE record names it."""
+    new = json.loads(json.dumps(proposal))
+    before = len(new["items"])
+    new["items"] = [i for i in new["items"] if i["key"] != key]
+    return new, len(new["items"]) < before
+
+
+def scope_drift(proposal, root=None):
+    """Added 2026-12-13, after the audit (finding 3): recompute the hashes the scope recorded and name any that changed.
+    A changed filter, persona or manifest, or a memory version file that no longer matches, means my yes was for another
+    setup. Since PLAN.md A8 (after L2), a hash the proposal does not carry counts as changed, instead of being skipped."""
+    root = Path(root or paths.ROOT)
+    scope = proposal.get("scope") or {}
+    files = {"filter_sha256": root / Path(common.FILTER).relative_to(common.ROOT),
+             "persona_sha256": root / Path(common.PERSONA).relative_to(common.ROOT),
+             "manifest_sha256": root / "MANIFEST.sha256"}
+    changed = [k if k in scope else f"{k} (missing)" for k, f in files.items()
+               if k not in scope or _file_sha(f) != scope[k]]
+    if "memory_sha256" not in scope:
+        changed.append("memory_sha256 (missing)")
+    else:
+        name = f"state.v{scope.get('memory_version')}.json"
+        found = [_file_sha(f) for f in (root / "memory").rglob(name)]
+        if scope["memory_sha256"] not in found:
+            changed.append("memory_sha256")
+    return changed
+
 def save(proposal, root=None):
     """Write the canonical bytes to proposals/<fingerprint>.json; returns (path, fingerprint)."""
     root = Path(root or common.ROOT)

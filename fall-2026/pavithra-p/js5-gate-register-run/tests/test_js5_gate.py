@@ -54,15 +54,30 @@ class Base(unittest.TestCase):
         self.root = Path(tempfile.mkdtemp())
         (self.root / "config").mkdir()
         (self.root / "config" / "approvers.json").write_text(json.dumps({"approvers": APPROVERS}))
+        # the setup files the scope hashes point at (required since PLAN.md A8, after L2)
+        for rel_path, text in (("filters/v1.1.json", '{"version": "1.1"}'), ("data/rohan-mehta.resume.json", "{}"),
+                               ("MANIFEST.sha256", ""), ("memory/state.v1.json", "{}")):
+            (self.root / rel_path).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / rel_path).write_text(text)
+
+    def full_scope(self, obj):
+        """Fill in the four setup hashes a real proposal carries, unless the test set them itself."""
+        s = obj["scope"]
+        s.setdefault("filter_sha256", canon.sha256_bytes((self.root / "filters" / "v1.1.json").read_bytes()))
+        s.setdefault("persona_sha256", canon.sha256_bytes((self.root / "data" / "rohan-mehta.resume.json").read_bytes()))
+        s.setdefault("manifest_sha256", canon.sha256_bytes((self.root / "MANIFEST.sha256").read_bytes()))
+        s.setdefault("memory_version", 1)
+        s.setdefault("memory_sha256", canon.sha256_bytes((self.root / "memory" / "state.v1.json").read_bytes()))
+        return obj
 
     def tearDown(self):
         shutil.rmtree(self.root, ignore_errors=True)
 
-    def save(self, obj):
-        return prop.save(obj, self.root)
+    def save(self, obj, fill=True):
+        return prop.save(self.full_scope(obj) if fill else obj, self.root)
 
-    def decide(self, obj, choices=None, approver="pavithra-p", at=T0, scope=None):
-        path, fp = self.save(obj)
+    def decide(self, obj, choices=None, approver="pavithra-p", at=T0, scope=None, fill=True):
+        path, fp = self.save(obj, fill)
         d = {"decision_id": f"d-{fp[:12]}-{at.strftime('%H%M%S')}", "fingerprint": fp, "approver": approver,
              "approver_kind": APPROVERS.get(approver, {}).get("kind"), "at": paths.iso(at),
              "expires_at": gate.decision_expiry(at, obj),
@@ -73,8 +88,8 @@ class Base(unittest.TestCase):
         paths.append_jsonl(self.root / "approvals" / "decisions.jsonl", d, self.root)
         return path, fp, d
 
-    def release(self, path, now=T0 + timedelta(hours=1), check=all_open):
-        return rel.release(path, now, root=self.root, run_check=check, approvers=APPROVERS)
+    def release(self, path, now=T0 + timedelta(hours=1), check=all_open, clock=None):
+        return rel.release(path, now, root=self.root, run_check=check, approvers=APPROVERS, clock=clock)
 
 
 class MyTests(Base):
@@ -206,6 +221,82 @@ class Predicate(Base):
         [t.join() for t in threads]
         self.assertEqual(sorted(o["outcome"] for o in outs), [gate.REFUSED, "RELEASED"])
 
+    def test_wrong_version_expiry_from_the_proposal_time(self):
+        """Chapter 13: counting 48 h from when the proposal was built lets 18-day-old data look fresh.
+        The real rule counts from the earliest source fetch, and release refuses it as EXPIRED."""
+        fetched = "2026-11-25T20:41:44Z"
+        built = T0
+        wrong = paths.plus_hours(built, paths.PROPOSAL_HOURS)            # the wrong version
+        self.assertGreater(wrong, T0 + timedelta(hours=1), "the wrong version would call it fresh")
+        real = paths.iso(paths.plus_hours(paths.parse_iso(fetched), paths.PROPOSAL_HOURS))
+        obj = proposal(expires=real)
+        obj["earliest_fetch"] = fetched
+        path, fp = self.save(obj)
+        self.assertTrue(prop.is_expired(obj, T0))
+        d = {"decision_id": "d-x", "fingerprint": fp, "approver": "pavithra-p", "at": paths.iso(T0),
+             "expires_at": paths.iso(T0 + timedelta(hours=24)), "items": {i["key"]: "approve" for i in obj["items"]},
+             "scope": obj["scope"]}
+        self.assertEqual(gate.check(path.read_bytes(), d, T0 + timedelta(hours=1), APPROVERS)[0], gate.EXPIRED)
+
+    def test_wrong_version_approver_kind_not_checked(self):
+        """Chapter 13: accepting any listed name lets the simulated candidate or Claude Code approve."""
+        for who in ("rohan-mehta", "claude-code"):
+            self.assertIn(who, APPROVERS, "the wrong version (any listed name) would accept this approver")
+            self.assertFalse(gate.may(APPROVERS, who, "approve"), who)
+            obj = proposal(items=[item(f"greenhouse:figma:k-{who}", "Software Engineer", "San Francisco, CA", 1)])
+            path, fp, d = self.decide(obj, approver=who)
+            self.assertEqual(gate.check(path.read_bytes(), d, T0 + timedelta(hours=1), APPROVERS)[0], gate.REFUSED)
+
+    def test_pause_stops_run_before_the_agent_starts(self):
+        """REGISTER.md section 4: run checks config/PAUSE first. The agent is replaced by a recorder, so nothing runs."""
+        from unittest import mock
+        from agent5 import __main__ as cli
+        (self.root / "config" / "PAUSE").write_text("paused")
+        calls = []
+        with mock.patch.object(paths, "ROOT", self.root), \
+                mock.patch.object(cli.orchestrate, "run", lambda **kw: calls.append(kw) or {"run": "x", "status": "finished"}):
+            import contextlib, io
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                self.assertEqual(cli.main(["run", "--no-claude"]), 3)
+            self.assertIn("PAUSED", said.getvalue())
+        self.assertEqual(calls, [], "the agent must not start while paused")
+
+    def test_a_changed_setup_since_my_yes_is_refused(self):
+        """Added after the audit (finding 3): release recomputes the hashes the scope recorded. Here the filter changes
+        after my yes; release refuses and names it. With the filter put back, the same decision releases."""
+        (self.root / "filters").mkdir(exist_ok=True)
+        f = self.root / "filters" / "v1.1.json"
+        f.write_text('{"version": "1.1"}')
+        obj = proposal()
+        obj["scope"]["filter_sha256"] = canon.sha256_bytes(f.read_bytes())
+        path, fp, d = self.decide(obj)
+        f.write_text('{"version": "1.1", "threshold": 3}')
+        out = self.release(path)
+        self.assertEqual(out["outcome"], gate.REFUSED)
+        self.assertIn("filter_sha256", out["reasons"][0])
+        self.assertFalse((self.root / "out").exists())
+        f.write_text('{"version": "1.1"}')
+        self.assertEqual(self.release(path)["outcome"], "RELEASED")
+
+    def test_revoke_pause_and_unpause_need_my_name_at_a_terminal(self):
+        """Added after the audit (findings 1 and 10): without a terminal, or with the wrong name typed, nothing is
+        recorded. Paths are redirected to this test's folder, so the real config/ and approvals/ are never touched."""
+        from unittest import mock
+        from agent5 import __main__ as cli, review as rev
+        from tests.test_js5_parts import FakeTTY
+        self.assertFalse(cli.confirm_at_terminal("pavithra-p", "pause", tty=FakeTTY(["someone-else"])))
+        self.assertTrue(cli.confirm_at_terminal("pavithra-p", "pause", tty=FakeTTY(["pavithra-p"])))
+        with mock.patch.object(paths, "PAUSE", self.root / "config" / "PAUSE"), \
+                mock.patch.object(paths, "APPROVALS", self.root / "approvals"), \
+                mock.patch.object(rev, "open_tty", lambda: None):
+            import contextlib, io
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                self.assertEqual(cli.main(["pause", "--by", "pavithra-p", "--why", "test"]), 4)
+                self.assertEqual(cli.main(["revoke", "d-x", "--by", "pavithra-p", "--why", "test"]), 4)
+            self.assertIn("NOT RECORDED", said.getvalue())
+        self.assertFalse((self.root / "config" / "PAUSE").exists())
+        self.assertFalse((self.root / "approvals" / "revocations.jsonl").exists())
+
     def test_used_survives_a_restart(self):
         obj = proposal()
         path, fp, d = self.decide(obj)
@@ -240,6 +331,62 @@ class Predicate(Base):
         path, fp = self.save(proposal())
         self.assertEqual(canon.sha256_bytes(path.read_bytes()), fp)
         self.assertEqual(path.stem, fp)
+
+
+class AfterL2(Base):
+    """PLAN.md A8: gate fixes written after L2, from a ChatGPT grading pass. No live run or release used them.
+    The expected result of each was written in PLAN.md A8 before this code."""
+
+    def test_a8_a_missing_scope_hash_is_refused(self):
+        obj = proposal()
+        self.full_scope(obj)
+        del obj["scope"]["memory_sha256"]
+        path, fp, d = self.decide(obj, fill=False)
+        out = self.release(path)
+        self.assertEqual(out["outcome"], gate.REFUSED)
+        self.assertIn("memory_sha256 (missing)", out["reasons"][0])
+        self.assertFalse((self.root / "out").exists())
+
+    def test_a8_pause_or_revoke_during_the_live_check_writes_nothing(self):
+        obj = proposal()
+        path, fp, d = self.decide(obj)
+
+        def pause_then_open(p, keys, root):
+            (self.root / "config" / "PAUSE").write_text("paused")
+            return all_open(p, keys, root)
+        self.assertEqual(self.release(path, check=pause_then_open)["outcome"], gate.PAUSED)
+        (self.root / "config" / "PAUSE").unlink()
+
+        def revoke_then_open(p, keys, root):
+            paths.append_jsonl(self.root / "approvals" / "revocations.jsonl", {"decision_id": d["decision_id"]}, self.root)
+            return all_open(p, keys, root)
+        out = self.release(path, check=revoke_then_open)
+        self.assertEqual(out["outcome"], gate.REFUSED)
+        self.assertIn("revoked during the independent check", out["reasons"][0])
+        self.assertFalse((self.root / "out").exists())
+        self.assertFalse(gate.used(d["decision_id"], self.root))
+
+    def test_a8_expiry_during_the_live_check_writes_nothing(self):
+        obj = proposal()
+        path, fp, d = self.decide(obj)
+        late = paths.parse_iso(d["expires_at"]) + timedelta(seconds=1)
+        out = self.release(path, clock=lambda: late)
+        self.assertEqual(out["outcome"], gate.EXPIRED)
+        self.assertFalse((self.root / "out").exists())
+        self.assertEqual(self.release(path)["outcome"], "RELEASED")      # the same decision, checked in time
+
+    def test_a8_a_proposal_changed_during_the_live_check_writes_nothing(self):
+        obj = proposal()
+        path, fp, d = self.decide(obj)
+        original = path.read_bytes()
+
+        def edit_then_open(p, keys, root):
+            Path(p).write_bytes(original.replace(b"Software Engineer", b"Staff Software Engineer"))
+            return all_open(p, keys, root)
+        out = self.release(path, check=edit_then_open)
+        self.assertEqual(out["outcome"], gate.REFUSED)
+        self.assertIn("changed during the independent check", out["reasons"][0])
+        self.assertFalse((self.root / "out").exists())
 
 
 if __name__ == "__main__":

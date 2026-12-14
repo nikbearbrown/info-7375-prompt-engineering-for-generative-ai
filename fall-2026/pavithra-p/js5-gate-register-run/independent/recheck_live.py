@@ -64,6 +64,26 @@ def places(location_text):
     return [norm(p) for p in text.split(";") if norm(p)]
 
 
+COUNTRY_SAME = {"US": "US", "USA": "US", "UNITED STATES": "US", "CA": "CA", "CANADA": "CA", "GB": "GB", "UK": "GB",
+                "UNITED KINGDOM": "GB"}
+
+
+def country_code(text):
+    """'USA', 'United States', 'US' -> 'US'; '' or None -> None. Added after L2 (PLAN.md A8)."""
+    t = " ".join(str(text or "").split()).upper()
+    return COUNTRY_SAME.get(t, t) or None
+
+
+def approved_country(location_text):
+    """'New York, NY; Toronto (US)' -> 'US': the country tag the approved location carries, if any."""
+    text = str(location_text or "").rstrip()
+    if text.endswith(")") and "(" in text:
+        tail = text.rsplit("(", 1)[1].rstrip(") ")
+        if tail.upper() in COUNTRY_TAGS:
+            return country_code(tail)
+    return None
+
+
 class Checker:
     def __init__(self, allowed_hosts, get=fetch):
         self.allowed = set(allowed_hosts)
@@ -113,6 +133,14 @@ class Checker:
             missing = [p for p in places(item.get("location")) if p not in shown]
             if missing:
                 diffs.append(f"location parts {missing} are no longer shown (now {sorted(shown)})")
+            # added after L2 (PLAN.md A8): the country tag is not part of the places above, so compare it on its own
+            if system == "lever":
+                now_country = country_code(job.get("country"))
+            else:
+                now_country = country_code(((job.get("address") or {}).get("postalAddress") or {}).get("addressCountry"))
+            was = approved_country(item.get("location"))
+            if was and now_country and now_country != was:
+                diffs.append(f"country now {now_country}, approved {was}")
         return diffs
 
     def one(self, item):
