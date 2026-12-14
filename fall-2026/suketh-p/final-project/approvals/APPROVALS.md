@@ -112,3 +112,23 @@ Every live step and every gate decision needs the student's approval, given in t
 - No false exclusions, and every accepted quote was found again in the saved postings.
 - Report: `eval/DEV-1.md`; its console: `evidence/live/2026-12-14-dev-2-score-console.txt`.
 - Under this approval's terms, any further run, including one after a prompt change, needs a new approval.
+
+## 2026-12-14 · D2: the second development run, 2026-12-14-dev-3
+
+**Asked.** Development run request D2 ([REQUEST-D2.md](REQUEST-D2.md)) was committed at 14:41 EST as `695616b9`. It follows the two fixes the student chose with "Yes, make both": prompt fp-2 and the code check, both in `428c76e9`. Claude Code's next message reported both fixes, the offline recheck of dev-2, and its own reading of the case where Alex meets a line marked preferred without rule 3's words. It ended: "Do you approve run D2? Under run ID `2026-12-14-dev-3`, Claude Opus 5.5 would read the 30 development postings with the new prompt fp-2, using at most 119 calls and no lookups, before 7 pm ET today. I'd score the results against your committed labels into `eval/DEV-2.md`. Please answer in your own words, because I'll commit them exactly as you write them."
+
+**The student's reply**, received by 15:59 EST on 2026-12-14, word for word:
+
+> yes proceed with the run
+
+**What the reply covers.**
+- The reply is a yes to the question above, so it covers the one run that question names: run ID `2026-12-14-dev-3`, the 30 development postings, Claude Opus 5.5, prompt fp-2 (`01eada6c…`), at most 119 calls, no lookups, before 7 pm Eastern on 2026-12-14. The command is `--approve 2026-12-14-dev-3:119`, with no `--lookups` (it defaults to 0).
+- Scoring against the committed labels (`labels/labels.tsv`, `8d8d0366`) into `eval/DEV-2.md`.
+- 31 calls already stand on the UTC day 2026-12-14: D1's failed call and dev-2's 30. With the day cap of 150, 119 is the most that day leaves.
+- No code or prompt has changed since `428c76e9`. The commits since then add the prompt log, an offline recheck script and the request.
+- It does not cover any of these:
+  - another run, including a resume or a rerun;
+  - a further prompt change;
+  - the held-out postings;
+  - any lookup.
+- It does not answer Claude Code's reading given in the same message: when Alex meets a line marked preferred without rule 3's words, the posting is not sent to a person for that line (`CONTRACT.md`). That reading stays Claude Code's until the student rules on it.
