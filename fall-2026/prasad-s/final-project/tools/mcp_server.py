@@ -1,8 +1,10 @@
-"""JS3 MCP tool server: FILTER v2 offered to Claude as one tool, score_posting (JS3 brief, Chapter 8).
+"""WorthLoop's MCP server: FILTER v2 and the approval gate's read-only status, offered to Claude as four
+tools (JS3 brief, Chapter 8; FINAL_CONTRACT.md §2 and its 2026-12-14 amendments; APPROVAL.md §3, the MCP
+boundary). Its server name is "worthloop".
 
 Written from scratch: JSON-RPC 2.0 over stdio, one JSON message per line on
 stdin and on stdout, standard library only, no MCP SDK. A client starts it
-from the JS3 folder and talks to it until it closes stdin:
+from the project folder and talks to it until it closes stdin:
 
     python3.13 tools/mcp_server.py
 
@@ -21,7 +23,10 @@ resultType, ttlMs and cacheScope. Bad tool arguments are a tool result with
 isError true, as 2025-11-25 clarified; an unknown tool or a malformed request
 is a JSON-RPC error (-32602).
 
-The tool judges one posting from the frozen corpus (FILTER.md §3), loaded
+The four tools, and nothing else: no approve, refuse, defer or withdraw tool. Approval happens only
+through tools/approve.py on the command line, which this module never imports, directly or not.
+
+score_posting judges one posting from the frozen corpus (FILTER.md §3), loaded
 once per server start, at the first call, through tools/filter_run.py's
 checked loading: the SHA-256 check against vault/corpus_manifest.tsv,
 agent/adapters.py, the latest copy per posting. It judges with FILTER v2
@@ -35,9 +40,39 @@ vault/final_heldout_ids.tsv or vault/js3_heldout_ids_v2.tsv is refused
 before anything is looked up (SEAL.md). No refusal or error message repeats
 anything the client sent.
 
-It reads only the corpus files, the manifest, the two sealed id files and
-resume_persona.json; it writes only its transcript; it makes no network
-request. Every line received and every line sent, unaltered (without its line
+check_approval gives one proposal's status, one of six words, read-only, through tools/gate.py's
+read-only functions (fingerprint, parse, read_approvals, find_approval, evaluate):
+  not_found  no regular file by that name directly in proposals/;
+  approved / refused / deferred / escalated
+             when approvals.tsv holds an approved line for the file: the answer tools/approve.py check
+             gives (gate.evaluate in mode "check", on the file's bytes), with "counts" as approved, but
+             nothing is appended; otherwise the last decision line for the file's name and its current
+             bytes written by tools/approve.py approve or refuse (a line with an approver; the lines
+             check appends carry none);
+  pending    the proposal exists and no decision names it as it is now.
+list_proposals gives every proposal's file name and status, and how many were withheld, nothing
+more. request_shortlist records that Claude asks for one proposal to be considered: it creates
+exactly one new file, requests/request_<proposal stem>_<first 12 hex of the fingerprint>.json,
+holding {"proposal", "fingerprint", "reason", "time"} (the fingerprint of the file when Claude
+asked, Claude's stated reason, the system clock's UTC time), create-only ("x"), refusing rather
+than overwriting. A request is not a decision: it approves, refuses or defers nothing.
+
+A proposal carrying a posting in a sealed set (the same sets score_posting refuses), or one
+tools/gate.py cannot parse and so cannot be checked, is withheld: left out of list_proposals
+(counted only), and refused by check_approval and request_shortlist, never with its id. A name
+that is not a bare .md file name is refused as bad arguments; a request naming no existing
+proposal is refused and writes nothing.
+
+A session (one server start) answers at most 100 tools/call requests (CALL_LIMIT), any tool, an
+unknown one or bad arguments included; every later call gets the one fixed CALL_LIMIT_REFUSAL as
+a tool result with isError true. The transcript holds every call, so the count can be recomputed
+from it. initialize, ping and tools/list do not count.
+
+It reads the corpus files, the manifest, the two sealed id files, resume_persona.json, and for
+the gate tools proposals/, approvals.tsv, proposals/approved/, the scope files a proposal names and
+state/; it writes only its transcript and request files under requests/; it never writes
+approvals.tsv, proposals/ or outbox/; it makes no network request. Every line received and every
+line sent, unaltered (without its line
 break), is appended to transcripts/mcp_server_<UTC of start>.jsonl as
 {"utc", "direction", "line"}; each start gets a new file, never an old one.
 Nothing but protocol messages ever goes to stdout: while the server runs,
@@ -58,10 +93,25 @@ if str(_JS3) not in sys.path:
 
 from agent import filter as filter_v1  # noqa: E402
 from tools import filter_run, seal_draw  # noqa: E402
+from tools import gate  # noqa: E402  read-only functions only (FINAL_CONTRACT.md §2, F4); never tools.approve
 
 SUPPORTED_VERSIONS = ("2025-11-25", "2025-06-18", "2024-11-05")  # newest first; why: the module docstring
-SERVER_INFO = {"name": "js3-filter-tool-score", "version": "1.0.0"}
+SERVER_INFO = {"name": "worthloop", "version": "2.0.0"}
 TOOL_NAME = "score_posting"
+GATE_TOOL_NAMES = ("check_approval", "list_proposals", "request_shortlist")
+TOOL_NAMES = (TOOL_NAME,) + GATE_TOOL_NAMES
+UNKNOWN_TOOL = "Unknown tool: this server's tools are " + ", ".join(TOOL_NAMES)
+STATUSES = ("approved", "refused", "deferred", "escalated", "pending", "not_found")  # FINAL_CONTRACT.md §2
+CALL_LIMIT = 100  # tools/call requests per session (FINAL_CONTRACT.md §2)
+CALL_LIMIT_REFUSAL = (f"refused: this session's limit of {CALL_LIMIT} tool calls is used up (FINAL_CONTRACT.md §2); "
+                      f"start a new session")
+PROPOSALS_DIR = "proposals"
+REQUESTS_DIR = "requests"
+REASON_MAX = 1000
+WITHHELD = ("withheld: this proposal carries a posting in a sealed set (SEAL.md), or cannot be read to check; "
+            "the MCP server never returns it")
+REQUEST_NOTE = ("A request is not a decision: nothing is approved, refused or deferred until Prasad runs "
+                "tools/approve.py on this proposal.")
 OPTIONS = filter_v1.V2_OPTIONS  # FILTER.md v2: F6 (v2), F9, F10
 TRANSCRIPT_DIR = "transcripts"
 CONDITIONS = ("C1", "C2", "C3", "C4")
@@ -88,7 +138,7 @@ class ProtocolError(Exception):
 
 
 def tool_definition(boards):
-    """The one tool. boards: the corpus's board keys (the four of FILTER.md §3 in the real corpus)."""
+    """score_posting. boards: the corpus's board keys (the four of FILTER.md §3 in the real corpus)."""
     return {
         "name": TOOL_NAME,
         "description": ("Judge one job posting from the frozen JS3 corpus (FILTER.md §3) with FILTER v2: C1 title, "
@@ -108,6 +158,41 @@ def tool_definition(boards):
             "additionalProperties": False,
         },
     }
+
+
+_PROPOSAL_ARG = {"type": "string", "description": "A proposal's file name, as list_proposals shows it."}
+
+
+def gate_tool_definitions():
+    """The three gate tools: status read-only, and a request that decides nothing."""
+    return [
+        {
+            "name": "check_approval",
+            "description": ("The status of one proposal in proposals/: approved, refused, deferred, escalated, pending "
+                            "(no decision yet) or not_found. The same answer tools/approve.py check gives where an "
+                            "approval exists, otherwise the last decision recorded. Writes nothing. A proposal with "
+                            "a sealed posting is withheld."),
+            "inputSchema": {"type": "object", "properties": {"proposal": _PROPOSAL_ARG},
+                            "required": ["proposal"], "additionalProperties": False},
+        },
+        {
+            "name": "list_proposals",
+            "description": ("Every proposal's file name and status, and how many proposals were withheld because "
+                            "they carry a sealed posting. No proposal text. Writes nothing."),
+            "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        },
+        {
+            "name": "request_shortlist",
+            "description": ("Ask Prasad to consider one existing proposal: writes one new request file under requests/ "
+                            "with the proposal's name, its fingerprint now, your reason and the time. A request is "
+                            "not a decision: only Prasad's approval on the command line makes anything count."),
+            "inputSchema": {"type": "object",
+                            "properties": {"proposal": _PROPOSAL_ARG,
+                                           "reason": {"type": "string", "minLength": 1, "maxLength": REASON_MAX,
+                                                      "description": "Why you ask, in your words."}},
+                            "required": ["proposal", "reason"], "additionalProperties": False},
+        },
+    ]
 
 
 def reasons(record):
@@ -203,6 +288,137 @@ class Scorer:
         return result_of(filter_v1.judge(posting, persona, OPTIONS))
 
 
+def _bare_md_name(name):
+    """A file name list_proposals could show: one path segment, ending .md, not hidden."""
+    return (isinstance(name, str) and name.endswith(".md") and len(name) > 3 and len(name) <= 255
+            and not name.startswith(".") and not any(ch in name for ch in "/\\\x00"))
+
+
+class Gate:
+    """check_approval, list_proposals and request_shortlist. Reads through tools/gate.py's read-only functions;
+    its one write is a new request file under requests/."""
+
+    def __init__(self, root, sealed, clock):
+        self.root = Path(root)
+        self.sealed = sealed  # Scorer.sealed: the final's set and JS3's held-out set, ranks recomputed
+        self.clock = clock
+
+    # ------------------------------------------------ reading
+
+    def _proposals(self):
+        folder = self.root / PROPOSALS_DIR
+        return folder if folder.is_dir() and not folder.is_symlink() else None
+
+    def _file(self, name):
+        """The proposal's path when name is a regular file directly in proposals/, else None."""
+        folder = self._proposals()
+        if folder is None:
+            return None
+        path = folder / name
+        return path if path.is_file() and not path.is_symlink() else None
+
+    def _withheld(self, raw):
+        """True when the proposal carries a sealed posting, or cannot be parsed and so cannot be checked."""
+        try:
+            sealed = self.sealed()
+        except filter_run.FilterRunError as exc:
+            raise ToolRefusal("cannot read the sealed sets, so no proposal is shown: " + str(exc)) from exc
+        try:
+            proposal = gate.parse(raw)
+        except gate.FormatError:
+            return True
+        return any((p.board, p.posting_id) in sealed for p in proposal.postings)
+
+    def _lines(self):
+        try:
+            return gate.read_approvals(self.root)
+        except gate.RecordError as exc:
+            raise ToolRefusal(f"cannot read {gate.APPROVALS_FILE}: {exc}") from exc
+
+    def status(self, name, raw):
+        """approved, refused, deferred, escalated or pending, for these exact bytes of proposals/<name>."""
+        lines = self._lines()
+        if gate.find_approval(lines, name) is not None:
+            try:  # what tools/approve.py check computes, on the same bytes; nothing is appended here
+                verdict = gate.evaluate(self.root, self.root / PROPOSALS_DIR / name, self.clock(), mode="check",
+                                        data=raw)
+            except gate.RecordError as exc:
+                raise ToolRefusal(f"cannot read {gate.APPROVALS_FILE}: {exc}") from exc
+            return "approved" if verdict.outcome == "counts" else verdict.outcome
+        digest = gate.fingerprint(raw)
+        for line in reversed(lines):  # the last decision by approve or refuse; check's own lines have no approver
+            if (line.proposal == name and line.approver and line.fingerprint == digest
+                    and line.event in ("refused", "deferred", "escalated")):
+                return line.event
+        return "pending"
+
+    # ------------------------------------------------ the tools
+
+    @staticmethod
+    def _arguments(arguments, names):
+        if set(arguments) != set(names):
+            raise ToolRefusal("bad arguments: exactly " + (", ".join(names) or "no arguments") + " expected")
+        if any(not isinstance(arguments[n], str) for n in names):
+            raise ToolRefusal("bad arguments: every argument must be a string")
+        if "proposal" in names and not _bare_md_name(arguments["proposal"]):
+            raise ToolRefusal("bad arguments: proposal must be a file name from list_proposals, ending .md")
+
+    def check_approval(self, arguments):
+        self._arguments(arguments, ("proposal",))
+        name = arguments["proposal"]
+        path = self._file(name)
+        if path is None:
+            return {"status": "not_found"}  # the name is not repeated
+        raw = path.read_bytes()
+        if self._withheld(raw):
+            raise ToolRefusal(WITHHELD)
+        return {"proposal": name, "status": self.status(name, raw)}
+
+    def list_proposals(self, arguments):
+        self._arguments(arguments, ())
+        folder = self._proposals()
+        shown, withheld = [], 0
+        for path in sorted(folder.iterdir(), key=lambda p: p.name) if folder is not None else ():
+            if not (_bare_md_name(path.name) and path.is_file() and not path.is_symlink()):
+                continue
+            raw = path.read_bytes()
+            if self._withheld(raw):
+                withheld += 1
+                continue
+            shown.append({"name": path.name, "status": self.status(path.name, raw)})
+        return {"proposals": shown, "withheld": withheld}
+
+    def request_shortlist(self, arguments):
+        self._arguments(arguments, ("proposal", "reason"))
+        name, reason = arguments["proposal"], arguments["reason"]
+        if not reason.strip() or len(reason) > REASON_MAX:
+            raise ToolRefusal(f"bad arguments: reason must be 1 to {REASON_MAX} characters, not only spaces")
+        path = self._file(name)
+        if path is None:
+            raise ToolRefusal("refused: no proposal by that name in proposals/; no request written")
+        raw = path.read_bytes()
+        if self._withheld(raw):
+            raise ToolRefusal("refused: this proposal carries a posting in a sealed set (SEAL.md), or cannot be read "
+                              "to check; no request written")
+        digest = gate.fingerprint(raw)
+        status = self.status(name, raw)
+        folder = self.root / REQUESTS_DIR
+        if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
+            raise ToolRefusal(f"refused: {REQUESTS_DIR}/ is not a plain folder; no request written")
+        folder.mkdir(exist_ok=True)
+        file_name = f"request_{name[:-3]}_{digest[:12]}.json"
+        record = {"proposal": name, "fingerprint": digest, "reason": reason,
+                  "time": self.clock().astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+        try:
+            with open(folder / file_name, "x", encoding="utf-8") as handle:  # "x": create-only, never overwrite
+                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+        except FileExistsError as exc:
+            raise ToolRefusal(f"refused: {REQUESTS_DIR}/{file_name} already exists, a request for this proposal as it "
+                              f"is now; nothing overwritten") from exc
+        return {"request": f"{REQUESTS_DIR}/{file_name}", "proposal": name, "fingerprint": digest, "status": status,
+                "note": REQUEST_NOTE}
+
+
 def _error(request_id, code, message):
     return {"jsonrpc": "2.0", "id": request_id, "error": {"code": code, "message": message}}
 
@@ -215,8 +431,10 @@ def _valid_id(value):
 class Server:
     """The JSON-RPC side: one received line in, the responses to send out (none, or one)."""
 
-    def __init__(self, root, corpus):
+    def __init__(self, root, corpus, clock=None):
         self.scorer = Scorer(root, corpus)
+        self.gate = Gate(root, self.scorer.sealed, clock or (lambda: datetime.now(timezone.utc)))
+        self.calls = 0  # tools/call requests this session (CALL_LIMIT)
         self.initialized = False  # notifications/initialized seen; informational, requests are not held back
 
     def handle(self, line):
@@ -272,18 +490,21 @@ class Server:
         if method == "ping":
             return {}
         if method == "tools/list":
-            return {"tools": [tool_definition(self.scorer.boards)]}
+            return {"tools": [tool_definition(self.scorer.boards)] + gate_tool_definitions()}
         if method == "tools/call":
+            self.calls += 1  # every tools/call counts, whatever it names (FINAL_CONTRACT.md §2)
+            if self.calls > CALL_LIMIT:
+                return {"content": [{"type": "text", "text": CALL_LIMIT_REFUSAL}], "isError": True}
             name = params.get("name")
             if not isinstance(name, str):
                 raise ProtocolError(INVALID_PARAMS, "Invalid params: tools/call needs a tool name")
-            if name != TOOL_NAME:
-                raise ProtocolError(INVALID_PARAMS, f"Unknown tool: this server has one tool, {TOOL_NAME}")
+            if name not in TOOL_NAMES:
+                raise ProtocolError(INVALID_PARAMS, UNKNOWN_TOOL)
             arguments = params.get("arguments", {})
             if not isinstance(arguments, dict):
                 raise ProtocolError(INVALID_PARAMS, "Invalid params: tools/call arguments must be an object")
             try:
-                answer = self.scorer.score(arguments)
+                answer = self.scorer.score(arguments) if name == TOOL_NAME else getattr(self.gate, name)(arguments)
             except ToolRefusal as refusal:
                 return {"content": [{"type": "text", "text": str(refusal)}], "isError": True}
             return {"content": [{"type": "text", "text": json.dumps(answer, ensure_ascii=False)}], "isError": False}
@@ -336,18 +557,20 @@ def serve(server, transcript, stdin, stdout):
                 return  # the client has gone
 
 
-def main(argv=None, root=_JS3, corpus=seal_draw.CORPUS, stdin=None, stdout=None, stderr=None, now=None):
+def main(argv=None, root=_JS3, corpus=seal_draw.CORPUS, stdin=None, stdout=None, stderr=None, now=None, clock=None):
+    """now: the session's start, which names the transcript; clock: the gate tools' current time (tests pass one)."""
     stderr = stderr or sys.stderr
     protocol_out = stdout or sys.stdout.buffer
     saved = sys.stdout
     sys.stdout = stderr  # nothing but protocol ever reaches the real stdout, not even a stray print or --help
     try:
         argparse.ArgumentParser(prog="mcp_server.py",
-                                description="FILTER v2 as an MCP tool over stdio (JS3).").parse_args(argv)
+                                description="WorthLoop's MCP server over stdio: FILTER v2 and the approval gate's "
+                                            "read-only status; no approval.").parse_args(argv)
         transcript = Transcript(root, now or datetime.now(timezone.utc))
-        stderr.write(f"js3 MCP server: tool {TOOL_NAME} (FILTER v2); transcript {transcript.path}\n")
+        stderr.write(f"worthloop MCP server: tools {', '.join(TOOL_NAMES)}; transcript {transcript.path}\n")
         try:
-            serve(Server(root, corpus), transcript, stdin or sys.stdin.buffer, protocol_out)
+            serve(Server(root, corpus, clock), transcript, stdin or sys.stdin.buffer, protocol_out)
         finally:
             transcript.close()
     finally:

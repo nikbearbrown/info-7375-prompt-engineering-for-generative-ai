@@ -125,7 +125,7 @@ class TestInitialize(Case):
         (response,), _ = self.converse(init(7))
         self.assertEqual(response, {"jsonrpc": "2.0", "id": 7, "result": {
             "protocolVersion": "2025-11-25", "capabilities": {"tools": {}},
-            "serverInfo": {"name": "js3-filter-tool-score", "version": "1.0.0"}}})
+            "serverInfo": {"name": "worthloop", "version": "2.0.0"}}})
         self.assertEqual(mcp_server.SUPPORTED_VERSIONS, ("2025-11-25", "2025-06-18", "2024-11-05"))
 
     def test_no_protocol_version_is_invalid_params(self):
@@ -151,9 +151,11 @@ class TestNotificationsAndPing(Case):
 # ---------------------------------------------------------------- tools/list
 
 class TestToolsList(Case):
-    def test_exactly_one_tool_with_this_schema(self):
+    def test_score_posting_keeps_its_schema_among_the_four_tools(self):
         (_, response), _ = self.converse(init(), rpc(2, "tools/list"))
-        (tool,) = response["result"]["tools"]
+        self.assertEqual([t["name"] for t in response["result"]["tools"]],
+                         ["score_posting", "check_approval", "list_proposals", "request_shortlist"])
+        tool = next(t for t in response["result"]["tools"] if t["name"] == "score_posting")
         self.assertEqual(set(response["result"]), {"tools"})
         self.assertEqual(set(tool), {"name", "description", "inputSchema"})
         self.assertEqual(tool["name"], "score_posting")
@@ -487,7 +489,7 @@ class TestClient(Case):
         code, out, err = self.client("--out", str(path), "--call", "score_posting", "--args", arguments, "--",
                                      *server_command(self.fx.root, self.fx.corpus))
         self.assertEqual(code, 0, err)
-        self.assertIn("server: js3-filter-tool-score 1.0.0 (protocol 2025-11-25)\n", out)
+        self.assertIn("server: worthloop 2.0.0 (protocol 2025-11-25)\n", out)
         self.assertIn('"name": "score_posting"', out)
         result = json.loads(out.split("result of score_posting:\n", 1)[1])
         self.assertFalse(result["isError"])

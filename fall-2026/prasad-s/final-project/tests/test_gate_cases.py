@@ -897,7 +897,10 @@ class F_Permissions(GateCase):
 
 PROJECT = support.JS1
 GATE_TOOLS = ("tools.gate", "tools.approve", "tools.propose")
-MCP_SERVER_SHA256 = "df5649eef66738a6aad6fc13c9fd7f3ef173fe848e95c76fc8d7ea0c026ac3ed"  # JS4's copy, b4c0aa4d
+# Build 2, 2026-12-14: the server gained check_approval, list_proposals and request_shortlist (read-only gate
+# functions plus create-only request files) and a 100-call session limit, and was renamed worthloop
+# (FINAL_CONTRACT.md §2). Was "df5649eef66738a6aad6fc13c9fd7f3ef173fe848e95c76fc8d7ea0c026ac3ed", JS4's copy, b4c0aa4d.
+MCP_SERVER_SHA256 = "7dcc088269cc870459e4cf5834549f2d49d9b2a7879a73306c92385e23cf289e"
 
 
 def module_imports():
@@ -947,16 +950,19 @@ class F_Imports(unittest.TestCase):
             with self.subTest(tool=tool):
                 self.assertNotIn("agent.policy", reach(graph, tool))
         self.assertNotIn("tools.approve", reach(graph, "tools.mcp_server"))
+        self.assertNotIn("tools.propose", reach(graph, "tools.mcp_server"))
         self.assertEqual(gate.fingerprint((PROJECT / "tools" / "mcp_server.py").read_bytes()), MCP_SERVER_SHA256)
 
 
 class F_McpServer(test_mcp.Case):
-    def test_F5_the_mcp_server_lists_score_posting_only_and_has_no_approve(self):
+    def test_F5_the_mcp_server_lists_four_tools_and_has_no_approve(self):
         responses, _ = self.converse(test_mcp.init(), test_mcp.rpc(2, "tools/list"),
                                      test_mcp.call(3, {}, name="approve"))
-        self.assertEqual([tool["name"] for tool in responses[1]["result"]["tools"]], ["score_posting"])
+        self.assertEqual([tool["name"] for tool in responses[1]["result"]["tools"]],
+                         ["score_posting", "check_approval", "list_proposals", "request_shortlist"])
         self.assertIn("error", responses[2])
-        self.assertEqual(responses[2]["error"]["message"], "Unknown tool: this server has one tool, score_posting")
+        self.assertEqual(responses[2]["error"]["message"], "Unknown tool: this server's tools are score_posting, "
+                                                           "check_approval, list_proposals, request_shortlist")
         self.assertFalse((Path(self.fx.root) / gate.APPROVALS_FILE).exists())
 
 
