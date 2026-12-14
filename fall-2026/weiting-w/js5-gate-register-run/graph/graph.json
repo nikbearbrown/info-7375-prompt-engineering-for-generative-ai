@@ -1,10 +1,9 @@
 {
-  "claims": 19,
+  "claims": 18,
   "supported": 17,
-  "orphans": 2,
+  "orphans": 1,
   "orphan_ids": [
-    "C8",
-    "C19"
+    "C8"
   ],
   "judgements_not_supportable_by_evidence": [
     "C16",
@@ -466,30 +465,6 @@
       "supported": true,
       "orphan": false,
       "note": "The absence of code is not a control. Marked stated-by-me rather than measured because a grep that finds nothing proves nothing about what a future commit may add."
-    },
-    {
-      "id": "C19",
-      "claim": "Because every proposal has to pass the gate, no posting outside the persona's locations can reach a reviewer.",
-      "kind": "measured",
-      "asserted_in": "nowhere yet - written here first to see whether it would hold",
-      "evidence_count": 2,
-      "checks": [
-        {
-          "file": "approval/gate.py",
-          "must_contain": "locations_ok",
-          "ok": false,
-          "why": "the file does not contain that string"
-        },
-        {
-          "file": "tests/test_gate.py",
-          "must_contain": "location outside locations_ok is refused",
-          "ok": false,
-          "why": "the file does not contain that string"
-        }
-      ],
-      "supported": false,
-      "orphan": true,
-      "note": "This is the sentence I wanted to write in the README, because it is the sentence that would make the gate sound like it solved the problem the evaluation set found. It is checked here before being written anywhere, and the checker is about to say what is wrong with it."
     },
     {
       "id": "C18",

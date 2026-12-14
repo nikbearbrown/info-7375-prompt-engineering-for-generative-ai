@@ -111,6 +111,20 @@ def main() -> int:
                           f"`{c['must_contain'][:90]}` — {c['why']}")
             md.append("")
 
+    removed = data.get("removed_claims", [])
+    if removed:
+        md += ["", "## Claims removed", "",
+               "A claim the checker could not support and that was taken out rather "
+               "than softened. It is recorded here, not deleted, because a graph with "
+               "no memory of what it rejected cannot show that it rejects anything.",
+               ""]
+        for r in removed:
+            md += [f"### {r['id']} (removed {r['removed_on']}) — \"{r['claim']}\"",
+                   "",
+                   f"- **why it went:** {r['why']}",
+                   f"- **what replaced it:** {r['what_replaced_it']}",
+                   ""]
+
     md += ["", "## The judgements, and why they are marked", ""]
     for r in judgements:
         md += [f"- **{r['id']}**: {r['claim']}",

@@ -2,9 +2,9 @@
 
 Produced by `python3 -m graph.check_claims`. For each claim the checker opens every file the claim names and looks for the exact string the claim says is there. A link is a claim, so nothing here is taken on the strength of a path existing.
 
-- claims: **19**
+- claims: **18**
 - supported: **17**
-- **orphans: 2** — C8, C19
+- **orphans: 1** — C8
 - judgements that evidence cannot support (`stated-by-me`): **2** — C16, C17
 
 | id | kind | claim | evidence | status |
@@ -26,7 +26,6 @@ Produced by `python3 -m graph.check_claims`. For each claim the checker opens ev
 | C15 | `measured` | 23 of the 163 postings live on 2026-10-31 were gone by 2026-11-11. | 2 file(s) | supported |
 | C16 | `stated-by-me` | The gate cannot authenticate its approver: it checks that a name on the allow-list was typed, not who typed it. | 2 file(s) | supported |
 | C17 | `stated-by-me` | Nothing in this folder can apply, email, message or log in, because no such code exists. | 1 file(s) | supported |
-| C19 | `measured` | Because every proposal has to pass the gate, no posting outside the persona's locations can reach a reviewer. | 2 file(s) | **ORPHAN** |
 | C18 | `measured` | JS4's run of the same pipeline produced 3,210 claims over 452 postings and 6 checks. | 1 file(s) | supported |
 
 ## Orphans in detail
@@ -37,10 +36,15 @@ Produced by `python3 -m graph.check_claims`. For each claim the checker opens ev
 - ok `tests/test_gate.py` — looking for `test_the_controlled_failure_a_location_change_passes_p4_and_fails_p5` — found
 - **FAILED** `reports/controlled-failure.md` — looking for `R-BYTES` — file does not exist
 
-### C19 — Because every proposal has to pass the gate, no posting outside the persona's locations can reach a reviewer.
 
-- **FAILED** `approval/gate.py` — looking for `locations_ok` — the file does not contain that string
-- **FAILED** `tests/test_gate.py` — looking for `location outside locations_ok is refused` — the file does not contain that string
+## Claims removed
+
+A claim the checker could not support and that was taken out rather than softened. It is recorded here, not deleted, because a graph with no memory of what it rejected cannot show that it rejects anything.
+
+### C19 (removed 2026-12-13) — "Because every proposal has to pass the gate, no posting outside the persona's locations can reach a reviewer."
+
+- **why it went:** The checker found no evidence for it and there is none to find. approval/gate.py contains no location check and no test asserts one, because the gate's job is to bind an approval to a proposal, not to judge the proposal's contents. APPROVAL.md section 7 already said so in the commit before any gate code existed. Removed rather than rewritten, and never asserted in any document, because the honest version of this sentence is the opposite of what it says: the gate is exactly the thing that does NOT stop a Stockholm posting reaching a reviewer, which is why the decision is to narrow the proposal rather than to trust the gate.
+- **what replaced it:** Nothing. There is no weaker version of this claim that is both true and worth making.
 
 
 ## The judgements, and why they are marked
