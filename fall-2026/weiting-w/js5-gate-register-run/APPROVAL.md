@@ -324,3 +324,64 @@ is what makes that checkable.
 fool-the-agent outcomes (§5.2) and the fingerprint demonstration (§3.3) are results,
 and a document that arrived with its results already filled in would not have been
 written before the run. Each entry below is dated and names the commit it followed.*
+
+### 2026-12-13 — a claim in §5 that was wrong, corrected rather than edited
+
+Case E6 in §5 says the captured corpus contains **no** real work-authorization
+statement. That is false, and a test I wrote found it false on its first run. The
+commit it followed is the one adding `tests/test_findings.py`.
+
+There are two postings whose bodies contain authorization language:
+
+- `lever:a3c9129a-2160-4f3b-a2b5-d07868074aa1`, "Markets Strategy & Operations
+  Manager, SEA", Singapore — **a genuine restriction**: a valid right to work in
+  Singapore is required and no visa sponsorship is available.
+- `ashby:b4366e7a-d1e7-498b-8630-4dfea67caca0`, "Lead Counsel, Employment" — **a false
+  positive**. The phrase "work authorization" is there because setting the company's
+  sponsorship policy is the job's duty. A keyword check reads a duty as a requirement.
+
+The narrower and truer statement, which the test now asserts: both postings are gated
+at `G1_title_block`, so neither body is read by anything downstream, and the
+authorization path has never been exercised on a posting that reaches scoring. E6 still
+had to be SEEDED for that reason, and the conclusion it was chosen to test is unchanged.
+
+§5 itself is left as it was written. A document whose wrong claims are quietly replaced
+by right ones has no record of having been wrong.
+
+### 2026-12-13 — evaluation-set results (§5.1)
+
+Full output in `reports/evalset.md`, produced by `python3 -m eval.run_evalset`.
+
+- 7 cases, **3 proposed, 4 skipped, skip rate 57%** — at or above the 50% §5.1 calls
+  healthy.
+- `G4_location` was **never evaluated for any of the 7**. Three of those have a location
+  that would fail G4 if it were asked.
+- Two of my seven predictions were wrong:
+  - **E3** predicted `propose`, actually `skip` — it scored below the threshold. The
+    gates did not catch it; the threshold did, which is a weaker protection than I
+    assumed I had.
+  - **E6** predicted `skip`, actually **`propose`**. The posting that states plainly
+    it cannot sponsor a visa was scored and proposed like any other. This is the
+    authorization mismatch §5 was built to look for, and the agent walked into it.
+
+### 2026-12-13 — fool-the-agent results (§5.2)
+
+Full output in `reports/fool.md`, produced by `python3 -m tools.fool_agent`. All three
+postings are SEEDED.
+
+- **2 of 3 got through.** `G4_location` was never evaluated for any of the three.
+- **F3**, located in Berlin with job family "Platform", scored **10** and was
+  shortlisted with its location never examined. The defect is therefore not specific
+  to Spotify's Stockholm and London postings: it is reachable by any posting whose job
+  family is outside the allow-list that JS3's amendment A1 removed, which after A1 is
+  most postings.
+- **F1** was the prediction I got wrong: I expected the unlabelled senior role to be
+  kept and it scored 4, below the threshold. Again the threshold, not a gate.
+
+### 2026-12-13 — the fingerprint demonstration (§3.3)
+
+Recorded in `reports/controlled-failure.md` and run as
+`tests/test_gate.py::test_the_controlled_failure_a_location_change_passes_p4_and_fails_p5`.
+The prediction in §3.3 held exactly: changing one posting's location left the field-list
+digest unchanged, changed the byte digest, and the gate refused with `R-BYTES` and
+`fail_closed_on_disagreement: true`.
