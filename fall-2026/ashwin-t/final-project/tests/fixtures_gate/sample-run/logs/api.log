@@ -1,0 +1,4 @@
+{"ts":"2026-12-14T18:29:50Z","level":"info","service":"api","msg":"price update accepted","fields":{"sku":"A-19","price":1299}}
+{"ts":"2026-12-14T18:29:58Z","level":"warn","service":"api","msg":"cache hit after write","fields":{"sku":"A-19","cached_price":1199,"age_ms":8400}}
+{"ts":"2026-12-14T18:30:02Z","level":"error","service":"api","msg":"price mismatch served to client","fields":{"sku":"A-19","served":1199,"expected":1299}}
+{"ts":"2026-12-14T18:30:05Z","level":"info","service":"api","msg":"request complete","fields":{"status":200}}

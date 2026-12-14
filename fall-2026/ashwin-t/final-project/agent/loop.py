@@ -1,0 +1,642 @@
+"""The investigation loop: observe -> decide -> act -> record -> stop.
+
+Three rules shape everything in this file.
+
+1. THE MODEL DOES NOT GET TO SAY THE RUN IS OVER.
+   A conclusion from the model is a *proposal to stop*, not a stop. It is
+   accepted only if `supported()` -- plain code, no model -- agrees that the
+   claims cite evidence this loop actually collected. If it does not agree,
+   the conclusion is rejected, the rejection is recorded, and the loop keeps
+   going. tests/test_loop.py::test_model_saying_done_does_not_stop_the_loop
+   is the proof.
+
+2. TWO BUDGETS, BOTH CHECKED BEFORE WORK, NOT AFTER.
+   A step budget and a time budget, each checked at the top of an iteration so
+   that the loop cannot overrun by one step while discovering it is over.
+
+3. STOP REASONS ARE A CLOSED SET.
+   Exactly the five in CONTRACT.md 2.5. `STOP_REASONS` below is that set and
+   the manifest is asserted against it before it is written.
+
+Determinism: `clock` and `now` are injected. Nothing here reads the wall clock
+unless the caller lets it, which is how the tests stay free of wall-clock
+dependence (non-negotiable 5).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import time
+
+from . import model as model_module
+from . import policy
+from . import tools as tools_pkg
+
+#: CONTRACT.md 2.5, verbatim and complete.
+STOP_REASONS = (
+    "supported",
+    "insufficient_evidence",
+    "step_budget",
+    "time_budget",
+    "tool_error",
+)
+
+#: CONTRACT.md 2.5 fixes the manifest keys and their order.
+MANIFEST_KEYS = (
+    "run_id",
+    "scenario_id",
+    "started_at",
+    "ended_at",
+    "model_adapter",
+    "runtime_model_calls",
+    "steps_used",
+    "step_budget",
+    "stop_reason",
+    "tool_calls",
+    "evidence_count",
+    "proposal_id",
+    "exit_code",
+)
+
+#: Run-folder file names the loop owns (docs/CONTRACT-CHANGES.md C-002).
+#: proposal.json and release.json are deliberately absent: the gate writes
+#: those, and the loop must never create them.
+DRAFT_FILE = "draft.json"
+CLAIMS_FILE = "claims.json"
+EVIDENCE_FILE = "evidence.json"
+STEPS_FILE = "steps.json"
+MANIFEST_FILE = "manifest.json"
+
+#: The proposal id the loop mints for a supported run.
+#:
+#: A run produces at most one draft, and evidence/runs/<run_id>/ namespaces it,
+#: so a fixed id is unambiguous *within* a run -- and gate.show falls back to
+#: this same literal when a draft omits the field, so the two modules agree.
+#: Across runs the id is not unique; `run_id` is the real namespace, and
+#: gate._latest_approval filters on run_id for exactly that reason.
+DRAFT_PROPOSAL_ID = "pr-0001"
+
+DEFAULT_STEP_BUDGET = 12
+DEFAULT_TIME_BUDGET_S = 60.0
+#: A conclusion backed by fewer records than this is not a conclusion, it is a
+#: guess. Two is the floor because a single record can only ever restate
+#: itself; a cause needs at least a symptom and a change.
+DEFAULT_MIN_EVIDENCE = 2
+#: How many tool errors a run tolerates before it gives up. One bad argument
+#: should cost a step and be recoverable; a tool that keeps failing means the
+#: run is not going to produce anything trustworthy.
+DEFAULT_MAX_TOOL_ERRORS = 2
+
+
+# ---------------------------------------------------------------------------
+# the honesty check: code decides whether a conclusion is supported
+# ---------------------------------------------------------------------------
+
+def supported(claims, evidence, min_evidence=DEFAULT_MIN_EVIDENCE):
+    """Is this conclusion backed by evidence THIS RUN actually read?
+
+    Returns (ok, reason). Pure, no model, no I/O.
+
+    Note what this does NOT do: it never judges whether the evidence means
+    what the claim says it means. That is `support_label`, and CONTRACT.md 2.2
+    says code must never set it. This function only answers the mechanical
+    question -- do the cited ids exist in what we collected -- which is the
+    one a program can answer honestly.
+    """
+    if not isinstance(claims, list) or not claims:
+        return False, "no claims"
+    known = {record["evidence_id"] for record in evidence}
+    if len(known) < min_evidence:
+        return False, "only %d evidence records; need %d" % (len(known), min_evidence)
+    for claim in claims:
+        if not isinstance(claim, dict) or not str(claim.get("text", "")).strip():
+            return False, "a claim has no text"
+        cites = claim.get("cites") or []
+        if not cites:
+            return False, "claim %s cites nothing" % claim.get("claim_id")
+        missing = [c for c in cites if c not in known]
+        if missing:
+            return False, "claim %s cites unknown evidence %s" % (
+                claim.get("claim_id"),
+                missing,
+            )
+    return True, None
+
+
+# ---------------------------------------------------------------------------
+# decide: parse one model reply
+# ---------------------------------------------------------------------------
+
+def parse_decision(text):
+    """Pull a decision object out of a model reply. Never raises.
+
+    Returns a dict; `{}` means "nothing usable in this reply", which the loop
+    treats as a wasted step rather than an error. Models wrap JSON in prose and
+    in ``` fences, so we scan for the first balanced top-level object instead of
+    demanding that the whole reply parse.
+    """
+    if not isinstance(text, str) or not text.strip():
+        return {}
+    try:
+        whole = json.loads(text)
+        if isinstance(whole, dict):
+            return whole
+    except ValueError:
+        pass
+    blob = _first_json_object(text)
+    if blob is None:
+        return {}
+    try:
+        parsed = json.loads(blob)
+    except ValueError:
+        return {}
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def _first_json_object(text):
+    """Return the first balanced {...} substring, ignoring braces in strings."""
+    start = None
+    depth = 0
+    in_string = False
+    escaped = False
+    for i, ch in enumerate(text):
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch == "{":
+            if depth == 0:
+                start = i
+            depth += 1
+        elif ch == "}":
+            if depth:
+                depth -= 1
+                if depth == 0 and start is not None:
+                    return text[start : i + 1]
+    return None
+
+
+# ---------------------------------------------------------------------------
+# observe: build the prompt
+# ---------------------------------------------------------------------------
+
+def build_prompt(scenario_id, evidence, journal, step, step_budget):
+    """Render the state of the investigation as a prompt.
+
+    The replay adapter ignores this entirely -- that is what makes replay
+    deterministic -- but it has to be real, because the `anthropic` adapter
+    reads it and because a prompt nobody can inspect is not reviewable.
+    """
+    lines = [
+        "You are TraceCase, investigating a failure in a demo service.",
+        "Scenario: %s" % scenario_id,
+        "Step %d of %d." % (step, step_budget),
+        "",
+        "You may call only these read-only tools; anything else is refused:",
+    ]
+    for name in policy.ALLOWED_TOOL_NAMES:
+        lines.append("  - %s: %s" % (name, policy.ALLOW_LIST[name]["summary"]))
+    lines += [
+        "",
+        "Reply with ONE JSON object, one of:",
+        '  {"thought": "...", "action": {"tool": "read_logs", "args": {...}}}',
+        '  {"thought": "...", "conclude": {"diagnosis": "...",',
+        '     "claims": [{"text": "...", "cites": ["ev-0001"]}],',
+        '     "action": {"name": "...", "target": "...", "params": {}}}}',
+        '  {"thought": "...", "abstain": {"reason": "..."}}',
+        "",
+        "Every claim must cite evidence_ids you have actually been shown.",
+        "A conclusion whose citations do not check out is rejected and you",
+        "keep investigating. Abstain if the evidence does not identify a cause.",
+        "",
+        "Evidence collected so far (%d records):" % len(evidence),
+    ]
+    if not evidence:
+        lines.append("  (none yet)")
+    for record in evidence:
+        content = record["content"]
+        if len(content) > 400:
+            content = content[:400] + "...[truncated for the prompt]"
+        lines.append(
+            "  %s %s %s %s"
+            % (
+                record["evidence_id"],
+                record["kind"],
+                json.dumps(record["locator"], sort_keys=True),
+                content,
+            )
+        )
+    lines += ["", "Journal:"]
+    for entry in journal[-6:]:
+        lines.append("  - " + entry)
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# the loop
+# ---------------------------------------------------------------------------
+
+def run(
+    run_dir,
+    scenario_id="unknown",
+    run_id=None,
+    adapter="replay",
+    transcript=None,
+    transcript_dir=None,
+    step_budget=DEFAULT_STEP_BUDGET,
+    time_budget_s=DEFAULT_TIME_BUDGET_S,
+    evidence_root="evidence",
+    min_evidence=DEFAULT_MIN_EVIDENCE,
+    max_tool_errors=DEFAULT_MAX_TOOL_ERRORS,
+    clock=None,
+    now=None,
+    write=True,
+    snapshot_sources=True,
+):
+    """Investigate one run folder and return its RunManifest dict.
+
+    run_dir       the service run folder described in CONTRACT.md 2.6
+    adapter       requested model adapter; model.resolve_adapter decides what
+                  actually runs, and the manifest records that, not this
+    clock         () -> float monotonic seconds, for the time budget
+    now           () -> "2026-12-14T18:30:00Z", for timestamps
+    write         False keeps the run entirely in memory (used by tests that
+                  are not exercising the manifest file)
+
+    The manifest is also written to
+    evidence/runs/<run_id>/manifest.json (CONTRACT.md 2.5), alongside
+    draft.json, claims.json, evidence.json and steps.json. The first three are
+    the hand-off to the gate and the checker, pinned by name in
+    docs/CONTRACT-CHANGES.md C-002; steps.json is this module's own audit
+    trail, because a run nobody can replay by eye is not auditable. draft.json
+    appears only when the run reached a supported conclusion. All of them live
+    under evidence/, as section 7 requires.
+    """
+    clock = clock or time.monotonic
+    now = now or tools_pkg.utc_now_iso
+
+    # The manifest must say which adapter RAN. Resolve once, up front, so that
+    # a missing key is visible in the manifest even if no call is ever made.
+    resolved_adapter, degrade_reason = model_module.resolve_adapter(adapter)
+    # Rewind replay so two runs in one process never share a cursor.
+    model_module.reset_replay()
+
+    started_at = now()
+    if not run_id:
+        run_id = "%s-%s" % (started_at.replace(":", "-"), resolved_adapter)
+
+    evidence = []
+    claims = []
+    tool_calls = []   # exactly CONTRACT.md 2.5 shape: tool, args, allowed, at
+    steps = []        # richer per-step journal, written beside the manifest
+    journal = []      # short strings fed back into the next prompt
+    diagnosis = None
+    proposed_action = None
+
+    runtime_model_calls = 0
+    steps_used = 0
+    refusals = 0
+    tool_errors = 0
+    stop_reason = None
+
+    if degrade_reason:
+        journal.append("model adapter degraded to replay: %s" % degrade_reason)
+
+    started_clock = clock()
+    while True:
+        # --- stop checks happen BEFORE the step is spent -------------------
+        if clock() - started_clock >= time_budget_s:
+            stop_reason = "time_budget"
+            break
+        if steps_used >= step_budget:
+            stop_reason = "step_budget"
+            break
+
+        steps_used += 1
+        step_record = {"step": steps_used, "at": now()}
+
+        # --- observe -------------------------------------------------------
+        prompt = build_prompt(scenario_id, evidence, journal, steps_used, step_budget)
+
+        # --- decide --------------------------------------------------------
+        reply = model_module.complete(
+            prompt,
+            adapter=adapter,
+            transcript=transcript,
+            transcript_dir=transcript_dir,
+        )
+        runtime_model_calls += reply.get("calls", 0)
+        decision = parse_decision(reply.get("text", ""))
+        step_record["thought"] = str(decision.get("thought", ""))[:500]
+
+        # --- act -----------------------------------------------------------
+        if isinstance(decision.get("action"), dict) and decision["action"].get("tool"):
+            name = decision["action"].get("tool")
+            args = decision["action"].get("args") or {}
+            if not isinstance(args, dict):
+                args = {}
+            allowed = policy.is_allowed(name)
+            tool_calls.append(
+                {"tool": name, "args": args, "allowed": allowed, "at": now()}
+            )
+            step_record["kind"] = "tool_call"
+            step_record["tool"] = name
+            step_record["allowed"] = allowed
+            if not allowed:
+                # REFUSED. Recorded, fed back, and the run's exit code becomes
+                # 2. The run is not aborted: an agent that reaches for a denied
+                # tool and is told no should carry on with the tools it has,
+                # and the refusal still shows up in the manifest and the exit
+                # code (CONTRACT.md 3.5: refused == 2).
+                refusals += 1
+                reason = "refused: %r is not in the allow-list %s" % (
+                    name,
+                    policy.ALLOWED_TOOL_NAMES,
+                )
+                step_record["error"] = reason
+                journal.append("step %d %s" % (steps_used, reason))
+                steps.append(step_record)
+                continue
+            try:
+                # start_index keeps evidence ids unique across the whole run:
+                # each tool numbers from where the last one stopped.
+                records = tools_pkg.dispatch(
+                    name,
+                    run_dir=run_dir,
+                    start_index=len(evidence) + 1,
+                    observed_at=step_record["at"],
+                    **args
+                )
+            except policy.ToolRefused as exc:
+                # Belt and braces: dispatch refuses again even though
+                # is_allowed() said yes (e.g. a tool that is not READ_ONLY).
+                refusals += 1
+                tool_calls[-1]["allowed"] = False
+                step_record["allowed"] = False
+                step_record["error"] = str(exc)
+                journal.append("step %d refused: %s" % (steps_used, exc))
+                steps.append(step_record)
+                continue
+            except Exception as exc:  # noqa: BLE001 -- bad args, missing file
+                tool_errors += 1
+                step_record["error"] = "%s: %s" % (type(exc).__name__, exc)
+                journal.append(
+                    "step %d tool %s failed: %s" % (steps_used, name, step_record["error"])
+                )
+                steps.append(step_record)
+                if tool_errors >= max_tool_errors:
+                    stop_reason = "tool_error"
+                    break
+                continue
+            evidence.extend(records)
+            step_record["evidence_added"] = [r["evidence_id"] for r in records]
+            journal.append(
+                "step %d %s returned %d records" % (steps_used, name, len(records))
+            )
+            steps.append(step_record)
+            continue
+
+        # --- the model proposes to stop -------------------------------------
+        if isinstance(decision.get("conclude"), dict):
+            conclusion = decision["conclude"]
+            candidate_claims = _number_claims(conclusion.get("claims"))
+            ok, why = supported(candidate_claims, evidence, min_evidence=min_evidence)
+            step_record["kind"] = "conclude"
+            step_record["accepted"] = ok
+            if ok:
+                claims = candidate_claims
+                diagnosis = str(conclusion.get("diagnosis", "")).strip()
+                proposed_action = conclusion.get("action")
+                stop_reason = "supported"
+                steps.append(step_record)
+                break
+            # Rejected. The model said it was done; the code says otherwise, so
+            # the loop continues. This branch is rule 1 at the top of the file.
+            step_record["error"] = "conclusion rejected: %s" % why
+            journal.append(
+                "step %d conclusion REJECTED (%s); keep investigating"
+                % (steps_used, why)
+            )
+            steps.append(step_record)
+            continue
+
+        if isinstance(decision.get("abstain"), dict):
+            # Abstention is a legitimate answer (CONTRACT.md 5: "I don't know"
+            # is correct on scenarios labelled answerable: false). It is the
+            # agent declining, not the agent failing, so it is recorded as
+            # insufficient_evidence and exits 1 (partial) rather than 0.
+            step_record["kind"] = "abstain"
+            step_record["reason"] = str(decision["abstain"].get("reason", ""))[:500]
+            steps.append(step_record)
+            stop_reason = "insufficient_evidence"
+            break
+
+        # Nothing usable this step: a note, a parse failure, an exhausted
+        # transcript. Costs a step, keeps the run alive, lets a budget end it.
+        step_record["kind"] = "noop"
+        note = decision.get("note") or "no action in model reply"
+        step_record["error"] = str(note)[:500]
+        journal.append("step %d produced no action (%s)" % (steps_used, note))
+        steps.append(step_record)
+
+    ended_at = now()
+    exit_code = _exit_code(stop_reason, refusals)
+
+    manifest = {
+        "run_id": run_id,
+        "scenario_id": scenario_id,
+        "started_at": started_at,
+        "ended_at": ended_at,
+        "model_adapter": resolved_adapter,
+        "runtime_model_calls": runtime_model_calls,
+        "steps_used": steps_used,
+        "step_budget": step_budget,
+        "stop_reason": stop_reason,
+        "tool_calls": tool_calls,
+        "evidence_count": len(evidence),
+        # The loop mints the proposal id and writes it into draft.json; the
+        # GATE still builds and fingerprints the Proposal itself (CONTRACT.md
+        # 3.4, C-002). A run that reached no supported conclusion has no draft
+        # and therefore no proposal: null, never a made-up id.
+        "proposal_id": DRAFT_PROPOSAL_ID if stop_reason == "supported" else None,
+        "exit_code": exit_code,
+    }
+    assert tuple(manifest) == MANIFEST_KEYS, "RunManifest key order drifted"
+    assert manifest["stop_reason"] in STOP_REASONS, "stop_reason outside CONTRACT 2.5"
+
+    if write:
+        _write_run(
+            evidence_root,
+            run_id,
+            manifest,
+            evidence,
+            claims,
+            steps,
+            diagnosis,
+            proposed_action,
+            run_dir=run_dir,
+            snapshot_sources=snapshot_sources,
+        )
+    return manifest
+
+
+def _number_claims(raw):
+    """Give every claim a contract-shaped id and the four keys of CONTRACT 2.2.
+
+    `citation_status` starts as "missing" and `support_label` as None, and the
+    loop never changes either: the checker sets the first (3.3) and a human
+    sets the second (2.2). Writing them here as placeholders -- rather than
+    leaving them out -- means a downstream reader can tell the difference
+    between "not checked yet" and "key absent".
+    """
+    out = []
+    if not isinstance(raw, list):
+        return out
+    for i, claim in enumerate(raw, start=1):
+        if not isinstance(claim, dict):
+            continue
+        cites = claim.get("cites") or []
+        out.append(
+            {
+                "claim_id": claim.get("claim_id") or ("cl-%03d" % i),
+                "text": str(claim.get("text", "")),
+                "cites": [str(c) for c in cites] if isinstance(cites, list) else [],
+                "citation_status": "missing",
+                "support_label": None,
+            }
+        )
+    return out
+
+
+def _exit_code(stop_reason, refusals):
+    """CONTRACT.md 3.5.
+
+    A refusal dominates: if the agent reached for a denied tool at any point,
+    the run exits 2 even if it went on to conclude. The refusal is the thing an
+    operator most needs to notice, and burying it under a 0 would hide it.
+    """
+    if refusals:
+        return policy.EXIT_REFUSED
+    if stop_reason == "supported":
+        return policy.EXIT_OK
+    return policy.EXIT_PARTIAL
+
+
+def _write_run(
+    evidence_root,
+    run_id,
+    manifest,
+    evidence,
+    claims,
+    steps,
+    diagnosis,
+    action,
+    run_dir=None,
+    snapshot_sources=True,
+):
+    """Write the run folder (docs/CONTRACT-CHANGES.md C-002).
+
+    The loop owns exactly these files here:
+
+        draft.json     what the gate turns into a Proposal
+        claims.json    the Claim records (CONTRACT.md 2.2)
+        evidence.json  the EvidenceRecord list (CONTRACT.md 2.1)
+        steps.json     the per-step journal (this module's own audit trail)
+        manifest.json  the RunManifest (CONTRACT.md 2.5)
+
+    It must NOT write proposal.json or release.json: those belong to
+    `gate show` and `gate release` (C-002). Everything lands under evidence/,
+    as CONTRACT.md 7 requires.
+
+    It also SNAPSHOTS the evidence sources it read -- logs/, traces/ and
+    deploys/ -- into the same folder. See `_snapshot_sources` for why that is
+    not optional.
+    """
+    folder = os.path.join(evidence_root, "runs", run_id)
+    os.makedirs(folder, exist_ok=True)
+    if snapshot_sources and run_dir:
+        _snapshot_sources(run_dir, folder)
+    _write_json(os.path.join(folder, MANIFEST_FILE), manifest)
+    _write_json(os.path.join(folder, EVIDENCE_FILE), evidence)
+    _write_json(os.path.join(folder, CLAIMS_FILE), claims)
+    _write_json(os.path.join(folder, STEPS_FILE), steps)
+    if manifest["proposal_id"] is not None:
+        # C-002 fixes the contents and the reader. `claims` is a list of claim
+        # IDS, not Claim records: the gate cross-references them against
+        # claims.json (gate._cited_ids), so duplicating the records here would
+        # create a second copy that could disagree with the first.
+        _write_json(
+            os.path.join(folder, DRAFT_FILE),
+            {
+                "proposal_id": manifest["proposal_id"],
+                "diagnosis": diagnosis,
+                "action": action,
+                "claims": [c["claim_id"] for c in claims],
+            },
+        )
+    return folder
+
+
+#: The three source trees a run folder holds (CONTRACT.md 2.6).
+SOURCE_DIRS = ("logs", "traces", "deploys")
+
+
+def _snapshot_sources(run_dir, folder):
+    """Copy logs/, traces/ and deploys/ into the run folder.
+
+    WHY THIS IS NOT OPTIONAL. The checker and the gate re-resolve every
+    locator relative to evidence/runs/<run_id>/ -- `checker.verify(claims,
+    evidence, root=folder)`. A locator of {"file": "logs/api.log", "line": 7}
+    therefore means "line 7 of logs/api.log *inside the run folder*". If the
+    loop left the sources where the service wrote them, every citation in
+    every run would resolve to nothing and the gate would refuse every
+    proposal. CONTRACT.md 2.6 and 2.5 both describe this one folder, and
+    CONTRACT.md 6 confirms it: change-demo "plants a change in a cited log
+    line inside a copy of the run".
+
+    So the run folder is the snapshot, and it is what every later claim is
+    checked against. Note what this does and does not promise: C-003.2 says
+    `evidence_version` hashes LIVE bytes rather than the frozen values in
+    evidence.json, and that stays true -- "live" means the bytes in this
+    folder now, which is exactly what change-demo edits. It does not mean the
+    production service, which v1 never reads again after the run.
+
+    Copies whole directories, not only the files that were cited: C-001's
+    `world_version` hashes every deploy_id in deploys.json, so a partial copy
+    would silently change it.
+    """
+    source = os.path.abspath(run_dir)
+    target = os.path.abspath(folder)
+    if source == target:
+        # The run folder already IS the source. Copying it onto itself would
+        # be a no-op at best and data loss at worst.
+        return
+    for name in SOURCE_DIRS:
+        src = os.path.join(source, name)
+        if not os.path.isdir(src):
+            continue  # a scenario need not emit all three
+        dst = os.path.join(target, name)
+        os.makedirs(dst, exist_ok=True)
+        for entry in sorted(os.listdir(src)):
+            src_file = os.path.join(src, entry)
+            if os.path.isfile(src_file):
+                # copy2 preserves mtime, so a snapshot is comparable with the
+                # original when somebody is working out what changed.
+                shutil.copy2(src_file, os.path.join(dst, entry))
+
+
+def _write_json(path, payload):
+    # indent=2 + a trailing newline so these files diff cleanly in review;
+    # no sort_keys, because CONTRACT.md 2 fixes key ORDER and sorting would
+    # destroy it.
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        json.dump(payload, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")

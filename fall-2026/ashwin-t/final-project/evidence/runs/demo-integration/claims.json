@@ -1,0 +1,39 @@
+[
+  {
+    "claim_id": "cl-001",
+    "text": "Deploy dp-0007 raised the price cache TTL to 3600s and removed invalidate-on-write.",
+    "cites": [
+      "ev-0003"
+    ],
+    "citation_status": "missing",
+    "support_label": null
+  },
+  {
+    "claim_id": "cl-002",
+    "text": "The worker applied the new price for sku-884 but skipped cache invalidation.",
+    "cites": [
+      "ev-0008"
+    ],
+    "citation_status": "missing",
+    "support_label": null
+  },
+  {
+    "claim_id": "cl-003",
+    "text": "Checkout read price:sku-884 from cache at an age far beyond the previous 60s TTL.",
+    "cites": [
+      "ev-0006",
+      "ev-0007"
+    ],
+    "citation_status": "missing",
+    "support_label": null
+  },
+  {
+    "claim_id": "cl-004",
+    "text": "Order ord-5521 was charged 19.99 against a catalog price of 24.99.",
+    "cites": [
+      "ev-0004"
+    ],
+    "citation_status": "missing",
+    "support_label": null
+  }
+]

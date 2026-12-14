@@ -1,0 +1,53 @@
+{
+  "label_file_version": "1",
+  "run_id": null,
+  "scenario_id": null,
+  "arm": null,
+  "rubric_version": "rubric-v1",
+  "scored_by": null,
+  "scored_at": null,
+  "_how_to": [
+    "This file is EMPTY ON PURPOSE. Nothing in it may be filled in by a program.",
+    "eval/harness.py reads it; it never writes a support_label and never guesses one.",
+    "Anything left null is reported as 'unscored', which is not a pass.",
+    "",
+    "Do not edit this template for a real run. Generate per-run files instead:",
+    "    python3 eval/harness.py --emit-labels eval/labels",
+    "which writes eval/labels/<run_id>.json pre-filled with each claim's text and the",
+    "verbatim content of every record it cites. Files named TEMPLATE* or starting with",
+    "'_' are ignored by the harness.",
+    "",
+    "PASS 1 - claim support. Read eval/RUBRIC.md. Keep faults/catalogue.json CLOSED:",
+    "knowing the true cause is hindsight and rule R2 forbids it. For each claim set",
+    "support_label to one of: supported | partial | unsupported | unscorable;",
+    "rule_applied to the rule you used, e.g. 'R4'; and note to the exact phrase from the",
+    "cited bytes you relied on, or to what was missing.",
+    "",
+    "PASS 2 - diagnosis, only after every claim above is labelled. Now open",
+    "faults/catalogue.json, read true_cause, and apply RUBRIC.md Appendix A.",
+    "Set diagnosis_verdict to 'correct' or 'incorrect'. Leave it null when the run",
+    "abstained, or when the scenario is answerable:false - the harness decides both in",
+    "code. Use abstained_override only to correct a misread abstention, and say why."
+  ],
+  "claims": [
+    {
+      "claim_id": null,
+      "claim_text": null,
+      "cited_evidence": [
+        {
+          "evidence_id": null,
+          "kind": null,
+          "locator": null,
+          "content": null
+        }
+      ],
+      "support_label": null,
+      "rule_applied": null,
+      "note": null
+    }
+  ],
+  "diagnosis_text": null,
+  "diagnosis_verdict": null,
+  "diagnosis_note": null,
+  "abstained_override": null
+}

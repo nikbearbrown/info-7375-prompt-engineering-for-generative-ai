@@ -1,0 +1,22 @@
+{
+  "proposal_id": "pr-0001",
+  "run_id": "demo-integration",
+  "diagnosis": "Deploy dp-0007 removed invalidate-on-write and raised the price cache TTL to 3600s, so checkout kept serving a price written before the update.",
+  "claims": [
+    "cl-001",
+    "cl-002",
+    "cl-003",
+    "cl-004"
+  ],
+  "action": {
+    "name": "revert_deploy",
+    "target": "dp-0007",
+    "params": {
+      "service": "api"
+    }
+  },
+  "evidence_version": "6b026b280c75049779ff543834ee9e9b7ede226d637252a1776c53d11271fd79",
+  "world_version": "af68632e4dbf19e9a4afc0569afb36381a7e8e243ddbc05e46be817123ddfd12",
+  "fingerprint": "3cb9bb246985d658af639edb0d7ec87a35438c2ec3ec65965f91e5655f4cf5e3",
+  "built_at": "2026-12-14T16:45:25Z"
+}

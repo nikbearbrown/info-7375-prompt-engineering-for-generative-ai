@@ -1,0 +1,52 @@
+{
+  "trace_id": "cdc8909c8761e008",
+  "spans": [
+    {
+      "span_id": "486c9a96",
+      "parent_id": null,
+      "name": "POST /api/v1/checkout",
+      "start": "2026-11-13T10:31:30Z",
+      "duration_ms": 1987,
+      "attrs": {
+        "service": "api",
+        "http.route": "/api/v1/checkout"
+      }
+    },
+    {
+      "span_id": "9def6b3a",
+      "parent_id": "486c9a96",
+      "name": "cache.get",
+      "start": "2026-11-13T10:31:30Z",
+      "duration_ms": 3,
+      "attrs": {
+        "service": "api",
+        "cache.key": "promo:rules",
+        "cache.hit": true,
+        "redis.node": "redis-primary.internal:6379"
+      }
+    },
+    {
+      "span_id": "4487e495",
+      "parent_id": "486c9a96",
+      "name": "db.query",
+      "start": "2026-11-13T10:31:30Z",
+      "duration_ms": 1902,
+      "attrs": {
+        "service": "api",
+        "db.statement": "select r.* from pricing_rules r join pricing_rule_scope s on s.rule_id = r.id where s.sku = ?",
+        "db.rows_scanned": 2904118,
+        "db.plan": "Nested Loop  (no index on pricing_rule_scope.sku)"
+      }
+    },
+    {
+      "span_id": "f38c042b",
+      "parent_id": "486c9a96",
+      "name": "order.persist",
+      "start": "2026-11-13T10:31:31Z",
+      "duration_ms": 44,
+      "attrs": {
+        "service": "api"
+      }
+    }
+  ]
+}

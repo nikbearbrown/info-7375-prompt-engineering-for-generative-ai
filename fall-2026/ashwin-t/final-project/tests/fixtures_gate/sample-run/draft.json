@@ -1,0 +1,14 @@
+{
+  "proposal_id": "pr-0001",
+  "diagnosis": "the price cache served a value written before the 18:29:50 price update",
+  "claims": [
+    "cl-001",
+    "cl-002",
+    "cl-003"
+  ],
+  "action": {
+    "name": "restart_worker",
+    "target": "worker-1",
+    "params": {}
+  }
+}

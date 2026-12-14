@@ -1,0 +1,17 @@
+{
+  "transcript_id": "tool-error",
+  "scenario_id": "stale-cache-01",
+  "recorded_at": "2026-12-14T18:30:00Z",
+  "note": "Calls read_logs for services that have no log file. Used to prove repeated tool failures end the run with stop_reason tool_error.",
+  "turns": [
+    {
+      "text": "{\n  \"thought\": \"Read the billing log.\",\n  \"action\": {\n    \"tool\": \"read_logs\",\n    \"args\": {\n      \"service\": \"billing\"\n    }\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"Try the ledger log.\",\n  \"action\": {\n    \"tool\": \"read_logs\",\n    \"args\": {\n      \"service\": \"ledger\"\n    }\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"Give up.\",\n  \"abstain\": {\n    \"reason\": \"unreachable\"\n  }\n}"
+    }
+  ]
+}

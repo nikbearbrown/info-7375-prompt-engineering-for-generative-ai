@@ -1,0 +1,695 @@
+"""Tests for the loop and the model seam (CONTRACT.md 2.5, 3.1).
+
+The one that matters most is
+    TestModelDoesNotDecideWhenToStop.test_model_saying_done_does_not_stop_the_loop
+
+Every test here is offline and deterministic: the model adapter is always
+`replay` reading a hand-written transcript from tests/fixtures/transcripts/,
+and both `now` and `clock` are injected, so nothing reads the wall clock and
+nothing opens a socket (non-negotiables 1 and 5).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from agent import loop as loop_module  # noqa: E402
+from agent import model as model_module  # noqa: E402
+from agent import policy  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(HERE)
+RUN_DIR = os.path.join(HERE, "fixtures", "run-stale-cache-01")
+TRANSCRIPTS = os.path.join(HERE, "fixtures", "transcripts")
+SHIPPED_TRANSCRIPTS = os.path.join(PROJECT_ROOT, "evidence", "transcripts")
+
+FIXED_NOW = "2026-12-14T18:30:00Z"
+
+
+def transcript(name):
+    return os.path.join(TRANSCRIPTS, "%s.json" % name)
+
+
+class FakeClock(object):
+    """A monotonic clock that returns a scripted list of readings.
+
+    The last reading repeats forever, so a test only has to script as far as
+    the moment it cares about. Injecting this is what lets the time-budget
+    test be exact instead of sleeping.
+    """
+
+    def __init__(self, readings):
+        self.readings = list(readings)
+        self.index = 0
+
+    def __call__(self):
+        value = self.readings[min(self.index, len(self.readings) - 1)]
+        self.index += 1
+        return value
+
+
+def fixed_now():
+    return FIXED_NOW
+
+
+def run_with(name, **overrides):
+    """Run the loop against a transcript fixture, in memory by default."""
+    kwargs = dict(
+        run_dir=RUN_DIR,
+        scenario_id="stale-cache-01",
+        adapter="replay",
+        transcript=transcript(name),
+        now=fixed_now,
+        clock=FakeClock([0.0]),
+        write=False,
+    )
+    kwargs.update(overrides)
+    return loop_module.run(**kwargs)
+
+
+# ---------------------------------------------------------------------------
+# the headline requirement
+# ---------------------------------------------------------------------------
+
+class TestModelDoesNotDecideWhenToStop(unittest.TestCase):
+    def test_model_saying_done_does_not_stop_the_loop(self):
+        """The model says "done" on every single turn. The loop must not stop.
+
+        The `premature-done` transcript concludes immediately and keeps
+        concluding, never calling a tool, so there is no evidence and its one
+        claim cites nothing. If the loop took the model's word for it, the run
+        would end at step 1 with stop_reason "supported". It must instead run
+        the budget out.
+        """
+        manifest = run_with("premature-done", step_budget=4)
+
+        # It did NOT stop when told to.
+        self.assertNotEqual(manifest["stop_reason"], "supported")
+        self.assertEqual(manifest["stop_reason"], "step_budget")
+        # It kept going for the whole budget: every "done" was rejected.
+        self.assertEqual(manifest["steps_used"], 4)
+        self.assertEqual(manifest["step_budget"], 4)
+        # Nothing was collected and nothing was claimed.
+        self.assertEqual(manifest["evidence_count"], 0)
+        self.assertEqual(manifest["tool_calls"], [])
+        self.assertEqual(manifest["exit_code"], policy.EXIT_PARTIAL)
+
+    def test_a_conclusion_with_fabricated_citations_is_rejected(self):
+        """Citing ev-0099, which this run never collected, is not support."""
+        manifest = run_with("fabricated-citation", step_budget=4)
+        self.assertNotEqual(manifest["stop_reason"], "supported")
+        self.assertEqual(manifest["exit_code"], policy.EXIT_PARTIAL)
+        # It did read the deploys, so evidence exists -- just not the cited id.
+        self.assertEqual(manifest["evidence_count"], 3)
+
+    def test_supported_is_decided_by_code_not_by_the_model(self):
+        """`supported()` is pure and has no model in it."""
+        evidence = [{"evidence_id": "ev-0001"}, {"evidence_id": "ev-0002"}]
+        good = [{"claim_id": "cl-001", "text": "a", "cites": ["ev-0001"]}]
+
+        self.assertEqual(loop_module.supported(good, evidence), (True, None))
+        # No claims at all.
+        self.assertFalse(loop_module.supported([], evidence)[0])
+        self.assertFalse(loop_module.supported(None, evidence)[0])
+        # A claim that cites nothing.
+        self.assertFalse(
+            loop_module.supported(
+                [{"claim_id": "cl-001", "text": "a", "cites": []}], evidence
+            )[0]
+        )
+        # A claim that cites something we never read.
+        self.assertFalse(
+            loop_module.supported(
+                [{"claim_id": "cl-001", "text": "a", "cites": ["ev-0099"]}], evidence
+            )[0]
+        )
+        # A claim with no text.
+        self.assertFalse(
+            loop_module.supported(
+                [{"claim_id": "cl-001", "text": "   ", "cites": ["ev-0001"]}], evidence
+            )[0]
+        )
+        # Too little evidence to be a cause at all.
+        self.assertFalse(loop_module.supported(good, evidence[:1])[0])
+
+    def test_supported_never_touches_support_label(self):
+        # CONTRACT.md 2.2: support_label is "never set by code".
+        claims = [
+            {"claim_id": "cl-001", "text": "a", "cites": ["ev-0001"], "support_label": None}
+        ]
+        loop_module.supported(claims, [{"evidence_id": "ev-0001"}, {"evidence_id": "ev-0002"}])
+        self.assertIsNone(claims[0]["support_label"])
+
+
+# ---------------------------------------------------------------------------
+# a complete, supported investigation
+# ---------------------------------------------------------------------------
+
+class TestSupportedRun(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.manifest = loop_module.run(
+            run_dir=RUN_DIR,
+            scenario_id="stale-cache-01",
+            run_id="test-supported-0001",
+            adapter="replay",
+            transcript=os.path.join(SHIPPED_TRANSCRIPTS, "stale-cache-01.json"),
+            now=fixed_now,
+            clock=FakeClock([0.0]),
+            evidence_root=self.tmp,
+        )
+        self.folder = os.path.join(self.tmp, "runs", "test-supported-0001")
+
+    def test_it_reaches_a_supported_conclusion(self):
+        self.assertEqual(self.manifest["stop_reason"], "supported")
+        self.assertEqual(self.manifest["exit_code"], policy.EXIT_OK)
+        self.assertEqual(self.manifest["steps_used"], 6)
+        self.assertEqual(self.manifest["evidence_count"], 8)
+        self.assertLess(self.manifest["steps_used"], self.manifest["step_budget"])
+
+    def test_every_tool_call_was_allowed(self):
+        self.assertEqual(len(self.manifest["tool_calls"]), 5)
+        for call in self.manifest["tool_calls"]:
+            self.assertTrue(call["allowed"])
+            self.assertIn(call["tool"], policy.ALLOWED_TOOL_NAMES)
+            self.assertEqual(tuple(call), ("tool", "args", "allowed", "at"))
+
+    def test_the_manifest_is_written_where_the_contract_says(self):
+        # CONTRACT.md 2.5: evidence/runs/<run_id>/manifest.json
+        path = os.path.join(self.folder, "manifest.json")
+        self.assertTrue(os.path.isfile(path))
+        with open(path, "r", encoding="utf-8") as handle:
+            on_disk = json.load(handle)
+        self.assertEqual(on_disk, self.manifest)
+
+    def test_every_claim_cites_evidence_that_exists(self):
+        with open(os.path.join(self.folder, "claims.json"), "r", encoding="utf-8") as h:
+            claims = json.load(h)
+        with open(os.path.join(self.folder, "evidence.json"), "r", encoding="utf-8") as h:
+            evidence = json.load(h)
+        known = {record["evidence_id"] for record in evidence}
+        self.assertEqual(len(claims), 4)
+        for claim in claims:
+            self.assertEqual(
+                list(claim),
+                ["claim_id", "text", "cites", "citation_status", "support_label"],
+            )
+            self.assertTrue(claim["cites"])
+            for cite in claim["cites"]:
+                self.assertIn(cite, known)
+
+    def test_the_loop_leaves_the_checker_and_the_human_their_jobs(self):
+        with open(os.path.join(self.folder, "claims.json"), "r", encoding="utf-8") as h:
+            claims = json.load(h)
+        for claim in claims:
+            # The checker sets this (CONTRACT.md 3.3); the loop must not.
+            self.assertEqual(claim["citation_status"], "missing")
+            # A human sets this (CONTRACT.md 2.2); code must never.
+            self.assertIsNone(claim["support_label"])
+
+    def test_a_supported_run_mints_a_proposal_id(self):
+        # C-002: the loop mints the id and puts it in draft.json; the gate
+        # still builds and fingerprints the Proposal itself (CONTRACT.md 3.4).
+        self.assertEqual(self.manifest["proposal_id"], loop_module.DRAFT_PROPOSAL_ID)
+        self.assertEqual(self.manifest["proposal_id"], "pr-0001")
+
+    def test_the_run_folder_holds_what_the_next_module_needs(self):
+        for name in ("manifest.json", "evidence.json", "claims.json",
+                     "steps.json", "draft.json"):
+            self.assertTrue(os.path.isfile(os.path.join(self.folder, name)), name)
+
+    def test_the_service_run_folder_was_not_modified(self):
+        # Read-only against the service (non-negotiable 4).
+        self.assertFalse(os.path.exists(os.path.join(RUN_DIR, "runs")))
+        self.assertEqual(
+            sorted(os.listdir(RUN_DIR)), ["deploys", "logs", "traces"]
+        )
+
+
+# ---------------------------------------------------------------------------
+# the hand-off to the gate (docs/CONTRACT-CHANGES.md C-002)
+# ---------------------------------------------------------------------------
+
+class TestRunFolderHandoff(unittest.TestCase):
+    """C-002 pins the file names the loop writes and the gate reads.
+
+    These are the cross-module tests: get a name, a key or a claim-id shape
+    wrong here and the gate cannot build a proposal at all.
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.root = self.tmp
+        self.evidence_root = os.path.join(self.tmp, "evidence")
+        self.run_id = "handoff-0001"
+        self.manifest = loop_module.run(
+            run_dir=RUN_DIR,
+            scenario_id="stale-cache-01",
+            run_id=self.run_id,
+            adapter="replay",
+            transcript=os.path.join(SHIPPED_TRANSCRIPTS, "stale-cache-01.json"),
+            now=fixed_now,
+            clock=FakeClock([0.0]),
+            evidence_root=self.evidence_root,
+        )
+        self.folder = os.path.join(self.evidence_root, "runs", self.run_id)
+
+    def _read(self, name):
+        with open(os.path.join(self.folder, name), "r", encoding="utf-8") as handle:
+            return json.load(handle)
+
+    def test_draft_has_exactly_the_keys_c002_names(self):
+        draft = self._read("draft.json")
+        self.assertEqual(
+            list(draft), ["proposal_id", "diagnosis", "action", "claims"]
+        )
+
+    def test_draft_fields_are_the_types_the_gate_expects(self):
+        draft = self._read("draft.json")
+        # gate.fingerprint(diagnosis, action, version) needs a real string and
+        # a real action object, not None.
+        self.assertIsInstance(draft["proposal_id"], str)
+        self.assertIsInstance(draft["diagnosis"], str)
+        self.assertTrue(draft["diagnosis"].strip())
+        self.assertIsInstance(draft["action"], dict)
+        self.assertEqual(set(draft["action"]), {"name", "target", "params"})
+        self.assertIsInstance(draft["claims"], list)
+
+    def test_draft_claims_are_claim_ids_that_exist_in_claims_json(self):
+        # gate._cited_ids cross-references these against claims.json, so they
+        # must be IDS, not Claim records, and every one must resolve.
+        draft = self._read("draft.json")
+        claims = self._read("claims.json")
+        known = {claim["claim_id"] for claim in claims}
+        self.assertTrue(draft["claims"])
+        for claim_id in draft["claims"]:
+            self.assertIsInstance(claim_id, str)
+            self.assertIn(claim_id, known)
+        self.assertEqual(sorted(draft["claims"]), sorted(known))
+
+    def test_the_loop_never_writes_the_gates_files(self):
+        # C-002: proposal.json is written by `gate show`, release.json by
+        # `gate release`. The loop writing either would let an unapproved run
+        # look approved.
+        for name in ("proposal.json", "release.json"):
+            self.assertFalse(
+                os.path.exists(os.path.join(self.folder, name)),
+                "the loop must not write %s" % name,
+            )
+
+    def test_the_run_folder_is_self_contained(self):
+        # The checker re-resolves locators relative to THIS folder, so the
+        # sources have to be in it. CONTRACT.md 6 relies on the same thing:
+        # change-demo edits "a cited log line inside a copy of the run".
+        self.assertEqual(
+            sorted(os.listdir(self.folder)),
+            ["claims.json", "deploys", "draft.json", "evidence.json", "logs",
+             "manifest.json", "steps.json", "traces"],
+        )
+
+    def test_the_snapshot_is_a_faithful_copy(self):
+        # A snapshot that differed from what was read would break every
+        # citation while looking fine.
+        for name in ("logs/api.log", "logs/worker.log",
+                     "traces/9f3a1c77d2b44e01.json", "deploys/deploys.json"):
+            with open(os.path.join(RUN_DIR, name), "rb") as handle:
+                original = handle.read()
+            with open(os.path.join(self.folder, name), "rb") as handle:
+                copied = handle.read()
+            self.assertEqual(original, copied, name)
+
+    def test_an_unsupported_run_writes_no_draft(self):
+        # There is nothing to propose, so there must be no draft to approve.
+        # `gate show` then refuses as "not ready" instead of asking a person to
+        # approve a null diagnosis.
+        other = os.path.join(self.tmp, "evidence2")
+        manifest = loop_module.run(
+            run_dir=RUN_DIR,
+            scenario_id="stale-cache-01",
+            run_id="unsupported-0001",
+            adapter="replay",
+            transcript=transcript("premature-done"),
+            step_budget=3,
+            now=fixed_now,
+            clock=FakeClock([0.0]),
+            evidence_root=other,
+        )
+        folder = os.path.join(other, "runs", "unsupported-0001")
+        self.assertIsNone(manifest["proposal_id"])
+        self.assertFalse(os.path.exists(os.path.join(folder, "draft.json")))
+        # The rest of the hand-off is still written, so the run is auditable.
+        for name in ("manifest.json", "evidence.json", "claims.json"):
+            self.assertTrue(os.path.isfile(os.path.join(folder, name)), name)
+
+    def test_claims_json_carries_support_label_null(self):
+        # C-002 and CONTRACT.md 2.2. A human scores this later; neither the
+        # loop nor the checker may populate it.
+        for claim in self._read("claims.json"):
+            self.assertIn("support_label", claim)
+            self.assertIsNone(claim["support_label"])
+
+    def test_no_transcript_can_make_the_loop_set_support_label(self):
+        # Even if the model hands back a support_label, the loop drops it.
+        # _number_claims rebuilds every Claim from scratch, which is why.
+        claims = loop_module._number_claims(
+            [
+                {"text": "a", "cites": ["ev-0001"], "support_label": "supported"},
+                {"text": "b", "cites": ["ev-0002"], "support_label": True},
+            ]
+        )
+        for claim in claims:
+            self.assertIsNone(claim["support_label"])
+            self.assertEqual(claim["citation_status"], "missing")
+
+    def test_evidence_json_locators_resolve_to_the_recorded_hashes(self):
+        # The property the checker re-tests across the whole system: 1-based
+        # line numbers, and a sha256 of the exact unmodified bytes.
+        evidence = self._read("evidence.json")
+        checked = 0
+        for record in evidence:
+            if record["kind"] != "log_line":
+                continue
+            # Resolved against the RUN FOLDER, the way the checker does it.
+            path = os.path.join(self.folder, record["locator"]["file"])
+            with open(path, "r", encoding="utf-8", newline="") as handle:
+                lines = handle.read().split("\n")
+            line = lines[record["locator"]["line"] - 1]
+            self.assertEqual(line, record["content"])
+            self.assertEqual(
+                hashlib.sha256(line.encode("utf-8")).hexdigest(), record["sha256"]
+            )
+            checked += 1
+        self.assertEqual(checked, 4)
+
+
+@unittest.skipUnless(
+    os.path.isfile(os.path.join(PROJECT_ROOT, "agent", "gate.py")),
+    "agent/gate.py belongs to another workstream and is not present",
+)
+class TestGateCanConsumeTheRunFolder(unittest.TestCase):
+    """End-to-end: a real loop run, handed to the real gate.
+
+    This is the only test here that reaches outside this workstream. It exists
+    because C-002 is a coupling, and a coupling that nothing exercises is a
+    coupling that breaks silently.
+    """
+
+    def test_gate_show_builds_a_proposal_from_a_loop_run(self):
+        from agent import gate  # imported late so the skip above can fire
+
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        run_id = "gate-handoff-0001"
+        # The gate resolves evidence/runs/<run_id> under `root`, so the loop
+        # has to write into <root>/evidence.
+        loop_module.run(
+            run_dir=RUN_DIR,
+            scenario_id="stale-cache-01",
+            run_id=run_id,
+            adapter="replay",
+            transcript=os.path.join(SHIPPED_TRANSCRIPTS, "stale-cache-01.json"),
+            now=fixed_now,
+            clock=FakeClock([0.0]),
+            evidence_root=os.path.join(tmp, "evidence"),
+        )
+        proposal = gate.show(run_id, root=tmp)
+
+        self.assertEqual(proposal["proposal_id"], "pr-0001")
+        self.assertEqual(proposal["run_id"], run_id)
+        # A fingerprint was computed, which means every cited locator resolved
+        # and every citation verified -- gate.show refuses otherwise.
+        self.assertEqual(len(proposal["fingerprint"]), 64)
+        self.assertTrue(proposal["claims"])
+
+
+# ---------------------------------------------------------------------------
+# stopping
+# ---------------------------------------------------------------------------
+
+class TestStopReasons(unittest.TestCase):
+    def test_stop_reason_is_always_from_the_contract_set(self):
+        self.assertEqual(
+            loop_module.STOP_REASONS,
+            ("supported", "insufficient_evidence", "step_budget",
+             "time_budget", "tool_error"),
+        )
+        for name in ("premature-done", "fabricated-citation", "denied-tool",
+                     "abstain", "tool-error", "messy-output"):
+            manifest = run_with(name, step_budget=4)
+            self.assertIn(manifest["stop_reason"], loop_module.STOP_REASONS, name)
+
+    def test_step_budget_is_never_overrun(self):
+        for budget in (1, 2, 3, 5):
+            manifest = run_with("premature-done", step_budget=budget)
+            self.assertEqual(manifest["steps_used"], budget)
+            self.assertEqual(manifest["stop_reason"], "step_budget")
+
+    def test_time_budget_stops_the_run(self):
+        # Scripted readings: start at 0, one cheap step, then the clock jumps
+        # past the budget. No sleeping, no real time.
+        clock = FakeClock([0.0, 0.0, 0.5, 99.0])
+        manifest = run_with(
+            "premature-done", step_budget=12, time_budget_s=1.0, clock=clock
+        )
+        self.assertEqual(manifest["stop_reason"], "time_budget")
+        self.assertEqual(manifest["steps_used"], 2)
+        self.assertLess(manifest["steps_used"], manifest["step_budget"])
+
+    def test_time_budget_is_checked_before_the_first_step(self):
+        manifest = run_with(
+            "premature-done", time_budget_s=0.0, clock=FakeClock([0.0])
+        )
+        self.assertEqual(manifest["stop_reason"], "time_budget")
+        self.assertEqual(manifest["steps_used"], 0)
+
+    def test_abstention_is_insufficient_evidence_and_partial(self):
+        manifest = run_with("abstain", step_budget=6)
+        self.assertEqual(manifest["stop_reason"], "insufficient_evidence")
+        # Declining is not success: a 0 here would let an abstention be read
+        # as a diagnosis (CONTRACT.md 5).
+        self.assertEqual(manifest["exit_code"], policy.EXIT_PARTIAL)
+        self.assertEqual(manifest["steps_used"], 2)
+
+    def test_repeated_tool_errors_stop_the_run(self):
+        manifest = run_with("tool-error", step_budget=6)
+        self.assertEqual(manifest["stop_reason"], "tool_error")
+        self.assertEqual(manifest["steps_used"], 2)
+        self.assertEqual(manifest["evidence_count"], 0)
+
+    def test_one_tool_error_is_survivable(self):
+        manifest = run_with("tool-error", step_budget=6, max_tool_errors=99)
+        # With a high tolerance the run survives both failures and reaches the
+        # abstention on turn 3 instead of dying on turn 2.
+        self.assertEqual(manifest["stop_reason"], "insufficient_evidence")
+        self.assertEqual(manifest["steps_used"], 3)
+
+    def test_a_wasted_step_costs_a_step_and_nothing_else(self):
+        manifest = run_with("messy-output", step_budget=6)
+        self.assertEqual(manifest["stop_reason"], "insufficient_evidence")
+        self.assertEqual(manifest["steps_used"], 3)
+        self.assertEqual(manifest["evidence_count"], 3)
+
+
+# ---------------------------------------------------------------------------
+# refusal inside the loop
+# ---------------------------------------------------------------------------
+
+class TestRefusalInsideTheLoop(unittest.TestCase):
+    def setUp(self):
+        self.manifest = run_with("denied-tool", step_budget=6)
+
+    def test_the_denied_tool_is_recorded_as_not_allowed(self):
+        first = self.manifest["tool_calls"][0]
+        self.assertEqual(first["tool"], "run_shell")
+        self.assertFalse(first["allowed"])
+
+    def test_the_denied_tool_produced_no_evidence(self):
+        # Three deploy records from the allowed call, and nothing from the
+        # refused one.
+        self.assertEqual(self.manifest["evidence_count"], 3)
+        self.assertTrue(self.manifest["tool_calls"][1]["allowed"])
+        self.assertEqual(self.manifest["tool_calls"][1]["tool"], "read_deploys")
+
+    def test_the_run_exits_two(self):
+        # CONTRACT.md 3.5: refused == 2. A refusal anywhere in the run shows up
+        # in the exit code, even though the run carried on afterwards.
+        self.assertEqual(self.manifest["exit_code"], policy.EXIT_REFUSED)
+
+    def test_a_refusal_does_not_abort_the_investigation(self):
+        self.assertEqual(self.manifest["steps_used"], 3)
+        self.assertEqual(self.manifest["stop_reason"], "insufficient_evidence")
+
+
+# ---------------------------------------------------------------------------
+# the manifest
+# ---------------------------------------------------------------------------
+
+class TestManifestShape(unittest.TestCase):
+    def test_keys_and_order_match_contract_2_5(self):
+        manifest = run_with("abstain")
+        self.assertEqual(tuple(manifest), loop_module.MANIFEST_KEYS)
+        self.assertEqual(
+            loop_module.MANIFEST_KEYS,
+            ("run_id", "scenario_id", "started_at", "ended_at", "model_adapter",
+             "runtime_model_calls", "steps_used", "step_budget", "stop_reason",
+             "tool_calls", "evidence_count", "proposal_id", "exit_code"),
+        )
+
+    def test_types_are_what_a_reader_would_expect(self):
+        manifest = run_with("abstain")
+        self.assertIsInstance(manifest["run_id"], str)
+        self.assertIsInstance(manifest["runtime_model_calls"], int)
+        self.assertIsInstance(manifest["steps_used"], int)
+        self.assertIsInstance(manifest["tool_calls"], list)
+        self.assertIsInstance(manifest["evidence_count"], int)
+        self.assertIn(manifest["model_adapter"], model_module.ADAPTERS)
+        self.assertTrue(manifest["started_at"].endswith("Z"))
+        self.assertTrue(manifest["ended_at"].endswith("Z"))
+
+    def test_default_run_id_is_timestamp_shaped(self):
+        manifest = run_with("abstain")
+        # "2026-12-14T18-30-00Z-replay": colons swapped for dashes so the id is
+        # usable as a folder name on every filesystem.
+        self.assertEqual(manifest["run_id"], "2026-12-14T18-30-00Z-replay")
+        self.assertNotIn(":", manifest["run_id"])
+
+    def test_two_identical_runs_produce_identical_manifests(self):
+        # Non-negotiable 5, and the thing that makes a cited number reproducible.
+        first = run_with("abstain")
+        second = run_with("abstain")
+        self.assertEqual(first, second)
+
+
+# ---------------------------------------------------------------------------
+# the model seam
+# ---------------------------------------------------------------------------
+
+class TestModelSeam(unittest.TestCase):
+    def setUp(self):
+        model_module.reset_replay()
+        self.addCleanup(model_module.reset_replay)
+
+    def test_complete_returns_the_contract_shape(self):
+        reply = model_module.complete(
+            "anything", adapter="replay", transcript=transcript("abstain")
+        )
+        self.assertEqual(set(reply), {"text", "adapter", "calls"})
+        self.assertIsInstance(reply["text"], str)
+
+    def test_missing_key_falls_back_to_replay_and_records_it(self):
+        # Non-negotiable 1: "A missing key degrades to the replay model
+        # adapter; it never crashes."
+        saved = os.environ.pop("ANTHROPIC_API_KEY", None)
+        try:
+            self.assertEqual(
+                model_module.resolve_adapter("anthropic"),
+                ("replay", "ANTHROPIC_API_KEY is not set"),
+            )
+            reply = model_module.complete(
+                "anything", adapter="anthropic", transcript=transcript("abstain")
+            )
+            # It reports the adapter that actually ran, not the one requested.
+            self.assertEqual(reply["adapter"], "replay")
+            # And it does not claim a model call it never made.
+            self.assertEqual(reply["calls"], 0)
+            self.assertIn("ANTHROPIC_API_KEY", model_module.LAST_ERROR)
+        finally:
+            if saved is not None:
+                os.environ["ANTHROPIC_API_KEY"] = saved
+
+    def test_a_run_with_no_key_still_completes(self):
+        saved = os.environ.pop("ANTHROPIC_API_KEY", None)
+        try:
+            manifest = run_with("abstain", adapter="anthropic")
+        finally:
+            if saved is not None:
+                os.environ["ANTHROPIC_API_KEY"] = saved
+        self.assertEqual(manifest["model_adapter"], "replay")
+        self.assertEqual(manifest["runtime_model_calls"], 0)
+        self.assertEqual(manifest["stop_reason"], "insufficient_evidence")
+
+    def test_an_unknown_adapter_degrades_rather_than_dialling_out(self):
+        adapter, reason = model_module.resolve_adapter("openai")
+        self.assertEqual(adapter, "replay")
+        self.assertIn("unknown adapter", reason)
+
+    def test_replay_serves_turns_in_order_then_says_it_is_exhausted(self):
+        path = transcript("abstain")
+        first = model_module.complete("x", adapter="replay", transcript=path)
+        second = model_module.complete("x", adapter="replay", transcript=path)
+        third = model_module.complete("x", adapter="replay", transcript=path)
+        self.assertIn("read_deploys", first["text"])
+        self.assertIn("abstain", second["text"])
+        # Exhausted: a well-formed, action-free reply instead of an exception.
+        self.assertEqual(json.loads(third["text"]).get("note", "")[:10], "transcript")
+
+    def test_reset_rewinds_the_cursor(self):
+        path = transcript("abstain")
+        first = model_module.complete("x", adapter="replay", transcript=path)
+        model_module.reset_replay()
+        again = model_module.complete("x", adapter="replay", transcript=path)
+        self.assertEqual(first["text"], again["text"])
+
+    def test_replay_ignores_the_prompt(self):
+        path = transcript("abstain")
+        a = model_module.complete("prompt one", adapter="replay", transcript=path)
+        model_module.reset_replay()
+        b = model_module.complete("a completely different prompt",
+                                  adapter="replay", transcript=path)
+        self.assertEqual(a["text"], b["text"])
+
+    def test_a_missing_transcript_never_raises(self):
+        reply = model_module.complete(
+            "x", adapter="replay", transcript=os.path.join(TRANSCRIPTS, "nope.json")
+        )
+        self.assertEqual(reply["adapter"], "replay")
+        self.assertEqual(reply["calls"], 0)
+        self.assertIn("note", json.loads(reply["text"]))
+
+    def test_the_shipped_transcript_loads(self):
+        path = os.path.join(SHIPPED_TRANSCRIPTS, "stale-cache-01.json")
+        turns = model_module.load_transcript(path)
+        self.assertEqual(len(turns), 6)
+        for turn in turns:
+            self.assertIsInstance(json.loads(turn), dict)
+
+
+# ---------------------------------------------------------------------------
+# the decision parser
+# ---------------------------------------------------------------------------
+
+class TestParseDecision(unittest.TestCase):
+    def test_plain_json(self):
+        self.assertEqual(
+            loop_module.parse_decision('{"abstain": {"reason": "x"}}'),
+            {"abstain": {"reason": "x"}},
+        )
+
+    def test_json_wrapped_in_prose_and_fences(self):
+        text = 'Let me look.\n```json\n{"action": {"tool": "read_logs"}}\n```\nDone.'
+        self.assertEqual(
+            loop_module.parse_decision(text), {"action": {"tool": "read_logs"}}
+        )
+
+    def test_braces_inside_strings_do_not_confuse_it(self):
+        text = 'note: {"thought": "the regex was ^\\\\{.*\\\\}$", "abstain": {"reason": "x"}}'
+        parsed = loop_module.parse_decision(text)
+        self.assertIn("abstain", parsed)
+
+    def test_garbage_is_an_empty_decision_not_an_exception(self):
+        for text in ("", "   ", None, "no json here", "{not: json}", "[1,2,3]", "{"):
+            self.assertEqual(loop_module.parse_decision(text), {})
+
+
+if __name__ == "__main__":
+    unittest.main()

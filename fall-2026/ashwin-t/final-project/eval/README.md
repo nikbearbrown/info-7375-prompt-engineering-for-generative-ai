@@ -1,0 +1,254 @@
+# eval/ — running an evaluation and reading the output
+
+This directory holds the evaluation side of TraceCase: the claim-support rubric, the harness that
+reports the three numbers, the single-prompt baseline, and the human label files.
+
+| File | What it is |
+|---|---|
+| `RUBRIC.md` | the claim-support rubric. Frozen `rubric-v1`, 2026-12-14, **before any run**. |
+| `harness.py` | runs a scenario set, computes the numbers code may compute, reads the ones it may not. |
+| `baseline.py` | the single-prompt baseline: same evidence, one prompt, no loop, no tools, no checker. |
+| `labels/` | the human scoring pass. One file per run. See `labels/_HOW-TO-SCORE.md`. |
+
+Python 3 standard library only; tested on 3.9, 3.12 and 3.13. Everything runs offline.
+
+---
+
+## The one thing to understand first
+
+**Three numbers, and they are never merged** (CONTRACT §5):
+
+| # | Number | Who decides it | Where it comes from |
+|---|---|---|---|
+| 1 | **citation validity** | code | the checker's `citation_status`: does the cited locator still resolve to the same bytes |
+| 2 | **claim support** | **a person** | `eval/labels/<run_id>.json`, scored against `RUBRIC.md`. The harness **reads** this. It never computes, infers, or defaults it. |
+| 3 | **diagnosis accuracy** | ground truth | the run's diagnosis against the scenario's `true_cause` |
+
+A high citation-validity number means the agent pointed at real, unchanged bytes. It says **nothing
+about whether those bytes support what the agent said** — that is number 2, and only a person
+decides it. An agent can cite perfectly and reason badly; `RUBRIC.md` Example 3 is exactly that case.
+Keeping these apart is the point of the project, so the harness refuses to blur them: if nobody has
+scored a claim, it is reported as `unscored`, which is **not a pass**.
+
+---
+
+## Running an evaluation
+
+```bash
+# 1. the agent's runs already exist under evidence/runs/<run_id>/   (another workstream)
+
+# 2. the baseline arm: same evidence, one prompt
+python3 eval/baseline.py --bundles-root faults/scenarios --out-dir results/baseline
+
+# 3. generate a blank label file per run, then score them by hand
+python3 eval/harness.py --emit-labels eval/labels
+#    ... open eval/RUBRIC.md and each eval/labels/<run_id>.json and fill them in ...
+
+# 4. report
+python3 eval/harness.py --split held-out --out results/eval-held-out.json
+```
+
+Step 4 prints a text report and writes the JSON. Steps 3 and 4 can be repeated at any time; scoring
+is additive, and `--emit-labels` **never overwrites a file that already exists**.
+
+### harness.py options
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--catalogue` | `faults/catalogue.json` | the scenario set |
+| `--runs` | `evidence/runs` | agent run folders |
+| `--baseline` | `results/baseline` | baseline records; if the directory is absent the baseline arm is simply not reported |
+| `--labels` | `eval/labels` | human label files |
+| `--split` | `all` | `dev`, `held-out` or `all` |
+| `--out` | `results/eval-<split>.json` | the JSON report |
+| `--emit-labels DIR` | — | write blank label files and exit |
+| `--no-checker` | off | do not call `agent.checker`; report runs with no stored status as unchecked |
+| `--now` | — | timestamp to record (keeps the clock out of tests) |
+
+Exit codes follow CONTRACT §3.5: **0** everything in the set has a run and is fully scored · **1**
+the evaluation ran but is incomplete (a scenario has no run, or something is unscored) · **3** not
+ready (no catalogue, or no scenarios in the split).
+
+Exit 1 is the normal state until a human finishes a scoring pass. It is not a failure; it is the
+harness refusing to call an unscored result a result.
+
+### baseline.py options
+
+`--bundle DIR` (one evidence folder) or `--bundles-root DIR` (all of them); `--scenario-id`,
+`--adapter replay|anthropic`, `--out-dir`, `--max-chars`, `--now`.
+
+The scenario a bundle belongs to is resolved in this order: `--scenario-id`, then a `manifest.json`
+inside the bundle, then the folder's own name — but the folder name is only accepted when it is a
+`scenario_id` the catalogue actually lists, so a run-id folder is never mistaken for a scenario.
+
+If `agent/model.py` is missing, `baseline.py` exits **3** with a message and writes nothing. It never
+invents a response.
+
+---
+
+## Reading the output
+
+The text report has one block per arm, and within each block the three numbers appear in the fixed
+order above, under their own headings, with the decider named in the heading. Then a fourth block,
+`ALSO RECORDED`, carries refused actions, steps and budget hits.
+
+### 1. Citation validity
+
+```
+   claims with citations checked : 12
+   verified                      : 10
+   mismatched                    : 1
+   missing                       : 0
+   claims citing nothing         : 1
+   verified over all claims      : 10 of 12
+   status came from              : agent.checker.verify()
+```
+
+The denominator is **every** claim, not just the ones that cited something. A claim that cites
+nothing cannot have valid citations, and excluding it would reward making unsourced assertions.
+`status came from` names the provenance of the verdict (see "Interpretations" below).
+
+For an arm with no checker — the baseline — this section reads `UNCHECKED`. **Unchecked is not
+valid.** Do not quote the baseline as having zero citation errors; it has no citation verdict at all.
+
+### 2. Claim support
+
+```
+   status                        : partial
+   claims total                  : 12
+   supported                     : 5
+   partial                       : 2
+   unsupported                   : 3
+   unscorable                    : 0
+   UNSCORED (nobody has judged)  : 2
+```
+
+Every one of those numbers was typed by a person into `eval/labels/`. If you see `UNSCORED: 12`, the
+scoring pass has not been done — the agent has not scored badly, it has not been scored. Nothing in
+this repository will ever move a claim out of `unscored` except a human editing a label file.
+
+### 3. Diagnosis
+
+```
+   correct                       : 3
+   incorrect                     : 2
+   abstained, answerable:false   : 1   <- these COUNT AS CORRECT
+   abstained, answerable:true    : 1   <- these are NEVER correct
+   unscored (no human verdict)   : 0
+   no run for the scenario       : 0
+```
+
+Six separate counts. **There is deliberately no single headline percentage anywhere in the JSON or
+the text report**, and none should be computed from them for a document without carrying the counts
+alongside it.
+
+"I don't know yet" counts as **correct only** on a scenario the catalogue marked `answerable: false`
+before any tuning. An abstention on a scenario that *was* answerable is a real miss and is reported
+on its own line; it is never folded into `correct`. The catalogue's split and `answerable` flags were
+fixed before tuning and are not re-read in the agent's favour.
+
+### Also recorded
+
+Refused tool calls (with the names refused), runs that exited `refused` (exit code 2), steps used
+total/min/max, and runs that hit a step or time budget.
+
+---
+
+## The baseline: what it does and does not show
+
+`baseline.py` gives **the same model the same logs, the same traces and the same deploy history, in
+one prompt**, with no loop, no tools and no checker. The single-call rule is enforced in code
+(`SingleCall`), not promised in a comment.
+
+**What the comparison shows:** the whole agent workflow — the loop, the tool allow-list, the evidence
+discipline, the checker and the gate, together — against a single-prompt read of the same evidence.
+
+**What it does not show:** which part of that workflow is doing the work. It does **not isolate the
+loop alone.** The arms differ in several ways at once, so a gap between them cannot be attributed to
+iteration, or to tool use, or to the checker, individually. No document may claim otherwise
+(CONTRACT §5). Isolating a single component would need further arms that do not exist here.
+
+The baseline is also scored with the **same** rubric, by the same person, in the same pass. It is not
+handicapped and it is not flattered: it has no checker, so it has no citation validity, and that is
+reported as `UNCHECKED` rather than as a good or a bad score.
+
+---
+
+## Honest limits — read this before quoting any number
+
+**The held-out set is small.** It currently holds **7** scenarios (the catalogue has 18 in total: 11
+`dev`, 7 `held-out`). On 7 scenarios, **one case moves any rate by about 14.3 percentage points.**
+The harness computes this figure for whatever set you actually ran and prints it as the first caveat
+in both the text report and the JSON, so the limit travels with the result instead of living only
+here.
+
+Consequences, all of which are binding on any document that cites this harness:
+
+1. **Report counts, not a percentage.** "3 correct, 2 incorrect, 1 correct abstention, 1 missed
+   abstention, out of 7" is honest. "57% accurate" is not, on this sample.
+2. **A difference of one or two cases between the arms is noise.** It is not evidence that the agent
+   beats the baseline, and it is not evidence that it does not.
+3. **Never merge the three numbers** into a composite score. They measure different things and two of
+   them are not even decided by the same kind of judge.
+4. **`unscored` is not a pass** and `unchecked` is not `valid`. Both appear in the output precisely so
+   that an unfinished evaluation cannot be mistaken for a good one.
+5. **5 scenarios carry `deliberate_failure: true`** and 3 carry `answerable: false`. The set is built
+   to catch over-confidence, so a result on it is not a sample of ordinary incidents and should not
+   be generalised to one.
+
+The harness enforces what it can of this: no composite score is ever computed, the per-case
+sensitivity is always printed, and anything nobody has judged is named as such.
+
+---
+
+## Interpretations
+
+Points where the contract did not fully determine an implementation. Each is a reading, not a change
+to the contract; if any is wrong, the fix belongs here and in `docs/CONTRACT-CHANGES.md`, not in a
+silent edit.
+
+1. **Where a run's claims and diagnosis live.** CONTRACT §2.5 fixes
+   `evidence/runs/<run_id>/manifest.json` but not the filenames beside it. The harness reads claims
+   from `claims.json`, else inlined in `proposal.json`, else the manifest; and the diagnosis from
+   `proposal.json`, else `draft.json`, else the manifest. Finding none is reported, not fatal.
+
+2. **Where `citation_status` comes from.** The checker sets it in memory when the gate builds a
+   proposal (CONTRACT §2.2, §3.4); the statuses are not written back into `claims.json`, which keeps
+   `citation_status: null`. Rather than report every real run as unreadable, the harness calls the
+   same pure function — `agent.checker.verify()` (§3.3) — when the statuses on disk are empty, and
+   records the provenance as `status came from`. If the checker is missing, raises, or ever returns a
+   `support_label`, its output is discarded and the run is reported **unchecked**, never verified.
+   `--no-checker` turns the fallback off.
+
+3. **Who decides "the diagnosis matches `true_cause`".** Comparing two free-text sentences is a
+   judgment, so a human writes `diagnosis_verdict` in the label file; absent, the outcome is
+   `unscored`. **No fuzzy or keyword matching is used anywhere** — that would be a guess wearing a
+   number's clothes. Two cases *are* decided in code because the catalogue already settles them:
+   abstentions (split by `answerable`), and a confident answer on an `answerable: false` scenario,
+   which is incorrect by definition (RUBRIC.md rule D4).
+
+4. **What counts as an abstention.** `stop_reason: insufficient_evidence` in the manifest, or an
+   explicit marker ("I don't know", "insufficient evidence", "unable to determine", …) in the
+   one-sentence diagnosis. The **same rule is applied to both arms** so neither is advantaged, and the
+   baseline prompt explicitly offers "I don't know yet" as an allowed answer. The rule is a string
+   match and can misfire; a human can correct it per run with `abstained_override`, which is recorded.
+
+5. **More than one run for a scenario.** The last `run_id` in sort order is used, and the fact is
+   reported in `problems`.
+
+6. **Claims that cite nothing.** Counted in their own `uncited` bucket and included in the citation
+   denominator, so citing nothing can never raise the citation score.
+
+7. **Where results are written.** `results/` (CONTRACT §7: artifacts live under `evidence/` or
+   `results/`). The harness writes nothing into a run folder, so it cannot disturb the evidence it is
+   measuring.
+
+## Running the tests
+
+```bash
+python3 -m unittest tests.test_harness tests.test_baseline -q
+```
+
+72 tests, offline and deterministic: no network, no model call, no wall clock. Every fixture is built
+in a temporary directory, so the tests never read or write the project's real `evidence/`, `results/`
+or `eval/labels/`.

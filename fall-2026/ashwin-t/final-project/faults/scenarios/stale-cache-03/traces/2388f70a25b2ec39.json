@@ -1,0 +1,28 @@
+{
+  "trace_id": "2388f70a25b2ec39",
+  "spans": [
+    {
+      "span_id": "f4389715",
+      "parent_id": null,
+      "name": "GET /api/v1/profile/40103",
+      "start": "2026-11-09T08:50:48Z",
+      "duration_ms": 27,
+      "attrs": {
+        "service": "api"
+      }
+    },
+    {
+      "span_id": "5b2c15f6",
+      "parent_id": "f4389715",
+      "name": "cache.get",
+      "start": "2026-11-09T08:50:48Z",
+      "duration_ms": 2,
+      "attrs": {
+        "service": "api",
+        "cache.key": "profile:40103",
+        "cache.hit": true,
+        "cache.age_s": 3421
+      }
+    }
+  ]
+}

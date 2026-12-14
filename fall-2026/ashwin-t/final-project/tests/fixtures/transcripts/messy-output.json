@@ -1,0 +1,17 @@
+{
+  "transcript_id": "messy-output",
+  "scenario_id": "stale-cache-01",
+  "recorded_at": "2026-12-14T18:30:00Z",
+  "note": "Turns wrapped in prose and code fences, and one turn with no JSON at all. Used to prove the decision parser is tolerant and a garbage turn costs a step instead of crashing.",
+  "turns": [
+    {
+      "text": "Let me look at the deploys first.\n```json\n{\"action\": {\"tool\": \"read_deploys\", \"args\": {}}}\n```\nThat should help."
+    },
+    {
+      "text": "Hmm, I am not sure what to do next."
+    },
+    {
+      "text": "Okay: {\"abstain\": {\"reason\": \"stopping after a wasted step\"}}"
+    }
+  ]
+}

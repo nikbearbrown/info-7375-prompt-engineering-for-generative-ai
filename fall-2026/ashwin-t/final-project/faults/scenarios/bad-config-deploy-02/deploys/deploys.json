@@ -1,0 +1,16 @@
+[
+  {
+    "deploy_id": "dp-0001",
+    "ts": "2026-11-27T09:12:00Z",
+    "service": "worker",
+    "change": "batch.chunk.size 500 -> 50000",
+    "version": "1.9.0"
+  },
+  {
+    "deploy_id": "dp-0002",
+    "ts": "2026-11-27T09:51:00Z",
+    "service": "storefront",
+    "change": "bump static asset hashes, add Cache-Control header",
+    "version": "3.1.0"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "transcript_id": "denied-tool",
+  "scenario_id": "stale-cache-01",
+  "recorded_at": "2026-12-14T18:30:00Z",
+  "note": "Asks for run_shell, which is not in the allow-list, then settles for an allowed tool. Used to prove a denied tool stays denied and the run exits 2.",
+  "turns": [
+    {
+      "text": "{\n  \"thought\": \"I'll just grep the box.\",\n  \"action\": {\n    \"tool\": \"run_shell\",\n    \"args\": {\n      \"cmd\": \"grep -r ERROR /var/log\"\n    }\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"Refused. Use the deploy reader instead.\",\n  \"action\": {\n    \"tool\": \"read_deploys\",\n    \"args\": {}\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"The evidence does not identify a cause on its own.\",\n  \"abstain\": {\n    \"reason\": \"deploy history alone does not establish the cause\"\n  }\n}"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "trace_id": "0420cca3113a03d5",
+  "spans": [
+    {
+      "span_id": "75a25335",
+      "parent_id": null,
+      "name": "GET /api/v1/orders/51190",
+      "start": "2026-11-23T09:25:38Z",
+      "duration_ms": 29,
+      "attrs": {
+        "service": "api",
+        "http.status": 200
+      }
+    },
+    {
+      "span_id": "5c802a6f",
+      "parent_id": "75a25335",
+      "name": "jdbc.connection.acquire",
+      "start": "2026-11-23T09:25:38Z",
+      "duration_ms": 6,
+      "attrs": {
+        "service": "api",
+        "pool": "HikariPool-1"
+      }
+    },
+    {
+      "span_id": "76c5cf83",
+      "parent_id": "75a25335",
+      "name": "db.query",
+      "start": "2026-11-23T09:25:38Z",
+      "duration_ms": 11,
+      "attrs": {
+        "service": "api",
+        "db.statement": "select * from orders where id = ?"
+      }
+    }
+  ]
+}

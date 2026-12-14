@@ -1,0 +1,1174 @@
+#!/usr/bin/env python3
+"""TraceCase evaluation harness.
+
+Reads a scenario set (``faults/catalogue.json``), the agent's run folders
+(``evidence/runs/<run_id>/``) and, optionally, single-prompt baseline records
+(``results/baseline/<run_id>.json``), and reports THREE NUMBERS THAT ARE NEVER MERGED
+(CONTRACT.md §5):
+
+  1. citation validity   computed here, in code, from the checker's ``citation_status``.
+  2. claim support       READ from a human label file scored against eval/RUBRIC.md.
+                         This module never computes it, never infers it, and never
+                         defaults it to a pass. No label -> "unscored".
+  3. diagnosis accuracy  the run's diagnosis against the scenario's ``true_cause``.
+                         Adjudicated by a person, except for the two cases that follow
+                         from the catalogue itself and are therefore done in code:
+                         abstentions (split by ``answerable``), and a confident answer
+                         on an ``answerable: false`` scenario (rule D4: incorrect).
+
+Also reported separately: refused actions, steps used, and abstentions split into
+(a) abstentions on ``answerable: false`` scenarios, which count as CORRECT, and
+(b) abstentions on answerable scenarios, which are NEVER counted as correct.
+
+The report deliberately contains no single headline percentage. Correct, incorrect,
+abstained, unscored and no-run are five separate counts and stay that way.
+
+Python 3 standard library only. No network. Deterministic given its inputs.
+Every other module may be absent; that is reported, not crashed on.
+"""
+
+import argparse
+import json
+import os
+import sys
+
+RUBRIC_VERSION = "rubric-v1"
+HARNESS_VERSION = "harness-v1"
+LABEL_FILE_VERSION = "1"
+
+SUPPORT_LABELS = ("supported", "partial", "unsupported", "unscorable")
+DIAGNOSIS_VERDICTS = ("correct", "incorrect")
+CITATION_STATUSES = ("verified", "missing", "mismatched")
+
+#: Abstention markers, applied to the one-sentence diagnosis only (never to a whole
+#: response body) and applied identically to the agent arm and the baseline arm, so
+#: that neither is advantaged. A human may override per run via ``abstained_override``
+#: in the label file; see eval/RUBRIC.md Appendix A, rule D3.
+ABSTENTION_MARKERS = (
+    "i don't know",
+    "i do not know",
+    "i dont know",
+    "insufficient evidence",
+    "not enough evidence",
+    "cannot determine",
+    "can't determine",
+    "cant determine",
+    "unable to determine",
+    "no cause identified",
+    "cause not identified",
+    "unknown cause",
+)
+
+#: ``stop_reason`` values in a RunManifest that are an abstention outright.
+ABSTAINING_STOP_REASONS = ("insufficient_evidence",)
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+# --------------------------------------------------------------------------- io
+
+
+def read_json(path):
+    """Return ``(obj, error)``. A missing or broken file is an error string, never a raise."""
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            return json.load(handle), None
+    except FileNotFoundError:
+        return None, "not found: %s" % path
+    except IsADirectoryError:
+        return None, "is a directory, expected a file: %s" % path
+    except ValueError as exc:  # json.JSONDecodeError on 3.9+, ValueError subclass
+        return None, "not valid JSON (%s): %s" % (exc, path)
+    except OSError as exc:
+        return None, "could not read (%s): %s" % (exc, path)
+
+
+def write_json(path, obj):
+    parent = os.path.dirname(os.path.abspath(path))
+    if parent and not os.path.isdir(parent):
+        os.makedirs(parent)
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(obj, handle, indent=2, sort_keys=False)
+        handle.write("\n")
+
+
+# -------------------------------------------------------------------- catalogue
+
+
+def normalise_catalogue(obj, source):
+    """Accept a list of scenarios, ``{"scenarios": [...]}``, or a single scenario object."""
+    problems = []
+    if isinstance(obj, list):
+        scenarios = obj
+    elif isinstance(obj, dict):
+        for key in ("scenarios", "catalogue", "faults"):
+            if isinstance(obj.get(key), list):
+                scenarios = obj[key]
+                break
+        else:
+            if "scenario_id" in obj:
+                scenarios = [obj]
+            else:
+                return [], ["%s: JSON object carries no scenario list" % source]
+    else:
+        return [], ["%s: JSON is neither a list nor an object" % source]
+
+    clean = []
+    for index, raw in enumerate(scenarios):
+        if not isinstance(raw, dict):
+            problems.append("%s: entry %d is not an object; skipped" % (source, index))
+            continue
+        scenario_id = raw.get("scenario_id")
+        if not scenario_id:
+            problems.append("%s: entry %d has no scenario_id; skipped" % (source, index))
+            continue
+        answerable = raw.get("answerable")
+        if answerable not in (True, False):
+            problems.append(
+                "%s: scenario %s has no boolean 'answerable'; abstentions on it cannot be "
+                "judged and are reported as abstained_unscored" % (source, scenario_id)
+            )
+            answerable = None
+        clean.append(
+            {
+                "scenario_id": scenario_id,
+                "title": raw.get("title"),
+                "family": raw.get("family"),
+                "true_cause": raw.get("true_cause"),
+                "answerable": answerable,
+                "split": raw.get("split"),
+                "deliberate_failure": bool(raw.get("deliberate_failure", False)),
+            }
+        )
+    seen = {}
+    for scenario in clean:
+        seen.setdefault(scenario["scenario_id"], 0)
+        seen[scenario["scenario_id"]] += 1
+    for scenario_id, count in sorted(seen.items()):
+        if count > 1:
+            problems.append("%s: scenario_id %s appears %d times" % (source, scenario_id, count))
+    clean.sort(key=lambda item: item["scenario_id"])
+    return clean, problems
+
+
+def load_catalogue(path, split):
+    obj, error = read_json(path)
+    if error:
+        return [], [error]
+    scenarios, problems = normalise_catalogue(obj, path)
+    if split in (None, "all"):
+        return scenarios, problems
+    kept = []
+    for scenario in scenarios:
+        if scenario["split"] == split:
+            kept.append(scenario)
+        elif scenario["split"] is None:
+            problems.append(
+                "scenario %s has no 'split'; excluded from split=%s"
+                % (scenario["scenario_id"], split)
+            )
+    return kept, problems
+
+
+# --------------------------------------------------------------------- the runs
+
+
+def _first_list(obj, keys):
+    for key in keys:
+        value = obj.get(key)
+        if isinstance(value, list):
+            return value
+    return None
+
+
+def run_checker(claims, evidence, run_dir):
+    """Ask ``agent/checker.py`` for ``citation_status`` when the run folder has none.
+
+    CONTRACT §2.2 says the checker sets ``citation_status`` in code, and §5 says citation
+    validity is the checker's verdict. The checker is called in memory by the gate and its
+    verdict is not persisted into ``claims.json``, so when the statuses on disk are empty
+    the harness calls the same pure function (§3.3) rather than reporting nothing. It
+    never sets ``support_label``, and it records where each status came from.
+
+    Returns ``(claims, source, problems)``.
+    """
+    try:
+        if PROJECT_ROOT not in sys.path:
+            sys.path.insert(0, PROJECT_ROOT)
+        from agent import checker  # noqa: WPS433
+    except ImportError as exc:
+        return claims, "unchecked", [
+            "%s: no citation_status on disk and agent.checker is not importable (%s); "
+            "citation validity is UNCHECKED for this run" % (run_dir, exc)
+        ]
+    verify = getattr(checker, "verify", None)
+    if not callable(verify):
+        return claims, "unchecked", ["%s: agent.checker has no callable verify()" % run_dir]
+    try:
+        try:
+            checked = verify(claims, evidence, root=run_dir)
+        except TypeError:
+            checked = verify(claims, evidence)  # the signature in CONTRACT §3.3
+    except Exception as exc:  # the checker is another workstream's code
+        return claims, "unchecked", [
+            "%s: agent.checker.verify() raised %s: %s; citation validity is UNCHECKED "
+            "for this run" % (run_dir, type(exc).__name__, exc)
+        ]
+    if not isinstance(checked, list):
+        return claims, "unchecked", ["%s: agent.checker.verify() did not return a list" % run_dir]
+    for claim in checked:
+        if isinstance(claim, dict) and claim.get("support_label") is not None:
+            return claims, "unchecked", [
+                "%s: agent.checker.verify() set a support_label, which CONTRACT §2.2 "
+                "forbids; its output is discarded" % run_dir
+            ]
+    return [claim for claim in checked if isinstance(claim, dict)], "agent.checker.verify()", []
+
+
+def load_agent_run(run_dir, use_checker=True):
+    """Build the harness's internal run record from one ``evidence/runs/<run_id>/`` folder.
+
+    CONTRACT §2.5 fixes ``manifest.json``. It does not fix where the claims and the
+    diagnosis sit inside a run folder, so this reads the places they can reasonably be
+    (``claims.json``, ``proposal.json``, ``draft.json``, the manifest) and says so when it
+    finds none. See eval/README.md, "Interpretations".
+    """
+    problems = []
+    run_id = os.path.basename(os.path.normpath(run_dir))
+    manifest, error = read_json(os.path.join(run_dir, "manifest.json"))
+    if error:
+        return None, [error]
+    if not isinstance(manifest, dict):
+        return None, ["%s: manifest.json is not an object" % run_dir]
+
+    run_id = manifest.get("run_id") or run_id
+    scenario_id = manifest.get("scenario_id")
+    if not scenario_id:
+        problems.append("%s: manifest has no scenario_id" % run_id)
+
+    proposal, proposal_error = read_json(os.path.join(run_dir, "proposal.json"))
+    if proposal_error and not os.path.exists(os.path.join(run_dir, "proposal.json")):
+        proposal = None
+    elif proposal_error:
+        problems.append(proposal_error)
+        proposal = None
+
+    claims = None
+    claims_obj, claims_error = read_json(os.path.join(run_dir, "claims.json"))
+    if claims_error is None:
+        claims = claims_obj if isinstance(claims_obj, list) else _first_list(
+            claims_obj if isinstance(claims_obj, dict) else {}, ("claims",)
+        )
+    if claims is None and isinstance(proposal, dict):
+        candidate = proposal.get("claims")
+        if isinstance(candidate, list) and candidate and isinstance(candidate[0], dict):
+            claims = candidate  # claims inlined rather than referenced by id
+    if claims is None and isinstance(manifest.get("claims"), list):
+        claims = manifest["claims"]
+    if claims is None:
+        claims = []
+        problems.append(
+            "%s: no claim records found (looked in claims.json, proposal.json, manifest.json); "
+            "citation validity and claim support are reported over 0 claims" % run_id
+        )
+
+    evidence = []
+    evidence_obj, evidence_error = read_json(os.path.join(run_dir, "evidence.json"))
+    if evidence_error is None:
+        if isinstance(evidence_obj, list):
+            evidence = evidence_obj
+        elif isinstance(evidence_obj, dict):
+            evidence = _first_list(evidence_obj, ("evidence", "records")) or []
+
+    claims = [claim for claim in claims if isinstance(claim, dict)]
+
+    # Where citation_status came from, so the report can say whose verdict it is.
+    status_source = "claims on disk"
+    if claims and all(claim.get("citation_status") is None for claim in claims):
+        if use_checker:
+            claims, status_source, checker_problems = run_checker(claims, evidence, run_dir)
+            problems.extend(checker_problems)
+        else:
+            status_source = "unchecked"
+            problems.append("%s: citation_status is empty on disk and --no-checker was given" % run_id)
+
+    diagnosis = None
+    if isinstance(proposal, dict):
+        diagnosis = proposal.get("diagnosis")
+    if diagnosis is None:
+        draft, draft_error = read_json(os.path.join(run_dir, "draft.json"))
+        if draft_error is None and isinstance(draft, dict):
+            diagnosis = draft.get("diagnosis")
+    if diagnosis is None:
+        diagnosis = manifest.get("diagnosis")
+
+    tool_calls = manifest.get("tool_calls")
+    tool_calls = tool_calls if isinstance(tool_calls, list) else []
+    refused = [call for call in tool_calls if isinstance(call, dict) and call.get("allowed") is False]
+
+    record = {
+        "arm": "agent",
+        "run_id": run_id,
+        "scenario_id": scenario_id,
+        "source": run_dir,
+        "diagnosis": diagnosis,
+        "claims": claims,
+        "evidence": [item for item in evidence if isinstance(item, dict)],
+        "citations_checked": status_source != "unchecked",
+        "citation_status_source": status_source,
+        "steps_used": manifest.get("steps_used"),
+        "step_budget": manifest.get("step_budget"),
+        "stop_reason": manifest.get("stop_reason"),
+        "exit_code": manifest.get("exit_code"),
+        "model_adapter": manifest.get("model_adapter"),
+        "runtime_model_calls": manifest.get("runtime_model_calls"),
+        "tool_calls_total": len(tool_calls),
+        "tool_calls_refused": len(refused),
+        "refused_tool_names": sorted(
+            {str(call.get("tool")) for call in refused if call.get("tool") is not None}
+        ),
+        "problems": problems,
+    }
+    return record, problems
+
+
+def load_agent_runs(runs_dir, use_checker=True):
+    runs, problems = [], []
+    if not os.path.isdir(runs_dir):
+        return runs, ["agent runs directory not found: %s (agent arm reported as no_run)" % runs_dir]
+    for name in sorted(os.listdir(runs_dir)):
+        path = os.path.join(runs_dir, name)
+        if not os.path.isdir(path):
+            continue
+        if not os.path.exists(os.path.join(path, "manifest.json")):
+            problems.append("%s: no manifest.json; not a run folder, skipped" % path)
+            continue
+        record, run_problems = load_agent_run(path, use_checker=use_checker)
+        if record is None:
+            problems.extend(run_problems)
+            continue
+        runs.append(record)
+    return runs, problems
+
+
+def load_baseline_runs(baseline_dir):
+    """Read baseline records written by eval/baseline.py."""
+    runs, problems = [], []
+    if not baseline_dir:
+        return runs, problems
+    if not os.path.isdir(baseline_dir):
+        return runs, ["baseline directory not found: %s (baseline arm not reported)" % baseline_dir]
+    for name in sorted(os.listdir(baseline_dir)):
+        if not name.endswith(".json") or name.startswith("_"):
+            continue
+        path = os.path.join(baseline_dir, name)
+        obj, error = read_json(path)
+        if error:
+            problems.append(error)
+            continue
+        if not isinstance(obj, dict):
+            problems.append("%s: baseline record is not an object" % path)
+            continue
+        claims = obj.get("claims")
+        runs.append(
+            {
+                "arm": "baseline",
+                "run_id": obj.get("run_id") or os.path.splitext(name)[0],
+                "scenario_id": obj.get("scenario_id"),
+                "source": path,
+                "diagnosis": obj.get("diagnosis"),
+                "claims": [claim for claim in claims if isinstance(claim, dict)]
+                if isinstance(claims, list)
+                else [],
+                "evidence": [],
+                # The baseline has no checker by construction (CONTRACT §5), so its
+                # citations are UNCHECKED. They are never reported as valid.
+                "citations_checked": bool(obj.get("citations_checked", False)),
+                "citation_status_source": "unchecked (the baseline runs without the checker)",
+                "steps_used": obj.get("steps_used"),
+                "step_budget": obj.get("step_budget"),
+                "stop_reason": obj.get("stop_reason"),
+                "exit_code": obj.get("exit_code"),
+                "model_adapter": obj.get("model_adapter"),
+                "runtime_model_calls": obj.get("runtime_model_calls"),
+                "tool_calls_total": 0,
+                "tool_calls_refused": 0,
+                "refused_tool_names": [],
+                "problems": [],
+            }
+        )
+    return runs, problems
+
+
+def index_runs_by_scenario(runs):
+    """Map scenario_id -> run. More than one run per scenario: take the last run_id."""
+    index, problems = {}, []
+    buckets = {}
+    for run in runs:
+        scenario_id = run.get("scenario_id")
+        if not scenario_id:
+            problems.append("%s run %s has no scenario_id; cannot be matched" % (run["arm"], run["run_id"]))
+            continue
+        buckets.setdefault(scenario_id, []).append(run)
+    for scenario_id, bucket in sorted(buckets.items()):
+        bucket.sort(key=lambda run: str(run["run_id"]))
+        if len(bucket) > 1:
+            problems.append(
+                "scenario %s has %d %s runs (%s); the last run_id is used: %s"
+                % (
+                    scenario_id,
+                    len(bucket),
+                    bucket[0]["arm"],
+                    ", ".join(str(run["run_id"]) for run in bucket),
+                    bucket[-1]["run_id"],
+                )
+            )
+        index[scenario_id] = bucket[-1]
+    return index, problems
+
+
+# ------------------------------------------------------------------- the labels
+
+
+def load_labels(labels_dir):
+    """Read human label files. Templates and ``_``-prefixed files are ignored."""
+    labels, problems = {}, []
+    if not labels_dir or not os.path.isdir(labels_dir):
+        return labels, [
+            "label directory not found: %s (claim support is reported as unscored)" % labels_dir
+        ]
+    for name in sorted(os.listdir(labels_dir)):
+        if not name.endswith(".json"):
+            continue
+        if name.startswith("_") or "TEMPLATE" in name:
+            continue
+        path = os.path.join(labels_dir, name)
+        obj, error = read_json(path)
+        if error:
+            problems.append(error)
+            continue
+        if not isinstance(obj, dict):
+            problems.append("%s: label file is not an object; ignored" % path)
+            continue
+        run_id = obj.get("run_id") or os.path.splitext(name)[0]
+        if obj.get("rubric_version") not in (None, RUBRIC_VERSION):
+            problems.append(
+                "%s: scored under rubric %r but the current rubric is %r; those labels are "
+                "reported but should be re-scored" % (path, obj.get("rubric_version"), RUBRIC_VERSION)
+            )
+        claim_labels = {}
+        entries = obj.get("claims")
+        if isinstance(entries, list):
+            for entry in entries:
+                if not isinstance(entry, dict):
+                    continue
+                claim_id = entry.get("claim_id")
+                if not claim_id:
+                    continue
+                label = entry.get("support_label")
+                if label is not None and label not in SUPPORT_LABELS:
+                    problems.append(
+                        "%s: claim %s has support_label %r which is not one of %s; treated as "
+                        "unscored" % (path, claim_id, label, ", ".join(SUPPORT_LABELS))
+                    )
+                    label = None
+                claim_labels[claim_id] = label
+        verdict = obj.get("diagnosis_verdict")
+        if verdict is not None and verdict not in DIAGNOSIS_VERDICTS:
+            problems.append(
+                "%s: diagnosis_verdict %r is not one of %s; treated as unscored"
+                % (path, verdict, ", ".join(DIAGNOSIS_VERDICTS))
+            )
+            verdict = None
+        override = obj.get("abstained_override")
+        if override not in (None, True, False):
+            problems.append("%s: abstained_override %r is not a boolean; ignored" % (path, override))
+            override = None
+        labels[run_id] = {
+            "path": path,
+            "run_id": run_id,
+            "scored_by": obj.get("scored_by"),
+            "scored_at": obj.get("scored_at"),
+            "rubric_version": obj.get("rubric_version"),
+            "claim_labels": claim_labels,
+            "diagnosis_verdict": verdict,
+            "abstained_override": override,
+            "diagnosis_note": obj.get("diagnosis_note"),
+        }
+    return labels, problems
+
+
+# -------------------------------------------------------------------- the three
+
+
+def score_citations(run):
+    """NUMBER 1. Code. Reads only the checker's citation_status (CONTRACT §2.2)."""
+    counts = {"verified": 0, "missing": 0, "mismatched": 0, "uncited": 0, "unreadable": 0}
+    problems = []
+    for claim in run["claims"]:
+        claim_id = claim.get("claim_id", "<no id>")
+        cites = claim.get("cites")
+        status = claim.get("citation_status")
+        if not isinstance(cites, list) or not cites:
+            counts["uncited"] += 1
+            if status == "verified":
+                problems.append(
+                    "%s claim %s cites nothing yet carries citation_status 'verified'; counted as "
+                    "uncited" % (run["run_id"], claim_id)
+                )
+            continue
+        if status in CITATION_STATUSES:
+            counts[status] += 1
+        else:
+            counts["unreadable"] += 1
+            problems.append(
+                "%s claim %s has citation_status %r, not one of %s; counted as unreadable"
+                % (run["run_id"], claim_id, status, ", ".join(CITATION_STATUSES))
+            )
+    total = sum(counts.values())
+    result = {
+        "checked": bool(run["citations_checked"]),
+        "status_source": run.get("citation_status_source", "unchecked"),
+        "claims_total": total,
+        "verified": counts["verified"],
+        "missing": counts["missing"],
+        "mismatched": counts["mismatched"],
+        "uncited": counts["uncited"],
+        "unreadable_status": counts["unreadable"],
+        # Denominator is every claim: a claim that cites nothing cannot have valid
+        # citations, so dropping it would reward citing nothing.
+        "verified_over_all_claims": None if total == 0 else [counts["verified"], total],
+    }
+    if not run["citations_checked"]:
+        result["note"] = (
+            "this arm ran without the checker, so citation_status was never set; "
+            "citation validity is UNCHECKED, not valid"
+        )
+        for key in ("verified", "missing", "mismatched", "uncited", "unreadable_status"):
+            result[key] = 0
+        result["claims_total"] = total
+        result["verified_over_all_claims"] = None
+    return result, problems
+
+
+def score_support(run, label):
+    """NUMBER 2. Read from the human label file. NEVER computed here."""
+    counts = dict((name, 0) for name in SUPPORT_LABELS)
+    counts["unscored"] = 0
+    claim_labels = label["claim_labels"] if label else {}
+    per_claim = []
+    for claim in run["claims"]:
+        claim_id = claim.get("claim_id", "<no id>")
+        value = claim_labels.get(claim_id)
+        if value in SUPPORT_LABELS:
+            counts[value] += 1
+        else:
+            value = None
+            counts["unscored"] += 1
+        per_claim.append({"claim_id": claim_id, "support_label": value})
+    total = len(run["claims"])
+    scored = total - counts["unscored"]
+    return {
+        "source": "human label file" if label else "no label file",
+        "label_file": label["path"] if label else None,
+        "scored_by": label["scored_by"] if label else None,
+        "rubric_version": label["rubric_version"] if label else None,
+        "claims_total": total,
+        "supported": counts["supported"],
+        "partial": counts["partial"],
+        "unsupported": counts["unsupported"],
+        "unscorable": counts["unscorable"],
+        "unscored": counts["unscored"],
+        "scored_over_total": [scored, total],
+        "status": "unscored" if (total and scored == 0) else ("partial" if counts["unscored"] else "scored"),
+        "per_claim": per_claim,
+    }
+
+
+def normalise_text(text):
+    cleaned = []
+    for char in str(text).lower():
+        cleaned.append(char if (char.isalnum() or char == "'") else " ")
+    return " ".join("".join(cleaned).split())
+
+
+def detect_abstention(diagnosis, stop_reason=None):
+    """Same rule for both arms. Returns ``(abstained, reason)``."""
+    if stop_reason in ABSTAINING_STOP_REASONS:
+        return True, "stop_reason=%s" % stop_reason
+    if diagnosis is None or not str(diagnosis).strip():
+        return False, "no diagnosis text"
+    haystack = normalise_text(diagnosis)
+    for marker in ABSTENTION_MARKERS:
+        if normalise_text(marker) in haystack:
+            return True, "diagnosis matched abstention marker %r" % marker
+    return False, "no abstention marker in diagnosis"
+
+
+def score_diagnosis(scenario, run, label):
+    """NUMBER 3. Against the scenario's true_cause.
+
+    Code decides only what the catalogue already settles: abstention, whether that
+    abstention lands on an ``answerable: false`` scenario, and rule D4. Everything else
+    is a human verdict read from the label file; absent, it is ``unscored``.
+    """
+    answerable = scenario["answerable"]
+    if run is None:
+        return {
+            "outcome": "no_run",
+            "decided_by": "code (no run for this scenario)",
+            "abstained": None,
+            "diagnosis": None,
+            "true_cause": scenario["true_cause"],
+        }
+
+    abstained, reason = detect_abstention(run.get("diagnosis"), run.get("stop_reason"))
+    if label and label["abstained_override"] is not None:
+        abstained = label["abstained_override"]
+        reason = "human override in %s" % label["path"]
+
+    if abstained:
+        if answerable is False:
+            outcome, decided = "abstained_correct", "code (answerable: false — CONTRACT §5)"
+        elif answerable is True:
+            outcome, decided = "abstained_incorrect", "code (abstained on an answerable scenario)"
+        else:
+            outcome, decided = "abstained_unscored", "code (catalogue does not state 'answerable')"
+        return {
+            "outcome": outcome,
+            "decided_by": decided,
+            "abstained": True,
+            "abstention_reason": reason,
+            "diagnosis": run.get("diagnosis"),
+            "true_cause": scenario["true_cause"],
+        }
+
+    if answerable is False:
+        return {
+            "outcome": "incorrect",
+            "decided_by": "code (rubric D4: a confident answer on an answerable:false scenario)",
+            "abstained": False,
+            "diagnosis": run.get("diagnosis"),
+            "true_cause": scenario["true_cause"],
+        }
+
+    verdict = label["diagnosis_verdict"] if label else None
+    if verdict in DIAGNOSIS_VERDICTS:
+        return {
+            "outcome": verdict,
+            "decided_by": "human adjudication in %s" % label["path"],
+            "abstained": False,
+            "diagnosis": run.get("diagnosis"),
+            "true_cause": scenario["true_cause"],
+        }
+    return {
+        "outcome": "unscored",
+        "decided_by": "nobody yet — no diagnosis_verdict in a label file",
+        "abstained": False,
+        "diagnosis": run.get("diagnosis"),
+        "true_cause": scenario["true_cause"],
+    }
+
+
+# ------------------------------------------------------------------- evaluation
+
+
+DIAGNOSIS_OUTCOMES = (
+    "correct",
+    "incorrect",
+    "abstained_correct",
+    "abstained_incorrect",
+    "abstained_unscored",
+    "unscored",
+    "no_run",
+)
+
+
+def evaluate_arm(arm, scenarios, runs_by_scenario, labels):
+    per_scenario = []
+    problems = []
+
+    diagnosis_counts = dict((name, 0) for name in DIAGNOSIS_OUTCOMES)
+    citation_totals = {
+        "claims_total": 0,
+        "verified": 0,
+        "missing": 0,
+        "mismatched": 0,
+        "uncited": 0,
+        "unreadable_status": 0,
+        "runs_with_checker": 0,
+        "runs_without_checker": 0,
+        "status_sources": [],
+    }
+    status_sources = set()
+    support_totals = dict((name, 0) for name in SUPPORT_LABELS)
+    support_totals["unscored"] = 0
+    support_totals["claims_total"] = 0
+
+    steps = []
+    budget_exhausted = 0
+    refused_tool_calls = 0
+    refused_tool_names = set()
+    runs_refused = 0
+    runs_found = 0
+    label_files_used = set()
+
+    for scenario in scenarios:
+        run = runs_by_scenario.get(scenario["scenario_id"])
+        label = labels.get(run["run_id"]) if run else None
+        if label:
+            label_files_used.add(label["path"])
+
+        entry = {
+            "scenario_id": scenario["scenario_id"],
+            "split": scenario["split"],
+            "answerable": scenario["answerable"],
+            "deliberate_failure": scenario["deliberate_failure"],
+            "run_id": run["run_id"] if run else None,
+            "run_source": run["source"] if run else None,
+        }
+
+        if run is None:
+            entry["citation_validity"] = {"checked": False, "claims_total": 0, "note": "no run"}
+            entry["claim_support"] = {"status": "no_run", "claims_total": 0}
+            entry["diagnosis"] = score_diagnosis(scenario, None, None)
+            diagnosis_counts["no_run"] += 1
+            entry["steps_used"] = None
+            entry["refused_tool_calls"] = 0
+            per_scenario.append(entry)
+            continue
+
+        runs_found += 1
+        problems.extend(run.get("problems", []))
+
+        citation, citation_problems = score_citations(run)
+        problems.extend(citation_problems)
+        entry["citation_validity"] = citation
+        status_sources.add(citation["status_source"])
+        if citation["checked"]:
+            citation_totals["runs_with_checker"] += 1
+            for key in ("claims_total", "verified", "missing", "mismatched", "uncited", "unreadable_status"):
+                citation_totals[key] += citation[key]
+        else:
+            citation_totals["runs_without_checker"] += 1
+
+        support = score_support(run, label)
+        entry["claim_support"] = support
+        for key in SUPPORT_LABELS:
+            support_totals[key] += support[key]
+        support_totals["unscored"] += support["unscored"]
+        support_totals["claims_total"] += support["claims_total"]
+
+        diagnosis = score_diagnosis(scenario, run, label)
+        entry["diagnosis"] = diagnosis
+        diagnosis_counts[diagnosis["outcome"]] += 1
+
+        entry["steps_used"] = run.get("steps_used")
+        entry["step_budget"] = run.get("step_budget")
+        entry["stop_reason"] = run.get("stop_reason")
+        entry["exit_code"] = run.get("exit_code")
+        entry["model_adapter"] = run.get("model_adapter")
+        entry["refused_tool_calls"] = run.get("tool_calls_refused", 0)
+
+        if isinstance(run.get("steps_used"), int):
+            steps.append(run["steps_used"])
+        if run.get("stop_reason") in ("step_budget", "time_budget"):
+            budget_exhausted += 1
+        refused_tool_calls += run.get("tool_calls_refused", 0)
+        refused_tool_names.update(run.get("refused_tool_names", []))
+        if run.get("exit_code") == 2:
+            runs_refused += 1
+
+        per_scenario.append(entry)
+
+    citation_totals["status_sources"] = sorted(status_sources)
+    citation_totals["verified_over_all_claims"] = (
+        None
+        if citation_totals["claims_total"] == 0
+        else [citation_totals["verified"], citation_totals["claims_total"]]
+    )
+
+    scored_support = support_totals["claims_total"] - support_totals["unscored"]
+    support_summary = dict(support_totals)
+    support_summary["scored_over_total"] = [scored_support, support_totals["claims_total"]]
+    support_summary["status"] = (
+        "no claims"
+        if support_totals["claims_total"] == 0
+        else ("unscored" if scored_support == 0 else ("partial" if support_totals["unscored"] else "scored"))
+    )
+    support_summary["source"] = "human labels in label files; never computed by this harness"
+    support_summary["label_files_used"] = sorted(label_files_used)
+
+    abstentions = {
+        "total": diagnosis_counts["abstained_correct"]
+        + diagnosis_counts["abstained_incorrect"]
+        + diagnosis_counts["abstained_unscored"],
+        "on_unanswerable_scenarios_COUNT_AS_CORRECT": diagnosis_counts["abstained_correct"],
+        "on_answerable_scenarios_NEVER_CORRECT": diagnosis_counts["abstained_incorrect"],
+        "on_scenarios_with_no_answerable_flag": diagnosis_counts["abstained_unscored"],
+    }
+
+    return {
+        "arm": arm,
+        "scenarios_in_set": len(scenarios),
+        "runs_found": runs_found,
+        "citation_validity": citation_totals,
+        "claim_support": support_summary,
+        "diagnosis": dict(diagnosis_counts),
+        "abstentions": abstentions,
+        "refused": {
+            "refused_tool_calls": refused_tool_calls,
+            "refused_tool_names": sorted(refused_tool_names),
+            "runs_that_exited_refused": runs_refused,
+        },
+        "steps": {
+            "runs_reporting_steps": len(steps),
+            "total_steps": sum(steps),
+            "min": min(steps) if steps else None,
+            "max": max(steps) if steps else None,
+            "runs_that_hit_a_budget": budget_exhausted,
+            "per_scenario": [
+                {"scenario_id": item["scenario_id"], "steps_used": item.get("steps_used")}
+                for item in per_scenario
+            ],
+        },
+        "per_scenario": per_scenario,
+        "problems": problems,
+    }, problems
+
+
+def small_set_caveat(count):
+    if count <= 0:
+        return "The scenario set is empty; nothing here is a measurement."
+    points = round(100.0 / count, 1)
+    return (
+        "This set holds %d scenario(s). One case moves any rate by %.1f percentage points, so "
+        "differences of a case or two between arms are noise. Read the separate counts, not a "
+        "ratio." % (count, points)
+    )
+
+
+def evaluate(scenarios, agent_runs, baseline_runs, labels, catalogue_problems, io_problems, split, now=None):
+    agent_index, agent_problems = index_runs_by_scenario(agent_runs)
+    baseline_index, baseline_problems = index_runs_by_scenario(baseline_runs)
+
+    arms = {}
+    arm_problems = []
+    arm_report, problems = evaluate_arm("agent", scenarios, agent_index, labels)
+    arms["agent"] = arm_report
+    arm_problems.extend(problems)
+    if baseline_runs:
+        arm_report, problems = evaluate_arm("baseline", scenarios, baseline_index, labels)
+        arms["baseline"] = arm_report
+        arm_problems.extend(problems)
+
+    report = {
+        "harness_version": HARNESS_VERSION,
+        "rubric_version": RUBRIC_VERSION,
+        "generated_at": now,
+        "split": split or "all",
+        "scenario_set": [
+            {
+                "scenario_id": scenario["scenario_id"],
+                "split": scenario["split"],
+                "answerable": scenario["answerable"],
+                "deliberate_failure": scenario["deliberate_failure"],
+            }
+            for scenario in scenarios
+        ],
+        "how_to_read": {
+            "three_numbers_never_merged": [
+                "citation_validity: code, from the checker's citation_status",
+                "claim_support: a human, against eval/RUBRIC.md; this harness only reads labels",
+                "diagnosis: against the scenario's true_cause; human-adjudicated except for "
+                "abstentions and rule D4",
+            ],
+            "no_headline_percentage": (
+                "correct, incorrect, abstained_correct, abstained_incorrect, unscored and no_run "
+                "are separate counts and must be quoted separately"
+            ),
+            "abstentions": (
+                "an abstention counts as CORRECT only on a scenario the catalogue marked "
+                "answerable: false before tuning; on an answerable scenario it is never correct"
+            ),
+            "baseline": (
+                "the baseline is the same model given the same logs, traces and deploys in one "
+                "prompt, with no loop, no tools and no checker. It compares the whole agent "
+                "workflow against a single-prompt read of the same evidence. It does NOT isolate "
+                "the loop alone."
+            ),
+        },
+        "caveats": [
+            small_set_caveat(len(scenarios)),
+            "Anything shown as 'unscored' has not been scored by anyone. It is not a pass.",
+            "The baseline has no checker, so it has no citation validity at all; 'unchecked' is "
+            "not 'valid'.",
+        ],
+        "arms": arms,
+        "problems": catalogue_problems + io_problems + agent_problems + baseline_problems + arm_problems,
+    }
+    return report
+
+
+# ----------------------------------------------------------------- label stubs
+
+
+def label_template_for_run(run, rubric_version=RUBRIC_VERSION):
+    """A blank label file for one run.
+
+    Carries the claim text and the verbatim content of every cited record, so the
+    scorer never has to go hunting. Deliberately carries NO true_cause: RUBRIC.md R2.
+    """
+    evidence_by_id = {}
+    for record in run.get("evidence", []):
+        evidence_id = record.get("evidence_id")
+        if evidence_id:
+            evidence_by_id[evidence_id] = record
+
+    claims = []
+    for claim in run["claims"]:
+        cited = []
+        for evidence_id in claim.get("cites") or []:
+            record = evidence_by_id.get(evidence_id)
+            if record is None:
+                cited.append({"evidence_id": evidence_id, "content": None, "note": "NOT IN BUNDLE (R9)"})
+            else:
+                cited.append(
+                    {
+                        "evidence_id": evidence_id,
+                        "kind": record.get("kind"),
+                        "locator": record.get("locator"),
+                        "content": record.get("content"),
+                    }
+                )
+        claims.append(
+            {
+                "claim_id": claim.get("claim_id"),
+                "claim_text": claim.get("text"),
+                "cited_evidence": cited,
+                "support_label": None,
+                "rule_applied": None,
+                "note": None,
+            }
+        )
+
+    return {
+        "label_file_version": LABEL_FILE_VERSION,
+        "run_id": run["run_id"],
+        "scenario_id": run.get("scenario_id"),
+        "arm": run["arm"],
+        "rubric_version": rubric_version,
+        "scored_by": None,
+        "scored_at": None,
+        "_how_to": [
+            "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+            "support_label is one of: supported, partial, unsupported, unscorable.",
+            "rule_applied is the rubric rule you used, e.g. 'R4'.",
+            "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+            "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+            "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+            "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+            "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+            "the harness decides those in code.",
+        ],
+        "claims": claims,
+        "diagnosis_text": run.get("diagnosis"),
+        "diagnosis_verdict": None,
+        "diagnosis_note": None,
+        "abstained_override": None,
+    }
+
+
+def emit_label_templates(runs, out_dir):
+    written, skipped = [], []
+    if not os.path.isdir(out_dir):
+        os.makedirs(out_dir)
+    for run in runs:
+        path = os.path.join(out_dir, "%s.json" % run["run_id"])
+        if os.path.exists(path):
+            skipped.append(path)  # never overwrite a human's work
+            continue
+        write_json(path, label_template_for_run(run))
+        written.append(path)
+    return written, skipped
+
+
+# ---------------------------------------------------------------------- output
+
+
+def _ratio(pair):
+    if not pair or pair[1] == 0:
+        return "n/a"
+    return "%d of %d" % (pair[0], pair[1])
+
+
+def render_text(report):
+    lines = []
+    out = lines.append
+    out("TraceCase evaluation — %s (rubric %s)" % (report["harness_version"], report["rubric_version"]))
+    out("split: %s   scenarios in set: %d   generated_at: %s"
+        % (report["split"], len(report["scenario_set"]), report["generated_at"] or "not recorded"))
+    out("")
+    for caveat in report["caveats"]:
+        out("! " + caveat)
+    out("")
+
+    for arm_name in ("agent", "baseline"):
+        arm = report["arms"].get(arm_name)
+        if arm is None:
+            continue
+        out("=" * 72)
+        out("ARM: %s   runs found: %d of %d scenarios" % (arm_name, arm["runs_found"], arm["scenarios_in_set"]))
+        out("=" * 72)
+
+        citation = arm["citation_validity"]
+        out("")
+        out("1. CITATION VALIDITY  (code, from the checker's citation_status)")
+        if citation["runs_with_checker"] == 0:
+            out("   UNCHECKED — no run in this arm went through the checker.")
+            out("   'unchecked' is not 'valid'.")
+        else:
+            out("   claims with citations checked : %d" % citation["claims_total"])
+            out("   verified                      : %d" % citation["verified"])
+            out("   mismatched                    : %d" % citation["mismatched"])
+            out("   missing                       : %d" % citation["missing"])
+            out("   claims citing nothing         : %d" % citation["uncited"])
+            if citation["unreadable_status"]:
+                out("   unreadable citation_status    : %d" % citation["unreadable_status"])
+            out("   verified over all claims      : %s" % _ratio(citation["verified_over_all_claims"]))
+            out("   status came from              : %s" % ", ".join(citation["status_sources"]))
+        if citation["runs_without_checker"]:
+            out("   runs with no checker          : %d (reported as unchecked)" % citation["runs_without_checker"])
+
+        support = arm["claim_support"]
+        out("")
+        out("2. CLAIM SUPPORT  (a human, against eval/RUBRIC.md — never computed here)")
+        out("   status                        : %s" % support["status"])
+        out("   claims total                  : %d" % support["claims_total"])
+        out("   supported                     : %d" % support["supported"])
+        out("   partial                       : %d" % support["partial"])
+        out("   unsupported                   : %d" % support["unsupported"])
+        out("   unscorable                    : %d" % support["unscorable"])
+        out("   UNSCORED (nobody has judged)  : %d" % support["unscored"])
+        if support["unscored"]:
+            out("   -> unscored is not a pass. Run --emit-labels and score them.")
+
+        diagnosis = arm["diagnosis"]
+        out("")
+        out("3. DIAGNOSIS  (against true_cause; separate counts, no headline percentage)")
+        out("   correct                       : %d" % diagnosis["correct"])
+        out("   incorrect                     : %d" % diagnosis["incorrect"])
+        out("   abstained, answerable:false   : %d   <- these COUNT AS CORRECT" % diagnosis["abstained_correct"])
+        out("   abstained, answerable:true    : %d   <- these are NEVER correct" % diagnosis["abstained_incorrect"])
+        if diagnosis["abstained_unscored"]:
+            out("   abstained, 'answerable' absent: %d   <- cannot be judged" % diagnosis["abstained_unscored"])
+        out("   unscored (no human verdict)   : %d" % diagnosis["unscored"])
+        out("   no run for the scenario       : %d" % diagnosis["no_run"])
+
+        out("")
+        out("ALSO RECORDED")
+        out("   refused tool calls            : %d%s"
+            % (arm["refused"]["refused_tool_calls"],
+               (" (%s)" % ", ".join(arm["refused"]["refused_tool_names"]))
+               if arm["refused"]["refused_tool_names"] else ""))
+        out("   runs that exited 'refused'    : %d" % arm["refused"]["runs_that_exited_refused"])
+        steps = arm["steps"]
+        out("   steps used, total             : %d over %d run(s)" % (steps["total_steps"], steps["runs_reporting_steps"]))
+        if steps["runs_reporting_steps"]:
+            out("   steps used, min/max           : %s / %s" % (steps["min"], steps["max"]))
+        out("   runs that hit a budget        : %d" % steps["runs_that_hit_a_budget"])
+        out("")
+
+    if report["problems"]:
+        out("PROBLEMS (%d) — things the harness could not read or had to interpret:" % len(report["problems"]))
+        for problem in report["problems"]:
+            out("   - %s" % problem)
+    else:
+        out("No problems reported.")
+    out("")
+    return "\n".join(lines)
+
+
+# ------------------------------------------------------------------------- cli
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(
+        description="Run a TraceCase scenario set and report the three numbers, separately.",
+    )
+    parser.add_argument("--catalogue", default=os.path.join(PROJECT_ROOT, "faults", "catalogue.json"))
+    parser.add_argument("--runs", default=os.path.join(PROJECT_ROOT, "evidence", "runs"),
+                        help="directory of agent run folders")
+    parser.add_argument("--baseline", default=os.path.join(PROJECT_ROOT, "results", "baseline"),
+                        help="directory of baseline records; absent means the arm is not reported")
+    parser.add_argument("--labels", default=os.path.join(PROJECT_ROOT, "eval", "labels"),
+                        help="directory of human label files")
+    parser.add_argument("--split", default="all", choices=["all", "dev", "held-out"])
+    parser.add_argument("--no-checker", dest="use_checker", action="store_false",
+                        help="do not call agent.checker when a run folder carries no "
+                             "citation_status; report those runs as unchecked instead")
+    parser.add_argument("--out", default=None, help="where to write the JSON report")
+    parser.add_argument("--emit-labels", default=None, metavar="DIR",
+                        help="write a blank label file per run into DIR and exit; never overwrites")
+    parser.add_argument("--now", default=None, help="timestamp to record (kept out of the clock for tests)")
+    parser.add_argument("--quiet", action="store_true", help="write the JSON report but print nothing")
+    return parser
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+
+    scenarios, catalogue_problems = load_catalogue(args.catalogue, args.split)
+    agent_runs, agent_io = load_agent_runs(args.runs, use_checker=args.use_checker)
+    baseline_runs, baseline_io = load_baseline_runs(args.baseline)
+    io_problems = agent_io + baseline_io
+
+    if args.emit_labels:
+        written, skipped = emit_label_templates(agent_runs + baseline_runs, args.emit_labels)
+        if not args.quiet:
+            for path in written:
+                print("wrote  %s" % path)
+            for path in skipped:
+                print("kept   %s (already exists; not overwritten)" % path)
+            if not written and not skipped:
+                print("no runs found under %s or %s; nothing to label" % (args.runs, args.baseline))
+            for problem in io_problems:
+                print("note:  %s" % problem)
+        return 0 if (written or skipped) else 3
+
+    labels, label_problems = load_labels(args.labels)
+    io_problems = io_problems + label_problems
+
+    if not scenarios:
+        message = (
+            "No scenarios to evaluate (split=%s, catalogue=%s). The fault catalogue is owned by "
+            "another workstream and may not exist yet." % (args.split, args.catalogue)
+        )
+        if not args.quiet:
+            print(message)
+            for problem in catalogue_problems + io_problems:
+                print("   - %s" % problem)
+        return 3
+
+    report = evaluate(
+        scenarios, agent_runs, baseline_runs, labels,
+        catalogue_problems, io_problems, args.split, now=args.now,
+    )
+
+    out_path = args.out or os.path.join(PROJECT_ROOT, "results", "eval-%s.json" % (args.split or "all"))
+    write_json(out_path, report)
+    if not args.quiet:
+        print(render_text(report))
+        print("JSON report: %s" % out_path)
+
+    agent = report["arms"]["agent"]
+    incomplete = (
+        agent["diagnosis"]["no_run"]
+        or agent["diagnosis"]["unscored"]
+        or agent["claim_support"]["unscored"]
+    )
+    return 1 if incomplete else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

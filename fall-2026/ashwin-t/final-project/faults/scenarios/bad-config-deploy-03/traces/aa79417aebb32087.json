@@ -1,0 +1,41 @@
+{
+  "trace_id": "aa79417aebb32087",
+  "spans": [
+    {
+      "span_id": "276c7c0a",
+      "parent_id": null,
+      "name": "GET /api/v1/orders/88121",
+      "start": "2026-11-30T07:22:24Z",
+      "duration_ms": 64,
+      "attrs": {
+        "service": "api",
+        "http.status": 404
+      }
+    },
+    {
+      "span_id": "76aec258",
+      "parent_id": "276c7c0a",
+      "name": "cache.get",
+      "start": "2026-11-30T07:22:24Z",
+      "duration_ms": 2,
+      "attrs": {
+        "service": "api",
+        "cache.hit": false,
+        "redis.host": "redis-staging.internal"
+      }
+    },
+    {
+      "span_id": "4d355cb9",
+      "parent_id": "276c7c0a",
+      "name": "db.query",
+      "start": "2026-11-30T07:22:24Z",
+      "duration_ms": 44,
+      "attrs": {
+        "service": "api",
+        "db.statement": "select * from orders where id = ?",
+        "db.url": "jdbc:postgresql://orders-staging.internal:5432/orders",
+        "db.rows": 0
+      }
+    }
+  ]
+}

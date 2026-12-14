@@ -1,0 +1,752 @@
+"""Tests for agent/gate.py (CONTRACT 3.4, 3.5, 6).
+
+The test that carries the most weight is
+``ControlledFailureTests.test_release_is_refused_after_a_cited_line_changes``:
+a person approves a proposal, a cited log line then changes, and release is
+refused.  CONTRACT 6 predicts exactly that failure and names the fingerprint
+recomputation as the independent check; this is that prediction, executed.
+
+Determinism (CONTRACT 0.5): the clock is injected through ``now=`` and nothing
+sleeps, so "the window expired" is tested by handing the gate a later instant,
+never by waiting.  The terminal is injected too -- a fake stdin that reports
+``isatty()`` -- so the interactive path is exercised without a real tty, while
+the refusal path is exercised with a stdin that honestly reports it is not one.
+
+Every test runs against a temporary project root, so nothing here writes into
+the repository's ``evidence/``.
+"""
+
+import io
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from agent import gate  # noqa: E402
+
+FIXTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures_gate", "sample-run")
+RUN_ID = "2026-12-14T18-30-00Z-live"
+
+#: A fixed instant.  Every timestamp in these tests is derived from it, so no
+#: assertion depends on the time of day the suite happens to run.
+T0 = datetime(2026, 12, 14, 18, 31, 0, tzinfo=timezone.utc)
+
+
+class FakeTTY(io.StringIO):
+    """A stdin that answers the four prompts and claims to be a terminal."""
+
+    def __init__(self, answers, tty=True):
+        super().__init__("".join(answer + "\n" for answer in answers))
+        self._tty = tty
+
+    def isatty(self):
+        return self._tty
+
+
+class GateCase(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="tracecase-gate-")
+        self.addCleanup(shutil.rmtree, self.root, True)
+        self.run = os.path.join(self.root, "evidence", "runs", RUN_ID)
+        os.makedirs(os.path.dirname(self.run))
+        shutil.copytree(FIXTURE, self.run)
+        self.out = io.StringIO()
+
+    # -- helpers ----------------------------------------------------------
+
+    def _show(self, now=T0):
+        return gate.show(RUN_ID, root=self.root, now=now)
+
+    def _approve(self, proposal, now=None, answers=None, tty=True):
+        if answers is None:
+            answers = [
+                "A. Thankachan",
+                proposal["fingerprint"][: gate.FINGERPRINT_PREFIX_LEN],
+                "I read the two log lines and the span and accept this restart.",
+                "APPROVE",
+            ]
+        return gate.approve(
+            RUN_ID,
+            root=self.root,
+            now=T0 + timedelta(minutes=2) if now is None else now,
+            stdin=FakeTTY(answers, tty=tty),
+            stdout=self.out,
+        )
+
+    def _release(self, now=None):
+        return gate.release(
+            RUN_ID, root=self.root, now=T0 + timedelta(minutes=5) if now is None else now
+        )
+
+    def _edit_draft(self, **changes):
+        path = os.path.join(self.run, "draft.json")
+        with open(path, encoding="utf-8") as handle:
+            draft = json.load(handle)
+        draft.update(changes)
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(draft, handle)
+
+    def _rewrite_log_line(self, line_no, replacement):
+        path = os.path.join(self.run, "logs", "api.log")
+        with open(path, encoding="utf-8") as handle:
+            lines = handle.read().split("\n")
+        lines[line_no - 1] = replacement
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(lines))
+
+    def _append_log_line(self, obj):
+        """Append a line nothing cites -- the ordinary noise of a live service."""
+        with open(os.path.join(self.run, "logs", "api.log"), "a", encoding="utf-8") as handle:
+            handle.write(json.dumps(obj, separators=(",", ":")) + "\n")
+
+    def _append_deploy(self, deploy_id, **fields):
+        path = os.path.join(self.run, "deploys", "deploys.json")
+        with open(path, encoding="utf-8") as handle:
+            deploys = json.load(handle)
+        entry = {
+            "deploy_id": deploy_id,
+            "ts": "2026-12-14T18:34:00Z",
+            "service": "api",
+            "change": "unrelated to the diagnosis",
+            "version": "1.5.0",
+        }
+        entry.update(fields)
+        deploys.append(entry)
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(deploys, handle, indent=2)
+
+    def _log_events(self):
+        path = os.path.join(self.root, gate.GATE_LOG)
+        if not os.path.exists(path):
+            return []
+        with open(path, encoding="utf-8") as handle:
+            return [json.loads(line) for line in handle if line.strip()]
+
+
+class ShowTests(GateCase):
+    def test_builds_a_contract_shaped_proposal(self):
+        proposal = self._show()
+        self.assertEqual(
+            list(proposal.keys()),
+            [
+                "proposal_id",
+                "run_id",
+                "diagnosis",
+                "claims",
+                "action",
+                "evidence_version",
+                "world_version",
+                "fingerprint",
+                "built_at",
+            ],
+        )
+        self.assertEqual(proposal["run_id"], RUN_ID)
+        self.assertEqual(proposal["built_at"], "2026-12-14T18:31:00Z")
+        self.assertEqual(len(proposal["fingerprint"]), 64)
+
+    def test_fingerprint_matches_the_recorded_evidence_version(self):
+        from agent.fingerprint import proposal_fingerprint
+
+        proposal = self._show()
+        self.assertEqual(proposal_fingerprint(proposal), proposal["fingerprint"])
+
+    def test_is_deterministic_across_calls(self):
+        first = self._show()
+        second = self._show(now=T0 + timedelta(minutes=1))
+        # built_at differs; the fingerprint deliberately does not depend on it,
+        # so re-showing an unchanged run gives the same thing to approve.
+        self.assertNotEqual(first["built_at"], second["built_at"])
+        self.assertEqual(first["fingerprint"], second["fingerprint"])
+
+    def test_writes_proposal_json(self):
+        proposal = self._show()
+        with open(os.path.join(self.run, "proposal.json"), encoding="utf-8") as handle:
+            self.assertEqual(json.load(handle), proposal)
+
+    def test_logs_the_window_it_opened(self):
+        self._show()
+        events = self._log_events()
+        self.assertEqual([event["event"] for event in events], ["show"])
+        self.assertEqual(events[0]["window_expires_at"], "2026-12-14T19:01:00Z")
+        self.assertEqual(events[0]["evidence_cited"], ["ev-0001", "ev-0002", "ev-0003", "ev-0004"])
+
+    def test_logs_the_deploy_list_it_saw(self):
+        # C-001: an auditor must be able to see which world was approved
+        # without recomputing the digest.
+        proposal = self._show()
+        event = self._log_events()[0]
+        self.assertEqual(event["deploys_seen"], ["dp-0042"])
+        self.assertEqual(event["world_version"], proposal["world_version"])
+
+    def test_refuses_when_a_citation_does_not_check_out(self):
+        # A proposal whose citations are already broken must never be put in
+        # front of a person to approve.  CONTRACT 3.5: 4 = check failed.
+        self._rewrite_log_line(3, "{}")
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._show()
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_CHECK_FAILED)
+        self.assertEqual([event["event"] for event in self._log_events()], ["refused"])
+
+    def test_not_ready_when_the_run_folder_is_empty(self):
+        shutil.rmtree(self.run)
+        os.makedirs(self.run)
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._show()
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_NOT_READY)
+
+    def test_refuses_a_proposal_citing_an_unknown_claim(self):
+        self._edit_draft(claims=["cl-001", "cl-999"])
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._show()
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_CHECK_FAILED)
+
+
+class ApproveTests(GateCase):
+    def test_refuses_when_stdin_is_not_a_tty(self):
+        # The rule that stops the gate being automated away: a pipe is
+        # indistinguishable from the agent approving its own work.
+        proposal = self._show()
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._approve(proposal, tty=False)
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+        self.assertEqual(self._log_events()[-1]["reason"], "not_a_tty")
+
+    def test_refuses_a_stdin_with_no_isatty_at_all(self):
+        proposal = self._show()
+        del proposal  # only the run folder matters here
+        with self.assertRaises(gate.GateRefused) as caught:
+            gate.approve(RUN_ID, root=self.root, now=T0, stdin=object(), stdout=self.out)
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+
+    def test_cli_refuses_without_a_tty_with_exit_code_two(self):
+        self._show()
+        # main() runs against the real stdin, which under the test runner is
+        # not a terminal; this is the end-to-end form of the rule above.
+        saved = (gate.PROJECT_ROOT, sys.stderr)
+        gate.PROJECT_ROOT = self.root
+        sys.stderr = io.StringIO()
+        try:
+            self.assertEqual(gate.main(["approve", RUN_ID]), gate.EXIT_REFUSED)
+        finally:
+            gate.PROJECT_ROOT, sys.stderr = saved
+
+    def test_happy_path_records_a_contract_shaped_approval(self):
+        proposal = self._show()
+        approval = self._approve(proposal)
+        for key in (
+            "approval_id",
+            "proposal_id",
+            "fingerprint",
+            "approver",
+            "statement",
+            "approved_at",
+            "window_expires_at",
+        ):
+            self.assertIn(key, approval)
+        self.assertEqual(approval["fingerprint"], proposal["fingerprint"])
+        self.assertEqual(approval["approver"], "A. Thankachan")
+        self.assertEqual(approval["approved_at"], "2026-12-14T18:33:00Z")
+        # CONTRACT 2.4's own example: 30 minutes after approved_at.
+        self.assertEqual(approval["window_expires_at"], "2026-12-14T19:03:00Z")
+        path = os.path.join(self.root, "evidence", "approvals", approval["approval_id"] + ".json")
+        self.assertTrue(os.path.exists(path))
+
+    def test_the_full_fingerprint_is_stored_even_though_twelve_are_typed(self):
+        proposal = self._show()
+        approval = self._approve(proposal)
+        self.assertEqual(len(approval["fingerprint"]), 64)
+
+    def test_wrong_fingerprint_prefix_is_refused(self):
+        proposal = self._show()
+        answers = ["A. Thankachan", "0" * gate.FINGERPRINT_PREFIX_LEN, "looks fine", "APPROVE"]
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._approve(proposal, answers=answers)
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+        self.assertEqual(self._log_events()[-1]["reason"], "fingerprint_mismatch")
+        self.assertFalse(
+            os.path.exists(os.path.join(self.root, "evidence", "approvals", "ap-0001.json"))
+        )
+
+    def test_a_prefix_one_character_short_is_refused(self):
+        proposal = self._show()
+        answers = [
+            "A. Thankachan",
+            proposal["fingerprint"][: gate.FINGERPRINT_PREFIX_LEN - 1],
+            "looks fine",
+            "APPROVE",
+        ]
+        with self.assertRaises(gate.GateRefused):
+            self._approve(proposal, answers=answers)
+
+    def test_another_proposals_prefix_is_refused(self):
+        proposal = self._show()
+        other = "a" * gate.FINGERPRINT_PREFIX_LEN
+        self.assertNotEqual(other, proposal["fingerprint"][: gate.FINGERPRINT_PREFIX_LEN])
+        with self.assertRaises(gate.GateRefused):
+            self._approve(proposal, answers=["A. T", other, "s", "APPROVE"])
+
+    def test_uppercase_prefix_is_accepted(self):
+        proposal = self._show()
+        answers = [
+            "A. Thankachan",
+            proposal["fingerprint"][: gate.FINGERPRINT_PREFIX_LEN].upper(),
+            "looks fine",
+            "APPROVE",
+        ]
+        self.assertTrue(self._approve(proposal, answers=answers))
+
+    def test_the_word_must_be_typed_exactly(self):
+        proposal = self._show()
+        for word in ("approve", "y", "yes", "APPROVED", ""):
+            with self.subTest(word=word):
+                answers = [
+                    "A. T",
+                    proposal["fingerprint"][: gate.FINGERPRINT_PREFIX_LEN],
+                    "ok",
+                    word,
+                ]
+                with self.assertRaises(gate.GateRefused) as caught:
+                    self._approve(proposal, answers=answers)
+                self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+
+    def test_an_empty_name_is_refused(self):
+        proposal = self._show()
+        answers = ["", proposal["fingerprint"][: gate.FINGERPRINT_PREFIX_LEN], "ok", "APPROVE"]
+        with self.assertRaises(gate.GateRefused):
+            self._approve(proposal, answers=answers)
+
+    def test_an_empty_statement_is_refused(self):
+        proposal = self._show()
+        answers = ["A. T", proposal["fingerprint"][: gate.FINGERPRINT_PREFIX_LEN], "", "APPROVE"]
+        with self.assertRaises(gate.GateRefused):
+            self._approve(proposal, answers=answers)
+
+    def test_closed_input_is_refused(self):
+        proposal = self._show()
+        with self.assertRaises(gate.GateRefused):
+            self._approve(proposal, answers=["A. T"])  # EOF before the prefix
+
+    def test_refuses_after_the_show_window_closes(self):
+        # CONTRACT 3.4: show opens a 30-minute window.  Injected clock, no
+        # sleeping.
+        proposal = self._show()
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._approve(proposal, now=T0 + timedelta(minutes=30, seconds=1))
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+        self.assertEqual(self._log_events()[-1]["reason"], "window_expired")
+
+    def test_accepts_at_the_last_second_of_the_window(self):
+        proposal = self._show()
+        self.assertTrue(self._approve(proposal, now=T0 + gate.WINDOW))
+
+    def test_not_ready_without_a_proposal(self):
+        with self.assertRaises(gate.GateRefused) as caught:
+            gate.approve(RUN_ID, root=self.root, now=T0, stdin=FakeTTY([]), stdout=self.out)
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_NOT_READY)
+
+    def test_approval_ids_increment(self):
+        proposal = self._show()
+        first = self._approve(proposal)
+        second = self._approve(proposal)
+        self.assertEqual(first["approval_id"], "ap-0001")
+        self.assertEqual(second["approval_id"], "ap-0002")
+
+
+class ReleaseTests(GateCase):
+    def test_releases_when_nothing_changed(self):
+        proposal = self._show()
+        approval = self._approve(proposal)
+        record = self._release()
+        self.assertTrue(record["released"])
+        self.assertEqual(record["fingerprint"], proposal["fingerprint"])
+        self.assertEqual(record["approval_id"], approval["approval_id"])
+        self.assertEqual(record["released_at"], "2026-12-14T18:36:00Z")
+
+    def test_release_authorises_but_does_not_apply(self):
+        # CONTRACT 0.4 / 3.2: every v1 tool is read-only and there is no shell.
+        # The gate hands over an authorisation, not an executed fix.
+        self._approve(self._show())
+        self.assertFalse(self._release()["applied"])
+
+    def test_writes_a_release_record_and_logs_it(self):
+        self._approve(self._show())
+        self._release()
+        self.assertTrue(os.path.exists(os.path.join(self.run, "release.json")))
+        self.assertEqual(
+            [event["event"] for event in self._log_events()], ["show", "approve", "release"]
+        )
+
+    def test_not_ready_without_an_approval(self):
+        self._show()
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release()
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_NOT_READY)
+
+    def test_refuses_after_the_approval_window_expires(self):
+        proposal = self._show()
+        approval = self._approve(proposal)
+        expires = gate.parse_iso(approval["window_expires_at"])
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release(now=expires + timedelta(seconds=1))
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+        self.assertEqual(self._log_events()[-1]["reason"], "window_expired")
+
+    def test_releases_at_the_last_second_of_the_window(self):
+        approval = self._approve(self._show())
+        expires = gate.parse_iso(approval["window_expires_at"])
+        self.assertTrue(self._release(now=expires)["released"])
+
+    def test_refuses_when_the_action_changed(self):
+        proposal = self._show()
+        self._approve(proposal)
+        self._edit_draft(action={"name": "restart_worker", "target": "worker-2", "params": {}})
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release()
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+
+    def test_refuses_when_the_diagnosis_changed(self):
+        self._approve(self._show())
+        self._edit_draft(diagnosis="something else entirely")
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release()
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+
+    def test_refuses_when_a_cited_file_disappears(self):
+        self._approve(self._show())
+        os.remove(os.path.join(self.run, "logs", "api.log"))
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release()
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+
+    def test_refuses_when_a_cited_span_is_edited(self):
+        self._approve(self._show())
+        path = os.path.join(self.run, "traces", "7f3a1c2b.json")
+        with open(path, encoding="utf-8") as handle:
+            doc = json.load(handle)
+        doc["spans"][1]["duration_ms"] = 3
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(doc, handle)
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release()
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+
+    def test_refuses_when_the_deploy_log_disappears(self):
+        # A deploy log that has gone missing is a change in the world, not a
+        # reason to carry on (C-001: world_version hashes a distinct marker).
+        # Both versions move here, and that is correct rather than redundant:
+        # the fixture cites a deploy_event, so losing the file also costs a
+        # cited locator.  Either one alone would be enough to refuse.
+        self._approve(self._show())
+        os.remove(os.path.join(self.run, "deploys", "deploys.json"))
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release()
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+        self.assertEqual(self._log_events()[-1]["changed"], ["evidence", "world"])
+
+    def test_the_deploy_log_is_covered_even_when_no_claim_cites_it(self):
+        # The same deletion, with the deploy citation dropped from the
+        # proposal first: world_version alone has to carry the refusal.  This
+        # is C-001's guarantee stated without the evidence path helping.
+        self._edit_draft(claims=["cl-001", "cl-002"])
+        self._approve(self._show())
+        os.remove(os.path.join(self.run, "deploys", "deploys.json"))
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release()
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+        self.assertEqual(self._log_events()[-1]["changed"], ["world"])
+
+    def test_refuses_when_the_deploy_history_is_reordered(self):
+        self._append_deploy("dp-0043")
+        self._approve(self._show())
+        path = os.path.join(self.run, "deploys", "deploys.json")
+        with open(path, encoding="utf-8") as handle:
+            deploys = json.load(handle)
+        deploys.reverse()
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(deploys, handle)
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release()
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+
+    def test_refuses_when_a_claim_starts_citing_something_else(self):
+        self._approve(self._show())
+        path = os.path.join(self.run, "claims.json")
+        with open(path, encoding="utf-8") as handle:
+            claims = json.load(handle)
+        claims[0]["cites"] = ["ev-0002"]
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(claims, handle)
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release()
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+
+    def test_editing_proposal_json_does_not_help(self):
+        # release recomputes from the draft, the claims and the live files, so
+        # forging the stored proposal changes nothing it looks at.
+        proposal = self._show()
+        self._approve(proposal)
+        self._edit_draft(diagnosis="tampered")
+        path = os.path.join(self.run, "proposal.json")
+        with open(path, encoding="utf-8") as handle:
+            stored = json.load(handle)
+        stored["diagnosis"] = "tampered"
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(stored, handle)
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release()
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+
+
+class ControlledFailureTests(GateCase):
+    """CONTRACT 6: the failure the project predicts, then demonstrates."""
+
+    def test_release_is_refused_after_a_cited_line_changes(self):
+        proposal = self._show()
+        approval = self._approve(proposal)
+        self.assertEqual(approval["fingerprint"], proposal["fingerprint"])
+
+        # The plant: line 3 of logs/api.log is cited by cl-002 via ev-0002.
+        # Nothing else about the run is touched -- not the draft, not the
+        # claims, not the stored proposal.
+        self._rewrite_log_line(
+            3,
+            json.dumps(
+                {
+                    "ts": "2026-12-14T18:30:02Z",
+                    "level": "error",
+                    "service": "api",
+                    "msg": "price mismatch served to client",
+                    "fields": {"sku": "A-19", "served": 1299, "expected": 1299},
+                },
+                separators=(",", ":"),
+            ),
+        )
+
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release()
+
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+        self.assertNotEqual(
+            caught.exception.detail["current_fingerprint"], approval["fingerprint"]
+        )
+        # Nothing was released.
+        self.assertFalse(os.path.exists(os.path.join(self.run, "release.json")))
+        # And the refusal is on the record, with both fingerprints, so the
+        # packet can cite it instead of describing it.
+        last = self._log_events()[-1]
+        self.assertEqual(last["event"], "refused")
+        self.assertEqual(last["reason"], "fingerprint_changed")
+        self.assertEqual(last["approved_fingerprint"], approval["fingerprint"])
+        self.assertNotEqual(last["current_evidence_version"], proposal["evidence_version"])
+
+    def test_release_is_refused_after_a_new_deploy_lands(self):
+        """C-001, requirement 1: a deploy nobody cited still invalidates.
+
+        This is the case the contract named in 2.4 and could not actually
+        catch before the amendment: the new deploy has no evidence id, so
+        evidence_version is untouched.  world_version is what refuses.
+        """
+        proposal = self._show()
+        approval = self._approve(proposal)
+
+        self._append_deploy("dp-0043")
+
+        with self.assertRaises(gate.GateRefused) as caught:
+            self._release()
+
+        self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
+        self.assertFalse(os.path.exists(os.path.join(self.run, "release.json")))
+
+        last = self._log_events()[-1]
+        self.assertEqual(last["reason"], "fingerprint_changed")
+        self.assertEqual(last["approved_fingerprint"], approval["fingerprint"])
+        # The deploy list moved and the cited evidence did not: this is
+        # precisely the gap C-001 closed, and the log says so.
+        self.assertEqual(last["changed"], ["world"])
+        self.assertEqual(last["current_evidence_version"], proposal["evidence_version"])
+        self.assertNotEqual(last["current_world_version"], proposal["world_version"])
+
+    def test_release_still_allowed_after_an_uncited_log_line_is_appended(self):
+        """C-001, requirement 2: ordinary log noise must not expire approvals.
+
+        The rejected fix -- a whole-file digest over every source -- would
+        refuse here.  A live service appends log lines continuously, so that
+        gate would refuse every approval it was ever given, and people would
+        learn to route around it.  Releasing here is the point.
+        """
+        proposal = self._show()
+        self._approve(proposal)
+
+        self._append_log_line(
+            {
+                "ts": "2026-12-14T18:34:30Z",
+                "level": "info",
+                "service": "api",
+                "msg": "health check ok",
+                "fields": {},
+            }
+        )
+        self._append_log_line(
+            {
+                "ts": "2026-12-14T18:34:40Z",
+                "level": "info",
+                "service": "api",
+                "msg": "request complete",
+                "fields": {"status": 200},
+            }
+        )
+
+        record = self._release()
+        self.assertTrue(record["released"])
+        self.assertEqual(record["fingerprint"], proposal["fingerprint"])
+        self.assertEqual(record["evidence_version"], proposal["evidence_version"])
+        self.assertEqual(record["world_version"], proposal["world_version"])
+
+    def test_the_two_versions_catch_different_things(self):
+        # Stated as one assertion so the split C-001 introduced is pinned:
+        # a cited line moves `evidence`, a new deploy moves `world`.
+        self._approve(self._show())
+        self._rewrite_log_line(3, json.dumps({"ts": "2026-12-14T18:30:02Z", "msg": "edited"}))
+        self._append_deploy("dp-0043")
+        with self.assertRaises(gate.GateRefused):
+            self._release()
+        self.assertEqual(self._log_events()[-1]["changed"], ["evidence", "world"])
+
+    def test_recovery_is_a_fresh_proposal_and_a_fresh_approval(self):
+        # CONTRACT 6: "Recovery is a fresh collection, a fresh proposal and a
+        # fresh approval, all recorded."  The old approval stays refused; a new
+        # one over the new state releases.
+        self._approve(self._show())
+        self._rewrite_log_line(3, json.dumps({"ts": "2026-12-14T18:30:02Z", "msg": "edited"}))
+        with self.assertRaises(gate.GateRefused):
+            self._release()
+
+        # Re-collect: the evidence record is rewritten to the bytes now on
+        # disk, as a fresh collection would have recorded them.
+        from agent.fingerprint import sha256_text
+
+        path = os.path.join(self.run, "evidence.json")
+        with open(path, encoding="utf-8") as handle:
+            evidence = json.load(handle)
+        line = json.dumps({"ts": "2026-12-14T18:30:02Z", "msg": "edited"})
+        for record in evidence:
+            if record["evidence_id"] == "ev-0002":
+                record["content"] = line
+                record["sha256"] = sha256_text(line)
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(evidence, handle)
+
+        later = T0 + timedelta(minutes=40)
+        fresh = gate.show(RUN_ID, root=self.root, now=later)
+        self.assertNotEqual(fresh["fingerprint"], self._log_events()[0]["fingerprint"])
+        self._approve(fresh, now=later + timedelta(minutes=1))
+        record = self._release(now=later + timedelta(minutes=2))
+        self.assertTrue(record["released"])
+        self.assertEqual(record["approval_id"], "ap-0002")
+
+
+class GateLogTests(GateCase):
+    def test_log_is_append_only_jsonl(self):
+        proposal = self._show()
+        # One refusal in the middle, so the log has to carry both outcomes.
+        with self.assertRaises(gate.GateRefused):
+            self._approve(proposal, answers=["A. T", "0" * 12, "s", "APPROVE"])
+        self._approve(proposal)
+        self._release()
+
+        path = os.path.join(self.root, gate.GATE_LOG)
+        with open(path, encoding="utf-8") as handle:
+            lines = handle.read().splitlines()
+        self.assertEqual(
+            [json.loads(line)["event"] for line in lines],
+            ["show", "refused", "approve", "release"],
+        )
+        for line in lines:
+            self.assertTrue(line.startswith("{") and line.endswith("}"))
+            json.loads(line)
+
+    def test_every_entry_is_timestamped_in_contract_format(self):
+        self._approve(self._show())
+        for event in self._log_events():
+            self.assertRegex(event["at"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+    def test_earlier_entries_are_never_rewritten(self):
+        self._show()
+        with open(os.path.join(self.root, gate.GATE_LOG), encoding="utf-8") as handle:
+            first = handle.read()
+        self._approve(gate.show(RUN_ID, root=self.root, now=T0 + timedelta(seconds=30)))
+        with open(os.path.join(self.root, gate.GATE_LOG), encoding="utf-8") as handle:
+            self.assertTrue(handle.read().startswith(first))
+
+
+class ExitCodeTests(GateCase):
+    """CONTRACT 3.5: 0 success, 1 partial, 2 refused, 3 not ready, 4 check failed."""
+
+    def setUp(self):
+        super().setUp()
+        self._saved_root = gate.PROJECT_ROOT
+        gate.PROJECT_ROOT = self.root
+        self.addCleanup(setattr, gate, "PROJECT_ROOT", self._saved_root)
+        self._saved_stderr, self._saved_stdout = sys.stderr, sys.stdout
+        sys.stderr, sys.stdout = io.StringIO(), io.StringIO()
+        self.addCleanup(self._restore)
+
+    def _restore(self):
+        sys.stderr, sys.stdout = self._saved_stderr, self._saved_stdout
+
+    def test_show_returns_zero(self):
+        self.assertEqual(gate.main(["show", RUN_ID]), gate.EXIT_OK)
+
+    def test_show_returns_four_on_a_broken_citation(self):
+        self._rewrite_log_line(3, "{}")
+        self.assertEqual(gate.main(["show", RUN_ID]), gate.EXIT_CHECK_FAILED)
+
+    def test_release_returns_three_before_any_approval(self):
+        gate.main(["show", RUN_ID])
+        self.assertEqual(gate.main(["release", RUN_ID]), gate.EXIT_NOT_READY)
+
+    def test_release_returns_zero_then_two_after_tampering(self):
+        proposal = self._show()
+        self._approve(proposal)
+        self.assertEqual(gate.main(["release", RUN_ID]), gate.EXIT_OK)
+        self._rewrite_log_line(3, "{}")
+        self.assertEqual(gate.main(["release", RUN_ID]), gate.EXIT_REFUSED)
+
+    def test_unknown_run_id_is_not_ready(self):
+        self.assertEqual(gate.main(["show", "no-such-run"]), gate.EXIT_NOT_READY)
+
+    def test_usage_error_is_not_ready(self):
+        self.assertEqual(gate.main([]), gate.EXIT_NOT_READY)
+        self.assertEqual(gate.main(["dance", RUN_ID]), gate.EXIT_NOT_READY)
+
+
+class TimestampTests(unittest.TestCase):
+    def test_round_trip(self):
+        self.assertEqual(gate.parse_iso(gate.iso(T0)), T0)
+
+    def test_naive_datetimes_are_read_as_utc(self):
+        naive = datetime(2026, 12, 14, 18, 31, 0)
+        self.assertEqual(gate.iso(naive), "2026-12-14T18:31:00Z")
+
+    def test_non_utc_is_converted(self):
+        eastern = T0.astimezone(timezone(timedelta(hours=-5)))
+        self.assertEqual(gate.iso(eastern), "2026-12-14T18:31:00Z")
+
+    def test_fractional_seconds_are_accepted(self):
+        self.assertEqual(
+            gate.parse_iso("2026-12-14T18:31:00.500000Z"),
+            T0.replace(microsecond=500000),
+        )
+
+    def test_a_timestamp_without_z_is_refused(self):
+        with self.assertRaises(ValueError):
+            gate.parse_iso("2026-12-14T18:31:00")
+
+
+if __name__ == "__main__":
+    unittest.main()

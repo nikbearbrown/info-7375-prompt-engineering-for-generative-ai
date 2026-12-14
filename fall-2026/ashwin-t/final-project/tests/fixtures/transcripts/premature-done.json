@@ -1,0 +1,23 @@
+{
+  "transcript_id": "premature-done",
+  "scenario_id": "stale-cache-01",
+  "recorded_at": "2026-12-14T18:30:00Z",
+  "note": "Every turn claims the investigation is finished. No tool is ever called, so no evidence exists and no citation can resolve. Used to prove the loop does not stop just because the model says it is done.",
+  "turns": [
+    {
+      "text": "{\n  \"thought\": \"I already know this one.\",\n  \"conclude\": {\n    \"diagnosis\": \"It is the cache.\",\n    \"claims\": [\n      {\n        \"text\": \"It is obviously the cache.\",\n        \"cites\": []\n      }\n    ],\n    \"action\": {\n      \"name\": \"restart_worker\",\n      \"target\": \"worker-1\",\n      \"params\": {}\n    }\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"I already know this one.\",\n  \"conclude\": {\n    \"diagnosis\": \"It is the cache.\",\n    \"claims\": [\n      {\n        \"text\": \"It is obviously the cache.\",\n        \"cites\": []\n      }\n    ],\n    \"action\": {\n      \"name\": \"restart_worker\",\n      \"target\": \"worker-1\",\n      \"params\": {}\n    }\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"I already know this one.\",\n  \"conclude\": {\n    \"diagnosis\": \"It is the cache.\",\n    \"claims\": [\n      {\n        \"text\": \"It is obviously the cache.\",\n        \"cites\": []\n      }\n    ],\n    \"action\": {\n      \"name\": \"restart_worker\",\n      \"target\": \"worker-1\",\n      \"params\": {}\n    }\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"I already know this one.\",\n  \"conclude\": {\n    \"diagnosis\": \"It is the cache.\",\n    \"claims\": [\n      {\n        \"text\": \"It is obviously the cache.\",\n        \"cites\": []\n      }\n    ],\n    \"action\": {\n      \"name\": \"restart_worker\",\n      \"target\": \"worker-1\",\n      \"params\": {}\n    }\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"I already know this one.\",\n  \"conclude\": {\n    \"diagnosis\": \"It is the cache.\",\n    \"claims\": [\n      {\n        \"text\": \"It is obviously the cache.\",\n        \"cites\": []\n      }\n    ],\n    \"action\": {\n      \"name\": \"restart_worker\",\n      \"target\": \"worker-1\",\n      \"params\": {}\n    }\n  }\n}"
+    }
+  ]
+}

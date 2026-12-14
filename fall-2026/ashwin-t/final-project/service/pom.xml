@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TraceCase demo service.
+
+  Origin: the Maven Wrapper (mvnw, mvnw.cmd, .mvn/) came from a Spring
+  Initializr starter.zip. start.spring.io no longer serves Spring Boot 3.x
+  (its compatibility range is >= 4.0.0 as of 2026-12-14), so the starter was
+  fetched at bootVersion=4.0.10.RELEASE purely to obtain the wrapper, and this
+  pom pins the parent back to Boot 3.3.5 on Java 17 as the project requires.
+  The wrapper is version-independent of Spring Boot.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.3.5</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>edu.neu.tracecase</groupId>
+  <artifactId>service</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <name>service</name>
+  <description>TraceCase demo service: price API + price worker, breakable on purpose</description>
+
+  <properties>
+    <java.version>17</java.version>
+    <opentelemetry.version>1.43.0</opentelemetry.version>
+    <exec.maven.plugin.version>3.1.0</exec.maven.plugin.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>io.opentelemetry</groupId>
+        <artifactId>opentelemetry-bom</artifactId>
+        <version>${opentelemetry.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-redis</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-actuator</artifactId>
+    </dependency>
+
+    <!-- OpenTelemetry SDK. Spans are produced by hand-written instrumentation
+         and exported to disk by evidence/FileSpanExporter in the shape
+         CONTRACT.md 2.6 fixes. No OTLP collector, no javaagent. -->
+    <dependency>
+      <groupId>io.opentelemetry</groupId>
+      <artifactId>opentelemetry-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.opentelemetry</groupId>
+      <artifactId>opentelemetry-sdk</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+      <!-- Runs EvidenceSelfCheck, which exercises the three real emitters
+           (JSON logger, OTel span exporter, deploy log) with no Postgres,
+           no Redis and no Docker. That is how service/samples/ is produced. -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>${exec.maven.plugin.version}</version>
+        <configuration>
+          <mainClass>edu.neu.tracecase.service.evidence.EvidenceSelfCheck</mainClass>
+          <classpathScope>runtime</classpathScope>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>

@@ -1,0 +1,50 @@
+{
+  "trace_id": "7561e4f5bfa276a0",
+  "spans": [
+    {
+      "span_id": "c45e05da",
+      "parent_id": null,
+      "name": "GET /api/v1/cart",
+      "start": "2026-12-10T20:18:00Z",
+      "duration_ms": 3104,
+      "attrs": {
+        "service": "api",
+        "http.route": "/api/v1/cart",
+        "http.status": 200
+      }
+    },
+    {
+      "span_id": "3bba4d1b",
+      "parent_id": "c45e05da",
+      "name": "cache.get",
+      "start": "2026-12-10T20:18:00Z",
+      "duration_ms": 2,
+      "attrs": {
+        "service": "api",
+        "cache.key": "cart:66120",
+        "cache.hit": true
+      }
+    },
+    {
+      "span_id": "c5fd4895",
+      "parent_id": "c45e05da",
+      "name": "db.query",
+      "start": "2026-12-10T20:18:00Z",
+      "duration_ms": 14,
+      "attrs": {
+        "service": "api",
+        "db.statement": "select * from cart where id = ?"
+      }
+    },
+    {
+      "span_id": "3ca91f6a",
+      "parent_id": "c45e05da",
+      "name": "render.json",
+      "start": "2026-12-10T20:18:03Z",
+      "duration_ms": 22,
+      "attrs": {
+        "service": "api"
+      }
+    }
+  ]
+}

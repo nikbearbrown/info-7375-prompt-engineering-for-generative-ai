@@ -1,0 +1,53 @@
+{
+  "trace_id": "9f3a1c77d2b44e01",
+  "spans": [
+    {
+      "span_id": "a1",
+      "parent_id": null,
+      "name": "GET /checkout",
+      "start": "2026-12-14T18:30:02Z",
+      "duration_ms": 812,
+      "attrs": {
+        "service": "api",
+        "order_id": "ord-5521"
+      }
+    },
+    {
+      "span_id": "a2",
+      "parent_id": "a1",
+      "name": "cache.get",
+      "start": "2026-12-14T18:30:02Z",
+      "duration_ms": 3,
+      "attrs": {
+        "service": "api",
+        "key": "price:sku-884",
+        "hit": true,
+        "age_s": 2422
+      }
+    },
+    {
+      "span_id": "a3",
+      "parent_id": "a1",
+      "name": "catalog.price.lookup",
+      "start": "2026-12-14T18:30:02Z",
+      "duration_ms": 41,
+      "attrs": {
+        "service": "catalog",
+        "sku": "sku-884",
+        "price": "24.99"
+      }
+    },
+    {
+      "span_id": "a4",
+      "parent_id": "a1",
+      "name": "checkout.total",
+      "start": "2026-12-14T18:30:03Z",
+      "duration_ms": 9,
+      "attrs": {
+        "service": "api",
+        "total": "19.99",
+        "source": "cache"
+      }
+    }
+  ]
+}

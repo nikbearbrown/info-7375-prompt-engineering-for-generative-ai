@@ -1,0 +1,43 @@
+{
+  "trace_id": "8b5e558fb8c1fffb",
+  "spans": [
+    {
+      "span_id": "8ef80dd6",
+      "parent_id": null,
+      "name": "POST /api/v1/checkout",
+      "start": "2026-12-12T17:19:48Z",
+      "duration_ms": 5062,
+      "attrs": {
+        "service": "api",
+        "http.route": "/api/v1/checkout",
+        "http.status": 504
+      }
+    },
+    {
+      "span_id": "41605b07",
+      "parent_id": "8ef80dd6",
+      "name": "db.query",
+      "start": "2026-12-12T17:19:48Z",
+      "duration_ms": 14,
+      "attrs": {
+        "service": "api",
+        "db.statement": "select * from cart where id = ?"
+      }
+    },
+    {
+      "span_id": "b73817dc",
+      "parent_id": "8ef80dd6",
+      "name": "http.client",
+      "start": "2026-12-12T17:19:48Z",
+      "duration_ms": 5000,
+      "attrs": {
+        "service": "api",
+        "peer.service": "payments-gateway",
+        "http.url": "https://payments-gateway.internal/v2/authorize",
+        "http.status_code": 504,
+        "peer.version": "4.2.0",
+        "outcome": "timeout"
+      }
+    }
+  ]
+}

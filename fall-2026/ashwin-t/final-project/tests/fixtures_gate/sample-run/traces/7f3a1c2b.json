@@ -1,0 +1,26 @@
+{
+  "trace_id": "7f3a1c2b",
+  "spans": [
+    {
+      "span_id": "a1",
+      "parent_id": null,
+      "name": "GET /price",
+      "start": "2026-12-14T18:30:01Z",
+      "duration_ms": 31,
+      "attrs": {
+        "sku": "A-19"
+      }
+    },
+    {
+      "span_id": "b2",
+      "parent_id": "a1",
+      "name": "cache.get",
+      "start": "2026-12-14T18:30:01Z",
+      "duration_ms": 2,
+      "attrs": {
+        "hit": true,
+        "key": "price:A-19"
+      }
+    }
+  ]
+}

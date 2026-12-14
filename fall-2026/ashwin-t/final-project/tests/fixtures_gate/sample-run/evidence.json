@@ -1,0 +1,49 @@
+[
+  {
+    "evidence_id": "ev-0001",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 2
+    },
+    "observed_at": "2026-12-14T18:30:10Z",
+    "content": "{\"ts\":\"2026-12-14T18:29:58Z\",\"level\":\"warn\",\"service\":\"api\",\"msg\":\"cache hit after write\",\"fields\":{\"sku\":\"A-19\",\"cached_price\":1199,\"age_ms\":8400}}",
+    "sha256": "978421ac47e17dad744498d4fe3128436b609f9e4df03238438be76061c9cbc1"
+  },
+  {
+    "evidence_id": "ev-0002",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 3
+    },
+    "observed_at": "2026-12-14T18:30:10Z",
+    "content": "{\"ts\":\"2026-12-14T18:30:02Z\",\"level\":\"error\",\"service\":\"api\",\"msg\":\"price mismatch served to client\",\"fields\":{\"sku\":\"A-19\",\"served\":1199,\"expected\":1299}}",
+    "sha256": "953ce3ae11a52900860e0c7a954f498fc2fac075e520ca4f96553c21d36f3843"
+  },
+  {
+    "evidence_id": "ev-0003",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "7f3a1c2b",
+      "span_id": "b2"
+    },
+    "observed_at": "2026-12-14T18:30:11Z",
+    "content": "{\"attrs\":{\"hit\":true,\"key\":\"price:A-19\"},\"duration_ms\":2,\"name\":\"cache.get\",\"parent_id\":\"a1\",\"span_id\":\"b2\",\"start\":\"2026-12-14T18:30:01Z\"}",
+    "sha256": "57314739e261d5e99dbf2240ac580549a917130ff1c71fde4e8643ced43cd7dd"
+  },
+  {
+    "evidence_id": "ev-0004",
+    "kind": "deploy_event",
+    "source": "service/api",
+    "locator": {
+      "deploy_id": "dp-0042"
+    },
+    "observed_at": "2026-12-14T18:30:12Z",
+    "content": "{\"change\":\"add read-through cache for price lookups\",\"deploy_id\":\"dp-0042\",\"service\":\"api\",\"ts\":\"2026-12-14T18:10:00Z\",\"version\":\"1.4.0\"}",
+    "sha256": "95d9e93fd1fb8b0ed12f37f006bbf7cd383923ebffa333ff67530c923edcb068"
+  }
+]

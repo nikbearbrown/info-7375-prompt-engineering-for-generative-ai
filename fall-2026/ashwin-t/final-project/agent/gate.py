@@ -1,0 +1,792 @@
+"""The human gate (CONTRACT 3.4): show / approve / release.
+
+    def show(run_id)    -> Proposal     builds + fingerprints, opens a 30-minute window
+    def approve(run_id) -> Approval     interactive terminal only; refuses without a tty
+    def release(run_id) -> dict         recomputes fingerprint; refuses on any difference
+
+**What the gate is for.**  TraceCase "releases nothing until a person approves
+that exact proposal".  The word doing the work is *exact*.  A person reads a
+proposal, types the first 12 characters of its fingerprint, and what they
+approved is pinned to those bytes.  If anything underneath moves between the
+approval and the release -- the action, a cited log line, a span, or any deploy
+landing in the deploy log -- the recomputed fingerprint no longer matches and
+release is refused (CONTRACT 2.4, as amended by C-001).
+That refusal is the project's controlled failure (CONTRACT 6), so it has to be
+the default behaviour of the code, not an extra check someone remembers to run.
+
+**Release authorises; it does not act.**  CONTRACT 0.4 and 3.2 leave v1 with
+read-only tools and no shell, ever.  So ``release`` returns and logs a record
+saying this action is now authorised; applying it is a human's job.  A gate
+that executed the fix would be the one place in the system able to write to the
+service, which is exactly what the contract forbids.
+
+**Run folder layout.**  CONTRACT 2.5/2.6 fix what a run folder contains for the
+agent's *reading*; they do not say where the gate's inputs live.  This module
+pins the remaining names (see ``DRAFT_FILE`` and friends) so the gate and the
+loop can be built in parallel, and every path is overridable so no test ever
+writes into the repository's own ``evidence/``.
+
+Clock and terminal are injected (``now=``, ``stdin=``, ``stdout=``) so the
+tests are deterministic and never sleep (CONTRACT 0.5).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, List, Mapping, Optional, Sequence
+
+from agent import checker
+from agent.fingerprint import MISSING_SHA, evidence_version, fingerprint, world_version
+
+# ---------------------------------------------------------------------------
+# Constants fixed by the contract
+# ---------------------------------------------------------------------------
+
+#: CONTRACT 3.4: show "opens a 30-minute window".
+WINDOW = timedelta(minutes=30)
+
+#: The person types this many leading characters of the fingerprint.  Twelve
+#: hex characters is 48 bits: short enough to retype from a screen without
+#: copy-paste, long enough that nobody guesses it or confuses two proposals.
+FINGERPRINT_PREFIX_LEN = 12
+
+#: The literal word that completes an approval.  Case-sensitive on purpose: it
+#: must be a deliberate act, not a reflexive "y".
+APPROVE_WORD = "APPROVE"
+
+# Exit codes, CONTRACT 3.5.
+EXIT_OK = 0
+EXIT_PARTIAL = 1
+EXIT_REFUSED = 2
+EXIT_NOT_READY = 3
+EXIT_CHECK_FAILED = 4
+
+# Names this module pins (see the module docstring).
+DRAFT_FILE = "draft.json"  # {"proposal_id", "diagnosis", "action", "claims"}
+EVIDENCE_FILE = "evidence.json"  # [EvidenceRecord, ...]   CONTRACT 2.1
+CLAIMS_FILE = "claims.json"  # [Claim, ...]           CONTRACT 2.2
+PROPOSAL_FILE = "proposal.json"  # the Proposal show writes  CONTRACT 2.3
+RELEASE_FILE = "release.json"  # the record release writes
+
+GATE_LOG = os.path.join("evidence", "approvals", "gate-log.jsonl")
+APPROVALS_DIR = os.path.join("evidence", "approvals")
+RUNS_DIR = os.path.join("evidence", "runs")
+
+#: Default project root: the folder that contains ``agent/``.
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+_APPROVAL_RE = re.compile(r"^ap-(\d+)\.json$")
+
+__all__ = [
+    "GateRefused",
+    "WINDOW",
+    "FINGERPRINT_PREFIX_LEN",
+    "show",
+    "approve",
+    "release",
+    "main",
+]
+
+
+class GateRefused(Exception):
+    """The gate refused to proceed.
+
+    Carries the CONTRACT 3.5 exit code so that every refusal has one obvious
+    place where its code is decided, and :func:`main` does not have to guess.
+    """
+
+    def __init__(self, reason: str, exit_code: int = EXIT_REFUSED, **detail: Any):
+        super().__init__(reason)
+        self.reason = reason
+        self.exit_code = exit_code
+        self.detail = detail
+
+
+# ---------------------------------------------------------------------------
+# Time helpers.  CONTRACT 2: "UTC ISO-8601 with Z".
+# ---------------------------------------------------------------------------
+
+
+def utcnow() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def iso(moment: datetime) -> str:
+    """Format as the contract's timestamp: whole seconds, UTC, trailing Z."""
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_iso(text: str) -> datetime:
+    """Parse the contract's timestamp.
+
+    Hand-rolled rather than ``datetime.fromisoformat`` because that only
+    learned to accept a trailing "Z" in Python 3.11, and this has to run on 3.9
+    as well as 3.12.
+    """
+    if not isinstance(text, str):
+        raise ValueError("timestamp must be a string, got %r" % (text,))
+    match = re.match(
+        r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,6}))?Z$", text
+    )
+    if not match:
+        raise ValueError("not a CONTRACT 2 timestamp: %r" % (text,))
+    year, month, day, hour, minute, second = (int(part) for part in match.groups()[:6])
+    micro = int((match.group(7) or "0").ljust(6, "0"))
+    return datetime(year, month, day, hour, minute, second, micro, tzinfo=timezone.utc)
+
+
+def _resolve_now(now: Optional[datetime]) -> datetime:
+    """Injected clock, defaulting to the real one.
+
+    Every public function takes ``now=`` so no test has to sleep or depend on
+    the time of day (CONTRACT 0.5).
+    """
+    if now is None:
+        return utcnow()
+    if now.tzinfo is None:
+        return now.replace(tzinfo=timezone.utc)
+    return now.astimezone(timezone.utc)
+
+
+# ---------------------------------------------------------------------------
+# Paths and small IO helpers
+# ---------------------------------------------------------------------------
+
+
+def run_dir(run_id: str, root: Any = None) -> str:
+    """The run folder: ``<root>/evidence/runs/<run_id>`` (CONTRACT 2.5)."""
+    if not isinstance(run_id, str) or not run_id or "/" in run_id or os.sep in run_id:
+        raise GateRefused("run_id must be a single path component: %r" % (run_id,))
+    return os.path.join(str(root or PROJECT_ROOT), RUNS_DIR, run_id)
+
+
+def _read_json(path: str, what: str) -> Any:
+    try:
+        with open(path, "rb") as handle:
+            raw = handle.read()
+    except FileNotFoundError:
+        # "not ready" rather than "refused": nothing is wrong, the step that
+        # produces this file simply has not run yet (CONTRACT 3.5).
+        raise GateRefused("%s not found: %s" % (what, path), EXIT_NOT_READY) from None
+    except OSError as exc:
+        raise GateRefused("cannot read %s: %s" % (what, exc), EXIT_NOT_READY) from None
+    try:
+        return json.loads(raw.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise GateRefused("%s is not valid JSON: %s" % (what, exc), EXIT_CHECK_FAILED) from None
+
+
+def _write_json(path: str, payload: Any) -> None:
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(payload, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+
+
+def _log(root: Any, event: str, payload: Mapping[str, Any], at: datetime) -> None:
+    """Append one event to ``evidence/approvals/gate-log.jsonl``.
+
+    Append-only, one JSON object per line, opened in "a" mode and never
+    rewritten: the log of what the gate was asked to do, and what it refused,
+    is itself evidence (CONTRACT 0.3), so nothing here may edit history.
+    Refusals are logged as loudly as successes -- a gate whose log only shows
+    the happy path would be useless for the numbers in CONTRACT 5.
+    """
+    path = os.path.join(str(root or PROJECT_ROOT), GATE_LOG)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    record = {"at": iso(at), "event": event}
+    record.update(payload)
+    line = json.dumps(record, ensure_ascii=False, sort_keys=False)
+    with open(path, "a", encoding="utf-8") as handle:
+        handle.write(line + "\n")
+
+
+# ---------------------------------------------------------------------------
+# The fingerprint, computed from live state
+# ---------------------------------------------------------------------------
+
+
+def _cited_ids(claims: Sequence[Mapping[str, Any]], wanted: Sequence[str]) -> List[str]:
+    """Evidence ids cited by the claims the proposal names, sorted and unique.
+
+    The proposal carries claim ids (CONTRACT 2.3), so the evidence the
+    fingerprint covers is exactly the evidence those claims cite -- no more
+    (unrelated evidence must not invalidate an approval) and no less (anything
+    the proposal leans on must).
+    """
+    by_id = {
+        claim["claim_id"]: claim
+        for claim in claims
+        if isinstance(claim, Mapping) and isinstance(claim.get("claim_id"), str)
+    }
+    out = set()
+    for claim_id in wanted:
+        claim = by_id.get(claim_id)
+        if claim is None:
+            raise GateRefused(
+                "proposal cites claim %r, which is not in %s" % (claim_id, CLAIMS_FILE),
+                EXIT_CHECK_FAILED,
+            )
+        for evidence_id in claim.get("cites") or []:
+            out.add(evidence_id)
+    return sorted(out)
+
+
+def _live_evidence_version(
+    evidence: Sequence[Mapping[str, Any]], cited: Sequence[str], folder: str
+) -> str:
+    """evidence_version computed from what is on disk *now*.
+
+    This is the heart of CONTRACT 2.4.  The sha256 inside a stored
+    EvidenceRecord is frozen at collection time, so hashing those would give
+    the same answer forever and release could never notice that a cited log
+    line had changed.  Instead every cited locator is re-read and re-hashed,
+    and a locator that no longer resolves contributes ``MISSING`` -- a
+    disappearing citation moves the fingerprint just as a changed one does.
+
+    ``show`` and ``release`` both call this, so "unchanged" means precisely
+    "the same bytes at the same locators", with no second definition anywhere.
+    """
+    index = {
+        record["evidence_id"]: record
+        for record in evidence
+        if isinstance(record, Mapping) and isinstance(record.get("evidence_id"), str)
+    }
+    pairs = []
+    for evidence_id in cited:
+        record = index.get(evidence_id)
+        if record is None:
+            # The evidence set no longer describes something a claim cites.
+            pairs.append((evidence_id, MISSING_SHA))
+            continue
+        current = checker.live_sha256(record, folder)
+        pairs.append((evidence_id, current if current is not None else MISSING_SHA))
+    return evidence_version(pairs)
+
+
+def _live_world_version(folder: str) -> str:
+    """world_version computed from the deploy log as it stands now (C-001).
+
+    Separate from ``_live_evidence_version`` on purpose.  Evidence is hashed
+    only where a claim cites it, so a log line nothing cites may churn freely;
+    the deploy list is hashed in full, so *any* deploy -- including one that
+    lands after the proposal was built and was therefore never cited -- moves
+    the fingerprint and invalidates the approval.  That asymmetry is the whole
+    of C-001: a gate that ignored new deploys would bless a world that no
+    longer exists, and a gate that noticed every appended log line would refuse
+    so often that people would learn to work around it.
+    """
+    return world_version(checker.deploy_ids(folder))
+
+
+def _state(run_id: str, root: Any):
+    """Load the run's draft, evidence and claims, and derive the live digests."""
+    folder = run_dir(run_id, root)
+    draft = _read_json(os.path.join(folder, DRAFT_FILE), DRAFT_FILE)
+    evidence = _read_json(os.path.join(folder, EVIDENCE_FILE), EVIDENCE_FILE)
+    claims = _read_json(os.path.join(folder, CLAIMS_FILE), CLAIMS_FILE)
+    if not isinstance(draft, Mapping):
+        raise GateRefused("%s must be an object" % DRAFT_FILE, EXIT_CHECK_FAILED)
+    if not isinstance(evidence, list) or not isinstance(claims, list):
+        raise GateRefused(
+            "%s and %s must be arrays" % (EVIDENCE_FILE, CLAIMS_FILE), EXIT_CHECK_FAILED
+        )
+    for field in ("diagnosis", "action", "claims"):
+        if field not in draft:
+            raise GateRefused("%s has no %r" % (DRAFT_FILE, field), EXIT_CHECK_FAILED)
+    return folder, draft, evidence, claims
+
+
+def _recompute(run_id: str, root: Any):
+    """Return (folder, draft, evidence, claims, cited, evidence_version, world_version).
+
+    Everything the fingerprint depends on, read fresh from disk every time.
+    ``show`` and ``release`` both go through here, so there is exactly one
+    definition of "the current state" and the two can never disagree.
+    """
+    folder, draft, evidence, claims = _state(run_id, root)
+    cited = _cited_ids(claims, draft["claims"])
+    return (
+        folder,
+        draft,
+        evidence,
+        claims,
+        cited,
+        _live_evidence_version(evidence, cited, folder),
+        _live_world_version(folder),
+    )
+
+
+# ---------------------------------------------------------------------------
+# show
+# ---------------------------------------------------------------------------
+
+
+def show(
+    run_id: str,
+    *,
+    root: Any = None,
+    now: Optional[datetime] = None,
+    write: bool = True,
+) -> Dict[str, Any]:
+    """Build and fingerprint the proposal; open the 30-minute window.
+
+    Refuses with exit 4 (check failed) if any cited locator fails the checker
+    *before* a person is ever shown the proposal.  Putting a proposal with
+    broken citations in front of a human and asking them to approve it would
+    defeat the point of the gate; the agent has to collect again first.
+    """
+    at = _resolve_now(now)
+    folder, draft, evidence, claims, cited, version, world = _recompute(run_id, root)
+
+    # CONTRACT 3.3 does the verifying; the gate only consumes the verdict.  It
+    # does not and cannot look at support_label.
+    verified = checker.verify(claims, evidence, root=folder)
+    bad = [
+        claim["claim_id"]
+        for claim in verified
+        if claim.get("claim_id") in draft["claims"]
+        and claim.get("citation_status") != checker.VERIFIED
+    ]
+    if bad:
+        statuses = {
+            claim["claim_id"]: claim["citation_status"]
+            for claim in verified
+            if claim.get("claim_id") in bad
+        }
+        _log(
+            root,
+            "refused",
+            {"run_id": run_id, "step": "show", "reason": "citations", "claims": statuses},
+            at,
+        )
+        raise GateRefused(
+            "citations do not check out: %s"
+            % ", ".join("%s=%s" % pair for pair in sorted(statuses.items())),
+            EXIT_CHECK_FAILED,
+            claims=statuses,
+        )
+
+    proposal_id = draft.get("proposal_id") or "pr-0001"
+    print_fp = fingerprint(draft["diagnosis"], draft["action"], version, world)
+
+    # Key order is CONTRACT 2.3's, exactly, with world_version added by C-001
+    # next to the evidence_version it sits beside in the fingerprint.  It is
+    # stored, not just hashed, so an auditor can see which deploy list was
+    # approved without having to recompute it.
+    proposal = {
+        "proposal_id": proposal_id,
+        "run_id": run_id,
+        "diagnosis": draft["diagnosis"],
+        "claims": list(draft["claims"]),
+        "action": draft["action"],
+        "evidence_version": version,
+        "world_version": world,
+        "fingerprint": print_fp,
+        "built_at": iso(at),
+    }
+
+    if write:
+        _write_json(os.path.join(folder, PROPOSAL_FILE), proposal)
+    _log(
+        root,
+        "show",
+        {
+            "run_id": run_id,
+            "proposal_id": proposal_id,
+            "fingerprint": print_fp,
+            "evidence_version": version,
+            "world_version": world,
+            "deploys_seen": checker.deploy_ids(folder),
+            "evidence_cited": cited,
+            # The window opened by show: the person has 30 minutes to approve
+            # what they are looking at.
+            "window_expires_at": iso(at + WINDOW),
+        },
+        at,
+    )
+    return proposal
+
+
+# ---------------------------------------------------------------------------
+# approve
+# ---------------------------------------------------------------------------
+
+
+def _prompt(stdin, stdout, text: str) -> str:
+    """Ask one question on the terminal.
+
+    ``input()`` is deliberately not used: it reads the real stdin, which would
+    make the tests depend on a terminal.  Reading from an injected stream keeps
+    the whole dialogue testable without ever faking a tty for real.
+    """
+    stdout.write(text)
+    stdout.flush()
+    line = stdin.readline()
+    if line == "":  # EOF: the person closed the input instead of answering
+        raise GateRefused("approval input ended before the answer", EXIT_REFUSED)
+    return line.strip()
+
+
+def _next_approval_id(folder: str) -> str:
+    highest = 0
+    if os.path.isdir(folder):
+        for name in os.listdir(folder):
+            match = _APPROVAL_RE.match(name)
+            if match:
+                highest = max(highest, int(match.group(1)))
+    return "ap-%04d" % (highest + 1)
+
+
+def approve(
+    run_id: str,
+    *,
+    root: Any = None,
+    now: Optional[datetime] = None,
+    stdin=None,
+    stdout=None,
+) -> Dict[str, Any]:
+    """Take an approval from a person at an interactive terminal.
+
+    Refuses (exit 2) when stdin is not a tty.  This is the rule that stops the
+    gate being automated away: a script, a CI job or the agent itself piping
+    "APPROVE" into this command is precisely the failure the gate exists to
+    prevent, and an un-attended pipe is indistinguishable from that.  So the
+    check is on the channel, not on who claims to be using it.
+
+    The person types four things: their name, the first 12 characters of the
+    fingerprint, a statement, and the word APPROVE.  The fingerprint prefix is
+    the one that matters -- it is what ties the signature to *this* proposal
+    and makes an approval impossible to transplant onto another one.
+    """
+    at = _resolve_now(now)
+    stdin = sys.stdin if stdin is None else stdin
+    stdout = sys.stdout if stdout is None else stdout
+
+    isatty = getattr(stdin, "isatty", None)
+    if not callable(isatty) or not isatty():
+        _log(root, "refused", {"run_id": run_id, "step": "approve", "reason": "not_a_tty"}, at)
+        raise GateRefused(
+            "approve needs an interactive terminal; stdin is not a tty "
+            "(CONTRACT 3.4). Run it yourself in a shell.",
+            EXIT_REFUSED,
+        )
+
+    folder = run_dir(run_id, root)
+    proposal = _read_json(os.path.join(folder, PROPOSAL_FILE), PROPOSAL_FILE)
+    expected = proposal["fingerprint"]
+    built_at = parse_iso(proposal["built_at"])
+
+    # The window show opened.  Approving a proposal that has been sitting
+    # around for an hour means approving a screen that may no longer describe
+    # live state; the person should ask for a fresh `show`.
+    if at > built_at + WINDOW:
+        _log(
+            root,
+            "refused",
+            {
+                "run_id": run_id,
+                "step": "approve",
+                "reason": "window_expired",
+                "proposal_id": proposal.get("proposal_id"),
+                "built_at": proposal["built_at"],
+            },
+            at,
+        )
+        raise GateRefused(
+            "the 30-minute window opened by `show` closed at %s; run `show` again"
+            % iso(built_at + WINDOW),
+            EXIT_REFUSED,
+        )
+
+    stdout.write("\n")
+    stdout.write("Proposal   %s   (run %s)\n" % (proposal["proposal_id"], run_id))
+    stdout.write("Diagnosis  %s\n" % proposal["diagnosis"])
+    stdout.write("Action     %s\n" % json.dumps(proposal["action"], sort_keys=True))
+    stdout.write("Claims     %s\n" % ", ".join(proposal["claims"]))
+    stdout.write("Fingerprint %s\n" % expected)
+    stdout.write("Window closes %s\n\n" % iso(built_at + WINDOW))
+
+    approver = _prompt(stdin, stdout, "Your name: ")
+    if not approver:
+        _log(root, "refused", {"run_id": run_id, "step": "approve", "reason": "no_approver"}, at)
+        raise GateRefused("an approval needs a name", EXIT_REFUSED)
+
+    typed = _prompt(
+        stdin,
+        stdout,
+        "First %d characters of the fingerprint: " % FINGERPRINT_PREFIX_LEN,
+    )
+    # Compared case-insensitively only because the digest is lowercase hex and
+    # a person retyping it may hold shift; everything else about the prefix is
+    # exact.
+    if typed.lower() != expected[:FINGERPRINT_PREFIX_LEN].lower():
+        _log(
+            root,
+            "refused",
+            {
+                "run_id": run_id,
+                "step": "approve",
+                "reason": "fingerprint_mismatch",
+                "proposal_id": proposal.get("proposal_id"),
+                "typed": typed,
+            },
+            at,
+        )
+        raise GateRefused(
+            "that is not this proposal's fingerprint prefix; nothing approved",
+            EXIT_REFUSED,
+        )
+
+    statement = _prompt(stdin, stdout, "Your statement (what you are approving, and why): ")
+    if not statement:
+        # The statement is what makes the approval a judgement rather than a
+        # keystroke, and it is quoted in the packet.  An empty one is refused.
+        _log(root, "refused", {"run_id": run_id, "step": "approve", "reason": "no_statement"}, at)
+        raise GateRefused("an approval needs a statement", EXIT_REFUSED)
+
+    word = _prompt(stdin, stdout, "Type %s to approve: " % APPROVE_WORD)
+    if word != APPROVE_WORD:
+        _log(root, "refused", {"run_id": run_id, "step": "approve", "reason": "not_confirmed"}, at)
+        raise GateRefused("not approved (the word %s was not typed)" % APPROVE_WORD, EXIT_REFUSED)
+
+    approvals_dir = os.path.join(str(root or PROJECT_ROOT), APPROVALS_DIR)
+    os.makedirs(approvals_dir, exist_ok=True)
+
+    # Key order is CONTRACT 2.4's.  The fingerprint is stored in full even
+    # though only 12 characters were typed: the person identified the proposal,
+    # the record pins all of it.
+    #
+    # The release window runs from approved_at, not from built_at.  CONTRACT
+    # 3.4 says `show` opens a 30-minute window (checked above) and the example
+    # in CONTRACT 2.4 has window_expires_at exactly 30 minutes after
+    # approved_at.  Two windows, read literally from the two places: the person
+    # has 30 minutes to approve what they were shown, and the approval is good
+    # for 30 minutes after that.
+    approval = {
+        "approval_id": _next_approval_id(approvals_dir),
+        "proposal_id": proposal["proposal_id"],
+        "fingerprint": expected,
+        "approver": approver,
+        "statement": statement,
+        "approved_at": iso(at),
+        "window_expires_at": iso(at + WINDOW),
+    }
+    # Carried for release's benefit, after the contract's keys so the record
+    # still reads as CONTRACT 2.4 shape.
+    approval["run_id"] = run_id
+
+    _write_json(os.path.join(approvals_dir, approval["approval_id"] + ".json"), approval)
+    _log(
+        root,
+        "approve",
+        {
+            "run_id": run_id,
+            "approval_id": approval["approval_id"],
+            "proposal_id": approval["proposal_id"],
+            "fingerprint": expected,
+            "approver": approver,
+            "window_expires_at": approval["window_expires_at"],
+        },
+        at,
+    )
+    stdout.write("\nApproved %s for %s.\n" % (approval["approval_id"], proposal["proposal_id"]))
+    return approval
+
+
+# ---------------------------------------------------------------------------
+# release
+# ---------------------------------------------------------------------------
+
+
+def _latest_approval(root: Any, run_id: str, proposal_id: str) -> Dict[str, Any]:
+    folder = os.path.join(str(root or PROJECT_ROOT), APPROVALS_DIR)
+    best = None
+    if os.path.isdir(folder):
+        for name in sorted(os.listdir(folder)):
+            if not _APPROVAL_RE.match(name):
+                continue
+            record = _read_json(os.path.join(folder, name), name)
+            if not isinstance(record, Mapping):
+                continue
+            if record.get("run_id") not in (None, run_id):
+                continue
+            if record.get("proposal_id") != proposal_id:
+                continue
+            # Sorted by id, so the last match is the newest approval; a fresh
+            # approval after a refusal supersedes the stale one (CONTRACT 6).
+            best = dict(record)
+    if best is None:
+        raise GateRefused(
+            "no approval on file for %s; run `approve` at a terminal first" % proposal_id,
+            EXIT_NOT_READY,
+        )
+    return best
+
+
+def release(run_id: str, *, root: Any = None, now: Optional[datetime] = None) -> Dict[str, Any]:
+    """Recompute the fingerprint from current state and refuse on any difference.
+
+    CONTRACT 2.4: "Release recomputes the fingerprint from live state.  If it
+    differs from the approved fingerprint for any reason -- the action changed,
+    a cited line changed, a new deploy landed -- release is refused and a fresh
+    approval is required."
+
+    "For any reason" is taken at its word: nothing here tries to classify the
+    difference or decide that some differences are benign.  The recomputation
+    reads the draft and the claims again and re-hashes every cited locator from
+    disk, so a changed byte anywhere under a citation produces a different
+    digest and a refusal.  Being unable to explain *why* it differs is not a
+    reason to let it through.
+
+    Since C-001 the recomputation covers two versions: ``evidence_version``
+    over the bytes every cited locator resolves to, and ``world_version`` over
+    the whole deploy list.  The second is what makes the contract's own
+    example -- "a new deploy landed" -- actually refuse; before C-001 an
+    uncited deploy could land unnoticed.
+    """
+    at = _resolve_now(now)
+    folder = run_dir(run_id, root)
+    proposal = _read_json(os.path.join(folder, PROPOSAL_FILE), PROPOSAL_FILE)
+    approval = _latest_approval(root, run_id, proposal["proposal_id"])
+
+    expires = parse_iso(approval["window_expires_at"])
+    if at > expires:
+        _log(
+            root,
+            "refused",
+            {
+                "run_id": run_id,
+                "step": "release",
+                "reason": "window_expired",
+                "proposal_id": proposal["proposal_id"],
+                "approval_id": approval.get("approval_id"),
+                "window_expires_at": approval["window_expires_at"],
+            },
+            at,
+        )
+        raise GateRefused(
+            "the approval window closed at %s; a fresh approval is required"
+            % approval["window_expires_at"],
+            EXIT_REFUSED,
+        )
+
+    # Recomputed from the files as they are now -- deliberately not from any
+    # value cached in proposal.json, which is why a tampered run folder cannot
+    # talk its way past this.  Since C-001 that includes re-reading the whole
+    # deploy log, so a deploy that landed between the approval and this moment
+    # is caught even though no claim ever cited it.
+    _, draft, _evidence, _claims, cited, version, world = _recompute(run_id, root)
+    current = fingerprint(draft["diagnosis"], draft["action"], version, world)
+
+    if current != approval["fingerprint"]:
+        _log(
+            root,
+            "refused",
+            {
+                "run_id": run_id,
+                "step": "release",
+                "reason": "fingerprint_changed",
+                "proposal_id": proposal["proposal_id"],
+                "approval_id": approval.get("approval_id"),
+                "approved_fingerprint": approval["fingerprint"],
+                "current_fingerprint": current,
+                "approved_evidence_version": proposal.get("evidence_version"),
+                "current_evidence_version": version,
+                "approved_world_version": proposal.get("world_version"),
+                "current_world_version": world,
+                # Named so the packet can say *which* version moved -- cited
+                # evidence or the deploy list -- without re-deriving it.
+                "changed": sorted(
+                    name
+                    for name, before, after in (
+                        ("evidence", proposal.get("evidence_version"), version),
+                        ("world", proposal.get("world_version"), world),
+                    )
+                    if before != after
+                ),
+                "evidence_cited": cited,
+            },
+            at,
+        )
+        raise GateRefused(
+            "state changed since approval: approved %s, now %s. "
+            "Nothing released; collect again, propose again, approve again."
+            % (approval["fingerprint"][:FINGERPRINT_PREFIX_LEN],
+               current[:FINGERPRINT_PREFIX_LEN]),
+            EXIT_REFUSED,
+            approved_fingerprint=approval["fingerprint"],
+            current_fingerprint=current,
+        )
+
+    # Authorisation, not execution: see the module docstring and CONTRACT 3.2.
+    record = {
+        "release_id": "rl-" + current[:12],
+        "proposal_id": proposal["proposal_id"],
+        "run_id": run_id,
+        "approval_id": approval.get("approval_id"),
+        "approver": approval.get("approver"),
+        "fingerprint": current,
+        "evidence_version": version,
+        "world_version": world,
+        "action": draft["action"],
+        "released": True,
+        "applied": False,
+        "note": "authorised only; v1 tools are read-only (CONTRACT 3.2) and the "
+                "gate does not apply the action",
+        "released_at": iso(at),
+    }
+    _write_json(os.path.join(folder, RELEASE_FILE), record)
+    _log(
+        root,
+        "release",
+        {
+            "run_id": run_id,
+            "proposal_id": proposal["proposal_id"],
+            "approval_id": approval.get("approval_id"),
+            "fingerprint": current,
+            "action": draft["action"],
+        },
+        at,
+    )
+    return record
+
+
+# ---------------------------------------------------------------------------
+# Command line (CONTRACT 3.5 exit codes)
+# ---------------------------------------------------------------------------
+
+_USAGE = "usage: python3 -m agent.gate {show|approve|release} <run_id>\n"
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    """Run one gate command and return its CONTRACT 3.5 exit code.
+
+    Returns rather than exits so the tests can assert on the code without
+    catching SystemExit; ``__main__`` below does the exiting.
+    """
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if len(argv) != 2 or argv[0] not in ("show", "approve", "release"):
+        sys.stderr.write(_USAGE)
+        return EXIT_NOT_READY
+    command, run_id = argv
+    try:
+        result = {"show": show, "approve": approve, "release": release}[command](run_id)
+    except GateRefused as refused:
+        sys.stderr.write("refused: %s\n" % refused.reason)
+        return refused.exit_code
+    if command == "show":
+        sys.stdout.write(json.dumps(result, indent=2) + "\n")
+    elif command == "release":
+        sys.stdout.write("released %s\n" % result["proposal_id"])
+    return EXIT_OK
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main())

@@ -1,0 +1,28 @@
+{
+  "trace_id": "395f8cde85f4a463",
+  "spans": [
+    {
+      "span_id": "62aaaa4a",
+      "parent_id": null,
+      "name": "worker.batch.ledger.post",
+      "start": "2026-11-27T09:22:30Z",
+      "duration_ms": 9120,
+      "attrs": {
+        "service": "worker",
+        "batch.chunk.size": 50000
+      }
+    },
+    {
+      "span_id": "34acbb92",
+      "parent_id": "62aaaa4a",
+      "name": "db.tx",
+      "start": "2026-11-27T09:22:30Z",
+      "duration_ms": 9100,
+      "attrs": {
+        "service": "worker",
+        "rows": 50000,
+        "db.locks_held": 50000
+      }
+    }
+  ]
+}
