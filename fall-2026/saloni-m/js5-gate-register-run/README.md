@@ -6,9 +6,9 @@ Saloni M · INFO 7375 · Fall 2026 · Chapters 13–15 · built and run 2026-12-
 (FILTER.md v1.0), JS4 liveness and the policy are copied into `js5/` (SOURCES.md lists each file).
 Fictional persona Priya Nair (JS1). The agent never applies, emails, messages or logs in.
 
-> **Status (2026-12-13, before my review):** everything a program can do has run. My parts are still
-> open: the choices in APPROVAL §8, the gate decisions, the controlled-failure prediction and recovery,
-> the audit predictions and judgments, the Gap Account, the decision, FRICTIONAL.md and the sign-off.
+> **Status (2026-12-13, 20:04 ET):** the gate decisions, the controlled failure and its recovery are done,
+> and a 3-posting tracker was exported after A9 (C15, C16 supported). Still open: the choices in
+> APPROVAL §8, the audit predictions and judgments, the Gap Account, the decision, FRICTIONAL.md and the sign-off.
 > `python3 -m js5.packet_check` lists every part still waiting for me.
 
 | Read this | For |

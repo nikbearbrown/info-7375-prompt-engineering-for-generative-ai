@@ -4,8 +4,8 @@ Every claim this packet makes about the run, traced to the record it rests on. T
 evaluators are in [`claims/claims.json`](claims/claims.json); `python3 -m js5.claims_check` recomputes
 each value **from the record**, not from a report or another claim, and writes `out/claims/graph.json`.
 Drafted by Claude Code on 2026-12-13. Each edge was opened and checked. **Status as of the
-last run of the checker on 2026-12-13 (before Saloni's approval and export).** C15 and C16 can only
-become supported after those steps; re-run the checker then and update the status column.
+checker run after the recovery export (2026-12-14 01:03 UTC, the evening of 12-13 ET).** C15 and C16
+became supported once Saloni approved `P-20261214T005858Z-recovery-1` and the export passed A9.
 
 ## 1. The graph
 
@@ -25,8 +25,8 @@ become supported after those steps; re-run the checker then and update the statu
 | C12 | The proposal's fingerprint recomputes from the file | `js5.fingerprint` | the proposal | — | — | supported |
 | C13 | A changed or removed posting does not ride on an old approval; a changed score does not matter | `scripts/fingerprint_demo.py` | `out/demo/fingerprint-demo-20261213T151800Z.json` | — | a DEMO record with a test-fixture approver, not a real approval | supported |
 | C14 | The offline tests pass | `python3 -m unittest` | `tests/test_js5.py` (42 tests; 6 wrong versions caught, `out/demo/wrong-versions-*.json`) | — | the tests were written by Claude Code after the code, not before | supported |
-| C15 | Every shortlisted job is live at the time it is exported | A9 at export | `out/act/exported-*.json` | Saloni | between export and the moment I apply | **unsupported** (no export yet) |
-| C16 | The exported shortlist was approved by Saloni | `js5.gate decide` | `out/approvals/*--approve--*.json` | Saloni | a typed name does not authenticate anyone | **unsupported** (no approval yet) |
+| C15 | Every shortlisted job is live at the time it is exported | A9 at export | `out/act/exported-P-20261214T005858Z-recovery-1--…--20261214T010350Z.json` | Saloni | between export and the moment I apply | supported (3 × 200 at 01:03:50 UTC) |
+| C16 | The exported shortlist was approved by Saloni | `js5.gate decide` | `out/approvals/P-20261214T005858Z-recovery-1--approve--20261214T010257Z.json` | Saloni | a typed name does not authenticate anyone | supported |
 | C17 | The reviewer read every item before approving | — | **none**: `items_reviewed` records what was shown, not what was read | Saloni | no record can show this; it is my word | **unsupported** (stays so) |
 | C18 | ~~"the filter had 13 leaks and 14 misses"~~ | Claude's draft | — | — | — | **removed** (§3) |
 
@@ -43,8 +43,8 @@ graph LR
   C10 --> R5["out/runs/…-live2/liveness_t0.jsonl"]
   C13["C13: supported"] --> R6["out/demo/fingerprint-demo-*.json"]
   C14["C14: supported"] --> R7["tests/test_js5.py"]
-  C15["C15: unsupported"] -.-> R8["out/act/exported-*.json (not yet)"]
-  C16["C16: unsupported"] -.-> R9["out/approvals/*--approve--*.json (not yet)"]
+  C15["C15: supported"] --> R8["out/act/exported-…-20261214T010350Z.json"]
+  C16["C16: supported"] --> R9["out/approvals/P-20261214T005858Z-recovery-1--approve--….json"]
   C17["C17: unsupported (no record possible)"]
   C18["C18: removed orphan"] -.-> R2
 ```

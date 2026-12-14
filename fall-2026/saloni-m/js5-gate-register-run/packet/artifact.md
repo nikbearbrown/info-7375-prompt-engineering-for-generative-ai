@@ -7,9 +7,11 @@ approved posting (uid, title, location, URL, who approved, the approval record, 
 when A9 last verified it). It exists only if an approval counted at the moment of export
 ([gates](gates.md) G3 + G4). I apply from it by hand.
 
-**Status on 2026-12-13 (before my review):** no tracker file yet. The latest proposal is
-`out/proposals/P-20261213T151540Z-live2-1.json` (fingerprint `429e997efdf8…`), whose gate outcome is
-**escalate**. The route to a tracker is [plan](plan.md) P5–P8.
+**Status on 2026-12-13, 20:04 ET:** the tracker is
+`out/tracker/approved-P-20261214T005858Z-recovery-1.csv`: 3 OpenAI postings from proposal
+`P-20261214T005858Z-recovery-1` (fingerprint `0f9a7e215b7f…`), approved by Saloni at 01:02:57 UTC and
+exported after A9 found all 3 live at 01:03:50 UTC. The path there (escalation, two refusals, the
+`--only` shortlist, the controlled failure) is in [evidence](evidence.md).
 
 ## Reproduce (offline first)
 

@@ -18,7 +18,7 @@ Claude's to choose.
 | evidence strength | 13 leaks in 111 cases (C6), mostly SYNTHETIC (C8); 5 real leaks are all customer-facing "Applied AI" roles; of 14 real misses, 12 have no role word in the title (9 of them "…Engineer" titles such as "Software Engineer, Codex Core Agents") and 2 had one but fell below the threshold on the 5-years penalty | weak for "worth her time" | stronger if the claim is narrowed to "live, eligible, matches role words" | — | — |
 | reversibility | a tracker row is deletable; an application is not | — | — | — | — |
 | review labor | 8 items per review, 37 more queued (C1, queue file) | 5 reviews to clear one day's queue | fewer if narrowed (e.g. one board, or a role veto) | — | — |
-| unresolved | C15–C17 until my approval and export; the controlled failure until triggered | blocks ship today | — | the honest state until P5–P8 are done | — |
+| unresolved | C17 (no record can show what was read); sponsorship unstated on all 3 exported postings; C15/C16 and the controlled failure are now resolved (see evidence) | does not block the tracker; blocks applying until sponsorship is confirmed | — | — | — |
 
 **Sensitivity:** if the export step were removed, nothing changes but convenience. If the evaluation
 set had no SYNTHETIC cases, the leak count would fall from 13 to 5 and look better than it is. If A9

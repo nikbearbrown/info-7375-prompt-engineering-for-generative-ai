@@ -2,8 +2,8 @@
 
 Previous: [pre-mortem](pre-mortem.md). Next: [artifact](artifact.md).
 
-Every command that ran for JS5, what it produced, and what **kind** of evidence it is. Times are UTC,
-2026-12-13. The claims these support are traced in [CLAIMS.md](../CLAIMS.md). JS4's evidence matrix
+Every command that ran for JS5, what it produced, and what **kind** of evidence it is. Times are UTC:
+2026-12-13 unless the row says 2026-12-14 (rows from 00:32 UTC on are the evening of 12-13 ET). The claims these support are traced in [CLAIMS.md](../CLAIMS.md). JS4's evidence matrix
 is [JS4 EVIDENCE.md](../../js4-plan-evidence-memory/EVIDENCE.md). The Ashby row there, "does not fail
 differently: same endpoint as discovery", is what A9's job-page check now addresses.
 
@@ -23,10 +23,26 @@ Kinds: **code** (inspection of the code), **fixture** (deterministic offline out
 | — | `python3 -m js5.gate show` on the v1.0 proposal | **refuse**: "proposal was made with rules 1.0/1.0, current rules are 1.0/1.1" | command output | fixture |
 | 15:18:00 | `python3 scripts/fingerprint_demo.py …live2-1.json` | title +" II" → A3; one text hex digit → A3; one removed → A3, A6; score change → still counts | `out/demo/fingerprint-demo-20261213T151800Z.json` | fixture (DEMO approver) |
 | 15:18:21 | `python3 scripts/draft_report.py …` (1 Claude call) | a 7-sentence draft; one orphan claim removed | `out/claims/claude-draft-report-20261213T151821Z.json`, [CLAIMS §3](../CLAIMS.md) | model |
-| — | `python3 -m js5.claims_check` | 14 supported, 3 unsupported (C15–C17), 1 removed | `out/claims/graph.json` | fixture |
+| 2026-12-13, first run | `python3 -m js5.claims_check` | 14 supported, 3 unsupported (C15–C17), 1 removed | `out/claims/graph.json` | fixture |
 | 15:26:27 | `python3 -m js5.propose --seeded …20261126T162725Z --label seeded-offline` (the offline path in [artifact](artifact.md)) | SEEDED from 2026-11-26: 1,651 evaluated, 97.03% skipped; gate: **refuse** (expired 2026-11-27), plus liveness not established, plus the same escalation | `out/runs/20261213T152627Z-seeded-offline/`, `out/proposals/P-20261213T152627Z-seeded-offline-1.json` | fixture (SEEDED) |
 | (spot check) | A9 fresh check on 3 Ashby items of the v1.0 proposal | all live; title, location **and description sha256** equal to the API's | command output (not saved) | external |
-| pending | Saloni's decisions, the controlled failure, the export, the review | — | [plan](plan.md) P5–P10 | human |
+| 2026-12-14 00:32:35 | `js5.gate decide …live2-1.json --decision escalate` (typed by Saloni) | escalation recorded; the live2 proposal can no longer count | `out/approvals/P-20261213T151540Z-live2-1--escalate--20261214T003235Z.json` | human |
+| 00:34:00 | `js5.propose --exclude … --label after-escalation` (typed by Claude Code) | one exclude uid misspelled (`greenhouase:x`); proposal **unused**, kept as a record of the mistake, re-run 44 s later | `out/runs/20261214T003400Z-after-escalation/` | external |
+| 00:34:44 | same, spelled correctly (`--label after-escalation-clean`) | 8 proposed, escalated item excluded | `out/proposals/P-20261214T003444Z-after-escalation-clean-1.json` | external |
+| 00:43:12, 00:43:42 | `js5.gate decide … --decision refuse` (typed by Saloni, twice) | two refuse records for the same proposal, 30 s apart, with revised reason wording; either one alone stops it counting | `out/approvals/P-20261214T003444Z-after-escalation-clean-1--refuse--*.json` | human |
+| 00:45:44 | `js5.propose --exclude <Saloni's 7 uids> --label after-refusal` | 8 proposed from the queue | `out/proposals/P-20261214T004544Z-after-refusal-1.json` | external |
+| 00:51:08 | `js5.gate decide … --decision refuse` (Saloni) | refused; Saloni kept 4 items and chose the `--only` option (APPROVAL §10 G4) | `out/approvals/P-20261214T004544Z-after-refusal-1--refuse--20261214T005108Z.json` | human |
+| — | `--only` implemented; unittest | 46 tests OK (+4 `TestOnly`) | commit `d197071a` | code + fixture |
+| 00:52:10 | `js5.propose --only <4 uids> --label reviewed-four` | 4 proposed, fresh liveness, new fingerprint `5984eb42f996…` | `out/proposals/P-20261214T005210Z-reviewed-four-1.json` | external |
+| 00:54:19 | `js5.gate decide … --decision approve` (Saloni) | approve | `out/approvals/P-20261214T005210Z-reviewed-four-1--approve--20261214T005419Z.json` | human |
+| before 00:57 | Saloni's controlled-failure prediction committed | prediction fixed before the trigger | commit `183f5348` (19:57:17 ET) | human |
+| 00:57:17 | `js5.gate verify` on that approval | `counts: true`, 4 × live | `out/verify/P-20261214T005210Z-reviewed-four-1--approve--20261214T005419Z--20261214T005717Z.json` | external |
+| 00:57:18 | `python3 scripts/controlled_failure.py` | naive path: "exported 4"; checked path: A9 fails on `greenhouse:anthropic:5364804008` (**SIMULATED** 404), 3 OpenAI live (200), refused, no tracker | `out/failure/casebook-*.json`, `out/act/refused-*.json`, [CONTROLLED-FAILURE](../CONTROLLED-FAILURE.md) | external + fixture (SIMULATED) |
+| 00:58:58 | `js5.propose --only <3 OpenAI uids> --label recovery` | 3 proposed, fingerprint `0f9a7e215b7f…` | `out/proposals/P-20261214T005858Z-recovery-1.json` | external |
+| 01:02:57 | `js5.gate decide … --decision approve` (Saloni) | approve; sponsorship left unresolved in her reason | `out/approvals/P-20261214T005858Z-recovery-1--approve--20261214T010257Z.json` | human |
+| 01:03:50 | `python3 -m js5.act export <that record>` | A9: 3 fresh GETs to `jobs.ashbyhq.com`, all 200, unchanged; tracker written (3 rows) | `out/act/exported-*-20261214T010350Z.json`, `out/tracker/approved-P-20261214T005858Z-recovery-1.csv` | external |
+| after it | `python3 -m js5.claims_check` | 16 supported, 1 unsupported (C17), 1 removed | `out/claims/graph.json` | fixture |
+| pending | the packet review and Saloni's judgments | — | [plan](plan.md) P9–P10 | human |
 
 ## The skip rate and the attempt to fool the agent
 
@@ -38,4 +54,5 @@ not have. The detail is in [APPROVAL §11](../APPROVAL.md).
 
 - Run-to-run variation of the board lists: one live proposal run per rule version.
 - That the Ashby job page and the Ashby API can never be wrong together (same company, same system).
-- Any human decision: none is recorded yet (C16).
+- That Saloni read every item before approving (C17): a record shows what was shown and what she typed, not what she read.
+- That OpenAI will sponsor Priya after OPT: all three exported postings leave authorization unstated.
