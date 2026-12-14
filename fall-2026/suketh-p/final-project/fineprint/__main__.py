@@ -25,7 +25,8 @@ run and liveness 0 finished, 1 error, 3 incomplete, 4 budget-exhausted (JS5's); 
 0 accepted, 1 not accepted; the other commands 0 done, 1 refused; 2 is a usage error. Files are
 written only inside the project folder, and an existing output is never replaced (the gate's
 decision log is only appended to). deliberate runs only PLANTED replies and lookup answers through
-the real code, and labels everything it writes and prints PLANTED."""
+the real code, and labels everything it writes and prints PLANTED. Every command writes its output as
+UTF-8, also on Windows."""
 
 import argparse
 import hashlib
@@ -734,7 +735,21 @@ def _parser():
     return parser
 
 
+def _utf8_output():
+    """Write the commands' output as UTF-8: they print posting text ("→", "’"), which a Windows
+    console or a redirected output in cp1252 cannot encode. A stream without reconfigure (a test's
+    StringIO) is left as it is."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                pass
+
+
 def main(argv=None, *, root=None, get=None, clock=None, sleep=None, wall=None, transport=None, cli_version=None):
+    _utf8_output()
     try:
         args = _parser().parse_args(argv)
     except SystemExit as stop:              # a usage error (2) or --help (0); argparse printed why
