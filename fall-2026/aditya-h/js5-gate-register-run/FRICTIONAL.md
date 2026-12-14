@@ -27,4 +27,6 @@
 
 ## Part 2 — My reflections (Aditya)
 
-*To be written by Aditya, in Aditya's own words.*
+*Written by Aditya and pasted into chat on 2026-12-13; transcribed verbatim.*
+
+One of my biggest learnings from this assignment was how easily passing tests can give a false sense of confidence. I was initially frustrated with the number of errors Claude was running into, but the independent audit helped identify issues that neither Claude nor I had initially considered. The stricter gate approving zero postings also made me realize that a responsible agent doesn't necessarily have to produce a positive outcome every time. I would rather have an agent that admits uncertainty than one that gives me results just for the sake of it.

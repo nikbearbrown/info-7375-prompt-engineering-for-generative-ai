@@ -85,7 +85,7 @@ What each one does:
 
 ## Sign-off — Job-Search Agent 5
 
-*Drafted by Claude Code on 2026-12-13 for Aditya to edit, then sign or withhold.*
+*Drafted by Claude Code on 2026-12-13; reviewed and signed by Aditya in chat on 2026-12-13 (signature transcribed verbatim).*
 
 **Checked**
 - **The fingerprint binds the yes to the exact proposal:** `test_gate.py::Fingerprint`, plus `gate_demo.py` on the **real** approval (a changed title, sponsorship check, removed item or added item each give **refuse**).
@@ -133,7 +133,7 @@ What each one does:
 - That the evaluation set is independent. 10 of its 28 rows are by construction (marked).
 - That the agent applies, emails, messages or logs in. It never does.
 
-**Signed or withheld:** ____________ (name, date)
+**Signed or withheld:** Signed: Aditya Hasija, 2026-12-13
 
 ## Driver's seat
 
