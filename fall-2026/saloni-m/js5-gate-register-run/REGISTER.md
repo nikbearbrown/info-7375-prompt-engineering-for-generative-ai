@@ -45,8 +45,7 @@ outside what this agent can do, and I say so here rather than claim a deletion I
 | who can pause it | **me**: create `config/PAUSED` with a one-line reason. While it exists `js5.propose` refuses to run and no approval counts (A5). Delete the file to resume | `test_A5_revoked_and_paused` |
 | who an escalation goes to | an international-student advisor (a role, see §5), asked by me | `config/owners.json` → `escalation` |
 
-SALONI-WRITES: one or two sentences in your own words on why you are the only approver, and whether
-anyone else (a career advisor, a friend) should be able to pause it.
+**Why I am the only approver (Saloni):** I am the only approver because I am accountable for the candidate criteria, the interpretation of the evidence, and the decision to move a posting forward. A career advisor, friend, or other reviewer may give me advice or flag a concern, but should not have authority to approve or pause the agent; pause authority remains with me.
 
 ## 3. Never
 
@@ -76,7 +75,9 @@ The agent may never do the following. Each is **absent** (there is no tool or co
 
 ## 5. Deferral: when the responsible output is "stop and ask a person"
 
-SALONI-WRITES: explain this case in your own words (3–5 sentences). The facts are below.
+**My account (Saloni):** I escalated the Anthropic Fellows Program posting because its sponsorship information said that visa sponsorship was considered on a case-by-case basis. For Priya, who is on F-1 OPT, that wording leaves an important work-authorization question unresolved, and neither the agent nor I should treat an uncertain policy as confirmation that the opportunity is suitable. I recorded the escalation at 7:32 PM EST rather than approving or silently rejecting the posting. An international-student advisor should help clarify the F-1 OPT implications, and I would need that guidance together with confirmation from the employer about whether this specific fellowship can employ and sponsor a candidate in Priya's situation before reconsidering the posting.
+
+The facts:
 
 The case that happened: on 2026-12-13 the live proposal `P-20261213T151540Z-live2-1` contained
 "Anthropic Fellows Program, ML Systems & Reinforcement Learning" (`greenhouse:anthropic:5183051008`).

@@ -20,8 +20,7 @@ to its shortlist**: nothing, until a person approves an exact list, and then onl
 - **Affected people:** the job seeker (wasted time, or a missed job), and the companies whose public
   ads are judged ([REGISTER §4](../REGISTER.md)).
 
-SALONI-WRITES: two or three sentences: why you are the owner whose consent counts here, and what
-you consent to (and not) when the agent runs on your behalf.
+**Owner statement (Saloni, 2026-12-13):** I am the owner of this process because I define the criteria used to evaluate opportunities for Priya and remain accountable for decisions made using the resulting shortlist. I consent to the agent retrieving information from public job boards, evaluating postings against the criteria I have approved, proposing a shortlist for my review, and exporting approved postings to a local tracker after I explicitly approve them. I do not consent to the agent applying for jobs, contacting employers or other people, sending emails or messages, logging into accounts, or taking any external action on my behalf without my separate, explicit authorization.
 
 ## Success condition (observable)
 
