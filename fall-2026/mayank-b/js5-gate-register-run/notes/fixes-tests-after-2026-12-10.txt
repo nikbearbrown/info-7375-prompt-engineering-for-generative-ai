@@ -1,0 +1,8 @@
+$ python3 -I -m unittest discover -s tests -t .   # 2026-12-10, AFTER both parts of the fix
+Ran 38 tests in 0.712s
+
+OK
+$ python3 -I -m unittest discover -s tests -t .   # AFTER dropping 'updated'
+Ran 40 tests in 0.690s
+
+OK

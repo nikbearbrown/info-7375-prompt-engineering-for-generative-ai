@@ -1,0 +1,8 @@
+{
+ "_label": "SYNTHETIC reviewer registry for demonstrations and tests only (APPROVAL.md section 6). No real person. The production gate uses config/reviewers.json and refuses reviewer_kind 'synthetic'.",
+ "reviewers": {
+  "synthetic-reviewer-1": {"name": "SYNTHETIC test reviewer", "kind": "synthetic", "may": ["approve", "refuse", "defer", "escalate", "revoke"]},
+  "synthetic-observer": {"name": "SYNTHETIC observer (may only defer)", "kind": "synthetic", "may": ["defer"]}
+ },
+ "never_reviewers": ["claude-code", "js5-agent", "priya-nair"]
+}

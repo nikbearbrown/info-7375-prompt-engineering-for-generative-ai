@@ -1,0 +1,9 @@
+# 2026-12-11 16:33 EST — AfterReview tests (F1, F2, F8b) added BEFORE the fix (expected failures)
+$ python3 -m unittest tests.test_gate
+ERROR: test_F2_official_hosts_for_each_board (tests.test_gate.AfterReview.test_F2_official_hosts_for_each_board)
+FAIL: test_F1_live_check_without_text_fails_closed (tests.test_gate.AfterReview.test_F1_live_check_without_text_fails_closed)
+FAIL: test_F1_text_changed_on_board_blocks (tests.test_gate.AfterReview.test_F1_text_changed_on_board_blocks)
+FAIL: test_F2_unofficial_url_blocks (tests.test_gate.AfterReview.test_F2_unofficial_url_blocks)
+FAIL: test_F8b_opt_in_is_not_work_authorization (tests.test_gate.AfterReviewTriage.test_F8b_opt_in_is_not_work_authorization)
+Ran 36 tests in 0.008s
+FAILED (failures=4, errors=1)

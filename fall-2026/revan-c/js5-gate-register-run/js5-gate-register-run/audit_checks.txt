@@ -1,0 +1,18 @@
+December 13, 2026 · AI-assisted full-checkout verification after 0050d96
+Premortem SHA-256 from Git blobs in ancestry order
+a1468f9 c0d5f5397d224eac2b8e13490fc62a9f9e556418013021a6f5d220e87fd27e50
+9a81f7c c0d5f5397d224eac2b8e13490fc62a9f9e556418013021a6f5d220e87fd27e50
+e1657f4 c0d5f5397d224eac2b8e13490fc62a9f9e556418013021a6f5d220e87fd27e50
+a7b4d42 c0d5f5397d224eac2b8e13490fc62a9f9e556418013021a6f5d220e87fd27e50
+0050d96 c0d5f5397d224eac2b8e13490fc62a9f9e556418013021a6f5d220e87fd27e50
+
+python -B -m pytest -p no:cacheprovider -q test_js5_contract.py test_js5_checker_phrase.py [exit 0]
+........................................................................ [ 76%]
+......................                                                   [100%]
+94 passed in 0.57s
+
+python -B js5_independent.py runs/f1/2026-12-13T03-58-09Z/rebuilt_proposal.json [exit 0]
+discrepancies: none
+
+python -B js5_independent.py runs/f1/2026-12-13T03-58-09Z/altered_proposal.json [exit 1]
+discrepancies: source_title_mismatch

@@ -1,0 +1,69 @@
+{
+ "run": "2026-12-06T223252-replay-SEEDED-premortem-check-on",
+ "mode": "replay",
+ "snapshot": "runs-js4/2026-12-06T223202-live-day2",
+ "plan_sha256": "6f40ddeb881dc4f5908a4eac881e04b64bb695d1cd9196ffdc69202d378b6be6",
+ "filter_version": "1.2",
+ "boards": {
+  "greenhouse:anthropic": {
+   "status": "ok",
+   "raw_sha256": "d064fc20ed404bd352587b9d88399be626f06482fe2bb8673bd275dea515209f",
+   "parsed": 666,
+   "raw_count": 666,
+   "keys_unique": true,
+   "today": 666,
+   "new": 103,
+   "gone_candidates": 71,
+   "new_kept": 8,
+   "gone": 0,
+   "liveness_lookups": 0
+  },
+  "ashby:notion": {
+   "status": "ok",
+   "raw_sha256": "22ceced960bff04946e340f0d842db95c38fff9f9c14b345989668199e1beee1",
+   "parsed": 177,
+   "raw_count": 177,
+   "keys_unique": true,
+   "today": 177,
+   "new": 18,
+   "gone_candidates": 11,
+   "new_kept": 1,
+   "gone": 0,
+   "liveness_lookups": 0
+  },
+  "ashby:perplexity": {
+   "status": "ok",
+   "raw_sha256": "6bb69e26f1aee3497a416ef6ffae848848123959f75a59038f8b81b1247d4bba",
+   "parsed": 143,
+   "raw_count": 143,
+   "keys_unique": true,
+   "today": 143,
+   "new": 11,
+   "gone_candidates": 19,
+   "new_kept": 4,
+   "gone": 0,
+   "liveness_lookups": 0
+  }
+ },
+ "writes": {
+  "A": {
+   "status": "written",
+   "version_after": 3
+  },
+  "B": {
+   "status": "written after merge",
+   "rejected": {
+    "base": 2,
+    "current": 3
+   },
+   "version_after": 4
+  }
+ },
+ "claims": {},
+ "requests": {
+  "A": 0,
+  "B": 0
+ },
+ "notes_version_before": 2,
+ "notes_version_after": 4
+}

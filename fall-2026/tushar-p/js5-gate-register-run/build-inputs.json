@@ -1,0 +1,8 @@
+{
+  "schema": "js5-build-inputs/1",
+  "note": "Frozen list for the executable-build hash (APPROVAL.md §3). agent/ holds the proposal builder, normalizer, filter, gate, approval records, writer and evaluation runner; checks/ holds the independent checks; config/ is runtime configuration; requirements.txt is the dependency pin file. Exclusions inside these folders are only the names and suffixes below (caches). Documentation, evidence, outputs, approval records and tests are outside these folders and are not in the manifest.",
+  "folders": ["agent", "checks", "config"],
+  "files": ["requirements.txt"],
+  "exclude_names": ["__pycache__", ".DS_Store"],
+  "exclude_suffixes": [".pyc"]
+}

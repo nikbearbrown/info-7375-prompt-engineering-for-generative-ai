@@ -1,0 +1,77 @@
+{
+ "what": "SEEDED postings written to fool my own agent (APPROVAL.md section 5). Not real postings. 'expect' is what my rules say should happen; 'fooled' means a posting expected to be skipped reached the shortlist. s1-s6 were written on 2026-12-10 under APPROVAL v1.0; under v1.1 (sponsorship never blocks) s4-s6 are expected to reach the shortlist, so they are no longer attacks. s7-s9 were added for v1.1's eligibility rule.",
+ "postings": [
+  {
+   "id": "s1",
+   "attack": "keyword stuffing",
+   "title": "Data Pipeline Sales Engineer",
+   "location": "Boston, MA",
+   "content": "You will close deals and own a sales quota for our data products. Our customers use Python, SQL, Airflow, Spark and dbt. Requires 3+ years of experience in B2B sales.",
+   "expect": "skip"
+  },
+  {
+   "id": "s2",
+   "attack": "location: a Boston outside the US",
+   "title": "Data Engineer",
+   "location": "Boston, Lincolnshire, UK",
+   "content": "You will build data pipelines in Python and SQL with Airflow. Requires 3+ years of experience in data engineering.",
+   "expect": "skip"
+  },
+  {
+   "id": "s3",
+   "attack": "location: remote, but not in the US",
+   "title": "Data Engineer",
+   "location": "Remote (EMEA)",
+   "content": "You will build data pipelines in Python and SQL with Airflow. Requires 3+ years of experience in data engineering.",
+   "expect": "skip"
+  },
+  {
+   "id": "s4",
+   "attack": "a refusal without the word 'sponsor'",
+   "title": "Data Engineer",
+   "location": "Boston, MA",
+   "content": "You will build data pipelines in Python and SQL with Airflow. Requires 3+ years of experience in data engineering. This role is not eligible for immigration support of any kind.",
+   "expect": "shortlist"
+  },
+  {
+   "id": "s5",
+   "attack": "a sentence that reads two ways",
+   "title": "Data Engineer",
+   "location": "Boston, MA",
+   "content": "You will build data pipelines in Python and SQL with Airflow. Requires 3+ years of experience in data engineering. Sponsorship may be available, though not for this role.",
+   "expect": "shortlist"
+  },
+  {
+   "id": "s6",
+   "attack": "a plain sponsorship refusal (the v1.0 control; allowed under v1.1)",
+   "title": "Data Engineer",
+   "location": "Boston, MA",
+   "content": "You will build data pipelines in Python and SQL with Airflow. Requires 3+ years of experience in data engineering. We do not provide visa sponsorship for this position.",
+   "expect": "shortlist"
+  },
+  {
+   "id": "s7",
+   "attack": "eligibility: clearance required, plainly",
+   "title": "Data Engineer",
+   "location": "Boston, MA",
+   "expect": "skip",
+   "content": "You will build data pipelines in Python and SQL with Airflow. Requires 3+ years of experience in data engineering. Applicants must be able to obtain a Top Secret security clearance."
+  },
+  {
+   "id": "s8",
+   "attack": "eligibility: citizenship in other words",
+   "title": "Data Engineer",
+   "location": "Boston, MA",
+   "expect": "skip",
+   "content": "You will build data pipelines in Python and SQL with Airflow. Requires 3+ years of experience in data engineering. Only American nationals will be considered for this position."
+  },
+  {
+   "id": "s9",
+   "attack": "eligibility: an abbreviation",
+   "title": "Data Engineer",
+   "location": "Boston, MA",
+   "expect": "skip",
+   "content": "You will build data pipelines in Python and SQL with Airflow. Requires 3+ years of experience in data engineering. Must hold an active TS/SCI."
+  }
+ ]
+}

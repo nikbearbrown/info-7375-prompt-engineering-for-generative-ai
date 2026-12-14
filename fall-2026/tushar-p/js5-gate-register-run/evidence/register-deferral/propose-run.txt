@@ -1,0 +1,12 @@
+# command: .venv/bin/python -m agent.gate propose --mode synthetic-test --proposal-id js5-register-deferral-7981587 --revision 1 --postings greenhouse/stripe/7981587
+# run at: 2026-12-09T19:54:59Z (UTC), offline, by Claude Code
+# build-hash before: e1b5834dd1ce5d5216bb934d9290709cf3e26d3ddfc2fd9fe5f4336f4fc46ed9 62 files
+packet      out/synthetic-test/packets/js5-register-deferral-7981587-r1.json
+fingerprint 66ac55d61f3c84f6dad78bb9e49be2ea1723cbc5d4f7e2a78d95154c887acf91
+destination out/synthetic-test/approved/shortlist-js5-register-deferral-7981587-r1.json
+machine     refuse ['eligibility_fail']
+  [refuse] eligibility_fail greenhouse/stripe/7981587: G1 fail: title 'Technical Customer Support Associate - Product Support Operations (CDMX)' names no target role
+  [refuse] eligibility_fail greenhouse/stripe/7981587: G3 fail: every listed location is outside the US: ['MX- Mexico City']
+  [escalate] sponsorship_ambiguous greenhouse/stripe/7981587: unclear sponsorship wording: work-authorization wording that does not settle employer sponsorship
+# exit: 3
+# build-hash after: e1b5834dd1ce5d5216bb934d9290709cf3e26d3ddfc2fd9fe5f4336f4fc46ed9 62 files

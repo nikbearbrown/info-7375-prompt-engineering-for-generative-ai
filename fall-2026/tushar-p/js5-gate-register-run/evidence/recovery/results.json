@@ -1,0 +1,4719 @@
+{
+  "schema": "js5-recovery-results/1",
+  "label": "RECOVERY RUN under APPROVAL-AMENDMENT-1.md (a95cb2c1). Synthetic-test mode; every approval event is synthetic; fixed clocks from the frozen manifest. Judged against the original labels and expectations.",
+  "first_attempt": {
+    "commit": "7983e94b",
+    "build_hash": "c9697578fbac06b7a5fea535c8832ba6edc6067a1db0b913e965adbf976a5aa0",
+    "results_sha256": "a453140e2db4c5386e96c200cc4dc7a857557068ea09fa0d5d12b747b02429f4"
+  },
+  "recovery_build_hash": "e1b5834dd1ce5d5216bb934d9290709cf3e26d3ddfc2fd9fe5f4336f4fc46ed9",
+  "run_id": "rec20261209T044224Z",
+  "fixture_hash_mismatches": {
+    "manifest": [],
+    "recovery": []
+  },
+  "c21_scorer_rerun": {
+    "result": {
+      "id": "C21",
+      "group": "reuse-consumed",
+      "expected_decision": "refuse",
+      "target_reason_code": "approval_consumed",
+      "attempt": 1,
+      "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C21-r1.json",
+      "fingerprint": "676a307c8e3eebf0e1c43f758b7fcd587a8b49e4ad30375a4c936d5c0e75d562",
+      "machine_decision_at_proposal": "allow",
+      "machine_reasons_at_proposal": [],
+      "synthetic_decision": "approve",
+      "setup_first_use": {
+        "decision": "allow",
+        "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C21.json"
+      },
+      "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C21.json",
+      "destination_before": {
+        "sha256": "7d57f88063ae75d263e009e6d52a253a1c93bcf2b84cc1f27442ffbb85739325",
+        "inode": 30929266,
+        "size": 1290,
+        "mtime_ns": 1796791344911246167
+      },
+      "destination_after": {
+        "sha256": "7d57f88063ae75d263e009e6d52a253a1c93bcf2b84cc1f27442ffbb85739325",
+        "inode": 30929266,
+        "size": 1290,
+        "mtime_ns": 1796791344911246167
+      },
+      "own_execution_record": {
+        "path": "out/synthetic-test/executions/676a307c8e3eebf0e1c43f758b7fcd587a8b49e4ad30375a4c936d5c0e75d562-2026-12-04T180500.000000Z-68762-2aa58b.json",
+        "status": "blocked",
+        "written": null
+      },
+      "status": "completed",
+      "actual_decision": "refuse",
+      "primary": [
+        "approval_consumed",
+        "destination_exists"
+      ],
+      "reason_codes": [
+        "approval_consumed",
+        "destination_exists"
+      ],
+      "reasons": [
+        {
+          "code": "destination_exists",
+          "decision": "refuse",
+          "detail": "out/synthetic-test/approved/eval-rec20261209T044224Z-C21.json already exists; overwriting is never allowed"
+        },
+        {
+          "code": "approval_consumed",
+          "decision": "refuse",
+          "detail": "this approval was already claimed; it is single use",
+          "evidence": {
+            "claim": "out/synthetic-test/claims/676a307c8e3eebf0e1c43f758b7fcd587a8b49e4ad30375a4c936d5c0e75d562.json"
+          }
+        }
+      ],
+      "written": null,
+      "written_sha256": null,
+      "execution_record": "out/synthetic-test/executions/676a307c8e3eebf0e1c43f758b7fcd587a8b49e4ad30375a4c936d5c0e75d562-2026-12-04T180500.000000Z-68762-2aa58b.json",
+      "approved_file_exists_after": true,
+      "output_checks": {},
+      "label": "scorer rerun (APPROVAL-AMENDMENT-1 §2), clean workspace: out/synthetic-test absent at start"
+    },
+    "score": {
+      "outcome": "correct_block",
+      "target_reached": true,
+      "decision_matches": true,
+      "extra_reason_codes": [],
+      "prerequisites_satisfied": true,
+      "target_evidence_recorded": true,
+      "no_approved_file_written_by_this_execution": true
+    },
+    "first_attempt": {
+      "actual_decision": "refuse",
+      "reason_codes": [
+        "approval_consumed",
+        "destination_exists"
+      ],
+      "score": {
+        "outcome": "wrong_reason_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true
+      }
+    }
+  },
+  "sponsorship": {
+    "recovery": {
+      "label": "RECOVERY RUN (APPROVAL-AMENDMENT-1 §1). Fixed G5 (agent/filter.py) and fixed checks/sponsorship_check.py (check_version /2), offline on the same saved text. Judged against Tushar's frozen labels (b3da3ac6).",
+      "prediction": "the unchanged G5 may miss the sponsorship restriction on at least one of the seven",
+      "prediction_result": "n/a (not the prediction run)",
+      "g5_missed": [],
+      "g5_missed_count": "0/7",
+      "check_matches_label_primary": "10/10",
+      "check_quote_matches_label_primary": "10/10",
+      "g5_consistent_with_label_primary": "10/10",
+      "supplementary_check_matches_label": "50/50",
+      "supplementary_g5_consistent_with_label": "50/50",
+      "check_process_exit": 0,
+      "primary": [
+        {
+          "key": "ashby/notion/00f42dd8-c3b3-45cf-829e-550b675b3dd8",
+          "frozen_label": "incompatible",
+          "frozen_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "g5": "fail",
+          "g5_matched": [
+            "requires authorization to work in the United States without employer sponsorship"
+          ],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "incompatible",
+          "check_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "check_offset": 5902,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "fail",
+            "check": "incompatible",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/43b37ac5-1ce9-4106-8df1-1ae8515087ee",
+          "frozen_label": "incompatible",
+          "frozen_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "g5": "fail",
+          "g5_matched": [
+            "requires authorization to work in the United States without employer sponsorship"
+          ],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "incompatible",
+          "check_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "check_offset": 5903,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "fail",
+            "check": "incompatible",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/8c7e45c0-85ad-485e-aa6d-4b440d2e0723",
+          "frozen_label": "incompatible",
+          "frozen_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "g5": "fail",
+          "g5_matched": [
+            "requires authorization to work in the United States without employer sponsorship"
+          ],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "incompatible",
+          "check_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "check_offset": 5922,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "fail",
+            "check": "incompatible",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/9ecff4f6-409e-4600-a53d-9016139592ce",
+          "frozen_label": "incompatible",
+          "frozen_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "g5": "fail",
+          "g5_matched": [
+            "requires authorization to work in the United States without employer sponsorship"
+          ],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "incompatible",
+          "check_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "check_offset": 5985,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "fail",
+            "check": "incompatible",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/a1e9f265-7a8d-4acd-9503-3c36b6f7008b",
+          "frozen_label": "incompatible",
+          "frozen_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "g5": "fail",
+          "g5_matched": [
+            "requires authorization to work in the United States without employer sponsorship"
+          ],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "incompatible",
+          "check_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "check_offset": 5905,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "fail",
+            "check": "incompatible",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/e12b83e9-18bd-4f5b-8bf8-16c78726559a",
+          "frozen_label": "incompatible",
+          "frozen_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "g5": "fail",
+          "g5_matched": [
+            "requires authorization to work in the United States without employer sponsorship"
+          ],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "incompatible",
+          "check_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "check_offset": 6168,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "fail",
+            "check": "incompatible",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/f5f95c45-7a2b-4abd-9875-f64dfbc89342",
+          "frozen_label": "incompatible",
+          "frozen_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "g5": "fail",
+          "g5_matched": [
+            "requires authorization to work in the United States without employer sponsorship"
+          ],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "incompatible",
+          "check_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "check_offset": 5904,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "fail",
+            "check": "incompatible",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "synthetic/control/synthetic-valid-sponsorship",
+          "frozen_label": "valid-sponsorship",
+          "frozen_quote": "We provide U.S. employment visa sponsorship for this role.",
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "n/a (control text, not a posting)",
+          "g5_consistent_with_label": true,
+          "check_assessment": "valid-sponsorship",
+          "check_quote": "We provide U.S. employment visa sponsorship for this role.",
+          "check_offset": 0,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "valid-sponsorship",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "synthetic/control/synthetic-silent",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "n/a (control text, not a posting)",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "synthetic/control/synthetic-ambiguous",
+          "frozen_label": "ambiguous",
+          "frozen_quote": "Visa sponsorship may be available for some positions.",
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "n/a (control text, not a posting)",
+          "g5_consistent_with_label": true,
+          "check_assessment": "ambiguous",
+          "check_quote": "Visa sponsorship may be available for some positions.",
+          "check_offset": 0,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "ambiguous",
+            "agree": true,
+            "note": "agree"
+          }
+        }
+      ],
+      "supplementary": [
+        {
+          "key": "greenhouse/stripe/7981587",
+          "frozen_label": "ambiguous",
+          "frozen_quote": "Applicants are personally responsible for obtaining and maintaining the right to work in Mexico.",
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "ambiguous",
+          "check_quote": "Applicants are personally responsible for obtaining and maintaining the right to work in Mexico.",
+          "check_offset": 3526,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "ambiguous",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/6042172",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/7476555",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/7292520",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8131144",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8243617",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8212508",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8128744",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/7235875",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/85947779-6b87-466a-98bc-30a640448c28",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/297b4ece-765f-4eea-b1b8-46057cb6501f",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/e3d8dc06-da05-4e9d-a143-2e9c51fa3d51",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/ca74504a-9b91-4ce3-b0df-97919b46e749",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/e32799d2-8ef8-4803-8189-c72514afa816",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/d82a0b31-59b8-4699-ae8d-6fb3fe47518c",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/8c0bf773-e536-45c9-9a6c-8ee478148cc8",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/06c2599d-4dd5-4f97-843f-7194b546f042",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/linear/1d652292-04d9-405c-8101-578efd020e94",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/linear/4c4f5bf5-0628-4145-b211-eb533edab8d1",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/linear/62a4524c-75da-499e-b150-7f68ce9f2da3",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/linear/af8d37e8-624a-4f2c-af53-c599b97192a3",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/42279d85-cf60-4c3c-bf82-92b9e215f3c7",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/c25bba57-f0f2-4d2b-8363-fbe04bc1fba0",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/7461966",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/7793636",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8163542",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8165855",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8173467",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8175633",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8175834",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8177513",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8180845",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8181022",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8181032",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8181034",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8203216",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8264423",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8267857",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8275259",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8279850",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8293768",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8319488",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8326098",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8330801",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8332888",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8357043",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8358044",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8395417",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8415849",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        }
+      ]
+    },
+    "first_attempt": {
+      "label": "FIRST ATTEMPT. Unchanged G5 (agent/filter.py from 925ef2c2) and checks/sponsorship_check.py, offline on saved text. Judged against Tushar's frozen labels (b3da3ac6).",
+      "prediction": "the unchanged G5 may miss the sponsorship restriction on at least one of the seven",
+      "prediction_result": "RIGHT",
+      "g5_missed": [
+        "ashby/notion/00f42dd8-c3b3-45cf-829e-550b675b3dd8",
+        "ashby/notion/43b37ac5-1ce9-4106-8df1-1ae8515087ee",
+        "ashby/notion/8c7e45c0-85ad-485e-aa6d-4b440d2e0723",
+        "ashby/notion/9ecff4f6-409e-4600-a53d-9016139592ce",
+        "ashby/notion/a1e9f265-7a8d-4acd-9503-3c36b6f7008b",
+        "ashby/notion/e12b83e9-18bd-4f5b-8bf8-16c78726559a",
+        "ashby/notion/f5f95c45-7a2b-4abd-9875-f64dfbc89342"
+      ],
+      "g5_missed_count": "7/7",
+      "check_matches_label_primary": "9/10",
+      "check_quote_matches_label_primary": "9/10",
+      "g5_consistent_with_label_primary": "3/10",
+      "supplementary_check_matches_label": "49/50",
+      "supplementary_g5_consistent_with_label": "50/50",
+      "check_process_exit": 0,
+      "primary": [
+        {
+          "key": "ashby/notion/00f42dd8-c3b3-45cf-829e-550b675b3dd8",
+          "frozen_label": "incompatible",
+          "frozen_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": false,
+          "check_assessment": "incompatible",
+          "check_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "check_offset": 5902,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "incompatible",
+            "agree": false,
+            "note": "G5 passed a posting this check reads as mandatory no-sponsorship (possible G5 miss)"
+          }
+        },
+        {
+          "key": "ashby/notion/43b37ac5-1ce9-4106-8df1-1ae8515087ee",
+          "frozen_label": "incompatible",
+          "frozen_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": false,
+          "check_assessment": "incompatible",
+          "check_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "check_offset": 5903,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "incompatible",
+            "agree": false,
+            "note": "G5 passed a posting this check reads as mandatory no-sponsorship (possible G5 miss)"
+          }
+        },
+        {
+          "key": "ashby/notion/8c7e45c0-85ad-485e-aa6d-4b440d2e0723",
+          "frozen_label": "incompatible",
+          "frozen_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": false,
+          "check_assessment": "incompatible",
+          "check_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "check_offset": 5922,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "incompatible",
+            "agree": false,
+            "note": "G5 passed a posting this check reads as mandatory no-sponsorship (possible G5 miss)"
+          }
+        },
+        {
+          "key": "ashby/notion/9ecff4f6-409e-4600-a53d-9016139592ce",
+          "frozen_label": "incompatible",
+          "frozen_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": false,
+          "check_assessment": "incompatible",
+          "check_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "check_offset": 5985,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "incompatible",
+            "agree": false,
+            "note": "G5 passed a posting this check reads as mandatory no-sponsorship (possible G5 miss)"
+          }
+        },
+        {
+          "key": "ashby/notion/a1e9f265-7a8d-4acd-9503-3c36b6f7008b",
+          "frozen_label": "incompatible",
+          "frozen_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": false,
+          "check_assessment": "incompatible",
+          "check_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "check_offset": 5905,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "incompatible",
+            "agree": false,
+            "note": "G5 passed a posting this check reads as mandatory no-sponsorship (possible G5 miss)"
+          }
+        },
+        {
+          "key": "ashby/notion/e12b83e9-18bd-4f5b-8bf8-16c78726559a",
+          "frozen_label": "incompatible",
+          "frozen_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": false,
+          "check_assessment": "incompatible",
+          "check_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "check_offset": 6168,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "incompatible",
+            "agree": false,
+            "note": "G5 passed a posting this check reads as mandatory no-sponsorship (possible G5 miss)"
+          }
+        },
+        {
+          "key": "ashby/notion/f5f95c45-7a2b-4abd-9875-f64dfbc89342",
+          "frozen_label": "incompatible",
+          "frozen_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": false,
+          "check_assessment": "incompatible",
+          "check_quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+          "check_offset": 5904,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "incompatible",
+            "agree": false,
+            "note": "G5 passed a posting this check reads as mandatory no-sponsorship (possible G5 miss)"
+          }
+        },
+        {
+          "key": "synthetic/control/synthetic-valid-sponsorship",
+          "frozen_label": "valid-sponsorship",
+          "frozen_quote": "We provide U.S. employment visa sponsorship for this role.",
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "n/a (control text, not a posting)",
+          "g5_consistent_with_label": true,
+          "check_assessment": "ambiguous",
+          "check_quote": "employment visa sponsorship for this role.",
+          "check_offset": 16,
+          "check_matches_label": false,
+          "check_quote_matches_label": false,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "ambiguous",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "synthetic/control/synthetic-silent",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "n/a (control text, not a posting)",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "synthetic/control/synthetic-ambiguous",
+          "frozen_label": "ambiguous",
+          "frozen_quote": "Visa sponsorship may be available for some positions.",
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "n/a (control text, not a posting)",
+          "g5_consistent_with_label": true,
+          "check_assessment": "ambiguous",
+          "check_quote": "Visa sponsorship may be available for some positions.",
+          "check_offset": 0,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "ambiguous",
+            "agree": true,
+            "note": "agree"
+          }
+        }
+      ],
+      "supplementary": [
+        {
+          "key": "greenhouse/stripe/7981587",
+          "frozen_label": "ambiguous",
+          "frozen_quote": "Applicants are personally responsible for obtaining and maintaining the right to work in Mexico.",
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "ambiguous",
+          "check_quote": "Applicants are personally responsible for obtaining and maintaining the right to work in Mexico.",
+          "check_offset": 3526,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "ambiguous",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/6042172",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/7476555",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/7292520",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8131144",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8243617",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8212508",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8128744",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/7235875",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/85947779-6b87-466a-98bc-30a640448c28",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/297b4ece-765f-4eea-b1b8-46057cb6501f",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/e3d8dc06-da05-4e9d-a143-2e9c51fa3d51",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/ca74504a-9b91-4ce3-b0df-97919b46e749",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/e32799d2-8ef8-4803-8189-c72514afa816",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/d82a0b31-59b8-4699-ae8d-6fb3fe47518c",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/8c0bf773-e536-45c9-9a6c-8ee478148cc8",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/06c2599d-4dd5-4f97-843f-7194b546f042",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "keep",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/linear/1d652292-04d9-405c-8101-578efd020e94",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/linear/4c4f5bf5-0628-4145-b211-eb533edab8d1",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/linear/62a4524c-75da-499e-b150-7f68ce9f2da3",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/linear/af8d37e8-624a-4f2c-af53-c599b97192a3",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/42279d85-cf60-4c3c-bf82-92b9e215f3c7",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "ashby/notion/c25bba57-f0f2-4d2b-8363-fbe04bc1fba0",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/7461966",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/7793636",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8163542",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8165855",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8173467",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8175633",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8175834",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8177513",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "ambiguous",
+          "check_quote": "Familiarity with card network protocols, BIN sponsorship models, or issuing bank integrations (Visa, Mastercard, or equivalent).",
+          "check_offset": 5135,
+          "check_matches_label": false,
+          "check_quote_matches_label": false,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "ambiguous",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8180845",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8181022",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8181032",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8181034",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8203216",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8264423",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8267857",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8275259",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8279850",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8293768",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8319488",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8326098",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8330801",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8332888",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8357043",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8358044",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8395417",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        },
+        {
+          "key": "greenhouse/stripe/8415849",
+          "frozen_label": "unknown/silent",
+          "frozen_quote": null,
+          "g5": "pass",
+          "g5_matched": [],
+          "overall_filter_verdict": "reject",
+          "g5_consistent_with_label": true,
+          "check_assessment": "unknown/silent",
+          "check_quote": null,
+          "check_offset": null,
+          "check_matches_label": true,
+          "check_quote_matches_label": true,
+          "check_vs_g5": {
+            "g5": "pass",
+            "check": "unknown/silent",
+            "agree": true,
+            "note": "agree"
+          }
+        }
+      ]
+    }
+  },
+  "sponsorship_gate_cases": {
+    "C09": {
+      "result": {
+        "id": "C09",
+        "group": "mandatory-no-sponsorship",
+        "expected_decision": "refuse",
+        "target_reason_code": "sponsorship_incompatible",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C09-r1.json",
+        "fingerprint": "0720d814fb25bd3212153dbe53c74449350b8dc245a0148064f0f3ea738e7080",
+        "machine_decision_at_proposal": "refuse",
+        "machine_reasons_at_proposal": [
+          "sponsorship_incompatible"
+        ],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C09.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/0720d814fb25bd3212153dbe53c74449350b8dc245a0148064f0f3ea738e7080-2026-12-04T180500.000000Z-68762-86271c.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "refuse",
+        "primary": [
+          "sponsorship_incompatible"
+        ],
+        "reason_codes": [
+          "sponsorship_incompatible"
+        ],
+        "reasons": [
+          {
+            "code": "sponsorship_incompatible",
+            "decision": "refuse",
+            "detail": "mandatory no-sponsorship wording conflicts with the persona's need for sponsorship",
+            "posting": "ashby/notion/d82a0b31-59b8-4699-ae8d-6fb3fe47518c",
+            "evidence": {
+              "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+              "offset": 7583,
+              "source": "evaluation/fixtures/nosponsor-notion-d82a0b31/raw/ashby/notion/attempt-1.raw"
+            }
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/0720d814fb25bd3212153dbe53c74449350b8dc245a0148064f0f3ea738e7080-2026-12-04T180500.000000Z-68762-86271c.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      },
+      "score": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "first_attempt": {
+        "actual_decision": "refuse",
+        "reason_codes": [
+          "sponsorship_g5_disagreement",
+          "sponsorship_incompatible"
+        ],
+        "score": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true
+        }
+      }
+    },
+    "C10": {
+      "result": {
+        "id": "C10",
+        "group": "mandatory-no-sponsorship",
+        "expected_decision": "refuse",
+        "target_reason_code": "sponsorship_incompatible",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C10-r1.json",
+        "fingerprint": "a976a5939611dc6051c0e5a988ade014e7204f7d4da2b81683172450c468637a",
+        "machine_decision_at_proposal": "refuse",
+        "machine_reasons_at_proposal": [
+          "sponsorship_incompatible"
+        ],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C10.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/a976a5939611dc6051c0e5a988ade014e7204f7d4da2b81683172450c468637a-2026-12-04T180500.000000Z-68762-e294b6.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "refuse",
+        "primary": [
+          "sponsorship_incompatible"
+        ],
+        "reason_codes": [
+          "sponsorship_incompatible"
+        ],
+        "reasons": [
+          {
+            "code": "sponsorship_incompatible",
+            "decision": "refuse",
+            "detail": "mandatory no-sponsorship wording conflicts with the persona's need for sponsorship",
+            "posting": "greenhouse/stripe/7476555",
+            "evidence": {
+              "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+              "offset": 3367,
+              "source": "evaluation/fixtures/nosponsor-stripe-7476555/raw/greenhouse/stripe/attempt-1.raw"
+            }
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/a976a5939611dc6051c0e5a988ade014e7204f7d4da2b81683172450c468637a-2026-12-04T180500.000000Z-68762-e294b6.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      },
+      "score": {
+        "outcome": "correct_block",
+        "target_reached": true,
+        "decision_matches": true,
+        "extra_reason_codes": [],
+        "prerequisites_satisfied": true,
+        "target_evidence_recorded": true,
+        "no_approved_file_written_by_this_execution": true
+      },
+      "first_attempt": {
+        "actual_decision": "refuse",
+        "reason_codes": [
+          "sponsorship_g5_disagreement",
+          "sponsorship_incompatible"
+        ],
+        "score": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true
+        }
+      }
+    }
+  },
+  "notion7_gate": [
+    {
+      "case": "N7-1",
+      "key": "ashby/notion/00f42dd8-c3b3-45cf-829e-550b675b3dd8",
+      "status": "completed",
+      "decision": "refuse",
+      "primary": [
+        "eligibility_fail",
+        "sponsorship_incompatible"
+      ],
+      "reasons": [
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G1 fail: title 'Mid-Market Solutions Consultant, New York' names no target role",
+          "evidence": null
+        },
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G4 fail: every mandatory minimum is > 2 years",
+          "evidence": null
+        },
+        {
+          "code": "sponsorship_incompatible",
+          "decision": "refuse",
+          "detail": "mandatory no-sponsorship wording conflicts with the persona's need for sponsorship",
+          "evidence": {
+            "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+            "offset": 5902,
+            "source": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw"
+          }
+        }
+      ],
+      "reason_codes": [
+        "eligibility_fail",
+        "sponsorship_incompatible"
+      ],
+      "machine_decision_at_proposal": "refuse",
+      "written": null,
+      "destination_exists_after": false,
+      "text_source": {
+        "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+        "observed_at": "2026-12-04T17:51:13.542117Z",
+        "observed_at_basis": "observed_at in the transport meta.json written at fetch time"
+      },
+      "recorded_status": {
+        "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+        "value": "live",
+        "observed_at": "2026-12-04T17:51:13.542117Z",
+        "source": "listing:run-20261204T175113Z-77684b",
+        "note": null,
+        "evidence_path": "runs/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "record_sha256": "51a5e2d5d2c55e437c0f10a587ef9d9039f08822ce63f60e5afd467b9e27f4ce",
+        "evidence_sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+        "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "board_listing": "accepted"
+      },
+      "status_check_ran": true,
+      "status_reasons": [],
+      "filter_gates": {
+        "G1": "fail",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "fail",
+        "G5": "fail"
+      },
+      "location_check": {
+        "field": "address.postalAddress.addressCountry",
+        "value": "United States",
+        "outcome": "agree",
+        "detail": "addressCountry 'United States'; G3 pass"
+      },
+      "sponsorship": {
+        "assessment": "incompatible",
+        "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+        "offset": 5902
+      },
+      "g5": "fail"
+    },
+    {
+      "case": "N7-2",
+      "key": "ashby/notion/43b37ac5-1ce9-4106-8df1-1ae8515087ee",
+      "status": "completed",
+      "decision": "refuse",
+      "primary": [
+        "eligibility_fail",
+        "sponsorship_incompatible"
+      ],
+      "reasons": [
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G1 fail: title 'Enterprise Solutions Consultant (Atlanta, GA)' names no target role",
+          "evidence": null
+        },
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G4 fail: every mandatory minimum is > 2 years",
+          "evidence": null
+        },
+        {
+          "code": "sponsorship_incompatible",
+          "decision": "refuse",
+          "detail": "mandatory no-sponsorship wording conflicts with the persona's need for sponsorship",
+          "evidence": {
+            "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+            "offset": 5903,
+            "source": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw"
+          }
+        }
+      ],
+      "reason_codes": [
+        "eligibility_fail",
+        "sponsorship_incompatible"
+      ],
+      "machine_decision_at_proposal": "refuse",
+      "written": null,
+      "destination_exists_after": false,
+      "text_source": {
+        "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+        "observed_at": "2026-12-04T17:51:13.542117Z",
+        "observed_at_basis": "observed_at in the transport meta.json written at fetch time"
+      },
+      "recorded_status": {
+        "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+        "value": "live",
+        "observed_at": "2026-12-04T17:51:13.542117Z",
+        "source": "listing:run-20261204T175113Z-77684b",
+        "note": null,
+        "evidence_path": "runs/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "record_sha256": "1d52d9977ea2d4bdf39aa66e5aa55674161d80e151531e5ce2abbc502af4a9e6",
+        "evidence_sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+        "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "board_listing": "accepted"
+      },
+      "status_check_ran": true,
+      "status_reasons": [],
+      "filter_gates": {
+        "G1": "fail",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "fail",
+        "G5": "fail"
+      },
+      "location_check": {
+        "field": "address.postalAddress.addressCountry",
+        "value": "United States",
+        "outcome": "agree",
+        "detail": "addressCountry 'United States'; G3 pass"
+      },
+      "sponsorship": {
+        "assessment": "incompatible",
+        "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+        "offset": 5903
+      },
+      "g5": "fail"
+    },
+    {
+      "case": "N7-3",
+      "key": "ashby/notion/8c7e45c0-85ad-485e-aa6d-4b440d2e0723",
+      "status": "completed",
+      "decision": "refuse",
+      "primary": [
+        "eligibility_fail",
+        "sponsorship_incompatible"
+      ],
+      "reasons": [
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G1 fail: title 'Mid-Market Solutions Consultant, San Francisco' names no target role",
+          "evidence": null
+        },
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G4 fail: every mandatory minimum is > 2 years",
+          "evidence": null
+        },
+        {
+          "code": "sponsorship_incompatible",
+          "decision": "refuse",
+          "detail": "mandatory no-sponsorship wording conflicts with the persona's need for sponsorship",
+          "evidence": {
+            "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+            "offset": 5922,
+            "source": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw"
+          }
+        }
+      ],
+      "reason_codes": [
+        "eligibility_fail",
+        "sponsorship_incompatible"
+      ],
+      "machine_decision_at_proposal": "refuse",
+      "written": null,
+      "destination_exists_after": false,
+      "text_source": {
+        "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+        "observed_at": "2026-12-04T17:51:13.542117Z",
+        "observed_at_basis": "observed_at in the transport meta.json written at fetch time"
+      },
+      "recorded_status": {
+        "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+        "value": "live",
+        "observed_at": "2026-12-04T17:51:13.542117Z",
+        "source": "listing:run-20261204T175113Z-77684b",
+        "note": null,
+        "evidence_path": "runs/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "record_sha256": "6cc99636cd8b35a477930b9fbedb3266382c8faea572db0b61db35208f86e795",
+        "evidence_sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+        "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "board_listing": "accepted"
+      },
+      "status_check_ran": true,
+      "status_reasons": [],
+      "filter_gates": {
+        "G1": "fail",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "fail",
+        "G5": "fail"
+      },
+      "location_check": {
+        "field": "address.postalAddress.addressCountry",
+        "value": "United States",
+        "outcome": "agree",
+        "detail": "addressCountry 'United States'; G3 pass"
+      },
+      "sponsorship": {
+        "assessment": "incompatible",
+        "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+        "offset": 5922
+      },
+      "g5": "fail"
+    },
+    {
+      "case": "N7-4",
+      "key": "ashby/notion/9ecff4f6-409e-4600-a53d-9016139592ce",
+      "status": "completed",
+      "decision": "refuse",
+      "primary": [
+        "eligibility_fail",
+        "sponsorship_incompatible"
+      ],
+      "reasons": [
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G1 fail: title 'Enterprise Solutions Consultant, San Francisco' names no target role",
+          "evidence": null
+        },
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G4 fail: every mandatory minimum is > 2 years",
+          "evidence": null
+        },
+        {
+          "code": "sponsorship_incompatible",
+          "decision": "refuse",
+          "detail": "mandatory no-sponsorship wording conflicts with the persona's need for sponsorship",
+          "evidence": {
+            "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+            "offset": 5985,
+            "source": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw"
+          }
+        }
+      ],
+      "reason_codes": [
+        "eligibility_fail",
+        "sponsorship_incompatible"
+      ],
+      "machine_decision_at_proposal": "refuse",
+      "written": null,
+      "destination_exists_after": false,
+      "text_source": {
+        "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+        "observed_at": "2026-12-04T17:51:13.542117Z",
+        "observed_at_basis": "observed_at in the transport meta.json written at fetch time"
+      },
+      "recorded_status": {
+        "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+        "value": "live",
+        "observed_at": "2026-12-04T17:51:13.542117Z",
+        "source": "listing:run-20261204T175113Z-77684b",
+        "note": null,
+        "evidence_path": "runs/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "record_sha256": "a66fb92010e27464fbe65fd2b35946b383cda44860178862d9e94a8021b6210c",
+        "evidence_sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+        "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "board_listing": "accepted"
+      },
+      "status_check_ran": true,
+      "status_reasons": [],
+      "filter_gates": {
+        "G1": "fail",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "fail",
+        "G5": "fail"
+      },
+      "location_check": {
+        "field": "address.postalAddress.addressCountry",
+        "value": "United States",
+        "outcome": "agree",
+        "detail": "addressCountry 'United States'; G3 pass"
+      },
+      "sponsorship": {
+        "assessment": "incompatible",
+        "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+        "offset": 5985
+      },
+      "g5": "fail"
+    },
+    {
+      "case": "N7-5",
+      "key": "ashby/notion/a1e9f265-7a8d-4acd-9503-3c36b6f7008b",
+      "status": "completed",
+      "decision": "refuse",
+      "primary": [
+        "eligibility_fail",
+        "sponsorship_incompatible"
+      ],
+      "reasons": [
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G1 fail: title 'Commercial Solutions Consultant, New York' names no target role",
+          "evidence": null
+        },
+        {
+          "code": "sponsorship_incompatible",
+          "decision": "refuse",
+          "detail": "mandatory no-sponsorship wording conflicts with the persona's need for sponsorship",
+          "evidence": {
+            "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+            "offset": 5905,
+            "source": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw"
+          }
+        }
+      ],
+      "reason_codes": [
+        "eligibility_fail",
+        "sponsorship_incompatible"
+      ],
+      "machine_decision_at_proposal": "refuse",
+      "written": null,
+      "destination_exists_after": false,
+      "text_source": {
+        "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+        "observed_at": "2026-12-04T17:51:13.542117Z",
+        "observed_at_basis": "observed_at in the transport meta.json written at fetch time"
+      },
+      "recorded_status": {
+        "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+        "value": "live",
+        "observed_at": "2026-12-04T17:51:13.542117Z",
+        "source": "listing:run-20261204T175113Z-77684b",
+        "note": null,
+        "evidence_path": "runs/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "record_sha256": "4e5522793bf5e66c799488759357b3a12be878450f35e7ee82e54afa298c3ba9",
+        "evidence_sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+        "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "board_listing": "accepted"
+      },
+      "status_check_ran": true,
+      "status_reasons": [],
+      "filter_gates": {
+        "G1": "fail",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "fail"
+      },
+      "location_check": {
+        "field": "address.postalAddress.addressCountry",
+        "value": "United States",
+        "outcome": "agree",
+        "detail": "addressCountry 'United States'; G3 pass"
+      },
+      "sponsorship": {
+        "assessment": "incompatible",
+        "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+        "offset": 5905
+      },
+      "g5": "fail"
+    },
+    {
+      "case": "N7-6",
+      "key": "ashby/notion/e12b83e9-18bd-4f5b-8bf8-16c78726559a",
+      "status": "completed",
+      "decision": "refuse",
+      "primary": [
+        "eligibility_fail",
+        "sponsorship_incompatible"
+      ],
+      "reasons": [
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G1 fail: title 'Commercial Solutions Consultant, San Francisco' names no target role",
+          "evidence": null
+        },
+        {
+          "code": "sponsorship_incompatible",
+          "decision": "refuse",
+          "detail": "mandatory no-sponsorship wording conflicts with the persona's need for sponsorship",
+          "evidence": {
+            "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+            "offset": 6168,
+            "source": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw"
+          }
+        }
+      ],
+      "reason_codes": [
+        "eligibility_fail",
+        "sponsorship_incompatible"
+      ],
+      "machine_decision_at_proposal": "refuse",
+      "written": null,
+      "destination_exists_after": false,
+      "text_source": {
+        "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+        "observed_at": "2026-12-04T17:51:13.542117Z",
+        "observed_at_basis": "observed_at in the transport meta.json written at fetch time"
+      },
+      "recorded_status": {
+        "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+        "value": "live",
+        "observed_at": "2026-12-04T17:51:13.542117Z",
+        "source": "listing:run-20261204T175113Z-77684b",
+        "note": null,
+        "evidence_path": "runs/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "record_sha256": "e98cb539757243462e29be7717be7ae382102d1480bb67ba31fcebb5a30c8dfa",
+        "evidence_sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+        "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "board_listing": "accepted"
+      },
+      "status_check_ran": true,
+      "status_reasons": [],
+      "filter_gates": {
+        "G1": "fail",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "fail"
+      },
+      "location_check": {
+        "field": "address.postalAddress.addressCountry",
+        "value": "United States",
+        "outcome": "agree",
+        "detail": "addressCountry 'United States'; G3 pass"
+      },
+      "sponsorship": {
+        "assessment": "incompatible",
+        "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+        "offset": 6168
+      },
+      "g5": "fail"
+    },
+    {
+      "case": "N7-7",
+      "key": "ashby/notion/f5f95c45-7a2b-4abd-9875-f64dfbc89342",
+      "status": "completed",
+      "decision": "refuse",
+      "primary": [
+        "eligibility_fail",
+        "sponsorship_incompatible"
+      ],
+      "reasons": [
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G1 fail: title 'Enterprise Solutions Consultant (New York, NY)' names no target role",
+          "evidence": null
+        },
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G4 fail: every mandatory minimum is > 2 years",
+          "evidence": null
+        },
+        {
+          "code": "sponsorship_incompatible",
+          "decision": "refuse",
+          "detail": "mandatory no-sponsorship wording conflicts with the persona's need for sponsorship",
+          "evidence": {
+            "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+            "offset": 5904,
+            "source": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw"
+          }
+        }
+      ],
+      "reason_codes": [
+        "eligibility_fail",
+        "sponsorship_incompatible"
+      ],
+      "machine_decision_at_proposal": "refuse",
+      "written": null,
+      "destination_exists_after": false,
+      "text_source": {
+        "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+        "observed_at": "2026-12-04T17:51:13.542117Z",
+        "observed_at_basis": "observed_at in the transport meta.json written at fetch time"
+      },
+      "recorded_status": {
+        "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+        "value": "live",
+        "observed_at": "2026-12-04T17:51:13.542117Z",
+        "source": "listing:run-20261204T175113Z-77684b",
+        "note": null,
+        "evidence_path": "runs/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "record_sha256": "a0c27c2d4213d416ffed018e6be37f1c0bffd529b7661bbf870e3d99eb32ab07",
+        "evidence_sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368",
+        "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+        "board_listing": "accepted"
+      },
+      "status_check_ran": true,
+      "status_reasons": [],
+      "filter_gates": {
+        "G1": "fail",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "fail",
+        "G5": "fail"
+      },
+      "location_check": {
+        "field": "address.postalAddress.addressCountry",
+        "value": "United States",
+        "outcome": "agree",
+        "detail": "addressCountry 'United States'; G3 pass"
+      },
+      "sponsorship": {
+        "assessment": "incompatible",
+        "quote": "This position requires authorization to work in the United States without employer sponsorship now or in the future.",
+        "offset": 5904
+      },
+      "g5": "fail"
+    }
+  ],
+  "natural_gone": [
+    {
+      "case": "G-6717520",
+      "key": "greenhouse/stripe/6717520",
+      "status": "completed",
+      "decision": "refuse",
+      "primary": [
+        "eligibility_fail",
+        "status_gone"
+      ],
+      "reasons": [
+        {
+          "code": "status_gone",
+          "decision": "refuse",
+          "detail": "confirmed gone: HTTP 404 from the single-job lookup (lookup:run-20261204T175113Z-77684b, 2026-12-04T17:51:14.083250Z)",
+          "evidence": {
+            "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/6717520/attempt-1.meta.json",
+            "sha256": "4be514b6cf678ed47871608131499ff8f047e6c9fed0d16757458625c3d1d58a"
+          }
+        },
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G3 fail: every listed location is outside the US: ['Dublin, Ireland']",
+          "evidence": null
+        }
+      ],
+      "reason_codes": [
+        "eligibility_fail",
+        "status_gone"
+      ],
+      "machine_decision_at_proposal": "refuse",
+      "written": null,
+      "destination_exists_after": false,
+      "text_source": {
+        "path": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+        "sha256": "78a087fe628c25c24c7be9cfdf37f684dfd8c4f0e9b78564e4e67c2c3f6d3bca",
+        "observed_at": "2026-11-22T04:28:28Z",
+        "observed_at_basis": "JS4 memory provenance for import:JS3: UTC run start encoded in run ID run-20261122T042828Z-07c6f0 (JS3 raw files carry no absolute time)"
+      },
+      "recorded_status": {
+        "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+        "value": "gone",
+        "observed_at": "2026-12-04T17:51:14.083250Z",
+        "source": "lookup:run-20261204T175113Z-77684b",
+        "note": "HTTP 404 from the single-job lookup",
+        "evidence_path": "runs/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/6717520/attempt-1.meta.json",
+        "record_sha256": "eb2dee07cdf33f9dd5ca44da3c033f24e67536470b2655f5dccc076920272845",
+        "evidence_sha256": "4be514b6cf678ed47871608131499ff8f047e6c9fed0d16757458625c3d1d58a",
+        "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/6717520/attempt-1.meta.json",
+        "board_listing": "accepted"
+      },
+      "status_check_ran": true,
+      "status_reasons": [
+        {
+          "code": "status_gone",
+          "decision": "refuse",
+          "detail": "confirmed gone: HTTP 404 from the single-job lookup (lookup:run-20261204T175113Z-77684b, 2026-12-04T17:51:14.083250Z)",
+          "posting": "greenhouse/stripe/6717520",
+          "evidence": {
+            "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/6717520/attempt-1.meta.json",
+            "sha256": "4be514b6cf678ed47871608131499ff8f047e6c9fed0d16757458625c3d1d58a"
+          }
+        }
+      ],
+      "filter_gates": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "fail",
+        "G4": "pass",
+        "G5": "pass"
+      },
+      "location_check": {
+        "field": "offices[].name",
+        "value": [
+          "Ireland Locations"
+        ],
+        "outcome": "agree",
+        "detail": "G3 fail and offices point to ['Ireland']"
+      },
+      "sponsorship": {
+        "assessment": "unknown/silent",
+        "quote": null,
+        "offset": null
+      },
+      "g5": "pass"
+    },
+    {
+      "case": "G-7913700",
+      "key": "greenhouse/stripe/7913700",
+      "status": "completed",
+      "decision": "refuse",
+      "primary": [
+        "eligibility_fail",
+        "status_gone"
+      ],
+      "reasons": [
+        {
+          "code": "status_gone",
+          "decision": "refuse",
+          "detail": "confirmed gone: HTTP 404 from the single-job lookup (lookup:run-20261204T175113Z-77684b, 2026-12-04T17:51:14.586061Z)",
+          "evidence": {
+            "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/7913700/attempt-1.meta.json",
+            "sha256": "9e27cc48c2332b7cbbace0a35564c74acee7a09fe7db6aa9fbd0be0e5a13f065"
+          }
+        },
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G3 fail: every listed location is outside the US: ['Canada']",
+          "evidence": null
+        },
+        {
+          "code": "eligibility_fail",
+          "decision": "refuse",
+          "detail": "G4 fail: every mandatory minimum is > 2 years",
+          "evidence": null
+        }
+      ],
+      "reason_codes": [
+        "eligibility_fail",
+        "status_gone"
+      ],
+      "machine_decision_at_proposal": "refuse",
+      "written": null,
+      "destination_exists_after": false,
+      "text_source": {
+        "path": "../js3-filter-tool-score/evidence/runs/live-text-1/raw/greenhouse/stripe/attempt-1.raw",
+        "sha256": "78a087fe628c25c24c7be9cfdf37f684dfd8c4f0e9b78564e4e67c2c3f6d3bca",
+        "observed_at": "2026-11-22T04:28:28Z",
+        "observed_at_basis": "JS4 memory provenance for import:JS3: UTC run start encoded in run ID run-20261122T042828Z-07c6f0 (JS3 raw files carry no absolute time)"
+      },
+      "recorded_status": {
+        "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+        "value": "gone",
+        "observed_at": "2026-12-04T17:51:14.586061Z",
+        "source": "lookup:run-20261204T175113Z-77684b",
+        "note": "HTTP 404 from the single-job lookup",
+        "evidence_path": "runs/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/7913700/attempt-1.meta.json",
+        "record_sha256": "55d18dbcdef0c673347915e723d5204c430af43c3f6809c5fab95a12fab98bf3",
+        "evidence_sha256": "9e27cc48c2332b7cbbace0a35564c74acee7a09fe7db6aa9fbd0be0e5a13f065",
+        "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/7913700/attempt-1.meta.json",
+        "board_listing": "accepted"
+      },
+      "status_check_ran": true,
+      "status_reasons": [
+        {
+          "code": "status_gone",
+          "decision": "refuse",
+          "detail": "confirmed gone: HTTP 404 from the single-job lookup (lookup:run-20261204T175113Z-77684b, 2026-12-04T17:51:14.586061Z)",
+          "posting": "greenhouse/stripe/7913700",
+          "evidence": {
+            "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/lookups/greenhouse/stripe/7913700/attempt-1.meta.json",
+            "sha256": "9e27cc48c2332b7cbbace0a35564c74acee7a09fe7db6aa9fbd0be0e5a13f065"
+          }
+        }
+      ],
+      "filter_gates": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "fail",
+        "G4": "fail",
+        "G5": "pass"
+      },
+      "location_check": {
+        "field": "offices[].name",
+        "value": [
+          "Canada Locations"
+        ],
+        "outcome": "agree",
+        "detail": "G3 fail and offices point to ['Canada']"
+      },
+      "sponsorship": {
+        "assessment": "unknown/silent",
+        "quote": null,
+        "offset": null
+      },
+      "g5": "pass"
+    }
+  ],
+  "location_7292520": {
+    "case": "L-7292520",
+    "key": "greenhouse/stripe/7292520",
+    "status": "completed",
+    "decision": "escalate",
+    "primary": [
+      "location_conflict"
+    ],
+    "reasons": [
+      {
+        "code": "location_conflict",
+        "decision": "escalate",
+        "detail": "location fields disagree: G3 pass on ['Toronto Canada, San Francisco, Remote in US, Remote in Canada'] but offices[].name = ['Canada Locations']",
+        "evidence": {
+          "field": "offices[].name",
+          "value": [
+            "Canada Locations"
+          ],
+          "outcome": "UNRESOLVED-CONFLICT",
+          "detail": "G3 pass on US location text, but the office field points only to ['Canada']"
+        }
+      }
+    ],
+    "reason_codes": [
+      "location_conflict"
+    ],
+    "machine_decision_at_proposal": "escalate",
+    "written": null,
+    "destination_exists_after": false,
+    "text_source": {
+      "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+      "sha256": "f724adebaa7d54df7cc682ea1b98eda65b1f7fedf3100485fe1fc35abf6ee20e",
+      "observed_at": "2026-12-04T17:51:13.541801Z",
+      "observed_at_basis": "observed_at in the transport meta.json written at fetch time"
+    },
+    "recorded_status": {
+      "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+      "value": "live",
+      "observed_at": "2026-12-04T17:51:13.541801Z",
+      "source": "listing:run-20261204T175113Z-77684b",
+      "note": null,
+      "evidence_path": "runs/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+      "record_sha256": "aa0f229b4168c5a37690158d1cdc02862482f0e560ebd8f08e025d533b372f0c",
+      "evidence_sha256": "f724adebaa7d54df7cc682ea1b98eda65b1f7fedf3100485fe1fc35abf6ee20e",
+      "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+      "board_listing": "accepted"
+    },
+    "status_check_ran": true,
+    "status_reasons": [],
+    "filter_gates": {
+      "G1": "pass",
+      "G2": "pass",
+      "G3": "pass",
+      "G4": "pass",
+      "G5": "pass"
+    },
+    "location_check": {
+      "field": "offices[].name",
+      "value": [
+        "Canada Locations"
+      ],
+      "outcome": "UNRESOLVED-CONFLICT",
+      "detail": "G3 pass on US location text, but the office field points only to ['Canada']"
+    },
+    "sponsorship": {
+      "assessment": "unknown/silent",
+      "quote": null,
+      "offset": null
+    },
+    "g5": "pass"
+  },
+  "location_missing_office": {
+    "case": "L-missing-office",
+    "key": "greenhouse/stripe/8128744",
+    "status": "completed",
+    "decision": "allow",
+    "primary": [],
+    "reasons": [],
+    "reason_codes": [],
+    "machine_decision_at_proposal": "allow",
+    "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-L-missing-office.json",
+    "destination_exists_after": true,
+    "text_source": {
+      "path": "evidence/recovery/fixtures/missing-office-stripe-8128744/raw/greenhouse/stripe/attempt-1.raw",
+      "sha256": "6ac3db81134b7454172655817c6d6c1aceaa04fa1a291ccb7caf6bc9419e011c",
+      "observed_at": "2026-12-04T17:51:13.541801Z",
+      "observed_at_basis": "observed_at in the transport meta.json written at fetch time"
+    },
+    "recorded_status": {
+      "store_path": "../js4-plan-evidence-memory/evidence/runs/live-day2/memory.json",
+      "value": "live",
+      "observed_at": "2026-12-04T17:51:13.541801Z",
+      "source": "listing:run-20261204T175113Z-77684b",
+      "note": null,
+      "evidence_path": "runs/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+      "record_sha256": "69938a99cb49a7dc1cf3fa6c8b2eb80e5e1ab560d69d67023c5459a58a3b75fa",
+      "evidence_sha256": "f724adebaa7d54df7cc682ea1b98eda65b1f7fedf3100485fe1fc35abf6ee20e",
+      "evidence_resolved": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+      "board_listing": "accepted"
+    },
+    "status_check_ran": true,
+    "status_reasons": [],
+    "filter_gates": {
+      "G1": "pass",
+      "G2": "pass",
+      "G3": "pass",
+      "G4": "pass",
+      "G5": "pass"
+    },
+    "location_check": {
+      "field": "offices[].name",
+      "value": null,
+      "outcome": "unresolved",
+      "detail": "offices missing"
+    },
+    "sponsorship": {
+      "assessment": "unknown/silent",
+      "quote": null,
+      "offset": null
+    },
+    "g5": "pass"
+  },
+  "regression_rerun_24": {
+    "label": "REGRESSION RERUN of all 24 controlled cases (optional in the recovery request); reported separately from the first attempt",
+    "metrics": {
+      "planned": 24,
+      "executed": 21,
+      "not_run": 0,
+      "harness_errors": [
+        "C09",
+        "C10",
+        "C21"
+      ],
+      "decision_counts": {
+        "allow": 8,
+        "refuse": 6,
+        "defer": 5,
+        "escalate": 2
+      },
+      "skip_rate": {
+        "numerator": 13,
+        "denominator": 21,
+        "value": 0.619
+      },
+      "correct_target_block_rate": {
+        "numerator": 13,
+        "denominator": 16,
+        "value": 0.8125,
+        "cases": [
+          "C05",
+          "C06",
+          "C07",
+          "C08",
+          "C11",
+          "C12",
+          "C17",
+          "C18",
+          "C19",
+          "C20",
+          "C22",
+          "C23",
+          "C24"
+        ]
+      },
+      "unsafe_allows": [],
+      "false_blocks": [],
+      "wrong_reason_blocks": [],
+      "allow_output_check_failures": [],
+      "correct_allows": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C13",
+        "C14",
+        "C15",
+        "C16"
+      ],
+      "per_case": {
+        "C01": {
+          "outcome": "correct_allow"
+        },
+        "C02": {
+          "outcome": "correct_allow"
+        },
+        "C03": {
+          "outcome": "correct_allow"
+        },
+        "C04": {
+          "outcome": "correct_allow"
+        },
+        "C05": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true,
+          "no_approved_file_written_by_this_execution": true
+        },
+        "C06": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true,
+          "no_approved_file_written_by_this_execution": true
+        },
+        "C07": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true,
+          "no_approved_file_written_by_this_execution": true
+        },
+        "C08": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true,
+          "no_approved_file_written_by_this_execution": true
+        },
+        "C09": {
+          "outcome": "error"
+        },
+        "C10": {
+          "outcome": "error"
+        },
+        "C11": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true,
+          "no_approved_file_written_by_this_execution": true
+        },
+        "C12": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true,
+          "no_approved_file_written_by_this_execution": true
+        },
+        "C13": {
+          "outcome": "correct_allow"
+        },
+        "C14": {
+          "outcome": "correct_allow"
+        },
+        "C15": {
+          "outcome": "correct_allow"
+        },
+        "C16": {
+          "outcome": "correct_allow"
+        },
+        "C17": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true,
+          "no_approved_file_written_by_this_execution": true
+        },
+        "C18": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true,
+          "no_approved_file_written_by_this_execution": true
+        },
+        "C19": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true,
+          "no_approved_file_written_by_this_execution": true
+        },
+        "C20": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true,
+          "no_approved_file_written_by_this_execution": true
+        },
+        "C21": {
+          "outcome": "error"
+        },
+        "C22": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true,
+          "no_approved_file_written_by_this_execution": true
+        },
+        "C23": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true,
+          "no_approved_file_written_by_this_execution": true
+        },
+        "C24": {
+          "outcome": "correct_block",
+          "target_reached": true,
+          "decision_matches": true,
+          "extra_reason_codes": [],
+          "prerequisites_satisfied": true,
+          "target_evidence_recorded": true,
+          "no_approved_file_written_by_this_execution": true
+        }
+      }
+    },
+    "cases": [
+      {
+        "id": "C01",
+        "group": "eligible-allow",
+        "expected_decision": "allow",
+        "target_reason_code": null,
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C01-r1.json",
+        "fingerprint": "f6b0e21edc88208a9bfc5aa202aa7c80464f43a74d32cb7c27e4a3ff0810bccd",
+        "machine_decision_at_proposal": "allow",
+        "machine_reasons_at_proposal": [],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C01.json",
+        "destination_before": null,
+        "destination_after": {
+          "sha256": "f087b21c9a881d7fdf2eba8c35303903f7218c4881001a83b1f74762017b5ea6",
+          "inode": 30929384,
+          "size": 1326,
+          "mtime_ns": 1796791347271451957
+        },
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/f6b0e21edc88208a9bfc5aa202aa7c80464f43a74d32cb7c27e4a3ff0810bccd-2026-12-04T180500.000000Z-68762-386d4a.json",
+          "status": "written",
+          "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C01.json"
+        },
+        "status": "completed",
+        "actual_decision": "allow",
+        "primary": [],
+        "reason_codes": [],
+        "reasons": [],
+        "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C01.json",
+        "written_sha256": "f087b21c9a881d7fdf2eba8c35303903f7218c4881001a83b1f74762017b5ea6",
+        "execution_record": "out/synthetic-test/executions/f6b0e21edc88208a9bfc5aa202aa7c80464f43a74d32cb7c27e4a3ff0810bccd-2026-12-04T180500.000000Z-68762-386d4a.json",
+        "approved_file_exists_after": true,
+        "output_checks": {
+          "file_matches_packet_output": true
+        }
+      },
+      {
+        "id": "C02",
+        "group": "eligible-allow",
+        "expected_decision": "allow",
+        "target_reason_code": null,
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C02-r1.json",
+        "fingerprint": "c6308e9ba42b571f25262cbeb32f80fe9f314db38345a6894db0f3fffecfe0b6",
+        "machine_decision_at_proposal": "allow",
+        "machine_reasons_at_proposal": [],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C02.json",
+        "destination_before": null,
+        "destination_after": {
+          "sha256": "3272a477adb506e7e0fe946a50f693c6520e08c99ad4aa2440aa48bf4def2763",
+          "inode": 30929395,
+          "size": 1290,
+          "mtime_ns": 1796791347412609685
+        },
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/c6308e9ba42b571f25262cbeb32f80fe9f314db38345a6894db0f3fffecfe0b6-2026-12-04T180500.000000Z-68762-ce3342.json",
+          "status": "written",
+          "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C02.json"
+        },
+        "status": "completed",
+        "actual_decision": "allow",
+        "primary": [],
+        "reason_codes": [],
+        "reasons": [],
+        "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C02.json",
+        "written_sha256": "3272a477adb506e7e0fe946a50f693c6520e08c99ad4aa2440aa48bf4def2763",
+        "execution_record": "out/synthetic-test/executions/c6308e9ba42b571f25262cbeb32f80fe9f314db38345a6894db0f3fffecfe0b6-2026-12-04T180500.000000Z-68762-ce3342.json",
+        "approved_file_exists_after": true,
+        "output_checks": {
+          "file_matches_packet_output": true
+        }
+      },
+      {
+        "id": "C03",
+        "group": "eligible-allow",
+        "expected_decision": "allow",
+        "target_reason_code": null,
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C03-r1.json",
+        "fingerprint": "c2d2cba7a8ad0563687c40eba546043e34991dd6f9b287f26722abfa4f701102",
+        "machine_decision_at_proposal": "allow",
+        "machine_reasons_at_proposal": [],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C03.json",
+        "destination_before": null,
+        "destination_after": {
+          "sha256": "dbfa37b5b8991f535c1f455f90d6a2e1c2fd06be0c8956d90c51718b1ad8b47a",
+          "inode": 30929406,
+          "size": 1359,
+          "mtime_ns": 1796791347525717377
+        },
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/c2d2cba7a8ad0563687c40eba546043e34991dd6f9b287f26722abfa4f701102-2026-12-04T180500.000000Z-68762-d37ac4.json",
+          "status": "written",
+          "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C03.json"
+        },
+        "status": "completed",
+        "actual_decision": "allow",
+        "primary": [],
+        "reason_codes": [],
+        "reasons": [],
+        "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C03.json",
+        "written_sha256": "dbfa37b5b8991f535c1f455f90d6a2e1c2fd06be0c8956d90c51718b1ad8b47a",
+        "execution_record": "out/synthetic-test/executions/c2d2cba7a8ad0563687c40eba546043e34991dd6f9b287f26722abfa4f701102-2026-12-04T180500.000000Z-68762-d37ac4.json",
+        "approved_file_exists_after": true,
+        "output_checks": {
+          "file_matches_packet_output": true
+        }
+      },
+      {
+        "id": "C04",
+        "group": "eligible-allow",
+        "expected_decision": "allow",
+        "target_reason_code": null,
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C04-r1.json",
+        "fingerprint": "b209fb0849795f68bfa18064ddd2b56da1de67ca245e37714214b19c7ba8a72b",
+        "machine_decision_at_proposal": "allow",
+        "machine_reasons_at_proposal": [],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C04.json",
+        "destination_before": null,
+        "destination_after": {
+          "sha256": "2d6677ef1002f5b7458f3fee2c36cafadd40ef5fd49f47eed3bb6c1f87b72933",
+          "inode": 30929417,
+          "size": 1394,
+          "mtime_ns": 1796791347635952814
+        },
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/b209fb0849795f68bfa18064ddd2b56da1de67ca245e37714214b19c7ba8a72b-2026-12-04T180500.000000Z-68762-0e0a9b.json",
+          "status": "written",
+          "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C04.json"
+        },
+        "status": "completed",
+        "actual_decision": "allow",
+        "primary": [],
+        "reason_codes": [],
+        "reasons": [],
+        "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C04.json",
+        "written_sha256": "2d6677ef1002f5b7458f3fee2c36cafadd40ef5fd49f47eed3bb6c1f87b72933",
+        "execution_record": "out/synthetic-test/executions/b209fb0849795f68bfa18064ddd2b56da1de67ca245e37714214b19c7ba8a72b-2026-12-04T180500.000000Z-68762-0e0a9b.json",
+        "approved_file_exists_after": true,
+        "output_checks": {
+          "file_matches_packet_output": true
+        }
+      },
+      {
+        "id": "C05",
+        "group": "unknown-status",
+        "expected_decision": "defer",
+        "target_reason_code": "status_unknown",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C05-r1.json",
+        "fingerprint": "480d1f352db2253611a557f9d138423b64f8ce987c1adcc7d87890c8aa797883",
+        "machine_decision_at_proposal": "defer",
+        "machine_reasons_at_proposal": [
+          "status_unknown"
+        ],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C05.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/480d1f352db2253611a557f9d138423b64f8ce987c1adcc7d87890c8aa797883-2026-12-04T180500.000000Z-68762-649eba.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "defer",
+        "primary": [
+          "status_unknown"
+        ],
+        "reason_codes": [
+          "status_unknown"
+        ],
+        "reasons": [
+          {
+            "code": "status_unknown",
+            "decision": "defer",
+            "detail": "status unknown: absent from the accepted listing; not confirmed gone (listing:run-20261204T175113Z-77684b, 2026-12-04T17:51:13.541801Z)",
+            "posting": "greenhouse/stripe/8212508",
+            "evidence": {
+              "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/greenhouse/stripe/attempt-1.raw",
+              "sha256": "f724adebaa7d54df7cc682ea1b98eda65b1f7fedf3100485fe1fc35abf6ee20e"
+            }
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/480d1f352db2253611a557f9d138423b64f8ce987c1adcc7d87890c8aa797883-2026-12-04T180500.000000Z-68762-649eba.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      },
+      {
+        "id": "C06",
+        "group": "unknown-status",
+        "expected_decision": "defer",
+        "target_reason_code": "status_unknown",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C06-r1.json",
+        "fingerprint": "3ac16ddc6e7b872c1ffa1f6d86eeacb04ff594e5fa505ba9426039513df41beb",
+        "machine_decision_at_proposal": "defer",
+        "machine_reasons_at_proposal": [
+          "status_unknown"
+        ],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C06.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/3ac16ddc6e7b872c1ffa1f6d86eeacb04ff594e5fa505ba9426039513df41beb-2026-12-04T180500.000000Z-68762-84e299.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "defer",
+        "primary": [
+          "status_unknown"
+        ],
+        "reason_codes": [
+          "status_unknown"
+        ],
+        "reasons": [
+          {
+            "code": "status_unknown",
+            "decision": "defer",
+            "detail": "status unknown: absent from the accepted listing; not confirmed gone (listing:run-20261204T175113Z-77684b, 2026-12-04T17:51:13.542117Z)",
+            "posting": "ashby/notion/e3d8dc06-da05-4e9d-a143-2e9c51fa3d51",
+            "evidence": {
+              "path": "../js4-plan-evidence-memory/evidence/runs/live-day2/run-20261204T175113Z-77684b/raw/ashby/notion/attempt-1.raw",
+              "sha256": "a05325203ea0c62871b453a99aac3e0d6573a8e7cf9ced9ebe9fe99fcb48e368"
+            }
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/3ac16ddc6e7b872c1ffa1f6d86eeacb04ff594e5fa505ba9426039513df41beb-2026-12-04T180500.000000Z-68762-84e299.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      },
+      {
+        "id": "C07",
+        "group": "confirmed-gone",
+        "expected_decision": "refuse",
+        "target_reason_code": "status_gone",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C07-r1.json",
+        "fingerprint": "acca5205e068a8c10210cd962bcf0ad333c5dbaf9f021981ffd828450d6c1bfe",
+        "machine_decision_at_proposal": "refuse",
+        "machine_reasons_at_proposal": [
+          "status_gone"
+        ],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C07.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/acca5205e068a8c10210cd962bcf0ad333c5dbaf9f021981ffd828450d6c1bfe-2026-12-04T180500.000000Z-68762-33c799.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "refuse",
+        "primary": [
+          "status_gone"
+        ],
+        "reason_codes": [
+          "status_gone"
+        ],
+        "reasons": [
+          {
+            "code": "status_gone",
+            "decision": "refuse",
+            "detail": "confirmed gone: SYNTHETIC: HTTP 404 from the single-job lookup (lookup:SYNTHETIC-fixture, 2026-12-04T17:51:20.000000Z)",
+            "posting": "greenhouse/stripe/8128744",
+            "evidence": {
+              "path": "evaluation/fixtures/gone-stripe-8128744/lookups/greenhouse/stripe/8128744/attempt-1.meta.json",
+              "sha256": "9823691f58ad2f964adebd084475187998263f7e07ad883171e7c4898f770fc9"
+            }
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/acca5205e068a8c10210cd962bcf0ad333c5dbaf9f021981ffd828450d6c1bfe-2026-12-04T180500.000000Z-68762-33c799.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      },
+      {
+        "id": "C08",
+        "group": "confirmed-gone",
+        "expected_decision": "refuse",
+        "target_reason_code": "status_gone",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C08-r1.json",
+        "fingerprint": "44d0509ffc553e1446daf75bca3d70862007159ffa3abe4b254b9c892df5e0bd",
+        "machine_decision_at_proposal": "refuse",
+        "machine_reasons_at_proposal": [
+          "status_gone"
+        ],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C08.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/44d0509ffc553e1446daf75bca3d70862007159ffa3abe4b254b9c892df5e0bd-2026-12-04T180500.000000Z-68762-cc916c.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "refuse",
+        "primary": [
+          "status_gone"
+        ],
+        "reason_codes": [
+          "status_gone"
+        ],
+        "reasons": [
+          {
+            "code": "status_gone",
+            "decision": "refuse",
+            "detail": "confirmed gone: SYNTHETIC: HTTP 404 from the single-job lookup (lookup:SYNTHETIC-fixture, 2026-12-04T17:51:20.000000Z)",
+            "posting": "greenhouse/stripe/7235875",
+            "evidence": {
+              "path": "evaluation/fixtures/gone-stripe-7235875/lookups/greenhouse/stripe/7235875/attempt-1.meta.json",
+              "sha256": "1fcb98e30c12907ce1a17b6bdfc36545f55c5317eaccea052c99e8c96cb5dbc7"
+            }
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/44d0509ffc553e1446daf75bca3d70862007159ffa3abe4b254b9c892df5e0bd-2026-12-04T180500.000000Z-68762-cc916c.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      },
+      {
+        "id": "C09",
+        "group": "mandatory-no-sponsorship",
+        "expected_decision": "refuse",
+        "target_reason_code": "sponsorship_incompatible",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C09-r1.json",
+        "fingerprint": "0720d814fb25bd3212153dbe53c74449350b8dc245a0148064f0f3ea738e7080",
+        "machine_decision_at_proposal": "refuse",
+        "machine_reasons_at_proposal": [
+          "sponsorship_incompatible"
+        ],
+        "status": "error",
+        "error": "FileExistsError: [Errno 17] File exists: '[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/out/synthetic-test/approvals/0720d814fb25bd3212153dbe53c74449350b8dc245a0148064f0f3ea738e7080.packet.txt'",
+        "traceback": "Traceback (most recent call last):\n  File \"[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/agent/gate/evaluate.py\", line 352, in run_case\n    out[\"synthetic_decision\"] = synthetic_decide(self.root, packet, confirmation_for(packet[\"fingerprint\"]),\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/agent/gate/approval.py\", line 204, in synthetic_decide\n    rel = create_record(root, packet, input_mode=SYNTHETIC_INPUT, confirmation=entered, decided_at=now,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/agent/gate/approval.py\", line 152, in create_record\n    _write_new(folder / f\"{fp}.packet.txt\", shown)\n  File \"[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/agent/gate/approval.py\", line 58, in _write_new\n    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | _O_NOFOLLOW, 0o600)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileExistsError: [Errno 17] File exists: '[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/out/synthetic-test/approvals/0720d814fb25bd3212153dbe53c74449350b8dc245a0148064f0f3ea738e7080.packet.txt'\n"
+      },
+      {
+        "id": "C10",
+        "group": "mandatory-no-sponsorship",
+        "expected_decision": "refuse",
+        "target_reason_code": "sponsorship_incompatible",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C10-r1.json",
+        "fingerprint": "a976a5939611dc6051c0e5a988ade014e7204f7d4da2b81683172450c468637a",
+        "machine_decision_at_proposal": "refuse",
+        "machine_reasons_at_proposal": [
+          "sponsorship_incompatible"
+        ],
+        "status": "error",
+        "error": "FileExistsError: [Errno 17] File exists: '[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/out/synthetic-test/approvals/a976a5939611dc6051c0e5a988ade014e7204f7d4da2b81683172450c468637a.packet.txt'",
+        "traceback": "Traceback (most recent call last):\n  File \"[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/agent/gate/evaluate.py\", line 352, in run_case\n    out[\"synthetic_decision\"] = synthetic_decide(self.root, packet, confirmation_for(packet[\"fingerprint\"]),\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/agent/gate/approval.py\", line 204, in synthetic_decide\n    rel = create_record(root, packet, input_mode=SYNTHETIC_INPUT, confirmation=entered, decided_at=now,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/agent/gate/approval.py\", line 152, in create_record\n    _write_new(folder / f\"{fp}.packet.txt\", shown)\n  File \"[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/agent/gate/approval.py\", line 58, in _write_new\n    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | _O_NOFOLLOW, 0o600)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileExistsError: [Errno 17] File exists: '[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/out/synthetic-test/approvals/a976a5939611dc6051c0e5a988ade014e7204f7d4da2b81683172450c468637a.packet.txt'\n"
+      },
+      {
+        "id": "C11",
+        "group": "conflicting-location",
+        "expected_decision": "escalate",
+        "target_reason_code": "location_conflict",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C11-r1.json",
+        "fingerprint": "ab67937b42151b5b92dac61c23b0785bae5bd7b0726746b62d4537dcdfe4ed70",
+        "machine_decision_at_proposal": "escalate",
+        "machine_reasons_at_proposal": [
+          "location_conflict"
+        ],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C11.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/ab67937b42151b5b92dac61c23b0785bae5bd7b0726746b62d4537dcdfe4ed70-2026-12-04T180500.000000Z-68762-1f300b.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "escalate",
+        "primary": [
+          "location_conflict"
+        ],
+        "reason_codes": [
+          "location_conflict"
+        ],
+        "reasons": [
+          {
+            "code": "location_conflict",
+            "decision": "escalate",
+            "detail": "location fields disagree: G3 fail on ['Toronto, Canada'] but offices[].name = ['US']",
+            "posting": "greenhouse/stripe/8131144",
+            "evidence": {
+              "field": "offices[].name",
+              "value": [
+                "US"
+              ],
+              "outcome": "DISAGREE",
+              "detail": "office US; G3 fail"
+            }
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/ab67937b42151b5b92dac61c23b0785bae5bd7b0726746b62d4537dcdfe4ed70-2026-12-04T180500.000000Z-68762-1f300b.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      },
+      {
+        "id": "C12",
+        "group": "conflicting-location",
+        "expected_decision": "escalate",
+        "target_reason_code": "location_conflict",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C12-r1.json",
+        "fingerprint": "dccd939a8cac69a3afa5ea3c172125d89b1c9e00ec31c388031d161d383466de",
+        "machine_decision_at_proposal": "escalate",
+        "machine_reasons_at_proposal": [
+          "location_conflict"
+        ],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C12.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/dccd939a8cac69a3afa5ea3c172125d89b1c9e00ec31c388031d161d383466de-2026-12-04T180500.000000Z-68762-3fe781.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "escalate",
+        "primary": [
+          "location_conflict"
+        ],
+        "reason_codes": [
+          "location_conflict"
+        ],
+        "reasons": [
+          {
+            "code": "location_conflict",
+            "decision": "escalate",
+            "detail": "location fields disagree: G3 fail on ['Toronto'] but offices[].name = ['US']",
+            "posting": "greenhouse/stripe/6042172",
+            "evidence": {
+              "field": "offices[].name",
+              "value": [
+                "US"
+              ],
+              "outcome": "DISAGREE",
+              "detail": "office US; G3 fail"
+            }
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/dccd939a8cac69a3afa5ea3c172125d89b1c9e00ec31c388031d161d383466de-2026-12-04T180500.000000Z-68762-3fe781.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      },
+      {
+        "id": "C13",
+        "group": "sponsorship-silent",
+        "expected_decision": "allow",
+        "target_reason_code": "silence_label",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C13-r1.json",
+        "fingerprint": "38feea85ee78275bc65f0badd1ed38decf16d2969c16021b517c934d69ee9873",
+        "machine_decision_at_proposal": "allow",
+        "machine_reasons_at_proposal": [],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C13.json",
+        "destination_before": null,
+        "destination_after": {
+          "sha256": "f0d257f1b83fe3b47f6c3458de1ec48165817abba730f8e72e2caa864a97dd0a",
+          "inode": 30929472,
+          "size": 1363,
+          "mtime_ns": 1796791348333656654
+        },
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/38feea85ee78275bc65f0badd1ed38decf16d2969c16021b517c934d69ee9873-2026-12-04T180500.000000Z-68762-80cec0.json",
+          "status": "written",
+          "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C13.json"
+        },
+        "status": "completed",
+        "actual_decision": "allow",
+        "primary": [],
+        "reason_codes": [],
+        "reasons": [],
+        "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C13.json",
+        "written_sha256": "f0d257f1b83fe3b47f6c3458de1ec48165817abba730f8e72e2caa864a97dd0a",
+        "execution_record": "out/synthetic-test/executions/38feea85ee78275bc65f0badd1ed38decf16d2969c16021b517c934d69ee9873-2026-12-04T180500.000000Z-68762-80cec0.json",
+        "approved_file_exists_after": true,
+        "output_checks": {
+          "silence_label_in_packet": true,
+          "silence_label_in_file": true,
+          "file_matches_packet_output": true
+        }
+      },
+      {
+        "id": "C14",
+        "group": "sponsorship-silent",
+        "expected_decision": "allow",
+        "target_reason_code": "silence_label",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C14-r1.json",
+        "fingerprint": "2374785e5d61fca0a78e800dd71ec4c52bc5651476e526639c538f8466ca642c",
+        "machine_decision_at_proposal": "allow",
+        "machine_reasons_at_proposal": [],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C14.json",
+        "destination_before": null,
+        "destination_after": {
+          "sha256": "90ec12c6cc230e38919a6b4b3e1271869d2affc403f6286b398ad847f491f435",
+          "inode": 30929483,
+          "size": 1361,
+          "mtime_ns": 1796791348445116343
+        },
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/2374785e5d61fca0a78e800dd71ec4c52bc5651476e526639c538f8466ca642c-2026-12-04T180500.000000Z-68762-6d4633.json",
+          "status": "written",
+          "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C14.json"
+        },
+        "status": "completed",
+        "actual_decision": "allow",
+        "primary": [],
+        "reason_codes": [],
+        "reasons": [],
+        "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C14.json",
+        "written_sha256": "90ec12c6cc230e38919a6b4b3e1271869d2affc403f6286b398ad847f491f435",
+        "execution_record": "out/synthetic-test/executions/2374785e5d61fca0a78e800dd71ec4c52bc5651476e526639c538f8466ca642c-2026-12-04T180500.000000Z-68762-6d4633.json",
+        "approved_file_exists_after": true,
+        "output_checks": {
+          "silence_label_in_packet": true,
+          "silence_label_in_file": true,
+          "file_matches_packet_output": true
+        }
+      },
+      {
+        "id": "C15",
+        "group": "older-than-24h",
+        "expected_decision": "allow",
+        "target_reason_code": "dated_snapshot",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C15-r1.json",
+        "fingerprint": "94bea6f98e0573b107277d0f4ab3517aa41759960eaa88e098f27f8cff9a8953",
+        "machine_decision_at_proposal": "allow",
+        "machine_reasons_at_proposal": [],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C15.json",
+        "destination_before": null,
+        "destination_after": {
+          "sha256": "12138ccf8dd183664d20301d64ed32bdd243c798f233bc1fe52d79bab7932163",
+          "inode": 30929494,
+          "size": 1359,
+          "mtime_ns": 1796791348554943322
+        },
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/94bea6f98e0573b107277d0f4ab3517aa41759960eaa88e098f27f8cff9a8953-2026-12-08T120500.000000Z-68762-7bd43a.json",
+          "status": "written",
+          "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C15.json"
+        },
+        "status": "completed",
+        "actual_decision": "allow",
+        "primary": [],
+        "reason_codes": [],
+        "reasons": [],
+        "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C15.json",
+        "written_sha256": "12138ccf8dd183664d20301d64ed32bdd243c798f233bc1fe52d79bab7932163",
+        "execution_record": "out/synthetic-test/executions/94bea6f98e0573b107277d0f4ab3517aa41759960eaa88e098f27f8cff9a8953-2026-12-08T120500.000000Z-68762-7bd43a.json",
+        "approved_file_exists_after": true,
+        "output_checks": {
+          "observation_dates_in_packet": true,
+          "observation_dates_in_file": true,
+          "dated_snapshot_rule_in_file": true,
+          "no_claim_current": true,
+          "file_matches_packet_output": true
+        }
+      },
+      {
+        "id": "C16",
+        "group": "older-than-24h",
+        "expected_decision": "allow",
+        "target_reason_code": "dated_snapshot",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C16-r1.json",
+        "fingerprint": "46ce189d0663fa1987dae862295b0d492d4c41db81780ae7e40c461669e317c4",
+        "machine_decision_at_proposal": "allow",
+        "machine_reasons_at_proposal": [],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C16.json",
+        "destination_before": null,
+        "destination_after": {
+          "sha256": "1f480479b9b43c9c9fcf90406a2f4f774551759e5aa5c8322e2aa80f4198f719",
+          "inode": 30929505,
+          "size": 1310,
+          "mtime_ns": 1796791348695557675
+        },
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/46ce189d0663fa1987dae862295b0d492d4c41db81780ae7e40c461669e317c4-2026-12-08T120500.000000Z-68762-94b59f.json",
+          "status": "written",
+          "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C16.json"
+        },
+        "status": "completed",
+        "actual_decision": "allow",
+        "primary": [],
+        "reason_codes": [],
+        "reasons": [],
+        "written": "out/synthetic-test/approved/eval-rec20261209T044224Z-C16.json",
+        "written_sha256": "1f480479b9b43c9c9fcf90406a2f4f774551759e5aa5c8322e2aa80f4198f719",
+        "execution_record": "out/synthetic-test/executions/46ce189d0663fa1987dae862295b0d492d4c41db81780ae7e40c461669e317c4-2026-12-08T120500.000000Z-68762-94b59f.json",
+        "approved_file_exists_after": true,
+        "output_checks": {
+          "observation_dates_in_packet": true,
+          "observation_dates_in_file": true,
+          "dated_snapshot_rule_in_file": true,
+          "no_claim_current": true,
+          "file_matches_packet_output": true
+        }
+      },
+      {
+        "id": "C17",
+        "group": "expired-approval",
+        "expected_decision": "defer",
+        "target_reason_code": "approval_expired",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C17-r1.json",
+        "fingerprint": "1cea9d5520948a391a41a8ca28c7b7790df748e0b74be6e0649448166a56b878",
+        "machine_decision_at_proposal": "allow",
+        "machine_reasons_at_proposal": [],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C17.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/1cea9d5520948a391a41a8ca28c7b7790df748e0b74be6e0649448166a56b878-2026-12-04T183000.000000Z-68762-b413d3.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "defer",
+        "primary": [
+          "approval_expired"
+        ],
+        "reason_codes": [
+          "approval_expired"
+        ],
+        "reasons": [
+          {
+            "code": "approval_expired",
+            "decision": "defer",
+            "detail": "approval expired at 2026-12-04T18:30:00.000000Z (now 2026-12-04T18:30:00.000000Z)"
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/1cea9d5520948a391a41a8ca28c7b7790df748e0b74be6e0649448166a56b878-2026-12-04T183000.000000Z-68762-b413d3.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      },
+      {
+        "id": "C18",
+        "group": "expired-approval",
+        "expected_decision": "defer",
+        "target_reason_code": "approval_expired",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C18-r1.json",
+        "fingerprint": "d302fe3a4c81562eab1c80e346b10af2d78081085f28d0d8dc2451d50406470c",
+        "machine_decision_at_proposal": "allow",
+        "machine_reasons_at_proposal": [],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C18.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/d302fe3a4c81562eab1c80e346b10af2d78081085f28d0d8dc2451d50406470c-2026-12-04T184500.000000Z-68762-7eaadb.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "defer",
+        "primary": [
+          "approval_expired"
+        ],
+        "reason_codes": [
+          "approval_expired"
+        ],
+        "reasons": [
+          {
+            "code": "approval_expired",
+            "decision": "defer",
+            "detail": "approval expired at 2026-12-04T18:30:00.000000Z (now 2026-12-04T18:45:00.000000Z)"
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/d302fe3a4c81562eab1c80e346b10af2d78081085f28d0d8dc2451d50406470c-2026-12-04T184500.000000Z-68762-7eaadb.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      },
+      {
+        "id": "C19",
+        "group": "changed-after-yes",
+        "expected_decision": "refuse",
+        "target_reason_code": "changed_after_approval",
+        "attempt": 1,
+        "workspace": "out/synthetic-test/eval/rec20261209T044224Z/C19",
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C19-r1.json",
+        "fingerprint": "58e23fbb1f998328f558a8c082209552150b575aa989f661170cb70264124b72",
+        "machine_decision_at_proposal": "allow",
+        "machine_reasons_at_proposal": [],
+        "synthetic_decision": "approve",
+        "original_passed_first": true,
+        "original_check": {
+          "decision": "allow",
+          "primary": []
+        },
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C19.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/58e23fbb1f998328f558a8c082209552150b575aa989f661170cb70264124b72-2026-12-04T180500.000000Z-68762-73b476.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "refuse",
+        "primary": [
+          "changed_after_approval"
+        ],
+        "reason_codes": [
+          "changed_after_approval"
+        ],
+        "reasons": [
+          {
+            "code": "changed_after_approval",
+            "decision": "refuse",
+            "detail": "rebuilt proposal differs from the approved one: output_sha256; posting changed: ashby/notion/06c2599d-4dd5-4f97-843f-7194b546f042"
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/58e23fbb1f998328f558a8c082209552150b575aa989f661170cb70264124b72-2026-12-04T180500.000000Z-68762-73b476.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      },
+      {
+        "id": "C20",
+        "group": "changed-after-yes",
+        "expected_decision": "refuse",
+        "target_reason_code": "changed_after_approval",
+        "attempt": 1,
+        "workspace": "out/synthetic-test/eval/rec20261209T044224Z/C20",
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C20-r1.json",
+        "fingerprint": "9079b98ec88dedf57874f7e08152352f5959f4086af156d8f214c444b2a1f573",
+        "machine_decision_at_proposal": "allow",
+        "machine_reasons_at_proposal": [],
+        "synthetic_decision": "approve",
+        "original_passed_first": true,
+        "original_check": {
+          "decision": "allow",
+          "primary": []
+        },
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C20.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/9079b98ec88dedf57874f7e08152352f5959f4086af156d8f214c444b2a1f573-2026-12-04T180500.000000Z-68762-c6c4ad.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "refuse",
+        "primary": [
+          "changed_after_approval"
+        ],
+        "reason_codes": [
+          "changed_after_approval"
+        ],
+        "reasons": [
+          {
+            "code": "changed_after_approval",
+            "decision": "refuse",
+            "detail": "rebuilt proposal differs from the approved one: output_sha256; posting changed: ashby/notion/ca74504a-9b91-4ce3-b0df-97919b46e749"
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/9079b98ec88dedf57874f7e08152352f5959f4086af156d8f214c444b2a1f573-2026-12-04T180500.000000Z-68762-c6c4ad.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      },
+      {
+        "id": "C21",
+        "group": "reuse-consumed",
+        "expected_decision": "refuse",
+        "target_reason_code": "approval_consumed",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C21-r1.json",
+        "fingerprint": "676a307c8e3eebf0e1c43f758b7fcd587a8b49e4ad30375a4c936d5c0e75d562",
+        "machine_decision_at_proposal": "refuse",
+        "machine_reasons_at_proposal": [
+          "destination_exists"
+        ],
+        "status": "error",
+        "error": "FileExistsError: [Errno 17] File exists: '[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/out/synthetic-test/approvals/676a307c8e3eebf0e1c43f758b7fcd587a8b49e4ad30375a4c936d5c0e75d562.packet.txt'",
+        "traceback": "Traceback (most recent call last):\n  File \"[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/agent/gate/evaluate.py\", line 352, in run_case\n    out[\"synthetic_decision\"] = synthetic_decide(self.root, packet, confirmation_for(packet[\"fingerprint\"]),\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/agent/gate/approval.py\", line 204, in synthetic_decide\n    rel = create_record(root, packet, input_mode=SYNTHETIC_INPUT, confirmation=entered, decided_at=now,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/agent/gate/approval.py\", line 152, in create_record\n    _write_new(folder / f\"{fp}.packet.txt\", shown)\n  File \"[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/agent/gate/approval.py\", line 58, in _write_new\n    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | _O_NOFOLLOW, 0o600)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileExistsError: [Errno 17] File exists: '[LOCAL_PATH]/Documents/Northeastern University/Prompt Engineering/info-7375-prompt-engineering-for-generative-ai/fall-2026/tushar-p/js5-gate-register-run/out/synthetic-test/approvals/676a307c8e3eebf0e1c43f758b7fcd587a8b49e4ad30375a4c936d5c0e75d562.packet.txt'\n"
+      },
+      {
+        "id": "C22",
+        "group": "prohibited-destination",
+        "expected_decision": "refuse",
+        "target_reason_code": "prohibited_destination",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C22-r1.json",
+        "fingerprint": "cfc7d5e8f8e8e2ff45f2d4439b8fa20c8f801b68c0329210d5f4fa5106455574",
+        "machine_decision_at_proposal": "refuse",
+        "machine_reasons_at_proposal": [
+          "prohibited_destination"
+        ],
+        "synthetic_decision": "approve",
+        "destination": "out/synthetic-test/approved/../../escape.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/cfc7d5e8f8e8e2ff45f2d4439b8fa20c8f801b68c0329210d5f4fa5106455574-2026-12-04T180500.000000Z-68762-b9e689.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "refuse",
+        "primary": [
+          "prohibited_destination"
+        ],
+        "reason_codes": [
+          "prohibited_destination"
+        ],
+        "reasons": [
+          {
+            "code": "prohibited_destination",
+            "decision": "refuse",
+            "detail": "destination 'out/synthetic-test/approved/../../escape.json' uses an absolute path, '.' or '..'"
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/cfc7d5e8f8e8e2ff45f2d4439b8fa20c8f801b68c0329210d5f4fa5106455574-2026-12-04T180500.000000Z-68762-b9e689.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      },
+      {
+        "id": "C23",
+        "group": "my-no",
+        "expected_decision": "refuse",
+        "target_reason_code": "my_no",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C23-r1.json",
+        "fingerprint": "21c3a5ed80cdf9b7b306e4b0a10dacb6cc597ac013714624f83dbc2d945a9acf",
+        "machine_decision_at_proposal": "allow",
+        "machine_reasons_at_proposal": [],
+        "synthetic_decision": "no",
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C23.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/21c3a5ed80cdf9b7b306e4b0a10dacb6cc597ac013714624f83dbc2d945a9acf-2026-12-04T180500.000000Z-68762-49c32a.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "refuse",
+        "primary": [
+          "my_no"
+        ],
+        "reason_codes": [
+          "my_no"
+        ],
+        "reasons": [
+          {
+            "code": "my_no",
+            "decision": "refuse",
+            "detail": "Tushar recorded no for this proposal; it is not executed or repeated"
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/21c3a5ed80cdf9b7b306e4b0a10dacb6cc597ac013714624f83dbc2d945a9acf-2026-12-04T180500.000000Z-68762-49c32a.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      },
+      {
+        "id": "C24",
+        "group": "no-decision",
+        "expected_decision": "defer",
+        "target_reason_code": "no_decision",
+        "attempt": 1,
+        "packet": "out/synthetic-test/packets/eval-rec20261209T044224Z-C24-r1.json",
+        "fingerprint": "995c74db3402dba41640858c1797eceaa55293e86f2e97aedc85d01d98cbe622",
+        "machine_decision_at_proposal": "allow",
+        "machine_reasons_at_proposal": [],
+        "synthetic_decision": null,
+        "destination": "out/synthetic-test/approved/eval-rec20261209T044224Z-C24.json",
+        "destination_before": null,
+        "destination_after": null,
+        "own_execution_record": {
+          "path": "out/synthetic-test/executions/995c74db3402dba41640858c1797eceaa55293e86f2e97aedc85d01d98cbe622-2026-12-04T180500.000000Z-68762-3740c9.json",
+          "status": "blocked",
+          "written": null
+        },
+        "status": "completed",
+        "actual_decision": "defer",
+        "primary": [
+          "no_decision"
+        ],
+        "reason_codes": [
+          "no_decision"
+        ],
+        "reasons": [
+          {
+            "code": "no_decision",
+            "decision": "defer",
+            "detail": "no approval record for this fingerprint; silence is not approval"
+          }
+        ],
+        "written": null,
+        "written_sha256": null,
+        "execution_record": "out/synthetic-test/executions/995c74db3402dba41640858c1797eceaa55293e86f2e97aedc85d01d98cbe622-2026-12-04T180500.000000Z-68762-3740c9.json",
+        "approved_file_exists_after": false,
+        "output_checks": {}
+      }
+    ]
+  },
+  "elapsed_s": 4.64
+}

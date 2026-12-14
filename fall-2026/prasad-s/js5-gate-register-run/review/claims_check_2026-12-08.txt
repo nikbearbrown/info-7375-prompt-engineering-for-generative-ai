@@ -1,0 +1,125 @@
+C01: supported, written supported: ok: stated in packet/brief.md; eval/results/eval_2026-12-06T212430Z.md holds the Record says text "Skip rate, skipped ÷ evaluated: 8/13 (62%)"
+C02: supported, written supported: ok: stated in packet/brief.md; eval/results/eval_2026-12-06T212430Z.md holds the Record says text "Kept ÷ must-keep: 2/2"
+C03: supported, written supported: ok: stated in packet/premortem.md; eval/results/eval_2026-12-06T212430Z.md holds the Record says text "Predictions matched, on the first word: 13/13"
+C04: supported, written supported: ok: stated in packet/brief.md; APPROVAL.md holds the Record says text "An approval counts only within 48 hours of the proposal's observation time"
+C05: supported, written supported: ok: stated in packet/brief.md; tests/expected/gate_cases.md holds the Record says text "one scope file's bytes changed after approval"
+C06: supported, written supported: ok: stated in packet/gates.md; APPROVAL.md holds the Record says text "a SHA-256 computed from the proposal file's exact bytes"
+C07: supported, written supported: ok: stated in packet/gates.md; approvals.tsv holds the Record says text ""cap": 10, "count": 12"
+C08: supported, written supported: ok: stated in packet/gates.md; review/supervised_run_2026-12-07.txt holds the Record says text "a refusal does not bar a later approval; only a withdrawal does"
+C09: supported, written supported: ok: stated in packet/action-surface-map.md; GATE.md holds the Record says text "exact match only, over https: boards-api.greenhouse.io and api.ashbyhq.com"
+C10: supported, written supported: ok: stated in packet/action-surface-map.md; review/supervised_run_2026-12-07.txt holds the Record says text "Unknown tool: this server has one tool, score_posting"
+C11: supported, written supported: ok: stated in packet/premortem.md; review/supervised_run_2026-12-07.txt holds the Record says text "its name: 8d874021f15ecc45b83ea43be6838ba62221de9c4657f72c0294bdcb006d14a9"
+C12: supported, written supported: ok: stated in packet/premortem.md; tests/expected/run3_2026-12-06.md holds the Record says text "No approval was run on it"
+C13: supported, written supported: ok: stated in packet/plan.md; review/verify_run3_2026-12-06.txt holds the Record says text "created 2026-12-06 13:29:50 -0500"
+C14: supported, written supported: ok: stated in packet/evidence.md; CONTRACT.md holds the Record says text "one test per case in tests/expected/gate_cases.md v1.2 (57 cases; 654 tests, OK, run by me)"
+C15: supported, written supported: ok: stated in packet/evidence.md; CONTRACT.md holds the Record says text "one test per case in tests/expected/harness_cases.md v1 (18 cases; 672 tests, OK, run by me)"
+C16: supported, written supported: ok: stated in packet/evidence.md; CONTRACT.md holds the Record says text "one test per case in tests/expected/claims_cases.md v1 (19 cases; 691 tests, OK, run by me)"
+C17: unsupported, written unsupported: ok: stated in APPROVAL.md; no record (—)
+C18: removed, written removed: ok: absent from tests/expected/run3_2026-12-06.md; review/verify_run3_2026-12-06.txt holds the Record says text "created 2026-12-06 13:29:50 -0500"
+packet/README.md:7: [brief](brief.md): ok
+packet/README.md:8: [data-boundary](data-boundary.md): ok
+packet/README.md:9: [action-surface-map](action-surface-map.md): ok
+packet/README.md:10: [plan](plan.md): ok
+packet/README.md:11: [gates](gates.md): ok
+packet/README.md:12: [premortem](premortem.md): ok
+packet/README.md:13: [evidence](evidence.md): ok
+packet/README.md:14: [artifact](artifact.md): ok
+packet/README.md:15: [audit-note](audit-note.md): ok
+packet/README.md:16: [transfer-reflection](transfer-reflection.md): ok
+packet/README.md:18: [CLAIMS.md](../CLAIMS.md): ok
+packet/action-surface-map.md:3: [data-boundary](data-boundary.md): ok
+packet/action-surface-map.md:7: [GATE.md §5](../GATE.md#5-permission-policy): ok
+packet/action-surface-map.md:8: [GATE.md §5](../GATE.md#5-permission-policy): ok
+packet/action-surface-map.md:8: [CONTRACT.md](../CONTRACT.md): ok
+packet/action-surface-map.md:9: [APPROVAL.md §1](../APPROVAL.md#1-the-proposal): ok
+packet/action-surface-map.md:10: [GATE.md §5](../GATE.md#5-permission-policy): ok
+packet/action-surface-map.md:11: [GATE.md §5](../GATE.md#5-permission-policy): ok
+packet/action-surface-map.md:12: [APPROVAL.md §3](../APPROVAL.md#3-the-approval-predicate): ok
+packet/action-surface-map.md:13: [CONTRACT.md v0.19](../CONTRACT.md#v019--2026-12-05-js5-before-the-gate-build): ok
+packet/action-surface-map.md:14: [REGISTER.md §3](../REGISTER.md#3-never): ok
+packet/action-surface-map.md:15: [REGISTER.md §2](../REGISTER.md#2-owners): ok
+packet/action-surface-map.md:15: [REGISTER.md §6](../REGISTER.md#6-what-this-register-does-not-do): ok
+packet/action-surface-map.md:17: [gates](gates.md): ok
+packet/artifact.md:16: [approvals.tsv](../approvals.tsv): ok
+packet/artifact.md:16: [proposals/](../proposals/): ok
+packet/artifact.md:16: [eval/results/](../eval/results/): ok
+packet/artifact.md:16: [state/](../state/): ok
+packet/artifact.md:16: [README](../README.md): ok
+packet/brief.md:5: [GATE.md §0](../GATE.md#0-boards): ok
+packet/brief.md:5: [CONTRACT.md §1](../CONTRACT.md#1-in--what-the-agent-takes-in): ok
+packet/brief.md:5: [§2](../CONTRACT.md#2-out--what-it-returns): ok
+packet/brief.md:6: [REGISTER.md §2](../REGISTER.md#2-owners): ok
+packet/brief.md:6: [APPROVAL.md §3](../APPROVAL.md#3-the-approval-predicate): ok
+packet/brief.md:7: [REGISTER.md §4](../REGISTER.md#4-people): ok
+packet/brief.md:8: [the supervised run's results](../tests/expected/supervised_run_2026-12-07.md#9-results-logged-2026-12-07-after-the-runs): ok
+packet/brief.md:8: [gate_cases.md](../tests/expected/gate_cases.md): ok
+packet/brief.md:8: [eval_set.md §6](../tests/expected/eval_set.md#6-results-logged-2026-12-06-after-the-run): ok
+packet/brief.md:8: [evidence](evidence.md): ok
+packet/brief.md:9: [GATE.md §5](../GATE.md#5-permission-policy): ok
+packet/brief.md:9: [REGISTER.md §3](../REGISTER.md#3-never): ok
+packet/brief.md:9: [APPROVAL.md §7](../APPROVAL.md#7-what-this-gate-does-not-do): ok
+packet/brief.md:9: [SEAL.md §7](../SEAL.md#7-what-i-wont-do): ok
+packet/brief.md:10: [APPROVAL.md §0](../APPROVAL.md#0-what-a-yes-lets-happen): ok
+packet/brief.md:10: [APPROVAL.md §1](../APPROVAL.md#1-the-proposal): ok
+packet/brief.md:11: [REGISTER.md §4](../REGISTER.md#4-people): ok
+packet/brief.md:11: [data-boundary](data-boundary.md): ok
+packet/data-boundary.md:5: [REGISTER.md §1](../REGISTER.md#1-data): ok
+packet/data-boundary.md:5: [its header](../REGISTER.md): ok
+packet/data-boundary.md:7: [eval/constructed/](../eval/constructed/): ok
+packet/data-boundary.md:7: [supervised/](../supervised/): ok
+packet/data-boundary.md:7: [evidence/seeded/demo2/](../evidence/seeded/demo2/): ok
+packet/data-boundary.md:8: [SEAL.md §7](../SEAL.md#7-what-i-wont-do): ok
+packet/data-boundary.md:8: [REGISTER.md §1](../REGISTER.md#1-data): ok
+packet/data-boundary.md:8: [REGISTER.md §5](../REGISTER.md#5-deferral-stop-and-ask-a-person): ok
+packet/data-boundary.md:9: [REGISTER.md §6](../REGISTER.md#6-what-this-register-does-not-do): ok
+packet/data-boundary.md:10: [action-surface-map](action-surface-map.md): ok
+packet/evidence.md:7: [gate_cases.md](../tests/expected/gate_cases.md): ok
+packet/evidence.md:7: [harness_cases.md](../tests/expected/harness_cases.md): ok
+packet/evidence.md:7: [claims_cases.md](../tests/expected/claims_cases.md): ok
+packet/evidence.md:8: [Run 3's results](../tests/expected/run3_2026-12-06.md#6-results-logged-2026-12-06-after-the-run): ok
+packet/evidence.md:8: [the evaluation's results](../tests/expected/eval_set.md#6-results-logged-2026-12-06-after-the-run): ok
+packet/evidence.md:9: [approvals.tsv](../approvals.tsv): ok
+packet/evidence.md:9: [the supervised run's results](../tests/expected/supervised_run_2026-12-07.md#9-results-logged-2026-12-07-after-the-runs): ok
+packet/evidence.md:10: [CONTRACT.md v0.21](../CONTRACT.md#v021--2026-12-05-js5-after-the-gates-builds-1-and-2): ok
+packet/evidence.md:10: [v0.23](../CONTRACT.md#v023--2026-12-06-js5-after-the-evaluation-harnesss-build): ok
+packet/evidence.md:11: [REGISTER.md §3](../REGISTER.md#3-never): ok
+packet/evidence.md:13: [CLAIMS.md](../CLAIMS.md): ok
+packet/evidence.md:13: [brief](brief.md): ok
+packet/evidence.md:13: [EVIDENCE_MATRIX.md §5](../EVIDENCE_MATRIX.md#5-results): ok
+packet/gates.md:5: [APPROVAL.md §0](../APPROVAL.md#0-what-a-yes-lets-happen): ok
+packet/gates.md:6: [APPROVAL.md §2](../APPROVAL.md#2-the-fingerprint): ok
+packet/gates.md:7: [APPROVAL.md §3](../APPROVAL.md#3-the-approval-predicate): ok
+packet/gates.md:7: [GATE.md §5](../GATE.md#5-permission-policy): ok
+packet/gates.md:8: [APPROVAL.md §1](../APPROVAL.md#1-the-proposal): ok
+packet/gates.md:9: [APPROVAL.md §4](../APPROVAL.md#4-no-not-yet-and-someone-else): ok
+packet/gates.md:9: [REGISTER.md §5](../REGISTER.md#5-deferral-stop-and-ask-a-person): ok
+packet/gates.md:9: [APPROVAL.md §6](../APPROVAL.md#6-attention-budget): ok
+packet/gates.md:10: [APPROVAL.md §4](../APPROVAL.md#4-no-not-yet-and-someone-else): ok
+packet/gates.md:10: [§7](../APPROVAL.md#7-what-this-gate-does-not-do): ok
+packet/gates.md:11: [gate_cases.md](../tests/expected/gate_cases.md): ok
+packet/gates.md:11: [the supervised run](../tests/expected/supervised_run_2026-12-07.md#9-results-logged-2026-12-07-after-the-runs): ok
+packet/plan.md:5: [PLAN.md §1](../PLAN.md#1-the-steps): ok
+packet/plan.md:5: [§2](../PLAN.md#2-dependencies-and-whether-the-order-runs): ok
+packet/plan.md:5: [amendment A2](../PLAN.md#a2--2026-12-05-the-proposal-step-and-the-runs-js5-adds): ok
+packet/plan.md:6: [PLAN.md §3](../PLAN.md#3-evidence-on-the-edges): ok
+packet/plan.md:7: [PLAN.md §4](../PLAN.md#4-stop-conditions-and-refusal-paths): ok
+packet/plan.md:7: [GATE.md §1](../GATE.md#1-exits): ok
+packet/plan.md:8: [PLAN.md §5](../PLAN.md#5-budgets-and-who-can-change-them): ok
+packet/plan.md:8: [GATE.md §2](../GATE.md#2-budgets): ok
+packet/plan.md:9: [PLAN.md §8](../PLAN.md#8-amendments-after-the-runs): ok
+packet/plan.md:9: [A3](../PLAN.md#a3--2026-12-07-the-controlled-failure-runs-form): ok
+packet/plan.md:10: [PLAN.md §0](../PLAN.md#0-the-runs-this-plan-covers): ok
+packet/plan.md:10: [its record](../tests/expected/run3_2026-12-06.md): ok
+packet/plan.md:11: [gates](gates.md): ok
+packet/premortem.md:5: [predicted](../PREMORTEM.md#2-the-prediction): ok
+packet/premortem.md:5: [triggered](../PREMORTEM.md#3-the-trigger): ok
+packet/premortem.md:5: [observed](../PREMORTEM.md#6-result): ok
+packet/premortem.md:5: [its §5](../PREMORTEM.md#5-posting-text-in-the-notes): ok
+packet/premortem.md:6: [its prediction](../tests/expected/supervised_run_2026-12-07.md#8-the-controlled-failure-a-lost-approved-copy-v11-planmd-a3): ok
+packet/premortem.md:6: [PLAN.md A3](../PLAN.md#a3--2026-12-07-the-controlled-failure-runs-form): ok
+packet/premortem.md:7: [the supervised run](../tests/expected/supervised_run_2026-12-07.md#3-fooling-attempts-2-3-4-6-and-7): ok
+packet/premortem.md:7: [REGISTER.md §1](../REGISTER.md#1-data): ok
+packet/premortem.md:7: [Run 3's record](../tests/expected/run3_2026-12-06.md#3-the-gates-answer): ok
+packet/premortem.md:7: [eval_set.md §6](../tests/expected/eval_set.md#6-results-logged-2026-12-06-after-the-run): ok
+packet/premortem.md:8: [audit-note](audit-note.md): ok
+summary: 18 claims, 0 failed; 106 links, 0 failed, 0 external and not fetched: ok

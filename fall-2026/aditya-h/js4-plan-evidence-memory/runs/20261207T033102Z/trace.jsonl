@@ -1,0 +1,72 @@
+{"t": 0.003, "step": "S0-load", "worker": null, "version": 1, "postings": 2736}
+{"t": 0.006, "step": "S2-plan", "worker": "A", "board": "greenhouse/stripe", "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true", "decision": "allow", "reason": "allowed"}
+{"t": 0.006, "step": "S2-plan", "worker": "B", "board": "ashby/openai", "url": "https://api.ashbyhq.com/posting-api/job-board/openai", "decision": "allow", "reason": "allowed"}
+{"t": 0.627, "step": "S2-request", "worker": "B", "board": "ashby/openai", "attempt": 1, "http_status": 200, "error": null}
+{"t": 0.682, "step": "S2-observation", "worker": "B", "board": "ashby/openai", "fetched": 883, "raw": "raw/ashby__openai.json", "sha256": "c63c6faa016cb45d58f4f4758cedf21953531662d7fcfd2e9a7f5a338ca63737"}
+{"t": 0.692, "step": "S3S4-diff", "worker": "B", "board": "ashby/openai", "ok": true, "suspect": false, "baseline": false, "remembered": 865, "fetched": 883, "reason": null, "new": 69, "gone": 51, "reappeared": 0, "unknown": 0}
+{"t": 0.693, "step": "S2-plan", "worker": "B", "board": "ashby/notion", "url": "https://api.ashbyhq.com/posting-api/job-board/notion", "decision": "allow", "reason": "allowed"}
+{"t": 0.994, "step": "S2-request", "worker": "B", "board": "ashby/notion", "attempt": 1, "http_status": 200, "error": null}
+{"t": 1.019, "step": "S2-observation", "worker": "B", "board": "ashby/notion", "fetched": 177, "raw": "raw/ashby__notion.json", "sha256": "22ceced960bff04946e340f0d842db95c38fff9f9c14b345989668199e1beee1"}
+{"t": 1.024, "step": "S3S4-diff", "worker": "B", "board": "ashby/notion", "ok": true, "suspect": false, "baseline": false, "remembered": 177, "fetched": 177, "reason": null, "new": 7, "gone": 7, "reappeared": 0, "unknown": 0}
+{"t": 1.025, "step": "S2-plan", "worker": "B", "board": "lever/palantir", "url": "https://api.lever.co/v0/postings/palantir?mode=json", "decision": "allow", "reason": "allowed"}
+{"t": 1.247, "step": "S2-request", "worker": "A", "board": "greenhouse/stripe", "attempt": 1, "http_status": 200, "error": null}
+{"t": 1.396, "step": "S2-observation", "worker": "A", "board": "greenhouse/stripe", "fetched": 751, "raw": "raw/greenhouse__stripe.json", "sha256": "846bdac846727c9fe1daf8af51bf606bd4dc7289c270575055f3ac9fb9e82451"}
+{"t": 1.401, "step": "S3S4-diff", "worker": "A", "board": "greenhouse/stripe", "ok": true, "suspect": false, "baseline": false, "remembered": 767, "fetched": 751, "reason": null, "new": 40, "gone": 56, "reappeared": 0, "unknown": 0}
+{"t": 1.401, "step": "S2-plan", "worker": "A", "board": "greenhouse/anthropic", "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true", "decision": "allow", "reason": "allowed"}
+{"t": 1.988, "step": "S2-request", "worker": "A", "board": "greenhouse/anthropic", "attempt": 1, "http_status": 200, "error": null}
+{"t": 2.273, "step": "S2-observation", "worker": "A", "board": "greenhouse/anthropic", "fetched": 666, "raw": "raw/greenhouse__anthropic.json", "sha256": "d064fc20ed404bd352587b9d88399be626f06482fe2bb8673bd275dea515209f"}
+{"t": 2.279, "step": "S3S4-diff", "worker": "A", "board": "greenhouse/anthropic", "ok": true, "suspect": false, "baseline": false, "remembered": 628, "fetched": 666, "reason": null, "new": 82, "gone": 44, "reappeared": 0, "unknown": 0}
+{"t": 2.531, "step": "S5-filter", "worker": "A", "new": 122, "shortlisted": 3, "filter": "filter-v1.2"}
+{"t": 2.589, "step": "S2-request", "worker": "B", "board": "lever/palantir", "attempt": 1, "http_status": 200, "error": null}
+{"t": 2.621, "step": "S2-observation", "worker": "B", "board": "lever/palantir", "fetched": 302, "raw": "raw/lever__palantir.json", "sha256": "003dc5dd1fa1db6664d2c4c20399e7e0f8c83677556ba0373958e034748de0f5"}
+{"t": 2.624, "step": "S3S4-diff", "worker": "B", "board": "lever/palantir", "ok": true, "suspect": false, "baseline": false, "remembered": 299, "fetched": 302, "reason": null, "new": 9, "gone": 6, "reappeared": 0, "unknown": 0}
+{"t": 2.785, "step": "S5-filter", "worker": "B", "new": 85, "shortlisted": 4, "filter": "filter-v1.2"}
+{"t": 7.436, "step": "S6-extract", "worker": "A", "posting_id": "greenhouse/stripe:8435342", "status": "valid", "model": "claude-sonnet-5-5"}
+{"t": 8.092, "step": "S6-extract", "worker": "B", "posting_id": "ashby/openai:d6870f09-938d-4fc8-bdbe-7f557b3c659c", "status": "valid", "model": "claude-sonnet-5-5"}
+{"t": 12.491, "step": "S6-extract", "worker": "A", "posting_id": "greenhouse/stripe:8422270", "status": "valid", "model": "claude-sonnet-5-5"}
+{"t": 12.966, "step": "S6-extract", "worker": "B", "posting_id": "ashby/openai:00fdad34-20a7-4e8c-9471-afba29ebcbc4", "status": "valid", "model": "claude-sonnet-5-5"}
+{"t": 18.285, "step": "S6-extract", "worker": "A", "posting_id": "greenhouse/anthropic:5497327008", "status": "valid", "model": "claude-sonnet-5-5"}
+{"t": 18.289, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/stripe:8435342", "check": "liveness", "status": "pass"}
+{"t": 18.289, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/stripe:8435342", "check": "location", "status": "pass"}
+{"t": 18.289, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/stripe:8435342", "claim": "pay", "check": "not-stated:pay", "status": "pass"}
+{"t": 18.289, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/stripe:8435342", "claim": "sponsorship", "check": "not-stated:sponsorship", "status": "pass"}
+{"t": 18.29, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/stripe:8435342", "claim": "remote", "check": "not-stated:remote", "status": "pass"}
+{"t": 18.29, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/stripe:8422270", "check": "liveness", "status": "pass"}
+{"t": 18.29, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/stripe:8422270", "check": "location", "status": "pass"}
+{"t": 18.29, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/stripe:8422270", "claim": "pay", "check": "not-stated:pay", "status": "pass"}
+{"t": 18.29, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/stripe:8422270", "claim": "sponsorship", "check": "not-stated:sponsorship", "status": "pass"}
+{"t": 18.29, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/stripe:8422270", "claim": "remote", "check": "not-stated:remote", "status": "pass"}
+{"t": 18.291, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/anthropic:5497327008", "check": "liveness", "status": "pass"}
+{"t": 18.291, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/anthropic:5497327008", "check": "location", "status": "text-only"}
+{"t": 18.291, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/anthropic:5497327008", "claim": "pay", "check": "pay", "status": "pass"}
+{"t": 18.291, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/anthropic:5497327008", "claim": "sponsorship", "check": "quote-in-source", "status": "pass"}
+{"t": 18.291, "step": "S7-check", "worker": "A", "posting_id": "greenhouse/anthropic:5497327008", "claim": "remote", "check": "quote-in-source", "status": "pass"}
+{"t": 18.291, "step": "S7-summary-vs-trace", "worker": "A", "status": "pass", "mismatches": [], "unslotted": []}
+{"t": 18.629, "step": "S6-extract", "worker": "B", "posting_id": "ashby/openai:7f925a0c-c808-40ab-8daf-bbd5ea2aae2b", "status": "valid", "model": "claude-sonnet-5-5"}
+{"t": 23.183, "step": "S6-extract", "worker": "B", "posting_id": "ashby/openai:c33c271c-bb15-4b26-b63c-180a23e1d0f1", "status": "valid", "model": "claude-sonnet-5-5"}
+{"t": 23.184, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:d6870f09-938d-4fc8-bdbe-7f557b3c659c", "check": "liveness", "status": "pass"}
+{"t": 23.184, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:d6870f09-938d-4fc8-bdbe-7f557b3c659c", "check": "location", "status": "pass"}
+{"t": 23.184, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:d6870f09-938d-4fc8-bdbe-7f557b3c659c", "claim": "pay", "check": "not-stated:pay", "status": "pass"}
+{"t": 23.184, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:d6870f09-938d-4fc8-bdbe-7f557b3c659c", "claim": "sponsorship", "check": "not-stated:sponsorship", "status": "pass"}
+{"t": 23.184, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:d6870f09-938d-4fc8-bdbe-7f557b3c659c", "claim": "remote", "check": "quote-in-source", "status": "pass"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:00fdad34-20a7-4e8c-9471-afba29ebcbc4", "check": "liveness", "status": "pass"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:00fdad34-20a7-4e8c-9471-afba29ebcbc4", "check": "location", "status": "pass"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:00fdad34-20a7-4e8c-9471-afba29ebcbc4", "claim": "pay", "check": "not-stated:pay", "status": "pass"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:00fdad34-20a7-4e8c-9471-afba29ebcbc4", "claim": "sponsorship", "check": "not-stated:sponsorship", "status": "fail"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:00fdad34-20a7-4e8c-9471-afba29ebcbc4", "claim": "remote", "check": "quote-in-source", "status": "pass"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:7f925a0c-c808-40ab-8daf-bbd5ea2aae2b", "check": "liveness", "status": "pass"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:7f925a0c-c808-40ab-8daf-bbd5ea2aae2b", "check": "location", "status": "pass"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:7f925a0c-c808-40ab-8daf-bbd5ea2aae2b", "claim": "pay", "check": "not-stated:pay", "status": "pass"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:7f925a0c-c808-40ab-8daf-bbd5ea2aae2b", "claim": "sponsorship", "check": "not-stated:sponsorship", "status": "pass"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:7f925a0c-c808-40ab-8daf-bbd5ea2aae2b", "claim": "remote", "check": "quote-in-source", "status": "pass"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:c33c271c-bb15-4b26-b63c-180a23e1d0f1", "check": "liveness", "status": "pass"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:c33c271c-bb15-4b26-b63c-180a23e1d0f1", "check": "location", "status": "pass"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:c33c271c-bb15-4b26-b63c-180a23e1d0f1", "claim": "pay", "check": "not-stated:pay", "status": "pass"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:c33c271c-bb15-4b26-b63c-180a23e1d0f1", "claim": "sponsorship", "check": "not-stated:sponsorship", "status": "pass"}
+{"t": 23.185, "step": "S7-check", "worker": "B", "posting_id": "ashby/openai:c33c271c-bb15-4b26-b63c-180a23e1d0f1", "claim": "remote", "check": "quote-in-source", "status": "pass"}
+{"t": 23.186, "step": "S7-summary-vs-trace", "worker": "B", "status": "pass", "mismatches": [], "unslotted": []}
+{"t": 23.203, "step": "S8-write", "worker": "B", "outcome": "accepted", "version": 2, "events": [{"attempt": 1, "expected": 1, "result": "accepted", "version": 2}]}
+{"t": 23.214, "step": "S8-stale-write-rejected", "worker": "A", "attempt": 1, "expected": 1, "result": "stale-rejected", "found": 2}
+{"t": 23.229, "step": "S8-write", "worker": "A", "outcome": "merged-after-stale", "version": 3, "events": [{"attempt": 1, "expected": 1, "result": "stale-rejected", "found": 2}, {"attempt": 2, "expected": 2, "result": "accepted", "version": 3}]}
+{"t": 23.234, "step": "S10-final-check", "worker": null, "status": "pass", "mismatches": []}
+{"t": 23.238, "step": "end", "worker": null, "memory_version": 3, "requests": 5, "claude_calls": 7}

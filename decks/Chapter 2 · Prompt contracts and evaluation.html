@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 2: Prompt contracts and evaluation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+:root{
+  --nu-red:#C8102E;--nu-black:#000000;--nu-white:#FFFFFF;--nu-gold:#A4804A;
+  --nu-red-hover:#A50C25;--nu-red-press:#870A1F;--nu-red-tint:#FBE7EA;
+  --nu-neutral-1:#E3E3E3;--nu-neutral-2:#C4C4C4;--nu-neutral-3:#909090;--nu-neutral-4:#787878;
+  --nu-neutral-5:#545454;--nu-neutral-6:#404040;--nu-neutral-7:#2D2926;--nu-neutral-8:#1A1A1A;
+  --diagram-ink:#2A1A0E;--panel-subtle:#F6F6F6;
+  --font-sans:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --font-mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,monospace;
+  --pad-x:120px;
+  /* page chrome tokens (slides themselves keep the fixed deck palette) */
+  --surround:#E3E3E3;--chrome-bg:rgba(26,26,26,.92);--chrome-fg:#FFFFFF;--chrome-muted:#C4C4C4;
+  --notes-bg:#F6F6F6;--notes-fg:#2D2926;--notes-muted:#545454;--notes-rule:#E3E3E3;
+  --ov-bg:rgba(227,227,227,.97);--ov-fg:#000000;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+    --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+  }
+}
+:root[data-theme="dark"]{
+  --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+  --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+}
+html{height:100%;background:var(--surround);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--surround);font-family:var(--font-sans);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+#viewport{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none;flex-direction:column;font-family:var(--font-sans);background:var(--nu-white)}
+.slide.active{display:flex}
+.slide .notes{display:none}
+.rule{position:absolute;top:0;left:0;right:0;height:8px;background:var(--nu-red)}
+.k-open{background:var(--nu-black);padding:120px var(--pad-x);justify-content:flex-end}
+.k-open .rule{height:10px}
+.k-intro{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-close{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-section{background:var(--nu-red);padding:110px var(--pad-x);justify-content:center}
+.k-text{padding:96px var(--pad-x)}
+.k-chart{padding:64px var(--pad-x) 56px}
+.k-diagram{padding:72px var(--pad-x) 56px}
+
+.eyebrow{color:var(--nu-red);font-size:22px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;margin:24px 0 28px}
+.k-chart .eyebrow{margin:24px 0 20px}
+.k-diagram .eyebrow{margin:16px 0 20px}
+.k-open .eyebrow,.k-intro .eyebrow{font-size:24px;letter-spacing:.18em;margin:0 0 36px}
+.k-section .eyebrow{color:var(--nu-white);opacity:.78;font-size:26px;letter-spacing:.2em;margin:0 0 40px}
+
+.t-open{color:var(--nu-white);font-size:104px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.bar-open{width:120px;height:8px;background:var(--nu-red);margin:48px 0 40px}
+.sub-open{color:var(--nu-neutral-2);font-size:38px;line-height:1.3;margin:0;max-width:1480px}
+
+.t-intro{color:var(--nu-white);font-size:72px;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;max-width:1560px}
+.p-intro{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:56px 0 0;max-width:1300px}
+
+.t-section{color:var(--nu-white);font-size:108px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.sub-section{color:var(--nu-white);opacity:.92;font-size:34px;line-height:1.3;margin:48px 0 0;max-width:1480px}
+
+.t-close{color:var(--nu-white);font-size:84px;font-weight:400;line-height:1.04;letter-spacing:-.02em;margin:0;max-width:1560px}
+.p-close{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:64px 0 0;max-width:1300px}
+
+.t-text{color:var(--nu-black);font-size:66px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0;max-width:1560px}
+.bar{width:88px;height:6px;background:var(--nu-red);margin:40px 0 72px}
+.bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px;max-width:1480px}
+.bullets li{position:relative;padding-left:36px;color:var(--nu-neutral-7);font-size:31px;line-height:1.42}
+.bullets li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:14px;background:var(--nu-red)}
+.bullets strong,.p-text strong{font-weight:700;color:var(--nu-black)}
+
+.t-fig{color:var(--nu-black);font-size:50px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0 0 48px;max-width:1560px}
+.k-diagram .t-fig{margin:0 0 40px}
+.caption{color:var(--nu-neutral-5);font-size:24px;line-height:1.36;margin:20px 0 0;max-width:1480px}
+.k-diagram .caption{margin:24px 0 0}
+.chart{display:block;width:1480px;height:600px;overflow:visible}
+.dg{display:block;width:1400px;height:auto;max-height:720px;overflow:visible}
+
+/* ---------- svg type ---------- */
+.slide svg text{font-family:var(--font-sans);fill:var(--diagram-ink)}
+.tick text{font-family:var(--font-mono)!important;font-size:17px;fill:var(--nu-neutral-5)!important}
+.tick line{stroke:var(--nu-neutral-1)}
+.domain{display:none}
+.axis-label{font-size:19px;fill:var(--nu-neutral-5)!important}
+.ann{font-size:21px}
+.cat{font-size:24px;font-weight:700}
+.val{font-family:var(--font-mono)!important;font-size:30px;font-weight:700}
+.mono{font-family:var(--font-mono)!important}
+.pre{white-space:pre}
+.fn{font-family:var(--font-mono)!important;font-size:24px;font-weight:700}
+.lbl{font-size:20px;font-weight:700;letter-spacing:1.5px}
+.lbl-s{font-size:18px;font-weight:700;letter-spacing:1.5px}
+.col{font-size:32px}
+.cardt{font-size:32px}
+.body{font-size:24px}
+.body-s{font-size:22px}
+.cap27{font-size:27px;font-weight:700}
+.panel{fill:var(--nu-white);stroke:var(--diagram-ink);stroke-width:1.5}
+.panel-q{fill:var(--panel-subtle);stroke:var(--diagram-ink);stroke-width:1.5}
+.hot{fill:var(--nu-red-tint);stroke:var(--nu-red);stroke-width:2}
+.ink-line{stroke:var(--diagram-ink);stroke-width:2;fill:none}
+.hair{stroke:var(--nu-neutral-1);stroke-width:1.5}
+.arrow{stroke:var(--nu-red);stroke-width:3;fill:none}
+.arrow-ink{stroke:var(--diagram-ink);stroke-width:2.5;fill:none}
+.head{fill:var(--nu-red)}
+.head-ink{fill:var(--diagram-ink)}
+.slide svg .redtext{fill:var(--nu-red)}
+.slide svg .grey{fill:var(--nu-neutral-5)}
+
+/* ---------- entrance (rise-and-fade, three groups) ---------- */
+.slide.play .e1,.slide.play .e2,.slide.play .e3{animation:rise 550ms cubic-bezier(.4,0,.2,1) both}
+.slide.play .e2{animation-delay:120ms}
+.slide.play .e3{animation-delay:240ms}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .slide.play .e1,.slide.play .e2,.slide.play .e3{animation:none}
+}
+
+/* ---------- presentation chrome (subordinate) ---------- */
+#chrome{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:2px;background:var(--chrome-bg);color:var(--chrome-fg);padding:4px;opacity:.38;transition:opacity 200ms ease;z-index:5}
+#chrome:hover,#chrome:focus-within,body.awake #chrome{opacity:1}
+body.presenting #chrome{opacity:0}
+body.presenting.awake #chrome,body.presenting #chrome:focus-within{opacity:1}
+#chrome button{appearance:none;border:0;border-radius:0;background:transparent;color:var(--chrome-fg);font:700 14px/1 var(--font-sans);letter-spacing:.02em;padding:10px 12px;cursor:pointer;min-height:36px}
+#chrome button:hover{background:var(--nu-neutral-6)}
+#chrome button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--nu-red)}
+#chrome .nav{font-size:20px;padding:6px 14px}
+#counter{font:400 14px/1 var(--font-mono);color:var(--chrome-muted);padding:0 10px;min-width:74px;text-align:center}
+#chrome .sep{width:1px;height:20px;background:var(--nu-neutral-6);margin:0 4px}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--nu-red);outline-offset:2px}
+#d3warn{position:absolute;left:16px;bottom:16px;background:var(--nu-red);color:#fff;font:700 14px/1.3 var(--font-sans);padding:10px 14px;z-index:6}
+
+#notes{flex:0 0 auto;height:30vh;min-height:150px;max-height:340px;overflow:auto;background:var(--notes-bg);color:var(--notes-fg);border-top:4px solid var(--nu-red);padding:16px 28px 22px;font:400 17px/1.55 var(--font-sans)}
+#notes[hidden]{display:none}
+#notes .nh{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-bottom:1px solid var(--notes-rule);padding-bottom:10px;margin-bottom:12px}
+#n-num{font:700 13px/1 var(--font-mono);color:var(--nu-red)}
+#n-title{font-weight:700;font-size:17px}
+#n-next{margin-left:auto;color:var(--notes-muted);font-size:14px}
+#n-body p{margin:0 0 10px;max-width:1100px}
+#n-body .why{border-left:3px solid var(--nu-red);padding-left:12px}
+#n-body .flag{color:var(--notes-muted);font-size:15px}
+
+#overview{position:fixed;inset:0;z-index:10;background:var(--ov-bg);color:var(--ov-fg);overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(32px + env(safe-area-inset-bottom,0px))}
+#overview[hidden]{display:none}
+#overview .ovh{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
+#overview h2{font:400 26px/1.1 var(--font-sans);margin:0}
+#ov-close{appearance:none;border:1px solid currentColor;border-radius:0;background:transparent;color:inherit;font:700 14px/1 var(--font-sans);padding:10px 14px;cursor:pointer}
+#ov-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+#ov-grid button{appearance:none;border:1px solid var(--nu-neutral-2);border-radius:0;width:100%;aspect-ratio:16/9;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font-sans);position:relative;overflow:hidden}
+#ov-grid button .n{font:400 12px/1 var(--font-mono);opacity:.8}
+#ov-grid button .t{font-size:14px;line-height:1.25}
+#ov-grid button.kw{background:#fff;color:#000}
+#ov-grid button.kw::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--nu-red)}
+#ov-grid button.kb{background:#000;color:#fff;border-color:#000}
+#ov-grid button.kr{background:var(--nu-red);color:#fff;border-color:var(--nu-red)}
+#ov-grid button[aria-current="true"]{outline:3px solid var(--nu-red);outline-offset:3px}
+#ov-grid button.kr[aria-current="true"]{outline-color:var(--ov-fg)}
+
+/* ---------- print: every slide, final state ---------- */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  :root{padding:0}
+  html,body{height:auto;overflow:visible;background:#fff;display:block}
+  #viewport{overflow:visible;height:auto}
+  #stage{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{display:flex!important;position:relative;break-after:page;page-break-after:always}
+  #chrome,#notes,#overview,#d3warn{display:none!important}
+  .slide .e1,.slide .e2,.slide .e3{animation:none!important;opacity:1!important;transform:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="viewport">
+<main id="stage" aria-roledescription="slide deck" aria-label="Chapter 2: Prompt contracts and evaluation">
+<!-- 1 · Opening -->
+<section class="slide k-open" data-title="Prompt contracts and evaluation" aria-label="Opening">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · From a sampled token to an accepted answer</p>
+  <h1 class="t-open e1">Prompt contracts and evaluation</h1>
+  <div class="bar-open e2"></div>
+  <p class="sub-open e3">A valid answer-shaped object can still be wrong.</p>
+  <aside class="notes"><p>Chapter 1 ended with a boundary: an answer can be stable, repeatable and neatly formatted and still say the source says red when it says blue. This chapter builds the contract around an answer and then sends it exactly that statement.</p></aside>
+</section>
+
+<!-- 2 · Intro -->
+<section class="slide k-intro" data-title="The fixture says blue; the response says red" aria-label="Introduction">
+  <p class="eyebrow e1">The research fixture</p>
+  <p class="t-intro e1">The source says “The color is blue.” A response says the fixture says red, cites that source, and passes the validator.</p>
+  <p class="p-intro e2">Nothing crashed. The program returned exactly the result its rules required. The failure sits between what the validator checks and what a reader assumes its green result means.</p>
+  <aside class="notes"><p>This is an executed, constructed counterexample, not a transcript of Claude making a mistake. The research output preserves three responses and their acceptance results; we're about to run them.</p></aside>
+</section>
+
+<!-- 3 · Gauntlet -->
+<section class="slide k-chart" data-title="Three responses, one pass, and the pass is the wrong one" aria-label="Animated chart: three responses through the validator">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · The three-response experiment</p>
+  <h2 class="t-fig e1">Three responses, one pass, and the pass is the wrong one</h2>
+  <svg class="chart" data-viz="gauntlet" viewBox="0 0 1480 600" role="img" aria-labelledby="v3t v3d">
+    <title id="v3t">Three constructed responses traced through each validator condition and a separate support review</title>
+    <desc id="v3d">Response one, the text not json, fails at parsing and no later rule runs. Response two parses and has the right shape but cites the unknown identifier missing, so it fails source membership. Response three passes every validator condition and returns True, but a reviewer holding source s1, which says the color is blue, finds its claim that the fixture says red contradicted. The pass rate is one in three, a format rate rather than an accuracy.</desc>
+  </svg>
+  <p class="caption e3">Constructed fixtures from research/worked-examples.json (chapters.02). Validator verdicts computed in the browser; re-run in Python 3.12.3 with the same result.</p>
+  <aside class="notes"><p>Ask for predictions first: the validator's decision for each string, and separately what a reviewer holding the sentence would say. Don't base the third validator prediction on whether the answer is true; base it on the function.</p><p>Response one fails at parsing and none of the field checks runs. Response two parses and has the right shape but cites “missing.” Response three satisfies every implemented condition. The sentence saying blue never enters the calculation.</p><p class="why"><strong>Why this moves:</strong> each response travels left to right and stops at its first failed boundary, so the audience sees where each rejection happened and which rules never ran. The third token clears the whole validator before it meets the review outside it. A static grid shows marks; the motion shows the order of the checks and that the review is a different place.</p></aside>
+</section>
+
+<!-- 4 · The question -->
+<section class="slide k-text" data-title="Which obligation did it pass?" aria-label="The question">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 2 · The question</p><h2 class="t-text">When a program says an answer passed, which obligation did it pass, and who chose it?</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">This is an executed, constructed counterexample, not a transcript of Claude making a mistake. No model was called to produce these strings.</li>
+    <li class="e2">The format-pass rate is one-third. <strong>Calling that an accuracy score would misname the measurement.</strong></li>
+    <li class="e3">Structural checks are valuable. Structural checks are not source understanding, and the decision about which obligation mattered is part of the result.</li>
+  </ul>
+  <aside class="notes"><p>Keep the third response in view for the whole session. Every slide after this is either building the check that let it through, or naming the check that would have caught it.</p></aside>
+</section>
+
+<!-- 5 · Three jobs, larger boundary -->
+<section class="slide k-diagram" data-title="The same three jobs at a larger boundary" aria-label="Diagram: conduct, check, drive at this scale">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · Three jobs, a larger boundary</p>
+  <h2 class="t-fig e1">A sampler chose an index. Now a contract accepts or rejects a whole answer.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c5t c5d">
+    <title id="c5t">Conduct, check and drive in Chapter 1 and Chapter 2</title>
+    <desc id="c5d">Conduct: in Chapter 1 you wrote the experiment before running it; here you write the consumer's contract and a sealed evaluation set before any prompt. Check: in Chapter 1 you kept probability, frequency and correctness apart; here you name what a pass covers and what it leaves out. Drive: in Chapter 1 you handed over the arithmetic and kept the verb; here you decide what acceptable means for this consumer and claim. A highlighted band states the solve-verify point: a trustworthy check fails differently from the thing it checks, and choosing that check is a human decision.</desc>
+    <text class="lbl-s" x="0" y="30">JOB</text><text class="lbl-s" x="240" y="30">IN CHAPTER 1</text><text class="lbl-s" x="760" y="30">IN CHAPTER 2</text>
+    <line class="ink-line" x1="0" y1="48" x2="1400" y2="48" style="stroke-width:1.5"/>
+    <text class="cardt" x="0" y="118">Conduct</text>
+    <text class="body-s"><tspan x="240" y="104">Write the experiment and the wrong</tspan><tspan x="240" y="134">version your tests must catch</tspan></text>
+    <text class="body"><tspan x="760" y="104">Write the consumer's contract and a sealed</tspan><tspan x="760" y="136">evaluation set before any prompt is tried</tspan></text>
+    <line class="hair" x1="0" y1="170" x2="1400" y2="170"/>
+    <text class="cardt" x="0" y="238">Check</text>
+    <text class="body-s"><tspan x="240" y="224">Keep probability, frequency and</tspan><tspan x="240" y="254">correctness apart</tspan></text>
+    <text class="body"><tspan x="760" y="224">Name what a pass covers, and what it</tspan><tspan x="760" y="256">leaves out</tspan></text>
+    <line class="hair" x1="0" y1="290" x2="1400" y2="290"/>
+    <text class="cardt" x="0" y="358">Drive</text>
+    <text class="body-s"><tspan x="240" y="344">Hand over the arithmetic; keep the</tspan><tspan x="240" y="374">question and the verb</tspan></text>
+    <text class="body"><tspan x="760" y="344">Decide what “acceptable” means for this</tspan><tspan x="760" y="376">consumer and this claim. No schema holds it.</tspan></text>
+    <line class="hair" x1="0" y1="410" x2="1400" y2="410"/>
+    <rect class="hot" x="0" y="440" width="1400" height="120"/>
+    <text class="lbl redtext" x="32" y="482">THE SOLVE–VERIFY ASYMMETRY</text>
+    <text class="body" x="32" y="526">A trustworthy check fails differently from the thing it checks, and choosing that check is a human decision.</text>
+  </svg>
+  <p class="caption e3">The asymmetry is from Conducting AI, which states its strongest version as a wager, not a proven fact. The deck uses the part that survives the caveat.</p>
+  <aside class="notes"><p>Claude is strong on the near side of the boundary: given a complete contract it can write the validator, enumerate malformed inputs, draft prompt variants and tabulate pass rates faster than you can read them. Whether an answer follows from the sentence it cites is a verification question, and a check run by the system that produced the answer is not independent of it.</p><p>Conducting AI notes that when verification works, the grounding often lives in a tool a person chose. That's the version to teach.</p></aside>
+</section>
+
+<!-- 6 · Section -->
+<section class="slide k-section" data-title="The gate: write the contract for the consumer first" aria-label="Section: the gate">
+  <p class="eyebrow e1">The gate</p>
+  <h2 class="t-section e1">Write the contract for the consumer first</h2>
+  <p class="sub-section e2">What the program receiving the answer needs is the only criterion that exists before an output does.</p>
+  <aside class="notes"><p>The hypothetical workflow: another Python function consumes the answer. It expects an object with an answer string and a sources list. A paragraph, a Markdown table or a JSON list with no named fields doesn't give it the interface it was promised. A human might infer the meaning. The program shouldn't depend on that generosity.</p></aside>
+</section>
+
+<!-- 7 · Order matters -->
+<section class="slide k-diagram" data-title="Order matters: where the first output lands" aria-label="Diagram: prompt-first versus contract-first">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · Order matters</p>
+  <h2 class="t-fig e1">The criterion has to exist before the first output does</h2>
+  <svg class="dg" viewBox="0 0 1400 540" role="img" aria-labelledby="c7t c7d" data-reveal>
+    <title id="c7t">Prompt-first and contract-first workflows, and where the first output arrives in each</title>
+    <desc id="c7d">Prompt first: write a prompt, the first output arrives, tune until the output looks right, the contract becomes whatever the output looked like, and pass rates measure agreement with your own habituation. Contract first: name what the consumer needs, write the contract and a sealed evaluation set, derive the prompt from the contract, the first output arrives, and pass rates measure a criterion fixed before any output.</desc>
+    <g data-at="0"><text class="lbl" x="0" y="26">PROMPT FIRST</text></g>
+    <g data-at="100"><rect class="panel" x="0" y="44" width="300" height="180"/><text class="body"><tspan x="24" y="120">Write a</tspan><tspan x="24" y="152">prompt</tspan></text></g>
+    <g data-at="400"><line x1="333" y1="36" x2="333" y2="236" stroke="#2A1A0E" stroke-width="2" stroke-dasharray="4 5"/><text class="lbl-s" x="333" y="252" text-anchor="middle">FIRST OUTPUT</text><path class="arrow-ink" d="M300 134 H357"/><path class="head-ink" d="M367 134 L355 127 L355 141 Z"/></g>
+    <g data-at="700"><rect class="panel" x="367" y="44" width="300" height="180"/><text class="body"><tspan x="391" y="120">Tune it until the</tspan><tspan x="391" y="152">output looks right</tspan></text></g>
+    <g data-at="1000"><path class="arrow-ink" d="M667 134 H723"/><path class="head-ink" d="M733 134 L721 127 L721 141 Z"/></g>
+    <g data-at="1150"><rect class="panel" x="733" y="44" width="300" height="180"/><text class="body"><tspan x="757" y="104">The contract becomes</tspan><tspan x="757" y="136">whatever the output</tspan><tspan x="757" y="168">looked like</tspan></text></g>
+    <g data-at="1450"><path class="arrow" d="M1033 134 H1090"/><path class="head" d="M1100 134 L1088 127 L1088 141 Z"/></g>
+    <g data-at="1600"><rect class="hot" x="1100" y="44" width="300" height="180"/><text class="body"><tspan x="1124" y="104">Pass rates measure</tspan><tspan x="1124" y="136">agreement with your</tspan><tspan x="1124" y="168">own habituation</tspan></text></g>
+    <g data-at="2300"><text class="lbl" x="0" y="316">CONTRACT FIRST</text></g>
+    <g data-at="2400"><rect class="panel" x="0" y="334" width="300" height="180"/><text class="body"><tspan x="24" y="410">Name what the</tspan><tspan x="24" y="442">consumer needs</tspan></text></g>
+    <g data-at="2700"><path class="arrow-ink" d="M300 424 H357"/><path class="head-ink" d="M367 424 L355 417 L355 431 Z"/></g>
+    <g data-at="2850"><rect class="panel" x="367" y="334" width="300" height="180"/><text class="body"><tspan x="391" y="394">Write the contract</tspan><tspan x="391" y="426">and a sealed</tspan><tspan x="391" y="458">evaluation set</tspan></text></g>
+    <g data-at="3150"><path class="arrow-ink" d="M667 424 H723"/><path class="head-ink" d="M733 424 L721 417 L721 431 Z"/></g>
+    <g data-at="3300"><rect class="panel" x="733" y="334" width="300" height="180"/><text class="body"><tspan x="757" y="410">Derive the prompt</tspan><tspan x="757" y="442">from the contract</tspan></text></g>
+    <g data-at="3700"><line x1="1067" y1="326" x2="1067" y2="526" stroke="#2A1A0E" stroke-width="2" stroke-dasharray="4 5"/><text class="lbl-s" x="1067" y="318" text-anchor="middle">FIRST OUTPUT</text><path class="arrow-ink" d="M1033 424 H1090"/><path class="head-ink" d="M1100 424 L1088 417 L1088 431 Z"/></g>
+    <g data-at="4000"><rect class="panel" x="1100" y="334" width="300" height="180"/><text class="body"><tspan x="1124" y="394">Pass rates measure</tspan><tspan x="1124" y="426">a criterion fixed</tspan><tspan x="1124" y="458">before any output</tspan></text></g>
+  </svg>
+  <p class="caption e3">Claude implements well against a complete specification and may quietly fill an incomplete one with something plausible. Completeness is your job.</p>
+  <aside class="notes"><p>If you write the prompt first and tune it until the output looks right, the contract becomes whatever the output happened to look like, and every later pass rate measures agreement with your own habituation. If you write the contract first, the criterion exists before the output does. The prompt is derived from the contract, not the other way around.</p><p>This isn't waterfall. A finding can reopen an earlier decision; when it does, record a new contract version and new tests, and any case that guided the redesign counts as development evidence from then on.</p><p class="why"><strong>Why this moves:</strong> both rows build in the same rhythm, so the only difference the audience tracks is where the “first output” marker falls. In the first row it lands before the criterion exists; in the second, after. That timing is the lesson, and a static frame flattens it into two lists.</p></aside>
+</section>
+
+<!-- 8 · Request vs check -->
+<section class="slide k-diagram" data-title="A request is a hope; a check is a gate" aria-label="Diagram: what the validator enforces from the prompt">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · A request is a hope, a check is a gate</p>
+  <h2 class="t-fig e1">The prompt states five obligations. The validator enforces four.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 470" role="img" aria-labelledby="c8t c8d">
+    <title id="c8t">The baseline request, line by line, against what the validator checks</title>
+    <desc id="c8d">The baseline request has five lines. The validator checks the four about the output: a JSON object with exactly two keys, a nonblank answer string, a nonempty list of identifiers from the supplied sources, and no text outside the object. It does not check the first line, answer the question using the supplied source material, which is marked not checked.</desc>
+    <rect class="panel" x="0" y="0" width="1400" height="330"/>
+    <text class="lbl" x="32" y="48">THE BASELINE REQUEST</text><text class="lbl" x="1120" y="48">VALIDATOR</text>
+    <line class="hair" x1="32" y1="66" x2="1368" y2="66"/>
+    <g class="mono" style="font-size:20px">
+      <text class="mono" style="font-size:20px" x="32" y="110">Answer the question using the supplied source material.</text>
+      <text class="mono" style="font-size:20px" x="32" y="158">Return a JSON object with exactly two keys: answer and sources.</text>
+      <text class="mono" style="font-size:20px" x="32" y="206">answer must be a nonblank string.</text>
+      <text class="mono" style="font-size:20px" x="32" y="254">sources must be a nonempty list of identifiers from the supplied sources.</text>
+      <text class="mono" style="font-size:20px" x="32" y="302">Do not add text outside the JSON object.</text>
+    </g>
+    <line x1="32" y1="118" x2="692" y2="118" stroke="#C8102E" stroke-width="2.5"/>
+    <text class="lbl-s redtext" x="1120" y="110">NOT CHECKED</text>
+    <g class="lbl-s"><text class="lbl-s" x="1120" y="158">CHECKED</text><text class="lbl-s" x="1120" y="206">CHECKED</text><text class="lbl-s" x="1120" y="254">CHECKED</text><text class="lbl-s" x="1120" y="302">CHECKED</text></g>
+    <text class="cardt" style="font-size:28px" x="0" y="392">The prompt requests behavior.</text>
+    <text class="body-s grey"><tspan x="0" y="428">A request can be ignored or misunderstood.</tspan><tspan x="0" y="456">“Always obey the schema” doesn't change that.</tspan></text>
+    <text class="cardt" style="font-size:28px" x="760" y="392">The validator checks the object.</text>
+    <text class="body-s grey" x="760" y="428">A definite acceptance rule, run after the response arrives.</text>
+  </svg>
+  <p class="caption e3">Chapter 1's point about the system prompt, one level up. The evidence intention in the first line is exactly what the color fixture slips past.</p>
+  <aside class="notes"><p>The baseline is a proposal for an experiment, not a proven improvement. It states an output contract and an evidence intention. The executable function enforces only the first: it knows which identifiers are allowed; it doesn't understand whether the answer follows from their contents. Make that asymmetry visible now, before a passing response encourages you to forget it.</p><p>Line 5 is enforced indirectly: surrounding text makes json.loads fail.</p></aside>
+</section>
+
+<!-- 9 · The gate -->
+<section class="slide k-diagram" data-title="The gate, written before anything runs" aria-label="Diagram: the eight parts of the gate">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · The gate</p>
+  <h2 class="t-fig e1">Eight decisions, dated before any response is inspected</h2>
+  <svg class="dg e2" viewBox="0 0 1400 610" role="img" aria-labelledby="c9t c9d">
+    <title id="c9t">The eight parts of the chapter's gate</title>
+    <desc id="c9d">Consumer, contract, evaluation set, evidence criterion, wrong versions, what failure looks like, pass condition, and what the experiment may claim. The wrong-versions card is highlighted: a keys-exist-only validator, one that accepts any known identifier, one with no nonblank check, and the well-formed wrong answer that no validator test catches.</desc>
+    <g transform="translate(0,0)"><rect class="panel" width="330" height="290"/><text class="lbl-s" x="24" y="44">CONSUMER</text><text class="body-s"><tspan x="24" y="86">One sentence naming the</tspan><tspan x="24" y="114">program that reads the</tspan><tspan x="24" y="142">answer and what it does</tspan><tspan x="24" y="170">with it. Note who decided</tspan><tspan x="24" y="198">each line.</tspan></text></g>
+    <g transform="translate(356.7,0)"><rect class="panel" width="330" height="290"/><text class="lbl-s" x="24" y="44">CONTRACT</text><text class="body-s"><tspan x="24" y="86">Exactly answer and</tspan><tspan x="24" y="114">sources. Nonblank string;</tspan><tspan x="24" y="142">nonempty list of known</tspan><tspan x="24" y="170">IDs. Text outside the</tspan><tspan x="24" y="198">object is a rejection.</tspan></text></g>
+    <g transform="translate(713.3,0)"><rect class="panel" width="330" height="290"/><text class="lbl-s" x="24" y="44">EVALUATION SET</text><text class="body-s"><tspan x="24" y="86">Five development and</tspan><tspan x="24" y="114">five held-out questions,</tspan><tspan x="24" y="142">dated before any response</tspan><tspan x="24" y="170">is inspected. Held-out</tspan><tspan x="24" y="198">stays sealed.</tspan></text></g>
+    <g transform="translate(1070,0)"><rect class="panel" width="330" height="290"/><text class="lbl-s" x="24" y="44">EVIDENCE CRITERION</text><text class="body-s"><tspan x="24" y="86">Per question, what</tspan><tspan x="24" y="114">“supported” means, plus</tspan><tspan x="24" y="142">a third outcome: cannot</tspan><tspan x="24" y="170">be reviewed. Fixed before</tspan><tspan x="24" y="198">you read any output.</tspan></text></g>
+    <g transform="translate(0,320)"><rect class="hot" width="330" height="290"/><text class="lbl-s redtext" x="24" y="44">WRONG VERSIONS</text><text class="body-s"><tspan x="24" y="86">Keys-exist-only; any</tspan><tspan x="24" y="114">known ID; no nonblank</tspan><tspan x="24" y="142">check; and the well-</tspan><tspan x="24" y="170">formed wrong answer no</tspan><tspan x="24" y="198">validator test catches.</tspan></text></g>
+    <g transform="translate(356.7,320)"><rect class="panel" width="330" height="290"/><text class="lbl-s" x="24" y="44">WHAT FAILURE LOOKS LIKE</text><text class="body-s"><tspan x="24" y="86">Per held-out question, an</tspan><tspan x="24" y="114">answer that would pass</tspan><tspan x="24" y="142">the validator and fail</tspan><tspan x="24" y="170">the evidence criterion,</tspan><tspan x="24" y="198">dated in advance.</tspan></text></g>
+    <g transform="translate(713.3,320)"><rect class="panel" width="330" height="290"/><text class="lbl-s" x="24" y="44">PASS CONDITION</text><text class="body-s"><tspan x="24" y="86">Every contract line has</tspan><tspan x="24" y="114">a test that fails if the</tspan><tspan x="24" y="142">line is deleted; lists</tspan><tspan x="24" y="170">dated; every held-out</tspan><tspan x="24" y="198">case has its sentence.</tspan></text></g>
+    <g transform="translate(1070,320)"><rect class="panel" width="330" height="290"/><text class="lbl-s" x="24" y="44">WHAT IT MAY CLAIM</text><text class="body-s"><tspan x="24" y="86">Acceptance of recorded</tspan><tspan x="24" y="114">responses by a stated</tspan><tspan x="24" y="142">validator, and a separate</tspan><tspan x="24" y="170">support judgment on the</tspan><tspan x="24" y="198">claims you reviewed.</tspan></text></g>
+  </svg>
+  <p class="caption e3">If you can't write the failure sentence for a held-out question, you don't yet know what you're checking for.</p>
+  <aside class="notes"><p>Claude can sharpen the gate: ask it for the malformed input your list lacks, or the contract line your tests don't defend. It can't write the gate for you without defeating its purpose. A criterion drafted after the outputs arrive is a description of the outputs.</p><p>Computational Skepticism for AI's version: record pass, fail or unknown against a criterion fixed before you read the output.</p></aside>
+</section>
+<!-- 10 · Exact keys is a choice -->
+<section class="slide k-diagram" data-title="Exactly two keys is a choice made for a consumer" aria-label="Diagram: the exact-keys trade-off">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · A choice a schema can't make for you</p>
+  <h2 class="t-fig e1">“Exactly two keys” protects one consumer and obstructs another</h2>
+  <svg class="dg e2" viewBox="0 0 1400 520" role="img" aria-labelledby="c10t c10d">
+    <title id="c10t">One response with an extra key, judged for two hypothetical consumers</title>
+    <desc id="c10d">A response with answer, sources and an extra confidence key fails the exact-key rule. For a hypothetical consumer that assumes a fixed shape, the rule is protective because unexpected additions become visible. For a hypothetical exploratory analysis that wants extensible metadata, the same rule is an obstacle. The trade-off is strict predictability against accepting some useful objects.</desc>
+    <rect class="panel-q" x="0" y="0" width="1400" height="120"/>
+    <text class="lbl-s" x="32" y="40">RESPONSE</text>
+    <text class="mono" style="font-size:22px" x="32" y="86">{"answer": "The color is blue.", "sources": ["s1"], "confidence": 0.9}</text>
+    <text class="lbl-s" x="1200" y="40">VALIDATE()</text><text class="val" x="1200" y="88">False</text>
+    <rect class="panel" x="0" y="160" width="660" height="250"/><rect class="panel" x="740" y="160" width="660" height="250"/>
+    <text class="lbl" x="36" y="210">HYPOTHETICAL: A FIXED-SHAPE CONSUMER</text>
+    <text class="col" x="36" y="264">The rule is protective</text>
+    <text class="body-s"><tspan x="36" y="322">Unexpected additions become visible instead of</tspan><tspan x="36" y="352">being silently ignored downstream.</tspan></text>
+    <text class="lbl" x="776" y="210">HYPOTHETICAL: AN EXPLORATORY ANALYSIS</text>
+    <text class="col" x="776" y="264">The rule is an obstacle</text>
+    <text class="body-s"><tspan x="776" y="322">It wanted extensible metadata, and a reasonable</tspan><tspan x="776" y="352">confidence field now fails the whole object.</tspan></text>
+    <text class="body" x="0" y="470">Strict predictability against accepting some useful objects. Neither is good or bad until you name the downstream job.</text>
+    <text class="body-s grey" x="0" y="506">Who decides: the person who owns the consumer, recorded in the gate. Not the length of a teaching function.</text>
+  </svg>
+  <p class="caption e3">Both consumers are hypothetical. The exercise doesn't establish a universal schema policy.</p>
+  <aside class="notes"><p>A response containing answer, sources and confidence fails this validator even if all three values look reasonable. Choose your contract for your consumer, not because a short teaching function happened to choose one. Assessment 2 asks students to argue both sides and name who decides.</p></aside>
+</section>
+
+<!-- 11 · Same green -->
+<section class="slide k-chart" data-title="The same green for a false claim, a refusal, and a true answer" aria-label="Chart: three different answers, one verdict">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · What the green can't distinguish</p>
+  <h2 class="t-fig e1">A false claim, a refusal, and a true answer all get the same green</h2>
+  <svg class="chart" data-viz="samegreen" viewBox="0 0 1480 600" role="img" aria-labelledby="v11t v11d">
+    <title id="v11t">Three semantically different responses that the validator accepts identically</title>
+    <desc id="v11d">Three responses all cite s1 and are well formed: the fixture says red; the sources do not say; the fixture says blue. The validator returns True for all three. A reviewer holding s1, which says the color is blue, finds the first contradicted, the second a refusal whose honesty depends on whether the sources answer the question, and the third supported. The contract has no field for insufficient evidence, and adding one would fail the exact-key rule.</desc>
+  </svg>
+  <p class="caption e3">Constructed responses. Verdicts computed in the browser by a port of the reference validator; checked against Python 3.12.3.</p>
+  <aside class="notes"><p>You may want the prompt to say what to do when the sources don't answer the question. That exposes a limit: the reference requires a nonblank answer and a nonempty source list and has no field for insufficient evidence. It accepts “The sources do not say.” exactly as it accepted the false claim. Adding a status field won't help, because the validator rejects the extra key.</p><p>Whether a refusal is an acceptable answer, and how the consumer sees it, is an interface decision. “Be accurate” in the prompt doesn't supply a refusal state. Assessment 10 asks students to design one, as a separate version.</p><p class="why"><strong>Why this moves:</strong> the three verdicts arrive first and look identical; the review row arrives after and splits them three ways. The sequence makes the validator's output visibly constant across meaning.</p></aside>
+</section>
+
+<!-- 12 · Section -->
+<section class="slide k-section" data-title="What each line of the validator promises" aria-label="Section: the validator">
+  <p class="eyebrow e1">The validator</p>
+  <h2 class="t-section e1">What each line promises</h2>
+  <p class="sub-section e2">A pass is only as meaningful as your ability to list what it checked.</p>
+  <aside class="notes"><p>The decision this section informs is a reading decision: when the function says True, which obligations is it vouching for?</p></aside>
+</section>
+
+<!-- 13 · Annotated validator -->
+<section class="slide k-diagram" data-title="Eight obligations in eight lines" aria-label="Diagram: the validator annotated">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · Read it with the list in hand</p>
+  <h2 class="t-fig e1">Eight obligations. Five have no lesson test behind them.</h2>
+  <svg class="dg" viewBox="0 0 1400 600" role="img" aria-labelledby="c13t c13d" data-reveal>
+    <title id="c13t">The reference validator with each condition labeled as an obligation</title>
+    <desc id="c13d">The validator parses JSON, then checks that the value is an object, has exactly the keys answer and sources, has a string answer, a nonblank answer, a list of sources, a nonempty list, and every entry a known string. Parsing, exact keys and the answer type are defended by lesson tests. The object check, nonblank answer, list type, nonempty list and every-entry rule are not: deleting any one of them leaves all six lesson tests passing.</desc>
+    <rect class="panel-q" x="0" y="0" width="840" height="600"/>
+    <g data-at="0">
+      <text class="mono pre" style="font-size:19px" x="24" y="44">def validate(text, source_ids):</text>
+      <text class="mono pre" style="font-size:19px" x="24" y="84">    try:</text>
+      <text class="mono pre" style="font-size:19px" x="24" y="124">        data = json.loads(text)</text>
+      <text class="mono pre" style="font-size:19px" x="24" y="164">    except (ValueError, TypeError):</text>
+      <text class="mono pre" style="font-size:19px" x="24" y="204">        return False</text>
+      <text class="mono pre" style="font-size:19px" x="24" y="244">    return (isinstance(data, dict)</text>
+      <text class="mono pre" style="font-size:19px" x="24" y="284">        and set(data) == {"answer", "sources"}</text>
+      <text class="mono pre" style="font-size:19px" x="24" y="324">        and isinstance(data["answer"], str)</text>
+      <text class="mono pre" style="font-size:19px" x="24" y="364">        and bool(data["answer"].strip())</text>
+      <text class="mono pre" style="font-size:19px" x="24" y="404">        and isinstance(data["sources"], list)</text>
+      <text class="mono pre" style="font-size:19px" x="24" y="444">        and bool(data["sources"])</text>
+      <text class="mono pre" style="font-size:19px" x="24" y="484">        and all(isinstance(s, str) and s in source_ids</text>
+      <text class="mono pre" style="font-size:19px" x="24" y="524">                for s in data["sources"]))</text>
+    </g>
+    <g data-at="500"><text class="body-s" x="880" y="124">1  Parses as JSON</text><text class="lbl-s" x="1250" y="124">DEFENDED</text></g>
+    <g data-at="750"><text class="body-s" x="880" y="244">2  Is an object</text><text class="lbl-s redtext" x="1250" y="244">NOT DEFENDED</text></g>
+    <g data-at="1000"><text class="body-s" x="880" y="284">3  Exactly two keys</text><text class="lbl-s" x="1250" y="284">DEFENDED</text></g>
+    <g data-at="1250"><text class="body-s" x="880" y="324">4  Answer is a string</text><text class="lbl-s" x="1250" y="324">DEFENDED</text></g>
+    <g data-at="1500"><text class="body-s" x="880" y="364">5  Answer is nonblank</text><text class="lbl-s redtext" x="1250" y="364">NOT DEFENDED</text></g>
+    <g data-at="1750"><text class="body-s" x="880" y="404">6  Sources is a list</text><text class="lbl-s redtext" x="1250" y="404">NOT DEFENDED</text></g>
+    <g data-at="2000"><text class="body-s" x="880" y="444">7  Sources is nonempty</text><text class="lbl-s redtext" x="1250" y="444">NOT DEFENDED</text></g>
+    <g data-at="2250"><text class="body-s" x="880" y="484">8  Every entry known</text><text class="lbl-s redtext" x="1250" y="484">NOT DEFENDED</text></g>
+    <g data-at="2700"><text class="body-s grey" x="880" y="564">Every rejection collapses into False.</text><text class="body-s grey" x="880" y="590">No diagnosis, by design.</text></g>
+  </svg>
+  <p class="caption e3">“Defended” means deleting the line makes at least one of the six lesson tests fail. Next slide: the deletions, run.</p>
+  <aside class="notes"><p>The order avoids treating every parsed value as if it were already the object we wanted: parse first, then shape, then keys, then values. The answer must be a string; the integer 1 fails even though a human could display it. strip() makes a whitespace-only answer fail. The word every matters: one valid identifier can't compensate for an invalid one.</p><p>The Boolean is a simplification worth judging: convenient for a pass rate, useless for repair. For each failing fixture, stop at the first relevant boundary and name it.</p><p class="flag">The chapter says three lines are undefended (the all→any, nonblank and nonempty edits). Running the deletions against a reconstruction of the six tests finds two more: the object check and the list check. Confirm against the real test file before publication.</p><p class="why"><strong>Why this moves:</strong> the labels arrive in the order the function evaluates, so the audience reads the validator as a sequence of gates, and the red tags accumulate into the slide's claim instead of being stated up front.</p></aside>
+</section>
+
+<!-- 14 · Mutants -->
+<section class="slide k-chart" data-title="Six passing tests, five broken validators" aria-label="Chart: mutation testing the validator">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · What “the tests pass” means</p>
+  <h2 class="t-fig e1">All six lesson tests pass for five different broken validators</h2>
+  <svg class="chart" data-viz="mutants" viewBox="0 0 1480 600" role="img" aria-labelledby="v14t v14d">
+    <title id="v14t">Six lesson tests and five targeted tests run against the reference and five mutants</title>
+    <desc id="v14d">Columns: the reference validator, and mutants that change all to any, delete the nonblank check, delete the nonempty check, delete the object check, and delete the list check. The six lesson tests pass for all six columns. Five targeted tests each fail exactly one mutant: a mix of known and unknown sources, a whitespace answer, an empty source list, a JSON list, and sources given as an object.</desc>
+  </svg>
+  <p class="caption e3">Recorded results from running each mutant in Python 3.12.3. The six lesson tests are reconstructed from the chapter's description.</p>
+  <aside class="notes"><p>Predict, then check: in a scratch copy, change all to any and rerun the six tests. Then delete the nonblank check, and separately the nonempty check. All six still pass. This is the practical meaning of “the tests pass”: they pass for the behaviors they exercise.</p><p>The two extra mutants are worth a minute. Without the object check, the JSON list ["answer", "sources"] makes the validator raise TypeError instead of returning False. Without the list check, sources given as {"s1": true} is accepted, because iterating a dict yields its keys.</p><p>Each added test is chosen by reason, not as another happy-path example. Students should state the defect it exposes and a different defect that could survive it.</p><p class="why"><strong>Why this moves:</strong> the six lesson rows fill green across every column before the outline appears, so the audience experiences the false reassurance first. The targeted rows then land on the diagonal, one kill each.</p></aside>
+</section>
+
+<!-- 15 · Address not argument -->
+<section class="slide k-chart" data-title="A source identifier is an address, not an argument" aria-label="Animated diagram: membership versus support">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · An address, not an argument</p>
+  <h2 class="t-fig e1">The validator receives the address. It never receives the sentence.</h2>
+  <svg class="chart" data-viz="address" viewBox="0 0 1480 600" role="img" aria-labelledby="v15t v15d">
+    <title id="v15t">What the validator and the reviewer each receive</title>
+    <desc id="v15d">The validator receives the response text and the allowed identifier set containing s1, and returns True: the address exists. The source sentence, the color is blue, is never passed into the validator. A reviewer who receives both the response and the source sentence finds the claim contradicted. Membership in a registry and support for a proposition are different relations.</desc>
+  </svg>
+  <p class="caption e3">Conceptual illustration of the reference validator's inputs. Figure 2.1 in the chapter.</p>
+  <aside class="notes"><p>The validator receives {"s1"}. It doesn't receive “The color is blue.” That design lets it reject an invented address like “missing,” but it can't decide whether the words attached to s1 support the answer.</p><p>The validator isn't broken. It succeeds at enforcing its stated structural and identifier contract. It fails only if someone misrepresents that contract as a complete evidence check. The address stays useful: it gives the reviewer somewhere to look.</p><p class="why"><strong>Why this moves:</strong> the validator's inputs arrive one by one and it returns True; then the arrow that would carry the sentence appears and is visibly cut. The audience sees the missing input as an absence, then sees where it does arrive.</p></aside>
+</section>
+
+<!-- 16 · Who answers -->
+<section class="slide k-text" data-title="Who answers the second question?" aria-label="Who answers the second question?">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 2 · Who reviews support</p><h2 class="t-text">Does the source support this claim? Someone other than the producer has to ask.</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">Claude can lay the claim beside the source, and for a case this small you can verify the comparison at a glance.</li>
+    <li class="e2">If the system that produced the answer is the only reviewer of its support, <strong>you have the first opinion run twice</strong>.</li>
+    <li class="e3">Ask for a short justification with cited evidence, not hidden chain-of-thought. An articulate rationale is still output to evaluate.</li>
+  </ul>
+  <aside class="notes"><p>Give each component a named responsibility. The validator owns structural acceptance. The evidence review owns a support judgment within a stated scope. The experiment report owns the record of what was tested. A single confident sentence shouldn't impersonate all three.</p></aside>
+</section>
+
+<!-- 17 · Section -->
+<section class="slide k-section" data-title="Evaluation another person can audit" aria-label="Section: the experiment">
+  <p class="eyebrow e1">The experiment</p>
+  <h2 class="t-section e1">Evaluation another person can audit</h2>
+  <p class="sub-section e2">A pass rate is a fraction with a denominator, a selection process, and a scope. Report all three.</p>
+  <aside class="notes"><p>The three cases were constructed to expose three boundaries. They aren't a random sample of Claude's behavior, and no model was called. One-third describes acceptance of this fixture set by this validator. It estimates nothing about how often a real service will make these mistakes.</p></aside>
+</section>
+
+<!-- 18 · Compression -->
+<section class="slide k-chart" data-title="A pass rate compresses three stories into one number" aria-label="Animated chart: what a pass rate leaves out">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · What a pass rate leaves out</p>
+  <h2 class="t-fig e1">One-third compresses three different stories into one number</h2>
+  <svg class="chart" data-viz="compress" viewBox="0 0 1480 600" role="img" aria-labelledby="v18t v18d">
+    <title id="v18t">Three response outcomes compressed into a pass rate and then reported in two columns</title>
+    <desc id="v18d">Three outcomes, a parse failure that needs a format repair, an unknown source that needs a citation repair, and an accepted answer that a reviewer found contradicted, converge into a single pass rate of one in three, 0.333, which keeps none of the categories. Reported instead in two columns: format, one of three accepted; support, of one accepted answer, none supported and one contradicted, with two that cannot be reviewed.</desc>
+  </svg>
+  <p class="caption e3">Constructed fixtures. pass_rate([]) raises rather than returning 0 or 1, so an empty experiment can't masquerade as a result.</p>
+  <aside class="notes"><p>The rate compresses different failures into one total: a non-JSON response and an unknown identifier both contribute zero, yet their repairs differ. It weights every response equally, which is simple and transparent, not a discovered fact that every case matters equally. And a format pass doesn't establish completeness: a nonblank answer can be short, irrelevant or evasive.</p><p>Don't invent one numeric evidence score to make the table symmetrical. “Format accepted, evidence contradicted” isn't an inconsistent report; it's the expected report for the third row.</p><p class="why"><strong>Why this moves:</strong> the three stories visibly converge into a number that carries none of their labels, then the number is unfolded into two columns. Watching the compression and the unfolding is the argument for keeping both.</p></aside>
+</section>
+<!-- 19 · Held-out -->
+<section class="slide k-chart" data-title="Once a held-out case guides a choice, it is development evidence" aria-label="Animated chart: development and held-out cases">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · A prompt revision is a hypothesis</p>
+  <h2 class="t-fig e1">Look at a held-out case while revising, and it becomes development evidence</h2>
+  <svg class="chart" data-viz="heldout" viewBox="0 0 1480 600" role="img" aria-labelledby="v19t v19d">
+    <title id="v19t">Five development and five held-out questions across three prompt revisions</title>
+    <desc id="v19d">Three prompt revisions draw on the five development questions. During revision two, one held-out question, Q8, is inspected. It moves into the development set and is relabeled as development evidence, leaving four untouched held-out questions. The record notes the change; another untouched check would need a new evaluation.</desc>
+  </svg>
+  <p class="caption e3">Conceptual illustration of the lesson's design: five development and five held-out questions, a classroom size, not a reliability claim.</p>
+  <aside class="notes"><p>Development questions are available while you revise; preserve their failures rather than showing only the final success. Held-out questions are reserved before you inspect results. Once a held-out case has guided a choice, its role has changed. That's not a moral failing; it's bookkeeping. Record the change, and if you need another untouched check, design a new evaluation instead of relabeling the old one.</p><p>Specify the evidence criterion before you see which prompt performs better, or you may tighten or relax what a pass means to favor the output you prefer.</p><p class="why"><strong>Why this moves:</strong> the inspected card physically crosses into the development bin and changes its label, so a change of status reads as an event with a moment you can point to in the log.</p></aside>
+</section>
+
+<!-- 20 · One feature -->
+<section class="slide k-diagram" data-title="Change one identifiable feature" aria-label="Diagram: confounded and controlled revisions">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · A controlled comparison</p>
+  <h2 class="t-fig e1">Change one feature you can name, and record everything else</h2>
+  <svg class="dg e2" viewBox="0 0 1400 540" role="img" aria-labelledby="c20t c20d">
+    <title id="c20t">A confounded revision and a controlled revision</title>
+    <desc id="c20d">A confounded revision, highlighted, simultaneously adds examples, changes the task, alters the source material, introduces a persona and simplifies the questions, so any difference is hard to attribute. A controlled revision adds two worked examples, records everything else as unchanged, and makes a testable prediction that the examples fix the object shape. A note states that a persona is a hypothesis to test: it adds no passage and changes none of the validator's checks.</desc>
+    <rect class="hot" x="0" y="0" width="660" height="400"/><rect class="panel" x="740" y="0" width="660" height="400"/>
+    <text class="lbl redtext" x="36" y="52">CONFOUNDED REVISION</text>
+    <g fill="#C8102E"><rect x="36" y="104" width="8" height="8"/><rect x="36" y="148" width="8" height="8"/><rect x="36" y="192" width="8" height="8"/><rect x="36" y="236" width="8" height="8"/><rect x="36" y="280" width="8" height="8"/></g>
+    <text class="body"><tspan x="60" y="116">Add examples</tspan><tspan x="60" y="160">Change the task</tspan><tspan x="60" y="204">Alter the source material</tspan><tspan x="60" y="248">Introduce a persona</tspan><tspan x="60" y="292">Simplify the questions</tspan></text>
+    <text class="body-s" x="36" y="364">Any observed difference is hard to attribute.</text>
+    <text class="lbl" x="776" y="52">CONTROLLED REVISION</text>
+    <g fill="#2A1A0E"><rect x="776" y="104" width="8" height="8"/></g>
+    <text class="body" x="800" y="116">Add two worked examples</text>
+    <text class="body-s grey"><tspan x="800" y="160">Task, sources, questions and wording:</tspan><tspan x="800" y="188">recorded and unchanged</tspan></text>
+    <text class="lbl-s" x="776" y="256">PREDICTION, WRITTEN FIRST</text>
+    <text class="body-s"><tspan x="776" y="290">The baseline misses the object shape;</tspan><tspan x="776" y="318">examples should fix that failure.</tspan></text>
+    <text class="body-s" x="776" y="364">A testable proposal, not a result.</text>
+    <text class="cardt" style="font-size:28px" x="0" y="462">A persona is a hypothesis to test.</text>
+    <text class="body-s grey" x="0" y="500">“You are an expert” adds no passage to the sources and changes none of the validator's checks.</text>
+  </svg>
+  <p class="caption e3">A controlled comparison doesn't pretend the world is fixed. It records what changed and limits the explanation to what that design supports.</p>
+  <aside class="notes"><p>Predict a specific failure the revision might address. Perhaps the baseline doesn't produce the required object shape, and you hypothesize that examples will help. That's a testable proposal, not a result because adding examples sounds like established practice. If a persona helps on your cases, describe the observed difference and conditions; don't let the role label certify the answer before the evidence review begins.</p></aside>
+</section>
+
+<!-- 21 · Four things separate -->
+<section class="slide k-diagram" data-title="Keep four things visibly separate" aria-label="Diagram: four records">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · Provenance</p>
+  <h2 class="t-fig e1">Four records that must never be merged</h2>
+  <svg class="dg e2" viewBox="0 0 1400 470" role="img" aria-labelledby="c21t c21d">
+    <title id="c21t">Proposed prompt, returned text, acceptance result and evidence judgment</title>
+    <desc id="c21d">Four columns. The proposed prompt is written by you and goes wrong when it is reported as a tested result. The returned text is written by Claude and goes wrong when it is repaired before it is scored. The acceptance result is computed by the validator and goes wrong when it is read as accuracy. The evidence judgment, highlighted, is made by you against the source and goes wrong when an automated pass replaces it.</desc>
+    <g transform="translate(0,0)"><rect class="panel" width="320" height="470"/><text class="lbl-s" x="24" y="48">RECORD 1</text>
+      <text class="col" style="font-size:28px"><tspan x="24" y="96">The proposed</tspan><tspan x="24" y="132">prompt</tspan></text>
+      <text class="lbl-s" x="24" y="196">PRODUCED BY</text><text class="body-s" x="24" y="228">You, or Claude drafting</text>
+      <text class="lbl-s" x="24" y="300">GOES WRONG WHEN</text><text class="body-s"><tspan x="24" y="332">A plan is reported as</tspan><tspan x="24" y="360">a completed result</tspan></text></g>
+    <g transform="translate(360,0)"><rect class="panel" width="320" height="470"/><text class="lbl-s" x="24" y="48">RECORD 2</text>
+      <text class="col" style="font-size:28px"><tspan x="24" y="96">The returned</tspan><tspan x="24" y="132">text</tspan></text>
+      <text class="lbl-s" x="24" y="196">PRODUCED BY</text><text class="body-s" x="24" y="228">Claude, verbatim</text>
+      <text class="lbl-s" x="24" y="300">GOES WRONG WHEN</text><text class="body-s"><tspan x="24" y="332">It is repaired before</tspan><tspan x="24" y="360">it is scored</tspan></text></g>
+    <g transform="translate(720,0)"><rect class="panel" width="320" height="470"/><text class="lbl-s" x="24" y="48">RECORD 3</text>
+      <text class="col" style="font-size:28px"><tspan x="24" y="96">The acceptance</tspan><tspan x="24" y="132">result</tspan></text>
+      <text class="lbl-s" x="24" y="196">PRODUCED BY</text><text class="body-s" x="24" y="228">Your validator</text>
+      <text class="lbl-s" x="24" y="300">GOES WRONG WHEN</text><text class="body-s"><tspan x="24" y="332">A format rate is read</tspan><tspan x="24" y="360">as an accuracy</tspan></text></g>
+    <g transform="translate(1080,0)"><rect class="hot" width="320" height="470"/><text class="lbl-s redtext" x="24" y="48">RECORD 4</text>
+      <text class="col" style="font-size:28px"><tspan x="24" y="96">The evidence</tspan><tspan x="24" y="132">judgment</tspan></text>
+      <text class="lbl-s" x="24" y="196">PRODUCED BY</text><text class="body-s" x="24" y="228">You, against the source</text>
+      <text class="lbl-s" x="24" y="300">GOES WRONG WHEN</text><text class="body-s"><tspan x="24" y="332">An automated pass</tspan><tspan x="24" y="360">silently replaces it</tspan></text></g>
+  </svg>
+  <p class="caption e3">If you haven't run the comparison, the artifact says “proposed experiment.” A complete-looking results table with invented outputs is worse than an honest plan.</p>
+  <aside class="notes"><p>Claude Code can organize the experiment, run your local validator, draft candidate prompts, and challenge your interpretation. Keep these four visibly separate. Preserve the exact prompts, source materials, interface, model label and date for any real run; a fixture evaluation demonstrates validator behavior, a recorded model experiment examines returned outputs, and the two must stay distinguishable.</p></aside>
+</section>
+
+<!-- 22 · Don't repair the observation away -->
+<section class="slide k-chart" data-title="Don't repair the observation away" aria-label="Chart: original and repaired responses">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · Ship it</p>
+  <h2 class="t-fig e1">Score what arrived. A repair is a separate, recorded transformation.</h2>
+  <svg class="chart" data-viz="repair" viewBox="0 0 1480 600" role="img" aria-labelledby="v22t v22d">
+    <title id="v22t">A response wrapped in a code fence, and its repaired copy</title>
+    <desc id="v22d">The recorded response arrives wrapped in a Markdown code fence and fails validation because the fence breaks JSON parsing. A repaired copy with the fence removed passes. Both rows are kept, the repair is labeled as a transformation with who made it, and the experiment scores the original. Scoring only the repaired copy would answer a different question.</desc>
+  </svg>
+  <p class="caption e3">Constructed example. Verdicts computed in the browser by the validator port; Python gives the same results.</p>
+  <aside class="notes"><p>If Claude produces surrounding prose or a code fence that makes the strict contract fail, don't strip it and score the repaired string as though it arrived that way. Record the original and the repaired version with their roles separated. If Claude helped with the repair, record that as a transformation, not as part of the original run. Whether your consumer should tolerate a fence is a contract decision you made in the gate, not a convenience granted after the fact.</p><p class="why"><strong>Why this moves:</strong> the repaired row appears beneath the original instead of replacing it, which is the behavior the slide asks students to copy.</p></aside>
+</section>
+
+<!-- 23 · Sign-off -->
+<section class="slide k-diagram" data-title="The sign-off, and verbs that match the record" aria-label="Diagram: the sign-off">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · The sign-off</p>
+  <h2 class="t-fig e1">Choose verbs that match the record</h2>
+  <svg class="dg e2" viewBox="0 0 1400 640" role="img" aria-labelledby="c23t c23d">
+    <title id="c23t">The prompt-experiment sign-off and the verbs it may use</title>
+    <desc id="c23d">Checked: validator decisions on N recorded responses, and a claim-by-claim support review of M accepted answers. How: validator tests written before reading the reference, support review by hand, and which parts Claude helped with. Not checked, highlighted: held-out cases tuned against, claims not reviewed, prompt wordings not tried, other models, dates or interfaces. Not claiming: that the format rate measures accuracy or that the revision is better in general. Verbs: the rate was computed, the decisions recorded, support reviewed for the claims reviewed, and nothing established beyond that.</desc>
+    <text class="fn" x="0" y="44">Checked</text>
+    <text class="body-s"><tspan x="290" y="34">validate() decisions on N recorded responses (name the cases);</tspan><tspan x="290" y="62">claim-by-claim support review of M accepted answers</tspan></text>
+    <line class="hair" x1="0" y1="84" x2="1400" y2="84"/>
+    <text class="fn" x="0" y="128">How</text>
+    <text class="body-s"><tspan x="290" y="118">Validator tests I wrote before reading the reference; support review</tspan><tspan x="290" y="146">by hand against the source text; Claude's help on (say which parts)</tspan></text>
+    <rect class="hot" x="0" y="170" width="1400" height="112"/>
+    <text class="fn" x="24" y="232">Not checked</text>
+    <text class="body-s"><tspan x="290" y="212">Held-out cases I tuned against; claims in answers I didn't review;</tspan><tspan x="290" y="240">prompt wordings I didn't try; any other model, date, or interface</tspan></text>
+    <text class="lbl-s redtext"><tspan x="1060" y="216">THE LINE AN AI-WRITTEN</tspan><tspan x="1060" y="242">SIGN-OFF NEVER INCLUDES</tspan></text>
+    <text class="fn" x="0" y="336">Not claiming</text>
+    <text class="body-s"><tspan x="290" y="326">That the format pass rate measures accuracy, that the revision is better</tspan><tspan x="290" y="354">in general, or that an accepted answer I didn't review is supported</tspan></text>
+    <line class="hair" x1="0" y1="378" x2="1400" y2="378"/>
+    <text class="fn" x="0" y="420">Signed or withheld</text>
+    <text class="body-s" x="290" y="420">Name and date. If the support review is unfinished, write pending.</text>
+    <line class="ink-line" x1="0" y1="466" x2="1400" y2="466" style="stroke-width:1.5"/>
+    <text class="lbl-s" x="0" y="500">THE VERBS THIS RECORD EARNS</text>
+    <g transform="translate(0,520)"><text class="fn" x="0" y="34">computed</text><text class="body-s grey" x="0" y="70">the rate</text></g>
+    <g transform="translate(350,520)"><text class="fn" x="0" y="34">recorded</text><text class="body-s grey" x="0" y="70">the decisions</text></g>
+    <g transform="translate(700,520)"><text class="fn" x="0" y="34">reviewed</text><text class="body-s grey" x="0" y="70">support, for the claims reviewed</text></g>
+    <g transform="translate(1050,520)"><text class="fn" x="0" y="34" style="fill:#C8102E">established</text><text class="body-s grey" x="0" y="70">nothing beyond that</text></g>
+  </svg>
+  <p class="caption e3">A report can be incomplete and honest. It becomes misleading when a missing review is replaced with an automated pass.</p>
+  <aside class="notes"><p>Claude can draft these words in seconds and the draft will be fluent, so write them from your record. If the support review is unfinished, write pending; withholding your name is an honest result.</p></aside>
+</section>
+
+<!-- 24 · Driver's seat -->
+<section class="slide k-diagram" data-title="The driver's seat: what counts as acceptable" aria-label="Diagram: the driver's seat">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 2 · The driver's seat</p>
+  <h2 class="t-fig e1">The validator enforces a decision once it's made. It can't make it.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 600" role="img" aria-labelledby="c24t c24d">
+    <title id="c24t">Five tasks split between Claude and you</title>
+    <desc id="c24d">Saying what the consumer needs and what acceptable means, highlighted: Claude challenges the contract; you decide first and record who decided each line, because the consumer, the stakes and who bears a wrong accept are outside the files Claude sees. Implementing the validator: Claude implements it and proposes wrong versions; you build your baseline first. Drafting prompts and tabulating: Claude drafts and tabulates; you choose the one feature that changes and fix the case lists first. Judging support: Claude lays the claim beside the source; you make the call. Saying what the rate supports: Claude flags overclaims; you choose the verb and sign.</desc>
+    <text class="lbl-s" x="0" y="30">TASK</text><text class="lbl-s" x="380" y="30">CLAUDE SHOULD</text><text class="lbl-s" x="720" y="30">YOU SHOULD</text><text class="lbl-s" x="1060" y="30">WHY IT STAYS WITH YOU</text>
+    <line class="ink-line" x1="0" y1="48" x2="1400" y2="48" style="stroke-width:1.5"/>
+    <rect class="hot" x="0" y="56" width="1400" height="100"/>
+    <g class="body-s">
+      <text><tspan x="16" y="96">Say what acceptable</tspan><tspan x="16" y="124">means for this consumer</tspan></text>
+      <text><tspan x="380" y="96">Find an input it admits</tspan><tspan x="380" y="124">that the consumer can't use</tspan></text>
+      <text><tspan x="720" y="96">Decide first; record who</tspan><tspan x="720" y="124">decided each line</tspan></text>
+      <text><tspan x="1060" y="96">The stakes and who bears a</tspan><tspan x="1060" y="124">wrong accept aren't in its files</tspan></text>
+      <text><tspan x="0" y="200">Implement the validator</tspan></text>
+      <text><tspan x="380" y="200">Implement it fast; propose</tspan><tspan x="380" y="228">bad inputs, wrong versions</tspan></text>
+      <text><tspan x="720" y="200">Build your baseline first,</tspan><tspan x="720" y="228">then test its version</tspan></text>
+      <text><tspan x="1060" y="200">You can't audit a rule</tspan><tspan x="1060" y="228">you never wrote</tspan></text>
+      <text><tspan x="0" y="304">Draft prompts and</tspan><tspan x="0" y="332">tabulate pass rates</tspan></text>
+      <text><tspan x="380" y="304">Draft variants, run the</tspan><tspan x="380" y="332">validator, tabulate</tspan></text>
+      <text><tspan x="720" y="304">Choose the one change; fix</tspan><tspan x="720" y="332">both case lists before looking</tspan></text>
+      <text><tspan x="1060" y="304">The split is a promise only</tspan><tspan x="1060" y="332">you can keep</tspan></text>
+      <text><tspan x="0" y="408">Judge whether an answer</tspan><tspan x="0" y="436">is supported</tspan></text>
+      <text><tspan x="380" y="408">Lay the claim beside the</tspan><tspan x="380" y="436">source; propose a verdict</tspan></text>
+      <text><tspan x="720" y="408">Make the call, claim by</tspan><tspan x="720" y="436">claim, against the source</tspan></text>
+      <text><tspan x="1060" y="408">The generator's check is the</tspan><tspan x="1060" y="436">first opinion run twice</tspan></text>
+      <text><tspan x="0" y="512">Say what the pass rate</tspan><tspan x="0" y="540">supports</tspan></text>
+      <text><tspan x="380" y="512">Flag an overclaim</tspan></text>
+      <text><tspan x="720" y="512">Choose the verb; sign</tspan><tspan x="720" y="540">or withhold</tspan></text>
+      <text><tspan x="1060" y="512">Your name is on</tspan><tspan x="1060" y="540">the claim</tspan></text>
+    </g>
+    <g><line class="hair" x1="0" y1="260" x2="1400" y2="260"/><line class="hair" x1="0" y1="364" x2="1400" y2="364"/><line class="hair" x1="0" y1="468" x2="1400" y2="468"/><line class="hair" x1="0" y1="572" x2="1400" y2="572"/></g>
+  </svg>
+  <p class="caption e3">Extra keys, refusals, one good citation beside one bad claim, equal weighting: every consequential setting was a judgment no field could hold.</p>
+  <aside class="notes"><p>Claude can lay out the options and the consequences of each, quickly. What it lacks, in this task, is the consumer, the stakes, and a person who bears the cost of a wrongly accepted answer, and none of that is in the files it reads unless you put it there. That's why the first row belongs to you. Record one task you delegated and one judgment you kept, with the transcript line or edit that shows each.</p></aside>
+</section>
+
+<!-- 25 · Rewording -->
+<section class="slide k-text" data-title="Does the result survive rewording?" aria-label="Computational skepticism: prompt sensitivity">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 2 · Computational Skepticism</p><h2 class="t-text">Does the result survive a rewording that keeps the task the same?</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">“List the key points of this document” and “What are the main takeaways from this document?” ask for the same thing. Stability under that rephrase is the property to test.</li>
+    <li class="e2">Before running, state the invariance you require: tone and organization may vary; an altered fact or an omitted constraint may not.</li>
+    <li class="e3">Compare format, claim content and support in separate columns, and <strong>notice which column moved</strong>.</li>
+  </ul>
+  <aside class="notes"><p>From the companion's robustness chapter (Prompt sensitivity). What carries over between domains is the diagnostic question, not one shared attack mechanism, and this exercise proves no broad theory of model understanding. If you use the paraphrases to revise the prompt, they've become development evidence. Assessment 11 is the practice version.</p></aside>
+</section>
+
+<!-- 26 · Synthesis -->
+<section class="slide k-text" data-title="What you can now inspect" aria-label="Synthesis">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 2 · What you can now inspect</p><h2 class="t-text">Keep the structural check. Name its scope. Add the review the task needs.</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">You can name the job of every condition in the validator, say which ones the tests defend, and locate the rule that rejected any response.</li>
+    <li class="e2">You can compute a pass rate with its denominator and provenance visible, and keep an observed output distinct from its later repair.</li>
+    <li class="e3">A response can satisfy every implemented condition and still contradict its source. <strong>Format and support go in separate columns.</strong></li>
+  </ul>
+  <aside class="notes"><p>The most useful reflection is local: which distinction did you collapse? Source membership and source support? A format rate and an accuracy? A development case and a held-out one? Name the counterexample that separated them again.</p><p>Practice: the lesson's knowledge check, then Assessments 1–11. Anthropic's Prompt evaluations course separates human-, code- and model-graded evaluations; use it to place this small format check, not as something these few lines reproduce.</p></aside>
+</section>
+
+<!-- 27 · Closing -->
+<section class="slide k-close" data-title="Passing a contract is not permission to act" aria-label="Closing">
+  <p class="t-close e1">Passing an output contract does not establish permission to perform the requested action.</p>
+  <p class="p-close e2">Next, Chapter 3: what interfaces can actually do. A mode label is no more an authorization policy than a source ID is proof of support.</p>
+  <aside class="notes"><p>Our consumer accepts or rejects a response object; it doesn't execute the answer. When a later system can read files, write changes or call tools, a correctly shaped answer sits near an action boundary. The question changes from “Can my program consume this object?” to “What could happen if it does?” Bring the prompt experiment forward as an evidence pattern: input, executable rule, output and remaining judgment, plus the required capability and its consequence.</p></aside>
+</section>
+</main>
+<div id="chrome" role="toolbar" aria-label="Presentation controls">
+  <button class="nav" id="b-prev" type="button" aria-label="Previous slide">‹</button>
+  <span id="counter" aria-live="polite">01 / 27</span>
+  <button class="nav" id="b-next" type="button" aria-label="Next slide">›</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button id="b-replay" type="button" title="Replay this slide's animation (R)">Replay</button>
+  <button id="b-grid" type="button" aria-pressed="false" title="All slides (G)">Slides</button>
+  <button id="b-notes" type="button" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+  <button id="b-full" type="button" aria-pressed="false" title="Fullscreen (F)">Fullscreen</button>
+</div>
+<div id="d3warn" hidden>Charts need D3, which didn't load. Check the connection and reload.</div>
+</div>
+<aside id="notes" hidden aria-label="Speaker notes">
+  <div class="nh"><span id="n-num"></span><span id="n-title"></span><span id="n-next"></span></div>
+  <div id="n-body"></div>
+</aside>
+<div id="overview" hidden role="dialog" aria-modal="true" aria-labelledby="ov-h">
+  <div class="ovh"><h2 id="ov-h">All slides</h2><button id="ov-close" type="button">Close</button></div>
+  <ol id="ov-grid"></ol>
+</div>
+<script>
+(function(){
+'use strict';
+var C={red:'#C8102E',ink:'#2A1A0E',n1:'#E3E3E3',n2:'#C4C4C4',n3:'#909090',n4:'#787878',n5:'#545454',tint:'#FBE7EA',sub:'#F6F6F6',white:'#FFFFFF'};
+var VIZ={};window.DECK_VIZ=VIZ;
+function T(sel,ctx,delay,dur,ease){return ctx.anim?sel.transition().delay(delay||0).duration(dur==null?500:dur).ease(ease||d3.easeCubicOut):sel;}
+function fadeIn(sel,ctx,delay,dur){if(ctx.anim){sel.style('opacity',0);}T(sel,ctx,delay,dur==null?500:dur).style('opacity',1);return sel;}
+function drawPath(path,ctx,delay,dur){if(!ctx.anim)return;var len=path.node().getTotalLength();path.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len).transition().delay(delay||0).duration(dur||1400).ease(d3.easeCubicOut).attr('stroke-dashoffset',0).on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});}
+function txt(g,x,y,lines,o){o=o||{};var t=g.append('text').attr('class',o.cls||'ann').attr('x',x).attr('y',y);if(o.anchor)t.attr('text-anchor',o.anchor);if(o.size)t.style('font-size',o.size+'px');if(o.fill)t.style('fill',o.fill);
+  lines.forEach(function(ln,i){var segs=typeof ln==='string'?[[ln]]:(typeof ln[0]==='string'?[ln]:ln);segs.forEach(function(s,j){var sp=t.append('tspan').text(s[0]);if(j===0)sp.attr('x',x).attr('dy',i===0?0:(o.lh||30));if(s[1])sp.style('font-weight',700);if(s[2])sp.style('fill',s[2]);});});return t;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function seg(ms,a,b){return Math.max(0,Math.min(1,(ms-a)/(b-a)));}
+function clock(g,ctx,total,frame){if(!ctx.anim){frame(total);return;}frame(0);g.append('rect').attr('width',0).attr('height',0).attr('fill','none').transition().duration(total).ease(d3.easeLinear).tween('clock',function(){return function(t){frame(t*total);};});}
+function softmax(z,Tm){Tm=Tm==null?1:Tm;var m=Math.max.apply(null,z);var w=z.map(function(x){return Math.exp((x-m)/Tm);});var s=w.reduce(function(a,b){return a+b;},0);return w.map(function(x){return x/s;});}
+function headR(x,y){return 'M'+x+' '+y+' L'+(x-12)+' '+(y-7)+' L'+(x-12)+' '+(y+7)+' Z';}
+function arrowR(g,x1,x2,y){g.append('path').attr('class','arrow-ink').attr('d','M'+x1+' '+y+' H'+(x2-10));g.append('path').attr('class','head-ink').attr('d',headR(x2,y));}
+function minus(s){return String(s).replace(/-/g,'\u2212');}
+
+var IDS={s1:true};
+function checksFor(text){var st={t:text},res=[];
+  var steps=[function(){try{st.d=JSON.parse(st.t);return true;}catch(e){return false;}},
+    function(){return st.d!==null&&typeof st.d==='object'&&!Array.isArray(st.d);},
+    function(){var k=Object.keys(st.d).sort();return k.length===2&&k[0]==='answer'&&k[1]==='sources';},
+    function(){return typeof st.d.answer==='string'&&st.d.answer.trim().length>0;},
+    function(){return Array.isArray(st.d.sources)&&st.d.sources.length>0;},
+    function(){return st.d.sources.every(function(s){return typeof s==='string'&&Object.prototype.hasOwnProperty.call(IDS,s);});}];
+  for(var i=0;i<steps.length;i++){var ok=!!steps[i]();res.push(ok);if(!ok)break;}return res;}
+function validate(text){var r=checksFor(text);return r.length===6&&r[5];}
+function tick(g,x,y,color,s){s=s||1;return g.append('path').attr('d','M'+(x-12*s)+' '+(y-2*s)+' l'+(8*s)+' '+(9*s)+' l'+(17*s)+' '+(-20*s)).attr('stroke',color||C.ink).attr('stroke-width',3.5).attr('fill','none');}
+function cross(g,x,y,color){return g.append('path').attr('d','M'+(x-10)+' '+(y-10)+' l20 20 M'+(x-10)+' '+(y+10)+' l20 -20').attr('stroke',color||C.ink).attr('stroke-width',3.5);}
+
+/* ---------- 3 · the gauntlet ---------- */
+VIZ.gauntlet=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var R=[{name:'Response 1',lines:['not json'],t:'not json'},
+    {name:'Response 2',lines:['{"answer": "x",',' "sources": ["missing"]}'],t:'{"answer":"x","sources":["missing"]}'},
+    {name:'Response 3',lines:['{"answer": "The fixture says red",',' "sources": ["s1"]}'],t:'{"answer":"The fixture says red","sources":["s1"]}'}];
+  R.forEach(function(r){r.res=checksFor(r.t);r.ok=validate(r.t);});
+  var heads=[['PARSE','JSON'],['IS AN','OBJECT'],['EXACTLY','TWO KEYS'],['ANSWER','NONBLANK'],['SOURCES','NONEMPTY'],['EVERY ID','KNOWN']];
+  var cx=[500,628,756,884,1012,1140],sx=1340,X0=440;
+  g.append('path').attr('d','M440 34 V26 H1200 V34').attr('fill','none').attr('stroke',C.ink).attr('stroke-width',1.5);
+  g.append('text').attr('class','mono').style('font-size','18px').style('font-weight',700).attr('x',820).attr('y',18).attr('text-anchor','middle').text('validate(text, {"s1"})');
+  g.append('text').attr('class','lbl-s').attr('x',sx).attr('y',18).attr('text-anchor','middle').text('REVIEWER, HOLDING s1');
+  heads.forEach(function(h,k){g.append('text').attr('class','lbl-s').style('font-size','15px').attr('text-anchor','middle').attr('x',cx[k]).attr('y',66).text(h[0]);g.append('text').attr('class','lbl-s').style('font-size','15px').attr('text-anchor','middle').attr('x',cx[k]).attr('y',86).text(h[1]);});
+  g.append('text').attr('class','lbl-s').style('font-size','15px').attr('text-anchor','middle').attr('x',sx).attr('y',66).text('SUPPORT');
+  g.append('text').attr('class','lbl-s').style('font-size','15px').attr('text-anchor','middle').attr('x',sx).attr('y',86).text('REVIEW');
+  g.append('line').attr('x1',1215).attr('x2',1215).attr('y1',30).attr('y2',540).attr('stroke',C.ink).attr('stroke-width',1.5).attr('stroke-dasharray','5 6');
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',104).attr('y2',104).attr('stroke',C.ink).attr('stroke-width',1.5);
+  var STEP=280,t=300,yc=[180,320,460];
+  R.forEach(function(r,i){
+    var y=yc[i];r.start=t;t+=r.res.length*STEP+700;
+    g.append('text').attr('class','cat').style('font-size','22px').attr('x',0).attr('y',y-34).text(r.name);
+    txt(g,0,y-4,r.lines,{cls:'mono pre',size:17,lh:24});
+    r.verdict=g.append('text').attr('class','mono').style('font-size','18px').style('font-weight',700).attr('x',0).attr('y',y+48).text('validate() \u2192 '+(r.ok?'True':'False'));
+    if(i<2)g.append('line').attr('x1',0).attr('x2',1480).attr('y1',y+68).attr('y2',y+68).attr('stroke',C.n1).attr('stroke-width',1.5);
+    r.marks=cx.map(function(x,k){var m=g.append('g');if(k<r.res.length){if(r.res[k])tick(m,x,y,C.ink);else cross(m,x,y,C.ink);}else{m.append('text').attr('class','mono').style('font-size','22px').style('fill',C.n2).attr('x',x).attr('y',y+8).attr('text-anchor','middle').text('\u2014');}return m;});
+    r.sup=g.append('g');
+    if(r.ok){cross(r.sup,sx,y-8,C.red);r.sup.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',sx).attr('y',y+28).attr('text-anchor','middle').text('CONTRADICTED');}
+    else{txt(r.sup,sx,y-4,['cannot be','reviewed'],{anchor:'middle',size:18,lh:22,fill:C.n5});}
+    r.tok=g.append('rect').attr('width',14).attr('height',14).attr('y',y-7).attr('fill',C.ink);
+  });
+  var tSup=t+100,tRate=tSup+1300,TOTAL=tRate+800;
+  var rate=R.filter(function(r){return r.ok;}).length/R.length;
+  var rateT=txt(g,0,586,[[['pass_rate = 1 / 3 = '+rate.toFixed(3),1],['   a format rate. Calling it accuracy misnames the measurement.']]],{size:21});
+  function frame(ms){
+    R.forEach(function(r){
+      var L=r.res.length,P=[X0].concat(cx.slice(0,L)),u=(ms-r.start)/STEP,x;
+      var stopAt=r.ok?tSup+700:r.start+L*STEP+350,op=ms<r.start?0:(ms<stopAt?1:1-seg(ms,stopAt,stopAt+250));r.tok.style('opacity',op);if(ms<r.start){x=X0;}else{var j=Math.min(L-1,Math.floor(u)),f=Math.min(1,u-j);if(u>=L){x=P[L];}else{x=P[j]+(P[j+1]-P[j])*d3.easeCubicInOut(f);}}
+      if(r.ok&&ms>=tSup){var e=d3.easeCubicInOut(seg(ms,tSup,tSup+500));x=cx[5]+(sx-cx[5])*e;r.tok.attr('fill',e>=1?C.red:C.ink);}else r.tok.attr('fill',C.ink);
+      r.tok.attr('x',x-7);
+      r.marks.forEach(function(m,k){var at=k<L?r.start+(k+1)*STEP:r.start+L*STEP+150;m.style('opacity',ms>=at?1:0);});
+      r.verdict.style('opacity',ms>=r.start+L*STEP+250?1:0);
+      r.sup.style('opacity',ms>=(r.ok?tSup+500:tSup)?1:0);
+    });
+    rateT.style('opacity',seg(ms,tRate,tRate+400));
+  }
+  clock(g,ctx,TOTAL,frame);
+};
+
+/* ---------- 11 · same green ---------- */
+VIZ.samegreen=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var C3=[{k:'A',lines:['{"answer": "The fixture says red",',' "sources": ["s1"]}'],t:'{"answer":"The fixture says red","sources":["s1"]}',rev:'contra'},
+    {k:'B',lines:['{"answer": "The sources do not say.",',' "sources": ["s1"]}'],t:'{"answer":"The sources do not say.","sources":["s1"]}',rev:'depends'},
+    {k:'C',lines:['{"answer": "The fixture says blue",',' "sources": ["s1"]}'],t:'{"answer":"The fixture says blue","sources":["s1"]}',rev:'ok'}];
+  var X=[0,500,1000];
+  C3.forEach(function(c,i){
+    var x=X[i],ok=validate(c.t);
+    g.append('rect').attr('class','panel').attr('x',x).attr('y',0).attr('width',480).attr('height',236);
+    g.append('text').attr('class','lbl-s').attr('x',x+24).attr('y',38).text('RESPONSE '+c.k);
+    txt(g,x+24,82,c.lines,{cls:'mono pre',size:19,lh:28});
+    var v=g.append('g');tick(v,x+40,186,C.ink,1.1);
+    v.append('text').attr('class','lbl-s').attr('x',x+70).attr('y',172).text('VALIDATE()');
+    v.append('text').attr('class','val').attr('x',x+70).attr('y',206).text(ok?'True':'False');
+    fadeIn(v,ctx,600+i*300,300);
+    var r=g.append('g');
+    if(c.rev==='contra'){cross(r,x+38,340,C.red);r.append('text').attr('class','cardt').style('fill',C.red).style('font-size','28px').attr('x',x+68).attr('y',350).text('Contradicted');
+      txt(r,x+24,394,['s1 says blue; the answer says red.'],{cls:'body-s'});}
+    else if(c.rev==='depends'){r.append('text').attr('class','cardt').style('fill',C.n5).style('font-size','28px').attr('x',x+24).attr('y',350).text('Depends on the question');
+      txt(r,x+24,394,['Honest only if the sources really','don\u2019t answer it. The validator','can\u2019t tell.'],{cls:'body-s',lh:28});}
+    else{tick(r,x+40,342,C.ink,1.1);r.append('text').attr('class','cardt').style('font-size','28px').attr('x',x+70).attr('y',350).text('Supported');
+      txt(r,x+24,394,['s1 says blue; so does the answer.'],{cls:'body-s'});}
+    fadeIn(r,ctx,2500+i*350,400);
+  });
+  var band=g.append('g');
+  band.append('line').attr('x1',0).attr('x2',1480).attr('y1',276).attr('y2',276).attr('stroke',C.ink).attr('stroke-width',1.5);
+  band.append('text').attr('class','lbl-s').attr('x',0).attr('y',300).text('A REVIEWER HOLDING s1: \u201cTHE COLOR IS BLUE.\u201d');
+  fadeIn(band,ctx,2200,400);
+  var note=txt(g,0,540,[[['No field marks insufficient evidence.',1],[' Adding a status field would fail the exact-key rule; a refusal state is an interface redesign.']]],{size:21});
+  fadeIn(note,ctx,3800,500);
+};
+
+/* ---------- 14 · mutants (recorded Python results) ---------- */
+VIZ.mutants=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var RES=[[1,1,1,1,1,1],[1,1,1,1,1,1],[1,1,1,1,1,1],[1,1,1,1,1,1],[1,1,1,1,1,1],[1,1,1,1,1,1],[1,0,1,1,1,1],[1,1,0,1,1,1],[1,1,1,0,1,1],[1,1,1,1,0,1],[1,1,1,1,1,0]];
+  var cols=[['Reference',''],['all','\u2192 any'],['No','nonblank'],['No','nonempty'],['No object','check'],['No list','check']];
+  var tests=['A valid object passes','Invalid JSON fails','A wrong-typed answer fails','An unknown source fails','An extra key fails','An empty experiment raises',
+    'A known plus an unknown source fails','A whitespace answer fails','An empty source list fails','A JSON list fails cleanly','Sources given as an object fails'];
+  var cx=cols.map(function(c,j){return 610+j*150;});
+  cols.forEach(function(c,j){g.append('text').attr('class','cat').style('font-size','20px').attr('x',cx[j]).attr('y',30).attr('text-anchor','middle').text(c[0]);
+    g.append('text').attr('class','cat').style('font-size','20px').attr('x',cx[j]).attr('y',54).attr('text-anchor','middle').text(c[1]);});
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',68).attr('y2',68).attr('stroke',C.ink).attr('stroke-width',1.5);
+  g.append('text').attr('class','lbl-s').attr('x',0).attr('y',96).text('THE SIX LESSON TESTS');
+  function rowY(i){return i<6?128+i*38:404+(i-6)*38;}
+  tests.forEach(function(t,i){
+    var y=rowY(i),base=i<6?300+i*330:3500+(i-6)*420,rg=g.append('g');
+    rg.append('text').attr('class','body-s').attr('x',0).attr('y',y+7).text(t);
+    fadeIn(rg,ctx,base,250);
+    RES[i].forEach(function(ok,j){var c=g.append('g');if(ok)tick(c,cx[j],y,C.ink,0.9);else cross(c,cx[j],y,C.red);fadeIn(c,ctx,base+120+j*60,200);});
+  });
+  var out=g.append('g');
+  out.append('rect').attr('x',cx[1]-68).attr('y',108).attr('width',cx[5]-cx[1]+136).attr('height',226).attr('fill','none').attr('stroke',C.red).attr('stroke-width',2.5).attr('stroke-dasharray','8 6');
+  out.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',(cx[1]+cx[5])/2).attr('y',356).attr('text-anchor','middle').text('FIVE BROKEN VALIDATORS, ALL GREEN');
+  fadeIn(out,ctx,300+6*330+200,500);
+  var grp=g.append('g');
+  grp.append('line').attr('x1',0).attr('x2',1480).attr('y1',366).attr('y2',366).attr('stroke',C.n1).attr('stroke-width',1.5);
+  grp.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',0).attr('y',382).text('TARGETED TESTS, CHOSEN BY REASON');
+  fadeIn(grp,ctx,3300,400);
+  var fin=txt(g,0,594,[[['A test earns its place by failing a broken version.',1]]],{size:21});
+  fadeIn(fin,ctx,3500+5*420+300,500);
+};
+
+/* ---------- 15 · address, not argument ---------- */
+VIZ.address=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var resp=g.append('g');
+  resp.append('rect').attr('class','panel').attr('x',0).attr('y',40).attr('width',450).attr('height',170);
+  resp.append('text').attr('class','lbl-s').attr('x',24).attr('y',76).text('RESPONSE');
+  txt(resp,24,122,['{"answer": "The fixture says red",',' "sources": ["s1"]}'],{cls:'mono pre',size:19,lh:30});
+  var src=g.append('g');
+  src.append('rect').attr('class','panel').attr('x',0).attr('y',380).attr('width',450).attr('height',150);
+  src.append('text').attr('class','lbl-s').attr('x',24).attr('y',416).text('SOURCE s1');
+  src.append('text').attr('class','body').style('font-size','28px').attr('x',24).attr('y',470).text('\u201cThe color is blue.\u201d');
+  var val=g.append('g');
+  val.append('path').attr('class','arrow-ink').attr('d','M450 125 H570');val.append('path').attr('class','head-ink').attr('d',headR(580,125));
+  val.append('rect').attr('class','panel-q').attr('x',580).attr('y',55).attr('width',290).attr('height',140);
+  val.append('text').attr('class','mono').style('font-size','26px').style('font-weight',700).attr('x',725).attr('y',118).attr('text-anchor','middle').text('validate()');
+  val.append('text').attr('class','body-s').attr('x',725).attr('y',156).attr('text-anchor','middle').text('shape and membership');
+  var ids=g.append('g');
+  ids.append('rect').attr('class','panel').attr('x',615).attr('y',240).attr('width',220).attr('height',56);
+  ids.append('text').attr('class','mono').style('font-size','22px').attr('x',725).attr('y',276).attr('text-anchor','middle').text('{"s1"}');
+  ids.append('text').attr('class','lbl-s').attr('x',725).attr('y',322).attr('text-anchor','middle').text('ALLOWED IDS');
+  ids.append('path').attr('class','arrow-ink').attr('d','M725 240 V207');ids.append('path').attr('class','head-ink').attr('d','M725 197 L718 209 L732 209 Z');
+  var out1=g.append('g');
+  out1.append('path').attr('class','arrow-ink').attr('d','M870 125 H950');out1.append('path').attr('class','head-ink').attr('d',headR(960,125));
+  tick(out1,996,124,C.ink,1.2);out1.append('text').attr('class','val').attr('x',1026).attr('y',136).text(validate('{"answer":"The fixture says red","sources":["s1"]}')?'True':'False');
+  out1.append('text').attr('class','lbl-s').attr('x',980).attr('y',178).text('MEMBERSHIP: THE ADDRESS EXISTS');
+  var miss=g.append('g');
+  miss.append('line').attr('x1',450).attr('y1',395).attr('x2',592).attr('y2',205).attr('stroke',C.red).attr('stroke-width',2.5).attr('stroke-dasharray','7 6');
+  cross(miss,521,300,C.red);
+  txt(miss,0,282,[[['THE SENTENCE IS NEVER',1]],[['PASSED TO validate()',1]]],{cls:'lbl-s',fill:C.red,lh:24});
+  var rev=g.append('g');
+  rev.append('path').attr('class','arrow-ink').attr('d','M450 455 H570');rev.append('path').attr('class','head-ink').attr('d',headR(580,455));
+  rev.append('rect').attr('class','panel').attr('x',580).attr('y',380).attr('width',560).attr('height',150);
+  rev.append('text').attr('class','lbl-s').attr('x',604).attr('y',414).text('REVIEWER, HOLDING BOTH');
+  rev.append('text').attr('class','mono pre').style('font-size','20px').attr('x',604).attr('y',460).text('claim  \u201cThe fixture says red\u201d');
+  rev.append('text').attr('class','mono pre').style('font-size','20px').attr('x',604).attr('y',498).text('s1     \u201cThe color is blue.\u201d');
+  var out2=g.append('g');
+  out2.append('path').attr('class','arrow-ink').attr('d','M1140 455 H1190');out2.append('path').attr('class','head-ink').attr('d',headR(1200,455));
+  cross(out2,1226,454,C.red);out2.append('text').attr('class','cardt').style('fill',C.red).style('font-size','28px').attr('x',1252).attr('y',464).text('Contradicted');
+  out2.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',1216).attr('y',506).text('SUPPORT: DOES IT FOLLOW?');
+  fadeIn(resp,ctx,0,400);fadeIn(src,ctx,0,400);fadeIn(val,ctx,400,500);fadeIn(ids,ctx,800,500);fadeIn(out1,ctx,1300,500);
+  fadeIn(miss,ctx,2200,500);fadeIn(rev,ctx,3000,500);fadeIn(out2,ctx,3600,500);
+};
+
+/* ---------- 18 · compression ---------- */
+VIZ.compress=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var S=[{y:40,lab:'RESPONSE 1',h:'Not JSON',s:'Repair: the output format',hot:false},{y:200,lab:'RESPONSE 2',h:'Unknown source',s:'Repair: the citation',hot:false},{y:360,lab:'RESPONSE 3',h:'Accepted, contradicted',s:'Needs: a support review',hot:true}];
+  S.forEach(function(s,i){var c=g.append('g');
+    c.append('rect').attr('class',s.hot?'hot':'panel').attr('x',0).attr('y',s.y).attr('width',460).attr('height',130);
+    c.append('text').attr('class','lbl-s').style('fill',s.hot?C.red:C.ink).attr('x',24).attr('y',s.y+36).text(s.lab);
+    c.append('text').attr('class','cardt').style('font-size','28px').attr('x',24).attr('y',s.y+76).text(s.h);
+    c.append('text').attr('class','body-s grey').attr('x',24).attr('y',s.y+110).text(s.s);
+    fadeIn(c,ctx,i*150,400);
+    var p=g.append('path').attr('d','M460 '+(s.y+65)+' C560 '+(s.y+65)+' 560 300 640 300').attr('fill','none').attr('stroke',C.n4).attr('stroke-width',2.5);
+    drawPath(p,ctx,800+i*120,700);
+  });
+  var num=g.append('g');
+  num.append('text').attr('class','lbl-s').attr('x',650).attr('y',218).text('PASS RATE');
+  num.append('rect').attr('class','panel-q').attr('x',650).attr('y',230).attr('width',250).attr('height',140);
+  num.append('text').attr('class','mono').style('font-size','52px').style('font-weight',700).attr('x',775).attr('y',300).attr('text-anchor','middle').text((1/3).toFixed(3));
+  num.append('text').attr('class','mono').style('font-size','22px').attr('x',775).attr('y',342).attr('text-anchor','middle').text('1 / 3');
+  fadeIn(num,ctx,1500,500);
+  var lost=txt(g,650,410,['None of the three stories','survives in the number.'],{size:20,lh:26,fill:C.n5});
+  fadeIn(lost,ctx,2000,500);
+  var p1=g.append('path').attr('d','M900 270 C940 270 940 150 980 150').attr('fill','none').attr('stroke',C.ink).attr('stroke-width',2.5);
+  var p2=g.append('path').attr('d','M900 330 C940 330 940 420 980 420').attr('fill','none').attr('stroke',C.ink).attr('stroke-width',2.5);
+  drawPath(p1,ctx,2700,500);drawPath(p2,ctx,2700,500);
+  var f=g.append('g');
+  f.append('rect').attr('class','panel').attr('x',980).attr('y',50).attr('width',500).attr('height',200);
+  f.append('text').attr('class','lbl').attr('x',1004).attr('y',90).text('FORMAT');
+  f.append('text').attr('class','cardt').attr('x',1004).attr('y',140).text('1 of 3 accepted');
+  txt(f,1004,180,['R1 failed parsing; R2 cited an','unknown source. Different repairs.'],{cls:'body-s',lh:28});
+  fadeIn(f,ctx,3000,500);
+  var s=g.append('g');
+  s.append('rect').attr('class','hot').attr('x',980).attr('y',290).attr('width',500).attr('height',250);
+  s.append('text').attr('class','lbl').style('fill',C.red).attr('x',1004).attr('y',330).text('SUPPORT');
+  txt(s,1004,380,['1 accepted answer,','0 supported'],{cls:'cardt',size:30,lh:38});
+  txt(s,1004,466,[[['R3 contradicted by s1',1,C.red]],'R1, R2 cannot be reviewed'],{cls:'body-s',lh:28});
+  fadeIn(s,ctx,3400,500);
+};
+
+/* ---------- 19 · held-out bookkeeping ---------- */
+VIZ.heldout=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var W=100,H=110,cy=258;
+  function devX(i){return 20+i*112;} function heldX(i){return 760+i*112;}
+  g.append('text').attr('class','lbl').attr('x',0).attr('y',216).text('DEVELOPMENT');
+  g.append('rect').attr('class','panel').attr('x',0).attr('y',232).attr('width',712).attr('height',162);
+  g.append('text').attr('class','lbl').attr('x',740).attr('y',216).text('HELD OUT, SEALED');
+  g.append('rect').attr('x',740).attr('y',232).attr('width',740).attr('height',162).attr('fill',C.sub).attr('stroke',C.ink).attr('stroke-width',1.5).attr('stroke-dasharray','8 6');
+  function card(x,label,sub){var c=g.append('g').attr('transform','translate('+x+','+cy+')');
+    var r=c.append('rect').attr('width',W).attr('height',H).attr('fill',C.white).attr('stroke',C.ink).attr('stroke-width',1.5);
+    c.append('text').attr('class','cat').attr('x',W/2).attr('y',52).attr('text-anchor','middle').text(label);
+    var st=c.append('text').attr('class','axis-label').attr('x',W/2).attr('y',86).attr('text-anchor','middle').text(sub);return {g:c,r:r,s:st};}
+  for(var i=0;i<5;i++)card(devX(i),'Q'+(i+1),'dev');
+  var held=[];for(i=0;i<5;i++)held.push(card(heldX(i),'Q'+(i+6),'held'));
+  var q8=held[2],ghost=g.append('rect').attr('x',heldX(2)).attr('y',cy).attr('width',W).attr('height',H).attr('fill','none').attr('stroke',C.n3).attr('stroke-width',1.5).attr('stroke-dasharray','4 5').style('opacity',0);
+  g.node().appendChild(q8.g.node());
+  var nowDev=q8.g.append('text').attr('class','axis-label').style('fill',C.red).style('font-weight',700).attr('x',W/2).attr('y',86).attr('text-anchor','middle').text('now dev').style('opacity',0);
+  var chips=[0,1,2].map(function(k){var x=40+k*220,c=g.append('g');
+    c.append('rect').attr('class','panel-q').attr('x',x).attr('y',70).attr('width',180).attr('height',56);
+    c.append('text').attr('class','lbl-s').attr('x',x+90).attr('y',104).attr('text-anchor','middle').text('REVISION '+(k+1));
+    c.append('line').attr('x1',x+90).attr('x2',x+90).attr('y1',126).attr('y2',232).attr('stroke',C.ink).attr('stroke-width',2);return c;});
+  var peek=g.append('g');
+  peek.append('path').attr('d','M350 70 V48 H'+(heldX(2)+W/2)+' V'+(cy-10)).attr('fill','none').attr('stroke',C.red).attr('stroke-width',2.5);
+  peek.append('path').attr('class','head').attr('d','M'+(heldX(2)+W/2)+' '+cy+' L'+(heldX(2)+W/2-7)+' '+(cy-12)+' L'+(heldX(2)+W/2+7)+' '+(cy-12)+' Z');
+  peek.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',700).attr('y',38).text('PEEKED AT DURING REVISION 2');
+  var dl=txt(g,0,430,['Available while revising. Keep the failures, not just the final success.'],{size:20,fill:C.n5});
+  var c5=txt(g,740,430,['5 untouched'],{size:20,fill:C.n5}),c4=txt(g,740,430,[[['4 untouched',1,C.red],[' \u2014 Q8 has guided a choice',0,C.n5]]],{size:20});
+  var fin=txt(g,0,520,[[['Record the change.',1],[' If you need another untouched check, design a new evaluation; don\u2019t relabel this one.']]],{size:22});
+  fadeIn(chips[0],ctx,300,400);fadeIn(chips[1],ctx,1200,400);fadeIn(peek,ctx,1900,400);
+  T(q8.r,ctx,2200,300).attr('stroke',C.red).attr('stroke-width',2.5).attr('fill',C.tint);
+  if(ctx.anim){var x0=heldX(2),x1=devX(5);q8.g.transition().delay(3000).duration(1000).ease(d3.easeCubicInOut).attrTween('transform',function(){return function(t){return 'translate('+(x0+(x1-x0)*t)+','+(cy-150*Math.sin(Math.PI*t))+')';};});}else q8.g.attr('transform','translate('+devX(5)+','+cy+')');
+  T(ghost,ctx,3000,400).style('opacity',1);
+  T(q8.s,ctx,3900,300).style('opacity',0);T(nowDev,ctx,3900,300).style('opacity',1);
+  if(ctx.anim){c4.style('opacity',0);}else{c5.style('opacity',0);}
+  T(c5,ctx,3900,300).style('opacity',0);T(c4,ctx,4000,400).style('opacity',1);
+  fadeIn(chips[2],ctx,4500,400);fadeIn(fin,ctx,5100,500);
+};
+
+/* ---------- 22 · don't repair the observation away ---------- */
+VIZ.repair=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var raw='```json\n{"answer": "The color is blue.", "sources": ["s1"]}\n```',fixed='{"answer": "The color is blue.", "sources": ["s1"]}';
+  var r1=g.append('g');
+  r1.append('text').attr('class','lbl-s').attr('x',0).attr('y',30).text('RECORDED RESPONSE, AS IT ARRIVED');
+  r1.append('rect').attr('class','panel').attr('x',0).attr('y',44).attr('width',980).attr('height',170);
+  txt(r1,28,98,raw.split('\n'),{cls:'mono pre',size:21,lh:42});
+  var v1=g.append('g');v1.append('text').attr('class','lbl-s').attr('x',1040).attr('y',100).text('VALIDATE()');
+  cross(v1,1052,136,C.ink);v1.append('text').attr('class','val').attr('x',1080).attr('y',148).text(validate(raw)?'True':'False');
+  txt(v1,1040,190,['The fence breaks json.loads.'],{cls:'body-s grey'});
+  var tr=g.append('g');
+  tr.append('path').attr('class','arrow-ink').attr('d','M60 214 V300');tr.append('path').attr('class','head-ink').attr('d','M60 310 L53 298 L67 298 Z');
+  tr.append('text').attr('class','lbl-s').attr('x',84).attr('y',258).text('TRANSFORMATION, RECORDED: FENCE REMOVED, BY [WHO]');
+  var r2=g.append('g');
+  r2.append('text').attr('class','lbl-s').attr('x',0).attr('y',336).text('REPAIRED COPY, A SEPARATE ROW');
+  r2.append('rect').attr('class','panel-q').attr('x',0).attr('y',350).attr('width',980).attr('height',100);
+  txt(r2,28,410,[fixed],{cls:'mono pre',size:21});
+  var v2=g.append('g');v2.append('text').attr('class','lbl-s').attr('x',1040).attr('y',384).text('VALIDATE()');
+  tick(v2,1052,420,C.ink);v2.append('text').attr('class','val').attr('x',1080).attr('y',432).text(validate(fixed)?'True':'False');
+  var fin=txt(g,0,530,[[['Score the original.',1],[' Scoring only the repaired copy answers a different question: whether the repair works.']]],{size:22});
+  var fin2=txt(g,0,568,['Whether the consumer tolerates a fence was decided in the gate, not granted after the fact.'],{size:20,fill:C.n5});
+  fadeIn(r1,ctx,0,400);fadeIn(v1,ctx,700,400);fadeIn(tr,ctx,1400,400);fadeIn(r2,ctx,1900,400);fadeIn(v2,ctx,2500,400);fadeIn(fin,ctx,3200,500);fadeIn(fin2,ctx,3500,500);
+};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var slides=Array.prototype.slice.call(document.querySelectorAll('#stage > .slide'));
+var N=slides.length,cur=-1;
+var body=document.body,stage=document.getElementById('stage'),vp=document.getElementById('viewport');
+var counter=document.getElementById('counter'),notes=document.getElementById('notes');
+var ov=document.getElementById('overview'),grid=document.getElementById('ov-grid');
+var bNotes=document.getElementById('b-notes'),bGrid=document.getElementById('b-grid'),bFull=document.getElementById('b-full');
+var hasD3=!!window.d3,VIZ=window.DECK_VIZ||{};
+var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+function pad(n){return (n<10?'0':'')+n;}
+if(!hasD3){document.getElementById('d3warn').hidden=false;}
+
+slides.forEach(function(el,i){el.setAttribute('aria-roledescription','slide');el.setAttribute('aria-hidden','true');el.setAttribute('aria-label',(i+1)+' of '+N+': '+(el.getAttribute('data-title')||''));});
+
+/* ---- scale the 1920x1080 canvas into the viewport ---- */
+function fit(){
+  var w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;
+  var s=Math.min(w/1920,h/1080),x=(w-1920*s)/2,y=(h-1080*s)/2;
+  stage.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+}
+window.addEventListener('resize',fit);
+if(window.ResizeObserver){new ResizeObserver(fit).observe(vp);}
+
+/* ---- progressive reveal for markup diagrams ---- */
+function reveal(svg,anim){
+  var s=d3.select(svg);
+  s.selectAll('[data-at]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-at'),dur=+(this.getAttribute('data-dur')||500);
+    n.interrupt();
+    if(!anim){n.style('opacity',1);return;}
+    n.style('opacity',0).transition().delay(at).duration(dur).ease(d3.easeCubicOut).style('opacity',1);
+  });
+  s.selectAll('[data-draw]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-draw'),dur=+(this.getAttribute('data-dur')||700);
+    n.interrupt();
+    if(!anim){n.attr('stroke-dasharray',null).attr('stroke-dashoffset',null);return;}
+    var len=this.getTotalLength();
+    n.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len)
+      .transition().delay(at).duration(dur).ease(d3.easeCubicOut).attr('stroke-dashoffset',0)
+      .on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});
+  });
+}
+function render(el,anim){
+  if(!hasD3)return;
+  var ctx={anim:!!anim};
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-viz]'),function(svg){
+    var s=d3.select(svg);s.selectAll('*').interrupt();s.selectAll('g.root').remove();
+    var f=VIZ[svg.getAttribute('data-viz')];
+    if(f){try{f(s,ctx);}catch(err){if(window.console)console.error(err);}}
+  });
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-reveal]'),function(svg){reveal(svg,ctx.anim);});
+}
+
+/* ---- slide lifecycle ---- */
+function leave(i){
+  var el=slides[i];if(!el)return;
+  if(hasD3)d3.select(el).selectAll('*').interrupt();
+  el.classList.remove('active','play');el.setAttribute('aria-hidden','true');
+}
+function enter(i){
+  var el=slides[i];
+  el.classList.add('active');el.removeAttribute('aria-hidden');
+  el.classList.remove('play');void el.offsetWidth;el.classList.add('play');
+  render(el,!mq.matches);
+}
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  if(i===cur)return;
+  if(cur>=0)leave(cur);
+  cur=i;enter(cur);update();
+}
+function replay(){if(cur<0)return;leave(cur);enter(cur);}
+function update(){
+  counter.textContent=pad(cur+1)+' / '+pad(N);
+  var el=slides[cur],nx=slides[cur+1];
+  document.getElementById('n-num').textContent='SLIDE '+pad(cur+1)+' / '+pad(N);
+  document.getElementById('n-title').textContent=el.getAttribute('data-title')||'';
+  document.getElementById('n-next').textContent=nx?'Next: '+(nx.getAttribute('data-title')||''):'End of deck';
+  var src=el.querySelector('.notes');
+  document.getElementById('n-body').innerHTML=src?src.innerHTML:'<p>No notes for this slide.</p>';
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+  try{localStorage.setItem('pce-ch2-slide',String(cur));}catch(e){}
+}
+
+/* ---- notes, overview, fullscreen ---- */
+function toggleNotes(force){
+  var show=typeof force==='boolean'?force:notes.hidden;
+  notes.hidden=!show;bNotes.setAttribute('aria-pressed',String(show));
+  fit();
+}
+slides.forEach(function(el,i){
+  var li=document.createElement('li'),b=document.createElement('button');
+  var k=el.classList.contains('k-section')?'kr':(el.classList.contains('k-open')||el.classList.contains('k-intro')||el.classList.contains('k-close'))?'kb':'kw';
+  b.type='button';b.className=k;
+  var n=document.createElement('span');n.className='n';n.textContent=pad(i+1);
+  var t=document.createElement('span');t.className='t';t.textContent=el.getAttribute('data-title')||'';
+  b.appendChild(n);b.appendChild(t);
+  b.setAttribute('aria-label','Go to slide '+(i+1)+': '+(el.getAttribute('data-title')||''));
+  b.addEventListener('click',function(){toggleOverview(false);go(i);});
+  li.appendChild(b);grid.appendChild(li);
+});
+var lastFocus=null;
+function toggleOverview(show){
+  if(show){
+    lastFocus=document.activeElement;
+    Array.prototype.forEach.call(grid.querySelectorAll('button'),function(b,i){b.setAttribute('aria-current',i===cur?'true':'false');});
+    ov.hidden=false;bGrid.setAttribute('aria-pressed','true');
+    var c=grid.querySelectorAll('button')[cur];if(c){c.focus();c.scrollIntoView({block:'nearest'});}
+  }else{
+    ov.hidden=true;bGrid.setAttribute('aria-pressed','false');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+}
+document.getElementById('ov-close').addEventListener('click',function(){toggleOverview(false);});
+var notesBefore=false;
+function setPresenting(on){
+  if(on===body.classList.contains('presenting'))return;
+  body.classList.toggle('presenting',on);bFull.setAttribute('aria-pressed',String(on));
+  if(on){notesBefore=!notes.hidden;toggleNotes(false);}else if(notesBefore){toggleNotes(true);}
+  fit();
+}
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+function toggleFull(){
+  if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+  if(body.classList.contains('presenting')){setPresenting(false);return;}
+  var el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!req){setPresenting(true);return;}
+  try{var p=req.call(el);if(p&&p.catch)p.catch(function(){setPresenting(true);});}catch(e){setPresenting(true);}
+}
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){setPresenting(!!fsEl());});});
+
+/* ---- input ---- */
+document.getElementById('b-prev').addEventListener('click',function(){go(cur-1);});
+document.getElementById('b-next').addEventListener('click',function(){go(cur+1);});
+document.getElementById('b-replay').addEventListener('click',replay);
+bGrid.addEventListener('click',function(){toggleOverview(ov.hidden);});
+bNotes.addEventListener('click',function(){toggleNotes();});
+bFull.addEventListener('click',toggleFull);
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(!ov.hidden){if(e.key==='Escape'||e.key==='g'||e.key==='G'){e.preventDefault();toggleOverview(false);}return;}
+  var tag=e.target&&e.target.tagName;
+  if((tag==='BUTTON'||tag==='A')&&(e.key===' '||e.key==='Enter'))return;
+  switch(e.key){
+    case 'ArrowRight':case 'PageDown':case 'ArrowDown':e.preventDefault();go(cur+1);break;
+    case ' ':case 'Spacebar':e.preventDefault();go(e.shiftKey?cur-1:cur+1);break;
+    case 'ArrowLeft':case 'PageUp':case 'ArrowUp':e.preventDefault();go(cur-1);break;
+    case 'Home':e.preventDefault();go(0);break;
+    case 'End':e.preventDefault();go(N-1);break;
+    case 'n':case 'N':toggleNotes();break;
+    case 'g':case 'G':case 'o':case 'O':toggleOverview(true);break;
+    case 'f':case 'F':toggleFull();break;
+    case 'r':case 'R':replay();break;
+    case 'Escape':if(body.classList.contains('presenting')&&!fsEl())setPresenting(false);break;
+  }
+});
+var idle=null;
+function wake(){body.classList.add('awake');clearTimeout(idle);idle=setTimeout(function(){body.classList.remove('awake');},2200);}
+['mousemove','touchstart'].forEach(function(ev){document.addEventListener(ev,wake,{passive:true});});
+var tx0=null,ty0=null;
+vp.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx0=t.clientX;ty0=t.clientY;},{passive:true});
+vp.addEventListener('touchend',function(e){if(tx0===null)return;var t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;tx0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(dx<0?cur+1:cur-1);},{passive:true});
+
+/* ---- print: every slide in its final state ---- */
+window.addEventListener('beforeprint',function(){slides.forEach(function(el){render(el,false);});});
+window.addEventListener('afterprint',function(){if(cur>=0)render(slides[cur],false);});
+
+window.addEventListener('hashchange',function(){var v=parseInt((location.hash||'').slice(1),10);if(v>=1&&v<=N)go(v-1);});
+
+/* ---- start ---- */
+var start=0,h=parseInt((location.hash||'').slice(1),10);
+if(h>=1&&h<=N)start=h-1;
+else{try{var sv=parseInt(localStorage.getItem('pce-ch2-slide'),10);if(sv>=0&&sv<N)start=sv;}catch(e){}}
+fit();go(start);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit);}
+})();
+</script>
+</body>
+</html>

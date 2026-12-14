@@ -1,0 +1,27 @@
+2026-12-13 08:54:40 EST
+RECOVERY final: Siddi approved the rebuilt SEEDED proposal at 13:54:11Z. Gate check, release and independent check on it; then both checks on the real proposal.
+$ python -m js5 check 2026-12-13T11-29-30Z --proposal runs/2026-12-13T11-29-30Z/js5/proposal-after-change-rebuilt.json
+APPROVAL COUNTS: approved by Siddi Kommuri at 2026-12-13T13:54:11+00:00 for fingerprint ff39ec647ee1
+exit 0
+$ python -m js5 release 2026-12-13T11-29-30Z --proposal runs/2026-12-13T11-29-30Z/js5/proposal-after-change-rebuilt.json
+APPROVAL COUNTS: approved by Siddi Kommuri at 2026-12-13T13:54:11+00:00 for fingerprint ff39ec647ee1
+released 1 postings -> runs/2026-12-13T11-29-30Z/js5/released-ff39ec647ee1-20261213T135441Z.json
+exit 0
+$ python check/fingerprint_check.py runs/2026-12-13T11-29-30Z/js5/proposal-after-change-rebuilt.json
+proposal file:            runs/2026-12-13T11-29-30Z/js5/proposal-after-change-rebuilt.json
+fingerprint stored in it: ff39ec647ee12c828b90f558098087b4323a1292122076cf9c877f2b1325ab7c
+fingerprint recomputed:   ff39ec647ee12c828b90f558098087b4323a1292122076cf9c877f2b1325ab7c
+approved fingerprint:     ff39ec647ee12c828b90f558098087b4323a1292122076cf9c877f2b1325ab7c  (Siddi Kommuri, 2026-12-13T13:54:11+00:00)
+CHECK PASSED: the approval covers exactly this shortlist and evidence
+exit 0
+$ python -m js5 check 2026-12-13T11-29-30Z
+APPROVAL COUNTS: approved by Siddi Kommuri at 2026-12-13T12:48:21+00:00 for fingerprint b5cfb8ab70b2
+exit 0
+$ python check/fingerprint_check.py runs/2026-12-13T11-29-30Z/js5/proposal.json
+proposal file:            runs/2026-12-13T11-29-30Z/js5/proposal.json
+fingerprint stored in it: b5cfb8ab70b23479ac5739e615c4530e841efda3932fbd130b097e50bb526f06
+fingerprint recomputed:   b5cfb8ab70b23479ac5739e615c4530e841efda3932fbd130b097e50bb526f06
+approved fingerprint:     ff39ec647ee12c828b90f558098087b4323a1292122076cf9c877f2b1325ab7c  (Siddi Kommuri, 2026-12-13T13:54:11+00:00)
+CAUGHT: the approved fingerprint does not match the evidence in this file; the approval cannot authorize it
+  changed: stripe:8243617 liveness: 'gone' -> 'live'
+exit 1

@@ -1,0 +1,13 @@
+{
+ "_note": "Boards each watcher may read (PLAN §6). Any other board is refused by js4/netpolicy.py.",
+ "watchers": {
+  "W-GH": [
+   {"provider": "greenhouse", "board": "databricks"},
+   {"provider": "greenhouse", "board": "figma"},
+   {"provider": "greenhouse", "board": "js2-no-such-board-zzz", "purpose": "deliberate 404 (unavailable source)"}
+  ],
+  "W-AB": [
+   {"provider": "ashby", "board": "notion"}
+  ]
+ }
+}

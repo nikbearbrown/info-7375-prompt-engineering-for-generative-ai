@@ -1,0 +1,67 @@
+{
+  "_note": "Sanitized export of real Git history, produced on 2026-12-13 by Claude with read-only git commands from the eng_job_5 repository. No commit was created or rewritten. Re-derive with the commands listed under 'rederive'. Author and committer names and emails are omitted on purpose.",
+  "prediction_commit": {
+    "commit": "aa6a6034bd0956a3da29e5acc1e9085c50552887",
+    "parents": [
+      "06f589ef1d7e4d18430c2f6df33f5e5587477176"
+    ],
+    "tree": "c405536841efacbe9c93aaebef44f43c9b493ad7",
+    "author_date": "2026-12-07T16:03:14-05:00",
+    "committer_date": "2026-12-07T16:03:14-05:00",
+    "subject": "E1: controlled-failure prediction and independent detection method, committed before the trigger exists or runs (2026-12-07)"
+  },
+  "outcome_commit": {
+    "commit": "c540b48a8f9bbc4b624216713d46a1dbb53c2071",
+    "parents": [
+      "aa6a6034bd0956a3da29e5acc1e9085c50552887"
+    ],
+    "tree": "e40f5afee94cffb40d9fc7bd3baecc6ce761f584",
+    "author_date": "2026-12-07T16:04:36-05:00",
+    "committer_date": "2026-12-07T16:04:36-05:00",
+    "subject": "E2: controlled-failure trigger run and outcome (P1-P7 all matched: refused_by_gate [1,8,9,12], only audit line written, checker exit 0/1, recovery defer/defer/approve with new TEST record, outside unchanged); Part 1 unchanged; regression test; 341 tests pass (2026-12-07)"
+  },
+  "ordering": {
+    "prediction_is_parent_of_outcome": true,
+    "commits_between": 1,
+    "seconds_between_commits": 82
+  },
+  "at_prediction_commit": {
+    "CONTROLLED_FAILURE.md_blob": "c71d2ccd205b0a433ff9221cf698a7e9d8775edf",
+    "js5/controlled_failure.py_blob": null,
+    "output/controlled_failure_present": false,
+    "js5/check_fingerprint.py_blob": "f4468a0351f1c36d922d27af0d6bfbf4cba0dbf6",
+    "js5/approval.py_blob": "09396a30599fcc2fc97370c2fe7a0c2218b74af7"
+  },
+  "at_outcome_commit": {
+    "CONTROLLED_FAILURE.md_blob": "9695629716f41b7436f6e288e46fe8f2f167a907",
+    "js5/controlled_failure.py_blob": "4dc9708462cd991023614529a636d689523aaff5",
+    "output/controlled_failure/trace.json_blob": "a62a4d542f787c3e9c2abfe982343621e5af3701",
+    "files_changed": [
+      "M\tCONTROLLED_FAILURE.md",
+      "A\tjs5/controlled_failure.py",
+      "A\toutput/controlled_failure/approvals/96f2e6833b3a5cb3a7733602f170a7d4c227f4441dcb3bd42374fa64398f5dc6.json",
+      "A\toutput/controlled_failure/changed/proposal.json",
+      "A\toutput/controlled_failure/original/proposal.json",
+      "A\toutput/controlled_failure/recovery/approvals/06c3a290b15c334a5dc64e63bdc67321e42f39d9d6840c2142c85830bf3118da.json",
+      "A\toutput/controlled_failure/recovery/proposal.json",
+      "A\toutput/controlled_failure/recovery/run/approved_shortlist.json",
+      "A\toutput/controlled_failure/recovery/run/audit.jsonl",
+      "A\toutput/controlled_failure/run/audit.jsonl",
+      "A\toutput/controlled_failure/trace.json",
+      "A\ttests/test_controlled_failure.py"
+    ]
+  },
+  "part1_unchanged": {
+    "sha256_part1_at_prediction": "e6c190b01d0a6e4ec71fbd34c84ccefb740e139d90a5ba6d7ae6d262e2d70f01",
+    "sha256_part1_at_HEAD": "e6c190b01d0a6e4ec71fbd34c84ccefb740e139d90a5ba6d7ae6d262e2d70f01",
+    "identical": true
+  },
+  "rederive": [
+    "git merge-base --is-ancestor aa6a603 c540b48",
+    "git log -1 --format='%H %P %T %aI %cI' aa6a603",
+    "git log -1 --format='%H %P %T %aI %cI' c540b48",
+    "git ls-tree -r --name-only aa6a603",
+    "git diff --name-status aa6a603 c540b48",
+    "git rev-parse aa6a603:CONTROLLED_FAILURE.md"
+  ]
+}

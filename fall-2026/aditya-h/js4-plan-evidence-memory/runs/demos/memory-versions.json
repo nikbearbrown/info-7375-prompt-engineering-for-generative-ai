@@ -1,0 +1,59 @@
+{
+ "memory_v1_rebuilt_postings": 2736,
+ "current_version": 3,
+ "current_postings": 2943,
+ "history_from_trace": [
+  {
+   "t": 0.003,
+   "step": "S0-load",
+   "worker": null,
+   "version": 1,
+   "postings": 2736
+  },
+  {
+   "t": 23.203,
+   "step": "S8-write",
+   "worker": "B",
+   "outcome": "accepted",
+   "version": 2,
+   "events": [
+    {
+     "attempt": 1,
+     "expected": 1,
+     "result": "accepted",
+     "version": 2
+    }
+   ]
+  },
+  {
+   "t": 23.214,
+   "step": "S8-stale-write-rejected",
+   "worker": "A",
+   "attempt": 1,
+   "expected": 1,
+   "result": "stale-rejected",
+   "found": 2
+  },
+  {
+   "t": 23.229,
+   "step": "S8-write",
+   "worker": "A",
+   "outcome": "merged-after-stale",
+   "version": 3,
+   "events": [
+    {
+     "attempt": 1,
+     "expected": 1,
+     "result": "stale-rejected",
+     "found": 2
+    },
+    {
+     "attempt": 2,
+     "expected": 2,
+     "result": "accepted",
+     "version": 3
+    }
+   ]
+  }
+ ]
+}

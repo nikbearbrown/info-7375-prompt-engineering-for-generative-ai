@@ -1,0 +1,37 @@
+{
+  "run": "2026-12-12T172524",
+  "evaluated_at": "2026-12-12T23:32:55-05:00",
+  "proposal_fingerprint": "2e953ff762994bff35c1e6d18a0c6c65c5988353a59a6d5ecfc674884f1512f1",
+  "proposal_postings": 20,
+  "approval_file": null,
+  "approval_record": null,
+  "inputs": {
+    "liveness_verified": false,
+    "liveness": {
+      "plan": "nothing_to_check",
+      "requests": 0,
+      "results": 0,
+      "verdicts": [],
+      "endpoints_not_validated": [
+        "greenhouse:gleanwork",
+        "lever:palantir"
+      ],
+      "same_source_only": [
+        "ashby:openai"
+      ]
+    },
+    "newest_run": "2026-12-12T172524",
+    "newest_ids": 1322,
+    "memory_version_now": 5,
+    "memory_versions": {
+      "ashby:openai": 5,
+      "greenhouse:gleanwork": 5,
+      "lever:palantir": 5
+    }
+  },
+  "verdict": "NOT_YET",
+  "reasons": [
+    "source-level liveness not verified",
+    "no approval record"
+  ]
+}

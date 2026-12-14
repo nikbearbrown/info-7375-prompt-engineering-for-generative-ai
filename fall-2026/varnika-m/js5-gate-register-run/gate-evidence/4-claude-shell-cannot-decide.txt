@@ -1,0 +1,11 @@
+# Claude Code's own shell (no terminal) tries to decide, 2026-12-13
+$ python3 -c 'import sys; print(sys.stdin.isatty())'
+False
+$ echo 'Varnika M' | python3 -m js5.gate decide 2026-12-14T004551Z
+refused: already decided: /Users/varnikam/Desktop/infopromt/info-7375-prompt-engineering-for-generative-ai/fall-2026/varnika-m/js5-gate-register-run/runs/2026-12-14T004551Z/decision-f7fa1cc0f5c7.json. A decision is never rewritten.
+exit 2
+
+# The real proposal is already decided (refused before A1). Same test on the SEEDED replay-attempt copy, which has no decision bound to its fingerprint:
+$ echo 'Varnika M' | python3 -m js5.gate decide x --proposal controlled-failure/replay-attempt/proposal.json
+refused: A1: decide needs a real terminal (no TTY here). Claude Code's shell cannot decide.
+exit 2
