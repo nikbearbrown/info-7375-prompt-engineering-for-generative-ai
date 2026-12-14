@@ -43,12 +43,14 @@ I expect the naive export to treat all four approved postings as valid because i
 
 | casebook field                          | record                                 |
 | --------------------------------------- | -------------------------------------- |
-| 1. prediction                           | §1, commit:                            |
-| 2. input                                |                                        |
+| 1. prediction                           | §1, committed in `183f5348` at 2026-12-13 19:57:17 ET; the trigger ran at 19:57:18 ET (2026-12-14 00:57:18 UTC). The casebook's own `committed` field is empty because of a bug in the script's git lookup, found and fixed right after (the check that the prediction matched `HEAD` worked; only the hash lookup failed) |
+| 2. input                                | approval `out/approvals/P-20261214T005210Z-reviewed-four-1--approve--20261214T005419Z.json` (Saloni M, 00:54:19 UTC), fingerprint `5984eb42f996…`, 4 postings. **Before the trigger**, a real `js5.gate verify` passed with all 4 live on fresh GETs (`out/verify/…005717Z.json`). Then **SIMULATED** closure of `greenhouse:anthropic:5364804008` (ML Infrastructure Engineer, Safeguards Research): its per-job GET answered 404 in the program; the other 3 GETs were real |
 | 3. action                               | `python3 -m js5.act export <approval>` |
-| 4. system-reported outcome (naive path) |                                        |
-| 5. independently observed outcome (A9)  |                                        |
-| 6. gap                                  |                                        |
+| 4. system-reported outcome (naive path) | would export: **yes**. Report: "exported 4 approved postings; every shortlisted job is live (liveness from the proposal, observed 2026-12-14T00:52:10+00:00)". A9 not checked |
+| 5. independently observed outcome (A9)  | approval counts: **no**, failed **A9** only. 5364804008 **gone (HTTP 404)**; the 3 OpenAI postings live (HTTP 200 on `jobs.ashbyhq.com`, title, location and text unchanged). `tracker_written: false`, and `out/tracker/` does not exist. Refusal record: `out/act/refused-…005718Z.json` |
+| 6. gap                                  | the naive report says all 4 are live and would export them; the fresh check found one gone and exported nothing |
+
+Record: `out/failure/casebook-P-20261214T005210Z-reviewed-four-1--approve--20261214T005419Z--20261214T005718Z.json`.
 
 ## 3. Review and recovery (mine)
 

@@ -47,7 +47,7 @@ def main():
     prompt = claude.fill("prompts/review_packet_v1.md", PACKET="\n\n".join(packet))
     rec = claude.call(prompt, timeout=600)
     rec.update(prompt_file="prompts/review_packet_v1.md", files_given=FILES,
-               predictions_commit=subprocess.check_output(["git", "log", "-1", "--format=%H %cI", "--", os.path.relpath(DOC, root)],
+               predictions_commit=subprocess.check_output(["git", "log", "-1", "--format=%H %cI", "--", ":(top)" + os.path.relpath(DOC, root)],
                                                           cwd=HERE, text=True).strip())
     dest = os.path.join(HERE, "review", f"claude-review-{stamp()}.json")
     with open(dest, "w", encoding="utf-8") as f:

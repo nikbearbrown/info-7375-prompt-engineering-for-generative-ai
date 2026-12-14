@@ -43,7 +43,7 @@ def committed_prediction():
     rel = os.path.relpath(DOC, subprocess.check_output(["git", "rev-parse", "--show-toplevel"], cwd=HERE, text=True).strip())
     try:
         head = subprocess.check_output(["git", "show", f"HEAD:{rel}"], cwd=HERE, text=True)
-        commit = subprocess.check_output(["git", "log", "-1", "--format=%H %cI", "--", rel], cwd=HERE, text=True).strip()
+        commit = subprocess.check_output(["git", "log", "-1", "--format=%H %cI", "--", f":(top){rel}"], cwd=HERE, text=True).strip()
     except subprocess.CalledProcessError:
         return None, None
     return prediction_text(head), commit
